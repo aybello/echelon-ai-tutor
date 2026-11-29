@@ -25,7 +25,7 @@ export function ScopeEditor({
   close,
 }: {
   data: DeskData;
-  save: (scope: DeskScope, expectedVersion: number) => Promise<DeskAccount>;
+  save: (scope: DeskScope, expectedVersion: number, expectedActorEmail: string) => Promise<DeskAccount>;
   saved: (v: DeskAccount) => void;
   close: () => void;
 }) {
@@ -33,6 +33,7 @@ export function ScopeEditor({
     data.account?.scope ? structuredClone(data.account.scope) : { ...EMPTY_SCOPE, coveredMemberIds: [], coveredCourseKeys: [] }
   );
   const [expectedVersion] = useState(data.account?.version ?? 0);
+  const [expectedActorEmail] = useState(data.actorEmail);
   const action = useDeskAction(),
     courses = eligibleCourses(data.members, scope.coveredMemberIds);
   const staleMembers = scope.coveredMemberIds.filter(id => !data.members.some(member => member.id === id));
@@ -57,7 +58,7 @@ export function ScopeEditor({
             return;
           }
           void action.run(
-            () => save(result.data, expectedVersion),
+            () => save(result.data, expectedVersion, expectedActorEmail),
             v => {
               assertDeskResult(v, data.orgId, expectedVersion);
               saved(v);
@@ -210,6 +211,7 @@ export function PlanEditor({
   close: () => void;
 }) {
   const members = data.members.filter(m => data.account?.scope?.coveredMemberIds.includes(m.id));
+  const [expectedActorEmail] = useState(data.actorEmail);
   const [form, setForm] = useState(() => ({
     memberId: row?.memberId ?? 0,
     courseKey: row?.courseKey ?? "",
@@ -251,12 +253,14 @@ export function PlanEditor({
               return row
                 ? api.updatePlan.mutate({
                     orgId: data.orgId,
+                    expectedActorEmail,
                     id: row.id,
                     expectedVersion: row.version,
                     ...fields,
                   })
                 : api.createPlan.mutate({
                     orgId: data.orgId,
+                    expectedActorEmail,
                     memberId: form.memberId,
                     courseKey: form.courseKey,
                     ...fields,
@@ -381,6 +385,7 @@ export function TaskEditor({
   saved: (v: DeskTask) => void;
   close: () => void;
 }) {
+  const [expectedActorEmail] = useState(data.actorEmail);
   const [form, setForm] = useState(() => ({
       title: row?.title ?? "",
       ownerEmail: row?.ownerEmail ?? "",
@@ -417,12 +422,14 @@ export function TaskEditor({
               return row
                 ? api.updateTask.mutate({
                     orgId: data.orgId,
+                    expectedActorEmail,
                     id: row.id,
                     expectedVersion: row.version,
                     ...fields,
                   })
                 : api.createTask.mutate({
                     orgId: data.orgId,
+                    expectedActorEmail,
                     sourceType: form.sourceType,
                     sourceId: form.sourceType === "general" ? null : form.sourceId,
                     ...fields,

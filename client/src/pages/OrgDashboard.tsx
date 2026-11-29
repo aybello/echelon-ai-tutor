@@ -799,15 +799,14 @@ export default function OrgDashboard() {
             setManagerView("desk");
             navigate("/team?view=desk#desk-feedback");
           }}
-          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") announcementEvent.mutate(
+          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") void announcementEvent.mutateAsync(
             { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
-            { onError: error => {
-              if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
-                deskUse.current.meaningful = false;
-                flushSync(() => setDeskDeniedIdentity(deskIdentity));
-              }
-            } }
-          ); }} />
+          ).catch(error => {
+            if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
+              deskUse.current.meaningful = false;
+              flushSync(() => setDeskDeniedIdentity(deskIdentity));
+            }
+          }); }} />
 
         {/* Metric cards */}
         {hasAnnualContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">

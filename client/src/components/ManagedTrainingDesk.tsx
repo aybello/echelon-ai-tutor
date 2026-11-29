@@ -168,7 +168,7 @@ function ManagerDesk({ orgId, identityKey, meaningfulUse, onMeaningfulUse, feedb
       onSaved={saved}
       feedbackRequest={feedbackRequest}
       onReadReport={markMeaningful}
-      feedback={<ManagerFeedback orgId={orgId} meaningful={Boolean(meaningfulUse || meaningful)} feedbackRequest={feedbackRequest} />}
+      feedback={<ManagerFeedback orgId={orgId} actorEmail={data.actorEmail} meaningful={Boolean(meaningfulUse || meaningful)} feedbackRequest={feedbackRequest} />}
     />
   );
 }
@@ -199,7 +199,8 @@ export function DeskWorkspace({
   const [scopeOpen, setScopeOpen] = useState(false),
     [plan, setPlan] = useState<DeskPlan | "new" | null>(null),
     [task, setTask] = useState<DeskTask | "new" | null>(null);
-  const [stateVersion, setStateVersion] = useState(0);
+  const [stateVersion, setStateVersion] = useState(0),
+    [stateActorEmail, setStateActorEmail] = useState(data.actorEmail);
   const [stateChange, setStateChange] = useState<"paused" | "pending_scope" | "confirm" | null>(null),
     action = useDeskAction();
   const account = data.account,
@@ -207,6 +208,7 @@ export function DeskWorkspace({
     version = account?.version ?? 0;
   function openState(value: "paused" | "pending_scope" | "confirm") {
     setStateVersion(version);
+    setStateActorEmail(data.actorEmail);
     action.setError("");
     setStateChange(value);
   }
@@ -414,7 +416,7 @@ export function DeskWorkspace({
       {scopeOpen && (
         <ScopeEditor
           data={data}
-          save={(scope, expectedVersion) => api.saveScope.mutate({ orgId: data.orgId, expectedVersion, scope })}
+          save={(scope, expectedVersion, expectedActorEmail) => api.saveScope.mutate({ orgId: data.orgId, expectedActorEmail, expectedVersion, scope })}
           saved={onSaved}
           close={() => setScopeOpen(false)}
         />
@@ -441,10 +443,12 @@ export function DeskWorkspace({
                   stateChange === "confirm"
                     ? api.confirmScope!.mutate({
                         orgId: data.orgId,
+                        expectedActorEmail: stateActorEmail,
                         expectedVersion: stateVersion,
                       })
                     : api.setServiceState.mutate({
                         orgId: data.orgId,
+                        expectedActorEmail: stateActorEmail,
                         expectedVersion: stateVersion,
                         state: stateChange,
                       }),
@@ -493,9 +497,10 @@ export function BriefView({ brief, onRead }: { brief: DeskBrief; onRead?: () => 
     </article>
   );
 }
-function ManagerFeedback({ orgId, meaningful, feedbackRequest }: { orgId: number; meaningful: boolean; feedbackRequest?: number }) {
+function ManagerFeedback({ orgId, actorEmail, meaningful, feedbackRequest }: { orgId: number; actorEmail: string; meaningful: boolean; feedbackRequest?: number }) {
   const client = trpc.useUtils().client.managedDesk,
     action = useDeskAction();
+  const [expectedActorEmail] = useState(actorEmail);
   const [rating, setRating] = useState(4),
     [comment, setComment] = useState(""),
     [sent, setSent] = useState(false);
@@ -521,7 +526,7 @@ function ManagerFeedback({ orgId, meaningful, feedbackRequest }: { orgId: number
         onSubmit={e => {
           e.preventDefault();
           void action.run(
-            () => client.feedback.mutate({ orgId, rating, comment }),
+            () => client.feedback.mutate({ orgId, expectedActorEmail, rating, comment }),
             () => setSent(true)
           );
         }}

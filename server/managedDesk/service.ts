@@ -98,6 +98,13 @@ async function scoped<T>(ctx: TrpcContext, orgId: number, mode: Mode, work: (sta
     { isolationLevel: "read committed" }
   );
 }
+/** The rendered identity is a precondition only, never a source of authority. */
+function writeScoped<T>(ctx: TrpcContext, input: { orgId: number; expectedActorEmail: string }, mode: Mode, work: (state: State) => Promise<T>, claim = false): Promise<T> {
+  const email = mode === "admin" ? adminIdentity(ctx) : identity(ctx);
+  if (typeof input.expectedActorEmail !== "string" || normalizeEmail(input.expectedActorEmail) !== email)
+    return Promise.reject(new TRPCError({ code: "FORBIDDEN", message: "Your signed-in account has changed. Reload the desk before saving." }));
+  return scoped(ctx, input.orgId, mode, work, claim);
+}
 function expected(entity: { version: number } | null | undefined, version: number) {
   if ((entity?.version ?? 0) !== version) fail("CONFLICT", "This record has changed. Reload before saving.");
 }
@@ -307,10 +314,10 @@ export async function listAccounts(ctx: TrpcContext) {
     }));
   });
 }
-export const claimAccount = (ctx: TrpcContext, input: { orgId: number; expectedVersion: number }) =>
-  scoped(
+export const claimAccount = (ctx: TrpcContext, input: { orgId: number; expectedActorEmail: string; expectedVersion: number }) =>
+  writeScoped(
     ctx,
-    input.orgId,
+    input,
     "admin",
     async s => {
       expected(s.account, input.expectedVersion);
@@ -321,7 +328,7 @@ export const claimAccount = (ctx: TrpcContext, input: { orgId: number; expectedV
     true
   );
 export const saveScope = (ctx: TrpcContext, input: z.infer<typeof deskSaveScopeInput>, mode: Mode = "manager") =>
-  scoped(ctx, input.orgId, mode, async s => {
+  writeScoped(ctx, input, mode, async s => {
     expected(s.account, input.expectedVersion);
     await validateScope(s, input.scope);
     return saveAccount(
@@ -330,30 +337,31 @@ export const saveScope = (ctx: TrpcContext, input: z.infer<typeof deskSaveScopeI
       "scope_saved"
     );
   });
-export const confirmScope = (ctx: TrpcContext, input: { orgId: number; expectedVersion: number }) =>
-  scoped(ctx, input.orgId, "manager", async s => {
+export const confirmScope = (ctx: TrpcContext, input: { orgId: number; expectedActorEmail: string; expectedVersion: number }) =>
+  writeScoped(ctx, input, "manager", async s => {
     expected(s.account, input.expectedVersion);
     if (!s.account?.scope) return fail("PRECONDITION_FAILED", "Save the service scope before confirming it.");
     await validateScope(s, s.account.scope);
     return saveAccount(s, { state: "active", scopeConfirmedAt: new Date(), scopeConfirmedByEmail: s.email }, "scope_confirmed");
   });
 export const setServiceState = (ctx: TrpcContext, input: z.infer<typeof deskStateInput>, mode: Mode = "manager") =>
-  scoped(ctx, input.orgId, mode, async s => {
+  writeScoped(ctx, input, mode, async s => {
     expected(s.account, input.expectedVersion);
     if (!s.account) return fail("PRECONDITION_FAILED", "Save a service scope first.");
     return saveAccount(s, { state: input.state, scopeConfirmedAt: null, scopeConfirmedByEmail: null }, input.state);
   });
 export const createPlan = (ctx: TrpcContext, input: z.infer<typeof deskCreatePlanInput>, mode: Mode = "manager") =>
-  scoped(ctx, input.orgId, mode, async s => {
+  writeScoped(ctx, input, mode, async s => {
     await validatePlan(s, input.memberId, input.courseKey);
+    const { expectedActorEmail: _, ...fields } = input;
     const now = new Date(),
-      value = { ...input, id: randomUUID(), version: 1, createdAt: now, updatedAt: now };
+      value = { ...fields, id: randomUUID(), version: 1, createdAt: now, updatedAt: now };
     await s.tx.insert(plans).values(value);
     await revision(s, "plan", value.id, value, "created");
     return value;
   });
 export const updatePlan = (ctx: TrpcContext, input: z.infer<typeof deskUpdatePlanInput>, mode: Mode = "manager") =>
-  scoped(ctx, input.orgId, mode, async s => {
+  writeScoped(ctx, input, mode, async s => {
     const [current] = await s.tx
       .select()
       .from(plans)
@@ -363,7 +371,7 @@ export const updatePlan = (ctx: TrpcContext, input: z.infer<typeof deskUpdatePla
     if (!current) return fail("NOT_FOUND", "Plan not found in this organization.");
     expected(current, input.expectedVersion);
     await validatePlan(s, current.memberId, current.courseKey);
-    const { expectedVersion: _, ...fields } = input,
+    const { expectedVersion: _, expectedActorEmail: __, ...fields } = input,
       value = { ...current, ...fields, version: current.version + 1, updatedAt: new Date() };
     await s.tx
       .update(plans)
@@ -373,17 +381,18 @@ export const updatePlan = (ctx: TrpcContext, input: z.infer<typeof deskUpdatePla
     return value;
   });
 export const createTask = (ctx: TrpcContext, input: z.infer<typeof deskCreateTaskInput>, mode: Mode = "manager") =>
-  scoped(ctx, input.orgId, mode, async s => {
+  writeScoped(ctx, input, mode, async s => {
     await validateOwner(s, input.ownerEmail);
     await validateSource(s, input.sourceType, input.sourceId);
+    const { expectedActorEmail: _, ...fields } = input;
     const now = new Date(),
-      value = { ...input, id: randomUUID(), version: 1, createdAt: now, updatedAt: now };
+      value = { ...fields, id: randomUUID(), version: 1, createdAt: now, updatedAt: now };
     await s.tx.insert(tasks).values(value);
     await revision(s, "task", value.id, value, "created");
     return value;
   });
 export const updateTask = (ctx: TrpcContext, input: z.infer<typeof deskUpdateTaskInput>, mode: Mode = "manager") =>
-  scoped(ctx, input.orgId, mode, async s => {
+  writeScoped(ctx, input, mode, async s => {
     const [current] = await s.tx
       .select()
       .from(tasks)
@@ -394,7 +403,7 @@ export const updateTask = (ctx: TrpcContext, input: z.infer<typeof deskUpdateTas
     expected(current, input.expectedVersion);
     await validateOwner(s, input.ownerEmail);
     await validateSource(s, current.sourceType, current.sourceId);
-    const { expectedVersion: _, ...fields } = input,
+    const { expectedVersion: _, expectedActorEmail: __, ...fields } = input,
       value = { ...current, ...fields, version: current.version + 1, updatedAt: new Date() };
     await s.tx
       .update(tasks)
@@ -433,7 +442,7 @@ export function deterministicBrief(period: string, source: DeskBriefSources): st
   return prefix.slice(0, prefix.lastIndexOf("\n")) + note;
 }
 export const draftBrief = (ctx: TrpcContext, input: z.infer<typeof deskDraftBriefInput>) =>
-  scoped(ctx, input.orgId, "admin", async s => {
+  writeScoped(ctx, input, "admin", async s => {
     const { scope, covered } = await active(s);
     const [existing] = await s.tx
       .select()
@@ -511,7 +520,7 @@ export const draftBrief = (ctx: TrpcContext, input: z.infer<typeof deskDraftBrie
     return value;
   });
 export const updateBrief = (ctx: TrpcContext, input: z.infer<typeof deskUpdateBriefInput>) =>
-  scoped(ctx, input.orgId, "admin", async s => {
+  writeScoped(ctx, input, "admin", async s => {
     await active(s);
     const [current] = await s.tx
       .select()
@@ -531,7 +540,7 @@ export const updateBrief = (ctx: TrpcContext, input: z.infer<typeof deskUpdateBr
     return value;
   });
 export const publishBrief = (ctx: TrpcContext, input: z.infer<typeof deskPublishBriefInput>) =>
-  scoped(ctx, input.orgId, "admin", async s => {
+  writeScoped(ctx, input, "admin", async s => {
     await active(s);
     if (input.approved !== true) return fail("BAD_REQUEST", "Explicit human approval is required.");
     const [current] = await s.tx
@@ -553,7 +562,7 @@ export const publishBrief = (ctx: TrpcContext, input: z.infer<typeof deskPublish
     return value;
   });
 export const submitFeedback = (ctx: TrpcContext, input: z.infer<typeof deskFeedbackInput>) =>
-  scoped(ctx, input.orgId, "manager", async s => {
+  writeScoped(ctx, input, "manager", async s => {
     const value = { id: randomUUID(), orgId: s.org.id, actorEmail: s.email, rating: input.rating, comment: input.comment, createdAt: new Date() };
     await s.tx.insert(feedback).values(value);
     return { id: value.id, createdAt: value.createdAt };

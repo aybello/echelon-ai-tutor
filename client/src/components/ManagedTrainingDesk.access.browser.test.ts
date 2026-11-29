@@ -31,9 +31,9 @@ beforeAll(async () => {
       const now=new Date('2026-11-29T12:00:00Z');
       const f=window.__fixture;
       f.actor ||= 'manager@example.test';
-      window.__calls=[]; window.__held=[]; window.__routes=[]; window.__listeners=[];
+      window.__calls=[]; window.__held=[]; window.__settled=[]; window.__writes=[]; window.__routes=[]; window.__listeners=[];
       const scope={coveredMemberIds:[1],coveredCourseKeys:['oit'],supervisorName:'Supervisor',escalationContact:'manager@example.test',contactCadence:'weekly',maxFollowUps:1,workingHours:'Weekdays Eastern',responseCommitment:'Two working days',reportDay:1,exclusions:'No regulatory filing',...f.scope};
-      f.account={orgId:7,serviceOwnerUserId:9,serviceOwnerEmail:'admin@example.test',scope,scopeConfirmedAt:now,scopeConfirmedByEmail:f.actor,state:'active',version:3,createdAt:now,updatedAt:now};
+      f.account={orgId:7,serviceOwnerUserId:9,serviceOwnerEmail:'admin@example.test',scope,scopeConfirmedAt:now,scopeConfirmedByEmail:f.actor,state:'active',version:3,createdAt:now,updatedAt:now,...f.account};
       f.members ||= [{id:1,name:'Operator',email:'operator@example.test',courseKeys:['oit']}];
       f.plans ||= []; f.tasks ||= []; f.feedback ||= [];
       const brief={id:'11111111-1111-4111-8111-111111111111',orgId:7,period:'2026-11',body:'Private reviewed body',sourceSnapshot:{generatedAt:now.toISOString(),plans:[],tasks:[],certificates:[]},generatedAt:now,status:'draft',version:1,publishedAt:null,approvedByEmail:null,createdAt:now,updatedAt:now};
@@ -44,9 +44,18 @@ beforeAll(async () => {
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           const c=structuredClone(f), i=op.input;
-          if(f.hold===op.path) await new Promise(resolve=>window.__held.push(resolve));
+          if(f.hold===op.path || (f.holdExposure && op.path==='managedDesk.announcementEvent' && i.event==='exposure')) {
+            const failure=await new Promise(resolve=>window.__held.push(resolve));
+            if(failure) throw TRPCClientError.from({error:{message:failure,code:-32003,data:{code:failure}}});
+          }
           const failure=f.failures?.[op.path];
           if(failure) throw TRPCClientError.from({error:{message:failure,code:-32003,data:{code:failure}}});
+          // Synthetic transport authority is independent of the mounted React actor.
+          // The SQL service's real pre-write guard is covered by server integration tests.
+          if(op.type==='mutation' && op.path.startsWith('managedDesk.') && op.path!=='managedDesk.announcementEvent') {
+            if(i.expectedActorEmail!==(f.backendActor||f.actor)) throw TRPCClientError.from({error:{message:'FORBIDDEN',code:-32003,data:{code:'FORBIDDEN'}}});
+            window.__writes.push({path:op.path,input:i});
+          }
           let value;
           if(op.path==='auth.me') return f.admin?{id:9,role:'admin',email:'admin@example.test'}:null;
           else if(op.path==='org.listManagedOrganizations') value=[{id:7,name:'Private Utility',status:'active'}];
@@ -68,7 +77,7 @@ beforeAll(async () => {
           else value=[];
           return Array.isArray(value)?value:{...value,...f.override?.[op.path]};
         };
-        let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},error=>{if(live)observer.error(error);});return()=>{live=false;};
+        let live=true;run().then(data=>{window.__settled.push({path:op.path,input:op.input});if(live){observer.next({result:{data}});observer.complete();}},error=>{window.__settled.push({path:op.path,input:op.input,error:error.data?.code});if(live)observer.error(error);});return()=>{live=false;};
       })]});
       const root=createRoot(document.getElementById('root'));
       window.__render=()=>root.render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}>
@@ -157,6 +166,39 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
       expect(await page.getByText("Private feedback draft").count()).toBe(0);
     });
   });
+  it.each(["feedback", "saveScope", "confirmScope"])("binds an old mounted %s form to verified actor A when backend session changes to same-org manager B before submit", async mutation => {
+    await panel({ meaningful: true, ...(mutation === "confirmScope" ? { account: { state: "pending_scope", scopeConfirmedAt: null } } : {}) }, async page => {
+      if (mutation === "feedback") {
+        await page.getByText("Tried the desk? Share optional private feedback").click();
+        await page.getByLabel("What should we keep or improve? (optional)").fill("Manager A private comment");
+      } else if (mutation === "saveScope") {
+        await page.getByRole("button", { name: "Edit scope", exact: true }).click();
+        await page.getByLabel("Named supervisor").fill("Manager A scope edit");
+      } else {
+        await page.getByRole("button", { name: "Review & confirm scope", exact: true }).click();
+      }
+      // No React render, invalidation or identity notification: A's original form stays mounted.
+      await page.evaluate(() => { (window as any).__fixture.backendActor = "delegate@example.test"; });
+      const submit = mutation === "feedback" ? "Save private feedback" : mutation === "saveScope" ? "Save scope for manager confirmation" : "I approve & activate scope";
+      await page.getByRole("button", { name: submit, exact: true }).click();
+      await denied(page);
+      expect((await calls(page, `managedDesk.${mutation}`))[0].input.expectedActorEmail).toBe("manager@example.test");
+      const state = await page.evaluate(() => ({
+        writes: (window as any).__writes,
+        feedback: (window as any).__fixture.feedback,
+        account: (window as any).__fixture.account,
+        errors: (window as any).__settled.filter((c: any) => c.error).map((c: any) => c.error),
+      }));
+      expect(state.errors).toContain("FORBIDDEN");
+      expect(state.writes).toEqual([]);
+      expect(state.feedback).toEqual([]);
+      expect(state.account.version).toBe(3);
+      expect(state.account.scope.supervisorName).toBe("Supervisor");
+      if (mutation === "confirmScope") expect(state.account.scopeConfirmedAt).toBeNull();
+      expect(await page.getByText("Thank you. Your private service feedback has been saved.").count()).toBe(0);
+      expect(await page.getByText("Manager A private comment").count()).toBe(0);
+    });
+  });
   it("unmounts assigned-admin workspace, feedback and open brief portal on denied brief mutation", async () => {
     await panel({ admin: true, actor: "admin@example.test", failures: { "managedDesk.admin.updateBrief": "FORBIDDEN" } }, async page => {
       await page.getByRole("tab", { name: "Reports", exact: true }).click();
@@ -231,6 +273,62 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
       await page.getByRole("button", { name: "Retry desk", exact: true }).click();
       await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).waitFor();
       expect((await calls(page, "managedDesk.status")).length).toBeGreaterThan(1);
+    });
+  });
+  it("handles each overlapping announcement invocation: older exposure FORBIDDEN removes the later successful desk and its portal, and retry reauthorizes", async () => {
+    await panel({ parent: true, holdExposure: true }, async page => {
+      await expect.poll(() => page.evaluate(() => (window as any).__held.length)).toBe(1);
+      await page.getByRole("button", { name: "Operators and access", exact: true }).click();
+      await page.getByRole("button", { name: "Try it", exact: true }).click();
+      await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).waitFor();
+      await expect.poll(() => calls(page, "managedDesk.dashboard")).toHaveLength(2);
+      await expect.poll(() => page.evaluate(() => (window as any).__settled.some((c: any) => c.path === "managedDesk.announcementEvent" && c.input.event === "try" && !c.error))).toBe(true);
+      await task(page);
+      await page.evaluate(() => { (window as any).__held.shift()("FORBIDDEN"); });
+      await page.getByRole("button", { name: "Retry desk", exact: true }).waitFor();
+      expect(await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).count()).toBe(0);
+      expect(await page.getByRole("dialog").count()).toBe(0);
+      expect(await page.getByText("Private draft task", { exact: true }).count()).toBe(0);
+      const reads = (await calls(page, "managedDesk.dashboard")).length;
+      const statuses = (await calls(page, "managedDesk.status")).length;
+      await change(page, { holdExposure: false, failures: { "managedDesk.status": "FORBIDDEN" } });
+      await page.getByRole("button", { name: "Retry desk", exact: true }).click();
+      await page.getByRole("alert").filter({ hasText: "FORBIDDEN" }).waitFor();
+      expect((await calls(page, "managedDesk.dashboard")).length).toBe(reads);
+      expect((await calls(page, "managedDesk.status")).length).toBeGreaterThan(statuses);
+      await change(page, { failures: {}, hold: "managedDesk.dashboard" });
+      await page.getByRole("button", { name: "Retry desk", exact: true }).click();
+      await page.getByRole("status").filter({ hasText: "Loading training desk" }).waitFor();
+      expect(await page.getByRole("dialog").count()).toBe(0);
+      expect(await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).count()).toBe(0);
+      await page.evaluate(() => { (window as any).__held.splice(0).forEach((resolve: () => void) => resolve()); });
+      await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).waitFor();
+      expect((await calls(page, "managedDesk.dashboard")).length).toBe(reads + 1);
+      await task(page);
+      expect(await page.getByLabel("Task title").inputValue()).toBe("Private draft task");
+    });
+  });
+  it("does not let an older different-actor announcement denial hide the newly verified same-org desk or portal", async () => {
+    await panel({ parent: true, holdExposure: true }, async page => {
+      await expect.poll(() => page.evaluate(() => (window as any).__held.length)).toBe(1);
+      await page.evaluate(async () => {
+        const w = window as any;
+        w.__fixture.actor = "delegate@example.test";
+        w.__fixture.holdExposure = false;
+        await w.__qc.invalidateQueries({ predicate: (query: any) => query.queryKey[0].join(".") === "org.getOrgOverview" });
+      });
+      await expect.poll(() => calls(page, "managedDesk.dashboard")).toHaveLength(2);
+      await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).waitFor();
+      await task(page);
+      await page.evaluate(() => { (window as any).__held.shift()("FORBIDDEN"); });
+      await expect.poll(() => page.evaluate(() => (window as any).__settled.some((c: any) => c.path === "managedDesk.announcementEvent" && c.error === "FORBIDDEN"))).toBe(true);
+      expect(await page.getByRole("heading", { name: "Training & Licence Desk", exact: true, includeHidden: true }).count()).toBe(1);
+      expect(await page.getByRole("dialog").count()).toBe(1);
+      expect(await page.getByLabel("Task title").inputValue()).toBe("Private draft task");
+      expect(await page.getByRole("button", { name: "Retry desk", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await page.getByRole("dialog").waitFor({ state: "detached" });
+      expect((await calls(page, "managedDesk.createTask"))[0].input.expectedActorEmail).toBe("delegate@example.test");
     });
   });
   it.each(["revoked", "course-less"])("can repair and reconfirm a scope with a %s selected operator", async kind => {

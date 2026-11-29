@@ -131,6 +131,7 @@ function AdminChooser({ userId, actorEmail }: { userId: number; actorEmail: stri
                       () =>
                         client.claimAccount.mutate({
                           orgId,
+                          expectedActorEmail: actorEmail,
                           expectedVersion: account.version,
                         }),
                       result => {
@@ -226,6 +227,7 @@ function AdminAccount({ orgId, userId, actorEmail }: { orgId: number; userId: nu
 }
 function AdminReports({ data, saved }: { data: DeskData; saved: (brief: DeskBrief) => void }) {
   const client = trpc.useUtils().client.managedDesk.admin;
+  const [expectedActorEmail] = useState(data.actorEmail);
   const [period, setPeriod] = useState(new Date().toISOString().slice(0, 7)),
     [editing, setEditing] = useState<DeskBrief | null>(null),
     action = useDeskAction();
@@ -242,7 +244,7 @@ function AdminReports({ data, saved }: { data: DeskData; saved: (brief: DeskBrie
         onSubmit={e => {
           e.preventDefault();
           void action.run(
-            () => client.draftBrief.mutate({ orgId: data.orgId, period }),
+            () => client.draftBrief.mutate({ orgId: data.orgId, expectedActorEmail, period }),
             brief => {
               assertDeskResult(brief, data.orgId, 0);
               if (brief.period !== period || brief.status !== "draft") throw new Error("The draft did not match this reporting month.");
@@ -275,12 +277,13 @@ function AdminReports({ data, saved }: { data: DeskData; saved: (brief: DeskBrie
           </div>
         )}
       </DeskPages>
-      {editing && <BriefEditor key={editing.id} initial={editing} active={active} close={() => setEditing(null)} saved={saved} />}
+      {editing && <BriefEditor key={editing.id} initial={editing} actorEmail={expectedActorEmail} active={active} close={() => setEditing(null)} saved={saved} />}
     </section>
   );
 }
-function BriefEditor({ initial, active, close, saved }: { initial: DeskBrief; active: boolean; close: () => void; saved: (brief: DeskBrief) => void }) {
+function BriefEditor({ initial, actorEmail, active, close, saved }: { initial: DeskBrief; actorEmail: string; active: boolean; close: () => void; saved: (brief: DeskBrief) => void }) {
   const client = trpc.useUtils().client.managedDesk.admin;
+  const [expectedActorEmail] = useState(actorEmail);
   const [brief, setBrief] = useState(initial),
     [body, setBody] = useState(initial.body),
     [approved, setApproved] = useState(false),
@@ -301,6 +304,7 @@ function BriefEditor({ initial, active, close, saved }: { initial: DeskBrief; ac
             () =>
               client.updateBrief.mutate({
                 orgId: brief.orgId,
+                expectedActorEmail,
                 id: brief.id,
                 expectedVersion: brief.version,
                 body,
@@ -364,6 +368,7 @@ function BriefEditor({ initial, active, close, saved }: { initial: DeskBrief; ac
               () =>
                 client.publishBrief.mutate({
                   orgId: brief.orgId,
+                  expectedActorEmail,
                   id: brief.id,
                   expectedVersion: brief.version,
                   approved: true,
