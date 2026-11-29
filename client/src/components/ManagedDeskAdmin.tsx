@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { DeskAccount, DeskBrief, DeskPlan, DeskTask } from "@shared/managedDesk";
 import { BriefView, DeskError, DeskField, DeskLoadState, DeskModal, DeskPages, DeskWorkspace, deskSelect } from "./ManagedTrainingDesk";
-import { displayDate, patchDesk, statusLabel, useDeskAction, type DeskData } from "./managedDeskHelpers";
+import { assertDeskResult, DeskAccessBoundary, deskSnapshotKey, displayDate, patchDesk, statusLabel, useDeskAction, type DeskData } from "./managedDeskHelpers";
 
 export function ManagedDeskAdmin() {
   const auth = useAuth();
@@ -28,9 +28,12 @@ export function ManagedDeskAdmin() {
         }}
       />
     );
-  return <AdminChooser key={`${auth.user.id}:${auth.user.role}`} userId={auth.user.id} />;
+  return <DeskAccessBoundary key={JSON.stringify([auth.user.id, auth.user.role, auth.user.email])}
+    fallback={retry => <DeskLoadState error="Your desk authorization changed. No customer records are shown. Retry to verify current access." retry={retry} />}>
+    <AdminChooser userId={auth.user.id} actorEmail={(auth.user.email ?? "").trim().toLowerCase()} />
+  </DeskAccessBoundary>;
 }
-function AdminChooser({ userId }: { userId: number }) {
+function AdminChooser({ userId, actorEmail }: { userId: number; actorEmail: string }) {
   const query = trpc.managedDesk.admin.accounts.useQuery(
     {},
     {
@@ -38,7 +41,7 @@ function AdminChooser({ userId }: { userId: number }) {
       staleTime: 0,
       gcTime: 0,
       refetchOnMount: "always",
-      queryKeyHashFn: key => JSON.stringify([userId, key]),
+      queryKeyHashFn: key => JSON.stringify([userId, actorEmail, key]),
     }
   );
   const client = trpc.useUtils().client.managedDesk.admin;
@@ -131,10 +134,10 @@ function AdminChooser({ userId }: { userId: number }) {
                           expectedVersion: account.version,
                         }),
                       result => {
-                        if (result.orgId === orgId) {
-                          setClaimed(result);
-                          void query.refetch();
-                        }
+                        assertDeskResult(result, orgId, account.version);
+                        if (result.serviceOwnerUserId !== userId || result.serviceOwnerEmail !== actorEmail) throw new Error("The claimed account did not match this administrator.");
+                        setClaimed(result);
+                        void query.refetch();
                       }
                     );
                   }}
@@ -147,11 +150,11 @@ function AdminChooser({ userId }: { userId: number }) {
         )}
         <DeskError message={action.error} />
       </section>
-      {owned && account && !assignedElsewhere && <AdminAccount key={account.orgId} orgId={account.orgId} userId={userId} />}
+      {owned && account && !assignedElsewhere && <AdminAccount key={JSON.stringify([account.orgId, userId, actorEmail])} orgId={account.orgId} userId={userId} actorEmail={actorEmail} />}
     </div>
   );
 }
-function AdminAccount({ orgId, userId }: { orgId: number; userId: number }) {
+function AdminAccount({ orgId, userId, actorEmail }: { orgId: number; userId: number; actorEmail: string }) {
   const query = trpc.managedDesk.admin.getAccount.useQuery(
     { orgId },
     {
@@ -159,7 +162,7 @@ function AdminAccount({ orgId, userId }: { orgId: number; userId: number }) {
       staleTime: 0,
       gcTime: 0,
       refetchOnMount: "always",
-      queryKeyHashFn: key => JSON.stringify([userId, key]),
+      queryKeyHashFn: key => JSON.stringify([userId, actorEmail, key]),
     }
   );
   const client = trpc.useUtils().client.managedDesk.admin;
@@ -176,7 +179,7 @@ function AdminAccount({ orgId, userId }: { orgId: number; userId: number }) {
         }}
       />
     );
-  if (query.isError || !query.data || query.data.orgId !== orgId)
+  if (query.isError || !query.data || query.data.orgId !== orgId || query.data.actorEmail !== actorEmail)
     return (
       <DeskLoadState
         error={query.error?.message}
@@ -188,6 +191,7 @@ function AdminAccount({ orgId, userId }: { orgId: number; userId: number }) {
   const base: DeskData = query.data,
     data = overlay?.base === base ? overlay.value : base;
   function saved(result: DeskAccount | DeskPlan | DeskTask | DeskBrief) {
+    if (result.orgId !== orgId) throw new Error("The saved response did not match this organization.");
     setOverlay(old => ({
       base,
       value: patchDesk(old?.base === base ? old.value : base, result),
@@ -240,6 +244,8 @@ function AdminReports({ data, saved }: { data: DeskData; saved: (brief: DeskBrie
           void action.run(
             () => client.draftBrief.mutate({ orgId: data.orgId, period }),
             brief => {
+              assertDeskResult(brief, data.orgId, 0);
+              if (brief.period !== period || brief.status !== "draft") throw new Error("The draft did not match this reporting month.");
               saved(brief);
               setEditing(brief);
             }
@@ -300,10 +306,13 @@ function BriefEditor({ initial, active, close, saved }: { initial: DeskBrief; ac
                 body,
               }),
             value => {
+              assertDeskResult(value, initial.orgId, brief.version, initial.id);
+              if (value.period !== initial.period || value.status !== "draft") throw new Error("The saved brief did not match this reporting month and state.");
+              if (deskSnapshotKey(value.sourceSnapshot) !== deskSnapshotKey(brief.sourceSnapshot)) throw new Error("The saved brief did not match its frozen sources.");
+              saved(value);
               setBrief(value);
               setBody(value.body);
               setApproved(false);
-              saved(value);
             }
           );
         }}
@@ -360,6 +369,9 @@ function BriefEditor({ initial, active, close, saved }: { initial: DeskBrief; ac
                   approved: true,
                 }),
               value => {
+                assertDeskResult(value, initial.orgId, brief.version, initial.id);
+                if (value.period !== initial.period || value.status !== "published" || value.body !== brief.body) throw new Error("The published brief did not match this reviewed version.");
+                if (deskSnapshotKey(value.sourceSnapshot) !== deskSnapshotKey(brief.sourceSnapshot)) throw new Error("The published brief did not match its frozen sources.");
                 saved(value);
                 close();
               }

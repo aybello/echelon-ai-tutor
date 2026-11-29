@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, createElement, Fragment, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import type { z } from "zod";
 import type {
   DeskAccount,
@@ -23,6 +24,7 @@ export type DeskMember = {
 };
 export type DeskData = {
   orgId: number;
+  actorEmail: string;
   organizationName: string;
   pricing: "free";
   delivery: "in_app_only";
@@ -89,6 +91,7 @@ export const statusLabel = (value: string) => (value === "not_assessed" ? "Not y
 export const eligibleCourses = (members: DeskMember[], ids: number[]) =>
   [...new Set(members.filter(m => ids.includes(m.id)).flatMap(m => m.courseKeys))].sort();
 export function toggleMember(scope: DeskScope, id: number, members: DeskMember[]): DeskScope {
+  if (!scope.coveredMemberIds.includes(id) && !members.some(m => m.id === id && m.courseKeys.length)) return scope;
   const ids = scope.coveredMemberIds.includes(id) ? scope.coveredMemberIds.filter(v => v !== id) : [...scope.coveredMemberIds, id];
   if (ids.length > 10) return scope;
   const courses = eligibleCourses(members, ids);
@@ -122,12 +125,49 @@ export function patchDesk(data: DeskData, result: DeskAccount | DeskPlan | DeskT
     [key]: [result, ...rows.filter(row => row.id !== result.id)],
   };
 }
+export function isDeskAuthorizationDenial(error: unknown): boolean {
+  const code = (error as { data?: { code?: string } } | null)?.data?.code;
+  return code === "UNAUTHORIZED" || code === "FORBIDDEN";
+}
+const DeskDeniedContext = createContext<() => void>(() => {});
+/** A denial removes the entire private tree (including portal dialogs) before
+ * the mutation handler returns. Retry remounts queries and requires fresh reads. */
+export function DeskAccessBoundary({ children, fallback }: { children: ReactNode; fallback: (retry: () => void) => ReactNode }) {
+  const [denied, setDenied] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const mounted = useRef(true);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const deny = () => { if (mounted.current) flushSync(() => setDenied(true)); };
+  const retry = () => {
+    setAttempt(value => value + 1);
+    setDenied(false);
+  };
+  return denied ? fallback(retry) : createElement(DeskDeniedContext.Provider, { value: deny }, createElement(Fragment, { key: attempt }, children));
+}
+export function assertDeskResult(
+  result: { orgId: number; version: number; id?: string },
+  orgId: number,
+  expectedVersion: number,
+  id?: string
+) {
+  if (result.orgId !== orgId || result.version !== expectedVersion + 1 || (id !== undefined && result.id !== id)) {
+    throw new Error("The saved response did not match this record. Refresh and retry.");
+  }
+}
+export function deskSnapshotKey(value: unknown): string {
+  return JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b))) : item);
+}
 export function useDeskAction() {
+  const denied = useContext(DeskDeniedContext);
   const alive = useRef(true),
     lock = useRef(false);
   const [pending, setPending] = useState(false),
     [error, setError] = useState("");
-  useEffect(() => {
+  useLayoutEffect(() => {
     alive.current = true;
     return () => {
       alive.current = false;
@@ -142,6 +182,10 @@ export function useDeskAction() {
       const result = await job();
       if (alive.current) done?.(result);
     } catch (e) {
+      if (isDeskAuthorizationDenial(e)) {
+        denied();
+        return;
+      }
       if (alive.current) setError(e instanceof Error ? e.message : "Could not save. Your draft is still here.");
     } finally {
       lock.current = false;

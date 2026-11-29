@@ -1,5 +1,5 @@
 import { ScopeEditor, PlanEditor, TaskEditor } from "./managedDeskEditors";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useState, type ReactNode } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClipboardList, FileCheck2, ShieldCheck } from "lucide-react";
 import { type DeskAccount, type DeskBrief, type DeskPlan, type DeskTask } from "@shared/managedDesk";
-import { displayDate, pageItems, patchDesk, statusLabel, useDeskAction, type DeskAPI, type DeskData } from "./managedDeskHelpers";
+import { assertDeskResult, DeskAccessBoundary, displayDate, pageItems, patchDesk, statusLabel, useDeskAction, type DeskAPI, type DeskData } from "./managedDeskHelpers";
 
 export const deskSelect =
   "min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600";
@@ -103,11 +103,15 @@ export function DeskModal({
   );
 }
 
-export function ManagedTrainingDesk({ orgId, identityKey = "manager" }: { orgId: number; identityKey?: string }) {
+type ManagerDeskProps = { orgId: number; identityKey: string; meaningfulUse?: boolean; onMeaningfulUse?: () => void; feedbackRequest?: number };
+export function ManagedTrainingDesk(props: ManagerDeskProps) {
   // The server authorizes both session and email-OTP managers. Actor changes remount all local drafts.
-  return <ManagerDesk key={`${orgId}:${identityKey}`} orgId={orgId} identityKey={identityKey} />;
+  return <DeskAccessBoundary key={JSON.stringify([props.orgId, props.identityKey])}
+    fallback={retry => <DeskLoadState error="Your desk authorization changed. No records are shown. Retry to verify current access." retry={retry} />}>
+    <ManagerDesk {...props} />
+  </DeskAccessBoundary>;
 }
-function ManagerDesk({ orgId, identityKey }: { orgId: number; identityKey: string }) {
+function ManagerDesk({ orgId, identityKey, meaningfulUse, onMeaningfulUse, feedbackRequest }: ManagerDeskProps) {
   const query = trpc.managedDesk.dashboard.useQuery(
     { orgId },
     {
@@ -133,7 +137,7 @@ function ManagerDesk({ orgId, identityKey }: { orgId: number; identityKey: strin
         }}
       />
     );
-  if (query.isError || !query.data || query.data.orgId !== orgId)
+  if (query.isError || !query.data || query.data.orgId !== orgId || query.data.actorEmail !== identityKey)
     return (
       <DeskLoadState
         error={query.error?.message}
@@ -144,9 +148,13 @@ function ManagerDesk({ orgId, identityKey }: { orgId: number; identityKey: strin
     );
   const base: DeskData = query.data,
     data = overlay?.base === base ? overlay.value : base;
+  function markMeaningful() {
+    setMeaningful(true);
+    onMeaningfulUse?.();
+  }
   function saved(result: DeskAccount | DeskPlan | DeskTask | DeskBrief) {
-    if (result.orgId !== orgId) return;
-    if ("id" in result && !("period" in result)) setMeaningful(true);
+    if (result.orgId !== orgId) throw new Error("The saved response did not match this organization.");
+    if ("id" in result && !("period" in result)) markMeaningful();
     setOverlay(old => ({
       base,
       value: patchDesk(old?.base === base ? old.value : base, result),
@@ -158,8 +166,9 @@ function ManagerDesk({ orgId, identityKey }: { orgId: number; identityKey: strin
       data={data}
       api={client}
       onSaved={saved}
-      onReadReport={() => setMeaningful(true)}
-      feedback={<ManagerFeedback orgId={orgId} meaningful={meaningful} />}
+      feedbackRequest={feedbackRequest}
+      onReadReport={markMeaningful}
+      feedback={<ManagerFeedback orgId={orgId} meaningful={Boolean(meaningfulUse || meaningful)} feedbackRequest={feedbackRequest} />}
     />
   );
 }
@@ -171,6 +180,7 @@ export function DeskWorkspace({
   reports,
   feedback,
   onReadReport,
+  feedbackRequest,
   admin = false,
 }: {
   data: DeskData;
@@ -179,8 +189,13 @@ export function DeskWorkspace({
   reports?: ReactNode;
   feedback?: ReactNode;
   onReadReport?: () => void;
+  feedbackRequest?: number;
   admin?: boolean;
 }) {
+  const [tab, setTab] = useState("overview");
+  useLayoutEffect(() => {
+    if (feedbackRequest) setTab("overview");
+  }, [feedbackRequest]);
   const [scopeOpen, setScopeOpen] = useState(false),
     [plan, setPlan] = useState<DeskPlan | "new" | null>(null),
     [task, setTask] = useState<DeskTask | "new" | null>(null);
@@ -234,7 +249,7 @@ export function DeskWorkspace({
             : "Save an explicit scope, then the manager must confirm it before plans, follow-up tasks or report publication can begin."}
         </p>
       )}
-      <Tabs defaultValue="overview">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
           {["overview", "plans", "tasks", "reports"].map(tab => (
             <TabsTrigger key={tab} value={tab} className="min-h-11">
@@ -434,6 +449,7 @@ export function DeskWorkspace({
                         state: stateChange,
                       }),
                 result => {
+                  assertDeskResult(result, data.orgId, stateVersion);
                   onSaved(result);
                   setStateChange(null);
                 }
@@ -477,7 +493,7 @@ export function BriefView({ brief, onRead }: { brief: DeskBrief; onRead?: () => 
     </article>
   );
 }
-function ManagerFeedback({ orgId, meaningful }: { orgId: number; meaningful: boolean }) {
+function ManagerFeedback({ orgId, meaningful, feedbackRequest }: { orgId: number; meaningful: boolean; feedbackRequest?: number }) {
   const client = trpc.useUtils().client.managedDesk,
     action = useDeskAction();
   const [rating, setRating] = useState(4),
@@ -496,7 +512,9 @@ function ManagerFeedback({ orgId, meaningful }: { orgId: number; meaningful: boo
       </p>
     );
   return (
-    <details id="desk-feedback" className="rounded-lg border p-4">
+    <details id="desk-feedback" open={feedbackRequest ? true : undefined} ref={node => {
+      if (node && feedbackRequest) node.scrollIntoView({ block: "nearest" });
+    }} className="rounded-lg border p-4">
       <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Tried the desk? Share optional private feedback</summary>
       <form
         className="mt-2 space-y-3"

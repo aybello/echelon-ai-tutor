@@ -95,6 +95,7 @@ const account: DeskAccount = {
 };
 const makeData = (): DeskData => ({
   orgId: 7,
+  actorEmail: "otp-manager@example.test",
   organizationName: "Test Utility",
   pricing: "free",
   delivery: "in_app_only",

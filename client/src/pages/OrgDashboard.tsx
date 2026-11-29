@@ -22,6 +22,7 @@ import { useLogout } from "@/_core/hooks/useLogout";
  */
 
 import { useState, useEffect, useRef, type ComponentType, type SVGProps } from "react";
+import { flushSync } from "react-dom";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -88,7 +89,8 @@ import LearnerAssessmentDetails, { FlexLearnerDrilldowns } from "@/components/Le
 import ExamOutcomesPanel from "@/components/ExamOutcomesPanel";
 import { safeSupervisorCsvCell, supervisorNextAction } from "@shared/supervisorActionPlan";
 import RecruitmentPanel, { HiringManagerPanel } from "@/components/RecruitmentPanel";
-import { ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
+import { DeskLoadState, ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
+import { isDeskAuthorizationDenial } from "@/components/managedDeskHelpers";
 import FeatureAnnouncements, { FeatureAnnouncementNewLabel } from "@/components/FeatureAnnouncements";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function formatDate(d: Date | null | undefined): string {
@@ -262,11 +264,19 @@ export default function OrgDashboard() {
   const attentionQuery = trpc.org.getAttention.useQuery(orgInput, { retry: false, enabled: isManager });
   const passRateQuery = trpc.org.getPassRateSummary.useQuery(orgInput, { retry: false, enabled: isManager });
   const deskStatus = trpc.managedDesk.status.useQuery({ orgId: overviewQuery.data?.orgId ?? 0 }, {
-    enabled: isManager && overviewQuery.isSuccess, retry: false, refetchOnMount: "always", staleTime: 0,
+    enabled: isManager && overviewQuery.isSuccess, retry: false, refetchOnMount: "always", staleTime: 0, gcTime: 0,
+    queryKeyHashFn: key => JSON.stringify([overviewQuery.data?.managerEmail, key]),
   });
-  const deskAvailable = deskStatus.isSuccess && deskStatus.isFetchedAfterMount && !deskStatus.isError
+  const [deskDeniedIdentity, setDeskDeniedIdentity] = useState("");
+  const deskIdentity = JSON.stringify([overviewQuery.data?.orgId, overviewQuery.data?.managerEmail]);
+  const deskAvailable = overviewQuery.isSuccess && !overviewQuery.isError && Boolean(overviewQuery.data?.managerEmail)
+    && deskDeniedIdentity !== deskIdentity
+    && deskStatus.isSuccess && deskStatus.isFetchedAfterMount && !deskStatus.isError
     && deskStatus.data?.available === true && deskStatus.data.orgId === overviewQuery.data?.orgId
     && deskStatus.data.actorEmail === overviewQuery.data?.managerEmail;
+  const deskUse = useRef({ key: deskIdentity, meaningful: false });
+  if (deskUse.current.key !== deskIdentity) deskUse.current = { key: deskIdentity, meaningful: false };
+  const [deskFeedbackRequest, setDeskFeedbackRequest] = useState({ key: "", count: 0 });
   const announcementEvent = trpc.managedDesk.announcementEvent.useMutation();
 
   // Handle ?session_id= param — show welcome banner after Stripe checkout
@@ -783,7 +793,21 @@ export default function OrgDashboard() {
 
         <FeatureAnnouncements audience="manager" identityKey={overview.managerEmail} organizationId={overview.orgId}
           available={deskAvailable} onTryFeature={() => { setManagerView("desk"); navigate("/team?view=desk"); }}
-          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") announcementEvent.mutate({ orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source }); }} />
+          onFeedback={() => {
+            if (!deskAvailable) return;
+            setDeskFeedbackRequest(old => ({ key: deskIdentity, count: old.key === deskIdentity ? old.count + 1 : 1 }));
+            setManagerView("desk");
+            navigate("/team?view=desk#desk-feedback");
+          }}
+          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") announcementEvent.mutate(
+            { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
+            { onError: error => {
+              if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
+                deskUse.current.meaningful = false;
+                flushSync(() => setDeskDeniedIdentity(deskIdentity));
+              }
+            } }
+          ); }} />
 
         {/* Metric cards */}
         {hasAnnualContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -829,7 +853,19 @@ export default function OrgDashboard() {
           <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>
           <button type="button" aria-pressed={managerView === "desk"} onClick={() => setManagerView("desk")}>Training Desk {deskAvailable && <FeatureAnnouncementNewLabel />}</button>
         </nav>
-        {managerView === "desk" && <ManagedTrainingDesk key={`desk-${overview.orgId}-${overview.managerEmail}`} orgId={overview.orgId} identityKey={overview.managerEmail} />}
+        {managerView === "desk" && (deskAvailable
+          ? <ManagedTrainingDesk key={deskIdentity} orgId={overview.orgId} identityKey={deskStatus.data!.actorEmail}
+              meaningfulUse={deskUse.current.meaningful}
+              onMeaningfulUse={() => { if (deskUse.current.key === deskIdentity) deskUse.current.meaningful = true; }}
+              feedbackRequest={deskFeedbackRequest.key === deskIdentity ? deskFeedbackRequest.count : 0} />
+          : <DeskLoadState loading={deskStatus.isLoading} error={deskStatus.error?.message}
+              retry={() => {
+                void overviewQuery.refetch();
+                void deskStatus.refetch().then(result => {
+                  if (result.isSuccess && result.data?.available && result.data.orgId === overview.orgId
+                    && result.data.actorEmail === overview.managerEmail && deskUse.current.key === deskIdentity) setDeskDeniedIdentity("");
+                });
+              }} />)}
         {managerView === "recruitment" && (hasAnnualContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
         {managerView === "operators" && <section aria-label="Operator management" className="manager-operators">
         {hasAnnualContract && <>

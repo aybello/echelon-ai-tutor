@@ -6,6 +6,7 @@ import { deskScopeSchema, type DeskAccount, type DeskPlan, type DeskScope, type 
 import { DeskError, DeskField, DeskModal, deskSelect } from "./ManagedTrainingDesk";
 import {
   EMPTY_SCOPE,
+  assertDeskResult,
   dateInput,
   displayDate,
   eligibleCourses,
@@ -34,6 +35,8 @@ export function ScopeEditor({
   const [expectedVersion] = useState(data.account?.version ?? 0);
   const action = useDeskAction(),
     courses = eligibleCourses(data.members, scope.coveredMemberIds);
+  const staleMembers = scope.coveredMemberIds.filter(id => !data.members.some(member => member.id === id));
+  const visibleCourses = [...new Set([...courses, ...scope.coveredCourseKeys])];
   function field<K extends keyof DeskScope>(key: K, value: DeskScope[K]) {
     setScope(s => ({ ...s, [key]: value }));
   }
@@ -56,6 +59,7 @@ export function ScopeEditor({
           void action.run(
             () => save(result.data, expectedVersion),
             v => {
+              assertDeskResult(v, data.orgId, expectedVersion);
               saved(v);
               close();
             }
@@ -73,7 +77,7 @@ export function ScopeEditor({
                       type="checkbox"
                       className="h-5 w-5 shrink-0 accent-blue-700"
                       checked={scope.coveredMemberIds.includes(m.id)}
-                      disabled={!m.courseKeys.length || (!scope.coveredMemberIds.includes(m.id) && scope.coveredMemberIds.length >= 10)}
+                      disabled={!scope.coveredMemberIds.includes(m.id) && (!m.courseKeys.length || scope.coveredMemberIds.length >= 10)}
                       onChange={() => setScope(s => toggleMember(s, m.id, data.members))}
                     />
                     <span className="break-words">
@@ -85,13 +89,18 @@ export function ScopeEditor({
               ) : (
                 <p className="text-sm text-slate-600">No eligible assigned operators. Use the existing team roster to assign operators and courses first.</p>
               )}
+              {staleMembers.map(id => <label key={id} className="flex min-h-11 items-center gap-3 py-2 text-sm">
+                <input type="checkbox" className="h-5 w-5 accent-blue-700" checked
+                  onChange={() => setScope(s => toggleMember(s, id, data.members))} />
+                Removed operator #{id} · No longer assigned; remove from scope
+              </label>)}
             </div>
           </fieldset>
           <fieldset className="rounded-lg border p-3">
             <legend className="px-1 text-sm font-medium">Covered assigned courses</legend>
             <div className="max-h-36 overflow-y-auto">
-              {courses.length ? (
-                courses.map(key => (
+              {visibleCourses.length ? (
+                visibleCourses.map(key => (
                   <label key={key} className="flex min-h-11 items-center gap-3 text-sm">
                     <input
                       type="checkbox"
@@ -104,7 +113,7 @@ export function ScopeEditor({
                         )
                       }
                     />
-                    {key}
+                    {key}{!courses.includes(key) && " · No longer assigned; remove from scope"}
                   </label>
                 ))
               ) : (
@@ -254,6 +263,10 @@ export function PlanEditor({
                   });
             },
             v => {
+              assertDeskResult(v, data.orgId, row?.version ?? 0, row?.id);
+              if (v.memberId !== (row?.memberId ?? form.memberId) || v.courseKey !== (row?.courseKey ?? form.courseKey)) {
+                throw new Error("The saved plan did not match this operator and course.");
+              }
               saved(v);
               close();
             }
@@ -416,6 +429,10 @@ export function TaskEditor({
                   });
             },
             v => {
+              assertDeskResult(v, data.orgId, row?.version ?? 0, row?.id);
+              if (v.sourceType !== (row?.sourceType ?? form.sourceType) || v.sourceId !== (row ? row.sourceId : form.sourceType === "general" ? null : form.sourceId)) {
+                throw new Error("The saved task did not match this source record.");
+              }
               saved(v);
               close();
             }
