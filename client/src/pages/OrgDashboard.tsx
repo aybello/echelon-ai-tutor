@@ -88,6 +88,8 @@ import LearnerAssessmentDetails, { FlexLearnerDrilldowns } from "@/components/Le
 import ExamOutcomesPanel from "@/components/ExamOutcomesPanel";
 import { safeSupervisorCsvCell, supervisorNextAction } from "@shared/supervisorActionPlan";
 import RecruitmentPanel, { HiringManagerPanel } from "@/components/RecruitmentPanel";
+import { ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
+import FeatureAnnouncements, { FeatureAnnouncementNewLabel } from "@/components/FeatureAnnouncements";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function formatDate(d: Date | null | undefined): string {
   if (!d) return "—";
@@ -175,9 +177,16 @@ function MetricCard({
 export default function OrgDashboard() {
   const [, navigate] = useLocation();
   const search = useSearch();
-  const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment">(() =>
-    new URLSearchParams(search).get("view") === "hiring" ? "recruitment" : "operators"
+  const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment" | "desk">(() =>
+    new URLSearchParams(search).get("view") === "desk" ? "desk" : new URLSearchParams(search).get("view") === "hiring" ? "recruitment" : "operators"
   );
+  useEffect(() => {
+    const view = new URLSearchParams(search).get("view");
+    if (view === "desk") setManagerView("desk");
+    else if (view === "hiring") setManagerView("recruitment");
+    else if (view === "operators") setManagerView("operators");
+    else if (view === "reports") setManagerView("reports");
+  }, [search]);
   const [rosterSearch, setRosterSearch] = useState("");
   const [rosterStage, setRosterStage] = useState<"all" | "assigned" | "studying">("all");
   const [assignOpen, setAssignOpen] = useState(false);
@@ -252,6 +261,13 @@ export default function OrgDashboard() {
   const membersQuery = trpc.org.listMembers.useQuery(orgInput, { retry: false, enabled: isManager });
   const attentionQuery = trpc.org.getAttention.useQuery(orgInput, { retry: false, enabled: isManager });
   const passRateQuery = trpc.org.getPassRateSummary.useQuery(orgInput, { retry: false, enabled: isManager });
+  const deskStatus = trpc.managedDesk.status.useQuery({ orgId: overviewQuery.data?.orgId ?? 0 }, {
+    enabled: isManager && overviewQuery.isSuccess, retry: false, refetchOnMount: "always", staleTime: 0,
+  });
+  const deskAvailable = deskStatus.isSuccess && deskStatus.isFetchedAfterMount && !deskStatus.isError
+    && deskStatus.data?.available === true && deskStatus.data.orgId === overviewQuery.data?.orgId
+    && deskStatus.data.actorEmail === overviewQuery.data?.managerEmail;
+  const announcementEvent = trpc.managedDesk.announcementEvent.useMutation();
 
   // Handle ?session_id= param — show welcome banner after Stripe checkout
   useEffect(() => {
@@ -765,6 +781,10 @@ export default function OrgDashboard() {
 
       <main className="teams-dashboard-main max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
 
+        <FeatureAnnouncements audience="manager" identityKey={overview.managerEmail} organizationId={overview.orgId}
+          available={deskAvailable} onTryFeature={() => { setManagerView("desk"); navigate("/team?view=desk"); }}
+          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") announcementEvent.mutate({ orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source }); }} />
+
         {/* Metric cards */}
         {hasAnnualContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">
           <MetricCard
@@ -807,7 +827,9 @@ export default function OrgDashboard() {
           <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators and access</button>
           <button type="button" aria-pressed={managerView === "reports"} onClick={() => setManagerView("reports")}>Reports and outcomes</button>
           <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>
+          <button type="button" aria-pressed={managerView === "desk"} onClick={() => setManagerView("desk")}>Training Desk {deskAvailable && <FeatureAnnouncementNewLabel />}</button>
         </nav>
+        {managerView === "desk" && <ManagedTrainingDesk key={`desk-${overview.orgId}-${overview.managerEmail}`} orgId={overview.orgId} identityKey={overview.managerEmail} />}
         {managerView === "recruitment" && (hasAnnualContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
         {managerView === "operators" && <section aria-label="Operator management" className="manager-operators">
         {hasAnnualContract && <>
@@ -1194,7 +1216,7 @@ export default function OrgDashboard() {
         {overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} />}
 
         {/* ── Licence Expiry Tracking ────────────────────────────────── */}
-        {overview.orgId && <CertificatesPanel key={overview.orgId} orgId={overview.orgId} />}
+        {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} /></div>}
 
         </section>}
 

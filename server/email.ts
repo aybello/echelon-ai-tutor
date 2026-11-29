@@ -1055,8 +1055,8 @@ export async function sendOperatorStudyReminderEmail(
       auth: { user: testAccount.user, pass: testAccount.pass },
     });
   } else {
-    console.warn("[Study Reminder Email] SMTP not configured — skipping send");
-    return;
+    // Callers stamp a reminder as sent only after this promise resolves.
+    throw new Error("Study reminder email unavailable: SMTP is not configured");
   }
 
   const mail: SendMailOptions = {
@@ -1114,6 +1114,12 @@ export async function sendOperatorStudyReminderEmail(
   }
 
   const info = await transporter.sendMail(mail);
+  const accepted = Array.isArray(info.accepted) ? info.accepted : [];
+  if (!accepted.some((recipient: string | { address?: string }) =>
+    (typeof recipient === "string" ? recipient : recipient.address ?? "").toLowerCase() === email.toLowerCase()
+  )) {
+    throw new Error("Study reminder email was not accepted by the mail server");
+  }
   if (!ENV.smtpHost) {
     console.log("[Study Reminder Email] Preview URL:", nodemailer.getTestMessageUrl(info));
   } else {

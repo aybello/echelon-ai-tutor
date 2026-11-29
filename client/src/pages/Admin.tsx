@@ -12,6 +12,7 @@ import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import ChangelogManager from "@/components/ChangelogManager";
+import ManagedDeskAdmin from "@/components/ManagedDeskAdmin";
 import { ECHELON_LOGO_URL } from "@/components/SiteNav";
 import { buildDataExplorerCsv } from "@/lib/dataExplorerCsv";
 import { consentedTrialEmails, isActionableLead, matchesLeadTriageFilter, type LeadTriageFilter } from "@shared/adminLeadTriage";
@@ -40,7 +41,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import "./admin.css";
 
-type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer";
+type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer" | "managedDesk";
 type ReviewStatus = "unreviewed" | "in_review" | "approved" | "rejected";
 
 type AdminNavigationGroup = {
@@ -54,6 +55,7 @@ const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
     label: "Customers",
     tabs: [
       { id: "orgs", label: "Organizations", icon: Building2 },
+      { id: "managedDesk", label: "Training delivery", icon: ClipboardList },
       { id: "leads", label: "Captured leads", icon: Mail },
       { id: "trials", label: "Trial signups", icon: Mail },
       { id: "waitlist", label: "Waitlist", icon: ClipboardList },
@@ -660,6 +662,7 @@ export default function Admin() {
     scores: "Review learner performance and study outcomes across courses.",
     feedback: "Read learner ratings and resolve submitted feedback.",
     changelog: "Document product changes and customer-facing release notes.",
+    managedDesk: "Manage assigned training support and review supervisor briefs.",
     errors: "Review reported product errors and close resolved issues.",
     health: "Check live application health and operational dependencies.",
     orgs: "Review team organizations, seats and manager access.",
@@ -1932,6 +1935,7 @@ export default function Admin() {
 
         {/* -- PLATFORM CHANGELOG TAB -- */}
         {activeTab === "changelog" && <ChangelogManager />}
+        {activeTab === "managedDesk" && <ManagedDeskAdmin />}
 
         {/* -- ORGANIZATIONS TAB -- */}
         {activeTab === "orgs" && (

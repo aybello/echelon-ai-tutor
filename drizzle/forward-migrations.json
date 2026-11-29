@@ -692,6 +692,31 @@
           "sqlType": "varchar(36)"
         }
       ]
+    },
+    {
+      "version": 90,
+      "tag": "0090_managed_training_desk",
+      "file": "drizzle/0090_managed_training_desk.sql",
+      "sha256": "85609405b69dce287fef8d5e09435ae2b6e2dfacc1029fce60d99a7fe9d073c1",
+      "proposedOnly": true,
+      "standaloneApply": {
+        "tables": [
+          "managed_desk_accounts",
+          "managed_desk_plans",
+          "managed_desk_tasks",
+          "managed_desk_briefs",
+          "managed_desk_revisions",
+          "managed_desk_feedback"
+        ]
+      },
+      "verifierAllowMissingTables": [
+        "managed_desk_accounts",
+        "managed_desk_plans",
+        "managed_desk_tasks",
+        "managed_desk_briefs",
+        "managed_desk_revisions",
+        "managed_desk_feedback"
+      ]
     }
   ]
 }

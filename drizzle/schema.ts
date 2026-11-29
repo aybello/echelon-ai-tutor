@@ -2000,3 +2000,6 @@ export const hiringEvents = mysqlTable("hiring_events", {
 export type HiringOrder = typeof hiringOrders.$inferSelect;
 export type HiringTerm = typeof hiringTerms.$inferSelect;
 export type HiringPayment = typeof hiringPayments.$inferSelect;
+
+// Additive FREE-first managed service records; independent of seats and billing.
+export * from "./managedDeskSchema";

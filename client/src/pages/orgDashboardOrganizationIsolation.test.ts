@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const harness = vi.hoisted(() => ({
   dashboard: [] as any[], child: [] as any[], active: [] as any[],
   cursor: 0, childKey: undefined as string | null | undefined, mutations: [] as any[],
+  deskReady: false,
 }));
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
@@ -42,6 +43,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
       ];
       if (procedure === "getOrgOverview") data = {
         orgId, orgName: orgId === 8 ? "Synthetic B" : "Synthetic A", province: "ontario",
+        managerEmail: `manager-${orgId}@example.test`,
         tier: "all-access", billingType: "stripe", stripeSubscriptionId: "synthetic-subscription",
         status: "active", seatsTotal: 10, seatsAssigned: 1, seatsUsedThisTerm: 1,
         termEnd: new Date("2030-01-01"), termStart: new Date("2026-01-01"),
@@ -56,7 +58,8 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
         id: orgId * 10, courseKey: "class1-water", termMonths: 3, status: "unused",
         activationDeadline: new Date("2030-01-01"),
       }];
-      return { data, isLoading: false, isFetching: false, isError: false, error: null, refetch: vi.fn() };
+      if (namespace === "managedDesk" && procedure === "status" && harness.deskReady) data = { orgId, available: true, actorEmail: `manager-${orgId}@example.test` };
+      return { data, isFetchedAfterMount: true, isSuccess: namespace !== "managedDesk" || harness.deskReady, isLoading: false, isFetching: false, isError: false, error: null, refetch: vi.fn() };
     },
     useMutation: () => {
       const store = harness.active;
@@ -77,6 +80,8 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
 
 import OrgDashboard from "./OrgDashboard";
 import { FlexLicencePanel } from "@/components/FlexLicencePanel";
+import { ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
+import FeatureAnnouncements from "@/components/FeatureAnnouncements";
 import { Dialog } from "@/components/ui/dialog";
 
 function elements(tree: any): any[] {
@@ -134,12 +139,30 @@ function selectCourse(tree: any) {
 }
 beforeEach(() => {
   harness.dashboard = []; harness.child = []; harness.active = []; harness.cursor = 0;
-  harness.childKey = undefined; harness.mutations = [];
+  harness.childKey = undefined; harness.mutations = []; harness.deskReady = false;
   vi.stubGlobal("React", React);
 });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("organization-local pending forms", () => {
+  it("advertises the desk only after its scoped server query succeeds", () => {
+    let tree = startA();
+    const announcement = () => elements(tree).find(element => element.type === FeatureAnnouncements);
+    expect(announcement()?.props).toMatchObject({ available: false, identityKey: "manager-7@example.test", organizationId: 7 });
+    harness.deskReady = true;
+    tree = renderDashboard();
+    expect(announcement()?.props.available).toBe(true);
+    announcement()?.props.onTryFeature();
+    tree = renderDashboard();
+    const first = elements(tree).find(element => element.type === ManagedTrainingDesk);
+    expect(first?.props.orgId).toBe(7);
+    tree = changeOrg(tree, 8);
+    const second = elements(tree).find(element => element.type === ManagedTrainingDesk);
+    expect(second?.props.orgId).toBe(8);
+    expect(second?.key).not.toBe(first?.key);
+    expect(announcement()?.props).toMatchObject({ identityKey: "manager-8@example.test", organizationId: 8 });
+  });
+
   it("keeps organization-keyed sibling panels distinct during reconciliation", () => {
     let tree = startA();
     for (const orgId of [7, 8]) {
