@@ -14,6 +14,13 @@ function caller(role: "admin" | "user" | null) {
   return adminRouter.createCaller({ user: role ? { id: 1, role } as never : null, studentEmail: "verified@example.test", req: { headers: {} } as never, res: {} as never });
 }
 const dialect = new MySqlDialect();
+function expectHashPredicate(compiled: { sql: string; params: unknown[] }, column: "anonymousHash" | "emailHash", hash: string) {
+  const predicate = `\`product_analytics_events\`.\`${column}\` = ?`;
+  const offset = compiled.sql.indexOf(predicate);
+  expect(offset, `Missing ${column} equality predicate`).toBeGreaterThanOrEqual(0);
+  const parameter = (compiled.sql.slice(0, offset).match(/\?/g) ?? []).length;
+  expect(compiled.params[parameter], `${column} must bind the selected learner hash`).toBe(hash);
+}
 function mockDatabase(data: Map<unknown, unknown[]> = new Map()) {
   const queries: { table: unknown; fields: unknown; conditions?: unknown; orders?: unknown[]; groups?: unknown[]; limit?: number }[] = [];
   const select = (fields: unknown) => {
@@ -143,21 +150,47 @@ describe("admin learner activity", () => {
     for (const query of queries) {
       expect(query.limit).toBe(201);
       const compiled = dialect.sqlToQuery(query.conditions as never);
-      if (query.table === productAnalyticsEvents && compiled.sql.includes("anonymousHash")) {
-        expect(compiled.params).toEqual(expect.arrayContaining([gamePlayerHashForSelection({ email: "alice@example.test" }), "game_answered", "game_round_completed"]));
-        expect(compiled.sql).not.toContain("emailHash");
-      } else {
-        expect(compiled.sql).toContain('`userId` is null');
-      }
+      if (query.table !== productAnalyticsEvents) expect(compiled.sql).toContain('`userId` is null');
     }
-    const eventQueries = queries.filter(query => query.table === productAnalyticsEvents);
+    const eventQueries = queries.filter(query => query.table === productAnalyticsEvents).map(query => dialect.sqlToQuery(query.conditions as never));
     expect(eventQueries).toHaveLength(2);
-    expect(dialect.sqlToQuery(eventQueries[0].conditions as never).params).toEqual(expect.arrayContaining([hashAnalyticsEmail("alice@example.test"), "login", "ai_tutor_session_saved"]));
+    // Classify by event parameters, never by the identity predicate under test.
+    const gameQueries = eventQueries.filter(query => query.params.includes("game_answered") && query.params.includes("game_round_completed"));
+    expect(gameQueries).toHaveLength(1);
+    const game = gameQueries[0];
+    expectHashPredicate(game, "anonymousHash", gamePlayerHashForSelection({ email: "alice@example.test" }));
+    expect(game.params).toEqual(expect.arrayContaining([gamePlayerHashForSelection({ email: "alice@example.test" }), "game_answered", "game_round_completed"]));
+    expect(game.sql).not.toContain("emailHash");
+    const analyticsQueries = eventQueries.filter(query => query.params.includes("login") && query.params.includes("ai_tutor_session_saved"));
+    expect(analyticsQueries).toHaveLength(1);
+    const analytics = analyticsQueries[0];
+    expectHashPredicate(analytics, "emailHash", hashAnalyticsEmail("alice@example.test"));
+    expect(analytics.sql).toContain('`userId` is null');
+    expect(analytics.sql).not.toContain("anonymousHash");
+    expect(analytics.params).toEqual(expect.arrayContaining([hashAnalyticsEmail("alice@example.test"), "login", "ai_tutor_session_saved"]));
     const practiceQuery = queries.find(query => query.table === questionAttempts)!;
     expect(dialect.sqlToQuery(practiceQuery.conditions as never)).toMatchObject({ params: expect.arrayContaining(["alice@example.test"]) });
     expect(dialect.sqlToQuery(practiceQuery.conditions as never).sql).toContain("<> 'mock'");
     expect(practiceQuery.groups).toHaveLength(3);
     expect(dialect.sqlToQuery(practiceQuery.groups![0] as never).sql).toContain("concat('legacy:'");
+  });
+  it("rejects a null-user-only game identity and a hash bound to the wrong predicate", async () => {
+    const queries = mockDatabase();
+    await caller("admin").learnerActivity({ learner: { email: "alice@example.test" }, days: 30 });
+    const gameQueries = queries.filter(query => query.table === productAnalyticsEvents)
+      .map(query => dialect.sqlToQuery(query.conditions as never))
+      .filter(query => query.params.includes("game_answered") && query.params.includes("game_round_completed"));
+    expect(gameQueries).toHaveLength(1);
+    const game = gameQueries[0];
+    const hash = gamePlayerHashForSelection({ email: "alice@example.test" });
+    expectHashPredicate(game, "anonymousHash", hash);
+    // In-memory mutations only: never modify the production reader or query the DB.
+    const missingHash = { ...game, sql: game.sql.replace('`anonymousHash` = ?', '`userId` is null') };
+    expect(missingHash.sql).toContain('`userId` is null');
+    expect(missingHash.params).toContain(hash);
+    expect(() => expectHashPredicate(missingHash, "anonymousHash", hash)).toThrow("Missing anonymousHash equality predicate");
+    const wrongHash = { ...game, params: game.params.map(value => value === hash ? hashAnalyticsEmail("alice@example.test") : value) };
+    expect(() => expectHashPredicate(wrongHash, "anonymousHash", hash)).toThrow("anonymousHash must bind the selected learner hash");
   });
   it("links identified game events to the selected email without exposing the player hash", async () => {
     const at = new Date();

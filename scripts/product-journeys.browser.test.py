@@ -34,7 +34,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         expect.set_options(timeout=1200)
         self.blocked = []
-        self.calls = []
+        self.calls = {}
 
     async def asyncTearDown(self):
         await self.browser.close()
@@ -48,7 +48,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         async def intercept(route):
             request = route.request
             url = module.urlsplit(request.url)
-            self.calls.append((request.method, url.path))
+            self.calls.setdefault(request.frame.page, []).append((request.method, request.url))
             if url.netloc != "harness.invalid":
                 self.blocked.append(request.url)
                 await route.abort()
@@ -99,7 +99,12 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         await context.route("**/*", intercept)
         page = await context.new_page()
         page.set_default_timeout(1200)
+        self.calls[page] = []
         return page
+
+    def assert_quiz_attempt(self, page):
+        self.assertTrue(any(method == "POST" and "quiz.logAttempt" in module.procedures(url)
+            for method, url in self.calls[page]), "Current page did not POST quiz.logAttempt")
 
     async def test_representative_answer_order_and_reset(self):
         for viewport in module.VIEWPORTS:
@@ -109,9 +114,30 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                     try:
                         result = await self.audit.quiz(path)(page)
                         self.assertEqual(result["steps"], ["question", "choose", "confirm", "explanation", "next"])
-                        self.assertTrue(any("quiz.logAttempt" in path for _, path in self.calls))
+                        self.assert_quiz_attempt(page)
                     finally:
                         await page.context.close()
+
+    async def test_attempt_evidence_is_page_specific_and_exact(self):
+        previous = await self.page("desktop")
+        # Even another page in the same intercepted context cannot share evidence.
+        current = await previous.context.new_page()
+        self.calls[current] = []
+        try:
+            for page in (previous, current):
+                await page.goto(f"{ORIGIN}/api/trpc/auth.me")
+            await previous.evaluate("fetch('/api/trpc/quiz.logAttempt', {method: 'POST'})")
+            self.assert_quiz_attempt(previous)
+            with self.assertRaisesRegex(AssertionError, "Current page did not POST"):
+                self.assert_quiz_attempt(current)
+            status = await current.evaluate("fetch('/api/trpc/quiz.logAttemptExtra', {method: 'POST'}).then(r => r.status)")
+            self.assertEqual(status, 403)
+            with self.assertRaisesRegex(AssertionError, "Current page did not POST"):
+                self.assert_quiz_attempt(current)
+            await current.evaluate("fetch('/api/trpc/quiz.getBankMeta,quiz.logAttempt?batch=1', {method: 'POST'})")
+            self.assert_quiz_attempt(current)
+        finally:
+            await previous.context.close()
 
     async def test_formula_library_expand_and_scroll(self):
         for viewport in module.VIEWPORTS:
