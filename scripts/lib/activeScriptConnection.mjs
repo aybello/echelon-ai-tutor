@@ -56,7 +56,7 @@ export function activeScriptConnection(env = process.env) {
       charset: "utf8mb4",
       timezone: "Z",
       connectTimeout: 15_000,
-      ssl: { ca, rejectUnauthorized: true },
+      ssl: { ca, rejectUnauthorized: true, verifyIdentity: true },
     },
     description: `authoritative external database ${url.hostname}`,
     external: true,

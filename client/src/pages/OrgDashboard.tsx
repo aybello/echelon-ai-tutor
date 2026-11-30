@@ -1856,7 +1856,7 @@ export default function OrgDashboard() {
               <div className="space-y-2">
                 <Label className="text-slate-700">Paste emails (one per line, or comma-separated)</Label>
                 <Textarea
-                  placeholder={"first.operator@municipality.ca\nsecond.operator@municipality.ca"}
+                  placeholder={"first.operator@echelon.test\nsecond.operator@echelon.test"}
                   value={bulkEmails}
                   onChange={e => setBulkEmails(e.target.value)}
                   rows={6}

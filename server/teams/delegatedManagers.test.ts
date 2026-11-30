@@ -3,12 +3,12 @@ import { getTableName } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { organizations, organizationMembers, organizationTermUsage, subscriptions, purchases, teamFlexLicences } from "../../drizzle/schema";
 
-const state = vi.hoisted(() => ({ db: null as any, send: vi.fn(), otp: vi.fn(), portal: vi.fn(), updateStripe: vi.fn(), session: vi.fn(), token: vi.fn() }));
+const state = vi.hoisted(() => ({ db: null as any, send: vi.fn(), otp: vi.fn(), portal: vi.fn(), updateStripe: vi.fn(), session: vi.fn(), clearSession: vi.fn(), token: vi.fn() }));
 vi.mock("../db", () => ({ getDb: async () => state.db }));
 vi.mock("../email", () => ({ sendTeamEnrollmentEmail: state.send, sendOperatorStudyReminderEmail: state.send, sendOtpEmail: state.otp }));
 vi.mock("../analytics", () => ({ trackEvent: vi.fn(), hashAnalyticsAnonymousId: vi.fn() }));
 vi.mock("../stripe/stripe", () => ({ stripe: { billingPortal: { sessions: { create: state.portal } }, subscriptions: { update: state.updateStripe } } }));
-vi.mock("../_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.session }));
+vi.mock("../_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.session, clearVerifiedEmailSessionCookie: state.clearSession }));
 vi.mock("../_core/subscriptionToken", () => ({ issueSubscriptionToken: state.token }));
 // Claim concurrency is covered by emailOtp.test.ts; this suite exercises live entitlement rechecks.
 vi.mock("../auth/atomicVerification", () => ({ verifyAndConsumeOtp: async () => ({ valid: true }) }));
@@ -23,7 +23,7 @@ const NOW = new Date("2026-11-12T20:00:00Z");
 const future = new Date("2027-11-12T20:00:00Z");
 const owner = "owner@example.test";
 const delegate = "delegate@example.test";
-const ctx = (email: string | null = owner) => ({ user: null, studentEmail: email, req: { headers: {}, cookies: {} }, res: {} }) as any;
+const ctx = (email: string | null = owner) => ({ user: null, studentEmail: email, req: { headers: {}, cookies: {} }, res: { cookie: vi.fn().mockReturnThis(), clearCookie: vi.fn().mockReturnThis() } }) as any;
 const caller = (email = owner) => orgRouter.createCaller(ctx(email));
 let data: Map<string, any[]>;
 const rows = (table: any) => {
@@ -96,7 +96,7 @@ beforeEach(() => {
   data = new Map();
   for (const table of [organizations, organizationMembers, organizationTermUsage, subscriptions, purchases, teamFlexLicences]) data.set(getTableName(table), []);
   state.db = mockedDatabase(); organization();
-  for (const mock of [state.send, state.otp, state.portal, state.updateStripe, state.session, state.token]) mock.mockReset().mockResolvedValue(undefined);
+  for (const mock of [state.send, state.otp, state.portal, state.updateStripe, state.session, state.clearSession, state.token]) mock.mockReset().mockResolvedValue(undefined);
 });
 afterEach(() => { vi.useRealTimers(); state.db = null; });
 
@@ -113,8 +113,11 @@ describe("delegated discovery and login (fully mocked)", () => {
     await expect(emailOtpRouter.createCaller(ctx(null)).requestOtp({ email: delegate })).resolves.toEqual({ sent: true });
     expect(state.otp).toHaveBeenCalledWith(expect.objectContaining({ email: delegate }));
     // Claim concurrency has separate regression coverage; the real verifier rechecks live entitlements here.
-    expect(await emailOtpRouter.createCaller(ctx(null)).verifyOtp({ email: delegate, code: "123456" })).toMatchObject({ valid: true, isManager: true, examTypes: [], accessToken: "" });
-    expect(state.session).toHaveBeenCalledWith(expect.anything(), delegate); expect(state.token).not.toHaveBeenCalled();
+    const loginContext = ctx(null);
+    expect(await emailOtpRouter.createCaller(loginContext).verifyOtp({ email: delegate, code: "123456" })).toMatchObject({ valid: true, isManager: true, examTypes: [], accessToken: "" });
+    expect(loginContext.res.clearCookie).toHaveBeenCalled();
+    expect(state.clearSession).toHaveBeenCalledWith(loginContext.res);
+    expect(state.session).toHaveBeenCalledWith(loginContext.res, delegate); expect(state.token).not.toHaveBeenCalled();
     expect(rows(subscriptions)).toEqual([]); expect(rows(organizationTermUsage)).toEqual([]);
   });
   it.each(["manager", "operator", "unknown"])("never trusts legacy/nonmanager role %s", async role => {

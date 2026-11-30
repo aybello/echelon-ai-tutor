@@ -1,10 +1,12 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser } from "@playwright/test";
 import { build } from "esbuild";
 import { readFile } from "node:fs/promises";
 let browser: Browser;
 let script: string;
 let workspaceCss: string;
+const pageErrors: string[] = [];
+afterEach(() => { expect(pageErrors.splice(0), "Unhandled browser page errors").toEqual([]); });
 beforeAll(async () => {
   workspaceCss = (await Promise.all([
     "components/StudyWorkspace.css", "components/PracticeWorkspace.css", "components/QuizPage.css",
@@ -32,12 +34,13 @@ beforeAll(async () => {
         export const useLocation=()=>[location.pathname,go];
       ` : args.path==='@/lib/trpc' ? `
         window.saves=[];window.starts=[];window.nextQueries=[];window.tutorRenders=[];window.tutorMounts=0;
-        window.feedbackSaves=[];window.suggestionSaves=[];
+        window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
         const courses=[{courseKey:'class1-water',shortName:'Water',displayName:'Water'},{courseKey:'class2-water',shortName:'Water II',displayName:'Water II'}];
         export const trpc={auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:{email:'synthetic@example.test'}})}},featureRequests:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.suggestionSaves.push(input);if(window.failSuggestion)options.onError();else options.onSuccess({success:true})}})}},quick10:{courses:{useQuery:()=>({data:{courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses?'electrician-309a':'class1-water'}})},
           start:{useMutation:()=>({mutateAsync:async input=>{window.starts.push(input);return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,attemptToken:'synthetic-receipt',questions:Array.from({length:input.questionCount},(_,i)=>({id:i+1,module:'Safety',isCalc:false,question:'Synthetic question '+(i+1),options:['Synthetic correct','Synthetic wrong']}))}}})},
           answer:{useMutation:()=>({mutateAsync:async input=>{window.saves.push(input);if(window.holdAnswer)await new Promise(resolve=>{window.releaseAnswer=resolve});if(window.failFirstAnswer&&window.saves.length===1)throw Error('Synthetic offline');return {saved:!window.unsavedAnswer,correct:input.selectedIndex===0,correctIndex:0,explanation:'Synthetic saved explanation',steps:[{l:'Given',c:'Synthetic worked step'}],tip:'Synthetic saved tip'}}})}},
           feedback:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.feedbackSaves.push(input);if(window.failFeedback)options.onError();else options.onSuccess({success:true})}})}},
+          productPulse:{submit:{useMutation:()=>({isPending:false,error:null,mutateAsync:async input=>{window.pulseSaves.push(input);return {success:true}}})}},
           dashboard:{nextStep:{useQuery:(input,options)=>{window.nextQueries.push({input,options});return {data:{step:{message:'Continue with missed questions',buttonLabel:'Retry mistakes',action:{type:'missed-questions'}}}}}}}};
       ` : args.path==='@/components/AITutor' ? `
         import React,{useContext,useState} from 'react';
@@ -75,6 +78,7 @@ beforeAll(async () => {
 afterAll(async()=>{await browser?.close()});
 async function setup(width:number, fixture="quiz", noCourses=false, failFirstAnswer=false, search="?course=class1-water"){
   const page=await browser.newPage({viewport:{width,height:900}});
+  page.on('pageerror', error => { pageErrors.push(error.stack ?? error.message); });
   await page.route('**/*',route=>route.request().url().startsWith('https://synthetic.echelon.test/')?route.fulfill({contentType:'text/html',body:'<div id="root"></div>'}):route.abort());
   await page.goto('https://synthetic.echelon.test/quick-10'+search);
   await page.evaluate(({fixture,noCourses,failFirstAnswer})=>Object.assign(window,{fixture,noCourses,failFirstAnswer}),{fixture,noCourses,failFirstAnswer});
@@ -111,7 +115,7 @@ describe('Quick 10 synthetic browser interactions',()=>{
       expect(await google.count()).toBe(1);
       await page.getByRole('textbox',{name:/Tell us more/}).fill('Synthetic review, never sent to production');
       await page.evaluate(()=>{(window as any).failFeedback=true});
-      await page.getByRole('button',{name:'Send private feedback'}).click();
+      await page.getByRole('dialog',{name:'Share your experience'}).getByRole('button',{name:'Send private feedback',exact:true}).click();
       await page.getByRole('alert').waitFor();
       expect(await page.getByRole('textbox',{name:/Tell us more/}).inputValue()).toBe('Synthetic review, never sent to production');
       await page.evaluate(()=>{(window as any).failFeedback=false});

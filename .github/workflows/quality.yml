@@ -105,6 +105,8 @@ jobs:
           node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs
       - name: Validate blog binding recovery guards
         run: node --test scripts/blogBindingRecovery.test.mjs
+      - name: Verify database TLS hostname, trust and resumed-session behavior
+        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/lib/databaseTlsHandshake.test.mjs
       - name: Validate Class III distribution repair content
         run: node scripts/recovery/verifyClass3DistributionRepair.mjs
       - name: Validate the complete governed 309A content package
@@ -202,6 +204,8 @@ jobs:
         run: >-
           node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1
           --exclude '**/*.integration.test.ts'
+          --exclude '**/*.mysql.test.ts'
+          --exclude '**/mysql.test.ts'
           --exclude 'server/interactiveContent/engine/**'
           --exclude server/interactiveRouter.test.ts
           --exclude server/interactiveProgress.router.test.ts
@@ -238,6 +242,36 @@ jobs:
           SMTP_PORT: "587"
           SMTP_USER: test@example.com
           SMTP_PASS: test-only-placeholder
+      - name: Isolated restricted-account Desk, recruitment and Hiring MySQL tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          # This job owns a disposable service, never an application database.
+          mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot -e \
+            "CREATE USER 'recruitment_test'@'127.0.0.1' IDENTIFIED BY 'disposable-local-only'; GRANT SELECT, INSERT, UPDATE, DELETE ON echelon_ci.* TO 'recruitment_test'@'127.0.0.1';"
+          for suite in server/managedDesk/mysql.test.ts server/recruitment/mysql.test.ts server/recruitment/hiring.mysql.test.ts server/hiring/billing.mysql.test.ts; do
+            mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot -e 'DROP DATABASE echelon_ci; CREATE DATABASE echelon_ci;'
+            mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot echelon_ci < /tmp/echelon-baseline.sql
+            if [[ "$suite" == server/hiring/billing.mysql.test.ts ]]; then
+              # This one suite installs a synthetic rollback trigger. No SUPER,
+              # application DDL or production account privilege is granted.
+              mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot -e \
+                "SET GLOBAL log_bin_trust_function_creators=1; GRANT TRIGGER ON echelon_ci.hiring_events TO 'recruitment_test'@'127.0.0.1';"
+            fi
+            env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test \
+              JWT_SECRET=test-only-not-for-production \
+              HIRING_STRIPE_PRICE_ID=price_hiring_mysql \
+              ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE \
+              DATABASE_URL=mysql://recruitment_test:disposable-local-only@127.0.0.1:3306/echelon_ci \
+              node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run \
+              --maxWorkers 1 --minWorkers 1 --no-file-parallelism "$suite"
+            if [[ "$suite" == server/hiring/billing.mysql.test.ts ]]; then
+              mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot -e \
+                "REVOKE TRIGGER ON echelon_ci.hiring_events FROM 'recruitment_test'@'127.0.0.1'; SET GLOBAL log_bin_trust_function_creators=0;"
+            fi
+          done
+          mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot -e 'DROP DATABASE echelon_ci; CREATE DATABASE echelon_ci;'
+          mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot echelon_ci < /tmp/echelon-baseline.sql
       - name: Database-backed access, OTP and Stripe lifecycle tests
         run: >-
           node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1

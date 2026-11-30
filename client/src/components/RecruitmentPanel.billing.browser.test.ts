@@ -127,7 +127,7 @@ describe("independent organization Hiring billing (actual React/QueryClient)", (
         const w = window as any;
         // Only server state changes: the displayed QueryClient read remains the
         // old bill until the mutation rejects and the component refetches it.
-        w.__fixture.status = { ...w.__fixture.status, billingOrderId: "replacement-order", billingSubscriptionId: "sub_replacement" };
+        w.__fixture.status = { ...w.__fixture.status, billingOrderId: "replacement-order", billingSubscriptionId: "sub_test_replacement" };
         w.__fixture.holdMutation = false;
         w.__held.splice(0).forEach((resolve: () => void) => resolve());
       });
@@ -138,7 +138,7 @@ describe("independent organization Hiring billing (actual React/QueryClient)", (
       expect(await page.getByText("Hiring renewal is cancelled. Normal Teams training is unchanged.", { exact: true }).count()).toBe(0);
       await button(page, "Cancel Hiring renewal").click();
       await expect.poll(() => cancelCalls(page)).toHaveLength(2);
-      expect((await cancelCalls(page))[1].input).toEqual({ orgId, expectedBillingOrderId: "replacement-order", expectedBillingSubscriptionId: "sub_replacement" });
+      expect((await cancelCalls(page))[1].input).toEqual({ orgId, expectedBillingOrderId: "replacement-order", expectedBillingSubscriptionId: "sub_test_replacement" });
       await page.getByText("Hiring renewal is cancelled. Normal Teams training is unchanged.", { exact: true }).waitFor();
       expect(confirmations).toBe(2);
     });

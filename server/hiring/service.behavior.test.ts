@@ -204,8 +204,8 @@ describe("real Hiring status and owner cancellation", () => {
       if (change === "replacement") {
         store.tables.hiring_events.push({ id: "evt_deleted", orgId: 7, orderId: "order_current", eventType: "customer.subscription.deleted", state: "claimed" });
         Object.assign(store.tables.hiring_orders[0], { status: "cancelled", renewalCancelled: true });
-        store.tables.hiring_orders.push({ ...order("order_replacement", "sub_replacement"), createdAtMs: NOW + 1 });
-      } else if (change === "same order rebound") store.tables.hiring_orders[0].stripeSubscriptionId = "sub_replacement";
+        store.tables.hiring_orders.push({ ...order("order_replacement", "sub_test_replacement"), createdAtMs: NOW + 1 });
+      } else if (change === "same order rebound") store.tables.hiring_orders[0].stripeSubscriptionId = "sub_test_replacement";
       else store.tables.hiring_orders[0].id = "order_replacement";
       return transaction(work);
     });
@@ -843,7 +843,7 @@ describe("verified ended billing operations versus immutable history", () => {
     expect(replacement.orderId).not.toBe(old.id); expect(store.tables.hiring_orders).toHaveLength(2);
     expect(external.retrieve).not.toHaveBeenCalled();
     const newMetadata = { ...subscription().metadata, orderId: replacement.orderId };
-    const newSub = subscription({ id: "sub_replacement", metadata: newMetadata });
+    const newSub = subscription({ id: "sub_test_replacement", metadata: newMetadata });
     const annualInvoice = (id: string, subId: string, metadata: Row, chargeId: string, intentId: string) => ({
       id, metadata, subscription: subId, customer: "cus_hiring", currency: "cad", status: "paid", paid: true,
       collection_method: "charge_automatically", billing_reason: "subscription_create", subtotal: HIRING_AMOUNT,

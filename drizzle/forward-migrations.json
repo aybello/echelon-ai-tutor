@@ -717,6 +717,17 @@
         "managed_desk_revisions",
         "managed_desk_feedback"
       ]
+    },
+    {
+      "version": 91,
+      "tag": "0091_product_pulse_responses",
+      "file": "drizzle/0091_product_pulse_responses.sql",
+      "sha256": "171c82ecceb7ac91beb12c5069d94b19a07b0868954a46371d3d5c1a95893e4d",
+      "proposedOnly": true,
+      "standaloneApply": {
+        "tables": ["product_pulse_responses"]
+      },
+      "verifierAllowMissingTables": ["product_pulse_responses"]
     }
   ]
 }

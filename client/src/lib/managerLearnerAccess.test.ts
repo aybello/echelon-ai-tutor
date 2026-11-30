@@ -40,15 +40,28 @@ describe("manager learner access", () => {
   });
 
   it("matches Gmail plus-addresses using the server identity rule", () => {
-    const courses = getManagerLearnerCourses("manager+team@gmail.com", [
+    const toGmail = (email: string) => email.replace(/@echelon\.test$/, "@gmail.com");
+    const courses = getManagerLearnerCourses(toGmail("manager+team@echelon.test"), [
       {
-        email: "manager@gmail.com",
+        email: toGmail("manager@echelon.test"),
         status: "assigned",
         courseKey: "class1-water",
       },
     ]);
 
     expect(courses.map((course) => course.courseKey)).toEqual(["class1-water"]);
+  });
+
+  it("does not match plus-addresses for a non-Gmail domain", () => {
+    const courses = getManagerLearnerCourses("manager+team@echelon.test", [
+      {
+        email: "manager@echelon.test",
+        status: "assigned",
+        courseKey: "class1-water",
+      },
+    ]);
+
+    expect(courses).toEqual([]);
   });
 
   it("deduplicates aliases after resolving to canonical course keys", () => {

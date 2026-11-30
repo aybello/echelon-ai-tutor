@@ -24,7 +24,16 @@ function mockDatabase(data: Map<unknown, unknown[]> = new Map()) {
       where: (conditions: unknown) => { call.conditions = conditions; return q; },
       orderBy: (...orders: unknown[]) => { call.orders = orders; return q; },
       groupBy: (...groups: unknown[]) => { call.groups = groups; return q; },
-      limit: (limit: number) => { call.limit = limit; return Promise.resolve(data.get(call.table) ?? []); },
+      limit: (limit: number) => {
+        call.limit = limit;
+        const rows = data.get(call.table) ?? [];
+        // The activity feed reads sign-in/tutor and game events separately.
+        // Do not return non-game rows merely because both reads share a table.
+        const filter = call.table === productAnalyticsEvents && call.conditions
+          ? dialect.sqlToQuery(call.conditions as never) : null;
+        return Promise.resolve(filter?.sql.includes("`eventName` in")
+          ? rows.filter(row => filter.params.includes((row as { event: string }).event)) : rows);
+      },
     };
     return q;
   };
@@ -133,8 +142,17 @@ describe("admin learner activity", () => {
     expect(JSON.stringify(result)).not.toMatch(/secret|sessionKey|anonymousHash|alice@/);
     for (const query of queries) {
       expect(query.limit).toBe(201);
-      expect(dialect.sqlToQuery(query.conditions as never).sql).toContain('`userId` is null');
+      const compiled = dialect.sqlToQuery(query.conditions as never);
+      if (query.table === productAnalyticsEvents && compiled.sql.includes("anonymousHash")) {
+        expect(compiled.params).toEqual(expect.arrayContaining([gamePlayerHashForSelection({ email: "alice@example.test" }), "game_answered", "game_round_completed"]));
+        expect(compiled.sql).not.toContain("emailHash");
+      } else {
+        expect(compiled.sql).toContain('`userId` is null');
+      }
     }
+    const eventQueries = queries.filter(query => query.table === productAnalyticsEvents);
+    expect(eventQueries).toHaveLength(2);
+    expect(dialect.sqlToQuery(eventQueries[0].conditions as never).params).toEqual(expect.arrayContaining([hashAnalyticsEmail("alice@example.test"), "login", "ai_tutor_session_saved"]));
     const practiceQuery = queries.find(query => query.table === questionAttempts)!;
     expect(dialect.sqlToQuery(practiceQuery.conditions as never)).toMatchObject({ params: expect.arrayContaining(["alice@example.test"]) });
     expect(dialect.sqlToQuery(practiceQuery.conditions as never).sql).toContain("<> 'mock'");

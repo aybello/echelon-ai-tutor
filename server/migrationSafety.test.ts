@@ -240,6 +240,56 @@ describe("forward-only migration safety", () => {
         },
         verifierAllowMissingTables: ["certificate_audit_log", "certificate_evidence"],
       }),
+      expect.objectContaining({
+        version: 87,
+        tag: "0087_recruitment_assessments",
+        file: "drizzle/0087_recruitment_assessments.sql",
+        sha256: "fc8be23452d9005a31b65a22c62f7d209449fb95eb508152abc8a18ba4af982a",
+        proposedOnly: true,
+        standaloneApply: { tables: ["recruitment_assessments", "recruitment_assignments"] },
+        verifierAllowMissingTables: ["recruitment_assessments", "recruitment_assignments"],
+      }),
+      expect.objectContaining({
+        version: 88,
+        tag: "0088_recruitment_difficulty_mode",
+        file: "drizzle/0088_recruitment_difficulty_mode.sql",
+        sha256: "e029296cf23a64662fd0ca4f9207c36e115115b8cd2e9b17d9dc1d23d022c7f7",
+        proposedOnly: true,
+        standaloneApply: { tables: ["recruitment_assessments"] },
+        verifierAllowMissingColumns: [{ table: "recruitment_assessments", column: "difficultyMode", targetType: "enum('mixed','medium','hard')", targetNullable: true, sqlType: "enum('mixed','medium','hard')" }],
+      }),
+      expect.objectContaining({
+        version: 89,
+        tag: "0089_team_hiring_addon",
+        file: "drizzle/0089_team_hiring_addon.sql",
+        sha256: "85c07d98a8f63f8d9f5012413094691cf1e87619b989a50f89052523abb68a71",
+        proposedOnly: true,
+        standaloneApply: { tables: ["hiring_orders", "hiring_terms", "hiring_events", "hiring_payments", "recruitment_assessments", "recruitment_assignments"] },
+        verifierAllowMissingTables: ["hiring_orders", "hiring_terms", "hiring_events", "hiring_payments"],
+        verifierAllowMissingColumns: [
+          { table: "recruitment_assessments", column: "passingScore", targetType: "int", targetNullable: true, sqlType: "int" },
+          { table: "recruitment_assignments", column: "accessKind", targetType: "varchar(32)", targetNullable: false, sqlType: "varchar(32)", defaultSql: "default 'training-seat'" },
+          { table: "recruitment_assignments", column: "grantId", targetType: "varchar(36)", targetNullable: true, sqlType: "varchar(36)" },
+        ],
+      }),
+      expect.objectContaining({
+        version: 90,
+        tag: "0090_managed_training_desk",
+        file: "drizzle/0090_managed_training_desk.sql",
+        sha256: "85609405b69dce287fef8d5e09435ae2b6e2dfacc1029fce60d99a7fe9d073c1",
+        proposedOnly: true,
+        standaloneApply: { tables: ["managed_desk_accounts", "managed_desk_plans", "managed_desk_tasks", "managed_desk_briefs", "managed_desk_revisions", "managed_desk_feedback"] },
+        verifierAllowMissingTables: ["managed_desk_accounts", "managed_desk_plans", "managed_desk_tasks", "managed_desk_briefs", "managed_desk_revisions", "managed_desk_feedback"],
+      }),
+      expect.objectContaining({
+        version: 91,
+        tag: "0091_product_pulse_responses",
+        file: "drizzle/0091_product_pulse_responses.sql",
+        sha256: "171c82ecceb7ac91beb12c5069d94b19a07b0868954a46371d3d5c1a95893e4d",
+        proposedOnly: true,
+        standaloneApply: { tables: ["product_pulse_responses"] },
+        verifierAllowMissingTables: ["product_pulse_responses"],
+      }),
     ]);
     const baseline = await loadSchemaContract(manifest.baseline.contract);
     const baselineRaw = await readFile(
@@ -990,7 +1040,7 @@ describe("forward-only migration safety", () => {
 
     expect(
       planForwardMigrations(manifest, rows).map(migration => migration.version)
-    ).toEqual([59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]);
+    ).toEqual([59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]);
   });
 });
 

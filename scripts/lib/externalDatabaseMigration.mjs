@@ -96,6 +96,7 @@ export function parseMySqlUrl(connectionString, { caCertificate = null, requireT
     ssl: {
       ...(caCertificate ? { ca: normalizePem(caCertificate) } : {}),
       rejectUnauthorized: true,
+      verifyIdentity: true,
     },
   };
 }

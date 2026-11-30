@@ -92,6 +92,7 @@ export function databasePoolOptions(
     poolOptions.ssl = {
       ...(options.caCertificate ? { ca: normalizePem(options.caCertificate) } : {}),
       rejectUnauthorized: true,
+      verifyIdentity: true,
     };
   }
   return poolOptions;

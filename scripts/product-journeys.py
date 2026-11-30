@@ -212,7 +212,10 @@ class Audit:
             for option in await options.all():
                 if len((await option.inner_text()).strip()) < 4:
                     raise AssertionError("An answer option has no answer text")
-            await expect(page.get_by_role("button", name="Confirm Answer", exact=True)).to_be_visible()
+            choose = page.get_by_role("button", name="Choose an answer", exact=True)
+            await expect(choose).to_be_visible()
+            await expect(choose).to_be_disabled()
+            await expect(page.get_by_role("button", name="Confirm Answer", exact=True)).to_have_count(0)
             await options.first.click(trial=True)
         elif surface == "mock":
             start = page.locator(".mes-start-button")
@@ -232,7 +235,7 @@ class Audit:
             state = await self.await_surface(page, surface)
             if state != expected_state:
                 raise AssertionError(f"Expected signed-out {expected_state}, observed {state} for {path}")
-            details = {"quiz": "Question stem, answer options and Confirm Answer rendered",
+            details = {"quiz": "Question stem, answer options and disabled Choose an answer rendered; selection required before confirmation",
                        "mock": "Real enabled Start Exam control and exam metadata rendered; not started",
                        "flashcards": "Non-empty study-card prompt and actionable flip target rendered"}
             return {"detail": "Valid signed-out gate rendered" if state == "gate" else details[surface],
@@ -274,7 +277,9 @@ class Audit:
               return q && q.innerText.trim() &&
                 (q.innerText !== old.text || (old.id && q.dataset.questionId !== old.id));
             }""", arg={"text": before, "id": before_id}, timeout=self.args.timeout_ms)
-            await expect(page.get_by_role("button", name="Confirm Answer", exact=True)).to_be_visible()
+            await expect(page.get_by_role("button", name="Choose an answer", exact=True)).to_be_disabled()
+            await expect(page.locator('.qs-question-card button[aria-pressed="true"]')).to_have_count(0)
+            await expect(page.get_by_role("button", name="Confirm Answer", exact=True)).to_have_count(0)
             await expect(page.locator(".practice-explanation")).to_have_count(0)
             return {"detail": "Guest selected an answer, confirmed, read a substantive explanation and advanced to a different question",
                     "steps": ["question", "choose", "confirm", "explanation", "next"],
@@ -373,16 +378,16 @@ class Audit:
         await expect(nav).to_be_visible()
         if page.viewport_size["width"] < 720:
             await page.get_by_role("button", name="Open navigation menu", exact=True).click()
-            jobs = page.locator(".echelon-mobile-menu a[href='/jobs']")
-            # Menu CSS name is source-backed; fallback scopes to visible menu link.
-            if not await jobs.count():
-                jobs = page.locator("a[href='/jobs']:visible").last
-            await expect(jobs).to_be_visible()
-            await jobs.click()
+            menu = page.locator(".echelon-mobile-menu")
+            await expect(menu).to_be_visible()
+            target = menu.get_by_role("link", name="Blog", exact=True)
         else:
-            await nav.get_by_role("link", name="Jobs", exact=True).click()
-        await expect(page).to_have_url(re.compile(r"/jobs(?:[?#]|$)"))
-        await expect(page.get_by_role("heading", name="Water & Wastewater Operator Jobs in Canada", exact=True)).to_be_visible()
+            await nav.get_by_role("button", name="Resources", exact=True).click()
+            target = nav.locator("#echelon-resources-menu a[href='/blog']")
+        await expect(target).to_be_visible()
+        await target.click()
+        await expect(page).to_have_url(re.compile(r"/blog(?:[?#]|$)"))
+        await expect(page.get_by_role("heading", name="Operator Certification, Careers & Workforce Readiness", exact=True)).to_be_visible()
         await self.goto(page, "/")
         await finder.locator("select").nth(0).select_option("on")
         await finder.locator("select").nth(1).select_option("water-treatment")
@@ -395,7 +400,7 @@ class Audit:
             raise AssertionError("Course finder selected OIT but points at a different course")
         await target.click()
         state = await self.await_surface(page, "quiz")
-        return {"detail": "Core Jobs navigation works; province, system and level selection survives reload and opens the selected OIT course",
+        return {"detail": "Homepage Resources/Blog navigation works through its actual desktop/mobile menu; province, system and level selection survives reload and opens the selected OIT course. Jobs is checked by the separate Jobs journey",
                 "selectedCourseState": state, "depth": "navigation-and-course-selection"}
 
     async def select_region(self, page: Any, label: str) -> None:
@@ -557,11 +562,11 @@ class Audit:
 
     async def formulas(self, page: Any) -> dict[str, Any]:
         await self.goto(page, "/formulas")
-        await expect(page.get_by_role("heading", name="Formula Sheet", exact=True)).to_be_visible()
+        await expect(page.get_by_role("heading", name="Formula library", exact=True)).to_be_visible()
         content = page.locator(".formulas-content")
         await expect(content).to_be_visible()
         await expect(content).to_contain_text("Q = A × V")
-        await page.get_by_role("button", name="Expand All", exact=False).click()
+        await page.get_by_role("button", name="Expand all", exact=True).click()
         await expect(content).to_contain_text("WORKED EXAMPLE")
         # Scroll the actual last formula card into view. This exercises nested
         # overflow containers too, unlike checking document.scrollY alone.

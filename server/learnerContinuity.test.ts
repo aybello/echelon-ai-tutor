@@ -10,7 +10,7 @@ import { latestPracticeAttemptValue, readPracticeReviewCounts } from "./practice
 import { buildDiagnosticBaseline } from "../shared/activationPlan";
 import { getDb } from "./db";
 vi.mock("./db", () => ({ getDb: vi.fn() }));
-vi.mock("./_core/accessService", () => ({ resolveAccessForRequest: vi.fn().mockResolvedValue(true) }));
+vi.mock("./_core/accessService", async original => ({ ...await original<any>(), resolveAccessForRequest: vi.fn().mockResolvedValue(true) }));
 vi.mock("./_core/learningIdentity", () => ({ resolveLearningIdentity: vi.fn().mockResolvedValue({ userId: 7, studentEmail: "learner@example.test" }) }));
 vi.mock("./practiceQuestionReceipt", () => ({ practiceIdentity: vi.fn().mockResolvedValue({ owner: "test-owner", context: {} }), issuePracticeReceipt: vi.fn().mockResolvedValue("issued-receipt") }));
 vi.mock("./teams/attemptAttribution", () => ({ resolveAttemptAttribution: vi.fn() }));

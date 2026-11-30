@@ -53,7 +53,7 @@ describe("daily audit test isolation and full JSON evidence", () => {
     const yaml = await readFile(".github/workflows/quality.yml", "utf8");
     const excludes = ciDeterministicExcludes(yaml);
     expect(excludes).toEqual([
-      "**/*.integration.test.ts", "server/interactiveContent/engine/**", "server/interactiveRouter.test.ts",
+      "**/*.integration.test.ts", "**/*.mysql.test.ts", "**/mysql.test.ts", "server/interactiveContent/engine/**", "server/interactiveRouter.test.ts",
       "server/interactiveProgress.router.test.ts", "server/_core/access.test.ts", "server/accessService.test.ts", "server/emailOtp.test.ts",
       "server/ki001.otp.test.ts", "server/purchase.flow.test.ts", "server/subscription.flow.test.ts", "server/org.teams.test.ts",
       "server/quiz.serverScoring.test.ts", "server/exam.submitMock.test.ts", "server/stripe/individualExamPass.test.ts",
@@ -289,7 +289,7 @@ describe("daily audit tutor quota evidence", () => {
 describe("daily audit subprocesses and reports", () => {
   const journeyReport = () => ({ schemaVersion: 2,
     coverage: { plannedChecks: 2, plannedCheckNames: ["Teams DOM", "Jobs DOM"], completedAllPlannedChecks: true },
-    summary: { pass: 1, fail: 0, warn: 1, blocked: 0, skipped: 0 },
+    summary: { pass: 1, fail: 0, warn: 1, blocked: 0, skipped: 0, expected_auth_gate: 0 },
     results: [{ name: "Teams DOM", status: "warn", detail: "Needs validation", completed: true },
       { name: "Jobs DOM", status: "pass", detail: "Rendered", completed: true }] });
   it("caps each operation to the shared monotonic budget and reserves final-report time", () => {
