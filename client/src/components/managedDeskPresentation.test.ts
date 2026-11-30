@@ -130,6 +130,21 @@ describe("managed desk display-only labels", () => {
     expect(data.certificates[0]).toMatchObject({ id: 987654321, version: 5, expiresAt: new Date("2027-02-03T00:00:00Z"), followUpStatus: "open" });
   });
 
+  it("keeps final labels unique when a written goal copies a generated collision suffix", () => {
+    const data = makeData();
+    data.plans[0].goal = "Review";
+    data.plans.push(
+      { ...data.plans[0], id: "55555555-5555-4555-8555-555555555555" },
+      { ...data.plans[0], id: "66666666-6666-4666-8666-666666666666", goal: "Review · Matching record 1 of 2" },
+      { ...data.plans[0], id: "77777777-7777-4777-8777-777777777777", goal: "Review · Matching record 1 of 2 · Saved option 1" },
+    );
+    const labels = data.plans.map(plan => deskTaskSourceLabel({ sourceType: "plan", sourceId: plan.id }, data));
+    expect(new Set(labels).size).toBe(data.plans.length);
+    const before = new Map(data.plans.map((plan, index) => [plan.id, labels[index]]));
+    data.plans.reverse();
+    for (const plan of data.plans) expect(deskTaskSourceLabel({ sourceType: "plan", sourceId: plan.id }, data)).toBe(before.get(plan.id));
+  });
+
   it("distinguishes identical licence types and expiries without raw IDs, consistently across list order", () => {
     const data = makeData();
     data.certificates.push({ ...data.certificates[0], id: 987654322 });

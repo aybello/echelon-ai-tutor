@@ -349,6 +349,15 @@ export function PlanEditor({
             action.setError(editorErrors(result.error.issues));
             return;
           }
+          // Earlier sections are unmounted; validate retained create selections
+          // against the latest rendered authorized options, not just their shape.
+          if (!row && (!members.some(member => member.id === form.memberId) || !courses.includes(form.courseKey))) {
+            setStep(0);
+            action.setError(!members.some(member => member.id === form.memberId)
+              ? "The selected operator is no longer covered or assigned. Choose a current covered operator and assigned covered course."
+              : "The selected course is no longer assigned to this operator or covered. Choose a current assigned covered course.");
+            return;
+          }
           void action.run(
             () => row
               ? api.updatePlan.mutate({
@@ -511,6 +520,16 @@ export function TaskEditor({
               ["notes"],
             ]));
             action.setError(editorErrors(result.error.issues));
+            return;
+          }
+          // Editing keeps its original source even when that record vanishes.
+          // Only creation must still reference an offered authorized source.
+          if (!row && (
+            (form.sourceType === "plan" && !data.plans.some(plan => plan.id === form.sourceId)) ||
+            (form.sourceType === "certificate" && !data.certificates.some(certificate => String(certificate.id) === form.sourceId))
+          )) {
+            setStep(1);
+            action.setError("The selected source record is no longer available. Choose a current saved record or a general task.");
             return;
           }
           void action.run(

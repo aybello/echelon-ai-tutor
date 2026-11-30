@@ -9,10 +9,28 @@ export function deskCourseLabel(key: string): string {
 
 /** Keep visually identical choices distinct, using a repeatable authorized-list reference. */
 function distinctLabel<T extends { id: string | number }>(row: T, rows: T[], label: (row: T) => string): string {
-  const text = label(row);
-  const matches = rows.filter(candidate => label(candidate) === text)
-    .sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
-  return matches.length > 1 ? `${text} · Matching record ${matches.findIndex(candidate => candidate.id === row.id) + 1} of ${matches.length}` : text;
+  const ordered = [...rows].sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
+  const entries = ordered.map(candidate => ({ row: candidate, text: label(candidate) }));
+  // Reserve every original label first, including user-written text that happens
+  // to look like one of our suffixes. Then allocate unique final labels.
+  const used = new Set(entries.map(entry => entry.text));
+  const counts = new Map<string, number>();
+  const positions = new Map<string, number>();
+  for (const entry of entries) counts.set(entry.text, (counts.get(entry.text) ?? 0) + 1);
+  const labels = new Map<T["id"], string>();
+  for (const [index, entry] of entries.entries()) {
+    const count = counts.get(entry.text)!;
+    const position = (positions.get(entry.text) ?? 0) + 1;
+    positions.set(entry.text, position);
+    let text = entry.text;
+    if (count > 1) {
+      text += ` · Matching record ${position} of ${count}`;
+      while (used.has(text)) text += ` · Saved option ${index + 1}`;
+      used.add(text);
+    }
+    labels.set(entry.row.id, text);
+  }
+  return labels.get(row.id)!;
 }
 
 /** Resolve only within this already-authorized workspace. Never expose raw IDs as labels. */
