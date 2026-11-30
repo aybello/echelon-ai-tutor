@@ -36,9 +36,10 @@ beforeAll(async () => {
       f.account={orgId:7,serviceOwnerUserId:9,serviceOwnerEmail:'admin@example.test',scope,scopeConfirmedAt:now,scopeConfirmedByEmail:f.actor,state:'active',version:3,createdAt:now,updatedAt:now,...f.account};
       f.members ||= [{id:1,name:'Operator',email:'operator@example.test',courseKeys:['oit']}];
       f.plans ||= []; f.tasks ||= []; f.feedback ||= [];
+      f.certificates ||= [];
       const brief={id:'11111111-1111-4111-8111-111111111111',orgId:7,period:'2026-11',body:'Private reviewed body',sourceSnapshot:{generatedAt:now.toISOString(),plans:[],tasks:[],certificates:[]},generatedAt:now,status:'draft',version:1,publishedAt:null,approvedByEmail:null,createdAt:now,updatedAt:now};
       f.briefs ||= [];
-      const data=c=>({orgId:7,actorEmail:c.actor,organizationName:'Private Utility',pricing:'free',delivery:'in_app_only',account:c.account,members:c.members,plans:c.plans,tasks:c.tasks,briefs:c.briefs,certificates:[],internalHelpPending:false,feedback:c.feedback});
+      const data=c=>({orgId:7,actorEmail:c.actor,organizationName:'Private Utility',pricing:'free',delivery:'in_app_only',account:c.account,members:c.members,plans:c.plans,tasks:c.tasks,briefs:c.briefs,certificates:c.certificates,internalHelpPending:false,feedback:c.feedback});
       const qc=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});window.__qc=qc;
       const rpc=trpc.createClient({links:[()=>({op})=>observable(observer=>{
         const run=async()=>{
@@ -124,6 +125,22 @@ async function task(page: Page) {
   await page.getByLabel("Responsible owner email").fill("manager@example.test");
   await page.getByLabel("Due date", { exact: true }).fill("2026-12-01");
 }
+async function taskSaveSection(page: Page) {
+  await page.getByRole("button", { name: "Next: Source", exact: true }).click();
+  await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
+}
+async function saveTask(page: Page) {
+  await taskSaveSection(page);
+  await page.getByRole("button", { name: "Save task", exact: true }).click();
+}
+async function firstSection(page: Page) {
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+}
+async function scopeSaveSection(page: Page) {
+  await page.getByRole("button", { name: "Next: Contacts & delivery", exact: true }).click();
+  await page.getByRole("button", { name: "Next: Boundaries & review", exact: true }).click();
+}
 async function denied(page: Page) {
   await page.getByRole("alert").filter({ hasText: "authorization changed" }).waitFor();
   expect(await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).count()).toBe(0);
@@ -132,10 +149,230 @@ async function denied(page: Page) {
 }
 
 describe("managed desk privacy and recovery (real React DOM, QueryClient and tRPC; synthetic network-blocked RPC)", () => {
+  it("retains scope values through all sections and only saves from the final section", async () => {
+    await panel({}, async page => {
+      await page.getByRole("button", { name: "Edit scope", exact: true }).click();
+      expect(await page.getByRole("heading", { name: "People & courses", exact: true }).count()).toBe(1);
+      expect(await page.getByRole("button", { name: "Save scope for manager confirmation", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Next: Contacts & delivery", exact: true }).click();
+      await page.getByLabel("Named supervisor").fill("Retained supervisor");
+      await page.getByLabel("Contact cadence").selectOption("fortnightly");
+      expect(await page.getByRole("checkbox", { name: "Operator", exact: true }).count()).toBe(0);
+      expect(await page.getByRole("button", { name: "Save scope for manager confirmation", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Next: Boundaries & review", exact: true }).click();
+      await page.getByLabel("Exclusions & service boundaries").fill("Retained private boundaries");
+      await page.getByLabel("Monthly in-app report day (1–28)").fill("14");
+      await firstSection(page);
+      expect(await page.getByRole("checkbox", { name: "Operator", exact: true }).isChecked()).toBe(true);
+      expect(await page.getByRole("checkbox", { name: "OIT · Water Treatment", exact: true }).isChecked()).toBe(true);
+      await page.getByRole("button", { name: "Next: Contacts & delivery", exact: true }).click();
+      expect(await page.getByLabel("Named supervisor").inputValue()).toBe("Retained supervisor");
+      expect(await page.getByLabel("Contact cadence").inputValue()).toBe("fortnightly");
+      await page.getByRole("button", { name: "Next: Boundaries & review", exact: true }).click();
+      expect(await page.getByLabel("Exclusions & service boundaries").inputValue()).toBe("Retained private boundaries");
+      expect(await page.getByLabel("Monthly in-app report day (1–28)").inputValue()).toBe("14");
+      expect(await calls(page, "managedDesk.saveScope")).toEqual([]);
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+      await page.getByRole("button", { name: "Save scope for manager confirmation", exact: true }).click();
+      await page.getByRole("dialog").waitFor({ state: "detached" });
+      expect((await calls(page, "managedDesk.saveScope"))[0].input).toMatchObject({
+        orgId: 7, expectedActorEmail: "manager@example.test", expectedVersion: 3,
+        scope: { coveredMemberIds: [1], coveredCourseKeys: ["oit"], supervisorName: "Retained supervisor", contactCadence: "fortnightly", reportDay: 14, exclusions: "Retained private boundaries" },
+      });
+    });
+  });
+  it("retains plan values through Goal, Schedule and Notes without changing course eligibility", async () => {
+    await panel({}, async page => {
+      await page.getByRole("tab", { name: "Plans", exact: true }).click();
+      await page.getByRole("button", { name: "Create plan", exact: true }).click();
+      await page.getByLabel("Covered operator", { exact: true }).selectOption("1");
+      expect(await page.getByLabel("Assigned covered course").locator("option").allTextContents()).toEqual(["Choose course", "OIT · Water Treatment"]);
+      await page.getByLabel("Assigned covered course").selectOption("oit");
+      await page.getByLabel("Agreed learning goal").fill("Retained learning goal");
+      await page.getByLabel("Planned study work").fill("Retained study work");
+      expect(await page.getByRole("button", { name: "Save plan", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Next: Schedule", exact: true }).click();
+      await page.getByLabel("Minutes per week").fill("125");
+      await page.getByLabel("Plan status").selectOption("needs_support");
+      await page.getByLabel("Target date (optional)").fill("2026-12-20");
+      await page.getByLabel("Next review date").fill("2026-12-07");
+      expect(await page.getByLabel("Agreed learning goal").count()).toBe(0);
+      expect(await page.getByRole("button", { name: "Save plan", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
+      await page.getByLabel("Review notes").fill("Retained plan notes");
+      await firstSection(page);
+      expect(await page.getByLabel("Covered operator", { exact: true }).inputValue()).toBe("1");
+      expect(await page.getByLabel("Assigned covered course").inputValue()).toBe("oit");
+      expect(await page.getByLabel("Agreed learning goal").inputValue()).toBe("Retained learning goal");
+      expect(await page.getByLabel("Planned study work").inputValue()).toBe("Retained study work");
+      await page.getByRole("button", { name: "Next: Schedule", exact: true }).click();
+      expect(await page.getByLabel("Minutes per week").inputValue()).toBe("125");
+      expect(await page.getByLabel("Plan status").inputValue()).toBe("needs_support");
+      expect(await page.getByLabel("Target date (optional)").inputValue()).toBe("2026-12-20");
+      expect(await page.getByLabel("Next review date").inputValue()).toBe("2026-12-07");
+      await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
+      expect(await page.getByLabel("Review notes").inputValue()).toBe("Retained plan notes");
+      expect(await calls(page, "managedDesk.createPlan")).toEqual([]);
+      await page.getByRole("button", { name: "Save plan", exact: true }).click();
+      await page.getByRole("dialog").waitFor({ state: "detached" });
+      expect((await calls(page, "managedDesk.createPlan"))[0].input).toMatchObject({
+        orgId: 7, expectedActorEmail: "manager@example.test", memberId: 1, courseKey: "oit",
+        goal: "Retained learning goal", plannedWork: "Retained study work", weeklyMinutes: 125,
+        status: "needs_support", notes: "Retained plan notes",
+      });
+      expect(new Date((await calls(page, "managedDesk.createPlan"))[0].input.nextReviewAt).toISOString()).toBe("2026-12-07T00:00:00.000Z");
+      expect(new Date((await calls(page, "managedDesk.createPlan"))[0].input.targetDate).toISOString()).toBe("2026-12-20T00:00:00.000Z");
+    });
+  });
+  it("retains task values and readable saved-plan selection through Action, Source and Notes", async () => {
+    const planId = "44444444-4444-4444-8444-444444444444";
+    await panel({ plans: [{ id: planId, orgId: 7, memberId: 1, courseKey: "oit", goal: "Practise safe sampling", status: "active", nextReviewAt: "2026-12-01", version: 2 }] }, async page => {
+      await task(page);
+      await page.getByLabel("Task status").selectOption("in_progress");
+      expect(await page.getByRole("button", { name: "Save task", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Next: Source", exact: true }).click();
+      await page.getByLabel("Record source (fixed after creation)").selectOption("plan");
+      const planLabels = await page.getByLabel("Existing study plan").locator("option").allTextContents();
+      expect(planLabels).toHaveLength(2);
+      expect(planLabels[0]).toBe("Choose saved record");
+      expect(planLabels[1]).toContain("Practise safe sampling");
+      await page.getByLabel("Existing study plan").selectOption(planId);
+      expect(await page.getByRole("dialog").innerText()).not.toContain(planId);
+      expect(await page.getByLabel("Task title").count()).toBe(0);
+      expect(await page.getByRole("button", { name: "Save task", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
+      await page.getByLabel("Action & follow-up notes").fill("Retained task notes");
+      await firstSection(page);
+      expect(await page.getByLabel("Task title").inputValue()).toBe("Private draft task");
+      expect(await page.getByLabel("Responsible owner email").inputValue()).toBe("manager@example.test");
+      expect(await page.getByLabel("Due date", { exact: true }).inputValue()).toBe("2026-12-01");
+      expect(await page.getByLabel("Task status").inputValue()).toBe("in_progress");
+      await page.getByRole("button", { name: "Next: Source", exact: true }).click();
+      expect(await page.getByLabel("Record source (fixed after creation)").inputValue()).toBe("plan");
+      expect(await page.getByLabel("Existing study plan").inputValue()).toBe(planId);
+      await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
+      expect(await page.getByLabel("Action & follow-up notes").inputValue()).toBe("Retained task notes");
+      expect(await calls(page, "managedDesk.createTask")).toEqual([]);
+      await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await page.getByRole("dialog").waitFor({ state: "detached" });
+      expect((await calls(page, "managedDesk.createTask"))[0].input).toMatchObject({
+        orgId: 7, expectedActorEmail: "manager@example.test", title: "Private draft task", ownerEmail: "manager@example.test",
+        status: "in_progress", sourceType: "plan", sourceId: planId, notes: "Retained task notes",
+      });
+      expect(new Date((await calls(page, "managedDesk.createTask"))[0].input.dueAt).toISOString()).toBe("2026-12-01T00:00:00.000Z");
+    });
+  });
+  it.each(["scope", "plan", "task"])("blocks %s save when an earlier unmounted section is invalid, without any mutation", async editor => {
+    await panel({}, async page => {
+      const mutation = editor === "scope" ? "saveScope" : editor === "plan" ? "createPlan" : "createTask";
+      if (editor === "scope") {
+        await page.getByRole("button", { name: "Edit scope", exact: true }).click();
+        await page.getByRole("button", { name: "Next: Contacts & delivery", exact: true }).click();
+        await page.getByLabel("Named supervisor").fill("");
+        await page.getByRole("button", { name: "Next: Boundaries & review", exact: true }).click();
+        expect(await page.getByLabel("Named supervisor").count()).toBe(0);
+      } else if (editor === "plan") {
+        await page.getByRole("tab", { name: "Plans", exact: true }).click();
+        await page.getByRole("button", { name: "Create plan", exact: true }).click();
+        await page.getByLabel("Covered operator", { exact: true }).selectOption("1");
+        await page.getByLabel("Assigned covered course").selectOption("oit");
+        await page.getByLabel("Agreed learning goal").fill("Private valid goal");
+        await page.getByLabel("Planned study work").fill("Private valid study work");
+        await page.getByRole("button", { name: "Next: Schedule", exact: true }).click();
+        await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
+        expect(await page.getByLabel("Next review date").count()).toBe(0);
+      } else {
+        await task(page);
+        await page.getByLabel("Task title").fill("");
+        await taskSaveSection(page);
+        expect(await page.getByLabel("Task title").count()).toBe(0);
+      }
+      const save = editor === "scope" ? "Save scope for manager confirmation" : `Save ${editor}`;
+      await page.getByRole("button", { name: save, exact: true }).click();
+      await page.getByRole("alert").waitFor();
+      const invalidField = editor === "scope" ? "Named supervisor" : editor === "plan" ? "Next review date" : "Task title";
+      expect(await page.getByLabel(invalidField, { exact: true }).inputValue()).toBe("");
+      expect(await page.getByRole("heading", { name: editor === "scope" ? "Contacts & delivery" : editor === "plan" ? "Schedule" : "Action", exact: true }).count()).toBe(1);
+      expect(await calls(page, `managedDesk.${mutation}`)).toEqual([]);
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+      expect(await page.evaluate(() => ({ version: (window as any).__fixture.account.version, plans: (window as any).__fixture.plans, tasks: (window as any).__fixture.tasks }))).toEqual({ version: 3, plans: [], tasks: [] });
+      expect(await page.getByRole("dialog").count()).toBe(1);
+      expect((await calls(page, "managedDesk.dashboard")).length).toBe(1);
+    });
+  });
+  it("shows readable licence sources and unavailable saved links without exposing record IDs", async () => {
+    const unavailableId = "55555555-5555-4555-8555-555555555555";
+    const missingTask = { id: "66666666-6666-4666-8666-666666666666", orgId: 7, title: "Unavailable linked task", ownerEmail: "manager@example.test", dueAt: "2026-12-01T00:00:00Z", status: "open", notes: "", sourceType: "plan", sourceId: unavailableId, version: 3 };
+    const licenceTask = { ...missingTask, id: "77777777-7777-4777-8777-777777777777", title: "Current licence follow-up", sourceType: "certificate", sourceId: "987654321" };
+    await panel({ tasks: [missingTask, licenceTask], certificates: [{ id: 987654321, version: 5, certificateType: "Water Treatment Class 1", expiresAt: "2027-02-03T00:00:00Z", followUpStatus: "open" }] }, async page => {
+      await page.getByRole("tab", { name: "Tasks", exact: true }).click();
+      const missing = page.locator("article").filter({ has: page.getByRole("heading", { name: "Unavailable linked task", exact: true }) });
+      const licence = page.locator("article").filter({ has: page.getByRole("heading", { name: "Current licence follow-up", exact: true }) });
+      expect(await missing.innerText()).toContain("Linked study plan no longer available");
+      expect(await licence.innerText()).toContain("Water Treatment Class 1");
+      expect(await licence.innerText()).toContain("Feb 3, 2027");
+      expect(await page.getByRole("tabpanel").innerText()).not.toContain(unavailableId);
+      expect(await page.getByRole("tabpanel").innerText()).not.toContain("987654321");
+      await missing.getByRole("button", { name: "Edit task", exact: true }).click();
+      await page.getByRole("button", { name: "Next: Source", exact: true }).click();
+      expect(await page.getByLabel("Record source (fixed after creation)").isDisabled()).toBe(true);
+      expect(await page.getByLabel("Existing study plan").isDisabled()).toBe(true);
+      expect(await page.getByLabel("Existing study plan").locator("option:checked").innerText()).toBe("Linked study plan no longer available");
+      expect(await page.getByRole("dialog").innerText()).not.toContain(unavailableId);
+      await page.getByRole("button", { name: "Cancel", exact: true }).click();
+      await page.getByRole("button", { name: "Create task", exact: true }).click();
+      await page.getByRole("button", { name: "Next: Source", exact: true }).click();
+      await page.getByLabel("Record source (fixed after creation)").selectOption("certificate");
+      const licenceLabels = await page.getByLabel("Existing certificate register record").locator("option").allTextContents();
+      expect(licenceLabels).toHaveLength(2);
+      expect(licenceLabels[0]).toBe("Choose saved record");
+      expect(licenceLabels[1]).toContain("Water Treatment Class 1");
+      expect(licenceLabels[1]).toContain("Feb 3, 2027");
+      expect(licenceLabels[1]).not.toContain("987654321");
+      await page.getByLabel("Existing certificate register record").selectOption("987654321");
+      expect(await page.getByRole("dialog").innerText()).not.toContain("987654321");
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+    });
+  });
+  it("opens the monthly narrative separately from supporting frozen records without raw JSON or live substitution", async () => {
+    const snapshot = {
+      generatedAt: "2026-10-31T00:00:00.000Z",
+      plans: [{ id: "frozen-source-plan", memberId: 1, courseKey: "oit", status: "needs_support", nextReviewAt: "2026-11-05T00:00:00.000Z", version: 7 }],
+      tasks: [{ id: "frozen-source-task", title: "Frozen <script>task evidence</script>", status: "in_progress", dueAt: "2026-11-07T00:00:00.000Z", ownerEmail: "frozen-owner@example.test", sourceType: "plan", sourceId: "frozen-source-plan", version: 9 }],
+      certificates: [{ id: 7654321, certificateType: "Frozen Water Treatment", expiresAt: "2027-01-08T00:00:00.000Z", followUpStatus: "needs_review", version: 10 }],
+    };
+    const brief = { id: "88888888-8888-4888-8888-888888888888", orgId: 7, period: "2026-10", body: "Frozen approved <script>monthly narrative</script>", sourceSnapshot: snapshot, generatedAt: "2026-10-31T00:00:00.000Z", status: "published", version: 4, publishedAt: "2026-11-01T00:00:00.000Z", approvedByEmail: "reviewer@example.test" };
+    await panel({ briefs: [brief], plans: [{ id: "frozen-source-plan", goal: "Live replacement goal", status: "completed", version: 999 }], tasks: [{ id: "frozen-source-task", title: "Live replacement task", version: 999 }], certificates: [{ id: 7654321, certificateType: "Live replacement licence", expiresAt: "2030-01-01", version: 999 }] }, async page => {
+      await page.getByRole("tab", { name: "Reports", exact: true }).click();
+      const narrative = page.locator("details").filter({ has: page.locator(":scope > summary", { hasText: "Read monthly brief" }) });
+      expect(await narrative.getAttribute("open")).toBeNull();
+      await page.getByText("Read monthly brief", { exact: true }).click();
+      expect(await narrative.getAttribute("open")).not.toBeNull();
+      expect(await narrative.innerText()).toContain("Frozen approved <script>monthly narrative</script>");
+      const evidence = narrative.locator("details");
+      expect(await evidence.getAttribute("open")).toBeNull();
+      await page.getByText("View supporting records", { exact: true }).click();
+      expect(await evidence.getAttribute("open")).not.toBeNull();
+      expect(await evidence.getByRole("region", { name: "Saved study plan evidence", exact: true }).innerText()).toContain("Saved version 7");
+      expect(await evidence.getByRole("region", { name: "Saved follow-up evidence", exact: true }).innerText()).toContain("Frozen <script>task evidence</script>");
+      expect(await evidence.getByRole("region", { name: "Saved licence evidence", exact: true }).innerText()).toContain("Saved version 10");
+      expect(await evidence.innerText()).toContain("frozen-owner@example.test");
+      expect(await evidence.innerText()).toContain("Nov 7, 2026");
+      expect(await evidence.innerText()).toContain("Jan 8, 2027");
+      expect(await evidence.locator("div.grid > div").allTextContents()).toEqual(["1Study plans", "1Tasks", "1Licence records"]);
+      expect(await narrative.locator("pre, script").count()).toBe(0);
+      for (const text of ['"plans":', '"generatedAt":', "Live replacement", "frozen-source-plan", "frozen-source-task", "7654321"]) expect(await narrative.innerText()).not.toContain(text);
+      await page.getByText("View supporting records", { exact: true }).click();
+      expect(await evidence.getAttribute("open")).toBeNull();
+      expect(await narrative.getAttribute("open")).not.toBeNull();
+      expect(await page.evaluate(() => (window as any).__fixture.briefs[0].sourceSnapshot)).toEqual(snapshot);
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+    });
+  });
   it.each(["UNAUTHORIZED", "FORBIDDEN"])("unmounts manager private content and portals on %s and requires a fresh successful read", async code => {
     await panel({ failures: { "managedDesk.createTask": code } }, async page => {
       await task(page);
-      await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await saveTask(page);
       await denied(page);
       await change(page, { failures: { "managedDesk.dashboard": code } });
       await page.getByRole("button", { name: "Retry desk" }).click();
@@ -151,8 +388,9 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
   });
   it.each(["CONFLICT", "INTERNAL_SERVER_ERROR"])("preserves editable manager draft on non-authorization %s", async code => {
     await panel({ failures: { "managedDesk.createTask": code } }, async page => {
-      await task(page); await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await task(page); await saveTask(page);
       await page.getByRole("alert").filter({ hasText: code }).waitFor();
+      await firstSection(page);
       expect(await page.getByLabel("Task title").inputValue()).toBe("Private draft task");
       expect(await page.getByRole("heading", { name: "Training & Licence Desk", exact: true, includeHidden: true }).count()).toBe(1);
     });
@@ -173,7 +411,9 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
         await page.getByLabel("What should we keep or improve? (optional)").fill("Manager A private comment");
       } else if (mutation === "saveScope") {
         await page.getByRole("button", { name: "Edit scope", exact: true }).click();
+        await page.getByRole("button", { name: "Next: Contacts & delivery", exact: true }).click();
         await page.getByLabel("Named supervisor").fill("Manager A scope edit");
+        await page.getByRole("button", { name: "Next: Boundaries & review", exact: true }).click();
       } else {
         await page.getByRole("button", { name: "Review & confirm scope", exact: true }).click();
       }
@@ -223,7 +463,7 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
   });
   it("discards same-org actor draft and ignores its held response after identity transition", async () => {
     await panel({ hold: "managedDesk.createTask" }, async page => {
-      await task(page); await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await task(page); await saveTask(page);
       await expect.poll(() => calls(page, "managedDesk.createTask")).toHaveLength(1);
       await change(page, { actor: "delegate@example.test" });
       await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).waitFor();
@@ -284,11 +524,17 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
       await expect.poll(() => calls(page, "managedDesk.dashboard")).toHaveLength(2);
       await expect.poll(() => page.evaluate(() => (window as any).__settled.some((c: any) => c.path === "managedDesk.announcementEvent" && c.input.event === "try" && !c.error))).toBe(true);
       await task(page);
+      await taskSaveSection(page);
+      await page.getByLabel("Action & follow-up notes").fill("Private hidden-step denial notes");
+      expect(await page.getByLabel("Task title").count()).toBe(0);
       await page.evaluate(() => { (window as any).__held.shift()("FORBIDDEN"); });
       await page.getByRole("button", { name: "Retry desk", exact: true }).waitFor();
       expect(await page.getByRole("heading", { name: "Training & Licence Desk", exact: true }).count()).toBe(0);
       expect(await page.getByRole("dialog").count()).toBe(0);
       expect(await page.getByText("Private draft task", { exact: true }).count()).toBe(0);
+      expect(await page.getByText("Private hidden-step denial notes", { exact: true }).count()).toBe(0);
+      expect(await page.getByLabel("Action & follow-up notes").count()).toBe(0);
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
       const reads = (await calls(page, "managedDesk.dashboard")).length;
       const statuses = (await calls(page, "managedDesk.status")).length;
       await change(page, { holdExposure: false, failures: { "managedDesk.status": "FORBIDDEN" } });
@@ -326,7 +572,7 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
       expect(await page.getByRole("dialog").count()).toBe(1);
       expect(await page.getByLabel("Task title").inputValue()).toBe("Private draft task");
       expect(await page.getByRole("button", { name: "Retry desk", exact: true }).count()).toBe(0);
-      await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await saveTask(page);
       await page.getByRole("dialog").waitFor({ state: "detached" });
       expect((await calls(page, "managedDesk.createTask"))[0].input.expectedActorEmail).toBe("delegate@example.test");
     });
@@ -341,9 +587,10 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
       const removed = page.getByRole("checkbox", { name: kind === "revoked" ? /Removed operator #2/ : /Lost courses/ });
       expect(await removed.isEnabled()).toBe(true);
       expect(await page.getByRole("checkbox", { name: /Ineligible/ }).isDisabled()).toBe(true);
-      await page.getByRole("checkbox", { name: /stale-course/ }).click();
-      expect(await page.getByRole("checkbox", { name: /stale-course/ }).count()).toBe(0);
+      await page.getByRole("checkbox", { name: /Course no longer in catalogue/ }).click();
+      expect(await page.getByRole("checkbox", { name: /Course no longer in catalogue/ }).count()).toBe(0);
       await removed.click();
+      await scopeSaveSection(page);
       await page.getByRole("button", { name: "Save scope for manager confirmation" }).click();
       await page.getByRole("button", { name: "Review & confirm scope" }).click();
       await page.getByRole("button", { name: "I approve & activate scope" }).click();
@@ -353,8 +600,9 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
   });
   it.each([{ orgId: 8 }, { version: 8 }, { sourceType: "plan", sourceId: "other" }])("does not close a task editor or mark meaningful use on mismatched returned record %j", async override => {
     await panel({ override: { "managedDesk.createTask": override } }, async page => {
-      await task(page); await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await task(page); await saveTask(page);
       await page.getByRole("alert").waitFor();
+      await firstSection(page);
       expect(await page.getByLabel("Task title").inputValue()).toBe("Private draft task");
       expect((await calls(page, "managedDesk.dashboard")).length).toBe(1);
     });
@@ -362,6 +610,7 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
   it("keeps the scope editor open when its save response belongs to another organization", async () => {
     await panel({ override: { "managedDesk.saveScope": { orgId: 8 } } }, async page => {
       await page.getByRole("button", { name: "Edit scope", exact: true }).click();
+      await scopeSaveSection(page);
       await page.getByRole("button", { name: "Save scope for manager confirmation" }).click();
       await page.getByRole("alert").waitFor();
       expect(await page.getByRole("dialog").count()).toBe(1);
@@ -376,9 +625,12 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
       await page.getByLabel("Assigned covered course").selectOption("oit");
       await page.getByLabel("Agreed learning goal").fill("Private plan goal");
       await page.getByLabel("Planned study work").fill("Review operator notes");
+      await page.getByRole("button", { name: "Next: Schedule", exact: true }).click();
       await page.getByLabel("Next review date").fill("2026-12-01");
+      await page.getByRole("button", { name: "Next: Notes", exact: true }).click();
       await page.getByRole("button", { name: "Save plan", exact: true }).click();
       await page.getByRole("alert").waitFor();
+      await firstSection(page);
       expect(await page.getByLabel("Agreed learning goal").inputValue()).toBe("Private plan goal");
       expect((await calls(page, "managedDesk.dashboard")).length).toBe(1);
     });
@@ -416,7 +668,7 @@ describe("managed desk privacy and recovery (real React DOM, QueryClient and tRP
   });
   it("real parent feedback callback preserves meaningful use across view unmount and saves in the verified actor/org", async () => {
     await panel({ parent: true }, async page => {
-      await task(page); await page.getByRole("button", { name: "Save task", exact: true }).click();
+      await task(page); await saveTask(page);
       await page.getByRole("dialog").waitFor({ state: "detached" });
       await page.getByRole("button", { name: "Operators and access", exact: true }).click();
       await page.getByRole("button", { name: "What's new", exact: true }).click();

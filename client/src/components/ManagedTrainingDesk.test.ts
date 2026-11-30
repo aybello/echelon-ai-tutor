@@ -301,9 +301,56 @@ describe("managed desk real component rendering", () => {
     const html = renderToStaticMarkup(createElement(BriefView, { brief }));
     expect(html).toContain("Frozen version 4");
     expect(html).toContain("reviewer@example.test");
+    expect(html).toContain("Read monthly brief");
+    expect(html).toContain("View supporting records");
     expect(html).toContain("&lt;script&gt;");
     expect(html).not.toContain("<script>");
+    expect(html).not.toContain("<pre");
+    expect(html).not.toContain("&quot;generatedAt&quot;");
+    expect(html).not.toContain('"plans":');
     expect(html).not.toContain("Send email");
+  });
+  it("presents frozen source counts, statuses, dates and versions without JSON or live-record substitution", () => {
+    const brief: DeskBrief = {
+      id: "frozen-brief", orgId: 7, period: "2026-10", body: "Approved monthly narrative <img src=x onerror=alert(1)>",
+      sourceSnapshot: {
+        generatedAt: "2026-10-31T00:00:00.000Z",
+        plans: [
+          { id: "frozen-plan-a", memberId: 1, courseKey: "oit", status: "needs_support", nextReviewAt: "2026-11-05T00:00:00.000Z", version: 7 },
+          { id: "frozen-plan-b", memberId: 2, courseKey: "old-private-course-key", status: "not_assessed", nextReviewAt: "2026-11-06T00:00:00.000Z", version: 8 },
+        ],
+        tasks: [{ id: "frozen-task", title: "Frozen <script>task secret</script>", status: "in_progress", dueAt: "2026-11-07T00:00:00.000Z", ownerEmail: "frozen-owner@example.test", sourceType: "plan", sourceId: "frozen-plan-a", version: 9 }],
+        certificates: [{ id: 7654321, certificateType: "Frozen <b>Water Treatment</b>", expiresAt: "2027-01-08T00:00:00.000Z", followUpStatus: "needs_review", version: 10 }],
+      },
+      generatedAt: new Date("2026-10-31T00:00:00.000Z"), status: "published", version: 4,
+      publishedAt: now, approvedByEmail: "reviewer@example.test", createdAt: now, updatedAt: now,
+    };
+    const before = structuredClone(brief);
+    // The mounted workspace has changed since this report was reviewed. The
+    // standalone report must still use only the saved brief and snapshot.
+    state.data.plans = [{ id: "frozen-plan-a", goal: "LIVE PLAN MUST NOT REPLACE SNAPSHOT", status: "completed", version: 999 }];
+    state.data.tasks = [{ id: "frozen-task", title: "LIVE TASK MUST NOT REPLACE SNAPSHOT", version: 999 }];
+    state.data.certificates = [{ id: 7654321, certificateType: "LIVE LICENCE MUST NOT REPLACE SNAPSHOT", version: 999 }];
+    const html = renderToStaticMarkup(createElement(BriefView, { brief }));
+    expect(html).toMatch(/>2<\/p><p[^>]*>Study plans<\/p>/);
+    expect(html).toMatch(/>1<\/p><p[^>]*>Tasks<\/p>/);
+    expect(html).toMatch(/>1<\/p><p[^>]*>Licence records<\/p>/);
+    for (const value of ["OIT · Water Treatment", "Course no longer in catalogue", "Needs support", "Not yet assessed", "In progress", "Needs review", "Nov 5, 2026", "Nov 6, 2026", "Nov 7, 2026", "Jan 8, 2027", "frozen-owner@example.test", "Saved study plan", "Saved version 7", "Saved version 8", "Saved version 9", "Saved version 10"]) {
+      expect(html).toContain(value);
+    }
+    expect(html).toContain("Read monthly brief");
+    expect(html).toContain("View supporting records");
+    expect(html).toContain("saved with this brief, not live updates");
+    expect(html).toContain("Approved monthly narrative &lt;img");
+    expect(html).toContain("Frozen &lt;script&gt;task secret&lt;/script&gt;");
+    expect(html).toContain("Frozen &lt;b&gt;Water Treatment&lt;/b&gt;");
+    for (const value of ["<pre", "<script>", "<img", "<b>", "LIVE PLAN", "LIVE TASK", "LIVE LICENCE", "old-private-course-key", "frozen-plan-a", "frozen-plan-b", "frozen-task", "7654321", '&quot;plans&quot;', '"sourceSnapshot":', '"generatedAt":']) {
+      expect(html).not.toContain(value);
+    }
+    expect(brief).toEqual(before);
+    expect(brief.sourceSnapshot.plans).toHaveLength(2);
+    expect(brief.sourceSnapshot.tasks[0]).toEqual(before.sourceSnapshot.tasks[0]);
+    expect(brief.sourceSnapshot.certificates[0]).toEqual(before.sourceSnapshot.certificates[0]);
   });
   it("bounds record detail rendering to five rows", () => {
     const html = renderToStaticMarkup(

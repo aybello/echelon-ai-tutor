@@ -1,4 +1,6 @@
 import { ScopeEditor, PlanEditor, TaskEditor } from "./managedDeskEditors";
+import { deskCourseLabel, deskTaskSourceLabel } from "./managedDeskPresentation";
+import { BriefSourceRecords } from "./managedDeskBriefSources";
 import { useId, useLayoutEffect, useState, type ReactNode } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -91,7 +93,7 @@ export function DeskModal({
     >
       <DialogContent
         showCloseButton={!pending}
-        className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl [&_input]:min-h-11 [&_textarea]:min-h-24 [&_button]:min-h-11"
+        className="flex max-h-[calc(100dvh-1rem)] flex-col overflow-y-auto gap-3 p-4 sm:max-h-[90dvh] sm:max-w-2xl sm:p-6 [&_input:not([type=checkbox])]:min-h-11 [&_textarea]:min-h-24 [&_button]:min-h-11 [&_button]:whitespace-normal [&_button]:h-auto"
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
@@ -221,16 +223,16 @@ export function DeskWorkspace({
   return (
     <section
       aria-label="Managed Training and Licence Desk"
-      className="min-w-0 space-y-5 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-6 [&_button]:min-h-11"
+      className="min-w-0 space-y-4 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-6 [&_button]:min-h-11"
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Free initial service · In-app only</p>
           <h2 className="mt-1 flex items-center gap-2 text-xl font-bold">
             <ClipboardList aria-hidden className="h-5 w-5 text-blue-700" />
             Training & Licence Desk
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{data.organizationName} · Agreed work, named owners, reviewed updates.</p>
+          <p className="mt-1 break-words text-sm text-slate-600 [overflow-wrap:anywhere]">{data.organizationName} · Agreed work, named owners, reviewed updates.</p>
         </div>
         <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${active ? "bg-teal-50 text-teal-800" : "bg-slate-100 text-slate-700"}`}>
           {statusLabel(account?.state ?? "not_started")}
@@ -268,7 +270,7 @@ export function DeskWorkspace({
             <p className="mt-2 text-sm text-slate-600">
               1–10 existing assigned operators. Only explicitly assigned courses are eligible. This service does not add seats or course access.
             </p>
-            <p className="mt-2 text-sm">Service owner: {account?.serviceOwnerEmail ?? "Internal help pending assignment"}</p>
+            <p className="mt-2 break-words text-sm [overflow-wrap:anywhere]">Service owner: {account?.serviceOwnerEmail ?? "Internal help pending assignment"}</p>
             {account?.scope && (
               <details className="mt-3 text-sm">
                 <summary className="min-h-11 cursor-pointer py-3 font-medium">View saved scope and boundaries</summary>
@@ -287,8 +289,8 @@ export function DeskWorkspace({
                         ? `${displayDate(account.scopeConfirmedAt)} · ${account.scopeConfirmedByEmail}`
                         : "Manager confirmation required",
                     ],
-                    ["Operators", account.scope.coveredMemberIds.map(id => data.members.find(m => m.id === id)?.email ?? `Removed operator #${id}`).join(", ")],
-                    ["Courses", account.scope.coveredCourseKeys.join(", ")],
+                    ["Operators", account.scope.coveredMemberIds.map(id => data.members.find(m => m.id === id)?.email ?? "Removed operator").join(", ")],
+                    ["Courses", account.scope.coveredCourseKeys.map(deskCourseLabel).join(", ")],
                   ].map(([label, value]) => (
                     <div key={label} className="min-w-0 break-words">
                       <dt className="text-xs text-slate-500">{label}</dt>
@@ -334,8 +336,8 @@ export function DeskWorkspace({
                     <p className="mt-1 text-sm text-slate-600">
                       {data.members.find(m => m.id === row.memberId)?.name ||
                         data.members.find(m => m.id === row.memberId)?.email ||
-                        `Operator #${row.memberId}`}{" "}
-                      · {row.courseKey}
+                        "Operator no longer assigned"}{" "}
+                      · {deskCourseLabel(row.courseKey)}
                     </p>
                     <p className="mt-2 text-sm">
                       {statusLabel(row.status)} · Review {displayDate(row.nextReviewAt)}
@@ -380,7 +382,7 @@ export function DeskWorkspace({
                       {row.ownerEmail} · Due {displayDate(row.dueAt)}
                     </p>
                     <p className="mt-2 text-sm">
-                      {statusLabel(row.status)} · {row.sourceType === "general" ? "General work" : `${statusLabel(row.sourceType)} #${row.sourceId}`}
+                      {statusLabel(row.status)} · {deskTaskSourceLabel(row, data)}
                     </p>
                   </div>
                   <Button variant="outline" disabled={!active} onClick={() => setTask(row)}>
@@ -474,7 +476,7 @@ export function BriefView({ brief, onRead }: { brief: DeskBrief; onRead?: () => 
       <h4 className="font-semibold">
         {brief.period} · {statusLabel(brief.status)}
       </h4>
-      <p className="mt-1 text-xs text-slate-600">
+      <p className="mt-1 break-words text-xs text-slate-600 [overflow-wrap:anywhere]">
         {brief.status === "published"
           ? `Approved by ${brief.approvedByEmail} · ${displayDate(brief.publishedAt)} · Frozen version ${brief.version}`
           : `Draft version ${brief.version} · Not visible to managers`}
@@ -482,17 +484,12 @@ export function BriefView({ brief, onRead }: { brief: DeskBrief; onRead?: () => 
       <details
         className="mt-2"
         onToggle={e => {
-          if (e.currentTarget.open) onRead?.();
+          if (e.target === e.currentTarget && e.currentTarget.open) onRead?.();
         }}
       >
-        <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Read brief & source snapshot</summary>
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Read monthly brief</summary>
         <div className="whitespace-pre-wrap break-words text-sm leading-relaxed">{brief.body}</div>
-        <p className="mt-4 text-xs text-slate-600">
-          Source snapshot captured {displayDate(brief.generatedAt)}. These are saved records, not a regulatory readiness determination.
-        </p>
-        <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-all rounded bg-slate-50 p-3 text-xs">
-          {JSON.stringify(brief.sourceSnapshot, null, 2)}
-        </pre>
+        <BriefSourceRecords brief={brief} />
       </details>
     </article>
   );

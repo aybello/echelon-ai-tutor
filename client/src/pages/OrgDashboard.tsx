@@ -598,6 +598,43 @@ export default function OrgDashboard() {
     m.operatorStatus === "needs_focus" || m.operatorStatus === "behind"
   );
 
+  const annualMetricGrid = hasAnnualContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">
+    <MetricCard
+      icon={Users}
+      label="Licences Used This Term"
+      value={`${licencesUsedThisTerm} / ${overview.seatsTotal}`}
+      sub={licencesAvailableThisTerm > 0 ? `${licencesAvailableThisTerm} remaining` : "All licences used"}
+      accent={licencesAvailableThisTerm === 0 ? "text-amber-600" : "text-slate-900"}
+    />
+    <MetricCard
+      icon={Activity}
+      label="Active This Week"
+      value={overview.activeThisWeek}
+      sub={`of ${overview.seatsAssigned} active operators`}
+      accent="text-blue-600"
+    />
+    <MetricCard
+      icon={Target}
+      label="Avg Study Estimate"
+      value={`${overview.avgReadiness}%`}
+      sub="across all operators"
+      accent={
+        overview.avgReadiness >= 75
+          ? "text-green-600"
+          : overview.avgReadiness >= 50
+          ? "text-amber-600"
+          : "text-red-600"
+      }
+    />
+    <MetricCard
+      icon={TrendingUp}
+      label="Strong Study Indicators"
+      value={overview.onTrackCount}
+      sub="≥80% estimated score"
+      accent="text-green-600"
+    />
+  </div>;
+
   return (
     <div className="teams-redesign teams-redesign--manager manager-workspace min-h-screen bg-slate-50">
       <style>{TEAM_REPORT_STYLES}</style>
@@ -628,7 +665,7 @@ export default function OrgDashboard() {
       )}
 
       {/* Term progress bar — full-width strip below welcome banner, above header */}
-      {hasAnnualContract && termRemainingPct !== null && overview.termEnd && (
+      {managerView !== "desk" && hasAnnualContract && termRemainingPct !== null && overview.termEnd && (
         <div className="teams-redesign__term-strip bg-white border-b border-slate-100 px-6 py-3">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center justify-between mb-1.5">
@@ -789,9 +826,10 @@ export default function OrgDashboard() {
         </section>
       )}
 
-      <main className="teams-dashboard-main max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
+      <main className={`teams-dashboard-main max-w-6xl mx-auto px-4 sm:px-6 ${managerView === "desk" ? "py-4 space-y-4" : "py-6 sm:py-8 space-y-6 sm:space-y-8"}`}>
 
         <FeatureAnnouncements audience="manager" identityKey={overview.managerEmail} organizationId={overview.orgId}
+          compact={managerView === "desk"}
           available={deskAvailable} onTryFeature={() => { setManagerView("desk"); navigate("/team?view=desk"); }}
           onFeedback={() => {
             if (!deskAvailable) return;
@@ -809,44 +847,9 @@ export default function OrgDashboard() {
           }); }} />
 
         {/* Metric cards */}
-        {hasAnnualContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">
-          <MetricCard
-            icon={Users}
-            label="Licences Used This Term"
-            value={`${licencesUsedThisTerm} / ${overview.seatsTotal}`}
-            sub={licencesAvailableThisTerm > 0 ? `${licencesAvailableThisTerm} remaining` : "All licences used"}
-            accent={licencesAvailableThisTerm === 0 ? "text-amber-600" : "text-slate-900"}
-          />
-          <MetricCard
-            icon={Activity}
-            label="Active This Week"
-            value={overview.activeThisWeek}
-            sub={`of ${overview.seatsAssigned} active operators`}
-            accent="text-blue-600"
-          />
-          <MetricCard
-            icon={Target}
-            label="Avg Study Estimate"
-            value={`${overview.avgReadiness}%`}
-            sub="across all operators"
-            accent={
-              overview.avgReadiness >= 75
-                ? "text-green-600"
-                : overview.avgReadiness >= 50
-                ? "text-amber-600"
-                : "text-red-600"
-            }
-          />
-          <MetricCard
-            icon={TrendingUp}
-            label="Strong Study Indicators"
-            value={overview.onTrackCount}
-            sub="≥80% estimated score"
-            accent="text-green-600"
-          />
-        </div>}
+        {managerView !== "desk" && annualMetricGrid}
 
-        <nav className="workspace-view-tabs" aria-label="Manager dashboard views">
+        <nav className={`workspace-view-tabs${managerView === "desk" ? " workspace-view-tabs--desk" : ""}`} aria-label="Manager dashboard views" style={managerView === "desk" ? { marginBottom: 0 } : undefined}>
           <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators and access</button>
           <button type="button" aria-pressed={managerView === "reports"} onClick={() => setManagerView("reports")}>Reports and outcomes</button>
           <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>
@@ -865,6 +868,20 @@ export default function OrgDashboard() {
                     && result.data.actorEmail === overview.managerEmail && deskUse.current.key === deskIdentity) setDeskDeniedIdentity("");
                 });
               }} />)}
+        {managerView === "desk" && hasAnnualContract && (
+          <details className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
+            <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-slate-800">Team access summary</summary>
+            <div className="mt-3 space-y-4">
+              <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+                <span>Annual access</span>
+                {overview.termStart && <span>Started {formatDate(overview.termStart)}</span>}
+                {overview.termEnd && <span>Renews {formatDate(overview.termEnd)}</span>}
+                {termRemainingPct !== null && <span>{termRemainingPct}% remaining</span>}
+              </p>
+              {annualMetricGrid}
+            </div>
+          </details>
+        )}
         {managerView === "recruitment" && (hasAnnualContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
         {managerView === "operators" && <section aria-label="Operator management" className="manager-operators">
         {hasAnnualContract && <>

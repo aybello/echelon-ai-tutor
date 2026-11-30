@@ -42,6 +42,8 @@ export type FeatureAnnouncementsProps = {
   organizationId?: string | number | null;
   /** Explicitly enable only once the destination is ready for this organization. */
   available?: boolean;
+  /** Reduce discovery chrome when the manager is already using the workspace. */
+  compact?: boolean;
   onTryFeature?: (announcement: FeatureAnnouncement) => void;
   /** Optional router adapter; default is the desk's org-scoped feedback section. */
   onFeedback?: (announcement: FeatureAnnouncement) => void;
@@ -74,6 +76,7 @@ function ScopedFeatureAnnouncements({
   onEvent,
   organizationId,
   className,
+  compact = false,
 }: FeatureAnnouncementsProps & { scope: string; announcement: FeatureAnnouncement | null }) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -130,10 +133,33 @@ function ScopedFeatureAnnouncements({
     );
   };
 
+  const whatsNewTrigger = (
+    <DialogTrigger asChild>
+      <Button type="button" variant="ghost" className="min-h-11 min-w-11 rounded-xl px-3 text-slate-600 hover:bg-slate-100 hover:text-blue-700">
+        <History aria-hidden="true" className="size-4" /> What's new
+      </Button>
+    </DialogTrigger>
+  );
+
   return (
     <div className={cn("min-w-0 space-y-2", className)}>
+      <Dialog open={open} onOpenChange={setOpen}>
       {cardVisible && announcement && (
-        <section aria-labelledby={titleId} className="relative rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-5">
+        compact ? <section aria-labelledby={titleId} className="relative min-w-0 rounded-2xl border border-slate-200 bg-white p-3 text-slate-900 shadow-sm sm:px-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 lg:pr-11">
+            <h2 id={titleId} className="min-w-0 flex-1 basis-full pr-11 text-sm font-semibold leading-snug [overflow-wrap:anywhere] lg:basis-0 lg:pr-0">
+              {announcement.title} <FeatureAnnouncementNewLabel className="ml-1 align-middle" />
+            </h2>
+            {tryAction("card")}
+            {whatsNewTrigger}
+            <details className="min-w-0 text-xs text-slate-600 open:order-last open:basis-full">
+              <summary className="min-h-11 cursor-pointer content-center rounded-lg px-2 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">Service details</summary>
+              <p className="px-2 pb-2 leading-relaxed [overflow-wrap:anywhere]">{announcement.reassurance}</p>
+            </details>
+            <Button type="button" variant="ghost" aria-label={`Dismiss ${announcement.featureName} announcement`}
+              className="absolute right-1 top-1 min-h-11 min-w-11 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900" onClick={dismiss}><X aria-hidden="true" className="size-4" /></Button>
+          </div>
+        </section> : <section aria-labelledby={titleId} className="relative rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-5">
           <div className="flex items-start gap-3 pr-11">
             <span className="hidden size-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 sm:flex"><ClipboardList aria-hidden="true" className="size-5" /></span>
             <div className="min-w-0 flex-1">
@@ -150,14 +176,7 @@ function ScopedFeatureAnnouncements({
           </div>
         </section>
       )}
-      <Dialog open={open} onOpenChange={setOpen}>
-        <div className="flex justify-end">
-          <DialogTrigger asChild>
-            <Button type="button" variant="ghost" className="min-h-11 min-w-11 rounded-xl px-3 text-slate-600 hover:bg-slate-100 hover:text-blue-700">
-              <History aria-hidden="true" className="size-4" /> What's new
-            </Button>
-          </DialogTrigger>
-        </div>
+        {(!compact || !cardVisible) && <div className="flex justify-end">{whatsNewTrigger}</div>}
         <DialogContent showCloseButton={false} className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border-slate-200 bg-white p-4 text-slate-900 sm:max-w-2xl sm:p-6">
           <DialogHeader className="pr-12 text-left">
             <DialogTitle className="text-xl font-bold">What's new</DialogTitle>
