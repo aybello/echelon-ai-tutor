@@ -515,9 +515,13 @@ export default function MockExamShell({
   const [showReview, setShowReview] = useState(false);
   const [reportModal, setReportModal] = useState<{ id: number; text: string; module: string } | null>(null);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
-  const [selectedProvince, setSelectedProvince] = useState<string>(() =>
-    typeof localStorage !== "undefined" ? (localStorage.getItem("echelon_province") ?? "Ontario") : "Ontario"
-  );
+  const [selectedProvince, setSelectedProvince] = useState<string>(() => {
+    try {
+      return typeof localStorage !== "undefined" ? (localStorage.getItem("echelon_province") ?? "Ontario") : "Ontario";
+    } catch {
+      return "Ontario";
+    }
+  });
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const resultSavedRef = useRef(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "guest" | "error">("idle");
@@ -532,8 +536,8 @@ export default function MockExamShell({
       const reviewByQuestion = new Map(result.review.map(item => [item.questionNum, item]));
       setQuestions(previous => previous.map(question => {
         const review = reviewByQuestion.get(question.id);
-        return review?.correctIndex === null || !review
-          ? { ...question, scored: review?.scored }
+        return !review || review.correctIndex == null
+          ? { ...question, scored: review?.scored, correct: undefined, explanation: undefined }
           : { ...question, scored: review.scored, correct: review.correctIndex, explanation: review.explanation ?? undefined };
       }));
       setScoredResult({
@@ -1184,7 +1188,12 @@ export default function MockExamShell({
             <h1 style={{ margin: "0 0 12px", color: "#0F172A", fontSize: 24 }}>Finalizing your result</h1>
             {saveStatus === "error" ? <>
               <p style={{ color: "#B91C1C", lineHeight: 1.6 }}>{saveError || "Your result could not be saved."} Your answers remain in this tab.</p>
-              <button onClick={saveResult} style={{ padding: "12px 20px", border: "none", borderRadius: 10, background: resolvedAccent, color: "#fff", fontWeight: 700, cursor: "pointer" }}>Retry saving result</button>
+              <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
+                <button onClick={saveResult} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "none", borderRadius: 10, background: resolvedAccent, color: "#fff", fontWeight: 700, cursor: "pointer" }}>Retry saving result</button>
+                <button onClick={() => {
+                  if (window.confirm("Start a new exam? Your current answers will be replaced only after a new exam starts.")) void startExam();
+                }} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "1px solid #CBD5E1", borderRadius: 10, background: "#fff", color: "#334155", fontWeight: 700, cursor: "pointer" }}>{startMock.isPending ? "Starting..." : "Start a new exam"}</button>
+              </div>
             </> : <p style={{ color: "#475569", lineHeight: 1.6 }}>The server is scoring your complete signed exam. Answer keys are revealed only after scoring finishes.</p>}
           </div>
         </div>
