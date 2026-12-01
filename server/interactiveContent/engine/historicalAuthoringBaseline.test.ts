@@ -35,6 +35,13 @@ describe("exact historical Training & Licence Desk presentation projection", () 
     expect(projected).toBe(css.replace(addition, ""));
     expect(sha(projected)).toBe(expected);
   });
+  it("rejects moving the exact authorized block from its responsive scope to EOF", () => {
+    const moved = css.replace(addition, "") + addition;
+    expect(moved).not.toBe(css);
+    expect(moved.split(addition)).toHaveLength(2);
+    expect(sha(moved.replace(addition, ""))).toBe(expected);
+    expect(() => historicalTeamsPresentationSource(moved)).toThrow(error);
+  });
   it("rejects missing or duplicated authorized blocks", () => {
     expect(() => historicalTeamsPresentationSource(css.replace(addition, ""))).toThrow(error);
     expect(() => historicalTeamsPresentationSource(css + addition)).toThrow(error);
@@ -45,14 +52,14 @@ describe("exact historical Training & Licence Desk presentation projection", () 
       expect(() => historicalTeamsPresentationSource(css.replace(addition, altered)), `byte ${i}`).toThrow(error);
     }
   });
-  it("keeps unrelated stylesheet mutations and extra altered blocks visible to the original hash", () => {
+  it("strictly rejects unrelated stylesheet mutations and extra altered blocks", () => {
     for (const mutated of [
       css.replace("padding: 12px;", "padding: 13px;"),
       css + "\n.unapproved { display: none; }\n",
       css + addition.replace("min-height: 44px", "min-height: 45px"),
     ]) {
       expect(mutated).not.toBe(css);
-      expect(sha(historicalTeamsPresentationSource(mutated))).not.toBe(expected);
+      expect(() => historicalTeamsPresentationSource(mutated)).toThrow(error);
     }
   });
   it("does not project other protected paths", () => {
