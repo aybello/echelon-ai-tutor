@@ -60,6 +60,10 @@ export const REVENUE_SOURCE_CLASSIFICATIONS = {
   },
 } as const;
 
+/** Visible scope warning for admin summaries; not a complete receipts ledger. */
+export const ADMIN_REVENUE_SCOPE_DISCLOSURE =
+  "Hiring add-on payments are not included; this is not a complete cash/receipts reconciliation.";
+
 /** Domain used by automated checks that write purchase-shaped rows. */
 export const SYNTHETIC_EMAIL_DOMAIN = "@echelon.test";
 

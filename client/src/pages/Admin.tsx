@@ -17,6 +17,7 @@ import { ECHELON_LOGO_URL } from "@/components/SiteNav";
 import { buildDataExplorerCsv } from "@/lib/dataExplorerCsv";
 import { consentedTrialEmails, isActionableLead, matchesLeadTriageFilter, type LeadTriageFilter } from "@shared/adminLeadTriage";
 import { describePurchaseCheck, formatReviewSteps, parseReviewOptions } from "@/lib/adminReview";
+import { ADMIN_REVENUE_SCOPE_DISCLOSURE } from "@shared/revenueReporting";
 import { formatAdminCurrency, formatAdminPercent, rateFromCounts } from "@/lib/adminDashboard";
 import { formatScoreSavedAt, scoreHistoryCsvRow, scoreLearnerIdentity } from "@/lib/adminScoreHistory";
 import {
@@ -576,6 +577,7 @@ export default function Admin() {
     {
       label: "Recorded order value",
       value: formatAdminCurrency(stats.data?.totalRevenueCAD),
+      scope: ADMIN_REVENUE_SCOPE_DISCLOSURE,
       definition: stats.data?.revenueBreakdown
         ? `${formatAdminCurrency(stats.data.revenueBreakdown.purchasesCAD)} individual purchases, ${formatAdminCurrency(stats.data.revenueBreakdown.subscriptionsCAD)} active subscriptions, ${formatAdminCurrency(stats.data.revenueBreakdown.teamFlexAddedCAD)} team orders. Team money is paid in Stripe but stored separately, so it is added here and deduplicated against purchases. Not net of refunds, disputes or fees.`
         : "Individual purchases, active subscriptions and team orders, deduplicated by Stripe payment. Not net of refunds, disputes or fees.",
@@ -755,6 +757,7 @@ export default function Admin() {
                 <article className="admin-summary-metric" key={row.label}>
                   <h2>{row.label}</h2>
                   <strong>{stats.isLoading || kpisQ.isLoading ? "…" : row.value}</strong>
+                  {row.scope && <p>{row.scope}</p>}
                   <details className="admin-metric-definition">
                     <summary>Definition and period</summary>
                     <p>{row.definition}</p>
@@ -1365,15 +1368,16 @@ export default function Admin() {
         {activeTab === "revenue" && (
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <PurchaseEmailDelivery />
-            <section aria-label="Reconciled revenue breakdown" style={{ padding: "20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
+            <section aria-label="Recorded revenue breakdown" style={{ padding: "20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <div>
-                  <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0, color: "#0F172A" }}>Reconciled recorded revenue</h2>
+                  <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0, color: "#0F172A" }}>Recorded revenue</h2>
                   <p style={{ fontSize: 12, color: "#64748B", marginTop: 5 }}>Includes qualifying individual purchases, active paid subscriptions and team payments — with known recovery backfill duplicates removed.</p>
+                  <p style={{ fontSize: 12, color: "#64748B", marginTop: 5 }}>{ADMIN_REVENUE_SCOPE_DISCLOSURE} Not net of refunds, disputes or fees.</p>
                 </div>
                 <strong style={{ color: "#0F766E", fontSize: 24 }}>{stats.isLoading ? "…" : stats.data ? formatAdminCurrency(stats.data.totalRevenueCAD) : "Unavailable"}</strong>
               </div>
-              {stats.error && <p role="alert" className="admin-panel-error">Revenue reconciliation could not be loaded. Refresh the page to retry.</p>}
+              {stats.error && <p role="alert" className="admin-panel-error">Revenue breakdown could not be loaded. Refresh the page to retry.</p>}
               {stats.data && (
                 <div className="admin-operating-grid" style={{ marginTop: 12 }}>
                   {[
