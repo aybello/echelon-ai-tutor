@@ -8,7 +8,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 spec = importlib.util.spec_from_file_location("product_journeys", Path(__file__).with_name("product-journeys.py"))
 module = importlib.util.module_from_spec(spec)
@@ -146,31 +146,93 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
                 "1": {"json": {"questionId": 12, "selectedIndex": 1, "bankKey": "oit", "attemptToken": "synthetic-receipt"}}})
         score = {"result": {"data": {"json": {"success": True, "correct": False}}}}
         response = SimpleNamespace(status=200, json=AsyncMock(return_value=[score]))
+        request.all_headers = AsyncMock(side_effect=lambda: request.headers)
         return SimpleNamespace(request=request, fetch=AsyncMock(return_value=response),
             fulfill=AsyncMock(), continue_=AsyncMock(), abort=AsyncMock()), score
+
+    async def test_full_headers_credentials_never_forward(self):
+        for name in ["cookie", "authorization", "proxy-authorization", "x-api-key", "x-private-token"]:
+            with self.subTest(header=name), tempfile.TemporaryDirectory() as output:
+                audit, _ = CoverageTests().make_audit(output)
+                route, _ = self.route()
+                route.request.all_headers = AsyncMock(return_value={name: "synthetic-only"})
+                audit.forward_score = AsyncMock()
+                await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+                audit.forward_score.assert_not_awaited()
+                route.fetch.assert_not_awaited()
+                route.continue_.assert_not_awaited()
+                self.assertEqual(route.fulfill.call_args.kwargs["status"], 403)
+
+    async def test_malformed_original_query_never_fetches_or_proves_scoring(self):
+        queries = ["notbatch=1", "batch=10", "batch=1&batch=1", "batch=1&batch=0",
+                   "batch=1&unsupported=1", "batch=1&", "batch=1;extra=1", "batch=1&token=synthetic",
+                   "batch=1&input=x", "", "batch", "batch=%31", "%62atch=1"]
+        for query in queries:
+            with self.subTest(query=query), tempfile.TemporaryDirectory() as output:
+                audit, _ = CoverageTests().make_audit(output)
+                route, score = self.route()
+                route.request.url = route.request.url.split("?", 1)[0] + "?" + query
+                audit.forward_score = AsyncMock()
+                await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+                audit.forward_score.assert_not_awaited()
+                route.fetch.assert_not_awaited()
+                route.continue_.assert_not_awaited()
+                self.assertEqual(route.fulfill.call_args.kwargs["status"], 403)
+                self.assertFalse(module.scoring_succeeded(route.request.url, 207, [{"error": {}}, score]))
+
+    async def test_singleton_scores_preserve_original_payload_and_response(self):
+        for batched in (False, True):
+            with self.subTest(batched=batched), tempfile.TemporaryDirectory() as output:
+                audit, _ = CoverageTests().make_audit(output)
+                slot = {"json": {"questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}
+                payload = {"0": slot} if batched else slot
+                route, score = self.route(procs=["quiz.logAttempt"], payload=payload)
+                if not batched:
+                    route.request.url = route.request.url.split("?", 1)[0]
+                real = [score] if batched else score
+                audit.forward_score = AsyncMock(return_value=(200, real))
+                await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+                audit.forward_score.assert_awaited_once_with(route.request.url, payload)
+                route.continue_.assert_not_awaited()
+                route.fetch.assert_not_awaited()
+                self.assertEqual(json.loads(route.fulfill.call_args.kwargs["body"]), real)
+                self.assertTrue(module.scoring_succeeded(route.request.url, 200, real))
+
+    async def test_direct_transport_has_only_fixed_headers_and_never_follows_redirects(self):
+        with tempfile.TemporaryDirectory() as output:
+            audit, _ = CoverageTests().make_audit(output)
+            connection = Mock()
+            connection.getresponse.return_value.status = 302
+            with patch.object(module, "HTTPConnection", return_value=connection):
+                with self.assertRaisesRegex(AssertionError, "redirect refused"):
+                    await audit.forward_score("http://offline.test/api/trpc/quiz.logAttempt?batch=1", {"0": {"json": {}}})
+            connection.request.assert_called_once()
+            self.assertEqual(connection.request.call_args.kwargs["headers"],
+                             {"Content-Type": "application/json", "Accept": "application/json"})
+            connection.close.assert_called_once()
 
     async def test_mixed_batch_forwards_only_guest_score_and_preserves_real_result(self):
         with tempfile.TemporaryDirectory() as output:
             audit, _ = CoverageTests().make_audit(output)
             route, score = self.route()
             runtime = {"safetyBlockedRequests": []}
+            audit.forward_score = AsyncMock(return_value=(200, [score]))
             await audit.safety_request(route, runtime, set())
             route.continue_.assert_not_awaited()
-            route.fetch.assert_awaited_once()
-            forwarded = route.fetch.call_args.kwargs
-            self.assertEqual(module.procedures(forwarded["url"]), ["quiz.logAttempt"])
-            self.assertEqual(json.loads(forwarded["post_data"]), {"0": route.request.post_data_json["1"]})
-            self.assertEqual(forwarded["max_redirects"], 0)
+            route.fetch.assert_not_awaited()
+            audit.forward_score.assert_awaited_once_with("http://offline.test/api/trpc/quiz.logAttempt?batch=1",
+                                                       {"0": route.request.post_data_json["1"]})
             body = json.loads(route.fulfill.call_args.kwargs["body"])
             self.assertIn("error", body[0])
             self.assertEqual(body[1], score)
             self.assertTrue(runtime["safetyBlockedRequests"][0]["expectedBackground"])
 
     async def test_identity_unknown_writes_and_malformed_batches_never_forward(self):
-        for change in ["identity", "guest", "auth", "cookie", "unknown", "external", "duplicate", "shape", "extra", "nested"]:
+        for change in ["identity", "guest", "auth", "cookie", "unknown", "external", "scheme", "duplicate", "shape", "extra", "nested", "headers-error"]:
             with self.subTest(change=change), tempfile.TemporaryDirectory() as output:
                 audit, _ = CoverageTests().make_audit(output)
                 route, _ = self.route()
+                audit.forward_score = AsyncMock()
                 if change == "identity": route.request.post_data_json["1"]["json"]["accessToken"] = "not-guest"
                 if change == "guest": route.request.post_data_json["1"]["json"]["guestToken"] = "not-guest"
                 if change == "nested": route.request.post_data_json["1"]["json"]["extra"] = {"email": "not-a-guest"}
@@ -180,7 +242,10 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
                 if change == "duplicate": route.request.url = route.request.url.replace("assessmentActivity.resume", "quiz.logAttempt")
                 if change == "shape": route.request.post_data_json = []
                 if change == "extra": route.request.post_data_json["2"] = {"json": {"x": 1}}
+                if change == "scheme": route.request.url = route.request.url.replace("http:", "https:")
+                if change == "headers-error": route.request.all_headers.side_effect = RuntimeError("No full header proof")
                 await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+                audit.forward_score.assert_not_awaited()
                 route.fetch.assert_not_awaited()
                 route.continue_.assert_not_awaited()
                 self.assertEqual(route.fulfill.call_args.kwargs["status"], 403)
@@ -195,6 +260,7 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
             failure = {"error": {"json": {"message": "Server rejected receipt", "data": {"code": "FORBIDDEN"}}}}
             route.fetch.return_value.status = 403
             route.fetch.return_value.json.return_value = [failure]
+            audit.forward_score = AsyncMock(return_value=(403, [failure]))
             await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
             body = json.loads(route.fulfill.call_args.kwargs["body"])
             self.assertEqual(body[0], failure)

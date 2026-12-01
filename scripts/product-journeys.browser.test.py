@@ -161,7 +161,21 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             await page.context.close()
 
     async def test_mixed_batch_reaches_only_real_loopback_scoring_and_preserves_failure(self):
+        await self.loopback_score()
+
+    async def test_first_party_browser_cookie_blocks_before_any_upstream_post(self):
+        for reduced_headers in (False, True):
+            with self.subTest(reduced_headers=reduced_headers):
+                await self.loopback_score(cookie=True, reduced_headers=reduced_headers)
+
+    async def test_malformed_original_batch_query_blocks_before_any_upstream_post(self):
+        for query in ["notbatch=1", "batch=1&batch=0", "batch=1&unsupported=1"]:
+            with self.subTest(query=query):
+                await self.loopback_score(denied_query=query)
+
+    async def loopback_score(self, *, cookie=False, denied_query=None, reduced_headers=True):
         received = []
+        received_headers = []
         fail_score = False
 
         async def serve(reader, writer):
@@ -177,6 +191,8 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 return
             size = next(int(line.split(":", 1)[1]) for line in header.split("\r\n")
                         if line.lower().startswith("content-length:"))
+            received_headers.append({line.split(":", 1)[0].lower(): line.split(":", 1)[1].strip()
+                                     for line in header.split("\r\n")[1:] if ":" in line})
             received.append((header.split("\r\n")[0], json.loads(await reader.readexactly(size))))
             value = {"result": {"data": {"json": {"success": not fail_score, "correct": False}}}}
             body = json.dumps([value]).encode()
@@ -194,6 +210,15 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
 
         async def intercept(route):
             if module.procedures(route.request.url):
+                if cookie and reduced_headers:
+                    # Model Playwright's documented reduced headers view; full
+                    # headers and the fetch cookie jar remain the real browser's.
+                    request = route.request
+                    reduced = {k: v for k, v in request.headers.items() if k.lower() != "cookie"}
+                    route = SimpleNamespace(request=SimpleNamespace(url=request.url,
+                        method=request.method, post_data_json=request.post_data_json,
+                        headers=reduced, all_headers=request.all_headers), fetch=route.fetch,
+                        fulfill=route.fulfill, abort=route.abort, continue_=route.continue_)
                 await self.audit.safety_request(route, runtime, set())
             else:
                 await route.fulfill(content_type="text/html", body="<p>Isolated batch transport fixture</p>")
@@ -204,7 +229,19 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         payload = {"0": {"json": {"capability": "synthetic-activity"}}, "1": {"json": {
             "questionId": 12, "bankKey": "oit", "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}}
         try:
+            if cookie:
+                await context.add_cookies([{"name": "harmless_fixture", "value": "synthetic-only", "url": origin, "httpOnly": True}])
             await page.goto(origin)
+            if cookie or denied_query is not None:
+                denied_url = url if denied_query is None else url.split("?", 1)[0] + "?" + denied_query
+                reply = await page.evaluate("""async ({url, payload}) => {
+                    const r = await fetch(url, {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+                    return {status:r.status,body:await r.json()};
+                }""", {"url": denied_url, "payload": payload})
+                self.assertEqual(received, [], "Denied request sent a real upstream POST")
+                self.assertEqual(reply["status"], 403)
+                self.assertFalse(module.scoring_succeeded(denied_url, reply["status"], reply["body"]))
+                return
             for failed in (False, True):
                 fail_score = failed
                 reply = await page.evaluate("""async ({url, payload}) => {
@@ -219,6 +256,8 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             for request_line, forwarded in received:
                 self.assertEqual(request_line, "POST /api/trpc/quiz.logAttempt?batch=1 HTTP/1.1")
                 self.assertEqual(forwarded, {"0": payload["1"]})
+            for headers in received_headers:
+                self.assertEqual(set(headers), {"host", "accept-encoding", "content-length", "content-type", "accept"})
             self.assertEqual(len(runtime["safetyBlockedRequests"]), 2)
         finally:
             await context.close()

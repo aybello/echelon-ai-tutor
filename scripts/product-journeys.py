@@ -23,13 +23,14 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
+from http.client import HTTPConnection, HTTPSConnection
 import json
 from pathlib import Path
 import re
 import sys
 import time
 from typing import Any, Awaitable, Callable
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 
 from playwright.async_api import async_playwright, expect
 
@@ -81,11 +82,37 @@ def procedures(url: str) -> list[str]:
     return path.split("/api/trpc/", 1)[1].split(",") if "/api/trpc/" in path else []
 
 
+def score_transport_valid(url: str) -> bool:
+    """Admit only canonical source-supported score transports, never query rewrites."""
+    target = urlsplit(url)
+    procs = procedures(url)
+    if (target.scheme not in {"http", "https"} or target.username or target.password or target.fragment or
+            target.path != "/api/trpc/" + ",".join(procs) or procs.count("quiz.logAttempt") != 1):
+        return False
+    if not target.query:
+        return procs == ["quiz.logAttempt"]
+    try:
+        return target.query == "batch=1" and parse_qsl(target.query, strict_parsing=True) == [("batch", "1")]
+    except ValueError:
+        return False
+
+
+def anonymous_score_headers(headers: dict[str, str]) -> bool:
+    # Full headers only. Unknown/private headers are denied, never forwarded.
+    public = {"accept", "accept-encoding", "accept-language", "connection", "content-length",
+              "content-type", "host", "origin", "referer", "user-agent", "priority",
+              "sec-ch-ua", "sec-ch-ua-mobile", "sec-ch-ua-platform", "sec-fetch-dest",
+              "sec-fetch-mode", "sec-fetch-site"}
+    return all(key.lower() in public or
+               (key.lower() == "x-echelon-activity" and value in {"allowed", "denied"})
+               for key, value in headers.items())
+
+
 def scoring_succeeded(url: str, status: int, body: Any) -> bool:
     """Only the exact score slot may prove success, including server correctness."""
     procs = procedures(url)
     entries = body if isinstance(body, list) else [body]
-    if not 200 <= status < 300 or procs.count("quiz.logAttempt") != 1 or len(entries) != len(procs):
+    if not score_transport_valid(url) or not 200 <= status < 300 or len(entries) != len(procs):
         return False
     entry = entries[procs.index("quiz.logAttempt")]
     if not isinstance(entry, dict) or "error" in entry:
@@ -644,7 +671,9 @@ class Audit:
     async def safety_request(self, route: Any, runtime: dict, guarded: set[str]) -> None:
         request = route.request
         procs = procedures(request.url)
-        is_first = urlsplit(request.url).netloc == self.origin
+        target = urlsplit(request.url)
+        base = urlsplit(self.base)
+        is_first = (target.scheme, target.netloc) == (base.scheme, self.origin) and not (target.username or target.password)
 
         def blocked(procedures_: list[str], *, expected: bool) -> None:
             guarded.add(request.url)
@@ -662,10 +691,10 @@ class Audit:
         if is_first and request.method == "POST" and "quiz.logAttempt" in procs:
             try:
                 payload = request.post_data_json
-                headers = request.headers
-                guest_score = (not headers.get("cookie") and not headers.get("authorization") and
+                headers = await request.all_headers()
+                guest_score = (score_transport_valid(request.url) and anonymous_score_headers(headers) and
                     isinstance(payload, dict) and anonymous_score_payload(payload))
-                if "batch=1" in urlsplit(request.url).query:
+                if target.query == "batch=1":
                     guest_score = guest_score and set(payload) == {str(i) for i in range(len(procs))} and all(
                         isinstance(payload[str(i)], dict) and isinstance(payload[str(i)].get("json"), dict)
                         for i in range(len(procs)))
@@ -682,18 +711,20 @@ class Audit:
             blocked([p for p in procs if p != "quiz.logAttempt"], expected=True)
             target = urlsplit(request.url)
             score_url = target._replace(path="/api/trpc/quiz.logAttempt", query="batch=1").geturl()
-            upstream = await route.fetch(url=score_url,
-                post_data=json.dumps({"0": payload[str(procs.index("quiz.logAttempt"))]}), max_redirects=0)
-            real = await upstream.json()
+            status, real = await self.forward_score(score_url, {"0": payload[str(procs.index("quiz.logAttempt"))]})
             if not isinstance(real, list) or len(real) != 1 or not isinstance(real[0], dict):
                 raise AssertionError("Unknown server scoring response shape; no score proof")
             entries = [real[0] if p == "quiz.logAttempt" else {"error": {"json": {
                 "message": "Optional activity write blocked by anonymous product audit",
                 "code": -32003, "data": {"code": "FORBIDDEN", "httpStatus": 403, "path": p}}}} for p in procs]
-            await route.fulfill(status=207 if 200 <= upstream.status < 300 else upstream.status,
+            await route.fulfill(status=207 if 200 <= status < 300 else status,
                                 content_type="application/json", body=json.dumps(entries))
             return
         guest_score = guest_score and procs == ["quiz.logAttempt"]
+        if guest_score:
+            status, body = await self.forward_score(request.url, payload)
+            await route.fulfill(status=status, content_type="application/json", body=json.dumps(body))
+            return
         dangerous = any(re.search(r"(?i)(tutor\.(?:chat|saveSession)|create.*checkout|createOrder|"
             r"requestOtp|sendOtp|sendCode|contact\.|municipal\.request|"
             r"mock(?:Exam)?\.(?:start|submit|finish)|exam\.(?:start|submit))", p) for p in procs)
@@ -704,6 +735,28 @@ class Audit:
                                 body='{"error":"Blocked by anonymous product audit safety policy"}')
             return
         await route.continue_()
+
+    async def forward_score(self, url: str, payload: dict) -> tuple[int, Any]:
+        """One direct request: no browser jar, inherited headers, proxies, auth or redirects."""
+        target = urlsplit(url)
+        base = urlsplit(self.base)
+        if (target.scheme, target.netloc) != (base.scheme, self.origin) or not score_transport_valid(url):
+            raise ValueError("Unsafe scoring transport destination")
+
+        def send() -> tuple[int, Any]:
+            connection = (HTTPSConnection if target.scheme == "https" else HTTPConnection)(
+                target.hostname, target.port, timeout=self.args.timeout_ms / 1000)
+            try:
+                connection.request("POST", target.path + ("?" + target.query if target.query else ""),
+                    body=json.dumps(payload).encode(), headers={"Content-Type": "application/json", "Accept": "application/json"})
+                response = connection.getresponse()
+                if 300 <= response.status < 400:
+                    raise AssertionError("Scoring redirect refused; no score proof")
+                return response.status, json.loads(response.read())
+            finally:
+                connection.close()
+
+        return await asyncio.to_thread(send)
 
     async def run_task(self, task: Task, semaphore: asyncio.Semaphore) -> None:
         async with semaphore:
