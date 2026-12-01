@@ -570,6 +570,14 @@ export function parseModelArticle(raw: string): GeneratedArticle {
   return generatedArticleSchema.parse(JSON.parse(normalized));
 }
 
+/** Only this local content defect may consume the workflow's existing revision. */
+export class BlogArticleLinkError extends Error {
+  constructor() {
+    super("Generated article must use at least two approved internal links and no invented routes");
+    this.name = "BlogArticleLinkError";
+  }
+}
+
 export function validateArticle(
   article: GeneratedArticle,
   topic: BlogTopic,
@@ -599,9 +607,7 @@ export function validateArticle(
     uniqueArticleLinks.size < 2 ||
     articleLinks.some(link => !allowedLinks.has(link))
   ) {
-    throw new Error(
-      "Generated article must use at least two approved internal links and no invented routes"
-    );
+    throw new BlogArticleLinkError();
   }
   if (
     existingTitles.some(title => titleSimilarity(title, article.title) >= 0.7)

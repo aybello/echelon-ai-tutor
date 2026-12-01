@@ -1,5 +1,5 @@
 import {
-  AUTOMATED_ARTICLE_TAG, BLOG_TOPICS, buildGovernance, buildGenerationRequest,
+  AUTOMATED_ARTICLE_TAG, BLOG_TOPICS, BlogArticleLinkError, buildGovernance, buildGenerationRequest,
   buildReviewRequest, buildTopicRequest, parseEditorialReview, parseModelArticle,
   parsePlannedTopic, validateArticle,
   type BlogPostInsert, type BlogSource, type BlogTopic, type ExistingBlogPost, type GeneratedArticle,
@@ -144,8 +144,21 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
         p.topic = parsePlannedTopic(content, { existingSlugs: posts.map(post => post.slug), existingTitles: posts.map(post => post.title) });
         p.phase = "research";
       } else if (p.phase === "draft-poll") {
-        p.article = validateArticle(parseModelArticle(content), p.topic!, posts.map(post => post.title));
-        p.phase = "review-submit";
+        const draft = parseModelArticle(content);
+        try {
+          p.article = validateArticle(draft, p.topic!, posts.map(post => post.title));
+          p.phase = "review-submit";
+        } catch (error) {
+          // A completed first draft with invalid links is a revision input, not
+          // a publication candidate. Consume the same single revision allowed
+          // for editorial rejection; malformed/unsafe output remains terminal.
+          if (!(error instanceof BlogArticleLinkError) || p.revision !== 0) throw error;
+          p.article = draft;
+          p.issues = [error.message];
+          p.revision = 1;
+          delete p.approved;
+          p.phase = "draft-submit";
+        }
       } else {
         const review = parseEditorialReview(content);
         if (review.approved) { p.approved = true; p.phase = "publish"; }

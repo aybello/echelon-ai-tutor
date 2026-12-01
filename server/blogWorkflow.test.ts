@@ -67,6 +67,88 @@ describe("durable blog workflow", () => {
     for (let n = 0; n < 3; n++) expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "waiting_for_model" });
     expect(h.progress.responseId).toBe("resp_test"); expect(h.deps.submit).not.toHaveBeenCalled();
   });
+  it.each(["missing", "invented"])("uses the single revision for %s internal links instead of terminally wedging a completed first draft", async defect => {
+    const draft = article();
+    draft.content = defect === "missing" ? draft.content.replace(/<a\b[^>]*>(.*?)<\/a>/g, "$1")
+      : draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ ok: true, action: "progress_saved", phase: "draft-submit" });
+    expect(h.progress).toMatchObject({ phase: "draft-submit", revision: 1, article: draft,
+      issues: ["Generated article must use at least two approved internal links and no invented routes"] });
+    expect(h.progress.responseId).toBeUndefined();
+    expect(h.progress.approved).not.toBe(true);
+    expect(h.claim.fail).not.toHaveBeenCalled();
+    expect(h.deps.submit).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+
+    // The next callback is the existing, checkpointed revision submission, not
+    // a replay of the original paid request or publication of its invalid body.
+    await advanceBlogWorkflow(h.deps);
+    expect(h.deps.submit).toHaveBeenCalledOnce();
+    const request = vi.mocked(h.deps.submit).mock.calls[0][0];
+    expect(request.input).toContain("REVISION REQUIRED");
+    expect(request.input).toContain("no invented routes");
+    expect(request.input).toContain(JSON.stringify(draft));
+    expect(h.claim.checkpoint).toHaveBeenCalledWith(expect.objectContaining({ revision: 1, submissionPending: true }));
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(article()));
+    await advanceBlogWorkflow(h.deps);
+    expect(h.progress.phase).toBe("review-submit");
+    expect(h.claim.publish).not.toHaveBeenCalled();
+    await advanceBlogWorkflow(h.deps);
+    expect(h.deps.submit).toHaveBeenCalledTimes(2);
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed({ approved: true, issues: [] }));
+    await advanceBlogWorkflow(h.deps);
+    expect(h.progress).toMatchObject({ phase: "publish", approved: true, revision: 1 });
+    expect(h.claim.publish).not.toHaveBeenCalled();
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "article_published" });
+    expect(h.claim.publish).toHaveBeenCalledOnce();
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
+  });
+  it("fails closed if the revised draft still has invalid internal links", async () => {
+    const draft = article(); draft.content = draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
+    const h = harness({ phase: "draft-poll", revision: 1, topic, research, article: article(), responseId: "resp_revision" });
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ ok: false, action: "failed" });
+    expect(h.claim.fail).toHaveBeenCalledOnce();
+    expect(h.progress.responseId).toBe("resp_revision");
+    expect(h.deps.submit).not.toHaveBeenCalled(); expect(h.claim.publish).not.toHaveBeenCalled();
+  });
+  it("does not allocate another revision after the independent reviewer rejects a link-repaired draft", async () => {
+    const h = harness({ phase: "review-poll", revision: 1, topic, research, article: article(), responseId: "resp_review" });
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed({ approved: false, issues: ["Unsupported claim remains."] }));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.progress.responseId).toBe("resp_review");
+    expect(h.deps.submit).not.toHaveBeenCalled(); expect(h.claim.publish).not.toHaveBeenCalled();
+  });
+  it("does not use link revision to bypass an expired run's thirty-minute budget", async () => {
+    const draft = article(); draft.content = draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
+    h.deps.now = () => new Date(NOW.getTime() + 31 * 60_000);
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.claim.fail).toHaveBeenCalledWith("Blog run exceeded its thirty-minute budget");
+    expect(h.progress).toMatchObject({ revision: 0, responseId: "resp_original" });
+    expect(h.deps.retrieve).not.toHaveBeenCalled(); expect(h.deps.submit).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+  });
+  it("revalidates links and duplicate titles even in approved publication state", () => {
+    const draft = article(); draft.content = draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
+    expect(() => buildPublication({ phase: "publish", revision: 1, topic, research, article: draft, approved: true }, [], NOW))
+      .toThrow("at least two approved internal links and no invented routes");
+    expect(() => buildPublication({ phase: "publish", revision: 1, topic, research, article: article(), approved: true },
+      [{ slug: "duplicate-fixture", title: article().title, tags: null, createdAt: NOW }], NOW))
+      .toThrow("too similar to an existing article");
+  });
+  it.each(["unsafe markup", "malformed article", "unrelated error"])("does not treat %s as a repairable link validation result", async defect => {
+    const draft = article(); draft.content += "<script>fixture()</script>";
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
+    if (defect === "unrelated error") vi.mocked(h.deps.retrieve).mockRejectedValue(new Error("Generated article must use at least two approved internal links and no invented routes"));
+    else vi.mocked(h.deps.retrieve).mockResolvedValue(completed(defect === "unsafe markup" ? draft : { content: "not an article" }));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.progress).toMatchObject({ revision: 0, responseId: "resp_original" });
+    expect(h.deps.submit).not.toHaveBeenCalled(); expect(h.claim.publish).not.toHaveBeenCalled();
+  });
   it.each(["failed", "cancelled", "incomplete"] as const)("never publishes a %s provider response", async status => {
     const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_test" });
     vi.mocked(h.deps.retrieve).mockResolvedValue({ ...completed(article()), status });
