@@ -1,6 +1,28 @@
 import { readFileSync } from "node:fs";
 import { historicalCeuPresentationSource } from "../../ceu/historicalPresentationBaseline";
 
+/** Test-only projection of the approved Nov 30 desk-only responsive addition
+ * from 2f831a1c74df5cc29bdb91f428788bfcd96f662c. Preserve the original CSS hash;
+ * reject missing/altered/duplicate additions and retain every other source byte.
+ */
+export function historicalTeamsPresentationSource(source: string): string {
+  const addition = `  .teams-redesign--manager .workspace-view-tabs.workspace-view-tabs--desk {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teams-redesign--manager .workspace-view-tabs.workspace-view-tabs--desk button {
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.25;
+    padding: 8px;
+  }
+`;
+  if (source.split(addition).length !== 2) throw new Error("Historical Teams projection requires the exact reviewed desk addition");
+  return source.replace(addition, "");
+}
+
 /**
  * Historical publication fixtures pin the pre-external-assets authoring tool.
  * Project ONLY the two declared descriptor-publication additions out of today's
@@ -12,6 +34,9 @@ export function historicalAuthoringBytes(path: string): Buffer {
   const bytes = readFileSync(path);
   if (path === "client/src/pages/ContinuingEducationCourse.css") {
     return Buffer.from(historicalCeuPresentationSource(path, bytes.toString("utf8")));
+  }
+  if (path === "client/src/styles/TeamsRedesign.css") {
+    return Buffer.from(historicalTeamsPresentationSource(bytes.toString("utf8")));
   }
   if (path !== "scripts/game-authoring/build.ts") return bytes;
   let source = bytes.toString("utf8");

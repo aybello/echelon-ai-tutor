@@ -1,0 +1,62 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { historicalAuthoringBytes, historicalTeamsPresentationSource } from "./historicalAuthoringBaseline";
+import counts from "../../../docs/claude-class34-counts-20261115.json";
+
+const path = "client/src/styles/TeamsRedesign.css";
+const css = readFileSync(path, "utf8");
+const expected = counts.protectedHashes[path];
+const sha = (source: string | Buffer) => createHash("sha256").update(source).digest("hex");
+// Exact lines added by approved visual-only commit 2f831a1c74df5cc29bdb91f428788bfcd96f662c.
+const addition = `  .teams-redesign--manager .workspace-view-tabs.workspace-view-tabs--desk {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teams-redesign--manager .workspace-view-tabs.workspace-view-tabs--desk button {
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.25;
+    padding: 8px;
+  }
+`;
+const error = "Historical Teams projection requires the exact reviewed desk addition";
+
+describe("exact historical Training & Licence Desk presentation projection", () => {
+  it("restores the unchanged original protected hash through the actual authoring reader", () => {
+    expect(expected).toBe("8595ec87e2b2f1606664b14dac9fff6ee1ffed95cb2c858b70e1b75d0f7afa0e");
+    expect(sha(historicalAuthoringBytes(path))).toBe(expected);
+  });
+  it("removes only the exact authorized block", () => {
+    expect(css.split(addition)).toHaveLength(2);
+    const projected = historicalTeamsPresentationSource(css);
+    expect(projected).toBe(css.replace(addition, ""));
+    expect(sha(projected)).toBe(expected);
+  });
+  it("rejects missing or duplicated authorized blocks", () => {
+    expect(() => historicalTeamsPresentationSource(css.replace(addition, ""))).toThrow(error);
+    expect(() => historicalTeamsPresentationSource(css + addition)).toThrow(error);
+  });
+  it("rejects every single-byte alteration of the authorized block", () => {
+    for (let i = 0; i < addition.length; i++) {
+      const altered = addition.slice(0, i) + (addition[i] === "x" ? "y" : "x") + addition.slice(i + 1);
+      expect(() => historicalTeamsPresentationSource(css.replace(addition, altered)), `byte ${i}`).toThrow(error);
+    }
+  });
+  it("keeps unrelated stylesheet mutations and extra altered blocks visible to the original hash", () => {
+    for (const mutated of [
+      css.replace("padding: 12px;", "padding: 13px;"),
+      css + "\n.unapproved { display: none; }\n",
+      css + addition.replace("min-height: 44px", "min-height: 45px"),
+    ]) {
+      expect(mutated).not.toBe(css);
+      expect(sha(historicalTeamsPresentationSource(mutated))).not.toBe(expected);
+    }
+  });
+  it("does not project other protected paths", () => {
+    const other = "client/src/pages/admin.css";
+    expect(historicalAuthoringBytes(other)).toEqual(readFileSync(other));
+  });
+});
