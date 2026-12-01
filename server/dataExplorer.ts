@@ -37,6 +37,24 @@ export const DATA_EXPLORER_EXCLUDED_TABLES = [
   "certificate_alerts",
   "certificate_audit_log",
   "certificate_evidence",
+  // Hiring billing bindings and applicant evidence belong only in dedicated,
+  // organization-scoped flows, never the generic browser dataset catalog.
+  "hiring_orders",
+  "hiring_terms",
+  "hiring_payments",
+  "hiring_events",
+  "recruitment_assessments",
+  "recruitment_assignments",
+  // Desk plans, briefs and full revision snapshots include private manager and
+  // learner context. Keep every related table scoped to the Desk workspace.
+  "managed_desk_accounts",
+  "managed_desk_plans",
+  "managed_desk_tasks",
+  "managed_desk_briefs",
+  "managed_desk_revisions",
+  "managed_desk_feedback",
+  // Private product feedback is not a public review or generic analytics row.
+  "product_pulse_responses",
 ] as const;
 
 /**

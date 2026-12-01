@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { REVENUE_SOURCE_CLASSIFICATIONS } from "../shared/revenueReporting";
 
 /**
  * The admin dashboard once reported all business-to-business revenue as zero.
@@ -36,6 +37,7 @@ const NOT_REVENUE: Record<string, string> = {
     "Staging rows for reconciling payments that already exist elsewhere. Counting them would double count the purchase they describe, which is how a legacy recovery backfill once inflated the figures.",
   teamFlexExtensions:
     "Per-seat price on an extension of an existing team order. The money is recorded on the parent team flex order, which is already counted.",
+  hiringOrders: REVENUE_SOURCE_CLASSIFICATIONS.hiringOrders.reason,
 };
 
 /** Any column that looks like it stores money. */
@@ -60,6 +62,31 @@ function tablesWithMoneyColumns(): string[] {
 }
 
 describe("revenue reporting completeness", () => {
+  it("classifies Hiring's configured price separately from its annual settlement evidence", () => {
+    const sources = REVENUE_SOURCE_CLASSIFICATIONS;
+    expect(sources.hiringOrders).toMatchObject({
+      kind: "configured_price",
+      reportedInAdminTotals: false,
+      amountColumn: "amountCents",
+      receiptSource: "hiringPayments",
+    });
+    expect(sources.hiringPayments).toMatchObject({
+      kind: "settlement_state_only",
+      reportedInAdminTotals: false,
+      amountColumn: null,
+      settlementKey: ["id", "invoiceId", "paymentIntentId"],
+    });
+    // The ledger preserves each renewal and reversal's identity, but does not
+    // persist captured/refunded amounts. Never manufacture cash from the order
+    // price, a current order pointer, an access term, or its default active state.
+    const payments = schema.slice(schema.indexOf("export const hiringPayments ="), schema.indexOf("export const hiringEvents ="));
+    expect(payments).not.toMatch(MONEY_COLUMN);
+    expect(statsSection).not.toMatch(/\.from\(hiring(?:Orders|Payments|Terms)\)/);
+    expect(NOT_REVENUE.hiringOrders).toBe(sources.hiringOrders.reason);
+    expect(sources.hiringPayments.reason).toContain("not included");
+    expect(REVENUE_TABLES).not.toContain("hiringOrders");
+  });
+
   it("reads every table that is treated as revenue", () => {
     for (const table of REVENUE_TABLES) {
       expect(

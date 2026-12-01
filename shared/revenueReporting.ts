@@ -31,6 +31,35 @@
  * a number from the dashboard needs it to be the number in the bank.
  */
 
+/**
+ * Hiring source decision, not a claim that its receipts are already reported.
+ * Checkout writes an order price before payment. invoice.paid/payment_succeeded
+ * and reversals reconcile a separate row for each annual charge, but that row
+ * stores immutable bindings and payment state, NOT captured/refunded amounts.
+ * Neither a default active payment state nor today's order pointer proves cash.
+ *
+ * Amount-based Hiring reporting remains incomplete until durable paid-invoice
+ * and captured-charge amounts, tax/currency, refunds/disputes and exact payment
+ * identity deduplication are available. Never multiply the order price by terms
+ * or infer settlement identity from Stripe identifier substrings for this source.
+ */
+export const REVENUE_SOURCE_CLASSIFICATIONS = {
+  hiringOrders: {
+    kind: "configured_price",
+    reportedInAdminTotals: false,
+    amountColumn: "amountCents",
+    receiptSource: "hiringPayments",
+    reason: "Configured pre-payment order price, not captured receipts. One order can have multiple annual invoices; neither its status nor current payment pointer is a receipts ledger.",
+  },
+  hiringPayments: {
+    kind: "settlement_state_only",
+    reportedInAdminTotals: false,
+    amountColumn: null,
+    settlementKey: ["id", "invoiceId", "paymentIntentId"],
+    reason: "Per-charge annual settlement bindings and refund/dispute state, without captured or refunded amounts. Actual Hiring receipts are not included in current admin totals; durable amount evidence and exact-identity reconciliation are still required, not generic purchases/subscriptions mirroring.",
+  },
+} as const;
+
 /** Domain used by automated checks that write purchase-shaped rows. */
 export const SYNTHETIC_EMAIL_DOMAIN = "@echelon.test";
 

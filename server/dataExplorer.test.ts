@@ -60,6 +60,26 @@ describe("admin Data Explorer catalog", () => {
     }
   });
 
+  it.each([
+    "hiring_orders", "hiring_terms", "hiring_payments", "hiring_events",
+    "recruitment_assessments", "recruitment_assignments",
+    "managed_desk_accounts", "managed_desk_plans", "managed_desk_tasks",
+    "managed_desk_briefs", "managed_desk_revisions", "managed_desk_feedback",
+    "product_pulse_responses",
+  ])("keeps private %s explicitly excluded from generic admin browsing", async tableName => {
+    expect(DATA_EXPLORER_EXCLUDED_TABLES).toContain(tableName);
+    expect(DATA_EXPLORER_DATASETS.some(dataset => dataset.tableName === tableName)).toBe(false);
+    expect(publicDataExplorerCatalog().some(dataset => dataset.tableName === tableName)).toBe(false);
+    const admin = createCaller("admin");
+    // Both storage identifiers and the normal kebab-case dataset key must fail
+    // before a database query, even for an administrator.
+    for (const key of [tableName, tableName.replaceAll("_", "-")]) {
+      expect(getDataExplorerDataset(key)).toBeNull();
+      await expect(admin.getDataExplorerPage({ datasetKey: key, page: 1, pageSize: 25 }))
+        .rejects.toMatchObject({ code: "BAD_REQUEST" });
+    }
+  });
+
   it("omits every protected schema column from every generated statement", () => {
     for (const dataset of DATA_EXPLORER_DATASETS) {
       const classification = getDataExplorerColumnClassification(dataset);
