@@ -81,6 +81,35 @@ def procedures(url: str) -> list[str]:
     return path.split("/api/trpc/", 1)[1].split(",") if "/api/trpc/" in path else []
 
 
+def scoring_succeeded(url: str, status: int, body: Any) -> bool:
+    """Only the exact score slot may prove success, including server correctness."""
+    procs = procedures(url)
+    entries = body if isinstance(body, list) else [body]
+    if not 200 <= status < 300 or procs.count("quiz.logAttempt") != 1 or len(entries) != len(procs):
+        return False
+    entry = entries[procs.index("quiz.logAttempt")]
+    if not isinstance(entry, dict) or "error" in entry:
+        return False
+    data = entry.get("result", {}).get("data", {}).get("json", {})
+    return isinstance(data, dict) and data.get("success") is True and isinstance(data.get("correct"), bool)
+
+
+def anonymous_score_payload(payload: Any) -> bool:
+    # Reject transport credentials at every depth, not a serialized-text heuristic.
+    if isinstance(payload, dict):
+        return all(not (key.lower() in {"email", "accesstoken", "guesttoken", "userid", "studentemail", "authorization", "cookie"} and value)
+                   and anonymous_score_payload(value) for key, value in payload.items())
+    if isinstance(payload, list):
+        return all(anonymous_score_payload(value) for value in payload)
+    return True
+
+
+def literal_name_pattern(text: str) -> re.Pattern:
+    # Playwright serializes Python patterns into /pattern/flags selector syntax.
+    # re.escape does not escape '/', but that selector delimiter must be escaped.
+    return re.compile("^" + re.escape(text).replace("/", r"\/") + "$", re.IGNORECASE)
+
+
 def expected_surface_state(course: dict, surface: str) -> str:
     # Existing pages expose practice to everyone, OIT previews and the free beta.
     # Other mock/flashcard pages use PurchaseGate in their current source.
@@ -175,7 +204,7 @@ class Audit:
                     return "signed-out access gate with a reachable access link"
         return None
 
-    async def await_surface(self, page: Any, surface: str) -> str:
+    async def await_surface(self, page: Any, surface: str, *, actionable: bool = True) -> str:
         selectors = {
             "quiz": '[data-testid="practice-question"],h2',
             "mock": '.mes-start-button,h2',
@@ -216,7 +245,8 @@ class Audit:
             await expect(choose).to_be_visible()
             await expect(choose).to_be_disabled()
             await expect(page.get_by_role("button", name="Confirm Answer", exact=True)).to_have_count(0)
-            await options.first.click(trial=True)
+            if actionable:
+                await options.first.click(trial=True)
         elif surface == "mock":
             start = page.locator(".mes-start-button")
             await expect(start).to_be_enabled()
@@ -259,11 +289,7 @@ class Audit:
                 await confirm.click()
             scoring = await scored.value
             body = await scoring.json()
-            entries = body if isinstance(body, list) else [body]
-            if scoring.status >= 400 or not any(
-                entry.get("result", {}).get("data", {}).get("json", {}).get("success") is True
-                for entry in entries if isinstance(entry, dict)
-            ):
+            if not scoring_succeeded(scoring.url, scoring.status, body):
                 raise AssertionError("Anonymous practice scoring did not return success")
             explanation = page.locator(".practice-explanation")
             await expect(explanation).to_be_visible()
@@ -310,7 +336,7 @@ class Audit:
     def tutor(self, path: str) -> Callable:
         async def check(page: Any) -> dict[str, Any]:
             await self.goto(page, path + ("&" if "?" in path else "?") + "panel=tutor")
-            if await self.await_surface(page, "quiz") == "gate":
+            if await self.await_surface(page, "quiz", actionable=False) == "gate":
                 raise ExpectedAuthGate("Signed-out authentication gate is expected; tutor UI requires authentication")
             panel = page.get_by_role("complementary", name="AI Tutor", exact=True)
             await self.in_view(page, panel, "Tutor panel")
@@ -336,6 +362,9 @@ class Audit:
             await expect(panel).to_have_count(0)
             if "panel=tutor" in page.url:
                 raise AssertionError("Escape closed tutor but left its reopening URL parameter")
+            # The open mobile Tutor is the active surface. Verify the quiz's
+            # hit target after closing it, rather than clicking through it.
+            await self.await_surface(page, "quiz")
             return {"detail": "Four quick prompts have reachable centres; panel, composer and Send fit viewport; Escape closes and removes deep-link parameter. No prompt or Send invoked",
                     "promptHitTargets": sizes, "depth": "tutor-ui-only-no-llm"}
         return check
@@ -481,7 +510,7 @@ class Audit:
         # Job-card feeds may title-case words that the dialog renders in
         # sentence case. Keep the full accessible-name assertion while
         # treating capitalization as presentation, not a route failure.
-        dialog = page.get_by_role("dialog", name=re.compile(rf"^{re.escape(title)}$", re.IGNORECASE))
+        dialog = page.get_by_role("dialog", name=literal_name_pattern(title))
         await expect(dialog).to_be_visible()
         await expect(dialog).to_have_attribute("aria-modal", "true")
         await page.wait_for_function("() => document.querySelector('[role=dialog]')?.contains(document.activeElement)")
@@ -612,6 +641,70 @@ class Audit:
         except Exception:
             return None
 
+    async def safety_request(self, route: Any, runtime: dict, guarded: set[str]) -> None:
+        request = route.request
+        procs = procedures(request.url)
+        is_first = urlsplit(request.url).netloc == self.origin
+
+        def blocked(procedures_: list[str], *, expected: bool) -> None:
+            guarded.add(request.url)
+            runtime["safetyBlockedRequests"].append({"url": safe_url(request.url),
+                "method": request.method, "expectedBackground": expected, "procedures": procedures_})
+
+        if telemetry_destination(request.url):
+            blocked(procs, expected=True)
+            await route.abort("blockedbyclient")
+            return
+        # A fresh anonymous context must never forward a cookie/authorization or
+        # identity-bearing score. Only the source-verified guest branch is safe.
+        guest_score = False
+        payload = None
+        if is_first and request.method == "POST" and "quiz.logAttempt" in procs:
+            try:
+                payload = request.post_data_json
+                headers = request.headers
+                guest_score = (not headers.get("cookie") and not headers.get("authorization") and
+                    isinstance(payload, dict) and anonymous_score_payload(payload))
+                if "batch=1" in urlsplit(request.url).query:
+                    guest_score = guest_score and set(payload) == {str(i) for i in range(len(procs))} and all(
+                        isinstance(payload[str(i)], dict) and isinstance(payload[str(i)].get("json"), dict)
+                        for i in range(len(procs)))
+                else:
+                    guest_score = guest_score and procs == ["quiz.logAttempt"] and isinstance(payload.get("json"), dict)
+            except Exception:
+                guest_score = False
+        # Preserve real tRPC batching without ever sending optional activity
+        # writes. The score subrequest alone reaches the server; the original
+        # response slots are reassembled with explicit FORBIDDEN telemetry errors.
+        split_score = (guest_score and len(procs) > 1 and procs.count("quiz.logAttempt") == 1 and
+                       all(p in {"quiz.logAttempt", "assessmentActivity.resume"} for p in procs))
+        if split_score:
+            blocked([p for p in procs if p != "quiz.logAttempt"], expected=True)
+            target = urlsplit(request.url)
+            score_url = target._replace(path="/api/trpc/quiz.logAttempt", query="batch=1").geturl()
+            upstream = await route.fetch(url=score_url,
+                post_data=json.dumps({"0": payload[str(procs.index("quiz.logAttempt"))]}), max_redirects=0)
+            real = await upstream.json()
+            if not isinstance(real, list) or len(real) != 1 or not isinstance(real[0], dict):
+                raise AssertionError("Unknown server scoring response shape; no score proof")
+            entries = [real[0] if p == "quiz.logAttempt" else {"error": {"json": {
+                "message": "Optional activity write blocked by anonymous product audit",
+                "code": -32003, "data": {"code": "FORBIDDEN", "httpStatus": 403, "path": p}}}} for p in procs]
+            await route.fulfill(status=207 if 200 <= upstream.status < 300 else upstream.status,
+                                content_type="application/json", body=json.dumps(entries))
+            return
+        guest_score = guest_score and procs == ["quiz.logAttempt"]
+        dangerous = any(re.search(r"(?i)(tutor\.(?:chat|saveSession)|create.*checkout|createOrder|"
+            r"requestOtp|sendOtp|sendCode|contact\.|municipal\.request|"
+            r"mock(?:Exam)?\.(?:start|submit|finish)|exam\.(?:start|submit))", p) for p in procs)
+        if not guest_score and (request.method not in {"GET", "HEAD", "OPTIONS"} or dangerous):
+            expected = expected_background_write(is_first, procs) or (is_first and procs == ["assessmentActivity.resume"])
+            blocked(procs, expected=expected)
+            await route.fulfill(status=403, content_type="application/json",
+                                body='{"error":"Blocked by anonymous product audit safety policy"}')
+            return
+        await route.continue_()
+
     async def run_task(self, task: Task, semaphore: asyncio.Semaphore) -> None:
         async with semaphore:
             start = time.monotonic()
@@ -631,41 +724,7 @@ class Audit:
             cancelled = False
 
             async def safety(route: Any) -> None:
-                request = route.request
-                procs = procedures(request.url)
-                is_first = urlsplit(request.url).netloc == self.origin
-                if telemetry_destination(request.url):
-                    guarded.add(request.url)
-                    runtime["safetyBlockedRequests"].append({"url": safe_url(request.url),
-                        "method": request.method, "expectedBackground": True})
-                    await route.abort("blockedbyclient")
-                    return
-                # Source contract: quizRouter.logAttempt returns scored success
-                # before inserting history when no verified identity is present.
-                # These fresh contexts never authenticate or inject access data.
-                guest_score = is_first and procs == ["quiz.logAttempt"] and request.method == "POST"
-                if guest_score:
-                    try:
-                        payload = request.post_data_json
-                        serialized = json.dumps(payload)
-                        if re.search(r'"(?:email|accessToken|guestToken)"\s*:\s*"[^\"]+', serialized):
-                            guest_score = False
-                    except Exception:
-                        guest_score = False
-                dangerous = any(re.search(r"(?i)(tutor\.(?:chat|saveSession)|create.*checkout|createOrder|"
-                    r"requestOtp|sendOtp|sendCode|contact\.|municipal\.request|"
-                    r"mock(?:Exam)?\.(?:start|submit|finish)|exam\.(?:start|submit))", p) for p in procs)
-                if not guest_score and (request.method not in {"GET", "HEAD", "OPTIONS"} or dangerous):
-                    guarded.add(request.url)
-                    expected = expected_background_write(is_first, procs)
-                    runtime["safetyBlockedRequests"].append({"url": safe_url(request.url),
-                        "method": request.method, "expectedBackground": expected})
-                    # Fail closed without faking a successful API result. Never
-                    # send these writes to production, including training records.
-                    await route.fulfill(status=403, content_type="application/json",
-                                        body='{"error":"Blocked by anonymous product audit safety policy"}')
-                    return
-                await route.continue_()
+                await self.safety_request(route, runtime, guarded)
 
             def pageerror(error: Any) -> None:
                 if not finishing:
@@ -770,7 +829,7 @@ class Audit:
             "safety": {"anonymousFreshContexts": True, "noInjectedIdentityOrEntitlements": True,
                        "firstPartyWritesDeniedExceptAnonymousPracticeScoring": True, "tutorLlmInvoked": False,
                        "mockExamsStarted": False, "formsSubmitted": False,
-                       "note": "Only quiz.logAttempt is allowed: its source-verified guest branch scores without saving learner history. All other first-party writes, including background telemetry/training, are denied and enumerated. No success response is fabricated. Screenshots contain public anonymous UI with inputs masked."},
+                       "note": "Only quiz.logAttempt is allowed: its source-verified guest branch scores without saving learner history. All other first-party writes, including background telemetry/training, are denied and enumerated. Mixed resume/score batches forward only anonymous scoring and preserve the real server score slot alongside explicit telemetry errors. No success response is fabricated. Screenshots contain public anonymous UI with inputs masked."},
             "summary": {status: counts[status] for status in ["pass", "expected_auth_gate", "fail", "warn", "blocked", "skipped"]},
             "results": self.results}
         temporary = self.output / "product-journeys.json.tmp"

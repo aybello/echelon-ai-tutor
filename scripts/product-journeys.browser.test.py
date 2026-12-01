@@ -4,6 +4,7 @@
 No app server, credentials, production traffic, access fabrication or package install.
 Run after building the current UI separately; assets are read-only from dist/public.
 """
+import asyncio
 import importlib.util
 import json
 import mimetypes
@@ -78,7 +79,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                         value = {"questions": [], "total": 0}
                     elif proc == "quiz.logAttempt":
                         # Local synthetic success only; no request is continued.
-                        value = {"success": True}
+                        value = {"success": True, "correct": False}
                     else:
                         await route.fulfill(status=403, content_type="application/json", body='{"error":"Unknown fixture procedure"}')
                         return
@@ -146,6 +147,93 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 try:
                     result = await self.audit.formulas(page)
                     self.assertEqual(result["depth"], "formula-render-expand-scroll")
+                finally:
+                    await page.context.close()
+
+    async def test_jobs_full_name_locator_accepts_slash_and_literal_regex_characters(self):
+        page = await self.page("desktop")
+        try:
+            title = "Operator (Distribution/Collection) [II]+?"
+            await page.set_content(f'<div role="dialog" aria-label="{title.lower()}">Synthetic job detail</div>')
+            await expect(page.get_by_role("dialog", name=module.literal_name_pattern(title))).to_be_visible()
+            self.assertEqual(await page.get_by_role("dialog", name=module.literal_name_pattern("Operator")).count(), 0)
+        finally:
+            await page.context.close()
+
+    async def test_mixed_batch_reaches_only_real_loopback_scoring_and_preserves_failure(self):
+        received = []
+        fail_score = False
+
+        async def serve(reader, writer):
+            try:
+                header = (await reader.readuntil(b"\r\n\r\n")).decode()
+            except asyncio.IncompleteReadError as error:
+                # Chromium may open and close a speculative connection without
+                # sending a request. A partial HTTP request is still a failure.
+                writer.close()
+                await writer.wait_closed()
+                if error.partial:
+                    raise
+                return
+            size = next(int(line.split(":", 1)[1]) for line in header.split("\r\n")
+                        if line.lower().startswith("content-length:"))
+            received.append((header.split("\r\n")[0], json.loads(await reader.readexactly(size))))
+            value = {"result": {"data": {"json": {"success": not fail_score, "correct": False}}}}
+            body = json.dumps([value]).encode()
+            writer.write(f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
+            await writer.drain()
+            writer.close()
+            await writer.wait_closed()
+
+        server = await asyncio.start_server(serve, "127.0.0.1", 0)
+        origin = "http://127.0.0.1:" + str(server.sockets[0].getsockname()[1])
+        self.audit.base = origin
+        self.audit.origin = module.urlsplit(origin).netloc
+        runtime = {"safetyBlockedRequests": []}
+        context = await self.browser.new_context(service_workers="block")
+
+        async def intercept(route):
+            if module.procedures(route.request.url):
+                await self.audit.safety_request(route, runtime, set())
+            else:
+                await route.fulfill(content_type="text/html", body="<p>Isolated batch transport fixture</p>")
+
+        await context.route("**/*", intercept)
+        page = await context.new_page()
+        url = origin + "/api/trpc/assessmentActivity.resume,quiz.logAttempt?batch=1"
+        payload = {"0": {"json": {"capability": "synthetic-activity"}}, "1": {"json": {
+            "questionId": 12, "bankKey": "oit", "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}}
+        try:
+            await page.goto(origin)
+            for failed in (False, True):
+                fail_score = failed
+                reply = await page.evaluate("""async ({url, payload}) => {
+                    const r = await fetch(url, {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+                    return {status:r.status,body:await r.json()};
+                }""", {"url": url, "payload": payload})
+                self.assertEqual(reply["status"], 207)
+                self.assertIn("error", reply["body"][0])
+                self.assertEqual(reply["body"][1]["result"]["data"]["json"], {"success": not failed, "correct": False})
+                self.assertEqual(module.scoring_succeeded(url, reply["status"], reply["body"]), not failed)
+            self.assertEqual(len(received), 2)
+            for request_line, forwarded in received:
+                self.assertEqual(request_line, "POST /api/trpc/quiz.logAttempt?batch=1 HTTP/1.1")
+                self.assertEqual(forwarded, {"0": payload["1"]})
+            self.assertEqual(len(runtime["safetyBlockedRequests"]), 2)
+        finally:
+            await context.close()
+            server.close()
+            await server.wait_closed()
+
+    async def test_tutor_checks_its_own_controls_without_trial_clicking_underlying_question(self):
+        for viewport in module.VIEWPORTS:
+            with self.subTest(viewport=viewport):
+                page = await self.page(viewport)
+                try:
+                    result = await self.audit.tutor("/quiz")(page)
+                    self.assertEqual(result["depth"], "tutor-ui-only-no-llm")
+                    self.assertFalse(any("tutor.chat" in module.procedures(url)
+                        for _, url in self.calls[page]))
                 finally:
                     await page.context.close()
 

@@ -103,6 +103,15 @@ describe("daily audit test isolation and full JSON evidence", () => {
     expect(args).not.toContain("--exclude");
     expect(() => isolatedVitestArgs("/repo", "/config", [], "/report", selectors.slice(1))).toThrow();
   });
+  it("streams bounded suite progress without replacing the complete JSON evidence", () => {
+    for (const selectors of [null, ["server/interactiveContent/engine", "server/interactiveRouter.test.ts", "server/interactiveProgress.router.test.ts"]]) {
+      const args = isolatedVitestArgs("/repo", "/config", [], "/report", selectors);
+      expect(args).toContain("--reporter=default");
+      expect(args).toContain("--reporter=json");
+      expect(args).toContain("--outputFile.json=/report");
+      expect(args).not.toContain("--outputFile=/report");
+    }
+  });
   it.each([
     ["missing group", "      - name: Engine and interactive router tests (one bounded worker)", "      - name: Removed engine tests"],
     ["missing engine directory", "          server/interactiveContent/engine\n", ""],

@@ -362,16 +362,26 @@ describe("InteractiveDrill in an isolated browser", () => {
 
   it("does not use a fixed positional matching shortcut across boards", async () => {
     const orders: string[] = [];
-    for (let i = 0; i < 8; i++) {
-      await withDrill(async page => {
-        orders.push((await page.getByRole("group", { name: "Second items" }).getByRole("button").allTextContents()).join("|"));
-      }, [{ id: `board-${i}`, mode: "speed-match", prompt: "Synthetic board", pairs: [
+    // Exercise all eight real boards in one mounted drill. Creating/closing a
+    // browser context per board spent most of the 5s test budget on setup and
+    // allTextContents() could read before React committed the initial board.
+    const boards = Array.from({ length: 8 }, (_, i) => ({
+      id: `board-${i}`, mode: "speed-match", prompt: `Synthetic board ${i}`, pairs: [
         { id: "a", left: "Left A", right: "Right A" },
         { id: "b", left: "Left B", right: "Right B" },
         { id: "c", left: "Left C", right: "Right C" },
         { id: "d", left: "Left D", right: "Right D" },
-      ] }]);
-    }
+      ],
+    }));
+    await withDrill(async page => {
+      for (let i = 0; i < boards.length; i++) {
+        await expectHeading(page, boards[i].prompt);
+        const labels = await page.getByRole("group", { name: "Second items" }).getByRole("button").allTextContents();
+        expect([...labels].sort()).toEqual(["Right A", "Right B", "Right C", "Right D"]);
+        orders.push(labels.join("|"));
+        if (i < boards.length - 1) await button(page, "Next activity →").press("Enter");
+      }
+    }, boards);
     expect(new Set(orders).size).toBeGreaterThan(2);
     expect(orders.some(order => order !== "Right B|Right C|Right D|Right A")).toBe(true);
   });

@@ -153,7 +153,7 @@ export function isolatedVitestArgs(root, configPath, excludes, reportPath, engin
   }
   return [...(engineSelectors ? ["--max-old-space-size=8192"] : []), "--require", resolve(root, "scripts/test-safety.cjs"), "--import", "tsx", resolve(root, "node_modules/vitest/vitest.mjs"),
     "run", "--config", configPath, "--maxWorkers", engineSelectors ? "1" : "2", "--minWorkers", "1", ...(engineSelectors ?? []), ...excludes.flatMap(pattern => ["--exclude", pattern]),
-    "--reporter=json", `--outputFile=${reportPath}`];
+    "--reporter=default", "--reporter=json", `--outputFile.json=${reportPath}`];
 }
 
 /** Stream complete logs to disk, keep only a bounded tail in memory, and finish timeout cleanup before resolving. */

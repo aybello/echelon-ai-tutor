@@ -137,5 +137,79 @@ class CoverageTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(report["summary"]["fail"], 1)
 
 
+class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
+    def route(self, procs=None, payload=None, headers=None):
+        procs = procs or ["assessmentActivity.resume", "quiz.logAttempt"]
+        request = SimpleNamespace(url="http://offline.test/api/trpc/" + ",".join(procs) + "?batch=1",
+            method="POST", headers=headers or {}, post_data_json=payload if payload is not None else {
+                "0": {"json": {"sessionId": "synthetic-session", "capability": "synthetic-capability"}},
+                "1": {"json": {"questionId": 12, "selectedIndex": 1, "bankKey": "oit", "attemptToken": "synthetic-receipt"}}})
+        score = {"result": {"data": {"json": {"success": True, "correct": False}}}}
+        response = SimpleNamespace(status=200, json=AsyncMock(return_value=[score]))
+        return SimpleNamespace(request=request, fetch=AsyncMock(return_value=response),
+            fulfill=AsyncMock(), continue_=AsyncMock(), abort=AsyncMock()), score
+
+    async def test_mixed_batch_forwards_only_guest_score_and_preserves_real_result(self):
+        with tempfile.TemporaryDirectory() as output:
+            audit, _ = CoverageTests().make_audit(output)
+            route, score = self.route()
+            runtime = {"safetyBlockedRequests": []}
+            await audit.safety_request(route, runtime, set())
+            route.continue_.assert_not_awaited()
+            route.fetch.assert_awaited_once()
+            forwarded = route.fetch.call_args.kwargs
+            self.assertEqual(module.procedures(forwarded["url"]), ["quiz.logAttempt"])
+            self.assertEqual(json.loads(forwarded["post_data"]), {"0": route.request.post_data_json["1"]})
+            self.assertEqual(forwarded["max_redirects"], 0)
+            body = json.loads(route.fulfill.call_args.kwargs["body"])
+            self.assertIn("error", body[0])
+            self.assertEqual(body[1], score)
+            self.assertTrue(runtime["safetyBlockedRequests"][0]["expectedBackground"])
+
+    async def test_identity_unknown_writes_and_malformed_batches_never_forward(self):
+        for change in ["identity", "guest", "auth", "cookie", "unknown", "external", "duplicate", "shape", "extra", "nested"]:
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as output:
+                audit, _ = CoverageTests().make_audit(output)
+                route, _ = self.route()
+                if change == "identity": route.request.post_data_json["1"]["json"]["accessToken"] = "not-guest"
+                if change == "guest": route.request.post_data_json["1"]["json"]["guestToken"] = "not-guest"
+                if change == "nested": route.request.post_data_json["1"]["json"]["extra"] = {"email": "not-a-guest"}
+                if change in {"auth", "cookie"}: route.request.headers = {"authorization" if change == "auth" else "cookie": "not-guest"}
+                if change == "unknown": route.request.url = route.request.url.replace("assessmentActivity.resume", "customer.update")
+                if change == "external": route.request.url = route.request.url.replace("offline.test", "not-allowed.test")
+                if change == "duplicate": route.request.url = route.request.url.replace("assessmentActivity.resume", "quiz.logAttempt")
+                if change == "shape": route.request.post_data_json = []
+                if change == "extra": route.request.post_data_json["2"] = {"json": {"x": 1}}
+                await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+                route.fetch.assert_not_awaited()
+                route.continue_.assert_not_awaited()
+                self.assertEqual(route.fulfill.call_args.kwargs["status"], 403)
+
+    async def test_reversed_batch_keeps_score_in_original_slot_without_inventing_success(self):
+        with tempfile.TemporaryDirectory() as output:
+            audit, _ = CoverageTests().make_audit(output)
+            route, _ = self.route()
+            route.request.url = route.request.url.replace("assessmentActivity.resume,quiz.logAttempt", "quiz.logAttempt,assessmentActivity.resume")
+            data = route.request.post_data_json
+            route.request.post_data_json = {"0": data["1"], "1": data["0"]}
+            failure = {"error": {"json": {"message": "Server rejected receipt", "data": {"code": "FORBIDDEN"}}}}
+            route.fetch.return_value.status = 403
+            route.fetch.return_value.json.return_value = [failure]
+            await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+            body = json.loads(route.fulfill.call_args.kwargs["body"])
+            self.assertEqual(body[0], failure)
+            self.assertFalse(module.scoring_succeeded(route.request.url, 207, body))
+
+    def test_score_proof_must_belong_to_exact_scoring_slot_and_include_server_correctness(self):
+        url = "http://offline.test/api/trpc/assessmentActivity.resume,quiz.logAttempt?batch=1"
+        success = {"result": {"data": {"json": {"success": True, "correct": False}}}}
+        error = {"error": {"json": {"message": "denied"}}}
+        self.assertTrue(module.scoring_succeeded(url, 207, [error, success]))
+        self.assertFalse(module.scoring_succeeded(url, 207, [success, error]))
+        self.assertFalse(module.scoring_succeeded(url, 403, [error, success]))
+        self.assertFalse(module.scoring_succeeded(url, 200, [success]))
+        self.assertFalse(module.scoring_succeeded(url, 200, [error, {"result": {"data": {"json": {"success": True}}}}]))
+
+
 if __name__ == "__main__":
     unittest.main()
