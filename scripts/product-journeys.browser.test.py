@@ -173,7 +173,13 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(query=query):
                 await self.loopback_score(denied_query=query)
 
-    async def loopback_score(self, *, cookie=False, denied_query=None, reduced_headers=True):
+    async def test_singleton_original_media_type_blocks_plain_text_before_upstream(self):
+        for media_type in ("text/plain", "application/json"):
+            with self.subTest(media_type=media_type):
+                await self.loopback_score(singleton_media_type=media_type)
+
+    async def loopback_score(self, *, cookie=False, denied_query=None, reduced_headers=True,
+                             singleton_media_type=None):
         received = []
         received_headers = []
         fail_score = False
@@ -195,7 +201,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                                      for line in header.split("\r\n")[1:] if ":" in line})
             received.append((header.split("\r\n")[0], json.loads(await reader.readexactly(size))))
             value = {"result": {"data": {"json": {"success": not fail_score, "correct": False}}}}
-            body = json.dumps([value]).encode()
+            body = json.dumps(value if singleton_media_type else [value]).encode()
             writer.write(f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
             await writer.drain()
             writer.close()
@@ -232,6 +238,24 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             if cookie:
                 await context.add_cookies([{"name": "harmless_fixture", "value": "synthetic-only", "url": origin, "httpOnly": True}])
             await page.goto(origin)
+            if singleton_media_type is not None:
+                singleton_url = origin + "/api/trpc/quiz.logAttempt"
+                singleton_payload = payload["1"]
+                reply = await page.evaluate("""async ({url, payload, mediaType}) => {
+                    const r = await fetch(url, {method:'POST',headers:{'content-type':mediaType},body:JSON.stringify(payload)});
+                    return {status:r.status,body:await r.json()};
+                }""", {"url": singleton_url, "payload": singleton_payload, "mediaType": singleton_media_type})
+                allowed = singleton_media_type == "application/json"
+                self.assertEqual(reply["status"], 200 if allowed else 403)
+                self.assertEqual(len(received), 1 if allowed else 0, "Unexpected upstreamPosts count")
+                self.assertEqual(module.scoring_succeeded(singleton_url, reply["status"], reply["body"]), allowed)
+                if allowed:
+                    self.assertEqual(received[0], ("POST /api/trpc/quiz.logAttempt HTTP/1.1", singleton_payload))
+                    self.assertEqual(set(received_headers[0]), {"host", "accept-encoding", "content-length", "content-type", "accept"})
+                    self.assertEqual(received_headers[0]["content-type"], "application/json")
+                    self.assertEqual(received_headers[0]["accept"], "application/json")
+                print(json.dumps({"mediaType": singleton_media_type, "status": reply["status"], "upstreamPosts": len(received)}), flush=True)
+                return
             if cookie or denied_query is not None:
                 denied_url = url if denied_query is None else url.split("?", 1)[0] + "?" + denied_query
                 reply = await page.evaluate("""async ({url, payload}) => {

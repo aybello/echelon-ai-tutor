@@ -141,7 +141,7 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
     def route(self, procs=None, payload=None, headers=None):
         procs = procs or ["assessmentActivity.resume", "quiz.logAttempt"]
         request = SimpleNamespace(url="http://offline.test/api/trpc/" + ",".join(procs) + "?batch=1",
-            method="POST", headers=headers or {}, post_data_json=payload if payload is not None else {
+            method="POST", headers={"content-type": "application/json"} if headers is None else headers, post_data_json=payload if payload is not None else {
                 "0": {"json": {"sessionId": "synthetic-session", "capability": "synthetic-capability"}},
                 "1": {"json": {"questionId": 12, "selectedIndex": 1, "bankKey": "oit", "attemptToken": "synthetic-receipt"}}})
         score = {"result": {"data": {"json": {"success": True, "correct": False}}}}
@@ -197,6 +197,26 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
                 route.fetch.assert_not_awaited()
                 self.assertEqual(json.loads(route.fulfill.call_args.kwargs["body"]), real)
                 self.assertTrue(module.scoring_succeeded(route.request.url, 200, real))
+
+    async def test_original_content_type_required_before_forwarding_parsed_singleton(self):
+        for media_type in (None, "text/plain", "application/x-www-form-urlencoded", "application/jsonp",
+                           "application/json", "application/json; charset=utf-8"):
+            with self.subTest(media_type=media_type), tempfile.TemporaryDirectory() as output:
+                audit, _ = CoverageTests().make_audit(output)
+                payload = {"json": {"questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}
+                headers = {} if media_type is None else {"Content-Type": media_type}
+                route, score = self.route(procs=["quiz.logAttempt"], payload=payload, headers=headers)
+                route.request.url = route.request.url.split("?", 1)[0]
+                audit.forward_score = AsyncMock(return_value=(200, score))
+                await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+                if media_type in {"application/json", "application/json; charset=utf-8"}:
+                    audit.forward_score.assert_awaited_once_with(route.request.url, payload)
+                    self.assertEqual(route.fulfill.call_args.kwargs["status"], 200)
+                else:
+                    audit.forward_score.assert_not_awaited()
+                    self.assertEqual(route.fulfill.call_args.kwargs["status"], 403)
+                route.fetch.assert_not_awaited()
+                route.continue_.assert_not_awaited()
 
     async def test_direct_transport_has_only_fixed_headers_and_never_follows_redirects(self):
         with tempfile.TemporaryDirectory() as output:

@@ -103,6 +103,10 @@ def anonymous_score_headers(headers: dict[str, str]) -> bool:
               "content-type", "host", "origin", "referer", "user-agent", "priority",
               "sec-ch-ua", "sec-ch-ua-mobile", "sec-ch-ua-platform", "sec-fetch-dest",
               "sec-fetch-mode", "sec-fetch-site"}
+    # Parsed JSON alone is not proof: Playwright also parses text/plain bodies.
+    media_types = [value for key, value in headers.items() if key.lower() == "content-type"]
+    if len(media_types) != 1 or media_types[0].split(";", 1)[0].strip() != "application/json":
+        return False
     return all(key.lower() in public or
                (key.lower() == "x-echelon-activity" and value in {"allowed", "denied"})
                for key, value in headers.items())
