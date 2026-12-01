@@ -11,7 +11,10 @@ import { appRouter } from "./routers";
 import { studentProfiles } from "../drizzle/schema";
 import type { TrpcContext } from "./_core/context";
 
-vi.mock("./_core/accessService", () => ({ resolveAccessForRequest: vi.fn().mockResolvedValue(true) }));
+vi.mock("./_core/accessService", async importOriginal => ({
+  ...await importOriginal<typeof import("./_core/accessService")>(),
+  resolveAccessForRequest: vi.fn().mockResolvedValue(true),
+}));
 vi.mock("./db", () => ({ getDb: vi.fn() }));
 vi.mock("./_core/learningIdentity", () => ({
   resolveLearningIdentity: vi.fn().mockResolvedValue({
