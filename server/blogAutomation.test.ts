@@ -6,6 +6,7 @@ import {
   fetchOfficialSource,
   runBlogAutomation,
   sanitizeGeneratedHtml,
+  validateArticle,
   type BlogAutomationDependencies,
   type BlogPostInsert,
   type GeneratedArticle,
@@ -53,6 +54,22 @@ function dependencies(overrides: Partial<BlogAutomationDependencies> = {}) {
 }
 
 describe("weekly blog automation", () => {
+  describe.each(["missing", "invented"])("terminal validation with %s links", links => {
+    it.each(["duplicate title", "unsafe markup", "malformed article", "short article", "missing headings"])("rejects %s before classifying link repair", defect => {
+      const draft = validArticle();
+      draft.content = links === "missing" ? draft.content.replace(/<a\b[^>]*>(.*?)<\/a>/g, "$1")
+        : draft.content.replace(BLOG_TOPICS[0].internalLinks[0].href, "/invented-fixture-route");
+      if (defect === "unsafe markup") draft.content += "<script>fixture()</script>";
+      if (defect === "malformed article") draft.title = "";
+      if (defect === "short article") draft.content = draft.content.replace(/<p>Operators need[\s\S]*?<\/p>/g, `<p>${"Longfixtureword ".repeat(12)}</p>`);
+      if (defect === "missing headings") draft.content = draft.content.replace(/<\/?h2>/g, "");
+      const expected: Record<string, string> = {
+        "duplicate title": "too similar to an existing article", "unsafe markup": "prohibited HTML element",
+        "malformed article": "too_small", "short article": "shorter than 700 words", "missing headings": "at least 4 section headings",
+      };
+      expect(() => validateArticle(draft, BLOG_TOPICS[0], defect === "duplicate title" ? [draft.title] : [])).toThrow(expected[defect]);
+    });
+  });
   it("researches, independently reviews, and publishes an approved article", async () => {
     const { deps, inserted } = dependencies();
     const result = await runBlogAutomation(deps);

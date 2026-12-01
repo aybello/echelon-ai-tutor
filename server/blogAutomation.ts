@@ -598,6 +598,12 @@ export function validateArticle(
   }
   if (/<h1>/i.test(content))
     throw new Error("Generated article must not contain an H1");
+  // Link repair is allowed only after every terminal validation has passed.
+  if (
+    existingTitles.some(title => titleSimilarity(title, article.title) >= 0.7)
+  ) {
+    throw new Error("Generated title is too similar to an existing article");
+  }
   const articleLinks = [...content.matchAll(/href="([^"]+)"/g)].map(
     match => match[1]
   );
@@ -608,11 +614,6 @@ export function validateArticle(
     articleLinks.some(link => !allowedLinks.has(link))
   ) {
     throw new BlogArticleLinkError();
-  }
-  if (
-    existingTitles.some(title => titleSimilarity(title, article.title) >= 0.7)
-  ) {
-    throw new Error("Generated title is too similar to an existing article");
   }
   return { ...article, content };
 }

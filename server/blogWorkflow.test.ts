@@ -53,6 +53,26 @@ describe("durable blog workflow", () => {
     expect(h.deps.submit).toHaveBeenCalledTimes(2);
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
   });
+  it.each(["missing", "invented"])("rejects %s links combined with a duplicate title without allowing a paid revision", async defect => {
+    const draft = article();
+    draft.content = defect === "missing" ? draft.content.replace(/<a\b[^>]*>(.*?)<\/a>/g, "$1")
+      : draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
+    vi.mocked(h.deps.listPosts).mockResolvedValue([{ slug: "duplicate-fixture", title: draft.title, tags: null, createdAt: NOW }]);
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    const result = await advanceBlogWorkflow(h.deps);
+    const next = await advanceBlogWorkflow(h.deps);
+    expect({ result, next, submissions: vi.mocked(h.deps.submit).mock.calls.length }).toMatchObject({
+      result: { ok: false, action: "failed", phase: "draft-poll" }, next: { action: "idle" }, submissions: 0,
+    });
+    expect(h.progress).toMatchObject({ phase: "draft-poll", revision: 0, responseId: "resp_original" });
+    expect(h.progress.article).toBeUndefined();
+    expect(h.claim.fail).toHaveBeenCalledOnce();
+    expect(h.claim.retry).not.toHaveBeenCalled();
+    expect(h.claim.checkpoint).not.toHaveBeenCalled();
+    expect(h.claim.save).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+  });
   it("preserves committed publication if the owner notification fails", async () => {
     const h = harness({ phase: "publish", revision: 0, topic, research, article: article(), approved: true });
     h.deps.notify = vi.fn().mockRejectedValue(new Error("Notice unavailable"));
