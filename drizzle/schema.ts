@@ -1966,7 +1966,7 @@ export const hiringOrders = mysqlTable("hiring_orders", {
   currency: varchar("currency", { length: 3 }).notNull(), status: varchar("status", { length: 32 }).notNull().default("pending"), paymentState: varchar("paymentState", { length: 32 }).notNull().default("active"),
   paymentChargeId: varchar("paymentChargeId", { length: 128 }), renewalCancelled: boolean("renewalCancelled").notNull().default(false),
   ownerEmail: varchar("ownerEmail", { length: 320 }).notNull(), createdAtMs: bigint("createdAtMs", { mode: "number" }).notNull(),
-});
+}, (t) => [index("hiring_orders_org_idx").on(t.orgId)]);
 export const hiringTerms = mysqlTable("hiring_terms", {
   id: varchar("id", { length: 36 }).primaryKey(), orgId: int("orgId").notNull(), basis: varchar("basis", { length: 16 }).notNull(),
   sourceInvoiceId: varchar("sourceInvoiceId", { length: 128 }).unique(), sourcePilotId: varchar("sourcePilotId", { length: 128 }).unique(),
@@ -1975,7 +1975,12 @@ export const hiringTerms = mysqlTable("hiring_terms", {
   startsAtMs: bigint("startsAtMs", { mode: "number" }).notNull(), endsAtMs: bigint("endsAtMs", { mode: "number" }).notNull(),
   quota: int("quota").notNull(), used: int("used").notNull().default(0), state: varchar("state", { length: 32 }).notNull().default("active"),
   paymentState: varchar("paymentState", { length: 32 }).notNull().default("active"), createdByEmail: varchar("createdByEmail", { length: 320 }).notNull(),
-}, (t) => [uniqueIndex("hiring_terms_subscription_period_unique").on(t.sourceSubscriptionId, t.startsAtMs, t.endsAtMs)]);
+}, (t) => [
+  uniqueIndex("hiring_terms_subscription_period_unique").on(t.sourceSubscriptionId, t.startsAtMs, t.endsAtMs),
+  index("hiring_terms_subscription_idx").on(t.sourceSubscriptionId),
+  index("hiring_terms_payment_intent_idx").on(t.sourcePaymentIntentId),
+  index("hiring_terms_org_period_idx").on(t.orgId, t.startsAtMs, t.endsAtMs),
+]);
 /** Each annual charge keeps its own immutable binding and adverse evidence. */
 export const hiringPayments = mysqlTable("hiring_payments", {
   id: varchar("id", { length: 128 }).primaryKey(),
@@ -1996,7 +2001,10 @@ export const hiringEvents = mysqlTable("hiring_events", {
   eventType: varchar("eventType", { length: 64 }).notNull(),
   state: varchar("state", { length: 32 }).notNull().default("claimed"),
   createdAtMs: bigint("createdAtMs", { mode: "number" }).notNull(),
-});
+}, (t) => [
+  index("hiring_events_org_idx").on(t.orgId),
+  index("hiring_events_invoice_idx").on(t.invoiceId),
+]);
 export type HiringOrder = typeof hiringOrders.$inferSelect;
 export type HiringTerm = typeof hiringTerms.$inferSelect;
 export type HiringPayment = typeof hiringPayments.$inferSelect;
