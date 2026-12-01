@@ -1,0 +1,295 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { chromium, expect as browserExpect, type Browser, type Page } from "@playwright/test";
+import { build } from "esbuild";
+
+// Real React shell + pure helpers/CSS; auth, gates, telemetry and every RPC are
+// in-process synthetic fixtures. No application server, database or model runs.
+let browser: Browser;
+let script: string;
+let css: string;
+const modules: Record<string, string> = {
+  wouter: `import React from 'react';export const useSearch=()=>location.search;export const Link=({href,children,...p})=><a href={href} {...p}>{children}</a>;`,
+  sonner: `export const toast={info:()=>{},error:()=>{}};`,
+  "@/components/SiteNav": `export default ()=>null;`,
+  "@/components/PurchaseGate": `export default ({children})=>children;`,
+  "@/components/QuizGate": `export default ()=>null;`,
+  "@/components/NextStepCard": `export default ()=>null;`,
+  "@/components/ScoreHistory": `export default ()=>null;`,
+  "@/components/ReportErrorModal": `export default ()=>null;`,
+  "@/components/FeedbackModal": `export default ()=>null;`,
+  "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
+  "@/lib/reviewFunnel": `export const shouldShowReviewPrompt=()=>false;`,
+  "@/hooks/useLearningActivitySession": `export const useLearningActivitySession=input=>{window.activityInputs.push(input)};`,
+  "@/hooks/useAssessmentActivity": `const observe=()=>{},retry=async()=>{};export const useAssessmentActivity=()=>({observe,retry,saveError:null});`,
+  "@/_core/hooks/useAuth": `
+    import {useSyncExternalStore} from 'react';
+    let state={user:{id:101,email:'fixture@example.test'},loading:false};const listeners=new Set();
+    window.setActor=(id,loading=false)=>{state={user:id===null?null:{id,email:'fixture@example.test'},loading};listeners.forEach(fn=>fn())};
+    export const useAuth=()=>useSyncExternalStore(fn=>{listeners.add(fn);return()=>listeners.delete(fn)},()=>state);`,
+  "@/lib/trpc": `
+    import {useCallback,useRef,useState} from 'react';
+    const clone=value=>JSON.parse(JSON.stringify(value));
+    function useMutation(kind,opts={}){
+      const latest=useRef(opts);latest.current=opts;const [isPending,setPending]=useState(false);
+      const mutateAsync=useCallback(async input=>{
+        setPending(true);window.requests.push({kind,input:clone(input)});
+        try{
+          let result;
+          if(kind==='start'){
+            const n=++window.examNumber;
+            result={sessionId:'fixture-exam-'+n,token:'fixture-session-'+n,examType:'class2-water',preview:false,
+              duration:3600,deadline:Date.now()+3600000,
+              questions:[731,1059].map(id=>({id,module:'Treatment',question:'Synthetic question '+id,options:['Alpha','Bravo','Charlie','Delta']}))};
+          }else if(kind==='submit'){
+            const scored=(available=true,token='fixture-review-'+window.examNumber)=>({
+              score:0,total:2,pct:0,passed:false,unavailableCount:available?0:2,persisted:false,
+              moduleBreakdown:{Treatment:{correct:0,total:2}},reviewToken:token,
+              review:input.answers.map(a=>({questionNum:a.questionNum,correctIndex:available?2:null,scored:true,explanation:available?'Signed explanation '+a.questionNum:null}))});
+            window.replayReview=(available,token)=>latest.current.onSuccess?.(scored(available,token),input);
+            result=scored();
+          }else{
+            const index=window.tutorNumber++;
+            result=await new Promise(resolve=>{
+              const finish=()=>resolve({reply:'Synthetic reply '+index+' for question '+input.questionNum});
+              window.pendingTutors[index]=finish;
+              if(!window.deferTutor)queueMicrotask(finish);
+            });
+          }
+          latest.current.onSuccess?.(result,input);return result;
+        }catch(error){latest.current.onError?.(error,input);throw error}finally{setPending(false)}
+      },[]);
+      return {isPending,mutateAsync,mutate:input=>void mutateAsync(input).catch(()=>{}),reset:()=>{}};
+    }
+    export const trpc={stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
+      exam:{startMock:{useMutation:opts=>useMutation('start',opts)},submitMock:{useMutation:opts=>useMutation('submit',opts)}},
+      tutor:{chat:{useMutation:opts=>useMutation('tutor',opts)}}};`,
+};
+
+beforeAll(async () => {
+  const result = await build({
+    absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+    define: { "process.env.NODE_ENV": '"test"' },
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import React from 'react';import {createRoot} from 'react-dom/client';
+      import MockExamShell from './client/src/components/MockExamShell';
+      window.requests=[];window.activityInputs=[];window.examNumber=0;window.tutorNumber=0;window.pendingTutors=[];
+      createRoot(document.getElementById('root')).render(<MockExamShell title="Synthetic mock" badge="Fixture"
+        examQuestions={2} examDuration={3600} passThreshold={0.7} moduleTargets={{Treatment:2}} moduleColors={{}}
+        productKey="class2-water" freeAccess practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/>);` },
+    alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
+    plugins: [{ name: "isolated-mock-tutor", setup(builder) {
+      builder.onResolve({ filter: /^(?:@\/|wouter$|sonner$)/ }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
+      builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ contents: modules[args.path], loader: "tsx", resolveDir: process.cwd() }));
+    } }],
+  });
+  script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  css = result.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
+  browser = await chromium.launch({ headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
+}, 30000);
+afterAll(async () => { await browser?.close(); });
+
+async function setup(phone: boolean) {
+  const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
+  const page = await context.newPage();
+  page.setDefaultTimeout(3500);
+  const errors: string[] = [];
+  const unexpected: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("dialog", dialog => dialog.accept());
+  const url = "https://mock-tutor.echelon.test/class2-water-mock";
+  await context.route("**/*", route => {
+    const request = route.request();
+    if (request.url() === url && request.isNavigationRequest() && request.resourceType() === "document") {
+      return route.fulfill({ contentType: "text/html", body: `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.unexpectedIO=[];window.fetch=()=>{window.unexpectedIO.push('fetch');return Promise.reject(new Error('Network disabled'))};window.WebSocket=class{constructor(){window.unexpectedIO.push('socket');throw new Error('Network disabled')}};window.EventSource=window.WebSocket;</script><script>${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>` });
+    }
+    unexpected.push(request.url());
+    return route.abort("blockedbyclient");
+  });
+  await page.goto(url);
+  await page.getByRole("button", { name: /Start Exam/ }).click();
+  await page.getByRole("button", { name: "Submit ✓", exact: true }).click();
+  await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+  return { page, async close() {
+    try {
+      expect(errors, "React/browser runtime errors").toEqual([]);
+      expect(unexpected, "Unexpected resource requests").toEqual([]);
+      expect(await page.evaluate(() => (window as any).unexpectedIO)).toEqual([]);
+    } finally { await context.close(); }
+  } };
+}
+const card = (page: Page, id = 731) => page.getByText(`Q${id === 731 ? 1 : 2}. Synthetic question ${id}`, { exact: true }).locator("..").locator("..");
+const tutorRequests = (page: Page) => page.evaluate(() => (window as any).requests.filter((request: any) => request.kind === "tutor").map((request: any) => request.input));
+async function openTutor(page: Page, id = 731) {
+  await card(page, id).getByRole("button", { name: "Ask AI Tutor", exact: true }).click();
+  await browserExpect(card(page, id).getByText(new RegExp(`Synthetic reply \\d+ for question ${id}`)).first()).toBeVisible({ timeout: 3500 });
+}
+async function followup(page: Page) {
+  await card(page).getByPlaceholder("Ask a follow-up question…").fill("Private synthetic follow-up");
+  await card(page).getByRole("button", { name: "Send", exact: true }).click();
+  await browserExpect(card(page).getByText("Synthetic reply 1 for question 731", { exact: true })).toBeVisible({ timeout: 3500 });
+}
+async function toggleAnswers(page: Page) {
+  await page.getByRole("button", { name: "Hide Answers", exact: true }).click();
+  await browserExpect(card(page)).not.toBeVisible({ timeout: 3500 });
+  expect(await page.getByPlaceholder("Ask a follow-up question…").count() === 0 ||
+    await page.getByPlaceholder("Ask a follow-up question…").first().isHidden()).toBe(true);
+  await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+  const reopen = card(page).getByRole("button", { name: "Ask AI Tutor", exact: true });
+  if (await reopen.count()) await reopen.click();
+}
+
+for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? "phone" : "desktop"}`, () => {
+  it("retains follow-up transcript and draft through Hide/Review without automatic resend", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await card(page).getByPlaceholder("Ask a follow-up question…").fill("Unsent private draft");
+      const before = await tutorRequests(page);
+      expect(before).toHaveLength(2);
+      expect(before[1]).toMatchObject({ questionNum: 731, selectedIndex: null, mockSessionToken: "fixture-session-1", mockReviewToken: "fixture-review-1" });
+      expect(before[1].messages.map((message: any) => message.role)).toEqual(["user", "assistant", "user"]);
+      await toggleAnswers(page);
+      expect(await tutorRequests(page), "Hide/Review must not send another auto-explanation").toEqual(before);
+      await browserExpect(card(page).getByText("Private synthetic follow-up", { exact: false })).toBeVisible({ timeout: 3500 });
+      expect(await card(page).getByPlaceholder("Ask a follow-up question…").inputValue()).toBe("Unsent private draft");
+      await card(page).getByRole("button", { name: "Send", exact: true }).click();
+      await browserExpect(card(page).getByText("Synthetic reply 2 for question 731", { exact: true })).toBeVisible({ timeout: 3500 });
+      expect((await tutorRequests(page))[2].messages.map((message: any) => message.content)).toContain("Private synthetic follow-up");
+      const storage = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
+      expect(storage).not.toContain("Private synthetic follow-up");
+      expect(storage).not.toContain("Unsent private draft");
+    } finally { await fixture.close(); }
+  });
+
+  it("keeps an in-flight explanation through hide/reopen without a duplicate request", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await page.evaluate(() => {
+        (window as any).scrollCalls = 0;
+        HTMLElement.prototype.scrollIntoView = () => { (window as any).scrollCalls++; };
+      });
+      await page.evaluate(() => { (window as any).deferTutor = true; });
+      await card(page).getByRole("button", { name: "Ask AI Tutor", exact: true }).click();
+      await page.getByRole("button", { name: "Hide Answers", exact: true }).click();
+      expect(await page.evaluate(() => (window as any).activityInputs.filter((input: any) => input.activityType === "ai_tutor").slice(-2).every((input: any) => !input.enabled))).toBe(true);
+      await page.keyboard.press("Escape"); // Hidden Tutor must not handle global keys.
+      const scrolls = await page.evaluate(() => (window as any).scrollCalls);
+      expect(await tutorRequests(page)).toHaveLength(1);
+      await page.evaluate(() => (window as any).pendingTutors[0]());
+      // Wait for the hidden response's React commit, not an arbitrary delay.
+      await expect.poll(() => card(page).innerText()).toContain("Synthetic reply 0 for question 731");
+      expect(await page.evaluate(() => (window as any).scrollCalls)).toBe(scrolls);
+      await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+      await browserExpect(card(page).getByText("Synthetic reply 0 for question 731", { exact: true })).toBeVisible({ timeout: 3500 });
+      expect(await tutorRequests(page)).toHaveLength(1);
+    } finally { await fixture.close(); }
+  });
+
+  it("isolates questions and Tutor Close/Escape without losing the existing conversation", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await card(page).getByRole("button", { name: "Close AI Tutor", exact: true }).click();
+      await openTutor(page, 1059);
+      expect(await card(page, 1059).innerText()).not.toContain("Private synthetic follow-up");
+      expect((await tutorRequests(page))[2].messages).toHaveLength(1);
+      await page.keyboard.press("Escape");
+      await card(page).getByRole("button", { name: "Ask AI Tutor", exact: true }).click();
+      expect(await tutorRequests(page)).toHaveLength(3);
+      await browserExpect(card(page).getByText("Private synthetic follow-up", { exact: false })).toBeVisible({ timeout: 3500 });
+    } finally { await fixture.close(); }
+  });
+
+  it("discards the transcript and late responses on a new exam even with reused question IDs", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await page.evaluate(() => { (window as any).deferTutor = true; });
+      await card(page).getByPlaceholder("Ask a follow-up question…").fill("Old exam pending");
+      await card(page).getByRole("button", { name: "Send", exact: true }).click();
+      await page.getByRole("button", { name: /Retake Exam/ }).click();
+      expect(await page.getByText("Private synthetic follow-up", { exact: false }).count()).toBe(0);
+      expect(await page.getByText("Signed explanation 731", { exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: "Submit ✓", exact: true }).click();
+      await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+      await page.evaluate(() => { (window as any).deferTutor = false; (window as any).pendingTutors[2](); });
+      await openTutor(page);
+      expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
+      expect(await card(page).innerText()).not.toContain("Old exam pending");
+      expect(await card(page).innerText()).not.toContain("Synthetic reply 2");
+      const request = (await tutorRequests(page)).at(-1);
+      expect(request.messages).toHaveLength(1);
+      expect(request.mockSessionToken).toBe("fixture-session-2");
+    } finally { await fixture.close(); }
+  });
+
+  it("clears across a same-email actor change and never restores another actor's transcript", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await page.evaluate(() => (window as any).setActor(202));
+      await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+      expect(await page.getByText("Private synthetic follow-up", { exact: false }).count()).toBe(0);
+      expect(await page.getByRole("button", { name: "Ask AI Tutor", exact: true }).count()).toBe(0);
+      await page.getByRole("button", { name: /Start Exam/ }).click();
+      await page.getByRole("button", { name: "Submit ✓", exact: true }).click();
+      await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+      await openTutor(page);
+      expect((await tutorRequests(page)).at(-1).messages).toHaveLength(1);
+      expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
+    } finally { await fixture.close(); }
+  });
+
+  it("discards pending private state while actor identity is loading", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await page.evaluate(() => { (window as any).deferTutor = true; });
+      await card(page).getByPlaceholder("Ask a follow-up question…").fill("Prior identity pending");
+      await card(page).getByRole("button", { name: "Send", exact: true }).click();
+      await page.evaluate(() => (window as any).setActor(101, true));
+      expect(await page.getByText("Private synthetic follow-up", { exact: false }).count()).toBe(0);
+      expect(await page.getByRole("button", { name: "Ask AI Tutor", exact: true }).count()).toBe(0);
+      await page.evaluate(() => { (window as any).pendingTutors[2](); (window as any).setActor(101, false); (window as any).deferTutor = false; });
+      await openTutor(page);
+      expect(await card(page).innerText()).not.toContain("Prior identity pending");
+      expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
+      expect((await tutorRequests(page)).at(-1).messages).toHaveLength(1);
+    } finally { await fixture.close(); }
+  });
+
+  it("unmounts revoked review, ignores its late reply, and starts fresh if review is reissued", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await page.evaluate(() => { (window as any).deferTutor = true; });
+      await card(page).getByPlaceholder("Ask a follow-up question…").fill("Revoked pending question");
+      await card(page).getByRole("button", { name: "Send", exact: true }).click();
+      await page.getByRole("button", { name: "Hide Answers", exact: true }).click();
+      await page.evaluate(() => (window as any).replayReview(false));
+      await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+      await browserExpect(page.getByText("Answer review is unavailable because this question changed after your exam was finalized.", { exact: true })).toHaveCount(2);
+      expect(await page.getByRole("button", { name: "Ask AI Tutor", exact: true }).count()).toBe(0);
+      expect(await page.getByText("Private synthetic follow-up", { exact: false }).count()).toBe(0);
+      expect(await page.getByText("Signed explanation 731", { exact: true }).count()).toBe(0);
+      await page.evaluate(() => { (window as any).pendingTutors[2](); (window as any).deferTutor = false; (window as any).replayReview(true, 'reissued-review'); });
+      await openTutor(page);
+      expect(await card(page).innerText()).not.toContain("Revoked pending question");
+      expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
+      expect((await tutorRequests(page)).at(-1)).toMatchObject({ mockReviewToken: "reissued-review", messages: [expect.objectContaining({ role: "user" })] });
+    } finally { await fixture.close(); }
+  });
+
+  it("resets on replacement review capability without reviving the old transcript", async () => {
+    const fixture = await setup(phone); const { page } = fixture;
+    try {
+      await openTutor(page); await followup(page);
+      await page.evaluate(() => (window as any).replayReview(true, 'replacement-review'));
+      await openTutor(page);
+      expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
+      expect((await tutorRequests(page)).at(-1).messages).toHaveLength(1);
+      expect((await tutorRequests(page)).at(-1).mockReviewToken).toBe("replacement-review");
+    } finally { await fixture.close(); }
+  });
+});

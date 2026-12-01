@@ -51,7 +51,7 @@ function mockFormulaHref(path: string | undefined, courseKey: string, search: st
 
 // ─── Inline AI Tutor for review mode ─────────────────────────────────────────
 
-function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken }: { q: ExamQuestion; userAnswerIdx: number | null; examType: string; sessionToken: string; reviewToken?: string }) {
+function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, visible }: { q: ExamQuestion; userAnswerIdx: number | null; examType: string; sessionToken: string; reviewToken?: string; visible: boolean }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
   const [input, setInput] = useState("");
@@ -61,7 +61,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken }
   useLearningActivitySession({
     courseKey: examType,
     activityType: "ai_tutor",
-    enabled: open,
+    enabled: open && visible,
     topic: q.module,
     unitsCompleted: messages.filter((message) => message.role === "user").length,
   });
@@ -69,13 +69,13 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken }
   const closeTutor = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !visible) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (isTutorDismissKey(event.key)) closeTutor();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeTutor, open]);
+  }, [closeTutor, open, visible]);
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || loading) return;
@@ -118,8 +118,9 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken }
   };
 
   useEffect(() => {
+    if (!open || !visible) return;
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, open, visible]);
 
   return (
     <div style={{ marginTop: 8 }}>
@@ -1113,8 +1114,13 @@ export default function MockExamShell({
           </div>
 
           {/* Question review */}
-          {showReview && (
-            <div style={{ background: "#fff", borderRadius: 16, padding: "20px 24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+          {/* Hide is presentation-only: preserve this review's in-memory Tutor
+              conversations, never a global/storage cache. Scope changes or
+              revoked question review still unmount and discard the transcript. */}
+          {!authLoading && trackingActorKey === activityActorKey && (
+            <div key={JSON.stringify([activityActorKey, productKey, sessionId, sessionToken, reviewToken])}
+              hidden={!showReview}
+              style={{ display: showReview ? undefined : "none", background: "#fff", borderRadius: 16, padding: "20px 24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Question Review</div>
               {questions.map((q, i) => {
                 const a = answers[i];
@@ -1142,7 +1148,7 @@ export default function MockExamShell({
                       </details>
                     )}
                     {(!isCorrect || wasSkipped) && (
-                      <ReviewAITutor q={q} userAnswerIdx={wasSkipped ? null : (a.selected ?? null)} examType={productKey} sessionToken={sessionToken} reviewToken={reviewToken} />
+                      <ReviewAITutor q={q} userAnswerIdx={wasSkipped ? null : (a.selected ?? null)} examType={productKey} sessionToken={sessionToken} reviewToken={reviewToken} visible={showReview} />
                     )}
                     </>}
                   </div>
