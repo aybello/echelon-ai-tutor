@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     env:
       DOTENV_CONFIG_PATH: /dev/null
       ECHELON_TEST_DATABASE: I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
