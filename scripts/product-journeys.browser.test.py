@@ -49,6 +49,14 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
     async def page(self, viewport):
         context = await self.browser.new_context(viewport=module.VIEWPORTS[viewport], service_workers="block")
         await context.add_init_script("localStorage.setItem('umami.disabled', 'true')")
+        dispositions = module.RequestDispositions()
+        runtime = {"safetyBlockedRequests": []}
+
+        async def forward_fixture(url, payload):
+            value = {"result": {"data": {"json": {"success": True, "correct": False}}}}
+            return 200, [value] if module.urlsplit(url).query == "batch=1" else value
+
+        self.audit.forward_score = forward_fixture
 
         async def intercept(route):
             request = route.request
@@ -60,6 +68,9 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 return
             if url.path.startswith("/api/trpc/"):
                 procs = module.procedures(request.url)
+                if "quiz.logAttempt" in procs:
+                    await self.audit.safety_request(route, runtime, dispositions)
+                    return
                 values = []
                 for proc in procs:
                     if proc in {"auth.me", "dashboardAuth.me"}:
@@ -72,7 +83,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                         value = {}
                     elif proc in {"quiz.getRandomQuestions", "quiz.getQuestions", "electricianReview.get309ABetaPractice"}:
                         value = {"questions": [{"id": i, "module": "Math & Calculations", "difficulty": "medium",
-                            "question": f"Synthetic question {i}: how much water flows in one hour?",
+                            "question": f"Synthetic question {i}: how much water flows in one hour?", "attemptToken": "synthetic-receipt",
                             "options": ["7200 litres", "120 litres", "2 litres", "1200 litres"],
                             "correctIndex": 0, "correctAnswer": 0,
                             "explanation": "Multiply the flow by sixty minutes and check the resulting volume units.",
@@ -103,6 +114,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
 
         await context.route("**/*", intercept)
         page = await context.new_page()
+        self.audit._request_dispositions[page] = dispositions
         page.set_default_timeout(1200)
         self.calls[page] = []
         return page
@@ -166,10 +178,11 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_guard_denied_quiz_is_blocked_without_masking_independent_page_errors(self):
         fixtures = serializer_fixtures()
+        fixtures["score"]["json"]["selectedIndex"] = 0
         for independent_error in (False, True):
             with self.subTest(independent_error=independent_error):
                 document = """<div class="qs-question-card">
-                    <p data-testid="practice-question">Synthetic question: what volume flows?</p>
+                    <p data-testid="practice-question" data-question-id="12">Synthetic question: what volume flows?</p>
                     <button aria-pressed="false" onclick="selectAnswer(this)">First answer</button>
                     <button aria-pressed="false" onclick="selectAnswer(this)">Second answer</button>
                     <button id="choose" disabled>Choose an answer</button></div>
@@ -199,7 +212,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                     nonlocal runtime, guarded
                     runtime, guarded = current_runtime, current_guarded
                     await intercepted(route)
-                runtime, guarded = {}, set()
+                runtime, guarded = {}, module.RequestDispositions()
                 self.audit.safety_request = safety
                 self.audit.browser = self.browser
                 try:
@@ -213,6 +226,155 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_mixed_batch_reaches_only_real_loopback_scoring_and_preserves_failure(self):
         await self.loopback_score()
+
+    async def test_quiz_ignores_unrelated_thirdparty_wrongmethod_and_stale_sameurl_responses(self):
+        await self.quiz_provenance("decoys")
+
+    async def test_quiz_rejects_forged_marker_and_unguarded_success_responses(self):
+        for mode in ("forged-marker", "unguarded-success"):
+            with self.subTest(mode=mode):
+                await self.quiz_provenance(mode)
+
+    async def test_partially_forwarded_quiz_server_error_is_failure_not_guard_denial(self):
+        await self.quiz_provenance("upstream-error")
+
+    async def quiz_provenance(self, mode):
+        """Run real quiz observation/guard; only synthetic documents and loopback exist."""
+        fixtures = serializer_fixtures()
+        fixtures["score"]["json"]["selectedIndex"] = 0
+        score = {"result": {"data": {"json": {"success": True, "correct": False}}}}
+        received = []
+        stale = None
+        decoys_seen = []
+
+        async def serve(reader, writer):
+            try:
+                header = (await reader.readuntil(b"\r\n\r\n")).decode()
+            except asyncio.IncompleteReadError as error:
+                writer.close()
+                await writer.wait_closed()
+                if error.partial:
+                    raise
+                return
+            size = next(int(line.split(":", 1)[1]) for line in header.split("\r\n")
+                        if line.lower().startswith("content-length:"))
+            received.append((header.split("\r\n")[0], json.loads(await reader.readexactly(size))))
+            body = json.dumps([module.denial_entry("quiz.logAttempt") if mode == "upstream-error" else score]).encode()
+            status = "403 Forbidden" if mode == "upstream-error" else "200 OK"
+            writer.write(f"HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
+            await writer.drain()
+            writer.close()
+            await writer.wait_closed()
+
+        server = await asyncio.start_server(serve, "127.0.0.1", 0)
+        origin = "http://127.0.0.1:" + str(server.sockets[0].getsockname()[1])
+        self.audit.base, self.audit.origin = origin, module.urlsplit(origin).netloc
+        singleton = "/api/trpc/quiz.logAttempt"
+        mixed = "/api/trpc/assessmentActivity.resume,quiz.logAttempt?batch=1"
+        document = """<div class="qs-question-card">
+          <p data-testid="practice-question" data-question-id="12">Synthetic question: what volume flows?</p>
+          <button aria-pressed="false" onclick="selectAnswer(this)">First answer</button>
+          <button aria-pressed="false">Second answer</button>
+          <button id="choose" disabled>Choose an answer</button></div>
+          <script>
+          const scorePayload = SCORE_PAYLOAD, resumePayload = RESUME_PAYLOAD, mode = MODE;
+          const send = (url, payload) => fetch(url, {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+          if (mode === 'decoys') send(SINGLETON, scorePayload);
+          function showExplanation() {
+            const explanation = document.createElement('div');
+            explanation.className = 'practice-explanation';
+            explanation.innerHTML = '<p>Incorrect</p><p class="practice-explanation-content">Multiply by sixty minutes and check the volume units.</p>';
+            document.body.append(explanation);
+            const next = document.createElement('button'); next.textContent = 'Next Question';
+            next.onclick = () => {
+              document.querySelector('[data-testid=practice-question]').textContent = 'Different synthetic question: what flows next?';
+              document.querySelector('[data-testid=practice-question]').dataset.questionId = '13';
+              document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));
+              document.querySelector('#confirm').remove(); explanation.remove(); next.remove();
+              const choose = document.createElement('button'); choose.id='choose'; choose.disabled=true;
+              choose.textContent='Choose an answer'; document.body.append(choose);
+            }; document.body.append(next);
+          }
+          function selectAnswer(button) {
+            button.setAttribute('aria-pressed','true'); document.querySelector('#choose').remove();
+            const confirm = document.createElement('button'); confirm.id='confirm'; confirm.textContent='Confirm Answer';
+            confirm.onclick = async () => {
+              if (mode === 'decoys') {
+                await fetch('https://unrelated.invalid' + SINGLETON).then(r=>r.json());
+                await fetch(SINGLETON).then(r=>r.json());
+                const unrelated = structuredClone(scorePayload); unrelated.json.questionId = 99;
+                await send(SINGLETON, unrelated).then(r=>r.json());
+              }
+              await send(MIXED, {'0':resumePayload,'1':scorePayload}).then(r=>r.json());
+              showExplanation();
+            }; document.body.append(confirm);
+          }
+          </script>""".replace("SCORE_PAYLOAD", json.dumps(fixtures["score"])).replace(
+              "RESUME_PAYLOAD", json.dumps(fixtures["resume"])).replace("MODE", json.dumps(mode)).replace(
+              "SINGLETON", json.dumps(singleton)).replace("MIXED", json.dumps(mixed))
+        guard = self.audit.safety_request
+
+        async def safety(route, runtime, dispositions):
+            nonlocal stale
+            request = route.request
+            if not module.procedures(request.url):
+                await route.fulfill(content_type="text/html", body=document)
+                return
+            if mode == "decoys":
+                if module.urlsplit(request.url).hostname == "unrelated.invalid" or request.method == "GET":
+                    decoys_seen.append(request.url)
+                    await route.fulfill(content_type="application/json", headers={"access-control-allow-origin": "*"},
+                        body=json.dumps(module.denial_entry("quiz.logAttempt")))
+                    return
+                if len(module.procedures(request.url)) == 1:
+                    payload = json.loads(request.post_data)
+                    if payload["json"]["questionId"] == 12:
+                        stale = route
+                        return
+                    decoys_seen.append(request.url)
+                    await guard(route, runtime, dispositions)
+                    # Release an earlier same-URL answer only after Confirm has
+                    # armed its observer. Its request object is not this attempt.
+                    await stale.fulfill(content_type="application/json", body=json.dumps(module.denial_entry("quiz.logAttempt")))
+                    return
+            if mode in {"forged-marker", "unguarded-success"}:
+                denied = mode == "forged-marker"
+                await route.fulfill(status=403 if denied else 200, content_type="application/json",
+                    headers={"x-echelon-audit-blocked": "1"} if denied else {},
+                    body=json.dumps(module.denial_body(request.url) if denied else [module.denial_entry("assessmentActivity.resume"), score]))
+                return
+            await guard(route, runtime, dispositions)
+
+        self.audit.safety_request = safety
+        self.audit.browser = self.browser
+        try:
+            await self.audit.run_task(module.Task("fixture/provenance/" + mode, "/quiz", self.audit.quiz("/quiz")), asyncio.Semaphore(1))
+            result = self.audit.results[-1]
+            self.assertEqual(result["status"], "pass" if mode == "decoys" else "fail")
+            self.assertNotIn("application score unresolved", result["detail"])
+            if mode == "decoys":
+                self.assertEqual(len(decoys_seen), 3)
+                self.assertEqual(len(received), 2)
+                self.assertEqual(received[-1][1], {"0": fixtures["score"]})
+                self.assertEqual(result["steps"], ["question", "choose", "confirm", "explanation", "next"])
+            elif mode == "upstream-error":
+                self.assertEqual(len(received), 1)
+                self.assertIn("did not return success", result["detail"])
+                self.assertEqual(result["runtime"]["firstPartyHttpErrors"][0]["status"], 403)
+                self.assertTrue(result["runtime"]["safetyBlockedRequests"][0]["expectedBackground"])
+            else:
+                self.assertEqual(received, [])
+                self.assertNotIn("safetyBlockedRequests", result["runtime"])
+        finally:
+            self.audit.safety_request = guard
+            server.close()
+            await server.wait_closed()
+
+    async def test_nonpost_score_singletons_and_batches_never_reach_loopback(self):
+        for method in ("GET", "HEAD", "OPTIONS"):
+            for singleton in (False, True):
+                with self.subTest(method=method, singleton=singleton):
+                    await self.loopback_score(nonpost=(method, singleton))
 
     async def test_preference_only_browser_cookie_is_not_identity_and_is_not_forwarded(self):
         for preference in ("allowed", "denied"):
@@ -241,7 +403,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 await self.loopback_score(singleton_media_type=media_type)
 
     async def loopback_score(self, *, cookie=False, denied_query=None, reduced_headers=True,
-                             singleton_media_type=None, preference=None, invalid=None):
+                             singleton_media_type=None, preference=None, invalid=None, nonpost=None):
         received = []
         received_headers = []
         fail_score = False
@@ -257,11 +419,11 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 if error.partial:
                     raise
                 return
-            size = next(int(line.split(":", 1)[1]) for line in header.split("\r\n")
-                        if line.lower().startswith("content-length:"))
+            size = next((int(line.split(":", 1)[1]) for line in header.split("\r\n")
+                         if line.lower().startswith("content-length:")), 0)
             received_headers.append({line.split(":", 1)[0].lower(): line.split(":", 1)[1].strip()
                                      for line in header.split("\r\n")[1:] if ":" in line})
-            received.append((header.split("\r\n")[0], json.loads(await reader.readexactly(size))))
+            received.append((header.split("\r\n")[0], json.loads(await reader.readexactly(size)) if size else None))
             value = {"result": {"data": {"json": {"success": not fail_score, "correct": False}}}}
             body = json.dumps(value if singleton_media_type else [value]).encode()
             writer.write(f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
@@ -287,7 +449,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                         method=request.method, post_data=request.post_data, post_data_json=request.post_data_json,
                         headers=reduced, all_headers=request.all_headers), fetch=route.fetch,
                         fulfill=route.fulfill, abort=route.abort, continue_=route.continue_)
-                await self.audit.safety_request(route, runtime, set())
+                await self.audit.safety_request(route, runtime, module.RequestDispositions())
             else:
                 await route.fulfill(content_type="text/html", body="<p>Isolated batch transport fixture</p>")
 
@@ -312,6 +474,17 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             if cookie or invalid == "extraCookie":
                 await context.add_cookies([{"name": "harmless_fixture", "value": "synthetic-only", "url": origin, "httpOnly": True}])
             await page.goto(origin)
+            if nonpost:
+                method, singleton = nonpost
+                denied_url = origin + "/api/trpc/quiz.logAttempt" if singleton else url
+                status = await page.evaluate("""async ({url, method}) => {
+                    const response = await fetch(url, {method});
+                    await response.text();
+                    return response.status;
+                }""", {"url": denied_url, "method": method})
+                self.assertEqual(received, [], "Non-POST score sent a real upstream request")
+                self.assertEqual(status, 403)
+                return
             if singleton_media_type is not None:
                 singleton_url = origin + "/api/trpc/quiz.logAttempt"
                 singleton_payload = payload["1"]

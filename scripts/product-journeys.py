@@ -216,10 +216,24 @@ def denial_body(url: str) -> Any:
     return entries if batch else entries[0]
 
 
-def harness_blocked_score(response: Any, body: Any) -> bool:
-    """Only responses explicitly tagged by this guard establish harness provenance."""
-    return (response.headers.get("x-echelon-audit-blocked") == "1" and
-            not scoring_succeeded(response.url, response.status, body))
+class RequestDispositions:
+    """Task-local identity ledger; retain objects so ids cannot be reused."""
+    def __init__(self) -> None:
+        self._entries: dict[int, tuple[Any, str]] = {}
+
+    def record(self, request: Any, disposition: str) -> None:
+        self._entries[id(request)] = (request, disposition)
+
+    def get(self, request: Any) -> str | None:
+        entry = self._entries.get(id(request))
+        return entry[1] if entry is not None and entry[0] is request else None
+
+
+def harness_blocked_score(response: Any, body: Any, dispositions: RequestDispositions | None = None) -> bool:
+    """A remote marker cannot establish that this exact request was locally denied."""
+    return (dispositions is not None and dispositions.get(response.request) == "denied" and
+            response.status == 403 and response.headers.get("x-echelon-audit-blocked") == "1" and
+            body == denial_body(response.url))
 
 
 def literal_name_pattern(text: str) -> re.Pattern:
@@ -281,6 +295,7 @@ class Audit:
         self.started_clock = time.monotonic()
         self.coverage: dict[str, Any] = {}
         self.browser = None
+        self._request_dispositions: dict[Any, RequestDispositions] = {}
 
     def destination(self, path: str) -> str:
         if not path.startswith("/") or path.startswith("//"):
@@ -390,6 +405,23 @@ class Audit:
                     "observedState": state, "expectedState": expected_state, "depth": "route-render-only"}
         return check
 
+    def quiz_score_request(self, request: Any, page: Any, question_id: str | None) -> bool:
+        """Select this page's current answer POST, not a score-shaped decoy."""
+        target, base = urlsplit(request.url), urlsplit(self.base)
+        if (request.method != "POST" or (target.scheme, target.netloc) != (base.scheme, self.origin) or
+                not score_transport_valid(request.url) or request.frame.page is not page):
+            return False
+        try:
+            payload = strict_request_payload(request.post_data)
+            if target.query == "batch=1":
+                payload = payload[str(procedures(request.url).index("quiz.logAttempt"))]
+            data = payload["json"]
+            return (isinstance(data, dict) and type(data.get("questionId")) is int and
+                    str(data["questionId"]) == question_id and type(data.get("selectedIndex")) is int and
+                    data["selectedIndex"] == 0)
+        except (ValueError, TypeError, KeyError):
+            return False
+
     def quiz(self, path: str) -> Callable:
         async def check(page: Any) -> dict[str, Any]:
             await self.goto(page, path)
@@ -403,13 +435,29 @@ class Audit:
             await expect(choice).to_have_attribute("aria-pressed", "true")
             confirm = page.get_by_role("button", name="Confirm Answer", exact=True)
             await expect(confirm).to_be_enabled()
-            async with page.expect_response(lambda response: "quiz.logAttempt" in procedures(response.url)) as scored:
-                await confirm.click()
+            dispositions = self._request_dispositions.get(page, RequestDispositions())
+            attempt = None
+
+            def requested(request: Any) -> bool:
+                nonlocal attempt
+                if not self.quiz_score_request(request, page, before_id):
+                    return False
+                attempt = request
+                return True
+
+            def responded(response: Any) -> bool:
+                return (attempt is not None and response.request is attempt and
+                        response.url == attempt.url and
+                        dispositions.get(attempt) in {"score-forwarded", "denied"})
+
+            async with page.expect_response(responded) as scored:
+                async with page.expect_request(requested):
+                    await confirm.click()
             scoring = await scored.value
             body = await scoring.json()
-            if harness_blocked_score(scoring, body):
+            if harness_blocked_score(scoring, body, dispositions):
                 raise Blocked("Anonymous practice scoring was stopped by audit safety policy; application score unresolved")
-            if not scoring_succeeded(scoring.url, scoring.status, body):
+            if dispositions.get(attempt) != "score-forwarded" or not scoring_succeeded(scoring.url, scoring.status, body):
                 raise AssertionError("Anonymous practice scoring did not return success")
             explanation = page.locator(".practice-explanation")
             await expect(explanation).to_be_visible()
@@ -761,7 +809,7 @@ class Audit:
         except Exception:
             return None
 
-    async def safety_request(self, route: Any, runtime: dict, guarded: set[str]) -> None:
+    async def safety_request(self, route: Any, runtime: dict, dispositions: RequestDispositions) -> None:
         request = route.request
         procs = procedures(request.url)
         target = urlsplit(request.url)
@@ -769,12 +817,12 @@ class Audit:
         is_first = (target.scheme, target.netloc) == (base.scheme, self.origin) and not (target.username or target.password)
 
         def blocked(procedures_: list[str], *, expected: bool) -> None:
-            guarded.add(request.url)
             runtime["safetyBlockedRequests"].append({"url": safe_url(request.url),
                 "method": request.method, "expectedBackground": expected, "procedures": procedures_})
 
         if telemetry_destination(request.url):
             blocked(procs, expected=True)
+            dispositions.record(request, "denied")
             await route.abort("blockedbyclient")
             return
         # A fresh anonymous context must never forward a cookie/authorization or
@@ -808,20 +856,23 @@ class Audit:
             if not isinstance(real, list) or len(real) != 1 or not isinstance(real[0], dict):
                 raise AssertionError("Unknown server scoring response shape; no score proof")
             entries = [real[0] if p == "quiz.logAttempt" else denial_entry(p) for p in procs]
+            dispositions.record(request, "score-forwarded")
             await route.fulfill(status=207 if 200 <= status < 300 else status,
                                 content_type="application/json", body=json.dumps(entries))
             return
         guest_score = guest_score and procs == ["quiz.logAttempt"]
         if guest_score:
             status, body = await self.forward_score(request.url, payload)
+            dispositions.record(request, "score-forwarded")
             await route.fulfill(status=status, content_type="application/json", body=json.dumps(body))
             return
         dangerous = any(re.search(r"(?i)(tutor\.(?:chat|saveSession)|create.*checkout|createOrder|"
             r"requestOtp|sendOtp|sendCode|contact\.|municipal\.request|"
             r"mock(?:Exam)?\.(?:start|submit|finish)|exam\.(?:start|submit))", p) for p in procs)
-        if not guest_score and (request.method not in {"GET", "HEAD", "OPTIONS"} or dangerous):
+        if "quiz.logAttempt" in procs or request.method not in {"GET", "HEAD", "OPTIONS"} or dangerous:
             expected = expected_background_write(is_first, procs)
             blocked(procs, expected=expected)
+            dispositions.record(request, "denied")
             await route.fulfill(status=403, content_type="application/json",
                                 headers={"x-echelon-audit-blocked": "1"},
                                 body=json.dumps(denial_body(request.url)))
@@ -864,19 +915,19 @@ class Audit:
                 "consoleErrors": [], "safetyBlockedRequests": []}
             context = None
             page = None
-            guarded: set[str] = set()
+            dispositions = RequestDispositions()
             finishing = False
             cancelled = False
 
             async def safety(route: Any) -> None:
-                await self.safety_request(route, runtime, guarded)
+                await self.safety_request(route, runtime, dispositions)
 
             def pageerror(error: Any) -> None:
                 if not finishing:
                     runtime["pageErrors"].append(clean(error))
 
             def failed(request: Any) -> None:
-                if finishing or urlsplit(request.url).netloc != self.origin or request.url in guarded:
+                if finishing or urlsplit(request.url).netloc != self.origin or dispositions.get(request) == "denied":
                     return
                 entry = {"url": safe_url(request.url), "resourceType": request.resource_type,
                          "failure": clean(request.failure or "Unknown failure", 500)}
@@ -885,7 +936,8 @@ class Audit:
                     runtime["failedFirstPartyChunks"].append(entry)
 
             def response_error(response: Any) -> None:
-                if finishing or response.status < 400 or urlsplit(response.url).netloc != self.origin or response.url in guarded:
+                if (finishing or response.status < 400 or urlsplit(response.url).netloc != self.origin or
+                        dispositions.get(response.request) == "denied"):
                     return
                 procs = procedures(response.url)
                 expected = response.status in {401, 403} and bool(procs) and all(p in EXPECTED_ANONYMOUS_READS for p in procs)
@@ -903,6 +955,7 @@ class Audit:
                     user_agent="EchelonProductAudit/1.0")
                 await context.route("**/*", safety)
                 page = await context.new_page()
+                self._request_dispositions[page] = dispositions
                 page.set_default_timeout(self.args.timeout_ms)
                 page.set_default_navigation_timeout(self.args.timeout_ms)
                 page.on("pageerror", pageerror)
@@ -947,6 +1000,8 @@ class Audit:
                         await asyncio.wait_for(context.close(), timeout=8)
                     except Exception:
                         pass
+                if page:
+                    self._request_dispositions.pop(page, None)
                 # A deadline cancellation does not establish that this planned
                 # check ran to a terminal observation. Failed, blocked, and
                 # warning checks that returned normally do establish coverage.
