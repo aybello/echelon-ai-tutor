@@ -15,7 +15,8 @@ const modules: Record<string, string> = {
     const chat={mutateAsync:async input=>{
       window.requests.push(JSON.parse(JSON.stringify(input)));
       if(window.failNext){window.failNext=false;throw new Error('Synthetic provider failure. Please retry.');}
-      return {reply:'Synthetic completed answer '+window.requests.length};
+      const reply=window.nextReply;window.nextReply=null;
+      return {reply:reply??'Synthetic completed answer '+window.requests.length};
     }};
     const save={mutate:input=>window.saves.push(JSON.parse(JSON.stringify(input)))};
     export const trpc={tutor:{chat:{useMutation:()=>chat},saveSession:{useMutation:()=>save}},
@@ -99,12 +100,36 @@ for (const phone of [false, true]) describe(`AI Tutor recovery — ${phone ? "ph
       await browserExpect(page.getByText("Explain the synthetic formula", { exact: true })).toHaveCount(1);
       expect(result.activity.unitsCompleted).toBe(1);
       await browserExpect(page.getByRole("textbox", { name: "Ask the AI Tutor" })).toHaveValue("Keep this unsent draft");
-      expect(result.requests[1].messages.some((m: any) => m.role === "assistant" && m.content.startsWith("__ERROR__:"))).toBe(false);
+      expect(result.requests[1].messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
     } finally { await fixture.close(); }
   });
 });
 
 describe("AI Tutor error-context boundaries", () => {
+  it("renders a successful error-prefix reply as normal content and retains it in follow-up and saved history", async () => {
+    const fixture = await setup(); const { page } = fixture;
+    const reply = "__ERROR__: is a literal marker in this successful explanation.";
+    try {
+      await page.evaluate((text) => { (window as any).failNext = false; (window as any).nextReply = text; }, reply);
+      await send(page, "Explain the literal marker");
+      await browserExpect(page.getByRole("textbox", { name: "Ask the AI Tutor" })).toBeEnabled();
+      const normalContent = await page.locator(".prose").filter({ hasText: reply }).count();
+      const retryButtons = await page.getByRole("button", { name: /Retry/ }).count();
+      await send(page, "Continue that explanation");
+      await browserExpect(page.getByText("Synthetic completed answer 2", { exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "Close AI Tutor", exact: true }).click();
+      await browserExpect(page.getByText("Tutor closed", { exact: true })).toBeVisible();
+      const result = await state(page);
+      console.log("successful-prefix-evidence", JSON.stringify({ normalContent, retryButtons, requests: result.requests, saves: result.saves }));
+      expect.soft(normalContent, "successful reply uses the normal assistant renderer with its literal prefix").toBe(1);
+      expect.soft(retryButtons, "successful reply must not offer Retry").toBe(0);
+      expect.soft(result.requests[1].messages, "follow-up preserves successful prefix-bearing assistant text").toContainEqual({ role: "assistant", content: reply });
+      expect.soft(result.saves[0].messages, "save preserves successful prefix-bearing assistant text").toContainEqual({ role: "assistant", content: reply });
+      for (const payload of [...result.requests, ...result.saves]) {
+        for (const message of payload.messages) expect(Object.keys(message).sort()).toEqual(["content", "role"]);
+      }
+    } finally { await fixture.close(); }
+  });
   it("keeps the same learner turn and draft through a second failed attempt and another retry", async () => {
     const fixture = await setup(); const { page } = fixture;
     try {
@@ -119,7 +144,7 @@ describe("AI Tutor error-context boundaries", () => {
       expect(result.requests).toHaveLength(3);
       for (const request of result.requests) {
         expect(request.messages.filter((m: any) => m.role === "user")).toEqual([{ role: "user", content: "Explain the synthetic formula" }]);
-        expect(request.messages.some((m: any) => m.role === "assistant" && m.content.startsWith("__ERROR__:"))).toBe(false);
+        expect(request.messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
       }
       await browserExpect(page.getByText("Explain the synthetic formula", { exact: true })).toHaveCount(1);
       expect(result.activity.unitsCompleted).toBe(1);
@@ -133,7 +158,7 @@ describe("AI Tutor error-context boundaries", () => {
       await send(page, "Try a simpler explanation instead");
       await browserExpect(page.getByText("Synthetic completed answer 2", { exact: true })).toBeVisible();
       const result = await state(page);
-      expect(result.requests[1].messages.some((m: any) => m.role === "assistant" && m.content.startsWith("__ERROR__:"))).toBe(false);
+      expect(result.requests[1].messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
       expect(result.requests[1].messages.filter((m: any) => m.role === "user").map((m: any) => m.content)).toEqual(["Explain the synthetic formula", "Try a simpler explanation instead"]);
     } finally { await fixture.close(); }
   });
@@ -145,7 +170,7 @@ describe("AI Tutor error-context boundaries", () => {
       await browserExpect(page.getByText("Tutor closed", { exact: true })).toBeVisible();
       const result = await state(page);
       expect(result.saves).toHaveLength(1);
-      expect(result.saves[0].messages.some((m: any) => m.role === "assistant" && m.content.startsWith("__ERROR__:"))).toBe(false);
+      expect(result.saves[0].messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
       expect(result.saves[0].messages.filter((m: any) => m.role === "user")).toEqual([{ role: "user", content: "Explain the synthetic formula" }]);
     } finally { await fixture.close(); }
   });

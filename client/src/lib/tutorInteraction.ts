@@ -39,9 +39,12 @@ export function isTutorDismissKey(key: string): boolean {
 export type TutorDisplayMessage = {
   role: "user" | "assistant";
   content: string;
+  uiError?: true;
 };
 
-/** Errors are UI state, not study context. Never send them back to the model. */
-export function withoutTutorErrors(messages: TutorDisplayMessage[]): TutorDisplayMessage[] {
-  return messages.filter((message) => message.role !== "assistant" || !message.content.startsWith("__ERROR__:"));
+/** Errors are UI state, not study context. Strip UI metadata from send/save history. */
+export function withoutTutorErrors(messages: TutorDisplayMessage[]): Pick<TutorDisplayMessage, "role" | "content">[] {
+  return messages
+    .filter((message) => message.role !== "assistant" || !message.uiError)
+    .map(({ role, content }) => ({ role, content }));
 }

@@ -36,10 +36,21 @@ describe("AI Tutor interaction helpers", () => {
     expect(withoutTutorErrors([
       { role: "assistant", content: "Let's work through it." },
       { role: "user", content: "Show the formula." },
-      { role: "assistant", content: "__ERROR__:The AI Tutor could not finish the explanation. Please retry." },
+      { role: "assistant", content: "The AI Tutor could not finish the explanation. Please retry.", uiError: true },
     ])).toEqual([
       { role: "assistant", content: "Let's work through it." },
       { role: "user", content: "Show the formula." },
+    ]);
+  });
+
+  it("preserves literal error-prefix content and serializes only role and content", () => {
+    const messages = [
+      { role: "assistant" as const, content: "__ERROR__: is literal successful tutor text", localOnly: "never serialize" },
+      { role: "user" as const, content: "__ERROR__: is literal learner text", localOnly: "never serialize" },
+    ];
+    expect(withoutTutorErrors(messages)).toEqual([
+      { role: "assistant", content: messages[0].content },
+      { role: "user", content: messages[1].content },
     ]);
   });
 });

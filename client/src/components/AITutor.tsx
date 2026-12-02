@@ -6,6 +6,7 @@ import { useState, useRef, useEffect, useCallback, useContext } from "react";
 import { Question, HistoryEntry } from "@/lib/questionTypes";
 import { trpc } from "@/lib/trpc";
 import { getTutorFailureMessage, isTutorAllowanceMessage, isTutorDismissKey, isTutorPurchasePrompt, withoutTutorErrors } from "@/lib/tutorInteraction";
+import type { TutorDisplayMessage } from "@/lib/tutorInteraction";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { createPortal } from "react-dom";
 import { TutorPanelPlacement } from "./TutorPanelPlacement";
@@ -54,9 +55,7 @@ export default function AITutor({
     correct: h.correct,
     confidence: h.confidence ?? 3,
   }));
-  const [messages, setMessages] = useState<
-    { role: "user" | "assistant"; content: string }[]
-  >([]);
+  const [messages, setMessages] = useState<TutorDisplayMessage[]>([]);
   useLearningActivitySession({
     courseKey: examType,
     activityType: "ai_tutor",
@@ -153,7 +152,7 @@ export default function AITutor({
 
   const sendMessage = async (
     userMsg: string,
-    priorMessages: { role: "user" | "assistant"; content: string }[] = messages,
+    priorMessages: TutorDisplayMessage[] = messages,
     retry = false,
   ) => {
     if (!userMsg.trim() || loading) return;
@@ -195,7 +194,8 @@ export default function AITutor({
         ...prev,
         {
           role: "assistant",
-          content: `__ERROR__:${message}`,
+          content: message,
+          uiError: true,
         },
       ]);
     } finally {
@@ -410,22 +410,22 @@ export default function AITutor({
                   m.role === "user"
                     ? "14px 14px 4px 14px"
                     : "14px 14px 14px 4px",
-                background: m.role === "user" ? "#1D4ED8" : (m.content.startsWith("__ERROR__:") ? "#FEF2F2" : "#F1F5F9"),
+                background: m.role === "user" ? "#1D4ED8" : (m.uiError ? "#FEF2F2" : "#F1F5F9"),
                 color: m.role === "user" ? "#fff" : "#1E293B",
                 fontSize: 12,
                 lineHeight: 1.65,
               }}
             >
-              {m.role === "assistant" && m.content.startsWith("__ERROR__:") ? (
+              {m.role === "assistant" && m.uiError ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  <span style={{ color: "#DC2626", fontWeight: 600 }}>⚠️ {m.content.slice("__ERROR__:".length)}</span>
+                  <span style={{ color: "#DC2626", fontWeight: 600 }}>⚠️ {m.content}</span>
                   {/*
                     Reaching the free message allowance is not a failure to retry,
                     it is the moment to buy. Showing Retry here would loop the
                     visitor through an action that cannot succeed today. Send them
                     straight to the self-serve purchase page instead.
                   */}
-                  {isTutorPurchasePrompt(m.content.slice("__ERROR__:".length)) ? (
+                  {isTutorPurchasePrompt(m.content) ? (
                     <a
                       href="/pricing"
                       style={{
@@ -442,7 +442,7 @@ export default function AITutor({
                     >
                       Unlock full access
                     </a>
-                  ) : isTutorAllowanceMessage(m.content.slice("__ERROR__:".length)) ? null : lastUserMsg &&
+                  ) : isTutorAllowanceMessage(m.content) ? null : lastUserMsg &&
                     i === messages.length - 1 ? (
                     <button
                       onClick={() => {
