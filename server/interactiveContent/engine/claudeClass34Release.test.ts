@@ -48,12 +48,15 @@ describe("pinned Class 3–4 Claude publication", () => {
     // PR #265 adds optional CEU worked-solution and source-context presentation styles.
     // PR #267 adds the authorized trust strip and compact Quinte West proof line;
     // Landing.css changes only the customer-name separator from "and " to "· ".
+    // PR #297 keeps the offline prototype compact after the full revenue-scope
+    // disclosure was added, changing desktop card whitespace only, not content.
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
       "client/src/pages/admin.css": "008a798cf62d2d5582409e735f77d2513e3556fa140eed22206b47508cf8ec5e",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
       "client/src/pages/Landing.css": "2f3992c022962044a49733a29c60cae7279dadb5a820b4e3870be5c99c7929bb",
+      "prototypes/ui-ux-preview/preview.css": "6fed1c4753629ffb3fcd84583a73fcfb4cdb5e63be022edb787249257f92cc85",
     };
     for (const [path, hash] of Object.entries(protectedHashes)) expect(sha(path === "server/interactiveContent/engine/releaseExclusions.json" ? historicalExclusionBytes : historicalAuthoringBytes(path)), path).toBe(hash);
   });
