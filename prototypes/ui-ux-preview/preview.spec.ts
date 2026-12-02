@@ -483,7 +483,7 @@ test("formula and account screens retain their original functions and approved r
   await expect(page.locator(".account-page")).toHaveCSS("color", "rgb(0, 0, 0)");
 });
 
-test("admin keeps all sixteen destinations in five native navigation sections", async ({page}) => {
+test("admin keeps all seventeen destinations in five native navigation sections", async ({page}) => {
   await page.setViewportSize({width:1280,height:844});
   await page.goto("/#/admin");
   const navigation = page.getByRole("navigation", {name:"Admin sections"});
@@ -491,9 +491,9 @@ test("admin keeps all sixteen destinations in five native navigation sections", 
   await expect(navigation.locator(":scope > .admin-sidebar-group")).toHaveCount(5);
   await expect(navigation.locator("details")).toHaveCount(4);
   await expect(navigation.locator("details[open]")).toHaveCount(0);
-  await expect(navigation.locator(".admin-sidebar-button")).toHaveCount(16);
+  await expect(navigation.locator(".admin-sidebar-button")).toHaveCount(17);
   const groups = [
-    ["Customers", ["Organizations", "Captured leads", "Trial signups", "Waitlist"]],
+    ["Customers", ["Organizations", "Training delivery", "Captured leads", "Trial signups", "Waitlist"]],
     ["Sales", ["Sales & purchases", "Subscriptions"]],
     ["Learning", ["Learners", "Question review", "Score history", "Feedback"]],
     ["More tools", ["System health", "Error reports", "Recovery review", "Data explorer", "Changelog"]],
@@ -504,7 +504,7 @@ test("admin keeps all sixteen destinations in five native navigation sections", 
     await page.keyboard.press("Enter");
     await expect(disclosure).toHaveAttribute("open", "");
     for (const label of destinations) {
-      const destination = navigation.getByRole("button", {name:label, exact:true});
+      const destination = disclosure.getByRole("button", {name:label, exact:true});
       await destination.click();
       await expect(destination).toHaveAttribute("aria-current", "page");
       await expect(destination).toBeFocused();
@@ -531,11 +531,13 @@ test("admin overview is compact with unchanged summary values and closed reports
   await expect(summary).toContainText("1 · CA$179.00");
   await expect(summary).toContainText("66.7%");
   await expect(summary).toContainText("60%");
+  await expect(summary.getByText("Hiring add-on payments are not included; this is not a complete cash/receipts reconciliation.", {exact:true})).toBeVisible();
   await expect(page.locator(".admin-report-details")).toHaveCount(4);
   await expect(page.locator(".admin-report-details[open], .admin-metric-definition[open]")).toHaveCount(0);
   await expect(page.locator(".admin-priority-item")).toHaveCount(3);
   await expect(page.locator("#admin-founder-title")).toHaveCSS("font-family", /Manrope/);
   await expect(page.locator(".admin-portal")).toHaveCSS("font-family", /Source Sans 3/);
+  await page.evaluate(() => document.fonts.ready);
   // The fixture review toolbar is outside the real application workspace.
   expect(await page.locator(".admin-report-details").last().evaluate(element => element.getBoundingClientRect().bottom - element.closest(".admin-portal")!.getBoundingClientRect().top)).toBeLessThan(900);
   const games = page.getByRole("region", {name:"Games activity", exact:true});

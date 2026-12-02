@@ -14,6 +14,86 @@ const organizations = JSON.parse(await readFile(new URL("../../client/src/lib/tr
 const sources = JSON.parse(await readFile(new URL("./media-sources.json", import.meta.url), "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
+// Keep the original 34 pinned CEU assets, including lesson illustrations, explicit.
+const historicalPinnedFiles = [
+  "ceu-activated-sludge-troubleshooting-cover_5618888a.jpg",
+  "ceu-basic-hydraulics-cover_c5a35cbb.jpg",
+  "ceu-basic-instrumentation-cover_9e868b43.jpg",
+  "ceu-basic-instrumentation-flume_e5919382.jpg",
+  "ceu-basic-instrumentation-panel_f70ff399.jpg",
+  "ceu-basic-math-cover_bfce9684.jpg",
+  "ceu-basic-safety-chemicals_804dd1bb.jpg",
+  "ceu-basic-safety-confined-space_40e8fa9b.jpg",
+  "ceu-basic-safety-cover_008a7f91.jpg",
+  "ceu-basic-safety-finding-hazards_09f8320c.jpg",
+  "ceu-basic-safety-fire-extinguisher_536eb0dc.jpg",
+  "ceu-basic-safety-hazard-labels_81e969b7.jpg",
+  "ceu-basic-safety-ppe_1a08f231.jpg",
+  "ceu-basic-safety-spill-kit_98651068.jpg",
+  "ceu-basic-safety-traffic-control_f8f1535f.jpg",
+  "ceu-basic-safety-trench_1fe7b481.jpg",
+  "ceu-chlorination-principles-chlorine-room_130e323f.jpg",
+  "ceu-chlorination-principles-cover_8c50586b.jpg",
+  "ceu-chlorination-principles-hypochlorite_5703f4d6.jpg",
+  "ceu-coagulation-filtration-cover_0e504937.jpg",
+  "ceu-collection-wet-weather-cover_1e493bea.jpg",
+  "ceu-disinfection-ct-cover_5d726806.jpg",
+  "ceu-distribution-water-quality-cover_1a8acfce.jpg",
+  "ceu-drinking-water-compliance-cover_da3d3d38.jpg",
+  "ceu-instrumentation-scada-cover_9fc6ed5d.jpg",
+  "ceu-sampling-data-quality-cover_921d2611.jpg",
+  "ceu-supervisor-essentials-cover_c5ab4951.jpg",
+  "ceu-supervisor-essentials-shift-briefing_481b7597.jpg",
+  "ceu-supervisor-essentials-team-change_cf95d5e4.jpg",
+  "ceu-wastewater-treatment-process-control-cover_254148b5.jpg",
+  "ceu-water-distribution-overview-cover_033f54eb.jpg",
+  "ceu-water-distribution-overview-tank_b50bf863.jpg",
+  "ceu-water-distribution-overview-valve_11807e04.jpg",
+  "ceu-water-treatment-process-control-cover_b42f020f.jpg",
+];
+// c93d8b311 added these nine covers without removing or changing prior assets.
+const releasedCourseFiles = [
+  "ceu-chloramines-cover_04e38866.jpg",
+  "ceu-effluent-filtration-cover_8e2ad7ac.jpg",
+  "ceu-fluoride-cover_e8719c88.jpg",
+  "ceu-lift-stations-cover_9448a07d.jpg",
+  "ceu-lime-softening-cover_9d02a735.jpg",
+  "ceu-reverse-osmosis-cover_eefba436.jpg",
+  "ceu-sludge-dewatering-cover_a96cc290.jpg",
+  "ceu-sludge-digestion-cover_e063766d.jpg",
+  "ceu-sludge-thickening-cover_49d477d1.jpg",
+];
+const byStoragePath = (left, right) => left.storagePath.localeCompare(right.storagePath);
+const expectedSources = [
+  ...historicalPinnedFiles.map(file => ({
+    sha: "7f6045098c044aea234b3788dd2df8c73f591172",
+    source: `client/public/ceu-covers/${file.replace(/_[a-f0-9]{8}(?=\.jpg$)/, "")}`,
+    storagePath: `/manus-storage/${file}`,
+  })),
+  ...releasedCourseFiles.map(file => ({
+    sha: "HEAD",
+    source: `prototypes/ui-ux-preview/fixtures/released-course-covers/${file.replace(/_[a-f0-9]{8}(?=\.jpg$)/, "")}`,
+    storagePath: `/manus-storage/${file}`,
+  })),
+  {
+    sha: "HEAD",
+    source: "docs/handoff/ceu-two-courses-covers/ceu-water-treatment-concepts-cover.png",
+    storagePath: "/manus-storage/ceu-water-treatment-concepts-cover_6b46c3b7.png",
+  },
+  {
+    sha: "HEAD",
+    source: "docs/handoff/ceu-two-courses-covers/ceu-wastewater-treatment-concepts-cover.png",
+    storagePath: "/manus-storage/ceu-wastewater-treatment-concepts-cover_abf712eb.png",
+  },
+].sort(byStoragePath);
+
+function assertSourceInventory(assets) {
+  assert.equal(assets.length, 45);
+  assert.equal(assets.filter(asset => asset.sha === "7f6045098c044aea234b3788dd2df8c73f591172").length, 34);
+  assert.equal(assets.filter(asset => asset.sha === "HEAD").length, 11);
+  assert.deepEqual(assets.map(({ sha, source, storagePath }) => ({ sha, source, storagePath })).sort(byStoragePath), expectedSources);
+}
+
 test("all approved managed logo paths have byte-identical, small offline fixtures", async () => {
   assert.equal(fixtures.length, organizations.length);
   assert.ok((await readFile(fixtureUrl)).length < 150_000);
@@ -54,10 +134,19 @@ test("corrupted bytes and non-canonical base64 are rejected", () => {
   }
 });
 
+test("inventory rejects every missing historical or released asset, even with unchanged counts", () => {
+  assertSourceInventory(sources);
+  for (const asset of sources) {
+    const replacement = sources.find(item => item !== asset && item.sha === asset.sha);
+    const changed = sources.map(item => item === asset ? replacement : item);
+    assert.throws(() => assertSourceInventory(changed), assert.AssertionError, asset.storagePath);
+    assert.throws(() => assertSourceInventory(sources.map(item => item === asset
+      ? { ...item, source: "client/public/ceu-covers/unregistered.jpg" } : item)), assert.AssertionError, asset.source);
+  }
+});
+
 test("offline preparation retains all pinned CEU originals and registers every approved logo", async () => {
-  assert.equal(sources.length, 36);
-  assert.equal(sources.filter(asset => asset.sha === "7f6045098c044aea234b3788dd2df8c73f591172").length, 34);
-  assert.equal(sources.filter(asset => asset.sha === "HEAD").length, 2);
+  assertSourceInventory(sources);
   const output = await mkdtemp(path.join(tmpdir(), "echelon-preview-media-test-"));
   try {
     const manifest = await prepareMedia(output);
