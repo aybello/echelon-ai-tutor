@@ -82,14 +82,34 @@ describe("verified CEU managed media migration", () => {
   });
 
   it("registers the identical managed images in the offline browser fixture", () => {
-    expect(previewSources.filter(source => source.sha === "7f6045098c044aea234b3788dd2df8c73f591172")).toHaveLength(43);
+    // These released originals never existed in the historical Git object.
+    // PR #297 retains their exact managed bytes as committed offline fixtures.
+    const releasedCovers = new Set([
+      "chloramines", "effluent-filtration", "fluoride", "lift-stations",
+      "lime-softening", "reverse-osmosis", "sludge-dewatering",
+      "sludge-digestion", "sludge-thickening",
+    ].map(stem => `/ceu-covers/ceu-${stem}-cover.jpg`));
+    expect(previewSources).toHaveLength(45);
+    expect(previewSources.filter(source => source.sha === "7f6045098c044aea234b3788dd2df8c73f591172")).toHaveLength(34);
+    expect(previewSources.filter(source => source.sha === "HEAD")).toHaveLength(11);
+    expect(assets.filter(([oldPath]) => releasedCovers.has(oldPath))).toHaveLength(9);
     for (const [oldPath, asset] of assets) {
+      const released = releasedCovers.has(oldPath);
+      const source = released
+        ? `prototypes/ui-ux-preview/fixtures/released-course-covers/${oldPath.split("/").at(-1)}`
+        : `client/public${oldPath}`;
       expect(previewSources.find(source => source.storagePath === asset.url)).toEqual({
-        sha: "7f6045098c044aea234b3788dd2df8c73f591172",
-        source: `client/public${oldPath}`,
+        sha: released ? "HEAD" : "7f6045098c044aea234b3788dd2df8c73f591172",
+        source,
         storagePath: asset.url,
         sha256: asset.sha256,
       });
+      if (released) {
+        const bytes = readFileSync(new URL(source, root));
+        expect(bytes.length).toBe(asset.bytes);
+        expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
+        expect(bytes.subarray(0, 3).toString("hex")).toBe("ffd8ff");
+      }
     }
   });
 
