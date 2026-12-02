@@ -96,7 +96,7 @@ export default function AITutor({
     if (hasSession && examType && messages.some((message) => message.role === "user")) {
       saveSessionMutation.mutate({
         examType,
-        messages: messages.filter((message) => message.role === "user" || message.role === "assistant"),
+        messages: withoutTutorErrors(messages),
         sessionStartMs,
         accessToken,
       });
@@ -154,13 +154,16 @@ export default function AITutor({
   const sendMessage = async (
     userMsg: string,
     priorMessages: { role: "user" | "assistant"; content: string }[] = messages,
+    retry = false,
   ) => {
     if (!userMsg.trim() || loading) return;
-    setInput("");
-    const newMessages = [
-      ...priorMessages,
-      { role: "user" as const, content: userMsg },
-    ];
+    if (!retry) setInput("");
+    // Retry reuses the failed learner turn already in the transcript. Only a
+    // fresh send appends a turn; identical deliberate questions stay distinct.
+    const cleanHistory = withoutTutorErrors(priorMessages);
+    const newMessages = retry
+      ? cleanHistory
+      : [...cleanHistory, { role: "user" as const, content: userMsg }];
     setMessages(newMessages);
     setLoading(true);
     setLastUserMsg(userMsg);
@@ -413,7 +416,7 @@ export default function AITutor({
                 lineHeight: 1.65,
               }}
             >
-              {m.content.startsWith("__ERROR__:") ? (
+              {m.role === "assistant" && m.content.startsWith("__ERROR__:") ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   <span style={{ color: "#DC2626", fontWeight: 600 }}>⚠️ {m.content.slice("__ERROR__:".length)}</span>
                   {/*
@@ -443,9 +446,7 @@ export default function AITutor({
                     i === messages.length - 1 ? (
                     <button
                       onClick={() => {
-                        const retryHistory = withoutTutorErrors(messages);
-                        setMessages(retryHistory);
-                        void sendMessage(lastUserMsg, retryHistory);
+                        void sendMessage(lastUserMsg, messages, true);
                       }}
                       style={{
                         padding: "6px 12px",

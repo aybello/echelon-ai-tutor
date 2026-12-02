@@ -43,5 +43,5 @@ export type TutorDisplayMessage = {
 
 /** Errors are UI state, not study context. Never send them back to the model. */
 export function withoutTutorErrors(messages: TutorDisplayMessage[]): TutorDisplayMessage[] {
-  return messages.filter((message) => !message.content.startsWith("__ERROR__:"));
+  return messages.filter((message) => message.role !== "assistant" || !message.content.startsWith("__ERROR__:"));
 }

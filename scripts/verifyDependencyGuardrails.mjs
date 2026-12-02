@@ -61,6 +61,24 @@ for (const [name, patchPath] of Object.entries(expectedPatch)) {
 }
 
 const lockfile = readFileSync(lockfilePath, "utf8");
+// GHSA-7cfw-w2rf-f3jc: keep the compatible 5.x line above the security floor.
+function requirePatchedXmlParser(version, source) {
+  const match = /^5\.(\d+)\.(\d+)$/.exec(version ?? "");
+  if (!match || Number(match[1]) < 12 || (Number(match[1]) === 12 && Number(match[2]) < 1)) {
+    fail(`${source} must use fast-xml-parser >=5.12.1 on the stable 5.x line (GHSA-7cfw-w2rf-f3jc).`);
+  }
+}
+requirePatchedXmlParser(
+  packageJson.dependencies?.["fast-xml-parser"]?.replace(/^\^/, ""),
+  "package.json"
+);
+const xmlVersions = [...lockfile.matchAll(/^  fast-xml-parser@([^:]+):$/gm)].map(match => match[1]);
+if (xmlVersions.length === 0) fail("pnpm-lock.yaml does not resolve fast-xml-parser.");
+for (const version of xmlVersions) requirePatchedXmlParser(version, "pnpm-lock.yaml");
+const installedXmlPath = resolve(rootDir, "node_modules/fast-xml-parser/package.json");
+if (!existsSync(installedXmlPath)) fail("fast-xml-parser is not installed in this worktree.");
+requirePatchedXmlParser(JSON.parse(readFileSync(installedXmlPath, "utf8")).version, "installed dependency");
+
 for (const [name, version] of Object.entries({
   dompurify: "3.4.17",
   zod: "4.6.6",
