@@ -36,6 +36,32 @@ function harness(initial: BlogProgress = { phase: "topic", revision: 0 }) {
 }
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 describe("durable blog workflow", () => {
+  it("sends an already-valid cited draft to review without buying a needless rewrite", async () => {
+    const draft = article();
+    draft.content += topic.sources.map(source => `<p><a href="${source.url}">Official source</a></p>`).join("");
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "progress_saved", phase: "review-submit" });
+    expect(h.progress.revision).toBe(0);
+    expect(h.deps.submit).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+  });
+  it.each(["delivered", "false", "throw"])("alerts once after a persisted terminal failure, notification %s", async delivery => {
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_private_fixture" });
+    vi.mocked(h.deps.retrieve).mockResolvedValue({ id: "resp_private_fixture", status: "failed" });
+    h.deps.notify = vi.fn(async (_title, body) => {
+      expect(h.claim.fail).toHaveBeenCalledOnce();
+      expect(body).not.toContain("resp_private_fixture");
+      expect(body).toContain("Future weekly runs are blocked");
+      if (delivery === "throw") throw new Error("private transport detail");
+      return delivery === "delivered";
+    });
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
+    expect(h.deps.notify).toHaveBeenCalledOnce();
+    expect(h.claim.retry).not.toHaveBeenCalled();
+    expect(h.deps.submit).not.toHaveBeenCalled();
+  });
   it("saves one step per callback, resumes generation/review and publishes only after approval", async () => {
     const h = harness();
     await advanceBlogWorkflow(h.deps); expect(h.progress.phase).toBe("research");
@@ -363,13 +389,27 @@ describe("durable blog workflow", () => {
   });
   it("safely retries provider polling outages without replacing the response", async () => {
     const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_test" });
+    h.deps.notify = vi.fn().mockResolvedValue(true);
     vi.mocked(h.deps.retrieve).mockRejectedValue(new OutboundError("openai", "http", 503));
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "retry_pending" });
     expect(h.claim.retry).toHaveBeenCalledOnce(); expect(h.deps.submit).not.toHaveBeenCalled();
+    expect(h.deps.notify).not.toHaveBeenCalled();
   });
   it("stops a stalled run after thirty minutes", async () => {
     const h = harness(); h.deps.now = () => new Date(NOW.getTime() + 31 * 60_000);
+    h.deps.notify = vi.fn().mockResolvedValue(true);
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" }); expect(h.deps.listPosts).not.toHaveBeenCalled();
+    expect(h.deps.notify).toHaveBeenCalledOnce();
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
+    expect(h.deps.notify).toHaveBeenCalledOnce();
+  });
+  it("never announces a persisted failure when persisting the failure itself rejects", async () => {
+    const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_test" });
+    h.deps.notify = vi.fn().mockResolvedValue(true);
+    vi.mocked(h.deps.retrieve).mockResolvedValue({ id: "resp_test", status: "failed" });
+    vi.mocked(h.claim.fail).mockRejectedValue(new Error("fixture persistence unavailable"));
+    await expect(advanceBlogWorkflow(h.deps)).rejects.toThrow("fixture persistence unavailable");
+    expect(h.deps.notify).not.toHaveBeenCalled();
   });
   it("aborts source reads inside the callback deadline", async () => {
     vi.useFakeTimers(); const h = harness({ phase: "research", topic, revision: 0 });

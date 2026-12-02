@@ -607,11 +607,12 @@ export function validateArticle(
   const articleLinks = [...content.matchAll(/href="([^"]+)"/g)].map(
     match => match[1]
   );
-  const uniqueArticleLinks = new Set(articleLinks);
   const allowedLinks = new Set(topic.internalLinks.map(link => link.href));
+  const allowedSources = new Set(topic.sources.map(source => escapeHtml(source.url)));
+  const usedInternalLinks = new Set(articleLinks.filter(link => allowedLinks.has(link)));
   if (
-    uniqueArticleLinks.size < 2 ||
-    articleLinks.some(link => !allowedLinks.has(link))
+    usedInternalLinks.size < 2 ||
+    articleLinks.some(link => !allowedLinks.has(link) && !allowedSources.has(link))
   ) {
     throw new BlogArticleLinkError();
   }

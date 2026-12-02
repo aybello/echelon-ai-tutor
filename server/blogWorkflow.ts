@@ -96,10 +96,20 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
   const safeReadPhase = p.phase === "research" || p.phase.endsWith("-poll");
   let submissionAttempted = false;
   let receivedResponseProgress: BlogProgress | undefined;
+  const notifyBlocked = async () => {
+    if (!deps.notify) return;
+    // Only fixed labels and a validated period. Never include a draft, response ID or raw error.
+    const period = /^weekly:\d{4}-\d{2}-\d{2}$/.test(run.runKey) ? run.runKey : "unknown period";
+    const phase = failurePhases.includes(p.phase) ? p.phase : "unknown phase";
+    try {
+      await deps.notify("Weekly Echelon blog blocked", `Run ${period}, phase ${phase}. No article was published. Future weekly runs are blocked until this failed run is inspected.`);
+    } catch { console.warn("[blog-workflow] failure notification unavailable"); }
+  };
   try {
     if (p.submissionPending) throw new Error("Previous blog submission is uncertain; inspect before retrying");
     if (deps.now().getTime() - run.startedAt.getTime() > RUN_MAX_AGE_MS) {
       await claim.fail("Blog run exceeded its thirty-minute budget");
+      await notifyBlocked();
       return { ok: false, action: "failed", phase: p.phase };
     }
     const posts = await deps.listPosts();
@@ -196,7 +206,10 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
       error instanceof BlogProviderError && error.kind === "missing_credential";
     if (submissionNotSent) p.submissionNotSent = true;
     if (retryable) await claim.retry(receivedResponseProgress);
-    else await claim.fail(`Blog step failed: ${JSON.stringify(failure)}`, submissionNotSent ? p : receivedResponseProgress);
+    else {
+      await claim.fail(`Blog step failed: ${JSON.stringify(failure)}`, submissionNotSent ? p : receivedResponseProgress);
+      await notifyBlocked();
+    }
     console.warn("[blog-workflow]", { ...failure, retryable });
     return { ok: false, action: retryable ? "retry_pending" : "failed", phase: p.phase };
   } finally { clearTimeout(deadline); }

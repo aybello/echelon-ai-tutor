@@ -54,6 +54,27 @@ function dependencies(overrides: Partial<BlogAutomationDependencies> = {}) {
 }
 
 describe("weekly blog automation", () => {
+  it("accepts exact official source citations alongside two approved internal links", () => {
+    const draft = validArticle();
+    draft.content += BLOG_TOPICS[0].sources.map(source => `<p>Confirm with <a href="${source.url}">the authority</a>.</p>`).join("");
+    expect(validateArticle(draft, BLOG_TOPICS[0], []).content).toContain(BLOG_TOPICS[0].sources[0].url);
+  });
+  it("does not count official citations toward the two distinct internal links", () => {
+    const draft = validArticle();
+    draft.content = draft.content.replace(/<a\b[^>]*>(.*?)<\/a>/g, "$1");
+    draft.content += BLOG_TOPICS[0].sources.map(source => `<p><a href="${source.url}">Authority</a></p>`).join("");
+    expect(() => validateArticle(draft, BLOG_TOPICS[0], [])).toThrow("at least two approved internal links");
+  });
+  it("continues stripping protocol-relative citation URLs", () => {
+    const draft = validArticle();
+    draft.content += '<p><a href="//www.ontario.ca/page/exam-results-validity">Authority</a></p>';
+    expect(validateArticle(draft, BLOG_TOPICS[0], []).content).not.toContain('href="//');
+  });
+  it.each(["https://example.test/invented", "https://www.ontario.ca/page/invented", "https://echeloninstitute.ca/invented", "/invented-fixture-route"])("still rejects an unapproved link %s", href => {
+    const draft = validArticle();
+    draft.content += `<p><a href="${href}">Unapproved</a></p>`;
+    expect(() => validateArticle(draft, BLOG_TOPICS[0], [])).toThrow("no invented routes");
+  });
   describe.each(["missing", "invented"])("terminal validation with %s links", links => {
     it.each(["duplicate title", "unsafe markup", "malformed article", "short article", "missing headings"])("rejects %s before classifying link repair", defect => {
       const draft = validArticle();
