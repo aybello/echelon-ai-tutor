@@ -11,10 +11,9 @@ import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { createPortal } from "react-dom";
 import { TutorPanelPlacement } from "./TutorPanelPlacement";
 import "./AITutor.css";
-import { Streamdown } from "streamdown";
-import { AI_TUTOR_MARKDOWN_PLUGINS } from "@/components/AIChatBox";
+import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
+import { boundTutorHistory } from "@shared/tutorHistory";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
-import { normalizeTutorMath } from "@/lib/tutorMath";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 
 interface Props {
@@ -169,10 +168,10 @@ export default function AITutor({
 
     try {
       const result = await chatMutation.mutateAsync({
-        messages: newMessages.map((m) => ({
+        messages: boundTutorHistory(newMessages.map((m) => ({
           role: m.role as "user" | "assistant",
           content: typeof m.content === "string" ? m.content : String(m.content),
-        })),
+        }))),
         examType,
         ...studyLocale,
         // Question.id in the learner model is the bank-scoped questionNum.
@@ -466,11 +465,7 @@ export default function AITutor({
                   ) : null}
                 </div>
               ) : m.role === "assistant" ? (
-                <div className="prose prose-sm max-w-none break-words [&_h1]:text-base [&_h2]:mt-3 [&_h2]:text-sm [&_h3]:text-xs [&_ol]:my-2 [&_ul]:my-2 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0">
-                  <Streamdown plugins={AI_TUTOR_MARKDOWN_PLUGINS}>
-                    {normalizeTutorMath(m.content)}
-                  </Streamdown>
-                </div>
+                <TutorAssistantMessage content={m.content} />
               ) : (
                 <span style={{ whiteSpace: "pre-wrap" }}>{m.content}</span>
               )}

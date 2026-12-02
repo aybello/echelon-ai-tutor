@@ -2,9 +2,11 @@
 // Works with any question shape — accepts pre-formatted strings
 import { useState, useRef, useEffect, useCallback } from "react";
 import { trpc } from "@/lib/trpc";
-import { getTutorFailureMessage, isTutorDismissKey } from "@/lib/tutorInteraction";
+import { getTutorFailureMessage, isTutorDismissKey, withoutTutorErrors, type TutorDisplayMessage } from "@/lib/tutorInteraction";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
+import { boundTutorHistory } from "@shared/tutorHistory";
+import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 
 interface ReviewAITutorProps {
   questionText: string;
@@ -19,7 +21,7 @@ interface ReviewAITutorProps {
 
 export default function ReviewAITutor({ questionText, options, correctIndex, userAnswerIndex, explanation, module, examType, questionNum }: ReviewAITutorProps) {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
+  const [messages, setMessages] = useState<TutorDisplayMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const chatMutation = trpc.tutor.chat.useMutation();
@@ -45,7 +47,7 @@ export default function ReviewAITutor({ questionText, options, correctIndex, use
     setLoading(true);
     try {
       const result = await chatMutation.mutateAsync({
-        messages: newMessages,
+        messages: boundTutorHistory(withoutTutorErrors(newMessages)),
         examType,
         ...readTutorStudyLocale(examType, typeof window === "undefined" ? "" : window.location.search),
         questionNum,
@@ -60,7 +62,7 @@ export default function ReviewAITutor({ questionText, options, correctIndex, use
       setMessages(prev => [...prev, { role: "assistant" as const, content: String(result.reply) }]);
     } catch (error) {
       const message = getTutorFailureMessage(error);
-      setMessages(prev => [...prev, { role: "assistant" as const, content: `⚠️ ${message}` }]);
+      setMessages(prev => [...prev, { role: "assistant" as const, content: `⚠️ ${message}`, uiError: true }]);
     } finally {
       setLoading(false);
     }
@@ -112,7 +114,7 @@ export default function ReviewAITutor({ questionText, options, correctIndex, use
                 fontSize: 12, color: "#0F172A", lineHeight: 1.6,
               }}>
                 {m.role === "user" && <span style={{ fontWeight: 700, color: "#4338CA", marginRight: 4 }}>You:</span>}
-                {m.content}
+                {m.role === "assistant" && !m.uiError ? <TutorAssistantMessage content={m.content} /> : <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.content}</span>}
               </div>
             ))}
             {loading && (
@@ -129,7 +131,7 @@ export default function ReviewAITutor({ questionText, options, correctIndex, use
               onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); } }}
               placeholder="Ask a follow-up question…"
               style={{
-                flex: 1, padding: "7px 10px", borderRadius: 8, border: "1.5px solid #E0E7FF",
+                flex: 1, minWidth: 0, padding: "7px 10px", borderRadius: 8, border: "1.5px solid #E0E7FF",
                 fontSize: 12, fontFamily: "inherit", outline: "none", background: "#fff",
               }}
             />

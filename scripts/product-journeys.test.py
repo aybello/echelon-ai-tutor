@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Offline detector regression tests. No browser or production request is made."""
 import asyncio
+import copy
 import importlib.util
 import json
 from pathlib import Path
 import sys
+sys.dont_write_bytecode = True
 import tempfile
 from types import SimpleNamespace
 import unittest
+
+from product_journeys_test_support import serializer_fixtures
 from unittest.mock import AsyncMock, Mock, patch
 
 spec = importlib.util.spec_from_file_location("product_journeys", Path(__file__).with_name("product-journeys.py"))
@@ -17,6 +21,21 @@ spec.loader.exec_module(module)
 
 
 class DetectorTests(unittest.TestCase):
+    def test_serializer_fixture_subprocess_never_inherits_production_credentials(self):
+        import product_journeys_test_support as support
+        with patch.dict(support.os.environ, {"DATABASE_URL": "synthetic-production", "SERVICE_API_KEY": "synthetic-only",
+                "NODE_OPTIONS": "--unsafe-inherited-option"}), patch.object(support.subprocess, "run") as run:
+            run.return_value.stdout = "{}"
+            self.assertEqual(support.serializer_fixtures(), {})
+            env = run.call_args.kwargs["env"]
+            self.assertNotIn("DATABASE_URL", env)
+            self.assertNotIn("SERVICE_API_KEY", env)
+            self.assertNotIn("NODE_OPTIONS", env)
+            self.assertEqual(env["NODE_ENV"], "test")
+            self.assertEqual(env["DOTENV_CONFIG_PATH"], "/dev/null")
+            self.assertEqual(env["HOME"], env["TMPDIR"])
+            self.assertIn("--require", run.call_args.args[0])
+
     def test_free_and_preview_routes_require_content(self):
         self.assertEqual(module.expected_surface_state({"isFreeBeta": True}, "quiz"), "content")
         self.assertEqual(module.expected_surface_state({"isFreeBeta": True}, "mock"), "content")
@@ -137,13 +156,19 @@ class CoverageTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(report["summary"]["fail"], 1)
 
 
+class FixtureRequest(SimpleNamespace):
+    @property
+    def post_data(self):
+        return getattr(self, "raw_body", json.dumps(self.post_data_json))
+
+
 class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
     def route(self, procs=None, payload=None, headers=None):
         procs = procs or ["assessmentActivity.resume", "quiz.logAttempt"]
-        request = SimpleNamespace(url="http://offline.test/api/trpc/" + ",".join(procs) + "?batch=1",
+        request = FixtureRequest(url="http://offline.test/api/trpc/" + ",".join(procs) + "?batch=1",
             method="POST", headers={"content-type": "application/json"} if headers is None else headers, post_data_json=payload if payload is not None else {
-                "0": {"json": {"sessionId": "synthetic-session", "capability": "synthetic-capability"}},
-                "1": {"json": {"questionId": 12, "selectedIndex": 1, "bankKey": "oit", "attemptToken": "synthetic-receipt"}}})
+                "0": {"json": {"capability": "synthetic-capability"}},
+                "1": {"json": {"examType": "oit", "bankKey": "oit", "questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}})
         score = {"result": {"data": {"json": {"success": True, "correct": False}}}}
         response = SimpleNamespace(status=200, json=AsyncMock(return_value=[score]))
         request.all_headers = AsyncMock(side_effect=lambda: request.headers)
@@ -184,7 +209,7 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
         for batched in (False, True):
             with self.subTest(batched=batched), tempfile.TemporaryDirectory() as output:
                 audit, _ = CoverageTests().make_audit(output)
-                slot = {"json": {"questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}
+                slot = {"json": {"examType": "oit", "bankKey": "oit", "questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}
                 payload = {"0": slot} if batched else slot
                 route, score = self.route(procs=["quiz.logAttempt"], payload=payload)
                 if not batched:
@@ -203,7 +228,7 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
                            "application/json", "application/json; charset=utf-8"):
             with self.subTest(media_type=media_type), tempfile.TemporaryDirectory() as output:
                 audit, _ = CoverageTests().make_audit(output)
-                payload = {"json": {"questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}
+                payload = {"json": {"examType": "oit", "bankKey": "oit", "questionId": 12, "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}
                 headers = {} if media_type is None else {"Content-Type": media_type}
                 route, score = self.route(procs=["quiz.logAttempt"], payload=payload, headers=headers)
                 route.request.url = route.request.url.split("?", 1)[0]
@@ -297,5 +322,154 @@ class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(module.scoring_succeeded(url, 200, [error, {"result": {"data": {"json": {"success": True}}}}]))
 
 
+class WireSafetyTests(unittest.IsolatedAsyncioTestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fixtures = serializer_fixtures()
+
+    async def exercise(self, mutate=lambda route: None, *, single=False):
+        with tempfile.TemporaryDirectory() as output:
+            audit, _ = CoverageTests().make_audit(output)
+            payload = copy.deepcopy(self.fixtures["score"] if single else
+                                    {"0": self.fixtures["resume"], "1": self.fixtures["score"]})
+            route, score = BatchSafetyTests().route(procs=["quiz.logAttempt"] if single else None, payload=payload,
+                headers={"content-type": "application/json", "cookie": "echelon_activity_preference=allowed"})
+            if single:
+                route.request.url = route.request.url.split("?", 1)[0]
+            mutate(route)
+            audit.forward_score = AsyncMock(return_value=(200, score if single else [score]))
+            runtime = {"safetyBlockedRequests": []}
+            await audit.safety_request(route, runtime, set())
+            route.continue_.assert_not_awaited()
+            route.fetch.assert_not_awaited()
+            return audit, route, runtime
+
+    async def test_real_wire_preference_is_safe_only_when_exact_and_never_forwarded(self):
+        for cookie in [None, "echelon_activity_preference=allowed", "echelon_activity_preference=denied"]:
+            def mutate(route):
+                if cookie is None:
+                    route.request.headers.pop("cookie")
+                else:
+                    route.request.headers["cookie"] = cookie
+            for single in (True, False):
+                with self.subTest(cookie=cookie, single=single):
+                    audit, route, _ = await self.exercise(mutate, single=single)
+                    audit.forward_score.assert_awaited_once()
+                    forwarded = audit.forward_score.await_args.args[1]
+                    self.assertEqual(forwarded, self.fixtures["score"] if single else {"0": self.fixtures["score"]})
+                    self.assertEqual(route.fulfill.call_args.kwargs["status"], 200 if single else 207)
+
+    async def test_adversarial_cookies_headers_payload_and_metadata_are_denied(self):
+        mutations = []
+        for cookie in ["session=synthetic", "echelon_activity_preference=allowed; session=synthetic",
+                       "echelon_activity_preference=allowed; other=x", "echelon_activity_preference=allowed; echelon_activity_preference=denied",
+                       "echelon_activity_preference=", "echelon_activity_preference=ALLOWED", "echelon_activity_preference=%61llowed",
+                       'echelon_activity_preference="allowed"', "echelon_activity_preference=allowed;", ""]:
+            mutations.append(("cookie " + cookie, lambda r, c=cookie: r.request.headers.update(cookie=c)))
+        for header in ["authorization", "proxy-authorization", "x-api-key", "x-private-token", "x-user-id"]:
+            mutations.append((header, lambda r, h=header: r.request.headers.update({h: "synthetic"})))
+        mutations.append(("duplicate header", lambda r: r.request.headers.update({"Cookie": "echelon_activity_preference=denied"})))
+        for field in ["accessToken", "guestToken", "email", "userId", "studentEmail", "authorization", "cookie", "extra", "__proto__"]:
+            for value in ["synthetic", None, "", False, {"accessToken": "nested"}]:
+                def mutate(r, f=field, v=value):
+                    r.request.post_data_json["1"]["json"][f] = v
+                    if f == "accessToken":
+                        del r.request.post_data_json["1"]["meta"]["values"]["accessToken"]
+                mutations.append((field + repr(value), mutate))
+        for metadata in [None, {}, [], {"values": {}}, {"values": {"accessToken": ["Date"]}},
+                         {"values": {"accessToken": ["undefined"], "nested.accessToken": ["undefined"]}},
+                         {"values": {"accessToken": ["undefined", "undefined"]}},
+                         {"values": {"accessToken": ["undefined"]}, "referentialEqualities": {}},
+                         {"values": {"accessToken": ["undefined"]}, "v": 1}]:
+            mutations.append(("metadata " + repr(metadata), lambda r, m=metadata: r.request.post_data_json["1"].update(meta=m)))
+        for field, value in [("questionId", True), ("questionId", -1), ("selectedIndex", True), ("selectedIndex", 4),
+                             ("bankKey", []), ("attemptToken", ""), ("quizMode", []), ("confidence", {}), ("bookmarked", 1)]:
+            mutations.append(("type " + field, lambda r, f=field, v=value: r.request.post_data_json["1"]["json"].update({f: v})))
+        mutations.extend([
+            ("extra wrapper", lambda r: r.request.post_data_json["1"].update(extra=True)),
+            ("resume identity", lambda r: r.request.post_data_json["0"]["json"].update(accessToken="synthetic")),
+            ("resume metadata", lambda r: r.request.post_data_json["0"].update(meta={"values": {"capability": ["undefined"]}})),
+            ("unknown proc", lambda r: setattr(r.request, "url", r.request.url.replace("assessmentActivity.resume", "customer.update"))),
+            ("duplicate resume", lambda r: setattr(r.request, "url", r.request.url.replace("assessmentActivity.resume", "assessmentActivity.resume,assessmentActivity.resume"))),
+            ("duplicate JSON", lambda r: setattr(r.request, "raw_body", r.request.post_data[:-1] + ',"1":{}}')),
+            ("non JSON", lambda r: setattr(r.request, "raw_body", '{"0":NaN}')),
+            ("malformed JSON", lambda r: setattr(r.request, "raw_body", '{')),
+        ])
+        for name, mutate in mutations:
+            with self.subTest(case=name):
+                audit, route, _ = await self.exercise(mutate)
+                audit.forward_score.assert_not_awaited()
+                reply = route.fulfill.call_args.kwargs
+                self.assertEqual(reply["status"], 403)
+                self.assertEqual(reply["headers"], {"x-echelon-audit-blocked": "1"})
+                entries = json.loads(reply["body"])
+                self.assertEqual(len(entries), len(module.procedures(route.request.url)))
+                for proc, entry in zip(module.procedures(route.request.url), entries):
+                    self.assertEqual(entry, module.denial_entry(proc))
+
+    async def test_mixed_background_writes_stay_blocked_but_expected(self):
+        audit, route, runtime = await self.exercise(lambda r: setattr(r.request, "url",
+            r.request.url.replace("quiz.logAttempt", "funnelAnalytics.track")))
+        audit.forward_score.assert_not_awaited()
+        self.assertTrue(runtime["safetyBlockedRequests"][0]["expectedBackground"])
+        self.assertEqual(route.fulfill.call_args.kwargs["status"], 403)
+
+    def test_malformed_or_wrong_slot_results_never_prove_success(self):
+        url = "http://offline.test/api/trpc/quiz.logAttempt"
+        for body in [None, [], {}, {"result": None}, {"result": {"data": None}},
+                     {"result": {"data": {"json": {"success": True, "correct": 1}}}},
+                     [{"result": {"data": {"json": {"success": True, "correct": False}}}}]]:
+            with self.subTest(body=body):
+                self.assertFalse(module.scoring_succeeded(url, 200, body))
+
+
+class HarnessClassificationTests(unittest.IsolatedAsyncioTestCase):
+    make_audit = CoverageTests.make_audit
+
+    async def test_proven_guard_block_is_blocked_but_page_error_still_fails(self):
+        for page_error in (False, True):
+            with self.subTest(page_error=page_error), tempfile.TemporaryDirectory() as output:
+                audit, page = self.make_audit(output)
+                if page_error:
+                    page.on.side_effect = lambda event, cb: cb(RuntimeError("independent application exception")) if event == "pageerror" else None
+                async def check(_page):
+                    raise module.Blocked("Anonymous practice scoring was stopped by audit safety policy; application score unresolved")
+                await audit.run_task(module.Task("journey/test", "/route", check), asyncio.Semaphore(1))
+                self.assertEqual(audit.results[0]["status"], "fail" if page_error else "blocked")
+
+    def test_only_guard_provenance_marks_an_unproven_score_blocked(self):
+        url = "http://offline.test/api/trpc/quiz.logAttempt"
+        denial = module.denial_entry("quiz.logAttempt")
+        for headers, expected in [({}, False), ({"x-echelon-audit-blocked": "1"}, True)]:
+            self.assertEqual(module.harness_blocked_score(SimpleNamespace(url=url, status=403, headers=headers), denial), expected)
+
+
+async def wire_contract(fixtures):
+    results = {}
+    score = {"result": {"data": {"json": {"success": True, "correct": False}}}}
+    for name in ("mixed", "denied", "singleDenied", "single"):
+        with tempfile.TemporaryDirectory() as output:
+            audit, _ = CoverageTests().make_audit(output)
+            single = name in {"singleDenied", "single"}
+            route, _ = BatchSafetyTests().route(
+                procs=["quiz.logAttempt"] if single else None,
+                payload=fixtures["score"] if single else {"0": fixtures["resume"], "1": fixtures["score"]},
+                headers={"content-type": "application/json", "cookie": "echelon_activity_preference=denied"})
+            if single:
+                route.request.url = route.request.url.split("?", 1)[0]
+            if name in {"denied", "singleDenied"}:
+                route.request.headers["authorization"] = "synthetic-only"
+            audit.forward_score = AsyncMock(return_value=(200, score if single else [score]))
+            await audit.safety_request(route, {"safetyBlockedRequests": []}, set())
+            reply = route.fulfill.call_args.kwargs
+            results[name] = {"status": reply["status"], "body": json.loads(reply["body"]),
+                "forwarded": [{"url": call.args[0], "payload": call.args[1]} for call in audit.forward_score.await_args_list]}
+    results["realScore"] = score
+    return results
+
+
 if __name__ == "__main__":
-    unittest.main()
+    if "--wire-contract" in sys.argv:
+        print(json.dumps(asyncio.run(wire_contract(json.load(sys.stdin)))))
+    else:
+        unittest.main()

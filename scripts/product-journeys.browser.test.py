@@ -8,11 +8,15 @@ import asyncio
 import importlib.util
 import json
 import mimetypes
+import os
 from pathlib import Path
 import sys
+sys.dont_write_bytecode = True
 import tempfile
 from types import SimpleNamespace
 import unittest
+
+from product_journeys_test_support import serializer_fixtures
 
 from playwright.async_api import async_playwright, expect
 
@@ -31,7 +35,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         self.audit = module.Audit(SimpleNamespace(base_url=ORIGIN, output_dir=self.output.name,
             timeout_ms=1200, route_timeout_seconds=10, journey_timeout_seconds=15))
         self.playwright = await async_playwright().start()
-        self.browser = await self.playwright.chromium.launch(executable_path="/usr/bin/chromium",
+        self.browser = await self.playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH", "/usr/bin/chromium"),
             headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         expect.set_options(timeout=1200)
         self.blocked = []
@@ -81,7 +85,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                         # Local synthetic success only; no request is continued.
                         value = {"success": True, "correct": False}
                     else:
-                        await route.fulfill(status=403, content_type="application/json", body='{"error":"Unknown fixture procedure"}')
+                        await route.fulfill(status=403, content_type="application/json", body=json.dumps(module.denial_body(request.url)))
                         return
                     values.append({"result": {"data": {"json": value}}})
                 await route.fulfill(content_type="application/json", body=json.dumps(values if "batch=" in url.query else values[0]))
@@ -160,8 +164,66 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         finally:
             await page.context.close()
 
+    async def test_guard_denied_quiz_is_blocked_without_masking_independent_page_errors(self):
+        fixtures = serializer_fixtures()
+        for independent_error in (False, True):
+            with self.subTest(independent_error=independent_error):
+                document = """<div class="qs-question-card">
+                    <p data-testid="practice-question">Synthetic question: what volume flows?</p>
+                    <button aria-pressed="false" onclick="selectAnswer(this)">First answer</button>
+                    <button aria-pressed="false" onclick="selectAnswer(this)">Second answer</button>
+                    <button id="choose" disabled>Choose an answer</button></div>
+                    <script>
+                    function selectAnswer(button) {
+                      button.setAttribute('aria-pressed', 'true');
+                      document.querySelector('#choose').remove();
+                      const confirm = document.createElement('button');
+                      confirm.textContent = 'Confirm Answer';
+                      confirm.onclick = () => fetch('/api/trpc/quiz.logAttempt', {
+                        method:'POST',headers:{'content-type':'application/json','authorization':'synthetic-only'},
+                        body: JSON.stringify(PAYLOAD)}).then(r=>r.json());
+                      document.body.append(confirm);
+                      INDEPENDENT_ERROR
+                    }
+                    </script>""".replace("PAYLOAD", json.dumps(fixtures["score"])).replace("INDEPENDENT_ERROR",
+                        "setTimeout(()=>{throw new Error('independent fixture exception')},0);" if independent_error else "")
+                guard = self.audit.safety_request
+                async def intercepted(route):
+                    if module.procedures(route.request.url):
+                        await guard(route, runtime, guarded)
+                    else:
+                        await route.fulfill(content_type="text/html", body=document)
+                # run_task installs the guard itself. Wrap only document delivery;
+                # score admission/denial and quiz response handling remain real.
+                async def safety(route, current_runtime, current_guarded):
+                    nonlocal runtime, guarded
+                    runtime, guarded = current_runtime, current_guarded
+                    await intercepted(route)
+                runtime, guarded = {}, set()
+                self.audit.safety_request = safety
+                self.audit.browser = self.browser
+                try:
+                    await self.audit.run_task(module.Task("fixture/quiz", "/quiz", self.audit.quiz("/quiz")), asyncio.Semaphore(1))
+                    result = self.audit.results[-1]
+                    self.assertEqual(result["status"], "fail" if independent_error else "blocked")
+                    self.assertIn("application score unresolved", result["detail"])
+                    self.assertEqual(bool(result["runtime"].get("pageErrors")), independent_error)
+                finally:
+                    self.audit.safety_request = guard
+
     async def test_mixed_batch_reaches_only_real_loopback_scoring_and_preserves_failure(self):
         await self.loopback_score()
+
+    async def test_preference_only_browser_cookie_is_not_identity_and_is_not_forwarded(self):
+        for preference in ("allowed", "denied"):
+            for media_type in (None, "application/json"):
+                with self.subTest(preference=preference, media_type=media_type):
+                    await self.loopback_score(preference=preference, singleton_media_type=media_type)
+
+    async def test_adversarial_wire_body_and_real_browser_identity_never_reach_upstream(self):
+        for invalid in ("metadata", "accessToken", "unknownProcedure", "extraCookie", "authorization", "nullToken", "duplicateJSON"):
+            with self.subTest(invalid=invalid):
+                await self.loopback_score(preference="denied", invalid=invalid)
 
     async def test_first_party_browser_cookie_blocks_before_any_upstream_post(self):
         for reduced_headers in (False, True):
@@ -179,7 +241,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 await self.loopback_score(singleton_media_type=media_type)
 
     async def loopback_score(self, *, cookie=False, denied_query=None, reduced_headers=True,
-                             singleton_media_type=None):
+                             singleton_media_type=None, preference=None, invalid=None):
         received = []
         received_headers = []
         fail_score = False
@@ -222,7 +284,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                     request = route.request
                     reduced = {k: v for k, v in request.headers.items() if k.lower() != "cookie"}
                     route = SimpleNamespace(request=SimpleNamespace(url=request.url,
-                        method=request.method, post_data_json=request.post_data_json,
+                        method=request.method, post_data=request.post_data, post_data_json=request.post_data_json,
                         headers=reduced, all_headers=request.all_headers), fetch=route.fetch,
                         fulfill=route.fulfill, abort=route.abort, continue_=route.continue_)
                 await self.audit.safety_request(route, runtime, set())
@@ -232,10 +294,22 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         await context.route("**/*", intercept)
         page = await context.new_page()
         url = origin + "/api/trpc/assessmentActivity.resume,quiz.logAttempt?batch=1"
-        payload = {"0": {"json": {"capability": "synthetic-activity"}}, "1": {"json": {
-            "questionId": 12, "bankKey": "oit", "selectedIndex": 1, "attemptToken": "synthetic-receipt"}}}
+        fixtures = serializer_fixtures()
+        payload = {"0": fixtures["resume"], "1": fixtures["score"]}
+        extra_headers = {}
+        if invalid == "metadata":
+            payload["1"]["meta"]["values"]["accessToken"] = ["Date"]
+        if invalid in {"accessToken", "nullToken"}:
+            payload["1"]["json"]["accessToken"] = "synthetic-only" if invalid == "accessToken" else None
+            del payload["1"]["meta"]["values"]["accessToken"]
+        if invalid == "unknownProcedure":
+            url = url.replace("assessmentActivity.resume", "customer.update")
+        if invalid == "authorization":
+            extra_headers["authorization"] = "synthetic-only"
         try:
-            if cookie:
+            if preference:
+                await context.add_cookies([{"name": "echelon_activity_preference", "value": preference, "url": origin}])
+            if cookie or invalid == "extraCookie":
                 await context.add_cookies([{"name": "harmless_fixture", "value": "synthetic-only", "url": origin, "httpOnly": True}])
             await page.goto(origin)
             if singleton_media_type is not None:
@@ -256,14 +330,19 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(received_headers[0]["accept"], "application/json")
                 print(json.dumps({"mediaType": singleton_media_type, "status": reply["status"], "upstreamPosts": len(received)}), flush=True)
                 return
-            if cookie or denied_query is not None:
+            if cookie or denied_query is not None or invalid is not None:
                 denied_url = url if denied_query is None else url.split("?", 1)[0] + "?" + denied_query
-                reply = await page.evaluate("""async ({url, payload}) => {
-                    const r = await fetch(url, {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
-                    return {status:r.status,body:await r.json()};
-                }""", {"url": denied_url, "payload": payload})
+                raw_body = json.dumps(payload)
+                if invalid == "duplicateJSON":
+                    raw_body = raw_body[:-1] + ',"1":{}}'
+                reply = await page.evaluate("""async ({url, body, extraHeaders}) => {
+                    const r = await fetch(url, {method:'POST',headers:{'content-type':'application/json', ...extraHeaders},body});
+                    return {status:r.status,body:await r.json(), blocked:r.headers.get('x-echelon-audit-blocked')};
+                }""", {"url": denied_url, "body": raw_body, "extraHeaders": extra_headers})
                 self.assertEqual(received, [], "Denied request sent a real upstream POST")
                 self.assertEqual(reply["status"], 403)
+                self.assertEqual(reply["blocked"], "1")
+                self.assertEqual(reply["body"], [module.denial_entry(p) for p in module.procedures(denied_url)])
                 self.assertFalse(module.scoring_succeeded(denied_url, reply["status"], reply["body"]))
                 return
             for failed in (False, True):

@@ -44,7 +44,7 @@ QUICK_PROMPTS = [
 ]
 REGIONS = ["Ontario (MOECP / OWWCO)", "Western Canada (WPI)", "Nova Scotia (NSECC)"]
 # These background writes are intentionally denied, not treated as broken UI.
-EXPECTED_BACKGROUND_WRITES = {"funnelAnalytics.track", "marketingAnalytics.track",
+EXPECTED_BACKGROUND_WRITES = {"assessmentActivity.resume", "funnelAnalytics.track", "marketingAnalytics.track",
                               "training.start", "training.heartbeat", "training.complete"}
 EXPECTED_ANONYMOUS_READS = {"auth.me", "dashboardAuth.me", "teamFlex.checkoutIdentity"}
 FATAL_HEADINGS = re.compile(
@@ -107,8 +107,12 @@ def anonymous_score_headers(headers: dict[str, str]) -> bool:
     media_types = [value for key, value in headers.items() if key.lower() == "content-type"]
     if len(media_types) != 1 or media_types[0].split(";", 1)[0].strip() != "application/json":
         return False
+    if len({key.lower() for key in headers}) != len(headers):
+        return False
     return all(key.lower() in public or
-               (key.lower() == "x-echelon-activity" and value in {"allowed", "denied"})
+               (key.lower() == "x-echelon-activity" and value in {"allowed", "denied"}) or
+               (key.lower() == "cookie" and re.fullmatch(
+                   r"echelon_activity_preference=(?:allowed|denied)", value.strip()) is not None)
                for key, value in headers.items())
 
 
@@ -118,21 +122,104 @@ def scoring_succeeded(url: str, status: int, body: Any) -> bool:
     entries = body if isinstance(body, list) else [body]
     if not score_transport_valid(url) or not 200 <= status < 300 or len(entries) != len(procs):
         return False
-    entry = entries[procs.index("quiz.logAttempt")]
-    if not isinstance(entry, dict) or "error" in entry:
+    if isinstance(body, list) != (urlsplit(url).query == "batch=1"):
         return False
-    data = entry.get("result", {}).get("data", {}).get("json", {})
+    entry = entries[procs.index("quiz.logAttempt")]
+    if not isinstance(entry, dict) or set(entry) != {"result"}:
+        return False
+    result = entry["result"]
+    if not isinstance(result, dict) or not isinstance(result.get("data"), dict):
+        return False
+    data = result["data"].get("json")
     return isinstance(data, dict) and data.get("success") is True and isinstance(data.get("correct"), bool)
 
 
-def anonymous_score_payload(payload: Any) -> bool:
-    # Reject transport credentials at every depth, not a serialized-text heuristic.
-    if isinstance(payload, dict):
-        return all(not (key.lower() in {"email", "accesstoken", "guesttoken", "userid", "studentemail", "authorization", "cookie"} and value)
-                   and anonymous_score_payload(value) for key, value in payload.items())
-    if isinstance(payload, list):
-        return all(anonymous_score_payload(value) for value in payload)
-    return True
+def strict_request_payload(raw: Any) -> Any:
+    """Fail closed on duplicate keys/non-JSON constants, before lossy parsing."""
+    def pairs(items: list) -> dict:
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate request key")
+            result[key] = value
+        return result
+    def constant(_value: str) -> None:
+        raise ValueError("Non-JSON request constant")
+    if not isinstance(raw, str):
+        raise ValueError("Missing JSON request body")
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+
+
+def anonymous_score_payload(payload: Any, procedure: str = "quiz.logAttempt") -> bool:
+    """Validate the entire wire wrapper before forwarding; metadata is not input.
+
+    Only installed SuperJSON's source-observed top-level undefined annotations
+    are accepted. No arbitrary transformer tags, paths, aliases or extra fields.
+    Credentials must be absent, or accessToken must be *exactly* undefined.
+    """
+    if not isinstance(payload, dict) or set(payload) not in ({"json"}, {"json", "meta"}):
+        return False
+    data = payload["json"]
+    if not isinstance(data, dict):
+        return False
+    optional = {"accessToken"} if procedure == "assessmentActivity.resume" else {
+        "accessToken", "operationId", "sessionId", "confidence", "bookmarked", "quizMode"}
+    undefined = set()
+    if "meta" in payload:
+        meta = payload["meta"]
+        if not isinstance(meta, dict) or set(meta) != {"values"}:
+            return False
+        values = meta["values"]
+        if not isinstance(values, dict) or not values:
+            return False
+        for key, annotation in values.items():
+            if key not in optional or annotation != ["undefined"] or key not in data or data[key] is not None:
+                return False
+            undefined.add(key)
+    if "accessToken" in data and "accessToken" not in undefined:
+        return False
+    value = {key: item for key, item in data.items() if key not in undefined}
+    def text(key: str, limit: int) -> bool:
+        return isinstance(value.get(key), str) and 1 <= len(value[key]) <= limit
+    if procedure == "assessmentActivity.resume":
+        return set(value) == {"capability"} and text("capability", 2048)
+    if procedure != "quiz.logAttempt":
+        return False
+    required = {"examType", "questionId", "selectedIndex", "bankKey", "attemptToken"}
+    if not required <= set(value) or not set(value) <= required | (optional - {"accessToken"}):
+        return False
+    if not (text("examType", 64) and text("bankKey", 64) and text("attemptToken", 16384) and
+            type(value["questionId"]) is int and value["questionId"] > 0 and
+            type(value["selectedIndex"]) is int and 0 <= value["selectedIndex"] <= 3):
+        return False
+    uuid = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+    for key in ("operationId", "sessionId"):
+        if key in value and not (key == "sessionId" and value[key] is None):
+            if not isinstance(value[key], str) or not re.fullmatch(uuid, value[key]):
+                return False
+    return (("confidence" not in value or value["confidence"] is None or
+             isinstance(value["confidence"], str) and value["confidence"] in {"low", "medium", "high"}) and
+            ("bookmarked" not in value or type(value["bookmarked"]) is bool) and
+            ("quizMode" not in value or isinstance(value["quizMode"], str) and value["quizMode"] in {
+                "standard", "quick10", "missed", "qotd", "mock", "bookmarked", "low-confidence"}))
+
+
+def denial_entry(procedure: str) -> dict:
+    return {"error": {"json": {"message": "Blocked by anonymous product audit safety policy",
+        "code": -32003, "data": {"code": "FORBIDDEN", "httpStatus": 403, "path": procedure}}}}
+
+
+def denial_body(url: str) -> Any:
+    procs = procedures(url)
+    entries = [denial_entry(proc) for proc in procs] or [denial_entry("")]
+    batch = len(procs) > 1 or any(key == "batch" for key, _ in parse_qsl(urlsplit(url).query))
+    return entries if batch else entries[0]
+
+
+def harness_blocked_score(response: Any, body: Any) -> bool:
+    """Only responses explicitly tagged by this guard establish harness provenance."""
+    return (response.headers.get("x-echelon-audit-blocked") == "1" and
+            not scoring_succeeded(response.url, response.status, body))
 
 
 def literal_name_pattern(text: str) -> re.Pattern:
@@ -320,6 +407,8 @@ class Audit:
                 await confirm.click()
             scoring = await scored.value
             body = await scoring.json()
+            if harness_blocked_score(scoring, body):
+                raise Blocked("Anonymous practice scoring was stopped by audit safety policy; application score unresolved")
             if not scoring_succeeded(scoring.url, scoring.status, body):
                 raise AssertionError("Anonymous practice scoring did not return success")
             explanation = page.locator(".practice-explanation")
@@ -694,16 +783,16 @@ class Audit:
         payload = None
         if is_first and request.method == "POST" and "quiz.logAttempt" in procs:
             try:
-                payload = request.post_data_json
+                payload = strict_request_payload(request.post_data)
                 headers = await request.all_headers()
                 guest_score = (score_transport_valid(request.url) and anonymous_score_headers(headers) and
-                    isinstance(payload, dict) and anonymous_score_payload(payload))
+                    procs in (["quiz.logAttempt"], ["assessmentActivity.resume", "quiz.logAttempt"],
+                              ["quiz.logAttempt", "assessmentActivity.resume"]) and isinstance(payload, dict))
                 if target.query == "batch=1":
                     guest_score = guest_score and set(payload) == {str(i) for i in range(len(procs))} and all(
-                        isinstance(payload[str(i)], dict) and isinstance(payload[str(i)].get("json"), dict)
-                        for i in range(len(procs)))
+                        anonymous_score_payload(payload[str(i)], proc) for i, proc in enumerate(procs))
                 else:
-                    guest_score = guest_score and procs == ["quiz.logAttempt"] and isinstance(payload.get("json"), dict)
+                    guest_score = guest_score and procs == ["quiz.logAttempt"] and anonymous_score_payload(payload)
             except Exception:
                 guest_score = False
         # Preserve real tRPC batching without ever sending optional activity
@@ -718,9 +807,7 @@ class Audit:
             status, real = await self.forward_score(score_url, {"0": payload[str(procs.index("quiz.logAttempt"))]})
             if not isinstance(real, list) or len(real) != 1 or not isinstance(real[0], dict):
                 raise AssertionError("Unknown server scoring response shape; no score proof")
-            entries = [real[0] if p == "quiz.logAttempt" else {"error": {"json": {
-                "message": "Optional activity write blocked by anonymous product audit",
-                "code": -32003, "data": {"code": "FORBIDDEN", "httpStatus": 403, "path": p}}}} for p in procs]
+            entries = [real[0] if p == "quiz.logAttempt" else denial_entry(p) for p in procs]
             await route.fulfill(status=207 if 200 <= status < 300 else status,
                                 content_type="application/json", body=json.dumps(entries))
             return
@@ -733,10 +820,11 @@ class Audit:
             r"requestOtp|sendOtp|sendCode|contact\.|municipal\.request|"
             r"mock(?:Exam)?\.(?:start|submit|finish)|exam\.(?:start|submit))", p) for p in procs)
         if not guest_score and (request.method not in {"GET", "HEAD", "OPTIONS"} or dangerous):
-            expected = expected_background_write(is_first, procs) or (is_first and procs == ["assessmentActivity.resume"])
+            expected = expected_background_write(is_first, procs)
             blocked(procs, expected=expected)
             await route.fulfill(status=403, content_type="application/json",
-                                body='{"error":"Blocked by anonymous product audit safety policy"}')
+                                headers={"x-echelon-audit-blocked": "1"},
+                                body=json.dumps(denial_body(request.url)))
             return
         await route.continue_()
 

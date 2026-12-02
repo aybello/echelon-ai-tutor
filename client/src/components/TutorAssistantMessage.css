@@ -1,0 +1,3 @@
+.tutor-assistant-message { min-width: 0; max-width: 100%; overflow-wrap: anywhere; overflow-x: auto; }
+.tutor-assistant-message :is(pre, .katex-display) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.tutor-assistant-message .katex-display { padding-bottom: 4px; scrollbar-width: thin; }

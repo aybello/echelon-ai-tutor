@@ -429,6 +429,31 @@ jobs:
           VITE_OAUTH_PORTAL_URL: https://oauth.echelon.test
           VITE_ANALYTICS_ENDPOINT: https://analytics.example.test
           VITE_ANALYTICS_WEBSITE_ID: 11111111-1111-4111-8111-111111111111
+      - name: Verify offline audit safety transport and browser evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          home="$RUNNER_TEMP/audit-harness-home"
+          venv="$RUNNER_TEMP/audit-harness-venv"
+          mkdir -p "$home"
+          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
+            python3 -m venv "$venv"
+          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
+            "$venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir playwright==1.64.1
+          chromium="$(env -i PATH="$PATH" HOME="$home" NODE_ENV=test \
+            PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
+            node --require ./scripts/test-safety.cjs -e 'process.stdout.write(require("@playwright/test").chromium.executablePath())')"
+          for suite in scripts/product-journeys.test.py scripts/product-journeys.browser.test.py; do
+            env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
+              NODE_ENV=test DOTENV_CONFIG_PATH=/dev/null PYTHONDONTWRITEBYTECODE=1 \
+              NODE_OPTIONS="--require=$PWD/scripts/test-safety.cjs" \
+              PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$chromium" \
+              "$venv/bin/python" -B "$suite"
+          done
+          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" NODE_ENV=test \
+            DOTENV_CONFIG_PATH=/dev/null PYTHONDONTWRITEBYTECODE=1 \
+            PYTHON_EXECUTABLE="$venv/bin/python" \
+            node --require ./scripts/test-safety.cjs --test scripts/product-journeys.serializer.test.mjs
       - name: Seed the Teams Course Pass browser journey
         run: node scripts/e2e/seedTeamsCoursePass.mjs
         env:

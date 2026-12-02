@@ -7,6 +7,8 @@ import { build } from "esbuild";
 let browser: Browser;
 let script: string;
 let css: string;
+let chatSchema: { parse: (input: unknown) => unknown };
+let saveSchema: { parse: (input: unknown) => unknown };
 const modules: Record<string, string> = {
   "@/hooks/useLearningActivitySession": `export const useLearningActivitySession=input=>{window.activityInputs.push(input)};`,
   "@/components/AIChatBox": `import React from 'react';export const AI_TUTOR_MARKDOWN_PLUGINS={};`,
@@ -23,15 +25,23 @@ const modules: Record<string, string> = {
       dashboardAuth:{me:{useQuery:()=>({data:{email:'operator@echelon.test'}})}}};`,
 };
 beforeAll(async () => {
+  // Parse only: no resolver, database, allowance or provider operation runs.
+  const { appRouter } = await import("../../../server/routers");
+  const procedures = appRouter._def.procedures as unknown as Record<string, { _def: { inputs: { parse: (input: unknown) => unknown }[] } }>;
+  chatSchema = procedures["tutor.chat"]._def.inputs[0];
+  saveSchema = procedures["tutor.saveSession"]._def.inputs[0];
   const result = await build({
     absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
     define: { "process.env.NODE_ENV": '"test"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
       import AITutor from './client/src/components/AITutor';
+      import ReviewAITutor from './client/src/components/ReviewAITutor';
       window.requests=[];window.saves=[];window.activityInputs=[];window.failNext=true;
-      function Fixture(){const [open,setOpen]=useState(true);return open?<AITutor question={null} userAnswer={null}
-        history={[]} patternMode={false} examType="class1-water" onClose={()=>setOpen(false)}/>:<p>Tutor closed</p>;}
+      function Fixture(){const [open,setOpen]=useState(true);if(window.fixtureStandalone)return <ReviewAITutor questionText="Synthetic question"
+        options={['A','B','C','D']} correctIndex={1} userAnswerIndex={0} examType={window.fixtureCourse} questionNum={731}/>;
+        return open?<AITutor question={null} userAnswer={null}
+        history={[]} patternMode={false} examType={window.fixtureCourse} onClose={()=>setOpen(false)}/>:<p>Tutor closed</p>;}
       createRoot(document.getElementById('root')).render(<Fixture/>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-tutor-recovery", setup(builder) {
@@ -45,7 +55,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function setup(phone = false) {
+async function setup(phone = false, course = "class1-water", standalone = false) {
   const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(3500);
@@ -54,6 +64,7 @@ async function setup(phone = false) {
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   const url = "https://tutor-recovery.echelon.test/class1-water";
+  await page.addInitScript(({ course, standalone }) => { (window as any).fixtureCourse = course; (window as any).fixtureStandalone = standalone; }, { course, standalone });
   await context.route("**/*", route => {
     const req = route.request();
     if (req.url() === url && req.isNavigationRequest() && req.resourceType() === "document") {
@@ -63,7 +74,7 @@ async function setup(phone = false) {
     return route.abort("blockedbyclient");
   });
   await page.goto(url);
-  await browserExpect(page.getByRole("textbox", { name: "Ask the AI Tutor" })).toBeVisible();
+  await browserExpect(standalone ? page.getByRole("button", { name: "Ask AI Tutor", exact: true }) : page.getByRole("textbox", { name: "Ask the AI Tutor" })).toBeVisible();
   return { page, async close() {
     try {
       expect(errors, "React/browser runtime errors").toEqual([]);
@@ -85,6 +96,81 @@ const state = (page: Page) => page.evaluate(() => ({
   saves: (window as any).saves,
   activity: (window as any).activityInputs.at(-1),
 }));
+
+it("keeps the real registered chat schema count and per-message validation enforced", () => {
+  const base = { examType: "class1-water", messages: [{ role: "user", content: "valid" }] };
+  expect(() => chatSchema.parse(base)).not.toThrow();
+  expect(() => chatSchema.parse({ ...base, messages: Array.from({ length: 21 }, () => base.messages[0]) })).toThrow();
+  expect(() => chatSchema.parse({ ...base, messages: [{ role: "user", content: "x".repeat(2_001) }] })).toThrow();
+  expect(() => chatSchema.parse({ ...base, messages: [{ role: "assistant", content: "x".repeat(16_001) }] })).toThrow();
+});
+
+it("bounds retained standalone review real handler questions 11/12 and strips UI-only errors", async () => {
+  const fixture = await setup(true, "class1-water", true); const { page } = fixture;
+  try {
+    await page.evaluate(() => { (window as any).failNext = false; });
+    await page.getByRole("button", { name: "Ask AI Tutor", exact: true }).click();
+    await browserExpect(page.getByText("Synthetic completed answer 1", { exact: true })).toBeVisible();
+    for (let turn = 2; turn <= 12; turn++) {
+      if (turn === 11) await page.evaluate(() => { (window as any).failNext = true; });
+      await page.getByPlaceholder("Ask a follow-up question…").fill(`Standalone turn ${turn}`);
+      await page.getByRole("button", { name: "Send", exact: true }).click();
+      if (turn === 11) await browserExpect(page.getByText(/Synthetic provider failure/)).toBeVisible();
+      else await browserExpect(page.getByText(`Synthetic completed answer ${turn}`, { exact: true })).toBeVisible();
+    }
+    const { requests } = await state(page);
+    expect(requests).toHaveLength(12);
+    for (const request of requests) {
+      expect(() => chatSchema.parse(request)).not.toThrow();
+      expect(request.messages.length).toBeLessThanOrEqual(20);
+      expect(request.messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
+    }
+    expect(requests[10].messages.at(-1).content).toBe("Standalone turn 11");
+    expect(requests[11].messages.at(-1).content).toBe("Standalone turn 12");
+    await browserExpect(page.getByText("Standalone turn 2", { exact: true })).toHaveCount(1);
+    await browserExpect(page.getByText("Standalone turn 12", { exact: true })).toHaveCount(1);
+  } finally { await fixture.close(); }
+});
+
+for (const course of ["class1-water", "wpi-class1-water", "us-class1-water", "electrician-309a"]) {
+  it(`bounds real main handler questions 11/12 and retry, preserving full visible/save transcript — ${course}`, async () => {
+    const fixture = await setup(true, course); const { page } = fixture;
+    try {
+      await page.evaluate(() => { (window as any).failNext = false; });
+      for (let turn = 1; turn <= 12; turn++) {
+        if (turn === 11) await page.evaluate(() => { (window as any).failNext = true; });
+        await send(page, `Synthetic learner turn ${turn}`);
+        if (turn === 11) {
+          await browserExpect(page.getByRole("button", { name: /Retry/ })).toBeVisible();
+          await page.getByRole("textbox", { name: "Ask the AI Tutor" }).fill("Keep long-session draft");
+          await page.getByRole("button", { name: /Retry/ }).click();
+          await browserExpect(page.getByRole("textbox", { name: "Ask the AI Tutor" })).toHaveValue("Keep long-session draft");
+        }
+        await browserExpect(page.getByText(`Synthetic completed answer ${turn < 11 ? turn : turn + 1}`, { exact: true })).toBeVisible();
+      }
+      const result = await state(page);
+      expect(result.requests).toHaveLength(13);
+      for (const request of result.requests) {
+        expect(() => chatSchema.parse(request)).not.toThrow();
+        expect(request.examType).toBe(course);
+        expect(request.messages.length).toBeLessThanOrEqual(20);
+        expect(request.messages.at(-1).role).toBe("user");
+        expect(request.messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
+      }
+      expect(result.requests[10].messages.at(-1).content).toBe("Synthetic learner turn 11");
+      expect(result.requests[11].messages).toEqual(result.requests[10].messages);
+      expect(result.requests[12].messages.at(-1).content).toBe("Synthetic learner turn 12");
+      for (let turn = 1; turn <= 12; turn++) await browserExpect(page.getByText(`Synthetic learner turn ${turn}`, { exact: true })).toHaveCount(1);
+      expect(result.activity.unitsCompleted).toBe(12);
+      await page.getByRole("button", { name: "Close AI Tutor", exact: true }).click();
+      const { saves } = await state(page);
+      expect(saves[0].messages).toHaveLength(25);
+      expect(() => saveSchema.parse(saves[0])).not.toThrow();
+      expect(saves[0].messages.filter((m: any) => m.role === "user")).toHaveLength(12);
+      expect(saves[0].messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
+    } finally { await fixture.close(); }
+  });
+}
 
 for (const phone of [false, true]) describe(`AI Tutor recovery — ${phone ? "phone" : "desktop"}`, () => {
   it("retries one failed learner turn without duplicate payload, bubble or activity and preserves the unsent draft", async () => {

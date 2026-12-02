@@ -36,34 +36,8 @@ export const AI_TUTOR_MAX_OUTPUT_TOKENS = 4096;
  */
 export const AI_TUTOR_MAX_USER_MESSAGE_CHARS = 2_000;
 export const AI_TUTOR_MAX_ASSISTANT_MESSAGE_CHARS = 16_000;
-export const AI_TUTOR_MAX_HISTORY_MESSAGES = 20;
-export const AI_TUTOR_MAX_CONVERSATION_CHARS = 40_000;
-
-export type TutorHistoryMessage = { role: "user" | "assistant"; content: string };
-
-/**
- * Keep the most recent turns that fit the message-count and character
- * budgets. The latest message is always kept. Trimming happens from the oldest
- * end so the model still sees the learner's current question and the most
- * recent explanation it is being asked to clarify.
- */
-export function boundTutorHistory(
-  messages: readonly TutorHistoryMessage[],
-  limits: { maxMessages?: number; maxChars?: number } = {},
-): TutorHistoryMessage[] {
-  const maxMessages = limits.maxMessages ?? AI_TUTOR_MAX_HISTORY_MESSAGES;
-  const maxChars = limits.maxChars ?? AI_TUTOR_MAX_CONVERSATION_CHARS;
-  const kept: TutorHistoryMessage[] = [];
-  let total = 0;
-  for (let index = messages.length - 1; index >= 0; index--) {
-    const message = messages[index];
-    const length = message.content.length;
-    if (kept.length > 0 && (kept.length >= maxMessages || total + length > maxChars)) break;
-    kept.unshift(message);
-    total += length;
-  }
-  return kept;
-}
+export { AI_TUTOR_MAX_HISTORY_MESSAGES, AI_TUTOR_MAX_CONVERSATION_CHARS, boundTutorHistory } from "../../shared/tutorHistory";
+export type { TutorHistoryMessage } from "../../shared/tutorHistory";
 
 /**
  * True when the provider stopped because it ran out of output budget rather

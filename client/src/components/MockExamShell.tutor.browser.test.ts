@@ -1,12 +1,31 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, expect as browserExpect, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import { createRequire } from "node:module";
+import { readFile } from "node:fs/promises";
 
 // Real React shell + pure helpers/CSS; auth, gates, telemetry and every RPC are
 // in-process synthetic fixtures. No application server, database or model runs.
 let browser: Browser;
 let script: string;
 let css: string;
+let chatSchema: { parse: (input: unknown) => unknown };
+const mathReply = String.raw`1. **Formula and why**
+
+Use $Q = A \times v$ for flow.
+
+$$
+A = \frac{\pi d^2}{4} + ${"1234567890 + ".repeat(24)} 1
+$$
+
+2. **Answer**
+
+Synthetic completed math.
+
+[Unsafe](javascript:alert(1))
+
+<script>window.unsafeTutorHtml = true</script>
+<img src="javascript:alert(1)" onerror="window.unsafeTutorHtml = true">`;
 const modules: Record<string, string> = {
   wouter: `import React from 'react';export const useSearch=()=>location.search;export const Link=({href,children,...p})=><a href={href} {...p}>{children}</a>;`,
   sonner: `export const toast={info:()=>{},error:()=>{}};`,
@@ -49,8 +68,9 @@ const modules: Record<string, string> = {
             result=scored();
           }else{
             const index=window.tutorNumber++;
+            if(window.failNext){window.failNext=false;throw new Error('Synthetic provider failure. Please retry.');}
             result=await new Promise(resolve=>{
-              const finish=()=>resolve({reply:'Synthetic reply '+index+' for question '+input.questionNum});
+              const finish=()=>resolve({reply:window.nextReply??'Synthetic reply '+index+' for question '+input.questionNum});
               window.pendingTutors[index]=finish;
               if(!window.deferTutor)queueMicrotask(finish);
             });
@@ -66,8 +86,13 @@ const modules: Record<string, string> = {
 };
 
 beforeAll(async () => {
+  // Input parsing only; the real resolver is never called.
+  const { appRouter } = await import("../../../server/routers");
+  const procedures = appRouter._def.procedures as unknown as Record<string, { _def: { inputs: { parse: (input: unknown) => unknown }[] } }>;
+  chatSchema = procedures["tutor.chat"]._def.inputs[0];
   const result = await build({
     absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+    loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
     define: { "process.env.NODE_ENV": '"test"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';import {createRoot} from 'react-dom/client';
@@ -75,7 +100,7 @@ beforeAll(async () => {
       window.requests=[];window.activityInputs=[];window.examNumber=0;window.tutorNumber=0;window.pendingTutors=[];
       createRoot(document.getElementById('root')).render(<MockExamShell title="Synthetic mock" badge="Fixture"
         examQuestions={2} examDuration={3600} passThreshold={0.7} moduleTargets={{Treatment:2}} moduleColors={{}}
-        productKey="class2-water" freeAccess practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/>);` },
+        productKey={window.fixtureCourse} freeAccess practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-mock-tutor", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|wouter$|sonner$)/ }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
@@ -84,11 +109,17 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   css = result.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
+  const require = createRequire(`${process.cwd()}/package.json`);
+  const { compile } = createRequire(require.resolve("@tailwindcss/vite"))("@tailwindcss/node");
+  const stylesheet = await compile(await readFile("client/src/index.css", "utf8"), {
+    base: `${process.cwd()}/client/src`, onDependency() {},
+  });
+  css = stylesheet.build(["font-semibold", "list-decimal", "list-inside", "prose", "prose-sm", "whitespace-normal", "max-w-none", "break-words"]) + css;
   browser = await chromium.launch({ headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function setup(phone: boolean) {
+async function setup(phone: boolean, course = "class2-water") {
   const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(3500);
@@ -98,6 +129,7 @@ async function setup(phone: boolean) {
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   page.on("dialog", dialog => dialog.accept());
   const url = "https://mock-tutor.echelon.test/class2-water-mock";
+  await page.addInitScript(value => { (window as any).fixtureCourse = value; }, course);
   await context.route("**/*", route => {
     const request = route.request();
     if (request.url() === url && request.isNavigationRequest() && request.resourceType() === "document") {
@@ -138,6 +170,72 @@ async function toggleAnswers(page: Page) {
   const reopen = card(page).getByRole("button", { name: "Ask AI Tutor", exact: true });
   if (await reopen.count()) await reopen.click();
 }
+
+for (const course of ["class1-water", "wpi-class1-water", "us-class1-water", "electrician-309a"]) {
+  it(`bounds active mock handler questions 11/12 and filters failed context without losing visible transcript — ${course}`, async () => {
+    const fixture = await setup(true, course); const { page } = fixture;
+    try {
+      await openTutor(page);
+      for (let turn = 2; turn <= 12; turn++) {
+        if (turn === 11) await page.evaluate(() => { (window as any).failNext = true; });
+        await card(page).getByPlaceholder("Ask a follow-up question…").fill(`Synthetic mock turn ${turn}`);
+        await card(page).getByRole("button", { name: "Send", exact: true }).click();
+        await browserExpect(card(page).getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+        if (turn === 11) await browserExpect(card(page).getByText(/Synthetic provider failure/)).toBeVisible();
+        else await browserExpect(card(page).getByText(`Synthetic reply ${turn - 1} for question 731`, { exact: true })).toBeVisible();
+      }
+      const requests = await tutorRequests(page);
+      expect(requests).toHaveLength(12);
+      for (const request of requests) {
+        expect(() => chatSchema.parse(request)).not.toThrow();
+        expect(request.examType).toBe(course);
+        expect(request.messages.length).toBeLessThanOrEqual(20);
+        expect(request.messages.at(-1).role).toBe("user");
+        expect(request.messages.some((m: any) => m.content.includes("Synthetic provider failure"))).toBe(false);
+      }
+      expect(requests[10].messages.at(-1).content).toBe("Synthetic mock turn 11");
+      expect(requests[11].messages.at(-1).content).toBe("Synthetic mock turn 12");
+      for (let turn = 2; turn <= 12; turn++) await browserExpect(card(page).getByText(`You:Synthetic mock turn ${turn}`, { exact: true })).toHaveCount(1);
+      await browserExpect(card(page).getByText("Synthetic reply 0 for question 731", { exact: true })).toHaveCount(1);
+    } finally { await fixture.close(); }
+  });
+}
+
+it("renders real active mock bold/list/KaTeX safely and contains long math at phone width while learner text stays literal", async () => {
+  const fixture = await setup(true); const { page } = fixture;
+  try {
+    await page.evaluate(reply => { (window as any).nextReply = reply; }, mathReply);
+    await card(page).getByRole("button", { name: "Ask AI Tutor", exact: true }).click();
+    const assistant = card(page).locator(".tutor-assistant-message");
+    await browserExpect(assistant).toHaveCount(1);
+    await browserExpect(assistant.locator('[data-streamdown="strong"]').first()).toHaveText("Formula and why");
+    expect(await assistant.locator('[data-streamdown="strong"]').first().evaluate(element => Number(getComputedStyle(element).fontWeight))).toBeGreaterThanOrEqual(600);
+    expect(await assistant.locator("ol > li").count()).toBeGreaterThanOrEqual(2);
+    expect(await assistant.locator(".katex").count()).toBeGreaterThanOrEqual(2);
+    const literal = "**Learner literal** $x$ <b>not HTML</b>";
+    await card(page).getByPlaceholder("Ask a follow-up question…").fill(literal);
+    await card(page).getByRole("button", { name: "Send", exact: true }).click();
+    await browserExpect(assistant).toHaveCount(2);
+    const learner = card(page).getByText(literal, { exact: true });
+    expect(await learner.locator("strong,b,.katex").count()).toBe(0);
+    const content = await assistant.first().innerText();
+    expect(content).not.toContain("**Formula and why**");
+    expect(content).not.toContain("$$");
+    expect(content).not.toContain("\\frac");
+    expect(await assistant.locator("script,[onerror],[onclick],a[href^='javascript:'],img[src^='javascript:']").count()).toBe(0);
+    expect(await page.evaluate(() => (window as any).unsafeTutorHtml)).toBeUndefined();
+    const widths = await assistant.first().evaluate(element => {
+      const math = element.querySelector(".katex-display") as HTMLElement;
+      return { page: document.documentElement.scrollWidth, viewport: innerWidth, width: element.clientWidth,
+        mathWidth: math.clientWidth, mathScroll: math.scrollWidth, overflow: getComputedStyle(math).overflowX };
+    });
+    expect(widths.page).toBeLessThanOrEqual(widths.viewport);
+    expect(widths.mathWidth).toBeLessThanOrEqual(widths.width);
+    expect(widths.mathScroll).toBeGreaterThan(widths.mathWidth);
+    expect(widths.overflow).toBe("auto");
+    console.log("synthetic-mock-math-layout", JSON.stringify(widths));
+  } finally { await fixture.close(); }
+}, 15000);
 
 for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? "phone" : "desktop"}`, () => {
   it("retains follow-up transcript and draft through Hide/Review without automatic resend", async () => {
