@@ -9,7 +9,10 @@ import { productAnalyticsEvents, purchaseEmailOutbox, purchases, stripeEventLog 
 import type { Database } from "./eventLedger";
 import { assertAuditIntegrationDatabaseTarget } from "../auditIntegrationGuard";
 
-const mocks = vi.hoisted(() => ({ getDb: vi.fn(), retrieve: vi.fn(), notify: vi.fn(), track: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  getDb: vi.fn(), retrieve: vi.fn(), retrieveCheckout: vi.fn(), retrieveCharge: vi.fn(),
+  listInvoicePayments: vi.fn(), notify: vi.fn(), track: vi.fn(),
+}));
 vi.mock("../db", () => ({ getDb: mocks.getDb }));
 vi.mock("../_core/notification", () => ({ notifyOwner: mocks.notify }));
 vi.mock("../analytics", () => ({
@@ -27,6 +30,9 @@ vi.mock("./stripe", async () => {
   return { stripe: {
     webhooks: { constructEvent: sdk.webhooks.constructEvent.bind(sdk.webhooks) },
     paymentIntents: { retrieve: mocks.retrieve },
+    checkout: { sessions: { retrieve: mocks.retrieveCheckout } },
+    charges: { retrieve: mocks.retrieveCharge },
+    invoicePayments: { list: mocks.listInvoicePayments },
   } };
 });
 
@@ -55,13 +61,19 @@ let handler: (req: Request, res: Response) => Promise<unknown>;
 const sessionIds: string[] = [];
 const paymentIds: string[] = [];
 const eventIds: string[] = [];
+const paymentFixtures = new Map<string, { pi: string; session: string; charge: string }>();
+const checkoutFixtures = new Map<string, Record<string, unknown>>();
+const chargeFixtures = new Map<string, Record<string, unknown>>();
 
 function fixture(label: string) {
   const id = `${runId}_${label}`;
   const pi = `pi_${id}`;
   const session = `cs_${id}`;
   paymentIds.push(pi); sessionIds.push(session);
-  return { pi, session, charge: `ch_${id}` };
+  const f = { pi, session, charge: `ch_${id}` };
+  paymentFixtures.set(pi, f);
+  chargeFixtures.set(f.charge, successfulCharge(f).latest_charge);
+  return f;
 }
 function event(type: string, label: string, object: object) {
   const id = `evt_${runId}_${label}`;
@@ -69,21 +81,33 @@ function event(type: string, label: string, object: object) {
   return { id, object: "event", type, created: paidAt + 100, livemode: false, data: { object } };
 }
 function checkout(f: ReturnType<typeof fixture>, label: string, overrides: Record<string, unknown> = {}) {
-  return event("checkout.session.completed", label, {
+  const session = {
     id: f.session, mode: "payment", payment_status: "paid", currency: "cad", amount_total: 4900,
-    payment_intent: f.pi, customer_details: { email: "synthetic-learner@example.test" },
+    payment_intent: f.pi, subscription: null, customer_details: { email: "synthetic-learner@example.test" },
     metadata: { product_key: "oit", product_name: "Synthetic OIT Pass", entitlement_type: INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
       individual_access_policy: INDIVIDUAL_EXAM_PASS_POLICY_VERSION }, ...overrides,
-  });
+  };
+  checkoutFixtures.set(f.session, structuredClone(session));
+  return event("checkout.session.completed", label, session);
 }
 function refund(f: ReturnType<typeof fixture>, label: string, amountRefunded = 4900) {
-  return event("charge.refunded", label, {
-    id: f.charge, payment_intent: f.pi, amount: 4900, amount_refunded: amountRefunded, refunded: amountRefunded === 4900,
-  });
+  const charge = successfulCharge(f, {
+    amount_refunded: amountRefunded, refunded: amountRefunded === 4900,
+  }).latest_charge;
+  chargeFixtures.set(f.charge, structuredClone(charge));
+  return event("charge.refunded", label, charge);
 }
-function successfulCharge(extra: Record<string, unknown> = {}) {
-  return { status: "succeeded", latest_charge: { created: paidAt, paid: true, status: "succeeded", amount: 4900,
-    amount_refunded: 0, refunded: false, disputed: false, ...extra } };
+function successfulCharge(f: { pi: string; charge: string }, extra: Record<string, unknown> = {}) {
+  return { id: f.pi, status: "succeeded", latest_charge: {
+    id: f.charge, payment_intent: f.pi, customer: `cus_${f.pi}`, metadata: {},
+    created: paidAt, paid: true, status: "succeeded", amount: 4900,
+    amount_refunded: 0, refunded: false, disputed: false, ...extra,
+  } };
+}
+function requiredFixture<T>(fixtures: Map<string, T>, id: string, resource: string): T {
+  const value = fixtures.get(id);
+  if (!value) throw new Error(`Missing synthetic authoritative ${resource} fixture: ${id}`);
+  return structuredClone(value);
 }
 async function deliver(payload: ReturnType<typeof event>, validSignature = true) {
   const body = JSON.stringify(payload);
@@ -131,7 +155,21 @@ beforeEach(() => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
   process.env.STRIPE_WEBHOOK_SECRET = secret;
-  mocks.retrieve.mockReset().mockResolvedValue(successfulCharge());
+  paymentFixtures.clear(); checkoutFixtures.clear(); chargeFixtures.clear();
+  // Only the provider transport is synthetic. Real Hiring classification must
+  // exhaust bound Checkout/charge evidence and the no-invoice allocation page
+  // before legacy fulfilment, event claims and payment row locks execute.
+  mocks.retrieve.mockReset().mockImplementation(async (id: string) =>
+    successfulCharge(requiredFixture(paymentFixtures, id, "PaymentIntent")));
+  mocks.retrieveCheckout.mockReset().mockImplementation(async (id: string) =>
+    requiredFixture(checkoutFixtures, id, "Checkout"));
+  mocks.retrieveCharge.mockReset().mockImplementation(async (id: string) =>
+    requiredFixture(chargeFixtures, id, "charge"));
+  mocks.listInvoicePayments.mockReset().mockImplementation(async ({ payment }: { payment: { type: string; payment_intent: string } }) => {
+    expect(payment.type).toBe("payment_intent");
+    requiredFixture(paymentFixtures, payment.payment_intent, "invoice allocation PaymentIntent");
+    return { data: [], has_more: false };
+  });
   mocks.notify.mockResolvedValue(true); mocks.track.mockResolvedValue(undefined);
 });
 afterAll(async () => {
@@ -175,7 +213,10 @@ databaseSuite("individual payment/refund invariant with signed webhooks and a re
 
   it("a concurrent refund waits for checkout's payment lock and leaves no active access", async () => {
     const f = fixture("concurrent_checkout"); const entered = gate(); const release = gate();
-    mocks.retrieve.mockImplementation(async () => { entered.open(); await release.promise; return successfulCharge(); });
+    mocks.retrieve.mockImplementation(async (id: string) => {
+      const payment = requiredFixture(paymentFixtures, id, "PaymentIntent");
+      entered.open(); await release.promise; return successfulCharge(payment);
+    });
     const paid = deliver(checkout(f, "concurrent_checkout"));
     await entered.promise;
     const r = refund(f, "concurrent_checkout"); let refundFinished = false;
@@ -264,7 +305,7 @@ databaseSuite("individual payment/refund invariant with signed webhooks and a re
     ["partial_refund", { amount_refunded: 1000 }],
     ["disputed", { disputed: true }],
   ])("authoritative %s charge blocks entitlement even before its event arrives", async (reason, state) => {
-    const f = fixture(`live_${reason}`); mocks.retrieve.mockResolvedValue(successfulCharge(state));
+    const f = fixture(`live_${reason}`); mocks.retrieve.mockResolvedValue(successfulCharge(f, state));
     expect((await deliver(checkout(f, `live_${reason}`))).body.accessBlocked).toBe(reason);
     expect(await readPaymentState(db, f.pi)).toBe(reason);
     expect((await rows(f))).toEqual({ purchase: [], outbox: [], accounting: [] });
@@ -313,7 +354,7 @@ databaseSuite("individual payment/refund invariant with signed webhooks and a re
 
   it("a live refunded charge revokes an existing active purchase on checkout replay", async () => {
     const f = fixture("live_replay"); const c = checkout(f, "live_replay"); await deliver(c);
-    mocks.retrieve.mockResolvedValue(successfulCharge({ refunded: true, amount_refunded: 4900 }));
+    mocks.retrieve.mockResolvedValue(successfulCharge(f, { refunded: true, amount_refunded: 4900 }));
     expect((await deliver(c)).body.accessBlocked).toBe("full_refund");
     expect((await rows(f)).purchase[0].status).toBe("refunded");
     expect((await rows(f)).accounting).toHaveLength(1);

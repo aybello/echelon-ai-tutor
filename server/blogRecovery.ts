@@ -97,7 +97,8 @@ function checkPosts(posts: ExistingBlogPost[], topic: BlogTopic, now: Date) {
   for (const post of posts) {
     requireThat(typeof post.slug === "string" && typeof post.title === "string"
       && (post.tags === null || typeof post.tags === "string"));
-    const created = new Date(post.createdAt).getTime();
+    const created = typeof post.createdAt === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(post.createdAt)
+      ? timestamp(post.createdAt) : new Date(post.createdAt).getTime();
     requireThat(Number.isFinite(created) && post.slug !== topic.slug);
     requireThat(!(post.tags?.split(",").map(tag => tag.trim()).includes("Automated Article")
       && now.getTime() - created < 6 * 24 * 60 * 60_000));

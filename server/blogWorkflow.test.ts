@@ -52,7 +52,8 @@ describe("durable blog workflow", () => {
     h.deps.notify = vi.fn(async (_title, body) => {
       expect(h.claim.fail).toHaveBeenCalledOnce();
       expect(body).not.toContain("resp_private_fixture");
-      expect(body).toContain("Future weekly runs are blocked");
+      expect(body).toContain("This run failed");
+      expect(body).not.toContain("Future weekly runs are blocked");
       if (delivery === "throw") throw new Error("private transport detail");
       return delivery === "delivered";
     });

@@ -175,6 +175,18 @@ describe("journal-first bounded recovery", () => {
     await expect(recoverBlogDraft(h.deps, h.options)).rejects.toThrow("rollback acknowledged");
     expect(h.connection.execute).not.toHaveBeenCalled(); expect(h.state.row).toEqual(original);
   });
+  it.each(["Asia/Tokyo", "America/Toronto"])("uses UTC SQL timestamps at the six-day boundary under %s", async zone => {
+    vi.stubEnv("TZ", zone);
+    try {
+      const recent = harness();
+      recent.state.posts = [{ slug: "other", title: "Other", tags: "Automated Article", createdAt: "2026-11-26 18:01:00" }];
+      await expect(recoverBlogDraft(recent.deps)).rejects.toThrow();
+      expect(recent.connection.execute).not.toHaveBeenCalled();
+      const older = harness();
+      older.state.posts = [{ slug: "other", title: "Other", tags: "Automated Article", createdAt: "2026-11-26 17:59:00" }];
+      await expect(recoverBlogDraft(older.deps)).resolves.toMatchObject({ changed: false });
+    } finally { vi.unstubAllEnvs(); }
+  });
   it("rolls back CAS failure with durable backup retained", async () => {
     const h = harness(), original = structuredClone(h.state.row);
     h.connection.execute.mockImplementationOnce(async () => [{ affectedRows: 0 }]);

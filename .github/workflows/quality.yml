@@ -349,7 +349,7 @@ jobs:
           DATABASE_URL: mysql://root:root@127.0.0.1:3306/echelon_ci
           CEU_INTEGRATION_TEST_DB: "1"
       - name: Database-backed durable blog recovery and atomic publication
-        run: node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1 server/blogWorkflow.integration.test.ts
+        run: node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 1 --minWorkers 1 --no-file-parallelism server/blogWorkflow.integration.test.ts server/blogRecovery.integration.test.ts
         env:
           CI: "1"
           NODE_ENV: test

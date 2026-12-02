@@ -13,6 +13,7 @@ const state = vi.hoisted(() => ({
   db: null as MySql2Database<Record<string, never>> | null,
   hasAccess: true,
   isManager: false,
+  hasTrainingRecord: false,
   failEntitlements: false,
   observedClaim: false,
   beforeEntitlements: null as (() => Promise<void>) | null,
@@ -38,7 +39,7 @@ vi.mock("./_core/access", () => ({
 }));
 vi.mock("./email", () => ({ sendOtpEmail: vi.fn(), sendMagicLinkEmail: vi.fn() }));
 vi.mock("./analytics", () => ({ trackEvent: vi.fn(async () => undefined) }));
-vi.mock("./routers/trainingRouter", () => ({ hasTrainingRecord: vi.fn(async () => false) }));
+vi.mock("./routers/trainingRouter", () => ({ hasTrainingRecord: vi.fn(async () => state.hasTrainingRecord) }));
 
 const { emailOtpRouter } = await import("./routers/emailOtpRouter");
 const { dashboardAuthRouter } = await import("./routers/dashboardAuthRouter");
@@ -126,6 +127,7 @@ describe.skipIf(!enabled)("EC-04 disposable-database router concurrency", () => 
   beforeEach(() => {
     state.hasAccess = true;
     state.isManager = false;
+    state.hasTrainingRecord = false;
     state.failEntitlements = false;
     state.observedClaim = false;
     state.beforeEntitlements = null;
@@ -218,10 +220,10 @@ describe.skipIf(!enabled)("EC-04 disposable-database router concurrency", () => 
       expect(result.ctx.res.cookie).not.toHaveBeenCalled();
     });
 
-    it.each(["manager", "historical-record"] as const)("preserves %s identity without inventing paid access", async (identity) => {
+    it("preserves manager identity without inventing paid access", async () => {
       const email = fixtureEmail();
       state.hasAccess = false;
-      state.isManager = identity === "manager";
+      state.isManager = true;
       await seedOtp(kind, email);
       const verified = await verify(kind, email, code);
       expect(verified.success).toBe(true);
@@ -229,6 +231,41 @@ describe.skipIf(!enabled)("EC-04 disposable-database router concurrency", () => 
       const result = verified.result!;
       expect("accessToken" in result && !result.accessToken).toBe(true);
     });
+
+    if (kind === "dashboardAuth") {
+      it("restores historical-record-only identity without manager or paid access", async () => {
+        const email = fixtureEmail();
+        state.hasAccess = false;
+        state.hasTrainingRecord = true;
+        await seedOtp(kind, email);
+        const verified = await verify(kind, email, code);
+        expect(verified.success).toBe(true);
+        await assertSession(verified.ctx, email);
+        expect(verified.result).toMatchObject({
+          success: true, sessionKind: "verified-email", accessToken: null,
+          unlockedExamTypes: [], purchasedProductKeys: [],
+        });
+        expect((await otpRow(kind, email)).usedAt).toBeInstanceOf(Date);
+      });
+    } else {
+      it("denies historical-record-only identity without an applicant invitation and issues no learner session", async () => {
+        const email = fixtureEmail();
+        state.hasAccess = false;
+        state.hasTrainingRecord = true;
+        await seedOtp(kind, email);
+        // Unlike dashboardAuth, emailOtp has no historical-record restore path.
+        // Keep the real applicant issuer: no invitation means authorization fails.
+        const denied = await verify(kind, email, code);
+        expect(denied.success).toBe(false);
+        expect(denied.error).toMatchObject({ code: "FORBIDDEN", message: "This invitation is no longer available." });
+        expect(denied.ctx.res.cookie).not.toHaveBeenCalledWith(ECHELON_SESSION_COOKIE, expect.anything(), expect.anything());
+        expect(denied.ctx.res.cookie).not.toHaveBeenCalled();
+        expect((await otpRow(kind, email)).usedAt).toBeInstanceOf(Date);
+        const replay = await verify(kind, email, code);
+        expect(replay.success).toBe(false);
+        expect(replay.ctx.res.cookie).not.toHaveBeenCalled();
+      });
+    }
 
     it("rejects a code that expires while verification waits for its real database row lock", async () => {
       const email = fixtureEmail();

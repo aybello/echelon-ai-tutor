@@ -102,7 +102,7 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
     const period = /^weekly:\d{4}-\d{2}-\d{2}$/.test(run.runKey) ? run.runKey : "unknown period";
     const phase = failurePhases.includes(p.phase) ? p.phase : "unknown phase";
     try {
-      await deps.notify("Weekly Echelon blog blocked", `Run ${period}, phase ${phase}. No article was published. Future weekly runs are blocked until this failed run is inspected.`);
+      await deps.notify("Weekly Echelon blog failed", `Run ${period}, phase ${phase}. This run failed. Inspect its saved state before attempting a manual recovery.`);
     } catch { console.warn("[blog-workflow] failure notification unavailable"); }
   };
   try {
