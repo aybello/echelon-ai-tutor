@@ -37,6 +37,8 @@ export default function OtpLogin() {
     if (typeof window === "undefined") return "";
     return new URLSearchParams(window.location.search).get("email") ?? "";
   });
+  // Match the initial request in every later step, including URL-prefilled email.
+  const normalizedEmail = email.trim().toLowerCase();
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [errorMsg, setErrorMsg] = useState("");
   const [attemptsLeft, setAttemptsLeft] = useState(5);
@@ -138,7 +140,7 @@ export default function OtpLogin() {
     e.preventDefault();
     if (!email.trim()) return;
     setErrorMsg("");
-    requestOtp.mutate({ email: email.trim().toLowerCase(), ...invitationScope });
+    requestOtp.mutate({ email: normalizedEmail, ...invitationScope });
   }
 
   function handleCodeInput(index: number, value: string) {
@@ -158,7 +160,7 @@ export default function OtpLogin() {
     if (digit && index === 5) {
       const fullCode = [...newCode].join("");
       if (fullCode.length === 6) {
-        verifyOtp.mutate({ email, code: fullCode, ...invitationScope });
+        verifyOtp.mutate({ email: normalizedEmail, code: fullCode, ...invitationScope });
       }
     }
   }
@@ -177,7 +179,7 @@ export default function OtpLogin() {
       setCode(newCode);
       setErrorMsg("");
       inputRefs.current[5]?.focus();
-      verifyOtp.mutate({ email, code: pasted, ...invitationScope });
+      verifyOtp.mutate({ email: normalizedEmail, code: pasted, ...invitationScope });
     }
   }
 
@@ -185,7 +187,7 @@ export default function OtpLogin() {
     e.preventDefault();
     const fullCode = code.join("");
     if (fullCode.length < 6) return;
-    verifyOtp.mutate({ email, code: fullCode, ...invitationScope });
+    verifyOtp.mutate({ email: normalizedEmail, code: fullCode, ...invitationScope });
   }
 
   const successDestination = otpSuccessDestination(nextParam, isManager);
@@ -383,7 +385,7 @@ export default function OtpLogin() {
                 onClick={() => {
                   setCode(["", "", "", "", "", ""]);
                   setErrorMsg("");
-                  requestOtp.mutate({ email, ...invitationScope });
+                  requestOtp.mutate({ email: normalizedEmail, ...invitationScope });
                 }}
                 disabled={requestOtp.isPending || resendCooldown > 0}
                 style={{

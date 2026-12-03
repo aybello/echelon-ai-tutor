@@ -71,7 +71,7 @@ type Result = { valid: boolean; sessionKind?: string; email?: string; examTypes?
 function applicant(): Result {
   return { valid: true, sessionKind: "assessment-only", email: APPLICANT, examTypes: [], accessToken: "", isManager: false };
 }
-async function fixture(result: Result, run: (page: Page) => Promise<void>, shared = true, next = `/recruitment/${ASSIGNMENT}`) {
+async function fixture(result: Result, run: (page: Page) => Promise<void>, shared = true, next = `/recruitment/${ASSIGNMENT}`, email = APPLICANT) {
   const page = await browser.newPage(); page.setDefaultTimeout(5000);
   // No live HTTP server, application endpoint, email, DB, image or external call.
   await page.route("**/*", route => {
@@ -81,7 +81,7 @@ async function fixture(result: Result, run: (page: Page) => Promise<void>, share
     return route.abort("blockedbyclient");
   });
   try {
-    await page.goto(`https://otp.fixture.invalid/login/otp?email=${APPLICANT}&next=${encodeURIComponent(next)}`);
+    await page.goto(`https://otp.fixture.invalid/login/otp?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`);
     await page.evaluate(({ result, initial }) => {
       const state = window as any;
       for (const [key,value] of Object.entries(initial)) localStorage.setItem(key,String(value));
@@ -191,5 +191,47 @@ describe("OTP browser session-kind isolation", () => {
       expect(local.echelon_access_token).toBe(oldLearnerState.echelon_access_token);
       expect(local.echelon_trial_email).toBe("learner-b@example.test");
     });
+  });
+});
+
+
+describe("OTP email request consistency", () => {
+  it.each(["auto", "paste", "manual"])("uses the requested normalized email for %s verification", async mode => {
+    await fixture({valid:false,reason:"wrong_code",attemptsRemaining:4}, async page => {
+      await page.getByRole("button", {name:"Send Code"}).click();
+      await page.getByRole("heading", {name:"Check Your Email"}).waitFor();
+      const digits = page.locator('input[inputmode="numeric"]');
+      if (mode === "paste") {
+        await digits.first().evaluate(el => {
+          const clipboardData = new DataTransfer(); clipboardData.setData("text", "314159");
+          el.dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles:true, cancelable:true}));
+        });
+      } else if (mode === "manual") {
+        await digits.nth(5).fill("9");
+        for (let i=0;i<5;i++) await digits.nth(i).fill("31415"[i]);
+        await page.getByRole("button", {name:"Verify Code"}).click();
+      } else {
+        for (let i=0;i<6;i++) await digits.nth(i).fill("314159"[i]);
+      }
+      await page.getByText("Incorrect code. 4 attempts remaining.").waitFor();
+      const state = await snapshot(page);
+      expect(state.requests).toEqual([{email:"operator@echelon.test",assignmentId:ASSIGNMENT}]);
+      expect(state.verifications).toEqual([{email:"operator@echelon.test",code:"314159",assignmentId:ASSIGNMENT}]);
+    }, false, `/recruitment/${ASSIGNMENT}`, "  Operator@Echelon.test  ");
+  });
+
+  it("resends to the same normalized email after the cooldown", async () => {
+    await fixture(applicant(), async page => {
+      await page.clock.install();
+      await page.getByRole("button", {name:"Send Code"}).click();
+      await page.getByRole("heading", {name:"Check Your Email"}).waitFor();
+      await page.clock.runFor(61000);
+      await page.getByRole("button", {name:"Resend code",exact:true}).click();
+      await page.waitForFunction(() => (window as any).__requestInputs.length === 2);
+      expect((await snapshot(page)).requests).toEqual([
+        {email:"operator@echelon.test",assignmentId:ASSIGNMENT},
+        {email:"operator@echelon.test",assignmentId:ASSIGNMENT},
+      ]);
+    }, false, `/recruitment/${ASSIGNMENT}`, "  Operator@Echelon.test  ");
   });
 });
