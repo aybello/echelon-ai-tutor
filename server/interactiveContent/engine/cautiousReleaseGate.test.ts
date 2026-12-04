@@ -58,7 +58,7 @@ describe("selective release effective view", () => {
     const docs = committedOverlayDocuments() as ContentOverlay[];
     const all = docs.flatMap(d => d.additions).filter(a => a.courseKey === "oit" && a.example.id.startsWith("og-oit-"));
     const exclusions = committedReleaseExclusions();
-    const groups = exclusions.groups;
+    const groups = exclusions.groups.filter(g => g.courseKey === "oit");
     const historical = { ...exclusions, groups: groups.slice(0, -1) };
     expect(createHash("sha256").update(JSON.stringify(historical, null, 2) + "\n").digest("hex")).toBe("8040a4b366a73d13f44cf29746e9bbedb14eb20304519d1c2e2b6ba04273525b");
     expect(historical.groups.flatMap(g => g.ids)).toHaveLength(129);

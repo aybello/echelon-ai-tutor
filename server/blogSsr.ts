@@ -244,6 +244,11 @@ export function registerBlogSsrRoutes(app: Express, isDev: boolean) {
   app.get("/blog/:slug", async (req: Request, res: Response) => {
     const { slug } = req.params;
 
+    // Match the existing client alias for readers opening old bookmarks directly.
+    if (slug === "eocp-wastewater-operator-certification-ontario-guide") {
+      return res.redirect(301, "/blog/owwco-wastewater-operator-certification-ontario-guide");
+    }
+
     if (slug === "water-operator-salary-canada-by-province-2025") {
       return res.redirect(
         301,
