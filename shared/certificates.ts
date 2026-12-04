@@ -169,7 +169,7 @@ export interface CertificateSummary {
 
 /**
  * Summary counts for the manager dashboard. `operatorKey` identifies the
- * operator (user id when known, otherwise the normalized name) so the
+ * operator (user id, then roster member id, then normalized name) so the
  * operators-tracked count is a distinct-operator count, not a row count.
  */
 export function summarizeCertificates(

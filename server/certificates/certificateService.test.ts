@@ -194,6 +194,20 @@ describe("update / renew / delete scoping", () => {
 });
 
 describe("getCertificateSummaryForOrg", () => {
+  it("counts known roster members separately without treating each certificate as a person", async () => {
+    const base = { organizationId: 1, operatorName: "Casey Lee", operatorUserId: null, expiresAt: daysFromNow(10) };
+    seedDb({ certificates: [
+      { ...base, operatorMemberId: 11 }, { ...base, operatorMemberId: 11 },
+      { ...base, operatorMemberId: 12 },
+      { ...base, operatorMemberId: null }, { ...base, operatorMemberId: null, operatorName: " CASEY LEE " },
+      { ...base, operatorUserId: 11, operatorMemberId: 13 }, { ...base, operatorUserId: 11, operatorMemberId: null },
+      { ...base, organizationId: 2, operatorMemberId: 50 },
+    ] });
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 4, expiringWithin90: 7, expiringWithin30: 7, expired: 0,
+    });
+  });
+
   it("summarizes the register", async () => {
     seedDb({
       certificates: [

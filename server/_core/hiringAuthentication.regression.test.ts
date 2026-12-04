@@ -274,6 +274,48 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+describe("legacy dashboard OTP delivery", () => {
+  it.each(["smtpHost", "smtpUser", "smtpPass"] as const)("reports missing %s before any eligibility check or OTP write", async field => {
+    ENV[field] = "";
+    seedOtp(dashboardOtps);
+    const caller = dashboardAuthRouter.createCaller(await contextFor(browser()));
+    const old = sqlite.prepare("SELECT * FROM dashboard_otps").get();
+    state.resolveEntitlements.mockClear();
+    for (const email of [APPLICANT, "unknown@example.test"]) {
+      await expect(caller.sendOtp({ email })).rejects.toMatchObject({
+        code: "SERVICE_UNAVAILABLE", message: "Email sign-in is temporarily unavailable. Please try again later.",
+      });
+    }
+    expect(sqlite.prepare("SELECT * FROM dashboard_otps").all()).toEqual([old]);
+    expect(state.resolveEntitlements).not.toHaveBeenCalled();
+    expect(state.sendMail).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { responseCode: 550, command: "RCPT TO" }, { responseCode: 451, command: "DATA" }, { code: "EAUTH" },
+  ])("retires only the rejected issuance ($command, $code) without revealing eligibility", async failure => {
+    const caller = dashboardAuthRouter.createCaller(await contextFor(browser()));
+    state.sendMail.mockImplementationOnce(async () => {
+      // A replacement with an identical code hash must survive late failure of the original send.
+      sqlite.exec("INSERT INTO dashboard_otps (email, codeHash, expiresAt, attempts, createdAt) SELECT email, codeHash, expiresAt, attempts, createdAt FROM dashboard_otps");
+      throw Object.assign(new Error("Fixture SMTP rejection"), failure);
+    });
+    const ack = await caller.sendOtp({ email: APPLICANT });
+    expect(ack).toEqual({ sent: true });
+    expect(await caller.sendOtp({ email: "unknown@example.test" })).toEqual(ack);
+    expect(sqlite.prepare("SELECT id FROM dashboard_otps WHERE usedAt IS NULL ORDER BY id").all()).toEqual([{ id: 2 }]);
+    expect(sqlite.prepare("SELECT id FROM dashboard_otps WHERE usedAt IS NOT NULL").all()).toEqual([{ id: 1 }]);
+    expect(state.sendMail).toHaveBeenCalledOnce();
+  });
+
+  it("keeps a possibly accepted code on an ambiguous connection loss", async () => {
+    state.sendMail.mockRejectedValueOnce(Object.assign(new Error("Fixture connection closed"), { code: "ECONNRESET" }));
+    const caller = dashboardAuthRouter.createCaller(await contextFor(browser()));
+    await expect(caller.sendOtp({ email: APPLICANT })).resolves.toEqual({ sent: true });
+    expect(sqlite.prepare("SELECT attempts FROM dashboard_otps WHERE usedAt IS NULL").all()).toEqual([{ attempts: 0 }]);
+  });
+});
+
 const routes = [
   {
     name: "emailOtpRouter", table: emailOtpCodes,

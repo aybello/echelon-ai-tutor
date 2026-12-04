@@ -194,13 +194,22 @@ export const learnerQuestionColumns = {
   cognitiveLevel: questions.cognitiveLevel,
 };
 
+// Match the issued mock snapshot's four nonempty, bounded options without rewriting text.
+function readMockOptions(raw: string): string[] | undefined {
+  try {
+    const options: unknown = JSON.parse(raw);
+    return Array.isArray(options) && options.length === 4 &&
+      options.every(o => typeof o === "string" && o.length > 0 && o.length <= 20_000)
+      ? options : undefined;
+  } catch { return undefined; }
+}
+
 /** Parse before sampling, so malformed rows cannot shorten an issued exam. */
 export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pick<typeof questions.$inferSelect, keyof typeof learnerQuestionColumns>)[]) {
   return rows.flatMap(r => {
     try {
-      const options = JSON.parse(r.options) as string[];
-      if (!Array.isArray(options) || options.length !== 4 || !options.every(o => typeof o === "string")
-        || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
+      const options = readMockOptions(r.options);
+      if (!options || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
       return [{ id: r.questionNum, module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module, cognitiveLevel: r.cognitiveLevel, difficulty: r.difficulty, question: r.question,
         options, correctIndex: r.correctIndex, explanation: r.explanation,
         steps: r.steps ? JSON.parse(r.steps) as { l: string; c: string }[] : undefined,
@@ -262,8 +271,11 @@ async function questionWorkingSet({ input, ctx }: {
     const minimumCalculations = resolveCourseKey(examType)?.track === "oit"
       ? OIT_PREVIEW_CALC_MINIMUMS[surface]
       : 0;
+    const candidates = previewRowsForBank(rows, input.bankKey);
     visible = buildPreviewSample(
-      previewRowsForBank(rows, input.bankKey),
+      surface === "mock" && ["oit", "oit-ww"].includes(examType)
+        ? candidates.filter(row => readMockOptions(row.options) !== undefined)
+        : candidates,
       previewLimit,
       surface,
       minimumCalculations,

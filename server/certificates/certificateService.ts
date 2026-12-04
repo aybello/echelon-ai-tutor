@@ -91,9 +91,9 @@ export function toCertificateView(
 }
 
 function operatorKeyFor(cert: Certificate): string {
-  return cert.operatorUserId != null
-    ? `user:${cert.operatorUserId}`
-    : `name:${cert.operatorName.trim().toLowerCase()}`;
+  if (cert.operatorUserId != null) return `user:${cert.operatorUserId}`;
+  if (cert.operatorMemberId != null) return `member:${cert.operatorMemberId}`;
+  return `name:${cert.operatorName.trim().toLowerCase()}`;
 }
 
 async function requireDb(): Promise<Db> {

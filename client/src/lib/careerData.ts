@@ -91,7 +91,7 @@ export const LEVELS: CertLevel[] = [
     ],
     canOperate: "Entry-level tasks at any class of facility — under supervision only",
     examCourse: "OIT — $49 on Echelon",
-    certBody: "OWWCO (water) / EOCP (wastewater)",
+    certBody: "Ontario Ministry of the Environment, Conservation and Parks (program administrator: OWWCO)",
     regulation: "O. Reg. 128/04 (water) / O. Reg. 129/04 (wastewater)",
     nextStep: "1 year of operating experience → Class 1 exam",
     insight:
@@ -117,7 +117,7 @@ export const LEVELS: CertLevel[] = [
     ],
     canOperate: "Small-medium systems serving up to ~10,000 people",
     examCourse: "WT&D Class 1 ($99) or WWT&C Class 1 ($99) on Echelon",
-    certBody: "OWWCO / EOCP",
+    certBody: "Ontario Ministry of the Environment, Conservation and Parks (program administrator: OWWCO)",
     regulation: "O. Reg. 128/04 / O. Reg. 129/04",
     nextStep: "2 years Class 1 experience → Class 2 exam",
     insight:
@@ -143,7 +143,7 @@ export const LEVELS: CertLevel[] = [
     ],
     canOperate: "Medium systems — municipalities of 10,000–100,000 people",
     examCourse: "WT&D Class 2 ($149) or WWT&C Class 2 ($149) on Echelon",
-    certBody: "OWWCO / EOCP",
+    certBody: "Ontario Ministry of the Environment, Conservation and Parks (program administrator: OWWCO)",
     regulation: "O. Reg. 128/04 / O. Reg. 129/04",
     nextStep: "3 years Class 2 experience → Class 3 exam",
     insight:
@@ -169,7 +169,7 @@ export const LEVELS: CertLevel[] = [
     ],
     canOperate: "Large complex systems — cities of 100,000+ people",
     examCourse: "WT&D Class 3 ($249) or WWT&C Class 3 ($249) on Echelon",
-    certBody: "OWWCO / EOCP",
+    certBody: "Ontario Ministry of the Environment, Conservation and Parks (program administrator: OWWCO)",
     regulation: "O. Reg. 128/04 / O. Reg. 129/04",
     nextStep: "3 years Class 3 experience → Class 4 exam",
     insight:
@@ -195,7 +195,7 @@ export const LEVELS: CertLevel[] = [
     ],
     canOperate: "Major systems — Toronto, Ottawa, regional authorities",
     examCourse: "WT&D Class 4 ($299) or WWT&C Class 4 ($299) on Echelon",
-    certBody: "OWWCO / EOCP",
+    certBody: "Ontario Ministry of the Environment, Conservation and Parks (program administrator: OWWCO)",
     regulation: "O. Reg. 128/04 / O. Reg. 129/04",
     nextStep: "You've reached the top — focus on ORO (Overall Responsible Operator) designation",
     insight:
