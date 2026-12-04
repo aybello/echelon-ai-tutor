@@ -2,7 +2,7 @@
 // Shows a simple email input, submits to waitlist.join tRPC procedure
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import { type FormEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 
 interface NotifyModalProps {
@@ -14,14 +14,17 @@ interface NotifyModalProps {
 export default function NotifyModal({ courseCode, courseTitle, onClose }: NotifyModalProps) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
+  const [emailInvalid, setEmailInvalid] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const emailId = useId();
   const errorId = `${emailId}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
-  const resultTitleRef = useRef<HTMLHeadingElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
+  const doneRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const composingRef = useRef(false);
+  const compositionEndedAtRef = useRef(-Infinity);
 
   const joinWaitlist = trpc.waitlist.join.useMutation({
     onSuccess: (data) => {
@@ -35,20 +38,28 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
     },
   });
 
-  useEffect(() => {
-    if (submitted) resultTitleRef.current?.focus();
-  }, [submitted]);
+  useLayoutEffect(() => {
+    if (submitted) doneRef.current?.focus();
+    else if (joinWaitlist.isPending &&
+      (document.activeElement === submitRef.current || document.activeElement === document.body)) {
+      // Chromium blurs a focused button when it becomes disabled.
+      inputRef.current?.focus();
+    }
+  }, [submitted, joinWaitlist.isPending]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
+    setEmailInvalid(false);
     if (!email.trim()) {
       setError("Please enter your email address.");
+      setEmailInvalid(true);
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
       setError("Please enter a valid email address.");
+      setEmailInvalid(true);
       return;
     }
     joinWaitlist.mutate({ email: email.trim(), courseCode, courseTitle });
@@ -82,7 +93,11 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
               if (opener?.isConnected) opener.focus({ preventScroll: true });
             }}
             onEscapeKeyDown={(event) => {
-              if (event.isComposing || (!submitted && composingRef.current)) event.preventDefault();
+              if (event.isComposing || (!submitted && (composingRef.current ||
+                performance.now() - compositionEndedAtRef.current < 100))) {
+                event.preventDefault();
+                compositionEndedAtRef.current = -Infinity;
+              }
             }}
             onClick={(e) => e.stopPropagation()}
             style={{
@@ -102,8 +117,6 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                   {alreadyRegistered ? "✅" : "🎉"}
                 </div>
                 <Dialog.Title
-                  ref={resultTitleRef}
-                  tabIndex={-1}
                   style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}
                 >
                   {alreadyRegistered ? "Already on the list!" : "You're on the list!"}
@@ -114,6 +127,7 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                     : `We'll email ${email} as soon as ${courseTitle} is available. Stay tuned!`}
                 </Dialog.Description>
                 <Dialog.Close
+                  ref={doneRef}
                   type="button"
                   style={{
                     padding: "10px 28px", borderRadius: 10, border: "none",
@@ -153,12 +167,15 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                       id={emailId}
                       type="email"
                       value={email}
-                      onChange={(e) => { setEmail(e.target.value); setError(""); }}
+                      onChange={(e) => { setEmail(e.target.value); setError(""); setEmailInvalid(false); }}
                       placeholder="you@example.com"
-                      aria-invalid={Boolean(error)}
+                      aria-invalid={emailInvalid}
                       aria-describedby={error ? errorId : undefined}
                       onCompositionStart={() => { composingRef.current = true; }}
-                      onCompositionEnd={() => { composingRef.current = false; }}
+                      onCompositionEnd={() => {
+                        composingRef.current = false;
+                        compositionEndedAtRef.current = performance.now();
+                      }}
                       style={{
                         width: "100%", padding: "10px 14px", borderRadius: 10,
                         border: error ? "1.5px solid #EF4444" : "1.5px solid #E2E8F0",
@@ -192,6 +209,7 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                       Cancel
                     </Dialog.Close>
                     <button
+                      ref={submitRef}
                       type="submit"
                       disabled={joinWaitlist.isPending}
                       style={{

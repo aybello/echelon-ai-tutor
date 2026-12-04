@@ -55,7 +55,7 @@ describe('NotifyModal actual browser keyboard and capture boundaries',()=>{
   }));
   it('Escape closes without capturing and restores the real launch button',async()=>fixture(async page=>{
     await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Notify me when available'}).waitFor({state:'detached'});
-    expect(await page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);expect(await calls(page)).toEqual([]);
+    await expect.poll(()=>page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);expect(await calls(page)).toEqual([]);
   }));
   it('traps forward and backward keyboard focus away from background actions',async()=>fixture(async page=>{
     for(const key of [...Array(8).fill('Tab'),...Array(8).fill('Shift+Tab')]){
@@ -70,11 +70,11 @@ describe('NotifyModal actual browser keyboard and capture boundaries',()=>{
   }));
   it('Cancel closes without capture and restores opener focus',async()=>fixture(async page=>{
     await page.getByRole('button',{name:'Cancel',exact:true}).click();await page.getByRole('heading',{name:'Notify me when available'}).waitFor({state:'detached'});
-    expect(await page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);expect(await calls(page)).toEqual([]);
+    await expect.poll(()=>page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);expect(await calls(page)).toEqual([]);
   }));
   it('outside click closes without capture and restores opener focus',async()=>fixture(async page=>{
     await page.mouse.click(4,4);await page.getByRole('heading',{name:'Notify me when available'}).waitFor({state:'detached'});
-    expect(await page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);expect(await calls(page)).toEqual([]);
+    await expect.poll(()=>page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);expect(await calls(page)).toEqual([]);
   }));
   it('invalid blank input preserves form and never invokes capture',async()=>fixture(async page=>{
     await page.getByRole('button',{name:'Notify Me →',exact:true}).click();
@@ -86,7 +86,7 @@ describe('NotifyModal actual browser keyboard and capture boundaries',()=>{
     expect(await calls(page)).toEqual([{email:'operator@echelon.test',courseCode:'course-launch-list',courseTitle:'New Echelon courses'}]);
     await page.getByRole('button',{name:'Done',exact:true}).click();
     await page.getByRole('heading',{name:heading}).waitFor({state:'detached'});
-    expect(await page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);
+    await expect.poll(()=>page.locator('#opener').evaluate(el=>el===document.activeElement)).toBe(true);
   },mode));
   it('a capture error stays in the form and does not automatically retry',async()=>fixture(async page=>{
     await submit(page);await page.getByText('Synthetic capture failed',{exact:true}).waitFor();expect((await calls(page)).length).toBe(1);
@@ -96,6 +96,39 @@ describe('NotifyModal actual browser keyboard and capture boundaries',()=>{
     await submit(page);const button=page.getByRole('button',{name:'Sending…',exact:true});await button.waitFor();expect(await button.isDisabled()).toBe(true);
     expect((await calls(page)).length).toBe(1);await page.evaluate(()=>(window as any).__resolve());await page.getByRole('heading',{name:"You're on the list!",exact:true}).waitFor();
   },'pending'));
+  it('keeps enabled keyboard focus inside the dialog while a clicked submit is pending',async()=>fixture(async page=>{
+    await submit(page);await page.getByRole('button',{name:'Sending…',exact:true}).waitFor();
+    expect(await page.evaluate(()=>!!document.activeElement?.closest('[role=dialog]'))).toBe(true);
+    for(const key of ['Shift+Tab','Tab','Tab','Shift+Tab']){
+      await page.keyboard.press(key);
+      expect(await page.evaluate(()=>!!document.activeElement?.closest('[role=dialog]')&&!(document.activeElement as HTMLButtonElement)?.disabled)).toBe(true);
+    }
+    expect((await calls(page)).length).toBe(1);await page.evaluate(()=>(window as any).__resolve());
+  },'pending'));
+  it.each(['success','duplicate'])('supports immediate reverse keyboard traversal in the %s result',async mode=>fixture(async page=>{
+    await submit(page);await page.getByRole('dialog',{name:mode==='duplicate'?'Already on the list!':"You're on the list!",exact:true}).waitFor();
+    await page.keyboard.press('Shift+Tab');
+    expect(await page.getByRole('button',{name:'Done',exact:true}).evaluate(el=>el===document.activeElement)).toBe(true);
+    await page.keyboard.press('Tab');
+    expect(await page.getByRole('button',{name:'Done',exact:true}).evaluate(el=>el===document.activeElement)).toBe(true);
+    expect((await calls(page)).length).toBe(1);
+  },mode));
+  it('does not announce a valid email as invalid when capture fails',async()=>fixture(async page=>{
+    await submit(page);await page.getByText('Synthetic capture failed',{exact:true}).waitFor();
+    expect(await page.getByRole('textbox',{name:'Email address',exact:true}).getAttribute('aria-invalid')).toBe('false');
+    expect(await page.getByRole('alert').textContent()).toBe('Synthetic capture failed');expect((await calls(page)).length).toBe(1);
+  },'error'));
+  it('preserves an IME draft when composition ends just before its cancelling Escape',async()=>fixture(async page=>{
+    const input=page.getByRole('textbox',{name:'Email address',exact:true});await input.fill('operator@echelon.test');
+    await input.evaluate(el=>{
+      el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+      el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+      el.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));
+    });
+    expect(await page.getByRole('dialog',{name:'Notify me when available',exact:true}).count()).toBe(1);
+    expect(await input.inputValue()).toBe('operator@echelon.test');expect(await calls(page)).toEqual([]);
+    await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'detached'});expect(await calls(page)).toEqual([]);
+  }));
   it.each([{width:320,height:640},{width:390,height:844},{width:1440,height:900}])('keeps the form inside $width x $height bounds',async viewport=>fixture(async page=>{
     const dialog=page.getByRole('dialog');await dialog.waitFor();const bounds=await dialog.boundingBox();expect(bounds).not.toBeNull();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);
