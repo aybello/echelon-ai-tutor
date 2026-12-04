@@ -166,6 +166,20 @@ describe("renderPurchaseConfirmationEmail", () => {
     expectLinkParity(result);
   });
 
+  it.each(["oit", "unknown"])("keeps the account button cell visible without anchor styling for %s", productKey => {
+    const result = render({ productKey, quizPath: "/unknown-route", mockPath: "/unknown-mock" });
+    const cell = result.html.match(/<td\b([^>]*)>\s*<a\b([^>]*)>Open your account<\/a>/);
+    expect(cell).not.toBeNull();
+    expect(cell![1]).toContain('bgcolor="#0F172A"');
+    expect(cell![1]).toContain("background-color:#0F172A;color:#FFFFFF");
+    expect(cell![1]).toContain("mso-padding-alt:14px 24px");
+    expect(cell![2]).toContain(`href="${SITE}/account"`);
+    expect(cell![2]).toContain("background-color:#0F172A;color:#FFFFFF");
+    expect(hrefs(result.html).filter(href => href === `${SITE}/account`)).toHaveLength(1);
+    if (productKey === "unknown") expect(hrefs(result.html)).toEqual([`${SITE}/account`]);
+    expectLinkParity(result);
+  });
+
   it("uses the actual historical paid amount and original USD currency, not the current catalogue price", () => {
     const result = render({ amountCAD: 17_901, paymentCurrency: "usd" });
     expect(result.text).toContain("Amount paid: US$179.01");
