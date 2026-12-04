@@ -80,7 +80,7 @@ if (!existsSync(installedXmlPath)) fail("fast-xml-parser is not installed in thi
 requirePatchedXmlParser(JSON.parse(readFileSync(installedXmlPath, "utf8")).version, "installed dependency");
 
 for (const [name, version] of Object.entries({
-  dompurify: "3.4.17",
+  dompurify: "3.5.0",
   zod: "4.6.6",
   "body-parser": "1.20.9",
   nodemailer: "10.2.1",
