@@ -90,9 +90,15 @@ export function toCertificateView(
   };
 }
 
-function operatorKeyFor(cert: Certificate): string {
-  if (cert.operatorUserId != null) return `user:${cert.operatorUserId}`;
-  if (cert.operatorMemberId != null) return `member:${cert.operatorMemberId}`;
+function operatorKeyFor(
+  cert: Certificate,
+  userByMember: ReadonlyMap<number, number | null>
+): string {
+  const member = cert.operatorMemberId;
+  const user = cert.operatorUserId ??
+    (member == null ? null : userByMember.get(member));
+  if (user != null) return `user:${user}`;
+  if (member != null) return `member:${member}`;
   return `name:${cert.operatorName.trim().toLowerCase()}`;
 }
 
@@ -194,9 +200,18 @@ export async function getCertificateSummaryForOrg(
     .select()
     .from(certificates)
     .where(eq(certificates.organizationId, orgId));
+  // Only pairs observed in this organization's certificates are evidence.
+  // A member linked to conflicting users stays ambiguous in every row order.
+  const userByMember = new Map<number, number | null>();
+  for (const { operatorMemberId: member, operatorUserId: user } of rows) {
+    if (member == null || user == null) continue;
+    const prior = userByMember.get(member);
+    if (prior === undefined) userByMember.set(member, user);
+    else if (prior !== user) userByMember.set(member, null);
+  }
   return summarizeCertificates(
     rows.map(row => ({
-      operatorKey: operatorKeyFor(row),
+      operatorKey: operatorKeyFor(row, userByMember),
       expiresAt: row.expiresAt,
     })),
     now

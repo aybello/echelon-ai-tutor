@@ -8,9 +8,11 @@ import type { Database } from "./eventLedger";
  * schema that the signed webhook cannot fulfil.
  */
 const INDIVIDUAL_PAYMENT_SCHEMA_PROBES = [
-  "SELECT `stripeEventId`, `stripeObjectId`, `eventType`, `status`, `dbProcessed`, `emailDelivered`, `analyticsProcessed`, `attemptCount`, `processingToken`, `processingStartedAt`, `lastError`, `completedAt` FROM `stripe_event_log` LIMIT 0",
-  "SELECT `stripeSessionId`, `stripePaymentIntentId`, `email`, `productKey`, `productName`, `amountCAD`, `status`, `accessExpiresAt`, `refundedAt` FROM `purchases` LIMIT 0",
-  "SELECT `stripeSessionId`, `payload`, `status`, `attempts`, `availableAt`, `leaseToken`, `sentAt` FROM `purchase_email_outbox` LIMIT 0",
+  "SELECT `id`, `stripeEventId`, `eventType`, `stripeObjectId`, `orgId`, `status`, `dbProcessed`, `emailDelivered`, `analyticsProcessed`, `attemptCount`, `processingToken`, `processingStartedAt`, `lastError`, `createdAt`, `completedAt` FROM `stripe_event_log` LIMIT 0",
+  // Pinned Drizzle names defaulted INSERT columns too, including the retired
+  // welcome marker. Probe it for insertion only; do not add it to application reads.
+  "SELECT `id`, `userId`, `email`, `productKey`, `productName`, `amountCAD`, `stripeSessionId`, `stripePaymentIntentId`, `province`, `utmSource`, `utmMedium`, `utmCampaign`, `referralSource`, `phone`, `customerName`, `status`, `accessExpiresAt`, `refundedAt`, `welcomeEmailSentAt`, `createdAt` FROM `purchases` LIMIT 0",
+  "SELECT `id`, `stripeSessionId`, `payload`, `status`, `attempts`, `availableAt`, `leaseToken`, `sentAt`, `createdAt` FROM `purchase_email_outbox` LIMIT 0",
 ] as const;
 
 export class IndividualPaymentSchemaError extends Error {

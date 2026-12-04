@@ -250,7 +250,7 @@ export const stripeRouter = router({
           requiresSignIn: !identityMatches,
           purchaseCurrent,
           unlockedExamTypes: purchaseCurrent === true ? getAllUnlockedExamTypes([productKey]) : [],
-          accessToken: null, accessExpiresAt, fulfillmentPending,
+          accessToken: null, accessExpiresAt: identityMatches ? accessExpiresAt : null, fulfillmentPending,
           adsConversion: googleAdsPurchaseConversion(checkout, session, !fulfillmentPending) };
       } catch (err: any) {
         console.error("[verifySession] Error:", err.message);

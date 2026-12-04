@@ -24,6 +24,7 @@ import { getDb } from "./db";
 const mockCreateCheckoutSession = vi.hoisted(() => vi.fn());
 const mockGetCommercialAvailability = vi.hoisted(() => vi.fn());
 const mockPaymentSchemaReady = vi.hoisted(() => vi.fn());
+const mockReceiptWrite = vi.hoisted(() => vi.fn());
 
 vi.mock("./commercialAvailability", () => ({
   getCommercialAvailability: mockGetCommercialAvailability,
@@ -123,6 +124,7 @@ vi.mock("./db", () => ({
     }),
     insert: (table: unknown) => ({
       values: (vals: Omit<PurchaseRow, "id" | "createdAt">) => {
+        mockReceiptWrite("insert", table, vals);
         if (table === purchaseEmailOutbox) { queuedEmails.push(vals); return Promise.resolve(); }
         mockPurchases.push({
           id: nextId++,
@@ -135,12 +137,13 @@ vi.mock("./db", () => ({
       },
     }),
     update: () => ({
-      set: () => ({
-        where: () => Promise.resolve(),
-      }),
+      set: (values: unknown) => {
+        mockReceiptWrite("update", values);
+        return { where: () => Promise.resolve() };
+      },
     }),
     delete: () => ({
-      where: () => Promise.resolve(),
+      where: (condition: unknown) => { mockReceiptWrite("delete", condition); return Promise.resolve(); },
     }),
   })),
 }));
@@ -275,6 +278,7 @@ describe("stripe.verifySession", () => {
       { status: 'active', ms: -1, current: false },
       { status: 'active', ms: null, current: true },
       { status: 'refunded', ms: null, current: false },
+      { status: 'refunded', ms: 1, current: false },
       { status: 'disputed', ms: 1, current: false },
     ])('matching buyer: $status, expiry offset $ms', async ({ status, ms, current }) => {
       const row = record(null);
@@ -285,18 +289,31 @@ describe("stripe.verifySession", () => {
         unlockedExamTypes: current ? ['oit'] : [], accessToken: null });
     });
 
-    it.each([null, 'other@echelon.test'])('does not disclose standing to %s', async viewer => {
+    it.each([
+      { label: 'anonymous', studentEmail: null, user: null },
+      { label: 'mismatching OTP identity', studentEmail: 'other@echelon.test', user: null },
+      { label: 'mismatching OAuth identity', studentEmail: null, user: { id: 2, email: 'other@echelon.test', role: 'user' } },
+      { label: 'conflicting verified identities', studentEmail: owner, user: { id: 2, email: 'other@echelon.test', role: 'user' } },
+    ])('does not disclose expiry or standing to $label across the expiry boundary', async viewer => {
       const row = record(new Date(t + 1));
-      const visible = await read(viewer);
-      expect(visible).toMatchObject({ paid: true, fulfillmentPending: false, productKey: 'oit', accessExpiresAt: row.accessExpiresAt,
-        requiresSignIn: true, email: '', unlockedExamTypes: [], purchaseCurrent: null });
-      for (const status of ['refunded', 'disputed']) {
+      const visible = { paid: true, fulfillmentPending: false, productKey: 'oit', accessExpiresAt: null,
+        requiresSignIn: true, email: '', unlockedExamTypes: [], purchaseCurrent: null, accessToken: null, adsConversion: null };
+      const ctx = { ...makeCtx(), studentEmail: viewer.studentEmail, user: viewer.user } as TrpcContext;
+      const { sendPurchaseConfirmationEmail } = await import('./email');
+      for (const { status, ms } of [
+        { status: 'active', ms: 1 }, { status: 'active', ms: 0 }, { status: 'active', ms: -1 },
+        { status: 'active', ms: null }, { status: 'refunded', ms: 1 }, { status: 'disputed', ms: -1 },
+      ]) {
         row.status = status;
-        expect(await read(viewer)).toEqual(visible);
+        row.accessExpiresAt = ms === null ? null : new Date(t + ms);
+        const stored = structuredClone(row);
+        expect(await appRouter.createCaller(ctx).stripe.verifySession({ sessionId })).toEqual(visible);
+        expect(mockPurchases).toEqual([stored]);
+        expect(mockReceiptWrite).not.toHaveBeenCalled();
+        expect(queuedEmails).toHaveLength(0);
+        expect(sendPurchaseConfirmationEmail).not.toHaveBeenCalled();
+        expect(ctx.res.cookie).not.toHaveBeenCalled();
       }
-      row.status = 'active';
-      row.accessExpiresAt = new Date(t);
-      expect(await read(viewer)).toEqual({ ...visible, accessExpiresAt: row.accessExpiresAt });
     });
 
     it('keeps a paid session without a row pending, not inactive', async () => {
@@ -415,7 +432,8 @@ describe("stripe.verifySession", () => {
     const result = await caller.stripe.verifySession({ sessionId: "cs_test_abc123" });
 
     expect(result.fulfillmentPending).toBe(false);
-    expect(result.accessExpiresAt).toEqual(recordedExpiry);
+    expect(result.accessExpiresAt).toBeNull();
+    expect(mockPurchases[0].accessExpiresAt).toEqual(recordedExpiry);
     // Should still only have 1 row and no browser-side duplicate.
     expect(mockPurchases).toHaveLength(1);
   });
@@ -430,8 +448,8 @@ describe("stripe.verifySession", () => {
       phone: null, referralSource: null, accessExpiresAt: recordedExpiry, createdAt: new Date(),
     });
 
-    const result = await appRouter.createCaller(makeCtx()).stripe.verifySession({
-      sessionId: "cs_test_historical_usd_recorded",
+    const result = await appRouter.createCaller({ ...makeCtx(), studentEmail: 'buyer@example.com' }).stripe.verifySession({
+      sessionId: "cs_test_abc123",
     });
 
     expect(result).toMatchObject({ paid: true, fulfillmentPending: false, accessExpiresAt: recordedExpiry });
