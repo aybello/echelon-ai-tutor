@@ -207,7 +207,7 @@ export default function PurchaseSuccess() {
             {fulfillmentPending && waitingForRetry && <div style={{ margin: "16px 0" }}>{retryButton}</div>}
 
             {requiresSignIn && !fulfillmentPending && <p style={{ color: "#334155", fontSize: 14 }}>
-              Sign in with the email used at checkout and verify the six-digit inbox code to check current access. You do not need to purchase again.
+              Sign in with the email used at checkout and verify the six-digit inbox code to check current access. No payment is needed to check access.
             </p>}
             {/* Access email reminder */}
             {!requiresSignIn && email && (

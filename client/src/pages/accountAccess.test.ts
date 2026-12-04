@@ -139,6 +139,8 @@ describe("canonical purchased-course destinations", () => {
   it("uses the verified product, not the URL hint, and preserves each OTP course next", () => {
     const markup = verifiedPurchase({ email: "", purchaseCurrent: null, accessExpiresAt: null });
     expect(markup).toContain("check current access");
+    expect(markup).toContain("No payment is needed to check access.");
+    expect(markup).not.toContain("You do not need to purchase again.");
     expect(markup).not.toMatch(/unlimited practice through|permanent-access terms|does not provide current access/i);
     expect(markup).toContain('href="/login/otp?next=%2Fclass3-water-dist"');
     expect(markup).toContain('href="/login/otp?next=%2Fclass3-water-dist-mock"');

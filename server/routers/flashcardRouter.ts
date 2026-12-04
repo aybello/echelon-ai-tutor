@@ -132,6 +132,7 @@ export const flashcardRouter = router({
             knownIds: JSON.stringify(initial),
             totalCards: Math.max(
               input.totalCards,
+              initial.length,
               ...legacy.map(r => r.totalCards)
             ),
           })

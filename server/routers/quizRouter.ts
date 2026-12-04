@@ -295,7 +295,7 @@ async function questionWorkingSet({ input, ctx }: {
     const candidates = previewRowsForBank(rows, input.bankKey);
     visible = buildPreviewSample(
       surface === "mock" && ["oit", "oit-ww"].includes(examType)
-        ? candidates.filter(row => readMockOptions(row.options) !== undefined)
+        ? candidates.filter(row => parseLearnerQuestions([row]).length === 1)
         : candidates,
       previewLimit,
       surface,
@@ -303,28 +303,8 @@ async function questionWorkingSet({ input, ctx }: {
     );
   }
 
-  // Per-row safe parse: one malformed row is skipped, not fatal to the bank.
-  const parsed = visible.flatMap((r) => {
-    try {
-      return [{
-        id: r.questionNum,
-        module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module,
-        cognitiveLevel: r.cognitiveLevel,
-        difficulty: r.difficulty,
-        question: r.question,
-        options: JSON.parse(r.options) as string[],
-        correctIndex: r.correctIndex,
-        explanation: r.explanation,
-        steps: r.steps ? (JSON.parse(r.steps) as { l: string; c: string }[]) : undefined,
-        tip: r.tip ?? undefined,
-        isCalc: r.isCalc === "yes",
-        topic: r.topic ?? undefined,
-      }];
-    } catch (err) {
-      console.error(`[getQuestions] malformed row ${r.bankKey}#${r.questionNum}:`, err);
-      return [];
-    }
-  });
+  // Validate within the selected membership; never refill a fixed practice preview.
+  const parsed = parseLearnerQuestions(visible);
 
   const actor = await practiceIdentity(ctx, input.accessToken);
   const issuedIdentity = await resolveLearningIdentity(actor.context);
