@@ -589,7 +589,8 @@ test("checkout receipt asks a guest to verify email before opening the purchased
   });
   await page.goto("/purchase-success?session_id=cs_synthetic_receipt");
   await expect(page.getByRole("heading", { name: "Payment Successful!" })).toBeVisible();
-  await expect(page.getByText("you do not need to purchase again", { exact: false })).toBeVisible();
+  await expect(page.getByText("No payment is needed to check access.", { exact: false })).toBeVisible();
+  await expect(page.getByText(/permanent-access terms|unlimited practice through/i)).toHaveCount(0);
   const link = page.getByRole("link", { name: /Sign in — OIT — Water Treatment — Practice Quiz/ });
   await expect(link).toHaveAttribute("href", "/login/otp?next=%2Fquiz");
   expect(await page.evaluate(() => localStorage.getItem("echelon_access_token"))).toBeNull();
