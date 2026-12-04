@@ -103,8 +103,40 @@ describe("AI Tutor health probe", () => {
     const result = await checkTutorHealth();
 
     expect(result.ok).toBe(false);
-    expect(result.error).toBeTruthy();
+    expect(result.error).toBe("Tutor provider HTTP failure (412)");
     expect(result.latencyMs).toBeGreaterThanOrEqual(0);
+  });
+
+  it("redacts the adapter validation error for a 200 with no choices", async () => {
+    // Non-2xx failures are already sanitized by requireServiceSuccess. Here
+    // invokeLLM throws its own plain Error and has no fallback to handle it.
+    delete process.env.ANTHROPIC_API_KEY;
+    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse({ choices: [] }, 200)));
+    const { checkTutorHealth } = await import("./tutorHealth");
+
+    expect(await checkTutorHealth()).toMatchObject({ ok: false, error: "Unknown tutor failure" });
+  });
+
+  it("does not copy sensitive exception text into the diagnostic", async () => {
+    vi.spyOn(await import("../_core/llm"), "invokeLLM")
+      .mockRejectedValue(new Error("Synthetic account: probe@echelon.test"));
+    const { checkTutorHealth } = await import("./tutorHealth");
+
+    expect((await checkTutorHealth()).error).toBe("Unknown tutor failure");
+  });
+
+  it.each([
+    { kind: "timeout", status: undefined, label: "Tutor provider timed out" },
+    { kind: "http", status: 99, label: "Tutor provider HTTP failure" },
+    { kind: "http", status: 600, label: "Tutor provider HTTP failure" },
+    { kind: "http", status: 412.5, label: "Tutor provider HTTP failure" },
+  ] as const)("formats $kind with status $status", async ({ kind, status, label }) => {
+    const { OutboundError } = await import("../_core/outboundHttp");
+    vi.spyOn(await import("../_core/llm"), "invokeLLM")
+      .mockRejectedValue(new OutboundError("forge", kind, status));
+    const { checkTutorHealth } = await import("./tutorHealth");
+
+    expect((await checkTutorHealth()).error).toBe(label);
   });
 
   it("treats an empty answer as a failure rather than a healthy tutor", async () => {

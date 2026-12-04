@@ -92,7 +92,7 @@ function elements(tree: React.ReactNode): React.ReactElement<any>[] {
 }
 const receipt = (overrides = {}) => ({
   paid: true, productKey: "class3-water-dist", email: "learner@example.test", requiresSignIn: true,
-  accessExpiresAt: new Date("2030-01-01"), fulfillmentPending: false, ...overrides,
+  accessExpiresAt: new Date("2030-01-01"), fulfillmentPending: false, purchaseCurrent: null, ...overrides,
 });
 function verifiedPurchase(overrides = {}) {
   render(PurchaseSuccess);
@@ -137,7 +137,9 @@ describe("canonical purchased-course destinations", () => {
     }
   });
   it("uses the verified product, not the URL hint, and preserves each OTP course next", () => {
-    const markup = verifiedPurchase();
+    const markup = verifiedPurchase({ email: "", purchaseCurrent: null, accessExpiresAt: null });
+    expect(markup).toContain("check current access");
+    expect(markup).not.toMatch(/unlimited practice through|permanent-access terms|does not provide current access/i);
     expect(markup).toContain('href="/login/otp?next=%2Fclass3-water-dist"');
     expect(markup).toContain('href="/login/otp?next=%2Fclass3-water-dist-mock"');
     expect(markup).toContain('href="/activate/class3-water-dist"');
@@ -147,10 +149,26 @@ describe("canonical purchased-course destinations", () => {
     expect(html(PurchaseSuccess)).toContain("Payment Successful!");
     expect(html(PurchaseSuccess)).toContain("%2Fclass3-water-dist");
   });
-  it("opens verified courses directly when already signed in", () => {
-    const markup = verifiedPurchase({ requiresSignIn: false, productKey: "class2-wastewater-coll" });
+  it.each([
+    { expiry: new Date('2030-01-01T00:00:00Z'), terms: 'unlimited practice through' },
+    { expiry: null, terms: 'permanent-access terms remain unchanged' },
+  ])('opens current signed-in courses with $terms', ({ expiry, terms }) => {
+    const markup = verifiedPurchase({ requiresSignIn: false, email: 'buyer@echelon.test', productKey: 'class2-wastewater-coll', purchaseCurrent: true, accessExpiresAt: expiry });
+    expect(markup).toContain(terms);
     expect(markup).toContain('href="/class2-wastewater-coll"');
     expect(markup).toContain('href="/class2-wastewater-coll-mock"');
+    expect(markup).toContain('href="/activate/');
+  });
+
+  it.each([null, new Date('2030-01-01T00:00:00Z')])('routes a non-current recorded receipt to account (expiry %s)', accessExpiresAt => {
+    const markup = verifiedPurchase({ requiresSignIn: false, email: 'buyer@echelon.test', purchaseCurrent: false, accessExpiresAt });
+    expect(markup).toContain('Your payment has been recorded.');
+    expect(markup).toContain('This purchase does not provide current access.');
+    expect(markup).toContain('href="/account"');
+    expect(markup).not.toContain('href="/class3-water-dist');
+    expect(markup).not.toContain('next=%2Fclass3-water-dist');
+    expect(markup).not.toContain('/activate/');
+    expect(markup).not.toMatch(/unlimited practice through|permanent-access terms/i);
   });
   it.each(["", "unknown-product"])("falls back to account, never OIT or setup, for %s", productKey => {
     const markup = verifiedPurchase({ productKey });

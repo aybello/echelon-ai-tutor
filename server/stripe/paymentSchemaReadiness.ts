@@ -8,7 +8,7 @@ import type { Database } from "./eventLedger";
  * schema that the signed webhook cannot fulfil.
  */
 const INDIVIDUAL_PAYMENT_SCHEMA_PROBES = [
-  "SELECT `stripeEventId`, `status`, `dbProcessed`, `emailDelivered`, `analyticsProcessed`, `attemptCount`, `processingToken`, `processingStartedAt`, `lastError`, `completedAt` FROM `stripe_event_log` LIMIT 0",
+  "SELECT `stripeEventId`, `stripeObjectId`, `eventType`, `status`, `dbProcessed`, `emailDelivered`, `analyticsProcessed`, `attemptCount`, `processingToken`, `processingStartedAt`, `lastError`, `completedAt` FROM `stripe_event_log` LIMIT 0",
   "SELECT `stripeSessionId`, `stripePaymentIntentId`, `email`, `productKey`, `productName`, `amountCAD`, `status`, `accessExpiresAt`, `refundedAt` FROM `purchases` LIMIT 0",
   "SELECT `stripeSessionId`, `payload`, `status`, `attempts`, `availableAt`, `leaseToken`, `sentAt` FROM `purchase_email_outbox` LIMIT 0",
 ] as const;

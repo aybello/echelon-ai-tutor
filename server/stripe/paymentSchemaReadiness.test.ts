@@ -2,12 +2,17 @@ import { describe, expect, it, vi } from "vitest";
 import { assertIndividualPaymentSchemaReady, IndividualPaymentSchemaError, verifyIndividualPaymentSchema } from "./paymentSchemaReadiness";
 
 describe("individual payment schema readiness", () => {
-  it("fails closed when the event ledger does not expose the analytics field", async () => {
-    const query = vi.fn()
-      .mockResolvedValueOnce([])
-      .mockRejectedValueOnce(new Error("Unknown column analyticsProcessed"));
+  it.each(['analyticsProcessed', 'stripeObjectId', 'eventType'])('rejects a ledger missing %s', async missing => {
+    const query = vi.fn(async (statement: string) => {
+      const [projection, source] = statement.split(' FROM ');
+      const columns = projection.slice('SELECT '.length).split(',').map(c => c.trim());
+      if (source === '`stripe_event_log` LIMIT 0' && columns.includes('`' + missing + '`')) {
+        throw new Error('Unknown ledger column: ' + missing);
+      }
+      return [];
+    });
     await expect(verifyIndividualPaymentSchema(query)).rejects.toBeInstanceOf(IndividualPaymentSchemaError);
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(1);
   });
 
   it("checks the event ledger, access record and confirmation outbox before a checkout", async () => {

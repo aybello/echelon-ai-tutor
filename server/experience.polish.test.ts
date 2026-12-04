@@ -29,7 +29,7 @@ describe("post-purchase continuation", () => {
     );
     expect(purchaseSuccessSource).toContain("setVerified(data.paid)");
     expect(purchaseSuccessSource).toContain(
-      "const purchasedCourse = verified ? purchasedCourseNavigation(purchasedProductKey) : null;"
+      "const purchasedCourse = verified && (requiresSignIn || showCurrent)"
     );
     expect(purchaseSuccessSource).toMatch(
       /\{!fulfillmentPending && purchasedCourse && \(\s*<Link href=\{`\/activate\/\$\{encodeURIComponent\(purchasedCourse\.courseKey\)\}`\}>/

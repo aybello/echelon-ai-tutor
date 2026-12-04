@@ -16,7 +16,7 @@ import { ALL_PRODUCTS } from "./stripe/products";
  *  10. No duplicate confirmation email when purchase already exists
  */
 
-import { describe, expect, it, vi, beforeEach } from "vitest";
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
 import { getDb } from "./db";
@@ -102,13 +102,16 @@ let queuedEmails: unknown[] = [];
 vi.mock("./db", () => ({
   getDb: vi.fn(async () => ({
     async transaction(work: (tx: any) => Promise<void>) { return work(this); },
-    select: () => ({
+    select: (projection?: Record<string, unknown>) => ({
       from: () => ({
         where: (cond: unknown) => ({
           limit: (n: number) => {
             // For duplicate check: return existing rows matching stripeSessionId
             // We approximate by returning all rows (tests control state)
-            return Promise.resolve(mockPurchases.slice(0, n));
+            const rows = mockPurchases.slice(0, n);
+            return Promise.resolve(projection ? rows.map(row => Object.fromEntries(
+              Object.keys(projection).map(key => [key, row[key as keyof PurchaseRow]]),
+            )) : rows);
           },
           then: (resolve: (value: PurchaseRow[]) => unknown) => Promise.resolve(mockPurchases).then(resolve),
         }),
@@ -242,6 +245,65 @@ describe("stripe.createCheckoutSession", () => {
 });
 
 describe("stripe.verifySession", () => {
+  describe('current access from this receipt', () => {
+    const owner = 'buyer@echelon.test';
+    const t = Date.parse('2030-03-01T12:00:00Z');
+    const sessionId = 'cs_test_abc123';
+    beforeEach(() => {
+      vi.useFakeTimers();
+      vi.setSystemTime(t);
+      setSession({
+        customer_email: owner,
+        customer_details: { ...(currentSession.customer_details as object), email: owner },
+        metadata: { product_key: 'oit', product_name: 'OIT Practice Pass', user_id: '', customer_email: owner, individual_access_policy: 'individual-exam-pass-12-month-v1' },
+      });
+    });
+    afterEach(() => { vi.useRealTimers(); });
+
+    const read = (studentEmail: string | null) => appRouter.createCaller({ ...makeCtx(), studentEmail }).stripe.verifySession({ sessionId });
+    function record(accessExpiresAt: Date | null) {
+      const row = { id: 1, userId: null, email: owner, productKey: 'oit', productName: 'OIT Practice Pass', amountCAD: 4900,
+        stripeSessionId: sessionId, stripePaymentIntentId: 'pi_test_xyz', phone: null, referralSource: null,
+        status: 'active', accessExpiresAt, createdAt: new Date(t) };
+      mockPurchases.push(row);
+      return row;
+    }
+
+    it.each([
+      { status: 'active', ms: 1, current: true },
+      { status: 'active', ms: 0, current: false },
+      { status: 'active', ms: -1, current: false },
+      { status: 'active', ms: null, current: true },
+      { status: 'refunded', ms: null, current: false },
+      { status: 'disputed', ms: 1, current: false },
+    ])('matching buyer: $status, expiry offset $ms', async ({ status, ms, current }) => {
+      const row = record(null);
+      row.status = status;
+      row.accessExpiresAt = ms === null ? null : new Date(t + ms);
+      await expect(read(owner)).resolves.toMatchObject({ paid: true, fulfillmentPending: false, email: owner,
+        requiresSignIn: false, purchaseCurrent: current, accessExpiresAt: row.accessExpiresAt,
+        unlockedExamTypes: current ? ['oit'] : [], accessToken: null });
+    });
+
+    it.each([null, 'other@echelon.test'])('does not disclose standing to %s', async viewer => {
+      const row = record(new Date(t + 1));
+      const visible = await read(viewer);
+      expect(visible).toMatchObject({ paid: true, fulfillmentPending: false, productKey: 'oit', accessExpiresAt: row.accessExpiresAt,
+        requiresSignIn: true, email: '', unlockedExamTypes: [], purchaseCurrent: null });
+      for (const status of ['refunded', 'disputed']) {
+        row.status = status;
+        expect(await read(viewer)).toEqual(visible);
+      }
+      row.status = 'active';
+      row.accessExpiresAt = new Date(t);
+      expect(await read(viewer)).toEqual({ ...visible, accessExpiresAt: row.accessExpiresAt });
+    });
+
+    it('keeps a paid session without a row pending, not inactive', async () => {
+      await expect(read(owner)).resolves.toMatchObject({ paid: true, fulfillmentPending: true, purchaseCurrent: null, unlockedExamTypes: [] });
+    });
+  });
+
   it("returns only actual paid amount/currency and opaque order ID after signed fulfillment when purchase measurement is configured", async () => {
     const originalLabel = process.env.GOOGLE_ADS_PURCHASE_LABEL;
     const originalStart = process.env.GOOGLE_ADS_PURCHASE_START_AT;

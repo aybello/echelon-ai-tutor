@@ -56,7 +56,7 @@ export const jobsRouter = router({
           })
           .from(jobPostings)
           .where(where)
-          .orderBy(desc(jobPostings.isFeatured), desc(publicJobPostedAt(jobPostings.sourceUrl)))
+          .orderBy(desc(jobPostings.isFeatured), desc(publicJobPostedAt(jobPostings.sourceUrl)), desc(jobPostings.id))
           .limit(PAGE_SIZE)
           .offset(offset),
 

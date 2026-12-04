@@ -34,6 +34,7 @@ export default function PurchaseSuccess() {
   const [purchasedProductKey, setPurchasedProductKey] = useState("");
   const [accessExpiresAt, setAccessExpiresAt] = useState<Date | null>(null);
   const [fulfillmentPending, setFulfillmentPending] = useState(false);
+  const [purchaseCurrent, setPurchaseCurrent] = useState<boolean | null>(null);
   const [fulfillmentAttempts, setFulfillmentAttempts] = useState(0);
   const [verificationFailed, setVerificationFailed] = useState(false);
 
@@ -66,6 +67,7 @@ export default function PurchaseSuccess() {
       setStripeSessionId(sessionId);
       setAccessExpiresAt(data.accessExpiresAt ?? null);
       setFulfillmentPending(data.fulfillmentPending);
+      setPurchaseCurrent(data.purchaseCurrent ?? null);
       if (!data.fulfillmentPending) adsMeasurement()?.recordPurchase(data.adsConversion);
     },
     onError: () => {
@@ -104,7 +106,9 @@ export default function PurchaseSuccess() {
       {verifySession.isPending ? "Checking access…" : "Check access again"}
     </button>
   );
-  const purchasedCourse = verified ? purchasedCourseNavigation(purchasedProductKey) : null;
+  const showCurrent = !requiresSignIn && purchaseCurrent === true;
+  const purchasedCourse = verified && (requiresSignIn || showCurrent)
+    ? purchasedCourseNavigation(purchasedProductKey) : null;
   const courseLinks = purchasedCourse?.links ?? [{ label: "View current access in My Account", path: "/account" }];
 
   return (
@@ -189,28 +193,27 @@ export default function PurchaseSuccess() {
                   : waitingForRetry
                     ? "Your course access is not confirmed yet. Automatic checks have paused. Check again below, or contact support if access is still unavailable."
                     : "We are checking for your course access automatically."}</>
-              ) : email ? (
+              ) : showCurrent ? (
                 <>
                   Your {accessExpiresAt ? "Individual Exam Pass" : "grandfathered Practice Pass"} has been recorded for <strong>{email}</strong>.
                   {accessExpiresAt ? ` You have unlimited practice through ${new Date(accessExpiresAt).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })}.` : " Your original permanent-access terms remain unchanged."}
                 </>
               ) : (
                 <>
-                  Your {accessExpiresAt ? "Individual Exam Pass" : "grandfathered Practice Pass"} has been recorded.
-                  {accessExpiresAt ? ` You have unlimited practice through ${new Date(accessExpiresAt).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })}.` : " Your original permanent-access terms remain unchanged."}
+                  Your payment has been recorded.{!requiresSignIn && purchaseCurrent === false && " This purchase does not provide current access."}
                 </>
               )}
             </p>
             {fulfillmentPending && waitingForRetry && <div style={{ margin: "16px 0" }}>{retryButton}</div>}
 
             {requiresSignIn && !fulfillmentPending && <p style={{ color: "#334155", fontSize: 14 }}>
-              Sign in with the email used at checkout and verify the six-digit inbox code to open your course. This protects your paid access. Your payment is recorded; you do not need to purchase again.
+              Sign in with the email used at checkout and verify the six-digit inbox code to check current access. You do not need to purchase again.
             </p>}
             {/* Access email reminder */}
-            {email && (
+            {!requiresSignIn && email && (
               <div style={{ background: "#FFF7ED", border: "1.5px solid #FED7AA", borderRadius: 10, padding: "12px 16px", marginBottom: 16, textAlign: "left" }}>
                 <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: "#C2410C" }}>Use this checkout email when signing in</p>
-                <p style={{ margin: "4px 0 0", fontSize: 13, color: "#78350F" }}>Your access is tied to: <strong>{email}</strong></p>
+                <p style={{ margin: "4px 0 0", fontSize: 13, color: "#78350F" }}>Checkout email: <strong>{email}</strong></p>
               </div>
             )}
 
@@ -226,7 +229,7 @@ export default function PurchaseSuccess() {
               }}
             >
               <div style={{ fontSize: 12, fontWeight: 700, color: "#16A34A", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Your Courses
+                {requiresSignIn ? "Check current access" : showCurrent && purchasedCourse ? "Your Courses" : "My Account"}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {courseLinks.map(link => (
@@ -247,19 +250,19 @@ export default function PurchaseSuccess() {
                         }}
                       >
                         {requiresSignIn ? `Sign in — ${link.label}` : link.label}
-                        {purchasedCourse && <span style={{ fontSize: 10, background: "#16A34A", color: "#fff", padding: "2px 6px", borderRadius: 4, fontWeight: 700 }}>NEW</span>}
+                        {showCurrent && purchasedCourse && <span style={{ fontSize: 10, background: "#16A34A", color: "#fff", padding: "2px 6px", borderRadius: 4, fontWeight: 700 }}>NEW</span>}
                         <span style={{ color: "#16A34A" }}>→</span>
                       </div>
                     </Link>
                 ))}
-                {!purchasedCourse && <p style={{ color: "#475569", fontSize: 13, margin: "8px 0 0" }}>Open your account to view current access, or contact support if your purchased course is missing.</p>}
+                {!purchasedCourse && purchaseCurrent !== false && <p style={{ color: "#475569", fontSize: 13, margin: "8px 0 0" }}>Open your account to view current access, or contact support if your purchased course is missing.</p>}
               </div>
             </div>}
 
             {/* Exam date: lets the reminder engine reach this learner. Only
                 shown once the purchase is recorded, because the date is
                 attached to that record. */}
-            {!fulfillmentPending && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
+            {!fulfillmentPending && (requiresSignIn || showCurrent) && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
 
             {/* How did you hear about us */}
             {!referralSubmitted ? (

@@ -230,7 +230,7 @@ export const stripeRouter = router({
         const db = await getDb();
         if (!db) throw new Error("Database unavailable while confirming purchase");
         const existing = await db
-          .select({ id: purchases.id, accessExpiresAt: purchases.accessExpiresAt })
+          .select({ id: purchases.id, status: purchases.status, accessExpiresAt: purchases.accessExpiresAt })
           .from(purchases)
           .where(eq(purchases.stripeSessionId, input.sessionId))
           .limit(1);
@@ -239,11 +239,17 @@ export const stripeRouter = router({
         const accessExpiresAt = fulfilledPurchase?.accessExpiresAt ?? null;
 
         const identityMatches = checkoutIdentityMatches(ctx, email);
+        // This purchase may be recorded even when its access has ended.
+        // Only a verified buyer sees its standing; anonymous receipts confirm payment.
+        const purchaseCurrent = identityMatches && fulfilledPurchase
+          ? fulfilledPurchase.status === "active" && (accessExpiresAt === null || accessExpiresAt > new Date())
+          : null;
         // Stripe's signed paid webhook is the only writer for Individual Exam
         // Passes. Guests prove email ownership separately through OTP.
         return { email: identityMatches ? email : "", productKey, paid: true,
           requiresSignIn: !identityMatches,
-          unlockedExamTypes: identityMatches && !fulfillmentPending ? getAllUnlockedExamTypes([productKey]) : [],
+          purchaseCurrent,
+          unlockedExamTypes: purchaseCurrent === true ? getAllUnlockedExamTypes([productKey]) : [],
           accessToken: null, accessExpiresAt, fulfillmentPending,
           adsConversion: googleAdsPurchaseConversion(checkout, session, !fulfillmentPending) };
       } catch (err: any) {
@@ -252,7 +258,7 @@ export const stripeRouter = router({
           title: "\u26a0\ufe0f verifySession Error",
           content: `verifySession failed for session ${input.sessionId}.\n\nError: ${err.message}\n\nAction required: check signed Stripe webhook delivery before any manual recovery.`,
         }).catch((err) => { console.error("[stripe] notifyOwner failed:", err); });
-        return { email: "", productKey: "", paid: false, requiresSignIn: true, unlockedExamTypes: [], accessToken: null, accessExpiresAt: null, fulfillmentPending: false, adsConversion: null };
+        return { email: "", productKey: "", paid: false, requiresSignIn: true, purchaseCurrent: null, unlockedExamTypes: [], accessToken: null, accessExpiresAt: null, fulfillmentPending: false, adsConversion: null };
       }
     }),
 
