@@ -315,6 +315,24 @@
       "ids": [
         "og-oit-b5-rapid-swipe-0018"
       ]
+    },
+    {
+      "name": "WQA wash load: fixed particle-size definition",
+      "courseKey": "wqa",
+      "mode": "speed-match",
+      "reason": "Wash load is defined relative to material appreciably represented in the local stream bed, not a universal 0.002 mm threshold. Withhold this exact item pending a source-checked successor; retain its original review and history.",
+      "ids": [
+        "ct261118-wqa-r01-m1-08"
+      ]
+    },
+    {
+      "name": "WQA wash load: fixed particle-size definition",
+      "courseKey": "wqa",
+      "mode": "tap-the-flaw",
+      "reason": "Wash load is defined relative to material appreciably represented in the local stream bed, not a universal 0.002 mm threshold. Withhold this exact item pending a source-checked successor; retain its original review and history.",
+      "ids": [
+        "ct261118-wqa-r01-m4-19"
+      ]
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { invokeLLM } from "../_core/llm";
+import { OutboundError } from "../_core/outboundHttp";
 
 /**
  * AI Tutor health probe.
@@ -21,6 +22,25 @@ export type TutorHealthResult = {
 };
 
 const PROBE_PROMPT = "Reply with the single word: ready";
+
+// Only fixed labels and a validated status may reach the scheduler log and owner alert.
+const OUTBOUND_LABELS = new Map<OutboundError["kind"], string>([
+  ["timeout", "Tutor provider timed out"],
+  ["cancelled", "Tutor provider request cancelled"],
+  ["network", "Tutor provider network failure"],
+  ["too_large", "Tutor provider response too large"],
+  ["http", "Tutor provider HTTP failure"],
+  ["invalid_json", "Tutor provider returned invalid JSON"],
+]);
+
+function failureLabel(error: unknown): string {
+  if (!(error instanceof OutboundError)) return "Unknown tutor failure";
+  const { kind, status } = error;
+  const label = OUTBOUND_LABELS.get(kind) ?? "Tutor provider failure";
+  return typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599
+    ? `${label} (${status})`
+    : label;
+}
 
 export async function checkTutorHealth(): Promise<TutorHealthResult> {
   const started = Date.now();
@@ -62,9 +82,7 @@ export async function checkTutorHealth(): Promise<TutorHealthResult> {
       model: null,
       latencyMs: Date.now() - started,
       usedFallback: false,
-      // Provider error text can carry account details, so only the error class
-      // and status are surfaced.
-      error: error instanceof Error ? error.message : "Unknown tutor failure",
+      error: failureLabel(error),
     };
   }
 }

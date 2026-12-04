@@ -17,7 +17,7 @@ describe("narrow reversible spring-box classification hold", () => {
     expect(createHash("sha256").update(JSON.stringify(previous, null, 2) + "\n").digest("hex")).toBe("d1feb9454ed4324c516abf8ec0900cbccecf29397adfc27a72e499895fa9b5f5");
     expect(previous.groups.flatMap(g => g.ids)).toHaveLength(125);
     expect(doc.groups[21]).toMatchObject({ courseKey: "oit", mode: "odd-one-out", ids: held });
-    expect(new Set(doc.groups.flatMap(g => g.ids)).size).toBe(130);
+    expect(new Set(doc.groups.filter(g => g.courseKey === "oit").flatMap(g => g.ids)).size).toBe(130);
     for (const id of held) {
       expect(isReleaseExcluded("oit", "odd-one-out", id)).toBe(true);
       expect(isReleaseExcluded("oit-ww", "odd-one-out", id)).toBe(false);
@@ -57,10 +57,10 @@ describe("narrow gallons-per-day explanation hold", () => {
   const id = "og-oit-b5-rapid-swipe-0018";
   it("preserves the prior 129 exclusions and the receipt-bound original overlay", async () => {
     const doc = committedReleaseExclusions();
-    const previous = { ...doc, groups: doc.groups.slice(0, -1) };
+    const previous = { ...doc, groups: doc.groups.slice(0, 22) };
     expect(createHash("sha256").update(JSON.stringify(previous, null, 2) + "\n").digest("hex")).toBe("8040a4b366a73d13f44cf29746e9bbedb14eb20304519d1c2e2b6ba04273525b");
     expect(previous.groups.flatMap(g => g.ids)).toHaveLength(129);
-    expect(doc.groups.at(-1)).toMatchObject({ courseKey: "oit", mode: "rapid-swipe", ids: [id] });
+    expect(doc.groups[22]).toMatchObject({ courseKey: "oit", mode: "rapid-swipe", ids: [id] });
     expect(isReleaseExcluded("oit", "rapid-swipe", id)).toBe(true);
     expect(isReleaseExcluded("oit-ww", "rapid-swipe", id)).toBe(false);
     expect(isReleaseExcluded("oit", "odd-one-out", id)).toBe(false);

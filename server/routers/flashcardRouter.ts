@@ -82,9 +82,10 @@ export const flashcardRouter = router({
             eq(flashcardProgress.examType, input.examType)
           )
         );
+      const knownIds = [...new Set(legacy.flatMap(r => parseIds(r.knownIds)))];
       return {
-        knownIds: [...new Set(legacy.flatMap(r => parseIds(r.knownIds)))],
-        totalCards: Math.max(0, ...legacy.map(r => r.totalCards)),
+        knownIds,
+        totalCards: Math.max(knownIds.length, ...legacy.map(r => r.totalCards)),
       };
     }),
   // Old replacement snapshots cannot safely express changes from a sampled deck.
@@ -131,6 +132,7 @@ export const flashcardRouter = router({
             knownIds: JSON.stringify(initial),
             totalCards: Math.max(
               input.totalCards,
+              initial.length,
               ...legacy.map(r => r.totalCards)
             ),
           })
@@ -218,6 +220,7 @@ export const flashcardRouter = router({
       progress[row.examType] = {
         knownCount: ids.size,
         totalCards: Math.max(
+          ids.size,
           row.totalCards,
           progress[row.examType]?.totalCards ?? 0
         ),

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
 const state = vi.hoisted(() => ({ billingOwner: false, sendMail: vi.fn(), insert: vi.fn(), cookie: vi.fn(), token: vi.fn() }));
@@ -24,23 +24,21 @@ vi.mock("./_core/subscriptionToken", () => ({ issueSubscriptionToken: state.toke
 vi.mock("./auth/atomicVerification", () => ({ verifyAndConsumeOtp: async () => ({ valid: true }) }));
 import { dashboardAuthRouter } from "./routers/dashboardAuthRouter";
 function caller() { return dashboardAuthRouter.createCaller({ user: null, studentEmail: null, req: { headers: {} }, res: { cookie: vi.fn(), clearCookie: vi.fn() } } as unknown as TrpcContext); }
+const previous = { smtpHost: ENV.smtpHost, smtpUser: ENV.smtpUser, smtpPass: ENV.smtpPass };
 beforeEach(() => {
   vi.clearAllMocks();
   state.billingOwner = false;
+  state.insert.mockReturnValue({ $returningId: async () => [{ id: 1 }] });
+  // Synthetic config enables only the mocked transport, with no email sent.
+  Object.assign(ENV, { smtpHost: "smtp.example.test", smtpUser: "mailer@example.test", smtpPass: "test-only-placeholder" });
 });
+afterEach(() => { Object.assign(ENV, previous); });
 describe("legacy dashboard OTP billing recovery", () => {
   it("allows a lapsed billing owner to request OTP without live course access", async () => {
     state.billingOwner = true;
-    const previous = { smtpHost: ENV.smtpHost, smtpUser: ENV.smtpUser, smtpPass: ENV.smtpPass };
-    // Synthetic config enables only the mocked transport, with no email sent.
-    Object.assign(ENV, { smtpHost: "smtp.example.test", smtpUser: "mailer@example.test", smtpPass: "test-only-placeholder" });
-    try {
-      expect(await caller().sendOtp({ email: "lapsed@example.test" })).toEqual({ sent: true });
-      expect(state.sendMail).toHaveBeenCalledOnce();
-      expect(state.insert).toHaveBeenCalledOnce();
-    } finally {
-      Object.assign(ENV, previous);
-    }
+    expect(await caller().sendOtp({ email: "lapsed@example.test" })).toEqual({ sent: true });
+    expect(state.sendMail).toHaveBeenCalledOnce();
+    expect(state.insert).toHaveBeenCalledOnce();
   });
   it("retains the same neutral response but sends nothing for an unknown email", async () => {
     expect(await caller().sendOtp({ email: "unknown@example.test" })).toEqual({ sent: true });

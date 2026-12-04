@@ -1,7 +1,7 @@
 # Echelon daily product audit and improvement
 
 Owner: father. Implementation agent: Manus AI.
-Updated: 2026-10-16.
+Updated: 2026-12-04.
 
 ## Purpose
 
@@ -14,7 +14,7 @@ A healthy HTTP response is not proof of a working page. A source-text check is n
 1. Read the Notion AI Context Hub at `34b435c8-13b9-8197-b43f-e56439d9a7b2` and recent Echelon session entries. Do not treat historical entries as current code or production evidence.
 2. Locate `/home/ubuntu/echelon-ai-tutor`. If unavailable, use the authorized existing `aybello/echelon-ai-tutor` repository, not a replacement app. Inspect the working tree before editing. Preserve other work. Fetch GitHub main, inspect open PRs and recent merges, and record the exact starting commit. Never reset or force-push to get a clean tree.
 3. Confirm access to the existing deployment context and authoritative database. Missing access is a blocked check, not a pass. Do not enable new permissions or connect accounts on behalf of an unattended run.
-4. Check live provider catalogues before selecting models. Use Gemini Argon for the main analysis and GPT Sol for independent validation, using the exact supported current IDs. Call providers directly with their environment variables. Do not silently substitute a cheaper model.
+4. Check the direct OpenAI catalogue for `gpt-6.2-astra`. Use the Responses API with `reasoning.effort` set to `max` for every model call, including review. Retain the returned model, effort, response ID and status. If the model or setting is unavailable, ask father rather than substituting.
 5. Read this playbook from the current checkout. Run `node scripts/daily-audit.mjs` for baseline evidence. The production tutor-generation probe is opt-in, not a default repeated load generator. Do not repeatedly burn the free allowance to produce a green report.
 
 ## Every day: baseline and real use
@@ -54,8 +54,8 @@ Do not claim every course was deeply tested when only one representative journey
 2. Reproduce against current source and the live app or isolated test data. Save the URL, starting commit, expected behaviour, observed behaviour and minimal sanitized evidence. A model suggestion is not a verified defect.
 3. Inspect existing components before replacing anything. Prefer the smallest shared fix that solves the cause across courses. Improve a confusing label, missing state, inaccessible control or unnecessary step when the existing product intent makes the correction clear.
 4. Make a small, reversible batch. Add a test that fails on the old behaviour. Run focused tests, type checks and relevant browser journeys. Check persistence and every write path when money or identities cross modules.
-5. Obtain independent GPT Sol validation of the exact candidate commit. For revenue reporting, pricing, checkout, entitlements, Teams or Flex changes, obtain BOTH Gemini Argon and GPT Sol reviews. Fix findings and re-check. No reviewer replaces a direct trace of the implementation and data.
-6. Ship safe, verified fixes using the existing authorized GitHub and deployment flow when available. Check that main has not changed before integrating. Never overwrite concurrent work. Save a checkpoint. Verify the actual serving release or asset identity and the repaired behaviour before saying a fix is live. If publishing is unavailable, leave a reviewed PR or committed fix and report that it is not deployed.
+5. Use a fresh Astra Max review call, separate from the build, on the exact final commit. For revenue reporting, pricing, checkout, entitlements, Teams or Flex changes, use two fresh Astra Max reviews with distinct checklists and trace every affected database write manually. Resolve disagreements against the source and tests. Re-review a changed candidate.
+6. Carry authorized releases through four states: **candidate**, **checks passed**, **published**, **verified live**. If checks are pending, keep a finite wait on the exact PR head. Do not end the release at a green check, merge or checkpoint. Before merging confirm main has not changed; never bypass checks or overwrite concurrent work. Verify the merged tree matches the reviewed tree. Checkpoint the clean managed project and publish its latest version to the existing domain in the hosting dashboard. Do not change hosting settings. Compare the build’s source fingerprint to fresh `/api/health` responses on both the root and `www` domains, then exercise the repaired public behaviour without a customer submission. For private flows, name the isolated evidence and what was not tested live. If a step is genuinely blocked, record its exact state, reason and next action; never label it live.
 7. If a finding is unclear or the fix needs a material product decision, record a specific issue and recommendation. Do not invent a defect to justify a daily code change. A well-evidenced clean review is a valid outcome.
 
 ## Authority and limits

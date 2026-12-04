@@ -21,7 +21,8 @@ import { recordLearnerSignIn } from "../learnerSignIn";
 import { clearIdentityCookies } from "../_core/logout";
 import { createHash, randomInt } from "crypto";
 import { z } from "zod";
-import { and, desc, eq, gt, inArray } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+import { and, desc, eq, gt, inArray, isNull } from "drizzle-orm";
 import nodemailer from "nodemailer";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
@@ -48,15 +49,21 @@ function hashCode(code: string, assignmentId?: string): string {
 }
 
 function createTransporter() {
-  if (ENV.smtpHost && ENV.smtpUser && ENV.smtpPass) {
-    return nodemailer.createTransport({
-      host: ENV.smtpHost,
-      port: Number(ENV.smtpPort ?? 587),
-      secure: Number(ENV.smtpPort ?? 587) === 465,
-      auth: { user: ENV.smtpUser, pass: ENV.smtpPass },
-    });
-  }
-  throw new Error("SMTP not configured");
+  return nodemailer.createTransport({
+    host: ENV.smtpHost,
+    port: Number(ENV.smtpPort ?? 587),
+    secure: Number(ENV.smtpPort ?? 587) === 465,
+    auth: { user: ENV.smtpUser, pass: ENV.smtpPass },
+  });
+}
+
+function definitelyNotAccepted(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const { code, responseCode } = error as { code?: string; responseCode?: number };
+  // Envelope/authentication failures precede acceptance. A timeout or lost
+  // connection alone does not prove the server rejected the message.
+  return code === "EENVELOPE" || code === "EAUTH" || code === "EDNS" ||
+    (typeof responseCode === "number" && responseCode >= 400 && responseCode < 600);
 }
 
 async function sendOtpEmail(email: string, code: string): Promise<void> {
@@ -95,11 +102,15 @@ export const dashboardAuthRouter = router({
    * - Expired/cancelled subscriptions do NOT trigger an OTP send.
    * - Existing billing owners can verify identity after a team lapses, without course access.
    *
-   * Always returns { sent: true } to prevent email enumeration.
+   * Acknowledges requests without confirming eligibility or delivery. Only a
+   * missing service configuration is reported, identically for every address.
    */
   sendOtp: publicProcedure
     .input(z.object({ email: z.string().email(), assignmentId: z.string().uuid().optional() }))
     .mutation(async ({ input }) => {
+      if (!ENV.smtpHost || !ENV.smtpUser || !ENV.smtpPass) {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Email sign-in is temporarily unavailable. Please try again later." });
+      }
       const email = normalizeEmail(input.email);
 
       // Re-resolve live entitlements — do not trust stale purchase/subscription queries
@@ -135,18 +146,27 @@ export const dashboardAuthRouter = router({
         .delete(dashboardOtps)
         .where(eq(dashboardOtps.email, email));
 
-      await db.insert(dashboardOtps).values({
+      const [issuance] = await db.insert(dashboardOtps).values({
         email,
         codeHash,
         expiresAt,
         attempts: 0,
-      });
+      }).$returningId();
 
       try {
         await sendOtpEmail(email, code);
       } catch (err) {
-        console.error("[dashboardAuth.sendOtp] Email send failed:", err);
-        // Still return success to avoid leaking info; code is in DB
+        if (definitelyNotAccepted(err)) {
+          // Leave a consumed marker, not a deletion: verification must never
+          // fall back to an older row or invalidate a concurrent replacement.
+          try {
+            await db.update(dashboardOtps).set({ usedAt: new Date() })
+              .where(and(eq(dashboardOtps.id, issuance.id), isNull(dashboardOtps.usedAt)));
+          } catch {
+            console.error("[dashboardAuth.sendOtp] Could not retire rejected issuance");
+          }
+        }
+        console.error("[dashboardAuth.sendOtp] SMTP acceptance not confirmed");
       }
 
       return { sent: true };

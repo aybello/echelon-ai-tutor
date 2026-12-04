@@ -194,19 +194,49 @@ export const learnerQuestionColumns = {
   cognitiveLevel: questions.cognitiveLevel,
 };
 
+const MAX_OPTION_CODE_UNITS = 20_000;
+
+// Match the issued mock snapshot's four nonempty, bounded options without rewriting text.
+function readMockOptions(raw: string): string[] | undefined {
+  try {
+    const options: unknown = JSON.parse(raw);
+    return Array.isArray(options) && options.length === 4 &&
+      options.every(o => typeof o === "string" && o.length > 0 && o.length <= MAX_OPTION_CODE_UNITS)
+      ? options : undefined;
+  } catch { return undefined; }
+}
+
 /** Parse before sampling, so malformed rows cannot shorten an issued exam. */
 export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pick<typeof questions.$inferSelect, keyof typeof learnerQuestionColumns>)[]) {
   return rows.flatMap(r => {
     try {
-      const options = JSON.parse(r.options) as string[];
-      if (!Array.isArray(options) || options.length !== 4 || !options.every(o => typeof o === "string")
-        || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
+      const options = readMockOptions(r.options);
+      if (!options || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
       return [{ id: r.questionNum, module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module, cognitiveLevel: r.cognitiveLevel, difficulty: r.difficulty, question: r.question,
         options, correctIndex: r.correctIndex, explanation: r.explanation,
         steps: r.steps ? JSON.parse(r.steps) as { l: string; c: string }[] : undefined,
         tip: r.tip ?? undefined, isCalc: r.isCalc === "yes", topic: r.topic ?? undefined }];
     } catch { return []; }
   });
+}
+
+/** Match practice parsing before COUNT/LIMIT; never rewrite stored choices. */
+function practiceRowEligible() {
+  const doc = questions.options;
+  const choices = [0, 1, 2, 3].map(i => {
+    const value = sql`JSON_EXTRACT(${doc}, ${`$[${i}]`})`;
+    // UTF-16 byte length matches JavaScript code units, including surrogate pairs.
+    return sql`(JSON_TYPE(${value}) = 'STRING' AND
+      OCTET_LENGTH(CONVERT(JSON_UNQUOTE(${value}) USING utf16)) BETWEEN 2 AND ${2 * MAX_OPTION_CODE_UNITS})`;
+  });
+  // CASE guards every JSON reader even when SQL reorders sibling WHERE terms.
+  return sql`(
+    ${questions.correctIndex} BETWEEN 0 AND 3
+    AND (${questions.steps} IS NULL OR OCTET_LENGTH(${questions.steps}) = 0 OR JSON_VALID(${questions.steps}))
+    AND CASE WHEN JSON_VALID(${doc}) THEN (
+      JSON_TYPE(${doc}) = 'ARRAY' AND JSON_LENGTH(${doc}) = 4 AND ${and(...choices)}
+    ) ELSE 0 END
+  )`;
 }
 
 const questionWorkingSetInput = z.object({
@@ -262,36 +292,19 @@ async function questionWorkingSet({ input, ctx }: {
     const minimumCalculations = resolveCourseKey(examType)?.track === "oit"
       ? OIT_PREVIEW_CALC_MINIMUMS[surface]
       : 0;
+    const candidates = previewRowsForBank(rows, input.bankKey);
     visible = buildPreviewSample(
-      previewRowsForBank(rows, input.bankKey),
+      surface === "mock" && ["oit", "oit-ww"].includes(examType)
+        ? candidates.filter(row => parseLearnerQuestions([row]).length === 1)
+        : candidates,
       previewLimit,
       surface,
       minimumCalculations,
     );
   }
 
-  // Per-row safe parse: one malformed row is skipped, not fatal to the bank.
-  const parsed = visible.flatMap((r) => {
-    try {
-      return [{
-        id: r.questionNum,
-        module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module,
-        cognitiveLevel: r.cognitiveLevel,
-        difficulty: r.difficulty,
-        question: r.question,
-        options: JSON.parse(r.options) as string[],
-        correctIndex: r.correctIndex,
-        explanation: r.explanation,
-        steps: r.steps ? (JSON.parse(r.steps) as { l: string; c: string }[]) : undefined,
-        tip: r.tip ?? undefined,
-        isCalc: r.isCalc === "yes",
-        topic: r.topic ?? undefined,
-      }];
-    } catch (err) {
-      console.error(`[getQuestions] malformed row ${r.bankKey}#${r.questionNum}:`, err);
-      return [];
-    }
-  });
+  // Validate within the selected membership; never refill a fixed practice preview.
+  const parsed = parseLearnerQuestions(visible);
 
   const actor = await practiceIdentity(ctx, input.accessToken);
   const issuedIdentity = await resolveLearningIdentity(actor.context);
@@ -378,11 +391,16 @@ export const quizRouter = router({
             identity.studentEmail ? eq(bookmarks.studentEmail, identity.studentEmail) : undefined),
           inArray(bookmarks.bankKey, keys), eq(bookmarks.questionId, questions.questionNum))})`);
       }
+      // Keep the preview pool fixed; only its eligible rows count or occupy a page.
+      filters.push(practiceRowEligible());
       const [counts] = await db.select({ total: sql<number>`COUNT(*)` }).from(questions).where(and(...filters));
       if (input.excludeIds.length) filters.push(notInArray(questions.questionNum, input.excludeIds));
       const rows = await db.select(learnerQuestionColumns).from(questions).where(and(...filters))
-        .orderBy(...(identified ? [priority, sql`RAND()`] : [sql`RAND()`])).limit(input.limit);
+        .orderBy(...(identified ? [priority, sql`RAND()`] : [sql`RAND()`])).limit(input.limit + 1);
       const parsed = parseLearnerQuestions(rows);
+      const hasMore = parsed.length > input.limit;
+      // The lookahead row is not delivered, receipted or activity-tracked.
+      parsed.splice(input.limit);
       // Only retire a topic proven absent from the entire learner-visible bank.
       // An empty preview, review, calc, difficulty or exhausted page is not proof:
       // canonical diagnostic topics can differ from the displayed module names.
@@ -396,7 +414,7 @@ export const quizRouter = router({
       const attribution = hasAccess ? await resolveAttemptAttribution(issuedIdentity, course.courseKey) : undefined;
       const attemptToken = await issuePracticeReceipt(course.questionBankKey, parsed.map(q => q.id), actor.owner, !hasAccess, attribution);
       const activityTracking = await issueAssessmentActivity(actor.context, { courseKey: course.courseKey, mode: "practice", timed: input.activityTimed ?? null, items: practiceActivityItems(parsed) }, attribution);
-      return { questions: parsed.map(q => ({ ...q, attemptToken, activityTracking })), activityTracking, locked: !hasAccess, total: Number(counts.total), hasMore: rows.length === input.limit, topicUnavailable };
+      return { questions: parsed.map(q => ({ ...q, attemptToken, activityTracking })), activityTracking, locked: !hasAccess, total: Number(counts.total), hasMore, topicUnavailable };
     }),
 
   /**

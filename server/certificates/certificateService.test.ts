@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { and, eq } from "drizzle-orm";
+import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { createInMemoryDb, type InMemoryDb } from "./inMemoryDb";
-import { certificateAlerts } from "../../drizzle/schema";
+import { certificateAlerts, certificates } from "../../drizzle/schema";
 
 const NOW = new Date(Date.UTC(2026, 10, 24));
 const daysFromNow = (days: number): Date =>
@@ -194,6 +195,172 @@ describe("update / renew / delete scoping", () => {
 });
 
 describe("getCertificateSummaryForOrg", () => {
+  const identityRow = (
+    id: number,
+    operatorMemberId: number | null,
+    operatorUserId: number | null,
+    days = 10,
+    organizationId = 1,
+    operatorName = "Casey Lee"
+  ) => ({
+    id, organizationId, operatorMemberId, operatorUserId, operatorName,
+    certificateType: "oit", certificateNumber: `ON-${id}`,
+    expiresAt: daysFromNow(days), createdAt: NOW, updatedAt: NOW,
+  });
+
+  it("counts the reported pre-account, post-account and distinct same-name member as two", async () => {
+    seedDb({ certificates: [
+      identityRow(1, 11, null, -2),
+      identityRow(2, 11, 7, 45),
+      identityRow(3, 12, null, 10),
+    ] });
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 2, expiringWithin90: 2, expiringWithin30: 1, expired: 1,
+    });
+  });
+
+  it("reconciles real synthetic issuance before and after account signup without changing certificate or alert rows", async () => {
+    const db = seedDb({
+      users: [],
+      organizationMembers: [
+        { id: 11, orgId: 1, email: "casey-one@example.com", name: "Casey Lee", role: "operator", status: "assigned" },
+        { id: 12, orgId: 1, email: "casey-two@example.com", name: "Casey Lee", role: "operator", status: "assigned" },
+      ],
+    });
+    const issue = (operatorEmail: string, certificateNumber: string, days: number) =>
+      createCertificate(1, 10, {
+        operatorName: "Casey Lee", operatorEmail, certificateNumber,
+        certificateType: "oit", expiresAt: daysFromNow(days),
+      });
+    const old = await issue("casey-one@example.com", "ON-OLD", -2);
+    db.rows.users.push({ id: 7, email: "casey-one@example.com", name: "Casey Lee" });
+    const linked = await issue("casey-one@example.com", "ON-NEW", 45);
+    const distinct = await issue("casey-two@example.com", "ON-DISTINCT", 10);
+    expect([old, linked, distinct].map(row => [row.operatorMemberId, row.operatorUserId]))
+      .toEqual([[11, null], [11, 7], [12, null]]);
+    db.rows.certificateAlerts.push({
+      id: 1, certificateId: old.id, thresholdDays: 0, expiresAt: old.expiresAt,
+      recipientEmail: "casey-one@example.com", status: "sent",
+    });
+    const before = structuredClone(db.rows);
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 2, expiringWithin90: 2, expiringWithin30: 1, expired: 1,
+    });
+    expect(db.rows).toEqual(before);
+    expect((await listCertificatesForOrg(1, NOW)).map(row => [row.id, row.statusBand]))
+      .toEqual([[old.id, "expired"], [distinct.id, "within30"], [linked.id, "within90"]]);
+  });
+
+  it.each([false, true])("uses explicit user identity across linked members and changed names (reverse=%s)", async reverse => {
+    const rows = [
+      identityRow(1, 11, null), identityRow(2, 11, 7),
+      identityRow(3, 12, 7, 10, 1, "Different Name"),
+      identityRow(4, 12, null, 10, 1, "Different Name"),
+      identityRow(5, null, 7, 10, 1, "Another Name"),
+      identityRow(6, 11, 7), // repeated link is not a conflict
+      identityRow(7, null, 11), // user and member numeric IDs have separate namespaces
+    ];
+    seedDb({ certificates: reverse ? rows.reverse() : rows });
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 2, expiringWithin90: 7, expiringWithin30: 7, expired: 0,
+    });
+  });
+
+  it.each([false, true])("does not resolve a conflicting member link to either user or merge the users (reverse=%s)", async reverse => {
+    const rows = [
+      identityRow(1, 11, null), identityRow(2, 11, 7), identityRow(3, 11, 8),
+      identityRow(4, null, 7), identityRow(5, null, 8),
+      identityRow(6, 12, 7), identityRow(7, 12, null),
+      identityRow(8, 11, null),
+      identityRow(9, 11, 7), identityRow(10, 11, 8),
+    ];
+    seedDb({ certificates: reverse ? rows.reverse() : rows });
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 3, expiringWithin90: 10, expiringWithin30: 10, expired: 0,
+    });
+  });
+
+  it("never attaches an unlinked same-name legacy record to an identified operator", async () => {
+    seedDb({ certificates: [
+      identityRow(1, 11, null), identityRow(2, 11, 7), identityRow(3, 12, null),
+      identityRow(4, null, null), identityRow(5, null, null, 10, 1, " CASEY LEE "),
+    ] });
+    expect((await getCertificateSummaryForOrg(1, NOW)).operatorsTracked).toBe(3);
+  });
+
+  it("cannot supply a missing local link from another organization or an earlier summary call", async () => {
+    seedDb({ certificates: [
+      identityRow(1, 11, null), identityRow(2, null, 7),
+      identityRow(3, 11, 7, 10, 2),
+    ] });
+    expect((await getCertificateSummaryForOrg(2, NOW)).operatorsTracked).toBe(1);
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 2, expiringWithin90: 2, expiringWithin30: 2, expired: 0,
+    });
+  });
+
+  it("infers links only after one org-filtered read and performs no write or account/roster lookup", async () => {
+    const db = seedDb({ certificates: [
+      identityRow(1, 11, null, -2), identityRow(2, 11, 7, 45),
+      identityRow(3, 12, null, 10),
+      identityRow(4, 11, 8, 10, 2), // must not make member 11 ambiguous in org 1
+      identityRow(5, 12, 7, 10, 2), // must not attach member 12 to user 7 in org 1
+    ] });
+    const handle = db.db as any;
+    const originalSelect = handle.select.bind(handle);
+    const readTables: unknown[] = [];
+    const predicates: unknown[] = [];
+    const select = vi.spyOn(handle, "select").mockImplementation(() => ({
+      from(table: unknown) {
+        readTables.push(table);
+        const query = originalSelect().from(table);
+        const originalWhere = query.where.bind(query);
+        query.where = (predicate: unknown) => {
+          predicates.push(predicate);
+          return originalWhere(predicate);
+        };
+        return query;
+      },
+    }));
+    const writes = ["insert", "update", "delete", "transaction"].map(method =>
+      vi.spyOn(handle, method).mockImplementation(() => {
+        throw new Error(`Summary attempted forbidden ${method}`);
+      })
+    );
+    const before = structuredClone(db.rows);
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 2, expiringWithin90: 2, expiringWithin30: 1, expired: 1,
+    });
+    expect(select).toHaveBeenCalledTimes(1);
+    expect(readTables).toEqual([certificates]);
+    expect(predicates).toHaveLength(1);
+    const predicate = new MySqlDialect().sqlToQuery(predicates[0] as ReturnType<typeof eq>);
+    expect(predicate.sql).toBe("`certificates`.`organizationId` = ?");
+    expect(predicate.params).toEqual([1]);
+    for (const write of writes) expect(write).not.toHaveBeenCalled();
+    expect(db.rows).toEqual(before);
+    console.info("[certificate-summary-read-only-trace]", JSON.stringify({
+      source: "synthetic in-memory DB", selectCalls: select.mock.calls.length,
+      tables: ["certificates"], where: predicate.sql, params: predicate.params,
+      writeCalls: writes.map(write => write.mock.calls.length),
+      rowsUnchanged: true, excludedOrganizationId: 2,
+    }));
+  });
+
+  it("counts known roster members separately without treating each certificate as a person", async () => {
+    const base = { organizationId: 1, operatorName: "Casey Lee", operatorUserId: null, expiresAt: daysFromNow(10) };
+    seedDb({ certificates: [
+      { ...base, operatorMemberId: 11 }, { ...base, operatorMemberId: 11 },
+      { ...base, operatorMemberId: 12 },
+      { ...base, operatorMemberId: null }, { ...base, operatorMemberId: null, operatorName: " CASEY LEE " },
+      { ...base, operatorUserId: 11, operatorMemberId: 13 }, { ...base, operatorUserId: 11, operatorMemberId: null },
+      { ...base, organizationId: 2, operatorMemberId: 50 },
+    ] });
+    expect(await getCertificateSummaryForOrg(1, NOW)).toEqual({
+      operatorsTracked: 4, expiringWithin90: 7, expiringWithin30: 7, expired: 0,
+    });
+  });
+
   it("summarizes the register", async () => {
     seedDb({
       certificates: [
