@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "../emailDesign";
 import { deliverOnce, workKey } from "./durableWork";
 /**
  * Agentic Trigger Engine — Phase 4
@@ -253,48 +254,33 @@ function wrapEmailHtml(body: string, subject: string): string {
     .filter(Boolean)
     .map(
       (p) =>
-        `<p style="margin:0 0 16px;font-size:14px;color:#334155;line-height:1.7;">${escapeStudyEmail(p).replace(/\n/g, "<br>")}</p>`
+        `<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeStudyEmail(p).replace(/\n/g, "<br>")}</p>`
     )
     .join("");
 
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:28px 32px;text-align:center;">
-            <h1 style="color:#ffffff;margin:0;font-size:20px;font-weight:700;line-height:1.3;">${escapeStudyEmail(subject)}</h1>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;">
+  return renderEchelonEmail({
+      headingHtml: `${escapeStudyEmail(subject)}`,
+      beforeHeadingHtml: `
+`,
+      bodyHtml: `
+
             ${paragraphs}
-            <div style="text-align:center;margin:24px 0 8px;">
-              <a href="https://echeloninstitute.ca" style="display:inline-block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:700;">
+            <div style="margin:24px 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="https://echeloninstitute.ca" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 Continue Studying
               </a>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#F8FAFC;padding:20px 32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;text-align:center;">
-            <p style="margin:0 0 6px;font-size:12px;color:#94A3B8;">
+</div>
+
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               You're receiving this because you're studying on Echelon Institute.
             </p>
-            <p style="margin:0;font-size:12px;color:#94A3B8;">
-              Echelon Institute &middot; Canada's AI-powered exam prep for water &amp; wastewater operators
+`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+              Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators
             </p>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+`,
+      titleHtml: `Echelon Institute`
+    });
 }
 
 // ── SMTP Helper ─────────────────────────────────────────────────────────────

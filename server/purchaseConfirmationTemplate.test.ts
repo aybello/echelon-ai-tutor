@@ -189,16 +189,16 @@ describe("renderPurchaseConfirmationEmail", () => {
     expect(result.text).not.toMatch(/12.month|one year|lifetime/i);
   });
 
-  it("has no stale metrics, automatic renewal, dark blocks, emoji, em dashes or remote fonts", () => {
+  it("uses the approved navy shell without stale metrics, automatic renewal, emoji, em dashes or remote fonts", () => {
     const result = render();
-    expect(result.html).toContain("#EDF4FF");
-    expect(result.html).toContain("#1757B8");
+    expect(result.html).toContain("background-color:#0F172A;color:#FFFFFF");
+    expect(result.html).toContain("background-color:#FFFFFF;color:#1E293B");
+    expect(result.html).toContain("background-color:#F8FAFC;color:#475569");
     expect(result.html).toContain("#FFFFFF");
-    expect(result.html).toContain("#000000");
-    expect(result.html).toContain("Manrope,Arial,sans-serif");
-    expect(result.html).toContain("'Source Sans 3',Arial,sans-serif");
+    expect(result.html).toContain("Arial,Helvetica,sans-serif");
     expect(result.html).toContain("max-width:600px");
-    expect(result.html).toContain("echelon-icon-v2_5c9ed3a7.webp");
+    expect(result.html).toContain("echelon-logo_fc908199.png");
+    expect(result.html).toContain('width="40" height="38"');
     for (const content of [result.html, result.text, result.subject]) {
       expect(content).not.toMatch(/400\+|100 questions|2 hours|11 games|12.month|unlimited|gradient|—|@font-face|fonts\.google|\p{Extended_Pictographic}/u);
     }

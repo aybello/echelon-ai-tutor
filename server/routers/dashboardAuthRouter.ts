@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "../emailDesign";
 import { recordLearnerSignIn } from "../learnerSignIn";
 /**
  * dashboardAuthRouter — legacy route name for email verification / restore access.
@@ -64,19 +65,23 @@ async function sendOtpEmail(email: string, code: string): Promise<void> {
     from: `"Echelon Institute" <${ENV.smtpUser}>`,
     to: email,
     subject: `Your Echelon verification code: ${code}`,
-    html: `
-      <div style="font-family:'Sora',Arial,sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;background:#0F172A;border-radius:12px;color:#F1F5F9">
-        <div style="font-size:32px;margin-bottom:8px">🔐</div>
-        <h1 style="font-size:22px;font-weight:800;margin:0 0 8px">Your Echelon verification code</h1>
-        <p style="color:#94A3B8;font-size:14px;margin:0 0 24px">
+    html: renderEchelonEmail({
+      headingHtml: `Your Echelon verification code`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:8px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔐</div>
+`,
+      bodyHtml: `
+<p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
           Enter this code to continue to your Echelon study tools. It expires in 10 minutes.
         </p>
-        <div style="background:#1E293B;border-radius:10px;padding:20px 24px;text-align:center;margin-bottom:24px">
-          <span style="font-size:40px;font-weight:900;letter-spacing:10px;color:#38BDF8">${code}</span>
-        </div>
-        <p style="color:#64748B;font-size:12px;margin:0">If you didn't request this, you can safely ignore this email.</p>
-      </div>
-    `,
+<div style="padding:20px 24px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<span style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-family:'Courier New',Courier,monospace;font-size:32px;line-height:40px;letter-spacing:1px;font-weight:700;white-space:nowrap;">${code}</span>
+</div>
+`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">If you didn't request this, you can safely ignore this email.</p>
+`,
+      titleHtml: `Echelon Institute`
+    }),
     text: `Your Echelon verification code is: ${code}\n\nThis code expires in 10 minutes.`,
   });
 }

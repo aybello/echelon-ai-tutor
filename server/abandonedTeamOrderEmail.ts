@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
 
@@ -97,33 +98,37 @@ export async function sendAbandonedTeamOrderEmail(
     replyTo: "abello@echeloninstitute.ca",
     subject: `Your ${organizationName} licence order`,
     text: textBody,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #0F172A;">
-        <p style="font-size: 15px; line-height: 1.6;">Hi,</p>
-        <p style="font-size: 15px; line-height: 1.6;">
-          You set up <strong>${safeSummary}</strong> for ${safeOrg} on Echelon Institute
+    html: renderEchelonEmail({
+      headingHtml: `Your ${safeOrg} licence order`,
+      beforeHeadingHtml: ``,
+      bodyHtml: `
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Hi,</p>
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+          You set up <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${safeSummary}</strong> for ${safeOrg} on Echelon Institute
           (${escapeHtml(amount)}) but the order did not go through.
         </p>
-        <p style="font-size: 15px; line-height: 1.6;">
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
           If a purchase order, invoice or quote would make this easier, reply to this email and
           we will issue one. We work with municipal and utility procurement regularly and can
           match whatever your finance team needs.
         </p>
-        <p style="font-size: 15px; line-height: 1.6;">
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
           If you would rather just finish the order,
-          <a href="https://echeloninstitute.ca/teams" style="color: #1D4ED8; font-weight: 700;">start it again here</a>.
+          <a href="https://echeloninstitute.ca/teams" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">start it again here</a>.
         </p>
-        <p style="font-size: 15px; line-height: 1.6;">
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
           Happy to answer any questions about course coverage or how licence assignment works
           for your operators.
         </p>
-        <p style="font-size: 15px; line-height: 1.6; margin-bottom: 4px;">Ayoola Bello</p>
-        <p style="font-size: 13px; color: #64748B; margin-top: 0;">
-          Echelon Institute &middot;
-          <a href="https://echeloninstitute.ca" style="color: #64748B;">echeloninstitute.ca</a>
-        </p>
-      </div>
-    `,
+<p style="margin-bottom:4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Ayoola Bello</p>
+`,
+      footerHtml: `<p style="margin-top:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+          Echelon Institute ·
+          <a href="https://echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">echeloninstitute.ca</a>
+</p>
+`,
+      titleHtml: `Echelon Institute`
+    }),
   });
 
   console.log(

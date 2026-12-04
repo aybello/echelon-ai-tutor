@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
 
@@ -158,37 +159,41 @@ export async function sendPreviewStudyPlanEmail(
     to: email,
     subject: `Your ${courseLabel} study plan`,
     text: textBody,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: linear-gradient(135deg, #1D4ED8, #0EA5E9); padding: 28px 24px; border-radius: 12px 12px 0 0;">
-          <h2 style="color: #fff; margin: 0; font-size: 21px; font-weight: 800;">Your ${safeCourse} study plan</h2>
-          <p style="color: rgba(255,255,255,0.88); margin: 8px 0 0; font-size: 14px;">${subheading}</p>
-        </div>
-        <div style="background: #F8FAFC; padding: 26px 24px; border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 12px 12px;">
-          <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;">
-            <p style="margin: 0 0 6px; font-size: 11px; font-weight: 800; color: #64748B; letter-spacing: 0.08em;">${resultLabel}</p>
-            <p style="margin: 0 0 10px; font-size: 28px; font-weight: 900; color: #1D4ED8;">${score}%<span style="font-size: 13px; font-weight: 600; color: #64748B;"> &nbsp;${correct} of ${total} correct</span></p>
-            <p style="margin: 0; font-size: 13px; color: #475569;"><strong>Topics to strengthen:</strong> ${topicsLine}</p>
-          </div>
-          <p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; color: #0F172A; letter-spacing: 0.02em;">YOUR PLAN</p>
-          <ol style="margin: 0 0 22px; padding-left: 20px; color: #334155;">
-            ${steps.map(step => `<li style="font-size: 14px; line-height: 1.6; margin-bottom: 10px;">${escapeHtml(step)}</li>`).join("")}
+    html: renderEchelonEmail({
+      headingHtml: `Your ${safeCourse} study plan`,
+      beforeHeadingHtml: `
+
+`,
+      bodyHtml: `
+<p style="margin:8px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${subheading}</p>
+
+
+<div style="padding:16px 20px;margin-bottom:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${resultLabel}</p>
+<p style="margin:0 0 10px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${score}%<span style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">  ${correct} of ${total} correct</span></p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Topics to strengthen:</strong> ${topicsLine}</p>
+</div>
+<p style="margin:0 0 10px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">YOUR PLAN</p>
+<ol style="margin:0 0 22px;padding-left:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+            ${steps.map(step => `<li style="margin-bottom:10px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeHtml(step)}</li>`).join("")}
           </ol>
-          <div style="text-align: center; margin-bottom: 18px;">
-            <a href="${practiceUrl}" style="display: inline-block; background: linear-gradient(135deg, #1D4ED8, #0EA5E9); color: #fff; text-decoration: none; padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 800;">${practiceCta}</a>
-          </div>
-          <p style="margin: 0 0 18px; font-size: 13px; color: #475569; text-align: center; line-height: 1.6;">
+<div style="margin-bottom:18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${practiceUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${practiceCta}</a>
+</div>
+<p style="margin:0 0 18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
             When you are ready for the full question bank, timed mock exam and AI Tutor on every question,
-            <a href="${offerUrl}" style="color: #1D4ED8; font-weight: 700;">${safeCourse} is ${escapeHtml(priceLabel)}</a>
+            <a href="${offerUrl}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${safeCourse} is ${escapeHtml(priceLabel)}</a>
             for 12 months of access.
           </p>
-          <p style="margin: 0; font-size: 11px; color: #94A3B8; text-align: center; line-height: 1.5;">
-            This preview is a study diagnostic, not a prediction of your official exam result.<br />
-            Echelon Institute &middot; <a href="https://echeloninstitute.ca" style="color: #94A3B8;">echeloninstitute.ca</a>
-          </p>
-        </div>
-      </div>
-    `,
+`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+            This preview is a study diagnostic, not a prediction of your official exam result.<br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/>
+            Echelon Institute · <a href="https://echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">echeloninstitute.ca</a>
+</p>
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   });
 
   console.log(

@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
 
@@ -105,28 +106,32 @@ export async function sendAbandonedCheckoutEmail(
       "List-Unsubscribe": `<${unsubscribeUrl}>`,
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     },
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: linear-gradient(135deg, #1D4ED8, #0EA5E9); padding: 24px; border-radius: 12px 12px 0 0;">
-          <h2 style="color: #fff; margin: 0; font-size: 19px; font-weight: 800;">${escapeHtml(copy.subject)}</h2>
-        </div>
-        <div style="background: #F8FAFC; padding: 26px 24px; border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 12px 12px;">
+    html: renderEchelonEmail({
+      headingHtml: `${escapeHtml(copy.subject)}`,
+      beforeHeadingHtml: `
+
+`,
+      bodyHtml: `
+
+
           ${copy.paragraphs
             .map(
               p =>
-                `<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.65; color: #334155;">${escapeHtml(p)}</p>`
+                `<p style="margin:0 0 14px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeHtml(p)}</p>`
             )
             .join("")}
-          <div style="text-align: center; margin: 22px 0 18px;">
-            <a href="${checkoutUrl}" style="display: inline-block; background: linear-gradient(135deg, #1D4ED8, #0EA5E9); color: #fff; text-decoration: none; padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 800;">${escapeHtml(copy.cta)}</a>
-          </div>
-          <p style="margin: 0; font-size: 11px; color: #94A3B8; text-align: center; line-height: 1.6;">
-            ${safeProduct} at Echelon Institute &middot; <a href="https://echeloninstitute.ca" style="color: #94A3B8;">echeloninstitute.ca</a><br />
-            <a href="${unsubscribeUrl}" style="color: #94A3B8; text-decoration: underline;">Unsubscribe from these emails</a>
-          </p>
-        </div>
-      </div>
-    `,
+          <div style="margin:22px 0 18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${checkoutUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeHtml(copy.cta)}</a>
+</div>
+`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+            ${safeProduct} at Echelon Institute · <a href="https://echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">echeloninstitute.ca</a><br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/>
+<a href="${unsubscribeUrl}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Unsubscribe from these emails</a>
+</p>
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   });
 
   console.log(

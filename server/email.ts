@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
 import { ENV } from "./_core/env";
 import { renderPurchaseConfirmationEmail } from "./purchaseConfirmationTemplate";
@@ -183,61 +184,48 @@ export async function sendSubscriptionConfirmationEmail(
       ``,
       `Questions? Reply to this email or contact abello@echeloninstitute.ca`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#7C3AED 0%,#4F46E5 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:12px;">🎓</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:26px;font-weight:800;">Subscription Activated!</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">Your annual plan is now active and ready to use.</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;">
-            <div style="background:#F5F3FF;border:1.5px solid #C4B5FD;border-radius:10px;padding:18px 22px;margin-bottom:28px;">
-              <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#7C3AED;letter-spacing:0.06em;text-transform:uppercase;">Subscription Details</p>
-              <p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0F172A;">${tierLabel}</p>
-              <p style="margin:0 0 4px;font-size:14px;color:#475569;">${provinceLabel}</p>
-              <p style="margin:0;font-size:13px;color:#64748B;">Renews automatically on ${renewalDate}</p>
-            </div>
-            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
-              <tr>
-                <td style="padding-right:8px;width:50%;">
-                  <a href="${quizUrl}" style="display:block;background:linear-gradient(135deg,#7C3AED,#4F46E5);color:#ffffff;text-decoration:none;text-align:center;padding:14px 12px;border-radius:8px;font-size:14px;font-weight:700;">
+    html: renderEchelonEmail({
+      headingHtml: `Subscription Activated!`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🎓</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Your annual plan is now active and ready to use.</p>
+
+<div style="padding:18px 22px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Subscription Details</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${tierLabel}</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${provinceLabel}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Renews automatically on ${renewalDate}</p>
+</div>
+<table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
+<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<td bgcolor="#FFFFFF" style="padding-right:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;width:100%;box-sizing:border-box;">
+<a href="${quizUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                     Start Studying Now
                   </a>
-                </td>
-                <td style="padding-left:8px;width:50%;">
-                  <a href="${accountUrl}" style="display:block;background:#0F172A;color:#ffffff;text-decoration:none;text-align:center;padding:14px 12px;border-radius:8px;font-size:14px;font-weight:700;">
+</td>
+<td bgcolor="#FFFFFF" style="padding-left:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;width:100%;box-sizing:border-box;">
+<a href="${accountUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                     Manage Subscription
                   </a>
-                </td>
-              </tr>
-            </table>
-            <ul style="margin:0 0 28px;padding-left:20px;">
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">Unlimited practice questions for all included exam types</li>
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">AI Tutor with step-by-step explanations</li>
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">Timed mock exams and score history</li>
-              <li style="font-size:13px;color:#475569;line-height:1.5;">Flashcards and module study notes</li>
-            </ul>
-            <div style="border-top:1px solid #E2E8F0;padding-top:20px;text-align:center;">
-              <p style="margin:0 0 6px;font-size:13px;color:#64748B;">Questions? Reply to this email or reach us at</p>
-              <p style="margin:0;font-size:13px;"><a href="mailto:abello@echeloninstitute.ca" style="color:#7C3AED;text-decoration:none;">abello@echeloninstitute.ca</a></p>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+</td>
+</tr>
+</table>
+<ul style="margin:0 0 28px;padding-left:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Unlimited practice questions for all included exam types</li>
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">AI Tutor with step-by-step explanations</li>
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Timed mock exams and score history</li>
+<li style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Flashcards and module study notes</li>
+</ul>
+`,
+      footerHtml: `
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? Reply to this email or reach us at</p>
+<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   const info = await transporter.sendMail(mail);
@@ -295,58 +283,45 @@ export async function sendSubscriptionRenewalEmail(
       `To cancel before the next renewal, visit your account page.`,
       `Questions? Reply to this email or contact abello@echeloninstitute.ca`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:12px;">🔄</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:26px;font-weight:800;">Subscription Renewed</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">Another year of full access is now active.</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;">
-            <div style="background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:10px;padding:18px 22px;margin-bottom:28px;">
-              <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#15803D;letter-spacing:0.06em;text-transform:uppercase;">Renewal Confirmed</p>
-              <p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0F172A;">${tierLabel}</p>
-              <p style="margin:0 0 4px;font-size:14px;color:#475569;">${provinceLabel}</p>
-              <p style="margin:0;font-size:13px;color:#64748B;">Next renewal: ${renewalDate}</p>
-            </div>
-            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
-              <tr>
-                <td style="padding-right:8px;width:50%;">
-                  <a href="${quizUrl}" style="display:block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#ffffff;text-decoration:none;text-align:center;padding:14px 12px;border-radius:8px;font-size:14px;font-weight:700;">
+    html: renderEchelonEmail({
+      headingHtml: `Subscription Renewed`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔄</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Another year of full access is now active.</p>
+
+<div style="padding:18px 22px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Renewal Confirmed</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${tierLabel}</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${provinceLabel}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Next renewal: ${renewalDate}</p>
+</div>
+<table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
+<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<td bgcolor="#FFFFFF" style="padding-right:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;width:100%;box-sizing:border-box;">
+<a href="${quizUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                     Continue Studying
                   </a>
-                </td>
-                <td style="padding-left:8px;width:50%;">
-                  <a href="${accountUrl}" style="display:block;background:#F1F5F9;color:#0F172A;text-decoration:none;text-align:center;padding:14px 12px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid #E2E8F0;">
+</td>
+<td bgcolor="#FFFFFF" style="padding-left:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;width:100%;box-sizing:border-box;">
+<a href="${accountUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                     Manage Subscription
                   </a>
-                </td>
-              </tr>
-            </table>
-            <p style="margin:0 0 12px;font-size:13px;color:#64748B;line-height:1.6;">
+</td>
+</tr>
+</table>
+<p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               To cancel before the next renewal date, visit your account page and click "Manage Subscription".
             </p>
-            <div style="border-top:1px solid #E2E8F0;padding-top:20px;text-align:center;">
-              <p style="margin:0 0 6px;font-size:13px;color:#64748B;">Questions? Reply to this email or reach us at</p>
-              <p style="margin:0;font-size:13px;"><a href="mailto:abello@echeloninstitute.ca" style="color:#1D4ED8;text-decoration:none;">abello@echeloninstitute.ca</a></p>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+`,
+      footerHtml: `
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? Reply to this email or reach us at</p>
+<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   const info = await transporter.sendMail(mail);
@@ -388,35 +363,39 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
     replyTo: `"${name}" <${email}>`,
     subject: `[Contact Form] ${subject}`,
     text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: linear-gradient(135deg, #0369A1, #0E7490); padding: 24px; border-radius: 8px 8px 0 0;">
-          <h2 style="color: white; margin: 0; font-size: 20px;">New Contact Form Submission</h2>
-          <p style="color: rgba(255,255,255,0.8); margin: 4px 0 0; font-size: 13px;">Echelon Institute</p>
-        </div>
-        <div style="background: #F8FAFC; padding: 24px; border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 8px 8px;">
-          <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 8px 0; font-size: 13px; color: #64748B; width: 80px;"><strong>Name</strong></td>
-              <td style="padding: 8px 0; font-size: 14px; color: #0F172A;">${name}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-size: 13px; color: #64748B;"><strong>Email</strong></td>
-              <td style="padding: 8px 0; font-size: 14px; color: #0F172A;"><a href="mailto:${email}" style="color: #0369A1;">${email}</a></td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-size: 13px; color: #64748B;"><strong>Subject</strong></td>
-              <td style="padding: 8px 0; font-size: 14px; color: #0F172A;">${subject}</td>
-            </tr>
-          </table>
-          <div style="margin-top: 16px; padding: 16px; background: white; border-radius: 6px; border: 1px solid #E2E8F0;">
-            <p style="margin: 0 0 8px; font-size: 13px; color: #64748B; font-weight: 600;">MESSAGE</p>
-            <p style="margin: 0; font-size: 14px; color: #0F172A; line-height: 1.6; white-space: pre-wrap;">${message}</p>
-          </div>
-          <p style="margin: 16px 0 0; font-size: 12px; color: #94A3B8;">Reply directly to this email to respond to ${name}.</p>
-        </div>
-      </div>
-    `,
+    html: renderEchelonEmail({
+      headingHtml: `New Contact Form Submission`,
+      beforeHeadingHtml: `
+
+`,
+      bodyHtml: `
+<p style="margin:4px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute</p>
+
+
+<table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
+<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Name</strong></td>
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${name}</td>
+</tr>
+<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Email</strong></td>
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:${email}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${email}</a></td>
+</tr>
+<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Subject</strong></td>
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${subject}</td>
+</tr>
+</table>
+<div style="margin-top:16px;padding:16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">MESSAGE</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${message}</p>
+</div>
+`,
+      footerHtml: `<p style="margin:16px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Reply directly to this email to respond to ${name}.</p>
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   // ── 2. Auto-reply confirmation to the submitter ─────────────────────────
@@ -425,30 +404,34 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
     to: `"${name}" <${email}>`,
     subject: `We received your message — Echelon Institute`,
     text: `Hi ${name},\n\nThank you for reaching out to Echelon Institute! We've received your message and will get back to you within 1 business day.\n\nHere's a copy of what you sent:\n\nSubject: ${subject}\n\n${message}\n\n---\nEchelon Institute\nPhone: 289-788-1885\nEmail: abello@echeloninstitute.ca\nhttps://echeloninstitute.ca`,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: linear-gradient(135deg, #1D4ED8, #0E7490); padding: 28px 24px; border-radius: 8px 8px 0 0; text-align: center;">
-          <h2 style="color: white; margin: 0; font-size: 22px; font-weight: 800;">Thanks for reaching out!</h2>
-          <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">We've received your message and will reply within 1 business day.</p>
-        </div>
-        <div style="background: #F8FAFC; padding: 28px 24px; border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 8px 8px;">
-          <p style="margin: 0 0 16px; font-size: 15px; color: #0F172A;">Hi <strong>${name}</strong>,</p>
-          <p style="margin: 0 0 20px; font-size: 14px; color: #475569; line-height: 1.6;">
-            Thank you for contacting <strong>Echelon Institute</strong>. We've received your message and our team will get back to you as soon as possible — typically within 1 business day.
+    html: renderEchelonEmail({
+      headingHtml: `Thanks for reaching out!`,
+      beforeHeadingHtml: `
+
+`,
+      bodyHtml: `
+<p style="margin:8px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">We've received your message and will reply within 1 business day.</p>
+
+
+<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Hi <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${name}</strong>,</p>
+<p style="margin:0 0 20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+            Thank you for contacting <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Echelon Institute</strong>. We've received your message and our team will get back to you as soon as possible — typically within 1 business day.
           </p>
-          <div style="background: white; border-radius: 8px; border: 1px solid #E2E8F0; padding: 16px 20px; margin-bottom: 20px;">
-            <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #94A3B8; letter-spacing: 0.05em;">YOUR MESSAGE</p>
-            <p style="margin: 0 0 6px; font-size: 13px; color: #64748B;"><strong>Subject:</strong> ${subject}</p>
-            <p style="margin: 0; font-size: 14px; color: #0F172A; line-height: 1.6; white-space: pre-wrap;">${message}</p>
-          </div>
-          <div style="border-top: 1px solid #E2E8F0; padding-top: 16px; margin-top: 4px;">
-            <p style="margin: 0 0 4px; font-size: 13px; color: #64748B;">📞 <a href="tel:+12897881885" style="color: #0369A1; text-decoration: none;">289-788-1885</a></p>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #64748B;">✉️ <a href="mailto:abello@echeloninstitute.ca" style="color: #0369A1; text-decoration: none;">abello@echeloninstitute.ca</a></p>
-            <p style="margin: 8px 0 0; font-size: 12px; color: #94A3B8;">Canada's AI-powered exam prep platform for water and wastewater operators.</p>
-          </div>
-        </div>
-      </div>
-    `,
+<div style="padding:16px 20px;margin-bottom:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">YOUR MESSAGE</p>
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Subject:</strong> ${subject}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${message}</p>
+</div>
+`,
+      footerHtml: `
+<p style="margin:0 0 4px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">📞 <a href="tel:+12897881885" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">289-788-1885</a></p>
+<p style="margin:0 0 4px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">✉️ <a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
+<p style="margin:8px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Canada's AI-powered exam prep platform for water and wastewater operators.</p>
+
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   // Send both emails in parallel
@@ -512,45 +495,32 @@ export async function sendMagicLinkEmail(
       ``,
       `- The Echelon Institute Team`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:12px;">🔐</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:24px;font-weight:800;">Your Login Link</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">Click below to access your courses instantly.</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;text-align:center;">
-            <p style="margin:0 0 24px;font-size:15px;color:#475569;line-height:1.6;">
+    html: renderEchelonEmail({
+      headingHtml: `Your Login Link`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔐</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Click below to access your courses instantly.</p>
+
+<p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               Click the button below to sign in and access all your purchased courses. No password needed.
             </p>
-            <a href="${magicLinkUrl}" style="display:inline-block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#ffffff;text-decoration:none;padding:16px 40px;border-radius:10px;font-size:16px;font-weight:700;">
+<a href="${magicLinkUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               Sign In to Echelon Institute
             </a>
-            <p style="margin:24px 0 0;font-size:12px;color:#94A3B8;">
+<p style="margin:24px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               This link expires in ${expiresInMinutes} minutes and can only be used once.
             </p>
-            <div style="border-top:1px solid #E2E8F0;margin-top:28px;padding-top:20px;">
-              <p style="margin:0;font-size:12px;color:#94A3B8;">
+`,
+      footerHtml: `
+<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 If you didn't request this link, you can safely ignore this email.
               </p>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   const info = await transporter.sendMail(mail);
@@ -608,63 +578,47 @@ export async function sendReEngagementEmail(payload: ReEngagementEmailPayload): 
       `Ayoola`,
       `Echelon Institute`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:36px;margin-bottom:12px;">👋</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.2;">Your access is ready</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">We fixed a login issue. Here's how to get in.</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;">
-            <p style="margin:0 0 20px;font-size:16px;color:#0F172A;line-height:1.6;">Hi ${firstName},</p>
-            <p style="margin:0 0 20px;font-size:15px;color:#475569;line-height:1.6;">
-              We noticed you haven't had a chance to log in and use your <strong style="color:#0F172A;">${products}</strong> yet.
+    html: renderEchelonEmail({
+      headingHtml: `Your access is ready`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">👋</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">We fixed a login issue. Here's how to get in.</p>
+
+<p style="margin:0 0 20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Hi ${firstName},</p>
+<p style="margin:0 0 20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+              We noticed you haven't had a chance to log in and use your <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${products}</strong> yet.
             </p>
-            <p style="margin:0 0 20px;font-size:15px;color:#475569;line-height:1.6;">
+<p style="margin:0 0 20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               We recently fixed a login issue that was preventing some students from accessing their dashboard. Everything is working now.
             </p>
-
-            <div style="background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:10px;padding:20px 24px;margin-bottom:28px;">
-              <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#1D4ED8;letter-spacing:0.06em;text-transform:uppercase;">How to sign in</p>
-              <p style="margin:0 0 12px;font-size:14px;color:#1E3A5F;line-height:1.6;">
-                Go to the login page and enter <strong>${email}</strong>. You'll receive a 6-digit code by email. Enter the code and you're in. No password needed.
+<div style="padding:20px 24px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">How to sign in</p>
+<p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+                Go to the login page and enter <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong>. You'll receive a 6-digit code by email. Enter the code and you're in. No password needed.
               </p>
-              <a href="${loginUrl}" style="display:inline-block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:700;">
+<a href="${loginUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 Sign In to Echelon Institute
               </a>
-            </div>
+</div>
+<p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Once you're in, you'll find:</p>
+<ul style="margin:0 0 28px;padding-left:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Your full course-specific practice question bank, unlimited attempts</li>
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Timed mock exams (100 questions, 2 hours)</li>
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">AI Tutor for step-by-step explanations on every question</li>
+<li style="margin-bottom:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Progress dashboard showing your accuracy by module</li>
+<li style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Interactive process guides, formula sheets, and flashcards</li>
+</ul>
+`,
+      footerHtml: `
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? Just reply to this email.</p>
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
+<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
 
-            <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0F172A;">Once you're in, you'll find:</p>
-            <ul style="margin:0 0 28px;padding-left:20px;">
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">Your full course-specific practice question bank, unlimited attempts</li>
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">Timed mock exams (100 questions, 2 hours)</li>
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">AI Tutor for step-by-step explanations on every question</li>
-              <li style="font-size:13px;color:#475569;margin-bottom:6px;line-height:1.5;">Progress dashboard showing your accuracy by module</li>
-              <li style="font-size:13px;color:#475569;line-height:1.5;">Interactive process guides, formula sheets, and flashcards</li>
-            </ul>
-
-            <div style="border-top:1px solid #E2E8F0;padding-top:20px;text-align:center;">
-              <p style="margin:0 0 6px;font-size:13px;color:#64748B;">Questions? Just reply to this email.</p>
-              <p style="margin:0 0 6px;font-size:13px;"><a href="mailto:abello@echeloninstitute.ca" style="color:#1D4ED8;text-decoration:none;">abello@echeloninstitute.ca</a></p>
-              <p style="margin:12px 0 0;font-size:12px;color:#94A3B8;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   const info = await transporter.sendMail(mail);
@@ -726,67 +680,50 @@ export async function sendWelcomeOnboardingEmail(payload: WelcomeOnboardingEmail
       `Ayoola`,
       `Echelon Institute`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:36px;margin-bottom:12px;">🚀</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.2;">3 things to do first</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">Get the most out of your ${productName}</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;">
-            <p style="margin:0 0 24px;font-size:15px;color:#475569;line-height:1.6;">Hi ${firstName}, you purchased your ${productName} yesterday. Here are the 3 most effective things to do first:</p>
+    html: renderEchelonEmail({
+      headingHtml: `3 things to do first`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🚀</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Get the most out of your ${productName}</p>
 
-            <!-- Step 1 -->
-            <div style="display:flex;margin-bottom:24px;">
-              <div style="flex-shrink:0;width:36px;height:36px;background:#EFF6FF;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;font-size:16px;font-weight:800;color:#1D4ED8;text-align:center;line-height:36px;">1</div>
-              <div>
-                <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:#0F172A;">Sign in and check your dashboard</p>
-                <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">Enter your email (<strong>${email}</strong>) at the login page to get a sign-in code. Your dashboard tracks your accuracy by module so you know exactly where to focus.</p>
-                <a href="${loginUrl}" style="display:inline-block;background:#EFF6FF;border:1.5px solid #BFDBFE;color:#1D4ED8;text-decoration:none;padding:8px 16px;border-radius:7px;font-size:13px;font-weight:700;">Sign In</a>
-              </div>
-            </div>
+<p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Hi ${firstName}, you purchased your ${productName} yesterday. Here are the 3 most effective things to do first:</p>
+<!-- Step 1 -->
+<div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;">
+<div style="margin-right:16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;display:block;">1</div>
+<div style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Sign in and check your dashboard</p>
+<p style="margin:0 0 10px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Enter your email (<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong>) at the login page to get a sign-in code. Your dashboard tracks your accuracy by module so you know exactly where to focus.</p>
+<a href="${loginUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Sign In</a>
+</div>
+</div>
+<!-- Step 2 -->
+<div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;">
+<div style="margin-right:16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;display:block;">2</div>
+<div style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Do a 15-question practice session</p>
+<p style="margin:0 0 10px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Start with one module, answer 15 questions, and read every explanation even the ones you got right. That's how the adaptive engine learns your weak spots.</p>
+<a href="${quizUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Start Practice</a>
+</div>
+</div>
+<!-- Step 3 -->
+<div style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;">
+<div style="margin-right:16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;display:block;">3</div>
+<div style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Take a baseline mock exam</p>
+<p style="margin:0 0 10px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">100 questions, 2 hours. Do it before you've studied much. Your baseline score shows exactly which modules need the most work before exam day.</p>
+<a href="${mockUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Take Mock Exam</a>
+</div>
+</div>
+`,
+      footerHtml: `
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? Just reply to this email.</p>
+<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
 
-            <!-- Step 2 -->
-            <div style="display:flex;margin-bottom:24px;">
-              <div style="flex-shrink:0;width:36px;height:36px;background:#F0FDF4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;font-size:16px;font-weight:800;color:#15803D;text-align:center;line-height:36px;">2</div>
-              <div>
-                <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:#0F172A;">Do a 15-question practice session</p>
-                <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">Start with one module, answer 15 questions, and read every explanation even the ones you got right. That's how the adaptive engine learns your weak spots.</p>
-                <a href="${quizUrl}" style="display:inline-block;background:#F0FDF4;border:1.5px solid #BBF7D0;color:#15803D;text-decoration:none;padding:8px 16px;border-radius:7px;font-size:13px;font-weight:700;">Start Practice</a>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div style="display:flex;margin-bottom:28px;">
-              <div style="flex-shrink:0;width:36px;height:36px;background:#FFF7ED;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;font-size:16px;font-weight:800;color:#C2410C;text-align:center;line-height:36px;">3</div>
-              <div>
-                <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:#0F172A;">Take a baseline mock exam</p>
-                <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">100 questions, 2 hours. Do it before you've studied much. Your baseline score shows exactly which modules need the most work before exam day.</p>
-                <a href="${mockUrl}" style="display:inline-block;background:#FFF7ED;border:1.5px solid #FED7AA;color:#C2410C;text-decoration:none;padding:8px 16px;border-radius:7px;font-size:13px;font-weight:700;">Take Mock Exam</a>
-              </div>
-            </div>
-
-            <div style="border-top:1px solid #E2E8F0;padding-top:20px;text-align:center;">
-              <p style="margin:0 0 6px;font-size:13px;color:#64748B;">Questions? Just reply to this email.</p>
-              <p style="margin:0;font-size:12px;color:#94A3B8;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   const info = await transporter.sendMail(mail);
@@ -858,90 +795,67 @@ export async function sendTeamEnrollmentEmail(
       `Good luck on your exam!`,
       `— The Echelon Institute Team`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
+    html: renderEchelonEmail({
+      headingHtml: `You've been enrolled!`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🎓</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${orgName} has given you full access to Echelon Institute.</p>
 
-        <!-- Header -->
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:12px;">🎓</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:26px;font-weight:800;line-height:1.2;">You've been enrolled!</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">${orgName} has given you full access to Echelon Institute.</p>
-          </td>
-        </tr>
-
-        <!-- Body -->
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;">
-
-            <!-- Enrollment summary -->
-            <div style="background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:10px;padding:18px 22px;margin-bottom:28px;">
-              <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#1D4ED8;letter-spacing:0.06em;text-transform:uppercase;">Enrollment Confirmed</p>
-              <p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0F172A;">${courseLabel}</p>
-              <p style="margin:0 0 4px;font-size:14px;color:#475569;">Enrolled by: ${orgName}</p>
-              <p style="margin:0;font-size:13px;color:#64748B;">Your access covers the course(s) listed above for the duration of your team plan.</p>
-            </div>
-
-            <!-- CTA -->
-            <div style="text-align:center;margin-bottom:28px;">
-              <a href="${loginUrl}" style="display:inline-block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#ffffff;text-decoration:none;padding:16px 32px;border-radius:10px;font-size:16px;font-weight:800;letter-spacing:-0.01em;">
+<!-- Enrollment summary -->
+<div style="padding:18px 22px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Enrollment Confirmed</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${courseLabel}</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Enrolled by: ${orgName}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Your access covers the course(s) listed above for the duration of your team plan.</p>
+</div>
+<!-- CTA -->
+<div style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${loginUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 Sign In &amp; Start Studying →
               </a>
-              <p style="margin:12px 0 0;font-size:13px;color:#64748B;">Use <strong>${email}</strong> to sign in — no password needed, just a one-time code.</p>
-            </div>
-
-            <!-- What's included -->
-            <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0F172A;">What's included in your subscription:</p>
-            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
-              <tr>
-                <td style="vertical-align:top;width:50%;padding-right:12px;">
-                  <ul style="margin:0;padding-left:18px;">
-                    <li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Full practice question bank for your assigned course</li>
-                    <li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Timed mock exams with course-specific formats and timers</li>
-                    <li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">AI Tutor — step-by-step explanations</li>
-                    <li style="font-size:13px;color:#475569;line-height:1.5;">Flashcard spaced-repetition system</li>
-                  </ul>
-                </td>
-                <td style="vertical-align:top;width:50%;padding-left:12px;">
-                  <ul style="margin:0;padding-left:18px;">
-                    <li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Module-by-module performance tracking</li>
-                    <li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Formula sheets with worked examples</li>
-                    <li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Process guides and study notes</li>
-                    <li style="font-size:13px;color:#475569;line-height:1.5;">Exam date reminders and readiness score</li>
-                  </ul>
-                </td>
-              </tr>
-            </table>
-
-            <!-- Privacy note -->
-            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:14px 18px;margin-bottom:28px;">
-              <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">
-                <strong style="color:#0F172A;">Your privacy:</strong> ${privacyNote}
+<p style="margin:12px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Use <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong> to sign in — no password needed, just a one-time code.</p>
+</div>
+<!-- What's included -->
+<p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">What's included in your subscription:</p>
+<table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
+<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<td bgcolor="#FFFFFF" style="padding-right:12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;width:100%;box-sizing:border-box;">
+<ul style="margin:0;padding-left:18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Full practice question bank for your assigned course</li>
+<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Timed mock exams with course-specific formats and timers</li>
+<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">AI Tutor — step-by-step explanations</li>
+<li style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Flashcard spaced-repetition system</li>
+</ul>
+</td>
+<td bgcolor="#FFFFFF" style="padding-left:12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;display:block;width:100%;box-sizing:border-box;">
+<ul style="margin:0;padding-left:18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Module-by-module performance tracking</li>
+<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Formula sheets with worked examples</li>
+<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Process guides and study notes</li>
+<li style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Exam date reminders and readiness score</li>
+</ul>
+</td>
+</tr>
+</table>
+<!-- Privacy note -->
+<div style="padding:14px 18px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Your privacy:</strong> ${privacyNote}
               </p>
-            </div>
+</div>
+<!-- Footer -->
+`,
+      footerHtml: `
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? Reply to this email or reach us at</p>
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
+<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
+              ${unsubscribeUrl ? `<p style="margin:10px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${unsubscribeUrl}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Unsubscribe from reminder emails</a></p>` : ""}
 
-            <!-- Footer -->
-            <div style="border-top:1px solid #E2E8F0;padding-top:20px;text-align:center;">
-              <p style="margin:0 0 6px;font-size:13px;color:#64748B;">Questions? Reply to this email or reach us at</p>
-              <p style="margin:0 0 6px;font-size:13px;"><a href="mailto:abello@echeloninstitute.ca" style="color:#1D4ED8;text-decoration:none;">abello@echeloninstitute.ca</a></p>
-              <p style="margin:12px 0 0;font-size:12px;color:#94A3B8;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
-              ${unsubscribeUrl ? `<p style="margin:10px 0 0;font-size:11px;color:#CBD5E1;"><a href="${unsubscribeUrl}" style="color:#94A3B8;text-decoration:underline;">Unsubscribe from reminder emails</a></p>` : ""}
-            </div>
-
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   // FIX 4: Add List-Unsubscribe header for email clients that show a native unsubscribe button
@@ -992,18 +906,20 @@ export async function sendCoursePassInvitationEmail(
       "",
       "Questions? Reply to this email or contact abello@echeloninstitute.ca.",
     ].join("\n"),
-    html: `
-      <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f8fafc;padding:32px">
-        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:32px">
-          <p style="margin:0 0 8px;color:#0e7490;font-weight:700">ECHELON INSTITUTE</p>
-          <h1 style="margin:0 0 12px;color:#0f172a;font-size:26px">Your Course Pass is ready</h1>
-          <p style="color:#475569;line-height:1.6"><strong>${orgName}</strong> assigned you a <strong>${termMonths}-month</strong> Course Pass for <strong>${courseName}</strong>.</p>
-          <p style="color:#475569;line-height:1.6">Claim it with this work email, then activate only when you are ready to start. Your access period begins at activation.</p>
-          <p style="margin:28px 0"><a href="${claimUrl}" style="display:inline-block;background:#0e7490;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px">Claim Course Pass</a></p>
-          <p style="color:#64748b;font-size:13px">Activate by ${deadline}. If the button does not work, paste this URL into your browser:<br><a href="${claimUrl}" style="color:#1d4ed8">${claimUrl}</a></p>
-        </div>
-      </div>
-    `,
+    html: renderEchelonEmail({
+      headingHtml: `Your Course Pass is ready`,
+      beforeHeadingHtml: `
+<p style="margin:0 0 8px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">ECHELON INSTITUTE</p>
+`,
+      bodyHtml: `
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</strong> assigned you a <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${termMonths}-month</strong> Course Pass for <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${courseName}</strong>.</p>
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Claim it with this work email, then activate only when you are ready to start. Your access period begins at activation.</p>
+<p style="margin:28px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${claimUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Claim Course Pass</a></p>
+`,
+      footerHtml: `<p style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Activate by ${deadline}. If the button does not work, paste this URL into your browser:<br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/><a href="${claimUrl}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${claimUrl}</a></p>
+`,
+      titleHtml: `Echelon Institute`
+    }),
   });
 
   if (!ENV.smtpHost) {
@@ -1064,46 +980,35 @@ export async function sendOperatorStudyReminderEmail(
     to: email,
     subject: `📚 Study reminder from ${orgName} — keep up the great work`,
     text: `Hi,\n\n${urgencyLine}\n\nYour organization (${orgName}) has enrolled you in ${courseLabel} through Echelon Institute. Log in to continue your practice:\n\n${loginUrl}\n\nIf you have questions, contact your manager at ${managerEmail}.\n\n${unsubscribeUrl ? `To stop receiving these reminders: ${unsubscribeUrl}` : ""}`,
-    html: `<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study Reminder</title></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:'Segoe UI',Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:40px 0;">
-    <tr><td align="center">
-      <table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);">
-        <!-- Header -->
-        <tr><td style="background:linear-gradient(135deg,#1E40AF,#0EA5E9);padding:32px 40px;">
-          <div style="color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.5px;">📚 Time to study</div>
-          <div style="color:#BFDBFE;font-size:14px;margin-top:6px;">Echelon Institute — Exam Prep Reminder</div>
-        </td></tr>
-        <!-- Body -->
-        <tr><td style="padding:36px 40px;">
-          <p style="margin:0 0 16px;color:#1E293B;font-size:15px;line-height:1.6;">${urgencyLine}</p>
-          <p style="margin:0 0 16px;color:#475569;font-size:14px;line-height:1.6;">
-            <strong>${orgName}</strong> has enrolled you in <strong>${courseLabel}</strong> through Echelon Institute.
+    html: renderEchelonEmail({
+      headingHtml: `📚 Time to study`,
+      beforeHeadingHtml: `
+`,
+      bodyHtml: `
+<div style="margin-top:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute — Exam Prep Reminder</div>
+
+<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${urgencyLine}</p>
+<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</strong> has enrolled you in <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${courseLabel}</strong> through Echelon Institute.
             Log in to pick up where you left off — your progress is saved.
           </p>
-          <div style="text-align:center;margin:28px 0;">
-            <a href="${loginUrl}" style="display:inline-block;background:linear-gradient(135deg,#2563EB,#0EA5E9);color:#fff;font-size:15px;font-weight:700;padding:14px 36px;border-radius:10px;text-decoration:none;">
+<div style="margin:28px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${loginUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               Continue Studying →
             </a>
-          </div>
-          <p style="margin:0;color:#94A3B8;font-size:12px;">
-            Questions? Contact your manager at <a href="mailto:${managerEmail}" style="color:#3B82F6;">${managerEmail}</a>.
+</div>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+            Questions? Contact your manager at <a href="mailto:${managerEmail}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${managerEmail}</a>.
           </p>
-        </td></tr>
-        <!-- Footer -->
-        <tr><td style="background:#F8FAFC;padding:20px 40px;border-top:1px solid #E2E8F0;">
-          <p style="margin:0;color:#94A3B8;font-size:11px;text-align:center;">
+
+`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
             Echelon Institute · Water &amp; Wastewater Operator Exam Prep
-            ${unsubscribeUrl ? `<br><a href="${unsubscribeUrl}" style="color:#94A3B8;">Unsubscribe from reminders</a>` : ""}
+            ${unsubscribeUrl ? `<br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/><a href="${unsubscribeUrl}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Unsubscribe from reminders</a>` : ""}
           </p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`,
+`,
+      titleHtml: `Study Reminder`
+    }),
   };
 
   if (unsubscribeUrl) {
@@ -1178,45 +1083,32 @@ export async function sendOtpEmail(payload: OtpEmailPayload): Promise<void> {
       ``,
       `- The Echelon Institute Team`,
     ].join("\n"),
-    html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:12px;">🔑</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:24px;font-weight:800;">Your Login Code</h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">Enter this code to access your courses.</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;text-align:center;">
-            <p style="margin:0 0 24px;font-size:15px;color:#475569;line-height:1.6;">
+    html: renderEchelonEmail({
+      headingHtml: `Your Login Code`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔑</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Enter this code to access your courses.</p>
+
+<p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               Use the code below to sign in to Echelon Institute. No password needed.
             </p>
-            <div style="background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:24px;margin:0 auto 24px;display:inline-block;">
-              <span style="font-size:42px;font-weight:800;letter-spacing:8px;color:#1D4ED8;font-family:'Courier New',monospace;">${displayCode}</span>
-            </div>
-            <p style="margin:0 0 8px;font-size:13px;color:#94A3B8;">
-              This code expires in <strong>${expiresInMinutes} minutes</strong> and can only be used once.
+<div style="padding:24px;margin:0 auto 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<span style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-family:'Courier New',Courier,monospace;font-size:32px;line-height:40px;letter-spacing:1px;font-weight:700;white-space:nowrap;">${displayCode}</span>
+</div>
+<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+              This code expires in <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${expiresInMinutes} minutes</strong> and can only be used once.
             </p>
-            <div style="border-top:1px solid #E2E8F0;margin-top:28px;padding-top:20px;">
-              <p style="margin:0;font-size:12px;color:#94A3B8;">
+`,
+      footerHtml: `
+<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 If you didn't request this code, you can safely ignore this email.
               </p>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-    `,
+
+`,
+      titleHtml: `Echelon Institute`
+    }),
   };
 
   const info = await transporter.sendMail(mail);
@@ -1264,7 +1156,13 @@ export async function sendManagerOnboardingEmail(payload: ManagerOnboardingEmail
       ``,
       `-- The Echelon Institute Team`,
     ].join("\n"),
-    html: `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;"><tr><td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px;text-align:center;"><h1 style="color:#fff;margin:0 0 8px;font-size:26px;font-weight:800;">Your team plan is ready</h1><p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">${orgName}</p></td></tr><tr><td style="background:#fff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;"><div style="background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:10px;padding:18px 22px;margin-bottom:24px;"><p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#1D4ED8;text-transform:uppercase;">Plan Summary</p><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0F172A;">${orgName}</p><p style="margin:0 0 4px;font-size:14px;color:#475569;">${tierLabel} &middot; ${seats} operator licence${seats === 1 ? "" : "s"}</p><p style="margin:0;font-size:13px;color:#64748B;">Your manager account does not consume an operator licence.</p></div><ol style="margin:0 0 24px;padding-left:20px;"><li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Use <strong>${managerEmail}</strong> to sign in.</li><li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">Echelon will send you a six-digit verification code. No password needed.</li><li style="font-size:13px;color:#475569;line-height:1.5;">From the Team Dashboard, invite operators and assign courses.</li></ol><div style="text-align:center;margin-bottom:24px;"><a href="${dashboardUrl}" style="display:inline-block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#fff;text-decoration:none;padding:16px 32px;border-radius:10px;font-size:16px;font-weight:800;">Open Team Dashboard</a></div><p style="margin:0;font-size:12px;color:#94A3B8;text-align:center;">Questions? <a href="mailto:abello@echeloninstitute.ca" style="color:#1D4ED8;">abello@echeloninstitute.ca</a></p></td></tr></table></td></tr></table></body></html>`,
+    html: renderEchelonEmail({
+      headingHtml: `Your team plan is ready`,
+      beforeHeadingHtml: ``,
+      bodyHtml: `<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${orgName}</p><div style="padding:18px 22px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;"><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Plan Summary</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${tierLabel} · ${seats} operator licence${seats === 1 ? "" : "s"}</p><p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Your manager account does not consume an operator licence.</p></div><ol style="margin:0 0 24px;padding-left:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Use <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${managerEmail}</strong> to sign in.</li><li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon will send you a six-digit verification code. No password needed.</li><li style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">From the Team Dashboard, invite operators and assign courses.</li></ol><div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${dashboardUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Open Team Dashboard</a></div>`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? <a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>`,
+      titleHtml: `Echelon Institute`
+    }),
   });
   if (!ENV.smtpHost) {
     console.log("[Manager Onboarding Email] Preview URL:", nodemailer.getTestMessageUrl(info2));
@@ -1355,7 +1253,13 @@ export interface OrgPaymentConfirmationEmailPayload {
       ``,
       `-- The Echelon Institute Team`,
     ].filter((line): line is string => line !== null).join("\n"),
-    html: `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;"><tr><td style="background:linear-gradient(135deg,#059669 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px;text-align:center;"><h1 style="color:#fff;margin:0 0 8px;font-size:26px;font-weight:800;">Payment confirmed</h1><p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">${copy.headline} &#8212; ${orgName}</p></td></tr><tr><td style="background:#fff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;"><div style="background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:10px;padding:18px 22px;margin-bottom:24px;"><p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#059669;text-transform:uppercase;">${copy.summaryLabel}</p><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0F172A;">${orgName}</p><p style="margin:0 0 4px;font-size:14px;color:#475569;">${tierLabel} &middot; ${seats} operator licence${seats === 1 ? "" : "s"}</p><p style="margin:0 0 4px;font-size:14px;color:#475569;">Amount: <strong>${amountFormatted}</strong></p><p style="margin:0;font-size:13px;color:#64748B;">${copy.periodLabel}: ${periodEndStr}</p></div><p style="font-size:13px;color:#475569;text-align:center;margin:0 0 18px;">Stripe is sending the payment receipt to <strong>${managerEmail}</strong>. Your paid invoice is available below.</p>${hostedInvoiceUrl || invoicePdfUrl ? `<div style="text-align:center;margin-bottom:24px;">${hostedInvoiceUrl ? `<a href="${hostedInvoiceUrl}" style="display:inline-block;background:linear-gradient(135deg,#059669,#0E7490);color:#fff;text-decoration:none;padding:14px 22px;border-radius:10px;font-size:14px;font-weight:700;margin:4px;">View Paid Invoice</a>` : ""}${invoicePdfUrl ? `<a href="${invoicePdfUrl}" style="display:inline-block;background:#fff;color:#0E7490;text-decoration:none;padding:13px 22px;border:1.5px solid #0E7490;border-radius:10px;font-size:14px;font-weight:700;margin:4px;">Download Invoice PDF</a>` : ""}</div>` : `<p style="font-size:13px;color:#64748B;text-align:center;margin-bottom:24px;">The invoice link will also be available in your Stripe billing email.</p>`}<p style="margin:0;font-size:12px;color:#94A3B8;text-align:center;">Questions? <a href="mailto:abello@echeloninstitute.ca" style="color:#1D4ED8;">abello@echeloninstitute.ca</a></p></td></tr></table></td></tr></table></body></html>`,
+    html: renderEchelonEmail({
+      headingHtml: `Payment confirmed`,
+      beforeHeadingHtml: ``,
+      bodyHtml: `<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${copy.headline} — ${orgName}</p><div style="padding:18px 22px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;"><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${copy.summaryLabel}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${tierLabel} · ${seats} operator licence${seats === 1 ? "" : "s"}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Amount: <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${amountFormatted}</strong></p><p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${copy.periodLabel}: ${periodEndStr}</p></div><p style="margin:0 0 18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Stripe is sending the payment receipt to <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${managerEmail}</strong>. Your paid invoice is available below.</p>${hostedInvoiceUrl || invoicePdfUrl ? `<div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${hostedInvoiceUrl ? `<a href="${hostedInvoiceUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">View Paid Invoice</a>` : ""}${invoicePdfUrl ? `<a href="${invoicePdfUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Download Invoice PDF</a>` : ""}</div>` : `<p style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">The invoice link will also be available in your Stripe billing email.</p>`}`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? <a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>`,
+      titleHtml: `Echelon Institute`
+    }),
   });
   console.log(`[Org Payment Confirmation Email] Sent to ${managerEmail.replace(/(^.{3}).+@/, "$1***@")}`);
 }
@@ -1430,7 +1334,13 @@ export async function sendCertificateExpiryEmail(payload: CertificateExpiryEmail
       ``,
       `-- The Echelon Institute Team`,
     ].filter((line): line is string => line !== null).join("\n"),
-    html: `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;"><tr><td style="background:linear-gradient(135deg,#B45309 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px;text-align:center;"><h1 style="color:#fff;margin:0 0 8px;font-size:26px;font-weight:800;">Certificate ${thresholdDays === 0 ? "expires today" : `expiring in ${thresholdDays} days`}</h1><p style="color:rgba(255,255,255,0.85);margin:0;font-size:15px;">${safeOrgName}</p></td></tr><tr><td style="background:#fff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;"><div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:10px;padding:18px 22px;margin-bottom:24px;"><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0F172A;">${safeOperatorName}</p><p style="margin:0 0 4px;font-size:14px;color:#475569;">${safeCertificateLabel} &middot; No. ${safeCertificateNumber}</p><p style="margin:0;font-size:14px;color:#475569;">Expiry date: <strong>${expiryStr}</strong></p></div><p style="font-size:14px;color:#475569;margin:0 0 18px;">An operator working on an expired certificate is a compliance risk. Renewal applications take time, so now is the time to start.</p><div style="text-align:center;margin-bottom:24px;"><a href="${safeDashboardUrl}" style="display:inline-block;background:linear-gradient(135deg,#B45309,#0E7490);color:#fff;text-decoration:none;padding:14px 22px;border-radius:10px;font-size:14px;font-weight:700;margin:4px;">View Certificate Register</a>${courseUrl ? `<a href="${safeCourseUrl}" style="display:inline-block;background:#fff;color:#0E7490;text-decoration:none;padding:13px 22px;border:1.5px solid #0E7490;border-radius:10px;font-size:14px;font-weight:700;margin:4px;">Prepare for Renewal</a>` : ""}</div><p style="margin:0;font-size:12px;color:#94A3B8;text-align:center;">Questions? <a href="mailto:abello@echeloninstitute.ca" style="color:#1D4ED8;">abello@echeloninstitute.ca</a></p></td></tr></table></td></tr></table></body></html>`,
+    html: renderEchelonEmail({
+      headingHtml: `Certificate ${thresholdDays === 0 ? "expires today" : `expiring in ${thresholdDays} days`}`,
+      beforeHeadingHtml: ``,
+      bodyHtml: `<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${safeOrgName}</p><div style="padding:18px 22px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;"><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${safeOperatorName}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${safeCertificateLabel} · No. ${safeCertificateNumber}</p><p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Expiry date: <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${expiryStr}</strong></p></div><p style="margin:0 0 18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">An operator working on an expired certificate is a compliance risk. Renewal applications take time, so now is the time to start.</p><div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${safeDashboardUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">View Certificate Register</a>${courseUrl ? `<a href="${safeCourseUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Prepare for Renewal</a>` : ""}</div>`,
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? <a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>`,
+      titleHtml: `Echelon Institute`
+    }),
   });
   console.log(`[Certificate Expiry Email] Sent to ${email.replace(/(^.{3}).+@/, "$1***@")} (threshold ${thresholdDays}d, cert ${safeCertificateNumber})`);
 }

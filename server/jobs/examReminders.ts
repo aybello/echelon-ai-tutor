@@ -1,3 +1,4 @@
+import { renderEchelonEmail } from "../emailDesign";
 import { and, eq } from "drizzle-orm";
 import { EXAM_REMINDER_INTERVALS, normalizeExamDateKey, parseReminderHistory, recordExamReminder } from "../examDateRecords";
 import type { Database } from "../stripe/eventLedger";
@@ -68,73 +69,51 @@ function getReminderHtml(
     ? ["Complete at least one practice session per day", "Target modules where your score is below 70%", "Review the formula sheet and work through examples", "Take a mock exam this weekend to benchmark yourself"]
     : ["Build a consistent daily study habit now", "Start with the modules you find most challenging", "Use flashcards to reinforce key terms and concepts", "Set a goal: complete one module per week"];
 
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F1F5F9;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F5F9;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-
-        <!-- Header -->
-        <tr>
-          <td style="background:linear-gradient(135deg,#1D4ED8 0%,#0E7490 100%);border-radius:12px 12px 0 0;padding:32px 32px 28px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:12px;">${days <= 1 ? "⏰" : days <= 7 ? "🔥" : "📚"}</div>
-            <h1 style="color:#ffffff;margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.2;">
+  return renderEchelonEmail({
+      headingHtml: `
               ${days === 1 ? "Exam Tomorrow!" : days === 0 ? "Exam Day!" : `${days} Days to Go`}
-            </h1>
-            <p style="color:rgba(255,255,255,0.85);margin:0;font-size:14px;">${productLabel}</p>
-          </td>
-        </tr>
+`,
+      beforeHeadingHtml: `
+<div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${days <= 1 ? "⏰" : days <= 7 ? "🔥" : "📚"}</div>
+`,
+      bodyHtml: `
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${productLabel}</p>
 
-        <!-- Body -->
-        <tr>
-          <td style="background:#ffffff;padding:32px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 12px 12px;">
-
-            <!-- Countdown badge -->
-            <div style="background:${urgencyBg};border:1.5px solid ${urgencyBorder};border-radius:10px;padding:18px 22px;margin-bottom:24px;text-align:center;">
-              <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:${urgencyColor};letter-spacing:0.04em;text-transform:uppercase;">
+<!-- Countdown badge -->
+<div style="padding:18px 22px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">
                 ${days <= 1 ? "Final Countdown" : "Exam Countdown"}
               </p>
-              <p style="margin:0;font-size:28px;font-weight:900;color:#0F172A;">${days === 0 ? "Today" : days === 1 ? "1 Day" : `${days} Days`}</p>
-              <p style="margin:4px 0 0;font-size:13px;color:#64748B;">${examDateFormatted}</p>
-            </div>
-
-            <!-- Study tips -->
-            <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#0F172A;">
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${days === 0 ? "Today" : days === 1 ? "1 Day" : `${days} Days`}</p>
+<p style="margin:4px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${examDateFormatted}</p>
+</div>
+<!-- Study tips -->
+<p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">
               ${days <= 1 ? "Last-minute tips:" : days <= 7 ? "This week, focus on:" : "Study tips for this stage:"}
             </p>
-            <ul style="margin:0 0 24px;padding-left:20px;">
-              ${tips.map(tip => `<li style="font-size:13px;color:#475569;margin-bottom:8px;line-height:1.5;">${tip}</li>`).join("")}
+<ul style="margin:0 0 24px;padding-left:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+              ${tips.map(tip => `<li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${tip}</li>`).join("")}
             </ul>
-
-            <!-- CTA -->
-            <div style="text-align:center;margin-bottom:28px;">
-              <a href="${accountUrl}" style="display:inline-block;background:linear-gradient(135deg,#1D4ED8,#0E7490);color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:700;">
+<!-- CTA -->
+<div style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${accountUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 ${days <= 1 ? "📝 Review Your Notes →" : "📝 Study Now →"}
               </a>
-            </div>
-
-            <!-- Footer -->
-            <div style="border-top:1px solid #E2E8F0;padding-top:20px;text-align:center;">
-              <p style="margin:0 0 6px;font-size:12px;color:#94A3B8;">
+</div>
+<!-- Footer -->
+`,
+      footerHtml: `
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 You're receiving this because you set an exam date for ${productLabel} on Echelon Institute.
               </p>
-              <p style="margin:0 0 6px;font-size:12px;color:#94A3B8;">
-                To remove your exam date, visit your <a href="${accountUrl}" style="color:#1D4ED8;text-decoration:none;">Account page</a>.
+<p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+                To remove your exam date, visit your <a href="${accountUrl}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Account page</a>.
               </p>
-              <p style="margin:12px 0 0;font-size:12px;color:#94A3B8;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
-            </div>
+<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
 
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-  `;
+`,
+      titleHtml: `Echelon Institute`
+    });
 }
 
 // Map productKey to a human-readable label (mirrors EXAM_META in Account.tsx)
