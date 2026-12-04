@@ -89,6 +89,84 @@ export function buildLeadFollowUpCopy(payload: {
   };
 }
 
+/** The approved email layout, rendered without SMTP or database effects. */
+export function buildLeadFollowUpHtml(payload: Omit<LeadFollowUpEmailPayload, "email">): string {
+  const copy = buildLeadFollowUpCopy(payload);
+  const ctaUrl = payload.stage === 1 ? payload.courseUrl ?? payload.offerUrl : payload.offerUrl;
+  return `<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <title>${escapeHtml(copy.subject)}</title>
+  <style>
+    table { border-collapse:collapse; border-spacing:0; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    @media only screen and (max-width:600px) {
+      .frame { padding-top:0 !important; padding-bottom:0 !important; }
+      .inset { padding-left:22px !important; padding-right:22px !important; }
+    }
+  </style>
+</head>
+<body bgcolor="#F1F5F9" style="margin:0;padding:0;background-color:#F1F5F9;color:#1E293B;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F1F5F9" style="width:100%;background-color:#F1F5F9;color:#1E293B;">
+    <tr>
+      <td class="frame" align="center" valign="top" bgcolor="#F1F5F9" style="padding:32px 0;background-color:#F1F5F9;color:#1E293B;">
+        <!--[if mso]>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" align="center" bgcolor="#FFFFFF" style="width:600px;background-color:#FFFFFF;color:#1E293B;"><tr><td>
+        <![endif]-->
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" align="center" bgcolor="#FFFFFF" style="width:100%;max-width:600px;margin:0 auto;background-color:#FFFFFF;color:#1E293B;text-align:left;">
+          <tr>
+            <td class="inset" align="left" bgcolor="#FFFFFF" style="padding:12px 6.25%;background-color:#FFFFFF;color:#0F172A;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#0F172A;">
+                <tr>
+                  <td valign="middle" bgcolor="#FFFFFF" style="padding:0;background-color:#FFFFFF;color:#0F172A;"><img src="https://echeloninstitute.ca/manus-storage/public/echelon-logo_fc908199.png" alt="" width="40" height="38" style="display:block;width:40px;height:38px;border:0;background-color:#FFFFFF;"></td>
+                  <td valign="middle" bgcolor="#FFFFFF" style="padding:0 0 0 12px;background-color:#FFFFFF;color:#0F172A;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-0.2px;">Echelon Institute</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="inset" align="left" bgcolor="#0F172A" style="padding:25px 6.25% 27px;background-color:#0F172A;color:#FFFFFF;">
+              <h1 style="margin:0;max-width:475px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:27px;line-height:35px;font-weight:700;letter-spacing:-0.4px;">${escapeHtml(copy.subject)}</h1>
+            </td>
+          </tr>
+          <tr>
+            <td class="inset" align="left" bgcolor="#FFFFFF" style="padding:28px 6.25% 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;font-weight:400;">
+              ${copy.paragraphs.map((paragraph, index) =>
+                `<p style="margin:${index === copy.paragraphs.length - 1 ? '0' : '0 0 18px'};color:#1E293B;font-size:17px;line-height:1.65;">${escapeHtml(paragraph)}</p>`
+              ).join("\n              ")}
+            </td>
+          </tr>
+          <tr>
+            <td class="inset" align="left" bgcolor="#FFFFFF" style="padding:24px 6.25% 32px;background-color:#FFFFFF;color:#1E293B;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse:separate;border-spacing:0;background-color:#FFFFFF;color:#0F172A;">
+                <tr>
+                  <td align="center" bgcolor="#0F172A" style="padding:0;background-color:#0F172A;color:#FFFFFF;border-radius:6px;">
+                    <a href="${escapeHtml(ctaUrl)}" style="display:block;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;">${escapeHtml(copy.cta)}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="inset" align="left" bgcolor="#F8FAFC" style="padding:20px 6.25% 22px;border-top:1px solid #E2E8F0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;">
+              <div style="margin:0 0 4px;color:#475569;font-size:14px;line-height:24px;">${escapeHtml(payload.courseLabel)} practice at Echelon Institute</div>
+              <a href="https://echeloninstitute.ca" style="display:inline-block;margin-right:18px;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">echeloninstitute.ca</a>
+              <a href="${escapeHtml(payload.unsubscribeUrl)}" style="display:inline-block;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">Unsubscribe from these emails</a>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]>
+        </td></tr></table>
+        <![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
 export async function sendLeadFollowUpEmail(
   payload: LeadFollowUpEmailPayload
 ): Promise<void> {
@@ -102,7 +180,6 @@ export async function sendLeadFollowUpEmail(
 
   const copy = buildLeadFollowUpCopy({ stage, courseLabel, courseUrl, priceLabel });
   const ctaUrl = stage === 1 ? courseUrl ?? offerUrl : offerUrl;
-  const safeCourse = escapeHtml(courseLabel);
 
   const textBody = [
     ...copy.paragraphs,
@@ -125,28 +202,7 @@ export async function sendLeadFollowUpEmail(
       "List-Unsubscribe": `<${unsubscribeUrl}>`,
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     },
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: linear-gradient(135deg, #1D4ED8, #0EA5E9); padding: 24px; border-radius: 12px 12px 0 0;">
-          <h2 style="color: #fff; margin: 0; font-size: 19px; font-weight: 800;">${escapeHtml(copy.subject)}</h2>
-        </div>
-        <div style="background: #F8FAFC; padding: 26px 24px; border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 12px 12px;">
-          ${copy.paragraphs
-            .map(
-              p =>
-                `<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.65; color: #334155;">${escapeHtml(p)}</p>`
-            )
-            .join("")}
-          <div style="text-align: center; margin: 22px 0 18px;">
-            <a href="${ctaUrl}" style="display: inline-block; background: linear-gradient(135deg, #1D4ED8, #0EA5E9); color: #fff; text-decoration: none; padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 800;">${escapeHtml(copy.cta)}</a>
-          </div>
-          <p style="margin: 0; font-size: 11px; color: #94A3B8; text-align: center; line-height: 1.6;">
-            ${safeCourse} practice at Echelon Institute &middot; <a href="https://echeloninstitute.ca" style="color: #94A3B8;">echeloninstitute.ca</a><br />
-            <a href="${unsubscribeUrl}" style="color: #94A3B8; text-decoration: underline;">Unsubscribe from these emails</a>
-          </p>
-        </div>
-      </div>
-    `,
+    html: buildLeadFollowUpHtml(payload),
   });
 
   console.log(
