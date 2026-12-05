@@ -161,9 +161,22 @@ function Desk(base: Base) {
       if (value.mock?.kind !== 'sending' || value.mock.ticket !== attempt) return;
       const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, pos: 0 };
       if (mounted.current) save({ mock });
-      else sessionStorage.setItem(slot, JSON.stringify({ ...value, mock }));
+      else {
+        sessionStorage.setItem(slot, JSON.stringify({ ...value, mock }));
+        window.dispatchEvent(new CustomEvent('echelon:429a:receipt', { detail: { slot, attempt, receipt } }));
+      }
     } catch { /* No valid matching draft remains. Do not recreate a discarded attempt. */ }
   }
+  useEffect(() => {
+    const receiveReceipt = (event: Event) => {
+      const message = (event as CustomEvent).detail;
+      if (message?.slot === slot && typeof message.attempt === 'string' && typeof message.receipt === 'string') {
+        retainReceipt(message.attempt, message.receipt);
+      }
+    };
+    window.addEventListener('echelon:429a:receipt', receiveReceipt);
+    return () => window.removeEventListener('echelon:429a:receipt', receiveReceipt);
+  }, [slot]);
   const board = { ...base, saved, save, retainReceipt };
   return <>
     <nav aria-label='Course review sections' className={row}>
