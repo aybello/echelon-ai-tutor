@@ -17,7 +17,7 @@ function useApi() {
   // Imperative tRPC client, not React Query's data or mutation caches.
   return useMemo(() => utils.client.machinistReview, [utils]);
 }
-type Api = ReturnType<typeof useApi>;
+export type Api = ReturnType<typeof useApi>;
 type Scope = { owner: string; version: typeof VERSION };
 type Catalog = Awaited<ReturnType<Api['open']['mutate']>>;
 type Prompt = Catalog['practice'][number];
@@ -35,7 +35,7 @@ const draft = z.union([
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
   pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
 type Saved = z.infer<typeof snapshot>;
-type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void };
+type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
 type Board = Base & { saved: Saved; save: (patch: Partial<Saved>) => void; retainReceipt: (attempt: string, receipt: string) => void };
 function restore(slot: string, book: Catalog) {
   const empty: Saved = { page: 'home', area: book.lessons[0]!.area, pid: '', seen: [], mock: null };
@@ -74,7 +74,7 @@ function useCall(denied: () => void) {
       if (code === 'FORBIDDEN' || code === 'UNAUTHORIZED') denied();
       else if (lifetime.current !== tag) return;
       else if (code === 'BAD_REQUEST' || code === 'CONFLICT') setError('Request not accepted. Check the selection. If a saved mock is unavailable, discard it to start again.');
-      else setError('The private service did not complete the request. Check the connection and retry.');
+      else setError('The course service did not complete the request. Check the connection and retry.');
     } finally {
       if (lifetime.current === tag) { pending.current = false; setBusy(false); }
     }
@@ -82,7 +82,7 @@ function useCall(denied: () => void) {
   return { run, busy, error };
 }
 function Notice({ busy, error }: { busy: boolean; error: string }) {
-  return <>{busy && <p role='status'>Contacting private review…</p>}{error && <p className='font-semibold text-red-800' role='alert'>{error}</p>}</>;
+  return <>{busy && <p role='status'>Contacting course service…</p>}{error && <p className='font-semibold text-red-800' role='alert'>{error}</p>}</>;
 }
 
 export default function Machinist429AReview() {
@@ -99,7 +99,7 @@ export default function Machinist429AReview() {
       : <IdentityBoundary key={`${VERSION}:${user.id}`} api={api} owner={String(user.id)} />}
   </main>;
 }
-function IdentityBoundary({ api, owner }: { api: Api; owner: string }) {
+export function IdentityBoundary({ api, owner, publicCourse = false }: { api: Api; owner: string; publicCourse?: boolean }) {
   const [epoch, setEpoch] = useState(0);
   const [away, setAway] = useState(() => typeof document !== 'undefined' && document.hidden);
   useEffect(() => {
@@ -115,9 +115,9 @@ function IdentityBoundary({ api, owner }: { api: Api; owner: string }) {
       window.removeEventListener('storage', storage); document.removeEventListener('visibilitychange', check);
     };
   }, []);
-  return away ? <p>Private review hidden.</p> : <Fresh key={epoch} api={api} owner={owner} retry={() => setEpoch(n => n + 1)} />;
+  return away ? <p>{publicCourse ? 'Course paused while this tab is inactive. The mock timer keeps running.' : 'Private review hidden.'}</p> : <Fresh key={epoch} api={api} owner={owner} publicCourse={publicCourse} retry={() => setEpoch(n => n + 1)} />;
 }
-function Fresh({ api, owner, retry }: { api: Api; owner: string; retry: () => void }) {
+function Fresh({ api, owner, retry, publicCourse = false }: { api: Api; owner: string; retry: () => void; publicCourse?: boolean }) {
   const scope = useMemo<Scope>(() => ({ owner, version: VERSION }), [owner]);
   const [book, setBook] = useState<Catalog | null>(null);
   const [failed, setFailed] = useState(false);
@@ -132,10 +132,10 @@ function Fresh({ api, owner, retry }: { api: Api; owner: string; retry: () => vo
     }, () => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [api, owner, scope]);
-  if (failed) return <section className={card}><p role='alert'>Private access or content could not be verified. If the account changed, reload and check sign-in.</p><Button onClick={retry}>Recheck access</Button></section>;
+  if (failed) return <section className={card}><p role='alert'>{publicCourse ? 'Course progress could not be verified. Reload this page to restore guest access, then try again.' : 'Private access or content could not be verified. If the account changed, reload and check sign-in.'}</p><Button onClick={retry}>Recheck access</Button></section>;
   // No storage read or results render from cached auth.me alone.
-  if (!book) return <p role='status'>Verifying this administrator session…</p>;
-  return <Desk api={api} catalog={book} scope={scope} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;
+  if (!book) return <p role='status'>{publicCourse ? 'Loading your free course…' : 'Verifying this administrator session…'}</p>;
+  return <Desk api={api} catalog={book} scope={scope} publicCourse={publicCourse} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;
 }
 function Desk(base: Base) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
@@ -200,7 +200,7 @@ function Desk(base: Base) {
     </nav>
     {warning && <p role='status'>{warning}</p>}
     {saved.page === 'practice' ? <Practice {...board} /> : saved.page === 'mock' ? <Mock {...board} /> : <section className={card}>
-      <h2 className='text-xl font-semibold'>Review workspace</h2>
+      <h2 className='text-xl font-semibold'>{base.publicCourse ? 'Your free machinist course' : 'Review workspace'}</h2>
       <p>Study eight section lessons and work through 115 practice items. The four-hour mock uses a separate set of 135 items.</p>
       <p>{saved.seen.length} / 115 practice items answered. Progress is local to this browser tab when tab storage is available.</p>
       <div className={row}><Button onClick={() => save({ page: 'practice' })}>Open section practice</Button><Button onClick={() => save({ page: 'mock' })}>Open mock workspace</Button></div>
@@ -339,7 +339,7 @@ function Mock(b: Board) {
     const answers = [...d.answers]; answers[at] = i; b.save({ mock: { ...d, answers } });
   }
   return <section className={card}>
-    <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : 'Four-hour private mock'}</h2>
+    <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : b.publicCourse ? 'Four-hour mock exam' : 'Four-hour private mock'}</h2>
     <p>135 reserved questions. Pass at 70% of all 135; unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>

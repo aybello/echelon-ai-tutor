@@ -1,0 +1,13 @@
+# Free Machinist 429A / Red Seal course
+
+Father authorized public, free access on December 4, 2026. `/machinist-429a` contains eight lessons, 115 original section-practice questions and 135 separate four-hour mock questions. No account, checkout or payment is required. Homepage course discovery and the shared Courses menu link directly to it.
+
+This release reuses the reviewed private workspace and server-only content/scoring engine. The administrator route remains protected. The public router is separate and uses random, signed, HttpOnly guest cookies, never an administrator ID or IP-derived shared identity. Practice cannot retrieve mock answers. Mock keys are returned only after an accepted immutable submission or its signed result receipt.
+
+The course is intentionally not registered as a paid SQL-bank course in `courseRegistry.ts`: those generic routes advertise tutor, account progress, interactive games and purchase/assignment integrations that this course does not implement. Its exact public route and navigation entry are registered, with all supported study tools inside one workspace. No fake flashcard, tutor, checkout or dashboard links. This release does not change other course access.
+
+Guest state is browser-tab-local and version/owner scoped. Cookies last 30 days. A blocked/deleted/expired cookie loses access to the old draft or receipt. An unfinished mock can become unavailable after a server restart or when traffic changes server instances, because the existing first-submission latch is process-local and fails closed. The course warns about restart limits; this is not durable account progress or verified competency evidence. The deadline never pauses. Submission must reach the server before expiry; expired drafts do not earn a score. The original private behavior is unchanged.
+
+## Manually traced writes
+
+`open` verifies or issues only the dedicated signed guest cookie and reads the static validated course bank. `practiceAnswer` verifies that cookie/owner and reads only the practice map. `start` adds a bounded process-local attempt lease, `resume` reads it, `finish` seals its digest/acceptance time and signs a receipt, `review` verifies the receipt and reads static rows. The SPA writes only scoped navigation/seen IDs/draft selections or opaque receipt to sessionStorage. No SQL helper, schema, migration, ledger, checkout, entitlement, seat, Teams, Flex or customer record write is reachable from these new handlers. Existing context/auth resolution is unchanged. The public course does not promise official approval, human machinist review or certification.

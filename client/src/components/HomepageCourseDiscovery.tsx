@@ -85,6 +85,10 @@ export default function HomepageCourseDiscovery({
       >
         <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />
         <div className="homepage-course-discovery__trade">
+          <div><strong>Ontario 429A / Red Seal Machinist</strong><p>Eight lessons, 115 practice questions and a separate 135-question, four-hour mock.</p></div>
+          <a href="/machinist-429a">Free machinist course <span aria-hidden="true">→</span></a>
+        </div>
+        <div className="homepage-course-discovery__trade">
           <div>
             <strong>Ontario 309A electrician</strong>
             <p>A different trade? Explore free practice and mock exams.</p>
