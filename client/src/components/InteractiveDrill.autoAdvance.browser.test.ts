@@ -309,4 +309,10 @@ describe("InteractiveDrill rapid-swipe automatic advancement in Chromium", () =>
     await heading(page, "Synthetic auto two"); expect(await results(page)).toEqual([resultFor("auto-one",true)]);
   }, {timed:true}));
 
+  it.each([false,true])("preserves focus moved after timeout but before commit (timed %s)",async timed=>withDrill(async page=>{
+    if(timed) await button(page,"Start 30-second round").press("Enter");
+    await page.evaluate(()=>{const original=globalThis.setTimeout;globalThis.setTimeout=((fn:any,delay:any,...args:any[])=>original(()=>{fn(...args);if(delay===900)(document.getElementById('outside') as HTMLElement).focus();},delay)) as any;});
+    await button(page,"Yes").press("Enter");await expectFeedback(page,"Synthetic first explanation.");await tick(page,950);await heading(page,"Synthetic auto two");expect(await button(page,"Outside drill").evaluate(x=>x===document.activeElement)).toBe(true);
+  },{timed}));
+
 });

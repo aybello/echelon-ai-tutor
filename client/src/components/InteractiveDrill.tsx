@@ -232,7 +232,7 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
   const advance = (automatic = false) => {
     if (navigatedRef.current) return;
     navigatedRef.current = true;
-    nextRef.current(!automatic || !!feedbackRef.current?.closest("section")?.contains(document.activeElement));
+    nextRef.current(!automatic);
   };
   useEffect(() => {
     if (example.mode !== "rapid-swipe" || !answered || index + 1 >= count || autoPaused || typeof document === "undefined") return;
@@ -632,7 +632,7 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
     const state = clock.current;
     if (state.phase !== "feedback" || transitionPending.current) return;
     transitionPending.current = true;
-    focusNextPrompt.current = !automatic || !!feedbackRef.current?.closest("section")?.contains(document.activeElement);
+    focusNextPrompt.current = !automatic;
     setLastAnswer(null);
     setPhase("answer");
   };

@@ -13,6 +13,7 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
+import "./mobile-layout-repairs.css";
 
 installChunkLoadRecovery(window);
 startPrivacyAnalytics(window, document);
