@@ -103,7 +103,7 @@ describe("homepage-only reduced navigation", () => {
     expect(RESOURCE_LINKS.map(({ href }) => href)).toEqual([
       "/continuing-education", "/guides", "/equipment-lab", "/formulas", "/career", "/command", "/about",
     ]);
-    expect(COURSE_LINKS.map(({ href }) => href)).toEqual(["/#courses", "/wpi", "/electrician-309a"]);
+    expect(COURSE_LINKS.map(({ href }) => href)).toEqual(["/machinist-429a", "/#courses", "/wpi", "/electrician-309a"]);
   });
 
   it("keeps mobile Continuing education prominent and Blog in Resources", () => {

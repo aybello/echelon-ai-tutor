@@ -17,7 +17,7 @@ function useApi() {
   // Imperative tRPC client, not React Query's data or mutation caches.
   return useMemo(() => utils.client.machinistReview, [utils]);
 }
-type Api = ReturnType<typeof useApi>;
+export type Api = ReturnType<typeof useApi>;
 type Scope = { owner: string; version: typeof VERSION };
 type Catalog = Awaited<ReturnType<Api['open']['mutate']>>;
 type Prompt = Catalog['practice'][number];
@@ -30,12 +30,12 @@ const pos = z.number().int().min(0).max(N - 1);
 const ticket = z.string().min(1).max(16384);
 const draft = z.union([
   z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().nonnegative().nullable()).length(N) }),
-  z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired') }),
+  z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
 ]);
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
   pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
 type Saved = z.infer<typeof snapshot>;
-type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void };
+type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
 type Board = Base & { saved: Saved; save: (patch: Partial<Saved>) => void; retainReceipt: (attempt: string, receipt: string) => void };
 function restore(slot: string, book: Catalog) {
   const empty: Saved = { page: 'home', area: book.lessons[0]!.area, pid: '', seen: [], mock: null };
@@ -73,8 +73,9 @@ function useCall(denied: () => void) {
       const code = e instanceof TRPCClientError ? e.data?.code : undefined;
       if (code === 'FORBIDDEN' || code === 'UNAUTHORIZED') denied();
       else if (lifetime.current !== tag) return;
+      else if (code === 'TOO_MANY_REQUESTS') setError('This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.');
       else if (code === 'BAD_REQUEST' || code === 'CONFLICT') setError('Request not accepted. Check the selection. If a saved mock is unavailable, discard it to start again.');
-      else setError('The private service did not complete the request. Check the connection and retry.');
+      else setError('The course service did not complete the request. Check the connection and retry.');
     } finally {
       if (lifetime.current === tag) { pending.current = false; setBusy(false); }
     }
@@ -82,7 +83,7 @@ function useCall(denied: () => void) {
   return { run, busy, error };
 }
 function Notice({ busy, error }: { busy: boolean; error: string }) {
-  return <>{busy && <p role='status'>Contacting private review…</p>}{error && <p className='font-semibold text-red-800' role='alert'>{error}</p>}</>;
+  return <>{busy && <p role='status'>Contacting course service…</p>}{error && <p className='font-semibold text-red-800' role='alert'>{error}</p>}</>;
 }
 
 export default function Machinist429AReview() {
@@ -99,7 +100,7 @@ export default function Machinist429AReview() {
       : <IdentityBoundary key={`${VERSION}:${user.id}`} api={api} owner={String(user.id)} />}
   </main>;
 }
-function IdentityBoundary({ api, owner }: { api: Api; owner: string }) {
+export function IdentityBoundary({ api, owner, publicCourse = false }: { api: Api; owner: string; publicCourse?: boolean }) {
   const [epoch, setEpoch] = useState(0);
   const [away, setAway] = useState(() => typeof document !== 'undefined' && document.hidden);
   useEffect(() => {
@@ -115,9 +116,9 @@ function IdentityBoundary({ api, owner }: { api: Api; owner: string }) {
       window.removeEventListener('storage', storage); document.removeEventListener('visibilitychange', check);
     };
   }, []);
-  return away ? <p>Private review hidden.</p> : <Fresh key={epoch} api={api} owner={owner} retry={() => setEpoch(n => n + 1)} />;
+  return away ? <p>{publicCourse ? 'Course paused while this tab is inactive. The mock timer keeps running.' : 'Private review hidden.'}</p> : <Fresh key={epoch} api={api} owner={owner} publicCourse={publicCourse} retry={() => setEpoch(n => n + 1)} />;
 }
-function Fresh({ api, owner, retry }: { api: Api; owner: string; retry: () => void }) {
+function Fresh({ api, owner, retry, publicCourse = false }: { api: Api; owner: string; retry: () => void; publicCourse?: boolean }) {
   const scope = useMemo<Scope>(() => ({ owner, version: VERSION }), [owner]);
   const [book, setBook] = useState<Catalog | null>(null);
   const [failed, setFailed] = useState(false);
@@ -132,10 +133,10 @@ function Fresh({ api, owner, retry }: { api: Api; owner: string; retry: () => vo
     }, () => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [api, owner, scope]);
-  if (failed) return <section className={card}><p role='alert'>Private access or content could not be verified. If the account changed, reload and check sign-in.</p><Button onClick={retry}>Recheck access</Button></section>;
+  if (failed) return <section className={card}><p role='alert'>{publicCourse ? 'Course progress could not be verified. Reload this page to restore guest access, then try again. If this keeps happening, clear this site’s machinist_429a_guest cookie and reload. This removes access to saved mocks.' : 'Private access or content could not be verified. If the account changed, reload and check sign-in.'}</p><Button onClick={retry}>Recheck access</Button></section>;
   // No storage read or results render from cached auth.me alone.
-  if (!book) return <p role='status'>Verifying this administrator session…</p>;
-  return <Desk api={api} catalog={book} scope={scope} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;
+  if (!book) return <p role='status'>{publicCourse ? 'Loading your free course…' : 'Verifying this administrator session…'}</p>;
+  return <Desk api={api} catalog={book} scope={scope} publicCourse={publicCourse} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;
 }
 function Desk(base: Base) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
@@ -146,12 +147,15 @@ function Desk(base: Base) {
   function save(patch: Partial<Saved>) {
     // Reconcile a receipt completed by the previous hidden Desk before any
     // navigation save can overwrite it. Explicit discard remains explicit.
-    if (!Object.prototype.hasOwnProperty.call(patch, 'mock') && current.current.mock?.kind === 'sending') {
+    if (!Object.prototype.hasOwnProperty.call(patch, 'mock') && (current.current.mock?.kind === 'sending' || current.current.mock?.kind === 'expired')) {
       try {
         const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-        if (stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) current.current = { ...current.current, mock: stored.mock };
+        if (stored.mock?.kind === 'submitted' && stored.mock.attempt === (current.current.mock.kind === 'sending' ? current.current.mock.ticket : current.current.mock.kind === 'expired' ? current.current.mock.attempt : undefined)) current.current = { ...current.current, mock: stored.mock };
       } catch { /* Keep current draft if storage is unavailable. */ }
     }
+    // A delivered accepted receipt outranks any later expiry for the same attempt.
+    const change = patch.mock;
+    if (change?.kind === 'expired' && current.current.mock?.kind === 'submitted' && change.attempt === current.current.mock.attempt) return;
     const value = { ...current.current, ...patch };
     current.current = value; setSaved(value);
     // Only navigation, answered practice IDs and the mock draft/receipt. No
@@ -166,7 +170,7 @@ function Desk(base: Base) {
     // Storage is actor/version scoped, and rendering still requires fresh open.
     try {
       const value = mounted.current ? current.current : snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-      if (value.mock?.kind !== 'sending' || value.mock.ticket !== attempt) return;
+      if (!value.mock || !((value.mock.kind === 'sending' && value.mock.ticket === attempt) || (value.mock.kind === 'expired' && value.mock.attempt === attempt))) return;
       const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, attempt, pos: 0 };
       if (mounted.current) save({ mock });
       else {
@@ -187,7 +191,7 @@ function Desk(base: Base) {
     // this subscription. Reconcile after subscribing to close that interval.
     try {
       const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-      if (current.current.mock?.kind === 'sending' && stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) {
+      if ((current.current.mock?.kind === 'sending' || current.current.mock?.kind === 'expired') && stored.mock?.kind === 'submitted' && stored.mock.attempt === (current.current.mock.kind === 'sending' ? current.current.mock.ticket : current.current.mock.kind === 'expired' ? current.current.mock.attempt : undefined)) {
         save({ mock: stored.mock });
       }
     } catch { /* Invalid or unavailable tab storage is handled by restore/save. */ }
@@ -200,7 +204,7 @@ function Desk(base: Base) {
     </nav>
     {warning && <p role='status'>{warning}</p>}
     {saved.page === 'practice' ? <Practice {...board} /> : saved.page === 'mock' ? <Mock {...board} /> : <section className={card}>
-      <h2 className='text-xl font-semibold'>Review workspace</h2>
+      <h2 className='text-xl font-semibold'>{base.publicCourse ? 'Your free machinist course' : 'Review workspace'}</h2>
       <p>Study eight section lessons and work through 115 practice items. The four-hour mock uses a separate set of 135 items.</p>
       <p>{saved.seen.length} / 115 practice items answered. Progress is local to this browser tab when tab storage is available.</p>
       <div className={row}><Button onClick={() => save({ page: 'practice' })}>Open section practice</Button><Button onClick={() => save({ page: 'mock' })}>Open mock workspace</Button></div>
@@ -294,7 +298,7 @@ function Mock(b: Board) {
     setConfirm(null);
     if (p.status === 'expired' || p.status === 'sealed') {
       setPacket(null); setEnd(null);
-      if (p.status === 'expired') b.save({ mock: { kind: 'expired' } });
+      if (p.status === 'expired') b.save({ mock: { kind: 'expired', attempt: d && 'ticket' in d ? d.ticket : undefined } });
       else if (d?.kind === 'open') b.save({ mock: { ...d, kind: 'sending' } });
       return;
     }
@@ -339,7 +343,7 @@ function Mock(b: Board) {
     const answers = [...d.answers]; answers[at] = i; b.save({ mock: { ...d, answers } });
   }
   return <section className={card}>
-    <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : 'Four-hour private mock'}</h2>
+    <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : b.publicCourse ? 'Four-hour mock exam' : 'Four-hour private mock'}</h2>
     <p>135 reserved questions. Pass at 70% of all 135; unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>

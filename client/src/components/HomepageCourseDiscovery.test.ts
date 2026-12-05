@@ -99,7 +99,9 @@ describe("HomepageCourseDiscovery actual render", () => {
         expect(await page.getByRole("link", { name: "Looking for a US exam?" }).count()).toBe(0);
         expect(await page.getByRole("link", { name: /309A/ }).count()).toBe(1);
         expect(await page.getByRole("link", { name: /Free 309A practice & mock exams/ }).getAttribute("href")).toBe("/electrician-309a");
-        expect(await page.locator(".homepage-course-discovery__trade").innerText()).not.toMatch(/games/i);
+        expect(await page.getByRole("link", { name: /Free machinist course/ }).getAttribute("href")).toBe("/machinist-429a");
+        expect(await page.locator(".homepage-course-discovery__trade").count()).toBe(2);
+        expect((await page.locator(".homepage-course-discovery__trade").allTextContents()).join(' ')).not.toMatch(/games/i);
         const employerLane = page.locator(".homepage-course-discovery__team");
         expect(await employerLane.getByRole("link").count()).toBe(1);
         expect(await employerLane.getByRole("link", { name: "Training a team?" }).getAttribute("href")).toBe("/teams");
