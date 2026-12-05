@@ -83,6 +83,16 @@ describe('free machinist public course', () => {
     const separate = await source('192.0.2.65');
     await expect(separate.caller.start(separate.scope)).resolves.toMatchObject({ status: 'active' });
   });
+  it('shares admission across one IPv6 network but not a distinct prefix', async () => {
+    for (let i = 0; i < 64; i++) {
+      const b = await opened('2001:db8:1234:5600::'+(i+1).toString(16));
+      await b.caller.start(b.scope);
+    }
+    const blocked = await opened('2001:db8:1234:5600::ffff');
+    await expect(blocked.caller.start(blocked.scope)).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' });
+    const separate = await opened('2001:db8:1234:5700::1');
+    await expect(separate.caller.start(separate.scope)).resolves.toMatchObject({ status: 'active' });
+  });
   it('keeps private administrator capacity available after the guest pool fills', async () => {
     for (let i = 0; i < 2048; i++) { try { await startMock('guest:capacity-fixture'); } catch (e) { expect(e).toMatchObject({ code: 'TOO_MANY_REQUESTS' }); break; } }
     await expect(startMock('991337')).resolves.toMatchObject({ status: 'active' });

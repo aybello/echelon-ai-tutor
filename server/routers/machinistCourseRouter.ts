@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { ipKeyGenerator } from 'express-rate-limit';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import type { TrpcContext } from '../_core/context';
@@ -32,7 +33,7 @@ export const machinistCourseRouter = router({
       await checked(ctx, input.owner);
       return answerPractice(input.id, input.choice);
     }),
-  start: noStore.input(scope).mutation(async ({ ctx, input }) => startMock(await checked(ctx, input.owner), createHmac('sha256', process.env.JWT_SECRET!).update(String(ctx.req.ip ?? 'unknown')).digest('hex'))),
+  start: noStore.input(scope).mutation(async ({ ctx, input }) => startMock(await checked(ctx, input.owner), createHmac('sha256', process.env.JWT_SECRET!).update(ipKeyGenerator(ctx.req.ip ?? 'unknown')).digest('hex'))),
   resume: noStore.input(scope.extend({ ticket })).mutation(async ({ ctx, input }) =>
     resumeMock(await checked(ctx, input.owner), input.ticket)),
   finish: noStore.input(scope.extend({ ticket, answers: answerList })).mutation(async ({ ctx, input }) =>
