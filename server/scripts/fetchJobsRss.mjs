@@ -235,10 +235,16 @@ export async function ingestRss(upsertJob, options = {}) {
                 item["job-location"] ??
                 ""
               ).trim() || null;
-            const locationProvince = detectProvince(location);
-            const detectedProvince = locationProvince !== "other"
-              ? locationProvince
-              : detectProvince(`${title} ${description}`, { fullNamesOnly: true });
+            let detectedProvince = detectProvince(location);
+            if (detectedProvince === "other") {
+              // RSS summaries can end before the vacancy's actual work region.
+              const encoded = item["content:encoded"];
+              const prose = decodeHtmlEntities(`${descRaw} ${encoded?.__cdata ?? encoded ?? ""}`)
+                .replace(/<[^>]+>/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+              detectedProvince = detectProvince(`${title} ${prose}`, { fullNamesOnly: true });
+            }
             const province =
               detectedProvince === "other" ? "ON" : detectedProvince;
             const postedAt = sourceDate(item.pubDate);
