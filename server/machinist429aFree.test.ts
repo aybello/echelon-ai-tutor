@@ -18,7 +18,7 @@ function browser(cookie = '') {
 async function opened() {
   const first = browser(); const book = await first.caller.open({ owner: '', version: VERSION });
   const cookie = `${GUEST_COOKIE}=${first.cookies[0]!.value}`;
-  return { ...browser(cookie), book, issued: first.cookies[0]!, cookie, scope: { owner: book.owner, version: VERSION } };
+  return { ...browser(cookie), book, issued: first.cookies[0]!, cookie, scope: { owner: book.owner, version: VERSION } as const };
 }
 describe('free machinist public course', () => {
   it('opens anonymously with exact 115 prompts, eight lessons, no keys or mock prompts', async () => {
