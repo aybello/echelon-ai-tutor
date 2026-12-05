@@ -463,11 +463,11 @@ export default function FormulasWpiClass1Ww() {
             <h2 style={{ fontSize: 22, fontWeight: 700, color: section.color, marginBottom: 20, borderBottom: `2px solid ${section.color}33`, paddingBottom: 8 }}>
               {section.heading}
             </h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))", gap: 16 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 380px), 1fr))", gap: 16 }}>
               {section.cards.map((card) => (
                 <div key={card.title} style={{ background: "#1E293B", border: "1px solid #334155", borderRadius: 12, padding: 20 }}>
                   <h3 style={{ fontSize: 15, fontWeight: 600, color: "#F1F5F9", marginBottom: 12 }}>{card.title}</h3>
-                  <div style={{ background: "#0F172A", borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: section.color, fontWeight: 600 }}>
+                  <div className="formula-expression" style={{ background: "#0F172A", borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: section.color, fontWeight: 600 }}>
                     {card.formula}
                   </div>
                   <div style={{ marginBottom: card.example || card.notes ? 12 : 0 }}>

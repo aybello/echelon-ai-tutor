@@ -33,12 +33,12 @@ const draft = z.union([
   z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
 ]);
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
-  pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
+  practiceModule: z.enum(['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).default('all'), pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
 type Saved = z.infer<typeof snapshot>;
 type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
 type Board = Base & { saved: Saved; save: (patch: Partial<Saved>) => void; retainReceipt: (attempt: string, receipt: string) => void };
-function restore(slot: string, book: Catalog) {
-  const empty: Saved = { page: 'home', area: book.lessons[0]!.area, pid: '', seen: [], mock: null };
+function restore(slot: string, book: Catalog, publicCourse = false) {
+  const empty: Saved = { page: publicCourse ? 'practice' : 'home', area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
   try {
     const raw = sessionStorage.getItem(slot);
     if (raw === null) return { value: empty, warning: '' };
@@ -140,7 +140,7 @@ function Fresh({ api, owner, retry, publicCourse = false }: { api: Api; owner: s
 }
 function Desk(base: Base) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
-  const [initial] = useState(() => restore(slot, base.catalog));
+  const [initial] = useState(() => restore(slot, base.catalog, base.publicCourse));
   const [saved, setSaved] = useState(initial.value);
   const current = useRef(saved);
   const [warning, setWarning] = useState(initial.warning);
@@ -200,14 +200,18 @@ function Desk(base: Base) {
   const board = { ...base, saved, save, retainReceipt };
   return <>
     <nav aria-label='Course review sections' className={row}>
-      {(['home', 'practice', 'mock'] as const).map((page, i) => <Button key={page} aria-pressed={saved.page === page} onClick={() => save({ page })}>{['Overview', 'Section practice', 'Timed mock'][i]}</Button>)}
+      {(['home', 'practice', 'mock'] as const).map((page, i) => <Button key={page} aria-pressed={saved.page === page} onClick={() => save({ page })}>{(base.publicCourse ? ['Lessons', 'Practice Quiz', 'Mock Exam'] : ['Overview', 'Section practice', 'Timed mock'])[i]}</Button>)}
     </nav>
     {warning && <p role='status'>{warning}</p>}
-    {saved.page === 'practice' ? <Practice {...board} /> : saved.page === 'mock' ? <Mock {...board} /> : <section className={card}>
+    {saved.page === 'practice' ? (base.publicCourse ? <Practice {...board} /> : <LegacyPractice {...board} />) : saved.page === 'mock' ? <Mock {...board} /> : <section className={card}>
       <h2 className='text-xl font-semibold'>{base.publicCourse ? 'Your free machinist course' : 'Review workspace'}</h2>
       <p>Study eight section lessons and work through 115 practice items. The four-hour mock uses a separate set of 135 items.</p>
-      <p>{saved.seen.length} / 115 practice items answered. Progress is local to this browser tab when tab storage is available.</p>
-      <div className={row}><Button onClick={() => save({ page: 'practice' })}>Open section practice</Button><Button onClick={() => save({ page: 'mock' })}>Open mock workspace</Button></div>
+      {base.publicCourse && base.catalog.lessons.map(lesson => <details key={lesson.area} className='rounded-md border border-slate-200 p-3'>
+        <summary className='cursor-pointer font-semibold'>{lesson.title}</summary>
+        <div className='space-y-3 pt-3'>{lesson.lesson.map((line, i) => <p key={i}>{line}</p>)}<p><strong>Worked example: </strong>{lesson.workedExample}</p><p>{lesson.takeaway}</p></div>
+      </details>)}
+      <p>{saved.seen.length} / 115 {base.publicCourse ? 'practice questions answered.' : 'practice items answered. Progress is local to this browser tab when tab storage is available.'}</p>
+      <div className={row}><Button onClick={() => save({ page: 'practice' })}>{base.publicCourse ? 'Practice Quiz' : 'Open section practice'}</Button><Button onClick={() => save({ page: 'mock' })}>{base.publicCourse ? 'Mock Exam' : 'Open mock workspace'}</Button></div>
     </section>}
   </>;
 }
@@ -225,11 +229,11 @@ function Options({ q, value, choose, locked = false }: { q: Prompt; value: numbe
   return <fieldset className='min-w-0 space-y-2' disabled={locked}>
     <legend className='mb-2 font-semibold'>{q.stem}</legend>
     {q.options.map((label, i) => <label key={i} className={`flex min-h-11 items-center gap-3 rounded-lg border p-3 ${value === i ? 'border-blue-900 bg-blue-100 text-blue-950' : 'border-slate-500 bg-white text-slate-950'}`}>
-      <input type='radio' name={group} checked={value === i} onChange={() => choose(i)} /><span>{label}</span>
+      <input type='radio' name={group} checked={value === i} onChange={() => choose(i)} /><span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold' aria-hidden='true'>{String.fromCharCode(65 + i)}</span><span>{label}</span>
     </label>)}
   </fieldset>;
 }
-function Practice(b: Board) {
+function LegacyPractice(b: Board) {
   const { catalog: book, saved: s, save } = b;
   const lesson = book.lessons.find(l => l.area === s.area)!;
   const list = book.practice.filter(q => q.area === lesson.area);
@@ -256,6 +260,34 @@ function Practice(b: Board) {
     {!next && <p role='status'>Section complete. Choose another section or revisit an item.</p>}
   </section>;
 }
+function Practice(b: Board) {
+  const { catalog: book, saved: s, save } = b;
+  const module = s.practiceModule;
+  const list = book.practice.filter(q => module === 'all' || q.area === module);
+  const at = Math.max(0, list.findIndex(q => q.id === s.pid));
+  const q = list[at]!;
+  const lesson = book.lessons.find(l => l.area === q.area)!;
+  const seen = new Set(s.seen);
+  const lessonContent = <details key={lesson.area} className='space-y-2 rounded-md border border-slate-300 p-3'>
+    <summary className='cursor-pointer font-semibold'>Lesson: {lesson.title}</summary>
+    <ul className='list-disc pl-5'>{lesson.objectives.map((line, i) => <li key={i}>{line}</li>)}</ul>
+    {lesson.lesson.map((line, i) => <p key={i}>{line}</p>)}
+    <p><strong>Worked example: </strong>{lesson.workedExample}</p><p><strong>Takeaway: </strong>{lesson.takeaway}</p>
+  </details>;
+  return <section className={card}>
+    <div className='flex flex-wrap items-center justify-between gap-2'><h2 className='text-xl font-semibold'>Practice Quiz</h2><span className='text-sm text-slate-600'>{seen.size} / 115 answered</span></div>
+    <label className='block'>Module<select aria-label='Module' className={select} value={module} onChange={e => {
+      const area = e.target.value;
+      save({ practiceModule: area as Saved['practiceModule'], pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(area === 'all' ? {} : { area: area as Saved['area'] }) });
+    }}><option value='all'>All modules</option>{book.lessons.map(l => <option key={l.area} value={l.area}>{l.title}</option>)}</select></label>
+    <p className='text-sm text-slate-600'>Question {at + 1} of {list.length} · {q.topic}</p>
+    <PracticeItem key={q.id} b={b} q={q} />
+    <div className={row}><Button disabled={at === 0} onClick={() => save({ pid: list[at - 1]!.id })}>Previous question</Button>
+      {at + 1 < list.length ? <Button onClick={() => save({ pid: list[at + 1]!.id })}>Next Question</Button> : <Button onClick={() => save({ pid: list[0]!.id })}>Start again</Button>}
+    </div>
+    {lessonContent}
+  </section>;
+}
 function PracticeItem({ b, q }: { b: Board; q: Prompt }) {
   const [pick, setPick] = useState<number | null>(null);
   const [fb, setFeedback] = useState<PracticeFeedback | null>(null);
@@ -270,8 +302,8 @@ function PracticeItem({ b, q }: { b: Board; q: Prompt }) {
   }
   return <div className='space-y-3'>
     <h3 className='font-semibold'>Task {q.task} · {q.topic}</h3>
-    <Options q={q} value={pick} locked={busy} choose={i => { setPick(i); setFeedback(null); }} />
-    <Button disabled={busy || pick === null || fb !== null} onClick={answer}>Check practice answer</Button>
+    <Options q={q} value={pick} locked={busy || (!!b.publicCourse && fb !== null)} choose={i => { setPick(i); setFeedback(null); }} />
+    <Button disabled={busy || pick === null || fb !== null} onClick={answer}>{b.publicCourse ? "Confirm Answer" : "Check practice answer"}</Button>
     <Notice busy={busy} error={error} />
     {fb && <div role='status' className='rounded-md bg-blue-50 p-3'><strong>{fb.correct ? 'Correct.' : 'Not correct.'} Answer: {q.options[fb.key]}</strong><p>{fb.explanation}</p>{fb.steps.length > 0 && <ol className='list-decimal pl-5'>{fb.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>}</div>}
   </div>;

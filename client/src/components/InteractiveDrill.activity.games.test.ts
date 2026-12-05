@@ -18,7 +18,12 @@ vi.mock("react", async original => ({
     return harness.cells.get(key);
   },
   useId() { return `${harness.path}:${harness.cursor++}`; },
-  useLayoutEffect() { harness.cursor++; },
+  useLayoutEffect(effect: () => void, dependencies: any[] = []) {
+    const key = `${harness.path}:${harness.cursor++}`;
+    const old = harness.cells.get(key);
+    if (!old || dependencies.some((value, index) => value !== old[index])) harness.effects.push(effect);
+    harness.cells.set(key, dependencies);
+  },
   useEffect(effect: () => void, dependencies: any[]) {
     const key = `${harness.path}:${harness.cursor++}`;
     const old = harness.cells.get(key);

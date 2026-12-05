@@ -36,14 +36,16 @@ async function inScreen(page: Page, locator: Locator) {
   expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 1);
 }
 async function fits(page: Page) {
-  await inScreen(page, page.locator(".practice-screen"));
+  const naturalFlow = page.viewportSize()!.width <= 900;
+  if (naturalFlow) await page.getByRole("complementary", { name: "AI Tutor" }).scrollIntoViewIfNeeded();
+  else await inScreen(page, page.locator(".practice-screen"));
   await inScreen(page, page.getByRole("complementary", { name: "AI Tutor" }));
   await inScreen(page, page.getByRole("button", { name: "Close AI Tutor" }));
   await inScreen(page, page.getByRole("textbox", { name: "Ask the AI Tutor" }));
   await inScreen(page, page.getByRole("button", { name: "Send", exact: true }));
   const overflow = await page.evaluate(() => ({ x: document.documentElement.scrollWidth - innerWidth, y: document.documentElement.scrollHeight - innerHeight }));
   expect(overflow.x).toBeLessThanOrEqual(1);
-  expect(overflow.y).toBeLessThanOrEqual(1);
+  if (!naturalFlow) expect(overflow.y).toBeLessThanOrEqual(1);
 }
 
 for (const [name, width, height, path] of [
@@ -69,8 +71,9 @@ for (const [name, width, height, path] of [
     }
     await page.mouse.move(20, height - 30);
     await page.mouse.wheel(0, 500);
-    expect(await page.evaluate(() => scrollY)).toBe(0);
-    if (width > 720) {
+    if (width > 900) expect(await page.evaluate(() => scrollY)).toBe(0);
+    else await fits(page);
+    if (width > 900) {
       await inScreen(page, page.getByTestId("practice-question"));
       await inScreen(page, page.getByRole("button", { name: "Choose an answer", exact: true }));
       const quiz = await page.locator(".practice-screen-main").boundingBox();
@@ -87,11 +90,24 @@ for (const [name, width, height, path] of [
     await expect(page.locator(".ai-tutor-panel")).toHaveCount(0);
     expect(new URL(page.url()).searchParams.has("panel")).toBe(false);
     await page.locator('.qs-question-card button[aria-pressed]').first().click();
-    if (width > 720) await inScreen(page, page.getByRole("button", { name: "Confirm Answer", exact: true }));
+    if (width > 900) await inScreen(page, page.getByRole("button", { name: "Confirm Answer", exact: true }));
     await page.getByRole("button", { name: "Confirm Answer", exact: true }).click();
     await expect(page.locator(".practice-explanation")).toContainText("Keep units consistent");
     const content = page.locator(".practice-content");
-    expect(await content.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+    if (width > 900) expect(await content.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+    else {
+      expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const explanation = page.locator(".practice-explanation");
+      expect(await explanation.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThan(height);
+      const start = await page.evaluate(() => document.scrollingElement!.scrollTop);
+      await page.mouse.move(width / 2, height / 2);
+      await page.mouse.wheel(0, 10000);
+      await expect.poll(() => page.evaluate(() => document.scrollingElement!.scrollTop)).toBeGreaterThan(start);
+      await expect.poll(() => explanation.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
+      expect(await explanation.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThan(0);
+      await page.getByRole("button", { name: "Ask the Tutor about this question", exact: true }).scrollIntoViewIfNeeded();
+    }
     await page.getByRole("button", { name: "Ask the Tutor about this question", exact: true }).click();
     await fits(page);
     await page.getByRole("textbox", { name: "Ask the AI Tutor" }).press("Escape");

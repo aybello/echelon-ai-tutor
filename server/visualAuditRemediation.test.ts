@@ -31,7 +31,8 @@ describe("live visual-audit remediation", () => {
     const about = source("client/src/pages/About.tsx");
     const us = source("client/src/pages/USLanding.tsx");
 
-    expect(landing).toContain("Not affiliated with MOECP, OWWCO, EOCP, WPI");
+    expect(landing).not.toContain("Not affiliated with MOECP, OWWCO, EOCP, WPI");
+    expect(landing).toContain("All rights reserved.");
     expect(landing).toContain("15 practice questions, 50 flashcards, 30 mock questions and 3 AI Tutor messages");
     expect(landing).not.toContain("{passPriceLabel}");
     expect(landing).toContain('section id="faq"');

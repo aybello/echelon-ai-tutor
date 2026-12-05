@@ -29,7 +29,7 @@ test("homepage managed organization logos all load offline on phone, tablet and 
   }
 });
 
-test("customer logo motion is seamless, pausable and static for reduced motion with BEA absent", async ({page}) => {
+test("customer logo motion is seamless, hover-paused and static for reduced motion without a pause button", async ({page}) => {
   test.setTimeout(60000);
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.setViewportSize({width:1440, height:844});
@@ -39,7 +39,7 @@ test("customer logo motion is seamless, pausable and static for reduced motion w
   const clone = page.locator('.trusted-organizations-list[aria-hidden="true"]');
   const pause = page.getByRole("button", {name:"Pause logo animation", exact:true});
   const organizationCount = JSON.parse(await readFile(new URL("../../client/src/lib/trustedOrganizations.json", import.meta.url), "utf8")).length;
-  await expect(pause).toBeVisible();
+  await expect(pause).toHaveCount(0);
   await expect(page.locator(".trusted-organizations img")).toHaveCount(organizationCount * 2);
   await expect(page.locator(".trusted-organizations").getByRole("img")).toHaveCount(organizationCount);
   await expect(page.locator(".trusted-organizations-supporter")).toHaveCount(0);
@@ -55,30 +55,8 @@ test("customer logo motion is seamless, pausable and static for reduced motion w
   await expect(original).toHaveCSS("animation-play-state", "paused");
   await page.mouse.move(0, 0);
   await expect(original).toHaveCSS("animation-play-state", "running");
-  await pause.focus();
-  await expect(pause).toBeFocused();
-  await expect(pause).toHaveCSS("outline-style", "solid");
-  await expect(original).toHaveCSS("animation-play-state", "paused");
-  await page.keyboard.press("Enter");
-  const resume = page.getByRole("button", {name:"Resume logo animation", exact:true});
-  await expect(resume).toHaveAttribute("aria-pressed", "true");
-  await page.keyboard.press("Tab");
-  await expect(original).toHaveCSS("animation-play-state", "paused");
-  const stopped = await position();
-  await page.waitForTimeout(100);
-  expect(await position()).toBeCloseTo(stopped, 2);
-  await resume.focus();
-  await page.keyboard.press("Space");
-  await expect(pause).toHaveAttribute("aria-pressed", "false");
-  // Focus pauses even after Resume; leaving the customer group resumes motion.
-  await expect(original).toHaveCSS("animation-play-state", "paused");
-  await page.keyboard.press("Tab");
-  await expect(original).toHaveCSS("animation-play-state", "running");
   const resumed = await position();
   await expect.poll(position).toBeLessThan(resumed - 1);
-  await pause.focus();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
 
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({width, height:844});

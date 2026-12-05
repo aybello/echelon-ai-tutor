@@ -97,7 +97,7 @@ describe("bounded company positioning alignment", () => {
     expect(customers).toHaveLength(3);
     const strip = readFileSync("client/src/components/TrustedOrganizations.tsx", "utf8");
     expect(landing.match(/<TrustedOrganizations \/>/g)).toHaveLength(1);
-    expect(strip).toContain("Used by operators and teams at");
+    expect(strip).toContain("Used by operators at");
     expect(strip).toContain("customers.map");
     expect(landing).not.toMatch(/paying customers|paid customers|paying municipalities/i);
   });

@@ -14,9 +14,15 @@ describe("customer proof on public pages", () => {
   );
   it("uses the three remaining approved marks with a bounded relationship label", () => {
     const strip = read("client/src/components/TrustedOrganizations.tsx");
-    expect(strip).toContain("Used by operators and teams at");
+    expect(strip).toContain("Used by operators at");
     expect(customers.map(item => item.name)).toEqual(["Utilities Kingston", "City of Winnipeg", "City of Quinte West"]);
     expect(strip).not.toMatch(/paying customers|endorsed by/i);
+  });
+  it("keeps copyright without the removed footer disclaimer", () => {
+    const source = read("client/src/pages/Landing.tsx");
+    expect(source).toContain("All rights reserved.");
+    expect(source).not.toContain("Independent preparation provider. Confirm current requirements");
+    expect(source).not.toContain("Not affiliated with MOECP");
   });
   it("places proof once after the interactive hero and course discovery before tools", () => {
     const source = read("client/src/pages/Landing.tsx");
@@ -26,8 +32,7 @@ describe("customer proof on public pages", () => {
   });
   it("preserves the accessible shared strip rather than a second Teams-specific list", () => {
     const strip = read("client/src/components/TrustedOrganizations.tsx");
-    expect(strip).toContain("Pause logo animation");
-    expect(strip).toContain("Resume logo animation");
-    expect(strip).toContain('aria-pressed={paused}');
+    expect(strip).not.toMatch(/Pause logo animation|Resume logo animation|data-paused/);
+    expect(strip).toContain('aria-labelledby="trusted-organizations-title"');
   });
 });

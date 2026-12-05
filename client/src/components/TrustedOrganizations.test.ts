@@ -21,8 +21,9 @@ describe("homepage trusted organizations", () => {
     const html = render();
     const customerGroup = html.split('class="trusted-organizations-customers"')[1].split('class="trusted-organizations-supporter"')[0];
     expect(customerGroup).toContain('aria-labelledby="trusted-organizations-title"');
-    expect(customerGroup).toContain(">Trusted by</h2>");
-    expect(customerGroup).toContain("Used by operators and teams at");
+    expect(customerGroup).toContain(">Used by operators at</h2>");
+    expect(customerGroup).not.toContain("Trusted by");
+    expect(customerGroup).not.toContain("<p>");
     const [original] = customerLists(customerGroup);
     expect(original[0]).not.toContain("aria-hidden");
     expect(original[1].match(/<li>/g)).toHaveLength(3);
@@ -91,20 +92,17 @@ describe("homepage trusted organizations", () => {
     }
   });
 
-  it("offers a native, unpressed pause control with explicit toggle labels", () => {
-    expect(render()).toContain('data-paused="false"');
-    expect(render()).toMatch(/<button type="button" class="trusted-organizations-pause" aria-pressed="false">Pause logo animation<\/button>/);
-    expect(source).toContain('paused ? "Resume logo animation" : "Pause logo animation"');
-    expect(source).toContain("setPaused(value => !value)");
-    expect(css).toContain(".trusted-organizations-pause:focus-visible");
+  it("removes the visible pause control while retaining reduced-motion support", () => {
+    expect(render()).not.toMatch(/<button|Pause logo animation|Resume logo animation|data-paused/);
+    expect(source).not.toContain("useState");
     expect(css).toContain(".trusted-organizations-customers:hover .trusted-organizations-list");
     expect(css).toContain(".trusted-organizations-customers:focus-within .trusted-organizations-list");
-    expect(css).toContain('.trusted-organizations-customers[data-paused="true"] .trusted-organizations-list { animation-play-state: paused; }');
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
   });
 
   it("uses equal viewport-filling groups and a transform-only 24-second seamless loop", () => {
     expect(css).toContain(".trusted-organizations-track { display: flex; width: 100%; }");
-    expect(css).toMatch(/\.trusted-organizations-list\s*\{[^}]*grid-template-columns: repeat\(4, minmax\(120px, 1fr\)\)/);
+    expect(css).toMatch(/\.trusted-organizations-list\s*\{[^}]*grid-template-columns: repeat\(3, minmax\(120px, 1fr\)\)/);
     expect(css).toMatch(/\.trusted-organizations-list\s*\{[^}]*gap: 28px;[^}]*flex-shrink: 0;[^}]*min-width: 100%;[^}]*width: max-content;[^}]*padding: 0 28px 0 0;/);
     expect(css).toContain("animation: trusted-organizations-marquee 24s linear infinite");
     expect(css).toContain("from { transform: translateX(0); }");
@@ -112,7 +110,7 @@ describe("homepage trusted organizations", () => {
     expect(css).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain(".trusted-organizations-viewport { overflow: visible; }");
-    expect(css).toContain(".trusted-organizations-list[aria-hidden=\"true\"], .trusted-organizations-pause { display: none; }");
+    expect(css).toContain(".trusted-organizations-list[aria-hidden=\"true\"] { display: none; }");
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation: none;\s*transform: none;/);
   });
 
@@ -120,7 +118,7 @@ describe("homepage trusted organizations", () => {
     expect(css).toContain("background: #fff");
     expect(css).toContain("color: #000");
     expect(css).toContain("object-fit: contain");
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?@media \(max-width: 640px\)\s*\{\s*\.trusted-organizations-list\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
     expect(css).not.toContain("li:last-child");
     expect(css).not.toContain("max-width: 360px");

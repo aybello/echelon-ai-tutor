@@ -429,7 +429,7 @@ export default function FormulasWpiClass4() {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px", display: "flex", gap: 24, flexWrap: "wrap" }}>
+      <div className="formula-sidebar-layout" style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px", display: "flex", gap: 24, flexWrap: "wrap" }}>
         {/* Category tabs */}
         <div style={{ width: 220, flexShrink: 0 }}>
           <div style={{ position: "sticky", top: 24 }}>
