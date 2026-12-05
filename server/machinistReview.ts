@@ -111,7 +111,7 @@ async function verify(kind: Kind, owner: string, ticket: string) {
 // Bounded, volatile first-submission latch. No account, answers, or token in this
 // map. Unknown nonce fails CLOSED (e.g. process restart), not open for replay.
 // The digest only compares retries; all authentication/signing is done by jose.
-type Lease = { owner: string; end: number; lock?: { digest: string; accepted: number } };
+type Lease = { source?: string; owner: string; end: number; lock?: { digest: string; accepted: number } };
 const privateLeases = new Map<string, Lease>();
 const guestLeases = new Map<string, Lease>();
 function leasesFor(owner: string) { return owner.startsWith('guest:') ? guestLeases : privateLeases; }
@@ -125,7 +125,7 @@ function active(c: Fields, ticket: string) {
   const { mock } = data();
   return { status: 'active' as const, ticket, issuedAt: c.iat * 1000, deadline: c.deadline * 1000, serverNow: Date.now(), items: c.order.map(i => prompt(mock[i]!)) };
 }
-export async function startMock(owner: string) {
+export async function startMock(owner: string, source?: string) {
   data();
   const iat = now();
   const order = Array.from({ length: MOCK }, (_, i) => i);
@@ -138,9 +138,10 @@ export async function startMock(owner: string) {
   const t = now();
   const leases = leasesFor(owner);
   for (const [id, entry] of leases) if (entry.end <= t) leases.delete(id);
+  if (owner.startsWith('guest:') && source && [...leases.values()].filter(entry => entry.source === source).length >= 64) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This network has reached its four-hour mock-start limit. Resume a saved mock or try later.' });
   if (owner.startsWith('guest:') && [...leases.values()].filter(entry => entry.owner === owner).length >= 8) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This browser has reached its limit of eight mock starts in four hours. Resume a saved mock or try later.' });
   if (leases.size >= 2048) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many open private attempts.' });
-  leases.set(c.jti, { owner, end: c.deadline });
+  leases.set(c.jti, { owner, source, end: c.deadline });
   return active(c, ticket);
 }
 export async function resumeMock(owner: string, ticket: string) {

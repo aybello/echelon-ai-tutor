@@ -66,6 +66,11 @@ describe('free machinist public course', () => {
     await expect(startMock('guest:bounded-fixture')).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' });
     await expect(startMock('guest:other-bounded-fixture')).resolves.toMatchObject({ status: 'active' });
   });
+  it('bounds successful starts per network even if guest cookies rotate', async () => {
+    for (let i = 0; i < 64; i++) await startMock('guest:rotated-'+i, 'fixture-network');
+    await expect(startMock('guest:rotated-65', 'fixture-network')).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' });
+    await expect(startMock('guest:separate-network', 'other-fixture-network')).resolves.toMatchObject({ status: 'active' });
+  });
   it('keeps private administrator capacity available after the guest pool fills', async () => {
     for (let i = 0; i < 2048; i++) { try { await startMock('guest:capacity-fixture'); } catch (e) { expect(e).toMatchObject({ code: 'TOO_MANY_REQUESTS' }); break; } }
     await expect(startMock('991337')).resolves.toMatchObject({ status: 'active' });

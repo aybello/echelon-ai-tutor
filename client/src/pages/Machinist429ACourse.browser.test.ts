@@ -65,4 +65,11 @@ describe('public free machinist actual React browser',()=>{
   await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
+ it('reconciles a missed receipt over expired state before a navigation write',async()=>{await fixture(async p=>{
+  await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();
+  await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'expired',attempt:'synthetic-ticket'};sessionStorage.setItem(key,JSON.stringify(value));window.dispatchEvent(new Event('blur'));});await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByText('The server deadline passed.',{exact:false}).waitFor();
+  await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'submitted',ticket:'synthetic-receipt',attempt:'synthetic-ticket',pos:0};sessionStorage.setItem(key,JSON.stringify(value));});
+  await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();expect(await p.getByRole('button',{name:'Open submitted review',exact:true}).count()).toBe(1);
+ });});
+
 });

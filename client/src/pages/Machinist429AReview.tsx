@@ -147,10 +147,10 @@ function Desk(base: Base) {
   function save(patch: Partial<Saved>) {
     // Reconcile a receipt completed by the previous hidden Desk before any
     // navigation save can overwrite it. Explicit discard remains explicit.
-    if (!Object.prototype.hasOwnProperty.call(patch, 'mock') && current.current.mock?.kind === 'sending') {
+    if (!Object.prototype.hasOwnProperty.call(patch, 'mock') && (current.current.mock?.kind === 'sending' || current.current.mock?.kind === 'expired')) {
       try {
         const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-        if (stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) current.current = { ...current.current, mock: stored.mock };
+        if (stored.mock?.kind === 'submitted' && stored.mock.attempt === (current.current.mock.kind === 'sending' ? current.current.mock.ticket : current.current.mock.kind === 'expired' ? current.current.mock.attempt : undefined)) current.current = { ...current.current, mock: stored.mock };
       } catch { /* Keep current draft if storage is unavailable. */ }
     }
     // A delivered accepted receipt outranks any later expiry for the same attempt.
@@ -191,7 +191,7 @@ function Desk(base: Base) {
     // this subscription. Reconcile after subscribing to close that interval.
     try {
       const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-      if (current.current.mock?.kind === 'sending' && stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) {
+      if ((current.current.mock?.kind === 'sending' || current.current.mock?.kind === 'expired') && stored.mock?.kind === 'submitted' && stored.mock.attempt === (current.current.mock.kind === 'sending' ? current.current.mock.ticket : current.current.mock.kind === 'expired' ? current.current.mock.attempt : undefined)) {
         save({ mock: stored.mock });
       }
     } catch { /* Invalid or unavailable tab storage is handled by restore/save. */ }
