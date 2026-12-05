@@ -132,7 +132,7 @@ function Fresh({ api, owner, retry, publicCourse = false }: { api: Api; owner: s
     }, () => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [api, owner, scope]);
-  if (failed) return <section className={card}><p role='alert'>{publicCourse ? 'Course progress could not be verified. Reload this page to restore guest access, then try again.' : 'Private access or content could not be verified. If the account changed, reload and check sign-in.'}</p><Button onClick={retry}>Recheck access</Button></section>;
+  if (failed) return <section className={card}><p role='alert'>{publicCourse ? 'Course progress could not be verified. Reload this page to restore guest access, then try again. If this keeps happening, clear this site’s machinist_429a_guest cookie and reload. This removes access to saved mocks.' : 'Private access or content could not be verified. If the account changed, reload and check sign-in.'}</p><Button onClick={retry}>Recheck access</Button></section>;
   // No storage read or results render from cached auth.me alone.
   if (!book) return <p role='status'>{publicCourse ? 'Loading your free course…' : 'Verifying this administrator session…'}</p>;
   return <Desk api={api} catalog={book} scope={scope} publicCourse={publicCourse} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;

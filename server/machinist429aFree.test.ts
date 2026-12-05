@@ -3,7 +3,7 @@ import { SignJWT } from 'jose';
 import { machinistCourseRouter } from './routers/machinistCourseRouter';
 import { machinistReviewRouter } from './routers/machinistReviewRouter';
 import { GUEST_COOKIE } from './machinistGuest';
-import { VERSION } from './machinistReview';
+import { VERSION, startMock } from './machinistReview';
 import bank from './private/machinist429aBank.json';
 import type { TrpcContext } from './_core/context';
 const secret = 'synthetic-machinist-guest-key-32-bytes-minimum';
@@ -61,6 +61,10 @@ describe('free machinist public course', () => {
     await expect(b.caller.review({ ...b.scope, ticket: grade.ticket })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     await expect(a.caller.finish({ ...a.scope, ticket: packet.ticket, answers: answers.map(() => null) })).rejects.toMatchObject({ code: 'CONFLICT' });
   });
+  it('keeps private administrator capacity available after the guest pool fills', async () => {
+    for (let i = 0; i < 2048; i++) { try { await startMock('guest:capacity-fixture'); } catch (e) { expect(e).toMatchObject({ code: 'TOO_MANY_REQUESTS' }); break; } }
+    await expect(startMock('991337')).resolves.toMatchObject({ status: 'active' });
+  }, 15000);
   it('keeps administrator course closed to guests', async () => {
     const a = await opened(); await expect(machinistReviewRouter.createCaller(a.ctx).open(a.scope)).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });

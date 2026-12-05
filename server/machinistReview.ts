@@ -112,9 +112,11 @@ async function verify(kind: Kind, owner: string, ticket: string) {
 // map. Unknown nonce fails CLOSED (e.g. process restart), not open for replay.
 // The digest only compares retries; all authentication/signing is done by jose.
 type Lease = { end: number; lock?: { digest: string; accepted: number } };
-const leases = new Map<string, Lease>();
+const privateLeases = new Map<string, Lease>();
+const guestLeases = new Map<string, Lease>();
+function leasesFor(owner: string) { return owner.startsWith('guest:') ? guestLeases : privateLeases; }
 function lease(c: Fields) {
-  const entry = leases.get(c.jti);
+  const entry = leasesFor(c.sub).get(c.jti);
   if (!entry || entry.end !== c.deadline) throw new TRPCError({ code: 'CONFLICT', message: 'Draft is not open on this server. Discard it to restart.' });
   return entry;
 }
@@ -134,6 +136,7 @@ export async function startMock(owner: string) {
   const c = { sub: owner, iat, deadline: iat + FOUR_HOURS, jti: randomUUID(), order };
   const ticket = await sign('attempt', c);
   const t = now();
+  const leases = leasesFor(owner);
   for (const [id, entry] of leases) if (entry.end <= t) leases.delete(id);
   if (leases.size >= 2048) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many open private attempts.' });
   leases.set(c.jti, { end: c.deadline });
