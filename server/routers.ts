@@ -56,6 +56,7 @@ import { teamFlexRouter } from "./routers/teamFlexRouter";
 import { changelogRouter } from "./routers/changelogRouter";
 import { activationRouter } from "./routers/activationRouter";
 import { funnelAnalyticsRouter } from "./routers/funnelAnalyticsRouter";
+import { machinistReviewRouter } from "./routers/machinistReviewRouter";
 import { electricianReviewRouter } from "./routers/electricianReviewRouter";
 import { ceuRouter } from "./routers/ceuRouter";
 import { trainingRouter } from "./routers/trainingRouter";
@@ -197,6 +198,7 @@ export const appRouter = router({
   teamFlex: teamFlexRouter,
   activation: activationRouter,
   funnelAnalytics: funnelAnalyticsRouter,
+  machinistReview: machinistReviewRouter,
   electricianReview: electricianReviewRouter,
   training: trainingRouter,
   ceu: ceuRouter,

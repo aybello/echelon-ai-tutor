@@ -1,0 +1,130 @@
+[
+  {
+    "area": "A",
+    "title": "Common trade skills",
+    "objectives": [
+      "Interpret a drawing and plan a traceable sequence for a pump component.",
+      "Explain how material, heat treatment, lifting and inspection affect workpiece quality.",
+      "Identify maintenance, communication and safety decisions that support reliable shop work."
+    ],
+    "lesson": [
+      "Read the drawing revision, units, datums, tolerances and finish requirements before planning a pump shaft. A sketch can clarify the sequence and inspection locations. These notes are not operating instructions: actual machine operation requires qualified supervision and approved procedures. Identify hazards and required personal protective equipment through the workplace assessment.",
+      "Material grade and heat treatment affect strength, machinability and final dimensions. Confirm identification and traceability before processing, and use an approved lifting plan where the component warrants rigging. Deburring removes raised edges that can distort measurements or assembly, but must not remove material from a controlled feature.",
+      "Inspection equipment needs suitable resolution, calibration and clean contact surfaces. Machine alignment, lubrication, tooling condition and coolant condition also influence results. Record unusual measurements and communicate them to the responsible person; mentoring can use a shared drawing and observed reasoning to resolve uncertainty rather than relying on memory."
+    ],
+    "workedExample": "A shaft drawing gives a nominal diameter of 25.00 mm with a bilateral tolerance of ±0.05 mm. Limits equal nominal diameter plus or minus tolerance: 25.00 mm − 0.05 mm = 24.95 mm and 25.00 mm + 0.05 mm = 25.05 mm. As a check, each limit is 0.05 mm from nominal. Compare a reliable measurement with both limits.",
+    "takeaway": "Reliable machining starts with controlled information, suitable equipment and clear communication."
+  },
+  {
+    "area": "B",
+    "title": "Benchwork",
+    "objectives": [
+      "Interpret layout references and select suitable hand processes for a component.",
+      "Explain how filing, threading, pressing and finishing affect fit and function.",
+      "Plan inspection and refurbishment of a disassembled pump assembly."
+    ],
+    "lesson": [
+      "Layout transfers drawing dimensions from chosen reference surfaces to a workpiece. A clean, stable surface and a suitable marking tool improve visibility, but layout lines do not replace final measurement. Hand sawing can divide stock before filing brings an accessible edge closer to its specified shape and size.",
+      "A threaded hole depends on the specified thread form, pilot-hole size and material. A damaged thread may require an approved insert rather than an oversized fastener. Press fits depend on interference and component support; broaching or forming similarly requires tooling and support chosen for the material and geometry.",
+      "During pump refurbishment, record the orientation and condition of parts before disassembly. Compare shaft and bushing wear with the drawing or approved service limits, and distinguish damage from normal machining marks. Cleaning, finishing and assembly decisions should preserve functional surfaces and provide a documented basis for replacement or reuse."
+    ],
+    "workedExample": "A drawing specifies a 40.00 mm slot centre from a datum edge. A measured layout line is 39.70 mm from that edge. Layout error equals measured distance minus specified distance: 39.70 mm − 40.00 mm = −0.30 mm. The negative sign means the line is short of the specified location. As a check, adding 0.30 mm to 39.70 mm gives 40.00 mm.",
+    "takeaway": "Benchwork combines controlled hand processes with measurement and assessment of fit."
+  },
+  {
+    "area": "C",
+    "title": "Power saws",
+    "objectives": [
+      "Select a saw and blade concept appropriate to stock shape and material.",
+      "Explain how workholding, blade condition, speed and feed affect a cut.",
+      "Calculate stock allowance and diagnose common causes of an inaccurate cut."
+    ],
+    "lesson": [
+      "Saw selection depends on stock size, material and required cut shape. A horizontal band saw may suit a straight cut in bar, while a suitable vertical saw can accommodate some irregular profiles. Blade tooth geometry and pitch must suit the material and section so teeth can cut and clear chips effectively.",
+      "The workpiece needs support and restraint that remain effective throughout the cut, including the offcut. Blade guides, tension and coolant arrangements affect cut quality and blade life. Choose speed and feed from the blade maker's guidance and the machine's capabilities, then assess chip formation and blade behaviour under approved procedures.",
+      "A cut that wanders may reflect blade wear, unsuitable tooth engagement, inadequate support or an adjustment problem. An angled cut also needs an established reference and allowance for subsequent machining. Compare the result with the planned blank dimensions before deciding whether the next operation can remove the remaining material."
+    ],
+    "workedExample": "A flange blank must finish at 30.0 mm thickness, and the process plan reserves 2.0 mm total for facing. Blank thickness equals finished thickness plus allowance: 30.0 mm + 2.0 mm = 32.0 mm. As a check, removing 2.0 mm from 32.0 mm leaves 30.0 mm. The stock plan must also account separately for saw kerf when determining how much material to purchase.",
+    "takeaway": "A useful saw cut preserves the required material and produces a stable blank for later machining."
+  },
+  {
+    "area": "D",
+    "title": "Drill presses",
+    "objectives": [
+      "Plan hole-making operations and select tooling for a flange.",
+      "Explain the role of fixtures, cutting conditions and tool geometry in hole quality.",
+      "Calculate a hole-position discrepancy and identify possible causes."
+    ],
+    "lesson": [
+      "A flange hole may require several distinct features: a drilled hole, a counterbore for a fastener head, or a countersink for a tapered head. Reaming can improve a suitably prepared hole, while tapping produces an internal thread. Select each tool and sequence from the drawing, material and required accuracy.",
+      "A jig or fixture locates the work from meaningful references and resists cutting torque. A securely supported flange reduces movement that could affect both location and finish. Drill geometry, spindle speed, feed and coolant depend on material and tooling; a suitable starting choice comes from applicable manufacturer guidance rather than a universal setting.",
+      "A hole that is off location can result from layout, fixture location, tool deflection or machine condition. A rough or oversized hole may have a different cause, such as tool wear or unsuitable preparation. Inspect location and size separately so that the evidence points toward the relevant part of the process."
+    ],
+    "workedExample": "A flange drawing locates a hole centre 50.00 mm from a datum. Inspection finds it at 50.12 mm. Position discrepancy in this one direction equals measured location minus specified location: 50.12 mm − 50.00 mm = +0.12 mm. Check by adding 0.12 mm to 50.00 mm, giving 50.12 mm. Acceptance still depends on the drawing's applicable location tolerance.",
+    "takeaway": "Hole location, diameter and finish are separate requirements that need appropriate tooling and inspection."
+  },
+  {
+    "area": "E",
+    "title": "Conventional lathes",
+    "objectives": [
+      "Plan turning and hole-making operations for a shaft or bushing.",
+      "Explain how workholding, tooling and cutting conditions affect lathe results.",
+      "Calculate diameter change from radial stock removal and diagnose taper."
+    ],
+    "lesson": [
+      "A lathe produces rotational features by relating a cutting tool to a rotating workpiece. Facing establishes an end surface, while turning controls external diameter. A bushing may also require drilling, boring and reaming. The drawing determines which surfaces and datums must remain related through the sequence.",
+      "Choose a chuck, collet, centres or other suitable workholding according to geometry, access and accuracy. Long shafts may need additional support to limit deflection. Tool material and geometry, cutting speed, feed and depth of cut depend on the work material and setup rigidity, as well as the required finish.",
+      "Tapers, grooves, threads, knurls and parting features require different tool forms or relationships. An unintended taper may reflect deflection, alignment or workholding rather than a single incorrect dimension. Measure at more than one axial position and consider the pattern before attributing the result to a cause."
+    ],
+    "workedExample": "A shaft measures 30.00 mm in diameter before a planned uniform radial removal of 0.20 mm. Diameter after removal equals initial diameter minus twice the radial removal: 30.00 mm − 2 × 0.20 mm = 29.60 mm. As a check, the diameter decreases by 0.40 mm, accounting for 0.20 mm from each side. Actual inspection confirms the result.",
+    "takeaway": "Lathe accuracy depends on the relationship between rotational datums, support, tool geometry and measurement."
+  },
+  {
+    "area": "F",
+    "title": "Conventional milling machines",
+    "objectives": [
+      "Plan milling and hole-making operations from flange datums.",
+      "Explain how cutter choice, fixturing and machine condition affect accuracy.",
+      "Calculate a table travel requirement and assess its assumptions."
+    ],
+    "lesson": [
+      "Milling relates a rotating cutter to a workpiece held against selected references. A flange may require flat faces, a pocket, slots and accurately located holes. A vise or fixture must locate and support the part without distorting it, while leaving access for the planned cutter and measurement.",
+      "Cutter diameter, material and tooth geometry affect access, chip space and cutting forces. Speed and feed depend on the cutter maker's guidance, work material and machine rigidity. Milling accessories can support indexing for gears or splines; boring, reaming, countersinking and tapping may also be planned when the machine and setup are suitable.",
+      "Backlash, tool deflection and inconsistent datum contact can produce dimensional errors. For a pocket or keyway, inspect width and location independently because a cutter-size problem differs from a positioning problem. A sound plan considers cutter reach, chip clearance and the relationship between successive setups before stock is removed."
+    ],
+    "workedExample": "Two hole centres on a flange are specified at 20.00 mm and 65.00 mm from the same datum along one axis. Required centre-to-centre table travel equals the second coordinate minus the first: 65.00 mm − 20.00 mm = 45.00 mm. As a check, 20.00 mm + 45.00 mm = 65.00 mm. This assumes both coordinates use the same datum and direction.",
+    "takeaway": "Milling accuracy depends on consistent datums, suitable cutter access and control of positioning errors."
+  },
+  {
+    "area": "G",
+    "title": "Precision grinding",
+    "objectives": [
+      "Select a grinding process and wheel characteristics for a specified surface.",
+      "Explain how workholding, wheel condition and heat influence grinding quality.",
+      "Calculate grinding allowance and distinguish it from final tolerance."
+    ],
+    "lesson": [
+      "Surface grinding produces flat surfaces, while cylindrical grinding addresses external or internal rotational surfaces. Profile grinding follows a specified form, and tool grinding restores or creates cutting geometry. Honing is a separate finishing process that can improve hole geometry and surface condition when it suits the specified requirements.",
+      "Wheel abrasive, grain size, grade and bond influence cutting action and finish. Selection depends on work material, contact area and machine capability. Wheel identification, inspection and mounting must follow the manufacturer's requirements and approved procedures. Workholding and coolant delivery also influence stability, temperature and the risk of surface damage.",
+      "Dressing changes the wheel's cutting surface and can restore a useful shape or cutting action. Excessive heat may cause burn or dimensional changes, so inspect the surface and investigate the process rather than assuming a smooth appearance proves quality. Machine condition and measurement temperature also affect comparisons with tight tolerances."
+    ],
+    "workedExample": "A hardened bushing measures 40.08 mm outside diameter before grinding, and the target is 40.00 mm. Diameter allowance equals initial diameter minus target diameter: 40.08 mm − 40.00 mm = 0.08 mm. The corresponding uniform radial allowance is 0.08 mm ÷ 2 = 0.04 mm. Check: twice 0.04 mm is 0.08 mm. The drawing's tolerance determines acceptance.",
+    "takeaway": "Grinding requires controlled wheel behaviour, heat and measurement, not just a fine-looking surface."
+  },
+  {
+    "area": "H",
+    "title": "CNC machining",
+    "objectives": [
+      "Relate a CAD model and process documentation to CNC datums and tooling.",
+      "Explain program verification, transfer control and the purpose of offsets.",
+      "Calculate a coordinate from a work datum and describe checks before machining."
+    ],
+    "lesson": [
+      "A CNC process plan connects the drawing, material, workholding, tools and inspection points. A two-dimensional or three-dimensional model can define geometry for computer-aided manufacturing, but the drawing remains essential for requirements not captured by shape alone. Tool and holder selection must provide adequate reach, clearance and rigidity.",
+      "A work datum relates programmed coordinates to the secured component; tool offsets describe relevant tool dimensions or corrections. Program transfer and revision control help ensure that the intended file is used. Verification considers travel limits, fixture clearance, tool paths and machining assumptions under approved procedures before any supervised operation.",
+      "Monitoring links measurements, tool condition, chip behaviour and machine feedback to process decisions. Offset changes must be based on the applicable control and inspection procedure, not guessed corrections. An interrupted cycle requires assessment of tool position, workpiece state and the approved restart method; program optimization must preserve the drawing requirements."
+    ],
+    "workedExample": "A flange datum is at coordinate X = 0.00 mm, and a hole centre is specified 35.00 mm in the positive X direction from that datum. The hole coordinate equals datum coordinate plus displacement: 0.00 mm + 35.00 mm = X 35.00 mm. As a check, X 35.00 mm is 35.00 mm from X 0.00 mm. Verify datum selection against the drawing and setup plan.",
+    "takeaway": "CNC reliability comes from traceable geometry, verified datums, controlled revisions and informed inspection."
+  }
+]
