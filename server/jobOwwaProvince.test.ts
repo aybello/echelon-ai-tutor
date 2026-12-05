@@ -30,6 +30,15 @@ describe("OWWA full vacancy province evidence", () => {
     expect((await ingestItem("")).province).toBe("ON");
   });
   it("uses full province names only for prose, not ordinary on or ab text", async () => {
-    expect((await ingestItem("<content:encoded>Work on equipment with ab testing.</content:encoded>")).province).toBe("ON");
+    expect((await ingestItem("<content:encoded>Work on equipment with AB testing.</content:encoded>")).province).toBe("ON");
+  });
+  it("retains valid regional evidence when optional body has an invalid code point", async () => {
+    expect((await ingestItem("<content:encoded><![CDATA[Work in Alberta. &#x110000;]]></content:encoded>")).province).toBe("AB");
+  });
+  it("does not erase province between encoded literal comparison signs", async () => {
+    expect((await ingestItem("<content:encoded><![CDATA[Travel &lt;10% in Alberta; lifting &gt;20 kg.]]></content:encoded>")).province).toBe("AB");
+  });
+  it("ignores province names in markup attributes", async () => {
+    expect((await ingestItem('<content:encoded><![CDATA[<p title="Ontario">Work in Alberta.</p>]]></content:encoded>')).province).toBe("AB");
   });
 });
