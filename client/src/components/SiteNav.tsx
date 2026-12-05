@@ -321,7 +321,7 @@ export default function SiteNav({
 
       {sharedFormula && (
         <div className="echelon-course-bar">
-          <div className="echelon-course-identity">
+          <div className="echelon-course-identity echelon-shared-formula-identity">
             <Sigma size={16} aria-hidden="true" />
             <span>Shared formula resource</span>
             <small>Open Formulas from your course to see its study tools.</small>

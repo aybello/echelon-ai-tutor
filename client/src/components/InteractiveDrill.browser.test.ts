@@ -211,6 +211,8 @@ describe("InteractiveDrill in an isolated browser", () => {
     await expectFeedback(page, "Synthetic yes explanation.");
     expect(await feedback(page).evaluate(el => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Tab");
+    expect(await button(page, "Pause automatic next").evaluate(el => el === document.activeElement)).toBe(true);
+    await page.keyboard.press("Tab");
     expect(await button(page, "Next activity →").evaluate(el => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Enter");
     const second = page.getByRole("heading", { name: "Synthetic swipe two", exact: true });
@@ -696,6 +698,8 @@ describe("InteractiveDrill in an isolated browser", () => {
     expect(await page.getByText(/Correct: 1\/1/).count()).toBe(1);
     await feedback(page).focus();
     await page.keyboard.press("Tab");
+    expect(await button(page, "Pause automatic next").evaluate(el => el === document.activeElement)).toBe(true);
+    await page.keyboard.press("Tab");
     expect(await button(page, "Next →").evaluate(el => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Enter");
     expect(await page.getByRole("heading", { name: "Synthetic swipe two" }).evaluate(el => el === document.activeElement)).toBe(true);
@@ -712,6 +716,7 @@ describe("InteractiveDrill in an isolated browser", () => {
     await button(page, "Start 30-second round").click();
     await page.clock.fastForward(1250);
     await button(page, "Yes").click();
+    await button(page, "Pause automatic next").click();
     await page.clock.fastForward(60_000);
     await expectFeedback(page, "Synthetic yes explanation.");
     expect(await page.getByText(/Time: 29s · Correct: 1\/1/).count()).toBe(1);

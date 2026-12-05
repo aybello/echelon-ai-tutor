@@ -95,3 +95,29 @@
 @media (max-width: 640px) {
   .practice-quick-links .practice-mode-shortcut { white-space: nowrap; min-height: 36px; padding: 0 12px; font-size: 13px; }
 }
+
+/* Let small screens scroll naturally without covering answers with actions. */
+@media (max-width: 900px) {
+  .practice-screen.learning-redesign { height: auto; min-height: 100dvh; overflow: visible; display: block; }
+  .practice-screen.learning-redesign .practice-screen-main,
+  .practice-screen.learning-redesign .practice-content { overflow: visible; min-height: auto; }
+  .practice-screen.learning-redesign .practice-header { max-height: none; overflow: visible; padding: 10px 12px; }
+  .practice-screen.learning-redesign .practice-title-row h1 { font-size: 20px; margin: 3px 0; }
+  .practice-screen.learning-redesign .practice-title-row p { font-size: 12px; margin: 3px 0; }
+  .practice-screen.learning-redesign .practice-session-stats { font-size: 12px; margin: 6px 0; gap: 10px; }
+  .practice-screen.learning-redesign .practice-content { padding: 12px 12px 24px; }
+  .practice-screen.learning-redesign .practice-primary-actions,
+  .practice-screen.learning-redesign .qs-action-row { position: static; bottom: auto; }
+  .practice-screen.learning-redesign .practice-session-options .qs-mode-bar-wrap {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; overflow: visible !important; width: 100%;
+  }
+  .practice-screen.learning-redesign .practice-session-options :is(.qs-mode-card, .qs-mode-settings-btn) {
+    width: 100%; min-width: 0 !important; min-height: 44px; white-space: normal !important; padding: 8px !important;
+  }
+  .practice-screen.learning-redesign .qs-mode-card-label { white-space: normal; overflow-wrap: anywhere; }
+  .practice-screen.learning-redesign .qs-mode-card-icon { flex-shrink: 0; }
+  .practice-screen.learning-redesign .qs-question-card { padding: 18px 14px !important; }
+  .practice-screen.learning-redesign [data-testid="practice-question"] { font-size: 16px !important; }
+  .practice-screen.learning-redesign .practice-tutor-slot { height: min(70dvh, 600px); }
+  .study-mock-workspace .mes-nav-btns { position: static; bottom: auto; }
+}

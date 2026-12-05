@@ -431,7 +431,7 @@ export default function FormulasWpiClass4Ww() {
                   {section.category}
                 </h2>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))", gap: 16 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 380px), 1fr))", gap: 16 }}>
                 {section.cards.map((card) => (
                   <div key={card.title} style={{
                     background: "#fff", borderRadius: 14, padding: "20px",

@@ -580,3 +580,17 @@ img {
     will-change: auto !important;
   }
 }
+
+/* Shared formula identities wrap their full context instead of widening phones. */
+@media (max-width: 720px) {
+  .echelon-course-identity.echelon-shared-formula-identity { height: auto; min-height: 30px; flex-wrap: wrap; padding-block: 6px; }
+  .echelon-course-identity.echelon-shared-formula-identity small { flex: 0 0 100%; min-width: 0; margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
+  .formula-sidebar-layout { flex-direction: column; align-items: stretch; }
+  .formula-sidebar-layout > div { width: 100% !important; min-width: 0; }
+}
+
+@media (max-width: 380px) {
+  /* Pricing remains in the existing mobile menu, leaving room for sign-in. */
+  .echelon-site-header .echelon-nav-actions > .echelon-pricing-link { display: none; }
+}
+.formula-expression { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

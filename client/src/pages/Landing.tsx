@@ -346,7 +346,7 @@ export default function Landing() {
             <div><strong>Support</strong><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
           </div>
         </div>
-        <div className="homepage-footer-bottom"><span>© {new Date().getFullYear()} Echelon Institute. All rights reserved.</span><span>Independent preparation provider. Confirm current requirements with your certifying authority. Not affiliated with MOECP, OWWCO, EOCP, WPI, ABC, or any state certifying authority.</span></div>
+        <div className="homepage-footer-bottom"><span>© {new Date().getFullYear()} Echelon Institute. All rights reserved.</span></div>
       </footer>
     </div>
   );

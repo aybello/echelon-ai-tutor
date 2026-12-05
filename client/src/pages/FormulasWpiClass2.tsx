@@ -619,7 +619,7 @@ export default function FormulasWpiClass2() {
       </div>
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 16px" }}>
-        <div style={{ display: "flex", gap: 24, flexWrap: "wrap" as const }}>
+        <div className="formula-sidebar-layout" style={{ display: "flex", gap: 24, flexWrap: "wrap" as const }}>
 
           {/* ── Sidebar ──────────────────────────────────────────────────── */}
           <div style={{ width: 220, flexShrink: 0 }}>

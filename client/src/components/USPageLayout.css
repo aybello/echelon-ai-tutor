@@ -351,6 +351,7 @@
 }
 
 .us-program {
+  overflow-wrap: anywhere;
   margin-bottom: 20px;
   border-left: 4px solid var(--us-navy);
 }

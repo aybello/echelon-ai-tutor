@@ -225,6 +225,27 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
   const focusFeedback = useRef(false);
   const swipeStart = useRef<{ id: number; x: number; y: number; element: HTMLDivElement } | null>(null);
   const valid = isValidExample(example);
+  const nextRef = useRef(onNext);
+  nextRef.current = onNext;
+  const navigatedRef = useRef(false);
+  const [autoPaused, setAutoPaused] = useState(false);
+  const advance = () => {
+    if (navigatedRef.current) return;
+    navigatedRef.current = true;
+    nextRef.current();
+  };
+  useEffect(() => {
+    if (example.mode !== "rapid-swipe" || !answered || index + 1 >= count || autoPaused || typeof document === "undefined") return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      globalThis.clearTimeout(timer);
+      if (!document.hidden) timer = globalThis.setTimeout(advance, 900);
+    };
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => { globalThis.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
+  }, [answered, autoPaused, example.mode, index, count]);
+
 
   useEffect(() => {
     let mounted = true;
@@ -478,12 +499,13 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
         <div ref={feedbackRef} tabIndex={-1} className="interactive-drill__feedback-region" role="status" aria-live="polite" aria-atomic="true">
           {feedback && <div className={`interactive-drill__feedback ${feedback.correct ? "is-correct" : "is-incorrect"}`}><strong>{feedback.correct ? "Correct" : "Not quite"}</strong><span>{feedback.text}</span></div>}
         </div>
+        {example.mode === "rapid-swipe" && answered && index + 1 < count && <button type="button" className="interactive-drill__secondary" aria-pressed={autoPaused} onClick={() => setAutoPaused(value => !value)}>{autoPaused ? "Resume automatic next" : "Pause automatic next"}</button>}
         <div className="interactive-drill__controls">
-          <button type="button" className="interactive-drill__secondary" disabled={index === 0} onClick={onPrevious}>Previous</button>
+          <button type="button" className="interactive-drill__secondary" disabled={index === 0} onClick={() => { navigatedRef.current = true; onPrevious(); }}>Previous</button>
           {index + 1 < count ? (
             <button type="button" className="interactive-drill__primary" title={!answered ? "Continue without answering this activity" : undefined} onClick={() => {
               if (!answeredRef.current && !answered) onActivity?.({ action: "item_skipped", itemId: example.id });
-              onNext();
+              advance();
             }}>Next activity →</button>
           ) : (
             <button type="button" className="interactive-drill__primary" onClick={onNewRound ?? onRestart}>{onNewRound ? "Next round →" : "Start again"}</button>
@@ -612,6 +634,20 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
     setLastAnswer(null);
     setPhase("answer");
   };
+  const [autoPaused, setAutoPaused] = useState(false);
+  const nextRef = useRef(next);
+  nextRef.current = next;
+  useEffect(() => {
+    if (phase !== "feedback" || autoPaused) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      globalThis.clearTimeout(timer);
+      if (!document.hidden) timer = globalThis.setTimeout(() => nextRef.current(), 900);
+    };
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => { globalThis.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
+  }, [phase, answers.length, autoPaused]);
   useLayoutEffect(() => {
     // The first heading is focused on entry; later cards receive focus after Next.
     if (phase === "answer" && answers.length > 0) promptRef.current?.focus();
@@ -679,7 +715,7 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
           </li>)}</ol></>}
           <button type="button" className="interactive-drill__primary" onClick={onExit}>Back to practice</button>
         </> : <>
-          <p className="interactive-drill__instruction">Swipe/keys: ← No · Yes →. Buttons work too. Explanations pause; Next continues. Statements repeat. Course-tab return rechecks access and resets the round.</p>
+          <p className="interactive-drill__instruction">Swipe/keys: ← No · Yes →. Buttons work too. The next statement appears automatically after feedback. Statements repeat.</p>
           <>
             <h3 ref={promptRef} tabIndex={-1}>{current.prompt}</h3>
             {current.instruction && <p>{current.instruction}</p>}
@@ -691,8 +727,9 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
             </div>
           </>
           <div ref={feedbackRef} tabIndex={-1} role="status" aria-live="polite" aria-atomic="true" className="interactive-drill__feedback-region">
-            {lastAnswer && <div className={`interactive-drill__feedback ${lastAnswer.correct ? "is-correct" : "is-incorrect"}`}><strong>{lastAnswer.correct ? "Correct" : "Not quite"}</strong><span>Correct answer: {lastAnswer.example.correctAnswer ? "Yes" : "No"}. {lastAnswer.example.explanation}</span><span>Timer paused. Choose Next to continue.</span></div>}
+            {lastAnswer && <div className={`interactive-drill__feedback ${lastAnswer.correct ? "is-correct" : "is-incorrect"}`}><strong>{lastAnswer.correct ? "Correct" : "Not quite"}</strong><span>Correct answer: {lastAnswer.example.correctAnswer ? "Yes" : "No"}. {lastAnswer.example.explanation}</span><span>{autoPaused ? "Automatic next paused." : "Next statement follows automatically."}</span></div>}
           </div>
+          {phase === "feedback" && <button type="button" className="interactive-drill__secondary" aria-pressed={autoPaused} onClick={() => setAutoPaused(value => !value)}>{autoPaused ? "Resume automatic next" : "Pause automatic next"}</button>}
           {phase === "feedback" && <button type="button" className="interactive-drill__primary interactive-drill__round-next" onClick={event => { if (event.detail <= 1) next(); }}>Next →</button>}
           <button type="button" className="interactive-drill__secondary interactive-drill__round-end" onClick={() => { if (clock.current.phase === "answer") settleClock(); finish(); }}>End round</button>
         </>}
