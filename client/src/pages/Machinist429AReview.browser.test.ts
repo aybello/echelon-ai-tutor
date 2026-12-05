@@ -56,4 +56,8 @@ describe('private machinist actual React browser',()=>{
   await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
+ it('allows administrator practice choices to be revised after grading',async()=>{await fixture(async p=>{
+  await p.getByRole('button',{name:'Open section practice',exact:true}).click();await p.getByRole('radio').first().check();await p.getByRole('button',{name:'Check practice answer',exact:true}).click();await p.getByText('Answer:',{exact:false}).last().waitFor();expect(await p.getByRole('radio').nth(1).isEnabled()).toBe(true);
+ });});
+
 });

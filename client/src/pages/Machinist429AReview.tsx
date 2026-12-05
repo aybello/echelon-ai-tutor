@@ -33,12 +33,12 @@ const draft = z.union([
   z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
 ]);
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
-  pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
+  practiceModule: z.enum(['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).default('all'), pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
 type Saved = z.infer<typeof snapshot>;
 type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
 type Board = Base & { saved: Saved; save: (patch: Partial<Saved>) => void; retainReceipt: (attempt: string, receipt: string) => void };
 function restore(slot: string, book: Catalog, publicCourse = false) {
-  const empty: Saved = { page: publicCourse ? 'practice' : 'home', area: book.lessons[0]!.area, pid: '', seen: [], mock: null };
+  const empty: Saved = { page: publicCourse ? 'practice' : 'home', area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
   try {
     const raw = sessionStorage.getItem(slot);
     if (raw === null) return { value: empty, warning: '' };
@@ -262,7 +262,7 @@ function LegacyPractice(b: Board) {
 }
 function Practice(b: Board) {
   const { catalog: book, saved: s, save } = b;
-  const [module, setModule] = useState('all');
+  const module = s.practiceModule;
   const list = book.practice.filter(q => module === 'all' || q.area === module);
   const at = Math.max(0, list.findIndex(q => q.id === s.pid));
   const q = list[at]!;
@@ -278,8 +278,7 @@ function Practice(b: Board) {
     <div className='flex flex-wrap items-center justify-between gap-2'><h2 className='text-xl font-semibold'>Practice Quiz</h2><span className='text-sm text-slate-600'>{seen.size} / 115 answered</span></div>
     <label className='block'>Module<select aria-label='Module' className={select} value={module} onChange={e => {
       const area = e.target.value;
-      setModule(area);
-      save({ pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(area === 'all' ? {} : { area: area as Saved['area'] }) });
+      save({ practiceModule: area as Saved['practiceModule'], pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(area === 'all' ? {} : { area: area as Saved['area'] }) });
     }}><option value='all'>All modules</option>{book.lessons.map(l => <option key={l.area} value={l.area}>{l.title}</option>)}</select></label>
     <p className='text-sm text-slate-600'>Question {at + 1} of {list.length} · {q.topic}</p>
     <PracticeItem key={q.id} b={b} q={q} />
@@ -303,7 +302,7 @@ function PracticeItem({ b, q }: { b: Board; q: Prompt }) {
   }
   return <div className='space-y-3'>
     <h3 className='font-semibold'>Task {q.task} · {q.topic}</h3>
-    <Options q={q} value={pick} locked={busy || fb !== null} choose={i => { setPick(i); setFeedback(null); }} />
+    <Options q={q} value={pick} locked={busy || (!!b.publicCourse && fb !== null)} choose={i => { setPick(i); setFeedback(null); }} />
     <Button disabled={busy || pick === null || fb !== null} onClick={answer}>{b.publicCourse ? "Confirm Answer" : "Check practice answer"}</Button>
     <Notice busy={busy} error={error} />
     {fb && <div role='status' className='rounded-md bg-blue-50 p-3'><strong>{fb.correct ? 'Correct.' : 'Not correct.'} Answer: {q.options[fb.key]}</strong><p>{fb.explanation}</p>{fb.steps.length > 0 && <ol className='list-decimal pl-5'>{fb.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>}</div>}

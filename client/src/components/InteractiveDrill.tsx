@@ -195,7 +195,7 @@ interface ActivityProps {
   index: number;
   count: number;
   onPrevious: () => void;
-  onNext: () => void;
+  onNext: (focus?: boolean) => void;
   onRestart: () => void;
   onNewRound?: () => void;
   onStartRound: () => void;
@@ -229,17 +229,17 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
   nextRef.current = onNext;
   const navigatedRef = useRef(false);
   const [autoPaused, setAutoPaused] = useState(false);
-  const advance = () => {
+  const advance = (automatic = false) => {
     if (navigatedRef.current) return;
     navigatedRef.current = true;
-    nextRef.current();
+    nextRef.current(!automatic || !!feedbackRef.current?.closest("section")?.contains(document.activeElement));
   };
   useEffect(() => {
     if (example.mode !== "rapid-swipe" || !answered || index + 1 >= count || autoPaused || typeof document === "undefined") return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
       globalThis.clearTimeout(timer);
-      if (!document.hidden) timer = globalThis.setTimeout(advance, 900);
+      if (!document.hidden) timer = globalThis.setTimeout(() => advance(true), 900);
     };
     schedule();
     document.addEventListener("visibilitychange", schedule);
@@ -536,6 +536,8 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
   const titleId = useId();
   const swipeStart = useRef<{ id: number; x: number; y: number; element: HTMLDivElement } | null>(null);
   const current = phase === "feedback" && lastAnswer ? lastAnswer.example : examples[answers.length % examples.length];
+  const transitionPending = useRef(false);
+  const focusNextPrompt = useRef(true);
   const currentItem = useRef(current.id);
   currentItem.current = current.id;
 
@@ -610,7 +612,7 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
 
   const choose = (choice: boolean) => {
     const state = clock.current;
-    if (state.phase !== "answer" || document.hidden || state.started === null) return;
+    if (transitionPending.current || state.phase !== "answer" || document.hidden || state.started === null) return;
     if (settleClock() <= 0) { finish(true); return; }
     state.phase = "feedback";
     state.started = null;
@@ -626,11 +628,11 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
     setLastAnswer(result);
     setPhase("feedback");
   };
-  const next = () => {
+  const next = (automatic = false) => {
     const state = clock.current;
-    if (state.phase !== "feedback") return;
-    state.phase = "answer";
-    state.started = document.hidden ? null : performance.now();
+    if (state.phase !== "feedback" || transitionPending.current) return;
+    transitionPending.current = true;
+    focusNextPrompt.current = !automatic || !!feedbackRef.current?.closest("section")?.contains(document.activeElement);
     setLastAnswer(null);
     setPhase("answer");
   };
@@ -642,15 +644,20 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
       globalThis.clearTimeout(timer);
-      if (!document.hidden) timer = globalThis.setTimeout(() => nextRef.current(), 900);
+      if (!document.hidden) timer = globalThis.setTimeout(() => nextRef.current(true), 900);
     };
     schedule();
     document.addEventListener("visibilitychange", schedule);
     return () => { globalThis.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
   }, [phase, answers.length, autoPaused]);
   useLayoutEffect(() => {
-    // The first heading is focused on entry; later cards receive focus after Next.
-    if (phase === "answer" && answers.length > 0) promptRef.current?.focus();
+    // Re-enable input only after the new prompt and handlers have committed.
+    if (phase === "answer" && transitionPending.current && clock.current.phase !== "finished") {
+      transitionPending.current = false;
+      clock.current.phase = "answer";
+      clock.current.started = document.hidden ? null : performance.now();
+      if (focusNextPrompt.current) promptRef.current?.focus();
+    }
   }, [phase, answers.length]);
   const onSwipeStart = (event: PointerEvent<HTMLDivElement>) => {
     if (clock.current.phase !== "answer" || document.hidden || swipeStart.current || !event.isPrimary || event.button !== 0 || (event.pointerType !== "touch" && event.pointerType !== "pen")) return;
@@ -830,8 +837,8 @@ export function InteractiveDrill({ examples, className, selectedMode, onModeChan
     setAttempt(value => value + 1);
     onModeChange?.(mode);
   };
-  const changeIndex = (next: number) => {
-    headingFocusRequested.current = true;
+  const changeIndex = (next: number, focus = true) => {
+    headingFocusRequested.current = focus;
     setRequestedIndex(next);
     setAttempt(value => value + 1);
   };
@@ -855,7 +862,7 @@ export function InteractiveDrill({ examples, className, selectedMode, onModeChan
           {renewingDelivery ? <p className="interactive-drill__empty" role="status">Loading your practice round…</p> : !example ? <p className="interactive-drill__empty" role="status">No practice activities are available yet.</p> : round && activeMode?.id === "rapid-swipe" && timerSeconds !== null ? (
             <RapidSwipeRound key={JSON.stringify([modeExamples, timerSeconds])} timerSeconds={timerSeconds} onResult={result} onActivity={activity} onComplete={() => { completePlay(); finishActivity(); }} saveNote={saveNote} examples={modeExamples.filter((item): item is RapidSwipeExample => item.mode === "rapid-swipe")} onExit={exitTimedRound} />
           ) : (
-            <Activity key={`${selectedMode ?? activeMode?.id}-${example.id}-${attempt}-${timerSeconds}`} timerSeconds={timerSeconds} example={example} index={index} count={modeExamples.length} onPrevious={() => changeIndex(index - 1)} onNext={() => changeIndex(index + 1)} onRestart={leaveUntimedRound} onNewRound={onNewRound ? leaveUntimedRound : undefined} onResult={result} onActivity={activity} saveNote={saveNote} onStartRound={() => { resetPlay(true); setRound(true); }} focusHeadingIfRequested={focusHeadingIfRequested} />
+            <Activity key={`${selectedMode ?? activeMode?.id}-${example.id}-${attempt}-${timerSeconds}`} timerSeconds={timerSeconds} example={example} index={index} count={modeExamples.length} onPrevious={() => changeIndex(index - 1)} onNext={focus => changeIndex(index + 1, focus)} onRestart={leaveUntimedRound} onNewRound={onNewRound ? leaveUntimedRound : undefined} onResult={result} onActivity={activity} saveNote={saveNote} onStartRound={() => { resetPlay(true); setRound(true); }} focusHeadingIfRequested={focusHeadingIfRequested} />
           )}
         </div>
     </div>

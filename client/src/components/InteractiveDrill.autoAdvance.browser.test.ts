@@ -296,4 +296,17 @@ describe("InteractiveDrill rapid-swipe automatic advancement in Chromium", () =>
     expect(await results(page)).toEqual([resultFor("auto-one", true)]);
     expect(await page.locator(".interactive-drill__review li").count()).toBe(1);
   }, { timed: true }));
+  it.each([false, true])("does not steal external focus on automatic next (timed %s)", async timed => withDrill(async page => {
+    if(timed) await button(page, "Start 30-second round").press("Enter");
+    await button(page, "Yes").press("Enter"); await expectFeedback(page, "Synthetic first explanation.");
+    await button(page, "Outside drill").focus(); await tick(page, 950);
+    await heading(page, "Synthetic auto two"); expect(await button(page, "Outside drill").evaluate(x=>x===document.activeElement)).toBe(true);
+  }, {timed}));
+  it("rejects an arrow key between automatic transition and next prompt commit", async () => withDrill(async page => {
+    await button(page, "Start 30-second round").press("Enter");
+    await page.evaluate(()=>{const original=globalThis.setTimeout;globalThis.setTimeout=((fn:any, delay:any,...args:any[])=>original(()=>{fn(...args);if(delay===900) document.querySelector('section.interactive-drill__activity')?.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));},delay)) as any;});
+    await button(page, "Yes").press("Enter"); await expectFeedback(page, "Synthetic first explanation."); await tick(page,950);
+    await heading(page, "Synthetic auto two"); expect(await results(page)).toEqual([resultFor("auto-one",true)]);
+  }, {timed:true}));
+
 });

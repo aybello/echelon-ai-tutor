@@ -594,3 +594,6 @@ img {
   .echelon-site-header .echelon-nav-actions > .echelon-pricing-link { display: none; }
 }
 .formula-expression { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+/* Long state-resource URLs must wrap without widening phone pages. */
+.us-program { overflow-wrap: anywhere; }

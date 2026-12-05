@@ -87,4 +87,10 @@ describe('public free machinist actual React browser',()=>{
   await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();expect(await p.getByRole('button',{name:'Open submitted review',exact:true}).count()).toBe(1);
  });});
 
+ it('retains the selected module after blur and access recheck',async()=>{await fixture(async p=>{
+  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByLabel('Module',{exact:true}).selectOption('B');
+  await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();
+  await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('B');await p.getByText('Question 1 of 15',{exact:false}).waitFor();
+ },'none');});
+
 });
