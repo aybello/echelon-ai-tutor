@@ -9,16 +9,16 @@ import type { TrpcContext } from './_core/context';
 const secret = 'synthetic-machinist-guest-key-32-bytes-minimum';
 beforeAll(() => { vi.stubEnv('JWT_SECRET', secret); });
 afterAll(() => vi.unstubAllEnvs());
-function browser(cookie = '') {
+function browser(cookie = '', ip = '192.0.2.1') {
   const headers = new Map<string, unknown>();
   const cookies: { name: string; value: string; options: Record<string, unknown> }[] = [];
-  const ctx = { user: null, req: { protocol: 'https', headers: { cookie }, ip: '192.0.2.1', get: () => 'same-fixture-agent' }, res: { setHeader: (k: string, v: unknown) => headers.set(k, v), cookie: (name: string, value: string, options: Record<string, unknown>) => cookies.push({ name, value, options }) } } as unknown as TrpcContext;
+  const ctx = { user: null, req: { protocol: 'https', headers: { cookie }, ip, get: () => 'same-fixture-agent' }, res: { setHeader: (k: string, v: unknown) => headers.set(k, v), cookie: (name: string, value: string, options: Record<string, unknown>) => cookies.push({ name, value, options }) } } as unknown as TrpcContext;
   return { caller: machinistCourseRouter.createCaller(ctx), ctx, cookies, headers };
 }
-async function opened() {
+async function opened(ip?: string) {
   const first = browser(); const book = await first.caller.open({ owner: '', version: VERSION });
   const cookie = `${GUEST_COOKIE}=${first.cookies[0]!.value}`;
-  return { ...browser(cookie), book, issued: first.cookies[0]!, cookie, scope: { owner: book.owner, version: VERSION } as const };
+  return { ...browser(cookie, ip), book, issued: first.cookies[0]!, cookie, scope: { owner: book.owner, version: VERSION } as const };
 }
 describe('free machinist public course', () => {
   it('opens anonymously with exact 115 prompts, eight lessons, no keys or mock prompts', async () => {
@@ -70,6 +70,18 @@ describe('free machinist public course', () => {
     for (let i = 0; i < 64; i++) await startMock('guest:rotated-'+i, 'fixture-network');
     await expect(startMock('guest:rotated-65', 'fixture-network')).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' });
     await expect(startMock('guest:separate-network', 'other-fixture-network')).resolves.toMatchObject({ status: 'active' });
+  });
+  it('enforces network admission through the public router across fresh cookies', async () => {
+    async function source(ip: string) {
+      return opened(ip);
+    }
+    for (let i = 0; i < 64; i++) {
+      const b = await source('192.0.2.64'); await b.caller.start(b.scope);
+    }
+    const blocked = await source('192.0.2.64');
+    await expect(blocked.caller.start(blocked.scope)).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' });
+    const separate = await source('192.0.2.65');
+    await expect(separate.caller.start(separate.scope)).resolves.toMatchObject({ status: 'active' });
   });
   it('keeps private administrator capacity available after the guest pool fills', async () => {
     for (let i = 0; i < 2048; i++) { try { await startMock('guest:capacity-fixture'); } catch (e) { expect(e).toMatchObject({ code: 'TOO_MANY_REQUESTS' }); break; } }
