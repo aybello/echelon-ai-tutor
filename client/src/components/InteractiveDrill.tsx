@@ -722,7 +722,7 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
           </li>)}</ol></>}
           <button type="button" className="interactive-drill__primary" onClick={onExit}>Back to practice</button>
         </> : <>
-          <p className="interactive-drill__instruction">Swipe/keys: ← No · Yes →. Buttons work too. The next statement appears automatically after feedback. Statements repeat.</p>
+          <p className="interactive-drill__instruction">Swipe or use ← No / Yes →. Statements repeat.</p>
           <>
             <h3 ref={promptRef} tabIndex={-1}>{current.prompt}</h3>
             {current.instruction && <p>{current.instruction}</p>}
@@ -734,7 +734,7 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
             </div>
           </>
           <div ref={feedbackRef} tabIndex={-1} role="status" aria-live="polite" aria-atomic="true" className="interactive-drill__feedback-region">
-            {lastAnswer && <div className={`interactive-drill__feedback ${lastAnswer.correct ? "is-correct" : "is-incorrect"}`}><strong>{lastAnswer.correct ? "Correct" : "Not quite"}</strong><span>Correct answer: {lastAnswer.example.correctAnswer ? "Yes" : "No"}. {lastAnswer.example.explanation}</span><span>{autoPaused ? "Automatic next paused." : "Next statement follows automatically."}</span></div>}
+            {lastAnswer && <div className={`interactive-drill__feedback ${lastAnswer.correct ? "is-correct" : "is-incorrect"}`}><strong>{lastAnswer.correct ? "Correct" : "Not quite"}</strong><span>Correct answer: {lastAnswer.example.correctAnswer ? "Yes" : "No"}. {lastAnswer.example.explanation}</span></div>}
           </div>
           {phase === "feedback" && <button type="button" className="interactive-drill__secondary" aria-pressed={autoPaused} onClick={() => setAutoPaused(value => !value)}>{autoPaused ? "Resume automatic next" : "Pause automatic next"}</button>}
           {phase === "feedback" && <button type="button" className="interactive-drill__primary interactive-drill__round-next" onClick={event => { if (event.detail <= 1) next(); }}>Next →</button>}
