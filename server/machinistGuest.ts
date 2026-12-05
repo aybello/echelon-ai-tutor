@@ -3,6 +3,7 @@ import type { Request, Response } from 'express';
 import { TRPCError } from '@trpc/server';
 import { jwtVerify, SignJWT } from 'jose';
 import { getSessionCookieOptions } from './_core/cookies';
+import { courseSigningKey } from './machinistSigningKey';
 
 export const GUEST_COOKIE = 'machinist_429a_guest';
 const ISSUER = 'echelon:machinist-429a:guest';
@@ -13,12 +14,7 @@ const LIFE = 30 * 86400;
 const subject = /^guest:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 function signingKey() {
-  const secret = process.env.JWT_SECRET;
-  const bytes = new TextEncoder().encode(secret ?? '');
-  if (!secret?.trim() || bytes.byteLength < 32) {
-    throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Course identity is unavailable.' });
-  }
-  return bytes;
+  return courseSigningKey('guest', () => new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Course identity is unavailable.' }));
 }
 
 function cookieValue(req: Request) {

@@ -4,6 +4,7 @@ import { errors, jwtVerify, SignJWT, type JWTPayload } from 'jose';
 import { z } from 'zod';
 import bankJson from './private/machinist429aBank.json';
 import lessonsJson from './private/machinist429aLessons.json';
+import { courseSigningKey } from './machinistSigningKey';
 
 export const VERSION = '429a-2026-12-v1';
 const AREAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
@@ -65,11 +66,7 @@ type Kind = 'attempt' | 'receipt';
 const audience = (kind: Kind) => `${ISSUER}:${VERSION}:${kind}`;
 const now = () => Math.floor(Date.now() / 1000);
 function signingKey() {
-  const secret = process.env.JWT_SECRET;
-  if (!secret?.trim()) throw noKey();
-  const bytes = new TextEncoder().encode(secret);
-  if (bytes.byteLength < 32) throw noKey();
-  return bytes;
+  return courseSigningKey('mock', noKey);
 }
 function noKey() { return new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Private mock signing is unavailable.' }); }
 function invalidTicket() { return new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid or unavailable private ticket.' }); }
