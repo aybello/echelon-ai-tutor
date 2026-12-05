@@ -36,7 +36,7 @@ const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.
   pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
 type Saved = z.infer<typeof snapshot>;
 type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void };
-type Board = Base & { saved: Saved; save: (patch: Partial<Saved>) => void };
+type Board = Base & { saved: Saved; save: (patch: Partial<Saved>) => void; retainReceipt: (attempt: string, receipt: string) => void };
 function restore(slot: string, book: Catalog) {
   const empty: Saved = { page: 'home', area: book.lessons[0]!.area, pid: '', seen: [], mock: null };
   try {
@@ -61,17 +61,18 @@ function useCall(denied: () => void) {
     lifetime.current = Symbol();
     return () => { lifetime.current = null; };
   }, []);
-  async function run<T>(request: () => Promise<T>, accept: (value: T) => void) {
+  async function run<T>(request: () => Promise<T>, accept: (value: T, started: number) => void) {
     const tag = lifetime.current;
     if (!tag || pending.current) return;
     pending.current = true; setBusy(true); setError('');
     try {
+      const started = performance.now();
       const value = await request();
-      if (lifetime.current === tag) accept(value);
+      if (lifetime.current === tag) accept(value, started);
     } catch (e) {
-      if (lifetime.current !== tag) return;
       const code = e instanceof TRPCClientError ? e.data?.code : undefined;
       if (code === 'FORBIDDEN' || code === 'UNAUTHORIZED') denied();
+      else if (lifetime.current !== tag) return;
       else if (code === 'BAD_REQUEST' || code === 'CONFLICT') setError('Request not accepted. Check the selection. If a saved mock is unavailable, discard it to start again.');
       else setError('The private service did not complete the request. Check the connection and retry.');
     } finally {
@@ -120,6 +121,8 @@ function Fresh({ api, owner, retry }: { api: Api; owner: string; retry: () => vo
   const scope = useMemo<Scope>(() => ({ owner, version: VERSION }), [owner]);
   const [book, setBook] = useState<Catalog | null>(null);
   const [failed, setFailed] = useState(false);
+  const alive = useRef(false);
+  useLayoutEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   useEffect(() => {
     const controller = new AbortController();
     api.open.mutate(scope, { signal: controller.signal }).then(value => {
@@ -132,7 +135,7 @@ function Fresh({ api, owner, retry }: { api: Api; owner: string; retry: () => vo
   if (failed) return <section className={card}><p role='alert'>Private access or content could not be verified. If the account changed, reload and check sign-in.</p><Button onClick={retry}>Recheck access</Button></section>;
   // No storage read or results render from cached auth.me alone.
   if (!book) return <p role='status'>Verifying this administrator session…</p>;
-  return <Desk api={api} catalog={book} scope={scope} denied={() => { setBook(null); setFailed(true); }} />;
+  return <Desk api={api} catalog={book} scope={scope} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;
 }
 function Desk(base: Base) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
@@ -148,7 +151,20 @@ function Desk(base: Base) {
     try { sessionStorage.setItem(slot, JSON.stringify(value)); }
     catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); }
   }
-  const board = { ...base, saved, save };
+  const mounted = useRef(false);
+  useLayoutEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  function retainReceipt(attempt: string, receipt: string) {
+    // Retain only the opaque receipt, not private content or a computed score.
+    // Storage is actor/version scoped, and rendering still requires fresh open.
+    try {
+      const value = mounted.current ? current.current : snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
+      if (value.mock?.kind !== 'sending' || value.mock.ticket !== attempt) return;
+      const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, pos: 0 };
+      if (mounted.current) save({ mock });
+      else sessionStorage.setItem(slot, JSON.stringify({ ...value, mock }));
+    } catch { /* No valid matching draft remains. Do not recreate a discarded attempt. */ }
+  }
+  const board = { ...base, saved, save, retainReceipt };
   return <>
     <nav aria-label='Course review sections' className={row}>
       {(['home', 'practice', 'mock'] as const).map((page, i) => <Button key={page} aria-pressed={saved.page === page} onClick={() => save({ page })}>{['Overview', 'Section practice', 'Timed mock'][i]}</Button>)}
@@ -245,7 +261,7 @@ function Mock(b: Board) {
   const [end, setEnd] = useState<number | null>(null);
   const [confirm, setConfirm] = useState<'finish' | 'discard' | null>(null);
   const seconds = useSeconds(end);
-  function receive(p: Reply) {
+  function receive(p: Reply, started: number) {
     setConfirm(null);
     if (p.status === 'expired' || p.status === 'sealed') {
       setPacket(null); setEnd(null);
@@ -256,7 +272,7 @@ function Mock(b: Board) {
     if (p.status === 'active') {
       const old = d?.kind === 'open' && d.ticket === p.ticket ? d : null;
       b.save({ mock: old ?? { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) } });
-      setEnd(performance.now() + Math.max(0, p.deadline - p.serverNow));
+      setEnd(started + Math.max(0, p.deadline - p.serverNow));
     } else {
       b.save({ mock: { kind: 'submitted', ticket: p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null);
@@ -273,7 +289,11 @@ function Mock(b: Board) {
     // Save the exact outgoing selections BEFORE the POST. A lost response can
     // be retried, not edited into a second submission for the same attempt.
     b.save({ mock: { ...d, kind: 'sending' } }); setConfirm(null); setPacket(null); setEnd(null);
-    void run(() => b.api.finish.mutate({ ...b.scope, ticket: d.ticket, answers: d.answers }), receive);
+    void run(async () => {
+      const reply = await b.api.finish.mutate({ ...b.scope, ticket: d.ticket, answers: d.answers });
+      if (reply.status === 'submitted') b.retainReceipt(d.ticket, reply.ticket);
+      return reply;
+    }, receive);
   }
   function discard() { setPacket(null); setEnd(null); setConfirm(null); b.save({ mock: null }); }
   const live = d?.kind === 'open' && packet?.status === 'active' && packet.ticket === d.ticket ? packet : null;
