@@ -97,6 +97,15 @@ for (const [name, width, height, path] of [
     if (width > 900) expect(await content.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
     else {
       expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const explanation = page.locator(".practice-explanation");
+      expect(await explanation.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThan(height);
+      const start = await page.evaluate(() => document.scrollingElement!.scrollTop);
+      await page.mouse.move(width / 2, height / 2);
+      await page.mouse.wheel(0, 10000);
+      await expect.poll(() => page.evaluate(() => document.scrollingElement!.scrollTop)).toBeGreaterThan(start);
+      await expect.poll(() => explanation.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
+      expect(await explanation.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThan(0);
       await page.getByRole("button", { name: "Ask the Tutor about this question", exact: true }).scrollIntoViewIfNeeded();
     }
     await page.getByRole("button", { name: "Ask the Tutor about this question", exact: true }).click();
