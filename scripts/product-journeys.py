@@ -507,6 +507,8 @@ class Audit:
             if await self.await_surface(page, "quiz", actionable=False) == "gate":
                 raise ExpectedAuthGate("Signed-out authentication gate is expected; tutor UI requires authentication")
             panel = page.get_by_role("complementary", name="AI Tutor", exact=True)
+            # Reach the phone panel in natural document flow before checking bounds.
+            await panel.scroll_into_view_if_needed()
             await self.in_view(page, panel, "Tutor panel")
             prompts = panel.locator(".ai-tutor-prompts button")
             await expect(prompts).to_have_count(4)
