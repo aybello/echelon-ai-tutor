@@ -58,4 +58,11 @@ describe('public free machinist actual React browser',()=>{
   await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
+ it('preserves an accepted receipt against a late expired retry in either response order',async()=>{for(const receiptFirst of [true,false])await fixture(async p=>{
+  await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;let count=0;w.__rpc=async(name:string,input:any)=>{if(name!=='finish')return rpc(name,input);count++;if(count===1){const result=await rpc(name,input);return new Promise(resolve=>{w.__first=()=>resolve(result);});}return new Promise(resolve=>{w.__late=()=>resolve({status:'expired'});});};});
+  await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Retry final submission',exact:true}).click();
+  if(receiptFirst){await p.evaluate(()=>(window as any).__first());await p.waitForFunction(()=>Object.values(sessionStorage).join('').includes('synthetic-receipt'));await p.evaluate(()=>(window as any).__late());}else{await p.evaluate(()=>(window as any).__late());await p.getByText('The server deadline passed.',{exact:false}).waitFor();await p.evaluate(()=>(window as any).__first());}
+  await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
+ });});
+
 });

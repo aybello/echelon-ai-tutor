@@ -111,7 +111,7 @@ async function verify(kind: Kind, owner: string, ticket: string) {
 // Bounded, volatile first-submission latch. No account, answers, or token in this
 // map. Unknown nonce fails CLOSED (e.g. process restart), not open for replay.
 // The digest only compares retries; all authentication/signing is done by jose.
-type Lease = { end: number; lock?: { digest: string; accepted: number } };
+type Lease = { owner: string; end: number; lock?: { digest: string; accepted: number } };
 const privateLeases = new Map<string, Lease>();
 const guestLeases = new Map<string, Lease>();
 function leasesFor(owner: string) { return owner.startsWith('guest:') ? guestLeases : privateLeases; }
@@ -138,8 +138,9 @@ export async function startMock(owner: string) {
   const t = now();
   const leases = leasesFor(owner);
   for (const [id, entry] of leases) if (entry.end <= t) leases.delete(id);
+  if (owner.startsWith('guest:') && [...leases.values()].filter(entry => entry.owner === owner).length >= 8) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This browser has reached its limit of eight mock starts in four hours. Resume a saved mock or try later.' });
   if (leases.size >= 2048) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many open private attempts.' });
-  leases.set(c.jti, { end: c.deadline });
+  leases.set(c.jti, { owner, end: c.deadline });
   return active(c, ticket);
 }
 export async function resumeMock(owner: string, ticket: string) {

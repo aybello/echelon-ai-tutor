@@ -61,6 +61,11 @@ describe('free machinist public course', () => {
     await expect(b.caller.review({ ...b.scope, ticket: grade.ticket })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     await expect(a.caller.finish({ ...a.scope, ticket: packet.ticket, answers: answers.map(() => null) })).rejects.toMatchObject({ code: 'CONFLICT' });
   });
+  it('bounds starts per guest while another guest retains access', async () => {
+    for (let i = 0; i < 8; i++) await startMock('guest:bounded-fixture');
+    await expect(startMock('guest:bounded-fixture')).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' });
+    await expect(startMock('guest:other-bounded-fixture')).resolves.toMatchObject({ status: 'active' });
+  });
   it('keeps private administrator capacity available after the guest pool fills', async () => {
     for (let i = 0; i < 2048; i++) { try { await startMock('guest:capacity-fixture'); } catch (e) { expect(e).toMatchObject({ code: 'TOO_MANY_REQUESTS' }); break; } }
     await expect(startMock('991337')).resolves.toMatchObject({ status: 'active' });

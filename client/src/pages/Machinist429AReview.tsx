@@ -30,7 +30,7 @@ const pos = z.number().int().min(0).max(N - 1);
 const ticket = z.string().min(1).max(16384);
 const draft = z.union([
   z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().nonnegative().nullable()).length(N) }),
-  z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired') }),
+  z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
 ]);
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
   pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
@@ -73,6 +73,7 @@ function useCall(denied: () => void) {
       const code = e instanceof TRPCClientError ? e.data?.code : undefined;
       if (code === 'FORBIDDEN' || code === 'UNAUTHORIZED') denied();
       else if (lifetime.current !== tag) return;
+      else if (code === 'TOO_MANY_REQUESTS') setError('This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.');
       else if (code === 'BAD_REQUEST' || code === 'CONFLICT') setError('Request not accepted. Check the selection. If a saved mock is unavailable, discard it to start again.');
       else setError('The course service did not complete the request. Check the connection and retry.');
     } finally {
@@ -152,6 +153,9 @@ function Desk(base: Base) {
         if (stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) current.current = { ...current.current, mock: stored.mock };
       } catch { /* Keep current draft if storage is unavailable. */ }
     }
+    // A delivered accepted receipt outranks any later expiry for the same attempt.
+    const change = patch.mock;
+    if (change?.kind === 'expired' && current.current.mock?.kind === 'submitted' && change.attempt === current.current.mock.attempt) return;
     const value = { ...current.current, ...patch };
     current.current = value; setSaved(value);
     // Only navigation, answered practice IDs and the mock draft/receipt. No
@@ -166,7 +170,7 @@ function Desk(base: Base) {
     // Storage is actor/version scoped, and rendering still requires fresh open.
     try {
       const value = mounted.current ? current.current : snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-      if (value.mock?.kind !== 'sending' || value.mock.ticket !== attempt) return;
+      if (!value.mock || !((value.mock.kind === 'sending' && value.mock.ticket === attempt) || (value.mock.kind === 'expired' && value.mock.attempt === attempt))) return;
       const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, attempt, pos: 0 };
       if (mounted.current) save({ mock });
       else {
@@ -294,7 +298,7 @@ function Mock(b: Board) {
     setConfirm(null);
     if (p.status === 'expired' || p.status === 'sealed') {
       setPacket(null); setEnd(null);
-      if (p.status === 'expired') b.save({ mock: { kind: 'expired' } });
+      if (p.status === 'expired') b.save({ mock: { kind: 'expired', attempt: d && 'ticket' in d ? d.ticket : undefined } });
       else if (d?.kind === 'open') b.save({ mock: { ...d, kind: 'sending' } });
       return;
     }

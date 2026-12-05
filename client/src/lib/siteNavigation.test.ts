@@ -89,6 +89,7 @@ describe("primary navigation hierarchy", () => {
 
   it("keeps all grouped course destinations available to mobile navigation", () => {
     expect(COURSE_LINKS).toEqual([
+      { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
       { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
       { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
       { label: "309A Electrician", href: "/electrician-309a", description: "Ontario Certificate of Qualification preparation" },

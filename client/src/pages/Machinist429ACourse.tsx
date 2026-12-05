@@ -15,7 +15,10 @@ export default function Machinist429ACourse() {
   useEffect(() => {
     const abort = new AbortController();
     setFailed(false); setOwner(null);
-    api.open.mutate({ owner: '', version: VERSION }, { signal: abort.signal }).then(book => {
+    const open = async () => await api.open.mutate({ owner: '', version: VERSION });
+    // A shared origin lock prevents concurrent first-tab cookie replacement.
+    const request = (async () => navigator.locks ? await navigator.locks.request('echelon:429a:guest-bootstrap', { signal: abort.signal }, open) : await open())();
+    request.then(book => {
       if (abort.signal.aborted) return;
       if (!book.owner.startsWith('guest:') || book.version !== VERSION) setFailed(true);
       else setOwner(book.owner);
@@ -35,7 +38,7 @@ export default function Machinist429ACourse() {
       {failed ? <section className="space-y-3 rounded-xl border border-slate-300 bg-white p-4"><p role="alert">The course could not load. Check your connection and allow this site's course cookie, then retry. If the problem persists, clear this site's machinist_429a_guest cookie and reload. Clearing it removes access to saved mock attempts.</p><button className="min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white" onClick={() => setEpoch(n => n + 1)}>Retry free course</button></section>
         : owner ? <IdentityBoundary key={owner} api={api} owner={owner} publicCourse /> : <p role="status">Opening your free course…</p>}
       <footer className="space-y-2 border-t border-slate-300 pt-4 text-sm text-slate-700">
-        <p>Progress stays in this browser tab, not an account. Keep cookies enabled. A server restart can invalidate an unfinished mock. Submit before the four-hour deadline to receive a score and review.</p>
+        <p>Progress stays in this browser tab, not an account. Keep cookies enabled. A server restart can invalidate an unfinished mock. Each browser can start up to eight mocks per four hours. Submit before the four-hour deadline to receive a score and review.</p>
         <a className="inline-flex min-h-11 items-center font-semibold text-blue-900 underline" href="/#courses">Back to all courses</a>
       </footer>
     </main>
