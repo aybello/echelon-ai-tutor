@@ -30,7 +30,7 @@ const pos = z.number().int().min(0).max(N - 1);
 const ticket = z.string().min(1).max(16384);
 const draft = z.union([
   z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().nonnegative().nullable()).length(N) }),
-  z.object({ kind: z.literal('submitted'), pos, ticket }), z.object({ kind: z.literal('expired') }),
+  z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired') }),
 ]);
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
   pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
@@ -144,6 +144,14 @@ function Desk(base: Base) {
   const current = useRef(saved);
   const [warning, setWarning] = useState(initial.warning);
   function save(patch: Partial<Saved>) {
+    // Reconcile a receipt completed by the previous hidden Desk before any
+    // navigation save can overwrite it. Explicit discard remains explicit.
+    if (!Object.prototype.hasOwnProperty.call(patch, 'mock') && current.current.mock?.kind === 'sending') {
+      try {
+        const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
+        if (stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) current.current = { ...current.current, mock: stored.mock };
+      } catch { /* Keep current draft if storage is unavailable. */ }
+    }
     const value = { ...current.current, ...patch };
     current.current = value; setSaved(value);
     // Only navigation, answered practice IDs and the mock draft/receipt. No
@@ -159,7 +167,7 @@ function Desk(base: Base) {
     try {
       const value = mounted.current ? current.current : snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
       if (value.mock?.kind !== 'sending' || value.mock.ticket !== attempt) return;
-      const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, pos: 0 };
+      const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, attempt, pos: 0 };
       if (mounted.current) save({ mock });
       else {
         sessionStorage.setItem(slot, JSON.stringify({ ...value, mock }));
@@ -167,7 +175,7 @@ function Desk(base: Base) {
       }
     } catch { /* No valid matching draft remains. Do not recreate a discarded attempt. */ }
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     const receiveReceipt = (event: Event) => {
       const message = (event as CustomEvent).detail;
       if (message?.slot === slot && typeof message.attempt === 'string' && typeof message.receipt === 'string') {
@@ -175,6 +183,14 @@ function Desk(base: Base) {
       }
     };
     window.addEventListener('echelon:429a:receipt', receiveReceipt);
+    // Completion may have happened after render restored the draft but before
+    // this subscription. Reconcile after subscribing to close that interval.
+    try {
+      const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
+      if (current.current.mock?.kind === 'sending' && stored.mock?.kind === 'submitted' && stored.mock.attempt === current.current.mock.ticket) {
+        save({ mock: stored.mock });
+      }
+    } catch { /* Invalid or unavailable tab storage is handled by restore/save. */ }
     return () => window.removeEventListener('echelon:429a:receipt', receiveReceipt);
   }, [slot]);
   const board = { ...base, saved, save, retainReceipt };
@@ -287,7 +303,7 @@ function Mock(b: Board) {
       b.save({ mock: old ?? { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) } });
       setEnd(started + Math.max(0, p.deadline - p.serverNow));
     } else {
-      b.save({ mock: { kind: 'submitted', ticket: p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
+      b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: d?.kind === 'submitted' ? d.attempt : d && 'ticket' in d ? d.ticket : p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null);
     }
     setPacket(p);

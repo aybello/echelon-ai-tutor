@@ -49,4 +49,11 @@ describe('private machinist actual React browser',()=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{const result=await rpc(name,input);if(name==='resume'){result.deadline=result.serverNow+100;await new Promise(resolve=>setTimeout(resolve,350));w.__resumeDelivered=true;}return result;};});
   await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Resume existing attempt',exact:true}).click();await p.waitForFunction(()=>(window as any).__resumeDelivered);await p.getByText('Time has elapsed. Editing is closed. Check server status to confirm expiry.',{exact:true}).waitFor({timeout:300});expect(await p.getByRole('radio').count()).toBe(0);
  });});
+ it('reconciles a matching receipt even if its completion event was missed',async()=>{await fixture(async p=>{
+  await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{if(name==='finish'){await rpc(name,input);return new Promise(()=>{});}return rpc(name,input);};});
+  await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();
+  await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'submitted',ticket:'synthetic-receipt',attempt:value.mock.ticket,pos:0};sessionStorage.setItem(key,JSON.stringify(value));});
+  await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
+ });});
+
 });
