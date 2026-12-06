@@ -125,3 +125,22 @@ describe('public free machinist actual React browser',()=>{
  },'none');});
 
 });
+
+describe('public free machinist study tools in Chromium',()=>{
+ it('opens flashcards and the match game from the course tabs and keeps the mock hidden',async()=>{for(const width of [320,390,1440]) await fixture(async p=>{
+  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
+  await p.getByRole('button',{name:'Flashcards',exact:true}).click();
+  await p.getByRole('heading',{name:'Flashcards',exact:true}).waitFor();
+  await p.getByRole('button',{name:'Reveal answer',exact:true}).click();
+  expect((await p.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(0);
+  expect(await p.getByText('Synthetic lesson paragraph',{exact:false}).count()).toBe(0);
+  await p.getByRole('button',{name:'Games',exact:true}).click();
+  await p.getByRole('heading',{name:'Match the objective to its section',exact:true}).waitFor();
+  await p.getByRole('button',{name:'Read the drawing',exact:true}).first().click();
+  await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).click();
+  await p.getByRole('status').filter({hasText:'Matched.'}).waitFor();
+  expect(await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).isDisabled()).toBe(true);
+  expect(await p.evaluate(()=>(window as any).__calls.some((c:any)=>String(c.name)==='finish'))).toBe(false);
+  });
+ });
+});
