@@ -1111,7 +1111,7 @@ An unusual result should be checked for sampling, procedure and instrument probl
 
 ### 86: Analytical tests and interpretation (hard)
 
-A blank sample is run with each batch of tests. What does the blank help the operator detect?
+A blank sample is run with each batch of tests. What does the blank most directly help the operator detect?
 
 - **A.** Variation between repeat measurements of the same sample
 - **B.** Loss of a known analyte during sample preparation
@@ -1120,7 +1120,7 @@ A blank sample is run with each batch of tests. What does the blank help the ope
 
 **Answer: D. Contamination from reagents, glassware or the testing procedure**
 
-A blank contains no sample, so any signal in it points to contamination from the reagents, glassware or procedure. It does not measure how much analyte is recovered from a sample.
+A blank contains no sample, so a signal in it points to contamination from the reagents, glassware or procedure, or to instrument background. It does not measure how much analyte is recovered from a sample.
 
 ### 87: Analytical tests and interpretation (medium)
 
@@ -1137,16 +1137,16 @@ Replicates show how consistent the test is. Agreement between replicates does no
 
 ### 88: Analytical tests and interpretation (easy)
 
-Which measure best describes how much of a solid a sample contains when the sample is dried?
+Which measure is found by filtering a sample and then drying the material the filter retains?
 
 - **A.** Settleable solids, found by drying and weighing an unfiltered sample
 - **B.** Total dissolved solids, found by drying the material retained by the filter
-- **C.** Total suspended solids, found by filtering and drying a sample
-- **D.** Volatile suspended solids, found by weighing the dried residue before ignition
+- **C.** Total suspended solids, found by filtering and drying the filter residue
+- **D.** Turbidity, found by weighing the material retained by the filter
 
-**Answer: C. Total suspended solids, found by filtering and drying a sample**
+**Answer: C. Total suspended solids, found by filtering and drying the filter residue**
 
-Total suspended solids is measured by filtering and drying the sample. Settleable solids are measured by volume after settling, dissolved solids are measured in the filtrate, and volatile suspended solids are measured by the mass lost during ignition.
+Total suspended solids is measured by filtering the sample and drying the material the filter retains. Settleable solids are measured by volume after settling, dissolved solids are measured in the filtrate, and volatile suspended solids are measured by the mass lost during ignition.
 
 ### 89: Analytical tests and interpretation (medium)
 

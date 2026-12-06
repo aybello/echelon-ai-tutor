@@ -54,3 +54,9 @@
 - Remaining unplanted flags: 14. 12 are cue flags, where the reviewer says the key is the only option with a distinguishing feature. Item numbers: 32, 40, 49, 56, 70, 72, 91, 138, 158, 217, 271, 273. Two need a human look: item 86 (factual: a blank signal does not always mean contamination, so the key may be overstated) and item 88 (ambiguous: the stem asks about total solids, while the explanation refers to TSS).
 - Lint and check pass. Answer positions remain 100/100/100/100.
 - Not yet re-reviewed by a second model. Gemini is still not available.
+
+## Items 86 and 88 (2026-12-06)
+
+- Item 86: the stem now asks what the blank "most directly" detects. The explanation now also allows for instrument background. GPT-6.2-sol review: ok.
+- Item 88: the stem now names the filter-and-dry method. The key now names the filter residue, and the distractor "Volatile suspended solids" is replaced by "Turbidity". GPT-6.2-sol review of the earlier wording flagged the key as imprecise; the key was then changed. The second review of the final key was not run.
+- Lint and check pass. Answer positions remain 100/100/100/100.
