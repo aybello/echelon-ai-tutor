@@ -25,6 +25,11 @@ describe('machinist study tools', () => {
       expect(example.front).not.toContain('Step 1:');
       expect(example.back).toBe(lesson.workedExample);
     }
+    const grinding = deck.find(card => card.id === 'G-example')!;
+    expect(grinding.front).toContain('300 mm');
+    expect(grinding.front).toContain('1500 rpm');
+    expect(grinding.front).toContain('35 m/s');
+    expect(grinding.front).not.toContain('23.6 m/s');
   });
 
   it('keeps machine safety conditions with the affected instructions', () => {
