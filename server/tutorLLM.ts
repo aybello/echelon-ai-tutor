@@ -88,6 +88,7 @@ export async function invokeTutorLLM(params: TutorParams): Promise<InvokeResult>
       id: result.responseId ?? "tutor-gemini",
       created: Math.floor(Date.now() / 1000),
       model: TUTOR_GEMINI_MODEL,
+      servedBy: "primary",
       choices: [{
         index: 0,
         message: { role: "assistant", content: text },
@@ -105,6 +106,9 @@ export async function invokeTutorLLM(params: TutorParams): Promise<InvokeResult>
     // Fixed diagnostic only: raw provider errors/bodies can contain secrets or
     // learner text. One Google attempt, then the unchanged Claude recovery path.
     console.warn("[AI Tutor] Gemini unavailable; using existing provider fallback");
-    return invokeLLM(params);
+    const recovered = await invokeLLM(params);
+    // Recovery is relative to the tutor primary, even if the shared adapter's
+    // own primary answered. Never infer degradation from a returned model name.
+    return { ...recovered, servedBy: "fallback" };
   }
 }

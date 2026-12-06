@@ -41,7 +41,7 @@ describe("tutor-only direct Gemini", () => {
     expect(body.generationConfig).toEqual({ maxOutputTokens: 4096 });
     expect(JSON.stringify(body)).not.toContain("synthetic-google-key");
     expect(result).toMatchObject({
-      id: "google-test", model: "gemini-4-hydrogen",
+      id: "google-test", model: "gemini-4-hydrogen", servedBy: "primary",
       choices: [{ index: 0, message: { role: "assistant", content: "Chlorine remaining after demand." }, finish_reason: "stop" }],
       usage: { prompt_tokens: 10, completion_tokens: 23, total_tokens: 33 },
     });
@@ -101,14 +101,14 @@ describe("tutor-only direct Gemini", () => {
     { candidates: [{ finishReason: "STOP", content: { parts: [{ thought: true, text: "Hidden only" }] } }] },
   ])("falls back on empty or thought-only output %#", async body => {
     fetchMock.mockResolvedValueOnce(json(body));
-    expect(await invokeTutorLLM(params)).toBe(recovered);
+    expect(await invokeTutorLLM(params)).toEqual({ ...recovered, servedBy: "fallback" });
     expect(fallback).toHaveBeenCalledTimes(1);
   });
 
   it.each([400, 401, 403, 429, 500, 503])("recovers from HTTP %i without leaking provider bodies", async status => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     fetchMock.mockResolvedValueOnce(json({ error: "synthetic-google-key private learner text" }, status));
-    expect(await invokeTutorLLM(params)).toBe(recovered);
+    expect(await invokeTutorLLM(params)).toEqual({ ...recovered, servedBy: "fallback" });
     expect(JSON.stringify(warn.mock.calls)).not.toMatch(/synthetic-google-key|private learner text/);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fallback).toHaveBeenCalledWith(params);
@@ -117,9 +117,9 @@ describe("tutor-only direct Gemini", () => {
   it("redacts raw network errors and malformed JSON", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     fetchMock.mockRejectedValueOnce(new Error("synthetic-google-key private learner text"));
-    expect(await invokeTutorLLM(params)).toBe(recovered);
+    expect(await invokeTutorLLM(params)).toEqual({ ...recovered, servedBy: "fallback" });
     fetchMock.mockResolvedValueOnce(new Response("synthetic-google-key private learner text"));
-    expect(await invokeTutorLLM(params)).toBe(recovered);
+    expect(await invokeTutorLLM(params)).toEqual({ ...recovered, servedBy: "fallback" });
     expect(JSON.stringify(warn.mock.calls)).not.toMatch(/synthetic-google-key|private learner text/);
   });
 
@@ -137,7 +137,7 @@ describe("tutor-only direct Gemini", () => {
     fetchMock.mockImplementation(() => new Promise(() => {}));
     const pending = invokeTutorLLM(params);
     await vi.advanceTimersByTimeAsync(30_000);
-    expect(await pending).toBe(recovered);
+    expect(await pending).toEqual({ ...recovered, servedBy: "fallback" });
     expect(fetchMock.mock.calls[0][1].signal.aborted).toBe(true);
     expect(fallback).toHaveBeenCalledTimes(1);
   });
@@ -147,7 +147,7 @@ describe("tutor-only direct Gemini", () => {
     fetchMock.mockResolvedValueOnce(new Response(new ReadableStream({ start() {} })));
     const pending = invokeTutorLLM(params);
     await vi.advanceTimersByTimeAsync(30_000);
-    expect(await pending).toBe(recovered);
+    expect(await pending).toEqual({ ...recovered, servedBy: "fallback" });
   });
 
   it("does not reinterpret cancellation as an outage", async () => {
@@ -168,5 +168,22 @@ describe("tutor-only direct Gemini", () => {
     fallback.mockRejectedValueOnce(new Error("Existing provider unavailable"));
     await expect(invokeTutorLLM(params)).rejects.toThrow("Existing provider unavailable");
     expect(fallback).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+describe("tutor provider provenance", () => {
+  it.each(["primary", "fallback"] as const)("preserves configured shared-only %s provenance", async servedBy => {
+    vi.stubEnv("GEMINI_API_KEY", "");
+    const shared = { ...recovered, servedBy };
+    fallback.mockResolvedValueOnce(shared);
+    expect(await invokeTutorLLM(params)).toBe(shared);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it("does not mutate a shared provider result when tagging tutor recovery", async () => {
+    const shared = Object.freeze({ ...recovered, servedBy: "primary" });
+    fetchMock.mockResolvedValueOnce(json({}, 503));fallback.mockResolvedValueOnce(shared);
+    expect(await invokeTutorLLM(params)).toEqual({ ...shared, servedBy: "fallback" });
+    expect(shared.servedBy).toBe("primary");
   });
 });
