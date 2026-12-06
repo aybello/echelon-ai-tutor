@@ -128,3 +128,26 @@ This dossier is research and review only. It contains no questions, options, ans
 [1]: https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html "TCEQ Wastewater Operators: What Applicants for Licensing Need to Know"
 [2]: https://www.tceq.texas.gov/licensing/licenses/waterworksntk "TCEQ Public Water System Operators: What Applicants for Licensing Need to Know"
 [3]: https://www.tceq.texas.gov/downloads/licensing/occupational/requirements/requirements-for-a-wastewater-treatment-license.pdf/@@download/file/WW_License_Chart_Rev1_05302025.pdf "TCEQ Requirements for a Wastewater Treatment License (chart, revised 5/30/2025)"
+
+## 8. License qualification rules (read 2026-12-06)
+
+Source: 30 Tex. Admin. Code Chapter 30, read from the Cornell LII copy (law.cornell.edu), since the TCEQ site was down after a cyber incident. The per-class education, experience and training tables in both rules are attached graphics that returned 404 and were not read. No values below come from memory.
+
+### §30.340 Qualifications for initial license (wastewater). Amended effective 3/23/2025.
+- A license requires the Subchapter A requirements, the class requirements (attached table, not read) and passing an examination.
+- At least half of the experience for a treatment license must be in domestic wastewater treatment facility operation or maintenance. Related experience counts at 50 percent.
+- Collection-system experience counts as half a year per year toward a treatment license.
+- A bachelor's or master's degree in chemistry, biology, engineering, microbiology, bacteriology or a similar approved discipline may substitute for experience at Class A, Class B and Class III.
+- 16 semester hours, or 20 extra training credit hours, equal six months of experience. Class C and Class II may substitute up to one year; Class A, Class B and Class III up to two years.
+- A former Class D or higher holder may not apply for a new Class D while operating certain larger facilities (activated sludge, trickling filter or RBC at 100,000 gpd or more, or subsurface area drip dispersal).
+
+### §30.390 Qualifications for initial license (public water systems). Amended effective 3/23/2025.
+- Same structure: Subchapter A requirements, class table (attached, not read) and an examination.
+- Class C, B and A applicants relying on a degree need chemistry, biology, engineering, microbiology, bacteriology or a similar approved discipline.
+- Class C and B applicants need at least half of their experience in the specific field: surface water, groundwater, or distribution.
+- Substitution: 16 semester hours or 20 extra training credits equal six months. Class C up to one year; Class B and A up to two years.
+- A former Class D or higher holder may not apply for a new Class D while operating larger groundwater, surface water or distribution systems (thresholds stated in the rule).
+
+### Still missing
+- The per-class tables (education, years of experience and training hours for Class A, B, C, D and collection I to III).
+- The TCEQ need-to-know category lists for wastewater Classes B and A, and water Classes C, B and A. The TCEQ licensing pages returned 404 on 2026-12-06, during the outage.

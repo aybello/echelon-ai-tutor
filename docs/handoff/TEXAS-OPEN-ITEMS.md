@@ -1,6 +1,6 @@
 # Texas: open items (tracked so nothing is lost)
 
-Last updated 2026-11-27. Texas is NOT finished. Work these in order.
+Last updated 2026-12-06. Texas is NOT finished. Work these in order.
 
 ## 1. Wastewater Class C bank (tx-wastewater-treatment-c, Narrow)
 - Branch: claude/us-bank-tx-wastewater-c-v2 (commit 09c214eec). Giveaway rewrite was running (GPT only) and is not yet committed.
@@ -26,3 +26,7 @@ Last updated 2026-11-27. Texas is NOT finished. Work these in order.
 
 ## Rule for this state
 A state is complete when every level and stream we can verify has a bank, and each gap is recorded with a reason. Texas stays open until items 3 to 5 are resolved.
+
+## Status 2026-12-06
+- Class C rewrite: PR #313. Class D giveaway pass and items 86 and 88: PR #314.
+- Classes B and A, and water Classes C, B and A: the TCEQ site is down after a cyber incident, and its licensing pages return 404. The license qualification rules (30 TAC §30.340 and §30.390) were read and recorded in the dossier, section 8. The per-class tables and the need-to-know category lists are still missing. Retry when TCEQ is back.
