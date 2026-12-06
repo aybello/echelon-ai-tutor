@@ -38,9 +38,11 @@ describe('public free machinist actual React browser',()=>{
  it('uses shared water-course cards and reveals answer styling only after server feedback',async()=>{for(const width of [320,390,1440])await fixture(async p=>{
   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
   expect(await p.locator('.practice-screen.learning-redesign .qs-question-card').count()).toBe(1);
-  await p.screenshot({path:`/home/ubuntu/reviews/machinist-layout-2026-12-05/practice-${width}.png`,fullPage:true});
   expect(await p.locator('.qs-option[data-state="correct"]').count()).toBe(0);
   expect(await p.locator('.qs-option[data-state="wrong"]').count()).toBe(0);
+  await p.getByText('Task 1 · Synthetic layout check',{exact:true}).waitFor();
+  await p.getByRole('radio').first().focus();await p.keyboard.press('ArrowDown');
+  expect(await p.getByRole('radio').nth(1).isChecked()).toBe(true);
   await p.getByRole('radio').first().check();
   expect(await p.locator('.qs-option[data-state="selected"]').count()).toBe(1);
   await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();
@@ -51,10 +53,14 @@ describe('public free machinist actual React browser',()=>{
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Next Question',exact:true}).click();
   expect(await p.locator('.qs-option[data-state="correct"]').count()).toBe(0);
+  await p.locator('.practice-options summary').click();await p.getByLabel('Module',{exact:true}).selectOption('B');
+  expect(await p.locator('.practice-options summary').innerText()).toContain('Trade lesson B');
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Lessons',exact:true}).click();
   expect(await p.locator('details').count()).toBe(8);
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();
   await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();
+  await p.getByRole('radio').first().waitFor();
   expect(await p.locator('.qs-option[data-state="correct"]').count()).toBe(0);
   expect(await p.getByRole('radio').count()).toBe(4);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -115,7 +121,7 @@ describe('public free machinist actual React browser',()=>{
  it('retains the selected module after blur and access recheck',async()=>{await fixture(async p=>{
   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.locator('.practice-options summary').click();await p.getByLabel('Module',{exact:true}).selectOption('B');
   await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();
-  await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('B');await p.getByText('Question 1 of 15',{exact:false}).waitFor();
+  await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('B');expect(await p.locator('.practice-options summary').innerText()).toContain('Trade lesson B');await p.getByText('Question 1 of 15',{exact:false}).waitFor();
  },'none');});
 
 });

@@ -284,7 +284,7 @@ function Practice(b: Board) {
       save({ practiceModule: area as Saved['practiceModule'], pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(area === 'all' ? {} : { area: area as Saved['area'] }) });
     }} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />
     <div className='qs-question-card machinist-question'>
-      <div className='qs-badges-row machinist-question-meta'><TopicBadge area={q.area} label={lesson.title} /><span className='qs-q-counter'>Question {at + 1} of {list.length}</span></div>
+      <div className='qs-badges-row machinist-question-meta'><TopicBadge area={q.area} label={lesson.title} /><span className='text-xs text-slate-600'>Task {q.task} · {q.topic}</span><span className='qs-q-counter'>Question {at + 1} of {list.length}</span></div>
       <PracticeItem key={q.id} b={b} q={q} />
       <div className={`${row} machinist-navigation`}><Button disabled={at === 0} onClick={() => save({ pid: list[at - 1]!.id })}>Previous question</Button>
         {at + 1 < list.length ? <Button onClick={() => save({ pid: list[at + 1]!.id })}>Next Question</Button> : <Button onClick={() => save({ pid: list[0]!.id })}>Start again</Button>}

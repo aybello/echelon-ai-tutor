@@ -21,7 +21,7 @@
 .machinist-course :is(.machinist-question-meta, .machinist-navigation) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .machinist-course .machinist-navigation { justify-content: space-between; margin-block: 16px; }
 .machinist-course .machinist-lesson { border-top: 1px solid #dce6f2; }
-.machinist-course .machinist-lesson > summary { box-sizing: border-box; min-height: 44px; padding-block: 12px; cursor: pointer; }
+.machinist-course .machinist-lesson > details > summary { box-sizing: border-box; min-height: 44px; padding-block: 12px; cursor: pointer; }
 .machinist-course .machinist-button {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; max-width: 100%; min-height: 44px;
   padding: 10px 16px; border: 0; border-radius: 10px; background: #1757b8; color: #fff; cursor: pointer;
