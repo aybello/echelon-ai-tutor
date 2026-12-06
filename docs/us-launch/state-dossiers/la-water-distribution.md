@@ -108,3 +108,17 @@ Any future work supported by this dossier may create only a non-public, review-o
 [7]: https://legis.la.gov/legis/Law.aspx?d=964413 "Louisiana Revised Statutes 40:1281.2 Committee of certification"
 
 [8]: https://ldh.la.gov/assets/oph/Center-EH/operator/ExamLawRule.pdf "Certification Law and Rules Examination"
+
+## Rule text retrieved (2026-12-06)
+
+The operator certification rule was read in full from the official Louisiana Division of Administration compilation of Title 48 (Book 2, https://www.doa.la.gov/media/nddmoi1p/48v2.docx, last amended October 2026): LAC 48:V, Subpart 21, Chapter 73, §§7301-7339. The LDH-hosted copy was not used (ldh.la.gov returns 403).
+
+Key provisions used in the bank:
+- §7305: five certification categories: water production, water distribution, water treatment, wastewater collection, wastewater treatment. Distribution certification covers the system from the treatment plant or supply point to the consumer's premises.
+- §7307: facility classes by population served: Class 1 under 1,000; Class 2 1,001 to 5,000; Class 3 5,001 to 25,000; Class 4 over 25,000.
+- §7309 and §7311: qualifications in points (Operator-in-Training 0, Class 1 1, Class 2 2, Class 3 5, Class 4 8), plus a high school diploma or GED for all levels. One year of operator experience is 1 point, related experience 0.5, supervisory 1.5; a year of college (30 semester hours) is 1 point; a 40-hour approved course 0.10.
+- §7313 to §7319: professional, limited, operator-in-training and provisional certificates. A provisional certificate does not qualify its holder to serve as a facility's operator.
+- §7323: exams are taken in sequence from Class 1 to Class 4, no more than one level above current qualification; 70 percent passes; 90 days' wait after a failure; a 40-hour course after three failures of the same exam.
+- §7325: one operator may be designated over more than one system only if actively involved daily and able to respond within one hour.
+- §7327: renewal every two years with approved training contact hours; certificates expired more than two years require re-examination.
+- §7337: reciprocity at the committee's discretion, without examination, for comparable certificates from other states.
