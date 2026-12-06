@@ -20,7 +20,8 @@ describe("Pennsylvania exact course identity and scope", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a");
     expect(keys).toHaveLength(41);
     expect(new Set(keys).size).toBe(41);
-    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.map(bank => bank.courseKey).sort());
+    // Inactive state banks are registered for wiring only; the active set must still match exactly.
+    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
   });
   it.each(PENNSYLVANIA_BANKS)("registers $courseKey without inventing a SKU, bank alias or access grant", bank => {
     const course = getCourseByKey(bank.courseKey)!;
