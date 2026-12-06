@@ -151,3 +151,11 @@ Source: 30 Tex. Admin. Code Chapter 30, read from the Cornell LII copy (law.corn
 ### Still missing
 - The per-class tables (education, years of experience and training hours for Class A, B, C, D and collection I to III).
 - The TCEQ need-to-know category lists for wastewater Classes B and A, and water Classes C, B and A. The TCEQ licensing pages returned 404 on 2026-12-06, during the outage.
+
+## 9. Banks built without the TCEQ class pages (2026-12-06)
+
+At the owner's direction, banks for wastewater Classes B and A and water Classes C, B and A were built while TCEQ's licensing site is offline. They are on branch `claude/us-banks-tx-ut-la`: `tx-wastewater-b`, `tx-wastewater-a`, `tx-water-c`, `tx-water-b`, `tx-water-a`, 250 questions each.
+
+- Basis: the TCEQ wastewater need-to-know category frame used for Classes C and D; the module frame of the Texas Class D water package; 30 TAC §30.340 and §30.390 (section 8); federal Clean Water Act and Safe Drinking Water Act concepts.
+- ABC need-to-know criteria were not used: abccert.org returned 503 on 2026-12-06.
+- Every one of these banks carries `needs_tceq_blueprint_verification: true` in its config. When TCEQ restores its site, read the Class B, A and water C, B, A need-to-know pages and the 30 TAC class tables, and run a domain-weight audit of each bank against them.

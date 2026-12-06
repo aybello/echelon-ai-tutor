@@ -116,3 +116,11 @@ Last updated 2026-12-06. A state is complete only when every verified level and 
 - Texas Class D: whether to accept the 12 remaining cue flags (PR #314).
 - New York and Texas Classes A and B need official sources before any bank.
 - New York and Texas Classes A and B need official sources before any bank.
+
+## Status 2026-12-06 (second update)
+- Utah water distribution D1: rebalanced to the official D1 allocation (Math 38, O&M 55, Rules 47, Pumps 33, Chemical Feed 37, Safety 40 of 250), with R309-300 rule items. Branch `claude/us-banks-tx-ut-la`.
+- Louisiana water distribution: 20-item rules module from LAC 48:V Chapter 73 (official DOA compilation); 8 borderline items fixed. Same branch. Open: comparison with the US Class I distribution package; ABC criteria.
+- Texas: Classes B and A wastewater and Classes C, B and A water banks built, pending TCEQ verification (see TEXAS-OPEN-ITEMS.md).
+- Wisconsin Subclass SS (basic): PR #316.
+- App wiring: 15 state banks registered as inactive courses on `claude/us-banks-tx-ut-la` (Wisconsin to be added after PR #316 merges). Nothing is live until the guarded import and owner release.
+- Hold and Defer routes: research not started yet.
