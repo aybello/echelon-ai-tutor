@@ -4,7 +4,7 @@ import './PracticeWorkspace.css';
 import './QuizPage.css';
 import './MachinistCoursePresentation.css';
 
-const tabs = [['practice', 'Practice Quiz'], ['mock', 'Mock Exam'], ['home', 'Lessons']] as const;
+const tabs = [['practice', 'Practice Quiz'], ['mock', 'Mock Exam'], ['flashcards', 'Flashcards'], ['games', 'Games'], ['home', 'Notes']] as const;
 type Page = (typeof tabs)[number][0];
 type QuestionProps = {
   q: { stem: string; options: string[] };

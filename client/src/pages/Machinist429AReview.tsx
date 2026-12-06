@@ -5,6 +5,7 @@ import { useAuth } from '@/_core/hooks/useAuth';
 import { trpc } from '@/lib/trpc';
 import PracticeOptions from '@/components/PracticeOptions';
 import { CourseTabs, TopicBadge, QuestionOptions, AnswerFeedback } from '@/components/MachinistCoursePresentation';
+import { FlashcardDeck, MatchGame, StudyNotes } from '@/components/MachinistStudyTools';
 
 const VERSION = '429a-2026-12-v1';
 const N = 135;
@@ -34,7 +35,7 @@ const draft = z.union([
   z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().nonnegative().nullable()).length(N) }),
   z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
 ]);
-const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
+const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
   practiceModule: z.enum(['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).default('all'), pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable() });
 type Saved = z.infer<typeof snapshot>;
 type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
@@ -205,7 +206,7 @@ function Desk(base: Base) {
       {(['home', 'practice', 'mock'] as const).map((page, i) => <Button key={page} aria-pressed={saved.page === page} onClick={() => save({ page })}>{(base.publicCourse ? ['Lessons', 'Practice Quiz', 'Mock Exam'] : ['Overview', 'Section practice', 'Timed mock'])[i]}</Button>)}
     </nav>}
     {warning && <p role='status'>{warning}</p>}
-    {saved.page === 'practice' ? (base.publicCourse ? <Practice {...board} /> : <LegacyPractice {...board} />) : saved.page === 'mock' ? <Mock {...board} /> : <section className={`${card} ${base.publicCourse ? 'machinist-panel' : ''}`}>
+    {saved.page === 'practice' ? (base.publicCourse ? <Practice {...board} /> : <LegacyPractice {...board} />) : saved.page === 'mock' ? <Mock {...board} /> : base.publicCourse && saved.page === 'flashcards' ? <FlashcardDeck lessons={base.catalog.lessons} onExit={() => save({ page: 'home' })} /> : base.publicCourse && saved.page === 'home' ? <StudyNotes lessons={base.catalog.lessons} answered={saved.seen.length} total={115} /> : base.publicCourse && saved.page === 'games' ? <MatchGame lessons={base.catalog.lessons} onExit={() => save({ page: 'home' })} /> : <section className={`${card} ${base.publicCourse ? 'machinist-panel' : ''}`}>
       <h2 className='text-xl font-semibold'>{base.publicCourse ? 'Your free machinist course' : 'Review workspace'}</h2>
       <p>Study eight section lessons and work through 115 practice items. The four-hour mock uses a separate set of 135 items.</p>
       {base.publicCourse && base.catalog.lessons.map(lesson => <details key={lesson.area} className='rounded-md border border-slate-200 p-3'>
