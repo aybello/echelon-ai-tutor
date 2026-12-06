@@ -21,7 +21,8 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
  try {await p.goto('https://private.fixture.invalid/');await p.evaluate(role=>{
   const w=window as any;w.__user=role==='none'?null:{id:1,role};w.__calls=[];
   const question=(id:string,area:string)=>({id,area,task:1,topic:'Synthetic layout check',stem:'Which synthetic reading is within the specified tolerance?',options:['First reading','Second reading','Third reading','Fourth reading']});
-  const lessons=[...'ABCDEFGH'].map(area=>({area,title:'Trade lesson '+area,objectives:['Read the drawing'],lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits.',takeaway:'Check the datum.'}));
+  const references=['drawing','layout','saw chart','drill chart','turning plan','milling plan','wheel marking','program'];
+  const lessons=[...'ABCDEFGH'].map((area,i)=>({area,title:'Trade lesson '+area,objectives:['Read','Check','Interpret'].map(verb=>`${verb} the ${references[i]}`),lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits. Step 1: Check both limits.',takeaway:'Check the datum.'}));
   const practice=Array.from({length:115},(_,i)=>question('p-'+i,'ABCDEFGH'[i%8]));const mock=Array.from({length:135},(_,i)=>question('m-'+i,'ABCDEFGH'[i%8]));let submitted:any=null;
   const active=()=>({status:'active',ticket:'synthetic-ticket',issuedAt:Date.now(),serverNow:Date.now(),deadline:Date.now()+14400000,items:mock});
   w.__rpc=async(name:string,input:any)=>{
@@ -127,6 +128,25 @@ describe('public free machinist actual React browser',()=>{
 });
 
 describe('public free machinist study tools in Chromium',()=>{
+ async function recheckTool(p:Page,id:string){
+  const tool=p.getByTestId(id);
+  await p.evaluate(()=>{
+   const w=window as any, rpc=w.__rpc;
+   w.__rpc=(name:string,input:any)=>name==='open'&&input.owner==='guest:synthetic-public'
+    ? new Promise(resolve=>{w.__verifyStudy=()=>{w.__rpc=rpc;delete w.__verifyStudy;resolve(rpc(name,input));};})
+    : rpc(name,input);
+   window.dispatchEvent(new Event('blur'));
+  });
+  await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();
+  expect(await tool.count()).toBe(0);
+  const raw=await p.evaluate(()=>Object.values(sessionStorage).join(''));
+  expect(raw).not.toMatch(/Trade lesson|(?:Read|Check|Interpret) the |synthetic lesson|Compare the specified limits|Step 1:|Synthetic layout|"answers"|"options"|"key"|"explanation"/i);
+  await p.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await p.waitForFunction(()=>typeof (window as any).__verifyStudy==='function');
+  expect(await tool.count()).toBe(0);
+  await p.evaluate(()=>(window as any).__verifyStudy());
+  await tool.waitFor();
+ }
  it('opens flashcards and the match game from the course tabs and keeps the mock hidden',async()=>{for(const width of [320,390,1440]) await fixture(async p=>{
   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
   await p.getByRole('button',{name:'Flashcards',exact:true}).click();
@@ -134,13 +154,64 @@ describe('public free machinist study tools in Chromium',()=>{
   await p.getByRole('button',{name:'Reveal answer',exact:true}).click();
   expect((await p.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(0);
   expect(await p.getByText('Synthetic lesson paragraph',{exact:false}).count()).toBe(0);
+  expect(await p.evaluate(()=>innerWidth)).toBe(width);
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Games',exact:true}).click();
   await p.getByRole('heading',{name:'Match the objective to its section',exact:true}).waitFor();
   await p.getByRole('button',{name:'Read the drawing',exact:true}).first().click();
   await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).click();
   await p.getByRole('status').filter({hasText:'Matched.'}).waitFor();
   expect(await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).isDisabled()).toBe(true);
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await p.getByRole('button',{name:'Notes',exact:true}).click();
+  await p.getByTestId('machinist-notes').locator('summary').first().click();
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await p.evaluate(()=>(window as any).__calls.some((c:any)=>String(c.name)==='finish'))).toBe(false);
-  });
- });
+ },'none',width);},20000);
+
+ it('restores the current card and replays just the marked cards after verified reopens',async()=>{await fixture(async p=>{
+  await p.getByRole('button',{name:'Flashcards',exact:true}).click();
+  const deck=p.getByTestId('machinist-flashcards'), front=deck.getByTestId('flashcard-front');
+  const reveal=deck.getByRole('button',{name:'Reveal answer',exact:true}), next=deck.getByRole('button',{name:'Got it, next',exact:true});
+  const mark=deck.getByRole('button',{name:'Review again',exact:true});
+  await deck.getByText('Card 1 of 40.',{exact:false}).waitFor();
+  await reveal.click();await next.click();
+  const objective=await front.innerText();
+  expect(objective).toContain('Read the drawing');
+  expect(objective).not.toMatch(/Section A|Trade lesson A/i);
+  expect(await deck.getByText('Section A',{exact:true}).count()).toBe(0);
+  await reveal.click();expect(await deck.getByTestId('flashcard-back').innerText()).toBe('Section A: Trade lesson A');await mark.click();
+  await recheckTool(p,'machinist-flashcards');
+  await deck.getByText('Card 3 of 40.',{exact:false}).waitFor();
+  await deck.getByText('Marked to review in this tab: 1 of 40.',{exact:true}).waitFor();
+  for(let pos=3;pos<40;pos++){await reveal.click();await next.click();}
+  const last=await front.innerText();
+  expect(last).toContain('Compare the specified limits.');expect(last).not.toContain('Step 1:');
+  await reveal.click();await mark.click();
+  await deck.getByRole('button',{name:'Review marked cards',exact:true}).click();
+  await deck.getByText('Review card 1 of 2.',{exact:false}).waitFor();
+  expect(await front.innerText()).toBe(objective);
+  await reveal.click();await next.click();await reveal.click();
+  await recheckTool(p,'machinist-flashcards');
+  await deck.getByText('Review card 2 of 2.',{exact:false}).waitFor();
+  expect(await front.innerText()).toBe(last);expect(await deck.getByTestId('flashcard-back').innerText()).toContain('Step 1:');
+  await deck.getByRole('button',{name:'Back to full deck',exact:true}).click();
+  await deck.getByText('Card 40 of 40.',{exact:false}).waitFor();
+ },'none');},20000);
+
+ it('restores a partial match round, including the selection and first-try progress',async()=>{await fixture(async p=>{
+  await p.getByRole('button',{name:'Games',exact:true}).click();
+  const game=p.getByTestId('machinist-match-game'), objectives=game.locator('button[aria-pressed]');
+  const section=(area:string)=>game.getByRole('button',{name:`Section ${area}: Trade lesson ${area}`,exact:true});
+  for(const [i,area] of [...'ABCDEFGH'].entries()){await objectives.nth(i).click();await section(area).click();}
+  await game.getByRole('button',{name:'Next round',exact:true}).click();
+  await objectives.first().click();await section('B').click();await section('A').click();await objectives.nth(1).click();
+  await recheckTool(p,'machinist-match-game');
+  await game.getByText('Round 2 of 3.',{exact:false}).waitFor();
+  expect(await objectives.first().isDisabled()).toBe(true);expect(await section('A').isDisabled()).toBe(true);
+  expect(await objectives.nth(1).getAttribute('aria-pressed')).toBe('true');
+  await section('B').click();
+  for(const [i,area] of [...'CDEFGH'].entries()){await objectives.nth(i+2).click();await section(area).click();}
+  await game.getByRole('status').filter({hasText:'Round complete. 7 of 8 matched on the first try.'}).waitFor();
+ },'none');},15000);
 });

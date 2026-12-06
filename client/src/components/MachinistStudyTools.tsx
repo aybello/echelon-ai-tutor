@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { z } from 'zod';
 
 // Study tools for the free 429A course. They use only the eight lesson texts the
 // workspace already shows to learners. Practice and mock answer keys are never read
@@ -30,7 +31,9 @@ export function buildFlashcards(lessons: readonly StudyLesson[]): Flashcard[] {
     return [
       { id: `${lesson.area}-takeaway`, area: lesson.area, front: `${label}: what is the key takeaway?`, back: lesson.takeaway },
       ...objectives,
-      { id: `${lesson.area}-example`, area: lesson.area, front: `${label}: work through the worked example.`, back: lesson.workedExample },
+      { id: `${lesson.area}-example`, area: lesson.area,
+        front: `${label} — worked example: ${lesson.workedExample.split('Step 1:', 1)[0]!.trim()} What would you calculate and check?`,
+        back: lesson.workedExample },
     ];
   });
 }
@@ -56,35 +59,75 @@ function rotate<T>(items: readonly T[], by: number): T[] {
   return [...items.slice(offset), ...items.slice(0, offset)];
 }
 
-export function FlashcardDeck({ lessons, onExit }: { lessons: readonly StudyLesson[]; onExit: () => void }) {
+const cursor = z.number().int().nonnegative();
+const pairIndices = z.array(cursor).max(8);
+export const flashcardProgressSchema = z.object({
+  index: cursor, revealed: z.boolean(), reviewing: z.boolean(),
+  reviewLater: z.array(z.string().regex(/^[A-H]-(?:takeaway|example|objective-[1-3])$/)).max(40),
+});
+export const matchProgressSchema = z.object({
+  roundIndex: cursor, picked: cursor.nullable(), matched: pairIndices, misses: pairIndices,
+});
+type FlashcardProgress = z.infer<typeof flashcardProgressSchema>;
+type MatchProgress = z.infer<typeof matchProgressSchema>;
+type ToolProps<T> = { lessons: readonly StudyLesson[]; onExit: () => void; initialState?: T; onStateChange?: (state: T) => void };
+
+function clampIndex(index: number, length: number) {
+  return Number.isSafeInteger(index) ? Math.max(0, Math.min(index, length - 1)) : 0;
+}
+
+// Report progress once per learner action, not on mount or callback identity changes.
+function useProgress<T extends object>(initial: () => T, onStateChange?: (state: T) => void) {
+  const [state, setState] = useState<T>(initial);
+  function update(patch: Partial<T>) {
+    const next = { ...state, ...patch };
+    setState(next);
+    onStateChange?.(next);
+  }
+  return [state, update] as const;
+}
+
+export function FlashcardDeck({ lessons, onExit, initialState, onStateChange }: ToolProps<FlashcardProgress>) {
   const deck = useMemo(() => buildFlashcards(lessons), [lessons]);
-  const [index, setIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
-  const [reviewLater, setReviewLater] = useState<string[]>([]);
-  const current = deck[index];
-  const go = (next: number) => { setIndex(next); setRevealed(false); };
+  const [{ index, revealed, reviewLater, reviewing }, update] = useProgress<FlashcardProgress>(() => {
+    const reviewLater = deck.filter(c => initialState?.reviewLater.includes(c.id)).map(c => c.id);
+    const reviewing = initialState?.reviewing === true && reviewLater.length > 0;
+    const index = clampIndex(initialState?.index ?? 0, reviewing ? reviewLater.length : deck.length);
+    const revealed = initialState?.revealed === true && initialState.index === index && initialState.reviewing === reviewing;
+    return { index, revealed, reviewLater, reviewing };
+  }, onStateChange);
+  const cards = reviewing ? deck.filter(c => reviewLater.includes(c.id)) : deck;
+  const current = cards[index];
+  const go = (next: number) => update({ index: next, revealed: false });
   if (!current) return <section className={card}><p>No flashcards are available yet.</p></section>;
-  const markReview = (id: string) => setReviewLater(previous => previous.includes(id) ? previous : [...previous, id]);
+  const nextIndex = Math.min(index + 1, cards.length - 1);
+  const markReview = () => update({
+    reviewLater: reviewLater.includes(current.id) ? reviewLater : [...reviewLater, current.id],
+    index: nextIndex, revealed: false,
+  });
   return (
     <section className={card} aria-labelledby="flashcard-heading" data-testid="machinist-flashcards">
       <h2 id="flashcard-heading" className="text-xl font-semibold">Flashcards</h2>
-      <p className="text-sm text-slate-700">Card {index + 1} of {deck.length}. Recall the answer before you reveal it. These cards come from the section lessons, not from exam questions.</p>
+      <p className="text-sm text-slate-700">{reviewing ? 'Review card' : 'Card'} {index + 1} of {cards.length}. Recall the answer before you reveal it. These cards come from the section lessons, not from exam questions.</p>
       <div className="rounded-lg border-2 border-blue-900 bg-slate-50 p-4 sm:p-6" aria-live="polite">
-        <p className="text-xs font-semibold uppercase tracking-wide text-blue-900">Section {current.area}</p>
+        {(revealed || !current.id.includes('-objective-')) && <p className="text-xs font-semibold uppercase tracking-wide text-blue-900">Section {current.area}</p>}
         <p className="mt-2 text-lg font-semibold text-slate-950" data-testid="flashcard-front">{current.front}</p>
         {revealed ? <p className="mt-4 whitespace-pre-line text-slate-900" data-testid="flashcard-back">{current.back}</p> : null}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {!revealed
-          ? <button type="button" className={button} onClick={() => setRevealed(true)}>Reveal answer</button>
+          ? <button type="button" className={button} onClick={() => update({ revealed: true })}>Reveal answer</button>
           : <>
-              <button type="button" className={quiet} onClick={() => { markReview(current.id); go(Math.min(index + 1, deck.length - 1)); }}>Review again</button>
-              <button type="button" className={button} onClick={() => go(Math.min(index + 1, deck.length - 1))} disabled={index >= deck.length - 1}>Got it, next</button>
+              {!reviewing && <button type="button" className={quiet} onClick={markReview}>Review again</button>}
+              <button type="button" className={button} onClick={() => go(nextIndex)} disabled={index >= cards.length - 1}>Got it, next</button>
             </>}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={quiet} onClick={() => go(Math.max(index - 1, 0))} disabled={index === 0}>Previous card</button>
         <button type="button" className={quiet} onClick={() => go(0)} disabled={index === 0}>Start over</button>
+        {reviewing
+          ? <button type="button" className={quiet} onClick={() => update({ reviewing: false, index: deck.length - 1, revealed: false })}>Back to full deck</button>
+          : index === deck.length - 1 && reviewLater.length > 0 && <button type="button" className={button} onClick={() => update({ reviewing: true, index: 0, revealed: false })}>Review marked cards</button>}
         <button type="button" className={quiet} onClick={onExit}>Back to lessons</button>
       </div>
       <p className="text-sm text-slate-700">Marked to review in this tab: {reviewLater.length} of {deck.length}.</p>
@@ -92,30 +135,36 @@ export function FlashcardDeck({ lessons, onExit }: { lessons: readonly StudyLess
   );
 }
 
-export function MatchGame({ lessons, onExit }: { lessons: readonly StudyLesson[]; onExit: () => void }) {
+export function MatchGame({ lessons, onExit, initialState, onStateChange }: ToolProps<MatchProgress>) {
   const rounds = useMemo(() => buildMatchRounds(lessons), [lessons]);
-  const [roundIndex, setRoundIndex] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [matched, setMatched] = useState<number[]>([]);
-  const [firstTry, setFirstTry] = useState<number>(0);
-  const [misses, setMisses] = useState<Record<number, true>>({});
-  const [message, setMessage] = useState('Pick an objective, then the section it belongs to.');
+  const [{ roundIndex, picked, matched, misses }, update] = useProgress<MatchProgress>(() => {
+    const roundIndex = clampIndex(initialState?.roundIndex ?? 0, rounds.length);
+    const saved = initialState?.roundIndex === roundIndex ? initialState : undefined;
+    const indices = rounds[roundIndex]?.pairs.map((_, i) => i) ?? [];
+    const matched = indices.filter(i => saved?.matched.includes(i));
+    const misses = indices.filter(i => saved?.misses.includes(i));
+    const pick = saved?.picked ?? null;
+    return { roundIndex, matched, misses, picked: pick !== null && indices.includes(pick) && !matched.includes(pick) ? pick : null };
+  }, onStateChange);
+  const firstTry = matched.filter(i => !misses.includes(i)).length;
+  const [message, setMessage] = useState(picked !== null ? 'Now choose the matching section.' : matched.length ? 'Matched.' : 'Pick an objective, then the section it belongs to.');
   const round = rounds[roundIndex];
   const pairs = round?.pairs ?? [];
   const sections = useMemo(() => rotate(pairs.map((_, i) => i), roundIndex + 1), [pairs, roundIndex]);
   const finished = matched.length === pairs.length && pairs.length > 0;
   if (!round) return <section className={card}><p>No match game is available yet.</p></section>;
 
-  const resetRound = (nextRound: number) => { setRoundIndex(nextRound); setPicked(null); setMatched([]); setMisses({}); setFirstTry(0); setMessage('Pick an objective, then the section it belongs to.'); };
+  const resetRound = (nextRound: number) => {
+    update({ roundIndex: nextRound, picked: null, matched: [], misses: [] });
+    setMessage('Pick an objective, then the section it belongs to.');
+  };
   const chooseSection = (pairIndex: number) => {
     if (picked === null) { setMessage('Choose an objective first.'); return; }
     if (picked === pairIndex) {
-      setMatched(previous => [...previous, picked]);
-      if (!misses[picked]) setFirstTry(count => count + 1);
+      update({ matched: [...matched, picked], picked: null });
       setMessage('Matched.');
-      setPicked(null);
     } else {
-      setMisses(previous => ({ ...previous, [picked]: true }));
+      if (!misses.includes(picked)) update({ misses: [...misses, picked] });
       setMessage('Not that section. Try again.');
     }
   };
@@ -131,7 +180,7 @@ export function MatchGame({ lessons, onExit }: { lessons: readonly StudyLesson[]
           {pairs.map((pair, i) => {
             const done = matched.includes(i);
             return <button type="button" key={pair.area} disabled={done} aria-pressed={picked === i}
-              onClick={() => { setPicked(i); setMessage('Now choose the matching section.'); }}
+              onClick={() => { update({ picked: i }); setMessage('Now choose the matching section.'); }}
               className={`block min-h-11 w-full rounded-md border p-3 text-left text-slate-950 ${done ? 'border-green-700 bg-green-50' : picked === i ? 'border-blue-900 bg-blue-50' : 'border-slate-400 bg-white hover:bg-slate-50'}`}>
               {pair.objective}
             </button>;
