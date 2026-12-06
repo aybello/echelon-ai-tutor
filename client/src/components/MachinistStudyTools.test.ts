@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import lessonsJson from '../../../server/private/machinist429aLessons.json';
-import { buildFlashcards, buildMatchRounds, type StudyLesson } from './MachinistStudyTools';
+import { buildFlashcards, buildMatchRounds, matchLayout, type StudyLesson } from './MachinistStudyTools';
 
 const lessons = lessonsJson as StudyLesson[];
 
@@ -13,6 +13,8 @@ describe('machinist study tools', () => {
     expect(buildFlashcards(lessons)).toEqual(deck);
     expect(deck.map(card => card.area)).toEqual(lessons.flatMap(lesson => Array(6).fill(lesson.area)));
     expect(deck.every(card => card.front.trim().endsWith('?') && card.back.trim().length > 10)).toBe(true);
+    expect(new Set(deck.map(card => card.front)).size).toBe(deck.length);
+    expect(new Set(deck.map(card => card.back)).size).toBe(deck.length);
   });
 
   it('asks real study questions, never which section a statement belongs to', () => {
@@ -50,15 +52,26 @@ describe('machinist study tools', () => {
     }
   });
 
-  it('gives three match rounds of eight pairs, covering every objective exactly once', () => {
+  it('gives six rounds of eight question-answer pairs, one card per section per round, using every card once', () => {
     const rounds = buildMatchRounds(lessons);
-    expect(rounds).toHaveLength(3);
+    expect(rounds).toHaveLength(6);
     for (const round of rounds) {
       expect(round.pairs).toHaveLength(8);
       expect(new Set(round.pairs.map(pair => pair.area)).size).toBe(8);
     }
-    const covered = rounds.flatMap(round => round.pairs.map(pair => pair.objective)).sort();
-    expect(covered).toEqual(lessons.flatMap(lesson => lesson.objectives).sort());
+    expect(rounds.flatMap(round => round.pairs.map(pair => pair.id)).sort()).toEqual(buildFlashcards(lessons).map(card => card.id).sort());
+  });
+
+  it('shuffles both columns reproducibly so a question never sits beside its own answer', () => {
+    const identity = Array.from({ length: 8 }, (_, i) => i);
+    for (let round = 1; round <= 6; round++) {
+      const { left, right } = matchLayout(8, round);
+      expect([...left].sort()).toEqual(identity);
+      expect([...right].sort()).toEqual(identity);
+      expect(left.every((pair, row) => right[row] !== pair)).toBe(true);
+      expect(matchLayout(8, round)).toEqual({ left, right });
+    }
+    expect(matchLayout(8, 1).left).not.toEqual(identity);
   });
 
   it('never reads practice or mock answer keys', () => {

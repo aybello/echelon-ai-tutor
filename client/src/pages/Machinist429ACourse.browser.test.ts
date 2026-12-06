@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { build } from 'esbuild';
+import { MACHINIST_FLASHCARDS } from '../components/machinistFlashcardDeck';
+const answerFor=(prompt:string)=>MACHINIST_FLASHCARDS.find(card=>card.front===prompt)!.back;
 let browser: Browser; let script: string; let stylesheet: string;
 beforeAll(async () => {
  const out = await build({bundle:true,write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
@@ -157,11 +159,12 @@ describe('public free machinist study tools in Chromium',()=>{
   expect(await p.evaluate(()=>innerWidth)).toBe(width);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Games',exact:true}).click();
-  await p.getByRole('heading',{name:'Match the objective to its section',exact:true}).waitFor();
-  await p.getByRole('button',{name:'Read the drawing',exact:true}).first().click();
-  await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).click();
+  await p.getByRole('heading',{name:'Match each question to its answer',exact:true}).waitFor();
+  const firstQuestion=p.getByTestId('machinist-match-game').locator('button[aria-pressed]').first();
+  const firstAnswer=p.getByRole('button',{name:answerFor((await firstQuestion.innerText()).trim()),exact:true});
+  await firstQuestion.click();await firstAnswer.click();
   await p.getByRole('status').filter({hasText:'Matched.'}).waitFor();
-  expect(await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).isDisabled()).toBe(true);
+  expect(await firstAnswer.isDisabled()).toBe(true);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Notes',exact:true}).click();
   await p.getByTestId('machinist-notes').locator('summary').first().click();
@@ -199,17 +202,18 @@ describe('public free machinist study tools in Chromium',()=>{
 
  it('restores a partial match round, including the selection and first-try progress',async()=>{await fixture(async p=>{
   await p.getByRole('button',{name:'Games',exact:true}).click();
-  const game=p.getByTestId('machinist-match-game'), objectives=game.locator('button[aria-pressed]');
-  const section=(area:string)=>game.getByRole('button',{name:`Section ${area}: Trade lesson ${area}`,exact:true});
-  for(const [i,area] of [...'ABCDEFGH'].entries()){await objectives.nth(i).click();await section(area).click();}
+  const game=p.getByTestId('machinist-match-game'), questions=game.locator('button[aria-pressed]');
+  const answer=async(i:number)=>game.getByRole('button',{name:answerFor((await questions.nth(i).innerText()).trim()),exact:true});
+  for(let i=0;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
   await game.getByRole('button',{name:'Next round',exact:true}).click();
-  await objectives.first().click();await section('B').click();await section('A').click();await objectives.nth(1).click();
+  const a0=await answer(0), a1=await answer(1);
+  await questions.first().click();await a1.click();await a0.click();await questions.nth(1).click();
   await recheckTool(p,'machinist-match-game');
-  await game.getByText('Round 2 of 3.',{exact:false}).waitFor();
-  expect(await objectives.first().isDisabled()).toBe(true);expect(await section('A').isDisabled()).toBe(true);
-  expect(await objectives.nth(1).getAttribute('aria-pressed')).toBe('true');
-  await section('B').click();
-  for(const [i,area] of [...'CDEFGH'].entries()){await objectives.nth(i+2).click();await section(area).click();}
+  await game.getByText('Round 2 of 6.',{exact:false}).waitFor();
+  expect(await questions.first().isDisabled()).toBe(true);expect(await a0.isDisabled()).toBe(true);
+  expect(await questions.nth(1).getAttribute('aria-pressed')).toBe('true');
+  await a1.click();
+  for(let i=2;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
   await game.getByRole('status').filter({hasText:'Round complete. 7 of 8 matched on the first try.'}).waitFor();
  },'none');},15000);
 });

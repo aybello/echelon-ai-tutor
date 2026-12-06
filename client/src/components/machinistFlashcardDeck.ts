@@ -113,7 +113,7 @@ export const MACHINIST_FLASHCARDS = [
   {
     "id": "D-card-1",
     "area": "D",
-    "front": "What does N = 1000 × V ÷ (π × D) calculate, and what do V and D represent?",
+    "front": "On a drill press, what does N = 1000 × V ÷ (π × D) calculate, and what do V and D represent?",
     "back": "It calculates spindle speed N in revolutions per minute. V is cutting speed in metres per minute, and D is drill diameter in millimetres."
   },
   {
@@ -149,7 +149,7 @@ export const MACHINIST_FLASHCARDS = [
   {
     "id": "E-card-1",
     "area": "E",
-    "front": "What does N = 1000 × V ÷ (π × D) calculate, and what do N, V and D represent?",
+    "front": "On a lathe, what does N = 1000 × V ÷ (π × D) calculate, and what does D refer to?",
     "back": "It calculates spindle speed. N is spindle speed, V is cutting speed in m/min, and D is the workpiece diameter in millimetres at the point being cut."
   },
   {
@@ -185,7 +185,7 @@ export const MACHINIST_FLASHCARDS = [
   {
     "id": "F-card-1",
     "area": "F",
-    "front": "What does N = 1000 × V ÷ (π × D) calculate, and what do N, V and D represent?",
+    "front": "On a milling machine, what does N = 1000 × V ÷ (π × D) calculate, and what does D refer to?",
     "back": "It calculates spindle speed N from cutting speed V and cutter diameter D. Use millimetres for D."
   },
   {
