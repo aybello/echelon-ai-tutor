@@ -158,3 +158,24 @@ export function MatchGame({ lessons, onExit }: { lessons: readonly StudyLesson[]
     </section>
   );
 }
+
+/** Study notes: one collapsible section per lesson, with objectives, teaching notes, worked example and takeaway. */
+export function StudyNotes({ lessons, answered, total }: { lessons: readonly StudyLesson[]; answered: number; total: number }) {
+  return (
+    <section className={card} aria-labelledby="notes-heading" data-testid="machinist-notes">
+      <h2 id="notes-heading" className="text-xl font-semibold">Study notes</h2>
+      <p className="text-sm text-slate-700">Study eight section lessons and work through 115 practice items. The four-hour mock uses a separate set of 135 items.</p>
+      <p>{answered} / {total} practice questions answered.</p>
+      {lessons.map(lesson => <details key={lesson.area} className="rounded-md border border-slate-200 p-3">
+        <summary className="cursor-pointer font-semibold">Section {lesson.area}: {lesson.title}</summary>
+        <div className="space-y-3 pt-3">
+          <h4 className="font-semibold">Objectives</h4>
+          <ul className="list-disc pl-5">{lesson.objectives.map((line, i) => <li key={i}>{line}</li>)}</ul>
+          {lesson.lesson.map((line, i) => <p key={i}>{line}</p>)}
+          <p><strong>Worked example: </strong>{lesson.workedExample}</p>
+          <p><strong>Takeaway: </strong>{lesson.takeaway}</p>
+        </div>
+      </details>)}
+    </section>
+  );
+}
