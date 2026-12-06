@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { build } from 'esbuild';
-let browser: Browser; let script: string;
+let browser: Browser; let script: string; let stylesheet: string;
 beforeAll(async () => {
- const out = await build({bundle:true,write:false,format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
+ const out = await build({bundle:true,write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
  import {TRPCClientError} from '@trpc/client'; window.__TRPCClientError=TRPCClientError; import React from 'react'; import {createRoot} from 'react-dom/client'; import Page from './client/src/pages/Machinist429ACourse'; createRoot(document.getElementById('root')).render(<Page/>);`},alias:{'@':`${process.cwd()}/client/src`},plugins:[{name:'private-fixture',setup(b){
  b.onResolve({filter:/^@\/_core\/hooks\/useAuth$/},()=>({path:'auth',namespace:'f'}));
  b.onResolve({filter:/^@\/components\/SiteNav$/},()=>({path:'nav',namespace:'f'}));
@@ -12,7 +12,7 @@ beforeAll(async () => {
  b.onLoad({filter:/.*/,namespace:'f'},args=>({loader:'js',contents:args.path==='nav'?`export default ()=>null;`:args.path==='meta'?`export const usePageMeta=()=>{};`:args.path==='auth'?`export const useAuth=()=>({user:window.__user,loading:false});`:`
  const go=name=>({mutate:async input=>{window.__calls.push({name,input}); return await window.__rpc(name,input);}});
  const api=Object.fromEntries(['open','start','resume','finish','review','practiceAnswer'].map(n=>[n,go(n)]));const utils={client:{machinistReview:api,machinistCourse:api}};export const trpc={useUtils:()=>utils};`}));
- }}]});script=out.outputFiles[0].text;browser=await chromium.launch({headless:true});
+ }}]});script=out.outputFiles.find(f=>f.path.endsWith('.js'))!.text;stylesheet=out.outputFiles.find(f=>f.path.endsWith('.css'))?.text ?? '';browser=await chromium.launch({headless:true});
 },30000);
 afterAll(async()=>{await browser?.close();});
 async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
@@ -32,13 +32,38 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
    if(name==='review')return submitted;
    throw Error('Unexpected synthetic API');
   };
- },role);await p.addScriptTag({content:script});await fn(p);expect(errors).toEqual([]);}finally{await p.close();}
+ },role);await p.addStyleTag({content:stylesheet});await p.addScriptTag({content:script});await fn(p);expect(errors).toEqual([]);}finally{await p.close();}
 }
 describe('public free machinist actual React browser',()=>{
+ it('uses shared water-course cards and reveals answer styling only after server feedback',async()=>{for(const width of [320,390,1440])await fixture(async p=>{
+  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
+  expect(await p.locator('.practice-screen.learning-redesign .qs-question-card').count()).toBe(1);
+  await p.screenshot({path:`/home/ubuntu/reviews/machinist-layout-2026-12-05/practice-${width}.png`,fullPage:true});
+  expect(await p.locator('.qs-option[data-state="correct"]').count()).toBe(0);
+  expect(await p.locator('.qs-option[data-state="wrong"]').count()).toBe(0);
+  await p.getByRole('radio').first().check();
+  expect(await p.locator('.qs-option[data-state="selected"]').count()).toBe(1);
+  await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();
+  await p.locator('.qs-option[data-state="correct"]').waitFor();
+  expect(await p.locator('.qs-option[data-state="wrong"]').count()).toBe(1);
+  expect(await p.locator('.qs-option[data-state="correct"]').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(220, 252, 231)');
+  expect(await p.getByRole('radio').first().isDisabled()).toBe(true);
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await p.getByRole('button',{name:'Next Question',exact:true}).click();
+  expect(await p.locator('.qs-option[data-state="correct"]').count()).toBe(0);
+  await p.getByRole('button',{name:'Lessons',exact:true}).click();
+  expect(await p.locator('details').count()).toBe(8);
+  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();
+  await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();
+  expect(await p.locator('.qs-option[data-state="correct"]').count()).toBe(0);
+  expect(await p.getByRole('radio').count()).toBe(4);
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ },'none',width);},20000);
+
  it('opens the complete free course signed out with no administrator or payment gate',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByText('Free course · 250 questions',{exact:true}).waitFor();expect(await p.getByText('An authenticated administrator account is required.',{exact:true}).count()).toBe(0);expect(await p.getByRole('link',{name:'Back to all courses',exact:true}).getAttribute('href')).toBe('/#courses');const calls=await p.evaluate(()=>(window as any).__calls);expect(calls[0].input.owner).toBe('');expect(calls[1].input.owner).toBe('guest:synthetic-public');},'none');});
  it('starts with all 115 questions, filters modules and locks a confirmed answer',async()=>{await fixture(async p=>{
   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
-  expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('all');
+  expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('');
   await p.getByText('Question 1 of 115',{exact:false}).waitFor();
   expect(await p.locator('details[open]').count()).toBe(0);
   await p.getByRole('radio').nth(1).check();await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();
@@ -47,7 +72,7 @@ describe('public free machinist actual React browser',()=>{
   await p.getByRole('button',{name:'Next Question',exact:true}).click();
   await p.getByText('Question 2 of 115',{exact:false}).waitFor();
   expect(await p.getByRole('radio').first().isEnabled()).toBe(true);
-  await p.getByLabel('Module',{exact:true}).selectOption('B');
+  await p.locator('.practice-options summary').click();await p.getByLabel('Module',{exact:true}).selectOption('B');
   await p.getByText('Question 1 of 15',{exact:false}).waitFor();
   expect(await p.getByText('Section practice',{exact:true}).count()).toBe(0);
  },'none',320);},15000);
@@ -88,7 +113,7 @@ describe('public free machinist actual React browser',()=>{
  });});
 
  it('retains the selected module after blur and access recheck',async()=>{await fixture(async p=>{
-  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByLabel('Module',{exact:true}).selectOption('B');
+  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.locator('.practice-options summary').click();await p.getByLabel('Module',{exact:true}).selectOption('B');
   await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();
   await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('B');await p.getByText('Question 1 of 15',{exact:false}).waitFor();
  },'none');});
