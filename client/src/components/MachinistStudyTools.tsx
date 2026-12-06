@@ -128,7 +128,7 @@ export function FlashcardDeck({ lessons, onExit, initialState, onStateChange }: 
         {reviewing
           ? <button type="button" className={quiet} onClick={() => update({ reviewing: false, index: deck.length - 1, revealed: false })}>Back to full deck</button>
           : index === deck.length - 1 && reviewLater.length > 0 && <button type="button" className={button} onClick={() => update({ reviewing: true, index: 0, revealed: false })}>Review marked cards</button>}
-        <button type="button" className={quiet} onClick={onExit}>Back to lessons</button>
+        <button type="button" className={quiet} onClick={onExit}>Back to notes</button>
       </div>
       <p className="text-sm text-slate-700">Marked to review in this tab: {reviewLater.length} of {deck.length}.</p>
     </section>
@@ -202,7 +202,7 @@ export function MatchGame({ lessons, onExit, initialState, onStateChange }: Tool
         {finished && roundIndex < rounds.length - 1 && <button type="button" className={button} onClick={() => resetRound(roundIndex + 1)}>Next round</button>}
         {finished && <button type="button" className={quiet} onClick={() => resetRound(roundIndex)}>Play this round again</button>}
         {!finished && <button type="button" className={quiet} onClick={() => resetRound(roundIndex)}>Restart round</button>}
-        <button type="button" className={quiet} onClick={onExit}>Back to lessons</button>
+        <button type="button" className={quiet} onClick={onExit}>Back to notes</button>
       </div>
     </section>
   );

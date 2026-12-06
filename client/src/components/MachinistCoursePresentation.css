@@ -73,7 +73,8 @@
 
 /* Standard course layout: tool links as quick-link pills in the header, full-width primary answer button. */
 .machinist-course .machinist-tool-links { margin: 8px 0; }
-.machinist-course .machinist-tool-links .practice-mode-shortcut { gap: 6px; }
+.machinist-course .machinist-tool-links { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: thin; }
+.machinist-course .machinist-tool-links .practice-mode-shortcut { gap: 6px; padding: 0 11px; white-space: nowrap; flex: 0 0 auto; }
 .machinist-course .machinist-tool-links .practice-mode-shortcut[aria-pressed='true'] { border-color: #0b5fa5; background: #e0f2fe; color: #075985; }
 .machinist-course .machinist-tool-icon { font-size: 15px; line-height: 1; }
 .machinist-course .machinist-confirm { width: 100%; min-height: 48px; margin-top: 16px; background: linear-gradient(90deg, #0b5fa5, #0e7490); }
