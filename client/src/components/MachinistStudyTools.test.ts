@@ -5,31 +5,27 @@ import { buildFlashcards, buildMatchRounds, type StudyLesson } from './Machinist
 const lessons = lessonsJson as StudyLesson[];
 
 describe('machinist study tools', () => {
-  it('builds a deterministic deck from the eight lessons only', () => {
+  it('builds an authored deck of six study cards per section, in lesson order', () => {
     const deck = buildFlashcards(lessons);
     expect(lessons).toHaveLength(8);
-    // Per section: one takeaway, one card per objective, one worked example.
-    expect(deck).toHaveLength(lessons.reduce((total, lesson) => total + lesson.objectives.length + 2, 0));
+    expect(deck).toHaveLength(48);
     expect(new Set(deck.map(card => card.id)).size).toBe(deck.length);
     expect(buildFlashcards(lessons)).toEqual(deck);
-    expect(deck.every(card => card.front.trim() && card.back.trim())).toBe(true);
+    expect(deck.map(card => card.area)).toEqual(lessons.flatMap(lesson => Array(6).fill(lesson.area)));
+    expect(deck.every(card => card.front.trim().endsWith('?') && card.back.trim().length > 10)).toBe(true);
   });
 
-  it('puts each worked setup and a task on the front, with the full solution on the back', () => {
-    const deck = buildFlashcards(lessons);
-    expect(deck).toHaveLength(40);
-    for (const lesson of lessons) {
-      const example = deck.find(c => c.id === `${lesson.area}-example`)!;
-      expect(example.front).toContain(lesson.workedExample.split('Step 1:', 1)[0]!.trim());
-      expect(example.front.endsWith('?')).toBe(true);
-      expect(example.front).not.toContain('Step 1:');
-      expect(example.back).toBe(lesson.workedExample);
+  it('asks real study questions, never which section a statement belongs to', () => {
+    const labels = new Set(lessons.map(lesson => `Section ${lesson.area}: ${lesson.title}`));
+    for (const card of buildFlashcards(lessons)) {
+      expect(card.front).not.toMatch(/which section/i);
+      expect(labels.has(card.back)).toBe(false);
     }
-    const grinding = deck.find(card => card.id === 'G-example')!;
-    expect(grinding.front).toContain('300 mm');
-    expect(grinding.front).toContain('1500 rpm');
-    expect(grinding.front).toContain('35 m/s');
-    expect(grinding.front).not.toContain('23.6 m/s');
+  });
+
+  it('keeps the calculation cards consistent with the notes', () => {
+    const backs = buildFlashcards(lessons).map(card => card.back).join('\n');
+    for (const result of ['0.10 mm', '5.0 mm', '796 rpm', '0.40 mm', '4 mm', '360 mm/min', '23.6 m/s', '15 seconds']) expect(backs).toContain(result);
   });
 
   it('keeps machine safety conditions with the affected instructions', () => {
