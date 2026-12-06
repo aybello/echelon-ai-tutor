@@ -52,3 +52,12 @@ Planted errors were caught in 24 of 24 cases, across both rounds. The catch rate
 - GPT-6.2-sol review of the 24 new items: 2 of 2 planted errors caught; 2 cue flags, no key, factual or ambiguity flags.
 - Lint, build and check pass. Answer positions 63/63/62/62.
 - Owner decisions: Narrow accepted as a release basis (2026-12-06); AI-review threshold waived by the owner (2026-11-27).
+
+## Additional R309-300 sections read (2026-12-06)
+
+From the Cornell LII copy, amended effective 11/9/2017:
+- R309-300-7 Examinations: the minimum passing grade is 70 percent; an operator who fails may apply for reexamination 30 days after the exam; after failing at least two consecutive written exams at the same grade and discipline, an operator may apply for an oral exam given by at least two Commission members or approved individuals. Exams are given in nine grades (four treatment, five distribution) and cover general water supply knowledge, control processes, operation, maintenance and emergency procedures, record keeping, and laws, requirements and water quality standards.
+- R309-300-8 Certificates: restricted certificates go to operators who passed a higher grade exam than their experience qualifies them for, and become unrestricted with the same renewal date once the experience is gained; grandparent certificates are restricted to the person, position and system and are not transferable; certificates last three years and expire December 31; a certificate lapsed up to 6 months may be renewed by application, 6 to 18 months needs the reinstatement fee or an exam, and 18 months or more needs all new-certificate requirements.
+- R309-300-19: only the scope statement was returned (the classification applies to systems with coagulation or filtration plants, not to chlorination-only distribution systems). The point system and Table 5 (minimum operator qualifications) were not retrieved.
+
+The 23 Rules items written earlier do not use these sections; they agree with them. A later pass can add items on exams and certificate lapse.
