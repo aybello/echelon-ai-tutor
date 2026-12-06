@@ -1,0 +1,3255 @@
+# Texas Wastewater Treatment Plant Operator, Class A (practice bank; TCEQ blueprint verification pending): 250-question review
+
+250 original practice questions (175 conceptual, 75 calculations) for Texas wastewater Class A, in US customary units. Category frame from TCEQ need-to-know categories used for Classes C and D; Class A need-to-know pages not yet verified. This is a local content package, not a production import.
+
+Correct answers are shown beneath each item. See README.md for scope, sources and limits.
+
+### 1: Statutes and Rules (Class A depth) (easy)
+
+A Texas municipality plans to discharge treated domestic wastewater from a new plant to a river that is a water of the United States. Under the delegated discharge program, what authorization should the municipality pursue?
+
+- **A.** A TPDES discharge permit administered by TCEQ
+- **B.** A wastewater operator licensing approval from TCEQ
+- **C.** An NPDES discharge permit administered directly by EPA
+- **D.** A public water system operating authorization from TCEQ
+
+**Answer: A. A TPDES discharge permit administered by TCEQ**
+
+Texas implements the federal NPDES discharge permitting program through TPDES, which TCEQ administers.
+
+### 2: Statutes and Rules (Class A depth) (easy)
+
+A Class A applicant has met the general requirements and the applicable class requirements in the initial wastewater licensing rule. What remaining requirement should the superintendent confirm before treating the applicant as eligible for issuance?
+
+- **A.** The applicant has obtained a separate collection-system operator license
+- **B.** The applicant has received a municipal appointment as superintendent
+- **C.** The applicant has completed a probationary assignment as chief operator
+- **D.** The applicant has passed the required licensing examination
+
+**Answer: D. The applicant has passed the required licensing examination**
+
+Under 30 TAC §30.340, initial licensure requires meeting the general and class requirements and passing the applicable examination.
+
+### 3: Statutes and Rules (Class A depth) (medium)
+
+A contract laboratory sends the plant its effluent results and says it has archived them. The superintendent is closing out the reporting period. Which action fulfills the permittee's reporting responsibility?
+
+- **A.** Retain the laboratory report in the plant's internal compliance file
+- **B.** List the laboratory's sample IDs on the discharge monitoring report
+- **C.** Report the required monitoring results on the discharge monitoring report
+- **D.** Summarize the sampling activities in the facility's annual operating budget
+
+**Answer: C. Report the required monitoring results on the discharge monitoring report**
+
+Laboratory services support self-monitoring, but the permittee remains responsible for reporting the required results on the discharge monitoring report.
+
+### 4: Statutes and Rules (Class A depth) (medium)
+
+A plant reports a TSS 30-day average of 28 mg/L, 30-day removal of 90 percent, and a 7-day average of 46 mg/L. Which finding should the superintendent flag against the federal secondary treatment benchmarks?
+
+- **A.** The TSS result falls below the 7-day concentration benchmark
+- **B.** The TSS result exceeds the 7-day concentration benchmark
+- **C.** The TSS result exceeds the 30-day concentration benchmark
+- **D.** The TSS result falls below the 30-day removal benchmark
+
+**Answer: B. The TSS result exceeds the 7-day concentration benchmark**
+
+The 7-day average exceeds 45 mg/L, even though the 30-day concentration and percent removal meet their respective benchmarks.
+
+### 5: Statutes and Rules (Class A depth) (medium)
+
+The plant measures an effluent pH of 5.9. Staff say the discharge permit allows a different pH range from the federal secondary treatment benchmark. What should the superintendent check to assess the reading?
+
+- **A.** Whether the 7-day TSS average validates the pH reading
+- **B.** Whether the applicable permit pH range covers the reading
+- **C.** Whether the discharge flow makes the pH reading acceptable
+- **D.** Whether the monthly BOD5 removal offsets the pH reading
+
+**Answer: B. Whether the applicable permit pH range covers the reading**
+
+A pH of 5.9 is outside the standard range of 6.0 to 9.0, but the permit may allow a different range. BOD5, TSS, and flow do not determine whether the reading is in that range.
+
+### 6: Statutes and Rules (Class A depth) (medium)
+
+A chief operator reviewing succession plans learns that a Class A wastewater applicant has a master's degree in microbiology and is short of the applicable experience requirement. How should the chief operator account for the degree?
+
+- **A.** Count the degree as documented domestic treatment operating experience
+- **B.** Reserve the degree for a public water system license application
+- **C.** Consider the degree for experience credit within substitution limits
+- **D.** Treat the degree as a substitute for the licensing examination
+
+**Answer: C. Consider the degree for experience credit within substitution limits**
+
+A master's degree in microbiology may substitute for experience at Class A, subject to the applicable limits. It is not actual operating experience and does not replace the exam.
+
+### 7: Statutes and Rules (Class A depth) (medium)
+
+A utility employee with extensive distribution experience and some surface water experience is applying for an initial Class B surface water license. What experience check should the utility manager make under the public water system rule?
+
+- **A.** At least half of the applicant's experience is in surface water
+- **B.** At least half of the applicant's experience is in water distribution
+- **C.** At least half of the applicant's experience is in domestic wastewater
+- **D.** At least half of the applicant's experience is in groundwater
+
+**Answer: A. At least half of the applicant's experience is in surface water**
+
+For an initial Class B public water system license, at least half of the experience must be in the specific field for which the applicant seeks licensure.
+
+### 8: Statutes and Rules (Class A depth) (medium)
+
+A process upgrade proposal is sized to meet the federal secondary treatment benchmarks. Before accepting its compliance assumptions for an existing Texas plant, what should the superintendent request?
+
+- **A.** A comparison of the proposed performance with the operator licensing criteria
+- **B.** A comparison of the proposed performance with the plant's prior annual averages
+- **C.** A comparison of the proposed performance with the equipment supplier's standard ratings
+- **D.** A comparison of the proposed performance with applicable TPDES permit limits
+
+**Answer: D. A comparison of the proposed performance with applicable TPDES permit limits**
+
+Federal secondary treatment benchmarks do not replace the facility's TPDES permit limits. The design review should check whether projected performance meets the requirements that apply to the discharge.
+
+### 9: Statutes and Rules (Class A depth) (hard)
+
+A treatment license applicant documents 18 months of domestic wastewater treatment maintenance and four years of collection-system work. With no other experience or substitution claimed, how does this mix fare under the domestic treatment share requirement?
+
+- **A.** It falls short because domestic maintenance receives the related experience rate
+- **B.** It falls short because credited collection time exceeds domestic treatment time
+- **C.** It qualifies because credited collection time counts toward the domestic treatment share
+- **D.** It qualifies because domestic treatment time receives twice the credit rate
+
+**Answer: B. It falls short because credited collection time exceeds domestic treatment time**
+
+The four collection years yield two years of credit, which is more than the 18 months of domestic treatment maintenance. Domestic treatment therefore makes up less than half of the credited experience.
+
+### 10: Statutes and Rules (Class A depth) (hard)
+
+At month-end, the superintendent sees BOD5 averages of 31 mg/L for 30 days and 44 mg/L for 7 days, with 88 percent removal. TSS averages are 29 mg/L for 30 days and 43 mg/L for 7 days, with 84 percent removal. Which findings miss the federal secondary treatment benchmarks?
+
+- **A.** BOD5 30-day concentration and TSS 30-day percent removal
+- **B.** BOD5 30-day percent removal and TSS 30-day concentration
+- **C.** BOD5 7-day concentration and TSS 30-day percent removal
+- **D.** BOD5 30-day concentration and TSS 7-day concentration
+
+**Answer: A. BOD5 30-day concentration and TSS 30-day percent removal**
+
+The BOD5 30-day average exceeds 30 mg/L, and TSS removal falls below 85 percent. Both 7-day averages, TSS 30-day concentration, and BOD5 removal meet their benchmarks.
+
+### 11: Permits (Class A depth) (easy)
+
+A Texas utility plans to discharge treated domestic wastewater to a river that is a water of the United States. Which authorization should the superintendent pursue for the discharge?
+
+- **A.** A federal NPDES permit issued directly by EPA
+- **B.** A local sewer-use permit issued by the city
+- **C.** A TPDES discharge permit administered by TCEQ
+- **D.** A wastewater operator license issued by TCEQ
+
+**Answer: C. A TPDES discharge permit administered by TCEQ**
+
+TCEQ administers the delegated NPDES discharge program in Texas under the name TPDES.
+
+### 12: Permits (Class A depth) (easy)
+
+A superintendent is assigning responsibility for routine effluent monitoring at a TPDES-permitted plant. Which approach reflects the permittee's role?
+
+- **A.** Submit process-control logs instead of completing required DMRs
+- **B.** Collect operating data and rely on TCEQ for DMR reporting
+- **C.** Use inspection samples as the basis for routine DMR reporting
+- **D.** Conduct required self-monitoring and report results on DMRs
+
+**Answer: D. Conduct required self-monitoring and report results on DMRs**
+
+The permittee is responsible for self-monitoring and reporting the required results on discharge monitoring reports.
+
+### 13: Permits (Class A depth) (medium)
+
+The plant's reported 30-day BOD5 average is below its permit limit, but a reported 7-day BOD5 average exceeds a separate permit limit. How should the superintendent interpret the results?
+
+- **A.** Carry the weekly result forward into the next reporting period
+- **B.** Replace the weekly result with the monthly result in the DMR
+- **C.** Record a 7-day exceedance and assess the monthly limit separately
+- **D.** Record monthly compliance and close the weekly review as compliant
+
+**Answer: C. Record a 7-day exceedance and assess the monthly limit separately**
+
+The 7-day and 30-day averages are separate compliance measures. Meeting the monthly limit does not offset a weekly exceedance.
+
+### 14: Permits (Class A depth) (medium)
+
+The permit requires both an effluent BOD5 concentration limit and a minimum 30-day BOD5 removal percentage. During a period of dilute influent, the effluent meets the concentration limit but removal falls below the minimum. What is the correct finding?
+
+- **A.** The plant met the concentration limit but missed the removal requirement
+- **B.** The plant met the concentration limit and qualified for a dilution adjustment
+- **C.** The plant missed the concentration limit but met the removal requirement
+- **D.** The plant met both requirements because the effluent concentration was acceptable
+
+**Answer: A. The plant met the concentration limit but missed the removal requirement**
+
+The concentration limit and the removal requirement measure different things. Dilute influent can reduce calculated percent removal even when the effluent concentration meets its limit.
+
+### 15: Permits (Class A depth) (medium)
+
+A plant expansion adds treatment capacity at the existing site and keeps the same outfall. The design team expects effluent quality to improve. What should the superintendent do before committing to startup?
+
+- **A.** Treat the design approval as authorization and revise the internal monitoring plan
+- **B.** Compare the planned operation with the permit and resolve any authorization changes
+- **C.** Use the unchanged outfall to proceed under the current permit and update drawings
+- **D.** Use projected effluent quality to proceed and revisit permit conditions after startup
+
+**Answer: B. Compare the planned operation with the permit and resolve any authorization changes**
+
+An unchanged outfall and better projected effluent quality do not establish that the planned operation is authorized. Review the permit against the expansion before startup.
+
+### 16: Permits (Class A depth) (medium)
+
+The permit identifies the final outfall as the effluent monitoring point. Staff propose moving compliance sampling upstream of disinfection because access is easier. What should the superintendent direct?
+
+- **A.** Use the upstream point for DMR results and retain outfall samples for process checks
+- **B.** Move compliance sampling upstream after paired results show comparable effluent quality
+- **C.** Alternate between the two points according to staffing and record the location used
+- **D.** Keep compliance sampling at the specified point pending authorization for a change
+
+**Answer: D. Keep compliance sampling at the specified point pending authorization for a change**
+
+The permit specifies where compliance samples must be collected. Comparable results or easier access do not authorize a different sampling location.
+
+### 17: Permits (Class A depth) (medium)
+
+A renewed permit changes the required effluent sampling frequency. The laboratory calendar and DMR spreadsheet still reflect the prior permit. What is the best management response before the new condition takes effect?
+
+- **A.** Update the sampling calendar and DMR checks against the new condition and effective date
+- **B.** Keep the existing schedule and use the DMR submission process to flag any missing samples
+- **C.** Adopt the revised calendar and retain the prior DMR checks until the first report is filed
+- **D.** Update the DMR spreadsheet and keep the prior sampling schedule through the first reporting cycle
+
+**Answer: A. Update the sampling calendar and DMR checks against the new condition and effective date**
+
+The sampling calendar and reporting checks should both reflect the effective permit condition. Updating one does not prevent errors in the other.
+
+### 18: Permits (Class A depth) (hard)
+
+During DMR review, staff discover that one required compliance sample was missed. Extra process-control readings show stable treatment, but they were not collected as permit samples. What is the best direction?
+
+- **A.** Substitute the nearest process-control reading and identify it as an estimated compliance result
+- **B.** Use the average of adjacent compliance results to fill the missing sample entry
+- **C.** Retain the records, document the missed sample, and follow applicable reporting requirements
+- **D.** Collect a replacement after the period ends and assign it to the missed sampling date
+
+**Answer: C. Retain the records, document the missed sample, and follow applicable reporting requirements**
+
+Process-control readings do not erase a missed compliance sample. Preserve the record and use the applicable reporting instructions to disclose the monitoring issue.
+
+### 19: Permits (Class A depth) (hard)
+
+A permit requires both a 30-day average concentration and a 30-day average mass limit for TSS. During wet weather, concentrations stay near normal while discharge flow rises substantially. Which DMR review is most defensible?
+
+- **A.** Use concentration compliance to infer mass compliance during increased discharge flow
+- **B.** Review the mass result and apply its compliance finding to the concentration limit
+- **C.** Calculate mass using normal dry-weather flow to remove storm effects from the review
+- **D.** Check concentration and flow-based mass against their respective permit limits
+
+**Answer: D. Check concentration and flow-based mass against their respective permit limits**
+
+Mass discharge depends on both concentration and flow, so higher flow can raise the mass discharged even when concentration is stable. Compare each reported measure with its own limit.
+
+### 20: Design Criteria (Class A depth) (easy)
+
+A plant meets its daily treatment goals during dry weather, but brief flow surges overload the secondary clarifiers. What is the main design purpose of adding upstream flow equalization?
+
+- **A.** Aerate the incoming wastewater to raise its dissolved oxygen level
+- **B.** Store part of the surge and release it at a controlled rate
+- **C.** Settle part of the solids and pass the surge forward as it arrives
+- **D.** Blend the incoming wastewater to reduce variations in concentration
+
+**Answer: B. Store part of the surge and release it at a controlled rate**
+
+Flow equalization reduces the peak flow sent downstream by storing excess inflow and releasing it after the surge subsides.
+
+### 21: Design Criteria (Class A depth) (easy)
+
+A design memo states that the remaining influent pumps must handle peak design flow with the largest pump out of service. Which check verifies that criterion?
+
+- **A.** Compare combined pump capacity at operating head with peak design flow
+- **B.** Compare combined pump capacity at operating head with average design flow
+- **C.** Compare remaining pump capacity at operating head with average design flow
+- **D.** Compare remaining pump capacity at operating head with peak design flow
+
+**Answer: D. Compare remaining pump capacity at operating head with peak design flow**
+
+The check must reflect both conditions in the design criterion: peak flow and loss of the largest pump. Capacity is evaluated at the head the pumps must overcome.
+
+### 22: Design Criteria (Class A depth) (medium)
+
+An expansion will increase mixed liquor suspended solids and return activated sludge flow while peak influent flow stays about the same. Which review best tests whether the existing secondary clarifiers can handle the change?
+
+- **A.** Check peak surface overflow rate against the original design value at unchanged flow
+- **B.** Check clarifier solids loading against settling data at the proposed operating conditions
+- **C.** Check clarifier detention time using the proposed tank volume and influent flow
+- **D.** Check effluent weir loading against the original design value at unchanged flow
+
+**Answer: B. Check clarifier solids loading against settling data at the proposed operating conditions**
+
+Higher mixed liquor solids and return flow can increase the solids applied to the clarifiers even if the surface overflow rate is unchanged. Settling data help establish whether the clarifiers can handle that load.
+
+### 23: Design Criteria (Class A depth) (medium)
+
+An aeration vendor quotes oxygen transfer rates measured in clean water. The upgrade must support nitrification during warm-weather peak loading. Which review best tests whether the proposed equipment is adequate?
+
+- **A.** Compare corrected field oxygen transfer with peak carbon and ammonia oxygen demand
+- **B.** Compare corrected field oxygen transfer with annual average carbon and ammonia demand
+- **C.** Compare clean-water oxygen transfer with peak carbon and ammonia oxygen demand
+- **D.** Compare corrected field oxygen transfer with peak carbon demand and average ammonia demand
+
+**Answer: A. Compare corrected field oxygen transfer with peak carbon and ammonia oxygen demand**
+
+Clean-water ratings need correction for the wastewater and operating conditions. The comparison must also reflect the carbon and ammonia loads expected during the peak design condition.
+
+### 24: Design Criteria (Class A depth) (medium)
+
+A biological phosphorus removal upgrade uses a first contact zone intended to be anaerobic. Return activated sludge brings a substantial nitrate load into that zone, where readily biodegradable carbon is limited. Which design change best addresses the conflict?
+
+- **A.** Increase mixing intensity within the existing anaerobic contact zone
+- **B.** Aerate the return sludge before it enters the anaerobic contact zone
+- **C.** Denitrify the return sludge before it enters the anaerobic contact zone
+- **D.** Increase nitrate recycle into the existing anaerobic contact zone
+
+**Answer: C. Denitrify the return sludge before it enters the anaerobic contact zone**
+
+Denitrifying the return sludge upstream limits nitrate entry and reduces competition for the readily biodegradable carbon needed by phosphorus-accumulating organisms.
+
+### 25: Design Criteria (Class A depth) (medium)
+
+A plant's dewatering equipment keeps pace with solids production, but storms sometimes stop cake hauling for several days. Dewatering is expected to continue during those interruptions. Which design basis best addresses the recurring bottleneck?
+
+- **A.** Size cake storage for production during the expected hauling interruption
+- **B.** Size cake storage for cake produced during the typical loading shift
+- **C.** Size cake storage for the average quantity collected per truck visit
+- **D.** Size cake storage for truck capacity on a routine hauling day
+
+**Answer: A. Size cake storage for production during the expected hauling interruption**
+
+The storage requirement depends on the cake that will accumulate while trucks are unavailable, not the amount shipped during routine operations.
+
+### 26: Design Criteria (Class A depth) (medium)
+
+A proposed effluent channel has adequate capacity when evaluated as a free discharge, but high river stages can submerge the outfall. Which design review best tests for upstream flooding during a wet-weather peak?
+
+- **A.** Trace the average-flow hydraulic profile upstream from the normal river stage
+- **B.** Trace the peak-flow hydraulic profile upstream from the normal river stage
+- **C.** Trace the peak-flow hydraulic profile upstream from the high river stage
+- **D.** Trace the average-flow hydraulic profile upstream from the high river stage
+
+**Answer: C. Trace the peak-flow hydraulic profile upstream from the high river stage**
+
+A submerged outfall can impose backwater on upstream units. Starting the peak-flow profile at the high river stage tests the combined effect of tailwater and flow-related head losses.
+
+### 27: Design Criteria (Class A depth) (hard)
+
+An upgrade meets the projected summer ammonia target, but winter wastewater is much colder and sustained peak ammonia loads can coincide with low temperatures. Blower capacity has been verified for those loads. Which review best tests the proposed basin and clarifier sizing?
+
+- **A.** Verify winter organic loading and check clarifier weir rates at average flow
+- **B.** Verify cold-weather hydraulic detention and check clarifier loading at current inventory
+- **C.** Verify summer solids retention and check clarifier loading at the required inventory
+- **D.** Verify cold-weather solids retention and check clarifier loading at the required inventory
+
+**Answer: D. Verify cold-weather solids retention and check clarifier loading at the required inventory**
+
+Nitrifiers grow more slowly in cold wastewater, so sufficient solids retention is critical. The clarifiers must also handle the mixed liquor inventory needed to maintain that retention.
+
+### 28: Design Criteria (Class A depth) (hard)
+
+A pre-anoxic upgrade can return more nitrate-rich mixed liquor to the anoxic zone. At some loads, nitrate remains at the anoxic outlet after readily biodegradable carbon is depleted. What should guide the design recycle rate?
+
+- **A.** Evaluate recycle at peak nitrate production and apply that ratio at lower loads
+- **B.** Evaluate recycle, available carbon, and oxygen carryover together across expected loads
+- **C.** Set recycle from nitrate production and use aerobic volume to offset carbon depletion
+- **D.** Set recycle from influent flow and use anoxic mixing to offset oxygen carryover
+
+**Answer: B. Evaluate recycle, available carbon, and oxygen carryover together across expected loads**
+
+Higher recycle delivers more nitrate but can also bring more dissolved oxygen into the anoxic zone. If usable carbon is already depleted, increasing recycle may add pumping demand with little nitrogen removal benefit.
+
+### 29: Safety (Class A depth) (easy)
+
+A forklift nearly strikes a mechanic at a blind corner in the solids building. No one is injured. What should the superintendent do with this report?
+
+- **A.** Investigate the near miss and review traffic controls at the corner.
+- **B.** Record the event as a coaching issue for the forklift driver.
+- **C.** Defer the traffic review until the next scheduled facility inspection.
+- **D.** Check the injury log for a pattern before opening a review.
+
+**Answer: A. Investigate the near miss and review traffic controls at the corner.**
+
+A near miss reveals a credible collision hazard even when the injury log is clear. Reviewing the work area can identify control failures that driver coaching would miss.
+
+### 30: Safety (Class A depth) (easy)
+
+Operators repeatedly report that water from a hose station crosses a busy walkway. Which proposal best reduces slip risk over the long term?
+
+- **A.** Post permanent warning signs at both walkway entrances.
+- **B.** Redirect drainage so water stays off the walkway.
+- **C.** Require higher-traction footwear for staff using the walkway.
+- **D.** Increase the frequency of walkway inspections during shifts.
+
+**Answer: B. Redirect drainage so water stays off the walkway.**
+
+Redirecting drainage addresses the source of the hazard rather than relying on people to detect or navigate a wet surface.
+
+### 31: Safety (Class A depth) (medium)
+
+A contractor will service a sludge conveyor while plant staff work on connected equipment. The contractor's isolation plan covers the local motor, but plant staff know that shared systems can move the conveyor. What should the superintendent require before authorizing work?
+
+- **A.** Keep separate isolation plans and stagger the two crews' shifts.
+- **B.** Approve the motor isolation and brief operators on nearby work.
+- **C.** Reconcile the isolation scope with plant and contractor leads.
+- **D.** Use the contractor's plan and assign a plant operator as observer.
+
+**Answer: C. Reconcile the isolation scope with plant and contractor leads.**
+
+The isolation scope must address shared energy sources and equipment interactions. Staggering work or adding an observer does not resolve a gap in that scope.
+
+### 32: Safety (Class A depth) (medium)
+
+The rescue service listed for a planned wet-well entry reports that its crew is committed elsewhere during the work window. Operations proposes proceeding because a trained attendant will be present. What is the best decision?
+
+- **A.** Proceed during daylight when more plant staff are nearby.
+- **B.** Proceed after briefing the crew on the site access route.
+- **C.** Proceed with a second trained attendant at the opening.
+- **D.** Defer entry until suitable rescue coverage is confirmed.
+
+**Answer: D. Defer entry until suitable rescue coverage is confirmed.**
+
+Attendants and nearby staff do not replace a rescue capability suited to the space and available during the entry.
+
+### 33: Safety (Class A depth) (medium)
+
+During peak hauling season, operators report close calls while backing trucks near the dewatering building. The layout lets trucks enter from either side. Which change should management evaluate first?
+
+- **A.** Add driver refresher training focused on the present route.
+- **B.** Reconfigure the route to reduce backing near pedestrian paths.
+- **C.** Upgrade truck warning devices for use on the present route.
+- **D.** Increase supervisor observations during the busiest hauling periods.
+
+**Answer: B. Reconfigure the route to reduce backing near pedestrian paths.**
+
+Redesigning the route can reduce the number of vehicle and pedestrian conflicts. Training, observation and warning devices still leave those backing conflicts in place.
+
+### 34: Safety (Class A depth) (medium)
+
+The operators assigned to a routine, safety-critical task worked several overnight emergency callouts and report difficulty staying alert. The task can safely be postponed. Which staffing decision best addresses the immediate risk of operator error?
+
+- **A.** Keep the assigned crew and add a supervisor's review.
+- **B.** Move the task to the end of the assigned crew's shift.
+- **C.** Assign rested operators or postpone the task.
+- **D.** Keep the assigned crew and require peer cross-checks.
+
+**Answer: C. Assign rested operators or postpone the task.**
+
+Reassigning or postponing the task avoids having fatigued operators perform it. Extra checks do not restore alertness, and waiting until later in the same shift does not provide rest.
+
+### 35: Safety (Class A depth) (medium)
+
+A safety dashboard shows fewer recordable injuries, but several corrective actions for high-risk findings are overdue. Which measure would best help the superintendent judge whether those risks are being reduced?
+
+- **A.** Timely closure of high-risk actions with effectiveness checks.
+- **B.** Number of hazard reports filed during each reporting period.
+- **C.** Percentage of employees attending scheduled safety meetings.
+- **D.** Monthly injury frequency compared with the previous year.
+
+**Answer: A. Timely closure of high-risk actions with effectiveness checks.**
+
+Verified closure shows whether identified hazards were addressed and whether the controls work. Injury counts and participation measures do not establish that overdue hazards were corrected.
+
+### 36: Safety (Class A depth) (hard)
+
+A rental pump will maintain treatment during a repair. Its temporary piping changes access to a work area, and the pump responds differently to a power interruption than the fixed unit. What should the superintendent require before placing it in service?
+
+- **A.** Use the rental acceptance inspection and brief shifts on pump capacity.
+- **B.** Use the fixed pump's operating plan and increase supervisory rounds nearby.
+- **C.** Approve the change through the repair order and monitor pump performance.
+- **D.** Review the temporary change for access, restart behavior and shift impacts.
+
+**Answer: D. Review the temporary change for access, restart behavior and shift impacts.**
+
+A temporary change review addresses hazards created by both the layout and the changed restart behavior. Equipment acceptance and routine rounds do not resolve those differences before use.
+
+### 37: Safety (Class A depth) (hard)
+
+Following a gas alarm in the headworks, the trend returns to normal and operations requests reentry. Maintenance reports recent drift on the detector, and the alarm cause is still unknown. What is the best management decision?
+
+- **A.** Authorize brief reentry after confirming that the ventilation status indicates normal operation.
+- **B.** Authorize reentry after a supervisor reviews the alarm history from the control room.
+- **C.** Authorize reentry after the displayed trend stays normal for a longer period.
+- **D.** Hold reentry pending a reliable assessment of the atmosphere and alarm cause.
+
+**Answer: D. Hold reentry pending a reliable assessment of the atmosphere and alarm cause.**
+
+A normal trend from a suspect detector is not reliable evidence that the hazard has cleared. Normal ventilation status also does not establish what caused the alarm or whether the atmosphere is safe.
+
+### 38: Laboratory (Class A depth) (easy)
+
+A plant with large hourly flow swings needs a 24-hour composite that represents the wastewater volume passing the sampling point. Which sampler setting best meets that goal?
+
+- **A.** Collect larger volumes during periods of lower flow
+- **B.** Collect equal volumes after equal increments of flow
+- **C.** Collect smaller volumes during periods of higher flow
+- **D.** Collect equal volumes at equal intervals of time
+
+**Answer: B. Collect equal volumes after equal increments of flow**
+
+Flow-proportional sampling gives each increment of wastewater volume equal representation in the composite.
+
+### 39: Laboratory (Class A depth) (easy)
+
+Two sample bottles arrive with legible but conflicting location IDs on the labels and chain-of-custody form. What should the laboratory supervisor do before releasing results?
+
+- **A.** Use the custody form and attach a photograph of the bottle labels
+- **B.** Assign the locations using recent trends and flag the assignments
+- **C.** Hold the results and document how the location IDs are resolved
+- **D.** Use the bottle labels and document the conflict on the bench sheet
+
+**Answer: C. Hold the results and document how the location IDs are resolved**
+
+A location discrepancy must be resolved through traceable records or confirmation before a result can be attributed to a sampling point.
+
+### 40: Laboratory (Class A depth) (medium)
+
+A nutrient method blank shows detectable phosphorus in a batch of low-level effluent samples. The calibration verification passed. What is the best action before releasing the batch?
+
+- **A.** Investigate blank contamination and assess which results are affected
+- **B.** Accept the batch because the calibration verification met its criterion
+- **C.** Repeat calibration verification and release if the response is stable
+- **D.** Average the effluent replicates to reduce the influence of the blank
+
+**Answer: A. Investigate blank contamination and assess which results are affected**
+
+A contaminated method blank can indicate positive bias from reagents or preparation. A passing calibration check does not address that source of bias.
+
+### 41: Laboratory (Class A depth) (medium)
+
+Replicate TSS portions from the same composite bottle disagree sharply. The balance check passes, and the analyst notes that solids settled between pours. What change best addresses the likely cause?
+
+- **A.** Remix the sample consistently before withdrawing each test portion
+- **B.** Dry the filters longer before performing the final weight checks
+- **C.** Use a larger test portion while leaving the mixing practice unchanged
+- **D.** Repeat the balance check using weights closer to the filter mass
+
+**Answer: A. Remix the sample consistently before withdrawing each test portion**
+
+Settling between withdrawals can make successive portions contain different amounts of solids. Consistent mixing before subsampling improves representativeness.
+
+### 42: Laboratory (Class A depth) (medium)
+
+An effluent pH result is near the permit boundary, and a post-run check with a fresh buffer falls outside the laboratory's acceptance criterion. How should the supervisor handle the result?
+
+- **A.** Adjust the result by the buffer deviation and release the revised value
+- **B.** Average the result with the prior reading and report the revised value
+- **C.** Release the result and schedule a fresh calibration for the next shift
+- **D.** Hold the result and assess measurements since the last acceptable check
+
+**Answer: D. Hold the result and assess measurements since the last acceptable check**
+
+A failed verification calls the validity of recent readings into question. Applying the buffer deviation as a correction does not establish that the sample result is accurate.
+
+### 43: Laboratory (Class A depth) (medium)
+
+Final effluent total phosphorus rises as effluent TSS increases, while dissolved orthophosphate stays near its usual level. Which laboratory follow-up best tests whether the added phosphorus is associated with solids?
+
+- **A.** Compare effluent TSS in grab samples from successive operating shifts
+- **B.** Compare dissolved orthophosphate in paired filtered effluent portions
+- **C.** Compare total phosphorus in paired filtered and unfiltered effluent portions
+- **D.** Compare total phosphorus in unfiltered influent and effluent portions
+
+**Answer: C. Compare total phosphorus in paired filtered and unfiltered effluent portions**
+
+The difference between unfiltered and filtered total phosphorus estimates the fraction associated with material retained by the filter. Orthophosphate alone does not account for other phosphorus forms.
+
+### 44: Laboratory (Class A depth) (medium)
+
+Across the aeration basin, ammonia falls substantially, nitrite rises by nearly the same amount on a nitrogen basis, and nitrate changes little. Sampling times account for basin detention. What does this pattern most strongly suggest?
+
+- **A.** Nitrite oxidation is proceeding faster than ammonia oxidation
+- **B.** Ammonia oxidation is proceeding faster than nitrite oxidation
+- **C.** Nitrate production is accounting for most of the ammonia decrease
+- **D.** Nitrogen assimilation is driving most of the ammonia decrease
+
+**Answer: B. Ammonia oxidation is proceeding faster than nitrite oxidation**
+
+The ammonia loss is largely accounted for by accumulating nitrite, the intermediate formed before nitrate in nitrification.
+
+### 45: Laboratory (Class A depth) (hard)
+
+In a seeded BOD5 test, calculated BOD5 rises as the wastewater fraction in the bottles decreases. Each dilution meets dissolved oxygen acceptance criteria, and the seed and dilution-water controls pass. What best explains the pattern?
+
+- **A.** Particulate demand is reduced by adding more dilution water
+- **B.** Oxygen depletion worsens as the wastewater fraction decreases
+- **C.** Sample inhibition weakens as the wastewater fraction decreases
+- **D.** Seed demand is fully removed by the dilution-water blank
+
+**Answer: C. Sample inhibition weakens as the wastewater fraction decreases**
+
+Diluting an inhibitory sample can restore biological activity, yielding a higher calculated BOD5 after correction for dilution. Acceptable oxygen readings and passing controls make oxygen exhaustion and a general control failure less likely.
+
+### 46: Laboratory (Class A depth) (hard)
+
+An effluent nutrient batch has acceptable blank and laboratory control sample results. Recovery of a known nutrient spike is low in the effluent, but a properly diluted portion gives acceptable spike recovery. What is the best interpretation?
+
+- **A.** The effluent matrix likely suppresses recovery at the original concentration
+- **B.** The dilution water likely adds analyte to the diluted effluent portion
+- **C.** The nutrient spike standard likely contains less analyte than specified
+- **D.** The instrument calibration likely shifts high across the full batch
+
+**Answer: A. The effluent matrix likely suppresses recovery at the original concentration**
+
+The clean-matrix control passed, and recovery improved when the sample matrix was diluted. Together these findings point to sample-specific interference rather than a batch-wide bias.
+
+### 47: Management (Class A depth) (easy)
+
+A new superintendent learns that the laboratory sends effluent results directly to the plant's reporting clerk. What review should the superintendent add before certifying the discharge monitoring report?
+
+- **A.** Reconcile laboratory invoices with sample counts and contracted prices.
+- **B.** Reconcile reported values with laboratory records and permit monitoring requirements.
+- **C.** Reconcile reported values with monthly process targets and operating goals.
+- **D.** Reconcile effluent trend charts with the prior month's operating summary.
+
+**Answer: B. Reconcile reported values with laboratory records and permit monitoring requirements.**
+
+Comparing the report with source records and permit requirements helps catch transcription errors and missing required results before certification.
+
+### 48: Management (Class A depth) (medium)
+
+Midyear utility costs exceed the operating budget. The plant also treated more flow than forecast, and the utility changed its rate schedule. What should the superintendent do before setting a cost-reduction target?
+
+- **A.** Assign the overrun to equipment with the highest installed horsepower before reviewing usage.
+- **B.** Use last year's cost per gallon to set a uniform reduction for each process area.
+- **C.** Estimate the savings target from the rate increase before examining changes in plant demand.
+- **D.** Separate rate, treated volume, and energy intensity effects before targeting controllable costs.
+
+**Answer: D. Separate rate, treated volume, and energy intensity effects before targeting controllable costs.**
+
+Separating price and workload effects from energy intensity helps distinguish operating inefficiency from costs driven by rates or increased flow.
+
+### 49: Management (Class A depth) (medium)
+
+The maintenance backlog includes a failed standby return activated sludge pump, recurring vibration on a duty pump, and several overdue low-risk tasks. The duty pump still meets demand. How should the superintendent set priorities?
+
+- **A.** Prioritize recurring preventive tasks and schedule pump repairs after the backlog declines.
+- **B.** Prioritize completing the oldest work orders and reassess pump condition at the next outage.
+- **C.** Prioritize restoring standby capacity and assess the duty pump's condition before routine work.
+- **D.** Prioritize rebuilding the duty pump and defer standby repairs until the rebuild is finished.
+
+**Answer: C. Prioritize restoring standby capacity and assess the duty pump's condition before routine work.**
+
+The failed standby and deteriorating duty pump create a shared risk of losing return sludge service, even though the duty pump currently meets demand.
+
+### 50: Management (Class A depth) (medium)
+
+The process team proposes reducing aeration to save power. Effluent ammonia has risen during recent cold periods, although results have stayed within the permit limit. How should the superintendent evaluate the proposal?
+
+- **A.** Apply the reduction during the coldest shifts and evaluate it using effluent nitrate trends.
+- **B.** Authorize a limited trial with ammonia trend reviews and defined criteria for restoring aeration.
+- **C.** Implement the reduction across the plant and judge success using monthly electricity savings.
+- **D.** Adopt the lower setting after confirming that effluent BOD remains near its historical average.
+
+**Answer: B. Authorize a limited trial with ammonia trend reviews and defined criteria for restoring aeration.**
+
+A limited trial ties the energy decision to nitrification performance and provides a basis for reversing the change before the compliance margin erodes further.
+
+### 51: Management (Class A depth) (medium)
+
+A contractor offers a lower biosolids hauling price per wet ton if the plant accepts less frequent pickups. Dewatering cake solids vary, and storage is already tight during peak production. What should guide the award decision?
+
+- **A.** Compare total cost per dry ton and test pickup schedules against peak storage demand.
+- **B.** Compare transportation distances and use current cake solids to project peak storage needs.
+- **C.** Compare annual hauling invoices and assume storage demand follows average cake solids.
+- **D.** Compare the quoted wet-ton rates and verify pickup capacity against average production.
+
+**Answer: A. Compare total cost per dry ton and test pickup schedules against peak storage demand.**
+
+A dry-ton cost basis accounts for moisture differences, while a peak storage check shows whether the pickup schedule can accommodate high-production periods.
+
+### 52: Management (Class A depth) (medium)
+
+A tabletop exercise shows that night-shift staff recognize a widespread power loss promptly but disagree about who can request mutual aid. What corrective action best addresses the finding?
+
+- **A.** Shorten the incident report form and review completed reports at the next management meeting.
+- **B.** Update the portable equipment inventory and assign responsibility for tracking replacement parts.
+- **C.** Expand operator training on generator status and repeat the exercise with maintenance staff.
+- **D.** Define activation authority and backup contacts, then retest the notification process on night shift.
+
+**Answer: D. Define activation authority and backup contacts, then retest the notification process on night shift.**
+
+The gap is uncertainty about who can activate outside support, so the plan should clarify authority and test it with the staff who encountered the problem.
+
+### 53: Management (Class A depth) (medium)
+
+The plant's effluent TSS results remain within permit limits, but wet-weather peaks are becoming more frequent and are driving the 30-day average upward. What is the best management response?
+
+- **A.** Base follow-up on dry-weather performance and defer changes until seasonal conditions stabilize.
+- **B.** Assign a wet-weather solids investigation and set internal action levels below the permit limits.
+- **C.** Wait for a permit exceedance before assigning an investigation and setting corrective priorities.
+- **D.** Increase routine sampling and retain the existing response trigger at the permit limit.
+
+**Answer: B. Assign a wet-weather solids investigation and set internal action levels below the permit limits.**
+
+Investigating the wet-weather pattern and acting at internal thresholds can address the cause while there is still a compliance margin.
+
+### 54: Management (Class A depth) (hard)
+
+An expansion review shows that proposed secondary clarifiers meet the designer's surface-loading target at average flow with the full bank in service. Historical solids carryover coincides with wet-weather peaks and poor settling. What additional review should the superintendent request before accepting the design basis?
+
+- **A.** Verify peak-flow weir loading with the full bank operating and assume historical median settling.
+- **B.** Check peak influent BOD removal in the aeration basins using the proposed average return sludge rate.
+- **C.** Refine average-flow surface loading using the projected yearly average mixed liquor concentration.
+- **D.** Evaluate hydraulic and solids loading at peak flow with degraded settling and a unit out of service.
+
+**Answer: D. Evaluate hydraulic and solids loading at peak flow with degraded settling and a unit out of service.**
+
+Peak hydraulics, poor settling, and reduced clarifier availability can combine to cause solids loss that an average-flow surface-loading check would miss.
+
+### 55: Management (Class A depth) (hard)
+
+The capital budget can fund one project this year. Blower failures are increasing, standby capacity is inadequate at summer peak, and a dewatering upgrade offers a faster payback but addresses a process with reliable backup. What should drive the recommendation?
+
+- **A.** Advance blower reliability based on peak capacity risk and document the cost of deferring dewatering.
+- **B.** Advance dewatering based on payback and reserve the projected savings for future blower repairs.
+- **C.** Split funding between preliminary designs and defer construction until the next budget cycle.
+- **D.** Rank projects by annual maintenance expense and fund the asset with the higher current cost.
+
+**Answer: A. Advance blower reliability based on peak capacity risk and document the cost of deferring dewatering.**
+
+The blower project addresses an immediate loss-of-capacity risk during peak demand. The dewatering payback still matters, but it does not account for the compliance consequences of an aeration outage.
+
+### 56: Management (Class A depth) (hard)
+
+After an internal review finds recurring transcription errors in monthly compliance reports, the same employee who assembles the reports proposes a checklist to catch mistakes. Which control would give the superintendent the strongest evidence that the errors are caught before submission?
+
+- **A.** Require the preparer to sign the checklist after comparing the current report with the prior month's report.
+- **B.** Ask a second reviewer to check that report fields are populated and formatting meets submission instructions.
+- **C.** Assign a second reviewer to trace entries to source records and document how discrepancies were resolved.
+- **D.** Have the superintendent review a quarterly summary of data corrections after the reports are submitted.
+
+**Answer: C. Assign a second reviewer to trace entries to source records and document how discrepancies were resolved.**
+
+A second reviewer checking source records can detect transcription errors before certification, and documenting their resolution provides evidence that the control worked.
+
+### 57: General Knowledge (Class A depth) (easy)
+
+A superintendent takes over a Texas municipal plant that discharges treated effluent to waters of the United States. Which documents should the superintendent use to identify enforceable discharge conditions and check what the plant has reported?
+
+- **A.** The current TPDES permit and submitted discharge monitoring reports
+- **B.** The industrial pretreatment permits and sewer inspection reports
+- **C.** The approved plant design report and recent process control logs
+- **D.** The federal secondary treatment summary and operator staffing plan
+
+**Answer: A. The current TPDES permit and submitted discharge monitoring reports**
+
+The TPDES permit sets the facility-specific discharge and monitoring conditions. Discharge monitoring reports document the results the permittee submitted.
+
+### 58: General Knowledge (Class A depth) (easy)
+
+A Class A treatment applicant has worked in both domestic wastewater treatment and collection system maintenance. How should the superintendent advise the applicant to document those periods?
+
+- **A.** Combine treatment and collection time because both receive full domestic treatment credit
+- **B.** Use collection time as the primary experience and list treatment time as related experience
+- **C.** List treatment and collection time separately because collection time receives half credit
+- **D.** List collection time as treatment experience when the same utility runs both operations
+
+**Answer: C. List treatment and collection time separately because collection time receives half credit**
+
+Collection experience counts at half a year per year toward a treatment license. At least half of the experience for the license must be in domestic wastewater treatment operation or maintenance.
+
+### 59: General Knowledge (Class A depth) (medium)
+
+A plant's 30-day averages are 24 mg/L influent BOD5 and 6 mg/L effluent BOD5. The superintendent is reviewing performance against the federal secondary treatment benchmarks. What conclusion should be recorded?
+
+- **A.** The effluent meets the removal benchmark but misses the concentration benchmark because influent BOD5 is low
+- **B.** The effluent misses both 30-day benchmarks because the required percentage removal was not achieved
+- **C.** The effluent meets both 30-day benchmarks because its concentration is below 30 mg/L
+- **D.** The effluent meets the 30-day concentration benchmark but falls short of the removal benchmark
+
+**Answer: D. The effluent meets the 30-day concentration benchmark but falls short of the removal benchmark**
+
+The effluent concentration is below the 30 mg/L benchmark, but the plant removed 75 percent of influent BOD5 rather than the benchmark of at least 85 percent.
+
+### 60: General Knowledge (Class A depth) (medium)
+
+A qualified operator retires, and several overtime shifts have left the remaining crew fatigued. The superintendent must revise the duty roster while recruiting a replacement. Which approach best addresses the near-term staffing risk?
+
+- **A.** Keep routine project assignments unchanged and use recurring overtime to cover vacancies
+- **B.** Protect qualified shift coverage, defer lower-risk work, and cross-train designated relief staff
+- **C.** Assign relief coverage by seniority and schedule task training after hiring is complete
+- **D.** Rotate supervisory staff through vacancies and postpone developing a regular relief roster
+
+**Answer: B. Protect qualified shift coverage, defer lower-risk work, and cross-train designated relief staff**
+
+Protecting qualified coverage and deferring lower-risk work reduce immediate pressure on the crew. Cross-training builds relief capacity while recruitment is underway.
+
+### 61: General Knowledge (Class A depth) (medium)
+
+A plant can fund one capital project this year. Its standby blower is unreliable, while the duty blower meets current demand. A separate controls upgrade promises energy savings but does not improve blower redundancy. What should guide the funding decision?
+
+- **A.** Compare purchase prices and select the project that leaves the largest unspent balance
+- **B.** Rank both projects by simple energy payback and fund the one with the shortest payback
+- **C.** Compare lifecycle costs and prioritize restoring standby capacity if the outage risk warrants it
+- **D.** Fund the controls upgrade first because the duty blower currently meets process demand
+
+**Answer: C. Compare lifecycle costs and prioritize restoring standby capacity if the outage risk warrants it**
+
+Lifecycle evaluation should weigh savings against the likelihood and consequences of losing aeration. Current duty capacity does not reveal how the plant would perform after a blower failure.
+
+### 62: General Knowledge (Class A depth) (medium)
+
+A review of proposed secondary clarifiers shows that their average-flow surface loading is acceptable. During wet weather the plant must pass high flows, and one clarifier may need to be out of service. What additional check is most useful before approving the design?
+
+- **A.** Evaluate peak hydraulic loading and solids loading with one clarifier out of service
+- **B.** Evaluate minimum-flow detention with one clarifier out and compare average effluent turbidity
+- **C.** Evaluate peak hydraulic loading with the full bank and check solids loading at average flow
+- **D.** Evaluate average hydraulic loading and solids loading with the full clarifier bank operating
+
+**Answer: A. Evaluate peak hydraulic loading and solids loading with one clarifier out of service**
+
+The remaining clarifiers must handle the peak hydraulic and solids loads when a unit is unavailable. An acceptable average-flow rating can mask a wet-weather capacity shortfall.
+
+### 63: General Knowledge (Class A depth) (medium)
+
+An emergency planning exercise finds that a regional flood could cut utility power and block the usual fuel delivery route. The plant has a working standby generator. Which plan revision best addresses the weakness revealed by the exercise?
+
+- **A.** Expand the generator load list and schedule fuel deliveries when the main road reopens
+- **B.** Estimate generator runtime and arrange refueling through a route expected to remain accessible
+- **C.** Increase generator test frequency and keep the existing fuel delivery arrangements in place
+- **D.** Add a second standby generator and retain the current fuel storage and delivery plan
+
+**Answer: B. Estimate generator runtime and arrange refueling through a route expected to remain accessible**
+
+A working generator provides backup power for as long as fuel is available. Estimating runtime and planning accessible resupply address the combined outage and access problem.
+
+### 64: General Knowledge (Class A depth) (hard)
+
+After a period of unusually heavy wasting, a plant's effluent ammonia rises and nitrate production drops. Aeration dissolved oxygen, pH, alkalinity, and influent loading are near their usual values. What is the best initial process response?
+
+- **A.** Increase wasting to replace older solids and monitor ammonia as the biomass turns over
+- **B.** Raise the aeration setpoint while keeping the current wasting rate to support nitrification
+- **C.** Add an external carbon source to the anoxic zone and keep the wasting rate unchanged
+- **D.** Ease wasting to rebuild solids retention and track ammonia during nitrifier recovery
+
+**Answer: D. Ease wasting to rebuild solids retention and track ammonia during nitrifier recovery**
+
+Heavy wasting can shorten solids retention enough to deplete slow-growing nitrifiers. Easing wasting addresses the likely cause while ammonia trends show whether nitrification is recovering.
+
+### 65: General Knowledge (Class A depth) (hard)
+
+A biological nutrient removal plant has stable effluent ammonia but rising effluent nitrate and phosphorus after its nitrate recycle rate was increased. Sampling now shows nitrate leaving the anoxic zone and entering the anaerobic zone. Which operating strategy best addresses both trends?
+
+- **A.** Route more nitrate-rich flow to the anaerobic zone to make use of its influent carbon
+- **B.** Match nitrate recycle to anoxic treatment capacity and limit nitrate entry to the anaerobic zone
+- **C.** Increase aerobic dissolved oxygen and maintain the current nitrate recycle and carbon distribution
+- **D.** Increase nitrate recycle further and retain the current carbon distribution among process zones
+
+**Answer: B. Match nitrate recycle to anoxic treatment capacity and limit nitrate entry to the anaerobic zone**
+
+Nitrate recycle should not exceed what the anoxic zone can process with its available carbon and capacity. Nitrate entering the anaerobic zone consumes carbon needed for biological phosphorus removal.
+
+### 66: Collection (Class A depth) (easy)
+
+After several dry days, a brief heavy storm causes sewer flow to rise sharply within minutes and return near baseline soon after the rain ends. Which source should the superintendent investigate first?
+
+- **A.** A routine dose from an upstream station operating on a timer
+- **B.** Groundwater seepage through buried joints as the water table rises
+- **C.** Direct stormwater entry through connected drains or surface openings
+- **D.** A sanitary discharge from a facility restarting its production shift
+
+**Answer: C. Direct stormwater entry through connected drains or surface openings**
+
+A sharp rise and rapid recovery that track rainfall point to direct inflow rather than the slower response typical of groundwater infiltration.
+
+### 67: Collection (Class A depth) (easy)
+
+A lift station serving planned development has two pumps. The current review compares projected peak inflow with the combined output of both pumps. Which capacity comparison would better reveal the station's vulnerability during maintenance?
+
+- **A.** Compare projected average inflow with delivery when the largest pump is unavailable
+- **B.** Compare projected peak inflow with combined delivery at the current operating head
+- **C.** Compare projected average inflow with combined delivery at the future operating head
+- **D.** Compare projected peak inflow with delivery when the largest pump is unavailable
+
+**Answer: D. Compare projected peak inflow with delivery when the largest pump is unavailable**
+
+Testing peak demand against capacity with the largest pump out of service reveals whether the station can keep up during maintenance or a pump failure.
+
+### 68: Collection (Class A depth) (medium)
+
+A wet-weather flow study finds that one basin has a large storm peak that recedes within hours. Another has a smaller peak but stays elevated for several days. The treatment plant's immediate concern is headworks capacity during the storm crest. Which work should receive first priority?
+
+- **A.** Trace rapid inflow sources in the basin with the larger storm peak
+- **B.** Trace groundwater entry points in the basin with the longer recession
+- **C.** Reduce dry-weather pump cycling in the basin with the lower base flow
+- **D.** Address persistent seepage in the basin with the higher weekly volume
+
+**Answer: A. Trace rapid inflow sources in the basin with the larger storm peak**
+
+The immediate constraint is peak flow, not total volume. Tracing rapid inflow in the basin that contributes the larger crest targets that constraint.
+
+### 69: Collection (Class A depth) (medium)
+
+A collection-system project will increase a lift station's pumping rate. Daily volume is expected to stay about the same, but the receiving gravity trunk already approaches surcharge when nearby stations discharge. What should the design reviewer request before approving the change?
+
+- **A.** Confirm that the station's added pumping capacity exceeds its projected peak inflow
+- **B.** Compare the proposed station's peak discharge with trunk capacity during dry weather
+- **C.** Evaluate receiving-trunk levels during coincident operation of the contributing stations
+- **D.** Verify receiving-trunk capacity using the projected average daily sanitary flow
+
+**Answer: C. Evaluate receiving-trunk levels during coincident operation of the contributing stations**
+
+A higher pumping rate changes when and how quickly flow reaches the trunk. Evaluating concurrent discharges tests the condition most likely to cause surcharge.
+
+### 70: Collection (Class A depth) (medium)
+
+Before a forecast storm, a superintendent learns that a critical lift station's generator passed a brief unloaded start test but has not recently carried the station load. What is the best basis for judging outage readiness?
+
+- **A.** Verify high-level alarm delivery and use wet-well volume to estimate response time
+- **B.** Confirm transfer and operation under representative load, and check fuel endurance
+- **C.** Confirm unloaded startup and use the generator rating to estimate operating endurance
+- **D.** Verify normal utility voltage and use recent pump run times to assess readiness
+
+**Answer: B. Confirm transfer and operation under representative load, and check fuel endurance**
+
+An unloaded start does not show that the transfer equipment and generator can sustain pump operation. Fuel endurance determines how long that capability can be maintained.
+
+### 71: Collection (Class A depth) (medium)
+
+A utility has funding to rehabilitate one of four similar-length sewer segments this year. Which finding makes a segment the strongest candidate under a risk-based program?
+
+- **A.** Progressing structural deformation where failure would interrupt service to a hospital
+- **B.** Several leaking joints in a reach where temporary bypass access is readily available
+- **C.** Widespread light root intrusion where scheduled cleaning has prevented service interruptions
+- **D.** Advanced surface wear in a reach with stable inspections and manageable failure impacts
+
+**Answer: A. Progressing structural deformation where failure would interrupt service to a hospital**
+
+Risk-based renewal considers both the likelihood and consequence of failure. Progressing deformation combined with a critical service impact deserves priority.
+
+### 72: Collection (Class A depth) (medium)
+
+A contractor reports that sewer rehabilitation reduced wet-weather flow because the first post-project storm produced a lower peak than the pre-project storm. The later storm was shorter and followed a dry week. Which evaluation would give the chief operator the strongest evidence of project benefit?
+
+- **A.** Compare the post-project storm peak with the collection system's original design flow
+- **B.** Compare monthly average flows before and after the project using equal reporting periods
+- **C.** Compare the two storm peaks after scaling each by its total recorded rainfall depth
+- **D.** Compare several pre- and post-project flow responses under similar rainfall and antecedent moisture
+
+**Answer: D. Compare several pre- and post-project flow responses under similar rainfall and antecedent moisture**
+
+Rainfall pattern and antecedent moisture influence sewer response. Comparing several similar events reduces the chance of crediting rehabilitation for a change caused by weather.
+
+### 73: Collection (Class A depth) (hard)
+
+During storms, an upstream lift station reaches high level even though both pumps are running. The downstream force-main pressure rises whenever a second station on the shared main starts. Which finding would best support a shared-main hydraulic constraint rather than pump deterioration?
+
+- **A.** Measured delivery matches the pump curve at observed head in each station operating combination
+- **B.** Measured delivery remains below the pump curve at observed head when the upstream station runs by itself
+- **C.** Measured motor current stays near its normal range while wet-well levels rise during storms
+- **D.** Measured wet-well drawdown is slowest when storm inflow peaks and both stations are operating
+
+**Answer: A. Measured delivery matches the pump curve at observed head in each station operating combination**
+
+If delivery matches the pump curve as head changes, the pumps are performing as expected. The reduced delivery during simultaneous operation is consistent with added head in the shared main.
+
+### 74: Collection (Class A depth) (hard)
+
+A lift station expansion must handle higher future peaks, but current dry-weather flows are low. Odor complaints start downstream after long low-flow periods and ease when flow rises. Which design review would best address both the current problem and the future duty?
+
+- **A.** Assess downstream odor treatment and use the future design peak to size the pumping system
+- **B.** Assess staged pumping and force-main detention across current low flows and future peak flows
+- **C.** Select pumps for future peak duty and enlarge the wet well to reduce current starts
+- **D.** Select a larger force main for future peak duty and tune pump alternation for current flows
+
+**Answer: B. Assess staged pumping and force-main detention across current low flows and future peak flows**
+
+Long detention at low flow can promote septicity and odor. Reviewing staged pumping and detention across the expected flow range addresses this risk while checking future capacity.
+
+### 75: Pumping (Class A depth) (easy)
+
+During a steady test with the same wet-well and discharge basin levels, a centrifugal sewage pump delivers less flow than usual. Pressure just upstream of its discharge isolation valve is higher than usual. Which condition best fits both readings?
+
+- **A.** A lower drive speed at the pump shaft
+- **B.** A suction restriction at the pump inlet
+- **C.** A partly closed discharge isolation valve
+- **D.** A worn impeller with reduced head capacity
+
+**Answer: C. A partly closed discharge isolation valve**
+
+A restriction downstream of the pressure tap raises system resistance. The pump shifts toward lower flow and higher discharge head.
+
+### 76: Pumping (Class A depth) (easy)
+
+At a dry-pit pump station, a centrifugal pump develops a gravel-like sound and erratic flow near the low end of the wet-well operating range. Inspection finds pitting near the impeller eye. Which condition should the superintendent investigate first?
+
+- **A.** Excessive bearing preload after recent shaft service
+- **B.** Reverse flow through a leaking discharge check
+- **C.** Excessive discharge head during peak basin levels
+- **D.** Inadequate suction head at low wet-well levels
+
+**Answer: D. Inadequate suction head at low wet-well levels**
+
+Low wet-well levels reduce available suction head. Vapor bubble collapse near the impeller eye explains the noise and localized pitting.
+
+### 77: Pumping (Class A depth) (medium)
+
+Two identical pumps discharge into a common force main. Running the second pump at the same speed as the first raises total flow but yields much less than twice the single-pump flow. Both pumps match their individual curves. What best explains the result?
+
+- **A.** Higher combined flow raises friction head in the common main
+- **B.** Parallel operation adds pump heads at the original single-pump flow
+- **C.** Higher combined flow raises static head between fixed water levels
+- **D.** Parallel operation divides the static lift between the two pumps
+
+**Answer: A. Higher combined flow raises friction head in the common main**
+
+Friction head in the common main rises as total flow increases. Each pump therefore operates at a higher head and lower individual flow than it does by itself.
+
+### 78: Pumping (Class A depth) (medium)
+
+A VFD retrofit is proposed for a lift station with a high static lift. The vendor estimates annual savings by applying the cube of the speed ratio to measured full-speed power. Which review finding most directly challenges that estimate?
+
+- **A.** Drive losses vary with shaft output, changing input power
+- **B.** Wet-well volume remains fixed, changing the duration of drawdown
+- **C.** Static lift remains as speed drops, shifting the operating point
+- **D.** Winding losses vary with motor load, changing electrical efficiency
+
+**Answer: C. Static lift remains as speed drops, shifting the operating point**
+
+The cube relationship compares corresponding pump operating points. A large fixed static lift shifts the actual operating point as speed changes, so applying the cube directly can misstate power and energy savings.
+
+### 79: Pumping (Class A depth) (medium)
+
+After wet-well level controls are replaced, pumps start more frequently even though inflow and pump output are unchanged. The start level is lower and the stop level is unchanged. Which adjustment best addresses the cause while respecting required submergence and high-level margins?
+
+- **A.** Raise both setpoints equally to increase suction head
+- **B.** Lower both setpoints equally to increase overflow storage
+- **C.** Narrow the operating band to shorten each run
+- **D.** Widen the operating band to restore drawdown volume
+
+**Answer: D. Widen the operating band to restore drawdown volume**
+
+Lowering the start point reduced the usable volume between starts and stops. Restoring that volume lengthens the cycle at the same inflow and pumping rate.
+
+### 80: Pumping (Class A depth) (medium)
+
+A lift station shows normal discharge flow while its duty pump runs, but the wet well refills sharply at shutdown. Upstream inflow is steady, and a meter on the pump branch briefly registers reverse flow. Which component is the most likely source of the lost pumping capacity?
+
+- **A.** A discharge isolation valve that opens partway
+- **B.** A discharge check valve that fails to seat
+- **C.** An impeller wear ring with excessive clearance
+- **D.** A suction gate that sticks at mid-travel
+
+**Answer: B. A discharge check valve that fails to seat**
+
+A check valve that fails to seat lets force-main contents drain back after shutdown. The returned volume must be pumped again, reducing net station delivery.
+
+### 81: Pumping (Class A depth) (medium)
+
+A superintendent is comparing replacement pumps for a raw wastewater station with large daily flow swings. The lowest bid has the best peak pump efficiency, but its peak is near a flow the station rarely sees. Which comparison best supports a purchase decision?
+
+- **A.** Compare annual energy at rated motor load and check impeller diameter
+- **B.** Compare lifecycle cost at expected duty points and check solids passage
+- **C.** Compare installed cost at design peak flow and check motor service factor
+- **D.** Compare lifecycle cost at best efficiency points and check casing pressure
+
+**Answer: B. Compare lifecycle cost at expected duty points and check solids passage**
+
+Time spent at expected duty points drives annual energy use more than the catalog peak efficiency. Reviewing solids passage also helps account for clogging and maintenance risk in raw wastewater service.
+
+### 82: Pumping (Class A depth) (hard)
+
+A three-pump station meets its required peak delivery in normal service. A proposed generator can run two pumps but is sized to start a second pump only after the first is up to speed. The force main has high friction losses. What should the superintendent require before accepting the outage capacity claim?
+
+- **A.** Verify sequential starts under load and two-pump delivery against the system curve
+- **B.** Verify simultaneous starts at rated voltage and add the two nameplate pump capacities
+- **C.** Verify one pump on generator power and use normal three-pump delivery as the benchmark
+- **D.** Verify steady generator demand and double the measured single-pump delivery
+
+**Answer: A. Verify sequential starts under load and two-pump delivery against the system curve**
+
+The electrical review must confirm that the generator can start the second pump while the first is running. The hydraulic review must confirm that the resulting two-pump operating point provides the needed outage flow.
+
+### 83: Pumping (Class A depth) (hard)
+
+A high-point air valve on a wastewater force main was recently serviced. During steady single-pump operation at the same speed and wet-well level, flow and discharge head match historical readings. A new pressure logger records sharp pressure peaks immediately after pump trips. Which engineering review should take priority?
+
+- **A.** Evaluate pump efficiency using measured power and the current operating point
+- **B.** Evaluate steady friction losses using pipe roughness and fittings at design flow
+- **C.** Evaluate transient pressures using pump rundown, check closure, and air-valve behavior
+- **D.** Evaluate suction head margin using minimum wet-well level and peak pump speed
+
+**Answer: C. Evaluate transient pressures using pump rundown, check closure, and air-valve behavior**
+
+Pressure peaks tied to pump trips indicate a transient rather than a steady operating problem. Pump deceleration, check-valve closure, and air admission or release can shape the pressure wave.
+
+### 84: Preliminary Treatment (Class A depth) (easy)
+
+After a mechanical bar screen goes out of service, operators find wipes wrapped around downstream pump impellers. Which function of the screen best explains the change?
+
+- **A.** Separating floating grease before it reaches the pumps
+- **B.** Capturing dense mineral grit before it reaches the pumps
+- **C.** Settling fine organic solids before they reach the pumps
+- **D.** Intercepting bulky debris before it reaches the pumps
+
+**Answer: D. Intercepting bulky debris before it reaches the pumps**
+
+Bar screens intercept wipes and other coarse debris that can wrap around pump impellers. Grit removal targets dense particles such as sand.
+
+### 85: Preliminary Treatment (Class A depth) (easy)
+
+Operators find sand in a downstream wet well and see accelerated wear on pump components. Which preliminary treatment process should management evaluate first?
+
+- **A.** Coarse screening and raking
+- **B.** Screenings washing and pressing
+- **C.** Influent flow measurement
+- **D.** Grit separation and removal
+
+**Answer: D. Grit separation and removal**
+
+Grit removal intercepts abrasive mineral particles before they accumulate in wet wells or wear downstream equipment.
+
+### 86: Preliminary Treatment (Class A depth) (medium)
+
+At comparable influent flows, the upstream water level at a bar screen rises progressively while the downstream level stays steady. A rake cycle promptly restores the usual level difference. What best explains the pattern?
+
+- **A.** Downstream backwater increases head loss through the screen
+- **B.** Grit deposits downstream increase head loss through the screen
+- **C.** Debris loading increases head loss through the screen
+- **D.** Changing influent flow increases head loss through the screen
+
+**Answer: C. Debris loading increases head loss through the screen**
+
+A growing level difference at comparable flow indicates increased screen resistance. Its prompt recovery after raking points to debris on the screen rather than a downstream restriction.
+
+### 87: Preliminary Treatment (Class A depth) (medium)
+
+An aerated grit chamber captures mineral grit adequately, but the discharged grit contains more putrescible material. Influent flow and composition are comparable to normal, and field checks show weaker roll circulation after diffuser fouling. Which response best addresses the likely cause?
+
+- **A.** Restore the intended air distribution and check grit quality
+- **B.** Increase detention at the same air input and check grit quality
+- **C.** Reduce the air input further and check grit quality
+- **D.** Reduce grit withdrawal frequency and check grit quality
+
+**Answer: A. Restore the intended air distribution and check grit quality**
+
+The air-induced roll helps keep lighter organics suspended while heavier mineral grit settles. Restoring air distribution addresses the weak circulation associated with the dirtier grit.
+
+### 88: Preliminary Treatment (Class A depth) (medium)
+
+Two nominally identical grit lanes receive a common influent. During peaks, effluent sampling finds higher mineral grit carryover from one lane even though the inlet split gates show identical positions. What should the superintendent verify first?
+
+- **A.** Average daily total flow and combined grit production
+- **B.** Actual flow split and inlet distribution at peak flow
+- **C.** Grit hopper storage volume and scheduled hauling capacity
+- **D.** Grit washing performance and combined product moisture
+
+**Answer: B. Actual flow split and inlet distribution at peak flow**
+
+Equal gate positions do not establish equal hydraulic loading. Measuring the peak flow split and observing inlet distribution can reveal overloading or short-circuiting in the lane with higher carryover.
+
+### 89: Preliminary Treatment (Class A depth) (medium)
+
+Wet screenings disposal tonnage rises after press maintenance. Screen capture and dry screenings mass are essentially unchanged, but samples from the press discharge are visibly wetter. Which action best targets the added hauling cost?
+
+- **A.** Check rake timing and screenings feed frequency
+- **B.** Check grit classifier wash-water performance
+- **C.** Check bar spacing and screen capture performance
+- **D.** Check press drainage and compaction performance
+
+**Answer: D. Check press drainage and compaction performance**
+
+Stable dry mass paired with wetter press discharge indicates that more water is being hauled. Checking drainage and compaction addresses the extra wet weight directly.
+
+### 90: Preliminary Treatment (Class A depth) (medium)
+
+To protect downstream pumps from wipes, a vendor proposes replacing coarse screens with finer screens in the existing channels. What should the superintendent prioritize before accepting the proposal?
+
+- **A.** Compare rake cycle times and motor loads during routine dry-weather operation
+- **B.** Verify loaded-screen head loss and upstream water levels at peak flow
+- **C.** Compare clean-screen head loss and upstream water levels at average flow
+- **D.** Verify screenings bin capacity and disposal costs using average daily flow
+
+**Answer: B. Verify loaded-screen head loss and upstream water levels at peak flow**
+
+Finer openings can improve wipe capture but restrict flow as debris accumulates. Peak-flow head loss with a loaded screen is the critical check for available upstream hydraulic capacity.
+
+### 91: Preliminary Treatment (Class A depth) (hard)
+
+A new fine screen protects downstream pumps during dry weather, but wet-weather peaks force flow through a coarser relief path and wipe-related callouts recur. Which change best preserves both hydraulic capacity and pump protection?
+
+- **A.** Add parallel fine-screen capacity and check peak hydraulics with a unit out
+- **B.** Raise the relief-path crest and retain the existing fine-screen capacity
+- **C.** Add screenings compaction capacity and retain the existing relief-path openings
+- **D.** Improve coarse-screen raking and retain the existing wet-weather flow split
+
+**Answer: A. Add parallel fine-screen capacity and check peak hydraulics with a unit out**
+
+Parallel fine-screen capacity addresses the loss of fine screening when peak flow takes the relief path. Checking performance with a unit out tests whether that protection remains available during maintenance or failure.
+
+### 92: Preliminary Treatment (Class A depth) (hard)
+
+After a storm, a plant hauls less grit even though downstream inspections find fresh sand deposits. The classifier product remains clean, but records show increased classifier overflow returned ahead of the grit chambers. Which investigation best distinguishes chamber carryover from classifier recycle?
+
+- **A.** Measure chamber detention at peak flow and compare it with the design condition
+- **B.** Compare hauled grit moisture and ash content across dry-weather and storm periods
+- **C.** Measure mineral solids loads across the chambers and in the classifier feed and return
+- **D.** Compare classifier motor load and run time across dry-weather and storm periods
+
+**Answer: C. Measure mineral solids loads across the chambers and in the classifier feed and return**
+
+A mineral solids balance separates grit passing through the chambers from grit captured and then returned by the classifier. Clean hauled grit describes product quality, not recovery across either stage.
+
+### 93: Primary Treatment (Class A depth) (easy)
+
+At steady flow, an inspector sees floating grease passing beneath a damaged scum baffle near the primary clarifier outlet. Settled solids capture remains stable. Which maintenance action addresses the observed problem?
+
+- **A.** Adjust sludge withdrawal and verify blanket depth
+- **B.** Relevel the effluent weirs and verify equal overflow
+- **C.** Restore the scum baffle and verify skimmer operation
+- **D.** Inspect the bottom scraper and verify drive torque
+
+**Answer: C. Restore the scum baffle and verify skimmer operation**
+
+The baffle retains floating material for removal by the skimmer; bottom sludge collection does not address this escape path.
+
+### 94: Primary Treatment (Class A depth) (easy)
+
+Primary clarifier effluent is clear during dry weather but carries more settleable solids at peak wet-weather flow. Blanket depth stays low and influent settleability is unchanged. Which mechanism best explains the change?
+
+- **A.** Higher scraper torque resuspends settled solids near the outlet
+- **B.** Longer detention promotes gas flotation near the outlet
+- **C.** Greater sludge storage pushes the blanket toward the outlet
+- **D.** Higher surface loading carries more particles to the outlet
+
+**Answer: D. Higher surface loading carries more particles to the outlet**
+
+Peak flow increases surface loading and reduces detention time, so more particles leave before settling even when the blanket is low.
+
+### 95: Primary Treatment (Class A depth) (medium)
+
+Two identical primary clarifiers in parallel receive wastewater from a common splitter. The unit receiving more flow has higher effluent TSS, although blanket depths and weir elevations are comparable. What should the superintendent prioritize?
+
+- **A.** Increase sludge withdrawal from the poorer-performing clarifier
+- **B.** Verify the flow measurements and rebalance the influent split
+- **C.** Increase scum skimming on the poorer-performing clarifier
+- **D.** Adjust effluent weir elevations on the poorer-performing clarifier
+
+**Answer: B. Verify the flow measurements and rebalance the influent split**
+
+Unequal influent distribution raises the surface loading on one unit. Confirming and correcting the split addresses the hydraulic difference indicated by the observations.
+
+### 96: Primary Treatment (Class A depth) (medium)
+
+A primary clarifier has a low blanket near the sludge hopper, but blanket readings far from the hopper rise through the shift. Withdrawal flow is normal when the pump runs, and collector torque has increased. What should the operator investigate first?
+
+- **A.** Impaired sludge transport by the bottom collector
+- **B.** Uneven effluent withdrawal along the outlet weirs
+- **C.** Reduced skimmer capacity at the scum trough
+- **D.** Declining sludge pump capacity during withdrawal
+
+**Answer: A. Impaired sludge transport by the bottom collector**
+
+The collector must move solids from the tank floor to the hopper. Remote accumulation with normal withdrawal flow and rising collector torque points to impaired transport rather than weak pumping.
+
+### 97: Primary Treatment (Class A depth) (medium)
+
+A plant lengthens the interval between primary sludge withdrawals to send thicker sludge to digestion. Sludge concentration rises, but morning inspections now show gas bubbles and floating sludge clumps. What is the best operating response?
+
+- **A.** Shorten sludge storage in the clarifier and track feed concentration
+- **B.** Maintain sludge storage time and reduce collector speed
+- **C.** Lengthen sludge storage in the clarifier and increase skimming
+- **D.** Maintain sludge storage time and increase scum withdrawal
+
+**Answer: A. Shorten sludge storage in the clarifier and track feed concentration**
+
+Gas bubbles and floating clumps after longer storage suggest gas formation in retained sludge. More frequent withdrawal limits storage while feed monitoring shows the impact on the digester.
+
+### 98: Primary Treatment (Class A depth) (medium)
+
+After outlet trough work on a primary clarifier, a tracer test shows earlier breakthrough and solids escape near one end. Total flow and average blanket depth are near baseline. Which field check best tests the leading hydraulic explanation?
+
+- **A.** Compare collector drive torque at different scraper positions
+- **B.** Compare scum accumulation along the surface baffle sections
+- **C.** Compare sludge solids concentration across successive pump cycles
+- **D.** Compare weir crest elevations and overflow along the troughs
+
+**Answer: D. Compare weir crest elevations and overflow along the troughs**
+
+Uneven outlet withdrawal can draw flow preferentially toward one end and cause short-circuiting at an unchanged total flow. Weir elevations and local overflow reveal whether the repaired trough draws disproportionately.
+
+### 99: Primary Treatment (Class A depth) (medium)
+
+The plant needs to take one primary clarifier out of service for several days. Dry-weather performance is good, but rain is forecast. Which review best supports the outage decision?
+
+- **A.** Compare current average loading on remaining units with dry-weather performance
+- **B.** Compare recent solids capture with the maintenance record for each unit
+- **C.** Compare forecast peak loading on remaining units with demonstrated performance
+- **D.** Compare forecast peak flow with the sludge pumps' combined capacity
+
+**Answer: C. Compare forecast peak loading on remaining units with demonstrated performance**
+
+The outage reduces available settling area, and rain can increase the flow applied to it. Peak loading on the units that will stay in service is more informative than current average loading.
+
+### 100: Primary Treatment (Class A depth) (hard)
+
+During a chemically enhanced primary treatment trial, primary effluent TSS and aeration demand fall. Effluent nitrate rises, ammonia stays near baseline, and the anoxic zone remains low in dissolved oxygen. Which tradeoff should guide the next trial?
+
+- **A.** Increase chemical dose to lower oxygen demand and improve nitrate removal
+- **B.** Titrate chemical dose against solids capture and carbon available for denitrification
+- **C.** Raise aerobic dissolved oxygen to support nitrification and improve nitrate removal
+- **D.** Increase nitrate recycle to the anoxic zone while holding chemical dose steady
+
+**Answer: B. Titrate chemical dose against solids capture and carbon available for denitrification**
+
+Enhanced capture can remove biodegradable carbon that would otherwise support denitrification. The unchanged ammonia and low anoxic dissolved oxygen make carbon limitation a stronger initial hypothesis than inadequate nitrification or oxygen carryover.
+
+### 101: Primary Treatment (Class A depth) (hard)
+
+A plant using biological phosphorus removal begins feeding fermented primary sludge liquor to the anaerobic zone. Phosphorus removal improves, but the aeration basin's oxygen demand rises. Which strategy best establishes a sustainable dose?
+
+- **A.** Reduce liquor feed to restore prior aeration demand and hold wasting steady
+- **B.** Increase liquor feed to maximize anaerobic phosphorus release and hold aeration steady
+- **C.** Adjust liquor feed using anaerobic phosphorus release, effluent phosphorus, and aeration demand
+- **D.** Set liquor feed by primary sludge production and adjust aeration from ammonia trends
+
+**Answer: C. Adjust liquor feed using anaerobic phosphorus release, effluent phosphorus, and aeration demand**
+
+Fermentation liquor supplies readily biodegradable carbon that supports biological phosphorus removal but can increase downstream oxygen demand. Tracking both phosphorus response and aeration demand helps identify a dose that delivers the benefit within available capacity.
+
+### 102: Ponds (Class A depth) (easy)
+
+During a pond inspection, an operator finds a new wet area at the downstream toe of an embankment. The area is growing even though there has been no rain. What should the superintendent do first?
+
+- **A.** Arrange a prompt embankment and seepage assessment
+- **B.** Review the pond water balance at month's end
+- **C.** Plan to regrade the toe during routine maintenance
+- **D.** Schedule vegetation removal to improve toe drainage
+
+**Answer: A. Arrange a prompt embankment and seepage assessment**
+
+New or increasing wetness at the toe may indicate seepage through or beneath the embankment and warrants prompt assessment.
+
+### 103: Ponds (Class A depth) (easy)
+
+One aerator stops in a mechanically aerated pond. Dissolved oxygen falls near the idle unit, but readings around the other units hold steady. Which response best addresses the pattern?
+
+- **A.** Increase aeration near the best-oxygenated zone
+- **B.** Adjust outlet depth to draw from the affected zone
+- **C.** Increase aeration in the downstream polishing pond
+- **D.** Prioritize restoring aeration in the affected zone
+
+**Answer: D. Prioritize restoring aeration in the affected zone**
+
+The low reading is localized near the failed unit, so restoring aeration there addresses the oxygen deficit where it developed.
+
+### 104: Ponds (Class A depth) (medium)
+
+A facultative pond has high dissolved oxygen and pH in late afternoon, but both are much lower before sunrise. Flow and influent strength are stable. What best explains the pattern?
+
+- **A.** Daytime nitrification raises oxygen and pH; nighttime denitrification lowers them
+- **B.** Daytime photosynthesis raises oxygen and pH; nighttime respiration lowers them
+- **C.** Daytime wind mixing raises oxygen and pH; nighttime settling lowers them
+- **D.** Daytime surface warming raises oxygen and pH; nighttime cooling lowers them
+
+**Answer: B. Daytime photosynthesis raises oxygen and pH; nighttime respiration lowers them**
+
+In daylight, algae produce oxygen and consume carbon dioxide, raising pH. At night, respiration consumes oxygen and releases carbon dioxide, lowering pH.
+
+### 105: Ponds (Class A depth) (medium)
+
+During a green algal bloom, a polishing pond's effluent total BOD5 and TSS rise, but diagnostic filtered BOD5 stays near its previous value. Which explanation best fits the results?
+
+- **A.** Algal solids leaving the pond are contributing to the measured BOD5
+- **B.** Dissolved organics are passing through because the pond is overloaded
+- **C.** Treatable dissolved organics are rising because pond aeration is inadequate
+- **D.** Nitrification in the sample is driving the increase in total BOD5
+
+**Answer: A. Algal solids leaving the pond are contributing to the measured BOD5**
+
+The concurrent rise in TSS and total BOD5, with little change in filtered BOD5, points to particulate demand from algae rather than a rise in dissolved organic loading.
+
+### 106: Ponds (Class A depth) (medium)
+
+A baffled pond has a normal operating depth and little sludge accumulation. In a tracer study at steady flow, a large fraction of the tracer reaches the outlet well before the nominal detention time. What is the best next diagnostic priority?
+
+- **A.** Check whether wind resuspension is elevating the effluent TSS
+- **B.** Review whether surface aeration is disturbing the sludge layer
+- **C.** Inspect for a preferential route around or through the baffles
+- **D.** Investigate whether outlet submergence is raising the pond level
+
+**Answer: C. Inspect for a preferential route around or through the baffles**
+
+Substantial early tracer recovery indicates that part of the flow is reaching the outlet rapidly. A gap or bypass around a baffle could explain that result even when operating depth is normal.
+
+### 107: Ponds (Class A depth) (medium)
+
+An older treatment pond is losing performance even though its water surface elevation and average influent flow have not changed. Operators suspect that settled sludge has reduced usable pond volume. Which investigation would best test that explanation?
+
+- **A.** Survey the outlet structure and confirm the discharge elevation setting
+- **B.** Profile dissolved oxygen across the pond and estimate daily oxygen demand
+- **C.** Trend influent and effluent BOD5 and estimate organic removal efficiency
+- **D.** Map sludge depths across the pond and estimate remaining liquid volume
+
+**Answer: D. Map sludge depths across the pond and estimate remaining liquid volume**
+
+A sludge-depth survey shows how much of the pond's original liquid volume is occupied by deposits and where those deposits are concentrated.
+
+### 108: Ponds (Class A depth) (medium)
+
+A deep pond has a warm, oxygenated surface layer and a cool, oxygen-poor bottom layer. After a cold, windy night, temperatures are nearly uniform with depth, surface oxygen drops, and odors develop. Influent loading is steady. What is the most likely cause?
+
+- **A.** A new surface algal bloom increased respiration while layers stayed separated
+- **B.** Turnover mixed oxygen-poor bottom water into the surface layer
+- **C.** Cooling strengthened stratification and restricted oxygen transfer to the surface
+- **D.** Reduced photosynthesis lowered surface oxygen while stratification persisted
+
+**Answer: B. Turnover mixed oxygen-poor bottom water into the surface layer**
+
+The nearly uniform temperature profile indicates that stratification broke down. Mixing brought oxygen-poor bottom water and reduced compounds into the upper pond.
+
+### 109: Ponds (Class A depth) (hard)
+
+A pond train's total ammonia rises as water cools, while effluent nitrite plus nitrate declines. Influent ammonia load and flow are stable, carbonaceous BOD removal remains strong, and dissolved oxygen in the aerated cell is adequate. What should guide the capacity review?
+
+- **A.** Assess whether reduced ammonia stripping explains the decline in nitrate
+- **B.** Assess whether more carbon oxidation would restore winter ammonia removal
+- **C.** Assess whether cold-weather nitrification capacity matches the ammonia load
+- **D.** Assess whether faster denitrification accounts for the loss of ammonia removal
+
+**Answer: C. Assess whether cold-weather nitrification capacity matches the ammonia load**
+
+Rising ammonia and falling oxidized nitrogen under stable loading point to reduced nitrification. Cooling can slow nitrifier activity even when oxygen is adequate and carbonaceous treatment remains effective.
+
+### 110: Ponds (Class A depth) (hard)
+
+A pond system's permit includes both the federal 30-day BOD5 concentration and percent-removal requirements for secondary treatment. Wet-weather infiltration dilutes the influent, and valid monitoring shows a 30-day effluent average below 30 mg/L but removal below 85 percent. How should the superintendent interpret the results?
+
+- **A.** The concentration requirement was met, but the removal requirement was not
+- **B.** The removal requirement was met, but the concentration requirement needs review
+- **C.** Both requirements were met because dilution lowered the influent BOD5
+- **D.** Both requirements were missed because percent removal fell below the minimum
+
+**Answer: A. The concentration requirement was met, but the removal requirement was not**
+
+The concentration and percent-removal requirements apply separately under the stated permit. Meeting the effluent concentration limit does not offset removal below 85 percent.
+
+### 111: Trickling Filters (Class A depth) (easy)
+
+After distributor nozzles are serviced, a catch test shows that one sector receives much less flow than the others. The media in that sector is drying while the neighboring sectors stay wet. What should the superintendent prioritize?
+
+- **A.** Reduce organic loading to the entire filter
+- **B.** Increase average dosing across the media surface
+- **C.** Increase sludge withdrawal from the final clarifier
+- **D.** Restore uniform dosing across the media surface
+
+**Answer: D. Restore uniform dosing across the media surface**
+
+Correcting the uneven distribution restores wetting in the dry sector. Raising total flow may send more water to the already wet sectors without correcting the imbalance.
+
+### 112: Trickling Filters (Class A depth) (easy)
+
+After a trickling filter sloughs, the final effluent TSS and total BOD5 rise together, but filtered BOD5 stays near its usual level. Which response best addresses the evidence?
+
+- **A.** Review filter loading for soluble BOD5 breakthrough
+- **B.** Review final clarifier solids capture during sloughing
+- **C.** Review filter alkalinity for a nitrification upset
+- **D.** Review underdrain ventilation for reduced oxidation
+
+**Answer: B. Review final clarifier solids capture during sloughing**
+
+The total BOD5 increase without a corresponding filtered BOD5 increase points to escaping particulate material. Sloughed biomass can raise both effluent TSS and total BOD5 when it is not captured in the clarifier.
+
+### 113: Trickling Filters (Class A depth) (medium)
+
+A rock-media filter develops surface ponding and odors at its usual applied flow. The distributor wets the surface evenly, the media shows heavy growth, and the underdrain outlet is not backed up. Which diagnosis best fits the observations?
+
+- **A.** Excess distributor speed has shortened media contact and reduced oxidation
+- **B.** Biomass has narrowed media passages and restricted drainage and airflow
+- **C.** Clarifier surcharge has raised the downstream water level and flooded drains
+- **D.** Reduced recirculation has lowered media wetting and dried the biofilm
+
+**Answer: B. Biomass has narrowed media passages and restricted drainage and airflow**
+
+Excess growth can obstruct media voids, causing surface ponding and limiting air movement even when the underdrain outlet is not submerged.
+
+### 114: Trickling Filters (Class A depth) (medium)
+
+At a parallel-filter plant, a recirculation pump serving one filter fails during a period of low influent flow. Dry patches appear on that filter, while the other filter remains evenly wetted. Distributor nozzles on both filters are clear. What is the best interim operating objective?
+
+- **A.** Shift flow toward the affected filter to maximize its organic loading
+- **B.** Reduce recycle to the unaffected filter to match both hydraulic loads
+- **C.** Route flow to maintain uniform wetting within the operating filter's capacity
+- **D.** Split flow evenly to preserve the usual organic load on each filter
+
+**Answer: C. Route flow to maintain uniform wetting within the operating filter's capacity**
+
+At low flow, concentrating treatment on a serviceable filter can maintain media wetting, provided the unit has adequate hydraulic and organic capacity. An equal split does not account for the loss of recycle to one filter.
+
+### 115: Trickling Filters (Class A depth) (medium)
+
+Following a sustained increase in soluble BOD5 loading to a combined carbon-removal and nitrifying trickling filter, effluent ammonia rises. Temperature and residual alkalinity remain near their prior levels. Which mechanism best explains the change?
+
+- **A.** Increased organic loading strips dissolved ammonia from the filter influent
+- **B.** Greater carbon availability increases nitrate production beyond clarifier capacity
+- **C.** Higher carbon uptake reduces ammonia conversion by increasing water viscosity
+- **D.** Faster heterotrophic growth increases competition for oxygen and biofilm area
+
+**Answer: D. Faster heterotrophic growth increases competition for oxygen and biofilm area**
+
+Heterotrophs respond to added biodegradable carbon and can compete with nitrifiers for oxygen and biofilm area. Stable temperature and residual alkalinity make those alternative limitations less likely.
+
+### 116: Trickling Filters (Class A depth) (medium)
+
+A plant uses a first-stage trickling filter for carbon removal and a second-stage filter for nitrification. After primary treatment performance declines, soluble BOD5 entering the second stage rises, followed by effluent ammonia. Which operating priority best addresses the cause?
+
+- **A.** Restore upstream carbon removal before changing second-stage loading
+- **B.** Raise second-stage recycle to handle the added carbon load
+- **C.** Increase final clarifier sludge withdrawal to capture more biomass
+- **D.** Reduce second-stage recycle to extend liquid contact time
+
+**Answer: A. Restore upstream carbon removal before changing second-stage loading**
+
+Restoring carbon removal upstream reduces heterotrophic competition in the nitrifying stage. Changing recycle or clarifier withdrawal does not directly correct the added carbon load.
+
+### 117: Trickling Filters (Class A depth) (medium)
+
+After a sustained increase in clarified-effluent recycle to a trickling filter, filtered BOD5 improves but final effluent TSS increases. The return flow passes through both the filter and the final clarifier. What should the superintendent evaluate before retaining the new setting?
+
+- **A.** Whether lower filter wetting has increased soluble breakthrough
+- **B.** Whether added clarifier flow has reduced solids capture
+- **C.** Whether improved carbon removal has lowered influent solids
+- **D.** Whether reduced clarifier flow has promoted sludge flotation
+
+**Answer: B. Whether added clarifier flow has reduced solids capture**
+
+Recycle can improve filter wetting and treatment while increasing the hydraulic load on the final clarifier. The new setting should be judged on both soluble treatment and solids capture.
+
+### 118: Trickling Filters (Class A depth) (hard)
+
+A trickling-filter expansion is proposed using higher-specific-surface-area media in the existing tower. The design memo predicts more nitrification capacity from added surface area. What review is most important before relying on that prediction?
+
+- **A.** Check average influent flow, media weight, and available tower footprint
+- **B.** Check installed distributor power, tower height, and normal recycle head
+- **C.** Check nominal media area, tower volume, and media purchase cost
+- **D.** Check effective wetting, air passage, and drainage under expected loadings
+
+**Answer: D. Check effective wetting, air passage, and drainage under expected loadings**
+
+Nominal surface area contributes little where liquid distribution or oxygen transfer is inadequate. The review should verify that media voids, ventilation, and drainage can support the expected hydraulic and biological loads.
+
+### 119: Trickling Filters (Class A depth) (hard)
+
+Effluent ammonia from a nitrifying trickling filter rises each afternoon. Influent carbon load, temperature, and applied flow are steady. Ventilation checks show available airflow, but filter effluent pH and residual alkalinity fall during the same period. What is the best next evaluation?
+
+- **A.** Compare available alkalinity with nitrification demand during the afternoon peak
+- **B.** Compare media wetting with distributor coverage during the afternoon peak
+- **C.** Compare clarifier solids loading with sludge withdrawal during the afternoon peak
+- **D.** Compare underdrain airflow with estimated oxygen demand during the afternoon peak
+
+**Answer: A. Compare available alkalinity with nitrification demand during the afternoon peak**
+
+Nitrification consumes alkalinity, and the coincident declines in pH and residual alkalinity point to inadequate buffering. Comparing supply with demand during the event is more informative than relying on a daily average.
+
+### 120: Activated Sludge (Class A depth) (easy)
+
+During a week of stable flow and influent strength, the chief operator increases wasting. Mixed liquor solids decline, while dissolved oxygen and clarifier capture remain steady. Which change should the chief expect?
+
+- **A.** A shorter hydraulic detention time
+- **B.** A lower food-to-microorganism ratio
+- **C.** A lower solids retention time
+- **D.** A higher clarifier surface overflow rate
+
+**Answer: C. A lower solids retention time**
+
+Wasting removes biomass from the system, so greater wasting and a smaller solids inventory reduce solids retention time. Hydraulic detention and surface overflow rates do not change merely because less biomass is present.
+
+### 121: Activated Sludge (Class A depth) (easy)
+
+At the start of a seasonal load increase, the chief operator sees effluent ammonia fall, nitrate rise, and effluent suspended solids stay near baseline. Which process change best explains the nitrogen pattern?
+
+- **A.** More ammonia was oxidized to nitrate
+- **B.** More organic nitrogen was converted to ammonia
+- **C.** More nitrate was reduced to nitrogen gas
+- **D.** More ammonia was incorporated into new biomass
+
+**Answer: A. More ammonia was oxidized to nitrate**
+
+Nitrification lowers ammonia and produces nitrate. Biomass uptake can lower ammonia but does not explain the accompanying rise in nitrate.
+
+### 122: Activated Sludge (Class A depth) (medium)
+
+After a cold front, effluent ammonia rises and nitrate falls while carbonaceous treatment stays stable. Aerobic dissolved oxygen and residual alkalinity remain adequate, but a recent wasting change reduced solids retention time. Which operating change best addresses the likely cause?
+
+- **A.** Increase internal recycle to boost anoxic nitrate delivery
+- **B.** Add alkalinity to raise the aeration basin pH
+- **C.** Adjust wasting to lengthen solids retention time
+- **D.** Increase aeration to raise aerobic dissolved oxygen
+
+**Answer: C. Adjust wasting to lengthen solids retention time**
+
+Nitrifiers grow more slowly at colder temperatures, so a solids retention time that worked in warmer water may no longer retain enough of them. Adequate oxygen and alkalinity make loss of nitrifier inventory the more likely cause.
+
+### 123: Activated Sludge (Class A depth) (medium)
+
+A pre-anoxic zone has adequate readily biodegradable carbon and receives nitrate from the aerobic zone. After internal recycle is increased, dissolved oxygen persists across the anoxic zone and nitrate removal worsens. Which adjustment should the superintendent test first?
+
+- **A.** Increase return sludge flow to shorten clarifier residence
+- **B.** Reduce oxygen carryover in the internal recycle
+- **C.** Increase supplemental carbon to correct a carbon deficit
+- **D.** Increase nitrate delivery through the internal recycle
+
+**Answer: B. Reduce oxygen carryover in the internal recycle**
+
+Oxygen carried by the recycle competes with nitrate as an electron acceptor and can suppress denitrification. Reducing that oxygen carryover addresses the change observed after the recycle increase.
+
+### 124: Activated Sludge (Class A depth) (medium)
+
+Two parallel activated sludge trains have similar mixed liquor settling tests. During peak flow, one train sends noticeably more water to its secondary clarifier, where the blanket rises and effluent solids increase. Which response best addresses the evidence?
+
+- **A.** Increase wasting from the affected aeration basin
+- **B.** Increase return sludge flow on the affected train
+- **C.** Raise aeration intensity in the affected train
+- **D.** Rebalance the hydraulic split between the trains
+
+**Answer: D. Rebalance the hydraulic split between the trains**
+
+Similar settling performance points away from a train-specific sludge quality problem. Rebalancing flow relieves the excess hydraulic and solids loading on the affected clarifier without first changing the biological inventory.
+
+### 125: Activated Sludge (Class A depth) (medium)
+
+Effluent total phosphorus rises after a clarifier upset. Filtered orthophosphate remains near its previous level, while effluent suspended solids increase sharply. Which action best targets the likely source of the phosphorus increase?
+
+- **A.** Restore clarifier capture of phosphorus-bearing biomass
+- **B.** Add influent carbon to favor phosphorus accumulators
+- **C.** Increase aerobic contact for phosphorus uptake
+- **D.** Increase anaerobic contact for phosphorus release
+
+**Answer: A. Restore clarifier capture of phosphorus-bearing biomass**
+
+Total phosphorus includes phosphorus in suspended biomass. The rise in suspended solids without a corresponding rise in filtered orthophosphate points to particulate phosphorus loss rather than poorer biological uptake.
+
+### 126: Activated Sludge (Class A depth) (medium)
+
+A clarifier blanket rises during the afternoon, but fresh mixed liquor settles compactly in a bench test. In a longer test, gas bubbles lift the settled sludge, and the clarifier receives nitrate-rich mixed liquor. Which diagnosis best fits the combined observations?
+
+- **A.** Filamentous bulking is preventing initial sludge compaction
+- **B.** Hydraulic overloading is driving solids across the weirs
+- **C.** Pin floc is escaping during initial settling
+- **D.** Denitrification is floating previously settled sludge
+
+**Answer: D. Denitrification is floating previously settled sludge**
+
+Denitrification can produce nitrogen gas in settled sludge, making it rise after initially settling well. The delayed flotation in a stationary bench test distinguishes this behavior from poor initial settling or hydraulic washout.
+
+### 127: Activated Sludge (Class A depth) (medium)
+
+A plant loses biological phosphorus removal after return sludge nitrate rises. The nominal anaerobic selector receives adequate volatile fatty acids at its inlet, but nitrate persists through much of the zone. Aerobic conditions remain stable. Which change best addresses the mechanism?
+
+- **A.** Increase selector mixing to improve carbon distribution
+- **B.** Lengthen solids retention to enrich phosphorus accumulators
+- **C.** Denitrify return sludge before it enters the selector
+- **D.** Expand aerobic contact to improve phosphorus uptake
+
+**Answer: C. Denitrify return sludge before it enters the selector**
+
+Nitrate entering the selector allows denitrifiers to consume volatile fatty acids that phosphorus-accumulating organisms need under anaerobic conditions. Removing nitrate upstream protects the selector's anaerobic function.
+
+### 128: Activated Sludge (Class A depth) (hard)
+
+A winter design review shows that operating more aeration volume would retain enough biomass for nitrification at a lower mixed liquor concentration. Peak-flow modeling predicts excessive clarifier solids loading under the proposed high-concentration plan. Which alternative best addresses both findings?
+
+- **A.** Raise mixed liquor concentration and increase return sludge flow
+- **B.** Use more aeration volume at a lower solids concentration
+- **C.** Reduce the solids inventory and extend anoxic contact time
+- **D.** Keep the proposed concentration and increase aerobic oxygen residual
+
+**Answer: B. Use more aeration volume at a lower solids concentration**
+
+The active biomass inventory depends on both aerated volume and biomass concentration. Using more volume can preserve the needed inventory for winter nitrification while reducing the mixed liquor solids concentration delivered to the clarifiers.
+
+### 129: Activated Sludge (Class A depth) (hard)
+
+A plant has adequate aeration capacity, stable solids retention time, and consistently low overnight effluent ammonia. Fixed aeration settings produce high overnight dissolved oxygen under low loading. Which control strategy best balances energy savings with nitrification reliability?
+
+- **A.** Trim aeration using ammonia feedback and dissolved oxygen limits
+- **B.** Increase wasting during low load to reduce endogenous oxygen demand
+- **C.** Hold the daytime oxygen setpoint and reduce internal nitrate recycle
+- **D.** Lower aeration each night using the historical low-load schedule
+
+**Answer: A. Trim aeration using ammonia feedback and dissolved oxygen limits**
+
+Ammonia feedback lets aeration respond to actual treatment performance rather than an assumed load schedule. Dissolved oxygen limits help prevent excessive reductions before a change is reflected in the ammonia reading.
+
+### 130: Process Control (Class A depth) (easy)
+
+A supervisor wants to move more settled biomass from the secondary clarifier back to aeration while keeping the scheduled removal of biomass from the process unchanged. Which flow should the supervisor increase?
+
+- **A.** Internal mixed liquor recycle to the anoxic zone
+- **B.** Thickener supernatant recycle to the headworks
+- **C.** Return activated sludge flow to aeration
+- **D.** Waste activated sludge flow to thickening
+
+**Answer: C. Return activated sludge flow to aeration**
+
+Return activated sludge brings settled biomass back to aeration. Waste activated sludge removes biomass from the process.
+
+### 131: Process Control (Class A depth) (easy)
+
+Influent ammonia and flow are steady at a plant with separate aerobic and anoxic zones. Which change across the aerobic zone most directly indicates weaker nitrification?
+
+- **A.** More suspended solids leave the zone
+- **B.** Less ammonia is converted to nitrate
+- **C.** More dissolved oxygen leaves the zone
+- **D.** Less soluble BOD is removed
+
+**Answer: B. Less ammonia is converted to nitrate**
+
+Nitrification oxidizes ammonia to nitrite and then nitrate. A decline in ammonia conversion across the aerobic zone is a more direct indicator than changes in BOD, solids, or dissolved oxygen.
+
+### 132: Process Control (Class A depth) (medium)
+
+A basin's fixed dissolved oxygen probe reads much lower than a calibrated portable meter held next to it. The fixed probe controls airflow, and blower output has climbed. What should the operator do before retuning the aeration system?
+
+- **A.** Increase controller gain and watch the airflow response
+- **B.** Lower the oxygen setpoint and track blower power
+- **C.** Raise the blower minimum and track basin ammonia
+- **D.** Inspect the fixed probe and verify its calibration
+
+**Answer: D. Inspect the fixed probe and verify its calibration**
+
+A fixed probe that reads low can drive excess aeration. Checking the measurement first prevents the operator from tuning the controls around a faulty signal.
+
+### 133: Process Control (Class A depth) (medium)
+
+Nitrate remains high at the outlet of a well-mixed anoxic zone. Dissolved oxygen is low, and a mixed liquor sample removes nitrate much faster when given a readily biodegradable carbon source at the same temperature. What should the superintendent evaluate first?
+
+- **A.** Increasing alkalinity delivered to the upstream aerobic zone
+- **B.** Increasing airflow delivered to the upstream aerobic zone
+- **C.** Increasing nitrate recycle delivered to the anoxic zone
+- **D.** Increasing usable carbon delivered to the anoxic zone
+
+**Answer: D. Increasing usable carbon delivered to the anoxic zone**
+
+The sample responds when usable carbon is added, indicating that electron donor supply is limiting denitrification under the tested conditions.
+
+### 134: Process Control (Class A depth) (medium)
+
+At a biological phosphorus removal plant, nitrate begins entering the anaerobic selector with the return sludge. Influent volatile fatty acids remain steady, but phosphorus release in the selector declines. Which change best addresses the likely cause?
+
+- **A.** Route return sludge through a pre-anoxic zone before the selector
+- **B.** Shift more influent volatile fatty acids to the aerobic zone
+- **C.** Send more nitrate-rich mixed liquor directly to the selector
+- **D.** Add selector aeration to increase the rate of carbon uptake
+
+**Answer: A. Route return sludge through a pre-anoxic zone before the selector**
+
+Pre-anoxic treatment can remove nitrate before return sludge reaches the selector. Nitrate in the selector lets denitrifiers compete for the carbon needed by phosphorus-accumulating organisms.
+
+### 135: Process Control (Class A depth) (medium)
+
+Effluent ammonia rises during daytime dewatering runs and recovers overnight. Main influent loading is steady, but the dewatering centrate contains high ammonia. Which operating change would best test whether the peak recycle load is driving the pattern?
+
+- **A.** Raise daytime return sludge flow while holding wasting steady
+- **B.** Equalize centrate return while keeping its daily volume similar
+- **C.** Lower overnight airflow while keeping dewatering hours similar
+- **D.** Increase daytime wasting while holding centrate timing steady
+
+**Answer: B. Equalize centrate return while keeping its daily volume similar**
+
+Equalizing centrate return reduces peak ammonia loading while keeping the daily recycle volume similar. Comparing effluent response under similar influent conditions tests the effect of the recycle peak.
+
+### 136: Process Control (Class A depth) (medium)
+
+During storms, secondary effluent TSS rises and sludge blankets deepen. Mixed liquor still settles well in bench tests, and effluent clears as flow recedes. One of three parallel clarifiers receives a disproportionate share of peak flow. What should the superintendent evaluate first?
+
+- **A.** Adjust selector conditions to suppress filament growth
+- **B.** Increase aeration to improve mixed liquor floc formation
+- **C.** Rebalance peak flow among the operating clarifiers
+- **D.** Increase wasting to reduce the mixed liquor age
+
+**Answer: C. Rebalance peak flow among the operating clarifiers**
+
+Good bench settling and rapid recovery after the peak point toward a hydraulic constraint. Rebalancing flow can relieve the overloaded clarifier without changing the biology.
+
+### 137: Process Control (Class A depth) (medium)
+
+A plant manager wants to determine whether a moderate change in wasting improves settling. Influent flow and load vary by day of the week, and the plant recently changed its aeration setpoint. Which evaluation plan gives the clearest result?
+
+- **A.** Alternate wasting rates daily, then compare next-morning settling
+- **B.** Adjust aeration and wasting together, then compare weekly averages
+- **C.** Stabilize aeration, adjust wasting, and compare matched loading periods
+- **D.** Change wasting at peak flow, then compare pre-storm settling
+
+**Answer: C. Stabilize aeration, adjust wasting, and compare matched loading periods**
+
+Holding aeration steady and comparing similar load periods reduces confounding. The wasting change also needs time to affect the biomass before settling trends are judged.
+
+### 138: Process Control (Class A depth) (hard)
+
+After an expansion, a plant nitrifies at average load but loses nitrification on cold peak-load days. During those peaks, alkalinity remains adequate, basin dissolved oxygen falls, and blowers reach their output limit. Which design review should take priority?
+
+- **A.** Check average oxygen demand against the annual mean blower output
+- **B.** Check field oxygen transfer capacity against peak cold-weather demand
+- **C.** Check cold-weather solids retention against the normal wasting schedule
+- **D.** Check peak alkalinity demand against the chemical feed capacity
+
+**Answer: B. Check field oxygen transfer capacity against peak cold-weather demand**
+
+Low dissolved oxygen at maximum blower output points to a peak oxygen supply constraint. The review should compare actual field transfer capacity, not just rated airflow or average output, with demand under the limiting conditions.
+
+### 139: Process Control (Class A depth) (hard)
+
+Following a high-flow event, mixed liquor solids inventory falls even though the waste sludge pump runs fewer hours. Effluent TSS is elevated, and return sludge concentration varies. What should the chief operator do before deciding whether to cut wasting further?
+
+- **A.** Recalculate solids retention using measured waste and effluent solids losses
+- **B.** Recalculate solids retention from aeration volume and influent flow
+- **C.** Estimate solids retention from return sludge flow and blanket depth
+- **D.** Estimate solids retention from waste pump run time and rated capacity
+
+**Answer: A. Recalculate solids retention using measured waste and effluent solids losses**
+
+Effluent solids are a real loss from the process and can shorten solids retention even when scheduled wasting drops. A mass balance should use actual solids inventory and measured solids leaving through both routes.
+
+### 140: Disinfection (Class A depth) (easy)
+
+At steady flow and chlorine feed, the contact basin outlet residual drops just after a secondary clarifier carries solids over its weirs. A grab test confirms the drop. What should the operator investigate first?
+
+- **A.** Increased chlorine loss from an analyzer bias
+- **B.** Reduced contact time from a rise in plant flow
+- **C.** Reduced chlorine demand from the carried solids
+- **D.** Increased chlorine demand from solids carryover
+
+**Answer: D. Increased chlorine demand from solids carryover**
+
+Solids carryover can introduce material that consumes chlorine, leaving less residual at the same applied dose.
+
+### 141: Disinfection (Class A depth) (easy)
+
+A plant's UV transmittance drops while flow, lamp power, and the number of lamps in service stay steady. What should the superintendent infer about the effluent?
+
+- **A.** The effluent has a longer UV exposure at the same flow rate
+- **B.** The effluent transmits more UV light at the same lamp power
+- **C.** The effluent absorbs less UV light at the same lamp power
+- **D.** The effluent transmits less UV light at the same lamp power
+
+**Answer: D. The effluent transmits less UV light at the same lamp power**
+
+Lower UV transmittance means less light penetrates the effluent, so steady lamp power does not establish that the delivered dose is unchanged.
+
+### 142: Disinfection (Class A depth) (medium)
+
+After a contact basin baffle retrofit, a comparable tracer test shows the first 10 percent of tracer passes through sooner, even though the mean detention time is unchanged. What finding should drive the design review?
+
+- **A.** The unchanged mean confirms equal early contact time
+- **B.** The earlier tracer passage indicates better flow distribution
+- **C.** A portion of the flow has less effective contact time
+- **D.** The basin provides a longer minimum contact time
+
+**Answer: C. A portion of the flow has less effective contact time**
+
+Earlier passage of the first fraction indicates a shorter effective contact time for part of the flow. The mean can mask that change.
+
+### 143: Disinfection (Class A depth) (medium)
+
+A chlorine feed controller uses an online residual reading at the contact basin outlet. The reading drifts downward, while repeated quality-checked grab tests from the same point remain stable. What should the lead operator prioritize?
+
+- **A.** Lower the chlorine feed to match the stable grab readings
+- **B.** Check the analyzer and its sample delivery for low bias
+- **C.** Raise the chlorine feed to restore the displayed residual
+- **D.** Retune the controller to respond faster to the apparent decline
+
+**Answer: B. Check the analyzer and its sample delivery for low bias**
+
+The paired results point to a measurement or sample delivery problem rather than a confirmed residual decline. Increasing feed in response to a biased signal could cause overfeed.
+
+### 144: Disinfection (Class A depth) (medium)
+
+Following bisulfite pump maintenance, final effluent dissolved oxygen drops across the dechlorination stage. Chlorine residual entering the stage is stable, and the downstream residual stays near the detection limit. What should the superintendent investigate first?
+
+- **A.** Excess bisulfite feed consuming dissolved oxygen
+- **B.** Longer upstream contact time increasing oxygen demand
+- **C.** Higher incoming chlorine residual consuming dissolved oxygen
+- **D.** Low bisulfite feed leaving excess chlorine residual
+
+**Answer: A. Excess bisulfite feed consuming dissolved oxygen**
+
+Excess sulfite can react with dissolved oxygen after the chlorine residual has been quenched. A near-zero chlorine reading does not distinguish an appropriate dose from excess feed.
+
+### 145: Disinfection (Class A depth) (medium)
+
+A UV reactor shows a gradual intensity decline at steady lamp power and stable effluent UV transmittance. During a controlled check, intensity returns to baseline just after the sleeves are cleaned. What diagnosis best fits?
+
+- **A.** Dissolved color reduced the measured UV transmittance
+- **B.** Sleeve deposits reduced light transfer into the reactor
+- **C.** Hydraulic short-circuiting reduced the measured UV intensity
+- **D.** Lamp aging reduced output at the same indicated power
+
+**Answer: B. Sleeve deposits reduced light transfer into the reactor**
+
+Recovery after cleaning, with power and bulk transmittance unchanged, points to sleeve fouling rather than lamp aging or a change in effluent quality.
+
+### 146: Disinfection (Class A depth) (medium)
+
+A required bacterial indicator sample exceeds the plant's permit limit. A later sample is within the limit after the plant corrects a UV outage. How should the superintendent handle the original valid result?
+
+- **A.** Omit it from reporting once the outage record is closed
+- **B.** Replace it with the compliant post-repair sample result
+- **C.** Retain it and follow the permit's reporting provisions
+- **D.** Average it with the follow-up to resolve the exceedance
+
+**Answer: C. Retain it and follow the permit's reporting provisions**
+
+A compliant follow-up documents conditions after the repair; it does not erase the original valid result. The permit governs reporting and any required notifications.
+
+### 147: Disinfection (Class A depth) (hard)
+
+A proposed UV design meets its dose target at average flow and typical transmittance with both banks operating. The design basis requires operation at peak flow during a bank outage. What should the design reviewer request before recommending approval?
+
+- **A.** Validated dose performance at peak flow and design-low transmittance with one bank out
+- **B.** Nominal lamp power at peak flow and typical transmittance with one bank out
+- **C.** Validated dose performance at peak flow and typical transmittance with both banks on
+- **D.** Validated dose performance at average flow and design-low transmittance with both banks on
+
+**Answer: A. Validated dose performance at peak flow and design-low transmittance with one bank out**
+
+The review must show validated performance under the hydraulic, optical, and equipment availability conditions the design is required to handle. Nominal power is not proof of delivered dose.
+
+### 148: Disinfection (Class A depth) (hard)
+
+After a nitrification upset, ammonia rises in secondary effluent. Total chlorine residual at the contact outlet remains near its prior value, but bacterial indicator counts rise. Which evaluation best tests whether the residual target now gives a misleading picture?
+
+- **A.** Compare total residual with historical values and keep the existing target if they match
+- **B.** Compare applied chlorine dose with historical feed and use the difference to estimate contact time
+- **C.** Compare final residual after dechlorination and use it to estimate upstream disinfection
+- **D.** Compare free and combined residuals and review contact time under current flow
+
+**Answer: D. Compare free and combined residuals and review contact time under current flow**
+
+Ammonia can shift the residual toward less potent combined chlorine while total residual stays similar. Evaluating residual form and contact time provides more insight than total residual alone.
+
+### 149: Sludge Digestion (Class A depth) (easy)
+
+A superintendent is explaining why the plant operates both an anaerobic digester and a centrifuge. What is the digester's primary role?
+
+- **A.** Concentrate the sludge by separating free water from incoming solids
+- **B.** Stabilize the sludge by biologically breaking down degradable organic solids
+- **C.** Condition the sludge by improving polymer binding before mechanical dewatering
+- **D.** Separate the sludge by settling dense mineral particles from suspension
+
+**Answer: B. Stabilize the sludge by biologically breaking down degradable organic solids**
+
+Digestion stabilizes sludge by breaking down degradable organic matter. The centrifuge primarily removes water from the solids.
+
+### 150: Sludge Digestion (Class A depth) (easy)
+
+A plant improves sludge thickening upstream of its anaerobic digesters. The digesters receive the same pounds of dry solids per day at a lower feed volume. What benefit follows directly from this change?
+
+- **A.** More grit is retained because the feed contains more water
+- **B.** More methane is produced from each pound of organic feed
+- **C.** Less organic matter enters the digesters for biological conversion
+- **D.** Less feedwater needs heating to reach digester temperature
+
+**Answer: D. Less feedwater needs heating to reach digester temperature**
+
+Better thickening reduces the water carried into the digester with the same mass of solids. This reduces the heat needed to warm the incoming feed.
+
+### 151: Sludge Digestion (Class A depth) (medium)
+
+After a sustained increase in feed, volatile fatty acids rise, alkalinity falls, and digester pH remains near its usual value. Which interpretation should guide the superintendent's response?
+
+- **A.** Acid production may be outpacing consumption while buffering masks the imbalance
+- **B.** The feed increase has improved stability because more acids are available for conversion
+- **C.** The alkalinity decline indicates that acid conversion has increased relative to acid production
+- **D.** Methane production is keeping pace with acid formation because pH remains steady
+
+**Answer: A. Acid production may be outpacing consumption while buffering masks the imbalance**
+
+Alkalinity can buffer a pH change even as volatile fatty acids accumulate. The combined trend provides an earlier warning than pH by itself.
+
+### 152: Sludge Digestion (Class A depth) (medium)
+
+A digester requires more supplemental boiler fuel than it did during comparable weather. Feed flow, feed temperature, digester temperature, and methane delivery to the boiler are unchanged. Operators find that the sludge gains less heat across the heat-recovery exchanger. What should they investigate first?
+
+- **A.** Reduced methane yield from the incoming organic solids
+- **B.** Increased heat demand from a higher digester temperature
+- **C.** Reduced heat transfer across the heat-recovery exchanger
+- **D.** Increased heat demand from a larger cold feed volume
+
+**Answer: C. Reduced heat transfer across the heat-recovery exchanger**
+
+A smaller temperature rise across the exchanger at the same feed flow means less heat is being recovered. The boiler must supply the difference to maintain digester temperature.
+
+### 153: Sludge Digestion (Class A depth) (medium)
+
+An aerobic digester has low dissolved oxygen during peak feed periods but adequate dissolved oxygen between feeds. Airflow and diffuser performance are unchanged, and the same daily solids load can be fed over a longer period. What adjustment best addresses the pattern?
+
+- **A.** Shorten the feed window to extend the period of oxygen recovery
+- **B.** Shift more feed into the hours when dissolved oxygen is lowest
+- **C.** Spread the feed over more hours to reduce peak oxygen demand
+- **D.** Reduce airflow during feed to match the lower dissolved oxygen reading
+
+**Answer: C. Spread the feed over more hours to reduce peak oxygen demand**
+
+Spreading the feed moderates the short-term oxygen demand associated with fresh sludge. The daily solids load can remain unchanged while the peak demand drops.
+
+### 154: Sludge Digestion (Class A depth) (medium)
+
+After dewatering shifts to a few daytime hours, the plant sees effluent ammonia spikes that follow the centrate return. Digester performance and daily centrate ammonia mass are unchanged. Which response best addresses the likely cause?
+
+- **A.** Increase centrifuge polymer dose to capture more dissolved ammonia in cake
+- **B.** Equalize centrate return to lower the peak ammonia load on nitrification
+- **C.** Raise digester temperature to reduce the ammonia already present in stored centrate
+- **D.** Concentrate centrate return into a shorter window to reduce exposure time
+
+**Answer: B. Equalize centrate return to lower the peak ammonia load on nitrification**
+
+A concentrated return can temporarily exceed the mainstream process's nitrification capacity even when the daily ammonia load is unchanged. Equalization reduces the peak load.
+
+### 155: Sludge Digestion (Class A depth) (medium)
+
+A digester's nominal detention time is unchanged, but a survey finds substantial grit accumulation on the floor. What should the superintendent account for when evaluating treatment capacity?
+
+- **A.** Grit displaces working volume and shortens detention at the same feed flow
+- **B.** Grit raises the effective liquid depth and extends detention at the same feed flow
+- **C.** Grit adds active biomass and increases capacity at the same feed flow
+- **D.** Grit adds ballast that increases volatile solids destruction at the same feed flow
+
+**Answer: A. Grit displaces working volume and shortens detention at the same feed flow**
+
+Accumulated grit occupies volume that would otherwise hold sludge. A detention estimate based on nominal tank volume therefore overstates the available treatment time.
+
+### 156: Sludge Digestion (Class A depth) (hard)
+
+Two parallel digesters receive equal gallons per day. One develops rising volatile fatty acids after its feed blend becomes thicker and richer in volatile solids. Temperatures and usable volumes are similar. What basis should the superintendent use to rebalance feed?
+
+- **A.** Compare daily sludge gallons delivered per unit of usable digester volume
+- **B.** Compare daily biogas volume produced per unit of usable digester volume
+- **C.** Compare daily fixed solids mass delivered per unit of usable digester volume
+- **D.** Compare daily volatile solids mass delivered per unit of usable digester volume
+
+**Answer: D. Compare daily volatile solids mass delivered per unit of usable digester volume**
+
+Equal liquid flows can carry different organic loads. Volatile solids loading per unit of usable volume is a better basis for balancing the organic feed when the blend changes.
+
+### 157: Sludge Digestion (Class A depth) (hard)
+
+A design review proposes taking one of two digesters out of service for several weeks. The remaining unit can accept the average feed volume, but sludge production varies and dewatering is intermittent. What review best tests whether the outage plan is workable?
+
+- **A.** Check average liquid feed against combined tank volume and annual dewatering capacity
+- **B.** Check peak solids loads against remaining digestion capacity and available sludge storage
+- **C.** Check average cake production against hauling capacity and routine polymer inventory
+- **D.** Check peak gas production against boiler capacity and average digester heat demand
+
+**Answer: B. Check peak solids loads against remaining digestion capacity and available sludge storage**
+
+Average feed volume can hide periods when solids production exceeds the remaining digester's capacity. Available storage and dewatering schedules determine whether those periods can be managed through the outage.
+
+### 158: Biosolids Disposal (Class A depth) (easy)
+
+A landfill rejects a biosolids load because it fails the facility's acceptance criteria. What should the superintendent do first?
+
+- **A.** Blend the load with the next batch using the usual mixing ratio.
+- **B.** Send the load to the routine land application site under its schedule.
+- **C.** Return the load to the landfill under the next scheduled delivery.
+- **D.** Hold the load at an authorized location while confirming another outlet.
+
+**Answer: D. Hold the load at an authorized location while confirming another outlet.**
+
+A rejected load needs authorized holding and a destination that can accept its actual characteristics. A routine hauling schedule does not establish acceptance.
+
+### 159: Biosolids Disposal (Class A depth) (easy)
+
+An auditor selects a shipment and asks the plant to show how much material left and where it went. Which records best answer the request?
+
+- **A.** A load ticket linked to the receiving facility's receipt
+- **B.** A cake sample linked to the dewatering shift log
+- **C.** A hauling invoice linked to the carrier's approved rate
+- **D.** A truck inspection linked to the carrier's dispatch log
+
+**Answer: A. A load ticket linked to the receiving facility's receipt**
+
+Linking the load ticket to the receiving receipt establishes the quantity shipped and documents delivery to the intended destination.
+
+### 160: Biosolids Disposal (Class A depth) (medium)
+
+A centrifuge trial raises cake solids, but polymer use and power demand increase. The plant pays hauling and disposal charges by wet ton. Which comparison best supports a permanent operating change?
+
+- **A.** Total dewatering cost per hour at the highest cake solids
+- **B.** Total hauling and disposal cost per truck at typical payload
+- **C.** Total dewatering, hauling, and disposal cost per dry ton managed
+- **D.** Total polymer and power cost per wet ton of cake
+
+**Answer: C. Total dewatering, hauling, and disposal cost per dry ton managed**
+
+A dry-ton basis compares the same amount of solids while capturing both the added dewatering expense and the savings from hauling less water.
+
+### 161: Biosolids Disposal (Class A depth) (medium)
+
+Rain closes the plant's land application fields, and covered cake storage is nearing its operating limit. The outage may span several hauling shifts. What is the best near-term management decision?
+
+- **A.** Reserve additional trucks before the primary fields are cleared for use.
+- **B.** Increase cake production before haulers return to the primary fields.
+- **C.** Activate a prequalified alternate outlet before covered storage reaches its limit.
+- **D.** Reduce digester feed and hold the incoming solids in routine process tanks.
+
+**Answer: C. Activate a prequalified alternate outlet before covered storage reaches its limit.**
+
+An alternate outlet restores the ability to move solids before storage runs out. Extra trucks do not help while the fields are closed, and upstream storage may simply move the bottleneck.
+
+### 162: Biosolids Disposal (Class A depth) (medium)
+
+A contractor shifts the plant's biosolids to a different farm field. The contractor proposes using the previous field's application rate because the next batch comes from the same plant. What should the superintendent require before approving the rate?
+
+- **A.** Adjust the previous rate for the difference in acreage between the two fields.
+- **B.** Carry forward the previous rate after confirming the new field grows the same crop.
+- **C.** Base the new rate on the nutrient concentration in the latest biosolids sample.
+- **D.** Recalculate the rate for the new field using its nutrient needs and application history.
+
+**Answer: D. Recalculate the rate for the new field using its nutrient needs and application history.**
+
+An agronomic rate depends on site-specific nutrient needs and credits from prior applications as well as the nutrient contribution of the biosolids.
+
+### 163: Biosolids Disposal (Class A depth) (medium)
+
+A complete set of valid records confirms that a batch meets the applicable pathogen reduction requirement. The plant lacks the records needed to establish vector attraction reduction for its planned land application method. What is the right release decision?
+
+- **A.** Hold the batch until vector attraction reduction is documented for the planned method.
+- **B.** Release the batch after the pathogen records receive a second technical review.
+- **C.** Hold the batch until an additional pathogen sample confirms the original results.
+- **D.** Release the batch after receiving the applicator's planned dates and field locations.
+
+**Answer: A. Hold the batch until vector attraction reduction is documented for the planned method.**
+
+Pathogen reduction and vector attraction reduction address different risks. More pathogen data do not resolve missing documentation for the planned vector attraction reduction method.
+
+### 164: Biosolids Disposal (Class A depth) (medium)
+
+Neighbors report odors on delivery days even though routine stabilization records show no recent change. Which initial investigation is most likely to help the superintendent identify the source?
+
+- **A.** Compare daily delivery totals with scheduled routes and contract hauling rates.
+- **B.** Compare complaint timing with cake age, loading activity, and wind direction.
+- **C.** Compare complaint counts with monthly average stabilization measurements and digester temperature.
+- **D.** Compare seasonal complaint totals with quarterly effluent trends and solids production.
+
+**Answer: B. Compare complaint timing with cake age, loading activity, and wind direction.**
+
+Matching individual complaints to operating events and wind direction helps distinguish storage or loadout emissions from other sources that monthly averages can obscure.
+
+### 165: Biosolids Disposal (Class A depth) (hard)
+
+A plant proposes higher dewatering throughput to clear a disposal backlog. A trial shows more cake shipped but poorer solids capture, and the liquid process has little capacity to absorb extra return loads. What should guide approval?
+
+- **A.** Compare net dry solids shipped with the added return load and liquid process capacity.
+- **B.** Compare centrifuge feed rate with the equipment rating and the scheduled service interval.
+- **C.** Compare wet tons shipped with the remaining storage volume and planned driver hours.
+- **D.** Compare cake solids with the receiving site's minimum and the quoted hauling cost.
+
+**Answer: A. Compare net dry solids shipped with the added return load and liquid process capacity.**
+
+Poorer capture sends more solids back to the liquid process, so increased shipments do not establish that the change is sustainable. The decision must account for both dry solids removed and the plant's ability to handle the return load.
+
+### 166: Biosolids Disposal (Class A depth) (hard)
+
+Land application capacity has declined because nearby fields have less room for added phosphorus. Management proposes buying a dryer to reduce the wet tons hauled. What should the superintendent evaluate before treating drying as the long-term solution?
+
+- **A.** Compare dried product freight rates with cake rates at the current receiving fields.
+- **B.** Compare phosphorus loading at feasible outlets and evaluate routes that address the remaining constraint.
+- **C.** Compare dryer capacity with peak cake production and retain the existing field acreage assumptions.
+- **D.** Compare seasonal storage capacity for dried product with the average length of field closures.
+
+**Answer: B. Compare phosphorus loading at feasible outlets and evaluate routes that address the remaining constraint.**
+
+Drying removes water but generally does not remove phosphorus. Lower hauling weight may improve transport economics, but it does not restore a field's capacity to receive phosphorus.
+
+### 167: Effluent Disposal (Class A depth) (easy)
+
+A Texas municipality is planning a new treated-effluent outfall to a river that is a water of the United States. Which authorization should the superintendent plan to obtain for the discharge?
+
+- **A.** A local outfall approval issued by the municipality
+- **B.** A federal NPDES discharge permit issued directly by EPA
+- **C.** A water diversion authorization administered by TCEQ
+- **D.** A TPDES discharge permit administered by TCEQ
+
+**Answer: D. A TPDES discharge permit administered by TCEQ**
+
+Texas administers the delegated NPDES program through TPDES, and TCEQ administers the state discharge permit program.
+
+### 168: Effluent Disposal (Class A depth) (easy)
+
+A TPDES permittee hires a contract laboratory to analyze effluent samples. How must the permittee report the required self-monitoring results?
+
+- **A.** Retain the results for inspection in place of reporting them on the DMR.
+- **B.** Have the laboratory report the results on a DMR under its own name.
+- **C.** Report the results on the permittee’s discharge monitoring report (DMR).
+- **D.** Have TCEQ report the results on the DMR using inspection samples.
+
+**Answer: C. Report the results on the permittee’s discharge monitoring report (DMR).**
+
+The TPDES permittee is responsible for reporting required self-monitoring results on its DMR even when a contract laboratory performs the analyses.
+
+### 169: Effluent Disposal (Class A depth) (medium)
+
+A plant subject to federal secondary-treatment BOD5 criteria meets the 30-day and 7-day concentration limits. Its 30-day BOD5 removal is below 85 percent during a period of dilute influent. How should the superintendent interpret the results?
+
+- **A.** Dilute influent makes the removal result informational for the reporting period.
+- **B.** The low removal result demonstrates a 30-day concentration exceedance.
+- **C.** The plant met the concentration criteria but missed the removal criterion.
+- **D.** Meeting the 7-day limit satisfies the 30-day removal criterion.
+
+**Answer: C. The plant met the concentration criteria but missed the removal criterion.**
+
+The 30-day percent removal criterion is separate from the concentration limits. Meeting the concentration limits does not by itself demonstrate that the removal criterion was met.
+
+### 170: Effluent Disposal (Class A depth) (medium)
+
+A plant's validated 30-day average effluent TSS is 28 mg/L, and 30-day TSS removal is 88 percent. One 7-day average is 47 mg/L. How should the superintendent assess these results against federal secondary-treatment criteria?
+
+- **A.** The removal criterion was missed because one 7-day average exceeded 45 mg/L.
+- **B.** The 7-day concentration criterion was missed; the other two criteria were met.
+- **C.** The 7-day criterion was met because removal exceeded the 85 percent threshold.
+- **D.** Both concentration criteria were met because the 30-day average was below 30 mg/L.
+
+**Answer: B. The 7-day concentration criterion was missed; the other two criteria were met.**
+
+The 7-day TSS limit is 45 mg/L and applies separately from the 30-day concentration limit of 30 mg/L and the 30-day removal minimum of 85 percent.
+
+### 171: Effluent Disposal (Class A depth) (medium)
+
+Final effluent pH is within the federal secondary-treatment range but outside a narrower range specified in the plant's discharge permit. Which basis should the superintendent use to assess discharge compliance?
+
+- **A.** Compare the discharge with measured pH after mixing in the receiving water.
+- **B.** Compare the result with the federal range before considering permit conditions.
+- **C.** Compare the result with the plant's historical pH control range instead.
+- **D.** Compare the result with the pH range stated in the discharge permit.
+
+**Answer: D. Compare the result with the pH range stated in the discharge permit.**
+
+The plant's discharge permit establishes the enforceable pH condition for that discharge. A result within the general federal range does not excuse a permit exceedance.
+
+### 172: Effluent Disposal (Class A depth) (medium)
+
+Operators observe elevated effluent turbidity during wet-weather peaks, but routine TSS sampling has not captured the peaks. What should the superintendent do to investigate the risk of solids loss?
+
+- **A.** Keep required sampling and add targeted TSS checks during turbidity peaks.
+- **B.** Replace routine TSS sampling with continuous turbidity trending during storms.
+- **C.** Shift TSS checks to post-storm recovery when effluent quality stabilizes.
+- **D.** Add dry-weather TSS checks to refine the seasonal plant baseline.
+
+**Answer: A. Keep required sampling and add targeted TSS checks during turbidity peaks.**
+
+Targeted TSS checks can determine whether peak turbidity corresponds to elevated effluent solids while preserving the required permit monitoring schedule.
+
+### 173: Effluent Disposal (Class A depth) (medium)
+
+A utility proposes diverting a portion of treated effluent to a seasonal reuse customer. The existing outfall would remain available when customer demand drops. What should the superintendent verify before committing to the operating plan?
+
+- **A.** Verify reuse authorization and a permitted route for flow the customer declines.
+- **B.** Verify existing outfall capacity and use the discharge permit as reuse authorization.
+- **C.** Verify customer storage volume and use the sales agreement to authorize delivery.
+- **D.** Verify annual customer demand exceeds the plant's projected annual reuse production.
+
+**Answer: A. Verify reuse authorization and a permitted route for flow the customer declines.**
+
+Reuse authorization and discharge authorization address different activities. The utility also needs a lawful disposal route when the customer takes less effluent than the plant produces.
+
+### 174: Effluent Disposal (Class A depth) (hard)
+
+During seasonal low river flow, paired measurements show lower dissolved oxygen downstream of the outfall than upstream. Effluent BOD5 and TSS meet permit limits. Which investigation best supports a decision on whether plant changes are warranted?
+
+- **A.** Compare monthly effluent BOD5 averages with permit limits and use compliance to assess river conditions.
+- **B.** Profile river flow and dissolved oxygen while characterizing effluent oxygen demand, including ammonia.
+- **C.** Sample immediately below the outfall at midday and use that result to characterize river oxygen demand.
+- **D.** Expand effluent TSS testing and use the solids trend to account for the river oxygen decline.
+
+**Answer: B. Profile river flow and dissolved oxygen while characterizing effluent oxygen demand, including ammonia.**
+
+Dissolved oxygen patterns depend on river flow, background conditions, and oxygen demand, including demand from nitrification. BOD5 and TSS compliance does not establish the cause of a downstream oxygen decline.
+
+### 175: Effluent Disposal (Class A depth) (hard)
+
+A proposed outfall relocation would discharge the same treated flow at the same effluent concentrations into a different reach of the river. Which design-review conclusion should guide the superintendent's recommendation?
+
+- **A.** Confirm equal pollutant loading and carry the existing outfall conditions to the new location.
+- **B.** Compare construction costs and retain the existing authorization if the treatment process stays unchanged.
+- **C.** Confirm the new pipe handles peak flow and carry forward the current monitoring location.
+- **D.** Evaluate receiving-water conditions and confirm the permit status of the proposed outfall location.
+
+**Answer: D. Evaluate receiving-water conditions and confirm the permit status of the proposed outfall location.**
+
+Unchanged effluent loading does not establish equivalent effects in a different reach. The proposed discharge point must also be reviewed against the scope of the existing permit.
+
+### 176: Laboratory calculations (Class A) (medium)
+
+A laboratory analyst filters 250 mL of secondary effluent for a TSS test. The dry filter weighs 1.4378 g before filtration and 1.4628 g after filtration and drying. What TSS concentration should the analyst report in mg/L? Use 1,000 mg per g and 1,000 mL per L.
+
+- **A.** 10.0 mg/L
+- **B.** 5,851.2 mg/L
+- **C.** 100.0 mg/L
+- **D.** 25.0 mg/L
+
+**Answer: C. 100.0 mg/L**
+
+Subtract the filter tare from the final dry mass, convert the retained mass to milligrams, and divide by the sample volume in liters.. Substitute the stated values: (1.4628-1.4378) × 1000 ÷ (250 ÷ 1000) = 100.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 177: Laboratory calculations (Class A) (medium)
+
+The laboratory reports a 30-minute settled sludge volume of 360 mL/L, an MLSS concentration of 3,200 mg/L, and an MLVSS concentration of 2,400 mg/L for the same aeration basin sample. What sludge volume index should the chief operator record?
+
+- **A.** 150.0 mL/g
+- **B.** 360.0 mL/g
+- **C.** 112.5 mL/g
+- **D.** 1,125.0 mL/g
+
+**Answer: C. 112.5 mL/g**
+
+Multiply the settled sludge volume by one thousand and divide by the MLSS concentration.. Substitute the stated values: 360 × 1000 ÷ 3200 = 112.5 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 178: Laboratory calculations (Class A) (medium)
+
+An influent sampler produces two consecutive 12-hour composites. The first has a BOD5 concentration of 90 mg/L and represents 140 million gallons. The second has a BOD5 concentration of 210 mg/L and represents 260 million gallons. What is the flow-weighted BOD5 concentration for the full day?
+
+- **A.** 168 mg/L
+- **B.** 150 mg/L
+- **C.** 210 mg/L
+- **D.** 132 mg/L
+
+**Answer: A. 168 mg/L**
+
+Multiply each concentration by its corresponding flow volume, add the products, and divide by the combined flow volume.. Substitute the stated values: (90 × 140+210 × 260) ÷ (140+260) = 168 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 179: Laboratory calculations (Class A) (medium)
+
+Paired daily composite samples show influent TSS of 185 mg/L and effluent TSS of 22 mg/L. Use 4.2 MGD for both influent and effluent and a conversion factor of 8.34. What TSS mass did the plant remove, expressed in pounds per day?
+
+- **A.** 771 lb/day
+- **B.** 6,480 lb/day
+- **C.** 685 lb/day
+- **D.** 5,710 lb/day
+
+**Answer: D. 5,710 lb/day**
+
+Subtract the effluent concentration from the influent concentration, then multiply the difference by the flow and the conversion factor.. Substitute the stated values: (185-22) × 4.2 × 8.34 = 5,710 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 180: Laboratory calculations (Class A) (hard)
+
+A seeded 300 mL BOD5 bottle contains 15 mL of wastewater. Its dissolved oxygen drops from 8.8 to 3.2 mg/L. The seed control drops from 8.9 to 6.5 mg/L, and the sample bottle contains 25 percent as much seed as the control. What is the seed-corrected BOD5 of the wastewater?
+
+- **A.** 124 mg/L
+- **B.** 100 mg/L
+- **C.** 64 mg/L
+- **D.** 112 mg/L
+
+**Answer: B. 100 mg/L**
+
+Subtract the seed control depletion times the relative seed amount from the sample bottle depletion, then divide by the wastewater fraction in the bottle.. Substitute the stated values: ((8.8-3.2)-(8.9-6.5) × 0.25) ÷ (15 ÷ 300) = 100 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 181: Pumping calculations (Class A) (medium)
+
+A rectangular wet well is 18 ft long by 12 ft wide. During a 4-minute test, one pump lowers the water level by 2.5 ft while influent continues at 275 gpm. Using 7.48 gal per cubic foot, what is the pump's actual discharge rate?
+
+- **A.** 1,285 gpm
+- **B.** 1,010 gpm
+- **C.** 1,560 gpm
+- **D.** 735 gpm
+
+**Answer: A. 1,285 gpm**
+
+Multiply wet-well area by the level drop and gallons per cubic foot, divide by elapsed minutes, then add the influent rate. Substitute the stated values: (18 × 12 × 2.5 × 7.48) ÷ 4+275 = 1,285 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 182: Pumping calculations (Class A) (medium)
+
+At the design flow of 2,400 gpm, the suction water surface is 12 ft below the pump centerline and the discharge water surface is 48 ft above it. Both surfaces are open to the atmosphere. Total piping head loss is 15 ft and pump efficiency is 78%. Using 3,960 as the water horsepower conversion constant, what shaft horsepower is required?
+
+- **A.** 39.6 hp
+- **B.** 46.6 hp
+- **C.** 58.3 hp
+- **D.** 45.5 hp
+
+**Answer: C. 58.3 hp**
+
+Add the elevation rise and piping head loss, multiply by flow, then divide by the horsepower constant times pump efficiency. Substitute the stated values: 2400 × (12+48+15) ÷ (3960 × 0.78) = 58.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 183: Pumping calculations (Class A) (medium)
+
+A lift station pumps 2,160,000 gal over a 24-hour day at 2,250 gpm. Total station demand is 84 kW while pumping and 6 kW while idle. Energy costs $0.125 per kWh, with no other charges. Using 60 minutes per hour, what is the station's daily energy cost?
+
+- **A.** 186 dollars per day
+- **B.** 174 dollars per day
+- **C.** 258 dollars per day
+- **D.** 168 dollars per day
+
+**Answer: B. 174 dollars per day**
+
+Divide daily volume by pump flow and minutes per hour to find runtime, add running and idle energy use, then multiply by the energy rate. Substitute the stated values: (84 × (2160000 ÷ 2250 ÷ 60)+6 × (24-2160000 ÷ 2250 ÷ 60)) × 0.125 = 174 dollars per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 184: Pumping calculations (Class A) (medium)
+
+With the largest pump out of service, the remaining pumps can deliver a combined 4,050 gpm. Peak inflow is expected to hold at 4,800 gpm for 35 minutes. At the start of the peak, 18,000 gal of storage is available below the high-level alarm. How much additional storage is needed to keep the level from exceeding the alarm elevation?
+
+- **A.** 44,250 gal
+- **B.** 150,000 gal
+- **C.** 26,250 gal
+- **D.** 8,250 gal
+
+**Answer: D. 8,250 gal**
+
+Subtract available pump capacity from peak inflow, multiply by the peak duration, then subtract available storage. Substitute the stated values: (4800-4050) × 35-18000 = 8,250 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 185: Pumping calculations (Class A) (hard)
+
+A centrifugal pump draws 42 shaft hp at 1,180 rpm. A proposed speed increase is to 1,420 rpm with the same impeller and liquid. Assuming the new operating point is dynamically similar and efficiency is unchanged, what shaft horsepower do the pump affinity laws predict?
+
+- **A.** 24.1 hp
+- **B.** 73.2 hp
+- **C.** 60.8 hp
+- **D.** 50.5 hp
+
+**Answer: B. 73.2 hp**
+
+Multiply the original shaft horsepower by the cube of the new-to-original speed ratio. Substitute the stated values: 42 × (1420 ÷ 1180) × (1420 ÷ 1180) × (1420 ÷ 1180) = 73.2 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 186: Pumping calculations (Class A) (medium)
+
+With a parallel force main out of service, the full pump discharge passes through a circular main with an 18-inch inside diameter. The measured average velocity is 5.2 ft/s. Using 3.1416 for pi, 12 inches per foot, 7.48 gal per cubic foot, and 60 seconds per minute, what flow is the station delivering?
+
+- **A.** 16,496 gpm
+- **B.** 551 gpm
+- **C.** 4,124 gpm
+- **D.** 69 gpm
+
+**Answer: C. 4,124 gpm**
+
+Convert the diameter to feet, calculate the circular cross-sectional area, then multiply by velocity, gallons per cubic foot, and seconds per minute. Substitute the stated values: 3.1416 × (18 ÷ 12) × (18 ÷ 12) ÷ 4 × 5.2 × 7.48 × 60 = 4,124 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 187: Pumping calculations (Class A) (medium)
+
+A lift station has 3,600 gal of usable volume between its pump start and stop levels. Inflow is steady at 360 gpm, and the lead pump delivers 900 gpm while running. Assuming one start per cycle and 60 minutes per hour, what is the average number of starts per hour?
+
+- **A.** 9.0 starts per hour
+- **B.** 4.3 starts per hour
+- **C.** 6.0 starts per hour
+- **D.** 3.6 starts per hour
+
+**Answer: D. 3.6 starts per hour**
+
+Add the fill time at the inflow rate to the drawdown time at the net pumping rate, then divide minutes per hour by the total cycle time. Substitute the stated values: 60 ÷ (3600 ÷ 360+3600 ÷ (900-360)) = 3.6 starts per hour. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 188: Primary Treatment calculations (Class A) (medium)
+
+A primary clarifier treats 12.0 MGD. Its influent TSS is 245 mg/L and its effluent TSS is 95 mg/L. Using a conversion factor of 8.34, what TSS load does the clarifier remove?
+
+- **A.** 15,012 lb/day
+- **B.** 9,508 lb/day
+- **C.** 1,800 lb/day
+- **D.** 24,520 lb/day
+
+**Answer: A. 15,012 lb/day**
+
+Multiply flow by the difference between influent and effluent TSS and by the conversion factor. Substitute the stated values: 12 × (245-95) × 8.34 = 15,012 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 189: Primary Treatment calculations (Class A) (medium)
+
+A plant has four rectangular primary clarifiers, but one is out of service. Each operating clarifier is 100 ft long and 25 ft wide, with a water depth of 12 ft. A flow of 9,000,000 gpd is split evenly among the operating clarifiers. Using 7.48 gal per cubic foot and 24 hours per day, what is the theoretical detention time in each operating clarifier?
+
+- **A.** 1.80 hours
+- **B.** 0.60 hours
+- **C.** 0.07 hours
+- **D.** 2.39 hours
+
+**Answer: A. 1.80 hours**
+
+Multiply the combined operating volume in cubic feet by gallons per cubic foot, divide by daily flow in gallons, and multiply by hours per day. Substitute the stated values: 3 × 100 × 25 × 12 × 7.48 ÷ 9000000 × 24 = 1.80 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 190: Primary Treatment calculations (Class A) (medium)
+
+During a peak-flow check, a primary clarifier receives 40 percent of the plant flow of 18,000,000 gpd. Effluent spills over both sides of a launder with 160 ft of active weir on each side. What is the clarifier's weir overflow rate?
+
+- **A.** 56,250 gpd/ft
+- **B.** 22,500 gpd/ft
+- **C.** 33,750 gpd/ft
+- **D.** 45,000 gpd/ft
+
+**Answer: B. 22,500 gpd/ft**
+
+Multiply plant flow by the clarifier's flow fraction and divide by the combined active weir length. Substitute the stated values: 18000000 × (40 ÷ 100) ÷ (160+160) = 22,500 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 191: Activated Sludge calculations (Class A) (medium)
+
+Two feeds enter a 3.0-MG aeration basin: 4.0 MGD at 180 mg/L BOD5 and 2.0 MGD at 240 mg/L BOD5. The basin MLVSS is 2,500 mg/L. Using 8.34 for the customary unit conversion, what is the combined F/M ratio?
+
+- **A.** 0.24 lb BOD5/lb MLVSS/day
+- **B.** 0.17 lb BOD5/lb MLVSS/day
+- **C.** 0.16 lb BOD5/lb MLVSS/day
+- **D.** 0.10 lb BOD5/lb MLVSS/day
+
+**Answer: C. 0.16 lb BOD5/lb MLVSS/day**
+
+Add the two daily BOD loads and divide by the MLVSS inventory in the basin.. Substitute the stated values: ((4 × 180+2 × 240) × 8.34) ÷ (3 × 2500 × 8.34) = 0.16 lb BOD5/lb MLVSS/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 192: Activated Sludge calculations (Class A) (medium)
+
+To check settleability, an operator mixes equal volumes of mixed liquor and clarified effluent containing negligible suspended solids. The diluted sample settles to 180 mL/L in 30 minutes. The original mixed liquor contains 3,200 mg/L MLSS and 2,500 mg/L MLVSS. What is the dilution-corrected SVI?
+
+- **A.** 56.3 mL/g
+- **B.** 144.0 mL/g
+- **C.** 225.0 mL/g
+- **D.** 112.5 mL/g
+
+**Answer: D. 112.5 mL/g**
+
+Multiply the settled volume by one thousand and divide by the MLSS concentration in the diluted sample.. Substitute the stated values: 180 × 1000 ÷ (3200 ÷ 2) = 112.5 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 193: Activated Sludge calculations (Class A) (medium)
+
+An aeration system contains 2.5 MG at 3,200 mg/L MLSS. The plant wastes 0.10 MGD at 8,000 mg/L solids and discharges 5.0 MGD of effluent at 20 mg/L TSS. Using the solids inventory under aeration and 8.34 for unit conversion, what is the MCRT?
+
+- **A.** 10.00 days
+- **B.** 80.00 days
+- **C.** 8.89 days
+- **D.** 8.00 days
+
+**Answer: C. 8.89 days**
+
+Divide the aeration solids inventory by the sum of the daily wasted solids and effluent solids.. Substitute the stated values: (2.5 × 3200 × 8.34) ÷ ((0.10 × 8000+5 × 20) × 8.34) = 8.89 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 194: Activated Sludge calculations (Class A) (medium)
+
+A plant has three identical aeration basins, but one is out of service. Each basin is 150 ft long and 40 ft wide with a 15-ft operating depth. Influent is 6.0 MGD and return sludge flow is 2.0 MGD. Using 7.48 gal per cubic foot, what is the nominal detention time in the online basins based on influent flow?
+
+- **A.** 4.04 hours
+- **B.** 5.39 hours
+- **C.** 8.08 hours
+- **D.** 2.69 hours
+
+**Answer: B. 5.39 hours**
+
+Convert the combined online basin volume to gallons, divide by daily influent flow, and convert days to hours.. Substitute the stated values: 2 × 150 × 40 × 15 × 7.48 ÷ 6000000 × 24 = 5.39 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 195: Activated Sludge calculations (Class A) (medium)
+
+Two secondary clarifiers each have 7,850 sq ft of surface area. At a combined secondary effluent flow of 8.0 MGD, flow measurements show that the east clarifier carries 55 percent of the effluent. What is the east clarifier's surface overflow rate?
+
+- **A.** 561 gpd/sq ft
+- **B.** 459 gpd/sq ft
+- **C.** 1,019 gpd/sq ft
+- **D.** 510 gpd/sq ft
+
+**Answer: A. 561 gpd/sq ft**
+
+Multiply the combined effluent flow by the east clarifier's share, convert to gallons per day, and divide by its surface area.. Substitute the stated values: 8 × 1000000 × 0.55 ÷ 7850 = 561 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 196: Activated Sludge calculations (Class A) (medium)
+
+Two secondary clarifiers each have 320 ft of effluent weir. During repairs, 80 ft of weir on one clarifier is isolated, but both clarifiers remain in service. At a combined effluent flow of 6.72 MGD, what is the average overflow rate per foot of active weir?
+
+- **A.** 10,500 gpd/ft
+- **B.** 21,000 gpd/ft
+- **C.** 28,000 gpd/ft
+- **D.** 12,000 gpd/ft
+
+**Answer: D. 12,000 gpd/ft**
+
+Convert the combined effluent flow to gallons per day and divide by the total active weir length.. Substitute the stated values: 6720000 ÷ (320+320-80) = 12,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 197: Activated Sludge calculations (Class A) (medium)
+
+An activated sludge system receives 6.0 MGD at 180 mg/L BOD5 and 2.0 MGD at 300 mg/L BOD5. Its combined effluent is 8.0 MGD at 24 mg/L BOD5. What percentage of the incoming BOD5 load does the system remove?
+
+- **A.** 88.57 percent
+- **B.** 92.00 percent
+- **C.** 90.00 percent
+- **D.** 86.67 percent
+
+**Answer: A. 88.57 percent**
+
+Subtract the effluent BOD load from the combined influent BOD load, divide by the combined influent load, and multiply by one hundred.. Substitute the stated values: ((6 × 180+2 × 300)-(8 × 24)) ÷ (6 × 180+2 × 300) × 100 = 88.57 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 198: Activated Sludge calculations (Class A) (hard)
+
+A superintendent targets a 10-day MCRT using the solids under aeration. The basin volume is 3.2 MG at 3,500 mg/L MLSS. Effluent is 8.0 MGD at 15 mg/L TSS, and waste sludge contains 9,000 mg/L solids. Using 8.34 for customary unit conversion and assuming no other solids losses, what waste sludge flow meets the target?
+
+- **A.** 285,714 gpd
+- **B.** 137,778 gpd
+- **C.** 111,111 gpd
+- **D.** 124,444 gpd
+
+**Answer: C. 111,111 gpd**
+
+Divide the aeration solids inventory by the target MCRT, subtract the daily effluent solids load, and convert the remaining solids load to waste sludge flow.. Substitute the stated values: ((3.2 × 3500 × 8.34) ÷ 10-8 × 15 × 8.34) ÷ (9000 × 8.34) × 1000000 = 111,111 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 199: Activated Sludge calculations (Class A) (medium)
+
+Two secondary clarifiers each provide 7,500 sq ft of surface area. The aeration system receives 7.2 MGD of plant flow and 3.6 MGD of return sludge. Mixed liquor entering the clarifiers contains 3,000 mg/L MLSS. Using 8.34 for unit conversion, what is the average clarifier solids loading rate?
+
+- **A.** 12.0 lb/sq ft/day
+- **B.** 18.0 lb/sq ft/day
+- **C.** 6.0 lb/sq ft/day
+- **D.** 36.0 lb/sq ft/day
+
+**Answer: B. 18.0 lb/sq ft/day**
+
+Multiply the combined plant and return flow by the MLSS concentration and the conversion factor, then divide by the combined clarifier area.. Substitute the stated values: (7.2+3.6) × 3000 × 8.34 ÷ (2 × 7500) = 18.0 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 200: Activated Sludge calculations (Class A) (medium)
+
+At 5.0 MGD, ammonia nitrogen drops from 26 to 2 mg/L through an aeration stage. Assume the entire decrease comes from nitrification. Using 8.34 for unit conversion and 4.57 lb of oxygen per lb of ammonia nitrogen oxidized, what is the daily oxygen demand from nitrification?
+
+- **A.** 381 lb oxygen/day
+- **B.** 4,955 lb oxygen/day
+- **C.** 1,001 lb oxygen/day
+- **D.** 4,574 lb oxygen/day
+
+**Answer: D. 4,574 lb oxygen/day**
+
+Convert the decrease in ammonia nitrogen concentration to a daily mass load and multiply by the oxygen required per pound oxidized.. Substitute the stated values: 5 × (26-2) × 8.34 × 4.57 = 4,574 lb oxygen/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 201: Activated Sludge calculations (Class A) (hard)
+
+An activated sludge system receives 9.0 MGD upstream of the return sludge junction. The mixed liquor fed to the secondary clarifier contains 3,000 mg/L MLSS, and return sludge contains 10,500 mg/L solids. At steady state, neglect wasting and effluent solids for this estimate. What return sludge flow balances the solids entering and leaving the clarifier?
+
+- **A.** 2.00 MGD
+- **B.** 6.43 MGD
+- **C.** 3.60 MGD
+- **D.** 2.57 MGD
+
+**Answer: C. 3.60 MGD**
+
+Multiply the plant flow by the mixed liquor solids concentration and divide by the return sludge concentration minus the mixed liquor concentration.. Substitute the stated values: 9 × 3000 ÷ (10500-3000) = 3.60 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 202: Activated Sludge calculations (Class A) (hard)
+
+A plant has 16,000 sq ft of online clarifier area. Its planning ceilings are 850 gpd/sq ft for surface overflow and 22 lb/sq ft/day for solids loading. MLSS is 3,000 mg/L and RAS is fixed at 4.0 MGD. Use 8.34 for unit conversion. Count plant flow for overflow and plant flow plus RAS for solids loading. What maximum plant flow meets both ceilings?
+
+- **A.** 13.60 MGD
+- **B.** 14.07 MGD
+- **C.** 18.07 MGD
+- **D.** 10.07 MGD
+
+**Answer: D. 10.07 MGD**
+
+Compare the flow at the overflow ceiling with the total feed flow at the solids loading ceiling minus return flow, and use the lower plant flow.. Substitute the stated values: (22 × 16000) ÷ (3000 × 8.34)-4 = 10.07 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 203: Process Control calculations (Class A) (medium)
+
+A plant sends 6.4 MGD of primary effluent containing 180 mg/L BOD5 to aeration. Using 8.34 as the loading conversion factor, what BOD5 load enters aeration?
+
+- **A.** 9,608 lb/day
+- **B.** 9,216 lb/day
+- **C.** 1,501 lb/day
+- **D.** 1,152 lb/day
+
+**Answer: A. 9,608 lb/day**
+
+Multiply primary effluent flow by its BOD5 concentration and the loading conversion factor. Substitute the stated values: 6.4 × 180 × 8.34 = 9,608 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 204: Process Control calculations (Class A) (medium)
+
+A basin receives 4.8 MGD of primary effluent at 145 mg/L BOD5. Raw influent BOD5 is 210 mg/L. The basin holds 1.6 MG at 2,600 mg/L MLSS, of which 75 percent is volatile. What is the F/M ratio based on the load entering aeration?
+
+- **A.** 0.323 lb BOD5/(lb MLVSS-day)
+- **B.** 0.223 lb BOD5/(lb MLVSS-day)
+- **C.** 0.125 lb BOD5/(lb MLVSS-day)
+- **D.** 0.167 lb BOD5/(lb MLVSS-day)
+
+**Answer: B. 0.223 lb BOD5/(lb MLVSS-day)**
+
+Divide the applied BOD5 mass per day by the MLVSS mass in aeration, canceling the common mass conversion factor. Substitute the stated values: (4.8 × 145) ÷ (1.6 × 2600 × 0.75) = 0.223 lb BOD5/(lb MLVSS-day). Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 205: Process Control calculations (Class A) (medium)
+
+A 30-minute settling test gives 390 mL/L. The same mixed liquor sample has 3,200 mg/L MLSS and 2,500 mg/L MLVSS. What SVI should the operator record?
+
+- **A.** 122 mL/g
+- **B.** 12 mL/g
+- **C.** 82 mL/g
+- **D.** 156 mL/g
+
+**Answer: A. 122 mL/g**
+
+Multiply the settled volume per liter by the milligrams-per-gram conversion and divide by MLSS concentration. Substitute the stated values: 390 × 1000 ÷ 3200 = 122 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 206: Process Control calculations (Class A) (hard)
+
+Two aeration basins hold 1.2 MG and 1.4 MG, each at 3,300 mg/L MLSS. The plant wastes 0.09 MGD of activated sludge at 7,800 mg/L TSS and discharges 5.8 MGD at 16 mg/L TSS. Using the solids inventory under aeration, what is the MCRT?
+
+- **A.** 14.1 days
+- **B.** 12.2 days
+- **C.** 10.8 days
+- **D.** 5.0 days
+
+**Answer: C. 10.8 days**
+
+Divide the combined aeration solids inventory by the sum of wasted and effluent solids per day, canceling the common mass conversion factor. Substitute the stated values: (1.2+1.4) × 3300 ÷ (0.09 × 7800+5.8 × 16) = 10.8 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 207: Process Control calculations (Class A) (medium)
+
+Three secondary clarifiers share 9.6 MGD of effluent flow equally. Each has 120 ft of total effective overflow weir length. What is the weir overflow rate for one clarifier?
+
+- **A.** 13,333 gpd/ft
+- **B.** 8,889 gpd/ft
+- **C.** 80,000 gpd/ft
+- **D.** 26,667 gpd/ft
+
+**Answer: D. 26,667 gpd/ft**
+
+Convert total effluent flow to gallons per day and divide by the combined effective weir length. Substitute the stated values: 9.6 × 1000000 ÷ (3 × 120) = 26,667 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 208: Process Control calculations (Class A) (medium)
+
+A 0.72-MG anoxic zone receives 4.8 MGD of primary effluent, 2.4 MGD of return activated sludge, and 9.6 MGD of internal mixed liquor recycle. What is the nominal single-pass detention time in the zone?
+
+- **A.** 2.40 hours
+- **B.** 1.03 hours
+- **C.** 1.20 hours
+- **D.** 3.60 hours
+
+**Answer: B. 1.03 hours**
+
+Divide zone volume by the sum of the three entering flows and convert days to hours. Substitute the stated values: 0.72 ÷ (4.8+2.4+9.6) × 24 = 1.03 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 209: Process Control calculations (Class A) (medium)
+
+Two 80-ft-diameter secondary clarifiers share 7.2 MGD of effluent flow and return 3.6 MGD of activated sludge in total. Using effluent flow as the surface overflow rate basis and 3.1416 for pi, what is the surface overflow rate?
+
+- **A.** 1,432 gpd/sq ft
+- **B.** 1,074 gpd/sq ft
+- **C.** 179 gpd/sq ft
+- **D.** 716 gpd/sq ft
+
+**Answer: D. 716 gpd/sq ft**
+
+Convert effluent flow to gallons per day and divide by the combined circular surface area based on the clarifier radius. Substitute the stated values: 7.2 × 1000000 ÷ (2 × 3.1416 × (80 ÷ 2) × (80 ÷ 2)) = 716 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 210: Process Control calculations (Class A) (hard)
+
+Two influent streams feed a treatment plant: 4.0 MGD at 200 mg/L BOD5 and 2.0 MGD at 100 mg/L BOD5. The plant discharges 6.0 MGD at 25 mg/L BOD5. What percentage of the incoming BOD5 mass load is removed?
+
+- **A.** 85.0 percent
+- **B.** 83.3 percent
+- **C.** 87.5 percent
+- **D.** 75.0 percent
+
+**Answer: A. 85.0 percent**
+
+Subtract the effluent mass load from the combined influent mass load, divide by the combined influent mass load, and multiply by one hundred. Substitute the stated values: ((4.0 × 200+2.0 × 100)-6.0 × 25) ÷ (4.0 × 200+2.0 × 100) × 100 = 85.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 211: Process Control calculations (Class A) (medium)
+
+A return sludge pump delivers 1,200 gpm at 48 ft of total dynamic head. Pump efficiency is 72 percent, and the horsepower conversion constant is 3,960 for flow in gpm and head in feet. Using a specific gravity of 1.00, what brake horsepower does the pump require?
+
+- **A.** 10.5 hp
+- **B.** 20.2 hp
+- **C.** 28.1 hp
+- **D.** 14.5 hp
+
+**Answer: B. 20.2 hp**
+
+Multiply flow by head and specific gravity, then divide by the horsepower conversion constant and pump efficiency. Substitute the stated values: 1200 × 48 × 1.00 ÷ (3960 × 0.72) = 20.2 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 212: Process Control calculations (Class A) (hard)
+
+Plant flow excluding return sludge is 5.4 MGD. Return sludge concentration is expected to stay at 9,000 mg/L as the MLSS target rises from 3,000 to 3,600 mg/L. For a steady-state clarifier balance with negligible wasting and effluent solids, how much must return sludge flow increase?
+
+- **A.** 3.60 MGD
+- **B.** 0.36 MGD
+- **C.** 0.90 MGD
+- **D.** 0.60 MGD
+
+**Answer: C. 0.90 MGD**
+
+For each target, multiply plant flow by MLSS and divide by return sludge concentration minus MLSS, then subtract the old return flow from the new return flow. Substitute the stated values: 5.4 × 3600 ÷ (9000-3600)-5.4 × 3000 ÷ (9000-3000) = 0.90 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 213: Disinfection calculations (Class A) (medium)
+
+A plant treats 8.5 MGD. A flow-paced system applies 5.2 mg/L of chlorine, and the contact basin outlet residual is 1.4 mg/L. How many pounds of chlorine per day are consumed between the feed point and the outlet? Use 8.34 for the mass conversion.
+
+- **A.** 368.6 lb/day
+- **B.** 269.4 lb/day
+- **C.** 99.2 lb/day
+- **D.** 467.9 lb/day
+
+**Answer: B. 269.4 lb/day**
+
+Multiply flow in MGD by the difference between applied dose and outlet residual, then multiply by the mass conversion factor.. Substitute the stated values: 8.5 × (5.2-1.4) × 8.34 = 269.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 214: Disinfection calculations (Class A) (medium)
+
+A plant treats 6.4 MGD and needs an applied chlorine dose of 3.5 mg/L. The feed solution contains 12.5% available chlorine by weight and weighs 10.0 lb/gal. What solution feed rate will deliver the required dose? Use 8.34 for the mass conversion.
+
+- **A.** 1,494.5 gal/day
+- **B.** 18.7 gal/day
+- **C.** 186.8 gal/day
+- **D.** 149.5 gal/day
+
+**Answer: D. 149.5 gal/day**
+
+Multiply flow by dose and the mass conversion factor, then divide by the product of solution density and available chlorine weight fraction.. Substitute the stated values: 6.4 × 3.5 × 8.34 ÷ (10.0 × 0.125) = 149.5 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 215: Disinfection calculations (Class A) (medium)
+
+A chlorine contact basin has an operating volume of 0.45 MG, receives a peak flow of 18 MGD, and has a baffling factor of 0.65. What effective contact time should the operator use at peak flow? Use 1,440 minutes per day.
+
+- **A.** 23.4 min
+- **B.** 36.0 min
+- **C.** 12.6 min
+- **D.** 55.4 min
+
+**Answer: A. 23.4 min**
+
+Divide operating volume by peak daily flow, convert days to minutes, and multiply by the baffling factor.. Substitute the stated values: 0.45 ÷ 18 × 1440 × 0.65 = 23.4 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 216: Disinfection calculations (Class A) (hard)
+
+Two parallel chlorine contact basins share 20 MGD. Basin A takes 55% of the flow, holds 0.30 MG, has a baffling factor of 0.70, and has a 1.10 mg/L outlet residual. Basin B takes 45%, holds 0.24 MG, has a factor of 0.50, and has a 1.30 mg/L residual. What is the lower basin CT, using outlet residual and effective contact time? Use 1,440 min/day.
+
+- **A.** 11.23 mg-min/L
+- **B.** 30.24 mg-min/L
+- **C.** 24.96 mg-min/L
+- **D.** 49.92 mg-min/L
+
+**Answer: C. 24.96 mg-min/L**
+
+For each basin, divide volume by its share of flow and multiply by minutes per day, the baffling factor, and outlet residual. Select the lower result.. Substitute the stated values: 0.24 ÷ (20 × 0.45) × 1440 × 0.50 × 1.30 = 24.96 mg-min/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 217: Disinfection calculations (Class A) (medium)
+
+At 12.0 MGD, the chlorine residual entering dechlorination is 2.40 mg/L. The operating target after dechlorination is 0.20 mg/L. Plant tests indicate 1.45 lb of active dechlorinating agent is needed per pound of chlorine neutralized. What active-agent feed rate is needed? Use 8.34 for the mass conversion.
+
+- **A.** 220.18 lb/day
+- **B.** 151.85 lb/day
+- **C.** 319.26 lb/day
+- **D.** 348.28 lb/day
+
+**Answer: C. 319.26 lb/day**
+
+Subtract the target residual from the incoming residual, then multiply by flow, the mass conversion factor, and pounds of active agent per pound of chlorine neutralized.. Substitute the stated values: (2.40-0.20) × 12.0 × 8.34 × 1.45 = 319.26 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 218: Disinfection calculations (Class A) (medium)
+
+For a simplified UV dose estimate, a reactor has an active volume of 1,800 gal and treats 7,200 gpm. Assume an effective average irradiance of 2.8 mW/cm2 and use nominal detention time as exposure time. What is the estimated UV dose? Use 60 seconds per minute.
+
+- **A.** 42.0 mJ/cm2
+- **B.** 15.0 mJ/cm2
+- **C.** 0.7 mJ/cm2
+- **D.** 168.0 mJ/cm2
+
+**Answer: A. 42.0 mJ/cm2**
+
+Divide active volume by flow, convert the exposure time to seconds, and multiply by effective average irradiance.. Substitute the stated values: 1800 ÷ 7200 × 60 × 2.8 = 42.0 mJ/cm2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 219: Disinfection calculations (Class A) (medium)
+
+A UV system has three banks, each drawing 22 kW while operating. Two banks ran for 24 hours each, and the third ran for 6 hours. The plant treated 18 MG during that day. What was the UV system's electrical energy use per million gallons treated?
+
+- **A.** 88.0 kWh/MG
+- **B.** 58.7 kWh/MG
+- **C.** 36.7 kWh/MG
+- **D.** 66.0 kWh/MG
+
+**Answer: D. 66.0 kWh/MG**
+
+Multiply each bank's power by its operating hours, add the energy used by the three banks, and divide by treated volume in million gallons.. Substitute the stated values: (2 × 22 × 24+22 × 6) ÷ 18 = 66.0 kWh/MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 220: Disinfection calculations (Class A) (hard)
+
+In a calibration test at maximum output, a chlorine feed pump delivered 3.60 gal in 12.0 minutes. The solution weighs 10.0 lb/gal and contains 12.5% available chlorine by weight. If the pump runs continuously at that rate, what is the maximum steady plant flow it can serve at a 4.50 mg/L dose? Use 1,440 min/day and 8.34 for the mass conversion.
+
+- **A.** 115.11 MGD
+- **B.** 14.39 MGD
+- **C.** 64.75 MGD
+- **D.** 1.44 MGD
+
+**Answer: B. 14.39 MGD**
+
+Convert the calibrated delivery rate to gallons per day, multiply by solution density and available chlorine weight fraction, then divide by the product of dose and the mass conversion factor.. Substitute the stated values: (3.60 ÷ 12.0 × 1440 × 10.0 × 0.125) ÷ (4.50 × 8.34) = 14.39 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 221: Sludge Digestion calculations (Class A) (medium)
+
+An anaerobic digester receives 0.085 MGD of thickened sludge containing 36,000 mg/L of total solids. Volatile solids are 72% of total solids by mass. Using the 8.34 conversion factor, what is the daily volatile solids load?
+
+- **A.** 2,203 lb VS/day
+- **B.** 7,146 lb VS/day
+- **C.** 25,520 lb VS/day
+- **D.** 18,375 lb VS/day
+
+**Answer: D. 18,375 lb VS/day**
+
+Sludge flow times total solids concentration times the conversion factor times the volatile fraction. Substitute the stated values: 0.085 × 36000 × 8.34 × 0.72 = 18,375 lb VS/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 222: Sludge Digestion calculations (Class A) (medium)
+
+One of two 840,000-gal digesters is out of service. The operating digester has a liquid volume of 840,000 gal and receives 42,000 gpd of primary sludge and 14,000 gpd of thickened waste activated sludge. What is its hydraulic detention time?
+
+- **A.** 15.0 days
+- **B.** 20.0 days
+- **C.** 60.0 days
+- **D.** 30.0 days
+
+**Answer: A. 15.0 days**
+
+Operating liquid volume divided by the sum of the two feed flows. Substitute the stated values: 840000 ÷ (42000+14000) = 15.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 223: Sludge Digestion calculations (Class A) (medium)
+
+A digester has a design liquid volume of 1,050,000 gal but is operating at 900,000 gal. Its daily feed contains 19,200 lb of total solids, including 16,800 lb of volatile solids. Using 7.48 gal per cubic foot, what is the volatile solids loading rate based on operating volume?
+
+- **A.** 0.019 lb VS/ft³/day
+- **B.** 0.140 lb VS/ft³/day
+- **C.** 0.160 lb VS/ft³/day
+- **D.** 0.120 lb VS/ft³/day
+
+**Answer: B. 0.140 lb VS/ft³/day**
+
+Daily volatile solids load divided by operating liquid volume converted to cubic feet. Substitute the stated values: 16800 ÷ (900000 ÷ 7.48) = 0.140 lb VS/ft³/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 224: Sludge Digestion calculations (Class A) (hard)
+
+At steady state, volatile solids are 75% of digester feed dry solids and 60% of digested sludge dry solids. Assume fixed solids mass is conserved. What percentage of the incoming volatile solids mass is destroyed?
+
+- **A.** 15.0 %
+- **B.** 37.5 %
+- **C.** 50.0 %
+- **D.** 20.0 %
+
+**Answer: C. 50.0 %**
+
+Feed volatile fraction minus digested volatile fraction, divided by the product of the feed volatile fraction and the digested fixed fraction, times one hundred. Substitute the stated values: (0.75-0.60) ÷ (0.75 × (1-0.60)) × 100 = 50.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 225: Sludge Digestion calculations (Class A) (medium)
+
+A digester recirculation pump moves 110 gpm of sludge with a specific gravity of 1.04 against 64 ft of total dynamic head. Pump efficiency is 70%. Using the customary pump constant of 3,960, what brake horsepower is required at the pump shaft?
+
+- **A.** 1.29 hp
+- **B.** 2.64 hp
+- **C.** 2.54 hp
+- **D.** 1.85 hp
+
+**Answer: B. 2.64 hp**
+
+Flow times head times specific gravity divided by the product of the pump constant and pump efficiency. Substitute the stated values: 110 × 64 × 1.04 ÷ (3960 × 0.70) = 2.64 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 226: Sludge Digestion calculations (Class A) (medium)
+
+Two digesters supply 54,000 and 36,000 ft³/day of biogas at the same reference conditions. Their methane concentrations are 60% and 65% by volume, respectively. Gas handling losses equal 8% of the combined methane volume. How much methane reaches the utilization equipment each day?
+
+- **A.** 51,336 ft³/day
+- **B.** 55,800 ft³/day
+- **C.** 51,750 ft³/day
+- **D.** 49,680 ft³/day
+
+**Answer: A. 51,336 ft³/day**
+
+Sum of each gas flow times its methane fraction, multiplied by the fraction remaining after losses. Substitute the stated values: (54000 × 0.60+36000 × 0.65) × (1-0.08) = 51,336 ft³/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 227: Sludge Digestion calculations (Class A) (hard)
+
+A 900,000-gal digester receives 38,000 gpd and 15,000 lb VS/day. Planning targets are at least 20 days of hydraulic detention and at most 0.150 lb VS/ft³/day. A proposed cofeed contains 0.60 lb VS/gal. Using 7.48 gal/ft³ and holding the existing feed steady, what maximum cofeed rate meets both targets?
+
+- **A.** 30,080 gpd
+- **B.** 3,048 gpd
+- **C.** 7,000 gpd
+- **D.** 5,080 gpd
+
+**Answer: D. 5,080 gpd**
+
+Compare hydraulic flow headroom with organic loading headroom divided by cofeed volatile solids per gallon; use the lower rate. Substitute the stated values: (0.150 × (900000 ÷ 7.48)-15000) ÷ 0.60 = 5,080 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 228: Biosolids Disposal calculations (Class A) (medium)
+
+A plant dewaters 0.12 MGD of sludge containing 18,000 mg/L of dry solids. The process captures 95% of those solids in cake that is 24% dry solids by weight. Using 8.34 as the flow-to-mass conversion factor and 2,000 lb per ton, how many wet tons of cake per day should the superintendent schedule for hauling?
+
+- **A.** 37.53 wet tons/day
+- **B.** 11.26 wet tons/day
+- **C.** 35.65 wet tons/day
+- **D.** 8.56 wet tons/day
+
+**Answer: C. 35.65 wet tons/day**
+
+Multiply flow by the dry solids concentration, the conversion factor, and the capture fraction, then divide by the cake dry solids fraction and pounds per ton. Substitute the stated values: 0.12 × 18000 × 8.34 × 0.95 ÷ (0.24 × 2000) = 35.65 wet tons/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 229: Biosolids Disposal calculations (Class A) (medium)
+
+Two rectangular bays each measure 45 ft by 40 ft and have a usable fill depth of 6 ft. Together they already contain 160 yd³ of biosolids cake. The plant adds 40 yd³/day, and no cake will be hauled during a road closure. Using 27 ft³ per yd³, how many days remain before the bays reach their usable capacity?
+
+- **A.** 4 days
+- **B.** 20 days
+- **C.** 16 days
+- **D.** 6 days
+
+**Answer: C. 16 days**
+
+Multiply the number of bays by the usable volume per bay, convert to cubic yards, subtract the stored volume, and divide by daily cake production. Substitute the stated values: (2 × 45 × 40 × 6 ÷ 27-160) ÷ 40 = 16 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 230: Biosolids Disposal calculations (Class A) (medium)
+
+A land application plan calls for hauling 260 wet tons of cake at 22% dry solids and 180 wet tons at 28% dry solids. The site plan caps the combined loading at 3.5 dry tons per acre. How many acres are needed if fractional acres are available?
+
+- **A.** 31.43 acres
+- **B.** 125.71 acres
+- **C.** 27.66 acres
+- **D.** 30.74 acres
+
+**Answer: D. 30.74 acres**
+
+Calculate dry tons for each batch, add the dry tonnages, and divide by the site loading cap. Substitute the stated values: (260 × 0.22+180 × 0.28) ÷ 3.5 = 30.74 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 231: Applied plant math (Class A) (medium)
+
+The primary effluent flow to aeration averages 12.5 MGD, and its BOD5 concentration is 240 mg/L. What BOD5 load enters aeration?
+
+- **A.** 25,020 lb/day
+- **B.** 2,502 lb/day
+- **C.** 20,850 lb/day
+- **D.** 3,000 lb/day
+
+**Answer: A. 25,020 lb/day**
+
+Flow times concentration times the conversion factor. Substitute the stated values: 12.5 × 240 × 8.34 = 25,020 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 232: Applied plant math (Class A) (medium)
+
+Two influent streams combine before primary treatment. One carries 8 MGD at 180 mg/L BOD5, and the other carries 4 MGD at 300 mg/L BOD5. What is the blended BOD5 concentration?
+
+- **A.** 240 mg/L
+- **B.** 220 mg/L
+- **C.** 180 mg/L
+- **D.** 260 mg/L
+
+**Answer: B. 220 mg/L**
+
+Sum of each flow times its concentration divided by combined flow. Substitute the stated values: (8 × 180+4 × 300) ÷ (8+4) = 220 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 233: Applied plant math (Class A) (medium)
+
+A plant takes one of its four identical secondary clarifiers offline. The remaining clarifiers split 15 MGD of surface overflow equally, and each has 6,000 sq ft of surface area. What is the surface overflow rate on an operating clarifier?
+
+- **A.** 833.3 gpd/sq ft
+- **B.** 1,250.0 gpd/sq ft
+- **C.** 2,500.0 gpd/sq ft
+- **D.** 625.0 gpd/sq ft
+
+**Answer: A. 833.3 gpd/sq ft**
+
+Total overflow in gallons per day divided by the combined surface area in service. Substitute the stated values: 15 × 1000000 ÷ (3 × 6000) = 833.3 gpd/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 234: Applied plant math (Class A) (medium)
+
+Two clarifiers share 9.6 MGD of effluent flow equally. Each clarifier has 320 ft of effective weir length, including all active weir edges. What is the weir overflow rate on either clarifier?
+
+- **A.** 7,500 gpd/ft
+- **B.** 30,000 gpd/ft
+- **C.** 15,000 gpd/ft
+- **D.** 12,000 gpd/ft
+
+**Answer: C. 15,000 gpd/ft**
+
+Total effluent flow in gallons per day divided by total effective weir length. Substitute the stated values: 9.6 × 1000000 ÷ (2 × 320) = 15,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 235: Applied plant math (Class A) (medium)
+
+An anoxic zone has 2.4 million gal of working volume. It receives 18 MGD of forward flow and 6 MGD of internal recycle, both entering at the head of the zone. What is the nominal single-pass detention time based on the combined flow?
+
+- **A.** 0.1 hr
+- **B.** 9.6 hr
+- **C.** 3.2 hr
+- **D.** 2.4 hr
+
+**Answer: D. 2.4 hr**
+
+Working volume divided by combined flow times hours per day. Substitute the stated values: 2.4 ÷ (18+6) × 24 = 2.4 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 236: Applied plant math (Class A) (medium)
+
+An aeration system receives 10 MGD at 160 mg/L BOD5. Its working volume is 3.0 million gal, with 3,500 mg/L MLSS and 2,800 mg/L MLVSS. What is the F/M ratio based on MLVSS?
+
+- **A.** 0.57 lb BOD5/(lb MLVSS-day)
+- **B.** 0.19 lb BOD5/(lb MLVSS-day)
+- **C.** 0.06 lb BOD5/(lb MLVSS-day)
+- **D.** 0.15 lb BOD5/(lb MLVSS-day)
+
+**Answer: B. 0.19 lb BOD5/(lb MLVSS-day)**
+
+Daily BOD load divided by the MLVSS inventory. Substitute the stated values: (10 × 160 × 8.34) ÷ (3.0 × 2800 × 8.34) = 0.19 lb BOD5/(lb MLVSS-day). Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 237: Applied plant math (Class A) (medium)
+
+A 30-minute settleability test gives a settled sludge volume of 360 mL/L. The mixed liquor contains 3,200 mg/L MLSS and 2,800 mg/L MLVSS. What is the sludge volume index?
+
+- **A.** 112.5 mL/g
+- **B.** 128.6 mL/g
+- **C.** 11.3 mL/g
+- **D.** 1,152.0 mL/g
+
+**Answer: A. 112.5 mL/g**
+
+Settled sludge volume times one thousand divided by MLSS. Substitute the stated values: 360 × 1000 ÷ 3200 = 112.5 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 238: Applied plant math (Class A) (hard)
+
+A plant uses aeration-basin solids as its MCRT inventory. The basins hold 4.0 million gal at 3,000 mg/L MLSS. Waste sludge leaves at 0.10 MGD and 8,000 mg/L TSS, and final effluent leaves at 10 MGD and 20 mg/L TSS. What is the MCRT?
+
+- **A.** 60.0 days
+- **B.** 24.0 days
+- **C.** 12.0 days
+- **D.** 15.0 days
+
+**Answer: C. 12.0 days**
+
+Aeration solids inventory divided by the sum of daily waste and effluent solids losses. Substitute the stated values: (4.0 × 3000 × 8.34) ÷ (0.10 × 8000 × 8.34+10 × 20 × 8.34) = 12.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 239: Applied plant math (Class A) (medium)
+
+Two units in series treat the same flow. BOD5 concentrations are 240 mg/L at the inlet to the first unit, 120 mg/L between units, and 36 mg/L after the second unit. What is the overall BOD5 removal?
+
+- **A.** 50 percent
+- **B.** 85 percent
+- **C.** 15 percent
+- **D.** 70 percent
+
+**Answer: B. 85 percent**
+
+Initial concentration minus final concentration divided by initial concentration times one hundred. Substitute the stated values: (240-36) ÷ 240 × 100 = 85 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 240: Applied plant math (Class A) (medium)
+
+A pump delivers 1,200 gpm against 66 ft of total dynamic head at 75 percent pump efficiency. Using 3,960 as the water horsepower conversion constant, what shaft horsepower does the pump require?
+
+- **A.** 20.0 hp
+- **B.** 15.0 hp
+- **C.** 35.6 hp
+- **D.** 26.7 hp
+
+**Answer: D. 26.7 hp**
+
+Flow times total dynamic head divided by the water horsepower constant and pump efficiency. Substitute the stated values: 1200 × 66 ÷ (3960 × 0.75) = 26.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 241: Applied plant math (Class A) (hard)
+
+A pump runs for 12 hours at 1,980 gpm and 60 ft of total dynamic head. Pump efficiency is 80 percent and motor efficiency is 90 percent. Use 3,960 as the water horsepower conversion constant and 0.746 kW per hp. How much electrical energy does the motor draw?
+
+- **A.** 335.7 kWh
+- **B.** 373.0 kWh
+- **C.** 268.6 kWh
+- **D.** 298.4 kWh
+
+**Answer: B. 373.0 kWh**
+
+Flow times head divided by the water horsepower constant and both efficiencies, then multiplied by kilowatts per horsepower and run time. Substitute the stated values: 1980 × 60 ÷ (3960 × 0.80 × 0.90) × 0.746 × 12 = 373.0 kWh. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 242: Applied plant math (Class A) (medium)
+
+A rectangular basin is 120 ft long and 50 ft wide. Its walls are 20 ft high, and the operating water depth is 16 ft. Using 7.48 gal per cubic foot, what is the operating volume?
+
+- **A.** 897,600 gal
+- **B.** 538,560 gal
+- **C.** 96,000 gal
+- **D.** 718,080 gal
+
+**Answer: D. 718,080 gal**
+
+Length times width times operating water depth times gallons per cubic foot. Substitute the stated values: 120 × 50 × 16 × 7.48 = 718,080 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 243: Applied plant math (Class A) (medium)
+
+During a 10-minute pump test, wet-well storage drops from 22,000 gal to 8,000 gal while influent continues at 500 gpm. The pump is the only outlet. What is the average pump discharge rate?
+
+- **A.** 2,700 gpm
+- **B.** 900 gpm
+- **C.** 1,900 gpm
+- **D.** 1,400 gpm
+
+**Answer: C. 1,900 gpm**
+
+Initial storage minus final storage divided by elapsed minutes, plus the influent flow. Substitute the stated values: (22000-8000) ÷ 10+500 = 1,900 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 244: Applied plant math (Class A) (medium)
+
+A dewatering operation sends 18,000 lb/day of dry solids to hauling in cake that is 24 percent solids by weight. What wet cake mass should the superintendent use to estimate daily hauling needs?
+
+- **A.** 75,000 lb/day
+- **B.** 23,684 lb/day
+- **C.** 18,000 lb/day
+- **D.** 4,320 lb/day
+
+**Answer: A. 75,000 lb/day**
+
+Daily dry solids mass divided by the cake solids fraction. Substitute the stated values: 18000 ÷ 0.24 = 75,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 245: Applied plant math (Class A) (hard)
+
+A centrifuge receives 0.20 MGD of sludge at 15,000 mg/L suspended solids. Its centrate flow is 0.18 MGD at 1,000 mg/L suspended solids. At steady state, centrate is the only solids loss from the feed other than solids recovered in cake. What percentage of feed solids is captured in the cake?
+
+- **A.** 6.0 percent
+- **B.** 93.3 percent
+- **C.** 94.0 percent
+- **D.** 99.3 percent
+
+**Answer: C. 94.0 percent**
+
+Feed solids load minus centrate solids load divided by feed solids load times one hundred. Substitute the stated values: (0.20 × 15000-0.18 × 1000) ÷ (0.20 × 15000) × 100 = 94.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 246: Applied plant math (Class A) (medium)
+
+A dewatering system processes 12,000 lb/day of dry solids and requires 8 lb of active polymer per dry short ton. The delivered polymer is 40 percent active by weight, and a short ton is 2,000 lb. How much delivered polymer is required per day?
+
+- **A.** 120 lb/day
+- **B.** 19 lb/day
+- **C.** 48 lb/day
+- **D.** 80 lb/day
+
+**Answer: A. 120 lb/day**
+
+Dry pounds per day divided by pounds per short ton, times the active dose, divided by the active fraction. Substitute the stated values: 12000 ÷ 2000 × 8 ÷ 0.40 = 120 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 247: Applied plant math (Class A) (hard)
+
+A nutrient removal train starts with 220 mg/L alkalinity as CaCO3. On the same flow basis, it nitrifies 30 mg/L ammonia-N and denitrifies 20 mg/L nitrate-N. Nitrification consumes 7.14 mg alkalinity per mg N, and denitrification restores 3.57 mg per mg N. With no other alkalinity changes, what residual is expected?
+
+- **A.** 5.8 mg/L as CaCO3
+- **B.** 112.9 mg/L as CaCO3
+- **C.** 148.6 mg/L as CaCO3
+- **D.** 77.2 mg/L as CaCO3
+
+**Answer: D. 77.2 mg/L as CaCO3**
+
+Initial alkalinity minus the nitrification demand plus the denitrification recovery. Substitute the stated values: 220-30 × 7.14+20 × 3.57 = 77.2 mg/L as CaCO3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 248: Applied plant math (Class A) (hard)
+
+An activated sludge train has 14 MGD of forward flow. Its clarifier feed includes the return activated sludge (RAS) flow. Feed MLSS is 3,000 mg/L, and RAS solids are 9,000 mg/L. For a steady-state clarifier balance with negligible effluent solids and wasting, what RAS flow is needed?
+
+- **A.** 4.67 MGD
+- **B.** 7.00 MGD
+- **C.** 21.00 MGD
+- **D.** 9.33 MGD
+
+**Answer: B. 7.00 MGD**
+
+Forward flow times feed solids concentration divided by the difference between return and feed solids concentrations. Substitute the stated values: 14 × 3000 ÷ (9000-3000) = 7.00 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 249: Applied plant math (Class A) (medium)
+
+A treatment process requires 300 lb/day of active chemical. The delivered solution is 12.5 percent active by weight and weighs 10.0 lb/gal. What daily solution volume should the operator budget?
+
+- **A.** 30.0 gal/day
+- **B.** 240.0 gal/day
+- **C.** 3.8 gal/day
+- **D.** 34.3 gal/day
+
+**Answer: B. 240.0 gal/day**
+
+Daily active chemical mass divided by the active fraction and the solution density. Substitute the stated values: 300 ÷ (0.125 × 10.0) = 240.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 250: Applied plant math (Class A) (medium)
+
+During a forecast peak, an equalization basin will receive 4.8 MGD for 5 hours while releasing 3.6 MGD. Both rates are constant during the peak. How much unused storage must be available at the start of that period?
+
+- **A.** 0.25 million gal
+- **B.** 1.00 million gal
+- **C.** 1.20 million gal
+- **D.** 0.75 million gal
+
+**Answer: A. 0.25 million gal**
+
+Influent flow minus release flow times the peak duration as a fraction of a day. Substitute the stated values: (4.8-3.6) × 5 ÷ 24 = 0.25 million gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
