@@ -1,4 +1,4 @@
-import { invokeLLM } from "../_core/llm";
+import { invokeTutorLLM } from "../tutorLLM";
 import { OutboundError } from "../_core/outboundHttp";
 
 /**
@@ -45,7 +45,7 @@ function failureLabel(error: unknown): string {
 export async function checkTutorHealth(): Promise<TutorHealthResult> {
   const started = Date.now();
   try {
-    const response = await invokeLLM({
+    const response = await invokeTutorLLM({
       messages: [
         { role: "system", content: "You are a health probe. Answer in one word." },
         { role: "user", content: PROBE_PROMPT },
