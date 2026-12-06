@@ -102,3 +102,12 @@ This is a research-only readiness dossier. It authorizes **no candidate package,
 [7]: https://onestop.md.gov/licenses/waterworks-waste-system-operator-certification-5d1540af54f24d03e9998204 "Waterworks and Waste System Operator Certification Details"
 [8]: https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-MeetingsStarting2021July/WWSO-2026-4-16-Minutes.pdf "Board of Waterworks and Waste Systems Operators Open Meeting Minutes April 16 2026"
 [9]: https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-Operator-Certification-pathway-07282022.pdf "Board of Waterworks and Waste Systems Operators Certification Pathways"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Defer stands; Narrow possible once ABC criteria are retrieved.**
+- MDE Board page: water treatment (T) and distribution (D) are separate classes; wastewater (W), collection (C) and industrial (I) also exist. The Board worked with ABC, and exams are delivered at PSI sites. An ABC practice exam (50 questions) "covers the same content that is on the actual exam".
+- MDE pages: an active Operator in Training certificate is required to sit an exam; application and $50 fee 21 days before the exam; full certification needs a high school education and six months to three years of experience depending on the class. Renewal is triennial (COMAR 26.06.01.13), and from July 1, 2025 includes EPA cybersecurity training.
+- COMAR requires exams based on the Board's need-to-know criteria for each classification, so the ABC need-to-know criteria are the frame. abccert.org returned 503 on 2026-12-06. To move forward: retrieve the ABC water treatment need-to-know criteria and MDE's Plant Classifications document.

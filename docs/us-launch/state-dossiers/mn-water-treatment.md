@@ -81,3 +81,9 @@ This dossier is research-only. It authorizes **no question drafting, no options,
 [7]: https://www.health.state.mn.us/communities/environment/water/wateroperator/referencelist.htm "Drinking Water Operator Certification Exam Study Materials"
 
 [8]: https://www.health.state.mn.us/communities/environment/water/wateroperator/wat_op_sched.html "Minnesota Water Operator Training"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Hold. Official pages refuse automated access.** Same blocker as the distribution route: every MDH operator page returned HTTP 403. Search results suggest a single A to E class ladder for water supply system operators rather than separate treatment and distribution certificates; this needs confirming from the uploaded MDH documents.

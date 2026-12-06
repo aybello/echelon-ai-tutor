@@ -124,3 +124,10 @@ Last updated 2026-12-06. A state is complete only when every verified level and 
 - Wisconsin Subclass SS (basic): PR #316.
 - App wiring: 15 state banks registered as inactive courses on `claude/us-banks-tx-ut-la` (Wisconsin to be added after PR #316 merges). Nothing is live until the guarded import and owner release.
 - Hold and Defer routes: research not started yet.
+
+## Hold and Defer research (2026-12-06)
+Each dossier now has a dated research update. Status by route:
+- Narrow, buildable after one more read: Kentucky water treatment (manual tables of contents, 401 KAR 11:050); Nebraska water distribution and water treatment (Title 179 grade definitions); Delaware wastewater treatment (buildable now).
+- Narrow possible, blocked on one document: Oklahoma water treatment (DEQ study guide, Appendices A and B); Maryland water treatment (ABC need-to-know criteria; abccert.org returned 503); Kansas water treatment (KDHE need-to-know sheets, 403); Nebraska wastewater treatment (confirm exam provider; possible WPI match).
+- Hold, official pages refuse or missing: Minnesota water distribution and treatment (MDH pages 403); Mississippi water treatment (MSDH pages 404); Delaware water distribution (read 16 DE Admin Code 4463 next).
+- Owner uploads that would unblock routes: MDH exam information and Class D/E study guides; KDHE Class I to IV water need-to-know sheets; MSDH requirements and PSI handbook; Oklahoma Water System Operations study guide.

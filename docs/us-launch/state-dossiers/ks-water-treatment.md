@@ -108,3 +108,12 @@ If the missing current, class-specific official examination boundary is later ob
 [5]: https://www.kslpa.gov/audit-report-library/water-certification-2/ "Evaluating the State’s Water Systems and Wastewater Treatment Operator Certification Program Limited-Scope"
 
 [6]: https://www.kdhe.ks.gov/DocumentCenter/View/5197/Kansas-Small-System-Water-Operator-PDF "Kansas Small System Water Operator Need to Know"; https://www.kdhe.ks.gov/DocumentCenter/View/5193/Kansas-Class-I-Water-Operator-PDF "Kansas Class I Water Operator Need to Know"; https://www.kdhe.ks.gov/DocumentCenter/View/5194/Kansas-Class-II-Water-Operator-PDF "Kansas Class II Water Operator Need to Know"; https://www.kdhe.ks.gov/DocumentCenter/View/5195/Kansas-Class-III-and-IV-Water-Operator-PDF "Kansas Class III & IV Water Operator Need to Know"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow possible; blocked on the KDHE need-to-know sheets.**
+- K.A.R. 28-16-30 and 28-16-31 (Cornell LII, amended 8/31/2001): high school or GED; points-based eligibility (Small System 12.5 points and 6 months; Class I 13.0 and 1 year; Class II 14.0 and 1 year; Class III 16.0 and 2 years; Class IV 18.0 and 2 years); renewal 10 approved hours every two years for Classes I to IV, 5 for Small System. The rules certify "water supply system" operators without a treatment and distribution split.
+- KDHE posts a Need to Know sheet for each class (Small System, I, II, III and IV, water and wastewater), but the KDHE program page and FAQ returned HTTP 403 to the fetch tool.
+- To move forward: the owner downloads the Small System and Class I to IV Water Need to Know sheets and uploads them.

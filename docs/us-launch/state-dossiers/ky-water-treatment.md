@@ -85,3 +85,13 @@ This dossier authorizes neither a candidate package nor a release. Any later, ev
 [8]: https://eec.ky.gov/Environmental-Protection/Compliance-Assistance/operator-certification-program/Documents/GroundwaterManual-Revised12.03.2014.pdf "Kentucky Groundwater Treatment Operator Certification Manual"
 
 [9]: https://eec.ky.gov/Environmental-Protection/Compliance-Assistance/operator-certification-program/Pages/regulations.aspx "Kentucky Operator Certification Program Regulations"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow, buildable once the manual contents are read.**
+- 401 KAR 11:040 (https://apps.legislature.ky.gov/law/kar/titles/401/011/040/, page shows a 7-year expiration of 11/1/2026; check the current version): treatment and distribution are separate certificates. Surface water treatment classes IA-D, IIA, IIIA, IVA; groundwater treatment classes IB-D, IIB-D, IIIB, IVB; plus Limited (school or semipublic supplies) and Bottled Water. Eligibility rises from a high school diploma or GED with one year (Class I) to three years with one year at Class II or higher (Class III); Class IV needs a bachelor's degree in engineering or science and one year at Class III or higher. OIT for the entry classes needs no experience. A 70 percent cabinet exam is named only for the apprenticeship route.
+- Drinking water fact sheet (eec.ky.gov, DWFactSheet.pdf) confirms the class tables and that 401 KAR 11:050 sets application and exam procedures (not read).
+- Test preparation page (eec.ky.gov, test-preparation-materials.aspx): state manuals, math study guides and formula sheets for Surface Water Treatment (rev. 4/4/2018), Groundwater Treatment (rev. 12/3/2014), Distribution (rev. 2/12/2013) and Bottled Water. No exam outline, weights, question count or pass mark is published on the pages read.
+- To build: read the tables of contents of the Surface Water and Groundwater manuals to set the module frame, and read 401 KAR 11:050.

@@ -59,3 +59,12 @@ The current grade-based licensure scheme is not evidence that a standalone distr
 [1]: https://dwee.nebraska.gov/sites/default/files/titles/Title%20179%20Effective%2003-18-2025.pdf "Nebraska Title 179 Public Water Systems"
 [2]: https://dwee.nebraska.gov/water-quality/drinking-water/drinking-water-field-services-training-fst-program/drinking-water-field-services-training-operator-certification-and "Nebraska Drinking Water Field Services Training Operator Certification and Training"
 [3]: https://dwee.nebraska.gov/sites/default/files/publications/WAT283%20-%20Application%20for%20Water%20Operator%20Training%20Courses%20and%20Exams.pdf "Nebraska WAT283 Application for Water Operator Training Courses and Exams"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow, buildable once Title 179 grade definitions are read.**
+- DWEE water operator exam and training application WAT283 (rev. 9/2024): water operator license Grades I to VI; Grade V exam has no fee; individual exams need the registration and fee ten working days before the exam.
+- The DWEE classroom courses name their texts: California State University (Sacramento State) Distribution System Operation and Maintenance, 7th edition, for the Grade 3 and 4 courses and the Grade 4 correspondence course; Water Treatment Plant Operation, Volumes 1 and 2, 7th edition, for the combined Grade 1 and 2 course.
+- Not established: which grade is highest and what each grade covers (Title 179, not read). To build: read Title 179's operator grade definitions, then use the named texts' scope as the topic frame.

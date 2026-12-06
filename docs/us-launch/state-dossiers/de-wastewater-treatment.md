@@ -79,3 +79,12 @@ If a future official level-specific blueprint resolves the limitation, any resul
 [4]: https://dnrec.delaware.gov/water/boards/wastewater-operators/ "DNREC Board of Certification for Wastewater Operators"
 
 [5]: https://documents.dnrec.delaware.gov/wr/Services/OtherServices/Documents/wastewater-operator-exam-registration.pdf "Wastewater Treatment Plant Operator Examination Procedures and Registration Form"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow, buildable.**
+- 7 DE Admin Code 7204 (archive.regulations.delaware.gov, authority 7 Del.C. §6023; amended 21 DE Reg. 900, 5/1/2018): facility classes I to IV by points (11-30, 31-55, 56-75, 76 or more); operator Levels I to IV with education and experience rising from a high school diploma and one year (Level I) to a bachelor's degree in science or engineering and four years at Class III or higher, two in direct responsible charge (Level IV). The Board or its designee prepares the written exams, with a separate exam for each level; results are valid three years; two consecutive failures at a level require an approved review course. Renewal every two years with 20 approved hours.
+- DNREC Board page and brochure: exams four times a year; multiple-choice and true/false; 75 percent to pass. The brochure lists five levels including Temporary.
+- No exam outline or weights are published. A Narrow bank would cover the 7204 framework and general wastewater treatment operation at each level.
