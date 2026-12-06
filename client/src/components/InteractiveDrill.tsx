@@ -235,7 +235,7 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
     nextRef.current(!automatic);
   };
   useEffect(() => {
-    if (example.mode !== "rapid-swipe" || !answered || index + 1 >= count || autoPaused || typeof document === "undefined") return;
+    if (example.mode !== "rapid-swipe" || !answered || outcome !== "correct" || index + 1 >= count || autoPaused || typeof document === "undefined") return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
       globalThis.clearTimeout(timer);
@@ -244,7 +244,7 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
     schedule();
     document.addEventListener("visibilitychange", schedule);
     return () => { globalThis.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
-  }, [answered, autoPaused, example.mode, index, count]);
+  }, [answered, outcome, autoPaused, example.mode, index, count]);
 
 
   useEffect(() => {
@@ -499,7 +499,7 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
         <div ref={feedbackRef} tabIndex={-1} className="interactive-drill__feedback-region" role="status" aria-live="polite" aria-atomic="true">
           {feedback && <div className={`interactive-drill__feedback ${feedback.correct ? "is-correct" : "is-incorrect"}`}><strong>{feedback.correct ? "Correct" : "Not quite"}</strong><span>{feedback.text}</span></div>}
         </div>
-        {example.mode === "rapid-swipe" && answered && index + 1 < count && <button type="button" className="interactive-drill__secondary" aria-pressed={autoPaused} onClick={() => setAutoPaused(value => !value)}>{autoPaused ? "Resume automatic next" : "Pause automatic next"}</button>}
+        {example.mode === "rapid-swipe" && answered && outcome === "correct" && index + 1 < count && <button type="button" className="interactive-drill__secondary" aria-pressed={autoPaused} onClick={() => setAutoPaused(value => !value)}>{autoPaused ? "Resume automatic next" : "Pause automatic next"}</button>}
         <div className="interactive-drill__controls">
           <button type="button" className="interactive-drill__secondary" disabled={index === 0} onClick={() => { navigatedRef.current = true; onPrevious(); }}>Previous</button>
           {index + 1 < count ? (

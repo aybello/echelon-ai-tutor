@@ -140,10 +140,10 @@ async function swipe(page: Page, yes: boolean) {
 }
 const resultFor = (exampleId: string, correct: boolean): DrillResult => ({ exampleId, mode: "rapid-swipe", correct });
 
-// Contract: feedback remains readable at 800ms; the next card is ready by 950ms.
-// No mandatory Next, synthetic auto-grading, skipped cards, or automatic fresh rounds.
+// For automatic transitions, feedback remains readable at 800ms and the next card is ready by 950ms.
+// Ordinary mistakes wait for Next. No synthetic auto-grading, skipped cards, or automatic fresh rounds.
 describe("InteractiveDrill rapid-swipe automatic advancement in Chromium", () => {
-  it.each([true, false])("shows ordinary %s correctness then advances once around 900ms without Next", async correct => withDrill(async page => {
+  it.each([true, false])("auto-advances ordinary answers around 900ms only when correct (correct: %s)", async correct => withDrill(async page => {
     if (correct) await swipe(page, true);
     else await button(page, "No").press("Enter");
     await expectFeedback(page, correct ? "Correct" : "Not quite");
@@ -155,6 +155,11 @@ describe("InteractiveDrill rapid-swipe automatic advancement in Chromium", () =>
     await tick(page, 800);
     await heading(page, "Synthetic auto one");
     await tick(page, 150);
+    if (!correct) {
+      await heading(page, "Synthetic auto one");
+      await expectFeedback(page, "Not quite");
+      await button(page, "Next activity →").press("Enter");
+    }
     await heading(page, "Synthetic auto two");
     expect((await feedback(page).innerText()).trim()).toBe("");
     expect(await button(page, "No").isEnabled()).toBe(true);
@@ -172,7 +177,7 @@ describe("InteractiveDrill rapid-swipe automatic advancement in Chromium", () =>
     await heading(page, "Synthetic auto two");
     await swipe(page, true); // Deliberately wrong on the false item.
     await expectFeedback(page, "Not quite");
-    await tick(page, 950);
+    await button(page, "Next activity →").press("Enter");
     await heading(page, "Synthetic auto three");
     await button(page, "Yes").press("Enter");
     await expectFeedback(page, "Synthetic third explanation.");
@@ -180,6 +185,48 @@ describe("InteractiveDrill rapid-swipe automatic advancement in Chromium", () =>
     await heading(page, "Synthetic auto three");
     expect(await results(page)).toEqual([resultFor("auto-one", true), resultFor("auto-two", false), resultFor("auto-three", true)]);
     expect((await activities(page)).filter(event => event.action === "item_skipped")).toEqual([]);
+  }));
+
+  it("keeps ordinary wrong feedback until manual Next, with no timer after pause/resume or visibility changes", async () => withDrill(async page => {
+    const cycleVisibility = () => page.evaluate(() => {
+      Object.defineProperty(document, "hidden", { configurable: true, value: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+      Reflect.deleteProperty(document, "hidden");
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await button(page, "Yes").press("Enter");
+    await button(page, "Pause automatic next").press("Enter");
+    await cycleVisibility();
+    await tick(page, 950);
+    await heading(page, "Synthetic auto one");
+    await button(page, "Resume automatic next").press("Enter");
+    await button(page, "Pause automatic next").waitFor();
+    await tick(page, 950);
+    await heading(page, "Synthetic auto two");
+
+    // Count actual schedules: even a timeout whose callback does nothing is unwanted here.
+    await page.evaluate(() => {
+      const state = window as any;
+      state.__advanceTimers = 0;
+      window.setTimeout = new Proxy(window.setTimeout, {
+        apply(target, receiver, args) {
+          if (args[1] === 900) state.__advanceTimers++;
+          return Reflect.apply(target, receiver, args);
+        },
+      });
+    });
+    await button(page, "Yes").press("Enter");
+    await expectFeedback(page, "Not quite");
+    expect(await page.getByRole("button", { name: /automatic next/i }).count()).toBe(0);
+    await cycleVisibility();
+    await tick(page, 10_000);
+    await heading(page, "Synthetic auto two");
+    await expectFeedback(page, "The correct answer is No. Synthetic second explanation.");
+    await swipe(page, false);
+    expect(await page.evaluate(() => (window as any).__advanceTimers)).toBe(0);
+    await button(page, "Next activity →").press("Enter");
+    await heading(page, "Synthetic auto three");
+    expect(await results(page)).toEqual([resultFor("auto-one", true), resultFor("auto-two", false)]);
   }));
 
   it("cancels the old deadline when manual Next wins and gives the new answer its own full delay", async () => withDrill(async page => {
