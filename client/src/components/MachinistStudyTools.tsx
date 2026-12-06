@@ -107,7 +107,7 @@ export function FlashcardDeck({ lessons, onExit, initialState, onStateChange }: 
   });
   return (
     <section className={card} aria-labelledby="flashcard-heading" data-testid="machinist-flashcards">
-      <h2 id="flashcard-heading" className="text-xl font-semibold">Flashcards</h2>
+      <h2 id="flashcard-heading" className="text-xl font-semibold">Card deck</h2>
       <p className="text-sm text-slate-700">{reviewing ? 'Review card' : 'Card'} {index + 1} of {cards.length}. Recall the answer before you reveal it. These cards come from the section lessons, not from exam questions.</p>
       <div className="rounded-lg border-2 border-blue-900 bg-slate-50 p-4 sm:p-6" aria-live="polite">
         {(revealed || !current.id.includes('-objective-')) && <p className="text-xs font-semibold uppercase tracking-wide text-blue-900">Section {current.area}</p>}

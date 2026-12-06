@@ -5,7 +5,7 @@ import './QuizPage.css';
 import './MachinistCoursePresentation.css';
 
 const tabs = [['practice', 'Practice Quiz'], ['mock', 'Mock Exam'], ['flashcards', 'Flashcards'], ['games', 'Games'], ['home', 'Notes']] as const;
-type Page = (typeof tabs)[number][0];
+export type Page = (typeof tabs)[number][0];
 type QuestionProps = {
   q: { stem: string; options: string[] };
   value: number | null;
@@ -19,31 +19,51 @@ export function CourseFrame({ children }: { children: ReactNode }) {
   return <div className="practice-screen learning-redesign machinist-course">{children}</div>;
 }
 
-export function CourseHeading() {
+export const COURSE_NAME = 'Ontario 429A / Red Seal Machinist';
+export type CourseStat = { value: string | number; label: string };
+
+/** Standard course header: course label, tool title, session stats, then tool links and options (as on QuizShell). */
+export function CourseHeading({ title = COURSE_NAME, eyebrow = 'Free course · 250 questions', stats = [], children }:
+  { title?: string; eyebrow?: string; stats?: readonly CourseStat[]; children?: ReactNode }) {
   return (
-    <header className="practice-header">
+    <section className="practice-header" aria-label="Course session">
       <div className="practice-header-inner">
         <div className="practice-title-row">
           <div>
-            <span className="workspace-eyebrow">Free course · 250 questions</span>
-            <h1>Ontario 429A / Red Seal Machinist</h1>
+            <span className="workspace-eyebrow">{eyebrow}</span>
+            <h1>{title}</h1>
           </div>
         </div>
+        {stats.length > 0 && (
+          <div className="practice-session-stats" aria-live="polite">
+            {stats.map(stat => <span key={stat.label}><strong>{stat.value}</strong> {stat.label}</span>)}
+          </div>
+        )}
+        {children}
       </div>
-    </header>
+    </section>
   );
 }
 
+const icons: Record<Page, string> = { practice: '✏️', mock: '⏱️', flashcards: '🗂️', games: '🎮', home: '📘' };
+export const pageTitles: Record<Page, string> = { practice: 'Practice Quiz', mock: 'Mock Exam', flashcards: 'Flashcards', games: 'Games', home: 'Notes' };
+
+/** Tool links styled as the standard quick-link pills. */
 export function CourseTabs({ page, onChange }: { page: Page; onChange: (page: Page) => void }) {
   return (
-    <nav aria-label="Course sections" className="workspace-view-tabs">
+    <nav aria-label="Course sections" className="practice-quick-links machinist-tool-links">
       {tabs.map(([id, label]) => (
-        <button type="button" key={id} value={id} aria-pressed={page === id} onClick={() => onChange(id)}>
-          {label}
+        <button type="button" key={id} value={id} className="practice-mode-shortcut" aria-pressed={page === id} onClick={() => onChange(id)}>
+          <span aria-hidden="true" className="machinist-tool-icon">{icons[id]}</span>{label}
         </button>
       ))}
     </nav>
   );
+}
+
+/** Header plus content area for loading, paused and error states before the workspace is ready. */
+export function CourseShell({ children }: { children: ReactNode }) {
+  return <><CourseHeading eyebrow="Free course · 250 questions" title={COURSE_NAME} /><div className="practice-content">{children}</div></>;
 }
 
 export function TopicBadge({ area, label }: { area: string; label: string }) {
