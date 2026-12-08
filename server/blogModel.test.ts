@@ -3,12 +3,12 @@ import { BLOG_MODEL, BlogProviderError, blogResponseText, retrieveBlogResponse, 
 
 const input = { instructions: "Test editor", input: "Fictional source data", maxOutputTokens: 2048,
   schema: { name: "test_blog", schema: { type: "object", properties: {}, additionalProperties: false } } };
-const completed = { id: "resp_fixture", status: "completed" as const,
+const completed = { id: "resp_fixture", status: "completed" as const, model: "gpt-6.2-astra", reasoning: { effort: "max" },
   output: [{ type: "message", content: [{ type: "output_text", text: '{"ok":true}' }] }] };
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("blog direct model contract", () => {
-  it("uses the requested Sol model, durable background responses and strict JSON", async () => {
+  it("uses the requested Astra Max model, durable background responses and strict JSON", async () => {
     vi.stubEnv("OPENAI_CUSTOM_API_KEY", "test-only-blog-key");
     const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ id: "resp_fixture", status: "queued" })));
     vi.stubGlobal("fetch", fetch);
@@ -17,7 +17,7 @@ describe("blog direct model contract", () => {
     expect(url).toBe("https://api.openai.com/v1/responses");
     expect(init.headers.authorization).toBe("Bearer test-only-blog-key");
     expect(JSON.parse(init.body)).toMatchObject({ model: BLOG_MODEL, background: true, store: true,
-      reasoning: { effort: "low" }, max_output_tokens: 2048, text: { format: { type: "json_schema", strict: true } } });
+      reasoning: { effort: "max" }, max_output_tokens: 2048, text: { format: { type: "json_schema", strict: true } } });
   });
   it("retrieves a persisted response without submitting another paid request", async () => {
     vi.stubEnv("OPENAI_CUSTOM_API_KEY", "test-only-blog-key");
@@ -73,4 +73,27 @@ describe("blog direct model contract", () => {
     await expect(submitBlogResponse(input)).rejects.toMatchObject({ name: "BlogProviderError", kind: "missing_credential", service: "openai" });
     expect(fetch).not.toHaveBeenCalled();
   });
+  it("submits new work only to the exact requested Astra Max route", async () => {
+    vi.stubEnv("OPENAI_CUSTOM_API_KEY", "test-only-blog-key");
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({id:"resp_fixture",status:"queued",model:"gpt-6.2-astra",reasoning:{effort:"max"}})));
+    vi.stubGlobal("fetch", fetch);
+    const response = await submitBlogResponse(input);
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({model:"gpt-6.2-astra",reasoning:{effort:"max"}});
+    expect(response).toMatchObject({model:"gpt-6.2-astra",reasoning:{effort:"max"}});
+  });
+  it.each([
+    ["wrong model", {model:"gpt-6.1-sol",reasoning:{effort:"max"}}],
+    ["wrong effort", {model:"gpt-6.2-astra",reasoning:{effort:"high"}}],
+    ["missing metadata", {model:undefined,reasoning:undefined}],
+  ])("rejects completed content with %s", (_label, metadata) => {
+    expect(() => blogResponseText({...completed,...metadata})).toThrow();
+  });
+  it("retains a returned response ID even when routing metadata differs", async () => {
+    vi.stubEnv("OPENAI_CUSTOM_API_KEY", "test-only-blog-key");
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({id:"resp_fixture_returned",status:"queued",model:"fixture-unexpected",reasoning:{effort:"high"}})));
+    vi.stubGlobal("fetch", fetch);
+    expect(await submitBlogResponse(input)).toMatchObject({id:"resp_fixture_returned",model:"fixture-unexpected",reasoning:{effort:"high"}});
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
 });

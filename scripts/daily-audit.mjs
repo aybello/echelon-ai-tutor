@@ -17,7 +17,8 @@ import { activeScriptConnection } from "./lib/activeScriptConnection.mjs";
 import { AUTOMATED_BLOG_TAG, evaluateBlogAutomationHealth, readBlogHeartbeatSnapshot } from "./lib/blogAutomationHealth.mjs";
 import {
   isolatedTestEnv, isolatedBrowserTestEnv, ciDeterministicExcludes, ciEngineTestSelectors, isolatedVitestArgs, runCommand, commandProblem, evaluateVitest, createAuditBudget,
-  validateQuizReply, validateQuestion, classifyTutorReply, evaluateTutorSequence,
+  discoverEngineTestFiles, engineTestGroups, evaluateEngineTestGroups, scanPublishedQuestions,
+  validateQuizReply, classifyTutorReply, evaluateTutorSequence,
   tutorHistoryAssessment, validateJourneyReport, evaluateServingReleaseIdentity, summarizeResults,
 } from "./lib/dailyAudit.mjs";
 
@@ -182,12 +183,27 @@ try {
     const configPath = resolve(outputDir, "isolated-vitest.config.mjs");
     await writeFile(configPath, `import base from ${JSON.stringify(pathToFileURL(resolve(ROOT, "vitest.config.ts")).href)};\nexport default { ...base, envFile: false, envDir: ${JSON.stringify(testHome)} };\n`, { mode: 0o600 });
     await check("Engine and interactive router tests", async () => {
-      const engineReportPath = resolve(outputDir, "vitest-engine.json");
-      const engineArgs = isolatedVitestArgs(ROOT, configPath, [], engineReportPath, engineSelectors);
-      const engineRun = await command("unit-engine", "node", engineArgs, 12 * 60_000, { ...isolatedBrowserTestEnv(process.env, testHome), TSX_DISABLE_CACHE: "1" });
-      let engineReport = null;
-      try { engineReport = await readJson(engineReportPath); } catch { /* Missing evidence is blocked. */ }
-      return { ...evaluateVitest(engineRun, engineReport), evidence: { artifact: engineReportPath, log: engineRun.logPath, exitCode: engineRun.exitCode } };
+      const files = await discoverEngineTestFiles(ROOT, engineSelectors);
+      const groups = engineTestGroups(files);
+      const attempts = [];
+      await writeFile(resolve(outputDir, "engine-test-plan.json"), JSON.stringify(groups, null, 2), { mode: 0o600 });
+      // Sequential by design: each child retains CI's one-worker 8GiB contract.
+      for (const group of groups) {
+        const reportPath = resolve(outputDir, `${group.name}.json`);
+        const args = isolatedVitestArgs(ROOT, configPath, [], reportPath, engineSelectors, group.files);
+        console.log(`Engine checkpoint ${group.name}: ${group.files.length} files; cap ${group.timeoutMs / 1000}s`);
+        let run;
+        try { run = await command(group.name, "node", args, group.timeoutMs, { ...isolatedBrowserTestEnv(process.env, testHome), TSX_DISABLE_CACHE: "1" }); }
+        catch (error) { run = { exitCode: null, error: safeDetail(error.message ?? error) }; }
+        let report = null;
+        try { report = await readJson(reportPath); } catch { /* Missing evidence is blocked. */ }
+        attempts.push({ name: group.name, files: group.files, run, report });
+      }
+      const evaluated = evaluateEngineTestGroups(ROOT, files, attempts);
+      const artifact = resolve(outputDir, "engine-test-results.json");
+      await writeFile(artifact, JSON.stringify({ ...evaluated, groups: attempts.map(({ report, ...attempt }) => ({ ...attempt,
+        artifact: resolve(outputDir, `${attempt.name}.json`) })) }, null, 2), { mode: 0o600 });
+      return { ...evaluated, evidence: { artifact, plan: resolve(outputDir, "engine-test-plan.json") } };
     });
     const args = isolatedVitestArgs(ROOT, configPath, excludes, reportPath);
     const run = await command("unit", "node", args, 12 * 60_000, isolatedBrowserTestEnv(process.env, testHome));
@@ -265,8 +281,6 @@ try {
   if (!manifest) record("Published question bank structure", "blocked", "Registry import unavailable; cannot infer active banks or publication rules.");
   else for (const course of manifest.courses) {
     await check(`Published bank: ${course.courseKey}`, async () => {
-      let total = 0, invalid = 0, lastId = 0;
-      const samples = [];
       const beta = course.isFreeBeta;
       if (beta && course.courseKey !== "electrician-309a") return { status: "blocked", detail: "No verified publication query for this newly free course" };
       // Same publication boundary as electricianReview.get309ABetaPractice, including commercial/team flags.
@@ -278,26 +292,10 @@ try {
         if (banks.length !== 1) return { status: "fail", detail: `Expected one eligible active beta version, found ${banks.length}` };
         betaId = banks[0].id;
       }
-      // Keyset paging bounds memory while validating every learner-visible row, not draft rows.
-      while (true) {
-        const rows = beta
-          ? await query(`SELECT id AS rowId, bankItemNumber AS id, module, question, options, correctIndex, explanation, steps
-              FROM certification_questions WHERE bankVersionId=? AND contentStatus='beta_approved' AND publicEligibility=1 AND id>? ORDER BY id LIMIT 500`, [betaId, lastId])
-          : await query(`SELECT id AS rowId, questionNum AS id, module, question, options, correctIndex, explanation, steps
-              FROM questions WHERE bankKey=? AND (${manifest.visibility.sql}) AND id>? ORDER BY id LIMIT 500`,
-            [course.questionBankKey, ...manifest.visibility.params, lastId]);
-        if (!rows.length) break;
-        for (const row of rows) {
-          total++;
-          let problem;
-          try { problem = validateQuestion({ ...row, options: JSON.parse(row.options), steps: row.steps ? JSON.parse(row.steps) : undefined }); }
-          catch { problem = "malformed options or worked-steps JSON"; }
-          if (problem) { invalid++; if (samples.length < 5) samples.push(`question ${row.id}: ${problem}`); }
-        }
-        const nextId = Number(rows.at(-1).rowId);
-        if (nextId <= lastId || total > 100_000) throw new Error("Question pagination safety limit exceeded");
-        lastId = nextId;
-      }
+      // Qualified physical IDs order every page; bank-scoped learner IDs stay unchanged.
+      const { total, invalid, samples } = await scanPublishedQuestions(query, {
+        bankKey: course.questionBankKey, visibility: manifest.visibility, betaId,
+      });
       return { status: total === 0 || invalid > 0 ? "fail" : "pass", detail: `${total} learner-visible rows; ${invalid} structural defects${samples.length ? ` (${samples.join("; ")})` : ""}. Checks structure only, not factual or regulatory accuracy.` };
     });
   }

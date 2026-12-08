@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createWriteStream } from "node:fs";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
 import { dirname, isAbsolute, resolve } from "node:path";
 
 export const AUDIT_STATUSES = ["pass", "expected_auth_gate", "fail", "warn", "blocked", "skipped"];
@@ -146,14 +146,121 @@ export function ciDeterministicExcludes(yaml) {
   return [...new Set(excludes)];
 }
 
+/** Discover the entire moved CI group, including newly added nested specs. */
+export async function discoverEngineTestFiles(root, selectors) {
+  if (JSON.stringify(selectors) !== JSON.stringify(ENGINE_SELECTORS)) throw new Error("Unrecognized isolated engine test selectors");
+  const names = await readdir(resolve(root, ENGINE_SELECTORS[0]), { recursive: true });
+  const files = names.filter(name => /\.(?:test|spec)\.ts$/.test(name)).map(name => `${ENGINE_SELECTORS[0]}/${name}`);
+  return [...files, ...ENGINE_SELECTORS.slice(1)].sort();
+}
+
+function validEngineFiles(files) {
+  return Array.isArray(files) && files.length > 0 && new Set(files).size === files.length
+    && files.every(file => typeof file === "string" && !file.split("/").includes("..")
+      && (/^server\/interactiveContent\/engine\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:test|spec)\.ts$/.test(file)
+        || ENGINE_SELECTORS.slice(1).includes(file)));
+}
+
+/**
+ * Baseline: parity alone took 272s; 20 completed files totaled 660s before the
+ * old 720s group cap. Checkpoint parity separately, without overlapping 8GiB
+ * heaps or dropping CI checks. Each command and the overall audit stay bounded.
+ */
+export function engineTestGroups(files) {
+  const parity = "server/interactiveContent/engine/overlayMemory.test.ts";
+  if (!validEngineFiles(files) || !files.includes(parity) || ENGINE_SELECTORS.slice(1).some(file => !files.includes(file))) {
+    throw new Error("Incomplete or invalid engine test inventory");
+  }
+  return [
+    { name: "unit-engine-parity", files: [parity], timeoutMs: 6 * 60_000 },
+    { name: "unit-engine-remaining", files: files.filter(file => file !== parity).sort(), timeoutMs: 12 * 60_000 },
+  ];
+}
+
 /** Keep the guard first in Node's preloads, as required by the repository Vitest config. */
-export function isolatedVitestArgs(root, configPath, excludes, reportPath, engineSelectors = null) {
+export function isolatedVitestArgs(root, configPath, excludes, reportPath, engineSelectors = null, engineFiles = null) {
   if (engineSelectors && JSON.stringify(engineSelectors) !== JSON.stringify(ENGINE_SELECTORS)) {
     throw new Error("Unrecognized isolated engine test selectors");
   }
+  if (engineFiles && (!engineSelectors || !validEngineFiles(engineFiles))) throw new Error("Invalid isolated engine test files");
+  if (engineSelectors && excludes.length) throw new Error("Engine tests must not be excluded");
   return [...(engineSelectors ? ["--max-old-space-size=8192"] : []), "--require", resolve(root, "scripts/test-safety.cjs"), "--import", "tsx", resolve(root, "node_modules/vitest/vitest.mjs"),
-    "run", "--config", configPath, "--maxWorkers", engineSelectors ? "1" : "2", "--minWorkers", "1", ...(engineSelectors ?? []), ...excludes.flatMap(pattern => ["--exclude", pattern]),
+    "run", "--config", configPath, "--maxWorkers", engineSelectors ? "1" : "2", "--minWorkers", "1", ...(engineSelectors ? ["--no-file-parallelism"] : []), ...(engineFiles ?? engineSelectors ?? []), ...excludes.flatMap(pattern => ["--exclude", pattern]),
     "--reporter=default", "--reporter=json", `--outputFile.json=${reportPath}`];
+}
+
+/** Require one terminal result per planned file, across all non-overlapping groups. */
+export function evaluateEngineTestGroups(root, files, attempts) {
+  const planned = engineTestGroups(files);
+  if (!Array.isArray(attempts) || attempts.length !== planned.length) {
+    return { status: "blocked", detail: "Missing engine test group evidence" };
+  }
+  const evaluations = [];
+  const seen = new Set();
+  for (const [index, group] of planned.entries()) {
+    const attempt = attempts[index];
+    if (!attempt || attempt.name !== group.name || JSON.stringify(attempt.files) !== JSON.stringify(group.files)) {
+      return { status: "blocked", detail: "Engine group plan does not match executed files" };
+    }
+    const evaluation = evaluateVitest(attempt.run, attempt.report);
+    evaluations.push(evaluation);
+    if (["pass", "warn"].includes(evaluation.status)) {
+      const actual = attempt.report.testResults.map(suite => suite.name);
+      const expected = group.files.map(file => resolve(root, file));
+      if (actual.length !== expected.length || new Set(actual).size !== actual.length
+        || actual.some(file => !expected.includes(file) || seen.has(file))) {
+        return { status: "blocked", detail: "Engine JSON is missing, duplicating or adding planned files" };
+      }
+      for (const file of actual) seen.add(file);
+    }
+  }
+  const status = evaluations.some(result => result.status === "fail") ? "fail"
+    : evaluations.some(result => result.status === "blocked") ? "blocked"
+      : evaluations.some(result => result.status === "warn") ? "warn" : "pass";
+  return { status, detail: evaluations.map((result, index) => `${planned[index].name}: ${result.detail}`).join("; "),
+    plannedFiles: files.length, completedFiles: seen.size };
+}
+
+/** Physical keyset identity is deliberately separate from the learner bank ID. */
+export function publishedQuestionPage({ bankKey, visibility, betaId = null, lastId = 0 }) {
+  if (!Number.isSafeInteger(lastId) || lastId < 0) throw new Error("Invalid physical question cursor");
+  if (betaId !== null) return {
+    sql: `SELECT certification_questions.id AS rowId, bankItemNumber AS id, module, question, options, correctIndex, explanation, steps
+      FROM certification_questions WHERE bankVersionId=? AND contentStatus='beta_approved' AND publicEligibility=1
+      AND certification_questions.id>? ORDER BY certification_questions.id LIMIT 500`,
+    params: [betaId, lastId],
+  };
+  if (typeof bankKey !== "string" || !bankKey || typeof visibility?.sql !== "string" || !visibility.sql || !Array.isArray(visibility.params)) {
+    throw new Error("Missing authoritative learner visibility filter");
+  }
+  return {
+    sql: `SELECT questions.id AS rowId, questionNum AS id, module, question, options, correctIndex, explanation, steps
+      FROM questions WHERE bankKey=? AND (${visibility.sql}) AND questions.id>? ORDER BY questions.id LIMIT 500`,
+    params: [bankKey, ...visibility.params, lastId],
+  };
+}
+
+/** Traverse actual generated SQL, rejecting malformed/non-monotonic page identities. */
+export async function scanPublishedQuestions(query, options) {
+  let total = 0, invalid = 0, lastId = 0;
+  const samples = [];
+  while (true) {
+    const page = publishedQuestionPage({ ...options, lastId });
+    const rows = await query(page.sql, page.params);
+    if (!Array.isArray(rows) || rows.length > 500) throw new Error("Invalid question page");
+    if (!rows.length) break;
+    for (const row of rows) {
+      const rowId = Number(row.rowId);
+      if (!Number.isSafeInteger(rowId) || rowId <= lastId || total >= 100_000) throw new Error("Question pagination safety limit exceeded");
+      lastId = rowId;
+      total++;
+      let problem;
+      try { problem = validateQuestion({ ...row, options: JSON.parse(row.options), steps: row.steps ? JSON.parse(row.steps) : undefined }); }
+      catch { problem = "malformed options or worked-steps JSON"; }
+      if (problem) { invalid++; if (samples.length < 5) samples.push(`question ${row.id}: ${problem}`); }
+    }
+  }
+  return { total, invalid, samples };
 }
 
 /** Stream complete logs to disk, keep only a bounded tail in memory, and finish timeout cleanup before resolving. */
@@ -164,7 +271,7 @@ export async function runCommand(command, args, {
   const log = createWriteStream(logPath, { flags: "wx", mode: 0o600 });
   return new Promise(resolve => {
     let tail = Buffer.alloc(0), bytes = 0, timedOut = false, outputLimited = false, error = null;
-    let timer, killTimer, stopping = false, childClosed = false, settled = false;
+    let timer, killTimer, stopping = false, settled = false;
     const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
     const groupExists = () => {
       try { process.kill(-child.pid, 0); return true; } catch { return false; }
@@ -174,12 +281,23 @@ export async function runCommand(command, args, {
       settled = true;
       clearTimeout(timer);
       clearTimeout(killTimer);
-      const complete = () => resolve({ exitCode: child.exitCode, signal: child.signalCode, timedOut, outputLimited, error, bytes, tail: tail.toString("utf8"), logPath });
+      let completed = false, flushTimer;
+      const complete = () => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(flushTimer);
+        resolve({ exitCode: child.exitCode, signal: child.signalCode, timedOut, outputLimited, error, bytes, tail: tail.toString("utf8"), logPath });
+      };
       // A failed stream never emits finish; do not strand the audit on EEXIST,
       // ENOSPC or a write error after its child has already been cleaned up.
       if (log.destroyed) complete();
       else {
         log.once("error", complete);
+        flushTimer = setTimeout(() => {
+          error ??= "Log flush exceeded cleanup deadline; partial evidence only";
+          log.destroy();
+          complete();
+        }, 250);
         log.end(complete);
       }
     };
@@ -190,9 +308,10 @@ export async function runCommand(command, args, {
       killTimer = setTimeout(() => {
         try { process.kill(-child.pid, "SIGKILL"); } catch { /* Already closed. */ }
         killTimer = undefined;
-        // The leader may have exited before a worker ignored SIGTERM. Do not
-        // let the next audit command start while that worker is still alive.
-        if (childClosed) finish();
+        // Escaped process groups may retain the captured pipe descriptors.
+        // Settlement cannot depend on close, which waits for their EOF.
+        child.stdout.destroy(); child.stderr.destroy();
+        finish();
       }, 2000);
     };
     log.on("error", err => {
@@ -204,6 +323,7 @@ export async function runCommand(command, args, {
     });
     timer = setTimeout(() => { timedOut = true; stop(); }, timeoutMs);
     const collect = chunk => {
+      if (settled) return;
       bytes += chunk.length;
       if (bytes > maxOutputBytes) {
         if (!outputLimited) { outputLimited = true; stop(); }
@@ -220,7 +340,6 @@ export async function runCommand(command, args, {
     child.stdout.on("data", collect); child.stderr.on("data", collect);
     child.on("error", err => { error = `${err.code ?? "spawn"}: ${err.message}`; });
     child.on("close", (exitCode, signal) => {
-      childClosed = true;
       // The leader closing does not prove its process group is empty. Preserve
       // timeout escalation for descendants that ignore SIGTERM and detach stdio.
       if (stopping && killTimer && groupExists()) return;

@@ -445,6 +445,27 @@ describe("daily audit subprocesses and reports", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+  it("settles the deadline even when an escaped descendant retains captured pipes", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "daily-audit-escaped-"));
+    let descendant = 0;
+    try {
+      const worker = "process.on('SIGTERM',()=>{});setTimeout(()=>process.exit(0),4500)";
+      const leader = `const {spawn}=require('node:child_process');const c=spawn(process.execPath,['-e',${JSON.stringify(worker)}],{detached:true,stdio:['ignore',1,2]});console.log(c.pid);setInterval(()=>{},1000)`;
+      const started = performance.now();
+      const result = await runCommand(process.execPath, ["-e", leader], {
+        cwd: dir, env: isolatedTestEnv(process.env, dir), logPath: join(dir, "escaped.log"), timeoutMs: 300,
+      });
+      descendant = Number(result.tail.trim());
+      expect(descendant).toBeGreaterThan(0);
+      expect(result.timedOut).toBe(true);
+      expect(evaluateVitest(result, report()).status).toBe("blocked");
+      expect(performance.now() - started).toBeLessThan(3300);
+      expect(await readFile(result.logPath, "utf8")).toContain(String(descendant));
+    } finally {
+      if (descendant) try { process.kill(descendant, "SIGKILL"); } catch { /* Already dead. */ }
+      await rm(dir, { recursive: true, force: true });
+    }
+  }, 8000);
   it("returns blocked evidence on log-open failure instead of hanging forever", async () => {
     const dir = await mkdtemp(join(tmpdir(), "daily-audit-log-error-"));
     try {
