@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { OutboundError } from "./_core/outboundHttp";
 import { BlogProviderError, submitBlogResponse } from "./blogModel";
 import { BLOG_TOPICS, fetchOfficialSource, type GeneratedArticle } from "./blogAutomation";
-import { advanceBlogWorkflow, blogRunKey, buildPublication, type BlogClaim, type BlogProgress, type BlogWorkflowDependencies } from "./blogWorkflow";
+import { advanceBlogWorkflow, blogRunKey, buildPublication, recentAutomatedPost, type BlogClaim, type BlogProgress, type BlogWorkflowDependencies } from "./blogWorkflow";
 const NOW = new Date("2026-10-05T14:00:00Z");
 const topic = BLOG_TOPICS[0];
 function article(): GeneratedArticle {
@@ -12,7 +12,7 @@ function article(): GeneratedArticle {
     metaTitle: "Ontario Exam Result Validity: An Operator Guide", metaDescription: "Learn how to record exam results, verify current Ontario requirements and build a practical preparation plan for your next operator certification step.", tags: ["Ontario", "Operators", "Certification"] };
 }
 const research = topic.sources.map(source => ({ source, text: "Official certification guidance ".repeat(40) }));
-function completed(value: unknown) { return { id: "resp_test", status: "completed" as const, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(value) }] }] }; }
+function completed(value: unknown) { return { id: "resp_test", status: "completed" as const, model: "gpt-6.2-astra", reasoning: { effort: "max" }, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(value) }] }] }; }
 function harness(initial: BlogProgress = { phase: "topic", revision: 0 }) {
   let progress = structuredClone(initial);
   let ended = false;
@@ -423,8 +423,31 @@ describe("durable blog workflow", () => {
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "progress_saved", phase: "draft-submit" });
   });
   it("rechecks existing automated articles before starting any model call", async () => {
-    const h = harness(); vi.mocked(h.deps.listPosts).mockResolvedValue([{ slug: "already-live", title: "Existing guide", tags: "Automated Article", createdAt: NOW }]);
+    const h = harness(); vi.mocked(h.deps.listPosts).mockResolvedValue([{ slug: "already-live", title: "Existing guide", tags: "Automated Article", createdAt: NOW, published: 1, publishedAt: NOW }]);
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "skipped_recent_article" }); expect(h.deps.submit).not.toHaveBeenCalled();
+  });
+  it("retains confirmed provider metadata without resubmitting when the route mismatches", async () => {
+    const h = harness({phase:"draft-poll",revision:0,topic,research,responseId:"resp_test"});
+    vi.mocked(h.deps.retrieve).mockResolvedValue({...completed(article()),model:"fixture-other",reasoning:{effort:"high"}});
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({action:"failed"});
+    expect(h.progress).toMatchObject({responseId:"resp_test",providerReceipts:[{id:"resp_test",status:"completed",model:"fixture-other",effort:"high"}]});
+    expect(h.deps.submit).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({action:"idle"});
+  });
+  it("preserves observed route metadata on sparse polls without inferring completed metadata", async () => {
+    const h = harness({phase:"draft-submit",revision:0,topic,research});
+    vi.mocked(h.deps.submit).mockResolvedValue({id:"resp_test",status:"queued",model:"gpt-6.2-astra",reasoning:{effort:"max"}});
+    await advanceBlogWorkflow(h.deps);
+    vi.mocked(h.deps.retrieve).mockResolvedValue({id:"resp_test",status:"in_progress"});
+    await advanceBlogWorkflow(h.deps);
+    expect(h.progress.providerReceipts).toEqual([{id:"resp_test",phase:"draft-submit",status:"in_progress",model:"gpt-6.2-astra",effort:"max"}]);
+    const {model,reasoning,...sparseCompleted} = completed(article());
+    vi.mocked(h.deps.retrieve).mockResolvedValue(sparseCompleted);
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({action:"failed"});
+    expect(h.progress.responseId).toBe("resp_test");
+    expect(h.deps.submit).toHaveBeenCalledOnce();
+    expect(h.claim.publish).not.toHaveBeenCalled();
   });
   it("uses one week key over UTC week rollover", () => {
     expect(blogRunKey(new Date("2026-10-04T23:59:59Z"))).toBe("weekly:2026-09-28");
@@ -434,5 +457,43 @@ describe("durable blog workflow", () => {
     expect(() => buildPublication({ phase: "publish", revision: 0, topic, research, article: article() }, [], NOW)).toThrow("not source-checked");
     const unsafe = { ...article(), content: article().content + "<script>bad()</script>" };
     expect(() => buildPublication({ phase: "publish", revision: 0, topic, research, article: unsafe, approved: true }, [], NOW)).toThrow("prohibited");
+  });
+});
+
+
+describe("scheduled weekly publication boundary", () => {
+  const monday = new Date("2026-12-07T14:00:00Z");
+  const tuesday = new Date("2026-12-08T15:00:00Z");
+  const published = (at: string, extra = {}) => ({ slug: "fixture-existing", title: "Fixture existing article", tags: "Ontario, Automated Article", createdAt: new Date(at), published: 1, publishedAt: new Date(at), ...extra });
+  it("does not let last Wednesday's recovery cancel Monday's scheduled article", () => {
+    expect(recentAutomatedPost([published("2026-12-02T18:54:05Z")], monday)).toBeUndefined();
+  });
+  it("counts only actual published articles in the current Monday 14:00 UTC period", () => {
+    const oldCreation = published("2026-12-07T14:00:00Z", { createdAt: new Date("2026-01-01") });
+    expect(recentAutomatedPost([oldCreation], tuesday)).toBe(oldCreation);
+    expect(recentAutomatedPost([published("2026-12-07T13:59:59Z")], tuesday)).toBeUndefined();
+  });
+  it.each([
+    ["a draft", { published: 0 }],
+    ["future publication", { publishedAt: new Date("2026-12-09T00:00:00Z") }],
+    ["invalid publication", { publishedAt: new Date("invalid") }],
+    ["missing publication", { publishedAt: null }],
+    ["wrong exact tag", { tags: "Not Automated Article" }],
+  ])("does not count %s", (_label, extra) => {
+    expect(recentAutomatedPost([published("2026-12-08T10:00:00Z", extra)], tuesday)).toBeUndefined();
+  });
+  it("keeps Sunday and Monday before 14:00 in the previous publication period", () => {
+    const wednesday = published("2026-12-02T18:54:05Z");
+    expect(recentAutomatedPost([wednesday], new Date("2026-12-07T13:59:59Z"))).toBe(wednesday);
+    expect(recentAutomatedPost([wednesday], new Date("2026-12-06T15:00:00Z"))).toBe(wednesday);
+  });
+  it("continues the actual workflow when only the prior week's recovery exists", async () => {
+    const h = harness();
+    h.deps.now = () => monday;
+    h.claim.run.startedAt = monday;
+    h.claim.run.runKey = "weekly:2026-12-07";
+    vi.mocked(h.deps.listPosts).mockResolvedValue([published("2026-12-02T18:54:05Z")]);
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "progress_saved", phase: "research" });
+    expect(h.claim.complete).not.toHaveBeenCalled();
   });
 });
