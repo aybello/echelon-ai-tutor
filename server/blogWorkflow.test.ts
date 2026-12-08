@@ -470,6 +470,22 @@ describe("durable blog workflow", () => {
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
     expect(h.deps.submit).toHaveBeenCalledOnce();
   });
+  it.each(["plan-submit", "draft-submit", "review-submit"] as const)("rejects completed %s without Max confirmation before any resumable checkpoint", async phase => {
+    const h = harness({ phase, revision: 0, topic, research, article: article() });
+    vi.mocked(h.deps.submit).mockResolvedValue({ id: "resp_sparse", status: "completed", model: "gpt-6.2-astra" });
+    vi.mocked(h.claim.checkpoint).mockImplementationOnce(async () => {})
+      .mockRejectedValueOnce(new Error("Temporary checkpoint outage"));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.claim.checkpoint).toHaveBeenCalledOnce();
+    expect(h.progress.responseId).toBe("resp_sparse");
+    expect(h.progress.providerReceipts?.[0]).toMatchObject({ status: "completed", model: "gpt-6.2-astra", effort: null });
+    expect(h.claim.fail).toHaveBeenCalledOnce();
+    expect(h.claim.retry).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
+    expect(h.deps.retrieve).not.toHaveBeenCalled();
+    expect(h.deps.submit).toHaveBeenCalledOnce();
+  });
   it("stops on a nonterminal routing contradiction before a later poll can erase it", async () => {
     const crash = harness({ phase: "draft-submit", revision: 0, topic, research });
     vi.mocked(crash.deps.submit).mockResolvedValue({ id: "resp_wrong", status: "queued", model: "fixture-other", reasoning: { effort: "high" } });

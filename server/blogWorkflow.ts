@@ -52,7 +52,8 @@ function retainProviderReceipt(progress: BlogProgress, response: BlogModelRespon
   }].slice(-6);
 }
 function assertObservedRoute(response: BlogModelResponse) {
-  if ((response.model !== undefined && response.model !== "gpt-6.2-astra")
+  if ((response.status === "completed" && (response.model !== "gpt-6.2-astra" || response.reasoning?.effort !== "max"))
+    || (response.model !== undefined && response.model !== "gpt-6.2-astra")
     || (response.reasoning?.effort != null && response.reasoning.effort !== "max"))
     throw new BlogProviderError("routing_mismatch");
 }
