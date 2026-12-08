@@ -271,7 +271,7 @@ export async function runCommand(command, args, {
   const log = createWriteStream(logPath, { flags: "wx", mode: 0o600 });
   return new Promise(resolve => {
     let tail = Buffer.alloc(0), bytes = 0, timedOut = false, outputLimited = false, error = null;
-    let timer, killTimer, stopping = false, childClosed = false, settled = false;
+    let timer, killTimer, stopping = false, settled = false;
     const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
     const groupExists = () => {
       try { process.kill(-child.pid, 0); return true; } catch { return false; }
@@ -281,12 +281,23 @@ export async function runCommand(command, args, {
       settled = true;
       clearTimeout(timer);
       clearTimeout(killTimer);
-      const complete = () => resolve({ exitCode: child.exitCode, signal: child.signalCode, timedOut, outputLimited, error, bytes, tail: tail.toString("utf8"), logPath });
+      let completed = false, flushTimer;
+      const complete = () => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(flushTimer);
+        resolve({ exitCode: child.exitCode, signal: child.signalCode, timedOut, outputLimited, error, bytes, tail: tail.toString("utf8"), logPath });
+      };
       // A failed stream never emits finish; do not strand the audit on EEXIST,
       // ENOSPC or a write error after its child has already been cleaned up.
       if (log.destroyed) complete();
       else {
         log.once("error", complete);
+        flushTimer = setTimeout(() => {
+          error ??= "Log flush exceeded cleanup deadline; partial evidence only";
+          log.destroy();
+          complete();
+        }, 250);
         log.end(complete);
       }
     };
@@ -297,9 +308,10 @@ export async function runCommand(command, args, {
       killTimer = setTimeout(() => {
         try { process.kill(-child.pid, "SIGKILL"); } catch { /* Already closed. */ }
         killTimer = undefined;
-        // The leader may have exited before a worker ignored SIGTERM. Do not
-        // let the next audit command start while that worker is still alive.
-        if (childClosed) finish();
+        // Escaped process groups may retain the captured pipe descriptors.
+        // Settlement cannot depend on close, which waits for their EOF.
+        child.stdout.destroy(); child.stderr.destroy();
+        finish();
       }, 2000);
     };
     log.on("error", err => {
@@ -311,6 +323,7 @@ export async function runCommand(command, args, {
     });
     timer = setTimeout(() => { timedOut = true; stop(); }, timeoutMs);
     const collect = chunk => {
+      if (settled) return;
       bytes += chunk.length;
       if (bytes > maxOutputBytes) {
         if (!outputLimited) { outputLimited = true; stop(); }
@@ -327,7 +340,6 @@ export async function runCommand(command, args, {
     child.stdout.on("data", collect); child.stderr.on("data", collect);
     child.on("error", err => { error = `${err.code ?? "spawn"}: ${err.message}`; });
     child.on("close", (exitCode, signal) => {
-      childClosed = true;
       // The leader closing does not prove its process group is empty. Preserve
       // timeout escalation for descendants that ignore SIGTERM and detach stdio.
       if (stopping && killTimer && groupExists()) return;

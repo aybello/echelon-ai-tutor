@@ -157,8 +157,8 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
       // The provider returned an ID. Persist it before any deadline/error path;
       // recovery can then poll the same response rather than lose or rebill it.
       receivedResponseProgress = structuredClone(p);
-      await claim.checkpoint(receivedResponseProgress);
       assertObservedRoute(response);
+      await claim.checkpoint(receivedResponseProgress);
     } else if (p.phase.endsWith("-poll")) {
       if (!p.responseId) throw new Error("Missing pending blog response");
       const response = await deps.retrieve(p.responseId, controller.signal);

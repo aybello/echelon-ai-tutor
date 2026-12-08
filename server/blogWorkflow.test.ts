@@ -471,6 +471,16 @@ describe("durable blog workflow", () => {
     expect(h.deps.submit).toHaveBeenCalledOnce();
   });
   it("stops on a nonterminal routing contradiction before a later poll can erase it", async () => {
+    const crash = harness({ phase: "draft-submit", revision: 0, topic, research });
+    vi.mocked(crash.deps.submit).mockResolvedValue({ id: "resp_wrong", status: "queued", model: "fixture-other", reasoning: { effort: "high" } });
+    vi.mocked(crash.claim.checkpoint).mockImplementationOnce(async () => {})
+      .mockRejectedValueOnce(new Error("Temporary checkpoint outage"));
+    expect(await advanceBlogWorkflow(crash.deps)).toMatchObject({ action: "failed" });
+    expect(crash.claim.checkpoint).toHaveBeenCalledOnce();
+    expect(crash.claim.fail).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ responseId: "resp_wrong" }));
+    expect(crash.claim.retry).not.toHaveBeenCalled();
+    expect(await advanceBlogWorkflow(crash.deps)).toMatchObject({ action: "idle" });
+    expect(crash.deps.retrieve).not.toHaveBeenCalled();
     const h = harness({ phase: "review-poll", revision: 0, topic, research, article: article(), responseId: "resp_test" });
     vi.mocked(h.deps.retrieve).mockResolvedValueOnce({ id: "resp_test", status: "in_progress", model: "gpt-6.2-astra", reasoning: { effort: "high" } })
       .mockResolvedValueOnce(completed({ approved: true, issues: [] }));
