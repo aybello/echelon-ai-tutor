@@ -12,7 +12,7 @@ function article(): GeneratedArticle {
     metaTitle: "Ontario Exam Result Validity: An Operator Guide", metaDescription: "Learn how to record exam results, verify current Ontario requirements and build a practical preparation plan for your next operator certification step.", tags: ["Ontario", "Operators", "Certification"] };
 }
 const research = topic.sources.map(source => ({ source, text: "Official certification guidance ".repeat(40) }));
-function completed(value: unknown) { return { id: "resp_test", status: "completed" as const, model: "gpt-6.2-astra", reasoning: { effort: "max" }, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(value) }] }] }; }
+function completed(value: unknown, id = "resp_test") { return { id, status: "completed" as const, model: "gpt-6.2-astra", reasoning: { effort: "max" }, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(value) }] }] }; }
 function harness(initial: BlogProgress = { phase: "topic", revision: 0 }) {
   let progress = structuredClone(initial);
   let ended = false;
@@ -40,7 +40,7 @@ describe("durable blog workflow", () => {
     const draft = article();
     draft.content += topic.sources.map(source => `<p><a href="${source.url}">Official source</a></p>`).join("");
     const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
-    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft, "resp_original"));
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "progress_saved", phase: "review-submit" });
     expect(h.progress.revision).toBe(0);
     expect(h.deps.submit).not.toHaveBeenCalled();
@@ -86,7 +86,7 @@ describe("durable blog workflow", () => {
       : draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
     const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
     vi.mocked(h.deps.listPosts).mockResolvedValue([{ slug: "duplicate-fixture", title: draft.title, tags: null, createdAt: NOW }]);
-    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft, "resp_original"));
     const result = await advanceBlogWorkflow(h.deps);
     const next = await advanceBlogWorkflow(h.deps);
     expect({ result, next, submissions: vi.mocked(h.deps.submit).mock.calls.length }).toMatchObject({
@@ -119,7 +119,7 @@ describe("durable blog workflow", () => {
     draft.content = defect === "missing" ? draft.content.replace(/<a\b[^>]*>(.*?)<\/a>/g, "$1")
       : draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
     const h = harness({ phase: "draft-poll", revision: 0, topic, research, responseId: "resp_original" });
-    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft, "resp_original"));
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ ok: true, action: "progress_saved", phase: "draft-submit" });
     expect(h.progress).toMatchObject({ phase: "draft-submit", revision: 1, article: draft,
       issues: ["Generated article must use at least two approved internal links and no invented routes"] });
@@ -155,7 +155,7 @@ describe("durable blog workflow", () => {
   it("fails closed if the revised draft still has invalid internal links", async () => {
     const draft = article(); draft.content = draft.content.replace(topic.internalLinks[0].href, "/invented-fixture-route");
     const h = harness({ phase: "draft-poll", revision: 1, topic, research, article: article(), responseId: "resp_revision" });
-    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft));
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed(draft, "resp_revision"));
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ ok: false, action: "failed" });
     expect(h.claim.fail).toHaveBeenCalledOnce();
     expect(h.progress.responseId).toBe("resp_revision");
@@ -163,7 +163,7 @@ describe("durable blog workflow", () => {
   });
   it("does not allocate another revision after the independent reviewer rejects a link-repaired draft", async () => {
     const h = harness({ phase: "review-poll", revision: 1, topic, research, article: article(), responseId: "resp_review" });
-    vi.mocked(h.deps.retrieve).mockResolvedValue(completed({ approved: false, issues: ["Unsupported claim remains."] }));
+    vi.mocked(h.deps.retrieve).mockResolvedValue(completed({ approved: false, issues: ["Unsupported claim remains."] }, "resp_review"));
     expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
     expect(h.progress.responseId).toBe("resp_review");
     expect(h.deps.submit).not.toHaveBeenCalled(); expect(h.claim.publish).not.toHaveBeenCalled();
@@ -448,6 +448,38 @@ describe("durable blog workflow", () => {
     expect(h.progress.responseId).toBe("resp_test");
     expect(h.deps.submit).toHaveBeenCalledOnce();
     expect(h.claim.publish).not.toHaveBeenCalled();
+  });
+  it("rejects approval belonging to another provider response without replacing the saved ID", async () => {
+    const h = harness({ phase: "review-poll", revision: 0, topic, research, article: article(), responseId: "resp_expected" });
+    vi.mocked(h.deps.retrieve).mockResolvedValue({ ...completed({ approved: true, issues: [] }), id: "resp_other" });
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.progress.responseId).toBe("resp_expected");
+    expect(h.progress.approved).not.toBe(true);
+    expect(h.claim.retry).not.toHaveBeenCalled();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+    expect(h.deps.submit).not.toHaveBeenCalled();
+  });
+  it.each(["queued", "completed"] as const)("retains a %s submit ID but stops an explicit wrong route", async status => {
+    const h = harness({ phase: "draft-submit", revision: 0, topic, research });
+    vi.mocked(h.deps.submit).mockResolvedValue({ id: "resp_returned", status, model: "fixture-other", reasoning: { effort: "high" } });
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.progress).toMatchObject({ phase: "draft-poll", responseId: "resp_returned", providerReceipts: [{ model: "fixture-other", effort: "high" }] });
+    expect(h.progress.submissionPending).toBeUndefined();
+    expect(h.claim.retry).not.toHaveBeenCalled();
+    expect(h.deps.retrieve).not.toHaveBeenCalled();
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
+    expect(h.deps.submit).toHaveBeenCalledOnce();
+  });
+  it("stops on a nonterminal routing contradiction before a later poll can erase it", async () => {
+    const h = harness({ phase: "review-poll", revision: 0, topic, research, article: article(), responseId: "resp_test" });
+    vi.mocked(h.deps.retrieve).mockResolvedValueOnce({ id: "resp_test", status: "in_progress", model: "gpt-6.2-astra", reasoning: { effort: "high" } })
+      .mockResolvedValueOnce(completed({ approved: true, issues: [] }));
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "failed" });
+    expect(h.progress.providerReceipts?.[0].effort).toBe("high");
+    expect(await advanceBlogWorkflow(h.deps)).toMatchObject({ action: "idle" });
+    expect(h.deps.retrieve).toHaveBeenCalledOnce();
+    expect(h.claim.publish).not.toHaveBeenCalled();
+    expect(h.claim.retry).not.toHaveBeenCalled();
   });
   it("uses one week key over UTC week rollover", () => {
     expect(blogRunKey(new Date("2026-10-04T23:59:59Z"))).toBe("weekly:2026-09-28");

@@ -51,6 +51,11 @@ function retainProviderReceipt(progress: BlogProgress, response: BlogModelRespon
     effort: response.reasoning?.effort ?? known?.effort ?? null,
   }].slice(-6);
 }
+function assertObservedRoute(response: BlogModelResponse) {
+  if ((response.model !== undefined && response.model !== "gpt-6.2-astra")
+    || (response.reasoning?.effort != null && response.reasoning.effort !== "max"))
+    throw new BlogProviderError("routing_mismatch");
+}
 const CALLBACK_BUDGET_MS = 23_000;
 const RUN_MAX_AGE_MS = 30 * 60_000;
 const failurePhases: readonly BlogPhase[] = ["topic", "plan-submit", "plan-poll", "research", "draft-submit", "draft-poll", "review-submit", "review-poll", "publish"];
@@ -153,11 +158,14 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
       // recovery can then poll the same response rather than lose or rebill it.
       receivedResponseProgress = structuredClone(p);
       await claim.checkpoint(receivedResponseProgress);
+      assertObservedRoute(response);
     } else if (p.phase.endsWith("-poll")) {
       if (!p.responseId) throw new Error("Missing pending blog response");
       const response = await deps.retrieve(p.responseId, controller.signal);
+      if (response.id !== p.responseId) throw new BlogProviderError("invalid_response_id");
       retainProviderReceipt(p, response);
       providerObserved = true;
+      assertObservedRoute(response);
       if (response.status === "queued" || response.status === "in_progress") {
         await claim.save(p);
         return { ok: true, action: "waiting_for_model", phase: p.phase };
@@ -208,10 +216,11 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
   } catch (error) {
     // Submission uncertainty must never start another paid response blindly.
     // Polling and source reads are safe to retry; failed submissions require inspection.
-    const retryable = Boolean(receivedResponseProgress) || (safeReadPhase &&
+    const terminalProviderFailure = error instanceof BlogProviderError;
+    const retryable = !terminalProviderFailure && (Boolean(receivedResponseProgress) || (safeReadPhase &&
       error instanceof OutboundError &&
       ["timeout", "cancelled", "network", "http"].includes(error.kind) &&
-      (!error.status || [429, 500, 502, 503, 504].includes(error.status)));
+      (!error.status || [429, 500, 502, 503, 504].includes(error.status))));
     const failure = safeBlogFailure(error, p.phase, Boolean(run.progress.submissionPending) && !submissionAttempted);
     // Only this live pre-transport credential failure proves no request was sent.
     // Keep the uncertain marker and terminal failure; recovery policy is unchanged.
