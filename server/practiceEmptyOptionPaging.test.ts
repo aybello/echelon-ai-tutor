@@ -218,6 +218,23 @@ describe("practice eligible paging through the real router", () => {
     expect(pages.every(q => q.limit! <= 51)).toBe(true);
   });
 
+  it("keeps mapped OIT wastewater out of fixed preview pages without changing full access", async () => {
+    useBank([question(1600, { bankKey: "oit", module: "Secondary & Biological Treatment" }),
+      question(1611, { bankKey: "oit", module: "Secondary & Biological Treatment" }),
+      question(1700, { bankKey: "oit", module: "Math & Calculations" }),
+      question(1701, { bankKey: "oit", module: "Hydraulics" })]);
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    const preview = await caller.getRandomQuestions({ bankKey: "oit", limit: 50 });
+    expect(preview.questions.map(q => q.id)).toEqual([1600, 1701]);
+    expect(preview).toMatchObject({ locked: true, total: 2, hasMore: false });
+    const exhausted = await caller.getRandomQuestions({ bankKey: "oit", limit: 50, excludeIds: [1600, 1701] });
+    expect(exhausted).toMatchObject({ locked: true, questions: [], total: 2, hasMore: false });
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(true);
+    const full = await caller.getRandomQuestions({ bankKey: "oit", limit: 50 });
+    expect(full.questions.map(q => q.id)).toEqual([1600, 1611, 1700, 1701]);
+    expect(full).toMatchObject({ locked: false, total: 4 });
+  });
+
   it("preserves the 50-question request cap with only one lookahead row", async () => {
     useBank(Array.from({ length: 52 }, (_, i) => question(i + 1)));
     const result = await caller.getRandomQuestions({ bankKey: "class1-water", limit: 50 });
