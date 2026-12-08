@@ -64,16 +64,19 @@ type PreviewQuestionRow = {
 };
 
 /**
- * The historical Ontario Water OIT bank contains one cross-stream wastewater
- * module. Keep that material available to paid/full-bank learners, but do not
- * use it in the deliberately labelled Water OIT sales preview.
+ * The Ontario Water OIT bank retains historical wastewater modules and the
+ * approved wastewater expansion mapped to question numbers 1601–1700 by
+ * scripts/exam-bank-expansion-release.mjs. Keep those rows for full access,
+ * but exclude them from the deliberately labelled Water OIT sales preview.
  */
-export function previewRowsForBank<T extends { module: string }>(
+export function previewRowsForBank<T extends { module: string; questionNum?: number }>(
   rows: T[],
   bankKey: string,
 ): T[] {
   if (bankKey !== "oit") return rows;
-  return rows.filter(row => !/wastewater|sewage|collection system/i.test(row.module));
+  return rows.filter(row =>
+    !/wastewater|sewage|collection system/i.test(row.module) &&
+    !(row.questionNum !== undefined && row.questionNum >= 1601 && row.questionNum <= 1700));
 }
 
 /**
