@@ -5,7 +5,7 @@
 import { useState, useRef, useEffect, useCallback, useContext } from "react";
 import { Question, HistoryEntry } from "@/lib/questionTypes";
 import { trpc } from "@/lib/trpc";
-import { getTutorFailureMessage, isTutorAllowanceMessage, isTutorDismissKey, isTutorPurchasePrompt, withoutTutorErrors } from "@/lib/tutorInteraction";
+import { getTutorDraftError, getTutorFailureMessage, isTutorAllowanceMessage, isTutorDismissKey, isTutorPurchasePrompt, withoutTutorErrors } from "@/lib/tutorInteraction";
 import type { TutorDisplayMessage } from "@/lib/tutorInteraction";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { createPortal } from "react-dom";
@@ -63,6 +63,7 @@ export default function AITutor({
     unitsCompleted: messages.filter((message) => message.role === "user").length,
   });
   const [input, setInput] = useState("");
+  const [draftError, setDraftError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [lastUserMsg, setLastUserMsg] = useState<string | null>(null);
   const chatRef = useRef<HTMLDivElement>(null);
@@ -155,6 +156,9 @@ export default function AITutor({
     retry = false,
   ) => {
     if (!userMsg.trim() || loading) return;
+    const validationError = getTutorDraftError(userMsg);
+    setDraftError(validationError);
+    if (validationError) return;
     if (!retry) setInput("");
     // Retry reuses the failed learner turn already in the transcript. Only a
     // fresh send appends a turn; identical deliberate questions stay distinct.
@@ -570,6 +574,7 @@ export default function AITutor({
         </div>
       </div>
 
+      {draftError && <p role="alert" style={{ margin: 0, padding: "8px 16px", color: "#B91C1C", fontSize: 12 }}>{draftError}</p>}
       {/* Input area */}
       <div className="ai-tutor-composer"
         style={{
@@ -582,7 +587,7 @@ export default function AITutor({
       >
         <input
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => { setInput(e.target.value); setDraftError(null); }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) sendMessage(input);
           }}

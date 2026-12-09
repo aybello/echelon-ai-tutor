@@ -391,3 +391,26 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
     } finally { await fixture.close(); }
   });
 });
+
+for (const phone of [false, true]) it(`preserves overlong inline mock draft and accepts the exact schema boundary — ${phone ? "phone" : "desktop"}`, async () => {
+  const fixture = await setup(phone); const { page } = fixture;
+  try {
+    await openTutor(page);
+    const box = card(page).getByPlaceholder("Ask a follow-up question…");
+    const long = "x".repeat(2_001);
+    await box.fill(long);
+    await card(page).getByRole("button", { name: "Send", exact: true }).click();
+    expect(await box.inputValue(), "overlong draft must remain editable").toBe(long);
+    await browserExpect(card(page).getByRole("alert")).toContainText("2,000");
+    await box.press("Enter");
+    expect(await tutorRequests(page)).toHaveLength(1);
+    await box.fill("y".repeat(2_000));
+    await card(page).getByRole("button", { name: "Send", exact: true }).click();
+    await browserExpect(card(page).getByText("Synthetic reply 1 for question 731", { exact: true })).toBeVisible();
+    const requests = await tutorRequests(page);
+    expect(requests).toHaveLength(2);
+    for (const request of requests) expect(() => chatSchema.parse(request)).not.toThrow();
+    expect(requests[1].messages.at(-1).content).toBe("y".repeat(2_000));
+    expect(requests[1].messages.some((message: any) => message.content === long)).toBe(false);
+  } finally { await fixture.close(); }
+});
