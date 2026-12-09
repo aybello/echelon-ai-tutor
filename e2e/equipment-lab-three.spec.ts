@@ -164,3 +164,24 @@ test("upgraded lab controls restore the complete model and stage selection opens
   await expect(page.getByRole("button", { name: "Cutaway", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: "Scraper Arms", exact: true })).toBeVisible();
 });
+
+for (const width of [320, 390, 1280]) {
+  test(`Diagram hotspot stays clickable below wrapped controls at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto("/equipment-lab");
+    await awaitUsableLabMode(page);
+    await page.getByRole("button", { name: "Diagram view", exact: true }).click();
+    const module = page.locator('section[aria-label="Interactive circular clarifier learning module"]');
+    await module.locator('g[role="button"][aria-label="Sludge hopper"]').click();
+    await expect(module.getByRole("heading", { name: "Sludge Hopper", exact: true })).toBeVisible();
+    for (const [on, off] of [["Flow animation on", "Flow animation off"], ["Water shown", "Water hidden"], ["Solids shown", "Solids hidden"]]) {
+      await module.getByRole("button", { name: on, exact: true }).click();
+      await expect(module.getByRole("button", { name: off, exact: true })).toHaveAttribute("aria-pressed", "false");
+      await module.getByRole("button", { name: off, exact: true }).click();
+      await expect(module.getByRole("button", { name: on, exact: true })).toHaveAttribute("aria-pressed", "true");
+    }
+    expect(errors).toEqual([]);
+  });
+}
