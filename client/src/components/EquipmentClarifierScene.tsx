@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame, type ThreeEvent } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import {
@@ -124,6 +124,16 @@ function FlowParticles({
   );
 }
 
+/** Keep Html's secondary React root on one host for the lifetime of a label.
+ * Fiber connects pointer events after the first frame. Letting Html follow that
+ * changing target recreates roots on the same element during a fast teardown.
+ */
+function ClarifierLabel(props: ComponentProps<typeof Html>) {
+  const gl = useThree(state => state.gl);
+  const [portal] = useState(() => ({ current: gl.domElement.parentElement! }));
+  return <Html {...props} portal={portal} />;
+}
+
 function PortLabel({
   position,
   color,
@@ -134,7 +144,7 @@ function PortLabel({
   children: React.ReactNode;
 }) {
   return (
-    <Html
+    <ClarifierLabel
       center
       position={position}
       zIndexRange={[8, 0]}
@@ -146,7 +156,7 @@ function PortLabel({
       >
         {children}
       </span>
-    </Html>
+    </ClarifierLabel>
   );
 }
 
@@ -517,7 +527,7 @@ export default function EquipmentClarifierScene({
       )}
       {exploded &&
         CLARIFIER_PARTS.map((part, i) => (
-          <Html
+          <ClarifierLabel
             key={part.id}
             center
             position={
@@ -544,7 +554,7 @@ export default function EquipmentClarifierScene({
             >
               {String(i + 1).padStart(2, "0")}
             </span>
-          </Html>
+          </ClarifierLabel>
         ))}
     </>
   );

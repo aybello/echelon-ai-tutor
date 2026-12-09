@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getTutorDraftError,
   getTutorFailureMessage,
   isTutorAllowanceMessage,
   isTutorDismissKey,
@@ -80,4 +81,12 @@ describe("a used-up allowance is a purchase moment, not a retry", () => {
     expect(isTutorAllowanceMessage(noAccess)).toBe(false);
     expect(isTutorPurchasePrompt(noAccess)).toBe(false);
   });
+});
+
+it("validates the existing UTF-16 message boundary without trimming or truncating", () => {
+  expect(getTutorDraftError("x".repeat(2_000))).toBeNull();
+  expect(getTutorDraftError("x".repeat(2_001))).toContain("2,000");
+  expect(getTutorDraftError("😀".repeat(1_000))).toBeNull();
+  expect(getTutorDraftError("😀".repeat(1_001))).toContain("2,000");
+  expect(getTutorDraftError(" ".repeat(2_001))).toContain("2,000");
 });
