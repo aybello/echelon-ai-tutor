@@ -80,7 +80,7 @@ export default function ClarifierLab({ onStudyLink }: ClarifierLabProps) {
           </div>
 
           <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[radial-gradient(circle_at_50%_15%,#183b5a_0%,#091522_48%,#050b12_100%)]">
-            <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(120deg,transparent,rgba(125,211,252,.08),transparent)]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(120deg,transparent,rgba(125,211,252,.08),transparent)]" />
             <svg viewBox="0 0 640 430" className="block h-auto w-full" role="img" aria-label="Interactive circular clarifier illustration">
               <defs>
                 <radialGradient id="clarifier-water" cx="50%" cy="40%" r="65%">
@@ -202,7 +202,7 @@ export default function ClarifierLab({ onStudyLink }: ClarifierLabProps) {
               )}
             </svg>
 
-            <div className="absolute bottom-3 left-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 p-3">
               <button onClick={() => setFlowing((value) => !value)} aria-pressed={flowing} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold ${flowing ? "border-emerald-400/60 bg-emerald-500/15 text-emerald-200" : "border-slate-600 bg-slate-900/80 text-slate-300"}`}>
                 <CirclePlay size={14} /> {flowing ? "Flow animation on" : "Flow animation off"}
               </button>
