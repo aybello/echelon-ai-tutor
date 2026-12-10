@@ -38,6 +38,15 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
 | Ohio (OH) | built | built | built | built | **4/4.** Ohio EPA fields: Water Supply / Water Distribution / Water Reclamation / Wastewater Collection (OAC 3745-7; WPI/ABC exams). Built as state-labeled banks with OH rules modules. |
 | North Carolina (NC) | built | built | built | built | **4/4.** WW-1…4 treatment + CS-1…4 collection (15A NCAC 08G); DW treatment + distribution (15A NCAC 18D). State-specific NTK. |
+| Alaska (AK) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Uses WPI/ABC standardized exams since 2005 (all 4 streams). Covered by shared `abc-*` banks. |
+| South Carolina (SC) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | SCECB adopted WPI 2025 standardized exams (water treatment, distribution, biological wastewater Class D–A). Shared `abc-*`. |
+| Arizona (AZ) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | ADEQ uses WPI/ABC exams. Shared `abc-*`. |
+| Montana (MT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ uses ABC standardized exams. Shared `abc-*`. |
+| Washington (WA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | ABC develops all WA waterworks exams; WA wastewater also ABC. Shared `abc-*`. |
+| New Jersey (NJ) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NJDEP licenses T/W/S/C via PSI on ABC Need-to-Know content (N.J.A.C. 7:10A training separate). Shared `abc-*`; NJ training/rules are a later supplement. |
+| Virginia (VA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPOR Class 1–4 map to ABC national exam (accepts ABC exam scores). Shared `abc-*`; VA class mapping is a later supplement. |
+| Michigan (MI) | todo (state) | todo (state) | todo (state) | n/a | **State-specific** (EGLE): DW Distribution / Limited & Complete Treatment / Level 5; municipal wastewater Class A–D (Class A/B are essay). No separate collection license. Build MC banks (WWT best for C/D). |
+| Illinois (IL) | built | built | built | built | **Effectively 4/4.** `il-water-supply` is a combined treatment+distribution cert (Part 681 — IL issues no distribution-only cert), so it covers WT and WD; `il-wastewater-treatment` (Class 1–4) + `il-wastewater-collection` (Part 380). |
 | North Dakota (ND) | — | built | — | — | WD built. SG-WT treatment source was 503 (site down) — retry. WWT + collection pending. |
 | Louisiana (LA) | — | built | — | — | WD built. NTK treatment/wastewater PDFs returned 403 — find alternate public source. |
 

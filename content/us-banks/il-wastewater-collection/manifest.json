@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "il-wastewater-collection",
+  "state": "IL",
+  "stream": "wastewater-collection",
+  "label": "Wastewater Collection System Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Illinois Wastewater Collection System Operator certification, organized by the IEPA framework (35 Ill. Adm. Code Part 380) plus general operator practice. Not an official IEPA exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 44,
+  "sha256": "da6b024222b56adfc7d3a0519b63c07758a7be56d1fc82688e9dde4c8ee85d5a",
+  "modules": {
+    "Illinois collection operator certification rules": 18,
+    "Collection system components and pipe materials": 26,
+    "Gravity sewers, slope and flow": 28,
+    "Manholes and appurtenances": 16,
+    "Lift stations and pumps": 34,
+    "Force mains": 18,
+    "Cleaning and maintenance": 22,
+    "Inspection, CCTV and condition assessment": 18,
+    "Infiltration and inflow": 18,
+    "Odor, corrosion and hydrogen sulfide control": 18,
+    "Safety and confined space": 21,
+    "Administration, records and regulations": 13
+  },
+  "difficulty": {
+    "easy": 67,
+    "medium": 155,
+    "hard": 28
+  },
+  "topics": {
+    "Illinois collection operator certification rules": 18,
+    "Collection system components and pipe materials": 22,
+    "Gravity sewers, slope and flow": 18,
+    "Manholes and appurtenances": 14,
+    "Lift stations and pumps": 22,
+    "Force mains": 12,
+    "Cleaning and maintenance": 20,
+    "Inspection, CCTV and condition assessment": 16,
+    "Infiltration and inflow": 14,
+    "Odor, corrosion and hydrogen sulfide control": 16,
+    "Safety and confined space": 21,
+    "Administration, records and regulations": 13,
+    "Collection system components and pipe materials calculations": 4,
+    "Gravity sewers, slope and flow calculations": 10,
+    "Manholes and appurtenances calculations": 2,
+    "Lift stations and pumps calculations": 12,
+    "Force mains calculations": 6,
+    "Cleaning and maintenance calculations": 2,
+    "Inspection, CCTV and condition assessment calculations": 2,
+    "Infiltration and inflow calculations": 4,
+    "Odor, corrosion and hydrogen sulfide control calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 44,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 206,
+      "longestRate": 0.23786407766990292,
+      "shortestRate": 0.16019417475728157,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
