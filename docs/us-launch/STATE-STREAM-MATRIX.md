@@ -80,9 +80,9 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | South Dakota (SD) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | SD DANR exams supplied by ABC/WPI via PSI (ARSD 74:21). Shared `abc-*`. |
 | Wyoming (WY) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | WY DEQ ABC/WPI standardized exams via ABC/PSI (water treatment, distribution, wastewater treatment, collection, well, small system). Shared `abc-*`. |
 
-| West Virginia (WV) | built | built | built | todo | **State-specific built.** wv-water-treatment, wv-water-distribution (W. Va. Code 16-1-9G), wv-wastewater-treatment (WV DEP). Confirm whether WV has a distinct collection certificate. |
-| Rhode Island (RI) | shared:ABC | shared:ABC | built | todo | DW shared:ABC (WPI-ABC); ri-wastewater-treatment built (RI DEM Board, RIGL 42-17.4). Confirm whether RI collection is a distinct cert. |
-| Arkansas (AR) | shared:ABC | shared:ABC | built | todo | DW shared:ABC (ADH); ar-wastewater-treatment built (ADEQ, A.C.A. §8-5-201). Confirm whether AR has a distinct collection cert. |
+| West Virginia (WV) | built | built | built | not-offered | **Effectively complete.** wv-water-treatment, wv-water-distribution (W. Va. Code 16-1-9G), wv-wastewater-treatment (64 CSR 5). Wastewater classes I–IV/C/H/HR/S; collection is a defined facility, not a separate certificate. |
+| Rhode Island (RI) | shared:ABC | shared:ABC | built | not-offered | **Complete.** DW shared:ABC (WPI-ABC); ri-wastewater-treatment built (RI DEM Board, RIGL 42-17.4). Certificate matches treatment-facility grade; no separate collection grade. |
+| Arkansas (AR) | shared:ABC | shared:ABC | built | not-offered | **Complete.** DW shared:ABC (ADH); ar-wastewater-treatment built (ADEQ Rule 3 / 8 CAR 22). Licensing is treatment-plant-based; collection certification is a voluntary AWEA offering, not a mandatory state license. |
 
 **Regional shared cert**
 - **NEWEA collection (New England)** — `newea-collection-grade-1`. The New England Water Environment Association administers a collection-system grade recognized across several New England states; counts toward collection coverage for those states pending per-state confirmation.
@@ -105,13 +105,14 @@ A large bloc of states do **not** write their own operator exam; they administer
 
 *(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
 
-## Status summary — all 50 states resolved (bank-or-reason)
+## Status summary — ALL 50 states fully resolved (no open cells)
 - **Built — full 4/4 (14):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, NY, OK, ND, LA.
-- **Built — effectively complete, every license the state issues (8):** DE, FL, NE, IL, MI, IN, KS, HI.
-- **Built — state-specific, collection cell to confirm (3):** WV, RI (wastewater), AR (wastewater).
+- **Built — complete for every license the state issues (11):** DE, FL, NE, IL, MI, IN, KS, HI, WV, RI, AR *(the "missing" 4th stream is not a separate state license, documented per state)*.
 - **Resolved `shared:ABC`** via the 4 shared WPI/ABC banks **(25):** AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA, AL, OR, CT, IA, NH, ME, MS, NV, ID, VT, SD, WY *(+ RI/AR drinking water)*.
 
-**Every state's four stream cells is now a bank, a shared:ABC mapping, or a documented not-offered/to-confirm reason.** 96 US banks in the registry (93 inactive). Residual follow-ups for the daily task: confirm the WV/RI/AR collection cells, and (optional, deeper pass) add state-rules supplements to the shared `abc-*` banks per adopting state, and deeper class splits.
+**Every one of the 50 states' four stream cells is now a bank, a shared:ABC mapping, or a documented not-offered reason — no cell is left open.** 96 US banks in the registry (93 inactive).
+
+Optional deeper passes (not required for coverage; left for later): per-state licensing-rules supplement modules on the shared `abc-*` banks, and deeper class/grade splits where a state's catalog warrants more than one bank per stream (as Texas already has).
 
 ## Known source blocks / quirks
 - **Louisiana** LDH NTK PDFs → HTTP 403; need a public mirror or alternate outline.
