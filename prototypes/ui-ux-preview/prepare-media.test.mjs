@@ -63,8 +63,18 @@ const releasedCourseFiles = [
   "ceu-sludge-digestion-cover_e063766d.jpg",
   "ceu-sludge-thickening-cover_49d477d1.jpg",
 ];
+const trainingPosterFiles = [
+  "rc-harris-water-treatment_2f2a40a8.jpg",
+  "peel-water-treatment_a87c2fde.jpg",
+  "dewatering-centrifuge_50de944d.jpg",
+];
 const byStoragePath = (left, right) => left.storagePath.localeCompare(right.storagePath);
 const expectedSources = [
+  ...trainingPosterFiles.map(file => ({
+    sha: "HEAD",
+    source: `prototypes/ui-ux-preview/fixtures/training-posters/${file.replace(/_[a-f0-9]{8}(?=\.jpg$)/, "")}`,
+    storagePath: `/manus-storage/public/${file}`,
+  })),
   ...historicalPinnedFiles.map(file => ({
     sha: "7f6045098c044aea234b3788dd2df8c73f591172",
     source: `client/public/ceu-covers/${file.replace(/_[a-f0-9]{8}(?=\.jpg$)/, "")}`,
@@ -88,9 +98,9 @@ const expectedSources = [
 ].sort(byStoragePath);
 
 function assertSourceInventory(assets) {
-  assert.equal(assets.length, 45);
+  assert.equal(assets.length, 48);
   assert.equal(assets.filter(asset => asset.sha === "7f6045098c044aea234b3788dd2df8c73f591172").length, 34);
-  assert.equal(assets.filter(asset => asset.sha === "HEAD").length, 11);
+  assert.equal(assets.filter(asset => asset.sha === "HEAD").length, 14);
   assert.deepEqual(assets.map(({ sha, source, storagePath }) => ({ sha, source, storagePath })).sort(byStoragePath), expectedSources);
 }
 
