@@ -274,7 +274,7 @@ export type ExamProductKey =
   | "wpi-class1-water-coll" | "wpi-class2-water-coll" | "wpi-class3-water-coll" | "wpi-class4-water-coll"
   | "us-class1-water" | "us-class1-water-dist" | "us-texas-class-d-water"
   | "pa-class-e-water-distribution" | "pa-wastewater-collection-e4" | "fl-water-distribution-l3"
-  | "ca-wastewater-collection-csm1" | "ca-water-distribution-d1" | "ca-water-treatment-t1" | "fl-water-treatment-c" | "nm-cs1-wastewater-collection" | "pa-wastewater-treatment-part1-general" | "tx-wastewater-d" | "tx-wastewater-treatment-c" | "tx-wastewater-b" | "tx-wastewater-a" | "tx-water-c" | "tx-water-b" | "tx-water-a" | "ut-water-distribution-d1" | "la-water-distribution" | "de-wastewater-treatment" | "ky-water-treatment-surface" | "ky-water-treatment-groundwater" | "ne-water-operator-grade-iv"
+  | "ca-wastewater-collection-csm1" | "ca-water-distribution-d1" | "ca-water-treatment-t1" | "fl-water-treatment-c" | "nm-cs1-wastewater-collection" | "pa-wastewater-treatment-part1-general" | "tx-wastewater-d" | "tx-wastewater-treatment-c" | "tx-wastewater-b" | "tx-wastewater-a" | "tx-water-c" | "tx-water-b" | "tx-water-a" | "ut-water-distribution-d1" | "la-water-distribution" | "de-wastewater-treatment" | "ky-water-treatment-surface" | "ky-water-treatment-groundwater" | "ne-water-operator-grade-iv" | "nd-water-distribution" | "nm-water-distribution-ds1" | "wi-wastewater-general" | "newea-collection-grade-1"
   | "class1-water-dist" | "class2-water-dist" | "class3-water-dist" | "class4-water-dist"
   | "class1-wastewater-coll" | "class2-wastewater-coll" | "class3-wastewater-coll" | "class4-wastewater-coll";
 

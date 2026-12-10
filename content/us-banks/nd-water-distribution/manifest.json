@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nd-water-distribution",
+  "state": "ND",
+  "stream": "water-distribution",
+  "label": "North Dakota Water Distribution Operator, Grades IA, I and II (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the North Dakota water distribution and storage system operator exams at Grades IA, I and II, built on the NDDEQ primary-level study guide outline and NDAC chapter 33.1-19-01. Not an official NDDEQ exam or answer key; the guide gives subjects but no weights.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "84aab8765132393459c5c2cf0d137a4d092912d1f6f49c84df0765229e6fb9af",
+  "modules": {
+    "North Dakota certification rules": 15,
+    "Public health and water characteristics": 22,
+    "Drinking water regulations and sampling": 12,
+    "Disinfection and chlorination": 28,
+    "Cross-connection control": 12,
+    "Pipe, installation and hydraulics": 33,
+    "Valves": 11,
+    "Fire hydrants": 9,
+    "Service lines and tapping": 8,
+    "Pumps and pumping stations": 26,
+    "Reservoirs and storage": 19,
+    "Meters": 14,
+    "Safety": 18,
+    "Distribution math": 23
+  },
+  "difficulty": {
+    "easy": 73,
+    "medium": 147,
+    "hard": 30
+  },
+  "topics": {
+    "North Dakota certification rules (North Dakota Grade IA-II depth)": 15,
+    "Public health and water characteristics (North Dakota Grade IA-II depth)": 22,
+    "Drinking water regulations and sampling (North Dakota Grade IA-II depth)": 12,
+    "Disinfection and chlorination (North Dakota Grade IA-II depth)": 14,
+    "Cross-connection control (North Dakota Grade IA-II depth)": 12,
+    "Pipe, installation and hydraulics (North Dakota Grade IA-II depth)": 20,
+    "Valves (North Dakota Grade IA-II depth)": 11,
+    "Fire hydrants (North Dakota Grade IA-II depth)": 9,
+    "Service lines and tapping (North Dakota Grade IA-II depth)": 8,
+    "Pumps and pumping stations (North Dakota Grade IA-II depth)": 16,
+    "Reservoirs and storage (North Dakota Grade IA-II depth)": 9,
+    "Meters (North Dakota Grade IA-II depth)": 9,
+    "Safety (North Dakota Grade IA-II depth)": 18,
+    "Disinfection and chlorination calculations": 14,
+    "Pipe, installation and hydraulics calculations": 13,
+    "Pumps and pumping stations calculations": 10,
+    "Reservoirs and storage calculations": 10,
+    "Meters calculations": 5,
+    "Distribution math calculations": 23
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      63,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.17714285714285713,
+      "shortestRate": 0.24571428571428572,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
