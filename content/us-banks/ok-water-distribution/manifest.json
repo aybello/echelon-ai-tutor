@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ok-water-distribution",
+  "state": "OK",
+  "stream": "water-distribution",
+  "label": "Oklahoma Water Distribution Technician",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Oklahoma Oklahoma Water Distribution Technician certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 48,
+  "sha256": "a51781d1b3714a9385e52e0a59267dbe93309b2383da0808c4951ffd7cc84c1b",
+  "modules": {
+    "Oklahoma operator certification rules": 22,
+    "Distribution system components and hydraulics": 30,
+    "Mains, pipe and installation": 32,
+    "Valves and hydrants": 22,
+    "Storage facilities": 28,
+    "Pumping and pressure": 32,
+    "Disinfection and water quality in distribution": 28,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16
+  },
+  "difficulty": {
+    "easy": 61,
+    "medium": 157,
+    "hard": 32
+  },
+  "topics": {
+    "Oklahoma operator certification rules": 22,
+    "Distribution system components and hydraulics": 24,
+    "Mains, pipe and installation": 22,
+    "Valves and hydrants": 20,
+    "Storage facilities": 18,
+    "Pumping and pressure": 20,
+    "Disinfection and water quality in distribution": 20,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16,
+    "Distribution system components and hydraulics calculations": 6,
+    "Mains, pipe and installation calculations": 10,
+    "Valves and hydrants calculations": 2,
+    "Storage facilities calculations": 10,
+    "Pumping and pressure calculations": 12,
+    "Disinfection and water quality in distribution calculations": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 48,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 202,
+      "longestRate": 0.1782178217821782,
+      "shortestRate": 0.21782178217821782,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

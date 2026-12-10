@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ks-water-supply",
+  "state": "KS",
+  "stream": "water-treatment",
+  "label": "Kansas Water Supply Operator (Small, Class 1-4; treatment & distribution)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kansas Kansas Water Supply Operator (Small, Class 1-4; treatment & distribution) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "5c503a59c4f36bcb57ded86fecee0da648d4dbfb1b546c5832be5212b1a0b6ac",
+  "modules": {
+    "Kansas operator certification rules": 18,
+    "Source water and water quality": 18,
+    "Coagulation, flocculation, sedimentation and filtration": 32,
+    "Disinfection and CT": 28,
+    "Corrosion control, iron, manganese and softening": 23,
+    "Distribution components, mains and storage": 27,
+    "Pumping, pressure and hydraulics": 27,
+    "Cross-connection control": 13,
+    "Chemical feed and process control": 21,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 13,
+    "Safety": 13
+  },
+  "difficulty": {
+    "easy": 61,
+    "medium": 157,
+    "hard": 32
+  },
+  "topics": {
+    "Kansas operator certification rules": 18,
+    "Source water and water quality": 16,
+    "Coagulation, flocculation, sedimentation and filtration": 22,
+    "Disinfection and CT": 18,
+    "Corrosion control, iron, manganese and softening": 17,
+    "Distribution components, mains and storage": 19,
+    "Pumping, pressure and hydraulics": 15,
+    "Cross-connection control": 13,
+    "Chemical feed and process control": 13,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 11,
+    "Safety": 13,
+    "Source water and water quality calculations": 2,
+    "Coagulation, flocculation, sedimentation and filtration calculations": 10,
+    "Disinfection and CT calculations": 10,
+    "Corrosion control, iron, manganese and softening calculations": 6,
+    "Distribution components, mains and storage calculations": 8,
+    "Pumping, pressure and hydraulics calculations": 12,
+    "Chemical feed and process control calculations": 8,
+    "Laboratory calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.22395833333333334,
+      "shortestRate": 0.17708333333333334,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

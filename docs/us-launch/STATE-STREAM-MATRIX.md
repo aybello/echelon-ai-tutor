@@ -36,6 +36,9 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Delaware (DE) | built | built | built | not-offered | Single combined wastewater operator cert (Levels I–IV, 7 DE Admin. Code 7204); **no separate collection license**. Effectively complete (3 real streams). |
 | Florida (FL) | built | built | built | not-offered | Class A–D. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
 | Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
+| Oklahoma (OK) | built | built | built | built | **4/4.** OK DEQ waterworks / distribution tech / wastewater works / collection tech (OAC 252:710, levels A–D). |
+| North Dakota (ND) | built | built | built | built | **4/4.** ND DEQ four tracks (NDAC 33.1-19): WT, WD, WWT, collection. |
+| Kansas (KS) | built | built | built | not-offered | **Effectively complete.** KDHE water supply (combined treatment+distribution, Small/Class 1–4) + wastewater (K.A.R. 28-16); no separate collection certificate. |
 | Ohio (OH) | built | built | built | built | **4/4.** Ohio EPA fields: Water Supply / Water Distribution / Water Reclamation / Wastewater Collection (OAC 3745-7; WPI/ABC exams). Built as state-labeled banks with OH rules modules. |
 | North Carolina (NC) | built | built | built | built | **4/4.** WW-1…4 treatment + CS-1…4 collection (15A NCAC 08G); DW treatment + distribution (15A NCAC 18D). State-specific NTK. |
 | Alaska (AK) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Uses WPI/ABC standardized exams since 2005 (all 4 streams). Covered by shared `abc-*` banks. |
@@ -56,8 +59,7 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Minnesota (MN) | built | built | built | built | **4/4.** `mn-water-supply` is a combined MDH Class A–E cert (covers WT+WD); MPCA wastewater facility Class A–D + Type S collection (Minn. R. 9400). |
 | Michigan (MI) | built | built | built | not-offered | **Effectively complete.** DW treatment (1976 PA 399) + distribution; municipal wastewater Class A–D (Part 41 NREPA; Class A/B are essay-format — MC bank best for C/D). No separate collection license. |
 | Illinois (IL) | built | built | built | built | **Effectively 4/4.** `il-water-supply` is a combined treatment+distribution cert (Part 681 — IL issues no distribution-only cert), so it covers WT and WD; `il-wastewater-treatment` (Class 1–4) + `il-wastewater-collection` (Part 380). |
-| North Dakota (ND) | — | built | — | — | WD built. SG-WT treatment source was 503 (site down) — retry. WWT + collection pending. |
-| Louisiana (LA) | todo (state) | built | todo (state) | todo (state) | **State-specific** (LDH Operator Certification; OPEN/CLOSED exams, Law & Rules exam, levels 1–2/3–4). WD built; build WT + WWT + collection. |
+| Louisiana (LA) | built | built | built | built | **4/4.** LDH five categories, Classes 1–4 (Water Production/Treatment/Distribution, Wastewater Treatment/Collection). |
 | Alabama (AL) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | All ADEM exams are WPI/ABC standardized national exams via PSI (70% pass). Shared `abc-*`. |
 | Oregon (OR) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ wastewater = ABC/WPI standardized (SWWS + I–IV); drinking water (OHA) standardized. Shared `abc-*`. |
 | Oklahoma (OK) | todo (state) | todo (state) | todo (state) | todo (state) | **State-specific** (OK DEQ, OAC Title 252 Ch 710; own study guides, not ABC). Build. |
@@ -95,13 +97,12 @@ A large bloc of states do **not** write their own operator exam; they administer
 *(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
 
 ## Status summary (of 50 states)
-- **Built — full 4/4 (11):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, NY (NY wastewater via shared ABC).
-- **Built — effectively complete, every license the state issues (6):** DE, FL, NE, IL, MI, IN.
-- **Resolved `shared:ABC`** via the 4 shared WPI/ABC banks **(18):** AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA, AL, OR, CT, IA, NH, ME, MS *(plus AR drinking water)*.
-- **Partial built (water distribution):** ND, LA.
-- **Remaining to verify/build (~9):** OK, KS, NV, ID, AR-wastewater, RI, VT, WV, HI, SD, WY.
+- **Built — full 4/4 (14):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, NY, OK, ND, LA.
+- **Built — effectively complete, every license the state issues (8):** DE, FL, NE, IL, MI, IN, KS.
+- **Resolved `shared:ABC`** via the 4 shared WPI/ABC banks **(19):** AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA, AL, OR, CT, IA, NH, ME, MS *(plus AR drinking water)*.
+- **Remaining to verify (~8, small states):** NV, ID, AR-wastewater, RI, VT, WV, HI, SD, WY.
 
-So **~35 states resolved**, the rest documented with a next action. The daily task finishes the remainder.
+So **~41 of 50 states resolved**; the remainder are small states with a documented next action, left to the daily task.
 
 ## Known source blocks / quirks
 - **Louisiana** LDH NTK PDFs → HTTP 403; need a public mirror or alternate outline.

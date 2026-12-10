@@ -1,0 +1,30 @@
+{
+  "id": "ks-water-supply",
+  "bankKey": "ks-water-supply",
+  "itemPrefix": "KS-WATER-SUPPLY",
+  "version": "2026-12-10-v1",
+  "state": "KS",
+  "stream": "water-treatment",
+  "label": "Kansas Water Supply Operator (Small, Class 1-4; treatment & distribution)",
+  "purpose": "Practice questions for the Kansas Kansas Water Supply Operator (Small, Class 1-4; treatment & distribution) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Kansas water supply operators. KDHE issues one water supply certificate covering treatment and distribution. Module sizes are chosen for coverage (no published per-topic weights). Not affiliated with or endorsed by the state agency.",
+  "reviewIntro": "250 original practice questions (about 175 conceptual, 75 calculations) for the Kansas Kansas Water Supply Operator (Small, Class 1-4; treatment & distribution), in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.",
+  "sources": {
+    "KS2816": [
+      "Kansas K.A.R. Article 28-16 (water and wastewater operator certification) and KDHE pages, read 2026-12-10",
+      "https://www.kdhe.ks.gov/638/Water-Wastewater-Operator-Certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 58,
+  "blueprintBasis": "Kansas K.A.R. Article 28-16 (water supply) + general drinking water treatment and distribution practice + federal SDWA; no published per-topic weights."
+}

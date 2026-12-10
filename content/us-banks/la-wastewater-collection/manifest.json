@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "la-wastewater-collection",
+  "state": "LA",
+  "stream": "wastewater-collection",
+  "label": "Louisiana Wastewater Collection Operator (Class 1-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Louisiana Louisiana Wastewater Collection Operator (Class 1-4) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 44,
+  "sha256": "4062c20b74b70d7bf8e821fbecbca9cf40258c3e00989ec22f5d352cc37e8e89",
+  "modules": {
+    "Louisiana operator certification rules": 18,
+    "Collection system components and pipe materials": 26,
+    "Gravity sewers, slope and flow": 28,
+    "Manholes and appurtenances": 16,
+    "Lift stations and pumps": 34,
+    "Force mains": 18,
+    "Cleaning and maintenance": 22,
+    "Inspection, CCTV and condition assessment": 18,
+    "Infiltration and inflow": 18,
+    "Odor, corrosion and hydrogen sulfide control": 18,
+    "Safety and confined space": 21,
+    "Administration, records and regulations": 13
+  },
+  "difficulty": {
+    "easy": 67,
+    "medium": 155,
+    "hard": 28
+  },
+  "topics": {
+    "Louisiana operator certification rules": 18,
+    "Collection system components and pipe materials": 22,
+    "Gravity sewers, slope and flow": 18,
+    "Manholes and appurtenances": 14,
+    "Lift stations and pumps": 22,
+    "Force mains": 12,
+    "Cleaning and maintenance": 20,
+    "Inspection, CCTV and condition assessment": 16,
+    "Infiltration and inflow": 14,
+    "Odor, corrosion and hydrogen sulfide control": 16,
+    "Safety and confined space": 21,
+    "Administration, records and regulations": 13,
+    "Collection system components and pipe materials calculations": 4,
+    "Gravity sewers, slope and flow calculations": 10,
+    "Manholes and appurtenances calculations": 2,
+    "Lift stations and pumps calculations": 12,
+    "Force mains calculations": 6,
+    "Cleaning and maintenance calculations": 2,
+    "Inspection, CCTV and condition assessment calculations": 2,
+    "Infiltration and inflow calculations": 4,
+    "Odor, corrosion and hydrogen sulfide control calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 44,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 206,
+      "longestRate": 0.23300970873786409,
+      "shortestRate": 0.18932038834951456,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

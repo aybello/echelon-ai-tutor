@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nd-wastewater-treatment",
+  "state": "ND",
+  "stream": "wastewater-treatment",
+  "label": "North Dakota Wastewater Treatment Plant Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the North Dakota North Dakota Wastewater Treatment Plant Operator certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 62,
+  "sha256": "fe93f7362045b27cafbc5fe4c443135dcdc9c7510f32290dd2f567caebb7c4e2",
+  "modules": {
+    "North Dakota operator certification rules": 20,
+    "Preliminary and primary treatment": 27,
+    "Activated sludge": 39,
+    "Fixed-film: trickling filters and RBCs": 21,
+    "Lagoons and ponds": 19,
+    "Disinfection and dechlorination": 25,
+    "Nutrient removal": 17,
+    "Solids thickening, digestion and dewatering": 27,
+    "Monitoring, process control and NPDES": 21,
+    "Laboratory": 19,
+    "Safety": 15
+  },
+  "difficulty": {
+    "easy": 59,
+    "medium": 160,
+    "hard": 31
+  },
+  "topics": {
+    "North Dakota operator certification rules": 20,
+    "Preliminary and primary treatment": 19,
+    "Activated sludge": 25,
+    "Fixed-film: trickling filters and RBCs": 15,
+    "Lagoons and ponds": 13,
+    "Disinfection and dechlorination": 17,
+    "Nutrient removal": 13,
+    "Solids thickening, digestion and dewatering": 19,
+    "Monitoring, process control and NPDES": 17,
+    "Laboratory": 15,
+    "Safety": 15,
+    "Preliminary and primary treatment calculations": 8,
+    "Activated sludge calculations": 14,
+    "Fixed-film: trickling filters and RBCs calculations": 6,
+    "Lagoons and ponds calculations": 6,
+    "Disinfection and dechlorination calculations": 8,
+    "Nutrient removal calculations": 4,
+    "Solids thickening, digestion and dewatering calculations": 8,
+    "Monitoring, process control and NPDES calculations": 4,
+    "Laboratory calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 62,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 188,
+      "longestRate": 0.15425531914893617,
+      "shortestRate": 0.22340425531914893,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -88,6 +88,18 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "mn-water-supply", label: "Minnesota Waterworks Operator (Class A-E, treatment & distribution)", track: "water-treatment", count: 250, conceptualCount: 192, stateCode: "MN", stateName: "Minnesota" },
   { courseKey: "mn-wastewater-treatment", label: "Minnesota Wastewater Facility Operator (Class A-D)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "MN", stateName: "Minnesota" },
   { courseKey: "mn-wastewater-collection", label: "Minnesota Collection System Operator (Type S)", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "MN", stateName: "Minnesota" },
+  { courseKey: "ok-water-treatment", label: "Oklahoma Waterworks (Water Treatment) Operator (A-D)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "OK", stateName: "Oklahoma" },
+  { courseKey: "ok-water-distribution", label: "Oklahoma Water Distribution Technician", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "OK", stateName: "Oklahoma" },
+  { courseKey: "ok-wastewater-treatment", label: "Oklahoma Wastewater Works (Treatment) Operator (A-D)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "OK", stateName: "Oklahoma" },
+  { courseKey: "ok-wastewater-collection", label: "Oklahoma Wastewater Collection Technician", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "OK", stateName: "Oklahoma" },
+  { courseKey: "la-water-treatment", label: "Louisiana Water Treatment Operator (Class 1-4)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "LA", stateName: "Louisiana" },
+  { courseKey: "la-wastewater-treatment", label: "Louisiana Wastewater Treatment Operator (Class 1-4)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "LA", stateName: "Louisiana" },
+  { courseKey: "la-wastewater-collection", label: "Louisiana Wastewater Collection Operator (Class 1-4)", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "LA", stateName: "Louisiana" },
+  { courseKey: "nd-water-treatment", label: "North Dakota Water Treatment Plant Operator", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "ND", stateName: "North Dakota" },
+  { courseKey: "nd-wastewater-treatment", label: "North Dakota Wastewater Treatment Plant Operator", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "ND", stateName: "North Dakota" },
+  { courseKey: "nd-wastewater-collection", label: "North Dakota Wastewater Collection System Operator", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "ND", stateName: "North Dakota" },
+  { courseKey: "ks-water-supply", label: "Kansas Water Supply Operator (Small, Class 1-4)", track: "water-treatment", count: 250, conceptualCount: 192, stateCode: "KS", stateName: "Kansas" },
+  { courseKey: "ks-wastewater-treatment", label: "Kansas Wastewater Operator (Small, Class 1-4)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "KS", stateName: "Kansas" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }
