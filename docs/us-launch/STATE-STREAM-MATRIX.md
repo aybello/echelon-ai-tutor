@@ -62,18 +62,14 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Louisiana (LA) | built | built | built | built | **4/4.** LDH five categories, Classes 1–4 (Water Production/Treatment/Distribution, Wastewater Treatment/Collection). |
 | Alabama (AL) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | All ADEM exams are WPI/ABC standardized national exams via PSI (70% pass). Shared `abc-*`. |
 | Oregon (OR) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ wastewater = ABC/WPI standardized (SWWS + I–IV); drinking water (OHA) standardized. Shared `abc-*`. |
-| Oklahoma (OK) | todo (state) | todo (state) | todo (state) | todo (state) | **State-specific** (OK DEQ, OAC Title 252 Ch 710; own study guides, not ABC). Build. |
 | Connecticut (CT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPH water = ABC/WPI standardized (PSI); DEEP wastewater Class I–IV computer exams ABC/AMP. Shared `abc-*`. |
 | Iowa (IA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Iowa DNR; ABC Model Standards conformance, remote-proctored ABC/AMP exams (567-81). Shared `abc-*`. |
 | New Hampshire (NH) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NHDES / NEIWPCC; WPI-based computer exams via PSI. Shared `abc-*`. |
 | Maine (ME) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MEDEP / NEIWPCC; customized exams in conjunction with WPI, via PSI. Shared `abc-*`. |
 | Mississippi (MS) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDEQ wastewater moved to WPI/ABC standardized exams (2026); MSDH water via PSI (300+ centers). Shared `abc-*`. |
-| Arkansas (AR) | shared:ABC | shared:ABC | todo (verify) | todo (verify) | ADH drinking water = ABC materials via PSI → shared `abc-*`; ADEQ wastewater (A.C.A. §8-5-201) exam type unconfirmed — verify. |
 
 | Nevada (NV) | shared:ABC | shared:ABC | shared:ABC | not-offered | NDEP/NWEA standardized exams Grades I–IV (ABC, with state-specific module); DW split treatment/distribution. No separate NV collection exam. Shared `abc-*`. |
 | Idaho (ID) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | IDOPL Board of DW & WW Professionals (IDAPA 24.05.01); applications require ABC Testing scores (Class III+). Shared `abc-*`. |
-| Rhode Island (RI) | shared:ABC | shared:ABC | todo (state) | todo (state) | DW = WPI-ABC 2017 standardized (RIDOH) → shared `abc-*`; wastewater = separate RI DEM Board (RIGL 42-17.4), custom/regional — build or confirm. |
-| West Virginia (WV) | todo (state) | todo (state) | todo (state) | todo (state) | **State-specific** — WV requires its own certification exam (W.Va. Code 16-1-9G); ABC accepted only via reciprocity equivalence. Build. |
 
 | Vermont (VT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | VT DEC drinking water = ABC/PSI computer exams; wastewater uses WEF/ABC materials. Shared `abc-*`. |
 | Hawaii (HI) | shared:ABC | shared:ABC | shared:ABC | not-offered | HI DOH Board of Certification ABC exams (HAR Title 11 Ch 61, grades 1–4); SDWB water via PSI/ABC. No separate HI collection cert. Shared `abc-*`. |
@@ -101,7 +97,7 @@ A large bloc of states do **not** write their own operator exam; they administer
 
 **Verified WPI/ABC-exam states** (use the shared banks for the relevant streams; a thin state-rules module is a later pass): **AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA** (all four core streams), plus **OH** (built state-labeled), **NY** (wastewater only; drinking water is NY-specific). WPI reports 40+ state certifying authorities use these exams — the rest of the long tail resolves to `shared:ABC/WPI` as each is confirmed from its official page.
 
-**Confirmed state-specific (own exam/NTK — build these):** TX, CA, NC, IL, MI (built/effective); IN, MN, NY-drinking-water (todo). Plus the originally-built set (PA, NM, WI, KY, UT, DE, FL, NE).
+**Confirmed state-specific (own exam/NTK — all built):** TX, CA, NC, IL, MI, IN, MN, NY (drinking water), OK, ND, LA, KS, WV, RI (wastewater), AR (wastewater). Plus the originally-built set (PA, NM, WI, KY, UT, DE, FL, NE).
 
 *(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
 
