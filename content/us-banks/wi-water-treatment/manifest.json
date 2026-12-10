@@ -1,0 +1,62 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "wi-water-treatment",
+  "state": "WI",
+  "stream": "water-treatment",
+  "label": "Wisconsin Surface Water Treatment (Subclass S) Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Wisconsin DNR Surface Water Treatment (Subclass S) operator exam, each module built from the chapters and numbered objectives of the DNR Surface Water Treatment (Subclass S) study guide. Not an official DNR exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "8ecd3cf2b1cbba0bddbfc38a595433ca49c94de5e4573b57a0c15beceed0d405",
+  "modules": {
+    "Wisconsin certification rules": 14,
+    "Principles, structure and function": 42,
+    "Operation and maintenance": 56,
+    "Monitoring and troubleshooting": 56,
+    "Safety and calculations": 52,
+    "Surface water math": 30
+  },
+  "difficulty": {
+    "easy": 53,
+    "medium": 157,
+    "hard": 40
+  },
+  "topics": {
+    "Wisconsin waterworks operator certification": 14,
+    "Chapter 1 objectives": 42,
+    "Chapter 2 objectives": 46,
+    "Chapter 3 objectives": 46,
+    "Chapter 4 objectives": 27,
+    "operation calculations": 10,
+    "monitoring calculations": 10,
+    "safety and process calculations": 25,
+    "applied water math": 30
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.18285714285714286,
+      "shortestRate": 0.21142857142857144,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -46,6 +46,10 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "tx-wastewater-collection-iii", label: "Texas Wastewater Collection System Operator, Class III", track: "wastewater-collection", count: 250, conceptualCount: 190, stateCode: "TX", stateName: "Texas" },
   { courseKey: "pa-water-treatment", label: "Pennsylvania Drinking Water Treatment (Part I + Conventional Filtration)", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "PA", stateName: "Pennsylvania" },
   { courseKey: "ca-wastewater-treatment", label: "California Wastewater Treatment Operator, Grades II-III", track: "wastewater-treatment", count: 250, conceptualCount: 175, stateCode: "CA", stateName: "California" },
+  { courseKey: "wi-water-treatment", label: "Wisconsin Surface Water Treatment Operator (Subclass S)", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "WI", stateName: "Wisconsin" },
+  { courseKey: "wi-water-distribution", label: "Wisconsin Water Distribution Operator (Subclass D)", track: "water-distribution", count: 250, conceptualCount: 175, stateCode: "WI", stateName: "Wisconsin" },
+  { courseKey: "ut-water-treatment", label: "Utah Water Treatment Operator, Grades I-IV", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "UT", stateName: "Utah" },
+  { courseKey: "ky-water-distribution", label: "Kentucky Water Distribution Operator, Classes I-III", track: "water-distribution", count: 250, conceptualCount: 175, stateCode: "KY", stateName: "Kentucky" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }

@@ -1,0 +1,62 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "wi-water-distribution",
+  "state": "WI",
+  "stream": "water-distribution",
+  "label": "Wisconsin Water Distribution (Subclass D) Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Wisconsin DNR Water Distribution (Subclass D) operator exam, each module built from the chapters and numbered objectives of the DNR Water Distribution (Subclass D) study guide. Not an official DNR exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "dcffe518954bd987c478c06560e358e4fea36faa06ef7046838292a8bd4b982e",
+  "modules": {
+    "Wisconsin certification rules": 14,
+    "Principles, structure and function": 42,
+    "Operation and maintenance": 56,
+    "Monitoring and troubleshooting": 56,
+    "Safety and calculations": 52,
+    "Distribution math": 30
+  },
+  "difficulty": {
+    "easy": 54,
+    "medium": 152,
+    "hard": 44
+  },
+  "topics": {
+    "Wisconsin waterworks operator certification": 14,
+    "Chapter 1 objectives": 42,
+    "Chapter 2 objectives": 46,
+    "Chapter 3 objectives": 46,
+    "Chapter 4 objectives": 27,
+    "operation calculations": 10,
+    "monitoring calculations": 10,
+    "safety and process calculations": 25,
+    "applied water math": 30
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.1657142857142857,
+      "shortestRate": 0.21142857142857144,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

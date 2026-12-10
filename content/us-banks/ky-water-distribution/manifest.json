@@ -1,0 +1,83 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ky-water-distribution",
+  "state": "KY",
+  "stream": "water-distribution",
+  "label": "Kentucky Water Distribution Operator, Classes I-III (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kentucky water distribution operator exams (Classes ID-IIID), built chapter by chapter on the Kentucky Distribution System Operator Certification Manual and formula sheet, with the 401 KAR 11:040/11:050 certification rules. Not an official cabinet exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "19a2a04697f6bbf25a059a7ba1457ef74198fe1da91d22972d39270b4274176d",
+  "modules": {
+    "The distribution operator": 10,
+    "Water quality": 14,
+    "Storage": 22,
+    "Disinfection": 32,
+    "Bacteriological sampling": 8,
+    "Pipes and services": 24,
+    "Valves": 10,
+    "Hydrants": 9,
+    "Meters": 14,
+    "Basic hydraulics": 25,
+    "Centrifugal pumps": 22,
+    "Corrosion": 9,
+    "Cross-connection control": 14,
+    "Kentucky certification rules": 20,
+    "Water distribution math": 17
+  },
+  "difficulty": {
+    "easy": 58,
+    "medium": 156,
+    "hard": 36
+  },
+  "topics": {
+    "The distribution operator (manual chapter 1)": 10,
+    "Water quality (manual chapter 2)": 14,
+    "Storage (manual chapter 3)": 14,
+    "Disinfection (manual chapter 4)": 18,
+    "Bacteriological sampling (manual chapter 5)": 8,
+    "Pipes and services (manual chapter 6)": 16,
+    "Valves (manual chapter 7)": 10,
+    "Hydrants (manual chapter 8)": 9,
+    "Meters (manual chapter 9)": 9,
+    "Basic hydraulics (manual chapter 10)": 12,
+    "Centrifugal pumps (manual chapter 11)": 12,
+    "Corrosion (manual chapter 12)": 9,
+    "Cross-connection control (manual chapter 13)": 14,
+    "Kentucky distribution operator certification rules": 20,
+    "Storage calculations": 8,
+    "Disinfection calculations": 14,
+    "Pipes and services calculations": 8,
+    "Meters calculations": 5,
+    "Basic hydraulics calculations": 13,
+    "Centrifugal pumps calculations": 10,
+    "applied distribution math (Kentucky formula sheet)": 17
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.17714285714285713,
+      "shortestRate": 0.24571428571428572,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
