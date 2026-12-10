@@ -77,6 +77,9 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "il-water-supply", label: "Illinois Public Water Supply Operator (treatment & distribution)", track: "water-treatment", count: 250, conceptualCount: 192, stateCode: "IL", stateName: "Illinois" },
   { courseKey: "il-wastewater-treatment", label: "Illinois Wastewater Treatment Plant Operator, Class 1-4", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "IL", stateName: "Illinois" },
   { courseKey: "il-wastewater-collection", label: "Illinois Wastewater Collection System Operator", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "IL", stateName: "Illinois" },
+  { courseKey: "mi-water-treatment", label: "Michigan Water Treatment Operator (limited & complete treatment)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "MI", stateName: "Michigan" },
+  { courseKey: "mi-water-distribution", label: "Michigan Water Distribution Operator", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "MI", stateName: "Michigan" },
+  { courseKey: "mi-wastewater-treatment", label: "Michigan Municipal Wastewater Treatment Operator, Class A-D", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "MI", stateName: "Michigan" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }
