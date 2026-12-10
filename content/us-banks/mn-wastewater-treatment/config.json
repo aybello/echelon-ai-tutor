@@ -1,0 +1,34 @@
+{
+  "id": "mn-wastewater-treatment",
+  "bankKey": "mn-wastewater-treatment",
+  "itemPrefix": "MN-WASTEWATER-TREATMENT",
+  "version": "2026-12-10-v1",
+  "state": "MN",
+  "stream": "wastewater-treatment",
+  "label": "Minnesota Wastewater Facility Operator (Class A-D)",
+  "purpose": "Practice questions for the Minnesota wastewater facility operator certification (Class A-D, Minn. R. ch. 9400) plus general practice. Not an official MPCA exam or answer key.",
+  "scope": "Practice bank for Minnesota wastewater facility operators. Not affiliated with or endorsed by the MPCA.",
+  "reviewIntro": "250 original practice questions (about 175 conceptual, 75 calculations) for Minnesota wastewater facility operators (Class A-D), in US customary units, with rule items from Minn. R. ch. 9400 (read 2026-12-10). A local content package, not a production import.",
+  "sources": {
+    "MN9400": [
+      "Minnesota Rules chapter 9400 (operator certification, MPCA wastewater) and MDH/MPCA operator certification pages, read 2026-12-10",
+      "https://www.pca.state.mn.us/water/wastewater-operator-certification"
+    ],
+    "MNMDH": [
+      "Minnesota Department of Health drinking water operator certification pages and the Minnesota Water Works Operations Manual, read 2026-12-10",
+      "https://www.health.state.mn.us/communities/environment/water/wateroperator/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 62,
+  "blueprintBasis": "Minnesota Minn. R. ch. 9400 + general wastewater treatment practice + federal CWA; no published per-topic weights."
+}

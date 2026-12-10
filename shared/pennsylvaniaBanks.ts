@@ -80,6 +80,14 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "mi-water-treatment", label: "Michigan Water Treatment Operator (limited & complete treatment)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "MI", stateName: "Michigan" },
   { courseKey: "mi-water-distribution", label: "Michigan Water Distribution Operator", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "MI", stateName: "Michigan" },
   { courseKey: "mi-wastewater-treatment", label: "Michigan Municipal Wastewater Treatment Operator, Class A-D", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "MI", stateName: "Michigan" },
+  { courseKey: "ny-water-treatment", label: "New York Water Treatment Operator (surface & groundwater)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "NY", stateName: "New York" },
+  { courseKey: "ny-water-distribution", label: "New York Water Distribution Operator", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "NY", stateName: "New York" },
+  { courseKey: "in-water-treatment", label: "Indiana Water Treatment Plant Operator (WT grades)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "IN", stateName: "Indiana" },
+  { courseKey: "in-water-distribution", label: "Indiana Water Distribution System Operator (DSS/DSM/DSL)", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "IN", stateName: "Indiana" },
+  { courseKey: "in-wastewater-treatment", label: "Indiana Wastewater Treatment Operator (municipal I-SP to IV)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "IN", stateName: "Indiana" },
+  { courseKey: "mn-water-supply", label: "Minnesota Waterworks Operator (Class A-E, treatment & distribution)", track: "water-treatment", count: 250, conceptualCount: 192, stateCode: "MN", stateName: "Minnesota" },
+  { courseKey: "mn-wastewater-treatment", label: "Minnesota Wastewater Facility Operator (Class A-D)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "MN", stateName: "Minnesota" },
+  { courseKey: "mn-wastewater-collection", label: "Minnesota Collection System Operator (Type S)", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "MN", stateName: "Minnesota" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }

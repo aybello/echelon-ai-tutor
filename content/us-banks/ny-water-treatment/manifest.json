@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ny-water-treatment",
+  "state": "NY",
+  "stream": "water-treatment",
+  "label": "Water Treatment Operator (surface & groundwater)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New York Water Treatment Operator (surface & groundwater) certification, organized by the NYSDOH 10 NYCRR Subpart 5-4 framework plus general operator practice. Not an official NYSDOH exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 60,
+  "sha256": "3c9b382831e54bb53cca380a2694875b5ac1b2807c742d5abc44b08aad78fe6e",
+  "modules": {
+    "New York water operator certification rules": 20,
+    "Source water and water quality": 22,
+    "Coagulation, flocculation and sedimentation": 30,
+    "Filtration": 31,
+    "Disinfection and CT": 33,
+    "Corrosion control, fluoridation and softening": 25,
+    "Iron, manganese and specialized treatment": 21,
+    "Chemical feed and process control": 25,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 13,
+    "Safety": 13
+  },
+  "difficulty": {
+    "easy": 60,
+    "medium": 156,
+    "hard": 34
+  },
+  "topics": {
+    "New York water operator certification rules": 20,
+    "Source water and water quality": 20,
+    "Coagulation, flocculation and sedimentation": 20,
+    "Filtration": 21,
+    "Disinfection and CT": 21,
+    "Corrosion control, fluoridation and softening": 17,
+    "Iron, manganese and specialized treatment": 15,
+    "Chemical feed and process control": 15,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 11,
+    "Safety": 13,
+    "Source water and water quality calculations": 2,
+    "Coagulation, flocculation and sedimentation calculations": 10,
+    "Filtration calculations": 10,
+    "Disinfection and CT calculations": 12,
+    "Corrosion control, fluoridation and softening calculations": 8,
+    "Iron, manganese and specialized treatment calculations": 6,
+    "Chemical feed and process control calculations": 10,
+    "Laboratory calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 60,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 190,
+      "longestRate": 0.1631578947368421,
+      "shortestRate": 0.18421052631578946,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
