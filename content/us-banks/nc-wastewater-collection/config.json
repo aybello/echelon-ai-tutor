@@ -1,0 +1,34 @@
+{
+  "id": "nc-wastewater-collection",
+  "bankKey": "nc-wastewater-collection",
+  "itemPrefix": "NC-WASTEWATER-COLLECTION",
+  "version": "2026-12-10-v1",
+  "state": "NC",
+  "stream": "wastewater-collection",
+  "label": "Wastewater Collection System Operator, Grades CS-1 to CS-4",
+  "purpose": "Practice questions for the North Carolina Wastewater Collection System Operator, Grades CS-1 to CS-4 certification, organized by the NC certification framework (15A NCAC 08G) plus general operator practice. Not an official NC exam or answer key.",
+  "scope": "Practice bank for North Carolina wastewater collection operators. NC publishes approved study guides but not per-topic exam weights, so module sizes are chosen for coverage. Not affiliated with or endorsed by NC DEQ or its certification Boards/Commission.",
+  "reviewIntro": "250 original practice questions (about 175 conceptual, 75 calculations) for the North Carolina Wastewater Collection System Operator, Grades CS-1 to CS-4, in US customary units, with rule items from the NC framework (read 2026-12-10) and operations items from general practice. This is a local content package, not a production import.",
+  "sources": {
+    "NC18D": [
+      "North Carolina 15A NCAC 18D and NC Gen. Stat. 90A Article 2 (drinking water operator certification); NC DEQ pages, read 2026-12-10",
+      "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification"
+    ],
+    "NC08G": [
+      "North Carolina 15A NCAC 08G and NC Gen. Stat. 90A Article 3 (water pollution control system operators); NC DEQ pages, read 2026-12-10",
+      "https://deq.nc.gov/wastewater-operator-certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 44,
+  "blueprintBasis": "North Carolina 15A NCAC 08G + 90A Art. 3 + general operator practice + federal CWA; no published per-topic weights."
+}

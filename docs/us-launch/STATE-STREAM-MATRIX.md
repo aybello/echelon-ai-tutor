@@ -36,14 +36,25 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Delaware (DE) | built | built | built | not-offered | Single combined wastewater operator cert (Levels I–IV, 7 DE Admin. Code 7204); **no separate collection license**. Effectively complete (3 real streams). |
 | Florida (FL) | built | built | built | not-offered | Class A–D. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
 | Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
+| Ohio (OH) | built | built | built | built | **4/4.** Ohio EPA fields: Water Supply / Water Distribution / Water Reclamation / Wastewater Collection (OAC 3745-7; WPI/ABC exams). Built as state-labeled banks with OH rules modules. |
+| North Carolina (NC) | in-review | in-review | in-review | in-review | WW-1…4 treatment + CS-1…4 collection (15A NCAC 08G); DW treatment + distribution (15A NCAC 18D). State-specific NTK. Wave-8 review in progress → will be 4/4. |
 | North Dakota (ND) | — | built | — | — | WD built. SG-WT treatment source was 503 (site down) — retry. WWT + collection pending. |
 | Louisiana (LA) | — | built | — | — | WD built. NTK treatment/wastewater PDFs returned 403 — find alternate public source. |
 
 **Regional shared cert**
 - **NEWEA collection (New England)** — `newea-collection-grade-1`. The New England Water Environment Association administers a collection-system grade recognized across several New England states; counts toward collection coverage for those states pending per-state confirmation.
 
+## Shared-provider strategy (ABC / WPI) — efficiency lever for the long tail
+
+A large bloc of states do **not** write their own operator exam; they administer the **Association of Boards of Certification (ABC) / Water Professionals International (WPI)** standardized exams, built on ABC/WPI **Need-to-Know Criteria**. The exam content is essentially the same nationwide; only the state licensing rules, class names and point-score classifications differ. Verified so far:
+- **New York** — wastewater = ABC national exam (NYSDEC/NYWEA administer); drinking water is a separate NY program.
+- **Georgia** — own board/classes (Ga. Comp. R. 750-3/750-4) but study content is ABC/WPI Need-to-Know.
+- **Ohio, Utah** — ABC/WPI exams via WPI, with state rules (OAC 3745-7 / R317-10). *(Built as state-labeled banks already; the content base is ABC.)*
+
+**Plan for ABC/WPI states:** build **one shared ABC/WPI bank per stream** (`abc-water-treatment`, `abc-water-distribution`, `abc-wastewater-treatment`, `abc-wastewater-collection`) grounded in the ABC Need-to-Know Criteria, then map each ABC state's stream to the shared bank in the US config and mark the matrix cell `shared:ABC/WPI`. This replaces ~30 near-duplicate state builds. Build **state-specific** banks only where the state publishes its own NTK/outline (TX TCEQ, CA SWRCB, NC, NY drinking water, etc.). *(Shared-bank product mapping to multiple states touches US_STATE_CONFIGS — design pass before wiring the shared family.)*
+
 ## Complete states
-- **Full 4/4:** TX, CA, PA, NM, WI, KY, UT.
+- **Full 4/4:** TX, CA, PA, NM, WI, KY, UT, OH.
 - **Effectively complete** (every license the state actually issues is built; the 4th stream is not a separate license): DE, FL, NE.
 
 ## Known source blocks / quirks
