@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 60,
-  "sha256": "624258d4255282d3f9e45ef5d6dd5c09bab7b2d93dc099b7df1608255182275f",
+  "sha256": "ab5aa40d26a4d6dc66b3ac2704fff5d21ff825a2e7732b4a3b83169e38f192e3",
   "modules": {
     "New Mexico operator certification rules": 19,
     "General water supply operation": 29,
@@ -71,8 +71,8 @@
     ],
     "answerCues": {
       "conceptualCount": 190,
-      "longestRate": 0.19473684210526315,
-      "shortestRate": 0.21052631578947367,
+      "longestRate": 0.2,
+      "shortestRate": 0.21578947368421053,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

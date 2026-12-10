@@ -71,16 +71,16 @@ WW2 covers primary treatment paired with oxidation ponds. Activated sludge proce
 
 ### 6: New Mexico wastewater operator certification rules (medium)
 
-A town has confirmed that its treatment facility requires WW2. A candidate holds a current New Mexico WW3 certificate. How does that credential apply to the position?
+A town has confirmed that its wastewater treatment facility requires WW2. A candidate holds a current New Mexico WW3 certificate. Does that certificate meet the operator certification requirement?
 
-- **A.** It covers the WW2 requirement during temporary assignments.
-- **B.** It covers the WW2 requirement after a separate WW2 exam.
-- **C.** It covers the WW2 requirement within the same discipline.
-- **D.** It covers the WW2 requirement after a change in plant classification.
+- **A.** Yes for temporary assignments, but no for permanent assignments.
+- **B.** No. The candidate must pass a separate WW2 exam to qualify.
+- **C.** Yes. The WW3 certificate covers WW2 within the same discipline.
+- **D.** No. The facility must be reclassified as WW3 before the candidate qualifies.
 
-**Answer: C. It covers the WW2 requirement within the same discipline.**
+**Answer: C. Yes. The WW3 certificate covers WW2 within the same discipline.**
 
-A higher Public Wastewater Facility certification authorizes operation at lower levels within that discipline. A current WW3 certificate therefore covers a WW2 assignment.
+A higher Public Wastewater Facility certification authorizes operation at lower levels within the same discipline. A current WW3 certificate therefore meets the WW2 requirement for both temporary and permanent assignments.
 
 ### 7: New Mexico wastewater operator certification rules (medium)
 
@@ -994,16 +994,16 @@ Chlorine residual can harm aquatic organisms, so dechlorination reduces the amou
 
 ### 77: Disinfection and dechlorination (easy)
 
-A plant disinfects with chlorine and then feeds sodium bisulfite. Where should an operator sample to evaluate the chlorine residual leaving the plant?
+A plant doses chlorine at the contact basin inlet and adds sodium bisulfite downstream of the basin outlet. Which sampling point measures the chlorine residual remaining in the final effluent after dechlorination?
 
-- **A.** After bisulfite has mixed and reacted
-- **B.** Just upstream of the bisulfite feed point
-- **C.** At the outlet of the chlorine contact basin
-- **D.** After chlorine mixing at the basin inlet
+- **A.** At the final discharge after bisulfite mixing and reaction
+- **B.** In the effluent pipe just upstream of the bisulfite feed
+- **C.** At the contact basin outlet before bisulfite addition
+- **D.** At the contact basin inlet after chlorine has mixed
 
-**Answer: A. After bisulfite has mixed and reacted**
+**Answer: A. At the final discharge after bisulfite mixing and reaction**
 
-A sample taken after the bisulfite has mixed and reacted reflects the residual that remains after dechlorination.
+The final discharge sample measures chlorine remaining after bisulfite has mixed and reacted. The other locations are upstream of bisulfite addition.
 
 ### 78: Disinfection and dechlorination (medium)
 
@@ -1111,16 +1111,16 @@ Dose is the chemical mass applied per volume of water. A fixed mass feed spread 
 
 ### 86: Disinfection and dechlorination (hard)
 
-A tracer test on a chlorine contact basin shows an early peak containing a substantial share of the tracer and a long tail. The mean tracer travel time is close to the nominal detention time. What is the main disinfection concern?
+A tracer test on a chlorine contact basin shows that a substantial fraction of the tracer exits early, followed by a long tail. The mean tracer travel time is close to the nominal detention time. What disinfection concern does this pattern raise?
 
-- **A.** Slow flow paths increase contact time for the early arrivals.
-- **B.** Mean travel time establishes contact time for the fastest flow.
-- **C.** Part of the flow leaves before adequate chlorine contact.
-- **D.** Most of the flow receives nearly identical chlorine contact.
+- **A.** Slow flow paths offset reduced contact time for early arrivals.
+- **B.** The mean travel time indicates how much contact early arrivals receive.
+- **C.** Some flow may exit before receiving adequate chlorine contact.
+- **D.** Most flow likely receives nearly the same chlorine contact time.
 
-**Answer: C. Part of the flow leaves before adequate chlorine contact.**
+**Answer: C. Some flow may exit before receiving adequate chlorine contact.**
 
-The early peak indicates short-circuiting. The long tail can pull the mean toward the nominal detention time even though some flow exits much sooner.
+The early peak indicates short-circuiting, while the long tail can keep the mean near the nominal detention time. Some flow may therefore receive too little chlorine contact, but the tracer test does not establish that contact was inadequate.
 
 ### 87: Effluent polishing (easy)
 

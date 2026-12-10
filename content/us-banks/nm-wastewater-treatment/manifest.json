@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 64,
-  "sha256": "d2171f16a4777ac19e8c69af4c3f9244837f0e90492687bd0a2cf039ef367f64",
+  "sha256": "84e3284dfd1b79a418e55268534ab0672017ea78edca55e7f4a0c04281f7c931",
   "modules": {
     "New Mexico wastewater operator certification rules": 14,
     "General wastewater facility operation": 16,
@@ -78,8 +78,8 @@
     ],
     "answerCues": {
       "conceptualCount": 186,
-      "longestRate": 0.1774193548387097,
-      "shortestRate": 0.23118279569892472,
+      "longestRate": 0.1827956989247312,
+      "shortestRate": 0.22580645161290322,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

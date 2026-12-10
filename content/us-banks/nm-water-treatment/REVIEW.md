@@ -554,14 +554,14 @@ Some coagulants consume alkalinity and depress pH. The resulting water chemistry
 
 An operator takes several depth-to-water readings at a well. Which reading represents the static water level?
 
-- **A.** The reading after the idle well has recovered
-- **B.** The reading just after the pump shuts down
-- **C.** The reading while the pump runs at normal flow
-- **D.** The reading at the end of a pumping test
+- **A.** The reading after the water level has fully recovered
+- **B.** The reading just after shutoff while the water level is rising
+- **C.** The reading after the water level stabilizes during pumping
+- **D.** The reading just before pump shutoff during a pumping test
 
-**Answer: A. The reading after the idle well has recovered**
+**Answer: A. The reading after the water level has fully recovered**
 
-The static water level is the level at rest after the well has recovered from pumping.
+The static water level is measured after pumping has stopped and the water level has fully recovered from drawdown.
 
 ### 44: Wells and source water production (easy)
 
@@ -825,16 +825,16 @@ At the same flow, the larger pressure difference between the two gauges indicate
 
 ### 64: Disinfection (easy)
 
-A well plant applies the same chlorine dose as usual, but the free chlorine residual after the same contact time is lower. The test result is confirmed. What does this suggest?
+A well plant applies its usual chlorine dose. After the same contact time as usual, the free chlorine residual is lower, but the combined chlorine residual is unchanged. What does this indicate about the water's chlorine demand?
 
 - **A.** The water's chlorine demand has increased.
-- **B.** The water's chlorine demand has stayed constant.
+- **B.** The water's chlorine demand is unchanged.
 - **C.** The water's chlorine demand has decreased.
-- **D.** The water's chlorine demand has dropped to zero.
+- **D.** The change in chlorine demand is undetermined.
 
 **Answer: A. The water's chlorine demand has increased.**
 
-Chlorine demand is the portion of the applied dose consumed by reactions in the water. At the same dose, greater demand leaves less free chlorine residual.
+Chlorine demand equals the applied dose minus the total residual, which is the sum of free and combined residuals. With the same dose and a lower total residual, chlorine demand has increased.
 
 ### 65: Disinfection (easy)
 
@@ -1033,16 +1033,16 @@ A fecal indicator in a raw well sample signals possible fecal contamination of t
 
 ### 80: Disinfection (medium)
 
-A plant outlet has a stable free chlorine residual, but a dead-end main has a much lower residual than a nearby looped main serving the same pressure zone. What best explains the difference?
+A treatment plant maintains a steady free chlorine residual at its outlet. Two mains receive water from that outlet, but water in the dead-end main turns over more slowly than water in the looped main. How does slower turnover explain the lower residual in the dead-end main?
 
-- **A.** Higher pressure directly consumes more free chlorine.
-- **B.** Lower flow directly increases the chlorine dose.
-- **C.** Higher turnover gives chlorine less time to react.
-- **D.** Slower turnover gives chlorine more time to react.
+- **A.** Slower turnover reduces the amount of chlorine that reacts.
+- **B.** Slower turnover dilutes chlorine as water moves through the main.
+- **C.** Slower turnover lowers the chlorine dose applied at the plant.
+- **D.** Slower turnover gives chlorine more time to react in the main.
 
-**Answer: D. Slower turnover gives chlorine more time to react.**
+**Answer: D. Slower turnover gives chlorine more time to react in the main.**
 
-Dead-end mains often have lower turnover and older water. Chlorine residual can decline as it reacts with substances in the water, pipe surfaces, and biofilms.
+Slower turnover means the water spends more time in the main. During that time, chlorine can react with substances in the water, pipe surfaces, and biofilms, leaving a lower free chlorine residual.
 
 ### 81: Disinfection (hard)
 
@@ -1137,16 +1137,16 @@ Stripping dissolved carbon dioxide reduces carbonic acidity, so pH rises even th
 
 ### 88: Chemical stabilization and corrosion control (medium)
 
-A well supply has low alkalinity, but its pH is already near the upper end of the plant's target range. Which chemical is best suited to increase buffering with a modest pH rise?
+A well supply has low alkalinity, but its pH is already near the upper end of the plant's target range. Which chemical is best suited to increase alkalinity while minimizing any upward change in pH?
 
 - **A.** Sodium bicarbonate
 - **B.** Calcium hydroxide
-- **C.** Carbon dioxide
+- **C.** Carbon dioxide gas
 - **D.** Sodium hydroxide
 
 **Answer: A. Sodium bicarbonate**
 
-Sodium bicarbonate adds alkalinity with a smaller pH rise than strongly basic chemicals such as sodium hydroxide or calcium hydroxide. Carbon dioxide does not add alkalinity.
+Sodium bicarbonate adds alkalinity with less upward effect on pH than sodium hydroxide or calcium hydroxide. Carbon dioxide can lower pH but does not add alkalinity.
 
 ### 89: Chemical stabilization and corrosion control (medium)
 
@@ -1293,29 +1293,29 @@ The same mass of added fluoride is spread through a larger volume of water each 
 
 ### 100: Fluoridation (medium)
 
-A fluoride feed tank is refilled with a weaker solution. The pump delivers the same volume per minute, and plant flow is unchanged. What should the operator expect?
+A fluoride feed tank is refilled with a solution that has half the previous fluoride concentration. The feed pump still delivers the same volume per minute, and plant flow stays the same. How does the fluoride dose added to the water compare with the previous dose?
 
-- **A.** The same fluoride dose with a higher pump output
-- **B.** The same fluoride dose with a lower pump output
-- **C.** More fluoride added per gallon of treated water
-- **D.** Less fluoride added per gallon of treated water
+- **A.** The same as the previous dose
+- **B.** One-quarter of the previous dose
+- **C.** Twice the previous dose
+- **D.** One-half of the previous dose
 
-**Answer: D. Less fluoride added per gallon of treated water**
+**Answer: D. One-half of the previous dose**
 
-Each gallon of the weaker feed solution contains less fluoride. At the same solution feed rate and plant flow, the added dose decreases.
+At the same pump output, a solution with half the fluoride concentration delivers half as much fluoride per minute. Because plant flow is unchanged, the amount of fluoride added per gallon is also halved.
 
 ### 101: Fluoridation (medium)
 
-After a feed adjustment lowers fluoride at the plant outlet, a downstream tank outlet still shows the earlier concentration. Which feature most directly explains the delay?
+After the plant reduces its fluoride feed, testing confirms a lower fluoride concentration at the storage tank inlet. A sample from the flushed tank outlet tap still shows a concentration close to the earlier value. Which tank condition best explains the delay?
 
-- **A.** The tank consumes fluoride as the water level falls.
-- **B.** The tank adds fluoride as the water level rises.
-- **C.** The tank outlet samples water ahead of the injection point.
-- **D.** The tank retains water produced before the adjustment.
+- **A.** A stagnant zone keeps older water isolated from the outlet flow.
+- **B.** Rapid turnover replaces stored water with incoming water.
+- **C.** A short flow path carries incoming water directly to the outlet.
+- **D.** Water stored before the adjustment continues to supply the outlet.
 
-**Answer: D. The tank retains water produced before the adjustment.**
+**Answer: D. Water stored before the adjustment continues to supply the outlet.**
 
-Water produced before the adjustment remains in storage and can mix with incoming water, delaying the change at the tank outlet.
+Water stored before the adjustment still has the earlier fluoride concentration and can mix with incoming water, so the outlet concentration changes gradually as the tank turns over.
 
 ### 102: Fluoridation (medium)
 
@@ -1436,16 +1436,16 @@ Hydrogen sulfide is volatile. Contact with moving air lets it leave the water an
 
 ### 111: Aeration, filtration and iron/manganese removal (medium)
 
-An iron-removal plant increases flow through its oxidation contact tank while keeping the tank at the same operating volume. Why might more dissolved iron reach the filter?
+An iron-removal plant increases flow through its oxidation contact tank while keeping the operating volume, water temperature, and oxidant dose per gallon unchanged. Why might more dissolved iron reach the filter?
 
-- **A.** The water spends less time in the tank
-- **B.** The water spends more time in the tank
-- **C.** The tank provides a lower surface loading
-- **D.** The tank provides a longer reaction period
+- **A.** The water has less time to react
+- **B.** The water has more time to react
+- **C.** The oxidant dose per gallon falls
+- **D.** The water entering the tank cools
 
-**Answer: A. The water spends less time in the tank**
+**Answer: A. The water has less time to react**
 
-At fixed volume, higher flow reduces detention time. Some ferrous iron may reach the filter before it has had time to oxidize.
+Detention time equals tank volume divided by flow, so increasing flow at a fixed volume shortens detention time. Some ferrous iron may reach the filter before it oxidizes.
 
 ### 112: Aeration, filtration and iron/manganese removal (medium)
 
@@ -1735,16 +1735,16 @@ A relatively small voltage imbalance can cause a much larger current imbalance i
 
 ### 134: Mechanical systems and pumps (medium)
 
-A centrifugal pump turns at its usual speed, but a test shows it now develops less head than its baseline at the same flow. The suction conditions are normal. Which internal change could account for the loss?
+A centrifugal pump runs at its usual speed but develops less head than it did at the same delivered flow. Suction conditions are unchanged and normal. Which internal change could explain the lower head?
 
-- **A.** Reduced leakage across the impeller wear rings
+- **A.** Smoother surfaces in the impeller passages
 - **B.** Increased clearance at the impeller wear rings
 - **C.** Increased diameter at the impeller outlet
 - **D.** Reduced clearance at the impeller wear rings
 
 **Answer: B. Increased clearance at the impeller wear rings**
 
-Larger wear-ring clearances let more water leak internally from the high-pressure side toward the impeller inlet. That recirculation reduces the head the pump can develop at a given delivered flow.
+Greater wear-ring clearance lets more water leak from the high-pressure side back toward the impeller inlet. This internal recirculation reduces the head the pump develops at the same delivered flow.
 
 ### 135: Mechanical systems and pumps (medium)
 
@@ -1787,16 +1787,16 @@ Reducing speed lowers the head the pump can develop. If its maximum head at zero
 
 ### 138: Mechanical systems and pumps (hard)
 
-A pump now draws more electrical power at the same measured flow and total dynamic head. The readings are accurate, and motor and drive efficiencies are unchanged. What does this indicate about pump performance?
+A pump handling water of unchanged density draws more electrical power than before at the same measured flow and total dynamic head. The readings are accurate, and motor and drive efficiencies are unchanged. What do these readings show about the pump at this operating point?
 
-- **A.** Useful hydraulic power has risen at that duty point
-- **B.** Hydraulic efficiency has risen at that duty point
-- **C.** Useful hydraulic power has fallen at that duty point
-- **D.** Hydraulic efficiency has fallen at that duty point
+- **A.** Useful hydraulic power has increased
+- **B.** Overall pump efficiency has increased
+- **C.** Useful hydraulic power has decreased
+- **D.** Overall pump efficiency has decreased
 
-**Answer: D. Hydraulic efficiency has fallen at that duty point**
+**Answer: D. Overall pump efficiency has decreased**
 
-The same flow and head represent the same useful hydraulic output. With unchanged motor and drive efficiencies, increased input power for that output indicates lower pump efficiency.
+At the same water density, flow, and head, the pump delivers the same useful hydraulic power. With unchanged motor and drive efficiencies, the higher electrical input means higher pump shaft input and therefore lower overall pump efficiency.
 
 ### 139: Storage (easy)
 
@@ -2437,16 +2437,16 @@ A personal dosimeter tracks changes in sound exposure as the worker moves and in
 
 ### 188: Safety (medium)
 
-A full compressed-gas cylinder designed for upright storage is standing unsecured in the shop. What best protects its valve from damage caused by a tip-over?
+A full compressed-gas cylinder designed for upright storage is standing unsecured in the shop. Which action will prevent the cylinder from tipping over?
 
-- **A.** Move the cylinder upright beside a sturdy wall
+- **A.** Place the cylinder upright against a sturdy wall
 - **B.** Fit the valve cap and leave the cylinder freestanding
 - **C.** Secure the cylinder upright with a rated restraint
-- **D.** Place the cylinder upright on a rubber mat
+- **D.** Set the cylinder upright on a nonslip rubber mat
 
 **Answer: C. Secure the cylinder upright with a rated restraint**
 
-A rated restraint keeps the cylinder from tipping. A valve cap helps shield the valve but does not keep a freestanding cylinder upright.
+A rated restraint holds the cylinder upright. A valve cap helps protect the valve if the cylinder falls, but it does not prevent tipping.
 
 ### 189: Safety (medium)
 
@@ -2619,7 +2619,7 @@ Divide the operating volume by the combined well flow. Substitute the stated val
 
 ### 202: Wells and source water production calculations (hard)
 
-A well pump delivers 480 gpm. The pumping water level is 110 ft below the discharge gauge, which reads 45 psi. Friction loss from the well intake to the gauge is 16 ft of head. If pump efficiency is 75%, what shaft horsepower is required? Use 2.31 ft of head per psi and 3,960 as the water horsepower divisor.
+A well pump delivers 480 gpm. The pumping water level is 110 ft below the discharge gauge, which reads 45 psi. Total friction loss from the pumping water surface to the gauge is 16 ft of head. Neglect velocity head at both points. At 75% pump efficiency, what shaft horsepower is required? Use 2.31 ft of head per psi and 3,960 as the water horsepower divisor.
 
 - **A.** 34.6 hp
 - **B.** 27.9 hp
@@ -2628,7 +2628,7 @@ A well pump delivers 480 gpm. The pumping water level is 110 ft below the discha
 
 **Answer: D. 37.2 hp**
 
-Add lift, discharge pressure head, and friction head, then divide flow times total head by the horsepower divisor and pump efficiency. Substitute the stated values: 480 × (110+45 × 2.31+16) ÷ (3960 × 0.75) = 37.2 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Add lift, discharge pressure head, and friction head. Multiply the total head by flow, then divide by the product of the water horsepower divisor and pump efficiency as a decimal.. Substitute the stated values: 480 × (110+45 × 2.31+16) ÷ (3960 × 0.75) = 37.2 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 203: Disinfection calculations (medium)
 

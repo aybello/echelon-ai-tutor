@@ -760,16 +760,16 @@ Daytime photosynthesis adds oxygen and removes dissolved carbon dioxide. Carbon 
 
 ### 59: Secondary processes: trickling filters and ponds (medium)
 
-A tracer added to a pond inlet appears at the outlet much earlier than the nominal detention time. Most of the remaining tracer exits much later. What does the early arrival indicate?
+At steady flow, a brief tracer dose is injected at a pond inlet. The outlet concentration rises to a distinct early peak well before the nominal detention time, then falls and rises to a larger peak near the nominal detention time. Which flow pattern best explains the two peaks?
 
-- **A.** The entire pond is draining faster
-- **B.** Part of the flow is short-circuiting
-- **C.** The pond water is mixing uniformly
-- **D.** The flow is moving as a uniform front
+- **A.** The whole flow follows one fast route
+- **B.** Some flow takes a shortcut to the outlet
+- **C.** The pond behaves as a well-mixed basin
+- **D.** The flow moves as a single uniform front
 
-**Answer: B. Part of the flow is short-circuiting**
+**Answer: B. Some flow takes a shortcut to the outlet**
 
-An early tracer peak indicates that some water takes a fast path from inlet to outlet, while other water remains in the pond much longer.
+The distinct early peak indicates that some flow takes a fast path, while the later peak shows that other flow takes longer to reach the outlet. A well-mixed pond can show early breakthrough, but it would not produce two separated peaks from a single brief dose at steady flow.
 
 ### 60: Secondary processes: trickling filters and ponds (medium)
 
@@ -2073,16 +2073,16 @@ A passing instrument check does not establish that the sample remained stable pa
 
 ### 160: Laboratory sampling, analysis and interpretation (medium)
 
-An operator sees a sudden increase in effluent ammonia on the same day the sampling point moved from before a return-flow tie-in to after it. What should the operator check before concluding that nitrification declined?
+Effluent ammonia readings rose on the day the sampling point moved from upstream to downstream of a return-flow tie-in. Which check should the operator make first to determine whether the relocation explains the increase?
 
-- **A.** Whether lower basin oxygen slowed biological ammonia oxidation
-- **B.** Whether colder aeration basin water reduced nitrifier activity
-- **C.** Whether the new location captures ammonia from the return flow
-- **D.** Whether a change in wasting reduced the nitrifier population
+- **A.** Review whether aeration basin dissolved oxygen fell around the time of the move
+- **B.** Check whether aeration basin temperature dropped around the time of the move
+- **C.** Compare ammonia upstream and downstream of the tie-in while return flow enters
+- **D.** Check whether recent sludge wasting reduced the solids retention time
 
-**Answer: C. Whether the new location captures ammonia from the return flow**
+**Answer: C. Compare ammonia upstream and downstream of the tie-in while return flow enters**
 
-Moving the sampling point changes the water being measured. The return flow could account for the increase even if biological treatment performance stayed the same.
+Paired samples taken while the return flow enters show whether ammonia rises across the tie-in. If that rise accounts for the change in readings, the relocation can explain it without a decline in nitrification.
 
 ### 161: Laboratory sampling, analysis and interpretation (hard)
 

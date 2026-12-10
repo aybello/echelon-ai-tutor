@@ -1254,16 +1254,16 @@ Cooling and wind can break down stratification, allowing sulfide and other reduc
 
 ### 97: Lagoons and ponds (hard)
 
-A conservative tracer added at a lagoon inlet produces a sharp outlet peak well before the nominal detention time, followed by a long tail. What does this pattern most strongly suggest?
+After a brief tracer injection at a lagoon inlet, samples show the tracer moving in a narrow band directly to the outlet. The outlet peaks well before the nominal detention time, and tracer lingers near the banks after the peak. Which flow pattern best explains these observations?
 
-- **A.** Rapid mixing distributes the tracer evenly throughout the cell
-- **B.** Evenly distributed flow delays most tracer until the nominal detention time
-- **C.** Uniform plug flow moves through the available water volume
-- **D.** A fast flow path bypasses more slowly exchanged zones
+- **A.** Rapid mixing spreads the tracer evenly throughout the lagoon
+- **B.** Flow passes through two well-mixed zones in sequence
+- **C.** A uniform plug advances across the full lagoon width
+- **D.** A fast flow path bypasses slower zones near the banks
 
-**Answer: D. A fast flow path bypasses more slowly exchanged zones**
+**Answer: D. A fast flow path bypasses slower zones near the banks**
 
-A sharp early peak indicates a rapid path to the outlet, while the tail shows that some tracer remained in slower-moving regions.
+The narrow band and early outlet peak indicate short-circuiting, while tracer lingering near the banks shows that those zones exchange water more slowly.
 
 ### 98: Disinfection and dechlorination (easy)
 
@@ -1306,16 +1306,16 @@ The contact basin outlet shows how much chlorine remains after the effluent has 
 
 ### 101: Disinfection and dechlorination (easy)
 
-A jar test shows that the chlorine dose exceeds the residual measured after a set contact time. What does that difference represent?
+In a wastewater jar test, an operator subtracts the total chlorine residual measured at the end of the contact period from the applied chlorine dose. What does the difference represent?
 
-- **A.** Chlorine needed to reach the target residual
-- **B.** Chlorine still present as free residual
-- **C.** Chlorine consumed by reactions in the sample
-- **D.** Chlorine still present as combined residual
+- **A.** Additional chlorine needed to reach the target residual
+- **B.** Chlorine remaining as free residual
+- **C.** Chlorine consumed during the contact period
+- **D.** Chlorine remaining as combined residual
 
-**Answer: C. Chlorine consumed by reactions in the sample**
+**Answer: C. Chlorine consumed during the contact period**
 
-Chlorine demand is the amount consumed by reactions over the stated contact period, calculated as dose minus total residual.
+Chlorine demand is the applied dose minus the total residual at the stated contact time. Total residual includes both free and combined chlorine.
 
 ### 102: Disinfection and dechlorination (easy)
 
@@ -1332,16 +1332,16 @@ E. coli is a fecal indicator used to assess treatment performance. Its concentra
 
 ### 103: Disinfection and dechlorination (medium)
 
-A flow-paced chlorinator maintains the same applied dose in mg/L during a storm, but the residual at the contact basin outlet drops. Which storm-related change could account for the drop?
+During a storm, a flow-paced chlorinator maintains the same applied dose in mg/L, but the free chlorine residual at the contact basin outlet drops. Effective contact time, pH, and temperature are unchanged. Which change in the secondary effluent entering the basin could explain the drop?
 
-- **A.** Cleaner secondary effluent reaches the basin
-- **B.** More chlorine-reactive material reaches the basin
-- **C.** A longer effective contact period develops
-- **D.** More dechlorination chemical reaches the downstream mixer
+- **A.** Higher dissolved nitrate concentration
+- **B.** Higher dissolved nitrite concentration
+- **C.** Lower dissolved sulfide concentration
+- **D.** Lower dissolved ferrous iron concentration
 
-**Answer: B. More chlorine-reactive material reaches the basin**
+**Answer: B. Higher dissolved nitrite concentration**
 
-Flow pacing adjusts chemical feed with flow but does not account for changes in chlorine demand. More reactive material can consume more of the same applied dose.
+Nitrite reacts with chlorine and increases chlorine demand. Flow pacing maintains the applied dose as flow changes, but it does not compensate for increased demand.
 
 ### 104: Disinfection and dechlorination (medium)
 
@@ -1514,16 +1514,16 @@ Drier cake contains less water per pound of dry solids, so the total weight of c
 
 ### 117: Solids thickening, digestion and dewatering (easy)
 
-An operator checks the gas produced by a stable municipal anaerobic digester. Which pair makes up most of the biogas?
+Which two gases are typically the most abundant by volume in biogas from a stable municipal anaerobic digester?
 
 - **A.** Methane and hydrogen sulfide
-- **B.** Nitrogen and hydrogen sulfide
+- **B.** Nitrogen and carbon dioxide
 - **C.** Methane and carbon dioxide
 - **D.** Hydrogen and carbon dioxide
 
 **Answer: C. Methane and carbon dioxide**
 
-Methane and carbon dioxide are the main products in anaerobic digester gas. Hydrogen sulfide may be present at much lower concentrations.
+Methane is typically the most abundant gas by volume, followed by carbon dioxide. Hydrogen sulfide, hydrogen, and nitrogen are typically present at much lower concentrations.
 
 ### 118: Solids thickening, digestion and dewatering (easy)
 
@@ -1865,16 +1865,16 @@ Biological or chemical changes during storage can affect measured oxygen demand.
 
 ### 144: Effluent monitoring and NPDES (medium)
 
-Two days have the same reported effluent total suspended solids concentration. The plant discharged more water on the second day. How do the daily solids loadings compare?
+A plant's effluent total suspended solids (TSS) concentration is 12 mg/L on both days. The plant discharges a greater volume on the second day. How do the daily effluent TSS loads compare?
 
-- **A.** The two days have equal solids loadings
-- **B.** The two days have zero net solids loading
-- **C.** The second day has a lower solids loading
-- **D.** The second day has a greater solids loading
+- **A.** The two days have equal TSS loads
+- **B.** The two days have zero TSS loads
+- **C.** The second day has a lower TSS load
+- **D.** The second day has a higher TSS load
 
-**Answer: D. The second day has a greater solids loading**
+**Answer: D. The second day has a higher TSS load**
 
-Mass loading depends on both concentration and flow. At the same concentration, a larger daily discharge carries more pounds of solids.
+Daily TSS load in pounds per day equals average daily flow in MGD times TSS concentration in mg/L times 8.34. At the same positive concentration, the greater discharge volume on the second day carries more solids.
 
 ### 145: Effluent monitoring and NPDES (medium)
 

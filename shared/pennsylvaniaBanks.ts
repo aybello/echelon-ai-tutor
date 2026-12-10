@@ -53,6 +53,11 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "de-water-treatment", label: "Delaware Water Treatment Operator (base license + treatment endorsements)", track: "water-treatment", count: 250, conceptualCount: 177, stateCode: "DE", stateName: "Delaware" },
   { courseKey: "de-water-distribution", label: "Delaware Water Distribution Operator (base license + distribution endorsement)", track: "water-distribution", count: 250, conceptualCount: 185, stateCode: "DE", stateName: "Delaware" },
   { courseKey: "ne-water-treatment", label: "Nebraska Water Treatment Operator", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "NE", stateName: "Nebraska" },
+  { courseKey: "nm-water-treatment", label: "New Mexico Water Supply Operator", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "NM", stateName: "New Mexico" },
+  { courseKey: "nm-wastewater-treatment", label: "New Mexico Public Wastewater Facility Operator", track: "wastewater-treatment", count: 250, conceptualCount: 186, stateCode: "NM", stateName: "New Mexico" },
+  { courseKey: "fl-wastewater-treatment", label: "Florida Domestic Wastewater Treatment Plant Operator (Class A-D)", track: "wastewater-treatment", count: 250, conceptualCount: 183, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "ne-wastewater-treatment", label: "Nebraska Wastewater Treatment Facility Operator", track: "wastewater-treatment", count: 250, conceptualCount: 187, stateCode: "NE", stateName: "Nebraska" },
+  { courseKey: "wi-wastewater-ss-basic", label: "Wisconsin Wastewater Subclass SS: Sanitary Sewer Collection System", track: "wastewater-collection", count: 250, conceptualCount: 175, stateCode: "WI", stateName: "Wisconsin" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }
