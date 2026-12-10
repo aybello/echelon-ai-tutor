@@ -333,14 +333,14 @@ Averages can hide short periods of poor quality, so a daily maximum is also need
 
 Which entry in a discharge monitoring report is the operator most likely to use to show that the plant met its flow requirement?
 
-- **A.** The plant's annual maintenance budget
-- **B.** The date the plant was first built on the site
-- **C.** The name of the chief operator on the staff roster
+- **A.** The permitted flow limit and the plant’s design capacity
+- **B.** The number of discharge days and the reporting period
+- **C.** The flow meter calibration date and the calibration result
 - **D.** The recorded daily flow totals and the calculated average
 
 **Answer: D. The recorded daily flow totals and the calculated average**
 
-Flow totals and averages from the daily records are what show compliance with a flow requirement. Budgets, rosters and build dates do not measure flow.
+Flow totals and averages from the daily records are what show compliance with a flow requirement. Permit limits, calibration results and discharge-day counts do not show how much wastewater actually flowed.
 
 ### 27: Waste discharge permit terms (easy)
 
@@ -359,14 +359,14 @@ Effluent is the treated liquid that leaves a plant. Influent is the raw wastewat
 
 Why is it important that a permit's definitions of terms are used exactly as written?
 
-- **A.** Because the definitions change every month and the old meanings are no longer used
-- **B.** Because operators are free to choose a different meaning for each report they file
+- **A.** Because the definitions take the place of numeric limits when the agency checks compliance
+- **B.** Because the definitions establish a common reporting schedule for facilities with different permits
 - **C.** Because reports and compliance decisions depend on a shared meaning of each term
-- **D.** Because the agency only reads the first sentence of each permit when reviewing reports
+- **D.** Because the plant’s operating procedures determine what the permit terms mean in each report
 
 **Answer: C. Because reports and compliance decisions depend on a shared meaning of each term**
 
-Compliance can only be checked when everyone uses the same meaning for each term. A changing or personal definition would make reports inconsistent and hard to verify.
+Compliance can only be checked when everyone uses the same meaning for each term. Using plant-specific meanings in place of the permit definitions would make reports inconsistent and hard to verify.
 
 ### 29: Waste discharge permit terms (hard)
 
@@ -386,22 +386,22 @@ Permit conditions apply until they are formally changed. The operator should req
 Which record is most useful when an operator must show that the plant's flows match the permit?
 
 - **A.** A daily log of flow readings with the totals and the method used to measure them
-- **B.** A photograph of the plant's front entrance taken on the first day of the year
-- **C.** A copy of the plant's original construction contract from the city archive
-- **D.** A list of the names of operators who attended a safety training session
+- **B.** A daily log of which pumps were in service and how long each pump ran
+- **C.** A design worksheet listing the expected average and peak flows for the treatment plant
+- **D.** A calibration record showing the meter’s test dates and the results of its accuracy checks
 
 **Answer: A. A daily log of flow readings with the totals and the method used to measure them**
 
-Flow logs with totals and measurement method provide the evidence needed to compare flows against the permit. The other records do not document flow.
+Flow logs with totals and measurement method provide the evidence needed to compare flows against the permit. The other records do not document the actual flows for the reporting period.
 
 ### 31: Self-reporting and flow records (easy)
 
 Why does a self-reporting system depend on accurate and timely records?
 
-- **A.** Because the agency does not perform any sampling of its own at any plant
-- **B.** Because the records are used only to prepare the plant's annual budget
+- **A.** Because the records replace the need for agency inspections of the facility
+- **B.** Because the agency determines compliance from filing dates rather than reported measurements
 - **C.** Because the agency relies on the permittee's own data for compliance
-- **D.** Because late records are cheaper to prepare than current records
+- **D.** Because the records establish the discharge limits for the next reporting period
 
 **Answer: C. Because the agency relies on the permittee's own data for compliance**
 
@@ -411,23 +411,23 @@ In self-reporting, the agency depends on the permittee's data. Inaccurate or lat
 
 What should an operator do when a flow meter reads incorrectly for part of a day?
 
-- **A.** Replace the bad readings with the design capacity for the entire day
-- **B.** Erase the affected readings so that the monthly average looks normal and steady
-- **C.** Leave the readings blank and tell no one about the problem at all
+- **A.** Notify the supervisor and enter the plant’s design flow for the affected hours
+- **B.** Document the meter problem, then omit the affected hours when calculating the daily average
+- **C.** Log the meter repair and report the last valid reading as measured flow
 - **D.** Record the problem, correct the data per procedure, and tell the supervisor
 
 **Answer: D. Record the problem, correct the data per procedure, and tell the supervisor**
 
-Meter problems must be documented and handled through a correction procedure. Erasing data or substituting design values misrepresents the actual flow.
+Meter problems must be documented and handled through a correction procedure. Removing readings or reporting design values or repeated readings as measured flow misrepresents the actual flow.
 
 ### 33: Self-reporting and flow records (hard)
 
 An operator notices that a report lists a flow higher than the plant's pumps could actually deliver. What is the best response?
 
 - **A.** Check the meter and the records, and report the discrepancy through the correct channel
-- **B.** Submit the report unchanged, because the agency will only review the summary
-- **C.** Ask a coworker to approve the report so that the operator is not responsible for it
-- **D.** Lower the flow figure in the report to match the pump capacity without a note
+- **B.** Confirm that the meter passed its last calibration, then submit the reported flow unchanged
+- **C.** Replace the reported flow with the pump’s rated capacity and leave the report comments unchanged
+- **D.** Compare the figure with last month’s peak flow and accept it if the values are close
 
 **Answer: A. Check the meter and the records, and report the discrepancy through the correct channel**
 
@@ -450,9 +450,9 @@ A monthly report summarizes the results for the month and is submitted by the du
 
 Why do operators keep the original field data sheets even after the values are entered in a computer log?
 
-- **A.** Because field sheets are the only record that the lab accepts as evidence
-- **B.** Because the state requires paper records and rejects all electronic files
-- **C.** Because the computer log is not reliable enough to be used for any purpose
+- **A.** So that reviewers can use the field sheets as the instrument’s calibration certificate
+- **B.** So that the date of computer entry can replace the original measurement date
+- **C.** So that reviewers can accept the reported calculations without checking how they were done
 - **D.** So that a reviewer can trace each reported value to its original record
 
 **Answer: D. So that a reviewer can trace each reported value to its original record**
@@ -463,10 +463,10 @@ Keeping original records lets reviewers trace reported values to their source. T
 
 A permittee discovers that a reported quality result was calculated with the wrong formula. What is the right response?
 
-- **A.** Keep the original value and hope that the agency does not compare it with the lab data
+- **A.** Document the formula error in the plant log and leave the filed result unchanged
 - **B.** Correct the result through the reporting process and explain the error
-- **C.** Use the new value only for the next month and leave the earlier months unchanged
-- **D.** Recalculate the result and delete the old version without mentioning the change
+- **C.** Replace the filed result with the recalculated value without explaining the change
+- **D.** Apply the corrected formula to the next report without amending the affected result
 
 **Answer: B. Correct the result through the reporting process and explain the error**
 
@@ -489,14 +489,14 @@ A total adds up the volumes over the period. An average divides that total by th
 
 What is the main purpose of the TCEQ design criteria for sewerage systems?
 
-- **A.** To set the monthly sampling schedule that each plant must follow
+- **A.** To specify a standard treatment process for each plant design capacity range
 - **B.** To set minimum standards for designing and building sewerage system components
-- **C.** To name the operators who may sign the plans for a treatment plant
-- **D.** To set the price a city may charge for sewer connections to the system
+- **C.** To set plant-specific effluent discharge limits based on the system’s design capacity
+- **D.** To specify a standard site layout for each type of sewerage system design
 
 **Answer: B. To set minimum standards for designing and building sewerage system components**
 
-The design criteria define minimum standards for the physical systems. They do not set sampling schedules, signing authority or prices.
+The design criteria define minimum standards for the physical systems. They do not prescribe a standard treatment process or site layout or establish plant-specific discharge limits.
 
 ### 39: Minimum design standards (easy)
 
@@ -515,9 +515,9 @@ Design criteria are the reference for minimum standards when a unit is built or 
 
 An engineer proposes a small change to a clarifier's inlet. Who should confirm that the change is consistent with the minimum design standards?
 
-- **A.** The shift operator, based on how the clarifier looked on the last visit
-- **B.** The lab technician, based only on the most recent test result
-- **C.** The office clerk, who can compare the drawing to an older copy
+- **A.** The lead operator, by visually checking the inlet against design drawings
+- **B.** The lab supervisor, by comparing one effluent result with the design target
+- **C.** The equipment supplier, by checking inlet dimensions against its catalog standards
 - **D.** A qualified design professional, using the applicable design criteria
 
 **Answer: D. A qualified design professional, using the applicable design criteria**
@@ -529,9 +529,9 @@ Design standards are applied by qualified design professionals who can show the 
 Which statement about minimum design criteria is most accurate?
 
 - **A.** They set a floor that a design must meet, and a design may exceed it
-- **B.** They apply only to plants built before the criteria were published
-- **C.** They set a single fixed size that every plant in the state must build
-- **D.** They replace the need for any engineering review of a new unit
+- **B.** They set an upper limit that a design must not exceed without special approval
+- **C.** They set a target that a design may fall below if projected flows are low
+- **D.** They guide preliminary sizing but stop applying once the final plans are approved
 
 **Answer: A. They set a floor that a design must meet, and a design may exceed it**
 
@@ -541,14 +541,14 @@ Minimum criteria define the lowest acceptable design. A design may go beyond the
 
 Why do design standards for collection and treatment systems exist?
 
-- **A.** To limit the number of treatment plants a city may own in its service area
-- **B.** To keep construction costs fixed from one year to the next for each project
-- **C.** To create an official record of the firms that built each treatment plant
+- **A.** To determine how collection and treatment costs are divided among sewer customers
+- **B.** To standardize the treatment process that plants use for a given design flow
+- **C.** To keep construction spending within the approved budget for each wastewater project
 - **D.** To protect public health and the environment by making systems work as intended
 
 **Answer: D. To protect public health and the environment by making systems work as intended**
 
-Design standards protect public health and the environment by setting a reliable baseline for construction and operation. Cost, records and ownership limits are not their stated purpose.
+Design standards protect public health and the environment by setting a reliable baseline for construction and operation. Selecting treatment processes, controlling project budgets and allocating customer costs are not their stated purpose.
 
 ### 43: Minimum design standards (medium)
 
@@ -580,14 +580,14 @@ Design criteria set minimum facility standards. Daily set points depend on the p
 
 What is a design criterion for a treatment unit most likely to address?
 
-- **A.** The brand of paint used on the unit's exterior surfaces
-- **B.** The name of the operator who will take the first sample
+- **A.** Purchase prices, depreciation schedules or accounting codes for the unit
+- **B.** Operator shift assignments, duty rotations or coverage schedules for the unit
 - **C.** Minimum sizes, construction practices or detention needs for the unit
-- **D.** The day of the week on which the unit may be taken out of service
+- **D.** Sampling dates, laboratory assignments or reporting deadlines for the unit
 
 **Answer: C. Minimum sizes, construction practices or detention needs for the unit**
 
-A design criterion addresses the physical features of the unit, such as size, construction and detention. Operator names, service days and paint are not design criteria.
+A design criterion addresses the physical features of the unit, such as size, construction and detention. Staffing schedules, sampling schedules and accounting details are not design criteria.
 
 ### 46: Minimum design standards (medium)
 
@@ -607,13 +607,13 @@ Undersized units cannot keep up with flow and loads, which can lead to poor trea
 What does detention time describe in a treatment unit?
 
 - **A.** The average time the wastewater remains in the unit, found by dividing volume by flow
-- **B.** The time it takes for a sludge sample to reach the laboratory after collection
-- **C.** The length of time a unit is out of service for scheduled maintenance
-- **D.** The number of hours a pump runs each day during normal operation
+- **B.** The average time solids remain in the unit, found by dividing solids inventory by removal rate
+- **C.** The time it takes a particle to settle from the water surface to the bottom
+- **D.** The time needed to fill the unit from empty at the rated capacity of its influent pump
 
 **Answer: A. The average time the wastewater remains in the unit, found by dividing volume by flow**
 
-Detention time is the average residence time in a unit, found as volume divided by flow. Sample travel time, pump run hours and outage time are different measures.
+Detention time is the average residence time in a unit, found as volume divided by flow. Solids retention time, fill time at the pump's rated capacity and particle settling time are different measures.
 
 ### 48: Detention time and sizing (medium)
 
@@ -632,14 +632,14 @@ Detention time equals volume divided by flow. A higher flow with the same volume
 
 Why is detention time an important consideration for a settling process?
 
-- **A.** Longer detention increases the flow rate through the unit above its design rate
-- **B.** Longer detention makes the water hotter, which causes solids to float
+- **A.** Longer detention generally raises the overflow rate and speeds withdrawal of clarified water
+- **B.** Longer detention generally increases turbulence and keeps solids suspended in the settling zone
 - **C.** Longer detention generally gives solids more time to settle out of the flow
-- **D.** Longer detention removes the need for any sludge removal from the basin
+- **D.** Longer detention generally reduces sludge buildup by carrying settled solids out with the effluent
 
 **Answer: C. Longer detention generally gives solids more time to settle out of the flow**
 
-Detention gives particles time to settle. Heat, a higher flow rate, and the removal of sludge are not effects of detention time.
+Detention gives particles time to settle. It does not raise the overflow rate, increase turbulence or carry settled solids out with the effluent.
 
 ### 50: Detention time and sizing (hard)
 
@@ -658,14 +658,14 @@ At the same flow, detention depends on volume, so volumes divided by flow give a
 
 What is the purpose of a surface overflow rate in the design of a settling basin?
 
-- **A.** It measures the water temperature at the outlet of the settling basin
-- **B.** It gives the speed at which the scraper mechanism turns in the basin
-- **C.** It sets the total volume of the basin in gallons based on its height
+- **A.** It expresses flow per unit of settling basin weir length, which relates to outlet loading
+- **B.** It expresses flow per unit of settling basin volume, which relates to hydraulic turnover
+- **C.** It expresses solids mass per unit of surface area per day in a settling basin
 - **D.** It expresses flow per unit of surface area, which relates to particle settling
 
 **Answer: D. It expresses flow per unit of surface area, which relates to particle settling**
 
-Surface overflow rate is flow divided by surface area and relates to how well particles settle. It is not a volume, a scraper speed or a temperature.
+Surface overflow rate is flow divided by surface area and relates to how well particles settle. It is not weir loading, flow per unit volume or solids loading.
 
 ### 52: Detention time and sizing (medium)
 
@@ -697,10 +697,10 @@ Volume equals surface area times depth. With the area fixed, a greater depth giv
 
 What is the first step in working safely at a wastewater treatment plant?
 
-- **A.** Wear the nearest available protective equipment, whatever the task is
-- **B.** Ask the supervisor to decide the hazards for the work after it is finished
+- **A.** Verify that the planned safety controls are in place before starting
+- **B.** Confirm that the barriers specified for the task are in place
 - **C.** Identify the hazards of the task before starting the work
-- **D.** Start the work quickly and check for hazards only if something goes wrong
+- **D.** Inspect the selected protective equipment for damage before starting the work
 
 **Answer: C. Identify the hazards of the task before starting the work**
 
@@ -710,23 +710,23 @@ Hazards must be recognized before work starts. The right protective equipment an
 
 Which hazard is most common when working near raw wastewater?
 
-- **A.** Frostbite from working in a warm and sealed building
+- **A.** Chemical burns from handling concentrated coagulants
 - **B.** Exposure to pathogens and contaminated surfaces
-- **C.** Sunburn from work done only indoors and at night
-- **D.** Hearing damage from a plant that is quiet and idle
+- **C.** Hearing damage from nearby aeration blowers
+- **D.** Inhalation of chlorine fumes from disinfection
 
 **Answer: B. Exposure to pathogens and contaminated surfaces**
 
-Raw wastewater can carry pathogens, so contact with it and contaminated surfaces is a main hazard. Hearing, sunburn and frostbite are not the typical hazards of this setting.
+Raw wastewater can carry pathogens, so contact with it and contaminated surfaces is a main hazard. Chlorine fumes, blower noise and coagulant burns come from specific equipment or chemical-handling tasks rather than from raw wastewater itself.
 
 ### 56: Hazard recognition (medium)
 
 Why should a worker wear gloves and eye protection when handling wastewater samples?
 
 - **A.** To reduce exposure to contaminants through eye and skin contact
-- **B.** To keep the sample at a constant temperature during transport to the lab
-- **C.** To make the sample easier to read when viewed under the microscope
-- **D.** To prevent the sample from changing its chemistry while in storage
+- **B.** To protect the worker from breathing vapors released by the sample
+- **C.** To protect the worker from slipping on wet surfaces while collecting samples
+- **D.** To preserve the sample’s temperature and pH during collection
 
 **Answer: A. To reduce exposure to contaminants through eye and skin contact**
 
@@ -749,10 +749,10 @@ Lockout tagout isolates equipment and controls stored energy so that it cannot s
 
 A worker is about to clear a jammed bar screen while the screen is still running. What is the safest action?
 
-- **A.** Clear the jam from the side while the screen keeps running at full speed
-- **B.** Reach in quickly while the screen is moving slowly to clear the debris
+- **A.** Have a coworker guard the controls while the worker reaches in to clear the jam
+- **B.** Press the emergency stop and clear the jam without isolating the power
 - **C.** Stop and lock out the equipment before reaching in to clear the jam
-- **D.** Ask a coworker to hold the screen by hand during the clearing work
+- **D.** Switch the screen to manual mode and clear the jam between rake cycles
 
 **Answer: C. Stop and lock out the equipment before reaching in to clear the jam**
 
@@ -762,66 +762,66 @@ Moving equipment can cause serious injury. The equipment should be stopped and l
 
 What should a worker do before entering a space that may contain hazardous gas?
 
-- **A.** Assume the air is safe because the space has been ventilated for a long time
+- **A.** Check the oxygen reading at the opening and enter if it is normal
 - **B.** Test the atmosphere and follow the entry procedure for that space
-- **C.** Enter quickly to finish the task and test the air only if the worker feels ill
-- **D.** Ask a coworker to stay outside and take a short break while the worker enters
+- **C.** Confirm the blower has run for the scheduled time, then enter the space
+- **D.** Use the previous shift's gas readings to decide whether to enter the space
 
 **Answer: B. Test the atmosphere and follow the entry procedure for that space**
 
-Hazardous atmospheres must be tested and the entry procedure followed. Feeling well does not show that the air is safe, and ventilation alone does not prove it.
+Hazardous atmospheres must be tested and the entry procedure followed. A timed blower run, an oxygen reading at the opening, and readings from a previous shift do not establish that the space is safe to enter.
 
 ### 60: Hazard recognition (easy)
 
 Why does a plant post safety data for chemicals used on site?
 
-- **A.** So that the chemical supplier can check the plant's inventory without visiting
-- **B.** So that the agency can count the number of chemicals stored in the plant each year
-- **C.** So that the plant can sell unused chemicals to other plants in the region
+- **A.** So workers can find the plant's approved feed rates and pump settings for each treatment chemical
+- **B.** So workers can check the plant's permitted discharge limits for each chemical used in the treatment process
+- **C.** So workers can find the plant's procedure for switching from one treatment chemical to another
 - **D.** So workers know the hazards of each chemical and the steps to take in case of exposure
 
 **Answer: D. So workers know the hazards of each chemical and the steps to take in case of exposure**
 
-Safety data identifies hazards and first aid steps for each chemical. Inventory checks, agency counts and resale are not its purpose.
+Safety data identifies hazards and first aid steps for each chemical. Plant-specific feed settings, discharge limits and chemical changeover procedures are not its purpose.
 
 ### 61: Hazard recognition (easy)
 
 A worker is unsure whether a task is safe. What is the best action?
 
-- **A.** Continue the task and report any injury later in the day
-- **B.** Ask a coworker who has done the task before to decide for the worker
+- **A.** Continue at reduced speed while checking the work area for hazards
+- **B.** Pause to confirm a coworker has done the task before resuming
 - **C.** Stop the task and ask the supervisor before continuing
-- **D.** Complete the task quickly, since unsafe work is rare at a plant
+- **D.** Pause the task and resume if conditions remain unchanged
 
 **Answer: C. Stop the task and ask the supervisor before continuing**
 
-When in doubt, stop and get guidance from the supervisor. Continuing quickly or relying on guesses increases the risk of injury.
+When in doubt, stop and get guidance from the supervisor. Slowing down, relying on past practice or resuming because conditions have not changed does not resolve the safety concern before work proceeds.
 
 ### 62: Hazard recognition (easy)
 
 Which practice best reduces the risk of a slip or fall on a wet walkway at a plant?
 
-- **A.** Remove handrails from the walkway to give more room for equipment
-- **B.** Walk faster on the wet surface so that the foot does not stay on it long
-- **C.** Carry heavy items so that the load keeps the worker steady on the walkway
+- **A.** Rinse the spill along the marked route and let it air-dry
+- **B.** Put up a warning sign and leave the spill until shift cleanup
+- **C.** Cover the spill with loose cardboard and resume using the walkway
 - **D.** Keep walkways clear, wipe up spills, and use the marked route
 
 **Answer: D. Keep walkways clear, wipe up spills, and use the marked route**
 
-Keeping walkways clear and dry and using marked routes reduces falls. Walking faster, carrying heavy loads and removing handrails all increase risk.
+Keeping walkways clear and dry and using marked routes reduces falls. A warning sign leaves the spill in place, loose cardboard can shift, and rinsing the spill along the route leaves more of the walkway wet.
 
 ### 63: Hazard recognition (easy)
 
 What is the main purpose of a fall protection system around an open tank or a high structure?
 
-- **A.** To measure the height of the water in the tank during the shift
+- **A.** To shield workers on the platform from contact with moving equipment nearby
 - **B.** To prevent a worker from falling or to limit the distance of a fall
-- **C.** To provide a platform for storing tools that are not in use
-- **D.** To keep the tank level at a fixed height during the shift
+- **C.** To provide an anchor for lifting pumps and other equipment from the tank
+- **D.** To stop loose tools and small parts from dropping into the tank below
 
 **Answer: B. To prevent a worker from falling or to limit the distance of a fall**
 
-Fall protection stops a fall or limits its distance. Level control, storage and measurement are different functions.
+Fall protection stops a fall or limits its distance. Securing loose tools, lifting equipment and guarding moving parts are different functions.
 
 ### 64: Confined space and gases (easy)
 
@@ -841,35 +841,35 @@ A confined space has limited entry and exit and is not built for continuous work
 Why is hydrogen sulfide a hazard in collection systems and treatment units?
 
 - **A.** It can be toxic and can reach dangerous levels in enclosed wet areas
-- **B.** It is a solid that settles on the floor of dry rooms and is not inhaled
-- **C.** It is a harmless gas that is added to the water to give it a smell
-- **D.** It forms only in clean water and is not found in wastewater
+- **B.** It becomes an inhalation hazard when splashing turns the wastewater into a mist
+- **C.** It lowers oxygen to unsafe levels before the gas itself becomes toxic
+- **D.** It becomes more concentrated in open channels because sunlight promotes its buildup
 
 **Answer: A. It can be toxic and can reach dangerous levels in enclosed wet areas**
 
-Hydrogen sulfide can be toxic and is found where wastewater is held and decomposes. It is a gas that is inhaled and can reach dangerous levels in enclosed spaces.
+Hydrogen sulfide can be toxic and is found where wastewater is held and decomposes. It can be inhaled as a gas without wastewater mist, and it can reach dangerous levels in enclosed spaces even when oxygen is adequate.
 
 ### 66: Confined space and gases (easy)
 
 What is the risk of an oxygen-deficient atmosphere in an enclosed space?
 
-- **A.** A worker may hear sounds more clearly because the air carries sound better
-- **B.** A worker may see colored smoke from the lights because of the lower air pressure
+- **A.** A worker may develop chemical burns in the lungs from breathing low-oxygen air
+- **B.** A worker may develop oxygen toxicity from breathing faster in the enclosed space
 - **C.** A worker may lose consciousness without warning if the oxygen level is too low
-- **D.** A worker may feel warmer than usual because the air contains more heat
+- **D.** A worker may suffer pressure-related ear damage as the oxygen level falls
 
 **Answer: C. A worker may lose consciousness without warning if the oxygen level is too low**
 
-Low oxygen can cause unconsciousness and death with little warning. Heat, sight and hearing are not the hazards of oxygen deficiency.
+Low oxygen can cause unconsciousness and death with little warning. The danger is too little oxygen reaching the body, not pressure-related ear damage, oxygen toxicity or chemical burns.
 
 ### 67: Confined space and gases (medium)
 
 Why do gas detectors need to be checked and calibrated on a regular schedule?
 
-- **A.** So that the detector will not need to be replaced during its service life
+- **A.** So that the sensors can identify gases outside their specified detection range
 - **B.** So that the readings are reliable when workers depend on them
-- **C.** So that the detector can measure room temperature more accurately
-- **D.** So that the detector can be sold to another plant when no longer needed
+- **C.** So that the alarm limits match the gas levels normally found on site
+- **D.** So that the sensors can operate beyond their rated service life
 
 **Answer: B. So that the readings are reliable when workers depend on them**
 
@@ -893,65 +893,65 @@ The atmosphere in a manhole must be tested before entry, and the entry procedure
 What is an attendant's role during a confined space entry?
 
 - **A.** To stay outside the space, monitor the entrants, and call for rescue if needed
-- **B.** To leave the site while the entrants work, since the attendant is not needed inside
-- **C.** To enter the space first and check the air for the entrant who follows
-- **D.** To perform the work inside the space and let the entrant monitor from outside
+- **B.** To stay at the opening and wait for an entrant's request before calling for rescue
+- **C.** To monitor the entrants from outside until work starts, then resume rounds nearby
+- **D.** To stay outside during routine work and enter the space at the first sign of trouble
 
 **Answer: A. To stay outside the space, monitor the entrants, and call for rescue if needed**
 
-The attendant remains outside, monitors the entrants and summons rescue. The attendant does not enter the space or leave the site during the entry.
+The attendant remains outside, monitors the entrants and summons rescue. The attendant does not leave the post to resume rounds, wait for an entrant to request rescue, or enter the space while serving as attendant.
 
 ### 70: Confined space and gases (medium)
 
 Which condition in a space makes a combustible gas hazard more likely?
 
-- **A.** A room where the only activity is reading the plant's operating manual
-- **B.** An open area with strong, steady wind that carries away any gases
-- **C.** A cool, dry space with a high level of natural light from windows
+- **A.** A buildup of argon from a leaking supply line in a poorly ventilated space
+- **B.** A buildup of carbon dioxide from a leaking cylinder in a poorly ventilated room
+- **C.** A buildup of nitrogen from a vessel purge in a poorly ventilated space
 - **D.** A buildup of gas from decomposing material in a poorly ventilated area
 
 **Answer: D. A buildup of gas from decomposing material in a poorly ventilated area**
 
-Decomposing organic matter can release flammable gases, and poor ventilation lets them accumulate. Light, wind and reading do not produce that hazard.
+Decomposing organic matter can release flammable gases, and poor ventilation lets them accumulate. Argon, carbon dioxide and nitrogen are not combustible.
 
 ### 71: Confined space and gases (hard)
 
 What does ventilation do for a confined space that may contain hazardous gas?
 
-- **A.** It makes a space safe for entry without any other precautions being needed
+- **A.** It equalizes air pressure, which keeps hazardous gases from entering the space.
 - **B.** It moves air to reduce gas concentrations, but it does not replace testing
-- **C.** It keeps workers warm while they work and has no effect on air quality
-- **D.** It removes the need for testing once the fan has run for several minutes
+- **C.** It clears hazardous gases once the fan has completed one air change.
+- **D.** It dilutes flammable gases enough that oxygen testing is no longer needed.
 
 **Answer: B. It moves air to reduce gas concentrations, but it does not replace testing**
 
-Ventilation reduces gas concentrations, but it does not replace testing. A fan running for a time does not prove the air is safe, so testing and procedures still apply.
+Ventilation reduces gas concentrations, but it does not replace testing. One air change does not prove the air is safe, so testing and procedures still apply.
 
 ### 72: Confined space and gases (hard)
 
 An operator feels dizzy after entering a space and has not yet left it. What is the correct response?
 
-- **A.** Sit down in the space and rest until the dizziness passes on its own
-- **B.** Drink water and continue working, since dizziness is common in warm spaces
+- **A.** Check the gas monitor and resume work if the readings meet entry limits
+- **B.** Move near the ventilation duct and wait to see whether the dizziness passes
 - **C.** Leave the space at once if safe, and report the symptoms to the attendant
-- **D.** Stay inside to finish the task before reporting the symptoms to a supervisor
+- **D.** Tell the attendant about the dizziness and wait inside for clearance to leave
 
 **Answer: C. Leave the space at once if safe, and report the symptoms to the attendant**
 
-Dizziness can signal a dangerous atmosphere. The worker should leave if safe and report the symptoms, not stay or continue the work.
+Dizziness can signal a dangerous atmosphere. The worker should leave if safe and report the symptoms, not wait inside for clearance or resume work based on monitor readings.
 
 ### 73: Confined space and gases (medium)
 
 Why must rescue equipment be available before a confined space entry begins?
 
-- **A.** So that the equipment can be stored inside the space during the entry itself
-- **B.** So that the equipment can be sold to the rescue team once the entry is complete
+- **A.** So that the attendant can enter to assist an entrant before the rescue team arrives
+- **B.** So that the entry team can use retrieval equipment in place of a backup exit route
 - **C.** So that a rescue can start quickly if an entrant is overcome in the space
-- **D.** So that the rescue team can practice with the equipment during the entry period
+- **D.** So that staging the equipment can take the place of confirming rescue service availability
 
 **Answer: C. So that a rescue can start quickly if an entrant is overcome in the space**
 
-Rescue equipment must be ready at the start so that a rescue can happen without delay. Practice, sales and storage inside the space are not the purpose.
+Rescue equipment must be ready at the start so that a rescue can happen without delay. Staging it does not authorize the attendant to enter or replace other entry and rescue arrangements.
 
 ### 74: Sampling and preservation (easy)
 
@@ -983,27 +983,27 @@ A composite averages conditions over time, which is useful when flow and quality
 
 What is the purpose of preserving a wastewater sample?
 
-- **A.** To make the sample smell less so the technician can work with it
-- **B.** To change the chemistry of the sample so that the test reads higher
-- **C.** To keep the sample at the plant so that it is not sent for analysis
+- **A.** To disperse settled solids so each portion taken for testing has the same composition
+- **B.** To bring the sample to the instrument's working range before the lab measures it
+- **C.** To remove interfering substances so the instrument responds to the target analyte
 - **D.** To slow changes in the sample so the result reflects conditions at collection
 
 **Answer: D. To slow changes in the sample so the result reflects conditions at collection**
 
-Preservation slows chemical and biological change between collection and analysis. Changing the chemistry or keeping the sample at the plant would defeat the purpose.
+Preservation slows chemical and biological change between collection and analysis. Mixing solids, adjusting the measurement range and removing interferences are sample preparation tasks, not the purpose of preservation.
 
 ### 77: Sampling and preservation (easy)
 
 Why should sample containers be labeled as soon as the sample is collected?
 
-- **A.** So that the lab can avoid testing the sample by using the label instead
-- **B.** So that the container can be reused for the next sample without washing
-- **C.** So that the sample is not required to be kept cold during storage
+- **A.** So that the lab can use the label to verify the bottle was properly cleaned
+- **B.** So that the label can serve as the record of each later custody transfer
+- **C.** So that the sample's holding time can start when the lab receives the bottle
 - **D.** So that the sample can be linked to the correct site, time and test
 
 **Answer: D. So that the sample can be linked to the correct site, time and test**
 
-Labels link each sample to the site, time and tests requested. Reuse, avoiding analysis and cold storage are not the reasons for labeling.
+Labels link each sample to the site, time and tests requested. A label does not verify bottle cleaning, document later custody transfers or restart the holding-time clock.
 
 ### 78: Sampling and preservation (medium)
 
@@ -1022,14 +1022,14 @@ Holding time matters because biological and chemical changes continue in the sam
 
 Why should a sampling point be chosen with care?
 
-- **A.** So the sample comes from the same worker's favorite location each time
+- **A.** So the sample excludes suspended solids from the stream being measured
 - **B.** So the sample represents the flow or process being measured
-- **C.** So the container does not have to be filled all the way to the top
-- **D.** So the sample is collected at the point with the highest odor on site
+- **C.** So the sample reflects the quietest part of the channel
+- **D.** So the sample comes from the point nearest the lab
 
 **Answer: B. So the sample represents the flow or process being measured**
 
-The sampling point should represent the stream being measured, so that the result is meaningful. Personal preference, odor and container fill are not the criteria.
+The sampling point should represent the stream being measured, so that the result is meaningful. Excluding suspended solids, favoring quiet water or choosing the nearest point can produce an unrepresentative sample.
 
 ### 80: Sampling and preservation (hard)
 
@@ -1049,13 +1049,13 @@ A well-mixed location gives a sample that represents the flow. Surface film and 
 What is a common reason to keep sample collection records?
 
 - **A.** To document when, where and how each sample was collected
-- **B.** To count the number of workers who handled the sample during the day
-- **C.** To prove the plant has enough containers for its sample program
-- **D.** To set the price the lab charges for each test on the sample
+- **B.** To certify the lab used an approved analytical method
+- **C.** To establish the discharge limits that apply to each sample
+- **D.** To verify the instrument was calibrated before each analysis
 
 **Answer: A. To document when, where and how each sample was collected**
 
-Collection records document the time, location and method, which supports the result. Worker counts, container supply and lab prices are not the purpose.
+Collection records document the time, location and method, which supports the result. They do not certify analytical methods, establish discharge limits or verify instrument calibration.
 
 ### 82: Analytical tests and interpretation (easy)
 
@@ -1074,9 +1074,9 @@ Dissolved oxygen shows the oxygen available to aerobic organisms in the liquid. 
 
 Why do operators compare lab results with the process observations on the plant floor?
 
-- **A.** To decide which lab technician will be promoted at the next review
-- **B.** To make sure that the lab results match earlier results exactly
-- **C.** To avoid running the tests that the permit requires for the discharge
+- **A.** To select which readings to report based on how closely they match observations
+- **B.** To confirm that the instrument met its calibration acceptance criteria during testing
+- **C.** To determine whether required tests can be skipped when the process looks stable
 - **D.** To check whether the results make sense for conditions in the plant
 
 **Answer: D. To check whether the results make sense for conditions in the plant**
@@ -1111,77 +1111,77 @@ An unusual result should be checked for sampling, procedure and instrument probl
 
 ### 86: Analytical tests and interpretation (hard)
 
-A blank sample is run with each batch of tests. What does the blank help the operator detect?
+A blank sample is run with each batch of tests. What does the blank most directly help the operator detect?
 
-- **A.** The number of operators who handled the samples during the shift
-- **B.** The exact concentration of the wastewater in the plant influent
-- **C.** The temperature at which the lab stores its reagents overnight
+- **A.** Variation between repeat measurements of the same sample
+- **B.** Loss of a known analyte during sample preparation
+- **C.** Measurement bias at a known nonzero analyte concentration
 - **D.** Contamination from reagents, glassware or the testing procedure
 
 **Answer: D. Contamination from reagents, glassware or the testing procedure**
 
-A blank contains no sample, so any signal in it points to contamination from the reagents, glassware or procedure. It does not measure the influent.
+A blank contains no sample, so a signal in it points to contamination from the reagents, glassware or procedure, or to instrument background. It does not measure how much analyte is recovered from a sample.
 
 ### 87: Analytical tests and interpretation (medium)
 
 Why do labs use replicate tests on some samples?
 
 - **A.** To check the precision of the test and the consistency of the results
-- **B.** To use up extra sample so that the sample has no value for later checks
-- **C.** To remove the need for a calibration of the instrument before testing
-- **D.** To make the test take longer so that the operator is paid more
+- **B.** To determine how much of a known analyte the method recovers
+- **C.** To determine whether the measured concentration is biased high or low
+- **D.** To verify the instrument meets calibration criteria without running a standard
 
 **Answer: A. To check the precision of the test and the consistency of the results**
 
-Replicates show how consistent the test is. They do not replace calibration, and they are not used to lengthen the work or waste the sample.
+Replicates show how consistent the test is. Agreement between replicates does not by itself establish bias or recovery, and replicates do not replace calibration.
 
 ### 88: Analytical tests and interpretation (easy)
 
-Which measure best describes how much of a solid a sample contains when the sample is dried?
+Which measure is found by filtering a sample and then drying the material the filter retains?
 
-- **A.** Dissolved oxygen, found by measuring the oxygen in the liquid
-- **B.** Chlorine residual, found by comparing the color of the sample
-- **C.** Total suspended solids, found by filtering and drying a sample
-- **D.** Flow rate, found by timing how fast the sample moves in a pipe
+- **A.** Settleable solids, found by drying and weighing an unfiltered sample
+- **B.** Total dissolved solids, found by drying the material retained by the filter
+- **C.** Total suspended solids, found by filtering and drying the filter residue
+- **D.** Turbidity, found by weighing the material retained by the filter
 
-**Answer: C. Total suspended solids, found by filtering and drying a sample**
+**Answer: C. Total suspended solids, found by filtering and drying the filter residue**
 
-Total suspended solids is measured by filtering and drying the sample. Dissolved oxygen, chlorine residual and flow rate are different measurements.
+Total suspended solids is measured by filtering the sample and drying the material the filter retains. Settleable solids are measured by volume after settling, dissolved solids are measured in the filtrate, and volatile suspended solids are measured by the mass lost during ignition.
 
 ### 89: Analytical tests and interpretation (medium)
 
 A lab report shows a result is outside the range expected for the plant. Which factor is most often a cause of this?
 
-- **A.** The color of the paper used to print the report
-- **B.** The time of day the report was printed in the office
-- **C.** The age of the operator who prepared the report for the agency
+- **A.** A sample tested midway through the analytical batch
+- **B.** A different analyst following the same validated procedure
+- **C.** A result rounded to the usual reporting precision
 - **D.** A sample that was collected or stored incorrectly
 
 **Answer: D. A sample that was collected or stored incorrectly**
 
-Collection and storage errors are common causes of unexpected results. The operator's age, the print time and the paper color do not affect the chemistry.
+Collection and storage errors are common causes of unexpected results. Routine rounding, a change of analyst using the same procedure, and a sample's position in the batch are less likely to explain an unexpected result.
 
 ### 90: Analytical tests and interpretation (hard)
 
 What does a control chart help an operator see in test results?
 
-- **A.** The exact cost of each test the lab performs each month
-- **B.** The names of the operators who ran the tests during the week
+- **A.** The specific cause of each departure from expected test results
+- **B.** The stage of sample handling where an error occurred
 - **C.** Trends and shifts in test results plotted over time
-- **D.** The temperature inside the lab during the shift on each day
+- **D.** The process adjustment needed to correct each unusual result
 
 **Answer: C. Trends and shifts in test results plotted over time**
 
-A control chart plots results over time so that trends and shifts stand out. Cost, staff names and room temperature are not shown by the chart.
+A control chart plots results over time so that trends and shifts stand out. The chart does not identify the specific cause, locate a handling error, or prescribe a process adjustment.
 
 ### 91: Utility management duties (easy)
 
 Why does a wastewater utility need management skills in addition to technical skills?
 
 - **A.** Because technical decisions must be carried out through planning, budgets and people
-- **B.** Because management is needed only when the plant is being built, not during operation
-- **C.** Because management skills replace the need for any technical knowledge on the plant
-- **D.** Because managers are required to perform every lab test in the plant themselves
+- **B.** Because supervisors should select process adjustments based on staff availability rather than operating data
+- **C.** Because a detailed staffing plan can take the place of operator training
+- **D.** Because staying within the operating budget demonstrates that the plant meets its permit limits
 
 **Answer: A. Because technical decisions must be carried out through planning, budgets and people**
 
@@ -1191,66 +1191,66 @@ Technical choices must be planned, funded and carried out by people. Management 
 
 What does a maintenance schedule help a utility do?
 
-- **A.** Give each operator a fixed number of hours per week regardless of the work
+- **A.** Verify that preventive work was completed by checking its scheduled due dates
 - **B.** Keep equipment working reliably by planning inspections and repairs before failures occur
-- **C.** Eliminate the need for spare parts by repairing all equipment at the same time
-- **D.** Reduce the number of inspections that the agency must complete each year
+- **C.** Predict which equipment will fail next by comparing its scheduled service dates
+- **D.** Determine staffing needs by counting scheduled work orders without estimating labor hours
 
 **Answer: B. Keep equipment working reliably by planning inspections and repairs before failures occur**
 
-A preventive schedule plans inspection and repair so that equipment is kept in service. It does not eliminate parts or set hours, and it does not reduce required agency inspections.
+A preventive schedule plans inspection and repair so that equipment is kept in service. Work order counts do not establish staffing needs, and scheduled dates do not predict failures or verify completed work.
 
 ### 93: Utility management duties (hard)
 
 A utility manager must choose between two repairs with the same cost. Which factor should weigh most in the decision?
 
-- **A.** The name of the vendor's sales representative and the size of the sales team
-- **B.** The color of the equipment that will be installed after each repair is complete
+- **A.** The time needed to process the paperwork for each repair to the treatment equipment
+- **B.** The crew's familiarity with the repair procedures for the equipment used in each treatment process
 - **C.** The effect of each repair on reliability and on the treatment the plant must provide
-- **D.** The number of days each option takes to appear in the monthly newsletter
+- **D.** The ease of fitting each repair into the crew's existing schedule for routine treatment work
 
 **Answer: C. The effect of each repair on reliability and on the treatment the plant must provide**
 
-When costs are equal, the decision should turn on reliability and the treatment the plant needs. Color, vendor staff and newsletters are not relevant to the repair choice.
+When costs are equal, the decision should turn on reliability and the treatment the plant needs. Paperwork, crew familiarity and scheduling convenience are secondary considerations.
 
 ### 94: Utility management duties (easy)
 
 Why do utilities keep records of work orders, repairs and inspections?
 
-- **A.** To keep a list of the operators who did not complete their training hours
+- **A.** To use completed repair entries in place of required sampling records
 - **B.** To track each asset's history and support planning and accountability
-- **C.** To give the agency a reason to inspect the plant more often than required
-- **D.** To prepare the names of employees for the annual award ceremony each year
+- **C.** To use completed work orders as proof of operator certification
+- **D.** To calculate remaining equipment life from the number of logged repairs
 
 **Answer: B. To track each asset's history and support planning and accountability**
 
-Work order records show what was done and when, which supports planning and accountability. They do not serve as inspection triggers, training lists or award records.
+Work order records show what was done and when, which supports planning and accountability. They do not prove operator certification or replace sampling records, and repair counts by themselves do not establish remaining equipment life.
 
 ### 95: Utility management duties (medium)
 
 What is the main benefit of an operating budget that includes a reserve for repairs?
 
-- **A.** It reduces the need for operators because repairs are covered by the reserve
-- **B.** It assures that no equipment will fail during the budget year
-- **C.** It removes the need to track the cost of repairs in each month's accounts
+- **A.** It replaces the need to record individual repair costs
+- **B.** It reduces the need to schedule preventive maintenance
+- **C.** It fixes the price of emergency repair work
 - **D.** It allows unexpected repairs without delaying essential treatment
 
 **Answer: D. It allows unexpected repairs without delaying essential treatment**
 
-A repair reserve lets the utility respond to failures without delaying essential treatment. It cannot prevent all failures or remove the need for cost tracking and operators.
+A repair reserve lets the utility respond to failures without delaying essential treatment. It does not reduce the need for preventive maintenance, fix repair prices, or remove the need for cost tracking.
 
 ### 96: Utility management duties (hard)
 
 What should a supervisor do when operators disagree about how to handle an unusual process condition?
 
 - **A.** Use the procedures and chain of command to decide, and document the decision
-- **B.** Let the operator with the most years of service decide the matter
-- **C.** Choose the option that costs least, without considering process effects
-- **D.** Stop all process work until the whole staff votes on the matter
+- **B.** Use the previous shift's response as the standard procedure for unusual process conditions
+- **C.** Use the next scheduled staff meeting to resolve the disagreement and record the decision
+- **D.** Use adjustment speed as the deciding factor, and record the selected adjustment
 
 **Answer: A. Use the procedures and chain of command to decide, and document the decision**
 
-Decisions should follow procedures and the chain of command, and be documented. Seniority alone, a vote that stops the work, or cost alone are not sound bases for the decision.
+Decisions should follow procedures and the chain of command, and be documented. Repeating an earlier response without checking conditions, waiting for a staff meeting, or choosing speed without checking treatment effects are not sound ways to decide.
 
 ### 97: Utility management duties (easy)
 
@@ -1283,26 +1283,26 @@ A chain of command clarifies responsibility and who needs to be informed. It doe
 A plant is short-staffed for a week. What is the best management response?
 
 - **A.** Prioritize essential treatment and safety tasks, and document the staffing gap
-- **B.** Reduce the treatment target below the permit limit until the staff is replaced
-- **C.** Ask operators to work extra hours without limit until the staff returns
-- **D.** Suspend all sampling until the staff returns, since sampling can wait a week
+- **B.** Divide operator time evenly among treatment, safety, and routine administrative tasks
+- **C.** Keep the normal task schedule and distribute open shifts evenly as overtime
+- **D.** Keep routine process checks on schedule and move permit sampling to the following week
 
 **Answer: A. Prioritize essential treatment and safety tasks, and document the staffing gap**
 
-Essential treatment and safety tasks come first, and the gap should be documented. Suspending sampling or cutting treatment below permit requirements are not acceptable responses.
+Essential treatment and safety tasks come first, and the gap should be documented. Deferring required sampling, using overtime to preserve the normal schedule without assessing priorities, or giving routine administrative work equal priority are not appropriate responses.
 
 ### 100: Utility management duties (medium)
 
 Why do utilities plan for training of new operators?
 
-- **A.** To reduce the need for written procedures in the plant's daily operations
+- **A.** To use operator training records as the official source for plant operating procedures
 - **B.** To keep knowledge in the plant and let staff take on duties safely
-- **C.** To let senior operators leave the utility without notice when they choose
-- **D.** To lower the number of people who need a license to operate the plant
+- **C.** To set plant staffing levels based on the number of operators attending training
+- **D.** To count completion of plant orientation as the credential for performing licensed duties
 
 **Answer: B. To keep knowledge in the plant and let staff take on duties safely**
 
-Training transfers knowledge so that the plant can be run safely and reliably as staff change. It does not replace procedures, and it does not change license requirements.
+Training transfers knowledge so that the plant can be run safely and reliably as staff change. Training records do not replace written procedures, and plant orientation does not replace a required license.
 
 ### 101: Team roles and decisions (easy)
 
@@ -1542,27 +1542,27 @@ Excess nutrients can stimulate algae growth and affect the receiving water.
 
 Why does wastewater that is discharged untreated pose a risk to public health?
 
-- **A.** It removes all oxygen from the air above the stream within a few hours
+- **A.** It can cause infection because suspended solids become infectious as they settle
 - **B.** It can spread disease-causing organisms to people who contact the water
-- **C.** It increases the water level in the streams and causes flooding in the towns
-- **D.** It makes the water too cold for fish to survive in the receiving stream
+- **C.** It can cause infection because dissolved nutrients become infectious in the stream
+- **D.** It can spread illness when organic matter consumes oxygen in nearby air
 
 **Answer: B. It can spread disease-causing organisms to people who contact the water**
 
-Untreated wastewater can carry pathogens that spread disease to people who contact it. Flooding, cold water and air oxygen are not the main public health concerns.
+Untreated wastewater can carry pathogens that spread disease to people who contact it. Nutrients and settling solids do not become infectious, and oxygen depletion from organic decay is primarily a concern in the water.
 
 ### 120: Wastewater characteristics (medium)
 
 What is the purpose of collecting wastewater to a treatment plant rather than discharging it at the source?
 
 - **A.** To reduce risk to health and the environment by treating wastewater first
-- **B.** To keep the wastewater warm so that treatment runs faster at the plant
-- **C.** To make the wastewater easier to sell to industrial companies for reuse
-- **D.** To avoid the need for any treatment process for the collected flow
+- **B.** To disinfect the wastewater during transport and verify disinfection at the plant
+- **C.** To meet discharge standards by blending wastewater from different sources at the plant
+- **D.** To let dissolved pollutants settle out in the plant's incoming flow channels
 
 **Answer: A. To reduce risk to health and the environment by treating wastewater first**
 
-Collection moves wastewater to a plant so it can be treated before release, which protects health and the environment. Warming the flow, selling it and skipping treatment are not the purpose.
+Collection moves wastewater to a plant so it can be treated before release, which protects health and the environment. Transport does not disinfect wastewater, blending flows does not substitute for treatment, and dissolved pollutants do not settle out in the plant's incoming channels.
 
 ### 121: Effects of untreated effluent (medium)
 
@@ -1607,14 +1607,14 @@ The oxygen sag is a dip in dissolved oxygen downstream where decomposition uses 
 
 Why can pathogens in untreated effluent be a problem for people who use a stream for recreation?
 
-- **A.** Pathogens attract insects that bite people who are near the water
+- **A.** Swimmers must swallow visible sewage solids for pathogens in the stream to cause illness
 - **B.** Swimmers and others who contact the water can be exposed to disease organisms
-- **C.** Pathogens change the stream color so that the bottom is hard to see
-- **D.** Pathogens make the stream water too salty for swimming and wading
+- **C.** Swimmers can become infected because pathogens turn into toxins when the water warms
+- **D.** Swimmers can become infected because clear water lets pathogens enter the bloodstream faster
 
 **Answer: B. Swimmers and others who contact the water can be exposed to disease organisms**
 
-Pathogens in the water can cause illness through contact or ingestion. Salt, color and insects are not the effects of pathogens.
+Pathogens in the water can cause illness through contact or ingestion. Clear water can still contain pathogens, warming does not turn pathogens into toxins, and exposure does not require swallowing visible solids.
 
 ### 125: Effects of untreated effluent (medium)
 
@@ -1659,27 +1659,27 @@ Infiltration adds groundwater to the sewer, increasing flow and hydraulic load o
 
 A toxic industrial discharge reaches a treatment plant. What is the most likely effect on the biological treatment process?
 
-- **A.** It has no effect because the organisms are not affected by any chemical
-- **B.** It removes the need for any aeration because the organisms are no longer needed
-- **C.** It increases the treatment efficiency by adding extra organisms to the process
+- **A.** It can raise oxygen demand by converting dissolved salts into biodegradable organic matter
+- **B.** It can reduce biological treatment by reversing flow through the return sludge pump
+- **C.** It can reduce biological treatment by displacing oxygen from the blower's air intake
 - **D.** It can harm the organisms that do the treatment, which reduces performance
 
 **Answer: D. It can harm the organisms that do the treatment, which reduces performance**
 
-Toxic discharges can inhibit or kill the organisms that treat wastewater, reducing performance. They do not add useful organisms or remove the need for aeration.
+Toxic discharges can inhibit or kill the organisms that treat wastewater, reducing performance. The expected effect is on the organisms, not on the blower's air supply or the return sludge pump's direction of flow. Toxicity does not convert dissolved salts into biodegradable organic matter.
 
 ### 129: Effects of untreated effluent (easy)
 
 Why do plants monitor the strength of incoming wastewater?
 
 - **A.** To anticipate treatment needs and detect changes that may affect the process
-- **B.** To set the price of water that the utility sells to its industrial customers
-- **C.** To determine the number of pumps that can be sold to other plants in the region
-- **D.** To decide which employees will be paid overtime during the next pay period
+- **B.** To identify which sewer connection released a waste based on its concentration
+- **C.** To calculate the total organic load entering the plant without measuring influent flow
+- **D.** To determine peak influent flow from changes in the concentration of organic matter
 
 **Answer: A. To anticipate treatment needs and detect changes that may affect the process**
 
-Monitoring influent strength helps operators anticipate and respond to changes in treatment needs. Pay, pricing and equipment sales are not the purpose of monitoring.
+Monitoring influent strength helps operators anticipate and respond to changes in treatment needs. Concentration readings do not establish peak flow or identify a specific source, and calculating total load also requires flow data.
 
 ### 130: Effects of untreated effluent (hard)
 
@@ -1789,14 +1789,14 @@ A drop structure controls the flow down a large change in elevation to limit tur
 
 Which component is most likely to be used to reach and clear a sewer line between two manholes?
 
-- **A.** A chlorine feed system at the plant headworks
+- **A.** A smoke testing blower mounted over the manhole during troubleshooting
 - **B.** A cleaning machine inserted through the manhole or cleanout
-- **C.** A bar screen placed at the inlet of the treatment plant
-- **D.** A flow meter placed in the pump station wet well
+- **C.** An inspection camera inserted through the manhole to locate obstructions
+- **D.** An inflatable test plug inserted to isolate flow during cleaning
 
 **Answer: B. A cleaning machine inserted through the manhole or cleanout**
 
-Cleaning equipment is run through the manholes or cleanouts. Flow meters, chlorine feeds and bar screens are not used to clear a line.
+Cleaning equipment is run through the manholes or cleanouts. Inspection cameras, test plugs and smoke testing blowers are not used to clear a line.
 
 ### 139: Components and materials (medium)
 
@@ -1815,14 +1815,14 @@ Vents release gases such as hydrogen sulfide and reduce hazardous atmospheres in
 
 What is the most common cause of a sewer backup into a building?
 
-- **A.** A shortage of chemical feed at the treatment plant
-- **B.** A cold morning that causes the water to freeze in the lateral
-- **C.** A heavy wind that blows the manhole cover loose
+- **A.** A lateral installed at a steep slope near its connection to the main
+- **B.** A larger downstream main that lowers the velocity of flow leaving the lateral
+- **C.** A clogged plumbing vent that restricts airflow through the building drains
 - **D.** A blockage in the lateral or main, such as grease or roots
 
 **Answer: D. A blockage in the lateral or main, such as grease or roots**
 
-Blockages from grease, roots or debris are common causes of backups. Wind, freezing and chemical feed rates are not typical causes of a building backup.
+Blockages from grease, roots or debris are common causes of backups. A clogged vent, a larger downstream main and a steep lateral slope are not the most common cause.
 
 ### 141: Operation, maintenance and hazards (medium)
 
@@ -1841,40 +1841,40 @@ Inflow from stormwater can overload the system during wet weather. It does not r
 
 A crew finds a sewer line that is running nearly full during a dry period. What is the most likely cause to investigate first?
 
-- **A.** A lack of sunlight reaching the sewer through the manhole cover
+- **A.** A blockage upstream that reduces the flow reaching the line
 - **B.** A blockage downstream, or a pipe undersized for the flow
-- **C.** A shortage of fresh water supplied to the buildings on the line
-- **D.** A change in the color of the wastewater leaving the building
+- **C.** A steeper pipe slope that increases the velocity of flow
+- **D.** A decrease in normal discharge from the buildings served upstream
 
 **Answer: B. A blockage downstream, or a pipe undersized for the flow**
 
-A sewer that runs nearly full in dry weather may be partly blocked or too small for its flow. Sunlight, fresh water supply and color are not likely causes of that condition.
+A sewer that runs nearly full in dry weather may be partly blocked or too small for its flow. Reduced inflow or an increase in pipe slope would not normally explain the high flow depth.
 
 ### 143: Operation, maintenance and hazards (easy)
 
 What is the main hazard when work is done in a manhole with flowing wastewater?
 
-- **A.** Exposure to loud noise from the flow, which damages hearing only
-- **B.** Exposure to excessive heat from the sewer, which causes burns
-- **C.** Exposure to bright sunlight, which causes eye damage in the crew
+- **A.** Exposure to high noise levels and the risk of hearing damage or missed warnings
+- **B.** Exposure to pressurized spray and the risk of eye or injection injuries
+- **C.** Exposure to hot equipment and the risk of burns or heat stress
 - **D.** Exposure to hazardous gases and the risk of falls or drowning
 
 **Answer: D. Exposure to hazardous gases and the risk of falls or drowning**
 
-Manholes can hold toxic gases, and wet surfaces and flowing water create fall and drowning risks. Sunlight, heat and noise are not the main hazards.
+Manholes can hold toxic gases, and wet surfaces and flowing water create fall and drowning risks. Noise, pressurized spray and hot equipment are not the main hazards in the situation described.
 
 ### 144: Operation, maintenance and hazards (medium)
 
 Why should a crew never open a manhole cover and enter a sewer without checking the atmosphere?
 
 - **A.** Because gases such as hydrogen sulfide can reach dangerous levels
-- **B.** Because the cover can be damaged if the crew opens it without checking the air
-- **C.** Because the sewer will flood if the cover is removed during the check
-- **D.** Because the cover must remain closed until the flow has stopped for the day
+- **B.** Because removing the cover causes oxygen inside the sewer to drop sharply
+- **C.** Because sewer gases become hazardous when they mix with outside air
+- **D.** Because an air test is needed to detect rising wastewater
 
 **Answer: A. Because gases such as hydrogen sulfide can reach dangerous levels**
 
-Sewer atmospheres can contain dangerous gases. Testing protects the crew, and the cover does not need to remain closed for the reasons given.
+Sewer atmospheres can contain dangerous gases. Testing protects the crew by identifying atmospheric hazards that may already be present before the cover is opened.
 
 ### 145: Operation, maintenance and hazards (easy)
 
@@ -2036,40 +2036,40 @@ Lockout prevents the pump from starting unexpectedly during service. It does not
 
 What is the purpose of an alarm on a pump station?
 
-- **A.** To record the total number of pump starts each year for the budget report
-- **B.** To make the pump run faster when the level is low in the wet well
+- **A.** To log pump starts and run hours so operators can review equipment use
+- **B.** To adjust pump speed during normal operation as the wet well level changes
 - **C.** To alert operators to a condition that needs response, such as high wet well level
-- **D.** To turn off the lights in the station after the crew has left the site
+- **D.** To alternate the lead pump after each normal cycle so the pumps wear evenly
 
 **Answer: C. To alert operators to a condition that needs response, such as high wet well level**
 
-An alarm warns operators of conditions, such as a high level, that need response. It does not set speed, count starts for the budget or control lighting.
+An alarm warns operators of conditions, such as a high level, that need response. Its purpose is not to log equipment use, regulate pump speed or alternate lead pumps.
 
 ### 158: Pumping installations and maintenance (hard)
 
 A pump motor overheats repeatedly. Which cause should a crew check first?
 
-- **A.** A change in the color of the paint on the station's walls
-- **B.** A shortage of wastewater reaching the station from the upstream sewer
-- **C.** A lack of visitors to the station during the inspection week
+- **A.** A discharge totalizer scaling, reset, or display error
+- **B.** A zero, span, or display error in the isolated standby pump's gauge
+- **C.** A clock, timestamp, or data entry error in the runtime log
 - **D.** Electrical overload, a blocked impeller, or a bearing problem
 
 **Answer: D. Electrical overload, a blocked impeller, or a bearing problem**
 
-Overheating is often caused by overload, a blocked impeller or a bearing problem. Paint color, low flow and visitors do not cause motor overheating.
+Overheating is often caused by overload, a blocked impeller or a bearing problem. Errors in the discharge totalizer, the isolated standby pump's gauge or the runtime log do not cause the running motor to overheat.
 
 ### 159: Pumping installations and maintenance (easy)
 
 Why do operators record pump run times and starts?
 
-- **A.** To give the agency a count of the number of customers connected to the station
+- **A.** To determine the pump's operating pressure without taking gauge readings
 - **B.** To track equipment use and plan maintenance before a failure
-- **C.** To prove that the station is staffed by a certified operator at all times
-- **D.** To decide which employee receives the highest wage in the crew each year
+- **C.** To determine the motor's peak current each time it starts
+- **D.** To calculate the volume pumped without knowing the pumping rate
 
 **Answer: B. To track equipment use and plan maintenance before a failure**
 
-Run hours and starts show how hard equipment works and help plan maintenance. Wages, staffing and customer counts are not what run records show.
+Run hours and starts show how hard equipment works and help plan maintenance. The records do not by themselves establish pumped volume, peak motor current or operating pressure.
 
 ### 160: Screens and comminutors (easy)
 
@@ -2153,14 +2153,14 @@ Washing and dewatering reduce odor and volume, which makes disposal easier. They
 
 Why does a comminutor need protection against large or hard objects?
 
-- **A.** Because they can add oxygen to the flow so that the cutter works faster
-- **B.** Because they can change the color of the screenings before disposal
-- **C.** Because they can make the flow too warm for the cutting mechanism to work
+- **A.** Because they can make the cutters grind screenings too finely
+- **B.** Because they can lower the wastewater level upstream of the cutters
+- **C.** Because they can unload the cutters and cause overspeed
 - **D.** Because they can jam or damage the cutting mechanism
 
 **Answer: D. Because they can jam or damage the cutting mechanism**
 
-Hard or large objects can jam or damage the cutting mechanism. Temperature, screenings color and oxygen addition are not the concern.
+Hard or large objects can jam or damage the cutting mechanism. The concern is blockage or mechanical damage, not cutter overspeed, a drop in upstream level or finer grinding.
 
 ### 167: Screens and comminutors (easy)
 
@@ -2803,27 +2803,27 @@ Overloading, clogging and uneven flow are common causes of poor filter performan
 
 What should an operator do if a filter shows high effluent BOD after a storm?
 
-- **A.** Stop all flow to the filter until the next week, when the storm has cleared
-- **B.** Ignore the result, because storm effects clear on their own within an hour
-- **C.** Add a large dose of chlorine to kill the biofilm and start the filter over
+- **A.** Check recirculation pump runtime to estimate how much stormwater entered the plant
+- **B.** Check distributor speed and use it to estimate the filter's incoming organic load
+- **C.** Check the final clarifier blanket to determine whether the filter received excess flow
 - **D.** Check loading and flow, and look for hydraulic overload or upstream upset
 
 **Answer: D. Check loading and flow, and look for hydraulic overload or upstream upset**
 
-A storm can overload the filter hydraulically and wash out biofilm. Checking loading and upstream conditions is the first step. Stopping flow or adding chlorine can damage the biofilm.
+A storm can overload the filter hydraulically and wash out biofilm. Checking loading and upstream conditions is the first step. Recirculation pump runtime does not measure stormwater inflow, clarifier blanket depth does not establish filter flow, and distributor speed does not measure organic loading.
 
 ### 217: RBC units and filter operation (medium)
 
 Why do operators check the uniformity of the flow to a trickling filter?
 
-- **A.** To make sure that the filter is painted in the same color as the clarifier
-- **B.** To decide whether the effluent meets the color limit set by the local agency
+- **A.** To determine whether the wastewater has the same BOD concentration across the media bed
+- **B.** To verify whether air passes through the media at the same rate across the bed
 - **C.** To see whether all parts of the media receive an even amount of wastewater
-- **D.** To determine the exact number of insects that can live on each part of the media
+- **D.** To determine whether the same thickness of biological growth covers each section of the media
 
 **Answer: C. To see whether all parts of the media receive an even amount of wastewater**
 
-Uniform flow ensures the whole media bed is used. Insect counts, color limits and paint are not what a flow check measures.
+Uniform flow ensures the whole media bed is used. A flow distribution check does not measure BOD concentration, airflow or the amount of attached growth.
 
 ### 218: Process modes and flow patterns (easy)
 
@@ -3284,14 +3284,14 @@ Residual monitoring checks the residual against requirements and helps assess di
 
 What is a common reason for a sudden drop in chlorine residual?
 
-- **A.** A drop in effluent temperature, which increases the chlorine residual
+- **A.** A drop in chlorine demand while the applied chlorine dose and mixing remain steady
 - **B.** A rise in chlorine demand from a water quality change or a higher load
-- **C.** A change in effluent color after the plant has been cleaned by the operator
-- **D.** Fewer pumps running at the plant during the day, which leaves less flow
+- **C.** A rise in chlorine feed while wastewater flow and chlorine demand remain steady
+- **D.** A drop in wastewater flow that shortens contact time at the same basin depth
 
 **Answer: B. A rise in chlorine demand from a water quality change or a higher load**
 
-Increased demand from a load change or water quality shift can use up the residual. Lower temperature, pump count and color changes do not usually cause a drop in residual.
+Increased demand from a load change or water quality shift can use up the residual. Lower demand leaves more chlorine available as residual, a higher feed rate raises the dose at steady flow, and lower flow at the same basin depth lengthens contact time.
 
 ### 254: Chlorine handling and dechlorination (easy)
 
@@ -3375,27 +3375,27 @@ A scrubber neutralizes chlorine gas released from the system. It does not clean 
 
 What is a common safe-handling practice for chlorine?
 
-- **A.** Keep an open flame near the storage cylinders to help the chlorine evaporate
-- **B.** Store chlorine next to the lab so that the samples can be tested quickly
+- **A.** Keep the emergency respirator ready beside the cylinders inside the chlorine room
+- **B.** Check for leaks by using chlorine odor as the primary warning
 - **C.** Keep a respirator and the emergency response equipment available and ready
-- **D.** Place the cylinders on the floor of the wet well for easy access to the feed
+- **D.** Secure the cylinder in its operating position with the chlorine feed connection
 
 **Answer: C. Keep a respirator and the emergency response equipment available and ready**
 
-Chlorine handling needs respiratory protection and ready emergency equipment. Storage by the lab, open flames and wet well placement are unsafe practices.
+Chlorine handling needs respiratory protection and ready emergency equipment. Emergency respiratory equipment must be accessible without entering the chlorine room, odor is not a safe leak test, and cylinders need restraint independent of the feed connection.
 
 ### 261: Aerobic and anaerobic processes (easy)
 
 What is the main purpose of sludge digestion?
 
-- **A.** To remove all water from the sludge so that it becomes a dry solid immediately
-- **B.** To heat the sludge to a high temperature so that all of the organisms are removed
+- **A.** To sterilize the sludge by holding it at the digester operating temperature
+- **B.** To increase the mass of volatile solids before the sludge is dewatered
 - **C.** To stabilize the organic solids, reducing odor and the potential for putrefaction
-- **D.** To add chlorine to the sludge so that it can be sold as a disinfectant
+- **D.** To separate the sludge into a dry cake and a clarified liquid
 
 **Answer: C. To stabilize the organic solids, reducing odor and the potential for putrefaction**
 
-Digestion biologically stabilizes organic solids, which reduces odor and putrescibility. It does not add chlorine, dry the sludge completely or sterilize it by heat alone.
+Digestion biologically stabilizes organic solids, which reduces odor and putrescibility. It does not produce a dewatered cake or sterilize the sludge, and it reduces rather than increases the mass of volatile solids.
 
 ### 262: Aerobic and anaerobic processes (easy)
 
@@ -3479,14 +3479,14 @@ An upset digester often shows lower gas production, a falling pH and rising vola
 
 What is the most important reason to avoid overfeeding a digester?
 
-- **A.** Overfeeding increases the gas production so that the flare runs without fuel
+- **A.** Overloading can reduce treatment capacity by lengthening the sludge retention time
 - **B.** Overloading can upset the process and cause odors and poor stabilization
-- **C.** Overfeeding removes the need for heating the digester during cold weather
-- **D.** Overfeeding makes the digester sludge easier to dewater on the drying bed
+- **C.** Overloading can drive pH above the normal range by accelerating acid consumption
+- **D.** Overloading can cool the sludge because methane formation draws heat from it
 
 **Answer: B. Overloading can upset the process and cause odors and poor stabilization**
 
-Overloading the digester can upset the process and lead to odors and poor stabilization. Overfeeding does not remove the need for heat, boost flare fuel or improve dewatering.
+Overloading the digester can upset the process and lead to odors and poor stabilization. Under organic overload, acids can accumulate and lower pH; feeding more sludge does not lengthen retention time at a fixed volume, and methane formation is not the cause of cooling from cold feed.
 
 ### 269: Digester operation and safety (easy)
 
@@ -3505,22 +3505,22 @@ Gas production is an indicator of digestion activity and performance. Chlorine, 
 
 Why should the sludge be sampled at the digester outlet and inlet?
 
-- **A.** To determine how many people are needed to operate the digester
+- **A.** To measure digester gas production from the change in sludge pH
 - **B.** To compare the solids and conditions before and after digestion
-- **C.** To check whether the sludge is the right color for the agency's report
-- **D.** To estimate the cost of heating the digester over the coming year
+- **C.** To determine sludge detention time from the change in solids concentration
+- **D.** To calculate digester heat loss from the change in sludge temperature
 
 **Answer: B. To compare the solids and conditions before and after digestion**
 
-Comparing inlet and outlet samples shows how much digestion has occurred. Color, staffing and heating costs are not the purpose of paired sampling.
+Comparing inlet and outlet samples shows how much digestion has occurred. Paired samples do not directly establish detention time, gas production or heat loss.
 
 ### 271: Digester operation and safety (hard)
 
 What is a common cause of a digester foaming problem?
 
-- **A.** A stable temperature that is maintained within the design range
-- **B.** A steady feed rate that is kept at the same level for several weeks
-- **C.** A consistent pH value that is kept within the normal range for the process
+- **A.** Foam buildup from holding the sludge temperature steady within the normal operating range
+- **B.** A foaming upset triggered by feeding sludge steadily below the design loading limit
+- **C.** A foaming upset triggered by keeping sludge pH near the normal operating midpoint
 - **D.** Overloading, a change in feed, or a process upset that produces foam
 
 **Answer: D. Overloading, a change in feed, or a process upset that produces foam**
@@ -3544,14 +3544,14 @@ Clean ports give representative samples and reduce worker exposure. Odor, paint 
 
 What should an operator do if a digester shows high pressure or a gas leak?
 
-- **A.** Increase the feed to the digester so that the gas production is consumed faster
-- **B.** Open the digester hatch to release pressure while staff remain close by
-- **C.** Vent the gas to the atmosphere next to the work area and continue the shift
+- **A.** Clear the immediate area and rely on a routine maintenance ticket for follow-up
+- **B.** Step back and rely on a second instrument reading to determine whether to respond
+- **C.** Put on protective gear and adjust the feed rate to correct the hazard
 - **D.** Follow the procedure, reduce risk to workers, and notify the supervisor
 
 **Answer: D. Follow the procedure, reduce risk to workers, and notify the supervisor**
 
-High pressure and gas leaks are hazards that call for the procedure, worker protection and notification. Venting near workers, opening hatches and adding feed increase the hazard.
+High pressure and gas leaks are hazards that call for the procedure, worker protection and notification. Routine maintenance reporting, instrument checks and feed adjustments do not replace an immediate safety response.
 
 ### 274: Digester operation and safety (medium)
 
@@ -3609,14 +3609,14 @@ Belt presses, centrifuges and drying beds are common dewatering methods. Disc ch
 
 What is a gravity thickener?
 
-- **A.** A tank in which sludge is held under pressure so that it flows out by gravity
-- **B.** A tank in which sludge is pumped upward through a filter by gravity
+- **A.** A tank in which air bubbles lift sludge to the surface and clarified water drains by gravity
+- **B.** A tank in which water flows by gravity through a screen that retains the sludge
 - **C.** A tank in which sludge settles and is concentrated by gravity before it is removed
-- **D.** A tank in which sludge is heated by gravity so that it dries quickly
+- **D.** A tank in which pressure forces water through filter cloth and the filtrate drains by gravity
 
 **Answer: C. A tank in which sludge settles and is concentrated by gravity before it is removed**
 
-A gravity thickener allows sludge to settle and concentrate under gravity. Heating, filtering and pressurizing are not the function of a gravity thickener.
+A gravity thickener allows sludge to settle and concentrate under gravity. Air flotation, screening and pressure filtration are different solids separation methods.
 
 ### 279: Thickening and dewatering (hard)
 
@@ -3648,14 +3648,14 @@ A dewatering press forces water through a filter to produce a cake. It does not 
 
 What is a common concern with a drying bed?
 
-- **A.** The bed is only used in the winter when the sludge does not need to dry
-- **B.** The bed must be kept in darkness so that the sludge does not dry too quickly
+- **A.** The underdrains must stay flooded while the sludge dries to maintain effective drainage
+- **B.** Warm, dry weather can lengthen drying time by slowing evaporation from the sludge
 - **C.** The weather can affect drying time, and odor and vectors can be a problem
-- **D.** The bed must be kept submerged in water to prevent the sludge from cracking
+- **D.** Gravity drainage stops when surface evaporation begins, leaving water trapped beneath the sludge
 
 **Answer: C. The weather can affect drying time, and odor and vectors can be a problem**
 
-Weather, odor and vectors affect drying beds, so they must be managed. Darkness, submersion and seasonal use are not the requirements.
+Weather, odor and vectors affect drying beds, so they must be managed. Warm, dry weather generally speeds evaporation; drainage can continue during evaporation and does not require flooded underdrains.
 
 ### 282: Stabilization, sampling and disposal (easy)
 
@@ -3908,14 +3908,14 @@ A storage pond holds effluent until it can be applied or reused. Oxygen addition
 
 Why should the effluent be properly disinfected for some reuse applications?
 
-- **A.** Because disinfection removes all the nutrients that are needed by plants
+- **A.** Because disinfection filters out fine particles that could carry contaminants people might ingest
 - **B.** Because pathogens can persist and pose a risk to people who contact the water
-- **C.** Because disinfection changes the color of the water so it can be used for irrigation
-- **D.** Because disinfection makes the water hotter so that the crops grow faster
+- **C.** Because disinfection removes nitrate that could pose a health risk if people swallow the water
+- **D.** Because disinfection removes dissolved salts that could irritate the skin of people handling the water
 
 **Answer: B. Because pathogens can persist and pose a risk to people who contact the water**
 
-Pathogens can pose a risk in some reuse applications, so disinfection may be required. Color, heat and nutrient removal are not the reasons for disinfection.
+Pathogens can pose a risk in some reuse applications, so disinfection may be required. Removing dissolved salts, suspended solids or nitrogen is not the purpose of disinfection.
 
 ### 302: Disposal and reuse methods (easy)
 
@@ -3934,14 +3934,14 @@ Tertiary treatment further improves secondary effluent, for example by removing 
 
 What does a discharge to a surface water require before the effluent leaves the plant?
 
-- **A.** A change in the effluent color so that the stream can be seen from the bank
-- **B.** A sample from the lab that is sent to the agency once a year as a single report
-- **C.** A reduction in the flow so that the stream is not disturbed by the discharge
+- **A.** Compliance with reclaimed-water irrigation standards as the basis for authorizing the surface discharge
+- **B.** Verification of discharge quality based on samples collected upstream of the outfall
+- **C.** Verification of discharge compliance based on the approved effluent flow rate
 - **D.** Compliance with the permit conditions, including the required disinfection and monitoring
 
 **Answer: D. Compliance with the permit conditions, including the required disinfection and monitoring**
 
-Surface discharges must meet permit conditions, including disinfection and monitoring. A yearly report, color change and flow reduction are not the requirements.
+Surface discharges must meet permit conditions, including disinfection and monitoring. Irrigation standards, upstream sampling and flow approval do not substitute for meeting the discharge permit.
 
 ### 304: Area and volume (easy)
 
@@ -4012,9 +4012,9 @@ Feed rate is the chemical mass fed per day, found from flow and concentration. T
 
 What is the formula for dosage in pounds per day from flow in MGD and concentration in mg/L?
 
-- **A.** Flow in MGD plus concentration in mg/L, then multiplied by 8.34
-- **B.** Flow in MGD × concentration in mg/L, then divided by 8.34
-- **C.** Flow in MGD ÷ concentration in mg/L, then multiplied by 8.34
+- **A.** Pounds per day = flow in MGD × concentration in mg/L × 2.2
+- **B.** Pounds per day = flow in MGD × concentration in mg/L × 0.00834
+- **C.** Pounds per day = flow in MGD × concentration in mg/L × 0.834
 - **D.** Pounds per day = flow in MGD × concentration in mg/L × 8.34
 
 **Answer: D. Pounds per day = flow in MGD × concentration in mg/L × 8.34**

@@ -14,7 +14,7 @@
   "file": "questions/bank-400.json",
   "count": 400,
   "calculations": 91,
-  "sha256": "c9d2795d2d289fb98111c8b6a702e3d284641b068ce46111c5919846e1fabdba",
+  "sha256": "ee41dc9a6470a50458154a6e515480613a4d28a48b5d01c12c2754e16776ee8c",
   "modules": {
     "Statutes and Rules": 20,
     "Permits": 20,
@@ -97,8 +97,8 @@
     ],
     "answerCues": {
       "conceptualCount": 309,
-      "longestRate": 0.3268608414239482,
-      "shortestRate": 0.28802588996763756,
+      "longestRate": 0.2750809061488673,
+      "shortestRate": 0.33980582524271846,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

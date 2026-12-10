@@ -45,3 +45,18 @@
 - Not imported, not activated, not published, no database rows.
 - Calculation explanations are generated from the formula and expression by the builder.
 - Hard share and calculation share were not rebalanced to the brief's targets.
+
+## Giveaway pass (2026-12-06)
+
+- Round 1: GPT-6.2-sol proposed new wrong options for the 79 items flagged as cues or weak distractors. All 79 are conceptual items. The keyed options, keyed positions and stems are unchanged. Explanations changed for 65 items, each only where needed. A normalised duplicate (÷ 8.34 and × 8.34 collapse to the same text) was caught by the build and fixed in item 309.
+- Round 2: 37 items were still flagged as cues after round 1. GPT revised their wrong options only. Keys and positions unchanged.
+- Review after round 2: planted-error catch rate 4 of 4 on the revised items. Round 1 catch rate was 8 of 8 across the 79 changed items.
+- Remaining unplanted flags: 14. 12 are cue flags, where the reviewer says the key is the only option with a distinguishing feature. Item numbers: 32, 40, 49, 56, 70, 72, 91, 138, 158, 217, 271, 273. Two need a human look: item 86 (factual: a blank signal does not always mean contamination, so the key may be overstated) and item 88 (ambiguous: the stem asks about total solids, while the explanation refers to TSS).
+- Lint and check pass. Answer positions remain 100/100/100/100.
+- Not yet re-reviewed by a second model. Gemini is still not available.
+
+## Items 86 and 88 (2026-12-06)
+
+- Item 86: the stem now asks what the blank "most directly" detects. The explanation now also allows for instrument background. GPT-6.2-sol review: ok.
+- Item 88: the stem now names the filter-and-dry method. The key now names the filter residue, and the distractor "Volatile suspended solids" is replaced by "Turbidity". GPT-6.2-sol review of the earlier wording flagged the key as imprecise; the key was then changed. The second review of the final key was not run.
+- Lint and check pass. Answer positions remain 100/100/100/100.
