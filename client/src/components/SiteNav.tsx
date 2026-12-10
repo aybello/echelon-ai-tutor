@@ -179,7 +179,7 @@ export default function SiteNav({
   const usContext = readUSStudyContext(search);
   // Course Pass claiming is employer-funded access, not an individual plan sale.
   // Personal account, activation and normal course routes retain their own navigation.
-  const isEmployerRoute = ["/teams", "/team", "/course-pass/claim"].some((href) => isPathActive(currentPath, href));
+  const isEmployerRoute = ["/teams", "/team", "/course-pass/claim", "/partnerships"].some((href) => isPathActive(currentPath, href));
   // A dedicated US course is always a US context. A shared WPI course only
   // counts as US when the learner actually carries US study context, so a
   // Canadian learner never sees US framing.

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import type { PartnershipInquiryInput } from "@shared/partnershipInquiry";
 import LandingNav from "@/components/LandingNav";
+import TrainingShowcase from "@/components/TrainingShowcase";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useAuth } from "@/_core/hooks/useAuth";
 
@@ -153,6 +154,10 @@ export default function Partnerships() {
           </div>
         </div>
       </section>
+
+      <div className="partnerships-training-examples">
+        <TrainingShowcase />
+      </div>
 
       {/* Stats strip */}
       <section style={{ background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "32px 24px" }}>
