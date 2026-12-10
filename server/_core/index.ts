@@ -73,6 +73,8 @@ async function startServer() {
           ],
           fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
           imgSrc: ["'self'", "data:", "blob:", "https:"],
+          // Native videos and caption tracks follow the managed-storage redirect.
+          mediaSrc: ["'self'", "https://d36hbw14aib5lz.cloudfront.net"],
           connectSrc: [
             "'self'",
             "https://api.stripe.com",
