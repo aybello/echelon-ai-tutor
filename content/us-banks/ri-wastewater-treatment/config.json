@@ -1,0 +1,26 @@
+{
+  "id": "ri-wastewater-treatment",
+  "bankKey": "ri-wastewater-treatment",
+  "itemPrefix": "RI-WASTEWATER-TREATMENT",
+  "version": "2026-12-10-v1",
+  "state": "RI",
+  "stream": "wastewater-treatment",
+  "label": "Wastewater Treatment Facility Operator",
+  "purpose": "Practice questions for the Rhode Island Wastewater Treatment Facility Operator certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Rhode Island wastewater treatment operators. Follows the RI DEM Board framework. Module sizes are chosen for coverage (no published per-topic weights). Not affiliated with or endorsed by the state agency.",
+  "reviewIntro": "250 original practice questions (about 175 conceptual, 75 calculations) for the Rhode Island Wastewater Treatment Facility Operator, in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.",
+  "sources": {
+    "RI4217": [
+      "Rhode Island R.I. Gen. Laws 42-17.4 and RI DEM Board of Certification of Operators of Wastewater Treatment Facilities pages, read 2026-12-10",
+      "https://dem.ri.gov/programs/water/wwtf/certification"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 62,
+  "blueprintBasis": "Rhode Island R.I. Gen. Laws 42-17.4 + general wastewater practice + federal CWA; no published per-topic weights."
+}

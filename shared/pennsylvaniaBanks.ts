@@ -100,6 +100,11 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "nd-wastewater-collection", label: "North Dakota Wastewater Collection System Operator", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "ND", stateName: "North Dakota" },
   { courseKey: "ks-water-supply", label: "Kansas Water Supply Operator (Small, Class 1-4)", track: "water-treatment", count: 250, conceptualCount: 192, stateCode: "KS", stateName: "Kansas" },
   { courseKey: "ks-wastewater-treatment", label: "Kansas Wastewater Operator (Small, Class 1-4)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "KS", stateName: "Kansas" },
+  { courseKey: "wv-water-treatment", label: "West Virginia Water Treatment Operator", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "WV", stateName: "West Virginia" },
+  { courseKey: "wv-water-distribution", label: "West Virginia Water Distribution Operator", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "WV", stateName: "West Virginia" },
+  { courseKey: "wv-wastewater-treatment", label: "West Virginia Wastewater Treatment Works Operator", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "WV", stateName: "West Virginia" },
+  { courseKey: "ri-wastewater-treatment", label: "Rhode Island Wastewater Treatment Facility Operator", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "RI", stateName: "Rhode Island" },
+  { courseKey: "ar-wastewater-treatment", label: "Arkansas Wastewater Treatment Operator", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "AR", stateName: "Arkansas" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }

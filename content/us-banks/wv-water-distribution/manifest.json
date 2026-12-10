@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "wv-water-distribution",
+  "state": "WV",
+  "stream": "water-distribution",
+  "label": "Water Distribution Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the West Virginia Water Distribution Operator certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 48,
+  "sha256": "11e169be8895702a06a28bc3371d1a6cb86de2c3edb4645849c5af75d8bd87e9",
+  "modules": {
+    "West Virginia operator certification rules": 22,
+    "Distribution system components and hydraulics": 30,
+    "Mains, pipe and installation": 32,
+    "Valves and hydrants": 22,
+    "Storage facilities": 28,
+    "Pumping and pressure": 32,
+    "Disinfection and water quality in distribution": 28,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16
+  },
+  "difficulty": {
+    "easy": 61,
+    "medium": 156,
+    "hard": 33
+  },
+  "topics": {
+    "West Virginia operator certification rules": 22,
+    "Distribution system components and hydraulics": 24,
+    "Mains, pipe and installation": 22,
+    "Valves and hydrants": 20,
+    "Storage facilities": 18,
+    "Pumping and pressure": 20,
+    "Disinfection and water quality in distribution": 20,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16,
+    "Distribution system components and hydraulics calculations": 6,
+    "Mains, pipe and installation calculations": 10,
+    "Valves and hydrants calculations": 2,
+    "Storage facilities calculations": 10,
+    "Pumping and pressure calculations": 12,
+    "Disinfection and water quality in distribution calculations": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 48,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 202,
+      "longestRate": 0.17326732673267325,
+      "shortestRate": 0.20297029702970298,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "ar-wastewater-treatment",
+  "bankKey": "ar-wastewater-treatment",
+  "itemPrefix": "AR-WASTEWATER-TREATMENT",
+  "version": "2026-12-10-v1",
+  "state": "AR",
+  "stream": "wastewater-treatment",
+  "label": "Wastewater Treatment Operator",
+  "purpose": "Practice questions for the Arkansas Wastewater Treatment Operator certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Arkansas wastewater treatment operators. Follows the Arkansas DEQ wastewater licensing framework. Module sizes are chosen for coverage (no published per-topic weights). Not affiliated with or endorsed by the state agency.",
+  "reviewIntro": "250 original practice questions (about 175 conceptual, 75 calculations) for the Arkansas Wastewater Treatment Operator, in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.",
+  "sources": {
+    "AR85": [
+      "Arkansas Ark. Code Ann. 8-5-201 et seq. and Arkansas DEQ Wastewater Operator Licensing Program pages, read 2026-12-10",
+      "https://www.adeq.state.ar.us/water/wwl"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 62,
+  "blueprintBasis": "Arkansas Ark. Code Ann. 8-5-201 et seq. + general wastewater practice + federal CWA; no published per-topic weights."
+}
