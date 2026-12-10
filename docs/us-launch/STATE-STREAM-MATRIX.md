@@ -57,7 +57,21 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Michigan (MI) | built | built | built | not-offered | **Effectively complete.** DW treatment (1976 PA 399) + distribution; municipal wastewater Class A–D (Part 41 NREPA; Class A/B are essay-format — MC bank best for C/D). No separate collection license. |
 | Illinois (IL) | built | built | built | built | **Effectively 4/4.** `il-water-supply` is a combined treatment+distribution cert (Part 681 — IL issues no distribution-only cert), so it covers WT and WD; `il-wastewater-treatment` (Class 1–4) + `il-wastewater-collection` (Part 380). |
 | North Dakota (ND) | — | built | — | — | WD built. SG-WT treatment source was 503 (site down) — retry. WWT + collection pending. |
-| Louisiana (LA) | — | built | — | — | WD built. NTK treatment/wastewater PDFs returned 403 — find alternate public source. |
+| Louisiana (LA) | todo (state) | built | todo (state) | todo (state) | **State-specific** (LDH Operator Certification; OPEN/CLOSED exams, Law & Rules exam, levels 1–2/3–4). WD built; build WT + WWT + collection. |
+| Alabama (AL) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | All ADEM exams are WPI/ABC standardized national exams via PSI (70% pass). Shared `abc-*`. |
+| Oregon (OR) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ wastewater = ABC/WPI standardized (SWWS + I–IV); drinking water (OHA) standardized. Shared `abc-*`. |
+| Oklahoma (OK) | todo (state) | todo (state) | todo (state) | todo (state) | **State-specific** (OK DEQ, OAC Title 252 Ch 710; own study guides, not ABC). Build. |
+| Connecticut (CT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPH water = ABC/WPI standardized (PSI); DEEP wastewater Class I–IV computer exams ABC/AMP. Shared `abc-*`. |
+| Iowa (IA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Iowa DNR; ABC Model Standards conformance, remote-proctored ABC/AMP exams (567-81). Shared `abc-*`. |
+| New Hampshire (NH) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NHDES / NEIWPCC; WPI-based computer exams via PSI. Shared `abc-*`. |
+| Maine (ME) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MEDEP / NEIWPCC; customized exams in conjunction with WPI, via PSI. Shared `abc-*`. |
+| Mississippi (MS) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDEQ wastewater moved to WPI/ABC standardized exams (2026); MSDH water via PSI (300+ centers). Shared `abc-*`. |
+| Arkansas (AR) | shared:ABC | shared:ABC | todo (verify) | todo (verify) | ADH drinking water = ABC materials via PSI → shared `abc-*`; ADEQ wastewater (A.C.A. §8-5-201) exam type unconfirmed — verify. |
+
+### Remaining to verify (daily runs) — best current read, confirm from official source before marking
+- **Likely ABC/WPI** (ABC referenced on state pages, verify per stream): **NV** (NDEP/NWEA grades I–IV, ABC referenced), **ID** (Idaho Board of DW & WW Professionals).
+- **Likely state-specific** (own program/study guides, verify): **KS** (KDHE water supply + wastewater, 5 levels each), **ND** (partial — WD built; treatment source was 503), **LA** (partial — WD built; LDH state exams), **OK** (OK DEQ).
+- **Not yet checked:** **RI, VT, WV, HI, SD, WY** (small states; several route through regional/ABC channels — RI/VT via NEIWPCC-area associations).
 
 **Regional shared cert**
 - **NEWEA collection (New England)** — `newea-collection-grade-1`. The New England Water Environment Association administers a collection-system grade recognized across several New England states; counts toward collection coverage for those states pending per-state confirmation.
@@ -80,9 +94,14 @@ A large bloc of states do **not** write their own operator exam; they administer
 
 *(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
 
-## Complete states
-- **Full 4/4:** TX, CA, PA, NM, WI, KY, UT, OH, NC.
-- **Effectively complete** (every license the state actually issues is built; the 4th stream is not a separate license): DE, FL, NE.
+## Status summary (of 50 states)
+- **Built — full 4/4 (11):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, NY (NY wastewater via shared ABC).
+- **Built — effectively complete, every license the state issues (6):** DE, FL, NE, IL, MI, IN.
+- **Resolved `shared:ABC`** via the 4 shared WPI/ABC banks **(18):** AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA, AL, OR, CT, IA, NH, ME, MS *(plus AR drinking water)*.
+- **Partial built (water distribution):** ND, LA.
+- **Remaining to verify/build (~9):** OK, KS, NV, ID, AR-wastewater, RI, VT, WV, HI, SD, WY.
+
+So **~35 states resolved**, the rest documented with a next action. The daily task finishes the remainder.
 
 ## Known source blocks / quirks
 - **Louisiana** LDH NTK PDFs → HTTP 403; need a public mirror or alternate outline.
