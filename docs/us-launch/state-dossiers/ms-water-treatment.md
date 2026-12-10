@@ -138,3 +138,12 @@ This is a research-only readiness dossier. It authorizes no questions, answer op
 [9]: https://test-takers.psiexams.com/abc-ms/test/PW8VTFHV "Mississippi Water Treatment Class D"
 
 [10]: https://test-takers.psiexams.com/api/content/bulletin/7763 "Linked PSI Candidate Bulletin 7763"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Hold. Official sources unavailable.**
+- MSDH operator pages returned HTTP 404 and the Justia rule copy returned 403 on 2026-12-06.
+- Search results only (not primary): water operator certificates are Classes A to E; exams are computer-based through PSI (2021 MSDH bulletin).
+- To move forward: the owner uploads the MSDH requirements document and the PSI candidate handbook for waterworks operators.

@@ -20,7 +20,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import FeedbackModal from "@/components/FeedbackModal";
 import { calculateMockResultStats } from "@/lib/mockExamResultStats";
 import { shouldShowReviewPrompt } from "@/lib/reviewFunnel";
-import { getTutorFailureMessage, isTutorDismissKey, withoutTutorErrors, type TutorDisplayMessage } from "@/lib/tutorInteraction";
+import { getTutorDraftError, getTutorFailureMessage, isTutorDismissKey, withoutTutorErrors, type TutorDisplayMessage } from "@/lib/tutorInteraction";
 import { boundTutorHistory } from "@shared/tutorHistory";
 import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
@@ -57,6 +57,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<TutorDisplayMessage[]>([]);
   const [input, setInput] = useState("");
+  const [draftError, setDraftError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const chatMutation = trpc.tutor.chat.useMutation();
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -81,6 +82,9 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || loading) return;
+    const validationError = getTutorDraftError(text);
+    setDraftError(validationError);
+    if (validationError) return;
     const userMsg = { role: "user" as const, content: text };
     const newMessages = [...messages, userMsg];
     setMessages(newMessages);
@@ -169,10 +173,11 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
             )}
             <div ref={messagesEndRef} />
           </div>
+          {draftError && <p role="alert" style={{ color: "#B91C1C", fontSize: 12, marginBottom: 8 }}>{draftError}</p>}
           <div style={{ display: "flex", gap: 6 }}>
             <input
               value={input}
-              onChange={e => setInput(e.target.value)}
+              onChange={e => { setInput(e.target.value); setDraftError(null); }}
               onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); } }}
               placeholder="Ask a follow-up question…"
               style={{

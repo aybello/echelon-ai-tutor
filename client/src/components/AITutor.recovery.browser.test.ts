@@ -278,3 +278,34 @@ describe("AI Tutor error-context boundaries", () => {
     } finally { await fixture.close(); }
   });
 });
+
+for (const standalone of [false, true]) for (const phone of [false, true]) {
+  it(`rejects an overlong draft locally without losing it or poisoning later history — ${standalone ? "standalone" : "main"} ${phone ? "phone" : "desktop"}`, async () => {
+    const fixture = await setup(phone, "class1-water", standalone); const { page } = fixture;
+    try {
+      await page.evaluate(() => { (window as any).failNext = false; });
+      if (standalone) {
+        await page.getByRole("button", { name: "Ask AI Tutor", exact: true }).click();
+        await browserExpect(page.getByText("Synthetic completed answer 1", { exact: true })).toBeVisible();
+      }
+      const box = standalone ? page.getByPlaceholder("Ask a follow-up question…") : page.getByRole("textbox", { name: "Ask the AI Tutor" });
+      const before = (await state(page)).requests.length;
+      const long = "x".repeat(2_001);
+      await box.fill(long);
+      await page.getByRole("button", { name: "Send", exact: true }).click();
+      expect(await box.inputValue(), "overlong draft must remain editable").toBe(long);
+      await browserExpect(page.getByRole("alert")).toContainText("2,000");
+      await box.press("Enter");
+      expect((await state(page)).requests).toHaveLength(before);
+      const boundary = "y".repeat(2_000);
+      await box.fill(boundary);
+      await page.getByRole("button", { name: "Send", exact: true }).click();
+      await browserExpect(page.getByText(`Synthetic completed answer ${before + 1}`, { exact: true })).toBeVisible();
+      const result = await state(page);
+      expect(result.requests).toHaveLength(before + 1);
+      for (const request of result.requests) expect(() => chatSchema.parse(request)).not.toThrow();
+      expect(result.requests.at(-1).messages.at(-1).content).toBe(boundary);
+      expect(result.requests.at(-1).messages.some((message: any) => message.content === long)).toBe(false);
+    } finally { await fixture.close(); }
+  });
+}

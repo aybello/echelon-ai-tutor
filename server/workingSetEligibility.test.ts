@@ -162,6 +162,24 @@ describe("exposed working-set eligibility and fixed membership", () => {
     expect(writes).not.toHaveBeenCalled();
   });
 
+  it.each(["practice", "flashcards", "mock"] as const)("keeps mapped wastewater out of the Water OIT %s preview only", async previewSurface => {
+    const rows = [question(1600, { bankKey: "oit", module: "Secondary & Biological Treatment" }),
+      question(1611, { bankKey: "oit", module: "Secondary & Biological Treatment" }),
+      question(1700, { bankKey: "oit", module: "Math & Calculations" }),
+      question(1701, { bankKey: "oit", module: "Hydraulics" })];
+    useBank(rows);
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    const preview = await caller.getQuestions({ bankKey: "oit", previewSurface });
+    expect(preview.questions.map(q => q.id)).toEqual([1600, 1701]);
+    expect(preview).toMatchObject({ locked: true, total: 4 });
+    expect(issuePracticeReceipt).toHaveBeenLastCalledWith("oit", [1600, 1701], expect.any(String), true, undefined);
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(true);
+    const full = await caller.getQuestions({ bankKey: "oit", previewSurface });
+    expect(full.questions.map(q => q.id)).toEqual([1600, 1611, 1700, 1701]);
+    expect(full).toMatchObject({ locked: false, total: 4 });
+    expect(writes).not.toHaveBeenCalled();
+  });
+
   it.each(["oit", "oit-ww"])("excludes malformed steps before new %s mock-preview selection with valid alternatives", async bankKey => {
     vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
     const valid = Array.from({ length: 34 }, (_, i) => question(i + 301, { bankKey, isCalc: i >= 30 ? "yes" : "no" }));

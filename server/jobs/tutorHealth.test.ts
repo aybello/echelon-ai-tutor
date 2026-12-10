@@ -44,6 +44,7 @@ function urlOf(input: unknown): string {
 describe("AI Tutor health probe", () => {
   beforeEach(() => {
     vi.resetModules();
+    vi.stubEnv("GEMINI_API_KEY", "");
     process.env.BUILT_IN_FORGE_API_KEY = "forge-test-key";
     process.env.BUILT_IN_FORGE_API_URL = "https://forge.example.test";
     process.env.ANTHROPIC_API_KEY = "anthropic-test-key";
@@ -53,6 +54,7 @@ describe("AI Tutor health probe", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     if (ORIGINAL_ANTHROPIC_KEY === undefined) delete process.env.ANTHROPIC_API_KEY;
     else process.env.ANTHROPIC_API_KEY = ORIGINAL_ANTHROPIC_KEY;
     if (ORIGINAL_FORGE_KEY === undefined) delete process.env.BUILT_IN_FORGE_API_KEY;
@@ -152,5 +154,48 @@ describe("AI Tutor health probe", () => {
     const result = await checkTutorHealth();
 
     expect(result.ok).toBe(false);
+  });
+});
+
+
+describe("health probe follows the configured learner tutor provider", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubEnv("GEMINI_API_KEY", "synthetic-google-key");
+    vi.stubEnv("BUILT_IN_FORGE_API_KEY", "synthetic-forge-key");
+    vi.stubEnv("BUILT_IN_FORGE_API_URL", "https://forge.example.test");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+
+  it("does not report an outage when the learner primary works and the shared provider fails", async () => {
+    const fetchMock = vi.fn(async (input: unknown) => urlOf(input).includes("generativelanguage.googleapis.com")
+      ? jsonResponse({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "ready" }] } }] }, 200)
+      : jsonResponse({}, 503));
+    vi.stubGlobal("fetch", fetchMock);
+    const { checkTutorHealth } = await import("./tutorHealth");
+    expect(await checkTutorHealth()).toMatchObject({ ok: true, usedFallback: false, error: null });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(urlOf(fetchMock.mock.calls[0][0])).toContain("generativelanguage.googleapis.com");
+  });
+
+  it("keeps a primary safety refusal closed without invoking recovery or leaking its body", async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ promptFeedback: { blockReason: "SAFETY", private: "synthetic-sensitive-marker" } }, 200));
+    vi.stubGlobal("fetch", fetchMock);
+    const { checkTutorHealth } = await import("./tutorHealth");
+    const result = await checkTutorHealth();
+    expect(result).toMatchObject({ ok: false, usedFallback: false, error: "Unknown tutor failure" });
+    expect(JSON.stringify(result)).not.toContain("synthetic-sensitive-marker");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports degradation when the learner primary fails but the shared primary recovers", async () => {
+    const fetchMock = vi.fn(async (input: unknown) => urlOf(input).includes("generativelanguage.googleapis.com")
+      ? jsonResponse({}, 503) : forgeOk("synthetic-shared-model"));
+    vi.stubGlobal("fetch", fetchMock);
+    const { checkTutorHealth } = await import("./tutorHealth");
+    expect(await checkTutorHealth()).toMatchObject({ ok: true, usedFallback: true, error: null });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

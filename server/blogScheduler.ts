@@ -45,7 +45,7 @@ export async function continueWeeklyBlog() {
     listPosts: async () => {
       const db = await getDb();
       if (!db) throw new Error("Blog database unavailable");
-      return db.select({ slug: blogPosts.slug, title: blogPosts.title, tags: blogPosts.tags, createdAt: blogPosts.createdAt })
+      return db.select({ slug: blogPosts.slug, title: blogPosts.title, tags: blogPosts.tags, createdAt: blogPosts.createdAt, published: blogPosts.published, publishedAt: blogPosts.publishedAt })
         .from(blogPosts).orderBy(desc(blogPosts.createdAt));
     },
   });

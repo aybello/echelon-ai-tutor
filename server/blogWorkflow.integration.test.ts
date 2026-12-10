@@ -187,4 +187,69 @@ suite("durable blog with an explicitly disposable database", () => {
       expect(Number(rows[0].total)).toBe(0);
     } finally { await state.db.execute(sql`DROP TRIGGER fixture_blog_completion`); }
   });
+  async function seedSkippedWeek(overrides: Record<string, unknown> = {}) {
+    const row = { runKey: "weekly:2037-10-05", status: "completed", progress: JSON.stringify({phase:"topic",revision:0}), attempts: 1,
+      lastError: "skipped_recent_article", claimToken: null, leaseUntil: null, ...overrides };
+    await state.db.execute(sql`INSERT INTO blog_automation_runs (id,runKey,status,progress,attempts,lastError,claimToken,leaseUntil,startedAt)
+      VALUES ('weekly-echelon-blog',${row.runKey},${row.status},${row.progress},${row.attempts},${row.lastError},${row.claimToken},${row.leaseUntil},'2037-10-05 14:01:00')`);
+  }
+  it("recovers an unattempted current-week topic skipped by the old rolling window exactly once", async () => {
+    await seedSkippedWeek();
+    const now = new Date("2037-10-06T15:00:00Z");
+    const claims = await Promise.all([claimBlogStep(now), claimBlogStep(now)]);
+    expect(claims.filter(Boolean)).toHaveLength(1);
+    const claim = claims.find(Boolean)!;
+    expect(claim.run.runKey).toBe("weekly:2037-10-05");
+    expect(claim.run.progress).toEqual({phase:"topic",revision:0});
+    expect(claim.run.startedAt.getTime()).toBeGreaterThanOrEqual(now.getTime());
+    const [posts] = await state.db.execute(sql`SELECT COUNT(*) AS total FROM blog_posts`);
+    expect(Number(posts[0].total)).toBe(0);
+  });
+  it.each([
+    ["other week", {runKey:"weekly:2037-09-28"}],
+    ["failed submission", {status:"failed"}],
+    ["publication completed", {progress:JSON.stringify({phase:"publish",revision:0})}],
+    ["uncertain submission", {progress:JSON.stringify({phase:"topic",revision:0,submissionPending:true})}],
+    ["saved response", {progress:JSON.stringify({phase:"topic",revision:0,responseId:"resp_fixture"})}],
+    ["unexpected field", {progress:JSON.stringify({phase:"topic",revision:0,topic:{slug:"fixture"}})}],
+    ["active claim", {claimToken:"fixture-claim"}],
+    ["active lease", {leaseUntil:new Date("2037-10-06T15:01:00Z")}],
+    ["other completion reason", {lastError:null}],
+    ["multiple attempts", {attempts:2}],
+  ])("does not recover %s", async (_label, overrides) => {
+    await seedSkippedWeek(overrides);
+    const [before] = await state.db.execute(sql`SELECT * FROM blog_automation_runs`);
+    expect(await claimBlogStep(new Date("2037-10-06T15:00:00Z"))).toBeNull();
+    const [after] = await state.db.execute(sql`SELECT * FROM blog_automation_runs`);
+    expect(after).toEqual(before);
+  });
+  it("does not requeue if this weekly period already has an automated publication", async () => {
+    await seedSkippedWeek();
+    await state.db.insert((await import("../drizzle/schema")).blogPosts).values({...post,slug:"fixture-this-week",publishedAt:new Date("2037-10-05T14:00:00Z")});
+    expect(await claimBlogStep(new Date("2037-10-06T15:00:00Z"))).toBeNull();
+  });
+
+  it.each([
+    ["prior period", {publishedAt:new Date("2000-01-01T00:00:00Z")}],
+    ["draft", {published:0,publishedAt:new Date()}],
+    ["future publication", {publishedAt:new Date(Date.now() + 24 * 60 * 60_000)}],
+    ["wrong exact tag", {tags:"Not Automated Article"}],
+  ])("does not suppress an approved publication because of %s", async (_label, metadata) => {
+    await state.db.insert(blogPosts).values({...post,...metadata,slug:"fixture-nonblocking"});
+    await enqueueWeeklyBlog(new Date());
+    let step = (await claimBlogStep())!; await step.save(approved); step = (await claimBlogStep())!;
+    expect(await step.publish(post)).toBe("published");
+  });
+  it("rolls back a skipped-week recovery when the claim update fails", async () => {
+    await seedSkippedWeek();
+    const [before] = await state.db.execute(sql`SELECT * FROM blog_automation_runs`);
+    await pool.query(`CREATE TRIGGER fixture_blog_recovery_reset BEFORE UPDATE ON blog_automation_runs FOR EACH ROW
+      BEGIN IF NEW.status = 'processing' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'fixture claim failure'; END IF; END`);
+    try {
+      await expect(claimBlogStep(new Date("2037-10-06T15:00:00Z"))).rejects.toThrow();
+      const [after] = await state.db.execute(sql`SELECT * FROM blog_automation_runs`);
+      expect(after).toEqual(before);
+    } finally { await pool.query("DROP TRIGGER fixture_blog_recovery_reset"); }
+  });
+
 });

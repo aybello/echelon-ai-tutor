@@ -159,7 +159,7 @@ describe("weekly blog automation", () => {
     expect(deps.notify).not.toHaveBeenCalled();
   });
 
-  it("does not publish a second automated article inside the six-day safety window", async () => {
+  it("does not publish a second automated article inside the scheduled weekly period", async () => {
     const { deps } = dependencies({
       listPosts: vi.fn().mockResolvedValue([
         {
@@ -167,6 +167,7 @@ describe("weekly blog automation", () => {
           title: "Existing article",
           tags: `Ontario,${AUTOMATED_ARTICLE_TAG}`,
           createdAt: new Date("2026-08-22T12:00:00.000Z"),
+          published: 1, publishedAt: new Date("2026-08-24T14:00:00.000Z"),
         },
       ]),
     });

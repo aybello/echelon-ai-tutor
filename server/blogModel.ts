@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { requireServiceSuccess, serviceFetch, serviceJson } from "./_core/outboundHttp";
 
-export const BLOG_MODEL = "gpt-6.1-sol";
+export const BLOG_MODEL = "gpt-6.2-astra";
 const providerFailureLabels = {
   missing_credential: "Direct OpenAI credential is not configured for blog automation",
   schema_unexpected: "Blog provider response schema is unexpected",
   invalid_response_id: "Invalid blog response identifier",
   response_not_complete: "Blog model response is not complete",
   response_refused: "Blog model refused the request",
+  routing_mismatch: "Blog model response did not confirm the required model and effort",
   response_empty: "Blog model returned no usable text",
 } as const;
 export type BlogProviderFailureKind = keyof typeof providerFailureLabels;
@@ -30,6 +31,8 @@ export type BlogModelRequest = {
 };
 const responseSchema = z.object({
   id: z.string().regex(/^resp_[a-zA-Z0-9_-]+$/),
+  model: z.string().optional(),
+  reasoning: z.object({ effort: z.string().nullable().optional() }).passthrough().nullable().optional(),
   status: z.enum(["queued", "in_progress", "completed", "failed", "cancelled", "incomplete"]),
   output: z.array(z.object({
     type: z.string(),
@@ -39,6 +42,8 @@ const responseSchema = z.object({
 export type BlogModelResponse = z.infer<typeof responseSchema>;
 export function blogResponseText(response: BlogModelResponse): string {
   if (response.status !== "completed") throw new BlogProviderError("response_not_complete");
+  if (response.model !== BLOG_MODEL || response.reasoning?.effort !== "max")
+    throw new BlogProviderError("routing_mismatch");
   if ((response.output ?? []).some(item => item.content?.some(part => part.type === "refusal")))
     throw new BlogProviderError("response_refused");
   const text = (response.output ?? []).filter(item => item.type === "message")
@@ -69,7 +74,7 @@ export async function submitBlogResponse(input: BlogModelRequest, signal?: Abort
     background: true,
     // Public official sources and unpublished blog text only. Enables restart-safe polling.
     store: true,
-    reasoning: { effort: "low" },
+    reasoning: { effort: "max" },
     max_output_tokens: input.maxOutputTokens,
     instructions: input.instructions,
     input: input.input,

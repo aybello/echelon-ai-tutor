@@ -79,3 +79,9 @@ This is research and future-review documentation only. No questions, options, ex
 [3]: https://dwee.nebraska.gov/sites/default/files/publications/2026%20DWEE%20Public%20Water%20Supply%20Training%20Calendar%20%281%29.pdf "Nebraska 2026 Public Water Supply Training Calendar"
 
 [4]: https://dwee.nebraska.gov/water-quality/drinking-water/drinking-water-field-services-training-fst-program/drinking-water-field-services-training-operator-certification-and "Nebraska Drinking Water Field Services and Training Operator Certification"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow, buildable once Title 179 grade definitions are read.** Same source as the distribution route (WAT283, rev. 9/2024): the Grade 1 and 2 classroom course uses Sacramento State Water Treatment Plant Operation, Volumes 1 and 2, 7th edition. Grade structure I to VI; grade scope not established until Title 179 is read.

@@ -100,3 +100,12 @@ If DEQ later supplies the missing current and class-specific official examinatio
 [4]: https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/completewatersystemsstudyguide7_08-1.pdf "Oklahoma DEQ Water System Operations State of Oklahoma Certification Study Guide"
 
 [5]: https://oklahoma.gov/deq/rules-and-regulations.html "Oklahoma DEQ Rules and Regulations"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow possible; blocked on the DEQ study guide.**
+- OAC 252:710 (Cornell LII): classes A to D for waterworks and wastewater works operators, plus Distribution and Collection Technicians (who work only on lines and are not in responsible charge). The responsible-charge operator must hold a certificate at or above the classification of each treatment facility and distribution system; assistants may be one class lower. Applicants need a high school diploma or GED and must pass a validated examination (252:710-1-6, not read). Class and certificate tables are Appendices A and B, which are images and were not read.
+- DEQ program page: renewal hours by level (A 16, B 12, C 8, D 4, Tech 4); free state study guides (Water System Operations, Wastewater System Operations, C-level lab manuals, Distribution/Collection manual).
+- The study-guide and FAQ links redirect to the DEQ home page. To move forward: retrieve the Water System Operations study guide (oklahoma.gov content path completewatersystemsstudyguide7_08-1.pdf) and Appendices A and B.

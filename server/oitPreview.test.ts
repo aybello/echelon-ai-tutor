@@ -84,6 +84,16 @@ describe("server-owned OIT preview pools", () => {
     expect(previewRowsForBank(rows, "oit-ww")).toEqual(rows);
   });
 
+  it("excludes only the approved mapped wastewater identities from Water OIT", () => {
+    const rows = [1600, 1601, 1611, 1700, 1701].map(questionNum => ({
+      questionNum, module: "Secondary & Biological Treatment", isCalc: "no",
+    }));
+    expect(previewRowsForBank(rows, "oit").map(row => row.questionNum)).toEqual([1600, 1701]);
+    expect(previewRowsForBank(rows, "oit-ww")).toBe(rows);
+    expect(previewRowsForBank(rows, "class1-water")).toBe(rows);
+    expect(rows.map(row => row.questionNum)).toEqual([1600, 1601, 1611, 1700, 1701]);
+  });
+
   it("returns a bounded, module-balanced paid working set", () => {
     const rows = Array.from({ length: 1_050 }, (_, index) => ({
       id: index + 1,

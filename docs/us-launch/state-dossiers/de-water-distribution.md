@@ -86,3 +86,11 @@ This dossier is research-only and candidate-only in the event the Hold is later 
 [3]: https://dhss.delaware.gov/wp-content/uploads/sites/12/dph/pdf/watropreg.pdf "Delaware Water Treatment Plant Operator Examination Registration Form"
 
 [4]: https://dhss.delaware.gov/wp-content/uploads/sites/12/dph/pdf/watropapp.pdf "Delaware Drinking Water Operator License Application"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Hold; next source identified.**
+- Drinking water operator licensing in Delaware is run by the Division of Public Health, Office of Drinking Water (dhss.delaware.gov/dph/hsp/odwopcert/), not DNREC, under 16 DE Admin Code 4463. License types (from search results and regulation summaries): Base-level (treatment and/or distribution for smaller systems), Distribution (oversight of a distribution system with no plant duties), Limited (small systems) and Operator-in-Training; licenses run two years; 20 hours of continuing education.
+- To move forward: read 16 DE Admin Code 4463 and the Office of Drinking Water operator certification page for exam provider, content and pass mark.

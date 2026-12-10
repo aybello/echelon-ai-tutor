@@ -48,3 +48,10 @@ export function withoutTutorErrors(messages: TutorDisplayMessage[]): Pick<TutorD
     .filter((message) => message.role !== "assistant" || !message.uiError)
     .map(({ role, content }) => ({ role, content }));
 }
+
+/** Matches tutor.chat's existing UTF-16 user-message limit without truncating a draft. */
+export function getTutorDraftError(text: string): string | null {
+  return text.length > 2_000
+    ? "Keep your question to 2,000 characters or fewer. Your draft is still here."
+    : null;
+}

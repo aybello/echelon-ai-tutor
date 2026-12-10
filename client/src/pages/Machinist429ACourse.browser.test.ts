@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { build } from 'esbuild';
+import { MACHINIST_FLASHCARDS } from '../components/machinistFlashcardDeck';
+const answerFor=(prompt:string)=>MACHINIST_FLASHCARDS.find(card=>card.front===prompt)!.back;
 let browser: Browser; let script: string; let stylesheet: string;
 beforeAll(async () => {
  const out = await build({bundle:true,write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
@@ -21,7 +23,8 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
  try {await p.goto('https://private.fixture.invalid/');await p.evaluate(role=>{
   const w=window as any;w.__user=role==='none'?null:{id:1,role};w.__calls=[];
   const question=(id:string,area:string)=>({id,area,task:1,topic:'Synthetic layout check',stem:'Which synthetic reading is within the specified tolerance?',options:['First reading','Second reading','Third reading','Fourth reading']});
-  const lessons=[...'ABCDEFGH'].map(area=>({area,title:'Trade lesson '+area,objectives:['Read the drawing'],lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits.',takeaway:'Check the datum.'}));
+  const references=['drawing','layout','saw chart','drill chart','turning plan','milling plan','wheel marking','program'];
+  const lessons=[...'ABCDEFGH'].map((area,i)=>({area,title:'Trade lesson '+area,objectives:['Read','Check','Interpret'].map(verb=>`${verb} the ${references[i]}`),lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits. Step 1: Check both limits.',takeaway:'Check the datum.'}));
   const practice=Array.from({length:115},(_,i)=>question('p-'+i,'ABCDEFGH'[i%8]));const mock=Array.from({length:135},(_,i)=>question('m-'+i,'ABCDEFGH'[i%8]));let submitted:any=null;
   const active=()=>({status:'active',ticket:'synthetic-ticket',issuedAt:Date.now(),serverNow:Date.now(),deadline:Date.now()+14400000,items:mock});
   w.__rpc=async(name:string,input:any)=>{
@@ -56,7 +59,7 @@ describe('public free machinist actual React browser',()=>{
   await p.locator('.practice-options summary').click();await p.getByLabel('Module',{exact:true}).selectOption('B');
   expect(await p.locator('.practice-options summary').innerText()).toContain('Trade lesson B');
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await p.getByRole('button',{name:'Lessons',exact:true}).click();
+  await p.getByRole('button',{name:'Notes',exact:true}).click();
   expect(await p.locator('details').count()).toBe(8);
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();
   await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();
@@ -66,7 +69,7 @@ describe('public free machinist actual React browser',()=>{
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  },'none',width);},20000);
 
- it('opens the complete free course signed out with no administrator or payment gate',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByText('Free course · 250 questions',{exact:true}).waitFor();expect(await p.getByText('An authenticated administrator account is required.',{exact:true}).count()).toBe(0);expect(await p.getByRole('link',{name:'Back to all courses',exact:true}).getAttribute('href')).toBe('/#courses');const calls=await p.evaluate(()=>(window as any).__calls);expect(calls[0].input.owner).toBe('');expect(calls[1].input.owner).toBe('guest:synthetic-public');},'none');});
+ it('opens the complete free course signed out with no administrator or payment gate',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByText('Ontario 429A / Red Seal Machinist · Free course',{exact:true}).waitFor();expect(await p.getByText('An authenticated administrator account is required.',{exact:true}).count()).toBe(0);expect(await p.getByRole('link',{name:'Back to all courses',exact:true}).getAttribute('href')).toBe('/#courses');const calls=await p.evaluate(()=>(window as any).__calls);expect(calls[0].input.owner).toBe('');expect(calls[1].input.owner).toBe('guest:synthetic-public');},'none');});
  it('starts with all 115 questions, filters modules and locks a confirmed answer',async()=>{await fixture(async p=>{
   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
   expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('');
@@ -82,40 +85,40 @@ describe('public free machinist actual React browser',()=>{
   await p.getByText('Question 1 of 15',{exact:false}).waitFor();
   expect(await p.getByText('Section practice',{exact:true}).count()).toBe(0);
  },'none',320);},15000);
- it('works on phone: lesson, practice answer, worked steps and scoped progress',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByRole('radio').nth(1).check();await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();await p.getByText('Define the tolerance.',{exact:true}).waitFor();await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByText('1 / 115 practice questions answered.',{exact:false}).waitFor();expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const raw=await p.evaluate(()=>Object.values(sessionStorage).join(''));expect(raw).not.toContain('Synthetic layout');expect(raw).not.toContain('The selected reading');});});
+ it('works on phone: lesson, practice answer, worked steps and scoped progress',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByRole('radio').nth(1).check();await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();await p.getByText('Define the tolerance.',{exact:true}).waitFor();await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByText('1 / 115 practice questions answered.',{exact:false}).waitFor();expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const raw=await p.evaluate(()=>Object.values(sessionStorage).join(''));expect(raw).not.toContain('Synthetic layout');expect(raw).not.toContain('The selected reading');});});
  it('keeps mock separate, resumes selections, grades gaps and opens review after submit',async()=>{await fixture(async p=>{await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('radio').nth(1).check();await p.getByRole('button',{name:'Exit to overview',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Resume existing attempt',exact:true}).click();await p.getByText('1 / 135 answered',{exact:false}).waitFor();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.getByText('1 / 135 · Below pass threshold',{exact:true}).waitFor();await p.getByText('134 unanswered',{exact:true}).waitFor();await p.getByText('Synthetic mock review explanation.',{exact:true}).waitFor();const calls=await p.evaluate(()=>(window as any).__calls);expect(calls.filter((x:any)=>x.name==='finish')).toHaveLength(1);expect(calls.filter((x:any)=>x.name==='practiceAnswer')).toHaveLength(0);});});
  it('withholds data until a fresh server check and hides the private tree on blur',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();expect(await p.getByRole('heading',{name:'Practice Quiz',exact:true}).count()).toBe(0);});});
  it('removes the desk for a delayed denial after the requesting practice item unmounts',async()=>{await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=(name:string,input:any)=>name==='practiceAnswer'?new Promise((_,reject)=>{w.__deny=()=>{const e=new w.__TRPCClientError('denied');e.data={code:'FORBIDDEN'};reject(e);};}):rpc(name,input);});
-  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByRole('radio').first().check();await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.evaluate(()=>(window as any).__deny());await p.getByRole('button',{name:'Recheck access',exact:true}).waitFor();expect(await p.getByRole('heading',{name:'Practice Quiz',exact:true}).count()).toBe(0);
+  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByRole('radio').first().check();await p.getByRole('button',{name:'Confirm Answer',exact:true}).click();await p.getByRole('button',{name:'Notes',exact:true}).click();await p.evaluate(()=>(window as any).__deny());await p.getByRole('button',{name:'Recheck access',exact:true}).waitFor();expect(await p.getByRole('heading',{name:'Practice Quiz',exact:true}).count()).toBe(0);
  });});
  it('retains an accepted finish receipt across blur without storing the report',async()=>{for(const earlyFocus of [false,true])await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{if(name==='finish'){const result=await rpc(name,input);return new Promise(resolve=>{w.__complete=()=>resolve(result);});}if(name==='resume')return {status:'expired'};return rpc(name,input);};});
-  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();if(earlyFocus){await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('button',{name:'Retry final submission',exact:true}).waitFor();}await p.evaluate(()=>(window as any).__complete());await p.waitForFunction(()=>Object.values(sessionStorage).join('').includes('synthetic-receipt'));expect(await p.evaluate(()=>Object.values(sessionStorage).join(''))).not.toContain('Synthetic mock review explanation');if(!earlyFocus)await p.evaluate(()=>window.dispatchEvent(new Event('focus')));if(earlyFocus){await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();}await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();expect(await p.evaluate(()=>(window as any).__calls.filter((x:any)=>x.name==='resume').length)).toBe(0);
+  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();if(earlyFocus){await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('button',{name:'Retry final submission',exact:true}).waitFor();}await p.evaluate(()=>(window as any).__complete());await p.waitForFunction(()=>Object.values(sessionStorage).join('').includes('synthetic-receipt'));expect(await p.evaluate(()=>Object.values(sessionStorage).join(''))).not.toContain('Synthetic mock review explanation');if(!earlyFocus)await p.evaluate(()=>window.dispatchEvent(new Event('focus')));if(earlyFocus){await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();}await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();expect(await p.evaluate(()=>(window as any).__calls.filter((x:any)=>x.name==='resume').length)).toBe(0);
  });});
  it('does not grant response transit time to an expired resumed mock',async()=>{await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{const result=await rpc(name,input);if(name==='resume'){result.deadline=result.serverNow+100;await new Promise(resolve=>setTimeout(resolve,350));w.__resumeDelivered=true;}return result;};});
-  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Resume existing attempt',exact:true}).click();await p.waitForFunction(()=>(window as any).__resumeDelivered);await p.getByText('Time has elapsed. Editing is closed. Check server status to confirm expiry.',{exact:true}).waitFor({timeout:300});expect(await p.getByRole('radio').count()).toBe(0);
+  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Resume existing attempt',exact:true}).click();await p.waitForFunction(()=>(window as any).__resumeDelivered);await p.getByText('Time has elapsed. Editing is closed. Check server status to confirm expiry.',{exact:true}).waitFor({timeout:300});expect(await p.getByRole('radio').count()).toBe(0);
  });});
  it('reconciles a matching receipt even if its completion event was missed',async()=>{await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{if(name==='finish'){await rpc(name,input);return new Promise(()=>{});}return rpc(name,input);};});
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();
   await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'submitted',ticket:'synthetic-receipt',attempt:value.mock.ticket,pos:0};sessionStorage.setItem(key,JSON.stringify(value));});
-  await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
  it('preserves an accepted receipt against a late expired retry in either response order',async()=>{for(const receiptFirst of [true,false])await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;let count=0;w.__rpc=async(name:string,input:any)=>{if(name!=='finish')return rpc(name,input);count++;if(count===1){const result=await rpc(name,input);return new Promise(resolve=>{w.__first=()=>resolve(result);});}return new Promise(resolve=>{w.__late=()=>resolve({status:'expired'});});};});
-  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Retry final submission',exact:true}).click();
+  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Retry final submission',exact:true}).click();
   if(receiptFirst){await p.evaluate(()=>(window as any).__first());await p.waitForFunction(()=>Object.values(sessionStorage).join('').includes('synthetic-receipt'));await p.evaluate(()=>(window as any).__late());}else{await p.evaluate(()=>(window as any).__late());await p.getByText('The server deadline passed.',{exact:false}).waitFor();await p.evaluate(()=>(window as any).__first());}
-  await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
  it('reconciles a missed receipt over expired state before a navigation write',async()=>{await fixture(async p=>{
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();
   await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'expired',attempt:'synthetic-ticket'};sessionStorage.setItem(key,JSON.stringify(value));window.dispatchEvent(new Event('blur'));});await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByText('The server deadline passed.',{exact:false}).waitFor();
   await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'submitted',ticket:'synthetic-receipt',attempt:'synthetic-ticket',pos:0};sessionStorage.setItem(key,JSON.stringify(value));});
-  await p.getByRole('button',{name:'Lessons',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();expect(await p.getByRole('button',{name:'Open submitted review',exact:true}).count()).toBe(1);
+  await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();expect(await p.getByRole('button',{name:'Open submitted review',exact:true}).count()).toBe(1);
  });});
 
  it('retains the selected module after blur and access recheck',async()=>{await fixture(async p=>{
@@ -124,4 +127,93 @@ describe('public free machinist actual React browser',()=>{
   await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('B');expect(await p.locator('.practice-options summary').innerText()).toContain('Trade lesson B');await p.getByText('Question 1 of 15',{exact:false}).waitFor();
  },'none');});
 
+});
+
+describe('public free machinist study tools in Chromium',()=>{
+ async function recheckTool(p:Page,id:string){
+  const tool=p.getByTestId(id);
+  await p.evaluate(()=>{
+   const w=window as any, rpc=w.__rpc;
+   w.__rpc=(name:string,input:any)=>name==='open'&&input.owner==='guest:synthetic-public'
+    ? new Promise(resolve=>{w.__verifyStudy=()=>{w.__rpc=rpc;delete w.__verifyStudy;resolve(rpc(name,input));};})
+    : rpc(name,input);
+   window.dispatchEvent(new Event('blur'));
+  });
+  await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();
+  expect(await tool.count()).toBe(0);
+  const raw=await p.evaluate(()=>Object.values(sessionStorage).join(''));
+  expect(raw).not.toMatch(/Trade lesson|(?:Read|Check|Interpret) the |synthetic lesson|Compare the specified limits|Step 1:|Synthetic layout|"answers"|"options"|"key"|"explanation"/i);
+  await p.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await p.waitForFunction(()=>typeof (window as any).__verifyStudy==='function');
+  expect(await tool.count()).toBe(0);
+  await p.evaluate(()=>(window as any).__verifyStudy());
+  await tool.waitFor();
+ }
+ it('opens flashcards and the match game from the course tabs and keeps the mock hidden',async()=>{for(const width of [320,390,1440]) await fixture(async p=>{
+  await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
+  await p.getByRole('button',{name:'Flashcards',exact:true}).click();
+  await p.getByRole('heading',{name:'Flashcards',exact:true}).waitFor();
+  await p.getByRole('button',{name:'Reveal answer',exact:true}).click();
+  expect((await p.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(0);
+  expect(await p.getByText('Synthetic lesson paragraph',{exact:false}).count()).toBe(0);
+  expect(await p.evaluate(()=>innerWidth)).toBe(width);
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await p.getByRole('button',{name:'Games',exact:true}).click();
+  await p.getByRole('heading',{name:'Match each question to its answer',exact:true}).waitFor();
+  const firstQuestion=p.getByTestId('machinist-match-game').locator('button[aria-pressed]').first();
+  const firstAnswer=p.getByRole('button',{name:answerFor((await firstQuestion.innerText()).trim()),exact:true});
+  await firstQuestion.click();await firstAnswer.click();
+  await p.getByRole('status').filter({hasText:'Matched.'}).waitFor();
+  expect(await firstAnswer.isDisabled()).toBe(true);
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await p.getByRole('button',{name:'Notes',exact:true}).click();
+  await p.getByTestId('machinist-notes').locator('summary').first().click();
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(await p.evaluate(()=>(window as any).__calls.some((c:any)=>String(c.name)==='finish'))).toBe(false);
+ },'none',width);},20000);
+
+ it('restores the current card and replays just the marked cards after verified reopens',async()=>{await fixture(async p=>{
+  await p.getByRole('button',{name:'Flashcards',exact:true}).click();
+  const deck=p.getByTestId('machinist-flashcards'), front=deck.getByTestId('flashcard-front');
+  const reveal=deck.getByRole('button',{name:'Reveal answer',exact:true}), next=deck.getByRole('button',{name:'Got it, next',exact:true});
+  const mark=deck.getByRole('button',{name:'Review again',exact:true});
+  await deck.getByText('Card 1 of 48.',{exact:false}).waitFor();
+  await reveal.click();await next.click();
+  const objective=await front.innerText();
+  expect(objective).not.toMatch(/which section/i);
+  await reveal.click();expect((await deck.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(10);await mark.click();
+  await recheckTool(p,'machinist-flashcards');
+  await deck.getByText('Card 3 of 48.',{exact:false}).waitFor();
+  await deck.getByText('Marked to review in this tab: 1 of 48.',{exact:true}).waitFor();
+  for(let pos=3;pos<48;pos++){await reveal.click();await next.click();}
+  const last=await front.innerText();
+  expect(last).not.toBe(objective);
+  await reveal.click();await mark.click();
+  await deck.getByRole('button',{name:'Review marked cards',exact:true}).click();
+  await deck.getByText('Review card 1 of 2.',{exact:false}).waitFor();
+  expect(await front.innerText()).toBe(objective);
+  await reveal.click();await next.click();await reveal.click();
+  await recheckTool(p,'machinist-flashcards');
+  await deck.getByText('Review card 2 of 2.',{exact:false}).waitFor();
+  expect(await front.innerText()).toBe(last);expect((await deck.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(10);
+  await deck.getByRole('button',{name:'Back to full deck',exact:true}).click();
+  await deck.getByText('Card 48 of 48.',{exact:false}).waitFor();
+ },'none');},20000);
+
+ it('restores a partial match round, including the selection and first-try progress',async()=>{await fixture(async p=>{
+  await p.getByRole('button',{name:'Games',exact:true}).click();
+  const game=p.getByTestId('machinist-match-game'), questions=game.locator('button[aria-pressed]');
+  const answer=async(i:number)=>game.getByRole('button',{name:answerFor((await questions.nth(i).innerText()).trim()),exact:true});
+  for(let i=0;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
+  await game.getByRole('button',{name:'Next round',exact:true}).click();
+  const a0=await answer(0), a1=await answer(1);
+  await questions.first().click();await a1.click();await a0.click();await questions.nth(1).click();
+  await recheckTool(p,'machinist-match-game');
+  await game.getByText('Round 2 of 6.',{exact:false}).waitFor();
+  expect(await questions.first().isDisabled()).toBe(true);expect(await a0.isDisabled()).toBe(true);
+  expect(await questions.nth(1).getAttribute('aria-pressed')).toBe('true');
+  await a1.click();
+  for(let i=2;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
+  await game.getByRole('status').filter({hasText:'Round complete. 7 of 8 matched on the first try.'}).waitFor();
+ },'none');},15000);
 });

@@ -6,6 +6,7 @@ import {
 } from "./blogAutomation";
 import { BlogProviderError, blogResponseText, isBlogProviderFailureKind, type BlogModelRequest, type BlogModelResponse } from "./blogModel";
 import { OutboundError } from "./_core/outboundHttp";
+import { blogPublicationPeriodStart, publishedAutomatedPost } from "./blogPublicationPeriod";
 
 export type BlogPhase = "topic" | "plan-submit" | "plan-poll" | "research" | "draft-submit" | "draft-poll" | "review-submit" | "review-poll" | "publish";
 export type BlogProgress = {
@@ -16,6 +17,7 @@ export type BlogProgress = {
   issues?: string[];
   responseId?: string;
   revision: number;
+  providerReceipts?: Array<{ id: string; phase: BlogPhase; status: BlogModelResponse["status"]; model: string | null; effort: string | null }>;
   approved?: boolean;
   submissionPending?: boolean;
   /** Diagnostic only. Never authorizes a retry or clears submissionPending. */
@@ -40,6 +42,21 @@ export type BlogWorkflowDependencies = {
   now(): Date;
   notify?(title: string, content: string): Promise<boolean>;
 };
+function retainProviderReceipt(progress: BlogProgress, response: BlogModelResponse) {
+  const previous = progress.providerReceipts ?? [];
+  const known = previous.find(receipt => receipt.id === response.id);
+  progress.providerReceipts = [...previous.filter(receipt => receipt.id !== response.id), {
+    id: response.id, phase: known?.phase ?? progress.phase, status: response.status,
+    model: response.model ?? known?.model ?? null,
+    effort: response.reasoning?.effort ?? known?.effort ?? null,
+  }].slice(-6);
+}
+function assertObservedRoute(response: BlogModelResponse) {
+  if ((response.status === "completed" && (response.model !== "gpt-6.2-astra" || response.reasoning?.effort !== "max"))
+    || (response.model !== undefined && response.model !== "gpt-6.2-astra")
+    || (response.reasoning?.effort != null && response.reasoning.effort !== "max"))
+    throw new BlogProviderError("routing_mismatch");
+}
 const CALLBACK_BUDGET_MS = 23_000;
 const RUN_MAX_AGE_MS = 30 * 60_000;
 const failurePhases: readonly BlogPhase[] = ["topic", "plan-submit", "plan-poll", "research", "draft-submit", "draft-poll", "review-submit", "review-poll", "publish"];
@@ -67,13 +84,10 @@ function safeBlogFailure(error: unknown, phase: BlogPhase, submissionUncertain: 
   };
 }
 export function recentAutomatedPost(posts: ExistingBlogPost[], now: Date) {
-  return posts.find(post => post.tags?.split(",").map(tag => tag.trim()).includes(AUTOMATED_ARTICLE_TAG)
-    && now.getTime() - new Date(post.createdAt).getTime() < 6 * 24 * 60 * 60_000);
+  return publishedAutomatedPost(posts, now);
 }
 export function blogRunKey(now: Date): string {
-  const monday = new Date(now);
-  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-  return `weekly:${monday.toISOString().slice(0, 10)}`;
+  return `weekly:${blogPublicationPeriodStart(now).toISOString().slice(0, 10)}`;
 }
 export function buildPublication(progress: BlogProgress, posts: ExistingBlogPost[], now: Date): BlogPostInsert {
   if (!progress.approved || !progress.topic || !progress.article || !progress.research?.length)
@@ -95,6 +109,7 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
   const p = structuredClone(run.progress);
   const safeReadPhase = p.phase === "research" || p.phase.endsWith("-poll");
   let submissionAttempted = false;
+  let providerObserved = false;
   let receivedResponseProgress: BlogProgress | undefined;
   const notifyBlocked = async () => {
     if (!deps.notify) return;
@@ -135,16 +150,23 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
       await claim.checkpoint(structuredClone(p));
       submissionAttempted = true;
       const response = await deps.submit(request, controller.signal);
+      retainProviderReceipt(p, response);
+      providerObserved = true;
       p.responseId = response.id;
       p.phase = p.phase.replace("-submit", "-poll") as BlogPhase;
       delete p.submissionPending;
       // The provider returned an ID. Persist it before any deadline/error path;
       // recovery can then poll the same response rather than lose or rebill it.
       receivedResponseProgress = structuredClone(p);
+      assertObservedRoute(response);
       await claim.checkpoint(receivedResponseProgress);
     } else if (p.phase.endsWith("-poll")) {
       if (!p.responseId) throw new Error("Missing pending blog response");
       const response = await deps.retrieve(p.responseId, controller.signal);
+      if (response.id !== p.responseId) throw new BlogProviderError("invalid_response_id");
+      retainProviderReceipt(p, response);
+      providerObserved = true;
+      assertObservedRoute(response);
       if (response.status === "queued" || response.status === "in_progress") {
         await claim.save(p);
         return { ok: true, action: "waiting_for_model", phase: p.phase };
@@ -195,19 +217,20 @@ export async function advanceBlogWorkflow(deps: BlogWorkflowDependencies) {
   } catch (error) {
     // Submission uncertainty must never start another paid response blindly.
     // Polling and source reads are safe to retry; failed submissions require inspection.
-    const retryable = Boolean(receivedResponseProgress) || (safeReadPhase &&
+    const terminalProviderFailure = error instanceof BlogProviderError;
+    const retryable = !terminalProviderFailure && (Boolean(receivedResponseProgress) || (safeReadPhase &&
       error instanceof OutboundError &&
       ["timeout", "cancelled", "network", "http"].includes(error.kind) &&
-      (!error.status || [429, 500, 502, 503, 504].includes(error.status)));
+      (!error.status || [429, 500, 502, 503, 504].includes(error.status))));
     const failure = safeBlogFailure(error, p.phase, Boolean(run.progress.submissionPending) && !submissionAttempted);
     // Only this live pre-transport credential failure proves no request was sent.
     // Keep the uncertain marker and terminal failure; recovery policy is unchanged.
     const submissionNotSent = submissionAttempted && !receivedResponseProgress &&
       error instanceof BlogProviderError && error.kind === "missing_credential";
     if (submissionNotSent) p.submissionNotSent = true;
-    if (retryable) await claim.retry(receivedResponseProgress);
+    if (retryable) await claim.retry(receivedResponseProgress ?? (providerObserved ? p : undefined));
     else {
-      await claim.fail(`Blog step failed: ${JSON.stringify(failure)}`, submissionNotSent ? p : receivedResponseProgress);
+      await claim.fail(`Blog step failed: ${JSON.stringify(failure)}`, submissionNotSent ? p : receivedResponseProgress ?? (providerObserved ? p : undefined));
       await notifyBlocked();
     }
     console.warn("[blog-workflow]", { ...failure, retryable });

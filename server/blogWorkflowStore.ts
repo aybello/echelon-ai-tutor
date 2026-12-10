@@ -99,11 +99,35 @@ export async function enqueueWeeklyBlog(now = new Date()) {
   }
   throw new Error("Blog queue deadlock retry unexpectedly completed without a result");
 }
-export async function claimBlogStep(): Promise<BlogClaim | null> {
+/** Only the exact old pre-provider skip is safe to recover automatically. */
+function skippedUnattemptedWeek(row: Record<string, unknown>, now: Date): boolean {
+  if (row.runKey !== blogRunKey(now) || row.status !== "completed"
+    || row.lastError !== "skipped_recent_article" || row.attempts !== 1
+    || row.claimToken !== null || row.leaseUntil !== null || typeof row.progress !== "string") return false;
+  let progress: unknown;
+  try { progress = JSON.parse(row.progress); } catch { return false; }
+  if (!progress || typeof progress !== "object" || Array.isArray(progress)) return false;
+  const value = progress as Record<string, unknown>;
+  return Object.keys(value).length === 2 && value.phase === "topic" && value.revision === 0;
+}
+export async function claimBlogStep(now = new Date()): Promise<BlogClaim | null> {
   const db = await database();
   const token = randomUUID();
-  const result = await db.execute(sql`UPDATE blog_automation_runs SET status = 'processing', claimToken = ${token}, leaseUntil = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 90 SECOND), attempts = attempts + 1 WHERE id = ${ID} AND (status = 'pending' OR (status = 'processing' AND leaseUntil < CURRENT_TIMESTAMP))`);
-  if (affected(result) !== 1) return null;
+  const owned = await db.transaction(async tx => {
+    const result = await tx.execute(sql`UPDATE blog_automation_runs SET status = 'processing', claimToken = ${token}, leaseUntil = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 90 SECOND), attempts = attempts + 1 WHERE id = ${ID} AND (status = 'pending' OR (status = 'processing' AND leaseUntil < CURRENT_TIMESTAMP))`);
+    if (affected(result) === 1) return true;
+    const [rows] = await tx.execute(sql`SELECT runKey, status, progress, attempts, lastError, claimToken, leaseUntil FROM blog_automation_runs WHERE id = ${ID} FOR UPDATE`) as any;
+    if (!rows[0] || !skippedUnattemptedWeek(rows[0], now)) return false;
+    const posts = await tx.select({ tags: blogPosts.tags, published: blogPosts.published, publishedAt: blogPosts.publishedAt,
+      slug: blogPosts.slug, title: blogPosts.title, createdAt: blogPosts.createdAt }).from(blogPosts);
+    if (recentAutomatedPost(posts, now)) return false;
+    // No provider request was attempted. Reset only this run's execution budget.
+    // The row lock and exact CAS prevent two replicas from recovering it twice.
+    const recovered = await tx.execute(sql`UPDATE blog_automation_runs SET status = 'processing', claimToken = ${token}, leaseUntil = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 90 SECOND), attempts = attempts + 1, lastError = NULL, startedAt = ${now} WHERE id = ${ID} AND runKey = ${blogRunKey(now)} AND status = 'completed' AND progress = ${rows[0].progress} AND attempts = 1 AND lastError = 'skipped_recent_article' AND claimToken IS NULL AND leaseUntil IS NULL`);
+    if (affected(recovered) !== 1) throw new Error("Blog skipped-week recovery lost ownership");
+    return true;
+  });
+  if (!owned) return null;
   const [rows] = await db.execute(sql`SELECT runKey, startedAt, progress FROM blog_automation_runs WHERE id = ${ID} AND claimToken = ${token}`) as any;
   const row = rows[0];
   const run = { runKey: row.runKey, startedAt: new Date(row.startedAt), progress: JSON.parse(row.progress) as BlogProgress };
@@ -133,7 +157,7 @@ export async function publishClaimedBlog(db: Database, token: string, post: type
     const progress = JSON.parse(rows[0].progress) as BlogProgress;
     if (progress.phase !== "publish" || progress.approved !== true || progress.topic?.slug !== post.slug)
       throw new Error("Blog publication is not approved for this run");
-    const existing = await tx.select({ slug: blogPosts.slug, title: blogPosts.title, tags: blogPosts.tags, createdAt: blogPosts.createdAt }).from(blogPosts);
+    const existing = await tx.select({ slug: blogPosts.slug, title: blogPosts.title, tags: blogPosts.tags, createdAt: blogPosts.createdAt, published: blogPosts.published, publishedAt: blogPosts.publishedAt }).from(blogPosts);
     let action: "published" | "already_published" | "recent_article";
     if (existing.some(row => row.slug === post.slug)) action = "already_published";
     else if (recentAutomatedPost(existing, new Date())) action = "recent_article";
