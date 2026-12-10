@@ -236,7 +236,7 @@ describe("manager product terms and existing server contracts", () => {
   it("discloses the unchanged activation window before Flex checkout", () => {
     expect(source("../components/FlexOrderBuilder.tsx")).toContain("Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.");
   });
-  it("uses the shared navigation owner's employer claim-route contract", () => {
-    expect(source("../components/SiteNav.tsx")).toContain('["/teams", "/team", "/course-pass/claim"].some');
+  it("uses the shared navigation owner's employer claim and partnerships-route contract", () => {
+    expect(source("../components/SiteNav.tsx")).toContain('["/teams", "/team", "/course-pass/claim", "/partnerships"].some');
   });
 });
