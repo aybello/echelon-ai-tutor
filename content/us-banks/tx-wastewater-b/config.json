@@ -1,0 +1,31 @@
+{
+  "id": "tx-wastewater-b",
+  "bankKey": "tx-wastewater-b",
+  "itemPrefix": "TX-B-WW",
+  "version": "2026-12-06-v1",
+  "state": "TX",
+  "stream": "wastewater-treatment",
+  "label": "Texas Wastewater Treatment Plant Operator, Class B (practice bank; TCEQ blueprint verification pending)",
+  "purpose": "Practice questions for the Texas Class B wastewater treatment operator exam, built on the TCEQ wastewater need-to-know category structure used for Classes C and D, at Class B depth, with the 30 TAC Chapter 30 licensing framework and federal Clean Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class B need-to-know pages were unavailable during the December 2026 TCEQ outage, so category coverage and weights need verification.",
+  "scope": "Narrow practice bank. Category frame from the TCEQ Class C/D need-to-know list; no TCEQ weights or counts are claimed. Not affiliated with or endorsed by TCEQ.",
+  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for Texas wastewater Class B, in US customary units. Category frame from TCEQ need-to-know categories used for Classes C and D; Class B need-to-know pages not yet verified. This is a local content package, not a production import.",
+  "sources": {
+    "TX30TAC": [
+      "30 Tex. Admin. Code Chapter 30, §30.340 (wastewater) and §30.390 (public water system) qualifications for initial license, amended effective 3/23/2025, read 2026-12-06 from the Cornell LII copy (per-class tables not read)",
+      "https://www.law.cornell.edu/regulations/texas/title-30/part-1/chapter-30"
+    ],
+    "TXWWCAT": [
+      "TCEQ wastewater need-to-know category structure, as used for the Classes C and D banks (TCEQ page retrieved 2026-11-27; Class B and A pages not available on 2026-12-06 during the TCEQ outage)",
+      "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html"
+    ],
+    "EPACWA": [
+      "US EPA, Clean Water Act and NPDES program; secondary treatment regulation (40 CFR Part 133); general concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "needs_tceq_blueprint_verification": true,
+  "blueprintBasis": "TCEQ wastewater need-to-know categories (Class C/D list) + 30 TAC §30.340 + federal CWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06)."
+}

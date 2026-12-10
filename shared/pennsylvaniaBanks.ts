@@ -12,6 +12,21 @@ export const PA_PRACTICE_MOCK = { count: 100, duration: 3 * 60 * 60, passThresho
 export const US_STATE_PRACTICE_BANKS = [
   ...PENNSYLVANIA_BANKS.map(bank => ({ ...bank, stateCode: "PA", stateName: "Pennsylvania" } as const)),
   { courseKey: "fl-water-distribution-l3", label: "Florida Water Distribution Level 3", track: "water-distribution", count: 150, conceptualCount: 114, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "ca-wastewater-collection-csm1", label: "California Collection System Maintenance Grade 1", track: "wastewater-collection", count: 295, conceptualCount: 250, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-distribution-d1", label: "California Water Distribution Grade D1", track: "water-distribution", count: 250, conceptualCount: 180, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-treatment-t1", label: "California Water Treatment Grade T1", track: "water-treatment", count: 280, conceptualCount: 208, stateCode: "CA", stateName: "California" },
+  { courseKey: "fl-water-treatment-c", label: "Florida Drinking Water Treatment Class C", track: "water-treatment", count: 150, conceptualCount: 114, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "nm-cs1-wastewater-collection", label: "New Mexico Wastewater Collection Level 1 (CS1)", track: "wastewater-collection", count: 250, conceptualCount: 195, stateCode: "NM", stateName: "New Mexico" },
+  { courseKey: "pa-wastewater-treatment-part1-general", label: "Pennsylvania Wastewater Treatment: Part I General", track: "wastewater-treatment", count: 122, conceptualCount: 93, stateCode: "PA", stateName: "Pennsylvania" },
+  { courseKey: "tx-wastewater-d", label: "Texas Wastewater Treatment Class D", track: "wastewater-treatment", count: 400, conceptualCount: 309, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "tx-wastewater-treatment-c", label: "Texas Wastewater Treatment Class C", track: "wastewater-treatment", count: 402, conceptualCount: 284, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "tx-wastewater-b", label: "Texas Wastewater Treatment Class B", track: "wastewater-treatment", count: 250, conceptualCount: 175, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "tx-wastewater-a", label: "Texas Wastewater Treatment Class A", track: "wastewater-treatment", count: 250, conceptualCount: 175, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "tx-water-c", label: "Texas Public Water System Operator Class C", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "tx-water-b", label: "Texas Public Water System Operator Class B", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "tx-water-a", label: "Texas Public Water System Operator Class A", track: "water-treatment", count: 250, conceptualCount: 175, stateCode: "TX", stateName: "Texas" },
+  { courseKey: "ut-water-distribution-d1", label: "Utah Water Distribution Grade I (D1)", track: "water-distribution", count: 250, conceptualCount: 174, stateCode: "UT", stateName: "Utah" },
+  { courseKey: "la-water-distribution", label: "Louisiana Water Distribution Classes 1-4", track: "water-distribution", count: 250, conceptualCount: 175, stateCode: "LA", stateName: "Louisiana" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }

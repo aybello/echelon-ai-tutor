@@ -1,0 +1,67 @@
+{
+  "version": "2026-12-06-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-b",
+  "state": "TX",
+  "stream": "water-treatment-and-distribution",
+  "label": "Texas Public Water System Operator, Class B (practice bank; TCEQ blueprint verification pending)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class B public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class B depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class B need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "f18c3c1daab05399b23006c1c88ae98371aa267392fac8c61758bc42742d5dd1",
+  "modules": {
+    "Rules, licensing and records": 25,
+    "Safety and operator responsibilities": 25,
+    "Source water and general water quality": 25,
+    "Groundwater systems": 30,
+    "Surface water treatment": 35,
+    "Storage and distribution": 33,
+    "Disinfection": 37,
+    "Water utility math": 40
+  },
+  "difficulty": {
+    "easy": 49,
+    "medium": 153,
+    "hard": 48
+  },
+  "topics": {
+    "Rules, licensing and records (Class B depth)": 25,
+    "Safety and operator responsibilities (Class B depth)": 25,
+    "Source water and general water quality (Class B depth)": 25,
+    "Groundwater systems (Class B depth)": 25,
+    "Surface water treatment (Class B depth)": 25,
+    "Storage and distribution (Class B depth)": 25,
+    "Disinfection (Class B depth)": 25,
+    "Groundwater systems calculations (Class B)": 5,
+    "Surface water treatment calculations (Class B)": 10,
+    "Storage and distribution calculations (Class B)": 8,
+    "Disinfection calculations (Class B)": 12,
+    "Water utility math (Class B)": 40
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.22857142857142856,
+      "shortestRate": 0.18857142857142858,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
