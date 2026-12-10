@@ -37,7 +37,7 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Florida (FL) | built | built | built | not-offered | Class A–D. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
 | Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
 | Ohio (OH) | built | built | built | built | **4/4.** Ohio EPA fields: Water Supply / Water Distribution / Water Reclamation / Wastewater Collection (OAC 3745-7; WPI/ABC exams). Built as state-labeled banks with OH rules modules. |
-| North Carolina (NC) | in-review | in-review | in-review | in-review | WW-1…4 treatment + CS-1…4 collection (15A NCAC 08G); DW treatment + distribution (15A NCAC 18D). State-specific NTK. Wave-8 review in progress → will be 4/4. |
+| North Carolina (NC) | built | built | built | built | **4/4.** WW-1…4 treatment + CS-1…4 collection (15A NCAC 08G); DW treatment + distribution (15A NCAC 18D). State-specific NTK. |
 | North Dakota (ND) | — | built | — | — | WD built. SG-WT treatment source was 503 (site down) — retry. WWT + collection pending. |
 | Louisiana (LA) | — | built | — | — | WD built. NTK treatment/wastewater PDFs returned 403 — find alternate public source. |
 
@@ -54,7 +54,7 @@ A large bloc of states do **not** write their own operator exam; they administer
 **Plan for ABC/WPI states:** build **one shared ABC/WPI bank per stream** (`abc-water-treatment`, `abc-water-distribution`, `abc-wastewater-treatment`, `abc-wastewater-collection`) grounded in the ABC Need-to-Know Criteria, then map each ABC state's stream to the shared bank in the US config and mark the matrix cell `shared:ABC/WPI`. This replaces ~30 near-duplicate state builds. Build **state-specific** banks only where the state publishes its own NTK/outline (TX TCEQ, CA SWRCB, NC, NY drinking water, etc.). *(Shared-bank product mapping to multiple states touches US_STATE_CONFIGS — design pass before wiring the shared family.)*
 
 ## Complete states
-- **Full 4/4:** TX, CA, PA, NM, WI, KY, UT, OH.
+- **Full 4/4:** TX, CA, PA, NM, WI, KY, UT, OH, NC.
 - **Effectively complete** (every license the state actually issues is built; the 4th stream is not a separate license): DE, FL, NE.
 
 ## Known source blocks / quirks
