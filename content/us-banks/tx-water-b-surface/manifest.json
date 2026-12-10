@@ -1,0 +1,68 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-b-surface",
+  "state": "TX",
+  "stream": "water-treatment",
+  "label": "Texas Class B Surface Water Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class B Surface Water operator license exam, organized by the TCEQ need-to-know subjects for that license and the Class C Surface Water criteria it builds on. Not an official TCEQ exam or answer key; TCEQ publishes subjects but no weights.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "55f60a2a35b41170117696843da3c843b42159025d7b04e748e7bd2b6e5d5580",
+  "modules": {
+    "Rules and regulations": 16,
+    "Safety": 16,
+    "General": 25,
+    "Production and treatment": 48,
+    "Laboratory": 32,
+    "Storage and distribution": 16,
+    "Disinfection": 30,
+    "Lower-class foundations": 22,
+    "Math": 45
+  },
+  "difficulty": {
+    "easy": 46,
+    "medium": 154,
+    "hard": 50
+  },
+  "topics": {
+    "Rules and regulations": 16,
+    "Safety": 16,
+    "General": 25,
+    "Production and treatment": 36,
+    "Laboratory": 22,
+    "Storage and distribution": 16,
+    "Disinfection": 22,
+    "Lower-class foundations": 22,
+    "Production and treatment calculations": 12,
+    "Laboratory calculations": 10,
+    "Disinfection calculations": 8,
+    "Math calculations": 45
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      63,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.2342857142857143,
+      "shortestRate": 0.18285714285714286,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -24,8 +24,8 @@
     ]
   },
   "startNumber": 1,
-  "count": 250,
+  "count": 271,
   "calcCount": 75,
-  "needs_tceq_blueprint_verification": true,
-  "blueprintBasis": "Texas Class D water package module frame + 30 TAC §30.390 + federal SDWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06)."
+  "blueprintBasis": "Texas Class D water package module frame + 30 TAC §30.390 + federal SDWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06).",
+  "blueprintVerified": "Audited against the live TCEQ need-to-know tables (snapshots retrieved 2026-12-10); category coverage checked and gaps filled."
 }

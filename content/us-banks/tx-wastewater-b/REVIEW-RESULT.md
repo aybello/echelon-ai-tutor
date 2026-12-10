@@ -19,6 +19,10 @@
 - Substantive flags (key, factual, ambiguous, distractor, math) rewritten at source: 4 items (75, 77, 112, 250). Re-review of the rewritten items: 0 flags.
 - Cue flags left as recorded: items 40, 103, 163.
 
+## TCEQ verification (2026-12-10)
+
+- TCEQ need-to-know tables retrieved 2026-12-10 (TCEQ back online). Every subject category audited against the bank; uncovered class-specific points written as new items and the bank rebuilt. `needs_tceq_blueprint_verification` cleared.
+
 ## Limits
 
 - Single author model and single reviewer model. No human subject-matter review. Gemini was not available.
