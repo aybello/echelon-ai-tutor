@@ -29,20 +29,22 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Texas (TX) | built | built | built | built | **4/4.** 15 banks across A/B/C/D grades + surface/ground/dist splits; TCEQ NTK-verified. |
 | California (CA) | built | built | built | built | **4/4.** SWRCB T/D/WWT/collection. |
 | Pennsylvania (PA) | built | built | built | built | **4/4.** Origin state; WD + collection active (released), WT + WWT inactive. |
-| New Mexico (NM) | in-review | built | in-review | built | NMED WS (treatment) / DS (distribution) / WW (wastewater) / CS (collection). WT+WWT in wave-5 review → will be 4/4. |
-| Delaware (DE) | built | built | built | — | Collection pending. Base-license + endorsement model (16 DE Admin. Code 4463). |
-| Wisconsin (WI) | built | built | built | — | Collection (wastewater subclass) generated, not yet wired. |
-| Florida (FL) | built | built | in-review | not-offered | Class A–D. WWT in wave-5 review. **No separate state wastewater-collection license** (handled within WWT operator scope). |
-| Nebraska (NE) | built | built | in-review | — | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. Collection pending. |
-| Kentucky (KY) | built | built | — | — | WT split surface/groundwater. WWT + collection pending. |
-| Utah (UT) | built | built | — | — | WWT + collection pending. |
+| New Mexico (NM) | built | built | built | built | **4/4.** NMED WS (treatment) / DS (distribution) / WW (wastewater) / CS (collection). |
+| Wisconsin (WI) | built | built | built | built | **4/4.** WI DNR; collection = Subclass SS. |
+| Kentucky (KY) | built | built | built | built | **4/4.** WT split surface/groundwater; WWT + collection Classes I–IV (401 KAR 11). |
+| Utah (UT) | built | built | built | built | **4/4.** WWT + collection Grades I–IV (R317-10, WPI/ABC Need-to-Know). |
+| Delaware (DE) | built | built | built | not-offered | Single combined wastewater operator cert (Levels I–IV, 7 DE Admin. Code 7204); **no separate collection license**. Effectively complete (3 real streams). |
+| Florida (FL) | built | built | built | not-offered | Class A–D. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
+| Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
 | North Dakota (ND) | — | built | — | — | WD built. SG-WT treatment source was 503 (site down) — retry. WWT + collection pending. |
 | Louisiana (LA) | — | built | — | — | WD built. NTK treatment/wastewater PDFs returned 403 — find alternate public source. |
 
 **Regional shared cert**
 - **NEWEA collection (New England)** — `newea-collection-grade-1`. The New England Water Environment Association administers a collection-system grade recognized across several New England states; counts toward collection coverage for those states pending per-state confirmation.
 
-## Complete states (4/4): TX, CA, PA — plus NM on wave-5 merge.
+## Complete states
+- **Full 4/4:** TX, CA, PA, NM, WI, KY, UT.
+- **Effectively complete** (every license the state actually issues is built; the 4th stream is not a separate license): DE, FL, NE.
 
 ## Known source blocks / quirks
 - **Louisiana** LDH NTK PDFs → HTTP 403; need a public mirror or alternate outline.
@@ -52,10 +54,8 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 - **Nebraska**: water "grades" (I–VI) and wastewater "grades" scale one knowledge body → one foundation bank per stream, not one per grade.
 
 ## Next up (pipeline)
-1. Wire wave-5 (NM WT/WWT, FL WWT, NE WWT) inactive → NM reaches 4/4.
-2. Collection foundation banks for DE, WI, NE (close out their 4th stream).
-3. KY + UT wastewater treatment and collection.
-4. ND + LA treatment and wastewater (resolve source blocks).
-5. Open new states — target by population: NY, OH, GA, NC, MI, NJ, VA, WA, AZ, MA, IN, TN, MO, MD, CO, MN, SC, AL, LA(complete), OR, OK, CT, … through all 50.
+1. Close partial started states: ND + LA treatment and wastewater (resolve source blocks — LA NTK 403, ND SG-WT 503).
+2. Open new states — target by population: NY, OH, GA, NC, MI, NJ, VA, WA, AZ, MA, IN, TN, MO, MD, CO, MN, SC, AL, OR, OK, CT, … through all 50.
+3. For each new state, verify the real stream catalog first (how many licenses, treatment vs distribution vs collection split) before generating.
 
 *The daily scheduled task continues this build until every state's real exam catalog is either a bank or a documented reason.*
