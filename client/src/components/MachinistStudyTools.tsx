@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
+import { MACHINIST_FLASHCARDS } from './machinistFlashcardDeck';
 
 // Study tools for the free 429A course. They use only the eight lesson texts the
 // workspace already shows to learners. Practice and mock answer keys are never read
@@ -20,50 +21,53 @@ const card = 'min-w-0 space-y-4 rounded-xl border border-slate-300 bg-white p-4 
 const button = 'machinist-button min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 disabled:bg-slate-600 disabled:opacity-75';
 const quiet = 'min-h-11 rounded-md border border-slate-500 bg-white px-4 py-2 font-semibold text-slate-950 hover:bg-slate-100 disabled:opacity-60';
 
-/** Deterministic deck: per section a takeaway card, one card per objective, and a worked-example card. */
+/** Authored deck: six study cards per section (formulas, short calculations, terms, decisions and common errors). */
 export function buildFlashcards(lessons: readonly StudyLesson[]): Flashcard[] {
-  return lessons.flatMap(lesson => {
-    const label = `Section ${lesson.area}: ${lesson.title}`;
-    const objectives = lesson.objectives.map((objective, i): Flashcard => ({
-      id: `${lesson.area}-objective-${i + 1}`, area: lesson.area,
-      front: `Which section covers this objective? ${objective}`, back: label,
-    }));
-    return [
-      { id: `${lesson.area}-takeaway`, area: lesson.area, front: `${label}: what is the key takeaway?`, back: lesson.takeaway },
-      ...objectives,
-      { id: `${lesson.area}-example`, area: lesson.area,
-        front: `${label} — worked example: ${lesson.workedExample.split('Step 1:', 1)[0]!.trim()} What would you calculate and check?`,
-        back: lesson.workedExample },
-    ];
-  });
+  const areas = new Set(lessons.map(lesson => lesson.area));
+  return lessons.flatMap(lesson => MACHINIST_FLASHCARDS.filter(card => card.area === lesson.area))
+    .filter(card => areas.has(card.area)).map(card => ({ ...card }));
 }
 
-export type MatchPair = { objective: string; area: string; section: string };
+export type MatchPair = { id: string; area: string; prompt: string; answer: string };
 export type MatchRound = { number: number; pairs: MatchPair[] };
 
-/** Three rounds of eight pairs. Round n uses objective n from every section, so each objective appears once. */
+/** Six rounds of eight question-answer pairs from the study cards: round n uses card n from every section. */
 export function buildMatchRounds(lessons: readonly StudyLesson[]): MatchRound[] {
-  const rounds = Math.max(0, ...lessons.map(lesson => lesson.objectives.length));
+  const deck = buildFlashcards(lessons);
+  const bySection = lessons.map(lesson => deck.filter(card => card.area === lesson.area));
+  const rounds = bySection.length ? Math.min(...bySection.map(cards => cards.length)) : 0;
   return Array.from({ length: rounds }, (_, index) => ({
     number: index + 1,
-    pairs: lessons.flatMap(lesson => lesson.objectives[index] === undefined ? [] : [{
-      objective: lesson.objectives[index], area: lesson.area, section: `Section ${lesson.area}: ${lesson.title}`,
-    }]),
+    pairs: bySection.map(cards => cards[index]!).map(card => ({ id: card.id, area: card.area, prompt: card.front, answer: card.back })),
   }));
 }
 
-/** Fixed, reproducible order so the right-hand column is not in section order. */
-function rotate<T>(items: readonly T[], by: number): T[] {
-  if (items.length === 0) return [];
-  const offset = by % items.length;
-  return [...items.slice(offset), ...items.slice(0, offset)];
+/** Reproducible shuffle (small LCG), so a round looks the same after a reload. */
+function seededOrder(count: number, seed: number): number[] {
+  const order = Array.from({ length: count }, (_, i) => i);
+  let state = seed >>> 0 || 1;
+  for (let i = count - 1; i > 0; i--) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  return order;
 }
+
+/** Both columns shuffled per round; no question sits in the same row as its own answer. */
+export function matchLayout(count: number, round: number): { left: number[]; right: number[] } {
+  const left = seededOrder(count, 7919 * round + 11);
+  let right = seededOrder(count, 104729 * round + 3);
+  for (let k = 0; k < count && right.some((pair, row) => pair === left[row]); k++) right = [...right.slice(1), right[0]!];
+  return { left, right };
+}
+
 
 const cursor = z.number().int().nonnegative();
 const pairIndices = z.array(cursor).max(8);
 export const flashcardProgressSchema = z.object({
   index: cursor, revealed: z.boolean(), reviewing: z.boolean(),
-  reviewLater: z.array(z.string().regex(/^[A-H]-(?:takeaway|example|objective-[1-3])$/)).max(40),
+  reviewLater: z.array(z.string().regex(/^[A-H]-card-[1-9]$/)).max(64),
 });
 export const matchProgressSchema = z.object({
   roundIndex: cursor, picked: cursor.nullable(), matched: pairIndices, misses: pairIndices,
@@ -107,8 +111,8 @@ export function FlashcardDeck({ lessons, onExit, initialState, onStateChange }: 
   });
   return (
     <section className={card} aria-labelledby="flashcard-heading" data-testid="machinist-flashcards">
-      <h2 id="flashcard-heading" className="text-xl font-semibold">Flashcards</h2>
-      <p className="text-sm text-slate-700">{reviewing ? 'Review card' : 'Card'} {index + 1} of {cards.length}. Recall the answer before you reveal it. These cards come from the section lessons, not from exam questions.</p>
+      <h2 id="flashcard-heading" className="text-xl font-semibold">Card deck</h2>
+      <p className="text-sm text-slate-700">{reviewing ? 'Review card' : 'Card'} {index + 1} of {cards.length}. Recall the answer before you reveal it. These cards come from the section notes, not from exam questions.</p>
       <div className="rounded-lg border-2 border-blue-900 bg-slate-50 p-4 sm:p-6" aria-live="polite">
         {(revealed || !current.id.includes('-objective-')) && <p className="text-xs font-semibold uppercase tracking-wide text-blue-900">Section {current.area}</p>}
         <p className="mt-2 text-lg font-semibold text-slate-950" data-testid="flashcard-front">{current.front}</p>
@@ -128,7 +132,7 @@ export function FlashcardDeck({ lessons, onExit, initialState, onStateChange }: 
         {reviewing
           ? <button type="button" className={quiet} onClick={() => update({ reviewing: false, index: deck.length - 1, revealed: false })}>Back to full deck</button>
           : index === deck.length - 1 && reviewLater.length > 0 && <button type="button" className={button} onClick={() => update({ reviewing: true, index: 0, revealed: false })}>Review marked cards</button>}
-        <button type="button" className={quiet} onClick={onExit}>Back to lessons</button>
+        <button type="button" className={quiet} onClick={onExit}>Back to notes</button>
       </div>
       <p className="text-sm text-slate-700">Marked to review in this tab: {reviewLater.length} of {deck.length}.</p>
     </section>
@@ -147,53 +151,54 @@ export function MatchGame({ lessons, onExit, initialState, onStateChange }: Tool
     return { roundIndex, matched, misses, picked: pick !== null && indices.includes(pick) && !matched.includes(pick) ? pick : null };
   }, onStateChange);
   const firstTry = matched.filter(i => !misses.includes(i)).length;
-  const [message, setMessage] = useState(picked !== null ? 'Now choose the matching section.' : matched.length ? 'Matched.' : 'Pick an objective, then the section it belongs to.');
+  const [message, setMessage] = useState(picked !== null ? 'Now choose the matching answer.' : matched.length ? 'Matched.' : 'Pick a question, then its answer.');
   const round = rounds[roundIndex];
   const pairs = round?.pairs ?? [];
-  const sections = useMemo(() => rotate(pairs.map((_, i) => i), roundIndex + 1), [pairs, roundIndex]);
+  const layout = useMemo(() => matchLayout(pairs.length, roundIndex + 1), [pairs.length, roundIndex]);
   const finished = matched.length === pairs.length && pairs.length > 0;
   if (!round) return <section className={card}><p>No match game is available yet.</p></section>;
 
   const resetRound = (nextRound: number) => {
     update({ roundIndex: nextRound, picked: null, matched: [], misses: [] });
-    setMessage('Pick an objective, then the section it belongs to.');
+    setMessage('Pick a question, then its answer.');
   };
   const chooseSection = (pairIndex: number) => {
-    if (picked === null) { setMessage('Choose an objective first.'); return; }
+    if (picked === null) { setMessage('Choose a question first.'); return; }
     if (picked === pairIndex) {
       update({ matched: [...matched, picked], picked: null });
       setMessage('Matched.');
     } else {
       if (!misses.includes(picked)) update({ misses: [...misses, picked] });
-      setMessage('Not that section. Try again.');
+      setMessage('Not that answer. Try again.');
     }
   };
 
   return (
     <section className={card} aria-labelledby="match-heading" data-testid="machinist-match-game">
-      <h2 id="match-heading" className="text-xl font-semibold">Match the objective to its section</h2>
-      <p className="text-sm text-slate-700">Round {round.number} of {rounds.length}. Each objective matches exactly one section.</p>
+      <h2 id="match-heading" className="text-xl font-semibold">Match each question to its answer</h2>
+      <p className="text-sm text-slate-700">Round {round.number} of {rounds.length}. Each question has exactly one answer. The questions and answers come from the study cards.</p>
       <p role="status" className="font-semibold text-slate-900">{finished ? `Round complete. ${firstTry} of ${pairs.length} matched on the first try.` : message}</p>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2">
-          <h3 className="font-semibold">Objectives</h3>
-          {pairs.map((pair, i) => {
+          <h3 className="font-semibold">Questions</h3>
+          {layout.left.map(i => {
+            const pair = pairs[i]!;
             const done = matched.includes(i);
-            return <button type="button" key={pair.area} disabled={done} aria-pressed={picked === i}
-              onClick={() => { update({ picked: i }); setMessage('Now choose the matching section.'); }}
+            return <button type="button" key={pair.id} disabled={done} aria-pressed={picked === i}
+              onClick={() => { update({ picked: i }); setMessage('Now choose the matching answer.'); }}
               className={`block min-h-11 w-full rounded-md border p-3 text-left text-slate-950 ${done ? 'border-green-700 bg-green-50' : picked === i ? 'border-blue-900 bg-blue-50' : 'border-slate-400 bg-white hover:bg-slate-50'}`}>
-              {pair.objective}
+              {pair.prompt}
             </button>;
           })}
         </div>
         <div className="space-y-2">
-          <h3 className="font-semibold">Sections</h3>
-          {sections.map(pairIndex => {
+          <h3 className="font-semibold">Answers</h3>
+          {layout.right.map(pairIndex => {
             const pair = pairs[pairIndex]!;
             const done = matched.includes(pairIndex);
-            return <button type="button" key={pair.area} disabled={done || finished} onClick={() => chooseSection(pairIndex)}
+            return <button type="button" key={pair.id} disabled={done || finished} onClick={() => chooseSection(pairIndex)}
               className={`block min-h-11 w-full rounded-md border p-3 text-left text-slate-950 ${done ? 'border-green-700 bg-green-50' : 'border-slate-400 bg-white hover:bg-slate-50'}`}>
-              {pair.section}
+              {pair.answer}
             </button>;
           })}
         </div>
@@ -202,7 +207,7 @@ export function MatchGame({ lessons, onExit, initialState, onStateChange }: Tool
         {finished && roundIndex < rounds.length - 1 && <button type="button" className={button} onClick={() => resetRound(roundIndex + 1)}>Next round</button>}
         {finished && <button type="button" className={quiet} onClick={() => resetRound(roundIndex)}>Play this round again</button>}
         {!finished && <button type="button" className={quiet} onClick={() => resetRound(roundIndex)}>Restart round</button>}
-        <button type="button" className={quiet} onClick={onExit}>Back to lessons</button>
+        <button type="button" className={quiet} onClick={onExit}>Back to notes</button>
       </div>
     </section>
   );

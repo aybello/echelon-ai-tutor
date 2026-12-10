@@ -4,16 +4,16 @@ import { z } from 'zod';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { trpc } from '@/lib/trpc';
 import PracticeOptions from '@/components/PracticeOptions';
-import { CourseTabs, TopicBadge, QuestionOptions, AnswerFeedback } from '@/components/MachinistCoursePresentation';
-import { FlashcardDeck, MatchGame, StudyNotes, flashcardProgressSchema, matchProgressSchema } from '@/components/MachinistStudyTools';
+import { CourseTabs, CourseHeading, CourseShell, COURSE_NAME, pageTitles, type CourseStat, TopicBadge, QuestionOptions, AnswerFeedback } from '@/components/MachinistCoursePresentation';
+import { FlashcardDeck, MatchGame, StudyNotes, flashcardProgressSchema, matchProgressSchema, buildFlashcards, buildMatchRounds } from '@/components/MachinistStudyTools';
 
 const VERSION = '429a-2026-12-v1';
 const N = 135;
 const card = 'min-w-0 space-y-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-6';
 const select = 'block min-h-11 w-full max-w-full rounded-md border border-slate-500 bg-white p-2 text-slate-950';
 const row = 'flex flex-wrap items-center gap-2';
-function Button(props: ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type='button' className='machinist-button min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 disabled:bg-slate-600 disabled:opacity-75' {...props} />;
+function Button({ className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type='button' className={`machinist-button min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 disabled:bg-slate-600 disabled:opacity-75 ${className}`.trim()} {...props} />;
 }
 function useApi() {
   const utils = trpc.useUtils();
@@ -120,7 +120,7 @@ export function IdentityBoundary({ api, owner, publicCourse = false }: { api: Ap
       window.removeEventListener('storage', storage); document.removeEventListener('visibilitychange', check);
     };
   }, []);
-  return away ? <p>{publicCourse ? 'Course paused while this tab is inactive. The mock timer keeps running.' : 'Private review hidden.'}</p> : <Fresh key={epoch} api={api} owner={owner} publicCourse={publicCourse} retry={() => setEpoch(n => n + 1)} />;
+  return away ? (publicCourse ? <CourseShell><p>Course paused while this tab is inactive. The mock timer keeps running.</p></CourseShell> : <p>Private review hidden.</p>) : <Fresh key={epoch} api={api} owner={owner} publicCourse={publicCourse} retry={() => setEpoch(n => n + 1)} />;
 }
 function Fresh({ api, owner, retry, publicCourse = false }: { api: Api; owner: string; retry: () => void; publicCourse?: boolean }) {
   const scope = useMemo<Scope>(() => ({ owner, version: VERSION }), [owner]);
@@ -137,9 +137,9 @@ function Fresh({ api, owner, retry, publicCourse = false }: { api: Api; owner: s
     }, () => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [api, owner, scope]);
-  if (failed) return <section className={card}><p role='alert'>{publicCourse ? 'Course progress could not be verified. Reload this page to restore guest access, then try again. If this keeps happening, clear this site’s machinist_429a_guest cookie and reload. This removes access to saved mocks.' : 'Private access or content could not be verified. If the account changed, reload and check sign-in.'}</p><Button onClick={retry}>Recheck access</Button></section>;
+  if (failed) { const failure = <section className={card}><p role='alert'>{publicCourse ? 'Course progress could not be verified. Reload this page to restore guest access, then try again. If this keeps happening, clear this site’s machinist_429a_guest cookie and reload. This removes access to saved mocks.' : 'Private access or content could not be verified. If the account changed, reload and check sign-in.'}</p><Button onClick={retry}>Recheck access</Button></section>; return publicCourse ? <CourseShell>{failure}</CourseShell> : failure; }
   // No storage read or results render from cached auth.me alone.
-  if (!book) return <p role='status'>{publicCourse ? 'Loading your free course…' : 'Verifying this administrator session…'}</p>;
+  if (!book) return publicCourse ? <CourseShell><p role='status'>Loading your free course…</p></CourseShell> : <p role='status'>Verifying this administrator session…</p>;
   return <Desk api={api} catalog={book} scope={scope} publicCourse={publicCourse} denied={() => { if (alive.current) { setBook(null); setFailed(true); } }} />;
 }
 function Desk(base: Base) {
@@ -202,8 +202,23 @@ function Desk(base: Base) {
     return () => window.removeEventListener('echelon:429a:receipt', receiveReceipt);
   }, [slot]);
   const board = { ...base, saved, save, retainReceipt };
-  return <>
-    {base.publicCourse ? <CourseTabs page={saved.page} onChange={page => save({ page })} /> : <nav aria-label='Course review sections' className={row}>
+  const book = base.catalog;
+  const changeModule = (value: string | null) => {
+    const area = value ?? 'all';
+    save({ practiceModule: area as Saved['practiceModule'], pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(area === 'all' ? {} : { area: area as Saved['area'] }) });
+  };
+  const stats: CourseStat[] = saved.page === 'practice' ? [{ value: `${saved.seen.length} / 115`, label: 'answered' }, { value: 8, label: 'sections' }]
+    : saved.page === 'mock' ? [{ value: 135, label: 'questions' }, { value: '4 hr', label: 'time limit' }, { value: '70%', label: 'to pass' }]
+    : saved.page === 'flashcards' ? [{ value: buildFlashcards(book.lessons).length, label: 'cards' }, { value: 8, label: 'sections' }]
+    : saved.page === 'games' ? [{ value: buildMatchRounds(book.lessons).length, label: 'rounds' }, { value: 8, label: 'sections' }]
+    : [{ value: 8, label: 'sections' }, { value: `${saved.seen.length} / 115`, label: 'answered' }];
+  const header = base.publicCourse ? <CourseHeading eyebrow={`${COURSE_NAME} · Free course`} title={pageTitles[saved.page]} stats={stats}>
+    <CourseTabs page={saved.page} onChange={page => save({ page })} />
+    {saved.page === 'practice' && <PracticeOptions modules={book.lessons.map(l => ({ name: l.area }))} moduleLabels={Object.fromEntries(book.lessons.map(l => [l.area, l.title]))}
+      selectedModule={saved.practiceModule === 'all' ? null : saved.practiceModule} onModuleChange={changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />}
+  </CourseHeading> : null;
+  const content = <>
+    {base.publicCourse ? null : <nav aria-label='Course review sections' className={row}>
       {(['home', 'practice', 'mock'] as const).map((page, i) => <Button key={page} aria-pressed={saved.page === page} onClick={() => save({ page })}>{(base.publicCourse ? ['Lessons', 'Practice Quiz', 'Mock Exam'] : ['Overview', 'Section practice', 'Timed mock'])[i]}</Button>)}
     </nav>}
     {warning && <p role='status'>{warning}</p>}
@@ -218,6 +233,7 @@ function Desk(base: Base) {
       <div className={row}><Button onClick={() => save({ page: 'practice' })}>{base.publicCourse ? 'Practice Quiz' : 'Open section practice'}</Button><Button onClick={() => save({ page: 'mock' })}>{base.publicCourse ? 'Mock Exam' : 'Open mock workspace'}</Button></div>
     </section>}
   </>;
+  return base.publicCourse ? <>{header}<div className='practice-content machinist-body'>{content}</div></> : content;
 }
 
 function Jump({ at, labels, go, disabled = false }: { at: number; labels: string[]; go: (i: number) => void; disabled?: boolean }) {
@@ -280,15 +296,10 @@ function Practice(b: Board) {
   </details>;
   const modules = book.lessons.map(l => ({ name: l.area }));
   return <section className='machinist-practice'>
-    <div className='flex flex-wrap items-center justify-between gap-2'><h2 className='text-xl font-semibold'>Practice Quiz</h2><span className='text-sm text-slate-600'>{seen.size} / 115 answered</span></div>
-    <PracticeOptions modules={modules} moduleLabels={Object.fromEntries(book.lessons.map(l => [l.area, l.title]))} selectedModule={module === 'all' ? null : module} onModuleChange={value => {
-      const area = value ?? 'all';
-      save({ practiceModule: area as Saved['practiceModule'], pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(area === 'all' ? {} : { area: area as Saved['area'] }) });
-    }} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />
     <div className='qs-question-card machinist-question'>
       <div className='qs-badges-row machinist-question-meta'><TopicBadge area={q.area} label={lesson.title} /><span className='text-xs text-slate-600'>Task {q.task} · {q.topic}</span><span className='qs-q-counter'>Question {at + 1} of {list.length}</span></div>
       <PracticeItem key={q.id} b={b} q={q} />
-      <div className={`${row} machinist-navigation`}><Button disabled={at === 0} onClick={() => save({ pid: list[at - 1]!.id })}>Previous question</Button>
+      <div className={`${row} machinist-navigation`}><Button className='machinist-secondary' disabled={at === 0} onClick={() => save({ pid: list[at - 1]!.id })}>Previous question</Button>
         {at + 1 < list.length ? <Button onClick={() => save({ pid: list[at + 1]!.id })}>Next Question</Button> : <Button onClick={() => save({ pid: list[0]!.id })}>Start again</Button>}
       </div>
     </div>
@@ -311,7 +322,7 @@ function PracticeItem({ b, q }: { b: Board; q: Prompt }) {
   return <div className='space-y-3'>
     {!b.publicCourse && <h3 className='font-semibold'>Task {q.task} · {q.topic}</h3>}
     {b.publicCourse ? <QuestionOptions q={q} value={pick} locked={busy || fb !== null} answerKey={fb?.key} choose={i => { setPick(i); setFeedback(null); }} /> : <Options q={q} value={pick} locked={busy} choose={i => { setPick(i); setFeedback(null); }} />}
-    {(!b.publicCourse || fb === null) && <Button disabled={busy || pick === null || fb !== null} onClick={answer}>{b.publicCourse ? "Confirm Answer" : "Check practice answer"}</Button>}
+    {(!b.publicCourse || fb === null) && <Button className={b.publicCourse ? 'machinist-confirm' : ''} disabled={busy || pick === null || fb !== null} onClick={answer}>{b.publicCourse ? "Confirm Answer" : "Check practice answer"}</Button>}
     <Notice busy={busy} error={error} />
     {fb && b.publicCourse && <AnswerFeedback correct={fb.correct} answer={q.options[fb.key]!} explanation={fb.explanation} steps={fb.steps} />}
     {fb && !b.publicCourse && <div role='status' className='rounded-md bg-blue-50 p-3'><strong>{fb.correct ? 'Correct.' : 'Not correct.'} Answer: {q.options[fb.key]}</strong><p>{fb.explanation}</p>{fb.steps.length > 0 && <ol className='list-decimal pl-5'>{fb.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>}</div>}

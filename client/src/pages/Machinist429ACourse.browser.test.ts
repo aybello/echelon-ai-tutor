@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { build } from 'esbuild';
+import { MACHINIST_FLASHCARDS } from '../components/machinistFlashcardDeck';
+const answerFor=(prompt:string)=>MACHINIST_FLASHCARDS.find(card=>card.front===prompt)!.back;
 let browser: Browser; let script: string; let stylesheet: string;
 beforeAll(async () => {
  const out = await build({bundle:true,write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
@@ -67,7 +69,7 @@ describe('public free machinist actual React browser',()=>{
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  },'none',width);},20000);
 
- it('opens the complete free course signed out with no administrator or payment gate',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByText('Free course · 250 questions',{exact:true}).waitFor();expect(await p.getByText('An authenticated administrator account is required.',{exact:true}).count()).toBe(0);expect(await p.getByRole('link',{name:'Back to all courses',exact:true}).getAttribute('href')).toBe('/#courses');const calls=await p.evaluate(()=>(window as any).__calls);expect(calls[0].input.owner).toBe('');expect(calls[1].input.owner).toBe('guest:synthetic-public');},'none');});
+ it('opens the complete free course signed out with no administrator or payment gate',async()=>{await fixture(async p=>{await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();await p.getByText('Ontario 429A / Red Seal Machinist · Free course',{exact:true}).waitFor();expect(await p.getByText('An authenticated administrator account is required.',{exact:true}).count()).toBe(0);expect(await p.getByRole('link',{name:'Back to all courses',exact:true}).getAttribute('href')).toBe('/#courses');const calls=await p.evaluate(()=>(window as any).__calls);expect(calls[0].input.owner).toBe('');expect(calls[1].input.owner).toBe('guest:synthetic-public');},'none');});
  it('starts with all 115 questions, filters modules and locks a confirmed answer',async()=>{await fixture(async p=>{
   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();
   expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('');
@@ -157,11 +159,12 @@ describe('public free machinist study tools in Chromium',()=>{
   expect(await p.evaluate(()=>innerWidth)).toBe(width);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Games',exact:true}).click();
-  await p.getByRole('heading',{name:'Match the objective to its section',exact:true}).waitFor();
-  await p.getByRole('button',{name:'Read the drawing',exact:true}).first().click();
-  await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).click();
+  await p.getByRole('heading',{name:'Match each question to its answer',exact:true}).waitFor();
+  const firstQuestion=p.getByTestId('machinist-match-game').locator('button[aria-pressed]').first();
+  const firstAnswer=p.getByRole('button',{name:answerFor((await firstQuestion.innerText()).trim()),exact:true});
+  await firstQuestion.click();await firstAnswer.click();
   await p.getByRole('status').filter({hasText:'Matched.'}).waitFor();
-  expect(await p.getByRole('button',{name:'Section A: Trade lesson A',exact:true}).isDisabled()).toBe(true);
+  expect(await firstAnswer.isDisabled()).toBe(true);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Notes',exact:true}).click();
   await p.getByTestId('machinist-notes').locator('summary').first().click();
@@ -174,19 +177,17 @@ describe('public free machinist study tools in Chromium',()=>{
   const deck=p.getByTestId('machinist-flashcards'), front=deck.getByTestId('flashcard-front');
   const reveal=deck.getByRole('button',{name:'Reveal answer',exact:true}), next=deck.getByRole('button',{name:'Got it, next',exact:true});
   const mark=deck.getByRole('button',{name:'Review again',exact:true});
-  await deck.getByText('Card 1 of 40.',{exact:false}).waitFor();
+  await deck.getByText('Card 1 of 48.',{exact:false}).waitFor();
   await reveal.click();await next.click();
   const objective=await front.innerText();
-  expect(objective).toContain('Read the drawing');
-  expect(objective).not.toMatch(/Section A|Trade lesson A/i);
-  expect(await deck.getByText('Section A',{exact:true}).count()).toBe(0);
-  await reveal.click();expect(await deck.getByTestId('flashcard-back').innerText()).toBe('Section A: Trade lesson A');await mark.click();
+  expect(objective).not.toMatch(/which section/i);
+  await reveal.click();expect((await deck.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(10);await mark.click();
   await recheckTool(p,'machinist-flashcards');
-  await deck.getByText('Card 3 of 40.',{exact:false}).waitFor();
-  await deck.getByText('Marked to review in this tab: 1 of 40.',{exact:true}).waitFor();
-  for(let pos=3;pos<40;pos++){await reveal.click();await next.click();}
+  await deck.getByText('Card 3 of 48.',{exact:false}).waitFor();
+  await deck.getByText('Marked to review in this tab: 1 of 48.',{exact:true}).waitFor();
+  for(let pos=3;pos<48;pos++){await reveal.click();await next.click();}
   const last=await front.innerText();
-  expect(last).toContain('Compare the specified limits.');expect(last).not.toContain('Step 1:');
+  expect(last).not.toBe(objective);
   await reveal.click();await mark.click();
   await deck.getByRole('button',{name:'Review marked cards',exact:true}).click();
   await deck.getByText('Review card 1 of 2.',{exact:false}).waitFor();
@@ -194,24 +195,25 @@ describe('public free machinist study tools in Chromium',()=>{
   await reveal.click();await next.click();await reveal.click();
   await recheckTool(p,'machinist-flashcards');
   await deck.getByText('Review card 2 of 2.',{exact:false}).waitFor();
-  expect(await front.innerText()).toBe(last);expect(await deck.getByTestId('flashcard-back').innerText()).toContain('Step 1:');
+  expect(await front.innerText()).toBe(last);expect((await deck.getByTestId('flashcard-back').innerText()).length).toBeGreaterThan(10);
   await deck.getByRole('button',{name:'Back to full deck',exact:true}).click();
-  await deck.getByText('Card 40 of 40.',{exact:false}).waitFor();
+  await deck.getByText('Card 48 of 48.',{exact:false}).waitFor();
  },'none');},20000);
 
  it('restores a partial match round, including the selection and first-try progress',async()=>{await fixture(async p=>{
   await p.getByRole('button',{name:'Games',exact:true}).click();
-  const game=p.getByTestId('machinist-match-game'), objectives=game.locator('button[aria-pressed]');
-  const section=(area:string)=>game.getByRole('button',{name:`Section ${area}: Trade lesson ${area}`,exact:true});
-  for(const [i,area] of [...'ABCDEFGH'].entries()){await objectives.nth(i).click();await section(area).click();}
+  const game=p.getByTestId('machinist-match-game'), questions=game.locator('button[aria-pressed]');
+  const answer=async(i:number)=>game.getByRole('button',{name:answerFor((await questions.nth(i).innerText()).trim()),exact:true});
+  for(let i=0;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
   await game.getByRole('button',{name:'Next round',exact:true}).click();
-  await objectives.first().click();await section('B').click();await section('A').click();await objectives.nth(1).click();
+  const a0=await answer(0), a1=await answer(1);
+  await questions.first().click();await a1.click();await a0.click();await questions.nth(1).click();
   await recheckTool(p,'machinist-match-game');
-  await game.getByText('Round 2 of 3.',{exact:false}).waitFor();
-  expect(await objectives.first().isDisabled()).toBe(true);expect(await section('A').isDisabled()).toBe(true);
-  expect(await objectives.nth(1).getAttribute('aria-pressed')).toBe('true');
-  await section('B').click();
-  for(const [i,area] of [...'CDEFGH'].entries()){await objectives.nth(i+2).click();await section(area).click();}
+  await game.getByText('Round 2 of 6.',{exact:false}).waitFor();
+  expect(await questions.first().isDisabled()).toBe(true);expect(await a0.isDisabled()).toBe(true);
+  expect(await questions.nth(1).getAttribute('aria-pressed')).toBe('true');
+  await a1.click();
+  for(let i=2;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
   await game.getByRole('status').filter({hasText:'Round complete. 7 of 8 matched on the first try.'}).waitFor();
  },'none');},15000);
 });

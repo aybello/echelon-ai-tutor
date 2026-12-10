@@ -4,7 +4,7 @@ import SiteNav from '@/components/SiteNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { IdentityBoundary, type Api } from './Machinist429AReview';
 
-import { CourseFrame, CourseHeading } from '@/components/MachinistCoursePresentation';
+import { CourseFrame, CourseShell } from '@/components/MachinistCoursePresentation';
 
 const VERSION = '429a-2026-12-v1';
 export default function Machinist429ACourse() {
@@ -30,13 +30,13 @@ export default function Machinist429ACourse() {
   return <CourseFrame>
     <SiteNav currentPath="/machinist-429a" variant="marketing" />
     <main className="practice-screen-main">
-      <CourseHeading />
-      <div className="practice-content">
-      {failed ? <section className="space-y-3 rounded-xl border border-slate-300 bg-white p-4"><p role="alert">The course could not load. Check your connection and allow this site's course cookie, then retry. If the problem persists, clear this site's machinist_429a_guest cookie and reload. Clearing it removes access to saved mock attempts.</p><button className="min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white" onClick={() => setEpoch(n => n + 1)}>Retry free course</button></section>
-        : owner ? <IdentityBoundary key={owner} api={api} owner={owner} publicCourse /> : <p role="status">Opening your free course…</p>}
-      <footer className="space-y-2 border-t border-slate-300 pt-4 text-sm text-slate-700">
-        <a className="inline-flex min-h-11 items-center font-semibold text-blue-900 underline" href="/#courses">Back to all courses</a>
-      </footer>
+      {failed ? <CourseShell><section className="space-y-3 rounded-xl border border-slate-300 bg-white p-4"><p role="alert">The course could not load. Check your connection and allow this site's course cookie, then retry. If the problem persists, clear this site's machinist_429a_guest cookie and reload. Clearing it removes access to saved mock attempts.</p><button className="min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white" onClick={() => setEpoch(n => n + 1)}>Retry free course</button></section></CourseShell>
+        : owner ? <IdentityBoundary key={owner} api={api} owner={owner} publicCourse />
+        : <CourseShell><p role="status">Opening your free course…</p></CourseShell>}
+      <div className="practice-content machinist-footer">
+        <footer className="space-y-2 border-t border-slate-300 pt-4 text-sm text-slate-700">
+          <a className="inline-flex min-h-11 items-center font-semibold text-blue-900 underline" href="/#courses">Back to all courses</a>
+        </footer>
       </div>
     </main>
   </CourseFrame>;
