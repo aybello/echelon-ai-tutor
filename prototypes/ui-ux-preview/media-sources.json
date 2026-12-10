@@ -268,5 +268,23 @@
     "source": "prototypes/ui-ux-preview/fixtures/released-course-covers/ceu-sludge-thickening-cover.jpg",
     "storagePath": "/manus-storage/ceu-sludge-thickening-cover_49d477d1.jpg",
     "sha256": "067ba5547be8a74f99889c7a8d385e8c865f16c1187b9bfc4e4569c8701a3755"
+  },
+  {
+    "sha": "HEAD",
+    "source": "prototypes/ui-ux-preview/fixtures/training-posters/rc-harris-water-treatment.jpg",
+    "storagePath": "/manus-storage/public/rc-harris-water-treatment_2f2a40a8.jpg",
+    "sha256": "f2a942644f869866895176267779e861a79f5c909c4488edaedf14b261466b60"
+  },
+  {
+    "sha": "HEAD",
+    "source": "prototypes/ui-ux-preview/fixtures/training-posters/peel-water-treatment.jpg",
+    "storagePath": "/manus-storage/public/peel-water-treatment_a87c2fde.jpg",
+    "sha256": "3982f312e06449e5922fc01dfef9022c2ed1485446db812938eefad8563da0aa"
+  },
+  {
+    "sha": "HEAD",
+    "source": "prototypes/ui-ux-preview/fixtures/training-posters/dewatering-centrifuge.jpg",
+    "storagePath": "/manus-storage/public/dewatering-centrifuge_50de944d.jpg",
+    "sha256": "416a282cfa6826b0ece021d33a66ecce9dcb67c1f11f890a431f379f4d570b64"
   }
 ]
