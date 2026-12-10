@@ -109,3 +109,12 @@ This dossier is research-only. It authorizes no questions, options, explanations
 [6]: https://www.health.state.mn.us/communities/environment/water/docs/wateroperator/opexamapp.pdf "Minnesota Department of Health Water Supply System Operator Exam Application"
 
 [7]: https://www.health.state.mn.us/communities/environment/water/wateroperator/referencelist.htm "Minnesota Department of Health Drinking Water Operator Certification Exam Study Materials"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Hold. Official pages refuse automated access.**
+- All Minnesota Department of Health operator pages (infoexam.html, criteria.htm, referencelist.htm, dwopfaqs.html) returned HTTP 403 to the fetch tool on 2026-12-06.
+- Search results only (not primary): MDH water supply system operator exams have five classes, A to E (A highest); MDH publishes Class D and Class E study guides; rules are in Minnesota Rules chapter 9400.
+- To move forward: the owner downloads the MDH exam information page, the reference list and the Class D and E study guides and uploads them.

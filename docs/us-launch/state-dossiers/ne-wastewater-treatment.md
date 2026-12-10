@@ -83,3 +83,11 @@ This dossier is research-only and causes no release. No learner has access to an
 [6]: https://gowpi.org/services/abc-testing/exam-development-option/ "Exam Development Option"
 
 [7]: https://www.gowpi.org/wp-content/uploads/2025/06/WastewaterTreatment-%E2%80%93-Class-1.pdf "Wastewater Treatment Operator Class I Need-to-Know Criteria"
+
+## Research update (2026-12-06)
+
+Owner decisions of 2026-12-06: Narrow is accepted as a release basis, and research is funded for Hold and Defer routes. Facts below come only from the pages named; nothing is from memory.
+
+**Updated status: Narrow possible; one lead to confirm.**
+- DWEE program page (dwee.nebraska.gov/node/1067) and news releases (node/343, node/5600): Title 197 (effective 4/6/2020) governs wastewater operator certification; nine certification levels follow the facility class (Class L, I to IV, and Industrial I to IV, rated by the Title 197 point systems); DWEE administers nationally accredited certification exams; renewal every two years with 20 approved CE hours.
+- Lead: node/1067 links to Water Professionals International (WPI) testing. If Nebraska uses WPI wastewater exams, Echelon's existing WPI wastewater courses may already map to Nebraska. Confirm from Form 10-023 (Certification Application and Examination Procedures Fact Sheet), which was not retrieved.
