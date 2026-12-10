@@ -1,6 +1,7 @@
 # US State Operator Bank — Stream Coverage Matrix
 
 Living tracker for the "all 50 states" practice-bank build. Updated as banks land.
+**Rationale & decision log:** see [`STATE-BANK-RATIONALE.md`](./STATE-BANK-RATIONALE.md) for *why* each choice was made.
 
 ## What this tracks
 
