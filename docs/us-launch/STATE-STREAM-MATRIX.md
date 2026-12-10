@@ -51,7 +51,14 @@ A large bloc of states do **not** write their own operator exam; they administer
 - **Georgia** — own board/classes (Ga. Comp. R. 750-3/750-4) but study content is ABC/WPI Need-to-Know.
 - **Ohio, Utah** — ABC/WPI exams via WPI, with state rules (OAC 3745-7 / R317-10). *(Built as state-labeled banks already; the content base is ABC.)*
 
-**Plan for ABC/WPI states:** build **one shared ABC/WPI bank per stream** (`abc-water-treatment`, `abc-water-distribution`, `abc-wastewater-treatment`, `abc-wastewater-collection`) grounded in the ABC Need-to-Know Criteria, then map each ABC state's stream to the shared bank in the US config and mark the matrix cell `shared:ABC/WPI`. This replaces ~30 near-duplicate state builds. Build **state-specific** banks only where the state publishes its own NTK/outline (TX TCEQ, CA SWRCB, NC, NY drinking water, etc.). *(Shared-bank product mapping to multiple states touches US_STATE_CONFIGS — design pass before wiring the shared family.)*
+**Plan for ABC/WPI states:** build **one shared ABC/WPI bank per stream** grounded in the ABC Need-to-Know Criteria, then map each ABC state's stream to the shared bank in the US config and mark the matrix cell `shared:ABC/WPI`. This replaces ~30 near-duplicate state builds. Build **state-specific** banks only where the state publishes its own NTK/outline (TX TCEQ, CA SWRCB, NC, NY drinking water, etc.).
+
+**Shared ABC/WPI bank family — BUILT (registered inactive, 250 items each):**
+- `abc-water-treatment`, `abc-water-distribution`, `abc-wastewater-treatment`, `abc-wastewater-collection` — multi-state reference banks (stateCode `US`), WPI/ABC Need-to-Know task domains, no state rules. Adopting states add their own licensing-rules supplement + the WPI Program-Specific Module (10–20 local questions).
+
+**Verified WPI/ABC-exam states** (use the shared banks for the relevant streams; a thin state-rules module is a later pass): **AK, SC, AZ, MT, WA** (all four core streams), plus **OH** (built state-labeled), **NY** (wastewater; drinking water is NY-specific), **GA** (board classes, ABC content). WPI reports 40+ state certifying authorities use these exams — the rest of the long tail resolves to `shared:ABC/WPI` as each is confirmed from its official page.
+
+*(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
 
 ## Complete states
 - **Full 4/4:** TX, CA, PA, NM, WI, KY, UT, OH, NC.

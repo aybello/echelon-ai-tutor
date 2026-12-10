@@ -70,6 +70,10 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "nc-water-distribution", label: "North Carolina Water Distribution Operator", track: "water-distribution", count: 250, conceptualCount: 202, stateCode: "NC", stateName: "North Carolina" },
   { courseKey: "nc-wastewater-treatment", label: "North Carolina Biological Wastewater Treatment Operator (WW-1 to WW-4)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "NC", stateName: "North Carolina" },
   { courseKey: "nc-wastewater-collection", label: "North Carolina Wastewater Collection System Operator (CS-1 to CS-4)", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "NC", stateName: "North Carolina" },
+  { courseKey: "abc-water-treatment", label: "WPI/ABC Water Treatment Operator (multi-state reference)", track: "water-treatment", count: 250, conceptualCount: 190, stateCode: "US", stateName: "Multi-state (ABC/WPI)" },
+  { courseKey: "abc-water-distribution", label: "WPI/ABC Water Distribution Operator (multi-state reference)", track: "water-distribution", count: 250, conceptualCount: 200, stateCode: "US", stateName: "Multi-state (ABC/WPI)" },
+  { courseKey: "abc-wastewater-treatment", label: "WPI/ABC Wastewater Treatment Operator (multi-state reference)", track: "wastewater-treatment", count: 250, conceptualCount: 188, stateCode: "US", stateName: "Multi-state (ABC/WPI)" },
+  { courseKey: "abc-wastewater-collection", label: "WPI/ABC Wastewater Collection Operator (multi-state reference)", track: "wastewater-collection", count: 250, conceptualCount: 206, stateCode: "US", stateName: "Multi-state (ABC/WPI)" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }
