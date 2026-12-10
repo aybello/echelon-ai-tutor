@@ -1514,6 +1514,45 @@ const REGISTRY: CourseEntry[] = [
       "aliases": [],
       "isActive": false
   },
+
+  {
+      "courseKey": "pa-water-treatment",
+      "displayName": "Pennsylvania Drinking Water Treatment (Part I + Conventional Filtration)",
+      "shortName": "PA Water Treatment",
+      "provinceOrRegion": "united-states",
+      "examFamily": "us-state",
+      "track": "water-treatment",
+      "classLevel": 0,
+      "quizPath": "/us/practice/pa-water-treatment",
+      "mockExamPath": "/us/mock/pa-water-treatment",
+      "flashcardPath": "/us/flashcards/pa-water-treatment",
+      "formulaPath": null,
+      "productKey": "pa-water-treatment",
+      "subscriptionTier": "all-access",
+      "questionBankKey": "pa-water-treatment",
+      "teamAssignable": false,
+      "aliases": [],
+      "isActive": false
+  },
+  {
+      "courseKey": "ca-wastewater-treatment",
+      "displayName": "California Wastewater Treatment Operator, Grades II-III",
+      "shortName": "CA Wastewater Treatment",
+      "provinceOrRegion": "united-states",
+      "examFamily": "us-state",
+      "track": "wastewater-treatment",
+      "classLevel": 0,
+      "quizPath": "/us/practice/ca-wastewater-treatment",
+      "mockExamPath": "/us/mock/ca-wastewater-treatment",
+      "flashcardPath": "/us/flashcards/ca-wastewater-treatment",
+      "formulaPath": null,
+      "productKey": "ca-wastewater-treatment",
+      "subscriptionTier": "all-access",
+      "questionBankKey": "ca-wastewater-treatment",
+      "teamAssignable": false,
+      "aliases": [],
+      "isActive": false
+  },
 ];
 
 // ---------------------------------------------------------------------------
