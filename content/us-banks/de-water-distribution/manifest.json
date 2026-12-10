@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "de-water-distribution",
+  "state": "DE",
+  "stream": "water-distribution",
+  "label": "Delaware Water Distribution Operator (base license + distribution endorsement) (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Delaware water distribution operator license (base license plus distribution endorsement), organized by the 16 DE Admin. Code 4463 framework plus general distribution operation. Not an official DHSS exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 65,
+  "sha256": "99a98481b2e4bf205fd5ccc803293ad51fe1369dcf66f4b8793766d58a8213ed",
+  "modules": {
+    "Delaware licensing and distribution endorsement": 25,
+    "Distribution system components": 21,
+    "Mains, pipe and installation": 29,
+    "Valves and hydrants": 19,
+    "Storage": 25,
+    "Pumps and pressure": 29,
+    "Disinfection and water quality in distribution": 29,
+    "Cross-connection control": 17,
+    "Sampling, corrosion and regulations": 18,
+    "Safety": 13,
+    "Distribution math": 25
+  },
+  "difficulty": {
+    "easy": 58,
+    "medium": 155,
+    "hard": 37
+  },
+  "topics": {
+    "Delaware licensing and distribution endorsement": 25,
+    "Distribution system components": 21,
+    "Mains, pipe and installation": 21,
+    "Valves and hydrants": 19,
+    "Storage": 15,
+    "Pumps and pressure": 17,
+    "Disinfection and water quality in distribution": 19,
+    "Cross-connection control": 17,
+    "Sampling, corrosion and regulations": 18,
+    "Safety": 13,
+    "Mains, pipe and installation calculations": 8,
+    "Storage calculations": 10,
+    "Pumps and pressure calculations": 12,
+    "Disinfection and water quality in distribution calculations": 10,
+    "Distribution math calculations": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 65,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 185,
+      "longestRate": 0.1783783783783784,
+      "shortestRate": 0.2756756756756757,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
