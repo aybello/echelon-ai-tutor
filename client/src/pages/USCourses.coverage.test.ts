@@ -12,6 +12,8 @@ vi.mock("wouter", () => ({
   useSearch: () => search,
 }));
 
+vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
+
 import USCourses from "./USCourses";
 
 beforeEach(() => vi.stubGlobal("React", React));
@@ -53,7 +55,7 @@ describe("U.S. catalogue source-backed coverage notes", () => {
       expect(html.match(new RegExp(`data-course-key="${key}"`, "g"))).toHaveLength(1);
       for (const tool of ["practice", "mock", "flashcards"]) expect(html).toContain(`/us/${tool}/${key}?country=US&amp;state=PA`);
     }
-    expect(html).toContain("Full course-pass sales for this course are not available yet");
+    expect(html).toContain("Try the free preview, or buy 12 months of access to this course.");
     expect(html).toContain("State-specific practice · free preview");
     expect(html).toContain("Not an official exam blueprint");
     expect(html).not.toContain("data-course-key=\"us-class1-water\"");
@@ -68,7 +70,7 @@ it("describes Florida's dedicated distribution preview without Pennsylvania copy
   expect(html).toContain('data-course-key="fl-water-distribution-l3"');
   expect(html).toContain("Florida Water Distribution Level 3");
   expect(html).toContain("State-specific practice · free preview");
-  expect(html).toContain("Full course-pass sales for this course are not available yet");
+  expect(html).toContain("Try the free preview, or buy 12 months of access to this course.");
   expect(html).not.toContain("Pennsylvania-specific");
   expect(html).not.toContain("Full Pennsylvania");
 });

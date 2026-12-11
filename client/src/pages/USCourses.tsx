@@ -1,3 +1,4 @@
+import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
@@ -66,7 +67,7 @@ export default function USCourses() {
         <h2>{item.label}</h2>
         <div className="us-card-grid">{streamCourses.filter(course => course.track === item.key).map(course => <article key={course.courseKey} className="us-card" data-course-key={course.courseKey}>
           <span className="us-badge">{course.examFamily === "us-state" ? "State-specific practice · free preview" : course.examFamily === "us-wpi" ? "Dedicated US Class I course" : "Shared WPI preparation"}</span><h3>{course.displayName}</h3>
-          <p>{course.examFamily === "us-state" ? "Original practice in US customary units. Not an official exam blueprint. Full course-pass sales for this course are not available yet." : course.examFamily === "us-wpi"
+          <p>{course.examFamily === "us-state" ? "Original practice in US customary units. Not an official exam blueprint. Try the free preview, or buy 12 months of access to this course." : course.examFamily === "us-wpi"
             ? "Written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps."
             : state ? `Confirmed ${state.name} program match. Review the local class names on the state page.` : "Confirm your authority's exam version and local class before choosing this course."}</p>
           <div className="us-actions">
@@ -74,15 +75,17 @@ export default function USCourses() {
             <Link href={usCourseHref(course, "mock", state?.code)!} className="us-action us-action-secondary">Mock Exam</Link>
             {course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state?.code)!} className="us-action us-action-secondary">Flashcards</Link>}
           </div>
+          <UsCoursePurchase courseKey={course.courseKey} />
         </article>)}</div>
       </section>)}
       {practiceCourses.length > 0 && <section className="us-course-section" data-independent-practice>
         <h2>{state ? `${state.name} practice banks` : "State and multi-state practice banks"}</h2>
-        <p>Try 15 original practice questions. These banks are not official exam blueprints. Full course passes are not on sale.</p>
+        <p>Try 15 original practice questions. These banks are not official exam blueprints. Course passes include 12 months of access with a one-time payment.</p>
         <div className="us-card-grid">{practiceCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
           <span className="us-badge">Independent practice · free preview</span>
           <h3>{course.displayName}</h3>
-          <div className="us-actions"><Link href={usCourseHref(course, "practice", state?.code)!} className="us-action">Practice Quiz</Link></div>
+          <div className="us-actions"><Link href={usCourseHref(course, "practice", state?.code)!} className="us-action">Practice Quiz</Link><Link href={usCourseHref(course, "mock", state?.code)!} className="us-action us-action-secondary">Mock Exam</Link>{course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state?.code)!} className="us-action us-action-secondary">Flashcards</Link>}</div>
+          <UsCoursePurchase courseKey={course.courseKey} />
         </article>)}</div>
       </section>}
       <section className="us-notice"><h2>Need a state-specific course?</h2><p>Our dedicated US Class I courses cover standardized exam content in US customary units. Texas Class D Water preparation is listed separately for Texas learners. These courses do not replace state eligibility or licensing requirements.</p><Link href="/us/states" className="us-action us-action-secondary">Check state-specific needs</Link></section>

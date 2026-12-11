@@ -1,3 +1,4 @@
+import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useParams } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
@@ -30,18 +31,20 @@ export default function USStatePage() {
           <p className="us-coverage-note"><strong>{coverage.label}.</strong> {coverage.note}</p>
           {program.authorityUrl && <a href={program.authorityUrl} target="_blank" rel="noopener noreferrer">Official program information</a>}
           {courses.length > 0 ? <div className="us-card-grid" style={{ marginTop: 22 }}>{courses.map(course => <article key={course.courseKey} className="us-card" data-course-key={course.courseKey}>
-            <h3>{course.displayName}</h3>{state.code === "PA" && <p>Original practice in US customary units. Not an official exam blueprint. Free preview available after content publication; full Pennsylvania course-pass sales are not available yet.</p>}<div className="us-actions">
+            <h3>{course.displayName}</h3>{state.code === "PA" && <p>Original practice in US customary units. Not an official exam blueprint. Try 15 free questions, or buy 12 months of access to this course.</p>}<div className="us-actions">
               <Link href={usCourseHref(course, "practice", state.code)!} className="us-action">Practice</Link>
               <Link href={usCourseHref(course, "mock", state.code)!} className="us-action us-action-secondary">Mock Exam</Link>
               {course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state.code)!} className="us-action us-action-secondary">Flashcards</Link>}
             </div>
+            <UsCoursePurchase courseKey={course.courseKey} />
           </article>)}</div> : <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
           {practiceCourses.length > 0 && <div data-independent-practice>
             <h3>Independent practice</h3>
-            <p>Try 15 original questions. Not an official exam blueprint. Full course passes are not on sale.</p>
+            <p>Try 15 original questions. Not an official exam blueprint. Course passes include 12 months of access with a one-time payment.</p>
             <div className="us-card-grid">{practiceCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
               <h4>{course.displayName}</h4>
               <Link href={usCourseHref(course, "practice", state.code)!} className="us-action">Practice Quiz</Link>
+              <UsCoursePurchase courseKey={course.courseKey} />
             </article>)}</div>
           </div>}
           {program.sources.length > 0 && <details><summary>Sources and exam scope</summary><ul>{program.sources.map((source, index) => <li key={`${source.url}-${index}`}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><p>{source.evidence}</p></li>)}</ul></details>}
@@ -56,7 +59,7 @@ export default function USStatePage() {
           <Link href="/us-texas-class-d-water-flashcards" className="us-action us-action-secondary">Flashcards</Link>
         </div>
       </section>}
-      {state.dedicatedCourseNeeds.length > 0 && <section className="us-card us-program"><h2>Dedicated course research</h2><p>{state.code === "PA" ? "Class E distribution and E4 collection practice are linked above. Other Pennsylvania credentials remain research needs. These practice banks are not official exam blueprints." : state.code === "TX" ? "The combined Texas Class D course is shown above. Other Texas credentials below remain research needs and are not offered as dedicated courses." : "These needs are separate from the shared WPI courses. Dedicated prep is not available or being sold yet."}</p><ul>{state.dedicatedCourseNeeds.map(item => <li key={item}>{item}</li>)}</ul></section>}
+      {state.dedicatedCourseNeeds.length > 0 && <section className="us-card us-program"><h2>Dedicated course research</h2><p>{state.code === "PA" ? "Class E distribution and E4 collection practice are linked above. Other Pennsylvania credentials remain research needs. These practice banks are not official exam blueprints." : state.code === "TX" ? "Available Texas practice courses are listed above. Unlisted credentials and missing local exam mappings remain research needs." : "Available practice courses are listed above. The items below still need scope or local exam-mapping research; they are not a promise of complete coverage."}</p><ul>{state.dedicatedCourseNeeds.map(item => <li key={item}>{item}</li>)}</ul></section>}
       {state.limits.length > 0 && <section className="us-card us-program"><h2>What still needs confirmation</h2><ul>{state.limits.map(item => <li key={item}>{item}</li>)}</ul></section>}
       <Link href="/us/states" className="us-action us-action-secondary">Back to all states</Link>
     </main>

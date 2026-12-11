@@ -26,6 +26,8 @@ vi.mock("@/lib/trpc", () => ({
     useMutation: () => ({ mutate: vi.fn(), isPending: false }),
   }) }) }),
 }));
+import { getCourseByKey } from "@shared/courseRegistry";
+import { US_COMMERCIAL_RELEASE_KEYS } from "@shared/usCommercialRelease";
 import Account from "./Account";
 const accountSource = readFileSync(new URL("./Account.tsx", import.meta.url), "utf8");
 const teamSource = readFileSync(new URL("./OrgDashboard.tsx", import.meta.url), "utf8");
@@ -77,6 +79,16 @@ describe("personal billing UI without changing team membership or terms", () => 
     expect(html).toContain(label);
     expect(html).toContain(`href="${path}"`);
     expect(html).toContain("Mock Exam");
+  });
+  it.each(US_COMMERCIAL_RELEASE_KEYS)("restores native USD %s into its own usable course card", productKey => {
+    state.purchases = [productKey]; state.subscriptions = [];
+    const course = getCourseByKey(productKey)!;
+    const html = render();
+    expect(html).toContain("US Operator Certification Passes");
+    expect(html).toContain(`href="${course.quizPath}"`);
+    expect(html).toContain(`href="${course.mockExamPath}"`);
+    expect(html).not.toContain("Other Passes");
+    expect(html).not.toContain('href="/quiz"');
   });
   it("makes the personal empty state distinct from missing Team access", () => {
     state.subscriptions = [];

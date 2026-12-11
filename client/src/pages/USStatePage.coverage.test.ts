@@ -10,6 +10,8 @@ vi.mock("wouter", () => ({
   useParams: () => ({ slug }),
 }));
 
+vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
+
 import USStatePage from "./USStatePage";
 
 beforeEach(() => { slug = "texas"; vi.stubGlobal("React", React); });
@@ -24,13 +26,13 @@ describe("Texas Class D state-page scope", () => {
   });
 });
 
-it("renders Pennsylvania exact bank links with preview-only and non-official copy", () => {
+it("renders Pennsylvania exact bank links with paid access and non-official copy", () => {
   slug = "pennsylvania";
   const html = renderToStaticMarkup(createElement(USStatePage));
   for (const key of ["pa-class-e-water-distribution", "pa-wastewater-collection-e4"]) {
     expect(html.match(new RegExp(`data-course-key="${key}"`, "g"))).toHaveLength(1);
     expect(html).toContain(`/us/practice/${key}?country=US&amp;state=PA`);
   }
-  expect(html).toContain("full Pennsylvania course-pass sales are not available yet");
+  expect(html).toContain("buy 12 months of access to this course.");
   expect(html).toContain("Not an official exam blueprint");
 });

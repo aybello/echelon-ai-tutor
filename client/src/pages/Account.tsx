@@ -1,3 +1,5 @@
+import { formatPurchaseAmount } from "@shared/purchaseCurrency";
+import { getAllCourses } from "@shared/courseRegistry";
 // Account.tsx — Restore Access / My Passes
 // Design: Light theme — white cards, #F1F5F9 background, slate text (matches site)
 import { useState, useEffect } from "react";
@@ -64,6 +66,13 @@ const EXAM_META: Record<
   "us-texas-class-d-water": { label: "Texas Class D Water Practice Pass", quizPath: "/us-texas-class-d-water", mockPath: "/us-texas-class-d-water-mock", formulaPath: "/formulas-us-texas-class-d-water", flashcardPath: "/us-texas-class-d-water-flashcards", color: "#7C3AED", bg: "#F5F3FF", icon: "⭐", track: "US" },
 };
 
+// State-bank product identities use canonical registry paths after restoration.
+for (const course of getAllCourses().filter(course => course.examFamily === "us-state" && course.isActive)) {
+  EXAM_META[course.courseKey] ??= { label: course.displayName, quizPath: course.quizPath,
+    mockPath: course.mockExamPath, flashcardPath: course.flashcardPath ?? undefined,
+    formulaPath: course.formulaPath ?? undefined, color: "#0369A1", bg: "#F0F9FF", icon: "US", track: "US" };
+}
+
 /** Small inline mastery progress badge for flashcard stats */
 function MasteryBadge({ knownCount, totalCards }: { knownCount: number; totalCards: number }) {
   if (!totalCards) return null;
@@ -86,11 +95,6 @@ function restoreLocalStorage(email: string, productKeys: string[]) {
     localStorage.setItem("echelon_purchased_products", JSON.stringify(productKeys));
     localStorage.setItem("echelon_trial_unlocked", "true");
   } catch { /* ignore */ }
-}
-
-/** Format cents to CAD display */
-function formatCAD(cents: number) {
-  return `$${(cents / 100).toFixed(2)} CAD`;
 }
 
 /** Format timestamp to readable date */
@@ -741,7 +745,7 @@ export default function Account() {
                               <span style={{ fontSize: 12, color: "#334155", fontWeight: 600 }}>{meta?.label ?? p.productKey}</span>
                             </div>
                             <span style={{ fontSize: 11, color: "#94A3B8", whiteSpace: "nowrap" }}>{formatDate(p.createdAt)}</span>
-                            <span style={{ fontSize: 12, color: "#15803D", fontWeight: 700, whiteSpace: "nowrap" }}>{formatCAD(p.amountCAD)}</span>
+                            <span style={{ fontSize: 12, color: "#15803D", fontWeight: 700, whiteSpace: "nowrap" }}>{formatPurchaseAmount(p.productKey, p.amountCAD)}</span>
                           </div>
                         );
                       })}

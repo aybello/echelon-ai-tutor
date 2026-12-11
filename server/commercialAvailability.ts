@@ -3,6 +3,7 @@ import { questions } from "../drizzle/schema";
 import { getCourseByKey } from "../shared/courseRegistry";
 import type { EchelonProduct } from "../shared/products";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
+import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 
 /** Courses that may be learner-visible but cannot enter individual checkout. */
 export const NON_COMMERCIAL_PRODUCT_KEYS = [
@@ -58,6 +59,7 @@ export const COMMERCIAL_RELEASE_PRODUCT_KEYS = [
   "us-class1-water-dist",
   // Texas Class D, released after governed content review and activation.
   "us-texas-class-d-water",
+  ...US_COMMERCIAL_RELEASE_KEYS,
 ] as const;
 const COMMERCIAL_RELEASE_PRODUCT_KEY_SET = new Set<string>(COMMERCIAL_RELEASE_PRODUCT_KEYS);
 export const MINIMUM_LIVE_QUESTION_COUNT = 100;

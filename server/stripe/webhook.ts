@@ -1,3 +1,5 @@
+import { validateOneTimeCheckout } from "./validateOneTimeCheckout";
+import { purchaseCurrency } from "../../shared/purchaseCurrency";
 import { isTeamRegion } from "../../shared/teamPricing";
 import { provisionIndividualSubscription } from "./provisionIndividualSubscription";
 import { fulfilIndividualPurchase } from "./fulfilIndividualPurchase";
@@ -185,6 +187,11 @@ export function registerStripeWebhook(app: Express) {
             return res.json({ received: true, pendingPayment: true });
           }
 
+          // New USD-native state identities have no historical CAD sale policy.
+          // Validate canonical amount/currency before the first fulfilment write.
+          if (purchaseCurrency(session.metadata?.product_key ?? "") === "usd") {
+            validateOneTimeCheckout(session);
+          }
           const productKey = session.metadata?.product_key;
           const productName = session.metadata?.product_name;
           const email = normalizeEmail(
@@ -206,7 +213,7 @@ export function registerStripeWebhook(app: Express) {
             (session.metadata?.customer_phone || null);
           // Stripe supplies currency for live Checkout Sessions. CAD is the
           // safe compatibility default for older internal fixtures and records
-          // that predate this receipt metadata, since new sales are CAD-only.
+          // that predate this receipt metadata, for older CAD-native products.
           const paymentCurrency = session.currency?.toLowerCase() ?? "cad";
           if (paymentCurrency !== "cad" && paymentCurrency !== "usd") {
             throw new Error("Unsupported individual Checkout currency");
@@ -226,7 +233,7 @@ export function registerStripeWebhook(app: Express) {
           const fulfilled = await fulfilIndividualPurchase(db, {
             userId: userId ?? undefined, email, phone: webhookPrePhone,
             customerName: webhookCustomerName, productKey, productName: productName ?? productKey,
-            // New checkouts remain CAD-only; preserve historical USD receipt currency.
+            // Preserve the actual native or historical receipt currency.
             amountCAD: amountPaidCents, paymentCurrency, stripeSessionId, stripePaymentIntentId,
           }, paymentIntentId => stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge"] }));
           if (fulfilled.state === "blocked") {

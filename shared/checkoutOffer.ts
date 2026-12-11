@@ -1,8 +1,9 @@
 import {
-  formatPriceCAD,
+  formatProductPrice,
   getActiveIndividualProductByKey,
   getProductByKey,
 } from "./products";
+import { getReleasedUSProduct } from "./usCommercialRelease";
 
 export interface CheckoutOffer {
   available: boolean;
@@ -21,12 +22,12 @@ export function resolvePurchaseGateOffer(input: {
   productName?: string;
   price?: number;
 }): CheckoutOffer {
-  const product = getActiveIndividualProductByKey(input.productKey);
+  const product = getActiveIndividualProductByKey(input.productKey) ?? getReleasedUSProduct(input.productKey);
   if (product) {
     return {
       available: true,
       productName: product.name,
-      priceLabel: formatPriceCAD(product.priceCAD),
+      priceLabel: formatProductPrice(product),
     };
   }
 
@@ -57,13 +58,13 @@ export function resolveQuizGateOffer(
   productKey: string | undefined,
 ): CheckoutOffer {
   const product = productKey
-    ? getActiveIndividualProductByKey(productKey)
+    ? getActiveIndividualProductByKey(productKey) ?? getReleasedUSProduct(productKey)
     : undefined;
   if (!product) return { available: false, productName: "this course" };
 
   return {
     available: true,
     productName: product.name,
-    priceLabel: formatPriceCAD(product.priceCAD),
+    priceLabel: formatProductPrice(product),
   };
 }

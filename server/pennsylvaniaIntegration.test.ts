@@ -23,7 +23,7 @@ describe("Pennsylvania exact course identity and scope", () => {
     // Only the owner-authorized independent banks join the active, non-game cohort.
     expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
   });
-  it.each(PENNSYLVANIA_BANKS)("registers $courseKey without inventing a SKU, bank alias or access grant", bank => {
+  it.each(PENNSYLVANIA_BANKS)("registers $courseKey with a paid offer but without a bank alias or automatic access grant", bank => {
     const course = getCourseByKey(bank.courseKey)!;
     expect(course).toMatchObject({ isActive:true, examFamily:"us-state", track:bank.track, questionBankKey:bank.courseKey, productKey:bank.courseKey, teamAssignable:false, aliases:[] });
     expect(courseActivityScope(bank.courseKey,{requireActive:true}).keys).toEqual([bank.courseKey]);
@@ -32,9 +32,9 @@ describe("Pennsylvania exact course identity and scope", () => {
     expect(eligibleCourseKeys()).toHaveLength(38);
     expect(new InteractiveContentEngine().getCatalog(bank.courseKey, true)).toMatchObject({ available: false, version: null, modes: [] });
     expect(getActiveIndividualProductByKey(bank.courseKey)).toBeUndefined();
-    expect(resolveQuizGateOffer(bank.courseKey).available).toBe(false);
-    expect(resolvePurchaseGateOffer({productKey:bank.courseKey}).available).toBe(false);
-    expect(selectCommercialAvailability([{key:bank.courseKey}],new Map([[bank.courseKey,bank.count]]))).toEqual([]);
+    expect(resolveQuizGateOffer(bank.courseKey).available).toBe(true);
+    expect(resolvePurchaseGateOffer({productKey:bank.courseKey}).available).toBe(true);
+    expect(selectCommercialAvailability([{key:bank.courseKey}],new Map([[bank.courseKey,bank.count]]))).toEqual([{key:bank.courseKey,questionCount:bank.count}]);
     for(const family of ["ontario","western"] as const) {
       expect(courseKeyToTierStrict(bank.courseKey,family)).toBeNull();
       expect(getCoursesForSubscriptionTier("all-access",family).map(c=>c.courseKey)).not.toContain(bank.courseKey);

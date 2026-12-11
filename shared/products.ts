@@ -8,8 +8,8 @@
  * Prices:
  *   priceCAD — Canadian dollars, in cents (e.g. 4900 = CA$49.00)
  *
- * New individual checkout is CAD-only. Historical pre-cutover USD Stripe
- * sessions are validated in a private server-side compatibility allowlist.
+ * Canadian individual products charge CAD. Released state-bank products charge USD.
+ * Historical pre-cutover USD sessions for older CAD keys retain their compatibility allowlist.
  */
 
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
