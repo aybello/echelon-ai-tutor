@@ -11,6 +11,10 @@ import { runExamReminders } from "./jobs/examReminders";
 
 const sendMail = vi.fn().mockResolvedValue(undefined);
 
+vi.mock("./_core/env", () => ({ ENV: {
+  smtpHost: "smtp.echelon.test", smtpPort: "587", smtpUser: "reminders@echelon.test", smtpPass: "test-only-placeholder",
+} }));
+
 vi.mock("nodemailer", () => ({
   default: { createTransport: () => ({ sendMail }) },
   createTransport: () => ({ sendMail }),

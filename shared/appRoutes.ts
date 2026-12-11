@@ -24,7 +24,7 @@ export function classifyAppRoute(url: string): AppRoute {
   const path = raw !== "/" ? raw.replace(/\/$/, "") : raw;
   if (privatePaths.has(path) || /^\/(?:activate\/[^/]+|training-hours\/records\/[^/]+|recruitment\/[^/]+)$/.test(path)) return { kind: "private", path };
   if (publicPaths.has(path) || cataloguePaths.has(path) || /^\/blog\/[a-z0-9-]{1,200}$/.test(path)) return { kind: "public", path };
-  const paTool = /^\/us\/(?:practice|mock|flashcards)\/([a-z0-9-]+)$/.exec(path);
+  const paTool = /^\/us\/(?:practice|mock|flashcards|games|formula)\/([a-z0-9-]+)$/.exec(path);
   if (paTool && statePracticeBank(paTool[1]) && getCourseByKey(paTool[1])?.isActive) return { kind: "public", path };
   const activityCourse = /^\/courses\/([a-z0-9-]+)\/interactive$/.exec(path);
   if (activityCourse && getCourseByKey(activityCourse[1])?.isActive) return { kind: "public", path };

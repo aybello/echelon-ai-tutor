@@ -1,5 +1,5 @@
 import { purchaseEmailOutbox } from "../drizzle/schema";
-import { ALL_PRODUCTS } from "./stripe/products";
+import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "./stripe/products";
 /**
  * Purchase Flow Integration Tests
  * ─────────────────────────────────────────────────────────────────────────────
@@ -220,13 +220,14 @@ describe("stripe.createCheckoutSession", () => {
     }));
   });
 
-  it.each(ALL_PRODUCTS.map(product => [product.key, product.priceCAD]))("requires Stripe phone collection for %s without changing its CAD price", async (key, price) => {
+  // Availability is mocked here to exercise charge construction, not to release products.
+  it.each(ALL_PRODUCTS.map(product => [product.key, productUnitAmountCents(product), productCurrency(product)] as const))("requires Stripe phone collection for %s at its canonical amount and currency", async (key, price, currency) => {
     mockGetCommercialAvailability.mockResolvedValueOnce([{ key, questionCount: 400 }]);
     await appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey: key });
     expect(mockCreateCheckoutSession).toHaveBeenCalledWith(expect.objectContaining({
       phone_number_collection: { enabled: true },
       mode: "payment",
-      line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency: "cad", unit_amount: price }) })],
+      line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency, unit_amount: price }) })],
     }));
   });
 
