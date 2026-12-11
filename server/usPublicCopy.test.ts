@@ -50,7 +50,7 @@ describe("US public index copy", () => {
     expect(body).toContain("current documents control");
     expect(body).toMatch(/independent/i);
     expect(body).toContain("not affiliated with or endorsed by ABC, WPI, or any state certifying authority");
-    expect(body).toContain("CAD");
+    expect(body).toContain("/pricing");
   });
 
   it("links every state from the shared identity list exactly once without coverage labels", () => {
@@ -79,7 +79,9 @@ describe("US public index copy", () => {
     }
     expect(body).toContain("one named learner and one selected course");
     expect(body).toContain("12 months of access from successful payment");
-    expect(body).toContain("Prices are in Canadian dollars (CAD)");
+    // Dual-currency disclaimer: dedicated US courses are USD, shared WPI is CAD.
+    expect(body).toContain("Canadian dollars (CAD)");
+    expect(body).toContain("US dollars (USD)");
   });
 
   it("renders the dedicated US Class I courses with their own links and prices", () => {
@@ -88,7 +90,9 @@ describe("US public index copy", () => {
     expect(usCourses).toHaveLength(2);
     for (const course of usCourses) {
       expect(body).toContain(`href="${SITE_URL}${course.quizPath}">${course.displayName}</a>`);
-      expect(body).toContain(formatCad(course.priceCAD));
+      // Dedicated US courses are priced natively in USD.
+      const label = course.currency === "usd" ? `US$${(course.priceCAD / 100).toFixed(0)}` : formatCad(course.priceCAD);
+      expect(body).toContain(label);
     }
     expect(body).toContain("WPI Class 1 Need-to-Know Criteria in US customary units");
     const classOneSection = body.slice(0, body.indexOf("<h2>Texas Class D Water</h2>"));

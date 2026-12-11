@@ -44,6 +44,15 @@ import {
   TEAMS_ALL_ACCESS_PRICE_CENTS,
 } from "../shared/pricingCatalogue";
 import { INDIVIDUAL_REFUND_SUMMARY, REFUND_CONTACT_EMAIL, TEAM_REFUND_SUMMARY } from "../shared/refundPolicy";
+
+/** Currency-aware price label for a course SEO page (US products sell in USD). */
+function formatCoursePrice(course: { priceCAD: number; currency: "cad" | "usd" }): string {
+  return course.currency === "usd" ? `US$${(course.priceCAD / 100).toFixed(0)}` : formatCad(course.priceCAD);
+}
+/** ISO currency code for structured data. */
+function courseCurrencyCode(course: { currency: "cad" | "usd" }): string {
+  return course.currency === "usd" ? "USD" : "CAD";
+}
 import {
   EQUIPMENT_REGISTRY,
   type EquipmentDefinition,
@@ -710,7 +719,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Use topic-based practice and explanations, flashcards, formula references, timed mock exams, and progress tracking. Active course-pass holders can use the AI Tutor for concepts and calculations. Practice scores and mock exams are study tools, not a guarantee of an exam result or an exact copy of your state's test.</p>
 
       <h2>Free Preview and Individual Exam Passes</h2>
-      <p>Review the selected course's free preview and access details before purchasing. An Individual Exam Pass is for one named learner, one selected course, and 12 months of access from successful payment. Prices are in Canadian dollars (CAD); applicable taxes are added at checkout. <a href="${SITE_URL}/pricing">Review current pricing</a>.</p>
+      <p>Review the selected course's free preview and access details before purchasing. An Individual Exam Pass is for one named learner, one selected course, and 12 months of access from successful payment. Dedicated US courses are priced in US dollars (USD); the shared WPI catalogue is priced in Canadian dollars (CAD). Applicable taxes are added at checkout. <a href="${SITE_URL}/pricing">Review current pricing</a>.</p>
 
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. The authority's current documents control. Confirm your exam version, passing score, and registration rules with that authority.</p>
@@ -735,7 +744,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCad(course.priceCAD)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
+      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
 
       <h2>Texas Class D Water</h2>
       <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> before purchasing.</p>
@@ -747,8 +756,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Review the Course Before Purchasing</h2>
       <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support for active course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
-      <h2>Individual Access and CAD Pricing</h2>
-      <p>Each Individual Exam Pass is for one named learner and one selected course. Prices are in Canadian dollars (CAD); applicable taxes are added at checkout. <a href="${SITE_URL}/pricing">Review pricing and access terms</a>.</p>
+      <h2>Individual Access and Pricing</h2>
+      <p>Each Individual Exam Pass is for one named learner and one selected course. Our dedicated US courses are priced in US dollars (USD); the shared WPI catalogue is priced in Canadian dollars (CAD). Applicable taxes are added at checkout. <a href="${SITE_URL}/pricing">Review pricing and access terms</a>.</p>
 
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. Your certifying authority controls eligibility, exam content, permitted references, and certification. The authority's current documents control.</p>
@@ -782,7 +791,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. Certification decisions belong to the authority, not Echelon.</p>
 
-      <p><a href="${SITE_URL}/us">Return to the US overview</a> or <a href="${SITE_URL}/pricing">review Individual Exam Pass terms and Canadian dollar (CAD) pricing</a>.</p>
+      <p><a href="${SITE_URL}/us">Return to the US overview</a> or <a href="${SITE_URL}/pricing">review Individual Exam Pass terms and pricing</a>.</p>
     `,
   },
 ];
@@ -829,7 +838,7 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
       <h2>Confirm the Current Certification Requirements</h2>
       <p>${escapeHtml(page.frameworkNote)} <a href="${page.authorityUrl}">Visit ${escapeHtml(page.authorityName)}</a>.</p>
       <h2>${escapeHtml(page.name)} Operator Exam-Prep Courses</h2>
-      <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCad(course.priceCAD)} with 12 months of access from successful payment</li>`).join("")}</ul>
+      <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCoursePrice(course)} with 12 months of access from successful payment</li>`).join("")}</ul>
       <h2>Independent Preparation Provider</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or any provincial certifying authority. The authority's current documents control.</p>
     `,
@@ -860,7 +869,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       offers: {
         "@type": "Offer",
         price: (course.priceCAD / 100).toFixed(0),
-        priceCurrency: "CAD",
+        priceCurrency: courseCurrencyCode(course),
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/pricing`,
       },
@@ -870,7 +879,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
-      <p>${formatCad(course.priceCAD)} CAD for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
+      <p>${formatCoursePrice(course)} ${courseCurrencyCode(course)} for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
       <p><a href="${SITE_URL}${course.quizPath}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
