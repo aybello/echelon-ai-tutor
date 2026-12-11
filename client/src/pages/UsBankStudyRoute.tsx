@@ -38,6 +38,8 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     productKey={courseKey}
     practicePath={course.quizPath}
     practiceLabel={course.shortName}
+    formulaPath={course.formulaPath ?? undefined}
+    formulaLabel={course.formulaPath ? "Formula sheet" : undefined}
     currentPath={course.mockExamPath}
     infoLine={`Echelon practice settings only: 100 questions, 3 hours, 70% practice target. Not ${bank.stateName} exam requirements. Full course-pass sales are not available yet.`}
     stream={course.track === "wastewater-collection" ? "wastewater" : "water"}
