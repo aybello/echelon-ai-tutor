@@ -17,7 +17,7 @@ describe("admin native currency totals", () => {
           const result = fields.cnt ? [{ cnt: 0, avg: 0 }]
             : entry.table === purchases && fields.totalUSD ? [{ total: 4900, totalUSD: 12900 }]
             : entry.table === subscriptions ? [{ total: 2000 }]
-            : entry.table === teamFlexOrders ? [{ amountCents: 9900, stripeId: "pi_team", managerEmail: "manager@real-utility.ca", licences: 1 }]
+            : entry.table === teamFlexOrders ? [{ amountCents: 9900, stripeId: "pi_team", managerEmail: "manager@echelon.test", licences: 1 }]
             : [];
           return Promise.resolve(result).then(resolve, reject);
         } };
@@ -25,7 +25,8 @@ describe("admin native currency totals", () => {
     } });
     const caller = adminRouter.createCaller({ req: {} as never, res: {} as never, user: { id: 1, role: "admin" } as never, studentEmail: null });
     const stats = await caller.stats();
-    expect(stats.totalRevenueCAD).toBe(168);
+    expect(stats.totalRevenueCAD).toBe(69);
+    expect(stats.revenueBreakdown.teamFlexGrossCAD).toBe(0);
     expect(stats.totalRevenueUSD).toBe(129);
     expect(stats.revenueBreakdown.purchasesCAD).toBe(49);
     const query = observed.find(entry => entry.fields.totalUSD)!;

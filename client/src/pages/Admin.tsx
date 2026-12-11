@@ -1393,7 +1393,7 @@ export default function Admin() {
                   ))}
                 </div>
               )}
-              <p style={{ color: "#64748B", fontSize: 11, marginTop: 12 }}>US dollar individual course payments are shown separately and are not converted or added to Canadian dollar totals. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
+              <p style={{ color: "#64748B", fontSize: 11, marginTop: 12 }}>Native-USD state-bank orders are shown separately and are not converted or added to Canadian dollar totals. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
             </section>
             <section aria-label="Team Flex order ledger" style={{ padding: "18px 20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
