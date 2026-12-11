@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, statSync, rmSync, chmodSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, statSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ACTOR, ROOT, RELEASE_KEY, COLUMNS, digest, loadPackage, validateRows } from './lib/usStateActivation.mjs';
@@ -50,6 +50,18 @@ test('additive commit verifies source IDs, snapshots, attribution, counts and re
   const db=new FakeDb(),phases=[];const result=await transact(db,sample(),{beforeCommit:async receipt=>{assert.equal(db.committed,false);phases.push(receipt.phase);if(receipt.phase==='empty-target-baseline')assert.equal(db.rows.length,0);}});
   assert.equal(result.rows,2);assert.equal(db.committed,true);assert.deepEqual(phases,['empty-target-baseline','verified-before-commit']);assert(db.rows.every(r=>r.reviewStatus==='approved'&&r.reviewedBy===ACTOR));assert.equal(JSON.parse(db.snapshots[0].payload).sourceItemId,'SOURCE-1');assert(db.sql.every(s=>!/^\s*(UPDATE|DELETE|REPLACE|ALTER|DROP)/i.test(s)));assert(db.sql.at(-1).includes('RELEASE_LOCK'));
 });
+test('verified durable receipt binds the exact UTC epoch before any COMMIT attempt',async()=>{
+  const db=new FakeDb();db.failCommit=true;let verified;
+  await assert.rejects(transact(db,sample(),{beforeCommit:receipt=>{
+    if(receipt.phase!=='verified-before-commit')return;
+    verified=receipt;assert.equal(db.sql.includes('COMMIT'),false);
+    assert(Number.isInteger(receipt.reviewedEpoch));
+    assert.equal(receipt.reviewedAt,new Date(receipt.reviewedEpoch*1000).toISOString());
+    for(const row of db.rows)assert.equal(row.reviewedAt.getTime(),receipt.reviewedEpoch*1000);
+    for(const snapshot of db.snapshots)assert.equal(JSON.parse(snapshot.payload).inserted.reviewedAt,receipt.reviewedAt);
+  }}),error=>error.commitOutcome==='unknown');
+  assert(verified);assert.equal(db.rolledBack,false);
+});
 for(const failure of ['baseline','snapshot','readback','outside','receipt']) test(`failure ${failure} rolls back all writes and releases lock`,async()=>{
   const db=new FakeDb();db.failSnapshot=failure==='snapshot';db.corrupt=failure==='readback';db.outsideChanges=failure==='outside';await assert.rejects(transact(db,sample(),{beforeCommit:async r=>{if((failure==='baseline'&&r.phase==='empty-target-baseline')||(failure==='receipt'&&r.phase==='verified-before-commit'))throw new Error('durability failure');}}));assert.equal(db.committed,false);assert.equal(db.rolledBack,true);assert.equal(db.rows.length,0);assert(db.sql.at(-1).includes('RELEASE_LOCK'));
 });
@@ -79,4 +91,13 @@ test('evidence directory must be pre-existing and private',()=>{
     assert.throws(()=>privateDirectory(join(dir,'missing')));chmodSync(dir,0o755);assert.throws(()=>privateDirectory(dir));
     chmodSync(dir,0o700);privateDirectory(dir);
   }finally{rmSync(dir,{recursive:true});}
+});
+test('private leaf beneath an untrusted writable ancestor is rejected',()=>{
+  const parent=mkdtempSync(join(tmpdir(),'activation-parent-')),leaf=join(parent,'private');
+  try{
+    mkdirSync(leaf,{mode:0o700});chmodSync(parent,0o777);
+    assert.throws(()=>privateDirectory(leaf),/ancestor/i);
+    chmodSync(parent,0o770);assert.throws(()=>privateDirectory(leaf),/ancestor/i);
+    chmodSync(parent,0o700);privateDirectory(leaf);
+  }finally{chmodSync(parent,0o700);rmSync(parent,{recursive:true});}
 });

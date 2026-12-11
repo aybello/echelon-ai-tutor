@@ -11,6 +11,9 @@ export function privateDirectory(directory) {
   assert(stat.isDirectory() && stat.uid===process.getuid() && (stat.mode&0o777)===0o700,'Evidence directory must already exist, be owner-owned and mode 0700');
   // Flush the existing directory entry through every ancestor, not only the leaf.
   for(let path=directory;;path=dirname(path)) {
+    const ancestor=lstatSync(path),trustedOwner=ancestor.uid===0||ancestor.uid===process.getuid();
+    const protectedStickyRoot=ancestor.uid===0&&(ancestor.mode&0o1000)!==0&&(ancestor.mode&0o002)!==0;
+    assert(ancestor.isDirectory()&&!ancestor.isSymbolicLink()&&trustedOwner&&((ancestor.mode&0o022)===0||protectedStickyRoot),'Unsafe evidence directory ancestor');
     const fd=openSync(path,'r');try {fsyncSync(fd);}finally {closeSync(fd);}
     if(dirname(path)===path)break;
   }
@@ -108,7 +111,7 @@ export async function transact(connection,pkg,{beforeCommit}={}) {
     verifyMeta(pkg,await metadata(connection,keys,true));verifySnapshots(pkg,stored,await snapshots(connection,true));
     assert(digest(await outside(connection,keys,true))===digest(baseline),'Outside-bank inventory changed');
     const crosswalk=pkg.banks.flatMap(bank=>bank.crosswalk.map(item=>({...item,bankKey:bank.key,databaseId:stored.get(bank.key).find(row=>row.questionNum===item.questionNum).id})));
-    result={mode:'publish',packageSha256,rows:pkg.total,banks:keys.length,reviewAttribution:ACTOR,outside:baseline,crosswalk};
+    result={mode:'publish',packageSha256,rows:pkg.total,banks:keys.length,reviewAttribution:ACTOR,reviewedAt:reviewedAt.toISOString(),reviewedEpoch:reviewedAt.getTime()/1000,outside:baseline,crosswalk};
     await beforeCommit({phase:'verified-before-commit',...result});
     commitAttempted=true;await connection.commit();committed=true;
   } catch(cause) {
