@@ -343,6 +343,7 @@ function Router() {
         <Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>
         <Route path={"/us/mock/:courseKey"}>{() => <UsBankStudyRoute tool="mock" />}</Route>
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>
+        <Route path={"/us/games/:courseKey"}>{() => <UsBankStudyRoute tool="games" />}</Route>
         <Route path={"/us/formula/:courseKey"} component={UsFormulaSheet} />
         <Route path={"/us-class1-water"} component={UsClass1WaterQuiz} />
         <Route path={"/us-class1-water-mock"} component={UsClass1WaterMockExam} />
