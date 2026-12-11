@@ -1,0 +1,83 @@
+{
+  "version": "2026-11-16-v1-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "fl-water-distribution-l3",
+  "state": "FL",
+  "stream": "water-distribution",
+  "label": "Florida Water Distribution System Operator, Level 3 (DEP)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Florida Department of Environmental Protection Water Distribution System Operator Level 3 examination. Original items in US units, written at general-practice depth from the subject areas DEP publishes for the exam. DEP does not publish weights or objectives, so this is not an official blueprint and carries no Florida-specific legal limits.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "051d9880e1eb2d453bab5ac51acc9ba3e2b326e1fbdb1cc582a264776a3bd15f",
+  "modules": {
+    "Disinfection": 56,
+    "Install equipment": 47,
+    "Maintain equipment": 43,
+    "Evaluating equipment operation": 12,
+    "Operate equipment": 34,
+    "System design": 50,
+    "System inspection": 37,
+    "Water quality": 40,
+    "Administrative duties": 28,
+    "Drinking water regulations": 37,
+    "Perform safety and security procedures": 41,
+    "Math": 75
+  },
+  "difficulty": {
+    "easy": 91,
+    "medium": 369,
+    "hard": 40
+  },
+  "topics": {
+    "Residuals, free and total chlorine, and demand": 26,
+    "Disinfecting mains, tanks and wells; chlorine hazards": 5,
+    "Valves, hydrants and service connections": 7,
+    "Pipe laying, backfill and testing a new main": 27,
+    "Valves and hydrants": 4,
+    "Meters, pumps and records": 35,
+    "Chemical feed, tools and cathodic protection": 4,
+    "Judging normal and abnormal operation": 12,
+    "Valves, hydrants, pumps and booster stations": 19,
+    "Backflow, SCADA and emergency power": 3,
+    "Layouts, zones, storage, pipe and valves": 25,
+    "Hydrants, valves, meters, tanks, backflow and records": 37,
+    "Complaints, water age, flushing, sampling, residual, corrosion": 40,
+    "Records, work orders, inventory, reporting and communication": 28,
+    "Federal and state roles, standards, monitoring, notices": 37,
+    "PPE, excavations, confined spaces, chlorine, security, response awareness": 41,
+    "Unit conversions": 12,
+    "Area and volume": 25,
+    "Flow and velocity": 24,
+    "Pressure, percent, ratios and averages": 14,
+    "Chlorine dose, volume and demand calculations": 25,
+    "Trench volume, quantities and thrust blocks": 13,
+    "Pump flow, pressure from elevation and run time": 12,
+    "Pressure from elevation, head, tank volume and fill time, flow and velocity": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.10285714285714286,
+      "shortestRate": 0.02857142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
