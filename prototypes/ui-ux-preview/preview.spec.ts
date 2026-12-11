@@ -505,6 +505,7 @@ test("admin overview is compact with unchanged summary values and closed reports
   await page.goto("/#/admin");
   const summary = page.getByRole("region", {name:"Business summary"});
   await expect(summary).toContainText("CA$1980.00");
+  await expect(summary).toContainText("US$0.00");
   await expect(summary).toContainText("CA$400.00");
   await expect(summary).toContainText("1 · CA$179.00");
   await expect(summary).toContainText("66.7%");

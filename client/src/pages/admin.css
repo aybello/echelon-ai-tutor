@@ -417,6 +417,7 @@
 .admin-simplified .admin-summary-metric + .admin-summary-metric { border-left: 1px solid var(--admin-border); }
 .admin-simplified .admin-summary-metric h2 { color: #475569; font: 600 14px/1.4 "Source Sans 3", sans-serif; margin: 0 0 10px; }
 .admin-simplified .admin-summary-metric > strong { color: #000; display: block; font: 800 clamp(19px, 1.6vw, 24px)/1.35 Manrope, sans-serif; overflow-wrap: anywhere; }
+.admin-simplified .admin-summary-metric > p { font-size: 13px; line-height: 1.5; margin: 8px 0 0; }
 .admin-simplified .admin-metric-definition { color: #475569; font-size: 13px; line-height: 1.5; margin-top: 12px; }
 .admin-simplified .admin-metric-definition > summary { color: #1757b8; cursor: pointer; padding-block: 5px; }
 .admin-simplified .admin-metric-definition p { margin: 8px 0; }
