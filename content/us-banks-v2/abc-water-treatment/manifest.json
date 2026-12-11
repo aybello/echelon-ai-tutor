@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "abc-water-treatment",
+  "state": "US",
+  "stream": "water-treatment",
+  "label": "WPI/ABC Water Treatment Operator (multi-state reference)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the WPI/ABC Water Treatment Operator (multi-state reference), aligned to the WPI/ABC Need-to-Know task domains and general operator practice. A multi-state reference bank for the states that administer the standardized WPI/ABC exam; it does not contain any specific state rules. Not an official WPI/ABC exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "0008a6fd1ce39a25f0df5125db2e9144ece9220d847048d2d2bc7d27ea0ab63a",
+  "modules": {
+    "WPI/ABC program overview": 30,
+    "Source water and water quality": 43,
+    "Coagulation, flocculation and sedimentation": 63,
+    "Filtration": 63,
+    "Disinfection and CT": 70,
+    "Corrosion control, fluoridation and softening": 51,
+    "Iron, manganese and specialized treatment": 42,
+    "Chemical feed and process control": 55,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 29,
+    "Safety": 23
+  },
+  "difficulty": {
+    "easy": 104,
+    "medium": 332,
+    "hard": 64
+  },
+  "topics": {
+    "WPI/ABC program overview": 30,
+    "Source water and water quality": 35,
+    "Coagulation, flocculation and sedimentation": 39,
+    "Filtration": 39,
+    "Disinfection and CT": 42,
+    "Corrosion control, fluoridation and softening": 31,
+    "Iron, manganese and specialized treatment": 28,
+    "Chemical feed and process control": 31,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 21,
+    "Safety": 23,
+    "Source water and water quality calculations": 8,
+    "Coagulation, flocculation and sedimentation calculations": 24,
+    "Filtration calculations": 24,
+    "Disinfection and CT calculations": 28,
+    "Corrosion control, fluoridation and softening calculations": 20,
+    "Iron, manganese and specialized treatment calculations": 14,
+    "Chemical feed and process control calculations": 24,
+    "Laboratory calculations": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.32285714285714284,
+      "shortestRate": 0.13428571428571429,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
