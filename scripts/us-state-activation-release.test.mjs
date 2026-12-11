@@ -1,26 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, statSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, statSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ACTOR, ROOT, RELEASE_KEY, COLUMNS, digest, loadPackage, validateRows } from './lib/usStateActivation.mjs';
-import { preflight, privateWrite, transact } from './us-state-activation-release.mjs';
+import { preflight, privateDirectory, privateWrite, transact } from './us-state-activation-release.mjs';
 function sample() {
   const rows=[1,2].map(questionNum=>Object.fromEntries(COLUMNS.map(k=>[k,k==='bankKey'?'test-bank':k==='questionNum'?questionNum:k==='correctIndex'?0:k==='options'?'["A","B","C","D"]':k==='steps'?null:`value-${k}-${questionNum}`])));
   const bank={key:'test-bank',count:2,modules:rows.map(r=>r.module),rows,payloadSha256:digest(rows),crosswalk:rows.map(r=>({itemId:`SOURCE-${r.questionNum}`,questionNum:r.questionNum,payloadSha256:digest(r)}))};
   const payload={releaseKey:RELEASE_KEY,reviewAttribution:ACTOR,total:2,banks:[bank]};return {...payload,packageSha256:digest(payload)};
 }
 class FakeDb {
-  rows=[];meta=[];snapshots=[];sql=[];committed=false;rolledBack=false;outsideChanges=false;corrupt=false;locked=true;failSnapshot=false;
+  rows=[];meta=[];snapshots=[];sql=[];committed=false;rolledBack=false;outsideChanges=false;corrupt=false;locked=true;failSnapshot=false;failCommit=false;failUnlock=false;failRollback=false;
   async beginTransaction(){this.sql.push('BEGIN');}
-  async commit(){this.sql.push('COMMIT');this.committed=true;}
-  async rollback(){this.sql.push('ROLLBACK');this.rows=[];this.meta=[];this.snapshots=[];this.rolledBack=true;}
+  async commit(){this.sql.push('COMMIT');this.committed=true;if(this.failCommit)throw new Error('commit reply lost');}
+  async rollback(){this.sql.push('ROLLBACK');if(this.failRollback)throw new Error('rollback failed');this.rows=[];this.meta=[];this.snapshots=[];this.rolledBack=true;}
   async execute(sql,args=[]){
     this.sql.push(sql);
     if(sql.includes('GET_LOCK'))return [[{acquired:this.locked?1:0}]];
-    if(sql.includes('RELEASE_LOCK'))return [[{released:1}]];
-    if(sql.includes('NOT IN'))return [sql.includes('FROM questions')?[{bankKey:'other',reviewStatus:'approved',n:this.outsideChanges&&this.rows.length?2:1}]:[{bankKey:'other',totalQuestions:1}]];
-    if(sql.startsWith('SELECT id,'))return [this.rows.filter(r=>r.bankKey===args[0]).map(r=>({...r,...(this.corrupt?{question:'corrupted'}:{})}))];
+    if(sql.includes('RELEASE_LOCK')){if(this.failUnlock)throw new Error('unlock failed');return [[{released:1}]];}
+    if(sql.startsWith('SET SESSION'))return [{affectedRows:0}];
+    if(sql.includes('@@session.time_zone'))return [[{timeZone:'+00:00',isolationLevel:'REPEATABLE-READ'}]];
+    if(sql.includes('NOT IN'))return [sql.includes('FROM questions')?[{id:1,bankKey:'other',reviewStatus:'approved'},...(this.outsideChanges&&this.rows.length&&sql.includes('LOCK IN SHARE MODE')?[{id:2,bankKey:'other',reviewStatus:'approved'}]:[])]:[{bankKey:'other',totalQuestions:1}]];
+    if(sql.startsWith('SELECT id,'))return [this.rows.filter(r=>r.bankKey===args[0]).map(r=>({...r,reviewedEpoch:r.reviewedAt?.getTime()/1000,...(this.corrupt?{question:'corrupted'}:{})}))];
     if(sql.startsWith('SELECT * FROM question_bank_meta'))return [this.meta];
     if(sql.startsWith('SELECT questionId'))return [this.snapshots];
     if(sql.startsWith('INSERT INTO questions ')){
@@ -57,3 +59,24 @@ test('nonempty targets, unavailable lock and mutated package refuse publication'
   const mutated=sample();mutated.banks[0].rows[0].question='altered';const clean=new FakeDb();await assert.rejects(transact(clean,mutated,{beforeCommit:()=>{}}));assert.equal(clean.sql.length,0);
 });
 test('private artifacts are exclusive mode 0600 and cannot overwrite evidence',()=>{const dir=mkdtempSync(join(tmpdir(),'activation-test-'));try{const file=join(dir,'receipt.json');privateWrite(file,{ok:true});assert.equal(statSync(file).mode&0o777,0o600);assert.throws(()=>privateWrite(file,{ok:false}));}finally{rmSync(dir,{recursive:true});}});
+test('unknown commit does not rollback and cleanup cannot mask original error',async()=>{
+  const db=new FakeDb();db.failCommit=true;db.failUnlock=true;
+  await assert.rejects(transact(db,sample(),{beforeCommit:()=>{}}),error=>error.message==='commit reply lost'&&error.commitOutcome==='unknown'&&error.cleanupErrors[0]==='unlock: unlock failed');
+  assert.equal(db.committed,true);assert.equal(db.rolledBack,false);assert(!db.sql.includes('ROLLBACK'));
+});
+test('acknowledged commit survives unlock failure and retains committed result',async()=>{
+  const db=new FakeDb();db.failUnlock=true;const result=await transact(db,sample(),{beforeCommit:()=>{}});
+  assert.equal(result.commitOutcome,'acknowledged');assert.deepEqual(result.cleanupErrors,['unlock: unlock failed']);
+  assert(db.sql.indexOf("SET SESSION time_zone = '+00:00'")<db.sql.indexOf('BEGIN'));
+  assert(db.sql.some(sql=>sql.includes('NOT IN')&&sql.includes('LOCK IN SHARE MODE')));
+});
+test('rollback cleanup failure preserves original insertion error',async()=>{
+  const db=new FakeDb();db.failSnapshot=true;db.failRollback=true;
+  await assert.rejects(transact(db,sample(),{beforeCommit:()=>{}}),error=>error.message==='snapshot failure'&&error.commitOutcome==='not-attempted'&&error.cleanupErrors[0]==='rollback: rollback failed');
+});
+test('evidence directory must be pre-existing and private',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'activation-dir-'));try{
+    assert.throws(()=>privateDirectory(join(dir,'missing')));chmodSync(dir,0o755);assert.throws(()=>privateDirectory(dir));
+    chmodSync(dir,0o700);privateDirectory(dir);
+  }finally{rmSync(dir,{recursive:true});}
+});

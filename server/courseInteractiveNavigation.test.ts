@@ -5,6 +5,7 @@ import { classifyAppRoute } from "../shared/appRoutes";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "../shared/novaScotiaPreparation";
 import { PENNSYLVANIA_BANKS, statePracticeBank } from "../shared/pennsylvaniaBanks";
+import { getStateByCode } from "../shared/usExamRouting";
 
 const app = readFileSync("client/src/App.tsx", "utf8");
 const shell = readFileSync("client/src/components/QuizShell.tsx", "utf8");
@@ -62,13 +63,14 @@ describe("course-specific interactive navigation", () => {
   ])("keeps the %s preview gate copy and return link in its own state", (courseKey, stateName, href) => {
     const bank = statePracticeBank(courseKey)!;
     expect(bank.stateName).toBe(stateName);
-    expect(`/us/states/${bank.stateName.toLowerCase()}`).toBe(href);
+    expect(`/us/states/${getStateByCode(bank.stateCode)!.slug}`).toBe(href);
     const quiz = readFileSync("client/src/pages/UsBankQuiz.tsx", "utf8");
     expect(quiz).toContain("const bank = statePracticeBank(courseKey)!");
     const gate = quiz.slice(quiz.indexOf("gate={"));
     expect(gate).toContain("session.trialDone && !session.trialUnlocked");
     expect(gate).toContain("Full {bank.stateName} course-pass sales are not available yet. No other state or Canadian pass unlocks this course.");
-    expect(gate).toContain('<a href={`/us/states/${bank.stateName.toLowerCase()}`}>Back to {bank.stateName} preparation</a>');
+    expect(gate).toContain('href={state ? `/us/states/${state.slug}` : "/us/courses"}');
+    expect(gate).not.toContain('bank.stateName.toLowerCase()');
     expect(gate).not.toMatch(/Pennsylvania|pennsylvania|Florida|florida/);
   });
 

@@ -36,9 +36,11 @@ export function calculate(expression) {
 export const fmt = (value, places) => Number(value).toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places });
 
 /** Read both source files. Returns the raw rows and any format problems; never throws on a bad line. */
-export function parseSources(config) {
+export function parseSources(config, sourceFiles) {
   const raw = [], problems = [];
-  const read = file => existsSync(`${banksRoot}${config.id}/source/${file}`) ? readFileSync(`${banksRoot}${config.id}/source/${file}`, 'utf8').split(/\r?\n/) : [];
+  const read = file => sourceFiles !== undefined
+    ? String(sourceFiles[file] ?? '').split(/\r?\n/)
+    : existsSync(`${banksRoot}${config.id}/source/${file}`) ? readFileSync(`${banksRoot}${config.id}/source/${file}`, 'utf8').split(/\r?\n/) : [];
   for (const [file, calc] of [['conceptual.txt', false], ['calculations.txt', true]]) {
     let module, source, topic;
     read(file).forEach((line, n) => {
@@ -82,8 +84,8 @@ export function parseSources(config) {
   return { raw, problems };
 }
 
-export function buildBank(config) {
-  const { raw, problems } = parseSources(config);
+export function buildBank(config, sourceFiles) {
+  const { raw, problems } = parseSources(config, sourceFiles);
   if (problems.length) throw new Error(`Source problems:\n${problems.join('\n')}`);
   // Answer positions are balanced in blocks of four, and each block depends only on its own number. Adding
   // questions at the end of the source files therefore never changes the position of an existing answer.
@@ -106,8 +108,8 @@ export function buildBank(config) {
 }
 
 /** Source-level checks that do not need the whole bank: use these while writing. */
-export function lintSources(config) {
-  const { raw, problems } = parseSources(config);
+export function lintSources(config, sourceFiles) {
+  const { raw, problems } = parseSources(config, sourceFiles);
   let longest = 0, shortest = 0, conceptual = 0;
   const stems = new Map();
   for (const r of raw) {
