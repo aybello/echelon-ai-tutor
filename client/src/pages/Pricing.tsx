@@ -15,7 +15,7 @@ import CheckoutContactModal from "@/components/CheckoutContactModal";
 import NotifyModal from "@/components/NotifyModal";
 import LandingNav from "@/components/LandingNav";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
-import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
+import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice } from "@shared/products";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
@@ -32,6 +32,16 @@ import {
 /** Helper: get the canonical CAD price from shared/products.ts by product key */
 function sharedPrice(key: string): number {
   return SHARED_PRODUCTS.find(p => p.key === key)?.priceCAD ?? 0;
+}
+
+/**
+ * Currency-aware price label from the shared catalogue (e.g. "US$129" for the
+ * US products, "CA$149" otherwise). Falls back to CAD formatting of the card's
+ * own price if the key is not in the shared catalogue.
+ */
+function priceLabel(key: string, fallbackCents: number): string {
+  const shared = SHARED_PRODUCTS.find(p => p.key === key);
+  return shared ? formatProductPrice(shared) : `CA$${(fallbackCents / 100).toFixed(0)}`;
 }
 
 type SubscriptionTier = "class1" | "class2" | "class3" | "class4" | "all-access";
@@ -1622,7 +1632,7 @@ export default function Pricing() {
                 >
                   <option value="">Choose your Course Pass…</option>
                   {relevantIndividualProducts.map(product => (
-                    <option key={product.key} value={product.key}>{product.shortName} — CA${(product.priceCAD / 100).toFixed(0)}</option>
+                    <option key={product.key} value={product.key}>{product.shortName} — {priceLabel(product.key, product.priceCAD)}</option>
                   ))}
                 </select>
                 <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.</p>
@@ -2086,7 +2096,7 @@ function ProductCard({
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
             <span style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", lineHeight: 1 }}>
-              {`CA$${(product.priceCAD / 100).toFixed(0)}`}
+              {priceLabel(product.key, product.priceCAD)}
             </span>
             {product.available && (
               <span style={{

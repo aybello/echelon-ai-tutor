@@ -44,16 +44,16 @@ export const LEGACY_INDIVIDUAL_USD_PRICES: Readonly<Record<string, number>> = {
 };
 
 /**
- * Products added after the CAD-only cutover. They were never offered in USD, so
- * no historical USD Checkout Session can exist for them and they must stay out
- * of the allowlist above. Naming them keeps the coverage contract exact instead
- * of loosening it.
+ * Products added after the CAD-only cutover that are sold in CAD. They were
+ * never offered in USD, so no historical USD Checkout Session can exist for
+ * them and they must stay out of the allowlist above. Naming them keeps the
+ * coverage contract exact instead of loosening it.
+ *
+ * The former US WPI entries (us-class1-water, us-class1-water-dist,
+ * us-texas-class-d-water) have since moved to native USD pricing, so they are
+ * no longer CAD-only; they are validated as native-USD products instead.
  */
-export const POST_CUTOVER_CAD_ONLY_PRODUCTS: readonly string[] = [
-  "us-class1-water",
-  "us-class1-water-dist",
-  "us-texas-class-d-water",
-];
+export const POST_CUTOVER_CAD_ONLY_PRODUCTS: readonly string[] = [];
 
 export function legacyUsdSubtotalForProduct(productKey: string): number | undefined {
   return LEGACY_INDIVIDUAL_USD_PRICES[productKey];
