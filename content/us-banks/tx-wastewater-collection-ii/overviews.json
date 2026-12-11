@@ -1,0 +1,469 @@
+{
+ "Statutes and rules": {
+  "title": "Statutes and rules",
+  "intro": "This module covers Texas rules for discharge permits, monitoring reports, operator licensing, and collection system staffing. These rules help operators distinguish what the utility must report or authorize from what individual employees must qualify to do.",
+  "keyPoints": [
+   {
+    "heading": "Discharge authorization",
+    "body": "TCEQ administers the Texas Pollutant Discharge Elimination System (TPDES) under delegated authority from the federal National Pollutant Discharge Elimination System (NPDES). An easement grants property access but does not authorize a discharge to waters of the United States; the utility still needs coverage under the applicable discharge permit."
+   },
+   {
+    "heading": "Monitoring reports",
+    "body": "The permittee uses a discharge monitoring report to submit the effluent results required by its permit. Collecting the self-monitoring data and reporting the results are separate responsibilities."
+   },
+   {
+    "heading": "Initial Class II licensing",
+    "body": "Passing the Class II wastewater collection exam does not by itself qualify an applicant for a license. The applicant must also meet both the general licensing requirements and the Class II requirements."
+   },
+   {
+    "heading": "Education credit",
+    "body": "Sixteen eligible semester hours may substitute for six months of experience even without a completed degree, subject to the Class II substitution cap. This credit applies to experience and does not replace the exam or other licensing requirements."
+   },
+   {
+    "heading": "Staffing and assigned duties",
+    "body": "After consolidation, evaluate staffing against TCEQ requirements for the combined system's category, not either former system's category. To determine whether an employee needs a license, check the rules that apply to the assigned duties rather than relying on the job title."
+   }
+  ],
+  "examTips": [
+   "For a delegated Texas discharge permit, pair TCEQ with TPDES.",
+   "When asked how effluent results are submitted, look for the discharge monitoring report.",
+   "Use the system category for staffing questions and the assigned duties for individual licensing questions."
+  ]
+ },
+ "Design criteria": {
+  "title": "Design criteria",
+  "intro": "Collection system design affects how well sewers protect drinking water, handle loads, and hold up to routine use. Operators reviewing plans can spot issues that may complicate cleaning and inspection or require a design revision.",
+  "keyPoints": [
+   {
+    "heading": "Texas design authority",
+    "body": "Consult TCEQ sewerage system design criteria in 30 TAC Chapter 217 for gravity sewers and lift stations. Operator licensing rules and effluent standards serve different purposes and are not substitutes for facility design criteria."
+   },
+   {
+    "heading": "Drinking water protection",
+    "body": "Separation limits the risk that sewage from a leak will enter a compromised drinking water main, especially when water pressure drops. If field elevations show less crossing clearance than the approved plans require, refer the conflict to the designer for an approved crossing detail before work proceeds at that location."
+   },
+   {
+    "heading": "Maintenance access",
+    "body": "A manhole at a sharp change in sewer alignment gives crews direct access to the straight pipe runs on both sides of the turn. That access makes cleaning and camera inspection easier."
+   },
+   {
+    "heading": "Pressure rating and soil support",
+    "body": "Use the published working pressure rating to judge whether force-main pipe can withstand sustained internal pressure. Ring stiffness describes resistance to deflection under external loads, not pressure capacity. Even a stiff flexible pipe relies on compacted soil along its lower sides to limit flattening under soil and traffic loads."
+   },
+   {
+    "heading": "Sizing for early flows",
+    "body": "Peak capacity alone does not tell you how a gravity sewer will perform before future growth occurs. Compare flow depth and velocity at expected initial flows: a larger pipe can carry a shallower stream, making solids more likely to settle and increasing the cleaning burden."
+   }
+  ],
+  "examTips": [
+   "For sustained internal pressure, look for the working pressure rating, not ring stiffness.",
+   "If crossing clearance falls short of the approved plans, choose design review rather than a field substitution.",
+   "When a sewer is upsized for future growth, check depth and velocity at initial flows, not just peak capacity."
+  ]
+ },
+ "Wastewater characteristics": {
+  "title": "Wastewater characteristics",
+  "intro": "This module explains how detention time, temperature, turbulence, and dilution affect wastewater in a collection system. Recognizing these effects helps operators interpret gas readings, identify deposits and corrosion, and evaluate changes in BOD concentration.",
+  "keyPoints": [
+   {
+    "heading": "Detention and sulfide formation",
+    "body": "Warm wastewater held in a force main or wet well during low flow can lose oxygen as microorganisms consume it, favoring sulfide formation. At the same inflow, lower average wet-well storage shortens detention, but pump cycling must stay within acceptable limits. Ventilation does not shorten detention."
+   },
+   {
+    "heading": "Gas release and odor",
+    "body": "Turbulence at a discharge drop can release dissolved hydrogen sulfide into the air, so a high reading there does not show where the sulfide formed. Hydrogen sulfide can dull the sense of smell; a fading rotten-egg odor does not mean the air is safe. Use air monitoring, not odor, to assess the hazard."
+   },
+   {
+    "heading": "Crown corrosion",
+    "body": "Hydrogen sulfide released from wastewater can reach moist surfaces above the flow line. Microorganisms on those surfaces can convert it to sulfuric acid, which attacks concrete at the crown."
+   },
+   {
+    "heading": "Grease deposits",
+    "body": "Cooking fats, oils, and grease can stick to sewer walls as wastewater cools. A waxy deposit near the waterline that softens when warmed is consistent with grease buildup."
+   },
+   {
+    "heading": "Dilution and mixing",
+    "body": "Rain-related inflow and infiltration can raise flow while lowering conductivity and BOD concentration through dilution. A lower BOD concentration alone does not establish a lower daily BOD load. When two streams mix without losing BOD₅, the resulting concentration is a flow-weighted average."
+   }
+  ],
+  "examTips": [
+   "Distinguish where sulfide forms from where turbulence releases it into the air.",
+   "When flow rises and concentration falls, consider dilution before concluding that the daily load fell.",
+   "Weight each BOD₅ concentration by its branch flow and round only the final result."
+  ],
+  "formulaHint": "Mixed BOD₅ (mg/L) = Σ[branch flow (MGD) × branch BOD₅ (mg/L)] ÷ total flow (MGD), assuming complete mixing and no BOD₅ loss."
+ },
+ "Wastewater treatment": {
+  "title": "Wastewater treatment",
+  "intro": "This module explains what grit removal, primary settling, and biological treatment each remove. It also shows how collection system conditions can affect plant performance by changing the rate, strength, or condition of incoming wastewater.",
+  "keyPoints": [
+   {
+    "heading": "Grit removal",
+    "body": "Grit units capture dense inorganic particles such as sand and fine gravel at the headworks. Removing these particles early helps prevent wear on downstream equipment."
+   },
+   {
+    "heading": "Biological treatment",
+    "body": "Primary settling removes settleable solids but leaves dissolved biodegradable material in the water. Active microorganisms break down that dissolved material. In a trickling filter, the microorganisms grow as a film on the media and treat wastewater as it flows over them."
+   },
+   {
+    "heading": "Organic load and oxygen demand",
+    "body": "A higher five-day biochemical oxygen demand (BOD5) load means the biological process needs more oxygen to break down the incoming material. If flow stays constant, the increase in organic load alone does not change hydraulic loading or detention time."
+   },
+   {
+    "heading": "Flow peaks and equalization",
+    "body": "A short flow surge raises the primary clarifier overflow rate and can carry normally settleable solids over the outlet weirs, increasing effluent total suspended solids (TSS) even when influent TSS concentration is unchanged. Equalization stores part of the peak flow and releases it later at a steadier rate."
+   },
+   {
+    "heading": "Septic wastewater and sulfide",
+    "body": "During extended detention in a force main, wastewater can lose its available oxygen and become septic. Sulfate-reducing bacteria can then produce sulfide, and turbulence at the discharge can release hydrogen sulfide gas."
+   }
+  ],
+  "examTips": [
+   "Match the material to the process: grit removal for sand, settling for settleable solids, and biological treatment for dissolved biodegradable material.",
+   "Separate organic loading from hydraulic loading: higher BOD5 load raises oxygen demand, while higher flow can increase solids carryover.",
+   "Distinguish sulfide formation during detention from hydrogen sulfide release at a turbulent discharge."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how collection system operators recognize hazards and choose controls for routine work and emergencies. It emphasizes reassessing conditions when they change and knowing what your assigned role requires.",
+  "keyPoints": [
+   {
+    "heading": "Splash and chemical protection",
+    "body": "Wear splash goggles under a face shield when trapped wastewater could spray from a fitting. The shield protects the face but does not replace goggles, and side shields on safety glasses do not provide the same splash protection. For an unfamiliar chemical, consult its safety data sheet for hazards, exposure controls, protective equipment, and first-aid guidance."
+   },
+   {
+    "heading": "Generator exhaust",
+    "body": "Operate portable gasoline generators outdoors, away from doors and ventilation intakes. Carbon monoxide in the exhaust can build up indoors or enter through openings; an open door or running fan does not make indoor operation safe."
+   },
+   {
+    "heading": "Trench conditions after rain",
+    "body": "Rain can weaken trench soil or introduce water after an inspection. The designated competent person must reinspect the trench before workers reenter; the earlier inspection does not establish that current conditions are safe."
+   },
+   {
+    "heading": "Confined-space response and drills",
+    "body": "An attendant who lacks entry-rescue training or equipment should call the designated rescue service and stay outside the space. Entering without protection can create another casualty. A simulated emergency scored with a performance checklist shows whether trainees can recognize the emergency and carry out the attendant role under pressure."
+   },
+   {
+    "heading": "Stored pressure in jetting equipment",
+    "body": " A blockage can trap high-pressure water in a jetting hose even after the machine stops. Before inspecting the nozzle or a hose connection, the jetter must be shut down and the trapped pressure relieved."
+   }
+  ],
+  "examTips": [
+   "For liquid splash hazards, choose eye and face protection that work together.",
+   "When conditions change after an inspection, look for a fresh assessment before work resumes.",
+   "Match emergency actions to the worker’s assigned role, training, and equipment."
+  ]
+ },
+ "Traffic control devices": {
+  "title": "Traffic control devices",
+  "intro": "Temporary traffic control helps drivers and pedestrians navigate around sewer and manhole work. Operators need to know what each device does, how to check a setup against the approved plan, and which areas must stay clear.",
+  "keyPoints": [
+   {
+    "heading": "Advance warning and merging tapers",
+    "body": "Advance warning signs alert drivers to a lane closure before they reach the transition. An angled line of drums forms a merging taper that guides drivers into the open lane before the work area."
+   },
+   {
+    "heading": "Drum spacing",
+    "body": "Use the spacing specified for each part of the approved plan. If the taper requires closer spacing than the straight run, add drums in the taper to meet that requirement."
+   },
+   {
+    "heading": "Flagger and arrow board displays",
+    "body": "A flagger uses a hand-held STOP/SLOW paddle to tell approaching drivers to stop or proceed slowly during alternating one-way traffic. A non-directional flashing caution pattern warns of shoulder work without directing drivers to change lanes."
+   },
+   {
+    "heading": "Accessible pedestrian routes",
+    "body": "When a sidewalk closes, the temporary route needs a firm surface that accommodates wheelchairs and other mobility devices. Continuous cane-detectable edging helps people with low vision follow the route."
+   },
+   {
+    "heading": "Buffer space and staging",
+    "body": "The longitudinal buffer gives an errant driver room to recover before reaching the work area. Keep it clear and use the designated staging area for equipment."
+   }
+  ],
+  "examTips": [
+   "Distinguish advance warning signs, which give notice, from taper drums, which guide the merge.",
+   "Check taper and straight-run drum spacing separately against the approved plan.",
+   "On shoulder-work questions, look for a caution display rather than a directional arrow when the plan calls for no lane change."
+  ]
+ },
+ "Collection system facilities": {
+  "title": "Collection system facilities",
+  "intro": "This module covers how sewers, manholes, lift stations, and inverted siphons collect and convey wastewater. Knowing what each facility does helps operators trace flow and identify where to investigate a problem.",
+  "keyPoints": [
+   {
+    "heading": "Junction manholes",
+    "body": "A junction manhole provides access where gravity sewers meet, including where the downstream pipe turns. It lets operators inspect and maintain the connecting pipes."
+   },
+   {
+    "heading": "Service laterals and interceptors",
+    "body": "A service lateral carries wastewater from an individual property to the public main. If only one property backs up and the main is flowing freely, the lateral is a likely place to investigate. An interceptor collects flow from several trunk sewers and carries it toward treatment or a major pumping facility."
+   },
+   {
+    "heading": "Wet wells and force mains",
+    "body": "A lift station wet well receives incoming wastewater and stores it between pump cycles. The pumps supply the head that moves wastewater uphill through the discharge force main to a receiving gravity sewer."
+   },
+   {
+    "heading": "Inverted siphon flow",
+    "body": "An inverted siphon carries flow through a full pipe that dips beneath an obstacle and then rises. The difference between upstream and downstream wastewater levels provides the head to overcome flow losses without a pump."
+   },
+   {
+    "heading": "Low-flow barrels",
+    "body": "A smaller barrel carries ordinary dry-weather flow at a higher velocity than a larger barrel would at the same flow rate. That higher velocity helps keep solids moving, while a larger barrel comes into service as the inlet level rises."
+   }
+  ],
+  "examTips": [
+   "Use the scale of the flow to distinguish a single-property lateral from an interceptor that receives several trunk sewers.",
+   "Separate lift station storage from conveyance: the wet well holds inflow, and the force main carries pump discharge.",
+   "For an unpumped crossing, compare wastewater surface levels rather than the elevations of the pipe’s low and high points."
+  ],
+  "formulaHint": "Velocity = flow rate ÷ cross-sectional area (ft/s = ft³/s ÷ ft²); available siphon head = upstream minus downstream wastewater surface elevation (ft)."
+ },
+ "System construction": {
+  "title": "System construction",
+  "intro": "This module covers how gravity sewers and manholes are installed, inspected, and repaired. Operators need to recognize what keeps flexible pipe supported and joints sealed, and distinguish repairs that restore structural strength from those that correct the sewer grade.",
+  "keyPoints": [
+   {
+    "heading": "Flexible pipe support",
+    "body": "The haunches are the embedment zones beneath the lower sides of the pipe barrel. Voids there leave flexible PVC unevenly supported and can increase deflection under soil loads."
+   },
+   {
+    "heading": "Joint assembly and transitions",
+    "body": "Clean mating surfaces and the specified lubricant reduce insertion drag that can roll a gasket out of place. For a clay-to-PVC connection, verify that the shielded transition coupling fits the measured outside diameter of each pipe; matching nominal sizes do not guarantee a fit."
+   },
+   {
+    "heading": "Precast manholes",
+    "body": "Factory-cured precast sections reduce on-site forming and curing time compared with manholes built in place. They can help fit installation into a short road closure when the specified sections are available and crane access is suitable."
+   },
+   {
+    "heading": "Structural lining",
+    "body": "A cured-in-place pipe liner designed for the specified loads can structurally renew a cracked, leaking sewer that retains its shape and grade, with little surface excavation. Grout, thin coatings, and joint seals can address leakage or surface exposure but do not provide the same structural renewal."
+   },
+   {
+    "heading": "Localized damage and settled grade",
+    "body": "When excavation access is good and adjacent pipe is sound, replacing a crushed section restores the opening without replacing the entire reach. To remove a sag, relay the settled section on corrected bedding to restore a continuous downhill invert. Close-fit lining and conventional pipe bursting generally follow the existing alignment."
+   }
+  ],
+  "examTips": [
+   "Look beneath the lower sides of flexible pipe when checking haunch support.",
+   "Select transition couplings by measured outside diameters, not nominal sizes.",
+   "Before choosing a repair, decide whether it must restore structural strength, reopen a crushed section, or reset the invert."
+  ]
+ },
+ "System inspection": {
+  "title": "System inspection",
+  "intro": "This module covers how to choose an inspection method based on what you need to see, trace, or measure. It also explains how to document defect locations and compare branch flows so crews can plan repairs and focus follow-up work.",
+  "keyPoints": [
+   {
+    "heading": "CCTV and defect location",
+    "body": "CCTV can show where roots enter a gravity sewer and document visible defects such as cracks. To make a distance reading in feet useful to a repair crew, record the starting manhole and the direction the camera traveled."
+   },
+   {
+    "heading": "Surface inspection of manholes",
+    "body": "A pole-mounted camera with adjustable lighting can document visible defects in the upper part of a manhole from the surface. It can record conditions such as a loose step or signs of corrosion in the cone."
+   },
+   {
+    "heading": "Smoke versus dye tracing",
+    "body": "Smoke reveals an air pathway but does not prove that water from a drain reaches the sanitary sewer. Detecting approved dye from a specific drain in a lateral or main confirms the drainage connection; flow and elevation observations alone do not."
+   },
+   {
+    "heading": "Rain-related branch flow",
+    "body": "Use portable flow monitors to compare branch hydrographs from the same storms. Compare each branch with its own dry-weather baseline to see which adds the most flow during rain. Depth readings alone do not provide a valid flow comparison across different pipes."
+   },
+   {
+    "heading": "Submerged sediment",
+    "body": "Turbid water can hide the lower part of a pipe from CCTV. Sonar profiling maps the submerged cross section to estimate the shape and depth of the sediment bed."
+   }
+  ],
+  "examTips": [
+   "Check for both the starting manhole and travel direction before using a CCTV distance.",
+   "Choose dye to verify a water connection, even if smoke has already shown an air pathway.",
+   "Rank branch contributions by flow above baseline during the same storm, not by pipe depth."
+  ]
+ },
+ "System operation": {
+  "title": "System operation",
+  "intro": "This module covers how to choose sewer-cleaning tools, prevent recurring deposits, and decide which reaches need attention first. It also explains how incoming flow affects the time a pump takes to lower the wet well.",
+  "keyPoints": [
+   {
+    "heading": "Match the tool to the deposit",
+    "body": "A vacuum truck removes and contains dense grit from a sump instead of moving it downstream. A rotating wall-cleaning nozzle targets soft grease stuck to pipe walls, while a root cutter restores flow where roots restrict the pipe. Recover cut roots to avoid a downstream blockage; cutting does not seal the joints where roots entered."
+   },
+   {
+    "heading": "Control grease at the source",
+    "body": "When grease quickly returns in a sewer serving restaurants, check the grease interceptors and follow up on maintenance. Interceptor maintenance limits what enters the public sewer; cleaning removes grease only after it gets there."
+   },
+   {
+    "heading": "Prioritize and track cleaning",
+    "body": "Give priority to reaches with recurring stoppages and a history of basement backups because both recurrence and property damage matter. Record the reach ID, cleaning date, deposit type, and amount recovered so buildup can be compared across visits when deciding whether to shorten the cleaning interval."
+   },
+   {
+    "heading": "Plan for recovered debris",
+    "body": "Send collected grit, grease, and other sewer-cleaning debris to a facility authorized to receive it. Returning debris to a sewer or drain can move the blockage or release pollutants."
+   },
+   {
+    "heading": "Use the net pump-out rate",
+    "body": "Incoming wastewater offsets part of the pump discharge, so the wet well drains at the difference between the two rates. When both rates are constant and discharge exceeds inflow, divide the volume to be removed by that net rate."
+   }
+  ],
+  "examTips": [
+   "If the goal is removal, rule out choices that just push debris downstream.",
+   "When ranking reaches for cleaning, weigh both repeat stoppages and the damage a backup could cause.",
+   "Subtract inflow before dividing, and round only the final drawdown time as directed."
+  ],
+  "formulaHint": "Drawdown time (min) = drawdown volume (gal) ÷ [pump discharge (gpm) − incoming flow (gpm)], assuming constant rates and discharge greater than inflow."
+ },
+ "Pumping": {
+  "title": "Pumping",
+  "intro": "This module explains what determines lift station pump flow, how valves and level controls support normal operation, and how wet-well drawdown can estimate discharge. These concepts help operators predict changes in flow and recognize why a pump may be delivering less than expected.",
+  "keyPoints": [
+   {
+    "heading": "Operating point",
+    "body": "At a given pump speed, the intersection of the centrifugal pump curve and the system curve predicts the operating flow. At that point, the head the pump supplies matches the head the system requires."
+   },
+   {
+    "heading": "Static head and speed",
+    "body": "For a vented discharge, the system curve's zero-flow head is the elevation difference from the wet-well surface to the discharge point because pipe and fitting losses vanish at zero flow. If system conditions stay fixed, reducing pump speed lowers the pump curve and moves the operating point to a lower flow, provided forward flow continues."
+   },
+   {
+    "heading": "Check valve and level controls",
+    "body": "The discharge check valve limits backflow from the force main through a stopped pump. The low-level stop setting ends the normal pumping cycle; start and alarm settings serve separate functions."
+   },
+   {
+    "heading": "Rotation and performance",
+    "body": "Reconnecting three-phase motor leads can reverse shaft rotation even when the drive reports the same speed. A centrifugal pump running backward can still move wastewater but may produce much less flow and head."
+   },
+   {
+    "heading": "Wet-well drawdown",
+    "body": "During a single-pump test with steady inflow, the pump removes both incoming wastewater and stored wet-well volume. Add inflow to the rate of volume decrease to estimate discharge. For a cylindrical wet well, the volume decrease is the circular cross-sectional area times the level drop."
+   }
+  ],
+  "examTips": [
+   "Read the predicted flow at the curve intersection, not at the zero-flow head.",
+   "After motor lead work, consider actual rotation if flow drops at the same indicated speed.",
+   "For drawdown problems, convert the volume decrease to gpm before adding inflow, and round only the final result."
+  ],
+  "formulaHint": "Cylindrical wet well: pump discharge (gpm) = [0.785 × diameter² (ft²) × level drop (ft) × 7.48 gal/ft³] ÷ elapsed time (min) + inflow (gpm)."
+ },
+ "Equipment maintenance": {
+  "title": "Equipment maintenance",
+  "intro": "This module covers how operators use alarms, inspections, measurements, and service records to identify equipment faults. Finding the cause of a symptom helps prevent repeat failures in lift stations and sewer cleaning equipment.",
+  "keyPoints": [
+   {
+    "heading": "Seal leakage and drainback",
+    "body": "If a seal chamber moisture alarm recurs after the sensor circuit is checked, inspect the mechanical shaft seal first, even if the pump still delivers normal flow. If the wet well rises sharply after shutdown and the force main meter confirms reverse flow, check whether the discharge check valve is seating properly."
+   },
+   {
+    "heading": "High-pressure hose damage",
+    "body": "A bulge in a jetter hose can indicate damage to the reinforcement that holds pressure. Replace the damaged hose assembly; trimming the cover or changing the nozzle does not restore its strength."
+   },
+   {
+    "heading": "Belt and pulley alignment",
+    "body": "A belt can fray at the edges even when its tension is within specification. Pulleys that are out of plane make the belt track sideways, so correct the pulley alignment before putting a replacement belt into service."
+   },
+   {
+    "heading": "Lubrication after service",
+    "body": "Washdown can strip lubricant from hinge pivots, so lubricate them after cleaning as specified. If a rolling-element bearing heats up soon after regreasing and records show overfilling, return to the specified amount. Excess grease can churn and generate heat."
+   },
+   {
+    "heading": "Coupling alignment",
+    "body": "Angular misalignment between pump and motor shafts can produce axial vibration at both inboard bearings. If an alignment check confirms angular error after coupling replacement, correct the shaft alignment rather than balancing the impeller."
+   }
+  ],
+  "examTips": [
+   "Give a verified moisture alarm more weight than normal pump output.",
+   "Use confirmed reverse flow to distinguish drainback from a level reading error.",
+   "Match the correction to the measured fault: pulley alignment for belt tracking and shaft alignment for coupling angular error."
+  ]
+ },
+ "Management": {
+  "title": "Management",
+  "intro": "This module covers how collection system operators hand off unfinished work, set maintenance priorities, and coordinate decisions. It also explains how supervisors build crew coverage and check whether reporting and preventive maintenance are improving.",
+  "keyPoints": [
+   {
+    "heading": "Keep Open Work Visible",
+    "body": "At shift change, identify the service location, summarize what the crew completed, and state what still needs to be checked. Clearing a main does not confirm that the customer's service has returned to normal."
+   },
+   {
+    "heading": "Set Priorities by Risk",
+    "body": "When mains show similar buildup, use recent blockage history and the consequences of another backup to set cleaning priorities. A history of repeat blockages and the potential impact on an occupied care facility can make one main a higher priority."
+   },
+   {
+    "heading": "Verify Crew Readiness",
+    "body": "Use shared examples to align how operators apply revised defect codes, then check their next reports for consistency. To build backup coverage, schedule supervised camera inspections and verify that the backup operator can produce usable reports."
+   },
+   {
+    "heading": "Respect Authority and Coordinate Schedules",
+    "body": "Document out-of-scope conditions and send proposed changes to the manager authorized to review scope and cost. When sewer work and paving schedules overlap, bring both departments together to weigh sewer risk, scheduling constraints, and the cost of cutting new pavement before agreeing on the work sequence."
+   },
+   {
+    "heading": "Compare Like With Like",
+    "body": "Evaluate preventive cleaning by comparing repeat blockage rates for similar segments over equal periods after cleaning. A lower total alone does not show better results when crews cleaned fewer segments or shifted work to lower-risk areas."
+   }
+  ],
+  "examTips": [
+   "Look for the handoff that names the location, completed work, and pending check.",
+   "When an inspector lacks contract authority, choose documentation and referral over field approval.",
+   "Favor comparable blockage rates over raw totals when judging cleaning performance."
+  ]
+ },
+ "General information": {
+  "title": "General information",
+  "intro": "This module covers how sewer overflows and wastewater releases affect public health and receiving waters. Operators need to recognize risks that persist after water drains or clears and understand how flow changes the meaning of a concentration reading.",
+  "keyPoints": [
+   {
+    "heading": "Exposure after a spill",
+    "body": "Sewage can leave pathogens on soil and play equipment after puddles disappear. Children can swallow those pathogens by touching contaminated surfaces and then putting their hands in their mouths."
+   },
+   {
+    "heading": "Shellfish contamination",
+    "body": "Oysters can concentrate sewage-borne pathogens as they filter water, even when the water looks clear. Eating contaminated oysters raw or undercooked can cause illness, so clear water alone is not a reason to stop coordinating with public health officials."
+   },
+   {
+    "heading": "Two causes of low oxygen",
+    "body": "Microbes use dissolved oxygen as they break down sewage organic matter. Wastewater nitrogen and phosphorus can also fuel algal growth. After dark, photosynthesis stops but respiration continues, so dissolved oxygen can be lowest just before sunrise."
+   },
+   {
+    "heading": "Bacteria in stream sediment",
+    "body": "Fecal indicator bacteria from an earlier spill can remain in streambed sediment. Storm flows can stir up that sediment and raise indicator levels in the water even without a new discharge."
+   },
+   {
+    "heading": "Concentration versus release rate",
+    "body": "Concentration is the number of indicator organisms per unit volume; release rate is the number discharged per unit time. Dilution can lower concentration while higher flow keeps the number discharged each minute the same or raises it."
+   }
+  ],
+  "examTips": [
+   "Trace how people could still be exposed after visible sewage is gone.",
+   "Distinguish oxygen used in sewage breakdown from the pre-dawn oxygen drop linked to nighttime respiration.",
+   "Compare concentration times flow, not concentration alone, when both change."
+  ],
+  "formulaHint": "Indicator release rate (organisms/min) = indicator concentration (organisms/gal) × overflow rate (gal/min); convert concentration to a per-gallon basis first if needed."
+ },
+ "Math problems": {
+  "title": "Math problems",
+  "intro": "This module covers how to calculate wet well drawdown time and the length of a full pump cycle. These calculations help operators distinguish pump run time from the total time between pump stops.",
+  "keyPoints": [
+   {
+    "heading": "Operating volume",
+    "body": "Find the horizontal area of the wet well: use 0.785 times diameter squared for a circular well or length times width for a rectangular well. Multiply by the vertical distance between the start and stop levels to get cubic feet, then multiply by 7.48 to get gallons."
+   },
+   {
+    "heading": "Drawdown while pumping",
+    "body": "Incoming flow offsets part of the pump discharge, so the water level drops at the net rate: pump discharge minus inflow. Divide the operating volume in gallons by this net rate in gallons per minute to find the drawdown time."
+   },
+   {
+    "heading": "Refill with the pump off",
+    "body": "After the pump stops, inflow refills the volume between the stop and start levels. Divide that volume by the inflow rate to find the refill time."
+   },
+   {
+    "heading": "Full pump cycle",
+    "body": "A stop-to-stop cycle includes both the refill period and the next drawdown period. Use the same operating volume for both calculations, then add the two times."
+   }
+  ],
+  "examTips": [
+   "Check whether the question asks for drawdown time or a full cycle.",
+   "Put parentheses around pump discharge minus inflow.",
+   "Keep intermediate values unrounded and round only the final answer as directed."
+  ],
+  "formulaHint": "Operating volume (gal) = area (ft²) × level change (ft) × 7.48 gal/ft³; drawdown time (min) = volume ÷ (pump discharge − inflow); cycle time (min) = volume ÷ inflow + drawdown time, with flows in gpm."
+ }
+}

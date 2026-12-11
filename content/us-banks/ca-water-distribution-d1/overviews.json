@@ -1,0 +1,181 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection protects public health by destroying or inactivating organisms that can cause illness. This module explains how disinfectant level and exposure time affect inactivation and how operators interpret chlorine readings in a distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Disinfectant level and contact time",
+    "body": "Inactivation depends on both the disinfectant concentration and the length of exposure. If contact time is too short, some disease-causing organisms may remain active."
+   },
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "The dose is the amount of chlorine added, demand is the portion consumed by reactions, and residual is the amount left when measured. Iron, manganese, hydrogen sulfide, ammonia, and organic matter can increase chlorine demand."
+   },
+   {
+    "heading": "Residual loss in the system",
+    "body": "Chlorine can react with organic matter, biofilm, and pipe surfaces as water travels through the system. These reactions can leave a lower residual at a distant tap than at the entry point."
+   },
+   {
+    "heading": "Free and combined chlorine",
+    "body": "Total chlorine includes both free and combined chlorine. If valid readings show zero free chlorine but a positive total, the measured residual is combined chlorine, which disinfects less effectively than free chlorine."
+   }
+  ],
+  "examTips": [
+   "For demand calculations, subtract the measured residual from the dose and round only the final result.",
+   "When comparing residuals at two locations, consider how long the water has been in the system.",
+   "Do not treat a positive total chlorine reading as proof that free chlorine is present."
+  ],
+  "formulaHint": "Chlorine demand = dose − measured residual; combined chlorine = total chlorine − free chlorine (all concentrations in mg/L, as used in U.S. operator testing)."
+ },
+ "Water Quality and water source": {
+  "title": "Water Quality and water source",
+  "intro": "This module covers what microbial tests, turbidity, and pH can tell an operator about drinking water quality. It also shows how to calculate a well's depth below ground when the measurement starts above ground.",
+  "keyPoints": [
+   {
+    "heading": "Pathogens and indicators",
+    "body": "Pathogens are microbes that can cause illness, including some bacteria, viruses, and protozoa. Most importantly for testing, coliforms are easy to detect and can flag a route by which pathogens might enter the water; a coliform result does not directly identify those pathogens."
+   },
+   {
+    "heading": "Interpreting coliform results",
+    "body": "A positive E. coli result is stronger evidence of fecal contamination than a positive total coliform result alone because E. coli lives in the intestines of warm-blooded animals. A total coliform positive with no E. coli detected still signals a possible opening for contamination and warrants follow-up."
+   },
+   {
+    "heading": "Coliform test methods",
+    "body": "A presence-absence test uses a growth medium to show whether coliforms are detected, without giving a count. Membrane filter and multiple-tube methods also rely on growth and can provide a count or estimate."
+   },
+   {
+    "heading": "Turbidity and pH",
+    "body": "Turbidity describes cloudiness from suspended material such as silt, clay, and organic particles. Finished drinking water is typically near neutral, around pH 6.5 to 8.5; a reading far outside that typical range warrants investigation."
+   },
+   {
+    "heading": "Well depth below ground",
+    "body": "A tape reading taken at a reference point above ground includes the distance from that point down to ground level. Subtract that height to find the depth from ground level to the well bottom."
+   }
+  ],
+  "examTips": [
+   "Treat total coliform as a warning and E. coli as stronger evidence of fecal contamination.",
+   "Remember that pH 6.5 to 8.5 is a typical range, not a regulatory limit stated here.",
+   "Check whether the tape reference point is above ground before deciding what to subtract."
+  ],
+  "formulaHint": "Well depth below ground (ft) = tape reading to the well bottom (ft) − reference-point height above ground (ft)."
+ },
+ "Distribution system design and hydraulics": {
+  "title": "Distribution system design and hydraulics",
+  "intro": "This module covers how to convert between pressure and head, calculate volume from flow and time, and recognize conditions that cause backflow. These concepts help operators interpret pressure readings and understand why a loss of supply pressure can put drinking water quality at risk.",
+  "keyPoints": [
+   {
+    "heading": "Water volume and weight",
+    "body": "One cubic foot of water contains about 7.48 gallons. Do not confuse that volume conversion with the approximate weight of water: 8.34 lb per gallon or 62.4 lb per cubic foot."
+   },
+   {
+    "heading": "Pressure and head",
+    "body": "Head expresses pressure as the height of a column of water. Multiply psi by 2.31 to get feet of head, or multiply feet of head by 0.433 to get psi. For example, 68 psi corresponds to 157.1 ft of head when rounded to one decimal place."
+   },
+   {
+    "heading": "Flow and elapsed time",
+    "body": "At a constant flow rate, volume equals flow multiplied by elapsed time. When flow is in gallons per minute, use time in minutes so the result is in gallons."
+   },
+   {
+    "heading": "Backflow and back-siphonage",
+    "body": "Backflow is a reversal of normal flow that can carry contaminants into the public supply. Back-siphonage can occur when supply pressure drops below atmospheric pressure and draws liquid from a connected source open to the atmosphere. A main break can cause the pressure loss that makes this possible."
+   },
+   {
+    "heading": "Back-pressure",
+    "body": "Back-pressure can cause backflow when pressure on the customer side exceeds public supply pressure and pushes water toward the main. A pump, boiler, or elevated tank can create that higher customer-side pressure."
+   }
+  ],
+  "examTips": [
+   "Check the units: 7.48 converts cubic feet to gallons, not pounds.",
+   "Choose the pressure conversion factor by the units you need, and round only the final result.",
+   "For backflow questions, distinguish supply pressure below atmospheric pressure from customer-side pressure above supply pressure."
+  ],
+  "formulaHint": "Volume (gal) = volume (ft³) × 7.48; volume (gal) = flow (gpm) × time (min); head (ft) = pressure (psi) × 2.31; pressure (psi) = head (ft) × 0.433."
+ },
+ "Water mains and piping": {
+  "title": "Water mains and piping",
+  "intro": "This module covers main flushing, temporary water service, and trench dewatering during repairs. It also shows how to calculate trench volume and what to look for when judging whether flushing has removed loose material.",
+  "keyPoints": [
+   {
+    "heading": "Customer notice and pressure surges",
+    "body": "Advance notice helps customers anticipate briefly lower pressure or cloudy or discolored tap water during planned flushing. Opening a hydrant gradually limits sudden changes in flow that can cause pressure surges."
+   },
+   {
+    "heading": "Flushing discharge and clarity",
+    "body": "Choose a discharge location where water can drain without causing erosion, flooding, or harm to streams. Do not route discharged water back into the main. Discharge that turns clear and stays clear is a better sign that loose material has been removed than steady pressure or customer feedback."
+   },
+   {
+    "heading": "Temporary water service",
+    "body": "A temporary line supplies customers while their regular service is shut down or under repair. Any hose or pipe carrying that supply must be clean and approved for drinking water contact."
+   },
+   {
+    "heading": "Trench dewatering and volume",
+    "body": "A dewatering pump removes groundwater or rainwater from a trench so the crew can see the work and place bedding properly. For a rectangular trench, multiply the length, width, and depth in feet to find the volume in cubic feet."
+   }
+  ],
+  "examTips": [
+   "Distinguish a pressure surge from a temporary drop in customer pressure.",
+   "Look for discharge that stays clear, not just a momentary improvement.",
+   "Check that all trench dimensions are in feet and round only the final result."
+  ],
+  "formulaHint": "Rectangular trench volume (ft³) = length (ft) × width (ft) × depth (ft)."
+ },
+ "Equipment operation, maintenance and inspections": {
+  "title": "Equipment operation, maintenance and inspections",
+  "intro": "This module covers common distribution valve functions, checks on buried valves, and feeder output calculations. Knowing what each valve should do helps operators recognize problems with valve travel or sealing.",
+  "keyPoints": [
+   {
+    "heading": "Gate valves isolate mains",
+    "body": "Turning the operating nut toward open moves a threaded stem that lifts the gate clear of the waterway. A fully open gate valve provides a straight flow path, while a globe valve is used to regulate flow."
+   },
+   {
+    "heading": "Check and air-release valves",
+    "body": "A check valve allows flow in one direction and closes automatically when flow reverses. An air-release valve vents air that collects at a main’s high point, where trapped air can restrict flow."
+   },
+   {
+    "heading": "Buried valve access and travel",
+    "body": "Centering the valve box over the operating nut gives the valve key access, and keeping the box off the valve body prevents traffic loads from bearing on the valve. Recorded turn counts provide a reference for full travel. Fewer or more turns than expected can indicate an obstruction or internal damage."
+   },
+   {
+    "heading": "Closed-valve leakage",
+    "body": "Flow past a fully closed gate valve suggests that debris or damage is preventing the gate from sealing against its seat. A leaking bonnet gasket lets water escape outside the valve rather than pass through it."
+   },
+   {
+    "heading": "Feeder output",
+    "body": "Express the collected volume as a rate in milliliters per minute before converting to gallons per day. At 240 mL/min, the stated conversion factors give 91.3 gal/day when rounded to one decimal place."
+   }
+  ],
+  "examTips": [
+   "Match the valve to its job: isolate a main, stop reverse flow, or vent trapped air.",
+   "Distinguish abnormal travel from leakage after full closure.",
+   "Convert collection time to minutes and round only the final feeder rate."
+  ],
+  "formulaHint": "Feeder output (gal/day) = collection rate (mL/min) × 1,440 min/day ÷ 3,785 mL/gal."
+ },
+ "Drinking water regulations, management and safety": {
+  "title": "Drinking water regulations, management and safety",
+  "intro": "This module covers enforceable drinking water limits and the basics of lead, copper, and bacteriological sampling. Operators need to know what each sample is meant to show and how sampling choices can affect the result.",
+  "keyPoints": [
+   {
+    "heading": "Maximum contaminant levels",
+    "body": "A maximum contaminant level (MCL) is an enforceable upper limit on a contaminant in delivered drinking water. It protects health by limiting consumer exposure and is distinct from a lab detection limit or a non-enforceable health goal."
+   },
+   {
+    "heading": "First-draw lead and copper samples",
+    "body": "Lead and copper can dissolve into water while it sits in contact with plumbing. A first-draw sample captures that standing water, while flushing beforehand replaces it and can mask what the plumbing contributes."
+   },
+   {
+    "heading": "Bacteriological sample sites",
+    "body": "A written sample siting plan identifies designated locations for routine bacteriological monitoring. Representative sites provide coverage across the distribution system and help keep monitoring consistent."
+   },
+   {
+    "heading": "Bacteriological sample integrity",
+    "body": "A sterile bottle and a clean cap interior help prevent outside bacteria from causing a false positive. Sodium thiosulfate in the bottle neutralizes residual chlorine so it does not continue killing bacteria after collection and make the result appear lower than it was at the tap."
+   }
+  ],
+  "examTips": [
+   "Distinguish an enforceable MCL from a detection limit or health goal.",
+   "Link first-draw sampling to plumbing contact time, not to flushing.",
+   "Separate contamination that adds bacteria from residual chlorine that kills them."
+  ]
+ }
+}

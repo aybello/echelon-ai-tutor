@@ -1,0 +1,243 @@
+{
+ "Rules, licensing and records": {
+  "title": "Rules, licensing and records",
+  "intro": "This module covers who sets and enforces drinking water rules, how systems communicate with consumers, and what records support a Texas operator license application. These distinctions help operators recognize enforceable requirements, explain water quality results, and document qualifying experience.",
+  "keyPoints": [
+   {
+    "heading": "Federal and Texas roles",
+    "body": "EPA sets national primary drinking water regulations. Under primacy, TCEQ administers and enforces those requirements in Texas."
+   },
+   {
+    "heading": "Primary rules and secondary guidelines",
+    "body": "Enforceable primary requirements include both numeric contaminant limits and treatment techniques, such as those required for surface water. Federal secondary guidelines address qualities such as taste, odor, and appearance and are not federally enforceable."
+   },
+   {
+    "heading": "Consumer reports and public notices",
+    "body": "A community water system prepares and delivers a Consumer Confidence Report each year to inform consumers about their drinking water quality. Public notification tiers depend on the urgency of the violation or situation, not on staffing or repair costs."
+   },
+   {
+    "heading": "Field-specific experience records",
+    "body": "For Class B and Class C applicants, at least half of the experience being evaluated must be in the field sought. When a utility operates in multiple fields, document the applicant's duties and time in each relevant field; employment dates alone do not show how that experience is divided."
+   }
+  ],
+  "examTips": [
+   "Remember who sets the national rules and who enforces them in Texas.",
+   "Check whether a scenario calls for an annual consumer report or an event notice based on urgency.",
+   "Compare time in the field sought with the total experience being evaluated, not with time at a single utility."
+  ]
+ },
+ "Safety and operator responsibilities": {
+  "title": "Safety and operator responsibilities",
+  "intro": "Operators and supervisors must act on immediate hazards and make sure crews know who is responsible for protecting workers. They must also distinguish water quality concerns from primary standard violations and keep annual reporting separate from event-specific notices.",
+  "keyPoints": [
+   {
+    "heading": "Immediate hazards and near misses",
+    "body": "Stop unsafe work and alert the supervisor when someone is about to be exposed to a hazard. Once the area is safe after a near miss, document what happened and investigate which safeguards failed, even if no one was injured."
+   },
+   {
+    "heading": "Contractor orientation and crew coordination",
+    "body": "General safety training does not replace a briefing on plant-specific hazards and how contractors will coordinate with operators. When multiple crews service shared equipment, require a coordinated hazardous-energy isolation plan that makes clear who is accountable for protecting affected workers."
+   },
+   {
+    "heading": "Rescue readiness",
+    "body": "Defer permit-required confined space entry until a qualified rescue arrangement is confirmed for the planned work period. Shorter entry time or closer supervision does not substitute for available rescue capability."
+   },
+   {
+    "heading": "Secondary water quality standards",
+    "body": "Federal secondary standards are non-enforceable guidelines for qualities such as taste, odor, and appearance. Investigate an exceedance as an aesthetic concern; it is not by itself a violation of a federal primary standard."
+   },
+   {
+    "heading": "Separate reporting duties",
+    "body": "A community water system must deliver its Consumer Confidence Report annually. An event-specific public notice serves a different purpose and does not satisfy the annual reporting requirement."
+   }
+  ],
+  "examTips": [
+   "For an active hazard, choose immediate intervention over reporting it later.",
+   "Before authorizing work, look for clear accountability and any required rescue capability, not just signed paperwork.",
+   "Distinguish secondary exceedances from primary violations and annual reports from event-specific notices."
+  ]
+ },
+ "Source water and general water quality": {
+  "title": "Source water and general water quality",
+  "intro": "This module covers how to interpret source-water measurements and investigate changes in rivers and wells. Knowing what each measurement does and does not show helps operators choose useful follow-up samples and recognize concerns such as scaling, staining, and disinfection byproduct formation.",
+  "keyPoints": [
+   {
+    "heading": "Suspended particles and dissolved ions",
+    "body": "Turbidity responds to suspended particles, while conductivity mainly reflects dissolved ions. Storm runoff can raise river turbidity by carrying sediment without appreciably changing conductivity. In a coastal well, rising conductivity and chloride support possible saltwater mixing, but other chloride sources should also be considered."
+   },
+   {
+    "heading": "Hardness and iron",
+    "body": "Calcium and magnesium contribute to hardness, and heating hard water can cause minerals to precipitate as scale. Iron can cause reddish-orange staining. The federal secondary standard for iron is a non-enforceable guideline for aesthetic effects, unlike enforceable federal primary standards."
+   },
+   {
+    "heading": "Storm-event sampling",
+    "body": "Routine monthly samples can miss short-lived changes in raw water after heavy rain. Comparing samples from a tributary and the intake as runoff rises and recedes helps show whether a change in the tributary reaches the intake later."
+   },
+   {
+    "heading": "Recharge and nitrate",
+    "body": "A nitrate increase after recharge in a shallow well, with little change in deeper wells, is consistent with recharge carrying nitrate from the land surface. Compare nitrate trends with recharge timing and land use in the area that supplies water to the shallow well."
+   },
+   {
+    "heading": "Dissolved organics and byproducts",
+    "body": "Low turbidity does not rule out an increase in dissolved organic carbon after runoff. Dissolved organic matter can react with disinfectants to form byproducts, so an increase can warrant reviewing the disinfection byproduct monitoring plan even when the raw water looks clear."
+   }
+  ],
+  "examTips": [
+   "Match the reading to what it measures: turbidity for suspended particles, conductivity for dissolved ions.",
+   "Distinguish federal secondary aesthetic guidelines from enforceable federal primary standards.",
+   "For brief runoff pulses, favor event sampling that compares locations and timing over routine monthly samples."
+  ]
+ },
+ "Groundwater systems": {
+  "title": "Groundwater systems",
+  "intro": "This module covers how to measure well output, interpret changes in water level, and recognize routes for surface water to enter a well. It also explains how to classify hardness complaints and calculate chlorine requirements from plant flow, demand, and the target residual.",
+  "keyPoints": [
+   {
+    "heading": "Drawdown and specific capacity",
+    "body": "Subtract the static depth to water from the stabilized pumping depth to find drawdown at the tested flow rate. If the same flow requires more drawdown, specific capacity has declined. When static and nearby observation well levels remain steady, investigate losses near the screen, such as fouling, before assuming a regional decline."
+   },
+   {
+    "heading": "Interference between wells",
+    "body": "Nearby wells can experience extra drawdown when their cones of depression overlap during simultaneous pumping. If water levels recover soon after one well stops, the pattern points to well interference rather than a seasonal decline."
+   },
+   {
+    "heading": "Wellhead protection",
+    "body": "A damaged sanitary seal can give ponded surface water a route into the well around the casing. Restoring the seal and correcting drainage away from the casing address that entry route."
+   },
+   {
+    "heading": "Construction and production records",
+    "body": "Use the original drilling and construction log to identify formations and the depths of screened intervals. To compare production over a shift, use the change in each well's flow totalizer; pressure, motor current, and water level do not directly measure volume."
+   },
+   {
+    "heading": "Hardness and chlorine dose",
+    "body": "Calcium and magnesium contribute to hardness and can leave scale, an operational and aesthetic concern that does not by itself show a primary drinking water violation. For a chlorine mass calculation, add the chlorine demand to the target residual after contact to obtain the required dose."
+   }
+  ],
+  "examTips": [
+   "Compare drawdown at the same pumping rate when checking for a decline in specific capacity.",
+   "Subtract the start totalizer reading from the end reading to find each well's shift volume.",
+   "Add demand and target residual before converting chlorine dose to lb/day; round only the final result."
+  ],
+  "formulaHint": "Drawdown (ft) = stabilized pumping depth (ft) − static depth (ft); specific capacity (gpm/ft) = pumping rate (gpm) ÷ drawdown (ft); chlorine required (lb/day) = flow (MGD) × [demand + target residual] (mg/L) × 8.34."
+ },
+ "Surface water treatment": {
+  "title": "Surface water treatment",
+  "intro": "This module covers how operators assess filtration, interpret changes in coagulation and settling, and calculate daily chemical use. It also distinguishes microbial treatment objectives, aesthetic guidelines, and customer reporting requirements.",
+  "keyPoints": [
+   {
+    "heading": "Combined and individual filter turbidity",
+    "body": "Combined filter effluent turbidity is measured where the filter flows merge and is a key compliance measure. A steady combined reading can hide rising turbidity from one filter because clearer water from the other filters dilutes its effluent. Review individual filter trends even when the combined reading is stable."
+   },
+   {
+    "heading": "Microbial treatment objectives",
+    "body": "The Surface Water Treatment Rules set minimum removal or inactivation objectives of 3-log for Giardia and 4-log for viruses. These correspond to 99.9 percent and 99.99 percent, respectively."
+   },
+   {
+    "heading": "Coagulation and settling",
+    "body": "When raw water turbidity and alkalinity change, jar tests on the new source water conditions provide a better basis for evaluating coagulant dose than turbidity alone. Compare clarification results because dose, pH, and particle removal interact. Cold water is more viscous, so floc can look similar yet settle more slowly and leave the clarified water more turbid."
+   },
+   {
+    "heading": "Aesthetics and customer reporting",
+    "body": "Federal secondary guidelines address taste, odor, and appearance and are not enforceable federal primary standards. Community water systems summarize drinking water quality in an annual Consumer Confidence Report. Public notification serves a separate purpose, with notice tiers based on urgency."
+   }
+  ],
+  "examTips": [
+   "Distinguish the combined compliance reading from the individual trend used to spot a poorly performing filter.",
+   "Pair 3-log with Giardia and 4-log with viruses.",
+   "Keep full precision in chemical-use calculations and round only the final result."
+  ],
+  "formulaHint": "Dry coagulant use (lb/day) = flow (MGD) × dry coagulant dose (mg/L) × 8.34."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "This module covers how storage operations affect water age, disinfectant residual, and pressure throughout the distribution system. It also explains how to recognize contamination pathways, plan tank outages, and interpret TTHM results.",
+  "keyPoints": [
+   {
+    "heading": "Tank turnover and reserves",
+    "body": "A tank that stays nearly full can hold older water, and its outlet disinfectant residual can fall even when the inlet residual is steady. Routine drawdown and refill can reduce water age, but operating levels still need to support pressure and preserve emergency reserves."
+   },
+   {
+    "heading": "Local pressure and tank outages",
+    "body": "Normal plant pressure does not rule out low pressure at higher elevations, especially when peak flow increases friction losses. Log pressure at affected services during the reported demand peaks. Before taking a major tank offline, confirm that the remaining facilities can meet expected demand, maintain adequate pressure, and provide emergency reserves."
+   },
+   {
+    "heading": "Sanitary barriers and cross-connections",
+    "body": "A damaged finished-water tank vent screen is a sanitary barrier defect that calls for prompt evaluation and repair. Before approving a connection to a private process-water system, require backflow protection suited to the hazard. A meter, pressure regulator, or shutoff valve is not a substitute."
+   },
+   {
+    "heading": "Pressure loss and intrusion",
+    "body": "Loss of positive pressure can allow contamination to enter the distribution system beyond the immediate break site. Pipe repair alone does not address that risk: use pressure records and the extent of the exposure to guide sanitary follow-up and notification decisions under applicable public health requirements."
+   },
+   {
+    "heading": "TTHM compliance",
+    "body": "Compare the locational running annual average, not a single quarterly result, with the TTHM maximum contaminant level of 0.080 mg/L. A high quarterly result warrants investigation even if the site's average remains below the limit."
+   }
+  ],
+  "examTips": [
+   "For a pressure complaint, match the measurement location and timing to the reported problem.",
+   "For TTHM questions, distinguish a high quarterly result from an exceedance based on the site's annual average.",
+   "For cylindrical tanks, halve the inside diameter before squaring and round only the final gallon result."
+  ],
+  "formulaHint": "Vertical cylindrical tank volume change (gal) = 3.1416 × [inside diameter (ft) ÷ 2]² × water-level change (ft) × 7.48 gal/ft³."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers how operators evaluate disinfection using chlorine demand, residual, and effective contact time. It also explains why filtration does not replace disinfection, where to check whether a residual persists, and what guides the choice of a public notification tier.",
+  "keyPoints": [
+   {
+    "heading": "Filtration and disinfection",
+    "body": "Filtration physically removes organisms, while disinfection inactivates susceptible organisms that remain. Good filtration performance does not eliminate the need to verify disinfection performance."
+   },
+   {
+    "heading": "CT and effective contact time",
+    "body": "CT is the segment-end disinfectant residual multiplied by effective contact time. With basin volume, hydraulic configuration, and residual unchanged, higher flow shortens contact time and lowers CT. A lower T10 from a valid tracer test lowers credited CT at the same residual, even if nominal detention time is unchanged."
+   },
+   {
+    "heading": "Chlorine demand and feed rate",
+    "body": "Chlorine demand is the difference between the applied dose and the measured residual. When dose and test conditions are comparable, a lower residual at the same endpoint indicates greater demand. For feed-rate calculations, add the demand and target residual to find the required dose."
+   },
+   {
+    "heading": "Distribution residual",
+    "body": "A residual measured at a representative far-end site shows whether disinfectant persists to that part of the pressure zone. A stable plant outlet residual does not show how much disinfectant remains after traveling through the distribution system."
+   },
+   {
+    "heading": "Public notification tiers",
+    "body": "The federal public notification tier for a disinfection failure depends on the urgency and potential health consequences of the situation. Repair costs and routine reporting schedules do not determine the tier."
+   }
+  ],
+  "examTips": [
+   "Use the credited effective contact time, such as a valid T10, rather than nominal detention time for credited CT.",
+   "When comparing demand, check that the applied dose and test endpoint are the same.",
+   "Keep intermediate feed-rate values unrounded and round only the final answer."
+  ],
+  "formulaHint": "CT (mg·min/L) = residual (mg/L) × effective contact time (min); demand = dose − measured residual, and required dose = demand + target residual (all in mg/L); chlorine feed (lb/day) = flow (MGD) × required dose (mg/L) × 8.34."
+ },
+ "Water utility math": {
+  "title": "Water utility math",
+  "intro": "This module connects treated water flow, applied chemical dose, and daily chemical mass. Operators use these relationships to estimate how much chemical is applied per day or calculate the average dose from feed and production records.",
+  "keyPoints": [
+   {
+    "heading": "Match the units and time period",
+    "body": "Use flow in million gallons per day (MGD), dose in milligrams per liter (mg/L), and daily chemical mass in pounds per day (lb/day). A total recorded over 24 hours has the same numerical value as its average daily rate: million gallons becomes MGD, and pounds becomes lb/day."
+   },
+   {
+    "heading": "Calculate daily chemical mass",
+    "body": "Multiply flow by the applied dose and then by 8.34 to get pounds of chemical applied per day. At the same dose, a higher flow requires more chemical mass per day."
+   },
+   {
+    "heading": "Calculate average applied dose",
+    "body": "Divide daily chemical mass by the product of daily flow and 8.34. Use chemical feed and water production records from the same 24-hour period so the result represents the average dose for that period."
+   },
+   {
+    "heading": "Round only the final answer",
+    "body": "Keep the full calculator value through intermediate calculations. Round the final result to the number of decimal places requested, including any trailing zero needed to show that precision."
+   }
+  ],
+  "examTips": [
+   "Identify the requested unit before choosing the formula.",
+   "When solving for dose, put both flow and 8.34 in the denominator.",
+   "Check that your final answer includes the requested unit and decimal places."
+  ],
+  "formulaHint": "Daily chemical mass (lb/day) = flow (MGD) × dose (mg/L) × 8.34; average applied dose (mg/L) = daily chemical mass (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "New York water operator certification rules": {
+  "title": "New York water operator certification rules",
+  "intro": "This module covers who administers New York’s drinking water operator certification program, where to find the rules, and how grade letters relate to different systems. Knowing these distinctions helps you match a certificate to the work a public water system does.",
+  "keyPoints": [
+   {
+    "heading": "Agency and governing rules",
+    "body": "The New York State Department of Health (NYSDOH) runs the drinking water operator certification program. The governing State Sanitary Code provisions are in 10 NYCRR Subpart 5-4."
+   },
+   {
+    "heading": "Treatment grade families: A and B",
+    "body": "Grade family A covers surface water treatment, such as treatment of water drawn directly from a reservoir. Grade family B covers groundwater treatment, such as treatment of water pumped from drilled wells."
+   },
+   {
+    "heading": "Distribution and small systems: C and D",
+    "body": "Grade family C applies to distribution and purchased-water systems, including a utility that buys finished water and distributes it. D is the designation for the small-system grade."
+   },
+   {
+    "heading": "How the system grade is assigned",
+    "body": "New York assigns a public water system’s certification grade based on both system type and system size. System age and staffing levels are not the criteria used to assign the grade."
+   }
+  ],
+  "examTips": [
+   "Distinguish the administering agency (NYSDOH) from the rule citation (10 NYCRR Subpart 5-4).",
+   "Identify what the system does: surface water treatment points to A, groundwater treatment to B, and distribution of purchased finished water to C.",
+   "Recall D for the small-system designation, and use type and size when asked what determines a system’s grade."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "This module covers how runoff, groundwater recharge, and algae affect raw-water quality. It helps operators interpret source-water readings and calculate the nitrate concentration of a blend.",
+  "keyPoints": [
+   {
+    "heading": "Runoff and turbidity",
+    "body": "Storm runoff and faster streamflow can carry more sediment to an intake. Suspended particles scatter light, increasing turbidity. Vegetated buffers along feeder streams slow runoff and trap sediment before it reaches the reservoir."
+   },
+   {
+    "heading": "Fecal contamination indicators",
+    "body": "Detecting E. coli in raw water is evidence of fecal contamination. A positive result does not identify which pathogens, if any, are present."
+   },
+   {
+    "heading": "Groundwater recharge and minerals",
+    "body": "Rainwater recharges an aquifer when it seeps down to the saturated zone and adds to the groundwater supply. Higher conductivity at the same temperature points to more dissolved ions, even if turbidity is unchanged. Calcium and magnesium account for most hardness, and heating can cause calcium carbonate scale to form."
+   },
+   {
+    "heading": "Daily changes in reservoirs",
+    "body": "In sunlight, algae consume dissolved carbon dioxide and release oxygen through photosynthesis, which can raise both pH and dissolved oxygen. After dark, photosynthesis stops but respiration continues, so both readings can be lower just before sunrise."
+   },
+   {
+    "heading": "Flow-weighted blending",
+    "body": "A well that supplies more flow has more influence on the blended nitrate concentration. Use the same concentration basis for both wells and report the blend in mg/L as nitrogen."
+   }
+  ],
+  "examTips": [
+   "Use turbidity to assess suspended particles and temperature-corrected conductivity to assess dissolved ions.",
+   "When pH and dissolved oxygen rise together on a sunny afternoon, look for photosynthesis.",
+   "Weight each nitrate concentration by its flow and round only the final result."
+  ],
+  "formulaHint": "Blended nitrate (mg/L as nitrogen) = [(flow 1 in MGD × nitrate 1 in mg/L as nitrogen) + (flow 2 in MGD × nitrate 2 in mg/L as nitrogen)] ÷ total flow in MGD."
+ },
+ "Coagulation, flocculation and sedimentation": {
+  "title": "Coagulation, flocculation and sedimentation",
+  "intro": "This module explains how rapid mixing, flocculation, and settling work together to remove suspended particles. Operators use jar tests and basin outlet samples to assess treatment and calculate the dry alum feed rate from the dose and plant flow.",
+  "keyPoints": [
+   {
+    "heading": "Rapid mixing and alkalinity",
+    "body": "Rapid mixing spreads alum evenly through the incoming water before it reacts unevenly. Alum reactions produce acidity and use up alkalinity. Low-alkalinity water has little buffering capacity, so increasing the alum dose can cause a noticeable pH drop."
+   },
+   {
+    "heading": "Floc growth",
+    "body": "Flocculation uses gentle mixing to bring destabilized particles into contact. As the particles join, they form larger floc that can settle more readily."
+   },
+   {
+    "heading": "Settling and sludge",
+    "body": "A conventional sedimentation basin keeps the water relatively calm so gravity can carry floc to the floor. Sludge withdrawal limits the buildup of settled solids that could be stirred up and carried toward the outlet."
+   },
+   {
+    "heading": "Jar testing",
+    "body": "A jar test compares how well trial doses clarify samples of the same raw water. When raw water quality changes, the comparison helps identify a promising dose for the new conditions."
+   },
+   {
+    "heading": "Basin performance",
+    "body": "Use turbidity at a basin's clarified-water outlet to assess the particles remaining in that basin's effluent. Sampling there shows how that basin is performing before blending or filtration changes the reading."
+   }
+  ],
+  "examTips": [
+   "Match each stage to its job: disperse alum, grow floc, or settle floc.",
+   "To assess one basin, choose its own outlet rather than a combined flow.",
+   "Use flow in MGD and dose in mg/L with the 8.34 factor, then round only the final result."
+  ],
+  "formulaHint": "Dry alum feed (lb/day) = flow (MGD) × dry alum dose (mg/L) × 8.34."
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "This module covers how rapid granular filters remove particles, how backwashing restores the bed, and how slow sand filters use a biological layer. Operators use head loss, turbidity, and filtration rate to assess how individual filters are performing.",
+  "keyPoints": [
+   {
+    "heading": "Particle removal",
+    "body": "In conventional surface water treatment, rapid granular filters capture floc that remains suspended after sedimentation. Dissolved minerals generally pass through the filter media."
+   },
+   {
+    "heading": "Head loss and backwashing",
+    "body": "As solids collect in the bed, they resist flow and increase head loss. At a constant filtration rate, more head is needed as the bed loads with solids. Upward backwash flow loosens those solids and carries them out of the bed."
+   },
+   {
+    "heading": "Filtrate quality",
+    "body": "Turbidity can briefly rise after backwashing as the filter ripens. Filter-to-waste keeps this early filtrate out of finished water until quality stabilizes. Individual filter effluent turbidity can reveal a poorly performing filter whose effect is masked in the blended effluent."
+   },
+   {
+    "heading": "Slow sand filtration",
+    "body": "A mature slow sand filter develops a biologically active layer at the bed surface. This layer traps particles and helps break down some of the material that reaches it."
+   },
+   {
+    "heading": "Filtration rate",
+    "body": "Filtration rate is flow per unit of usable bed area. At the same flow, a smaller bed has a higher rate. When identical filters share flow equally, dividing total flow by their combined usable area gives the rate through each filter."
+   }
+  ],
+  "examTips": [
+   "If flow stays constant but head loss rises, look for solids collecting in the bed.",
+   "Use individual effluent turbidity to identify which filter is passing particles.",
+   "Convert MGD to gpm first, match the flow to the area it serves, and round only the final result."
+  ],
+  "formulaHint": "Filtration rate (gpm/sq ft) = flow (gpm) ÷ usable bed area (sq ft); flow (gpm) = flow (MGD) × 1,000,000 ÷ 1,440."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "This module explains why filtered water still needs disinfection and what determines the CT achieved in a chlorine contact basin. It also covers how to interpret residual measurements in the plant and distribution system and how to calculate daily chlorine feed.",
+  "keyPoints": [
+   {
+    "heading": "Filtration and disinfection",
+    "body": "Clear filtered water can still contain pathogens, so disinfection is needed to inactivate organisms that pass through the filters. When turbidity rises, particles can shield microorganisms even if the residual measured in the water stays steady."
+   },
+   {
+    "heading": "Chlorine dose, demand, and residual",
+    "body": "The dose is the amount of chlorine applied; the residual is the amount left after some chlorine reacts with substances in the water. Runoff can increase chlorine demand, so the same dose can leave a lower residual."
+   },
+   {
+    "heading": "CT and basin flow",
+    "body": "Achieved CT uses the disinfectant residual and effective contact time, not the applied dose. If basin volume and baffling stay the same, higher flow shortens effective contact time and lowers CT when the residual is unchanged."
+   },
+   {
+    "heading": "UV and distribution residual",
+    "body": "UV inactivates microorganisms in the reactor but leaves no disinfectant residual. Chlorine added downstream can provide a residual for distribution. A distribution sample shows how much disinfectant remains at that location, not the CT achieved at the plant."
+   },
+   {
+    "heading": "Daily chlorine feed",
+    "body": "A feed calculation converts the applied chlorine dose and treated flow to pounds of chlorine per day. Unlike a CT calculation, it uses the applied dose rather than the residual."
+   }
+  ],
+  "examTips": [
+   "Use residual for CT and applied dose for daily chlorine feed.",
+   "If basin volume and baffling are fixed, link higher flow to shorter effective contact time.",
+   "Keep intermediate digits and round the final feed result as requested."
+  ],
+  "formulaHint": "CT (mg·min/L) = disinfectant residual (mg/L) × effective contact time (min); chlorine feed (lb/day as Cl₂) = flow (MGD) × applied dose (mg/L as Cl₂) × 8.34."
+ },
+ "Corrosion control, fluoridation and softening": {
+  "title": "Corrosion control, fluoridation and softening",
+  "intro": "Corrosion control protects public health by limiting the lead and copper that enter drinking water from pipes and fixtures. This overview explains how to interpret water chemistry and tap samples, account for naturally occurring fluoride, and convert a treatment dose to pounds per day.",
+  "keyPoints": [
+   {
+    "heading": "pH, alkalinity and saturation",
+    "body": "Total alkalinity measures how much acid water can neutralize, so waters with the same pH can respond differently to added acid. A positive Langelier Saturation Index means the water is supersaturated with calcium carbonate. It does not predict lead or copper release at taps."
+   },
+   {
+    "heading": "Tap samples and plumbing contact",
+    "body": "Higher copper in a first-draw sample than in a flushed sample suggests that copper accumulated while the water sat in the building's plumbing. Flushing replaces that water with water that has spent less time in contact with the plumbing."
+   },
+   {
+    "heading": "Orthophosphate versus sequestration",
+    "body": "Orthophosphate can help form a less soluble lead-containing scale on plumbing surfaces, limiting lead release. Polyphosphate used to sequester iron keeps iron in solution, which is different from preventing a metal from entering the water."
+   },
+   {
+    "heading": "Galvanic lead release",
+    "body": "A higher chloride-to-sulfate mass ratio can favor galvanic corrosion where lead solder contacts copper, even when pH, alkalinity and orthophosphate residual stay similar. Lead increases concentrated at taps with those joints support that explanation, but the ratio alone does not prove the cause."
+   },
+   {
+    "heading": "Naturally occurring fluoride",
+    "body": "Fluoride already present in the source counts toward the finished-water target. The added fluoride makes up the difference between the source concentration and the target."
+   }
+  ],
+  "examTips": [
+   "For acid buffering, compare total alkalinity rather than pH alone.",
+   "Use the difference between first-draw and flushed results as a clue to metal pickup in building plumbing.",
+   "Keep the stated dose basis, such as mg/L as phosphate, and round only the final mass rate."
+  ],
+  "formulaHint": "Chemical mass applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34; fluoride dose to add (mg/L) = finished-water target (mg/L) − source fluoride (mg/L)."
+ },
+ "Iron, manganese and specialized treatment": {
+  "title": "Iron, manganese and specialized treatment",
+  "intro": "This module covers how oxidation and filtration remove iron and manganese, and how aeration and activated carbon address specific taste and odor problems. Operators use staining, water test results, and changes in plant operation to distinguish likely causes of poor treatment.",
+  "keyPoints": [
+   {
+    "heading": "Iron oxidation and filtration",
+    "body": "Dissolved ferrous iron can be present in clear well water. Exposure to oxygen can turn it into less soluble ferric solids, which appear orange-brown. Conventional iron treatment uses oxidation to form particles that a filter can capture."
+   },
+   {
+    "heading": "Manganese deposits and media",
+    "body": "Oxidized manganese can leave dark brown or black deposits; a rise in finished-water manganese supports it as the source of staining. In continuously regenerated manganese dioxide-coated media, the oxidant helps maintain the surface's ability to oxidize manganese. Interrupted feed can allow manganese to pass through the filter."
+   },
+   {
+    "heading": "Flow and contact time",
+    "body": "Higher flow shortens detention time in a fixed-volume contact basin. If more dissolved iron reaches the filters after a flow increase, check upstream contact time. A measurable oxidant residual does not prove that oxidation had enough time to occur."
+   },
+   {
+    "heading": "Taste and odor treatment",
+    "body": "Aeration can reduce rotten-egg odor by transferring dissolved hydrogen sulfide from water to air. Powdered activated carbon adsorbs geosmin, a cause of earthy taste and odor, onto its surface. The spent carbon is removed with the plant's solids."
+   }
+  ],
+  "examTips": [
+   "Use stain color and finished-water results together to distinguish iron from manganese.",
+   "Match aeration with gas transfer and powdered activated carbon with adsorption.",
+   "For pounds removed per day, subtract filtered concentration from raw concentration and round only the final result."
+  ],
+  "formulaHint": "Iron removed (lb/day) = flow (MGD) × [raw iron (mg/L) − filtered iron (mg/L)] × 8.34."
+ },
+ "Chemical feed and process control": {
+  "title": "Chemical feed and process control",
+  "intro": "This module covers how to maintain a target chemical dose and adjust coagulation as source-water conditions change. It also explains how pH calibration and secondary containment support reliable plant operation.",
+  "keyPoints": [
+   {
+    "heading": "Flow and solution strength",
+    "body": "At a fixed dose and constant solution strength, a rise in plant flow calls for a higher solution feed rate. At the same plant flow and target dose, a weaker solution also requires a higher feed rate because each gallon contains less active chemical."
+   },
+   {
+    "heading": "Coagulant dose and mixing",
+    "body": "A jar test compares coagulant doses on current source water under comparable mixing and settling conditions. Adding the primary coagulant at the rapid-mixer inlet disperses it before the gentler mixing that promotes floc growth."
+   },
+   {
+    "heading": "Alum, alkalinity, and pH",
+    "body": "Alum consumes alkalinity as it reacts with water. When raw-water alkalinity is low, the water has less capacity to buffer a pH change, so an alum dose increase can cause a larger drop in rapid-mix pH."
+   },
+   {
+    "heading": "Secondary containment",
+    "body": "A curbed basin around a bulk chemical tank provides secondary containment. It holds liquid that escapes the tank and limits how far a leak can spread."
+   },
+   {
+    "heading": "pH calibration references",
+    "body": "Fresh buffers with known pH values provide reference points for checking a pH probe. Distilled water is not a substitute because it does not provide a stable pH reference."
+   }
+  ],
+  "examTips": [
+   "Distinguish the active chemical dose from the volume of solution pumped.",
+   "After a turbidity spike, use jar-test results to compare doses before changing the setpoint.",
+   "For dry-feed calculations, keep intermediate values unrounded and round only the final result."
+  ],
+  "formulaHint": "Dry chemical feed (lb/day) = plant flow (MGD) × dry chemical dose (mg/L) × 8.34."
+ },
+ "Monitoring, regulations and reporting": {
+  "title": "Monitoring, regulations and reporting",
+  "intro": "This module covers New York operator certification, routine compliance sampling, and required communications with water customers. Operators need to connect lab results to the right sampling event and recognize when a finding calls for repeat sampling or urgent public notice.",
+  "keyPoints": [
+   {
+    "heading": "New York certification",
+    "body": "The New York State Department of Health administers drinking water operator certification under the State Sanitary Code. For a surface water position tied to the plant's assigned grade, the operator needs an A-grade certificate that meets or exceeds that grade."
+   },
+   {
+    "heading": "Representative, traceable samples",
+    "body": "Use an active distribution tap identified in the sample siting plan for routine coliform monitoring. A unique sample ID links the bottle and lab result to the documented site and collection time, so results from nearby taps can be distinguished."
+   },
+   {
+    "heading": "Coliform repeat sampling",
+    "body": "Under the Revised Total Coliform Rule, a routine total coliform-positive result generally calls for prompt repeat sampling at designated distribution sites. A negative E. coli result does not remove that requirement."
+   },
+   {
+    "heading": "Annual reporting and urgent notice",
+    "body": "A community water system's annual Consumer Confidence Report summarizes its water sources, detected contaminants, and compliance for customers. A confirmed nitrate maximum contaminant level violation requires federal Tier 1 public notice within 24 hours because of the acute health risk."
+   }
+  ],
+  "examTips": [
+   "Check both the certificate type and its grade against the surface water plant's assigned grade.",
+   "For sample traceability, look for the unique ID, site, and collection time.",
+   "Distinguish the annual customer report from the 24-hour Tier 1 notice for a confirmed nitrate violation."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers instrument readings, sample handling, quality control, and suspended solids calculations. These skills help operators recognize when a result reflects the water sample and when it may be affected by measurement or handling.",
+  "keyPoints": [
+   {
+    "heading": "Calibration and turbidity",
+    "body": "Use fresh pH buffers that bracket the expected sample pH; pH 7 and 10 bracket a sample near pH 8. Air bubbles scatter light and can make turbidity read high, so reread the sample after visible bubbles clear."
+   },
+   {
+    "heading": "Sample timing and traceability",
+    "body": "Measure free chlorine at the tap promptly because reactions in the sample can change the residual after collection. Match each bottle's unique sample ID to the collection log to verify where and when it was collected."
+   },
+   {
+    "heading": "Blanks and duplicates",
+    "body": "Nitrate in a reagent blank points to possible contamination from laboratory water, reagents, equipment, or handling. Duplicate results that differ by more than the method allows indicate poor repeatability, not whether the results are biased high or low."
+   },
+   {
+    "heading": "Detection and reporting",
+    "body": "A result above the method detection limit but below the reporting limit supports detection, but the concentration is only an estimate if the method permits one. Do not treat it as a nondetect or as a routinely quantified result."
+   },
+   {
+    "heading": "Suspended solids",
+    "body": "The increase in dry filter mass represents the solids retained from the measured sample volume. Convert the mass gain to milligrams and the volume to liters before dividing, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Choose pH buffers that put the expected sample pH between them.",
+   "Associate a positive blank with possible contamination and poor duplicate agreement with poor precision.",
+   "Subtract the initial dry filter mass before converting units."
+  ],
+  "formulaHint": "Suspended solids (mg/L) = [(final dry filter mass in g − initial dry filter mass in g) × 1,000 mg/g] ÷ [sample volume in mL ÷ 1,000 mL/L]."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical handling, emergency access, near-miss reporting, noise exposure, hazardous energy, and rescue planning. These practices help water treatment operators recognize hazards before an injury occurs and identify when work must wait.",
+  "keyPoints": [
+   {
+    "heading": "Chemical protection and storage",
+    "body": "Use the exposure controls section of the product's safety data sheet (SDS) to identify suitable glove materials. Store acids and sodium hypochlorite in separate, compatible containment areas so leaks cannot mix and release chlorine gas."
+   },
+   {
+    "heading": "Eyewash access and near misses",
+    "body": "Keep approaches to emergency eyewashes clear because a chemical splash can make it hard to see or navigate around obstacles. Report near misses even when no one is hurt and nothing is damaged, so the hazard can be reviewed and corrected."
+   },
+   {
+    "heading": "Noise exposure",
+    "body": "Having to raise your voice at arm's length is a warning sign, not a measurement of exposure. Personal noise monitoring on representative shifts measures what workers are exposed to across tasks; hearing tests detect changes in hearing."
+   },
+   {
+    "heading": "Multiple energy sources",
+    "body": "Electrical lockout does not eliminate pneumatic energy. Air pressure remaining in an actuator's supply line can still move the actuator even with the power disconnected."
+   },
+   {
+    "heading": "Rescue readiness",
+    "body": "Postpone permit-required confined space entry if suitable rescue coverage is unavailable. Extra attendants or more frequent check-ins do not replace the ability to rescue an incapacitated entrant."
+   }
+  ],
+  "examTips": [
+   "For glove compatibility, look for the product-specific SDS.",
+   "Distinguish noise exposure measurements from hearing test results.",
+   "Look for energy sources that remain after electrical power is isolated."
+  ]
+ }
+}

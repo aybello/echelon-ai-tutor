@@ -1,0 +1,411 @@
+{
+ "Terminology": {
+  "title": "Terminology",
+  "intro": "This module explains how operators describe oxygen conditions and interpret common wastewater sample results. Knowing these terms helps you distinguish what a reading tells you about oxygen availability, organic strength, suspended solids, or acidity.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen conditions",
+    "body": "Aerobic wastewater contains free dissolved oxygen that organisms can use. In the anoxic condition described here, oxygen is present only in compounds such as nitrate or sulfate. Anaerobic wastewater has neither free nor usable combined oxygen; this condition is also called septic and often produces odors."
+   },
+   {
+    "heading": "DO and BOD",
+    "body": "Dissolved oxygen (DO) is the concentration of oxygen already dissolved in the water. Biochemical oxygen demand (BOD) measures how much oxygen microorganisms use to break down organic matter over a specified time. Both are reported in mg/L, but a higher BOD indicates greater organic strength, not more dissolved oxygen."
+   },
+   {
+    "heading": "Suspended solids",
+    "body": "Total suspended solids (TSS) is the concentration of solids carried in suspension, reported in mg/L. TSS describes suspended material rather than material dissolved in the water."
+   },
+   {
+    "heading": "pH scale",
+    "body": "The pH scale runs from 0 to 14, with 7 marking neutral. A pH below 7 is acidic, and a pH above 7 is alkaline."
+   }
+  ],
+  "examTips": [
+   "Classify oxygen conditions by checking for free oxygen first, then combined oxygen.",
+   "Distinguish DO from BOD by asking whether oxygen is present or used over time.",
+   "Compare the pH reading with 7 before labeling it acidic or alkaline."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers the hazards operators face around sewers, manholes, excavations, and roadway work zones. Recognizing these hazards helps operators understand how routine collection work can lead to injury or illness.",
+  "keyPoints": [
+   {
+    "heading": "Confined-space air",
+    "body": "Air inside a sewer confined space can contain toxic gases, lack enough oxygen, or support a fire or explosion. Flammable liquids discharged into a sewer can release vapors that ignite when exposed to a spark or heat."
+   },
+   {
+    "heading": "Manholes and field hazards",
+    "body": "Operators can slip or fall on a manhole structure or the surrounding ground. Drowning is also a hazard around manholes, while excavation, electrical exposure, and lifting pose additional risks during collection work."
+   },
+   {
+    "heading": "Roadway traffic",
+    "body": "Collection system structures are often in the roadway right-of-way. Passing vehicles and moving equipment can strike workers even within a designated work zone."
+   },
+   {
+    "heading": "High noise",
+    "body": "Prolonged exposure to loud noise can damage hearing, and loud equipment can make alarms and spoken warnings hard to hear. Hearing protection is one way to reduce noise exposure."
+   },
+   {
+    "heading": "Sewage exposure",
+    "body": "Sewage can contain disease-causing bacteria, viruses, and parasites. Blood and other body fluids can carry bloodborne pathogens, and personal protective equipment helps limit contact with potentially infectious material."
+   }
+  ],
+  "examTips": [
+   "Distinguish unsafe air from physical hazards such as slips and falls.",
+   "Link flammable sewer vapors to fire or explosion when an ignition source is present.",
+   "Remember both effects of loud noise: hearing damage and missed warnings."
+  ]
+ },
+ "System components": {
+  "title": "System components",
+  "intro": "Sanitary sewer systems use different pipes to collect wastewater, carry it past obstructions, and move it uphill when needed. Knowing how each component moves flow helps operators understand where pumps are needed and why trapped air can restrict flow.",
+  "keyPoints": [
+   {
+    "heading": "Gravity sewers",
+    "body": "A gravity sewer carries wastewater downhill without pumping. A consistent pipe slope between manholes keeps flow moving."
+   },
+   {
+    "heading": "Building laterals",
+    "body": "A lateral, also called a building sewer, connects a building’s plumbing to the public sewer main. The local sewer use ordinance determines who owns and maintains it."
+   },
+   {
+    "heading": "Inverted siphons",
+    "body": "An inverted siphon follows a U-shaped path beneath an obstruction such as a river. Incoming wastewater pushes flow through the low section and up the outlet side."
+   },
+   {
+    "heading": "Force mains and air relief",
+    "body": "A force main carries wastewater under pressure, typically from a lift station to a higher elevation. Its design depends on the pump station and operating pressure. Air relief valves at high points vent trapped air that could restrict flow."
+   },
+   {
+    "heading": "Pipe materials",
+    "body": "PVC is the most common material for new gravity sewers in Wisconsin. Its corrosion resistance and ease of installation make it a good choice for small gravity sewers and laterals. PVC and ductile iron are common force main materials."
+   }
+  ],
+  "examTips": [
+   "Distinguish gravity sewers from force mains by what drives flow: downhill slope or pump pressure.",
+   "Trace the pipe from the building to the public main to identify the lateral.",
+   "Pair a low crossing beneath an obstruction with an inverted siphon, and a force main high point with air relief."
+  ]
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "This module explains how unwanted clearwater and grease buildup can contribute to sewer overflows, and how gravity sewer slope helps keep solids moving. Operators need to recognize when problems in the collection system can also affect pumping and treatment.",
+  "keyPoints": [
+   {
+    "heading": "Infiltration and inflow",
+    "body": "Infiltration occurs when groundwater moves through surrounding soil and enters the sewer through defects. Inflow occurs when clearwater enters the collection system directly, such as through a roof drain connected to the sanitary sewer."
+   },
+   {
+    "heading": "Wet-weather capacity",
+    "body": "During wet weather, infiltration and inflow (I/I) can add more flow than sewer pipes can carry, causing backups and overflows. The extra flow can also cause pumping problems and overwhelm the treatment facility, leading to overflows there."
+   },
+   {
+    "heading": "Sanitary sewer overflows",
+    "body": "A sanitary sewer overflow (SSO) occurs when wastewater escapes from a collection system or interceptor sewer directly onto land or into a water of the state. A backup alone is not an SSO unless wastewater is released in this way."
+   },
+   {
+    "heading": "Grease blockages",
+    "body": "Grease buildup leaves less room for wastewater to flow and can eventually plug a sewer pipe. This loss of capacity makes grease blockages a leading cause of sewer pipe overflows."
+   },
+   {
+    "heading": "Gravity sewer slope",
+    "body": "Gravity sewers are designed with a minimum slope to maintain enough flow velocity to carry solids. If wastewater moves too slowly, solids can settle in the pipe."
+   }
+  ],
+  "examTips": [
+   "Classify I/I by the entry path: through a defect or through a direct connection.",
+   "Distinguish extra flow from reduced pipe capacity: I/I adds flow, while grease restricts it.",
+   "Link minimum slope to flow velocity and velocity to keeping solids moving."
+  ]
+ },
+ "Rehabilitation and replacement": {
+  "title": "Rehabilitation and replacement",
+  "intro": "Trenchless methods can restore a sewer’s structural strength or reduce infiltration and inflow (I/I) with little digging and less disruption to roads and nearby infrastructure. Operators need to distinguish methods that seal leaks from those that provide a structural liner or replace the pipe.",
+  "keyPoints": [
+   {
+    "heading": "Method selection",
+    "body": "Consider the existing pipe material and condition, along with problems such as hydrogen sulfide or I/I. Match the method to the goal: sealing leaks, restoring structural strength, or replacing the pipe."
+   },
+   {
+    "heading": "Grouting",
+    "body": "Grout fills leaking voids at pipe joints or lateral connections to reduce I/I. It is a nonstructural repair because sealing a leak does not restore the pipe’s strength."
+   },
+   {
+    "heading": "Slip-lining",
+    "body": "Slip-lining places a smaller new pipe, often PVC or HDPE, inside the existing sewer. The lined sewer must still have enough capacity to carry the required flow."
+   },
+   {
+    "heading": "Pipe bursting",
+    "body": "Pipe bursting fractures the old pipe and pushes the fragments outward as a new pipe is pulled into place. Unlike slip-lining, it does not leave the old pipe intact around the new one."
+   },
+   {
+    "heading": "Cured-in-place pipe (CIPP)",
+    "body": "CIPP uses a resin-saturated felt tube placed inside the old sewer. Curing the resin with hot water, steam, or ultraviolet light forms a structural liner."
+   }
+  ],
+  "examTips": [
+   "Distinguish leak sealing by grout from structural lining by CIPP.",
+   "When you see slip-lining, remember to check flow capacity.",
+   "Identify pipe bursting by what happens to the old pipe: it breaks and is pushed outward."
+  ]
+ },
+ "Data and records": {
+  "title": "Data and records",
+  "intro": "Maps and records tell operators where sewer components are, what condition they are in, and what work has been done. Operators use this information to locate utilities, respond to emergencies, and plan maintenance and replacement.",
+  "keyPoints": [
+   {
+    "heading": "Maps and asset history",
+    "body": "Maps show where components are and document their size, depth, and material. Asset records track installation dates and completed work, helping operators plan maintenance and identify structural defects."
+   },
+   {
+    "heading": "GIS and GPS",
+    "body": "A geographic information system (GIS) organizes, displays, and analyzes sewer assets to support operations and maintenance planning. GPS coordinates tie each component to a mapped location, where operators can access linked photos, videos, and condition records."
+   },
+   {
+    "heading": "Maintenance records",
+    "body": "Preventive records document scheduled work intended to avoid failures. Corrective records document work done in response to a problem or failure."
+   },
+   {
+    "heading": "CMMS and planning",
+    "body": "A computerized maintenance management system (CMMS) uses work history to forecast maintenance needs and estimate service life. Those estimates help operators prioritize and schedule work and develop budgets."
+   },
+   {
+    "heading": "Condition assessments",
+    "body": "Periodic assessments document the condition of sewer assets. The results support long-term decisions about which assets to repair, rehabilitate, or replace."
+   }
+  ],
+  "examTips": [
+   "Separate map details, such as depth and material, from history, such as installation dates and past work.",
+   "Distinguish GIS, which manages mapped asset data, from GPS, which supplies coordinates.",
+   "Classify work by what prompted it: a schedule points to preventive maintenance; a problem points to corrective maintenance."
+  ]
+ },
+ "Ordinances and regulations": {
+  "title": "Ordinances and regulations",
+  "intro": "This module covers local sewer ordinances, the federal Clean Water Act, and how collection system owners plan for reliable operation and emergencies. These topics help operators understand why certain discharges are restricted and how maintenance and emergency planning help prevent overflows and limit damage.",
+  "keyPoints": [
+   {
+    "heading": "Satellite collection systems",
+    "body": "A satellite collection system conveys wastewater to another satellite system or to a system that provides treatment. It can be owned by a municipality or a private entity; where the wastewater goes, not who owns the system, is the defining feature."
+   },
+   {
+    "heading": "CMOM and overflow prevention",
+    "body": "Capacity, Management, Operation and Maintenance (CMOM) helps owners keep collection assets working reliably and prevent overflows. An overflow emergency response plan is part of CMOM planning for owners whose systems send wastewater to a regional treatment facility."
+   },
+   {
+    "heading": "Local sewer ordinances",
+    "body": "Local ordinances protect sewer assets, establish penalties, and can restrict high-strength waste, fats, oils and grease (FOG), and unauthorized flows. They may also limit connections from roof drains, foundation drains, and sump pumps because clearwater from those sources increases peak sewer flows."
+   },
+   {
+    "heading": "Federal water protection",
+    "body": "The Clean Water Act of 1972 seeks to restore and preserve the integrity of the nation's waters. It supports that goal by controlling pollutant discharges into surface waters and wetlands."
+   },
+   {
+    "heading": "Emergency response planning",
+    "body": "A collection system emergency response plan guides actions before, during, and after an emergency. Its purpose is to prevent injury and damage where possible and reduce their severity when they occur."
+   }
+  ],
+  "examTips": [
+   "Identify a satellite system by where it sends wastewater, not by its ownership.",
+   "Distinguish harmful waste discharges from clearwater, which adds to peak flow.",
+   "Remember that CMOM includes overflow response planning as well as routine operation and maintenance."
+  ]
+ },
+ "Sampling": {
+  "title": "Sampling",
+  "intro": "This module covers two sampling calculations: how much wastewater flow each sample represents on average and how much liquid each equal portion contributes to a composite. Operators use these calculations to distinguish the flow represented by a sample from the volume actually collected.",
+  "keyPoints": [
+   {
+    "heading": "Flow represented per sample",
+    "body": "Divide average daily flow by the number of samples taken per day. The days cancel, leaving gallons of wastewater flow represented per sample."
+   },
+   {
+    "heading": "Equal portions in a composite",
+    "body": "An aliquot is one measured portion added to a composite sample. When all aliquots are equal, divide the total composite volume by the number of aliquots to find the volume of each portion."
+   },
+   {
+    "heading": "Use the count for the full period",
+    "body": "Match the sample count to the period covered by the flow figure. For a 24-hour composite, use the total number of aliquots in that composite, not the number of hours."
+   },
+   {
+    "heading": "Check units and rounding",
+    "body": "Report represented flow in gal/sample and aliquot volume in mL when the composite volume is given in mL. If a whole-number answer is requested, round only after completing the division."
+   }
+  ],
+  "examTips": [
+   "Decide whether the question asks for represented flow or collected volume.",
+   "Use the sample or aliquot count as the divisor.",
+   "Label the result and round only at the end."
+  ],
+  "formulaHint": "Represented flow (gal/sample) = average daily flow (gal/day) ÷ sampling rate (samples/day); equal aliquot volume (mL) = composite volume (mL) ÷ number of aliquots."
+ },
+ "Flow conversions": {
+  "title": "Flow conversions",
+  "intro": "This module covers how to express sanitary sewer flow in million gallons per day (MGD) when the starting rate is in gallons per day or gallons per minute. Using a common unit helps operators compare flow rates reported in different units.",
+  "keyPoints": [
+   {
+    "heading": "Gallons per day to MGD",
+    "body": "One MGD equals 1,000,000 gal/day. If the rate is already in gallons per day, divide by 1,000,000 to express it in MGD."
+   },
+   {
+    "heading": "Gallons per minute to gallons per day",
+    "body": "A full day contains 1,440 minutes. For a constant flow that runs all day, multiply the rate in gpm by 1,440 min/day to get gal/day."
+   },
+   {
+    "heading": "Follow the units",
+    "body": "When converting from gpm, multiplying by minutes per day cancels minutes and leaves gallons per day. Then divide by 1,000,000 to express that daily rate in MGD."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the full value through intermediate calculations. Round the final MGD result to the requested number of decimal places, including trailing zeros when needed."
+   }
+  ],
+  "examTips": [
+   "Check whether the starting rate is in gal/day or gpm.",
+   "Confirm that the stated gpm rate applies for the full day before using 1,440 min/day.",
+   "Check that the final answer includes MGD and the requested decimal places."
+  ],
+  "formulaHint": "MGD = gal/day ÷ 1,000,000; for a constant full-day flow, MGD = (gpm × 1,440 min/day) ÷ 1,000,000."
+ },
+ "Tank areas and volumes": {
+  "title": "Tank areas and volumes",
+  "intro": "This module shows how to calculate the volume of rectangular basins and circular tanks from dimensions measured in feet. Converting cubic feet to gallons lets operators express tank capacity in a familiar unit.",
+  "keyPoints": [
+   {
+    "heading": "Rectangular surface area",
+    "body": "Multiply length by width to find the area of the rectangular footprint. When both dimensions are in feet, the area is in square feet."
+   },
+   {
+    "heading": "Circular surface area",
+    "body": "Square the diameter, then multiply by 0.785 to find the area of the circular footprint. This formula uses diameter, not radius."
+   },
+   {
+    "heading": "Volume from area and depth",
+    "body": "For either shape, multiply the footprint area by the depth. Square feet multiplied by feet gives cubic feet."
+   },
+   {
+    "heading": "Gallons and rounding",
+    "body": "Multiply the volume in cubic feet by 7.48 to convert it to gallons. Keep intermediate values unrounded and round only the final result to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Choose the area formula that matches the tank shape.",
+   "For a circular tank, check that you squared the diameter.",
+   "Convert cubic feet to gallons before rounding."
+  ],
+  "formulaHint": "With dimensions in feet: rectangular area (ft²) = length × width; circular area (ft²) = 0.785 × diameter²; volume (gal) = area (ft²) × depth (ft) × 7.48 gal/ft³."
+ },
+ "Pounds formula": {
+  "title": "Pounds formula",
+  "intro": "The pounds formula converts wastewater flow and pollutant concentration into a daily load in pounds. It helps operators tell how much BOD or suspended solids the flow carries each day.",
+  "keyPoints": [
+   {
+    "heading": "Concentration versus load",
+    "body": "Concentration in mg/L tells you how much material is in a given volume of wastewater. Load in lb/day tells you how much material the entire flow carries per day."
+   },
+   {
+    "heading": "Use the stated units",
+    "body": "Multiply flow in million gallons per day (MGD) by concentration in milligrams per liter (mg/L), then multiply by 8.34. With these input units, the result is in pounds per day."
+   },
+   {
+    "heading": "Match the pollutant",
+    "body": "Use the BOD concentration to calculate the BOD load and the total suspended solids (TSS) concentration to calculate the TSS load. If concentration stays the same, a higher flow produces a higher load."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the given values and any intermediate results unrounded during the calculation. For a whole-pound answer, round the final load to the nearest lb/day."
+   }
+  ],
+  "examTips": [
+   "Check that flow is in MGD and concentration is in mg/L.",
+   "Use a decimal flow such as 0.45 MGD as written; do not multiply it by one million.",
+   "Label the final answer in lb/day."
+  ],
+  "formulaHint": "Load (lb/day) = flow (MGD) × concentration (mg/L) × 8.34."
+ },
+ "Pump rate": {
+  "title": "Pump rate",
+  "intro": "This module covers how to estimate pump flow from a drop in wet-well level over a measured time. It helps operators express how quickly a pump removes wastewater in gallons per minute (gpm) when there is no inflow.",
+  "keyPoints": [
+   {
+    "heading": "Drawdown and volume",
+    "body": "Drawdown is the vertical drop in the water level, measured in feet. Multiply the wet well's horizontal area in square feet by the drawdown in feet to get the volume removed in cubic feet, assuming no inflow."
+   },
+   {
+    "heading": "Rectangular wet wells",
+    "body": "Find the horizontal area by multiplying the length by the width. Use the level drop, not the full wet-well depth, to calculate the volume removed."
+   },
+   {
+    "heading": "Circular wet wells",
+    "body": "Divide the diameter by two to find the radius. Square the radius and multiply by 3.14 to find the horizontal area."
+   },
+   {
+    "heading": "Gallons per minute",
+    "body": "Multiply the volume in cubic feet by 7.48 gallons per cubic foot. Divide the resulting gallons by the elapsed minutes to get the average pump rate during the drawdown."
+   }
+  ],
+  "examTips": [
+   "Check that the problem assumes no inflow.",
+   "If given a diameter, halve it before squaring.",
+   "Round only the final gpm result to the requested precision."
+  ],
+  "formulaHint": "Pump rate (gpm) = area (ft²) × drawdown (ft) × 7.48 (gal/ft³) ÷ elapsed time (min); area = length × width for a rectangle or 3.14 × radius² for a circle, with dimensions in feet."
+ },
+ "Detention time": {
+  "title": "Detention time",
+  "intro": "Detention time is the estimated time wastewater spends in a wet well or tank at a stated flow rate. Operators use it to understand how vessel volume and incoming flow affect how long wastewater stays in the vessel.",
+  "keyPoints": [
+   {
+    "heading": "Divide volume by flow",
+    "body": "Use the vessel volume in gallons and the incoming flow rate given in the problem. Dividing gallons by gallons per hour cancels the gallons and leaves hours."
+   },
+   {
+    "heading": "Convert daily flow to hourly flow",
+    "body": "If flow is given in gallons per day, divide it by 24 to get gallons per hour. Use that hourly rate in the detention time calculation."
+   },
+   {
+    "heading": "Convert hours to minutes",
+    "body": "When flow is already in gallons per hour, dividing volume by flow gives detention time in hours. If the answer is requested in minutes, multiply the result by 60."
+   },
+   {
+    "heading": "Use the stated flow",
+    "body": "If the problem specifies peak hourly flow, use that rate without converting it from a daily rate. For the same volume, higher flow gives a shorter detention time."
+   }
+  ],
+  "examTips": [
+   "Check whether the given flow is in gal/day or gal/hr.",
+   "Check whether the answer should be in hours or minutes.",
+   "Keep intermediate values unrounded and round only the final answer as requested."
+  ],
+  "formulaHint": "Detention time (hr) = volume (gal) ÷ flow (gal/hr); flow (gal/hr) = flow (gal/day) ÷ 24; detention time (min) = detention time (hr) × 60."
+ },
+ "Sewer grading": {
+  "title": "Sewer grading",
+  "intro": "Sewer grading describes how much a sewer drops over a given distance. Operators use percent slope to interpret the grade of a sewer reach from its measured drop or invert elevations.",
+  "keyPoints": [
+   {
+    "heading": "Drop and run",
+    "body": "Drop is the vertical decrease in elevation. Run is the horizontal distance over which that drop occurs; use feet for both measurements."
+   },
+   {
+    "heading": "Invert elevations",
+    "body": "The invert is the inside bottom of the pipe. When the upstream and downstream invert elevations are given, subtract the downstream elevation from the upstream elevation to find the drop."
+   },
+   {
+    "heading": "Percent slope",
+    "body": "Divide the drop by the run to get the slope as a decimal. Multiply by 100 to express it as a percent: a 1% slope means 1 ft of drop per 100 ft of run."
+   },
+   {
+    "heading": "Rounding",
+    "body": "Keep the given precision in the elevation difference and carry unrounded values through the calculation. Round only the final percent slope to two decimal places."
+   }
+  ],
+  "examTips": [
+   "Use the stated drop directly if it is already given.",
+   "Subtract downstream from upstream; a downhill reach should give a positive drop.",
+   "Check that your answer is a percent, not the decimal ratio."
+  ],
+  "formulaHint": "Slope (%) = [drop (ft) ÷ run (ft)] × 100; drop (ft) = upstream invert (ft) − downstream invert (ft)."
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "Nebraska licensing rules": {
+  "title": "Nebraska licensing rules",
+  "intro": "This module covers how Nebraska classifies public water systems and what operator licenses are required for different duties. It also reviews the minimum application age and the regular Grade IV expiration date so operators can plan for staffing and renewal.",
+  "keyPoints": [
+   {
+    "heading": "System classification",
+    "body": "An unfiltered community system that serves fewer than 2,000 people from its own wells and does not purchase water fits Class IV. A transient non-community public water system, such as one serving short-term campground visitors, falls under Class V."
+   },
+   {
+    "heading": "Responsible charge",
+    "body": "An operator in responsible charge must hold a license grade that meets or exceeds the system's class requirement. For a Class III system, Grade III is the minimum qualifying license."
+   },
+   {
+    "heading": "Process control and shift coverage",
+    "body": "At a community water system, anyone who makes process-control decisions, such as deciding when to change the chlorine feed, must hold at least a Grade IV license. A designated operator with Grade IV or higher must be available during every operating shift."
+   },
+   {
+    "heading": "Application age and expiration",
+    "body": "Applicants for a Nebraska water operator license must be at least 19 years old. The regular expiration date for a Grade IV license is December 31 of each odd-numbered year."
+   }
+  ],
+  "examTips": [
+   "Distinguish system class from operator license grade before choosing an answer.",
+   "Check whether the question asks about responsible charge, process-control decisions, or shift coverage.",
+   "For Grade IV expiration, check both the calendar date and whether the year is odd."
+  ]
+ },
+ "Distribution system components": {
+  "title": "Distribution system components",
+  "intro": "This module covers the components that control flow, store water, provide firefighting access, and measure customer use. Knowing what each component does helps operators distinguish between needs at a single service line and needs on a distribution main.",
+  "keyPoints": [
+   {
+    "heading": "Main and service shutoffs",
+    "body": "A main isolation valve allows a section of main to be taken out of service while nearby mains continue supplying water. A service curb stop controls one customer's service line and is typically near the property line."
+   },
+   {
+    "heading": "Firefighting access",
+    "body": "A fire hydrant provides a dedicated connection to the distribution main for firefighting. Fire crews attach hoses to the hydrant outlets to draw water from the main."
+   },
+   {
+    "heading": "Storage for peak demand",
+    "body": "A well pump can produce enough water over a full day even if its output falls short during a brief demand peak. An elevated storage tank holds water from lower-demand periods and supplies the difference when demand exceeds pump output."
+   },
+   {
+    "heading": "Reverse flow and trapped air",
+    "body": "A discharge check valve prevents water from flowing backward through a stopped booster pump when the discharge main is still pressurized. An air-release valve at a main's high point vents trapped air that can restrict flow while the main remains pressurized."
+   },
+   {
+    "heading": "Totalizing meters",
+    "body": "A totalizing meter records cumulative volume, not the current flow rate. Subtract the earlier reading from the later reading to find the volume delivered between them."
+   }
+  ],
+  "examTips": [
+   "For shutoff questions, identify whether the target is a main segment or one customer's service.",
+   "Distinguish backward water flow at a pump from trapped air at a high point.",
+   "For meter questions, report the difference as volume, not volume per minute."
+  ],
+  "formulaHint": "Volume delivered (gal) = later meter reading (gal) − earlier meter reading (gal)."
+ },
+ "Pipe and installation": {
+  "title": "Pipe and installation",
+  "intro": "This module covers how water mains are supported, protected from contamination during installation, joined, and located after burial. Operators need to distinguish between features that seal joints, resist pressure forces, and help crews find the main later.",
+  "keyPoints": [
+   {
+    "heading": "Bedding and open ends",
+    "body": "Suitable bedding spreads the load along the pipe so it does not rest on protruding rocks that can concentrate loads and cause damage. A temporary cap or plug keeps soil, animals, and potentially contaminated trench water out of an unfinished main during a work pause."
+   },
+   {
+    "heading": "Joint seals and reducers",
+    "body": "In a push-on joint, the rubber gasket compresses between the bell and spigot to form a watertight seal. A standard push-on gasket does not provide thrust restraint. A reducer connects pipes of different diameters and must match the pipe size at each end."
+   },
+   {
+    "heading": "Thrust at bends",
+    "body": "Water pressure produces an unbalanced force at a bend that can move an elbow. A thrust block or restrained joint system designed for the fitting resists that force."
+   },
+   {
+    "heading": "Locating and recording mains",
+    "body": "Tracer wire carries a signal that a locator can detect to trace a buried nonmetallic main. The as-built drawing shows where the main was actually installed, even if its route differs from the design drawing."
+   }
+  ],
+  "examTips": [
+   "Separate joint sealing from restraint against movement.",
+   "When pipe diameter changes, look for a reducer sized for both ends.",
+   "Distinguish a field locate using tracer wire from the installed alignment shown on an as-built drawing."
+  ]
+ },
+ "Valves and hydrants": {
+  "title": "Valves and hydrants",
+  "intro": "This module covers how distribution valves control flow and pressure, release trapped air, and isolate hydrants. Knowing how each valve works helps operators read drawings and identify which parts of the system a valve controls.",
+  "keyPoints": [
+   {
+    "heading": "Gate, butterfly, and ball valves",
+    "body": "A resilient-seated gate valve lifts its wedge out of the flow path. A rubber-seated butterfly valve turns its disc about a quarter turn, and the disc remains in the waterway when open. A ball valve opens by rotating a ball so its bore lines up with the pipe."
+   },
+   {
+    "heading": "Reverse-flow protection",
+    "body": "A discharge check valve closes when flow begins to reverse toward a stopped pump. An open isolation valve lets water pass in either direction, so it does not provide automatic reverse-flow protection."
+   },
+   {
+    "heading": "Pressure control",
+    "body": "A pressure-reducing valve responds to downstream pressure to maintain a lower pressure in the zone it feeds as demand changes. A pressure-sustaining valve responds to upstream pressure to protect pressure on the supply side."
+   },
+   {
+    "heading": "Dry-barrel hydrants and isolation",
+    "body": "A properly installed dry-barrel hydrant has its main shutoff at the buried base below the frost line. The barrel can drain after that valve closes. The hydrant branch valve isolates the lateral serving the hydrant without shutting down the distribution main."
+   },
+   {
+    "heading": "Air release and drainage",
+    "body": "An air-release valve at a high point vents small pockets of air while the main is full and pressurized. A drain valve removes water and is typically located at a low point."
+   }
+  ],
+  "examTips": [
+   "Identify a valve on a drawing by what moves: a wedge lifts, a disc turns, or a bored ball rotates.",
+   "For pressure-control questions, identify which side the valve senses: downstream for reducing, upstream for sustaining.",
+   "Distinguish the hydrant's buried shutoff from the branch valve that isolates its lateral."
+  ]
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Distribution tanks make up the difference when demand exceeds pump output. This module explains how tank level affects pressure, how tank openings and fill controls protect the supply, and how turnover helps maintain chlorine residual.",
+  "keyPoints": [
+   {
+    "heading": "Peak Demand and Available Volume",
+    "body": "When customers draw water faster than the pump supplies it, storage covers the shortfall. In a rectangular tank, the volume released is the inside length times the inside width times the drop in water level."
+   },
+   {
+    "heading": "Elevation and Pressure",
+    "body": "Under no-flow conditions and without pressure-reducing valves, gauge pressure depends on how far the gauge is below the tank’s water surface. A gauge 50 ft lower reads about 22 psi higher. At the same hydrant under comparable low-flow conditions, a lower tank water level means lower pressure."
+   },
+   {
+    "heading": "Vents and Hatches",
+    "body": "A vent allows air to move in and out as the water level changes, while its screen helps exclude insects and other small animals. A secure hatch cover keeps rain, debris, and pests from entering the tank."
+   },
+   {
+    "heading": "Fill Controls and Overflow",
+    "body": "The high-level control should stop inflow before the water reaches the overflow. Discharge from the overflow during filling points to a possible problem with the level signal or the high-level pump stop setting."
+   },
+   {
+    "heading": "Turnover and Chlorine Residual",
+    "body": "During low demand, a tank that stays nearly full may exchange too little water, increasing water age and allowing the outlet chlorine residual to fall even when the inlet residual is steady. A wider fill-and-draw range within operating limits can improve turnover and help preserve the residual."
+   }
+  ],
+  "examTips": [
+   "Measure pressure head from the water surface to the gauge, not from the tank bottom.",
+   "If a tank overflows during filling, focus first on the level signal and pump stop setting.",
+   "Use inside tank dimensions and the water-level drop, not the full depth, to calculate gallons delivered."
+  ],
+  "formulaHint": "Static pressure difference (psi) ≈ head difference (ft) × 0.433 psi/ft; rectangular drawdown volume (gal) = inside length (ft) × inside width (ft) × level drop (ft) × 7.48 gal/ft³."
+ },
+ "Meters and services": {
+  "title": "Meters and services",
+  "intro": "This module covers customer service shutoffs, meter operation and sizing, and signs of leakage. These concepts help operators isolate one service without interrupting the main, select meters that register both small draws and peak demand, and distinguish leaks from other causes of wet conditions.",
+  "keyPoints": [
+   {
+    "heading": "Service shutoff and flow direction",
+    "body": "A curb stop, usually near the property line, shuts off an individual service while the main stays in operation. A residential meter's flow arrow should point in the normal delivery direction, from the main toward the customer."
+   },
+   {
+    "heading": "Meter measuring principles",
+    "body": "A positive displacement meter totals water volume by counting repeated cycles of a chamber that holds a known volume. A compound meter uses separate measuring elements for low and high flows, making it suitable for services with widely varying demand."
+   },
+   {
+    "heading": "Meter sizing",
+    "body": "Compare the smallest expected draw with the meter's rated minimum flow and the expected peak with its rated capacity. Connection size, pressure rating, and physical fit do not tell you whether the meter can register small draws and handle peak demand."
+   },
+   {
+    "heading": "Interpreting low-flow movement",
+    "body": "Steady forward movement of the low-flow indicator means water is passing through the meter toward the customer. If fixtures and appliances are believed to be off, suspect a leak or unnoticed use on the customer side. An upstream leak does not explain forward flow through the meter."
+   },
+   {
+    "heading": "Identifying a leak in a meter pit",
+    "body": "A steady jet directly from a service fitting points to a pressurized leak at that fitting. Wet soil or standing water alone does not distinguish a leak from rainwater entering the pit."
+   }
+  ],
+  "examTips": [
+   "Distinguish the curb stop, which isolates one customer, from a valve that isolates the main.",
+   "Check both ends of the rated flow range; do not size a meter by connection diameter alone.",
+   "Distinguish evidence that water is moving from evidence that pinpoints where it is escaping."
+  ]
+ },
+ "Pumps and motors": {
+  "title": "Pumps and motors",
+  "intro": "This module covers how distribution pumps build head, how motors drive them, and how controls respond to pressure changes. Knowing what each component does helps operators distinguish normal operation from problems such as cavitation or sustained motor overload.",
+  "keyPoints": [
+   {
+    "heading": "Backflow prevention and pump starting",
+    "body": "A discharge check valve closes when water tends to reverse direction, preventing a pressurized main from sending water back through a stopped pump. In a hydropneumatic system, a pressure switch signals the pump starter when pressure falls to the cut-in setting."
+   },
+   {
+    "heading": "Drive connection and motor protection",
+    "body": "A shaft coupling transmits rotation from the motor shaft to the pump shaft. A motor overload relay trips the starter when current stays too high, protecting the motor windings from overheating."
+   },
+   {
+    "heading": "Pump stages and water horsepower",
+    "body": "In a multistage pump, water passes through successive impellers, each adding head. Water horsepower is the power imparted to the water and depends on both flow and total dynamic head."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "A falling suction tank level can lower pressure at a centrifugal pump's impeller inlet enough for vapor bubbles to form. When the bubbles collapse inside the pump, they can produce a gravel-like noise that fades as the suction level recovers."
+   },
+   {
+    "heading": "Variable-speed pressure control",
+    "body": "A variable-frequency drive adjusts motor speed to maintain the booster pump's discharge pressure setpoint. When demand drops within the normal speed-control range, the drive slows the motor because holding the same speed would tend to raise discharge pressure."
+   }
+  ],
+  "examTips": [
+   "Distinguish the check valve that stops reverse flow from the pressure switch that signals a start.",
+   "Link gravel-like noise at low suction levels to cavitation.",
+   "Use total dynamic head in feet and round water horsepower only after calculating it."
+  ],
+  "formulaHint": "Water horsepower (hp) = flow (gpm) × total dynamic head (ft) ÷ 3,960."
+ },
+ "Disinfection and residuals": {
+  "title": "Disinfection and residuals",
+  "intro": "This module covers the difference between the chlorine added to water and the chlorine that remains in the distribution system. Operators use representative samples, the correct test, and consistent records to compare residuals and recognize unusual readings.",
+  "keyPoints": [
+   {
+    "heading": "Dose versus residual",
+    "body": "Chlorine dose is the amount added per volume of water treated. A free chlorine residual measures free chlorine still present at the sampling point and time, not the amount originally added."
+   },
+   {
+    "heading": "Match the test to the result",
+    "body": "Free and total chlorine are separate measurements. Use the colorimeter's free chlorine program and its specified DPD reagent when the log calls for free chlorine."
+   },
+   {
+    "heading": "Sample water that represents the main",
+    "body": "A designated sampling tap with stable flow is more likely to reflect water in the distribution main. Stagnant plumbing, hoses, and filters can change the residual before it is measured."
+   },
+   {
+    "heading": "Record and verify readings",
+    "body": "Log the sampling location, collection time, and measured residual so readings can be compared across sites and over time. Check an unexpectedly low result promptly with a fresh sample rather than reusing an already reacted sample or relying on a past reading."
+   },
+   {
+    "heading": "Keep coliform sampling on schedule",
+    "body": "A measurable chlorine residual shows that disinfectant is present, but it does not tell you whether coliform bacteria are present. Collect scheduled coliform samples regardless of the residual reading."
+   }
+  ],
+  "examTips": [
+   "Distinguish chlorine added from chlorine remaining.",
+   "Check whether the question calls for free or total chlorine before choosing the test.",
+   "For pounds per day applied, use the dose rather than the residual and round only the final result."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (MGD) × chlorine dose (mg/L) × 8.34."
+ },
+ "Water quality and sampling": {
+  "title": "Water quality and sampling",
+  "intro": "This module covers where to sample in a distribution system, how to keep results tied to the right location, and how to interpret common water quality findings. These skills help operators collect representative samples and recognize results that need follow-up.",
+  "keyPoints": [
+   {
+    "heading": "Site selection and sample tracking",
+    "body": "Use the system’s written sample siting plan to choose routine coliform sampling locations that represent the distribution system. Link each bottle’s unique ID to its collection site in the sampling record so the lab result can be matched to the right location."
+   },
+   {
+    "heading": "Total coliform as an indicator",
+    "body": "A positive total coliform result flags a possible water quality or distribution system integrity issue and warrants follow-up. It does not, by itself, confirm E. coli or show that anyone became ill."
+   },
+   {
+    "heading": "Chlorine residual at the tap",
+    "body": "Chlorine residual can change after collection, even in a sealed bottle. Testing promptly at the sampling site gives a reading that better reflects conditions at the tap."
+   },
+   {
+    "heading": "Bacteriological sample bottles",
+    "body": "Sodium thiosulfate in a bacteriological sample bottle neutralizes chlorine carried into the bottle with the water. This keeps the residual chlorine from continuing to kill bacteria before laboratory analysis."
+   },
+   {
+    "heading": "Cloudiness and staining",
+    "body": "Turbidity describes how much light suspended material scatters, not what the material is. In groundwater systems, iron can oxidize and leave orange-brown deposits on fixtures and laundry."
+   }
+  ],
+  "examTips": [
+   "Distinguish the plan that tells you where to sample from the bottle ID that tells you where a result came from.",
+   "Treat a total coliform positive as a reason to follow up, not as proof of E. coli or illness.",
+   "Distinguish prompt field testing for chlorine residual from chlorine neutralization in a bacteriological bottle."
+  ]
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "This module covers how to spot connections that could let nonpotable water enter a drinking-water line and how to recognize the right protection. It also explains which Nebraska license grade covers backflow assembly testing.",
+  "keyPoints": [
+   {
+    "heading": "Recognize cross-connections",
+    "body": "A cross-connection links a drinking-water supply to a nonpotable source where reverse flow could occur. A hose attached to a drinking-water tap creates this hazard when its discharge end is submerged in dirty water."
+   },
+   {
+    "heading": "Distinguish backflow mechanisms",
+    "body": "Backsiphonage occurs when supply pressure falls below atmospheric pressure and draws water into the potable line. Backpressure occurs when pressure on the nonpotable side exceeds potable-line pressure and pushes water toward the supply."
+   },
+   {
+    "heading": "Identify an air gap",
+    "body": "An air gap is the unobstructed vertical space between the supply outlet and the receiving vessel’s flood-level rim. Use the rim, not the normal water surface, as the reference point."
+   },
+   {
+    "heading": "Match protection to the hazard",
+    "body": "Where an air gap is impractical, a reduced-pressure principle assembly can protect a health-hazard connection against both backsiphonage and backpressure. Vacuum breakers protect against backsiphonage, while double-check assemblies are intended for low-hazard conditions."
+   },
+   {
+    "heading": "Know testing roles and fittings",
+    "body": "Nebraska’s Grade VI water operator license covers backflow preventer assembly testing; Grade IV alone does not qualify an operator to perform those tests. Test cocks are ports where a tester connects a gauge to read pressure at specific points in the assembly."
+   }
+  ],
+  "examTips": [
+   "Look for submerged outlets when identifying cross-connections.",
+   "Check which pressure changed: a drop below atmospheric pressure on the supply side points to backsiphonage; higher pressure on the nonpotable side points to backpressure.",
+   "If an air gap is impractical, pair a health hazard and possible backpressure with a reduced-pressure principle assembly."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers common hazards in wellhouses, pump buildings, and distribution work zones. It focuses on choosing controls that protect operators and others before work begins or resumes.",
+  "keyPoints": [
+   {
+    "heading": "Chemical Hazards and PPE",
+    "body": "Use the product's safety data sheet to identify splash hazards and find recommendations for protective equipment. Check glove material for compatibility with the specific product rather than assuming any protective glove will work."
+   },
+   {
+    "heading": "Lifting Strain and Slip Hazards",
+    "body": "A suitable hand truck supports a heavy pail and reduces strain from carrying it or handling it in an awkward position. If a leak wets a walkway, block access and route people around the wet area while repair is arranged. Catching drips does not remove the water already on the floor."
+   },
+   {
+    "heading": "Noise and Electrical Hazards",
+    "body": "Where a noise assessment calls for hearing protection, use earmuffs selected for the work area and fitted properly. Damaged cord insulation on a wet floor increases shock risk. Stay clear of the equipment and request safe power isolation."
+   },
+   {
+    "heading": "Work in a Travel Lane",
+    "body": "Temporary traffic controls suited to the road should be in place before an operator enters a travel lane to work. A vest improves visibility, but neither a vest nor a lookout replaces controls that warn and direct drivers before they reach the work area."
+   },
+   {
+    "heading": "Trench Reinspection",
+    "body": "Heavy rain can weaken trench walls and change conditions after an earlier inspection. The designated competent person must inspect the trench again before workers reenter."
+   }
+  ],
+  "examTips": [
+   "For chemical splash hazards or glove compatibility, look for the product's safety data sheet.",
+   "Choose the control that addresses the immediate hazard, not just its source.",
+   "Treat heavy rain as a change in trench conditions that requires a new inspection before reentry."
+  ]
+ },
+ "Maintenance and records": {
+  "title": "Maintenance and records",
+  "intro": "This module covers the records operators use to schedule equipment service, locate buried assets and past repairs, and plan parts orders. Clear records also help the next shift compare readings and identify equipment that needs follow-up.",
+  "keyPoints": [
+   {
+    "heading": "Pump service intervals",
+    "body": "For service based on operating hours, compare the current run-hour reading with the reading recorded at the last service. Use the difference, rather than calendar time or total lifetime hours, to judge when service is due."
+   },
+   {
+    "heading": "Valve and repair locations",
+    "body": "When a valve's verified location differs from the map, update both the map and the locator notes. For a main repair, include measured offsets from fixed landmarks and a sketch in the work order so a future crew can identify the exact joint."
+   },
+   {
+    "heading": "Chlorine follow-up records",
+    "body": "Record the distribution site, the initial and follow-up residuals with their sample times, and the feed adjustment with its time. The two readings show the change in residual; the adjustment time and follow-up sample time show how long elapsed before the recheck."
+   },
+   {
+    "heading": "Repair stock reorder points",
+    "body": "Use past demand for repair parts and the supplier's usual delivery time to estimate how many parts may be needed before an order arrives. That estimate helps determine when to reorder."
+   },
+   {
+    "heading": "Gauge comparison records",
+    "body": "Log the station gauge and checked test gauge readings taken at the same connection, along with the test location and the gauge that needs checking. The paired readings preserve evidence of a possible instrument error."
+   }
+  ],
+  "examTips": [
+   "For a service interval based on pump use, look for two run-hour readings.",
+   "Choose location records that can guide a crew to one specific valve or joint.",
+   "Measure the recheck delay from the feed adjustment, not from the first sample."
+  ],
+  "formulaHint": "Hours since service = current run-hour reading − last-service run-hour reading (hr); residual change = follow-up residual − initial residual (mg/L); recheck delay = follow-up sample time − adjustment time (min or hr)."
+ },
+ "Hydraulics and pressure": {
+  "title": "Hydraulics and pressure",
+  "intro": "This module covers how the vertical distance from a pressure gauge to a stored water surface determines gauge pressure when water is not flowing. Operators use this relationship to estimate static pressure or infer the water surface elevation relative to a gauge.",
+  "keyPoints": [
+   {
+    "heading": "Measure head vertically",
+    "body": "Water head is the vertical distance from the gauge up to the water surface. Use the difference in elevation, not the length of the pipe."
+   },
+   {
+    "heading": "Recognize static conditions",
+    "body": "Static pressure is pressure measured when water is not flowing. Under the no-flow assumption, the simple head-to-pressure conversion does not include friction loss."
+   },
+   {
+    "heading": "Convert head to pressure",
+    "body": "Each psi corresponds to 2.31 ft of water head. Divide the head in feet by 2.31 to find gauge pressure in psi."
+   },
+   {
+    "heading": "Convert pressure to head",
+    "body": "Multiply gauge pressure in psi by 2.31 to find water head in feet. The result gives the height of the water surface above the gauge, not its elevation above a separate reference point."
+   }
+  ],
+  "examTips": [
+   "Check that the problem specifies no flow.",
+   "Use the requested unit to choose the operation: divide for psi, multiply for feet.",
+   "Round only the final result to the requested precision."
+  ],
+  "formulaHint": "Static gauge pressure (psi) = water head (ft) ÷ 2.31; water head (ft) = static gauge pressure (psi) × 2.31, using 2.31 ft of water head per psi."
+ },
+ "Water distribution math": {
+  "title": "Water distribution math",
+  "intro": "This module connects water flow, chlorine dose, and the pounds of chlorine applied per day. Operators use this relationship to check whether a stated dose and daily chlorine amount agree for a given flow.",
+  "keyPoints": [
+   {
+    "heading": "Identify the units",
+    "body": "Flow is given in million gallons per day (MGD), dose in milligrams per liter (mg/L), and daily chlorine weight in pounds per day (lb/day). The factor 8.34 links these specific units."
+   },
+   {
+    "heading": "Find daily chlorine weight",
+    "body": "Multiply flow by dose and by 8.34 to get pounds of chlorine applied per day. At the same dose, doubling the flow doubles the daily chlorine weight."
+   },
+   {
+    "heading": "Find the applied dose",
+    "body": "Divide the daily chlorine weight by the product of flow and 8.34 to get the dose in mg/L. For the same daily chlorine weight, a higher flow means a lower dose."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep intermediate values unrounded to avoid changing the final result. If the question asks for two decimal places, include both digits even when the last digit is zero."
+   }
+  ],
+  "examTips": [
+   "Identify whether the answer should be in lb/day or mg/L before choosing the formula.",
+   "When solving for dose, put flow × 8.34 together in the denominator.",
+   "Check your answer by substituting it into the original relationship."
+  ],
+  "formulaHint": "Daily chlorine weight (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = daily chlorine weight (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

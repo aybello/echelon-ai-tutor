@@ -1,0 +1,611 @@
+{
+ "Source Water": {
+  "title": "Source Water",
+  "intro": "This module covers the properties of raw water and how they change with rainfall, temperature, and reservoir mixing. Recognizing these changes helps operators anticipate shifts in coagulant demand and settling performance.",
+  "keyPoints": [
+   {
+    "heading": "Runoff and turbidity",
+    "body": "Turbidity describes cloudiness caused by suspended particles scattering light, not by dissolved minerals. After heavy rain, streams draining open farmland can become cloudy quickly as runoff carries in soil and debris, while deep groundwater usually changes more slowly. Runoff can also dilute minerals, lowering alkalinity and hardness."
+   },
+   {
+    "heading": "Alkalinity and hardness",
+    "body": "Alkalinity is the ability to resist a drop in pH when acid is added, mainly due to bicarbonate, carbonate, and hydroxide. Alum consumes some of this buffering capacity. Hardness mainly reflects dissolved calcium and magnesium and is commonly reported in mg/L as calcium carbonate."
+   },
+   {
+    "heading": "Cold water and settling",
+    "body": "Cold water is more viscous than warm water, which slows floc formation and particle settling. A coagulant dose that worked in summer may not give the same settling performance in winter."
+   },
+   {
+    "heading": "Reservoir turnover",
+    "body": "When a reservoir's temperature layers break down in autumn, deeper water can mix upward to the intake. That water may carry dissolved iron, manganese, and odor-causing products of decay, changing treatment needs."
+   }
+  ],
+  "examTips": [
+   "After heavy rain, look for higher river turbidity and potentially lower alkalinity.",
+   "Distinguish pH buffering from hardness: alkalinity describes buffering, while hardness tracks calcium and magnesium.",
+   "Use the alum consumption factor given in the problem and round only the final result."
+  ],
+  "formulaHint": "Remaining alkalinity (mg/L as CaCO3) = starting alkalinity (mg/L as CaCO3) − alum dose (mg/L) × stated alkalinity consumption factor (mg as CaCO3 per mg of alum)."
+ },
+ "Aeration": {
+  "title": "Aeration",
+  "intro": "Aeration brings water into contact with air so gases can move into or out of the water. Understanding gas transfer helps operators explain changes in odor and pH, see how aeration prepares dissolved iron for removal, and recognize deposits on aerator surfaces.",
+  "keyPoints": [
+   {
+    "heading": "Gas Transfer and Odor",
+    "body": "Aeration can add oxygen to water while allowing dissolved hydrogen sulfide and carbon dioxide to escape into the air. When hydrogen sulfide leaves the water, the rotten-egg odor associated with it decreases."
+   },
+   {
+    "heading": "Carbon Dioxide and pH",
+    "body": "Dissolved carbon dioxide forms carbonic acid. As aeration removes carbon dioxide, the water becomes less acidic and its pH rises."
+   },
+   {
+    "heading": "Iron Oxidation and Deposits",
+    "body": "Oxygen converts dissolved ferrous iron into insoluble ferric compounds that can be removed as particles. Oxidized iron and manganese can also form crusty deposits on trays and nozzles, creating a need for routine cleaning."
+   },
+   {
+    "heading": "Droplet Size and Transfer Rate",
+    "body": "A spray aerator divides water into small droplets, exposing more surface area to air for the same volume of water. More contact area lets gases transfer faster."
+   },
+   {
+    "heading": "Temperature and Oxygen Saturation",
+    "body": "Oxygen is less soluble in warmer water. At saturation, warm water holds less dissolved oxygen than cold water."
+   }
+  ],
+  "examTips": [
+   "Associate a rotten-egg odor in well water with hydrogen sulfide.",
+   "When carbon dioxide is stripped, follow the chain: less carbonic acid, higher pH.",
+   "Distinguish gas transfer rate from oxygen saturation: smaller droplets speed transfer, while warmer water lowers oxygen saturation."
+  ]
+ },
+ "Coagulation and Flocculation": {
+  "title": "Coagulation and Flocculation",
+  "intro": "Coagulation helps fine particles stick together, and flocculation grows them into clumps that can settle. Operators use jar tests to compare treatment conditions and calculate how much coagulant to feed for the flow being treated.",
+  "keyPoints": [
+   {
+    "heading": "Charge and rapid mixing",
+    "body": "Fine particles in raw water tend to repel one another because they carry like charges. A coagulant reduces that repulsion so particles can stick on contact. Vigorous mixing distributes the coagulant evenly within seconds because it reacts quickly."
+   },
+   {
+    "heading": "Gentle flocculation",
+    "body": "Slow stirring brings destabilized particles into contact so they can form larger clumps called floc. Too much mixing force can break fragile floc into smaller pieces."
+   },
+   {
+    "heading": "Alum, alkalinity, and pH",
+    "body": "Alum consumes alkalinity as it forms floc and tends to lower pH. When raw water has little buffering capacity, lime or soda ash can supply alkalinity and help maintain a pH favorable for floc formation."
+   },
+   {
+    "heading": "Jar-test interpretation",
+    "body": "Jar tests simulate plant mixing and settling in small raw-water samples so operators can compare doses and pH conditions before adjusting the plant feed. The lowest settled turbidity indicates the best result among the conditions tested. If turbidity rises at a higher dose, overfeeding may have made the particles repel one another again."
+   }
+  ],
+  "examTips": [
+   "Match rapid mixing with coagulant dispersion and slow mixing with floc growth.",
+   "Choose the jar with the lowest settled turbidity, not the highest dose.",
+   "Use flow in MGD and dose in mg/L, then round only the final result as directed."
+  ],
+  "formulaHint": "Alum feed (lb/day) = flow (MGD) × alum dose (mg/L) × 8.34."
+ },
+ "Clarification and Sedimentation": {
+  "title": "Clarification and Sedimentation",
+  "intro": "Sedimentation uses gravity to remove floc before the water reaches the filters. Operators need to understand how flow, basin geometry, and sludge buildup affect settling and how much floc reaches the filters.",
+  "keyPoints": [
+   {
+    "heading": "Gravity settling",
+    "body": "Calm flow gives floc time to sink to the basin floor, reducing the solids load on the filters. Tube and plate settlers provide more settling surface and shorten the distance particles must fall."
+   },
+   {
+    "heading": "Detention and short-circuiting",
+    "body": "Calculated detention time gives the average time water spends in the basin. Wind, density currents, or poor baffling can send some of the flow to the outlet early, giving that water less time to settle."
+   },
+   {
+    "heading": "Overflow rate",
+    "body": "Surface overflow rate compares flow with basin surface area. If flow doubles while basin dimensions stay the same, the overflow rate doubles and detention time is cut in half, so more fine floc may escape."
+   },
+   {
+    "heading": "Weir loading",
+    "body": "Weir loading compares flow with the length of the outlet weir. Too much flow per foot of weir can create upward currents near the outlet that lift light floc into the settled water."
+   },
+   {
+    "heading": "Sludge buildup",
+    "body": "Regular sludge removal preserves the basin's working volume. Accumulated sludge can return solids to suspension, and decaying sludge can produce odors."
+   }
+  ],
+  "examTips": [
+   "Match surface area to overflow rate and weir length to weir loading.",
+   "Use water depth, not wall height, to calculate basin volume.",
+   "Use matching volume units for detention time and round only the final result."
+  ],
+  "formulaHint": "Rectangular volume (gal) = length (ft) × width (ft) × water depth (ft) × 7.48 gal/ft³; detention time (min) = volume (gal) ÷ flow (gal/min); surface overflow rate = flow (gal/day) ÷ surface area (ft²); weir loading = flow (gal/day) ÷ weir length (ft)."
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "Filtration removes suspended particles that remain in water after settling. Operators use head loss and filtered-water turbidity together to judge filter performance and distinguish solids buildup from poor particle capture.",
+  "keyPoints": [
+   {
+    "heading": "Rapid sand filtration",
+    "body": "A rapid sand filter catches fine floc and other particles that pass through the settling basin. Its main job is particle removal, not changing water hardness, disinfectant residual, or dissolved gas content."
+   },
+   {
+    "heading": "Head loss and backwashing",
+    "body": "As solids build up between media grains, they restrict flow and increase head loss across the bed. Rising head loss can indicate that a wash is approaching. Backwashing reverses flow through the bed to loosen and carry away trapped solids."
+   },
+   {
+    "heading": "Filter-to-waste and turbidity",
+    "body": "Water leaving a freshly washed filter may be cloudy until the bed captures particles effectively again. Filter-to-waste diverts this initial water away from the clearwell. If turbidity rises soon after the filter returns to service but head loss remains low, weak floc from poor coagulation is a better fit than a clogged bed."
+   },
+   {
+    "heading": "Slow sand and membranes",
+    "body": "Slow sand filtration relies heavily on a living surface layer that traps particles and biologically breaks down material. Low-pressure membranes instead act as physical sieves, retaining suspended particles too large to pass through their pores."
+   }
+  ],
+  "examTips": [
+   "Read turbidity and head loss together before choosing a likely cause.",
+   "Distinguish backwashing, which removes trapped solids, from filter-to-waste, which diverts cloudy filtrate.",
+   "Find the bed area before dividing the flow by it, and round only the final result."
+  ],
+  "formulaHint": "Filtration rate (gpm/ft²) = flow (gpm) ÷ bed area (ft²); rectangular bed area (ft²) = length (ft) × width (ft)."
+ },
+ "Disinfection and Disinfection Byproducts": {
+  "title": "Disinfection and Disinfection Byproducts",
+  "intro": "This module covers how chlorine disinfects drinking water, what affects its performance, and how disinfection byproducts form. Operators use these concepts to evaluate whether enough disinfectant remains to protect water beyond the plant while limiting byproduct formation.",
+  "keyPoints": [
+   {
+    "heading": "Residual and demand",
+    "body": "The chlorine residual is the disinfectant left in the water after the contact period. Chlorine demand is the portion consumed, not the portion that remains available for continued protection."
+   },
+   {
+    "heading": "CT and basin baffling",
+    "body": "CT combines the disinfectant residual with the time it is in contact with the water. Under otherwise similar conditions, a higher CT produces more inactivation. Baffles reduce short-circuiting by directing flow along a longer path, bringing effective contact time closer to the calculated basin detention time."
+   },
+   {
+    "heading": "Free chlorine, pH, and breakpoint",
+    "body": "As pH rises, more free chlorine is present as hypochlorite ion and less as hypochlorous acid, the more effective disinfectant form. In water containing ammonia, the residual dip near the breakpoint reflects chloramine breakdown. Beyond the breakpoint, additional chlorine increases the free chlorine residual."
+   },
+   {
+    "heading": "Disinfection byproducts",
+    "body": "Chlorine can react with natural organic matter to form trihalomethanes and haloacetic acids. Removing organic matter before chlorination leaves less material for these reactions. Higher chlorine doses, longer reaction times, and warmer water tend to increase byproduct formation."
+   },
+   {
+    "heading": "Chlorine gas behavior",
+    "body": "Chlorine gas is about 2.5 times as dense as air. If released indoors, it tends to sink and collect near the floor and in other low spots."
+   }
+  ],
+  "examTips": [
+   "Use the residual, not the applied dose, when calculating CT.",
+   "On a breakpoint curve, link the dip to chloramine breakdown and the rise after it to free chlorine.",
+   "For a chlorine feed calculation, use flow in MGD and dose in mg/L, then round only the final result."
+  ],
+  "formulaHint": "CT (mg·min/L) = residual (mg/L) × effective contact time (min); chlorine feed (lb/day) = flow (MGD) × chlorine dose (mg/L) × 8.34."
+ },
+ "Softening": {
+  "title": "Softening",
+  "intro": "Softening reduces hardness caused by dissolved calcium and magnesium. Operators need to know how precipitation and ion exchange remove hardness, why pH matters in lime softening, and how to calculate total hardness.",
+  "keyPoints": [
+   {
+    "heading": "Recognizing hardness",
+    "body": "Calcium and magnesium in hard water can form scale on water heaters. These minerals also react with soap, making it harder to build a lather."
+   },
+   {
+    "heading": "Lime and soda ash",
+    "body": "Precipitation softening turns dissolved hardness into solids that can be settled or filtered out. Lime removes carbonate hardness, which is associated with alkalinity. For noncarbonate hardness, soda ash supplies carbonate so the remaining calcium can precipitate."
+   },
+   {
+    "heading": "pH during and after softening",
+    "body": "Calcium precipitates as calcium carbonate at a lower pH than magnesium needs to precipitate as magnesium hydroxide. Removing magnesium therefore takes more lime than removing calcium alone. Carbon dioxide lowers pH after lime softening, reducing calcium carbonate deposits on filters and in pipes."
+   },
+   {
+    "heading": "Sodium ion exchange",
+    "body": "Cation exchange resin captures calcium and magnesium while releasing sodium into the water. Strong brine regenerates exhausted resin by replacing the captured hardness ions with sodium."
+   }
+  ],
+  "examTips": [
+   "Link soda ash to noncarbonate hardness and carbon dioxide to lowering pH after lime softening.",
+   "Remember that magnesium removal requires a higher pH than calcium removal alone.",
+   "Apply the calcium and magnesium factors separately, add the results, and round only the final total."
+  ],
+  "formulaHint": "Total hardness (mg/L as CaCO3) = 2.5 × calcium (mg/L) + 4.1 × magnesium (mg/L)."
+ },
+ "Corrosion Control": {
+  "title": "Corrosion Control",
+  "intro": "Corrosion control limits the release of metals from pipes, solder, and fixtures into drinking water. Operators need to understand how water chemistry, contact time, and treatment affect what reaches the tap.",
+  "keyPoints": [
+   {
+    "heading": "pH and buffering",
+    "body": "Soft water with low pH and low alkalinity tends to attack metal and dissolve protective scale. Alkalinity helps resist changes in pH, so blending in a lower-alkalinity source can weaken buffering and destabilize scale even if the measured pH stays about the same."
+   },
+   {
+    "heading": "Calcium carbonate saturation",
+    "body": "A negative Langelier saturation index means the water is undersaturated with calcium carbonate. It tends to dissolve calcium carbonate scale rather than deposit it, leaving metal surfaces less protected."
+   },
+   {
+    "heading": "Corrosion control methods",
+    "body": "Moving soft, acidic water toward a slightly alkaline pH generally reduces metal dissolution and can favor protective scale. Orthophosphate inhibitors work by forming a thin protective film on metal surfaces."
+   },
+   {
+    "heading": "Lead and copper at the tap",
+    "body": "Lead and copper in tap water usually come from plumbing materials rather than the source water. Water that stands in plumbing overnight has more time to pick up dissolved metals than water that has been flowing."
+   }
+  ],
+  "examTips": [
+   "Check alkalinity as well as pH when comparing source waters.",
+   "Read a negative Langelier index as a tendency to dissolve calcium carbonate, not deposit it.",
+   "Use flow in MGD and dose in mg/L for feed calculations, and round only the final result."
+  ],
+  "formulaHint": "Inhibitor feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Distribution": {
+  "title": "Distribution",
+  "intro": "This module covers how water movement, storage, and pipe conditions affect water quality and pressure after water leaves the plant. Operators use these concepts to interpret low disinfectant residuals, understand pressure changes, and estimate flow velocity.",
+  "keyPoints": [
+   {
+    "heading": "Disinfectant residual",
+    "body": "A disinfectant residual helps limit microbial regrowth in mains and storage tanks. In a low-flow dead end, water can remain long enough for chlorine to react and decay, leaving a low residual."
+   },
+   {
+    "heading": "Water age",
+    "body": "Water age increases when demand is low and water stays in tanks or dead-end mains for long periods. More frequent storage turnover and flushing replace older water with fresher water. Raising the disinfectant dose alone does not reduce water age."
+   },
+   {
+    "heading": "Friction head loss",
+    "body": "At the same flow rate and pipe diameter, a rougher interior causes more friction head loss. Heavy tuberculation is one source of roughness. A larger pipe diameter at the same flow reduces velocity and friction loss."
+   },
+   {
+    "heading": "Elevated storage and pressure",
+    "body": "The water surface elevation in a tank provides head to the pressure zone it serves. All else equal, a higher water level provides more pressure at a given point in that zone."
+   },
+   {
+    "heading": "Pipe velocity",
+    "body": "Average velocity is the volumetric flow rate divided by the pipe's cross-sectional area. Convert flow from MGD to cubic feet per second and use the stated pipe diameter in feet to calculate area."
+   }
+  ],
+  "examTips": [
+   "When a dead end has low residual, look for low demand and long residence time.",
+   "Distinguish the head supplied by elevated storage from the head lost to pipe friction.",
+   "Use the diameter specified in the problem and round only the final velocity."
+  ],
+  "formulaHint": "Velocity (ft/s) = Q (cfs) ÷ A (ft²); Q (cfs) = Q (MGD) × 1.547; A (ft²) = 0.785 × [D (ft)]²."
+ },
+ "Equipment Evaluation and Operation": {
+  "title": "Equipment Evaluation and Operation",
+  "intro": "This module covers how pumps move water, how their output changes with operating conditions, and how to recognize a drop in performance. Operators use pump curves and horsepower calculations to evaluate how well a pump is doing its job.",
+  "keyPoints": [
+   {
+    "heading": "Pump head and speed",
+    "body": "A pump adds energy, expressed as head, to move water through pipes and treatment units. A variable-frequency drive adjusts motor speed to match changing flow and head requirements and can use less energy than throttling a valve."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "High suction lift increases the risk that inlet pressure will fall below the water’s vapor pressure. Vapor bubbles can then form and collapse at the impeller, causing noise, vibration, and pitting while reducing head and flow."
+   },
+   {
+    "heading": "Declining flow",
+    "body": "If flow gradually falls while speed and discharge pressure stay steady, compare the operating readings with the pump curve. A restriction on the suction side or wear on the impeller can account for the decline."
+   },
+   {
+    "heading": "Parallel pumps",
+    "body": "At a given head, the flows from pumps in parallel add together. In the actual system, higher flow increases friction loss and raises the operating head, so two identical pumps typically deliver less than twice the flow of one."
+   },
+   {
+    "heading": "Power and efficiency",
+    "body": "Water horsepower is the power transferred to the water; brake horsepower is the power supplied to the pump shaft. Pump efficiency is the percentage of shaft power transferred to the water."
+   }
+  ],
+  "examTips": [
+   "Link high suction lift with low inlet pressure and cavitation risk.",
+   "For parallel pumps, distinguish flow at a fixed head from flow on the system curve.",
+   "Keep water horsepower unrounded when calculating efficiency; round only the final result."
+  ],
+  "formulaHint": "Water horsepower (hp) = flow (gpm) × total head (ft) ÷ 3,960; pump efficiency (%) = water horsepower ÷ brake horsepower × 100."
+ },
+ "Facility Operation and Maintenance": {
+  "title": "Facility Operation and Maintenance",
+  "intro": "This module covers how operators detect equipment problems early, keep treatment running during equipment failures, and estimate how long chemical supplies will last. These practices help prevent outages and protect water quality.",
+  "keyPoints": [
+   {
+    "heading": "Preventive Maintenance",
+    "body": "Scheduled maintenance helps uncover wear, leaks, and performance drift before they disrupt treatment. It complements routine rounds, equipment logs, and calibration rather than replacing them."
+   },
+   {
+    "heading": "Reading Equipment Trends",
+    "body": "Compare daily readings over time to spot gradual changes that a single reading can miss. Rising load or drifting readings can warn that equipment needs attention before it fails."
+   },
+   {
+    "heading": "Chemical Feed Reliability",
+    "body": "Low feed output can result from air or a blockage in the suction line, leaking check valves, or inaccurate pump calibration. Changing the set point or solution strength does not fix a mechanical fault. A spare pump and repair parts help keep treatment running while the failed unit is repaired."
+   },
+   {
+    "heading": "Intake Flow",
+    "body": "Storm debris can block an intake screen, restrict flow to the pumps, and cause loss of suction. An alternate intake can maintain flow while the blocked screen is cleared."
+   },
+   {
+    "heading": "Chemical Supply Duration",
+    "body": "Base the estimate on the amount available for use, not the total inventory when a reserve must remain. Match the inventory and daily use units, and round only the final result to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Distinguish scheduled maintenance from trend tracking in daily logs.",
+   "For low feed output, consider suction restrictions, valve leakage, and calibration before blaming the set point.",
+   "Subtract any required reserve before dividing by daily use."
+  ],
+  "formulaHint": "Days of supply = usable volume (gal) ÷ daily use (gal/day) or usable mass (lb) ÷ daily use (lb/day); usable amount = total amount × (1 − reserve percent ÷ 100)."
+ },
+ "Iron and Manganese Control": {
+  "title": "Iron and Manganese Control",
+  "intro": "This module covers how oxidation and filtration remove iron and manganese from water. Operators need to recognize why treatment that removes iron may still let manganese pass through, and how to calculate the daily iron load.",
+  "keyPoints": [
+   {
+    "heading": "Iron Form and Filterability",
+    "body": "Dissolved ferrous iron passes through a particle filter. Oxidation converts it to ferric particles that the filter can capture."
+   },
+   {
+    "heading": "Manganese Oxidation",
+    "body": "Manganese generally oxidizes more slowly than iron, so aeration and filtration may remove iron while leaving manganese dissolved. A higher pH helps chlorine oxidize manganese faster. A stronger oxidant may also help, but the reaction still needs enough contact time before filtration."
+   },
+   {
+    "heading": "Greensand Regeneration",
+    "body": "Greensand loses oxidizing capacity as it treats iron and manganese. Regeneration with an oxidant restores that capacity so the media can continue removing metals."
+   },
+   {
+    "heading": "Sequestration Is Not Removal",
+    "body": "A sequestering agent binds dissolved iron and keeps it from forming solids that can stain fixtures. The iron remains in the water rather than being captured by a filter."
+   },
+   {
+    "heading": "Daily Iron Load",
+    "body": "The daily load depends on both the iron concentration and the plant flow. If all incoming iron is to be removed, the incoming load equals the required removal in pounds per day."
+   }
+  ],
+  "examTips": [
+   "Check whether the metal is dissolved or particulate before deciding if filtration will capture it.",
+   "If iron is removed but manganese passes through, look for a choice that improves manganese oxidation before filtration.",
+   "For a daily load calculation, use mg/L and MGD with the 8.34 factor and round only the final result."
+  ],
+  "formulaHint": "Iron load (lb/day) = iron concentration (mg/L) × flow (MGD) × 8.34."
+ },
+ "Laboratory Sampling, Analysis and Interpretation": {
+  "title": "Laboratory Sampling, Analysis and Interpretation",
+  "intro": "This module covers how sample timing and laboratory quality checks affect drinking water test results. Operators use these checks to judge whether a result is reliable and recognize when an unusual reading needs confirmation.",
+  "keyPoints": [
+   {
+    "heading": "Duplicates check precision",
+    "body": "Close agreement between duplicate results shows that sampling and analysis are repeatable. A large difference flags a possible problem in either part of the process."
+   },
+   {
+    "heading": "Chlorine residual can decline",
+    "body": "Free chlorine can react with substances in the sample after collection. Delaying analysis can therefore make the measured residual lower than it was at collection."
+   },
+   {
+    "heading": "Blanks and control standards",
+    "body": "A blank contains none of the substance being measured, so a signal may indicate contamination from reagents, containers, or handling. A control standard has a known value and checks whether the method and instrument give the expected result for that batch."
+   },
+   {
+    "heading": "Investigate isolated high results",
+    "body": "Later readings in the normal range do not explain an earlier high result. Review the sampling and analysis records and collect a confirmation sample rather than averaging away or discarding the unusual reading."
+   },
+   {
+    "heading": "Spike recovery",
+    "body": "A spike adds a known amount of the substance being measured to a sample. Compare the increase over the original reading with the amount added to find the percentage recovered."
+   }
+  ],
+  "examTips": [
+   "Match duplicates with precision, blanks with contamination, and control standards with expected performance.",
+   "For delayed free chlorine testing, look for a result biased low.",
+   "Subtract the original reading before dividing by the spike added, and round only the final percentage."
+  ],
+  "formulaHint": "Spike recovery (%) = [(spiked result − original result) ÷ spike added] × 100; use mg/L for all three concentrations."
+ },
+ "Mathematics": {
+  "title": "Mathematics",
+  "intro": "This module covers flow conversions, water volume, and the relationship between chemical dose and daily mass. These calculations help operators compare flows, estimate tank capacity, and understand how much chemical a feeder must deliver.",
+  "keyPoints": [
+   {
+    "heading": "Flow conversions",
+    "body": "A day has 1,440 minutes, and 1 MGD is 1,000,000 gallons per day. Converting to gallons per minute gives about 694 gpm for each MGD."
+   },
+   {
+    "heading": "Dose and daily mass",
+    "body": "A dose in mg/L describes the amount of chemical per unit volume of water, while lb/day describes the mass a feeder must deliver each day. At a fixed dose, doubling the flow doubles the daily chemical mass."
+   },
+   {
+    "heading": "Hardness equivalents",
+    "body": "Hardness reported in mg/L as CaCO₃ expresses the contribution of different minerals on a common calcium carbonate scale. It does not indicate how much calcium carbonate was added to the water."
+   },
+   {
+    "heading": "Acre-foot volume",
+    "body": "An acre-foot is the volume that covers one acre to a depth of one foot. Since an acre contains 43,560 square feet, one acre-foot contains 43,560 cubic feet."
+   },
+   {
+    "heading": "Cylindrical tank volume",
+    "body": "For a cylindrical tank, multiply 0.785 by the diameter squared and the water depth to find the water volume in cubic feet when both dimensions are in feet. Multiply by 7.48 gallons per cubic foot to express the volume in gallons."
+   }
+  ],
+  "examTips": [
+   "Write out the units to check whether the time conversion belongs in the numerator or denominator.",
+   "Use the diameter and actual water depth in the cylindrical tank formula.",
+   "Keep intermediate values unrounded and round only the final answer."
+  ],
+  "formulaHint": "MGD = gpm × 1,440 ÷ 1,000,000; gpm = MGD × 1,000,000 ÷ 1,440; tank volume (gal) = 0.785 × diameter² (ft²) × water depth (ft) × 7.48 gal/ft³; 1 acre-ft = 43,560 ft³."
+ },
+ "Reservoir and Well-Field Management": {
+  "title": "Reservoir and Well-Field Management",
+  "intro": "This module covers how reservoirs store water and how pumping affects wells and aquifers. Operators use reservoir conditions to choose which layer to draw from and water-level records to track how wells respond to pumping.",
+  "keyPoints": [
+   {
+    "heading": "Reservoir storage",
+    "body": "A reservoir holds water so the system can meet demand as supply and use change over time. Storage helps bridge seasonal differences between available water and customer demand."
+   },
+   {
+    "heading": "Stratification and intake depth",
+    "body": "In summer, a reservoir can separate into layers that differ in temperature, dissolved oxygen, and metal content. Intake depth determines which layer supplies the plant and can help avoid warmer water, low dissolved oxygen, or elevated metals."
+   },
+   {
+    "heading": "Drawdown and well interference",
+    "body": "Drawdown is the drop in water level caused by pumping. Water-level records from pumping wells and observation boreholes show how the aquifer responds and can reveal when pumping one well lowers the water level near another."
+   },
+   {
+    "heading": "Pumping and recharge",
+    "body": "When pumping consistently exceeds recharge, the well field draws down the water stored in the aquifer. Over time, water levels decline and well yields can fall."
+   },
+   {
+    "heading": "Specific capacity",
+    "body": "Specific capacity measures how much water a well produces for each foot of drawdown. Use the pumping rate and its corresponding drawdown: 600 gpm divided by 40 ft gives 15.00 gpm/ft."
+   }
+  ],
+  "examTips": [
+   "Distinguish the reservoir's storage role from treatment processes.",
+   "Link well interference to changes in nearby water levels during pumping.",
+   "Use drawdown, not total well depth, in the denominator and round only the final result."
+  ],
+  "formulaHint": "Specific capacity (gpm/ft) = well yield (gpm) ÷ drawdown (ft)."
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "This module covers hazardous air in enclosed spaces and the role of restricted access at a drinking water plant. Operators need to recognize conditions that threaten workers and understand how security helps protect the water supply.",
+  "keyPoints": [
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "Hydrogen sulfide is toxic and denser than air. In an enclosed space, it can collect in low pockets."
+   },
+   {
+    "heading": "Oxygen deficiency",
+    "body": "A vessel with too little oxygen can cause a person to collapse or lose consciousness with little warning. The immediate concern is the danger to the person, not a change in water chemistry."
+   },
+   {
+    "heading": "Chlorine gas leaks",
+    "body": "Chlorine gas is dense and irritating. It can build up in a closed room with poor air movement, putting workers inside at greater risk than they would face in open air, where the gas disperses more readily."
+   },
+   {
+    "heading": "Chemical storage access",
+    "body": "Restricting access helps prevent unauthorized handling of treatment chemicals. It protects workers and the water supply from accidental misuse and deliberate interference."
+   },
+   {
+    "heading": "Safety versus security",
+    "body": "Safety focuses on preventing accidental harm to people and property. Security focuses on preventing unauthorized access, tampering, and other deliberate harm."
+   }
+  ],
+  "examTips": [
+   "Link hydrogen sulfide to low pockets and oxygen deficiency to sudden collapse.",
+   "When comparing chlorine leak scenarios, check whether the space is enclosed, poorly ventilated, and occupied.",
+   "Distinguish access control from inventory tracking and storage conditions."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "This module covers drinking water standards, accurate monitoring records, and what an operator license means. These concepts help operators distinguish health requirements from aesthetic concerns and respond honestly when a record is missing.",
+  "keyPoints": [
+   {
+    "heading": "Primary standards",
+    "body": "Primary standards protect public health by limiting contaminant levels in drinking water. A maximum contaminant level is an upper limit, not a treatment target."
+   },
+   {
+    "heading": "Secondary standards",
+    "body": "Secondary standards address qualities customers can notice, such as taste, odor, and color. These qualities matter to plant operation, but secondary standards do not serve the same health-protection purpose as primary standards."
+   },
+   {
+    "heading": "Monitoring records",
+    "body": "When a required result is not recorded on time, report the gap accurately rather than inventing or deleting an entry. Correct the recordkeeping problem that caused the gap so it is less likely to recur."
+   },
+   {
+    "heading": "Operator certification",
+    "body": "An operator license indicates that the holder met the training, experience, and exam requirements for the license class. It does not establish that a plant passed inspection or qualify the operator to design a water system."
+   }
+  ],
+  "examTips": [
+   "Classify standards by purpose: health protection is primary; aesthetics are secondary.",
+   "For a late or missing record, choose honest disclosure and correction of the underlying problem.",
+   "Distinguish the operator's qualifications from the plant's inspection status."
+  ]
+ },
+ "Taste and Odor Control": {
+  "title": "Taste and Odor Control",
+  "intro": "This module covers where common odors in surface water come from, how to measure their strength, and how treatment can reduce them. Operators use these concepts to distinguish a source-water problem from other taste and odor issues and to calculate the daily powdered activated carbon feed.",
+  "keyPoints": [
+   {
+    "heading": "Biological odor sources",
+    "body": "Certain algae and bacteria, including actinomycetes, produce geosmin and MIB. These compounds can give water an earthy or musty odor even at very low concentrations."
+   },
+   {
+    "heading": "Seasonal bloom control",
+    "body": "A seasonal algae bloom in a reservoir can cause a grassy odor at the tap. Controlling algal growth and removing odor compounds before filtration addresses the source rather than masking the odor."
+   },
+   {
+    "heading": "Powdered activated carbon",
+    "body": "Powdered activated carbon adsorbs dissolved organic odor compounds onto its surface. The carbon is then removed along with other particles during sedimentation and filtration."
+   },
+   {
+    "heading": "Threshold odor number",
+    "body": "The threshold odor number describes how much a sample must be diluted for its odor to be barely detectable. A sample that requires more dilution has a higher threshold odor number."
+   },
+   {
+    "heading": "Daily carbon feed",
+    "body": "The daily mass of carbon depends on both the dose and the flow. A dose of 12 mg/L at 2.0 MGD gives 200.16 lb/day, or 200 lb/day rounded to the nearest whole pound."
+   }
+  ],
+  "examTips": [
+   "Connect earthy or musty odors with geosmin and MIB, not mineral content or chlorine residual.",
+   "Remember that adsorption means odor compounds attach to the carbon surface.",
+   "Use flow in MGD and round only the final feed-rate result."
+  ],
+  "formulaHint": "Daily carbon feed (lb/day) = dose (mg/L) × flow (MGD) × 8.34."
+ },
+ "Waste Handling and Disposal": {
+  "title": "Waste Handling and Disposal",
+  "intro": "Drinking water treatment removes solids that the plant must collect and manage. This module covers where those residuals come from, why backwash water needs review before it is returned to treatment, and how dewatering reduces the amount of material to haul or dispose of.",
+  "keyPoints": [
+   {
+    "heading": "Main solid residuals",
+    "body": "The main solid residuals are sludge that settles in sedimentation basins and solids washed out of filters during backwashing. Gases released during aeration are not solid waste."
+   },
+   {
+    "heading": "Backwash water and recovery",
+    "body": "Spent backwash water can carry captured solids and organisms back into treatment, adding to the plant’s treatment load. A recovery basin lets solids settle, but clearer water can still contain organisms and chemicals. Review is needed before returning it to the process."
+   },
+   {
+    "heading": "Dewatering and drying beds",
+    "body": "Dewatering removes water, reducing the weight and volume of sludge to haul or landfill. On drying beds, water drains and evaporates, leaving drier residuals. Dewatering does not by itself adjust sludge pH for discharge."
+   },
+   {
+    "heading": "Daily solids loading",
+    "body": "Daily solids loading is the weight of solids sent to sludge handling each day, not the total weight of the wet sludge. It depends on both the solids concentration and the sludge flow rate. At 1,200 mg/L and 0.6 MGD, the load is about 6,005 lb/day."
+   }
+  ],
+  "examTips": [
+   "Do not assume clearer backwash water is sterile or ready to recycle.",
+   "Distinguish settling in a recovery basin from drainage and evaporation on a drying bed.",
+   "Check that flow is in MGD and round only the final result."
+  ],
+  "formulaHint": "Daily solids load (lb/day) = solids concentration (mg/L) × sludge flow (million gal/day, or MGD) × 8.34."
+ },
+ "Water Process": {
+  "title": "Water Process",
+  "intro": "This module covers how drinking water treatment units work together to remove solids and disinfect water. It also explains how pilot testing informs process changes and how to calculate daily chemical feed amounts.",
+  "keyPoints": [
+   {
+    "heading": "Conventional treatment sequence",
+    "body": "Coagulation and flocculation bring small particles together into larger floc. Sedimentation removes floc by settling, filtration captures particles that remain, and disinfection follows to provide a disinfectant residual."
+   },
+   {
+    "heading": "Solids loading",
+    "body": "Presedimentation removes coarse, heavy solids before they reach the main treatment units. Direct filtration omits the main settling basin, so on the same raw water its filters receive more solids and depend on tighter coagulation control."
+   },
+   {
+    "heading": "Clearwell function",
+    "body": "A clearwell holds treated water for pumping. Its volume can also provide time for the disinfectant to remain in contact with the water."
+   },
+   {
+    "heading": "Pilot testing",
+    "body": "A pilot study evaluates a proposed process on the plant's actual water before full-scale design. The results help identify performance and operating issues before the plant commits to the change."
+   },
+   {
+    "heading": "Daily chemical feed",
+    "body": "The mass of a liquid product includes both its active ingredient and the rest of the formulation, so a 25% product requires four pounds of product per pound of active ingredient. For a pump rated in gal/min, use only the minutes it actually runs each day to calculate daily solution volume."
+   }
+  ],
+  "examTips": [
+   "Distinguish presedimentation ahead of main treatment from sedimentation after floc formation.",
+   "Convert percent strength to a decimal before calculating product mass.",
+   "Convert daily pump runtime from hours to minutes and round only the final result."
+  ],
+  "formulaHint": "Product feed (lb/day) = active ingredient needed (lb/day) ÷ active mass fraction; solution feed (gal/day) = pump rate (gal/min) × runtime (hr/day) × 60 min/hr."
+ }
+}

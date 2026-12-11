@@ -1,0 +1,243 @@
+{
+ "Rules and regulations": {
+  "title": "Rules and regulations",
+  "intro": "This module explains who sets and enforces drinking water standards, how systems inform customers, and where to find key Texas rules. These distinctions help groundwater operators find the right requirements for licensing, water quality compliance, and facility operations.",
+  "keyPoints": [
+   {
+    "heading": "Federal and state roles",
+    "body": "EPA sets federal primary drinking water standards. Under primacy, TCEQ is responsible for enforcing those standards in Texas."
+   },
+   {
+    "heading": "Secondary standards",
+    "body": "Federal secondary standards are non-enforceable guidelines for aesthetic qualities such as taste, odor, and appearance. Do not confuse these guidelines with enforceable primary standards."
+   },
+   {
+    "heading": "Customer reports and notices",
+    "body": "Community water systems provide customers with a Consumer Confidence Report each year to explain their drinking water quality. When an event requires public notification, the federal notice tier depends on how urgently customers need to know."
+   },
+   {
+    "heading": "Operator licensing",
+    "body": "Use 30 TAC Chapter 30, Subchapters A and K, to look up Texas operator licensing rules. Together, these subchapters cover general and program-specific licensing requirements."
+   },
+   {
+    "heading": "Water standards and facility rules",
+    "body": "Use 30 TAC Chapter 290, Subchapter F, to look up Texas drinking water standards when reviewing a compliance sample. Use Subchapter D for public water system facility and operating requirements, including those relevant to a new public supply well."
+   }
+  ],
+  "examTips": [
+   "Pair EPA with setting federal primary standards and TCEQ with enforcing them in Texas.",
+   "Distinguish the annual Consumer Confidence Report from an event notice, whose tier is based on urgency.",
+   "Match the task to the rule: Chapter 30 A and K for licensing, Chapter 290 F for standards, and Chapter 290 D for facilities and operations."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how groundwater operators choose protective equipment, remove trip hazards, and stay visible near traffic. It also covers how to respond to a chlorine alarm, recognize the purpose of an emergency eyewash, and prevent equipment from starting unexpectedly during maintenance.",
+  "keyPoints": [
+   {
+    "heading": "Splash protection and eyewash",
+    "body": "Chemical splash goggles fit closely around the eyes to help block liquid from getting around the lenses. An emergency eyewash station is designed to provide immediate, hands-free flushing after an eye splash."
+   },
+   {
+    "heading": "Hearing protection",
+    "body": "Wear properly fitted earplugs when inspecting equipment in a designated hearing-protection area. Ordinary earbuds and headphones do not replace rated hearing protection."
+   },
+   {
+    "heading": "Walkway and roadway safety",
+    "body": "When a connected hose can be moved, route it out of the walkway to eliminate the trip hazard rather than just marking it. Flaggers should wear high-visibility apparel suited to roadway work so drivers can recognize them in time to react."
+   },
+   {
+    "heading": "Chlorine alarms",
+    "body": "A chlorinator room alarm may indicate a hazardous chlorine gas release. Operators who lack the training or equipment for emergency entry should stay out, keep others clear, and activate the site's emergency response plan."
+   },
+   {
+    "heading": "Verified energy isolation",
+    "body": "A stop command at the local panel does not isolate a pump from its energy source or prevent a remote start. Energy isolation must be verified under lockout procedures before a coupling guard is removed."
+   }
+  ],
+  "examTips": [
+   "Match the protection to the hazard: splash goggles for liquid and rated earplugs for noise.",
+   "Prefer removing a trip hazard to marking it when removal is possible.",
+   "Distinguish a stopped pump from one with verified energy isolation."
+  ]
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers basic groundwater concepts, common water quality clues, and distribution system contamination risks. It also explains what to record when a customer reports a water quality problem.",
+  "keyPoints": [
+   {
+    "heading": "E. coli as an indicator",
+    "body": "Detecting E. coli in a distribution sample points to possible fecal contamination. The result warns that disease-causing organisms may be present without identifying which ones."
+   },
+   {
+    "heading": "Hardness and iron",
+    "body": "Calcium and magnesium make water hard, which reduces soap lather and can leave white scale on heated surfaces. Dissolved iron can make initially clear water turn orange-brown as it reacts with air and forms particles."
+   },
+   {
+    "heading": "Recharge and static water level",
+    "body": "Aquifer recharge occurs when infiltrating water reaches the saturated zone and replenishes groundwater. Static water level is the level in a well after pumping has stopped and the water level has stabilized."
+   },
+   {
+    "heading": "Cross-connections and backflow",
+    "body": "A cross-connection links potable water to a source that may be unsafe, such as an untreated irrigation system. If pressure conditions favor reverse flow, untreated water can move through that connection into the drinking water system."
+   },
+   {
+    "heading": "Customer complaint records",
+    "body": "Log where and when the problem was reported and what the customer observed. These details help connect complaints with system events such as main breaks."
+   }
+  ],
+  "examTips": [
+   "Match poor lather and white scale to hardness, and orange-brown color after air exposure to iron.",
+   "Look for both clues to static water level: the pump is off and the level has stabilized.",
+   "Distinguish the cross-connection, which is the pathway, from backflow, which is the reverse movement of water."
+  ]
+ },
+ "Production and treatment": {
+  "title": "Production and treatment",
+  "intro": "This module covers how well components protect groundwater quality and limit sand entry, and how water levels change during pumping. It also shows how to use plant flow and chlorine dose to calculate the pounds of chlorine applied each day.",
+  "keyPoints": [
+   {
+    "heading": "Seals and sanitary protection",
+    "body": "Grout closes the space outside the casing so shallow, poor-quality water cannot readily travel along the borehole. A sanitary well cap with sealed openings helps keep insects and debris from entering the well directly."
+   },
+   {
+    "heading": "Screens and well development",
+    "body": "A well screen lets groundwater enter while limiting the passage of formation material or filter-pack grains. Well development clears loose fine particles near the screen so water can move more freely from the aquifer into the well."
+   },
+   {
+    "heading": "Water levels and drawdown",
+    "body": "Static water level is measured when the well is off and has recovered. Pumping water level is measured while the well is operating under the stated conditions. When both depths are measured from the same reference point, subtract static depth from pumping depth to find drawdown."
+   },
+   {
+    "heading": "Daily chlorine applied",
+    "body": "Multiply flow in million gallons per day by the applied dose in milligrams per liter and by 8.34 to get pounds per day. For example, 1.25 MGD at 2.40 mg/L gives 25.02 lb/day. Round only the final result."
+   }
+  ],
+  "examTips": [
+   "Distinguish flow along the outside of the casing from direct entry through a cap opening.",
+   "Check whether the well was pumping or had recovered before labeling a water-level reading.",
+   "Verify that flow is in MGD and dose is in mg/L before using 8.34."
+  ],
+  "formulaHint": "Drawdown (ft) = pumping depth (ft) − static depth (ft), using the same reference point; chlorine applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "This module covers how elevated storage maintains pressure and meets short-term demand, and how distribution components support reliable service. It also explains how tank openings and corrosion inside mains can affect water quality or flow.",
+  "keyPoints": [
+   {
+    "heading": "Pressure and peak demand",
+    "body": "The vertical distance from an elevated tank’s water surface to a tap creates pressure even when the well pump is off. Stored water covers the gap when demand briefly exceeds well output, and the tank can refill when demand drops below production."
+   },
+   {
+    "heading": "Main isolation",
+    "body": "Isolation valves separate one section of main from the rest of the network. The distribution map shows which valves bound a damaged section so nearby areas can remain in service."
+   },
+   {
+    "heading": "Hydrant caps and tank hatches",
+    "body": "A hydrant outlet cap keeps debris off the threads and protects them from damage that could prevent a hose from connecting. A tank roof hatch that does not latch securely can let rain and pests enter the stored water."
+   },
+   {
+    "heading": "Metered use",
+    "body": "A service meter’s volume register records the cumulative amount of water delivered to a customer. Subtract the earlier reading from the later reading to find usage for the billing period."
+   },
+   {
+    "heading": "Corrosion and head loss",
+    "body": "Corrosion deposits in unlined iron mains narrow the flow opening and roughen the pipe interior. Both effects increase head loss and restrict flow."
+   }
+  ],
+  "examTips": [
+   "Use the tank’s water surface, not its roof, as the reference elevation for pressure.",
+   "On a distribution map, look for the valves that bound the affected section, not just the nearest valve.",
+   "Distinguish a meter’s cumulative reading from the volume used between readings."
+  ],
+  "formulaHint": "Water used (gal) = later meter reading (gal) − earlier meter reading (gal)."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module explains how chlorine dose, demand, and residual relate and what a residual test tells an operator. It also covers free chlorine testing, representative coliform sampling, and why chlorine gas detectors are placed near the floor.",
+  "keyPoints": [
+   {
+    "heading": "Dose, Demand, and Residual",
+    "body": "Dose is the chlorine added to the water, demand is the amount consumed, and residual is the amount left at the sampling point. At the same dose and contact time, a lower residual indicates higher demand."
+   },
+   {
+    "heading": "Free and Total Chlorine",
+    "body": "A colorimetric test with free chlorine DPD reagent measures free chlorine directly. A total chlorine test accounts for both free and combined chlorine."
+   },
+   {
+    "heading": "Coliform Sample Integrity",
+    "body": "At a designated distribution sampling site, a clean tap connected directly to the line helps avoid effects from hoses, attachments, or local treatment devices. Sodium thiosulfate in the sample bottle neutralizes leftover chlorine so it does not continue to inactivate bacteria after collection."
+   },
+   {
+    "heading": "Chlorine Gas Behavior",
+    "body": "Chlorine gas is denser than air and can accumulate in low areas. This is why a detector may be mounted near floor level in a chlorinator room."
+   }
+  ],
+  "examTips": [
+   "Distinguish chlorine added from chlorine measured at the sampling point.",
+   "When dose and contact time match, link the lower residual to the higher demand.",
+   "For demand calculations, subtract residual from dose and round only the final answer."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = chlorine dose (mg/L) − measured chlorine residual (mg/L)."
+ },
+ "Lower-class foundations": {
+  "title": "Lower-class foundations",
+  "intro": "This module covers basic groundwater equipment, distribution conditions, and routine water quality checks. These concepts help operators explain how a system supplies water and interpret changes in pressure, chlorine residual, and meter readings.",
+  "keyPoints": [
+   {
+    "heading": "Well screens and elevated storage",
+    "body": "A well screen lets groundwater enter while holding back sand from the aquifer. An elevated tank can feed the distribution system while the well pump is off because the height of the stored water above the system provides pressure."
+   },
+   {
+    "heading": "Aesthetic water quality",
+    "body": "Federal secondary drinking water standards are non-enforceable guidelines for qualities such as taste, odor, and appearance. An unpleasant taste from dissolved minerals is an example of an aesthetic concern."
+   },
+   {
+    "heading": "Coliform sample integrity",
+    "body": "A sterile coliform sample bottle with a dechlorinating agent is used as supplied. The agent neutralizes residual disinfectant that could interfere with bacterial recovery. Leaving the bottle interior untouched helps prevent contamination."
+   },
+   {
+    "heading": "Backsiphonage",
+    "body": "A submerged hose connected to a potable tap creates a cross-connection. If a main break drops supply pressure below the pressure at the submerged outlet, the resulting pressure difference can draw nonpotable water into the supply line."
+   },
+   {
+    "heading": "Interpreting test results",
+    "body": "If chlorine dose and contact time are unchanged, an accurately measured drop in residual indicates higher chlorine demand. If a customer meter repeatedly records less volume than a calibrated reference meter at the same steady flow, it is under-registering at that flow."
+   }
+  ],
+  "examTips": [
+   "Link pressure from an elevated tank to water height, not pump operation.",
+   "Pair a supply-pressure drop at a submerged connection with backsiphonage.",
+   "Limit a meter accuracy conclusion to the flow that was tested."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = chlorine dose (mg/L) − chlorine residual (mg/L) at the end of the contact period."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers the relationship between water flow, chlorine dose, and pounds of chlorine applied per day. Operators use this relationship to check whether an applied mass rate matches the dose for a given flow.",
+  "keyPoints": [
+   {
+    "heading": "Identify the units",
+    "body": "Use million gallons per day (MGD) for flow and milligrams per liter (mg/L) for dose. The factor 8.34 converts their product to pounds per day (lb/day)."
+   },
+   {
+    "heading": "Find pounds per day",
+    "body": "Multiply flow by dose and by 8.34 to find the daily mass of chlorine applied. At a fixed dose, doubling the flow doubles the pounds applied per day."
+   },
+   {
+    "heading": "Find the applied dose",
+    "body": "Divide pounds applied per day by the product of flow and 8.34. At a fixed mass rate, doubling the flow cuts the applied dose in half."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep intermediate values unrounded so they do not affect the final result. When the question asks for two decimal places, show both digits even if the last one is zero."
+   }
+  ],
+  "examTips": [
+   "Use the requested answer unit to choose multiplication or division.",
+   "When solving for dose, put flow × 8.34 in parentheses.",
+   "Check your result by substituting it into the original relationship."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = chlorine applied (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

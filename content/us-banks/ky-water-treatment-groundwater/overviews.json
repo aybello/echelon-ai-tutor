@@ -1,0 +1,493 @@
+{
+ "The groundwater operator": {
+  "title": "The groundwater operator",
+  "intro": "This module covers Kentucky groundwater treatment credentials, plant classifications, and operator conduct. It helps operators recognize who can take responsible charge and how to protect the integrity of compliance reports and samples.",
+  "keyPoints": [
+   {
+    "heading": "Responsible charge and OIT supervision",
+    "body": "Kentucky certifies treatment and distribution separately. Responsible charge requires a treatment certificate appropriate for the plant; neither a distribution certificate nor a treatment Operator in Training (OIT) certificate qualifies. A Class IB-D OIT must be directly supervised at the same facility by an operator certified at or above the required level. The mentor provides the letter, and the applicant submits it."
+   },
+   {
+    "heading": "Passing and retaking the exam",
+    "body": "The Kentucky groundwater treatment certification exam requires a score of at least 70 percent to pass. An applicant who does not pass may try again by resubmitting the exam registration form and fee."
+   },
+   {
+    "heading": "Plant classification by design capacity",
+    "body": "Use the plant’s design capacity in gallons per day (gpd). Class IIB-D starts at 50,000 gpd and stops short of 500,000 gpd; a plant designed for exactly 500,000 gpd is Class IIIB."
+   },
+   {
+    "heading": "Truthful reporting and sample identity",
+    "body": "Reports to the cabinet must be accurate and complete. Keep valid measurements even when they are unusual, and explain the circumstances rather than substituting an average. If compliance samples cannot be reliably matched to their collection sites, document the mix-up and arrange replacement sampling instead of guessing."
+   },
+   {
+    "heading": "Duty to warn the employer",
+    "body": "An employer’s decision to overrule an operator does not remove the operator’s duty to communicate risk. If public health, safety, or welfare could be harmed, tell the employer what consequences could result."
+   }
+  ],
+  "examTips": [
+   "Distinguish a treatment credential for responsible charge from a distribution or OIT credential.",
+   "Check whether a design capacity is exactly at a class boundary.",
+   "Distinguish an unusual but valid reading from a sample whose origin cannot be verified."
+  ]
+ },
+ "Groundwater sources and characteristics": {
+  "title": "Groundwater sources and characteristics",
+  "intro": "This module explains how water enters the ground, how aquifers respond to pumping, and what can affect raw well-water quality. These concepts help operators distinguish normal groundwater behavior from signs that a source needs further evaluation.",
+  "keyPoints": [
+   {
+    "heading": "Infiltration and recharge",
+    "body": "Infiltration occurs when water passes through the ground surface into the soil. Some of that water can move farther downward and replenish an aquifer, a process called recharge."
+   },
+   {
+    "heading": "Confined aquifers",
+    "body": "A confining layer, such as clay, limits vertical water movement above a water-bearing formation. If water in a well rises above the top of that formation, the rise indicates that the aquifer is under pressure."
+   },
+   {
+    "heading": "Hardness and radon",
+    "body": "Dissolved calcium and magnesium cause hardness, which reduces soap lather and can leave mineral scale. Radon is a naturally occurring radioactive gas that can enter groundwater from nearby rock and soil."
+   },
+   {
+    "heading": "Signs of surface-water influence",
+    "body": "Repeated increases in well-water turbidity after storms and temperatures that follow a nearby creek's seasonal pattern suggest a possible surface-water connection. These clues warrant evaluation but do not establish the source classification on their own."
+   },
+   {
+    "heading": "Drawdown and subsidence",
+    "body": "In a water-table aquifer, faster pumping generally increases drawdown near the well and deepens the cone of depression if other conditions stay the same. Over time, declining groundwater pressure can allow compressible sediments to compact under the weight above them. If that compaction lowers the land surface, the result is subsidence."
+   }
+  ],
+  "examTips": [
+   "Distinguish water entering the soil from water reaching an aquifer.",
+   "For confinement, look for a restrictive layer and compare the well water level with the top of the aquifer.",
+   "Treat storm-related cloudiness and creek-like temperature changes as clues to investigate, not proof of classification."
+  ]
+ },
+ "Well systems and appurtenances": {
+  "title": "Well systems and appurtenances",
+  "intro": "This module covers how to identify well types and pump arrangements, recognize what wellhead components do, and interpret operating measurements. It also explains how karst drainage and separation from wastewater features affect well siting.",
+  "keyPoints": [
+   {
+    "heading": "Well and pump identification",
+    "body": "A driven well is made by driving a narrow pipe with a screened point into shallow, loose material such as sand. A standard deep-well turbine pump has an aboveground motor that turns submerged pump bowls through a shaft."
+   },
+   {
+    "heading": "Wellhead protection and access",
+    "body": "The sanitary seal blocks contaminants from entering at the casing top, including around cable and pipe openings. The sounding tube provides access for a water-level probe while the well is pumping."
+   },
+   {
+    "heading": "Pumped volume",
+    "body": "A totalizing flow meter tracks cumulative volume through the discharge line. The difference between the starting and ending readings gives the volume pumped during a shift; runtime alone does not establish volume when the pumping rate varies."
+   },
+   {
+    "heading": "Karst and setbacks",
+    "body": "In karst terrain, sinkholes can quickly route runoff through fractures and conduits to the aquifer. For the Kentucky siting check covered here, the sewer line and the wastewater disposal system must each be at least 200 ft from the well."
+   },
+   {
+    "heading": "Drawdown",
+    "body": "Static water-level depth is measured before pumping, and pumping water-level depth is measured while the well is running. When both depths are measured from the same reference point, subtract the static depth from the pumping depth to find drawdown."
+   }
+  ],
+  "examTips": [
+   "Distinguish the sanitary seal, which blocks entry, from the sounding tube, which provides probe access.",
+   "For a question about total volume, look for a totalizer rather than a runtime reading.",
+   "Check each wastewater feature against the minimum setback separately."
+  ],
+  "formulaHint": "Drawdown (ft) = pumping water-level depth (ft) − static water-level depth (ft), using the same reference point."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection protects public health by killing or inactivating disease-causing organisms without physically removing them. This module explains what affects chlorine performance, how operators check for continued protection in distribution, and why keeping new mains clean matters.",
+  "keyPoints": [
+   {
+    "heading": "Primary treatment and ongoing protection",
+    "body": "UV inactivates organisms as water passes through the reactor but leaves no disinfectant residual downstream. A chlorine residual provides ongoing protection in distribution, and sampling at distant points shows whether that protection persists at those locations."
+   },
+   {
+    "heading": "pH and free chlorine",
+    "body": "Lower pH shifts more of the free chlorine into the hypochlorous acid form, which inactivates pathogens more effectively than hypochlorite ion. At the same free chlorine residual, temperature, and contact time, the lower pH favors disinfection."
+   },
+   {
+    "heading": "Hypochlorite strength and chlorine demand",
+    "body": "Heat, light, and time can reduce the available chlorine in stored sodium hypochlorite, so the same pump volume may deliver a smaller dose. The residual at a monitoring point is the applied dose minus the demand exerted before the water reaches that point."
+   },
+   {
+    "heading": "Log removal",
+    "body": "Each log of removal cuts the remaining count of target organisms by a factor of ten. A 3-log removal leaves one-thousandth of the original count, meaning 99.9% was removed."
+   },
+   {
+    "heading": "Keeping new mains clean",
+    "body": "Watertight covers on open pipe ends keep trench water and debris out when installation pauses. Preventing contamination makes later disinfection more reliable."
+   }
+  ],
+  "examTips": [
+   "Distinguish pathogen inactivation from physical removal.",
+   "If pump output is unchanged but the chlorine dose drops, consider whether the stored solution lost strength.",
+   "Use the demand at the stated monitoring point and round only the final residual."
+  ],
+  "formulaHint": "Chlorine residual (mg/L) = applied chlorine dose (mg/L) − chlorine demand (mg/L); fraction remaining after n-log removal = 10^(-n)."
+ },
+ "Bacteriological sampling": {
+  "title": "Bacteriological sampling",
+  "intro": "This module covers where to collect bacteriological samples, how to interpret results, and how to classify and retain sampling records. These distinctions help operators assess what a result says about the distribution system and determine which samples count for compliance.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine in the sample bottle",
+    "body": "Sodium thiosulfate in a laboratory-supplied bottle neutralizes chlorine that enters with the sample. Otherwise, the chlorine could continue acting on bacteria after collection and affect the test result."
+   },
+   {
+    "heading": "Outlet choice and system coverage",
+    "body": "Choose a fixed faucet with steady flow over a swivel outlet, drinking fountain, or faucet with uneven flow. When a new low-use branch is added, including it in the sampling plan improves coverage without sacrificing information from existing sites."
+   },
+   {
+    "heading": "Limits of a negative result",
+    "body": "A negative result applies to the location and time of collection. It does not resolve a water-quality complaint from another part of the system on a later day."
+   },
+   {
+    "heading": "Compliance and special samples",
+    "body": "Check samples taken in response to a positive routine result count as compliance samples. A special sample collected for a new main is tracked separately and does not count toward compliance."
+   },
+   {
+    "heading": "Record retention and sample identity",
+    "body": "Keep bacteriological records for five years, even when operators or filing systems change. If the lab report and chain-of-custody form list different sites for the same bottle, trace the bottle ID through the sampler’s notes and the lab’s receipt record before assigning the result to a site."
+   }
+  ],
+  "examTips": [
+   "Check both the location and collection date before applying a negative result to a complaint.",
+   "Classify samples by purpose, not by whether they were submitted on the same day.",
+   "Use the bottle ID to trace a disputed site code rather than assuming either document is correct."
+  ]
+ },
+ "Specialized treatment": {
+  "title": "Specialized treatment",
+  "intro": "This module covers common groundwater problems involving iron, manganese, hydrogen sulfide, hardness, and corrosion. Operators use clues such as color, odor, and scale to distinguish source-water problems from treatment side effects.",
+  "keyPoints": [
+   {
+    "heading": "Iron oxidation and sequestration",
+    "body": "Dissolved iron may be invisible in fresh well water but can form reddish-brown particles after exposure to oxygen. Polyphosphate can keep iron and manganese dissolved longer and delay discoloration, but it does not remove either metal."
+   },
+   {
+    "heading": "Hydrogen sulfide and aeration",
+    "body": "Dissolved hydrogen sulfide can give well water a rotten-egg odor. Aeration strips this volatile gas from the water by bringing the water into contact with air."
+   },
+   {
+    "heading": "Hardness and softener regeneration",
+    "body": "Calcium and magnesium cause poor soap lather and can form white scale on heated surfaces. As they occupy exchange sites on a sodium-cycle softener resin, the resin treats less hardness. During regeneration, sodium from the brine displaces calcium and magnesium on the resin."
+   },
+   {
+    "heading": "Galvanic corrosion",
+    "body": "When dissimilar metals are electrically connected and exposed to water, one can corrode faster than the other. Localized thinning at the joint can indicate galvanic corrosion even when no stray current is detected."
+   },
+   {
+    "heading": "Permanganate carryover",
+    "body": "Excess potassium permanganate can pass through a greensand filter and give the filtered water a pink tint. Iron and manganese solids are more likely to cause reddish-brown or dark discoloration."
+   }
+  ],
+  "examTips": [
+   "Distinguish sequestration, which delays discoloration, from removal of dissolved metals.",
+   "If filtered water turns pink after a permanganate feed increase, suspect carryover.",
+   "If hardness rises late in a softener run, recall that brine puts sodium back on the resin."
+  ]
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Finished-water storage covers short periods when customer demand exceeds well output, helping maintain distribution pressure. Tank design, water turnover, and reliable level readings help operators protect water quality and keep the required reserve available.",
+  "keyPoints": [
+   {
+    "heading": "Peak demand and reserve",
+    "body": "A well can meet average daily demand and still fall short during a brief peak. Storage supplies the difference between demand and well output during that peak, limiting pressure loss."
+   },
+   {
+    "heading": "Vents and overflows",
+    "body": "A screened vent admits air as the water level falls, limiting vacuum inside the tank while helping keep pests out. An overflow should discharge away from the foundation to reduce erosion that could undermine the footing."
+   },
+   {
+    "heading": "Turnover and circulation",
+    "body": "Frequent top-offs after small level drops can leave older water in the tank. A deeper drawdown before refill improves turnover and can help preserve disinfectant residual, provided pressure and reserve needs are met. Separate, well-spaced inlet and outlet connections reduce short-circuiting by directing flow through more of the stored volume."
+   },
+   {
+    "heading": "Recognizing nitrification",
+    "body": "In a chloraminated tank with long detention times, rising nitrite together with falling chloramine residual supports nitrification as a cause of residual loss. Nitrite forms when ammonia is oxidized during nitrification."
+   },
+   {
+    "heading": "Checking level readings",
+    "body": "Compare local and remote readings as the tank level changes. If the local reading moves but the remote reading does not, investigate the measurement or signal before changing pump setpoints."
+   }
+  ],
+  "examTips": [
+   "For a demand peak, focus on the temporary shortfall, not total daily use.",
+   "Distinguish low turnover from short-circuiting: deeper drawdown addresses the first; better inlet and outlet spacing addresses the second.",
+   "Use inside dimensions and actual water depth for tank volume; round only the final result."
+  ],
+  "formulaHint": "Rectangular tank volume (gal) = inside length (ft) × inside width (ft) × water depth (ft) × 7.48 gal/cu ft."
+ },
+ "Pipes and services": {
+  "title": "Pipes and services",
+  "intro": "This module covers how water mains are supported, restrained, and located, and how customer service lines connect to them. It also explains why chlorine residual can drop at a low-use dead end and which wholesale meters belong on a Kentucky distribution map.",
+  "keyPoints": [
+   {
+    "heading": "Turnover and chlorine residual",
+    "body": "Water is replaced less often at the end of a low-use branch than in the main that feeds it. The longer the water stays in the branch, the more time its chlorine residual has to decline."
+   },
+   {
+    "heading": "Bedding and thrust restraint",
+    "body": "Firm, even bedding supports pipe along its length and keeps the load from concentrating at high spots. Internal pressure creates an unbalanced force at an elbow, so a thrust block or other suitable restraint is needed to resist movement."
+   },
+   {
+    "heading": "Locating and mapping the system",
+    "body": "Tracer wire gives crews a detectable route to follow when locating a buried PVC main from the surface. Kentucky's minimum distribution map contents include master meters that serve wholesale customers."
+   },
+   {
+    "heading": "Service valves and taps",
+    "body": "The corporation stop is the service valve at the main or tapping saddle, while the curb stop is farther along the service line. When the main and equipment are suitable, a wet tap allows the connection to be made with the main still pressurized, so existing customers can generally stay in service."
+   }
+  ],
+  "examTips": [
+   "When a low-use branch has less chlorine residual than its feed main, think about turnover first.",
+   "Distinguish bedding, which distributes the pipe load, from thrust restraint, which resists movement at a bend.",
+   "Use the valve's location to tell a corporation stop from a curb stop."
+  ]
+ },
+ "Valves": {
+  "title": "Valves",
+  "intro": "This module covers valves that isolate piping, prevent reverse flow, manage air, and control pressure or tank filling. Operators need to match each valve to its duty and keep records that help crews spot changes in valve travel.",
+  "keyPoints": [
+   {
+    "heading": "Gate and plug valves",
+    "body": "A fully open gate valve causes little head loss and suits isolation points that are seldom operated. For frequent isolation, a plug valve can reduce closing surge and last longer than a gate valve. Use a plug valve for throttling only if it is designed for that duty."
+   },
+   {
+    "heading": "Pump discharge check valves",
+    "body": "A discharge check valve allows water to move from a well pump toward the system. When the pump stops and flow tends to reverse, the valve closes to keep water from flowing back toward the pump."
+   },
+   {
+    "heading": "Combination air valves",
+    "body": "At a main high point, the air-release function vents trapped air during pressurized service so it does not restrict flow. During draining, the air/vacuum function lets air in to help prevent damaging negative pressure."
+   },
+   {
+    "heading": "Pressure and tank level control",
+    "body": "A pressure-reducing valve adjusts its opening to hold downstream pressure near its setpoint as inlet pressure and demand change. A single-acting altitude valve controls filling when the tank has a separate outlet. Differential control can delay reopening until the level falls 5 feet below the high-water level, reducing refill cycling."
+   },
+   {
+    "heading": "Buried valve records",
+    "body": "Record the opening direction and turn count along with the valve’s location, size, and type. These details give crews a baseline for comparing valve travel during later exercises."
+   }
+  ],
+  "examTips": [
+   "For isolation, check how often the valve will operate: infrequent favors gate; frequent favors plug.",
+   "Distinguish air leaving a pressurized main from air entering a draining main.",
+   "Identify what is being controlled: downstream pressure points to a pressure-reducing valve; tank fill level points to an altitude valve."
+  ]
+ },
+ "Hydrants": {
+  "title": "Hydrants",
+  "intro": "This module covers how hydrants open and drain, how operators limit pressure surges, and how flushing addresses sediment and discolored water. It also explains why slowing a discharge does not necessarily make it safe for a stream.",
+  "keyPoints": [
+   {
+    "heading": "Bonnet and valve movement",
+    "body": "The bonnet sits at the top of the hydrant and shields the packing and operating nut mechanism. In a compression hydrant, the operating nut moves the stem vertically, and flow begins when the main valve lifts or drops away from its seat."
+   },
+   {
+    "heading": "Pressure surges",
+    "body": "A sudden change in flow can cause a pressure surge called water hammer. Opening and closing a hydrant slowly limits these surges in the main."
+   },
+   {
+    "heading": "Flushing outlets and purpose",
+    "body": "A blow-off valve can serve as a sediment-flushing outlet at a dead end where a hydrant is not needed. Flushing in response to an existing local complaint is reactive; scheduled flushing intended to limit buildup is preventive."
+   },
+   {
+    "heading": "Diffusion and dechlorination",
+    "body": "A diffuser reduces the force of the discharge but removes chlorine only if it also has a dechlorination feature. If the discharge could reach a stream, chlorine removal is needed to protect aquatic life."
+   },
+   {
+    "heading": "Dry-barrel drainage",
+    "body": "If water remains in a dry-barrel hydrant after closure and the main valve is not leaking, suspect a blocked drain passage in the shoe. Water trapped in the barrel can freeze."
+   }
+  ],
+  "examTips": [
+   "For a compression hydrant, focus on movement away from the seat, not whether the valve moves up or down.",
+   "Classify flushing by what prompted it: an existing problem or a preventive schedule.",
+   "If the main valve seals but the barrel stays wet, look for a drainage problem."
+  ]
+ },
+ "Meters": {
+  "title": "Meters",
+  "intro": "Water meters must match the range of flows they will measure. This module covers meter selection, installation effects, and how to interpret accuracy tests and differences between production and billed use.",
+  "keyPoints": [
+   {
+    "heading": "Match the meter to the flow",
+    "body": "A piston displacement meter counts cycles that each represent a known volume, making it effective at low residential flows. A properly sized propeller meter measures flow by velocity and is a rugged, low-headloss choice for steady, high pump discharge."
+   },
+   {
+    "heading": "Compound and proportional meters",
+    "body": "A compound meter uses a displacement section for low flows and a velocity section for high flows. A proportional meter measures only a fraction of the flow through a bypass, and its register scales that measurement to show total usage."
+   },
+   {
+    "heading": "Straight pipe for sonic meters",
+    "body": "An upstream elbow can distort the flow profile and make sonic meter readings inconsistent. The guidance covered here calls for at least 10 pipe diameters of straight, unobstructed pipe upstream of the meter."
+   },
+   {
+    "heading": "Production versus billed use",
+    "body": "For the same reporting period with no change in storage, steady production and lower billed use mean the gap has widened. The totals alone cannot distinguish among leakage, meter error, and unbilled use."
+   },
+   {
+    "heading": "Compound meter accuracy",
+    "body": "Compare each test result with the criterion for that flow condition. For a new compound meter, the criteria covered here are 97–103% at normal flow, at least 95% at minimum flow, and at least 85% during changeover."
+   }
+  ],
+  "examTips": [
+   "Check both the lowest expected flow and the peak before selecting a meter.",
+   "Look for upstream elbows when a sonic meter gives inconsistent readings.",
+   "Identify the test flow condition before judging whether an accuracy result passes."
+  ],
+  "formulaHint": "Registration (%) = (metered gal ÷ reference gal) × 100; production-to-billing gap (gal) = production (gal) − billed use (gal) for the same period."
+ },
+ "Basic hydraulics": {
+  "title": "Basic hydraulics",
+  "intro": "This module covers how water depth affects pressure and how pipe size and roughness affect moving water. These concepts help operators interpret gauge readings, check flow balances at junctions, and compare friction losses in mains.",
+  "keyPoints": [
+   {
+    "heading": "Pressure in still water",
+    "body": "In a vented tank with water at rest, gauge pressure depends on the vertical depth of water above the gauge. Equal depths give equal gauge pressures even if the tanks differ in diameter or stored volume."
+   },
+   {
+    "heading": "Flow, velocity, and junctions",
+    "body": "Flow is volume per unit time, commonly reported in gpm; velocity is speed, commonly reported in ft/s. At a tee with one inlet and two outlets, steady inlet flow equals the sum of the two outlet flows. In a full pipe, flow equals cross-sectional area times average velocity."
+   },
+   {
+    "heading": "Hydrant test pressures",
+    "body": "Static pressure is the baseline gauge reading before test flow begins. Residual pressure is measured at the same gauge while a separate hydrant discharges at a steady rate."
+   },
+   {
+    "heading": "Pipe diameter and friction",
+    "body": "At the same flow, a smaller inside diameter means less cross-sectional area and higher velocity. If pipe smoothness is unchanged, the smaller pipe also has more friction loss per 100 feet."
+   },
+   {
+    "heading": "Hazen-Williams C-factor",
+    "body": "A lower C-factor indicates a rougher pipe interior and more friction loss at the same flow and inside diameter. For a friction table based on C = 100, an actual C-factor above 100 gives an equivalent table flow below the measured flow."
+   }
+  ],
+  "examTips": [
+   "Compare water depth above each gauge, not tank size.",
+   "Convert inside diameter from inches to feet before squaring, and round only the final result.",
+   "Check that a C-factor above 100 gives a lower table flow, not a lower measured flow."
+  ],
+  "formulaHint": "A (ft²) = 0.785 × [inside diameter (in.) ÷ 12]²; Q (gpm) = 448.8 × A (ft²) × average velocity (ft/s); equivalent flow for a C = 100 table (gpm) = measured flow (gpm) × 100 ÷ actual C."
+ },
+ "Pumps": {
+  "title": "Pumps",
+  "intro": "This module covers how pumps move finished water, meter treatment chemicals, and develop pressure. Operators use pump curves and changes in sound, vibration, flow, and head to evaluate performance and recognize cavitation.",
+  "keyPoints": [
+   {
+    "heading": "Pump service roles",
+    "body": "A high-service pump adds the head needed to move finished water from a clearwell into the distribution mains. A positive-displacement metering pump delivers a controlled volume per cycle, making it suitable for feeding small amounts of sodium hypochlorite."
+   },
+   {
+    "heading": "Volute pressure recovery",
+    "body": "The volute collects fast-moving water leaving the impeller and slows it down. This converts part of the velocity head into pressure head."
+   },
+   {
+    "heading": "Cavitation and suction head",
+    "body": "Cavitation occurs when vapor bubbles form at low pressure and collapse as they enter higher-pressure water. Gravel-like noise, vibration, declining flow and head, and pitting near the impeller eye are clues. A plugging suction strainer adds friction and lowers available net positive suction head (NPSHA); required NPSH (NPSHR) is unchanged at the same speed and flow."
+   },
+   {
+    "heading": "Efficiency and series curves",
+    "body": "For the installed impeller and pump speed, the best efficiency point is the flow at the peak of the efficiency curve. For two identical pumps in series, the same flow passes through both, so add their heads at each common flow to build the combined curve."
+   },
+   {
+    "heading": "Water horsepower",
+    "body": "Water horsepower is the hydraulic power delivered to the water. Calculate it from the flow and total head without applying a pump efficiency correction."
+   }
+  ],
+  "examTips": [
+   "At fixed speed and flow, assign added suction friction to NPSHA, not NPSHR.",
+   "Find the best efficiency point on the efficiency curve, not at the highest head.",
+   "Use gpm and feet of total head for water horsepower, and round only the final result."
+  ],
+  "formulaHint": "Water horsepower (hp) = flow (gpm) × total head (ft) ÷ 3,960."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "A cross-connection gives water of questionable quality a path into the potable supply if flow reverses. Operators need to recognize these connections, identify what drives backflow, and distinguish which protections address each cause.",
+  "keyPoints": [
+   {
+    "heading": "Connection versus flow",
+    "body": "A cross-connection exists whenever a physical path links the potable supply to a source of questionable quality, even if no water has flowed backward. A submerged hose creates that path. At a service connection, flow from the customer toward the main is backflow."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backpressure occurs when pressure on the customer side exceeds supply pressure and pushes water backward, as a booster pump can do. Backsiphonage occurs when supply pressure drops below atmospheric pressure, allowing water from an open container to enter through a submerged hose."
+   },
+   {
+    "heading": "Air gaps",
+    "body": "An air gap is an open vertical separation measured from the lowest point of the potable outlet to the receiving vessel's flood-level rim. When the clearance meets the required minimum, it breaks the physical path for both backsiphonage and backpressure."
+   },
+   {
+    "heading": "Pressure vacuum breakers",
+    "body": "A pressure vacuum breaker is designed for continuous pressure and can be tested in place. It protects against backsiphonage only, not backpressure."
+   },
+   {
+    "heading": "Barometric loops",
+    "body": "At sea level, atmospheric pressure can support a water column about 34 feet high. A barometric loop uses a crest above that height so siphoned water cannot pass over it."
+   }
+  ],
+  "examTips": [
+   "Distinguish a physical connection from evidence that flow actually reversed.",
+   "Look for higher customer-side pressure or below-atmospheric supply pressure to tell the two causes apart.",
+   "Measure an air gap to the flood-level rim, not the current water surface."
+  ]
+ },
+ "Kentucky certification rules": {
+  "title": "Kentucky certification rules",
+  "intro": "This module covers how Kentucky matches water operator certificates to job duties and system types, along with the requirements for entry, exams, and renewal. Knowing these distinctions helps operators choose the right credential and keep it current.",
+  "keyPoints": [
+   {
+    "heading": "Certificate scope",
+    "body": "Kentucky certifies treatment and distribution separately. A Class IIB-D treatment certificate does not authorize duties that require distribution certification. At Class III, IIIB designates groundwater treatment, IIIA designates surface water treatment, and IIID designates distribution."
+   },
+   {
+    "heading": "Training status and experience",
+    "body": "A high school diploma or GED meets the education requirement for Class IB-D operator-in-training status, which does not require prior operating experience. For a Class IB-D operator certificate, one year of operating experience in either a Subclass A or a Subclass B system meets the experience requirement."
+   },
+   {
+    "heading": "Passing score",
+    "body": "The minimum passing score on a Kentucky water operator exam is 70 percent. A score of exactly 70 percent passes."
+   },
+   {
+    "heading": "Expiration and renewal training",
+    "body": "The regular expiration date is June 30 of an even-numbered year, not the December date associated with termination after expiration. Class II renewal requires 12 hours of approved training in the two years before expiration. Classes III and IV require 24 hours."
+   }
+  ],
+  "examTips": [
+   "Identify treatment versus distribution duties before choosing a certificate.",
+   "Check whether the item asks about operator-in-training status or an operator certificate.",
+   "Use the certificate class to select the renewal training requirement, and keep June expiration separate from December termination."
+  ]
+ },
+ "Water treatment math": {
+  "title": "Water treatment math",
+  "intro": "This module covers the relationship between pipe size, flow rate, and average water velocity. Operators use that relationship to calculate how much water moves through a well discharge pipe or how fast it moves.",
+  "keyPoints": [
+   {
+    "heading": "Use the inside diameter",
+    "body": "The inside diameter determines the cross-sectional area available for flow. Divide the diameter in inches by 12, then square the result and multiply by 0.785 to get the area in square feet."
+   },
+   {
+    "heading": "Find flow from velocity",
+    "body": "Multiply the pipe’s cross-sectional area by the average water velocity. Square feet times feet per second gives cubic feet per second (cfs)."
+   },
+   {
+    "heading": "Find velocity from flow",
+    "body": "Divide flow in cfs by cross-sectional area in square feet to get average velocity in feet per second. If flow is given in gallons per minute (gpm), divide by 448.8 before using it in the velocity formula."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the unrounded values for diameter, area, and converted flow in your calculation. Round only the final result to the precision requested."
+   }
+  ],
+  "examTips": [
+   "Write the requested unit beside the unknown before selecting a formula.",
+   "Convert inches to feet before squaring the diameter.",
+   "Check that the units cancel to cfs for flow or ft/s for velocity."
+  ],
+  "formulaHint": "A (ft²) = 0.785 × [inside diameter (in) ÷ 12]²; Q (cfs) = Q (gpm) ÷ 448.8; Q (cfs) = A (ft²) × v (ft/s); v (ft/s) = Q (cfs) ÷ A (ft²)."
+ }
+}

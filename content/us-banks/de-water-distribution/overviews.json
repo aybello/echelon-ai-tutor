@@ -1,0 +1,339 @@
+{
+ "Delaware licensing and distribution endorsement": {
+  "title": "Delaware licensing and distribution endorsement",
+  "intro": "This module explains Delaware’s base operator license and when distribution work requires an endorsement. It also covers the licensing period and how to read continuing education records for renewal.",
+  "keyPoints": [
+   {
+    "heading": "Licensing authority",
+    "body": "The Delaware Division of Public Health, part of the Department of Health and Social Services (DHSS), issues licenses for public water system operators. Delaware uses a base license and adds endorsements when the assigned work requires them."
+   },
+   {
+    "heading": "Base-license disinfection",
+    "body": "Hypochlorination is within the scope of the base license. This includes disinfection using either sodium hypochlorite or calcium hypochlorite."
+   },
+   {
+    "heading": "Distribution credential",
+    "body": "For routine distribution operation and maintenance, the base license alone covers systems rated below 500 gpm at 20 psi. Above 500 gpm at 20 psi, the operator needs both the base license and the distribution endorsement."
+   },
+   {
+    "heading": "Renewal and training credit",
+    "body": "Plan for renewal on a two-year licensing cycle. Each continuing education unit (CEU) represents 10 educational contact hours."
+   }
+  ],
+  "examTips": [
+   "Name the Division of Public Health as the issuer, not just its parent department.",
+   "Compare the system’s flow rating at 20 psi with 500 gpm.",
+   "Keep the two-year licensing period separate from the CEU conversion."
+  ],
+  "formulaHint": "CEUs = educational contact hours ÷ 10."
+ },
+ "Distribution system components": {
+  "title": "Distribution system components",
+  "intro": "This module covers the parts of a distribution system that route, control, store, and measure water. Knowing what each component does helps operators understand how the system serves customers, supports firefighting, and keeps water flowing around an isolated section.",
+  "keyPoints": [
+   {
+    "heading": "Mainline valves and valve boxes",
+    "body": "Mainline isolation valves allow a section of pipe to be taken out of service while other available flow paths remain open. A valve box provides access from ground level to the operating nut of a buried valve; the box itself does not control flow."
+   },
+   {
+    "heading": "Fire hydrants",
+    "body": "A fire hydrant connects firefighters' hoses to the distribution system. Its flow path is sized to deliver the large flows needed for firefighting."
+   },
+   {
+    "heading": "Service lines and customer meters",
+    "body": "A water service line carries water from a distribution main to an individual customer or property. A customer meter records cumulative volume, so usage for a billing period is the ending reading minus the beginning reading."
+   },
+   {
+    "heading": "Branch tees",
+    "body": "A branch tee has three openings: two in line with the continuing main and one for the branch. It lets a new main branch off without ending the existing main."
+   },
+   {
+    "heading": "Distribution storage",
+    "body": "A distribution storage tank can fill when supply exceeds demand. When demand rises above the current supply rate, stored water can make up the difference."
+   }
+  ],
+  "examTips": [
+   "Distinguish the component that stops flow from the one that provides access to it.",
+   "Trace the pipe's destination: a service line serves one property, while a branch main continues the network.",
+   "Compare supply and demand rates to tell whether storage can fill or needs to release water."
+  ],
+  "formulaHint": "Billing-period volume (gal) = ending meter reading (gal) − beginning meter reading (gal)."
+ },
+ "Mains, pipe and installation": {
+  "title": "Mains, pipe and installation",
+  "intro": "This module covers how water mains carry flow, how their layout affects service during repairs, and how buried pipe is supported and located. Operators use these concepts to understand which areas can stay in service and to estimate how much water a main holds.",
+  "keyPoints": [
+   {
+    "heading": "Loops and isolation valves",
+    "body": "Connecting a dead-end main to another main creates a loop and gives water a second route to customers. Isolation valves that bound a damaged segment allow that segment to be taken out of service while adjacent mains stay pressurized."
+   },
+   {
+    "heading": "Transmission and distribution",
+    "body": "Transmission mains carry bulk flow between major points, such as a storage tank and a neighborhood grid. Distribution mains and service lines carry water from the grid to customers."
+   },
+   {
+    "heading": "Bedding and soil cover",
+    "body": "Suitable bedding supports the pipe barrel evenly and reduces concentrated loads from rocks or an uneven trench bottom. Adequate soil cover keeps the pipe below the depth that soil is expected to freeze under local conditions."
+   },
+   {
+    "heading": "Locating buried mains",
+    "body": "A continuous tracer wire beside a PVC main lets a locator follow the buried route from the surface; point markers and metal fittings identify only individual spots. A final record drawing based on field measurements shows where the main was actually installed, including changes made during construction."
+   },
+   {
+    "heading": "Full-pipe volume",
+    "body": "Use the inside diameter to calculate the cross-sectional area available for water. Multiply that area by the pipe length to get cubic feet, then convert to gallons."
+   }
+  ],
+  "examTips": [
+   "Distinguish the alternate flow path provided by a loop from the segment control provided by isolation valves.",
+   "Use the final record drawing, not the original plan, to find the installed alignment.",
+   "Convert inches to feet before squaring the inside diameter, and round only the final result."
+  ],
+  "formulaHint": "Full-pipe volume (gal) = 0.785 × [inside diameter (in.) ÷ 12]² × pipe length (ft) × 7.48 gal/cu ft."
+ },
+ "Valves and hydrants": {
+  "title": "Valves and hydrants",
+  "intro": "This module covers how distribution valves isolate equipment, limit reverse flow, and regulate pressure between zones. It also explains how operators reach buried valves and why dry-barrel hydrants are used where winters freeze.",
+  "keyPoints": [
+   {
+    "heading": "Main isolation and valve access",
+    "body": "A resilient-seated gate valve leaves a clear flow path when fully open and isolates a section of main when closed. A valve box gives surface access to the buried valve’s operating nut; it does not contain water under main pressure."
+   },
+   {
+    "heading": "Dry-barrel hydrants and branch isolation",
+    "body": "A dry-barrel hydrant has its main valve below the frost line and a barrel designed to drain after shutoff, reducing the risk of freezing. A separate valve on the hydrant branch allows hydrant repairs without taking the distribution main out of service."
+   },
+   {
+    "heading": "Reverse flow at pumps",
+    "body": "A swing check valve allows forward flow during pump operation. If flow reverses after the pump stops, the valve closes to limit backflow through the pump."
+   },
+   {
+    "heading": "Pressure control between zones",
+    "body": "A pressure-reducing valve adjusts its opening to keep downstream pressure near the receiving zone’s setpoint as demand changes. A pressure-sustaining valve restricts forward flow as upstream pressure falls toward its setpoint, helping preserve pressure in the supplying zone."
+   }
+  ],
+  "examTips": [
+   "Distinguish a gate valve used for isolation from a swing check valve that responds to reverse flow.",
+   "Separate the hydrant branch valve’s isolation role from the dry barrel’s freeze protection.",
+   "Identify which side needs pressure control: downstream for reducing, upstream for sustaining."
+  ]
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Distribution tanks help maintain pressure and balance changes in demand against pump output. Operators need to understand how tank levels, mixing, and roof fittings affect the quantity and quality of stored water.",
+  "keyPoints": [
+   {
+    "heading": "Elevation and pressure",
+    "body": "Static pressure at a point in the distribution system depends on how far below the tank's water surface that point is. A connected elevated tank can maintain pressure during a brief pump stoppage."
+   },
+   {
+    "heading": "Equalization and operating volume",
+    "body": "A tank covers the shortfall when demand exceeds pump output and refills when pump output exceeds demand. The volume between the low pump-start level and the high pump-stop level is the amount drawn down and refilled in a normal cycle, not the tank's total capacity."
+   },
+   {
+    "heading": "Vents and hatch seals",
+    "body": "As the water level drops, the vent lets air in to replace the water leaving and prevent a partial vacuum. A deteriorated hatch gasket can let roof runoff and debris into finished water even when the hatch is closed."
+   },
+   {
+    "heading": "Turnover and water age",
+    "body": "A tank that stays nearly full while its outlet disinfectant residual falls and its incoming residual stays steady may have excessive water age. At the same demand, a lower normal storage volume can increase the fraction exchanged, provided the change stays within approved limits and maintains required reserves and pressures."
+   },
+   {
+    "heading": "Mixing and short-circuiting",
+    "body": "Tracer that reaches the outlet quickly but barely reaches distant parts of the tank indicates short-circuiting. Incoming water is taking a direct route to the outlet instead of mixing throughout the tank."
+   }
+  ],
+  "examTips": [
+   "For static pressure, compare the water surface elevation with the elevation of the measurement point.",
+   "Use the volume between setpoints for a normal operating cycle, not the total tank volume.",
+   "For a vertical cylindrical tank, square the inside diameter, use the water depth, and round only the final result."
+  ],
+  "formulaHint": "Vertical cylindrical tank volume (gal) = 0.785 × [inside diameter (ft)]² × water depth (ft) × 7.48 gal/ft³."
+ },
+ "Pumps and pressure": {
+  "title": "Pumps and pressure",
+  "intro": "This module explains how booster pumps move water and how elevation and flow affect distribution pressure. Knowing these relationships helps operators interpret gauge readings and distinguish pressure changes from pump component problems.",
+  "keyPoints": [
+   {
+    "heading": "Static and residual pressure",
+    "body": "Static pressure is measured when water is not flowing. Residual pressure is measured while water is flowing."
+   },
+   {
+    "heading": "Elevation and water head",
+    "body": "In a connected pressure zone with no flow, a higher gauge reads lower because it has less water head above it. For a vented tank supplying a main at rest, the relevant head is the vertical distance from the tank's water surface to the gauge."
+   },
+   {
+    "heading": "Flow and friction loss",
+    "body": "Friction loss requires flow and increases as flow through a main rises. Even if the supply tank level stays nearly constant, higher demand can lower pressure at the far end of a long main."
+   },
+   {
+    "heading": "Pump energy and speed",
+    "body": "The rotating impeller transfers energy from the pump shaft to the water. The volute collects water leaving the impeller and helps convert velocity to pressure. A variable-frequency drive changes the electrical frequency supplied to the motor, varying motor and impeller speed to change pump output."
+   },
+   {
+    "heading": "Couplings and discharge valves",
+    "body": "The shaft coupling transmits torque from the motor shaft to the pump shaft; bearings support the shaft instead. A discharge check valve closes when flow tends to reverse through a stopped pump. An isolation valve serves a separate purpose and may remain open when the pump stops."
+   }
+  ],
+  "examTips": [
+   "Identify whether water is flowing before classifying a pressure reading.",
+   "Use elevation to explain a no-flow pressure difference and increased friction loss to explain a pressure drop at higher flow.",
+   "For tank pressure calculations, use the vertical distance from the water surface to the gauge and round only the final result."
+  ],
+  "formulaHint": "Static gauge pressure from a vented tank (psi) = vertical distance from the water surface down to the gauge (ft) ÷ 2.31 ft per psi."
+ },
+ "Disinfection and water quality in distribution": {
+  "title": "Disinfection and water quality in distribution",
+  "intro": "This module explains what chlorine residual and turbidity readings reveal about water in the distribution system. Operators use these readings to assess whether disinfectant persists at distant taps and to distinguish measured changes from customer observations.",
+  "keyPoints": [
+   {
+    "heading": "Dose and residual",
+    "body": "A chlorine residual is the disinfectant remaining after part of the applied dose reacts. If dose and contact time stay the same, more reaction with substances in the water leaves a lower free chlorine residual. A residual reading alone does not establish travel time or particle removal."
+   },
+   {
+    "heading": "Turnover and temperature",
+    "body": "Water in a low-use dead end turns over slowly, giving chlorine more time to decay. Warmer water can speed chlorine decay, so distant taps may have lower residuals even when the inlet residual and travel time are similar."
+   },
+   {
+    "heading": "Sampling and comparison",
+    "body": "To assess residual at the far end of a pressure zone, use a designated sampling tap near that end. A stronger chlorine odor does not quantify free chlorine. To tell whether a current reading is higher than usual, compare it with recent readings from the same location under comparable operating conditions."
+   },
+   {
+    "heading": "What turbidity measures",
+    "body": "Turbidity describes how much suspended material scatters light. It does not identify the material or directly count bacteria."
+   },
+   {
+    "heading": "Chlorine applied per day",
+    "body": "Calculate the daily amount of chlorine applied using flow and applied dose, not the measured residual. At 1.60 MGD and 1.80 mg/L, the applied amount is 24.02 lb/day when rounded to two decimal places."
+   }
+  ],
+  "examTips": [
+   "Distinguish the chlorine dose applied from the residual measured.",
+   "Match the sampling location and comparison readings to the question being asked.",
+   "Keep intermediate values unrounded and round only the final result as requested."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (MGD) × applied chlorine dose (mg/L) × 8.34."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "A cross-connection gives nonpotable liquid a path into drinking water piping if flow reverses. Operators need to spot these connections, recognize what can drive reverse flow, and match the protection to the hazard.",
+  "keyPoints": [
+   {
+    "heading": "Recognize cross-connections",
+    "body": "A hose connected to the drinking water supply creates a cross-connection when its open end is submerged in nonpotable liquid. The hose provides a path back into the drinking water piping even if no reverse flow is visible during the survey."
+   },
+   {
+    "heading": "Distinguish the two causes of backflow",
+    "body": "Backsiphonage occurs when supply pressure drops below atmospheric pressure and draws liquid into the piping. Backpressure occurs when pressure on the nonpotable side exceeds drinking water pressure and pushes liquid toward the supply."
+   },
+   {
+    "heading": "Identify the air-gap reference points",
+    "body": "An air gap physically separates the drinking water outlet from the receiving vessel. Its vertical separation is measured from the lowest point of the outlet opening to the vessel’s flood-level rim, not to the normal water surface."
+   },
+   {
+    "heading": "Match the assembly to the hazard",
+    "body": "A double-check valve assembly is a testable in-line option for low-hazard connections that need protection against both backpressure and backsiphonage. A reduced-pressure principle assembly protects against both mechanisms at a health-hazard connection."
+   },
+   {
+    "heading": "Know device limitations",
+    "body": "Vacuum breakers address backsiphonage, not backpressure. A ball valve is a shutoff device and allows flow in either direction when open, so it does not provide backflow protection."
+   }
+  ],
+  "examTips": [
+   "Decide whether low supply pressure draws liquid in or higher downstream pressure pushes it back.",
+   "Use the flood-level rim, not the normal water level, as the lower reference for an air gap.",
+   "Check both the hazard level and the possible backflow mechanisms before choosing an assembly."
+  ]
+ },
+ "Sampling, corrosion and regulations": {
+  "title": "Sampling, corrosion and regulations",
+  "intro": "This module covers how operators track distribution samples, measure free chlorine residual, and recognize conditions that promote galvanic corrosion. It also reviews Delaware licensing, continuing education, and system classification, along with federal follow-up sampling after a positive total coliform result.",
+  "keyPoints": [
+   {
+    "heading": "Sample identification and field readings",
+    "body": "Assign each bottle a unique ID and link it to the sampling location on the field record or chain of custody. Measure free chlorine residual promptly at the tap because it can decline as it reacts with substances in the sample during transport."
+   },
+   {
+    "heading": "Total coliform follow-up",
+    "body": "Under the federal Revised Total Coliform Rule, a positive total coliform result from a routine distribution sample triggers repeat sampling at designated sites. A replacement routine sample or a source sample does not satisfy that requirement."
+   },
+   {
+    "heading": "Galvanic corrosion",
+    "body": "Galvanic corrosion can occur when different metals are electrically connected and both contact the water. At a copper-to-galvanized-steel joint, this connection can accelerate corrosion of the less noble metal."
+   },
+   {
+    "heading": "Delaware operator credentials",
+    "body": "A Delaware distribution system rated above 500 gpm at 20 psi requires a distribution endorsement in addition to the base-level license. For license renewal, one approved continuing education unit (CEU) equals 10 educational contact hours."
+   },
+   {
+    "heading": "Community water systems",
+    "body": "A community water system (CWS) has at least 15 service connections used by year-round residents or regularly serves at least 25 year-round residents. Meeting either criterion is enough."
+   }
+  ],
+  "examTips": [
+   "Distinguish bottle identification from measurements that must be made promptly at the tap.",
+   "After a routine total coliform positive, look for repeat samples at designated sites, not a replacement sample.",
+   "Check which thresholds are inclusive: the endorsement trigger is above 500 gpm at 20 psi, while either CWS minimum qualifies."
+  ],
+  "formulaHint": "Approved CEUs = educational contact hours ÷ 10."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical exposure, slips, awkward lifting, confined spaces, excavation hazards, and equipment energy control. It helps distribution operators recognize when to keep people clear, consult safety guidance, or verify that a hazard has been controlled before work begins.",
+  "keyPoints": [
+   {
+    "heading": "Chemical splash protection",
+    "body": "When handling liquid sodium hypochlorite where splashing is possible, wear chemical splash goggles with a face shield. The goggles protect the eyes, and the shield adds face coverage rather than replacing the goggles. Consult the product's safety data sheet (SDS) for first-aid guidance specific to the chemical and the type of exposure."
+   },
+   {
+    "heading": "Wet surfaces and awkward loads",
+    "body": "Keep people off a wet walking surface while the leak is corrected and the standing water is removed. For a heavy valve box lid with poor handholds, use a lid-lifting tool rated for the load to improve grip and reduce lifting strain."
+   },
+   {
+    "heading": "Confined-space decisions",
+    "body": "A below-grade vault with limited access and poor ventilation can have atmospheric hazards. Base the entry decision on the utility's confined-space evaluation, not on whether the air smells normal."
+   },
+   {
+    "heading": "Changing trench conditions",
+    "body": "Rain and fresh cracks near a trench edge can signal unstable soil. Keep workers clear until a competent person reassesses the excavation and its protective measures before reentry."
+   },
+   {
+    "heading": "Energy isolation",
+    "body": "A local stop command halts normal operation but does not isolate the pump from its power source. Before servicing the pump or removing its guard, use the utility's energy-control program to prevent unexpected startup or energization."
+   }
+  ],
+  "examTips": [
+   "For chemical splashes, distinguish goggles for eye protection from a shield for added face coverage.",
+   "For vault entry and trench reentry, look for a formal evaluation rather than reassurance or assumptions.",
+   "On pump service questions, distinguish stopping the pump from isolating its energy source."
+  ]
+ },
+ "Distribution math": {
+  "title": "Distribution math",
+  "intro": "This module covers two calculations: converting flow and chlorine dose to pounds of available chlorine per day, and converting that chlorine requirement to pounds of hypochlorite solution per day. Operators need to distinguish these quantities because only part of the solution's weight is available chlorine.",
+  "keyPoints": [
+   {
+    "heading": "Dose to daily mass",
+    "body": "A dose in mg/L is a concentration, not a daily weight. Multiply the dose by flow in million gallons per day (MGD) and by 8.34 to obtain pounds of available chlorine per day."
+   },
+   {
+    "heading": "Percent by weight",
+    "body": "The available chlorine percentage tells you what share of the solution's weight is available chlorine. Divide the percentage by 100 to express it as a decimal fraction."
+   },
+   {
+    "heading": "Required solution weight",
+    "body": "Divide the required pounds of available chlorine per day by the decimal weight fraction to find pounds of solution per day. Because the fraction is less than 1, the solution weighs more than the available chlorine it contains."
+   },
+   {
+    "heading": "Units and rounding",
+    "body": "Both results use lb/day, so label the answer as either available chlorine or solution. Keep intermediate values unrounded and round the final answer to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Check that flow is in MGD and dose is in mg/L before using 8.34.",
+   "Convert percent strength to a decimal before dividing.",
+   "Check that the result measures what the question asks for: available chlorine or total solution."
+  ],
+  "formulaHint": "Available chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34; solution (lb/day) = required available chlorine (lb/day) ÷ (available chlorine percent by weight ÷ 100)."
+ }
+}

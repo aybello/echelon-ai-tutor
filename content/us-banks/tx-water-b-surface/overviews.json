@@ -1,0 +1,283 @@
+{
+ "Rules and regulations": {
+  "title": "Rules and regulations",
+  "intro": "This module covers who sets and enforces drinking water standards in Texas, how operators demonstrate compliance, and what systems must communicate to customers. It also identifies the Texas operator licensing references and the minimum treatment targets for surface water.",
+  "keyPoints": [
+   {
+    "heading": "Federal standards and Texas primacy",
+    "body": "EPA sets federal primary drinking water standards, and TCEQ enforces them in Texas under primacy. Federal secondary guidelines address qualities such as taste, odor, and appearance and are not federally enforceable. Iron above its federal secondary guideline is an aesthetic exceedance, not a federal primary violation."
+   },
+   {
+    "heading": "Customer reports and notices",
+    "body": "Community water systems use the annual Consumer Confidence Report to tell customers about their drinking water quality. Public notice tiers reflect the urgency of the risk posed by each violation, not the order in which violations were found or how long repairs may take."
+   },
+   {
+    "heading": "Texas operator licensing",
+    "body": "General licensing provisions are in 30 TAC Chapter 30, Subchapter A. Licensing provisions specific to public water system operators are in Subchapter K."
+   },
+   {
+    "heading": "Treatment technique compliance",
+    "body": "An enforceable treatment technique requires evidence that the specified treatment was performed as required. Routine finished water test results do not replace records that document performance against the technique."
+   },
+   {
+    "heading": "Surface water treatment targets",
+    "body": "The Surface Water Treatment Rules require at least 3-log removal or inactivation of Giardia and 4-log removal or inactivation of viruses. These minimums apply to the combined credits from filtration and disinfection."
+   }
+  ],
+  "examTips": [
+   "Pair EPA with setting federal primary standards and TCEQ with enforcing them in Texas.",
+   "Choose the public notice tier based on how urgent the health risk is.",
+   "Remember the minimum targets: 3-log for Giardia and 4-log for viruses."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how surface water operators recognize hazards, verify that safeguards address current conditions, and prepare for emergencies. It also explains why reporting and investigating near misses matters even when no one is hurt.",
+  "keyPoints": [
+   {
+    "heading": "Pre-Shift Planning",
+    "body": "Use the tailgate meeting to connect the day's tasks with current hazards and assign responsibility for controls. Before the shift, confirm who can provide first aid and how the crew will call for help. Supplies alone do not establish response coverage."
+   },
+   {
+    "heading": "Chemical Safety Information",
+    "body": "Use the product's safety data sheet to identify chemical hazards and recommended personal protective equipment, including splash protection. A certificate of analysis describes product quality, not worker protection."
+   },
+   {
+    "heading": "Near-Miss Investigation",
+    "body": "An event that could have caused an injury but did not is a near miss, not just an inspection finding. Record and investigate it to identify what failed and prevent a recurrence."
+   },
+   {
+    "heading": "Verify Safeguards",
+    "body": "An electrical lockout does not stop water from moving equipment. Keep maintenance paused until the remaining source of movement is controlled and that control is verified. If rain and fresh soil movement indicate changed excavation conditions, the designated competent person must reassess the excavation before entry."
+   },
+   {
+    "heading": "Chlorine Alarms",
+    "body": "Treat a fixed chlorine detector alarm as credible even if no one smells chlorine. Follow the site's emergency plan for protective actions and response."
+   }
+  ],
+  "examTips": [
+   "For a tailgate meeting, choose the answer that ties today's hazards to assigned responsibilities.",
+   "When conditions change, look for a fresh evaluation rather than relying on an earlier inspection.",
+   "For a chlorine alarm, choose the site emergency plan over a judgment based on odor."
+  ]
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers basic water chemistry, seasonal changes in reservoirs, and protection of potable water connections. It also explains how traceable records and clear shift handoffs help operators make consistent decisions.",
+  "keyPoints": [
+   {
+    "heading": "pH and alkalinity",
+    "body": "pH describes how acidic or basic water is at the time of measurement. Alkalinity describes how much acid the water can neutralize, so two waters with the same starting pH can respond differently to the same acid addition."
+   },
+   {
+    "heading": "Reservoir stratification",
+    "body": "Prolonged summer stratification limits mixing between surface water and deeper water, reducing oxygen replenishment at depth. As organic matter decomposes and sediments consume oxygen, dissolved oxygen can decline in the deep layer."
+   },
+   {
+    "heading": "Potable water protection",
+    "body": "An air gap separates a potable makeup outlet from tank contents by keeping the outlet above the tank's flood level. With no direct connection, tank water cannot flow backward through that outlet into the potable system."
+   },
+   {
+    "heading": "Hardness and color",
+    "body": "Total hardness, expressed as calcium carbonate, primarily reflects dissolved calcium and magnesium, which contribute to scale and increased soap use. True color is measured after suspended material is removed by the prescribed preparation method. Apparent color includes the contribution from suspended material."
+   },
+   {
+    "heading": "Records and shift accountability",
+    "body": "A traceable correction keeps the original entry readable and shows what changed and who corrected it. For work spanning shifts, identify who is responsible for each check and specify which deviations must be escalated."
+   }
+  ],
+  "examTips": [
+   "When a question asks about acid-neutralizing capacity, look for alkalinity rather than pH.",
+   "Check whether suspended material was removed before choosing true or apparent color.",
+   "For shift handoffs, look for both an assigned owner and clear escalation triggers."
+  ]
+ },
+ "Production and treatment": {
+  "title": "Production and treatment",
+  "intro": "This module covers how operators interpret changes in source water and evaluate coagulation, flocculation, and filtration. It also connects plant flow to filter loading and daily alum use.",
+  "keyPoints": [
+   {
+    "heading": "Raw-water and settled-water observations",
+    "body": "A sharp temperature change between warm surface water and colder deep water indicates thermal stratification. A higher settled-water turbidity reading means the sample scatters more light; it does not directly measure dissolved minerals or oxygen demand."
+   },
+   {
+    "heading": "Coagulation and alkalinity",
+    "body": "When source water changes, jar tests using the current raw water let operators compare how candidate coagulant doses affect floc formation and settling. Alkalinity measures the water's capacity to neutralize acid and helps operators anticipate a pH drop during alum coagulation."
+   },
+   {
+    "heading": "Floc breakup",
+    "body": "Good floc formation upstream does not guarantee that the floc will remain intact. If breakup starts in the final stage after its mixer speeds up, gentler mixing in that stage can preserve larger floc for settling."
+   },
+   {
+    "heading": "Filter head loss and loading",
+    "body": "Particles trapped in filter media narrow the flow passages, causing head loss to rise during a filter run. If total plant flow stays constant while filter area is taken out of service, the flow per square foot of remaining filter area increases."
+   },
+   {
+    "heading": "Daily alum use",
+    "body": "Daily dry alum use depends on both the treated flow and the alum dose. At 7.2 MGD and 32 mg/L, the daily feed is 1,921.5 lb/day using the 8.34 conversion factor and rounding to one decimal place."
+   }
+  ],
+  "examTips": [
+   "Distinguish pH from alkalinity: alkalinity tells you how much acid the water can neutralize.",
+   "Use only the area of filters in service when calculating loading.",
+   "Keep full precision until the final rounding step in a chemical-feed calculation."
+  ],
+  "formulaHint": "Dry alum feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; filter loading (gpm/ft²) = flow through operating filters (gpm) ÷ operating filter area (ft²)."
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers how to recognize testing errors, preserve sample quality, and interpret laboratory results. It also explains how to compare jar tests with plant performance and calculate concentrations from dilution data.",
+  "keyPoints": [
+   {
+    "heading": "Instrument checks",
+    "body": "A smudge on a turbidimeter cell can scatter light and falsely raise the reading. For finished water expected near pH 8, fresh pH 7 and pH 10 buffers bracket the sample pH and let the meter determine the electrode slope."
+   },
+   {
+    "heading": "Sample preservation and blanks",
+    "body": "Sodium thiosulfate in a sterile coliform sample bottle neutralizes residual chlorine so it does not continue disinfecting the sample before analysis. A reagent blank contains no plant sample, so unexpected color points to the reagent water, reagents, or glassware."
+   },
+   {
+    "heading": "Alkalinity and alum",
+    "body": "pH and alkalinity describe different properties: waters with the same pH can have different capacities to neutralize acid. Under otherwise similar conditions, higher alkalinity means a smaller pH drop at the same alum dose."
+   },
+   {
+    "heading": "Jar tests and plant conditions",
+    "body": "Matching dose and pH does not guarantee that floc will grow the same way in a jar and in the plant. To check whether the jar gave floc more time to grow, compare results with flocculation time and mixing matched to plant conditions."
+   },
+   {
+    "heading": "Residuals and dilutions",
+    "body": "Total chlorine residual includes both free and combined chlorine, so subtracting free chlorine from total chlorine gives the combined residual. To recover the original concentration from a diluted result, multiply by the dilution factor based on the final volume and the original aliquot volume."
+   }
+  ],
+  "examTips": [
+   "Choose calibration buffers that bracket the expected sample pH.",
+   "If a blank shows color, look for a source other than the plant sample.",
+   "Use final volume, not the volume added, for the dilution factor and round only the final result."
+  ],
+  "formulaHint": "Combined chlorine (mg/L) = total chlorine − free chlorine (both in mg/L); original concentration (mg/L) = diluted concentration (mg/L) × final volume ÷ aliquot volume (both volumes in the same units)."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "This module covers how elevated storage supports demand and pressure, and how operators protect water quality in tanks and distribution lines. It also explains how pressure and flow readings can help distinguish a valve restriction from possible leakage.",
+  "keyPoints": [
+   {
+    "heading": "Elevated storage and turnover",
+    "body": "When demand exceeds pump delivery, an elevated tank supplies the shortfall by gravity, and the height of the water helps maintain pressure. A tank that stays nearly full may exchange too little water, allowing chlorine residual to decline. A wider operating drawdown exchanges more water per cycle, provided required reserves and zone pressure are maintained."
+   },
+   {
+    "heading": "Tank vents and sample taps",
+    "body": "A tank vent lets air enter and leave as the water level changes, while an intact screen helps exclude insects. For routine distribution coliform sampling, choose a clean, smooth-nozzle tap on a frequently used service. Avoid taps where attachments or on-site treatment could affect the sample."
+   },
+   {
+    "heading": "Backpressure at cross-connections",
+    "body": "An open connection between a process loop and a drinking-water service creates a path for reverse flow. If the process-loop pressure exceeds the drinking-water service pressure, backpressure can drive water toward the main."
+   },
+   {
+    "heading": "Valve restrictions under flow",
+    "body": "Similar static pressures on either side of a valve do not prove it is fully open. If a large pressure drop appears across the valve under flow after it was exercised, check whether the disk returned to the fully open position."
+   },
+   {
+    "heading": "Locating possible leakage",
+    "body": "A sustained rise in overnight district inflow suggests possible leakage when tank levels are steady, the inlet meter is reliable, and known overnight use has not changed. Comparing overnight flows in smaller areas helps narrow the search."
+   }
+  ],
+  "examTips": [
+   "Distinguish the tank's flow contribution from the pressure provided by its water elevation.",
+   "At an open cross-connection, compare the pressures to determine which way water could flow.",
+   "Use pressure readings taken under flow to assess a suspected valve restriction."
+  ],
+  "formulaHint": "When demand exceeds pump delivery, tank outflow (gpm) = customer demand (gpm) − pump delivery (gpm)."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers how chlorine dose, water quality, and contact time affect disinfection. Operators use these relationships to interpret residual changes, evaluate treatment performance, and understand what bacteriological samples represent.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and flow",
+    "body": "Chlorine demand is the amount consumed before the residual is measured. At the same applied dose, higher demand leaves less residual. When flow increases at a fixed feed rate in lb/day, the dose per gallon falls; flow pacing adjusts the feed rate to match plant flow."
+   },
+   {
+    "heading": "pH and temperature",
+    "body": "As pH rises, more free chlorine is present as hypochlorite ion and less as hypochlorous acid, the more effective disinfecting form. Colder water generally slows inactivation even when pH, free chlorine residual, and effective contact time stay the same."
+   },
+   {
+    "heading": "CT inputs",
+    "body": "CT pairs the measured disinfectant residual with the effective contact time for the treatment segment being evaluated. The applied dose is not the residual, and inlet-pipe travel time does not represent the effective contact time of a clearwell."
+   },
+   {
+    "heading": "Giardia treatment credit",
+    "body": "The federal 3-log Giardia reduction requirement can be met by combining credited filtration removal and credited disinfection inactivation. Filtration removes organisms from the water, while disinfection inactivates them."
+   },
+   {
+    "heading": "Coliform sample integrity",
+    "body": "Sodium thiosulfate in a sterile coliform sample bottle neutralizes chlorine. This stops disinfection after collection so continued inactivation does not bias the bacteriological result."
+   }
+  ],
+  "examTips": [
+   "Distinguish a fixed dose in mg/L from a fixed feed rate in lb/day.",
+   "For CT, use the residual and effective contact time for the same treatment segment.",
+   "Keep full precision during feed calculations and round only the final answer."
+  ],
+  "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; CT (mg·min/L) = residual (mg/L) × effective contact time (min)."
+ },
+ "Lower-class foundations": {
+  "title": "Lower-class foundations",
+  "intro": "This module covers drinking water quality guidelines and reporting, flocculation, backflow, chlorine demand, finished-water storage, and coliform sampling. These basics help operators interpret results and understand why treatment and distribution practices matter.",
+  "keyPoints": [
+   {
+    "heading": "Water quality and reporting",
+    "body": "Federal secondary guidelines address aesthetic characteristics such as taste, odor, and appearance. Exceeding a secondary guideline does not by itself establish a primary drinking water violation. A community water system's annual Consumer Confidence Report summarizes drinking water quality and detected contaminants for customers."
+   },
+   {
+    "heading": "Flocculation",
+    "body": "After rapid mixing, flocculation gently brings destabilized particles into contact so they form larger clumps that can settle. Gentle agitation encourages collisions without breaking up the growing floc."
+   },
+   {
+    "heading": "Backsiphonage",
+    "body": "A water supply outlet submerged in a chemical tank creates a cross-connection. If supply pressure drops, the tank solution can be drawn back into the water line."
+   },
+   {
+    "heading": "Chlorine demand and sampling",
+    "body": "Chlorine demand is the portion of the applied dose consumed during the measured contact period. At equal doses and contact times, a lower residual means greater demand. Sodium thiosulfate in an approved coliform sample bottle neutralizes residual chlorine so it does not continue disinfecting the sample and reduce bacterial recovery."
+   },
+   {
+    "heading": "Finished-water storage",
+    "body": "Storage supplies the difference when customer use briefly exceeds plant production. This buffer lets the plant maintain a steadier output through short demand peaks."
+   }
+  ],
+  "examTips": [
+   "Distinguish aesthetic guideline exceedances from primary drinking water violations.",
+   "Pair gentle particle mixing with flocculation and a submerged outlet with backsiphonage risk.",
+   "Check that dose and contact time are equal before comparing demand by residual alone."
+  ],
+  "formulaHint": "Chlorine demand = applied chlorine dose − measured chlorine residual; express all three in the same units, such as ppm by weight."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module connects plant flow, chemical dose, and the weight of chemical applied each day. Operators use these relationships to calculate how many pounds per day a given dose represents or to find the dose from a known feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Match quantities to units",
+    "body": "Flow is given in million gallons per day (MGD), dose in milligrams per liter (mg/L), and chemical feed rate in pounds per day (lb/day). The factor 8.34 converts the product of flow and dose in these units to pounds per day."
+   },
+   {
+    "heading": "Find the daily feed rate",
+    "body": "Multiply the flow in MGD by the dose in mg/L and by 8.34. At the same dose, a higher flow requires a higher daily feed rate."
+   },
+   {
+    "heading": "Find the applied dose",
+    "body": "Divide the feed rate in lb/day by the product of flow in MGD and 8.34. At the same feed rate, a higher flow results in a lower dose."
+   },
+   {
+    "heading": "Round only at the end",
+    "body": "Keep intermediate values unrounded. Report the final answer to the requested number of decimal places and include the correct unit."
+   }
+  ],
+  "examTips": [
+   "Use the requested answer unit to choose the formula.",
+   "Put flow × 8.34 in parentheses when calculating dose.",
+   "Check the requested decimal places before recording your answer."
+  ],
+  "formulaHint": "Feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = feed rate (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

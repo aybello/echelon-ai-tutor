@@ -1,0 +1,533 @@
+{
+ "The surface water treatment operator": {
+  "title": "The surface water treatment operator",
+  "intro": "This module covers federal drinking water law, Kentucky operator certification, and the responsibilities of a surface water treatment operator. It also explains how operators use downstream water quality trends to judge whether a treatment change worked.",
+  "keyPoints": [
+   {
+    "heading": "Federal drinking water framework",
+    "body": "The Safe Drinking Water Act of 1974 established the federal framework for regulating public drinking water. The Clean Water Act of 1972 addressed pollution in waterways. A piped drinking water system meets the federal size test if it has at least 15 service connections or regularly serves at least 25 people; either threshold is sufficient."
+   },
+   {
+    "heading": "Kentucky credentials and plant class",
+    "body": "Kentucky certifies treatment and distribution operators separately. Responsible charge at a conventional surface water plant requires a Subclass A treatment certificate at the appropriate class. Class IIIA begins at a design capacity of 500,000 gallons per day; average production does not determine the plant class."
+   },
+   {
+    "heading": "Training for renewal",
+    "body": "When an operator holds multiple Kentucky certificates, the highest certificate determines the renewal training requirement. Class III requires 24 hours of approved training during the applicable two-year period, without adding hours for lower certificates."
+   },
+   {
+    "heading": "Duty when overruled",
+    "body": "An employer may overrule an operator's judgment in a situation that endangers the public or the environment. In that case, the operator must explain the possible consequences to the employer."
+   },
+   {
+    "heading": "Evaluating treatment changes",
+    "body": "After a coagulation adjustment, compare settled and filtered water trends with operating goals to see whether downstream performance improved. A feed setting or raw-water reading alone does not show how well treatment worked."
+   }
+  ],
+  "examTips": [
+   "Read the federal size test as either threshold, not both.",
+   "Use design capacity to classify the plant and the highest certificate to determine renewal hours.",
+   "Judge coagulation changes by settled and filtered water trends, not the feed setting alone."
+  ]
+ },
+ "Water sources": {
+  "title": "Water sources",
+  "intro": "This module explains how runoff carries sediment into streams, how aquifers supply wells, and why some wells behave like surface water sources. These differences help operators plan treatment, protect raw water, and understand changes in plant performance.",
+  "keyPoints": [
+   {
+    "heading": "Runoff and source protection",
+    "body": "Surface runoff travels over land and can wash soil and other contaminants into streams. Reducing streambank erosion upstream helps keep sediment out of the intake. This protects raw water before treatment, one barrier in the multiple-barrier approach."
+   },
+   {
+    "heading": "Aquifers",
+    "body": "An aquifer is an underground layer that stores water and allows it to move toward a well. Buried sand and gravel can form an aquifer."
+   },
+   {
+    "heading": "Direct surface water influence",
+    "body": "Groundwater under the direct influence of surface water (GWUDI) can experience water quality changes like those seen at a river intake after a storm. For treatment planning, compare GWUDI with surface water rather than assuming it behaves like groundwater without that influence."
+   },
+   {
+    "heading": "Temperature and floc",
+    "body": "Colder raw water can affect coagulation and lead to weaker floc formation. Similar raw-water turbidity does not rule out temperature as a factor."
+   },
+   {
+    "heading": "Access for cleanup",
+    "body": "Surface water is generally more exposed to contamination than groundwater. A surface reservoir, however, is usually easier to access for cleanup than a deep aquifer."
+   }
+  ],
+  "examTips": [
+   "Distinguish runoff, which moves over land, from an aquifer, which stores and transmits water underground.",
+   "Use a storm-affected river intake as the treatment comparison for GWUDI.",
+   "If floc weakens while turbidity stays about the same, consider whether the raw water got colder."
+  ]
+ },
+ "Water characteristics and chemistry": {
+  "title": "Water characteristics and chemistry",
+  "intro": "This module covers how to interpret raw water measurements, explain changes in water appearance and settling, and distinguish drinking water limits from health goals. These distinctions help operators understand what a test result or observation does—and does not—tell them.",
+  "keyPoints": [
+   {
+    "heading": "Limits and health goals",
+    "body": "A maximum contaminant level (MCL) is a legally enforceable limit in drinking water. A maximum contaminant level goal (MCLG) is a public health target, not an enforceable limit."
+   },
+   {
+    "heading": "pH and alkalinity",
+    "body": "A lower pH means higher hydrogen ion activity; it does not tell you whether dissolved oxygen changed. Alkalinity measures the water’s ability to neutralize acid. Water with higher alkalinity generally needs more acid for the same drop in pH."
+   },
+   {
+    "heading": "Hardness",
+    "body": "Dissolved calcium and magnesium account for most water hardness. Hard water makes soap harder to lather and can leave mineral scale."
+   },
+   {
+    "heading": "Turbidity and true color",
+    "body": "A calibrated nephelometric turbidimeter measures the light scattered by particles and reports turbidity in nephelometric turbidity units (NTU). True color remains after suspended particles are removed. Dissolved organic compounds from decaying vegetation can give water a tea-colored tint."
+   },
+   {
+    "heading": "Cold water and settling",
+    "body": "Lower water temperature can slow the reactions that help floc form. Cold water is also more viscous, so particles can settle more slowly even when raw water turbidity and plant flow stay about the same."
+   }
+  ],
+  "examTips": [
+   "Use MCL for compliance and MCLG for the health goal.",
+   "Use pH to interpret hydrogen ion activity and alkalinity to judge resistance to added acid.",
+   "If a tint remains after suspended particles are removed, identify it as true color."
+  ]
+ },
+ "Coagulation": {
+  "title": "Coagulation",
+  "intro": "Coagulation reduces the forces that keep fine particles suspended so they can form floc and settle. This module covers how operators evaluate coagulants, mixing, and settling conditions and calculate daily chemical feed requirements.",
+  "keyPoints": [
+   {
+    "heading": "Particle charge",
+    "body": "Colloids settle slowly because they are tiny, and particles with like charges repel one another instead of clumping. A positively charged polymer can attach to negatively charged particles and reduce that repulsion."
+   },
+   {
+    "heading": "Flash mixing",
+    "body": "Flash mixing spreads the coagulant throughout the raw water within seconds; larger floc forms later during gentler flocculation. Fixed baffles draw mixing energy from the flow, so dispersion can suffer at lower flows. A variable-speed mechanical mixer lets the operator adjust mixing intensity."
+   },
+   {
+    "heading": "Floc strength and temperature",
+    "body": "A coagulant aid can strengthen fragile floc after a primary coagulant destabilizes the particles. Cold water slows coagulation reactions and is more viscous, so floc may form and settle more slowly even when raw-water turbidity is unchanged."
+   },
+   {
+    "heading": "Representative jar tests",
+    "body": "A dose that works in a jar test may not perform the same way at the plant. To make the test more predictive, match the plant's rapid mixing, gentle flocculation, and available settling time as closely as practical."
+   },
+   {
+    "heading": "Daily chemical feed",
+    "body": "Daily feed depends on both plant flow and the target dose. At 2.4 MGD and 27 mg/L, the alum requirement is 540 lb/day to the nearest pound, on the same chemical basis as the dose."
+   }
+  ],
+  "examTips": [
+   "Distinguish rapid coagulant dispersion from later floc growth.",
+   "If particles are already destabilized but floc breaks easily, look for an answer about strengthening floc.",
+   "Check that flow is in MGD and dose is in mg/L, then round only the final feed result."
+  ],
+  "formulaHint": "Chemical feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34, on the same chemical basis as the dose."
+ },
+ "Flocculation": {
+  "title": "Flocculation",
+  "intro": "Flocculation follows rapid mixing and uses gentle stirring to bring coagulated particles together into larger floc that settles more readily. Operators manage mixing and detention time to grow floc and protect it on the way to sedimentation.",
+  "keyPoints": [
+   {
+    "heading": "Mixing and floc growth",
+    "body": "Early stages need enough mixing to bring particles into contact. Later stages use progressively gentler mixing to protect larger floc from breaking apart."
+   },
+   {
+    "heading": "Paddlewheel identification",
+    "body": "A paddlewheel mixer is classified by the orientation of its shaft. A shaft that runs parallel to the water surface identifies a horizontal-shaft paddlewheel mixer."
+   },
+   {
+    "heading": "Detention time and short-circuiting",
+    "body": "If a tracer arrives much earlier than the calculated detention time and the volume and flow readings are reliable, some water may be taking a shortcut past the baffles. If winter jar tests show that good floc forms but takes longer, reducing flow increases detention time when production allows."
+   },
+   {
+    "heading": "Transfer to sedimentation",
+    "body": "Floc that is intact in the final compartment but breaks up immediately after a turbulent drop points to shear during transfer. A smoother transition helps the floc reach sedimentation intact."
+   },
+   {
+    "heading": "Weighting aid effects",
+    "body": "An increase in weighting aid can cause floc to settle before it leaves the basin. To isolate the aid's effect in jar tests, vary its dose while keeping the coagulant dose and mixing conditions unchanged."
+   }
+  ],
+  "examTips": [
+   "Use early tracer arrival to flag a possible shortcut, even when basin volume and flow check out.",
+   "Use the location of the first visible fragments to distinguish transfer shear from breakup within the basin.",
+   "If cold-water jar tests produce good floc slowly, look for an answer that increases detention time."
+  ],
+  "formulaHint": "Theoretical detention time (min) = basin volume (gal) ÷ flow rate (gal/min)."
+ },
+ "Sedimentation": {
+  "title": "Sedimentation",
+  "intro": "Sedimentation slows the water so gravity can remove floc and other settleable solids before they reach the filters. This module explains how basin design and operating conditions affect settling and how operators interpret settled-water measurements.",
+  "keyPoints": [
+   {
+    "heading": "Flow distribution",
+    "body": "The inlet zone spreads flow from flocculation across the basin instead of letting it enter the settling zone as a narrow jet. More uniform flow helps the basin remove solids and reduces the load on the filters."
+   },
+   {
+    "heading": "Particle shape and water temperature",
+    "body": "At similar size and density, smooth, rounded particles tend to settle faster than jagged ones. Colder water slows settling, but if production can be reduced, lowering flow through the same basin gives particles more time to settle."
+   },
+   {
+    "heading": "Inclined settlers",
+    "body": "Inclined tubes and lamella plates shorten the distance particles must fall before reaching a settling surface. Both designs increase effective settling area without enlarging the basin footprint."
+   },
+   {
+    "heading": "Settled-water turbidity goal",
+    "body": "When source-water turbidity is below 10 NTU, the Chapter 6 optimization goal for combined settled water before filtration is less than 1 NTU at least 95 percent of the time. This is a performance goal, not a regulatory limit."
+   },
+   {
+    "heading": "Alum and water quality",
+    "body": "Alum consumes alkalinity as it reacts, so alkalinity is expected to fall when none is added. Effective floc formation and settling also lower turbidity by removing suspended particles."
+   }
+  ],
+  "examTips": [
+   "Match flow distribution to the inlet zone and solids removal to the settling zone.",
+   "Check source-water turbidity before choosing a settled-water optimization goal.",
+   "Convert radius to diameter before squaring, and round only the final area."
+  ],
+  "formulaHint": "Circular water surface area (ft²) = 0.785 × diameter² (ft²), where diameter (ft) = 2 × radius (ft)."
+ },
+ "Alternative treatment processes": {
+  "title": "Alternative treatment processes",
+  "intro": "This module compares how alternative clarification and membrane processes separate material from water. Operators need to understand what drives each process and how to distinguish normal blanket movement from a response to changing flow.",
+  "keyPoints": [
+   {
+    "heading": "Solids-contact clarification",
+    "body": "As water flows upward through a suspended floc blanket, contact with the floc helps capture particles before the water reaches the outlet weirs. A sudden increase in upflow can expand the blanket even if the amount and concentration of slurry solids have not increased."
+   },
+   {
+    "heading": "Slurry sample observations",
+    "body": "In a settled reaction-zone sample, the clarity of the liquid above the slurry helps indicate how well the chemical reaction is forming floc. The settled slurry fraction shows how much of the sample volume the slurry occupies."
+   },
+   {
+    "heading": "Super Pulsator blanket movement",
+    "body": "The chamber vent valve cycles to create pulses that gently raise and lower the sludge blanket. This repeating movement is normal even when influent flow is steady."
+   },
+   {
+    "heading": "Flotation and ballasted settling",
+    "body": "In dissolved air flotation, fine bubbles released from pressurized recycle water attach to floc and lift it to the surface. Actiflo does the opposite: microsand makes the floc denser so it settles faster. A hydrocyclone separates the sand from the sludge for reuse."
+   },
+   {
+    "heading": "Membrane separation order",
+    "body": "From coarsest to finest, the order is microfiltration, ultrafiltration, nanofiltration, and reverse osmosis. Use this order when comparing the size of material each process can retain."
+   }
+  ],
+  "examTips": [
+   "For a rising blanket, distinguish expansion after a flow increase from normal vent-valve pulsing at steady flow.",
+   "Pair liquid clarity with floc formation and settled slurry fraction with the share of sample volume occupied.",
+   "Remember the direction: bubbles lift floc, while microsand helps it settle."
+  ]
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "This module covers how granular filters move water, capture particles, and release stored solids during backwash. It also explains how media size, available bed area, and flow affect the way operators compare filters and calculate loading.",
+  "keyPoints": [
+   {
+    "heading": "Filter design and footprint",
+    "body": "A pressure filter uses a pressure difference to move water through media in a closed vessel, while an open rapid sand filter relies on gravity head. Slow sand filters handle less flow per square foot, so they need more bed area for a given flow."
+   },
+   {
+    "heading": "Particle capture",
+    "body": "Adsorption lets particles attach to media grains even when they are small enough to pass between them. Straining traps particles that are too large to fit through a bed opening. Effective coagulation destabilizes fine clay so it can form floc that the filter retains more readily."
+   },
+   {
+    "heading": "Backwash and bed expansion",
+    "body": "Reverse flow during backwash loosens accumulated solids and carries them out of the bed. The underdrain distributes wash water across the filter floor for even bed expansion, while troughs above the bed collect the dirty wash water."
+   },
+   {
+    "heading": "Media size distribution",
+    "body": "The uniformity coefficient indicates how widely grain sizes vary. When two media samples have the same effective size, the sample with the lower coefficient has grains that are more nearly the same size."
+   },
+   {
+    "heading": "Filtration rate",
+    "body": "Average filtration rate is the flow through the filters in service divided by their combined surface area. Use gallons per minute for flow and square feet for area; for each rectangular bed, multiply its width by its length."
+   }
+  ],
+  "examTips": [
+   "If a particle fits between grains but sticks to one, identify adsorption rather than straining.",
+   "Distinguish the underdrain that distributes wash water from the troughs that collect it.",
+   "Exclude out-of-service beds from the area calculation and round only the final rate."
+  ],
+  "formulaHint": "Filtration rate (gpm/ft²) = [flow (MGD) × 694.5 gpm per MGD] ÷ total in-service bed area (ft²), using width (ft) × length (ft) for each rectangular bed."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Even clear filtered water can contain disease-causing organisms, so operators verify that disinfection meets its target. This module explains how primary disinfection and a distribution residual protect drinking water, and how to interpret log reduction, contact time, and chlorine dose calculations.",
+  "keyPoints": [
+   {
+    "heading": "Primary disinfection and residual",
+    "body": "Primary disinfection kills or inactivates pathogens that remain after upstream treatment. A disinfectant residual provides continuing protection against contamination and microbial regrowth as treated water moves through the mains."
+   },
+   {
+    "heading": "Log reduction and UV",
+    "body": "Each log of reduction leaves one-tenth as many target organisms as before. A 3-log reduction removes or inactivates 99.9 percent of the starting count, leaving one-thousandth. UV inactivates pathogens by damaging DNA or RNA they need to replicate."
+   },
+   {
+    "heading": "CT and effective contact time",
+    "body": "For a contact segment, use the measured disinfectant residual at the end of the segment as C, not the applied dose or the amount consumed by demand. Better clearwell baffling limits short-circuiting and can increase effective contact time without changing flow or water level."
+   },
+   {
+    "heading": "Chlorination by-products",
+    "body": "Chlorine can react with natural organic matter in water. This reaction can produce trihalomethanes and other disinfection by-products."
+   },
+   {
+    "heading": "Chlorine dose as a mass rate",
+    "body": "Use flow in MGD and the applied chlorine dose in mg/L to calculate pounds per day of available chlorine. At 3.6 MGD and 2.4 mg/L, the mass rate is 72.1 lb/day when rounded to one decimal place."
+   }
+  ],
+  "examTips": [
+   "Use measured residual for CT and applied dose for chlorine lb/day.",
+   "For log-reduction questions, distinguish the percentage reduced from the percentage remaining.",
+   "Apply the 8.34 conversion factor and round only the final result."
+  ],
+  "formulaHint": "CT (mg·min/L) = measured residual (mg/L) × effective contact time (min); available chlorine (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34."
+ },
+ "Bacteriological monitoring": {
+  "title": "Bacteriological monitoring",
+  "intro": "Bacteriological monitoring uses total coliforms to flag possible contamination or a loss of distribution system integrity. Operators need to know what makes a sample representative, how positive results are followed up, and which samples count toward routine compliance.",
+  "keyPoints": [
+   {
+    "heading": "What coliforms indicate",
+    "body": "Total coliforms are indicators of possible microbial contamination or a loss of system integrity. A total-coliform result does not identify which pathogens, if any, are present."
+   },
+   {
+    "heading": "Sample volume and chlorine",
+    "body": "A bacteriological compliance sample must contain at least 100 mL. Sodium thiosulfate neutralizes residual chlorine so it does not continue inactivating bacteria after collection and change what the test measures."
+   },
+   {
+    "heading": "Representative sampling sites",
+    "body": "A sampling plan should cover different customer types and flow conditions, including low-use dead ends, rather than focusing only on busy residential areas. Submit proposed site changes in writing to the Division of Water and obtain approval before using them."
+   },
+   {
+    "heading": "Standard repeat locations",
+    "body": "When a routine distribution sample is total-coliform positive, the standard three-site pattern includes the original site and two nearby sites. With service connections available in both directions, one repeat site is within five service connections upstream and the other is within five downstream."
+   },
+   {
+    "heading": "Sample classification and records",
+    "body": "A sample collected to evaluate a new main is a special-purpose sample and does not count toward routine compliance, even if the result is negative. Keep bacteriological monitoring records for at least five years."
+   }
+  ],
+  "examTips": [
+   "Treat total coliforms as a warning sign, not proof that pathogens are present.",
+   "Count service connections, not feet, when identifying standard repeat locations.",
+   "Classify a sample by why it was collected, not by whether it tested positive or negative."
+  ]
+ },
+ "Iron and manganese": {
+  "title": "Iron and manganese",
+  "intro": "This module covers how iron and manganese affect finished water, how oxidation helps remove them, and what water color can tell an operator. It also explains how metal deposits and associated growth can restrict flow in the distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Staining and deposits",
+    "body": "Discoloration and staining from iron and manganese are secondary concerns. Iron can leave reddish-brown stains, while manganese can contribute to dark deposits on fixtures."
+   },
+   {
+    "heading": "Oxidation and detention time",
+    "body": "Reduced iron can remain dissolved in clear water, then form orange-brown particles after exposure to air. Cold water slows oxidation, and higher flow shortens detention time. At steady pH, lower flow through aeration and detention gives oxidation more time before settling and filtration."
+   },
+   {
+    "heading": "Permanganate carryover",
+    "body": "A bright pink tint in filtered water indicates that excess potassium permanganate may have passed through the filters. Iron and manganese particles are more likely to cause brown or dark discoloration."
+   },
+   {
+    "heading": "Oxidation versus disinfection",
+    "body": "In water with high organic color, using permanganate instead of chlorine for early metal oxidation can reduce trihalomethane formation. Chlorine can still be used for disinfection."
+   },
+   {
+    "heading": "Distribution flow restrictions",
+    "body": "Metal deposits and associated slimy growth can narrow the openings in mains and reduce their carrying capacity. The same buildup can partially clog meters and valves."
+   }
+  ],
+  "examTips": [
+   "Do not rule out dissolved iron just because a fresh sample is clear.",
+   "Separate reaction rate from detention time: colder water slows oxidation, while higher flow leaves less time for it.",
+   "Distinguish bright pink permanganate carryover from brown or dark metal particles."
+  ]
+ },
+ "Taste and odor control": {
+  "title": "Taste and odor control",
+  "intro": "Taste and odor problems can start in the source water or develop in the distribution system. Operators use monitoring results and complaint patterns to locate the problem, then distinguish treatment options by how they act on the compounds involved.",
+  "keyPoints": [
+   {
+    "heading": "Treatment mechanisms",
+    "body": "Aeration uses extensive air-water contact to move dissolved volatile compounds, such as benzene, into the air. Powdered activated carbon captures dissolved organics by adsorption on the large internal surface of its pores. Ozone oxidizes odor-causing compounds, changing them chemically."
+   },
+   {
+    "heading": "Reservoir turnover",
+    "body": "Turnover can bring odor-bearing material into the water drawn by the intake. Use past turnover patterns to plan closer raw-water monitoring, even when customers have not reported odors."
+   },
+   {
+    "heading": "Odor after a bloom",
+    "body": "A fading algal bloom can produce a stronger musty odor as dying cells break open and release organic material. Microbes can generate additional odors as they break down that material."
+   },
+   {
+    "heading": "Local distribution problems",
+    "body": "When an odor is limited to one dead-end main and is absent at the plant outlet and on nearby mains, investigate local conditions first. Stagnation and biological growth can affect taste and odor after water leaves the plant."
+   },
+   {
+    "heading": "Daily pH shifts during blooms",
+    "body": "Daytime photosynthesis uses carbon dioxide and releases oxygen, raising pH and dissolved oxygen. Overnight respiration uses oxygen and releases carbon dioxide, so both values fall. Check coagulant dose under both late-afternoon and pre-dawn conditions because the effective dose can change with pH."
+   }
+  ],
+  "examTips": [
+   "Match each mechanism to its effect: air transfer, surface adsorption, or chemical oxidation.",
+   "Use turnover records to anticipate when raw-water monitoring should increase.",
+   "Compare the affected main with the plant outlet and nearby mains before assuming a plant-wide problem."
+  ]
+ },
+ "Fluoridation": {
+  "title": "Fluoridation",
+  "intro": "This module explains why plants adjust fluoride in drinking water and how to interpret finished-water fluoride results. It also covers common feed chemicals, dilution by blending, and how to check and calculate fluoride feed.",
+  "keyPoints": [
+   {
+    "heading": "Purpose and chemicals",
+    "body": "Community water fluoridation helps prevent tooth decay by making enamel more resistant to acid. Common feed chemicals include sodium silicofluoride, sodium fluoride, and hydrofluosilicic acid."
+   },
+   {
+    "heading": "Primary and secondary limits",
+    "body": "The secondary limit of 2 mg/L addresses tooth discoloration. The primary limit of 4 mg/L addresses more serious health effects, such as brittle bones. A result between these values exceeds the secondary limit but remains below the primary limit."
+   },
+   {
+    "heading": "Blending and dilution",
+    "body": "Blending with water from an approved source lowers fluoride only if that source has a lower fluoride concentration. Water with the same concentration leaves the blend unchanged; water with a higher concentration raises it."
+   },
+   {
+    "heading": "Feeder and scale accuracy",
+    "body": "If the feeder display and scale-based inventory records disagree for the same period, verify the calibration of both instruments. The feeder check compares indicated feed with measured output; the scale check verifies the weights used to estimate chemical use."
+   },
+   {
+    "heading": "Fluoride versus product weight",
+    "body": "The dose to add is the finished-water target minus the fluoride already present at the feed point. When the feed rate is given as pounds of product per day, multiply by the product's fluoride mass fraction to get pounds of fluoride per day."
+   }
+  ],
+  "examTips": [
+   "Compare finished-water results with both limits.",
+   "Check whether the feed rate is in pounds of product or pounds of fluoride.",
+   "Keep intermediate values unrounded and round only the final answer."
+  ],
+  "formulaHint": "Fluoride feed (lb/day) = flow (MGD) × [target − incoming fluoride] (mg/L) × 8.34; added dose (mg/L) = [product feed (lb/day) × fluoride mass fraction] ÷ [flow (MGD) × 8.34]."
+ },
+ "Stabilization": {
+  "title": "Stabilization",
+  "intro": "Stabilization addresses calcium carbonate scale and metal corrosion in the distribution system. Operators need to recognize how these processes affect head loss, pipe condition, and potential lead exposure at the tap.",
+  "keyPoints": [
+   {
+    "heading": "Scale and head loss",
+    "body": "Thick calcium carbonate deposits narrow a main and roughen its inner surface. Both effects increase head loss when the flow stays the same."
+   },
+   {
+    "heading": "Calcium carbonate saturation",
+    "body": "A negative Langelier Saturation Index means the water is undersaturated with respect to calcium carbonate and tends to dissolve it. The index does not measure how fast metal corrodes."
+   },
+   {
+    "heading": "Galvanic corrosion",
+    "body": "When steel and copper are in electrical contact and exposed to the same water, steel is the more active metal. It acts as the anode and is more likely to corrode."
+   },
+   {
+    "heading": "Corrosion drivers and control",
+    "body": "Warmer water can speed electrochemical reactions, and more dissolved oxygen can support those reactions. Phosphate inhibitors can help form or maintain a protective film that limits contact between water and the metal surface."
+   },
+   {
+    "heading": "Lead at the tap",
+    "body": "Corrosion can release lead from lead-bearing plumbing into drinking water. Measuring lead in tap samples directly checks for lead where people use the water."
+   }
+  ],
+  "examTips": [
+   "When flow is held constant, link rougher, narrower pipe interiors to higher head loss.",
+   "In a galvanic pair, identify the more active metal as the anode.",
+   "Use tap lead measurements to assess potential lead exposure, not the saturation index."
+  ],
+  "formulaHint": "Langelier Saturation Index (unitless) = measured pH − calcium carbonate saturation pH."
+ },
+ "Cross connections": {
+  "title": "Cross connections",
+  "intro": "A cross connection is a physical path between drinking water and a nonpotable source, even if water has never flowed backward through it. Operators need to recognize these paths, identify what could cause backflow, and understand where protection belongs and how its performance is verified.",
+  "keyPoints": [
+   {
+    "heading": "Connection versus backflow",
+    "body": "A direct connection between a potable supply and a nonpotable process loop is a cross connection. Backflow is the reversal of flow through that path; it does not have to occur for the connection to pose a hazard."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backsiphonage occurs when potable-side pressure drops below atmospheric pressure and draws water from a nonpotable source, even one with a lower water surface. Backpressure occurs when pressure on the nonpotable side exceeds potable supply pressure, such as when a process pump raises loop pressure."
+   },
+   {
+    "heading": "Containment versus isolation",
+    "body": "Containment is protection at the customer's service connection that keeps plumbing hazards on the premises from affecting the public main. Isolation places protection at an individual fixture or piece of equipment."
+   },
+   {
+    "heading": "Assembly selection",
+    "body": "A pressure vacuum breaker protects against backsiphonage only and can operate under continuous supply pressure with a downstream shutoff valve. A field-testable double check valve assembly can provide low-hazard containment against both backpressure and backsiphonage. Unlike a reduced-pressure zone assembly, it has no differential relief valve."
+   },
+   {
+    "heading": "Routine performance testing",
+    "body": "The recommended schedule is to performance-test testable backflow prevention assemblies at least annually. An ownership change or a reported incident does not replace routine testing."
+   }
+  ],
+  "examTips": [
+   "Identify the physical path first; do not wait for evidence of reverse flow.",
+   "Check which pressure changed: a subatmospheric supply points to backsiphonage, while higher nonpotable pressure points to backpressure.",
+   "Rule out a pressure vacuum breaker if the scenario includes backpressure."
+  ]
+ },
+ "Kentucky certification rules": {
+  "title": "Kentucky certification rules",
+  "intro": "This module explains which Kentucky certificate covers surface water treatment, how operators qualify, and what they need to renew. Knowing these rules helps you choose the right certification pathway and keep your certificate current.",
+  "keyPoints": [
+   {
+    "heading": "Certificate type and subclass",
+    "body": "Kentucky certifies water treatment and distribution separately, so a distribution certificate does not cover treatment operation. Subclass A covers surface water treatment, and Class IIA is its Class II treatment certificate."
+   },
+   {
+    "heading": "Class IA-D pathways",
+    "body": "Entry to the Class IA-D Operator in Training pathway requires a high school diploma or GED but no operating experience. Full Class IA-D certification requires at least one year of experience operating a Subclass A surface water system."
+   },
+   {
+    "heading": "Exam passing score",
+    "body": "The minimum passing score on the Kentucky operator certification exam is 70 percent. A score of exactly 70 percent meets the requirement."
+   },
+   {
+    "heading": "Expiration and termination",
+    "body": "Kentucky water treatment certificates regularly expire on June 30 of even-numbered years. December 31 of the same year is the termination cutoff for a certificate that has not been renewed, not its regular expiration date."
+   },
+   {
+    "heading": "Class III renewal training",
+    "body": "Class III renewal requires 24 hours of approved training. Those hours must be earned during the two years before the certificate expires."
+   }
+  ],
+  "examTips": [
+   "Identify treatment versus distribution before choosing a certificate.",
+   "Check whether the question asks about OIT entry or full Class IA-D certification.",
+   "Use June 30, not December 31, as the expiration date when identifying the renewal training window."
+  ]
+ },
+ "Water treatment math": {
+  "title": "Water treatment math",
+  "intro": "This module connects flow rate, average water velocity, and the cross-sectional area occupied by water. Operators use these relationships to calculate how fast water moves through a channel or how much flow a full pipe carries.",
+  "keyPoints": [
+   {
+    "heading": "Flow and velocity",
+    "body": "Flow rate is the volume of water passing a cross section per second. Multiply average velocity by the area occupied by water to find flow, or divide flow by that area to find average velocity."
+   },
+   {
+    "heading": "Rectangular channel area",
+    "body": "Multiply the channel width by the water depth to find the wetted cross-sectional area. Use the depth of the water, not the total height of the channel."
+   },
+   {
+    "heading": "Full circular pipe area",
+    "body": "For a full circular pipe, multiply 0.785 by the square of the inside diameter to approximate the cross-sectional area. The factor 0.785 is used with diameter, not radius."
+   },
+   {
+    "heading": "Units and rounding",
+    "body": "Use feet for dimensions, square feet for area, feet per second for velocity, and cubic feet per second for flow. Keep intermediate results unrounded and round the final answer to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Identify whether the unknown is flow or average velocity before choosing a formula.",
+   "For a full round pipe, square the inside diameter before multiplying by 0.785.",
+   "Check that your final units are ft/s for velocity or cfs for flow."
+  ],
+  "formulaHint": "Q (cfs) = v (ft/s) × A (ft²); v = Q ÷ A; A = width × water depth for a rectangular channel or 0.785 × inside diameter² for a full circular pipe, with dimensions in ft."
+ }
+}

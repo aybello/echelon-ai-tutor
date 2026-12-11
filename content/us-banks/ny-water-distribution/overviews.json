@@ -1,0 +1,314 @@
+{
+ "New York water operator certification rules": {
+  "title": "New York water operator certification rules",
+  "intro": "This module covers who administers New York drinking water operator certification, where the rules are found, and how operator grades are assigned. Knowing the grade families helps you identify which certification applies to the work your system performs.",
+  "keyPoints": [
+   {
+    "heading": "Certifying agency and rules",
+    "body": "The New York State Department of Health administers drinking water operator certification. The rules for certifying public water system operators are in the State Sanitary Code, 10 NYCRR Subpart 5-4."
+   },
+   {
+    "heading": "Treatment grade families",
+    "body": "The A family applies to surface water treatment, and the B family applies to groundwater treatment. In a designation such as IA, the letter identifies the treatment family and the Roman numeral identifies the size grade within it."
+   },
+   {
+    "heading": "Distribution and purchased water",
+    "body": "The C family covers distribution, including systems that buy finished drinking water and deliver it to customers. A system does not perform surface water treatment merely because it distributes water treated by its supplier."
+   },
+   {
+    "heading": "Small systems and grade selection",
+    "body": "New York uses the D designation for its small-system operator grade. The applicable grade depends on the type and size of the public water system, not its staffing or equipment."
+   }
+  ],
+  "examTips": [
+   "For drinking water certification, choose the Department of Health rather than the Department of Environmental Conservation.",
+   "Distinguish treating water from the system's own wells (B) from distributing purchased finished water (C).",
+   "When asked what determines the required grade, look for system type and size."
+  ]
+ },
+ "Distribution system components and hydraulics": {
+  "title": "Distribution system components and hydraulics",
+  "intro": "This module explains how main layouts and valves affect service, and how elevation and tank water level affect pressure. Operators use these concepts to predict which customers may stay in service during repairs, spot locations prone to low chlorine residual, and estimate how much water a full main holds.",
+  "keyPoints": [
+   {
+    "heading": "Loops and dead ends",
+    "body": "A loop gives water another route to customers, so some service can continue when a section is isolated. At the far end of a lightly used dead-end main, water is replaced slowly, giving chlorine residual more time to decline."
+   },
+   {
+    "heading": "Isolation valves",
+    "body": "A resilient-seat gate valve is suited to main shutoff and offers little resistance when fully open. A hydrant lead valve isolates the hydrant branch without taking the main out of service."
+   },
+   {
+    "heading": "Pump discharge check valves",
+    "body": "A discharge check valve closes when flow tends to reverse. If discharge-main pressure exceeds pump-side pressure after a booster pump stops, the valve prevents water from flowing backward through the pump."
+   },
+   {
+    "heading": "Static pressure and elevation",
+    "body": "In the same connected body of water at rest, hydraulic grade is constant, so the lower gauge has more pressure head by the full elevation difference. Where an elevated tank sets static pressure, a drop in its water level reduces pressure at a gauge whose elevation stays fixed."
+   },
+   {
+    "heading": "Volume of a full main",
+    "body": "Use the pipe's inside diameter to find its cross-sectional area, then multiply by the main length. With both dimensions in feet, the result is in cubic feet; multiply by 7.48 to get gallons."
+   }
+  ],
+  "examTips": [
+   "Match deliberate shutoff to a gate valve and automatic reverse-flow prevention to a check valve.",
+   "For static pressure comparisons, look at vertical elevation difference, not pipe length.",
+   "Convert inside diameter from inches to feet before squaring it, and round only the final volume."
+  ],
+  "formulaHint": "Static pressure head (ft) = hydraulic grade elevation (ft) − gauge elevation (ft); full-main volume (gal) = 0.785 × [inside diameter (in.) ÷ 12]² × length (ft) × 7.48."
+ },
+ "Mains, pipe and installation": {
+  "title": "Mains, pipe and installation",
+  "intro": "This module covers how water mains are supported, protected, connected, and documented. Operators use these concepts to find buried mains, recognize installation problems, and estimate how much water a main holds.",
+  "keyPoints": [
+   {
+    "heading": "Locating buried mains",
+    "body": "A conductive utility locator follows the signal on a continuous tracer wire installed along a PVC main. A surface marker identifies a single point, not the full route. Record drawings should show actual alignment changes, with offsets measured from known reference points."
+   },
+   {
+    "heading": "Bedding and cover",
+    "body": "Suitable bedding supports the pipe evenly so its barrel does not rest on isolated rock points. Soil cover helps insulate the main; reducing that cover in an area with deep seasonal frost increases the risk of freezing."
+   },
+   {
+    "heading": "Joint and service seals",
+    "body": "A push-on joint seals when its gasket compresses evenly between the bell and spigot. A rolled gasket can leave a leak path. A compatible tapping saddle supports and seals a service outlet where the main wall cannot be threaded directly."
+   },
+   {
+    "heading": "Pipe material and corrosion",
+    "body": "Corrosive soil can cause external electrochemical corrosion on buried ductile iron. PVC is nonmetallic and is not subject to that same corrosion mechanism."
+   },
+   {
+    "heading": "Main capacity",
+    "body": "Calculate the water a full main holds from its inside cross-sectional area and length. Use feet for both inside diameter and length to get cubic feet, then convert to gallons. A main 850 ft long with a 12-in. inside diameter holds about 4,991 gal using the stated factors."
+   }
+  ],
+  "examTips": [
+   "Distinguish a tracer wire that follows the route from a marker that identifies one point.",
+   "Match bedding with uniform support and soil cover with frost protection.",
+   "Use inside diameter, convert inches to feet before squaring, and round only the final result."
+  ],
+  "formulaHint": "Full-main capacity (gal) = 0.785 × [inside diameter (in.) ÷ 12]² × length (ft) × 7.48 gal/cu ft."
+ },
+ "Valves and hydrants": {
+  "title": "Valves and hydrants",
+  "intro": "This module covers how distribution valves isolate piping, prevent reverse flow, and regulate downstream pressure. It also explains how hydrant designs handle freezing, outlet control, and vehicle impact, and how operators estimate the volume discharged during flushing.",
+  "keyPoints": [
+   {
+    "heading": "Isolation and backflow",
+    "body": "A fully open conventional gate valve offers little resistance to flow and is best suited to isolating a main section. Prolonged use in a partly open position can damage the gate and seats. A discharge check valve closes when the pressure difference reverses, preventing backward flow through a stopped booster pump."
+   },
+   {
+    "heading": "Pressure reduction",
+    "body": "A pilot-operated pressure-reducing valve serves a lower-pressure zone. If rising demand pulls outlet pressure below the pilot setpoint and inlet pressure is adequate, the main valve opens farther to deliver more flow and restore outlet pressure toward the setpoint."
+   },
+   {
+    "heading": "Dry and wet barrels",
+    "body": "A dry-barrel hydrant has its main valve below the frost line. Once that valve closes, a working drain empties the barrel so water does not remain where it can freeze. A wet-barrel hydrant stays full and pressurized, with a separate valve for each outlet."
+   },
+   {
+    "heading": "Hydrant isolation and impact",
+    "body": "A shutoff valve on the hydrant branch isolates the hydrant without taking the adjacent main out of service. On a traffic-model hydrant, the breakaway assembly lets the upper portion separate on impact, reducing the force on the buried portion."
+   },
+   {
+    "heading": "Discharge volume",
+    "body": "Total discharge depends on the average flow rate and the elapsed time. When flow is in gallons per minute, express the entire duration in minutes and round only the final volume as directed."
+   }
+  ],
+  "examTips": [
+   "Match the valve to the duty: gate for isolation, check for reverse-flow prevention, and pressure-reducing for downstream pressure control.",
+   "Distinguish the dry barrel's drain from the wet barrel's independent outlet valves.",
+   "Convert leftover seconds to a fraction of a minute before multiplying by gpm."
+  ],
+  "formulaHint": "Volume (gal) = average flow (gpm) × elapsed time (min); elapsed time (min) = whole minutes + leftover seconds ÷ 60."
+ },
+ "Storage facilities": {
+  "title": "Storage facilities",
+  "intro": "Storage helps a distribution system meet short peaks in demand and, where elevation provides enough head, maintain pressure by gravity. Operators need to understand how tank levels affect pressure, how tank openings protect water quality, and how to calculate changes in stored volume.",
+  "keyPoints": [
+   {
+    "heading": "Gravity and booster pressure",
+    "body": "At a given location, a higher tank water surface raises gravity-fed pressure if flow and friction losses stay about the same. A ground-level reservoir can still contain water after a power outage, but if its water surface is too low to serve the zone by gravity, stopped booster pumps can no longer provide the needed head."
+   },
+   {
+    "heading": "Vents and overflows",
+    "body": "A screened vent lets air out as the tank fills and in as it drains. The screen helps exclude insects and debris. If the inlet control fails to stop filling, the overflow carries excess water to a suitable discharge point once the water reaches the overflow opening."
+   },
+   {
+    "heading": "Hatch seals",
+    "body": "A closed hatch does not protect stored water if its gasket leaves a gap. Rainwater, contaminated runoff, or debris can enter through a damaged seal."
+   },
+   {
+    "heading": "Equalization storage",
+    "body": "Water goes into storage when pump delivery exceeds demand. When demand briefly exceeds pump delivery, stored water makes up the difference."
+   },
+   {
+    "heading": "Turnover and water age",
+    "body": "A tank that stays nearly full exchanges little of its stored water, and the disinfectant residual can decline as the water ages. A deeper drawdown before refilling can improve turnover, provided required pressure and reserves are maintained."
+   }
+  ],
+  "examTips": [
+   "Use the water-surface elevation, not the tank roof, to judge gravity head.",
+   "Distinguish the air path through the vent from the excess-water path through the overflow.",
+   "Use the inside diameter and the change in water level for a cylindrical tank volume calculation; round only the final result."
+  ],
+  "formulaHint": "For a vertical cylindrical tank, volume change (gal) = 0.785 × [inside diameter (ft)]² × water-level change (ft) × 7.48 gal/cu ft."
+ },
+ "Pumping and pressure": {
+  "title": "Pumping and pressure",
+  "intro": "This module explains how elevation affects water pressure, how pumps add head, and how to interpret pump gauges and controls. These concepts help operators understand pressure differences across a distribution system and recognize signs of cavitation.",
+  "keyPoints": [
+   {
+    "heading": "Elevation and static pressure",
+    "body": "With no flow in a connected, water-filled main, the gauge at the higher elevation reads less pressure than the lower gauge. The difference in elevation represents a difference in water head."
+   },
+   {
+    "heading": "Pump inlet and impeller",
+    "body": "The suction gauge shows inlet pressure before the pump adds head. In a centrifugal pump, the shaft spins the impeller, whose blades transfer energy to the water."
+   },
+   {
+    "heading": "Boosting pressure and stopping backflow",
+    "body": "A booster pump adds head to overcome elevation gain and pipe losses while maintaining usable pressure in the higher service area. A check valve on the discharge side prevents water from flowing backward through the pump."
+   },
+   {
+    "heading": "Cut-in and cut-out",
+    "body": "Cut-in is the lower pressure setting that starts the booster as pressure falls. Cut-out is the higher setting that stops it as pressure rises."
+   },
+   {
+    "heading": "Cavitation clues",
+    "body": "A falling supply-tank level reduces suction head. If pressure near the impeller inlet drops below the water’s vapor pressure, vapor bubbles form and collapse. A gravel-like noise and fluctuating discharge pressure are clues to cavitation."
+   }
+  ],
+  "examTips": [
+   "For a no-flow comparison, identify which gauge is higher before comparing pressures.",
+   "Link cut-in to falling pressure and cut-out to rising pressure.",
+   "Check the units when converting head to pressure, and round only the final result as requested."
+  ],
+  "formulaHint": "Pressure (psi) = water head (ft) ÷ 2.31 ft of water per psi."
+ },
+ "Disinfection and water quality in distribution": {
+  "title": "Disinfection and water quality in distribution",
+  "intro": "This module covers what chlorine readings mean, how to obtain a representative coliform sample, and how flow changes and tank turnover affect water quality. These concepts help operators interpret test results, recognize when follow-up is needed, and calculate the amount of chlorine applied.",
+  "keyPoints": [
+   {
+    "heading": "Free and combined chlorine",
+    "body": "The free chlorine residual is the free disinfectant still present where the sample is taken. Total chlorine includes both free and combined chlorine. The difference between total and free chlorine estimates the combined residual, including in chloraminated water."
+   },
+   {
+    "heading": "Chlorine demand and dose",
+    "body": "Chlorine demand is the applied dose minus the total residual after a given contact time. When dose and contact time are equal, the sample with less total chlorine remaining had the greater demand. To find the pounds applied per day, use the applied dose rather than the residual."
+   },
+   {
+    "heading": "Coliform sampling and follow-up",
+    "body": "A dedicated tap supplied by the service line before any building treatment best represents water from the main. Filters, hoses, and heaters can change the sample. A total-coliform-positive, E. coli-negative result warrants follow-up for a possible sanitary problem but does not identify a source or confirm fecal contamination."
+   },
+   {
+    "heading": "Flow changes and rusty water",
+    "body": "A sharp increase in flow can dislodge corrosion deposits inside an older unlined iron main. Those deposits can travel to customer taps and give the water a reddish or rusty appearance."
+   },
+   {
+    "heading": "Tank turnover and water age",
+    "body": "A tank that stays nearly full with little water moving in or out has poor turnover. Exchanging more water during normal tank cycles lowers average water age while preserving required reserves."
+   }
+  ],
+  "examTips": [
+   "For demand calculations, subtract total residual, not free residual.",
+   "Choose the dedicated tap upstream of building treatment when the goal is to sample water from the main.",
+   "For pounds per day, use flow in MGD and round only the final result."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34; demand = applied dose − total residual; combined residual = total residual − free residual (all dose and residual terms in mg/L)."
+ },
+ "Backflow and cross-connection control": {
+  "title": "Backflow and cross-connection control",
+  "intro": "This module covers how connections to nonpotable liquids can let contaminants enter drinking water piping. Operators need to recognize these connections, distinguish the two causes of backflow, and know how to document assemblies and respond to a suspected incident.",
+  "keyPoints": [
+   {
+    "heading": "Cross-connections",
+    "body": "A cross-connection is a link between potable piping and a nonpotable source. A hose submerged in cleaning solution creates that link even if no liquid has flowed backward."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backsiphonage can occur when supply pressure falls below atmospheric pressure, as can happen during a main break. Backpressure can cause reverse flow when downstream pressure exceeds potable supply pressure, such as at a pressurized boiler or a pumped system."
+   },
+   {
+    "heading": "Air gaps",
+    "body": "An air gap is an adequate open separation between the supply outlet and the receiving vessel’s flood-level rim. Use the rim, not the normal waterline, as the reference point."
+   },
+   {
+    "heading": "Pressure vacuum breaker limits",
+    "body": "A pressure vacuum breaker protects against backsiphonage, not backpressure. If a downstream pump can raise pressure above the potable supply at a connection that poses a health hazard, the connection needs protection that also addresses backpressure."
+   },
+   {
+    "heading": "Records and incident response",
+    "body": "Record each assembly’s serial number and exact installation location so its test report can be matched to the correct unit. Promptly report suspected chemical backflow and activate the utility’s response plan."
+   }
+  ],
+  "examTips": [
+   "Identify the path to the nonpotable source before asking whether reverse flow occurred.",
+   "Look for supply pressure below atmospheric pressure versus downstream pressure above supply pressure.",
+   "If backpressure is possible, rule out a pressure vacuum breaker as the sole protection."
+  ]
+ },
+ "Sampling, corrosion and regulations": {
+  "title": "Sampling, corrosion and regulations",
+  "intro": "This module covers representative distribution sampling, free chlorine testing, iron-related discoloration, and New York operator certification. It helps operators tell when a result reflects the water in the main and when the fixture, a delay in testing, or a labeling error could affect its interpretation.",
+  "keyPoints": [
+   {
+    "heading": "Representative sampling taps",
+    "body": "An approved tap supplied directly by the distribution main is a good choice for routine bacteriological sampling because it limits the influence of point-of-use equipment. An aerator can harbor bacteria that enter the sample from the fixture rather than from the main."
+   },
+   {
+    "heading": "Free chlorine residual",
+    "body": "A prompt field test at the sampling site best represents the free chlorine residual at collection. The residual can change while the sample is transported or stored."
+   },
+   {
+    "heading": "Sample identification",
+    "body": "Each bottle label must clearly link the sample to its collection site. If bottles from different addresses carry identical labels, the laboratory cannot reliably assign the results, even if the route sheet lists both addresses."
+   },
+   {
+    "heading": "Iron-related discoloration",
+    "body": "Rust deposits in an unlined cast-iron main can release iron particles into the water. Those particles can give the water a reddish-brown color."
+   },
+   {
+    "heading": "New York certification",
+    "body": "The New York State Department of Health administers drinking water operator certification under the State Sanitary Code. A distribution operator's certificate grade must meet or exceed the grade required for the system; an exact match is not necessary."
+   }
+  ],
+  "examTips": [
+   "For bacteriological site questions, distinguish water from the main from bacteria introduced by the fixture.",
+   "For a residual at collection, favor prompt on-site testing over delayed testing.",
+   "Read the system's required certificate grade as a minimum, not an exact match."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical hazards, noise, safe movement of people and equipment, and hazards at road and excavation work sites. Operators need to recognize when to remove a hazard, restore access to emergency equipment, or get conditions reassessed before work begins or resumes.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazards and eyewash access",
+    "body": "Use the product’s safety data sheet (SDS) to find its hazards, protective measures, and first-aid guidance. Before working with a corrosive chemical, make sure the eyewash is unobstructed so it can be reached promptly after a splash."
+   },
+   {
+    "heading": "Noise exposure",
+    "body": "Having to shout to someone at arm’s length is a warning sign of potentially hazardous noise. Arrange a noise assessment to guide the choice of controls and use appropriate hearing protection."
+   },
+   {
+    "heading": "Walkways and heavy loads",
+    "body": "Remove trip hazards from walking routes rather than relying on signs, tape, or better lighting to make them more visible. Use a cart rated for the load to reduce the strain of carrying heavy equipment, even over a short distance."
+   },
+   {
+    "heading": "Road work warnings",
+    "body": "Place advance warning signs where drivers can see them with enough time to slow down or merge safely. A larger sign will not fix a location where a curve keeps drivers from seeing the warning soon enough."
+   },
+   {
+    "heading": "Trench conditions after rain",
+    "body": "Rain can change soil stability and water conditions even when trench protection looks unchanged. A competent person must reassess the excavation after rain before workers reenter; the earlier inspection does not establish that conditions are still safe."
+   }
+  ],
+  "examTips": [
+   "Choose the option that removes an obstruction rather than just marking it.",
+   "For road work signs, judge how soon drivers can see the warning, not just how easily they can read it.",
+   "After rain, look for reassessment by a competent person before trench reentry."
+  ]
+ }
+}

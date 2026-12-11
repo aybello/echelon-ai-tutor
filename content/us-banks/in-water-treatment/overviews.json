@@ -1,0 +1,347 @@
+{
+ "Indiana drinking water operator certification rules": {
+  "title": "Indiana drinking water operator certification rules",
+  "intro": "This module explains how Indiana distinguishes drinking water treatment credentials from distribution credentials and where to find the certification rules. It also covers the exam format, passing score, and recommended study materials.",
+  "keyPoints": [
+   {
+    "heading": "Treatment and distribution grades",
+    "body": "Indiana uses the WT series for drinking water treatment plant operators. There are six WT grades. Distribution credentials use a separate set of labels: DSS, DSM, and DSL."
+   },
+   {
+    "heading": "Certification rule",
+    "body": "Consult 327 IAC 8-12 for Indiana's drinking water operator certification requirements. The exam schedule and the plant permit serve other purposes and do not replace the certification rule."
+   },
+   {
+    "heading": "Exam format and passing score",
+    "body": "Indiana administers the operator certification exam by computer at Ivy Tech sites. The passing score is 70 percent."
+   },
+   {
+    "heading": "Study references",
+    "body": "The Sacramento manuals and IDEM's certification manual are recommended exam study references. Use both when building your reading list."
+   }
+  ],
+  "examTips": [
+   "Identify whether the job involves treatment or distribution before choosing a certification series.",
+   "Choose 327 IAC 8-12 when asked where to verify certification requirements.",
+   "Compare your practice score with the 70 percent passing standard."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "This module explains how runoff, underground layers, and reservoir conditions affect the water entering a treatment plant. Operators use raw-water measurements to distinguish suspended particles from dissolved substances and to estimate how much of a substance enters the plant each day.",
+  "keyPoints": [
+   {
+    "heading": "Runoff and watershed risks",
+    "body": "Storm runoff can carry sediment into a river, where suspended particles scatter light and raise turbidity. A watershed land-use and facility map helps operators identify upstream roads and storage sites with drainage paths to the intake."
+   },
+   {
+    "heading": "Protective clay layers",
+    "body": "Clay is less permeable than sand. A thick, continuous clay layer above a sand aquifer slows the downward movement of shallow water into the aquifer."
+   },
+   {
+    "heading": "pH, conductance, and hardness",
+    "body": "A lower pH means greater acidity; it does not directly indicate hardness or turbidity. Specific conductance can reveal a change in the amount or type of dissolved ions even when the water looks clear. Calcium and magnesium account for most hardness, and heating hard water can leave calcium carbonate scale."
+   },
+   {
+    "heading": "Low oxygen and manganese",
+    "body": "Low dissolved oxygen near a reservoir bottom can favor reducing conditions that release manganese from sediment into the water. Because the manganese is dissolved, its concentration can rise without a corresponding rise in turbidity."
+   },
+   {
+    "heading": "Daily mass loading",
+    "body": "Daily mass loading describes how many pounds of a substance enter the plant per day at a given flow and concentration. If nitrate concentration is reported as nitrogen, express the load in lb/day as N."
+   }
+  ],
+  "examTips": [
+   "Use turbidity for suspended particles and specific conductance for changes in dissolved ions.",
+   "If dissolved manganese rises while turbidity holds steady, look for low oxygen near the reservoir bottom.",
+   "Keep the stated reporting basis, such as as N, and round only the final load."
+  ],
+  "formulaHint": "Daily mass load (lb/day) = flow (MGD) × concentration (mg/L) × 8.34."
+ },
+ "Coagulation, flocculation and sedimentation": {
+  "title": "Coagulation, flocculation and sedimentation",
+  "intro": "Coagulation destabilizes suspended particles, and gentle flocculation brings them together into larger clumps called floc. Sedimentation removes much of that floc before filtration, reducing the amount of solids the filters must capture.",
+  "keyPoints": [
+   {
+    "heading": "Gentle mixing builds floc",
+    "body": "Slow paddles help destabilized particles collide and join without creating enough shear to break up the floc. If jar tests show slower floc growth in colder water at the same dose and pH, more time under gentle mixing addresses the delay better than stronger mixing."
+   },
+   {
+    "heading": "Jar tests compare doses",
+    "body": "When raw-water quality changes, compare several alum doses in jar tests. Judge each dose by the floc it forms and the clarity of the settled water before changing the plant feed."
+   },
+   {
+    "heading": "Alkalinity buffers coagulation pH",
+    "body": "Alum consumes alkalinity, so a drop in raw-water alkalinity can let the usual dose push pH below the plant's effective coagulation range and weaken floc. Jar tests can show whether supplemental alkalinity brings the pH back into range."
+   },
+   {
+    "heading": "Settling and sludge removal",
+    "body": "Sedimentation removes suspended floc and lowers the solids load on rapid filters. Sludge withdrawal removes deposits from the basin floor before they build up and encroach on the settling zone."
+   },
+   {
+    "heading": "Check one basin at a time",
+    "body": "To measure the turbidity of one basin's clarified water, sample at its own outlet launder. A sample collected after the basin flows combine cannot isolate that basin's performance."
+   }
+  ],
+  "examTips": [
+   "Match the action to the stage: coagulation destabilizes particles, flocculation builds floc, and sedimentation removes it.",
+   "For an alum problem, distinguish low pH from slow floc growth at an unchanged pH.",
+   "Use flow in MGD and dose in mg/L for feed calculations, and round only the final result."
+  ],
+  "formulaHint": "Alum feed (lb/day) = flow (MGD) × alum dose (mg/L) × 8.34."
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "Filtration removes fine particles that remain after settling, lowering the turbidity of water headed to disinfection. This module covers how operators assess filter performance, why filters are backwashed, and how to calculate filtration rate.",
+  "keyPoints": [
+   {
+    "heading": "Particle removal and monitoring",
+    "body": "Rapid granular filters capture fine floc and other suspended particles that leave the sedimentation basin. Check turbidity at each filter outlet to identify a filter passing particles, since its effluent can be diluted by water from the other filters."
+   },
+   {
+    "heading": "Head loss and backwashing",
+    "body": "At a constant flow, rising head loss indicates increasing resistance as solids build up in and on the media bed. When the filter reaches the plant's terminal head-loss limit, backwashing removes accumulated solids and restores the bed's capacity for another run."
+   },
+   {
+    "heading": "Dual-media beds and startup",
+    "body": "In a settled dual-media bed, coarse, lighter anthracite lies above finer, denser sand. After backwashing, filter-to-waste keeps the initial particle release out of the clearwell while the bed ripens and particle removal stabilizes."
+   },
+   {
+    "heading": "Slow sand filtration",
+    "body": "The biologically active layer forms at and just below the sand surface. Organisms in this layer work alongside physical processes to help remove contaminants."
+   },
+   {
+    "heading": "Filtration rate",
+    "body": "Filtration rate is flow per unit of media surface area. For identical filters sharing flow equally, dividing total flow by their combined surface area gives the same rate as dividing one filter's flow by its own surface area."
+   }
+  ],
+  "examTips": [
+   "Use individual outlet turbidity, not combined effluent turbidity, to identify a problem filter.",
+   "When flow stays constant, link rising head loss to solids buildup in the bed.",
+   "Match the flow to the area it serves, and round only the final result."
+  ],
+  "formulaHint": "Filtration rate (gpm/sq ft) = flow (gpm) ÷ corresponding media surface area (sq ft); rectangular area (sq ft) = width (ft) × length (ft)."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "This module explains what chlorine residual tells you and how to use it with effective contact time to calculate CT. It also covers why particles can reduce disinfection effectiveness even when the measured residual looks normal.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand and residual",
+    "body": "Free chlorine residual is the free chlorine still measurable after some of the applied chlorine has reacted. If the dose and flow stay steady, an increase in chlorine demand can lower the outlet residual."
+   },
+   {
+    "heading": "Free, combined, and total chlorine",
+    "body": "Total chlorine includes both free and combined chlorine. Subtract the free chlorine reading from the total chlorine reading for the same sample to estimate the combined residual."
+   },
+   {
+    "heading": "CT inputs",
+    "body": "For a chlorine contact segment, multiply the outlet residual by the effective contact time. Use the measured residual instead of the applied dose, and the effective contact time instead of the theoretical detention time."
+   },
+   {
+    "heading": "Inactivation versus removal",
+    "body": "Inactivation means target organisms lose their ability to infect; it does not mean they were physically removed. Particles can shield microbes from chlorine, so a normal outlet residual does not guarantee effective inactivation."
+   },
+   {
+    "heading": "UV and distribution residual",
+    "body": "UV inactivates susceptible organisms as water passes through the reactor but leaves no disinfectant residual. Chlorine added before water enters the mains can provide a measurable residual there."
+   }
+  ],
+  "examTips": [
+   "Pick the outlet residual and effective contact time before calculating CT.",
+   "Round the final CT result only, using the precision requested.",
+   "At unchanged dose and flow, think increased demand when a confirmed residual drops."
+  ],
+  "formulaHint": "CT (mg-min/L) = outlet disinfectant residual (mg/L) × effective contact time (min); combined chlorine (mg/L) = total chlorine (mg/L) − free chlorine (mg/L)."
+ },
+ "Corrosion control, fluoridation and softening": {
+  "title": "Corrosion control, fluoridation and softening",
+  "intro": "This module explains how water chemistry affects lead release and how operators judge whether corrosion control is working at customers’ taps. It also covers how natural fluoride affects the amount a plant needs to add and how to convert an active chemical dose to pounds of product per day.",
+  "keyPoints": [
+   {
+    "heading": "Lead can enter water after treatment",
+    "body": "Low lead at the plant outlet does not rule out elevated lead at the tap. Water can pick up lead from service lines, solder, or fixtures, so compare results from tap samples collected under similar conditions. Steel coupons indicate corrosion of steel under test conditions, not lead release from customer plumbing."
+   },
+   {
+    "heading": "Orthophosphate scale takes time",
+    "body": "Orthophosphate can form less soluble compounds on lead-bearing surfaces, limiting how much lead enters the water. A steady phosphate residual shows that treated water is reaching the sampling point, but it does not show that protective scale has fully developed."
+   },
+   {
+    "heading": "Buffering and galvanic corrosion",
+    "body": "Lower alkalinity means less capacity to neutralize acid, so the same acid addition can cause a larger pH drop. A higher chloride-to-sulfate ratio can favor galvanic lead release where copper and lead are electrically connected, even when finished-water pH and alkalinity change little."
+   },
+   {
+    "heading": "Natural fluoride counts toward the target",
+    "body": "Finished-water fluoride includes both the fluoride already in the source water and the amount added at the plant. When natural fluoride increases and the target stays the same, less supplemental fluoride is needed."
+   },
+   {
+    "heading": "Active dose is not product weight",
+    "body": "A dose stated as active phosphate gives the amount of active ingredient, not the weight of the liquid product. A product that is 25% active by weight supplies 1 lb of active phosphate in 4 lb of product."
+   }
+  ],
+  "examTips": [
+   "Use comparable tap results, not steel coupon data, to judge changes in lead release.",
+   "Subtract natural fluoride from the finished-water target to find the supplemental dose.",
+   "Convert percent active to a decimal before dividing, and round only the final result."
+  ],
+  "formulaHint": "Liquid product (lb/day) = flow (MGD) × active dose (mg/L) × 8.34 ÷ active weight fraction; supplemental fluoride (mg/L) = target fluoride − natural fluoride, both in mg/L."
+ },
+ "Iron, manganese and specialized treatment": {
+  "title": "Iron, manganese and specialized treatment",
+  "intro": "This module explains how oxidation and filtration remove iron and why the same treatment may not remove manganese. It also covers how specialized treatments control discoloration, taste and odor, volatile contaminants, and dissolved salts.",
+  "keyPoints": [
+   {
+    "heading": "Iron oxidation and filtration",
+    "body": "Water containing dissolved ferrous iron can look clear until oxygen exposure produces orange-brown ferric particles. Oxidation ahead of a granular filter turns dissolved iron into solids the filter can capture."
+   },
+   {
+    "heading": "Slower manganese oxidation",
+    "body": "At near-neutral pH, oxygen from aeration generally oxidizes dissolved manganese more slowly than ferrous iron. A filter can remove iron particles while manganese that remains dissolved passes through."
+   },
+   {
+    "heading": "Sequestration is not removal",
+    "body": "Polyphosphate can keep iron dispersed and reduce visible discoloration. Because sequestration does not remove iron, total iron can stay about the same even when rusty-water complaints decline."
+   },
+   {
+    "heading": "Activated carbon for taste and odor",
+    "body": "Powdered activated carbon adsorbs many dissolved taste and odor compounds, including those associated with algal blooms. These compounds can persist after clarification and filtration even when finished water turbidity is low."
+   },
+   {
+    "heading": "Air stripping and reverse osmosis",
+    "body": "Air stripping reduces volatile contaminants by transferring them from water into flowing air. In reverse osmosis, the membrane rejects most dissolved salt, which leaves in the concentrate stream rather than in the water that passes through the membrane."
+   }
+  ],
+  "examTips": [
+   "Distinguish clearer-looking water from a measured drop in total iron.",
+   "Do not assume good iron removal means manganese has oxidized.",
+   "Use raw minus treated iron for the concentration removed, and round only the final result."
+  ],
+  "formulaHint": "Iron removed (lb/day) = [raw iron − treated iron] (mg/L) × flow (MGD) × 8.34 (lb/day per MGD per mg/L)."
+ },
+ "Chemical feed and process control": {
+  "title": "Chemical feed and process control",
+  "intro": "This module covers how water flow, target dose, and solution strength determine chemical feed rates. It also explains how operators use measurements to verify pump output, assess chemical inventory, and interpret treatment changes.",
+  "keyPoints": [
+   {
+    "heading": "Dose and solution feed",
+    "body": "A dose is the mass of active chemical applied per volume of water. At a fixed dose and solution strength, solution feed rises in direct proportion to plant flow. At a fixed flow and dose, a weaker solution requires more gallons per minute to deliver the same active mass."
+   },
+   {
+    "heading": "Coagulation and alkalinity",
+    "body": "When raw-water quality changes, jar tests compare coagulant doses using the current raw water under comparable mixing and settling conditions. Alum consumes alkalinity, so a higher alum dose in poorly buffered water can lower pH enough to worsen floc formation."
+   },
+   {
+    "heading": "Measured pump output",
+    "body": "A pump speed percentage is a setting, not a measured delivery rate. A timed drawdown in a calibrated column uses the change in solution volume over elapsed time to determine actual pump output."
+   },
+   {
+    "heading": "Usable chemical inventory",
+    "body": "Compare the usable solution volume in the tank with expected consumption for the next shift. Tank capacity, delivery size, and pump capacity do not tell you how much usable solution remains."
+   },
+   {
+    "heading": "Chlorine dose and residual",
+    "body": "Dose is the amount applied at the feed point. A downstream free chlorine residual measures free chlorine still present at the sampling point after reactions and decay, not the original dose or the amount consumed."
+   }
+  ],
+  "examTips": [
+   "Separate active chemical mass from solution volume before calculating a feed change.",
+   "Use measured drawdown, not pump speed percentage, when asked for actual output.",
+   "Keep full precision through the calculation and round only the final answer."
+  ],
+  "formulaHint": "Active chemical requirement (lb/day) = flow (MGD) × active dose (mg/L) × 8.34; solution feed rate (gal/min) = drawdown volume (gal) ÷ elapsed time (min)."
+ },
+ "Monitoring, regulations and reporting": {
+  "title": "Monitoring, regulations and reporting",
+  "intro": "This module explains how drinking water operators distinguish process monitoring from compliance monitoring, document samples, and communicate results. It also identifies the Indiana certification category for drinking water treatment plant operators.",
+  "keyPoints": [
+   {
+    "heading": "Enforceable limits",
+    "body": "A maximum contaminant level (MCL) is an enforceable limit for a contaminant in drinking water. The applicable rule determines how monitoring results are evaluated against that limit."
+   },
+   {
+    "heading": "Reports and certification",
+    "body": "A community water system's annual consumer confidence report tells customers where their water comes from, which contaminants were detected, and what the compliance findings mean. Indiana uses WT grades for drinking water treatment plant operators; drinking water distribution and wastewater treatment have separate certification categories."
+   },
+   {
+    "heading": "Sampling locations and custody",
+    "body": "The sampling plan identifies acceptable compliance sampling locations. A substitute tap must be authorized under the plan; proximity alone does not make it suitable. The chain-of-custody record identifies who handled a sample and when it changed hands."
+   },
+   {
+    "heading": "First-draw sample integrity",
+    "body": "A first-draw lead and copper sample is meant to capture water that remained in the plumbing during the required stagnation period. Using the tap before collecting the sample can displace that standing water."
+   },
+   {
+    "heading": "Process readings versus compliance samples",
+    "body": "Process readings, such as daily fluoride measurements used to adjust feed, help operators control treatment. They do not replace a scheduled compliance sample collected at the required location and under the specified conditions."
+   }
+  ],
+  "examTips": [
+   "Distinguish an enforceable MCL from an operating target.",
+   "Use the sampling plan to check site authorization and the custody record to trace sample handoffs.",
+   "Check the purpose and location of a measurement before treating it as compliance data."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers sample traceability, factors that affect test results, and basic laboratory quality checks. Operators use these concepts to decide whether a result reflects the water at the sampling point or was affected by handling or analysis.",
+  "keyPoints": [
+   {
+    "heading": "Sample identity and timing",
+    "body": "When bottle IDs conflict, start with the field log because it links each ID to its collection time. Bench and instrument records describe what happened after the sample reached the lab. Test free chlorine promptly because reactions in the bottle can consume it and make the measured residual lower than it was at collection."
+   },
+   {
+    "heading": "Turbidity and pH readings",
+    "body": "Air bubbles scatter light, so a turbidity meter can read high even when the water looks clear. For a two-point pH calibration, choose buffers on either side of the expected sample pH. Buffers of pH 7.0 and 10.0 bracket a sample expected to be near pH 8.3."
+   },
+   {
+    "heading": "Alkalinity and alum",
+    "body": "Total alkalinity indicates how much acid the water can neutralize. Alum consumes alkalinity during coagulation and can lower pH."
+   },
+   {
+    "heading": "Blanks and duplicates",
+    "body": "A method blank goes through the analysis without a plant sample. A measurable manganese result in the blank warrants checking reagents and labware for contamination. When duplicate hardness results differ by more than the lab criterion, the concern is precision; the difference does not identify which result is closer to the true value."
+   },
+   {
+    "heading": "Dilution correction",
+    "body": "To recover the original concentration, multiply the diluted reading by the ratio of final volume to original sample volume. Use matching volume units so they cancel, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Separate changes in the bottle from instrument effects: chlorine can read low after a delay, while bubbles can make turbidity read high.",
+   "Ask what each quality check tells you: blanks can reveal contamination, while duplicates check precision.",
+   "Check that the dilution-corrected concentration is higher than the diluted reading."
+  ],
+  "formulaHint": "Original fluoride concentration (mg/L) = diluted fluoride concentration (mg/L) × final volume ÷ original sample volume; use the same volume unit for both volumes (such as fl oz, or mL when given)."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical splashes, slips, noise, unexpected equipment startup, confined spaces, and suspended loads. The key is to recognize each hazard and choose a control that reduces exposure rather than simply warning people about it.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazards and splash protection",
+    "body": "Use the product safety data sheet to identify chemical hazards and recommended protective equipment. A chemical splash face shield protects areas such as the cheeks and chin, but it supplements rather than replaces splash goggles."
+   },
+   {
+    "heading": "Walkways and suspended loads",
+    "body": "Restrict access to a slick walkway while the spill or puddle is addressed; reminders and records do not remove the immediate slip hazard. Keep people out from beneath a suspended load because it can shift or fall even when the hoist is stopped."
+   },
+   {
+    "heading": "Noise exposure",
+    "body": "Use noise monitoring that represents operators' work shifts to assess whether hearing conservation measures are warranted. Monitoring captures sound levels and exposure duration, while hearing tests detect changes in hearing rather than measuring workplace noise exposure."
+   },
+   {
+    "heading": "Equipment controls and energy isolation",
+    "body": "A stop button sends a command but does not physically isolate equipment from its energy source. Attaching a warning tag to the button does not turn it into an energy-isolating device."
+   },
+   {
+    "heading": "Confined spaces and engulfment",
+    "body": "A confined space with a potential engulfment hazard is permit-required. Water released from a connected line can create that hazard, and ventilation does not prevent the water from entering."
+   }
+  ],
+  "examTips": [
+   "For an immediate hazard, choose the option that keeps people out of harm's way.",
+   "Distinguish measuring noise exposure from testing for hearing changes.",
+   "Ask whether the device physically isolates energy or only sends a stop command."
+  ]
+ }
+}
