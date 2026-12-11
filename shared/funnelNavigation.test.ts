@@ -5,8 +5,13 @@ import { availablePricingSelection, buildPricingHref, courseCatalogueHref, indiv
 
 const live = new Set(ALL_PRODUCTS.map(product => product.key));
 
+// The individual pricing funnel covers the CAD catalogue (including the US
+// CAD products). USD-native US state banks are not offered through this funnel
+// and are exercised by their own pricing tests, so they are excluded here.
+const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad");
+
 describe("canonical individual funnel context", () => {
-  it.each(ALL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {
+  it.each(CAD_FUNNEL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {
     // A dedicated US course is identified by its US context, not a province.
     const isUSCourse = product.key.startsWith("us-");
     const href = isUSCourse

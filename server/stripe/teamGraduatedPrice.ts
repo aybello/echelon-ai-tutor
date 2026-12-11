@@ -15,8 +15,12 @@ export function buildLookupKey(
   tier: TeamStreamTier,
   listPriceCents: number,
   version: string = CATALOGUE_VERSION,
+  currency: "cad" | "usd" = "cad",
 ): string {
-  return `echelon_teams_annual_${tier}_${listPriceCents}_${version.replace(/-/g, "")}`;
+  // Currency is part of the key so a USD price can never alias a CAD price that
+  // happens to share the same numeric amount.
+  const suffix = currency === "cad" ? "" : `_${currency}`;
+  return `echelon_teams_annual_${tier}_${listPriceCents}${suffix}_${version.replace(/-/g, "")}`;
 }
 
 export function buildGraduatedTiers(
@@ -40,8 +44,9 @@ export function resetTeamPriceCache(): void {
 export async function getOrCreateTeamAnnualPrice(
   tier: TeamStreamTier,
   listPriceCents: number,
+  currency: "cad" | "usd" = "cad",
 ): Promise<string> {
-  const lookupKey = buildLookupKey(tier, listPriceCents);
+  const lookupKey = buildLookupKey(tier, listPriceCents, CATALOGUE_VERSION, currency);
   const cached = cachedPriceIds.get(lookupKey);
   if (cached) return cached;
 
@@ -54,7 +59,7 @@ export async function getOrCreateTeamAnnualPrice(
   const tiers = buildGraduatedTiers(listPriceCents) as unknown as Stripe.PriceCreateParams.Tier[];
   try {
     const price = await stripe.prices.create({
-      currency: "cad",
+      currency,
       recurring: { interval: "year" },
       billing_scheme: "tiered",
       tiers_mode: "graduated",

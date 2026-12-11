@@ -40,21 +40,43 @@ function makeSession(overrides: Partial<Stripe.Checkout.Session> = {}): Stripe.C
 }
 
 describe("validateOneTimeCheckout", () => {
-  it("keeps historical USD verification coverage private and complete", () => {
-    const catalogueKeys = ALL_PRODUCTS.map((product) => product.key);
-    // Products sold before the CAD-only cutover must all remain restorable.
+  it("keeps currency coverage private, complete and mutually exclusive", () => {
+    // Every catalogue product is exactly one of three categories:
+    //   (a) native-USD  — currency "usd", carries priceUSD (US state banks)
+    //   (b) post-cutover CAD-only — listed, never had a USD session
+    //   (c) pre-cutover CAD — restorable from the private historical USD allowlist
+    const cadNativeKeys = ALL_PRODUCTS
+      .filter((product) => (product.currency ?? "cad") === "cad")
+      .map((product) => product.key);
+    const usdNativeKeys = ALL_PRODUCTS
+      .filter((product) => product.currency === "usd")
+      .map((product) => product.key);
+
+    // Pre-cutover CAD products (excluding the explicit post-cutover CAD-only
+    // list) must all remain restorable from the historical USD allowlist.
     expect(Object.keys(LEGACY_INDIVIDUAL_USD_PRICES).sort()).toEqual(
-      catalogueKeys
+      cadNativeKeys
         .filter((key) => !POST_CUTOVER_CAD_ONLY_PRODUCTS.includes(key))
         .sort(),
     );
-    // Every post-cutover product must exist in the catalogue and must never
-    // carry a historical USD subtotal.
+
+    // Every post-cutover CAD-only product exists, is CAD-native, and never
+    // carries a historical USD subtotal.
     for (const key of POST_CUTOVER_CAD_ONLY_PRODUCTS) {
-      expect(catalogueKeys).toContain(key);
+      expect(cadNativeKeys).toContain(key);
       expect(LEGACY_INDIVIDUAL_USD_PRICES[key]).toBeUndefined();
     }
-    expect(ALL_PRODUCTS.every((product) => !("priceUSD" in product))).toBe(true);
+
+    // Native-USD products each carry a positive USD price, are never in the
+    // CAD-era historical allowlist, and are never the CAD-only list.
+    expect(usdNativeKeys.length).toBeGreaterThan(0);
+    for (const key of usdNativeKeys) {
+      const product = ALL_PRODUCTS.find((item) => item.key === key)!;
+      expect(product.priceUSD).toBeTypeOf("number");
+      expect((product.priceUSD ?? 0) > 0).toBe(true);
+      expect(LEGACY_INDIVIDUAL_USD_PRICES[key]).toBeUndefined();
+      expect(POST_CUTOVER_CAD_ONLY_PRODUCTS).not.toContain(key);
+    }
   });
 
   it("accepts a paid one-time session with a known canonical product and catalogue subtotal", () => {
@@ -107,6 +129,39 @@ describe("validateOneTimeCheckout", () => {
       currency: "usd",
       amount_subtotal: 3_600,
       amount_total: 3_600,
+    }))).toThrow("does not match the product catalogue");
+  });
+
+  it("accepts a native-USD US state-bank session at its USD catalogue price", () => {
+    const usProduct = ALL_PRODUCTS.find((p) => p.currency === "usd" && p.key === "tx-water-a")!;
+    const result = validateOneTimeCheckout(makeSession({
+      currency: "usd",
+      amount_subtotal: usProduct.priceUSD!,
+      amount_total: usProduct.priceUSD!,
+      metadata: { product_key: usProduct.key, product_name: usProduct.name, customer_email: "operator@example.com" },
+    }));
+    expect(result.currency).toBe("usd");
+    expect(result.amountPaidCents).toBe(usProduct.priceUSD);
+    expect(result.productKey).toBe("tx-water-a");
+  });
+
+  it("rejects a native-USD product paid in CAD", () => {
+    const usProduct = ALL_PRODUCTS.find((p) => p.currency === "usd" && p.key === "tx-water-a")!;
+    expect(() => validateOneTimeCheckout(makeSession({
+      currency: "cad",
+      amount_subtotal: usProduct.priceUSD!,
+      amount_total: usProduct.priceUSD!,
+      metadata: { product_key: usProduct.key, product_name: usProduct.name, customer_email: "operator@example.com" },
+    }))).toThrow("currency does not match the product");
+  });
+
+  it("rejects a native-USD session with a wrong USD subtotal", () => {
+    const usProduct = ALL_PRODUCTS.find((p) => p.currency === "usd" && p.key === "tx-water-a")!;
+    expect(() => validateOneTimeCheckout(makeSession({
+      currency: "usd",
+      amount_subtotal: usProduct.priceUSD! - 100,
+      amount_total: usProduct.priceUSD! - 100,
+      metadata: { product_key: usProduct.key, product_name: usProduct.name, customer_email: "operator@example.com" },
     }))).toThrow("does not match the product catalogue");
   });
 

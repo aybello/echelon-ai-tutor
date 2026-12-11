@@ -101,6 +101,40 @@ export const TEAM_BASE_PRICE: Record<TeamRegion, Record<TeamStreamTier, number>>
   "nova-scotia": { ...NATIONAL_TEAM_BASE_PRICE },
 };
 
+/**
+ * US team pricing, in USD cents. The figures match the national CAD base
+ * (one stream US$449, all streams US$549) but are charged in USD. Kept as a
+ * standalone table rather than a new TeamRegion so the Canadian region union
+ * and its exhaustive handlers are untouched. The graduated volume bands apply
+ * identically (10% / 15% / 20% at 10 / 25 / 50 seats).
+ */
+export const US_TEAM_BASE_PRICE_USD: Record<TeamStreamTier, number> = {
+  "stream-water": 44900,
+  "stream-wastewater": 44900,
+  "stream-water-dist": 44900,
+  "stream-wastewater-coll": 44900,
+  "all-access": 54900,
+};
+
+export function getUsTeamBasePriceUsdCents(tier: TeamStreamTier): number {
+  return US_TEAM_BASE_PRICE_USD[tier];
+}
+
+export function getUsTeamTotalPriceUsdCents(tier: TeamStreamTier, seats: number): number {
+  getTeamVolumeTier(seats);
+  return calculateGraduatedTotal(getUsTeamBasePriceUsdCents(tier), seats).totalCents;
+}
+
+export function getUsTeamEffectiveSeatPriceUsdCents(tier: TeamStreamTier, seats: number): number {
+  if (seats <= 0) return getUsTeamBasePriceUsdCents(tier);
+  return Math.round(getUsTeamTotalPriceUsdCents(tier, seats) / seats);
+}
+
+/** Currency-aware price label for a team amount in cents. */
+export function formatTeamPriceUSD(cents: number): string {
+  return `US$${(cents / 100).toFixed(0)}`;
+}
+
 export const TEAM_VOLUME_TIERS = VOLUME_BANDS.map((band) => ({
   min: band.min,
   max: band.max === Infinity ? null : band.max,

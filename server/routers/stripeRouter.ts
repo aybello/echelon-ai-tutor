@@ -5,7 +5,7 @@ import { TRPCError } from "@trpc/server";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { resolveAccess, resolveAccessByEmail, normalizeEmail, resolveEntitlementsByEmail } from "../_core/access";
 import { stripe } from "../stripe/stripe";
-import { ALL_PRODUCTS, getAllUnlockedExamTypes, PRODUCT_STUDY_PATHS } from "../stripe/products";
+import { ALL_PRODUCTS, INDIVIDUAL_PRODUCTS, getAllUnlockedExamTypes, PRODUCT_STUDY_PATHS, productCurrency, productUnitAmountCents } from "../stripe/products";
 import {
   getAllSubscriptionExamTypes,
   TEAM_BASE_PRICE,
@@ -50,9 +50,13 @@ export const stripeRouter = router({
   createHiringCheckout: publicProcedure
     .input(z.object({ orgId: z.number().int().positive() }).strict())
     .mutation(async ({ ctx, input }) => createHiringCheckout(ctx, input.orgId)),
-  /** Return all products with prices for the Pricing page */
+  /**
+   * Return the publicly offered CAD catalogue for the Pricing page. US state
+   * banks (sold in USD) are deliberately excluded here — they are not part of
+   * the public CAD offer set and are surfaced only once released.
+   */
   getProducts: publicProcedure.query(() => {
-    return ALL_PRODUCTS.map(p => ({
+    return INDIVIDUAL_PRODUCTS.map(p => ({
       key: p.key,
       name: p.name,
       description: p.description,
@@ -133,8 +137,10 @@ export const stripeRouter = router({
       const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
 
       const userEmail = ctx.user?.email ?? input.email;
-      const currency = "cad" as const;
-      const unitAmount = product.priceCAD;
+      // Charge currency is governed by the product's native currency (the CAD
+      // catalogue stays CAD; US state banks are USD), never by client input.
+      const currency = productCurrency(product);
+      const unitAmount = productUnitAmountCents(product);
 
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
