@@ -1,0 +1,85 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "fl-wastewater-treatment",
+  "state": "FL",
+  "stream": "wastewater-treatment",
+  "label": "Florida Domestic Wastewater Treatment Plant Operator (Class A-D) (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Florida Domestic Wastewater Treatment Plant Operator exams (Class A-D), organized by the FDEP published subject areas (preliminary/primary treatment, secondary processes, process control, disinfection, nutrient removal, solids handling, effluent disposal, collection and facilities, equipment, laboratory, records and regulations, safety). Not an official FDEP exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 67,
+  "sha256": "4f4161cf56e1f831dd7c6d7dd8d2b14016f39db8103316613123efb3c37d5004",
+  "modules": {
+    "Florida operator certification rules": 14,
+    "Preliminary and primary treatment": 22,
+    "Secondary processes: activated sludge": 32,
+    "Secondary processes: trickling filters and ponds": 22,
+    "Process control": 24,
+    "Disinfection": 20,
+    "Nutrient removal": 14,
+    "Solids handling": 23,
+    "Effluent disposal and reuse": 15,
+    "Collection systems and facilities": 14,
+    "Operate and maintain equipment": 13,
+    "Laboratory sampling, analysis and interpretation": 15,
+    "Records, reporting and regulations": 11,
+    "Safety and security": 11
+  },
+  "difficulty": {
+    "easy": 61,
+    "medium": 156,
+    "hard": 33
+  },
+  "topics": {
+    "Florida operator certification rules": 14,
+    "Preliminary and primary treatment": 14,
+    "Secondary processes: activated sludge": 20,
+    "Secondary processes: trickling filters and ponds": 14,
+    "Process control": 14,
+    "Disinfection": 12,
+    "Nutrient removal": 10,
+    "Solids handling": 15,
+    "Effluent disposal and reuse": 11,
+    "Collection systems and facilities": 11,
+    "Operate and maintain equipment": 13,
+    "Laboratory sampling, analysis and interpretation": 13,
+    "Records, reporting and regulations": 11,
+    "Safety and security": 11,
+    "Preliminary and primary treatment calculations": 8,
+    "Secondary processes: activated sludge calculations": 12,
+    "Secondary processes: trickling filters and ponds calculations": 8,
+    "Process control calculations": 10,
+    "Disinfection calculations": 8,
+    "Nutrient removal calculations": 4,
+    "Solids handling calculations": 8,
+    "Effluent disposal and reuse calculations": 4,
+    "Collection systems and facilities calculations": 3,
+    "Laboratory sampling, analysis and interpretation calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 67,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 183,
+      "longestRate": 0.19672131147540983,
+      "shortestRate": 0.20765027322404372,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

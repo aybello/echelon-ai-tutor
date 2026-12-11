@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "il-water-supply",
+  "state": "IL",
+  "stream": "water-treatment",
+  "label": "Public Water Supply Operator (treatment & distribution)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Illinois Public Water Supply Operator (treatment & distribution) certification, organized by the IEPA framework (35 Ill. Adm. Code Part 681) plus general operator practice. Not an official IEPA exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "19cfa78146ba405ef8c55188fb5b8e11a668fedc489d7aab059481eb898bc434",
+  "modules": {
+    "Illinois water supply operator certification rules": 18,
+    "Source water and water quality": 18,
+    "Coagulation, flocculation, sedimentation and filtration": 32,
+    "Disinfection and CT": 28,
+    "Corrosion control, fluoridation, iron and manganese, softening": 23,
+    "Distribution components, mains and storage": 27,
+    "Pumping, pressure and hydraulics": 27,
+    "Cross-connection control": 13,
+    "Chemical feed and process control": 21,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 13,
+    "Safety": 13
+  },
+  "difficulty": {
+    "easy": 61,
+    "medium": 153,
+    "hard": 36
+  },
+  "topics": {
+    "Illinois water supply operator certification rules": 18,
+    "Source water and water quality": 16,
+    "Coagulation, flocculation, sedimentation and filtration": 22,
+    "Disinfection and CT": 18,
+    "Corrosion control, fluoridation, iron and manganese, softening": 17,
+    "Distribution components, mains and storage": 19,
+    "Pumping, pressure and hydraulics": 15,
+    "Cross-connection control": 13,
+    "Chemical feed and process control": 13,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 11,
+    "Safety": 13,
+    "Source water and water quality calculations": 2,
+    "Coagulation, flocculation, sedimentation and filtration calculations": 10,
+    "Disinfection and CT calculations": 10,
+    "Corrosion control, fluoridation, iron and manganese, softening calculations": 6,
+    "Distribution components, mains and storage calculations": 8,
+    "Pumping, pressure and hydraulics calculations": 12,
+    "Chemical feed and process control calculations": 8,
+    "Laboratory calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.16666666666666666,
+      "shortestRate": 0.20833333333333334,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

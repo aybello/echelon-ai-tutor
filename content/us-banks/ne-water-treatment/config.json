@@ -1,0 +1,26 @@
+{
+  "id": "ne-water-treatment",
+  "bankKey": "ne-water-treatment",
+  "itemPrefix": "NE-WT",
+  "version": "2026-12-10-v1",
+  "state": "NE",
+  "stream": "water-treatment",
+  "label": "Nebraska Water Treatment Operator (practice bank)",
+  "purpose": "Practice questions for the Nebraska water treatment operator exams, built on the Title 179 licensing framework plus general drinking water treatment operation (Nebraska publishes no treatment exam content outline). Not an official DWEE exam or answer key.",
+  "scope": "Narrow practice bank: Title 179 rules plus general drinking water treatment operation. No exam weights claimed. Not affiliated with or endorsed by DWEE.",
+  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for Nebraska water treatment, in US customary units. Rule items use Title 179 Chapter 10; operations items are general treatment practice because Nebraska publishes no treatment exam outline. This is a local content package, not a production import.",
+  "sources": {
+    "NE179": [
+      "Title 179 NAC Chapter 10 (Licensure of Water Operators), read 2026-12-10, and DWEE drinking water program pages",
+      "https://dwee.nebraska.gov/drinking-water-and-water-wells/drinking-water"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141, Surface Water Treatment Rules; general concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "blueprintBasis": "Nebraska Title 179 Chapter 10 + general drinking water treatment operation + federal SDWA; Nebraska publishes no treatment exam outline."
+}

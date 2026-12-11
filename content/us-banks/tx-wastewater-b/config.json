@@ -24,8 +24,8 @@
     ]
   },
   "startNumber": 1,
-  "count": 250,
+  "count": 302,
   "calcCount": 75,
-  "needs_tceq_blueprint_verification": true,
-  "blueprintBasis": "TCEQ wastewater need-to-know categories (Class C/D list) + 30 TAC §30.340 + federal CWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06)."
+  "blueprintBasis": "TCEQ wastewater need-to-know categories (Class C/D list) + 30 TAC §30.340 + federal CWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06).",
+  "blueprintVerified": "Audited against the live TCEQ need-to-know tables (snapshots retrieved 2026-12-10); category coverage checked and gaps filled."
 }

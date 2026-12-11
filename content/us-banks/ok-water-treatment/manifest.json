@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ok-water-treatment",
+  "state": "OK",
+  "stream": "water-treatment",
+  "label": "Oklahoma Waterworks (Water Treatment) Operator (A-D)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Oklahoma Oklahoma Waterworks (Water Treatment) Operator (A-D) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 60,
+  "sha256": "3a3c49da5f44b7af61614c29f4621b54137a7aebd87253a29349912c2ab097cf",
+  "modules": {
+    "Oklahoma operator certification rules": 20,
+    "Source water and water quality": 22,
+    "Coagulation, flocculation and sedimentation": 30,
+    "Filtration": 31,
+    "Disinfection and CT": 33,
+    "Corrosion control, fluoridation and softening": 25,
+    "Iron, manganese and specialized treatment": 21,
+    "Chemical feed and process control": 25,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 13,
+    "Safety": 13
+  },
+  "difficulty": {
+    "easy": 59,
+    "medium": 157,
+    "hard": 34
+  },
+  "topics": {
+    "Oklahoma operator certification rules": 20,
+    "Source water and water quality": 20,
+    "Coagulation, flocculation and sedimentation": 20,
+    "Filtration": 21,
+    "Disinfection and CT": 21,
+    "Corrosion control, fluoridation and softening": 17,
+    "Iron, manganese and specialized treatment": 15,
+    "Chemical feed and process control": 15,
+    "Monitoring, regulations and reporting": 17,
+    "Laboratory": 11,
+    "Safety": 13,
+    "Source water and water quality calculations": 2,
+    "Coagulation, flocculation and sedimentation calculations": 10,
+    "Filtration calculations": 10,
+    "Disinfection and CT calculations": 12,
+    "Corrosion control, fluoridation and softening calculations": 8,
+    "Iron, manganese and specialized treatment calculations": 6,
+    "Chemical feed and process control calculations": 10,
+    "Laboratory calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 60,
+    "answerPositions": [
+      62,
+      63,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 190,
+      "longestRate": 0.1368421052631579,
+      "shortestRate": 0.22105263157894736,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "abc-wastewater-treatment",
+  "state": "US",
+  "stream": "wastewater-treatment",
+  "label": "WPI/ABC Wastewater Treatment Operator (multi-state reference)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the WPI/ABC Wastewater Treatment Operator (multi-state reference), aligned to the WPI/ABC Need-to-Know task domains and general operator practice. A multi-state reference bank for the states that administer the standardized WPI/ABC exam; it does not contain any specific state rules. Not an official WPI/ABC exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 62,
+  "sha256": "9c5e0cd8aaf1799f0f3df7adf3e679de44458b1f9dd8c0789a5fa0df9827a585",
+  "modules": {
+    "WPI/ABC program overview": 16,
+    "Preliminary and primary treatment": 28,
+    "Activated sludge": 40,
+    "Fixed-film: trickling filters and RBCs": 22,
+    "Lagoons and ponds": 20,
+    "Disinfection and dechlorination": 25,
+    "Nutrient removal": 17,
+    "Solids thickening, digestion and dewatering": 27,
+    "Monitoring, process control and NPDES": 21,
+    "Laboratory": 19,
+    "Safety": 15
+  },
+  "difficulty": {
+    "easy": 58,
+    "medium": 158,
+    "hard": 34
+  },
+  "topics": {
+    "WPI/ABC program overview": 16,
+    "Preliminary and primary treatment": 20,
+    "Activated sludge": 26,
+    "Fixed-film: trickling filters and RBCs": 16,
+    "Lagoons and ponds": 14,
+    "Disinfection and dechlorination": 17,
+    "Nutrient removal": 13,
+    "Solids thickening, digestion and dewatering": 19,
+    "Monitoring, process control and NPDES": 17,
+    "Laboratory": 15,
+    "Safety": 15,
+    "Preliminary and primary treatment calculations": 8,
+    "Activated sludge calculations": 14,
+    "Fixed-film: trickling filters and RBCs calculations": 6,
+    "Lagoons and ponds calculations": 6,
+    "Disinfection and dechlorination calculations": 8,
+    "Nutrient removal calculations": 4,
+    "Solids thickening, digestion and dewatering calculations": 8,
+    "Monitoring, process control and NPDES calculations": 4,
+    "Laboratory calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 62,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 188,
+      "longestRate": 0.14893617021276595,
+      "shortestRate": 0.2872340425531915,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

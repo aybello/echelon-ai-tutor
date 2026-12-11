@@ -1,0 +1,68 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-b-groundwater",
+  "state": "TX",
+  "stream": "water-treatment",
+  "label": "Texas Class B Groundwater Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class B Groundwater operator license exam, organized by the TCEQ need-to-know subjects for that license and the Class C Groundwater criteria it builds on. Not an official TCEQ exam or answer key; TCEQ publishes subjects but no weights.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "26ba24a84284d9fb19a509b0b0227c681dd0036280ba44d4b9238610cd5f73ab",
+  "modules": {
+    "Rules and regulations": 16,
+    "Safety": 18,
+    "General": 25,
+    "Production and treatment": 40,
+    "Laboratory": 32,
+    "Storage and distribution": 18,
+    "Disinfection": 32,
+    "Lower-class foundations": 24,
+    "Math": 45
+  },
+  "difficulty": {
+    "easy": 47,
+    "medium": 153,
+    "hard": 50
+  },
+  "topics": {
+    "Rules and regulations": 16,
+    "Safety": 18,
+    "General": 25,
+    "Production and treatment": 30,
+    "Laboratory": 22,
+    "Storage and distribution": 18,
+    "Disinfection": 22,
+    "Lower-class foundations": 24,
+    "Production and treatment calculations": 10,
+    "Laboratory calculations": 10,
+    "Disinfection calculations": 10,
+    "Math calculations": 45
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.24571428571428572,
+      "shortestRate": 0.21142857142857144,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

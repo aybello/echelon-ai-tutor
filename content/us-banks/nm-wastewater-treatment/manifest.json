@@ -1,0 +1,88 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nm-wastewater-treatment",
+  "state": "NM",
+  "stream": "wastewater-treatment",
+  "label": "New Mexico Public Wastewater Facility Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New Mexico Public Wastewater Facility operator certification (WW levels), organized by the NMED WW2 Need-to-Know content areas (pretreatment, primary sedimentation, trickling filters, ponds, disinfection and dechlorination, effluent polishing, solids digestion, mechanical systems, collection systems, laboratory, sampling and regulations). Not an official NMED exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 64,
+  "sha256": "84e3284dfd1b79a418e55268534ab0672017ea78edca55e7f4a0c04281f7c931",
+  "modules": {
+    "New Mexico wastewater operator certification rules": 14,
+    "General wastewater facility operation": 16,
+    "Plant pretreatment and preliminary treatment": 18,
+    "Primary sedimentation": 14,
+    "Trickling filters": 22,
+    "Wastewater treatment ponds and lagoons": 18,
+    "Disinfection and dechlorination": 22,
+    "Effluent polishing": 8,
+    "Solids digestion and handling": 18,
+    "Mechanical systems and pumps": 26,
+    "Collection systems": 22,
+    "Laboratory procedures": 15,
+    "Cross-connection control": 7,
+    "Sampling, reporting and regulations": 13,
+    "Safety": 17
+  },
+  "difficulty": {
+    "easy": 62,
+    "medium": 155,
+    "hard": 33
+  },
+  "topics": {
+    "New Mexico wastewater operator certification rules": 14,
+    "General wastewater facility operation": 12,
+    "Plant pretreatment and preliminary treatment": 12,
+    "Primary sedimentation": 8,
+    "Trickling filters": 14,
+    "Wastewater treatment ponds and lagoons": 12,
+    "Disinfection and dechlorination": 14,
+    "Effluent polishing": 6,
+    "Solids digestion and handling": 10,
+    "Mechanical systems and pumps": 18,
+    "Collection systems": 18,
+    "Laboratory procedures": 11,
+    "Cross-connection control": 7,
+    "Sampling, reporting and regulations": 13,
+    "Safety": 17,
+    "General wastewater facility operation calculations": 4,
+    "Plant pretreatment and preliminary treatment calculations": 6,
+    "Primary sedimentation calculations": 6,
+    "Trickling filters calculations": 8,
+    "Wastewater treatment ponds and lagoons calculations": 6,
+    "Disinfection and dechlorination calculations": 8,
+    "Effluent polishing calculations": 2,
+    "Solids digestion and handling calculations": 8,
+    "Mechanical systems and pumps calculations": 8,
+    "Collection systems calculations": 4,
+    "Laboratory procedures calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 64,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 186,
+      "longestRate": 0.1827956989247312,
+      "shortestRate": 0.22580645161290322,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

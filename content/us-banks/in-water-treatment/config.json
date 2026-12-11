@@ -1,0 +1,34 @@
+{
+  "id": "in-water-treatment",
+  "bankKey": "in-water-treatment",
+  "itemPrefix": "IN-WATER-TREATMENT",
+  "version": "2026-12-10-v1",
+  "state": "IN",
+  "stream": "water-treatment",
+  "label": "Indiana Water Treatment Plant Operator (WT grades)",
+  "purpose": "Practice questions for the Indiana water treatment plant operator certification (WT grades, 327 IAC 8-12) plus general practice. Not an official IDEM exam or answer key.",
+  "scope": "Practice bank for Indiana water treatment operators. IDEM publishes grade structures but not per-topic weights, so module sizes are chosen for coverage. Not affiliated with or endorsed by IDEM.",
+  "reviewIntro": "250 original practice questions (about 175 conceptual, 75 calculations) for Indiana water treatment (WT grades), in US customary units, with rule items from 327 IAC 8-12 (read 2026-12-10). A local content package, not a production import.",
+  "sources": {
+    "IN812": [
+      "Indiana 327 IAC 8-12 (drinking water operator certification) and IDEM pages, read 2026-12-10",
+      "https://www.in.gov/idem/cleanwater/drinking-water/drinking-water-operator-certification/"
+    ],
+    "IN523": [
+      "Indiana 327 IAC 5-23 (wastewater operator certification) and IDEM pages, read 2026-12-10",
+      "https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 60,
+  "blueprintBasis": "Indiana 327 IAC 8-12 + general drinking water treatment practice + federal SDWA; no published per-topic weights."
+}

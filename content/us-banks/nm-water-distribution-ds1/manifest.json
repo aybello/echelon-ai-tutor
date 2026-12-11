@@ -1,0 +1,72 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nm-water-distribution-ds1",
+  "state": "NM",
+  "stream": "water-distribution",
+  "label": "New Mexico Water Distribution System Level 1 (DS1) (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New Mexico DS1 operator exam, weighted to the official March 2026 NMED blueprint (10 content areas, 100 questions) and its need-to-know topics. Not an official NMED exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 54,
+  "sha256": "f8e302bffbae2b9ad9d376c96226207999836dca431b89adef374d6433187b52",
+  "modules": {
+    "Safety Data Sheets and hazard communication": 3,
+    "Cross connections": 15,
+    "Disinfection": 10,
+    "Distribution": 37,
+    "General": 40,
+    "Mechanical systems": 70,
+    "Regulations": 17,
+    "Safety": 28,
+    "Storage": 12,
+    "Water characteristics": 18
+  },
+  "difficulty": {
+    "easy": 71,
+    "medium": 140,
+    "hard": 39
+  },
+  "topics": {
+    "Safety Data Sheets and hazard communication (New Mexico DS1 depth)": 3,
+    "Cross connections (New Mexico DS1 depth)": 15,
+    "Disinfection (New Mexico DS1 depth)": 6,
+    "Distribution (New Mexico DS1 depth)": 31,
+    "General (New Mexico DS1 depth)": 12,
+    "Mechanical systems (New Mexico DS1 depth)": 58,
+    "Regulations (New Mexico DS1 depth)": 17,
+    "Safety (New Mexico DS1 depth)": 28,
+    "Storage (New Mexico DS1 depth)": 8,
+    "Water characteristics (New Mexico DS1 depth)": 18,
+    "Disinfection calculations": 4,
+    "Distribution calculations": 6,
+    "General calculations": 28,
+    "Mechanical systems calculations": 12,
+    "Storage calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 54,
+    "answerPositions": [
+      62,
+      63,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 196,
+      "longestRate": 0.1326530612244898,
+      "shortestRate": 0.2193877551020408,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

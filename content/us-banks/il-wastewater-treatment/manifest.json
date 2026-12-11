@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "il-wastewater-treatment",
+  "state": "IL",
+  "stream": "wastewater-treatment",
+  "label": "Wastewater Treatment Plant Operator, Class 1-4",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Illinois Wastewater Treatment Plant Operator, Class 1-4 certification, organized by the IEPA framework (35 Ill. Adm. Code Part 380) plus general operator practice. Not an official IEPA exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 62,
+  "sha256": "e6eab9f5a03adb981a264103338eaebc5e24de6fcec82cd85836bf888010e465",
+  "modules": {
+    "Illinois wastewater operator certification rules": 20,
+    "Preliminary and primary treatment": 27,
+    "Activated sludge": 39,
+    "Fixed-film: trickling filters and RBCs": 21,
+    "Lagoons and ponds": 19,
+    "Disinfection and dechlorination": 25,
+    "Nutrient removal": 17,
+    "Solids thickening, digestion and dewatering": 27,
+    "Monitoring, process control and NPDES": 21,
+    "Laboratory": 19,
+    "Safety": 15
+  },
+  "difficulty": {
+    "easy": 58,
+    "medium": 156,
+    "hard": 36
+  },
+  "topics": {
+    "Illinois wastewater operator certification rules": 20,
+    "Preliminary and primary treatment": 19,
+    "Activated sludge": 25,
+    "Fixed-film: trickling filters and RBCs": 15,
+    "Lagoons and ponds": 13,
+    "Disinfection and dechlorination": 17,
+    "Nutrient removal": 13,
+    "Solids thickening, digestion and dewatering": 19,
+    "Monitoring, process control and NPDES": 17,
+    "Laboratory": 15,
+    "Safety": 15,
+    "Preliminary and primary treatment calculations": 8,
+    "Activated sludge calculations": 14,
+    "Fixed-film: trickling filters and RBCs calculations": 6,
+    "Lagoons and ponds calculations": 6,
+    "Disinfection and dechlorination calculations": 8,
+    "Nutrient removal calculations": 4,
+    "Solids thickening, digestion and dewatering calculations": 8,
+    "Monitoring, process control and NPDES calculations": 4,
+    "Laboratory calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 62,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 188,
+      "longestRate": 0.17553191489361702,
+      "shortestRate": 0.19148936170212766,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
