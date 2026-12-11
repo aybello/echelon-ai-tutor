@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { matchedUSCourses, sharedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting";
+import { independentUSPracticeCourses, matchedUSCourses, sharedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting";
 import { getAllCourses } from "../shared/courseRegistry";
 
 async function mockServices(page: Page) {
@@ -25,7 +25,7 @@ async function mockServices(page: Page) {
 test("shared US catalogue uses all 16 canonical courses and never old shorthand routes", async ({page}) => {
   await mockServices(page);
   await page.goto("/us/courses");
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(16);
+  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(16 + independentUSPracticeCourses().length);
   for (const course of sharedUSCourses()) {
     const card=page.locator(`[data-course-key="${course.courseKey}"]`);
     await expect(card.getByRole("link",{name:"Practice Quiz",exact:true})).toHaveAttribute("href",`${course.quizPath}?country=US`);
@@ -40,13 +40,14 @@ test("state and stream selections survive reload and Back and expose only confir
   await mockServices(page);
   await page.goto(`/us/courses?state=${state.code}`);
   await expect(page.getByRole("combobox",{name:"State",exact:true})).toHaveValue(state.code);
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(matchedUSCourses(state).length);
+  const visibleCount = (stream?: string) => new Set([...matchedUSCourses(state,stream), ...independentUSPracticeCourses(state,stream)].map(item=>item.courseKey)).size;
+  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(visibleCount());
   const course=matchedUSCourses(state)[0];
   await page.getByRole("combobox",{name:"Certification stream",exact:true}).selectOption(course.track);
   await expect(page).toHaveURL(new RegExp(`state=${state.code}.*stream=${course.track}`));
   await page.reload();
   await expect(page.getByRole("combobox",{name:"Certification stream",exact:true})).toHaveValue(course.track);
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(matchedUSCourses(state,course.track).length);
+  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(visibleCount(course.track));
   await page.goBack();
   await expect(page.getByRole("combobox",{name:"Certification stream",exact:true})).toHaveValue("");
 });
@@ -69,7 +70,10 @@ test("state-specific and customized streams have no misleading shared-course but
   for (const program of state.programs.filter(program=>["wpi-customized","state-specific"].includes(program.examSystem))) {
     const section=page.locator(`[data-program="${program.stream}"]`);
     await expect(section).toContainText("No state-matched course");
-    await expect(section.locator("[data-course-key]")).toHaveCount(0);
+    await expect(section.locator("[data-course-key]")).toHaveCount(independentUSPracticeCourses(state,program.stream).length);
+    for (const course of independentUSPracticeCourses(state,program.stream)) {
+      await expect(section.locator(`[data-independent-practice] [data-course-key="${course.courseKey}"]`)).toHaveCount(1);
+    }
   }
 });
 

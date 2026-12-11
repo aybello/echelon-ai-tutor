@@ -1206,7 +1206,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "de-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ky-water-treatment-surface",
@@ -1225,7 +1225,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ky-water-treatment-surface",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ky-water-treatment-groundwater",
@@ -1244,7 +1244,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ky-water-treatment-groundwater",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ne-water-operator-grade-iv",
@@ -1263,7 +1263,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ne-water-operator-grade-iv",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1283,7 +1283,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nd-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nm-water-distribution-ds1",
@@ -1302,7 +1302,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nm-water-distribution-ds1",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "wi-wastewater-general",
@@ -1321,7 +1321,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wi-wastewater-general",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "newea-collection-grade-1",
@@ -1340,7 +1340,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "newea-collection-grade-1",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1360,7 +1360,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-c-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-c-groundwater",
@@ -1379,7 +1379,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-c-groundwater",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-c-surface",
@@ -1398,7 +1398,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-c-surface",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-b-distribution",
@@ -1417,7 +1417,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-b-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-b-groundwater",
@@ -1436,7 +1436,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-b-groundwater",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-b-surface",
@@ -1455,7 +1455,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-b-surface",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-collection-i",
@@ -1474,7 +1474,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-collection-i",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-collection-ii",
@@ -1493,7 +1493,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-collection-ii",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-collection-iii",
@@ -1512,7 +1512,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-collection-iii",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1532,7 +1532,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "pa-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ca-wastewater-treatment",
@@ -1551,7 +1551,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ca-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1571,7 +1571,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wi-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "wi-water-distribution",
@@ -1590,7 +1590,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wi-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ut-water-treatment",
@@ -1609,7 +1609,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ut-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ky-water-distribution",
@@ -1628,7 +1628,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ky-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1648,7 +1648,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "de-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "de-water-distribution",
@@ -1667,7 +1667,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "de-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ne-water-treatment",
@@ -1686,7 +1686,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ne-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1706,7 +1706,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nm-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nm-wastewater-treatment",
@@ -1725,7 +1725,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nm-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "fl-wastewater-treatment",
@@ -1744,7 +1744,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "fl-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ne-wastewater-treatment",
@@ -1763,7 +1763,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ne-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "wi-wastewater-ss-basic",
@@ -1782,7 +1782,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wi-wastewater-ss-basic",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1802,7 +1802,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ky-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ky-wastewater-collection",
@@ -1821,7 +1821,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ky-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ut-wastewater-treatment",
@@ -1840,7 +1840,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ut-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ut-wastewater-collection",
@@ -1859,7 +1859,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ut-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1879,7 +1879,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "oh-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "oh-water-distribution",
@@ -1898,7 +1898,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "oh-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "oh-wastewater-treatment",
@@ -1917,7 +1917,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "oh-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "oh-wastewater-collection",
@@ -1936,7 +1936,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "oh-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -1956,7 +1956,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nc-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nc-water-distribution",
@@ -1975,7 +1975,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nc-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nc-wastewater-treatment",
@@ -1994,7 +1994,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nc-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nc-wastewater-collection",
@@ -2013,7 +2013,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nc-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -2033,7 +2033,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "abc-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "abc-water-distribution",
@@ -2052,7 +2052,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "abc-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "abc-wastewater-treatment",
@@ -2071,7 +2071,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "abc-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "abc-wastewater-collection",
@@ -2090,7 +2090,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "abc-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -2110,7 +2110,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "il-water-supply",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "il-wastewater-treatment",
@@ -2129,7 +2129,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "il-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "il-wastewater-collection",
@@ -2148,7 +2148,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "il-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -2168,7 +2168,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "mi-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "mi-water-distribution",
@@ -2187,7 +2187,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "mi-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "mi-wastewater-treatment",
@@ -2206,7 +2206,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "mi-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -2226,7 +2226,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ny-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ny-water-distribution",
@@ -2245,7 +2245,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ny-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "in-water-treatment",
@@ -2264,7 +2264,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "in-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "in-water-distribution",
@@ -2283,7 +2283,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "in-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "in-wastewater-treatment",
@@ -2302,7 +2302,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "in-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "mn-water-supply",
@@ -2321,7 +2321,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "mn-water-supply",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "mn-wastewater-treatment",
@@ -2340,7 +2340,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "mn-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "mn-wastewater-collection",
@@ -2359,7 +2359,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "mn-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -2379,7 +2379,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ok-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ok-water-distribution",
@@ -2398,7 +2398,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ok-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ok-wastewater-treatment",
@@ -2417,7 +2417,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ok-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ok-wastewater-collection",
@@ -2436,7 +2436,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ok-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "la-water-treatment",
@@ -2455,7 +2455,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "la-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "la-wastewater-treatment",
@@ -2474,7 +2474,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "la-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "la-wastewater-collection",
@@ -2493,7 +2493,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "la-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nd-water-treatment",
@@ -2512,7 +2512,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nd-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nd-wastewater-treatment",
@@ -2531,7 +2531,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nd-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nd-wastewater-collection",
@@ -2550,7 +2550,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nd-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ks-water-supply",
@@ -2569,7 +2569,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ks-water-supply",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ks-wastewater-treatment",
@@ -2588,7 +2588,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ks-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
@@ -2608,7 +2608,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wv-water-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "wv-water-distribution",
@@ -2627,7 +2627,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wv-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "wv-wastewater-treatment",
@@ -2646,7 +2646,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "wv-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ri-wastewater-treatment",
@@ -2665,7 +2665,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ri-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ar-wastewater-treatment",
@@ -2684,7 +2684,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ar-wastewater-treatment",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 ];
 

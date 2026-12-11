@@ -16,11 +16,11 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { getAllSubscriptionExamTypes, allowedCourseKeysForOrg } from "./stripe/subscriptionProducts";
 
 describe("Pennsylvania exact course identity and scope", () => {
-  it("registers exactly 41 unique active non-309A courses while preserving the 38 game courses", () => {
+  it("registers exactly 119 unique active non-309A courses while preserving the 38 game courses", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a");
-    expect(keys).toHaveLength(41);
-    expect(new Set(keys).size).toBe(41);
-    // Inactive state banks are registered for wiring only; the active set must still match exactly.
+    expect(keys).toHaveLength(119);
+    expect(new Set(keys).size).toBe(119);
+    // Only the owner-authorized independent banks join the active, non-game cohort.
     expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
   });
   it.each(PENNSYLVANIA_BANKS)("registers $courseKey without inventing a SKU, bank alias or access grant", bank => {

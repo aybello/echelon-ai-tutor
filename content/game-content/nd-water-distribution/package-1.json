@@ -150,10 +150,10 @@
       "label": "cu ft"
      }
     ],
-    "expected": "2936.5",
+    "expected": "2935.9",
     "expectedUnitId": "gal",
     "absoluteTolerance": "2",
-    "explanation": "0.785 x 1 x 500 = 392.5 cu ft; x 7.48 = 2,936.5 gal."
+    "explanation": "0.785 x 1 x 500 = 392.5 cu ft; x 7.48 = 2,935.9 gal."
    }
   },
   {
@@ -163,7 +163,7 @@
    "prompt": "Order the steps to return a repaired water main to service safely.",
    "topicId": "process-main-return",
    "level": "class1",
-   "assumptions": "Fictional main break repair, main isolated and repaired.",
+   "assumptions": "Fictional main isolated and repaired. The approved utility procedure requires preliminary flushing, disinfection, final flushing, then bacteriological clearance before return.",
    "configuration": "Scope: from completed repair to back in service.",
    "cards": [
     {
@@ -173,6 +173,10 @@
     {
      "id": "c-dis",
      "label": "Disinfect (chlorinate)"
+    },
+    {
+     "id": "c-final",
+     "label": "Complete final flushing under the utility procedure"
     },
     {
      "id": "c-samp",
@@ -190,11 +194,12 @@
    "correctOrder": [
     "c-flush",
     "c-dis",
+    "c-final",
     "c-samp",
     "c-pass",
     "c-serve"
    ],
-   "explanation": "Flush debris, disinfect, sample, and only return to service after passing bacteriological results."
+   "explanation": "Under the stated utility procedure, flush debris, disinfect, complete final flushing, sample, and return to service only after the required clearance."
   },
   {
    "id": "uswd-error-psi",
@@ -322,7 +327,7 @@
   "published": true,
   "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
   "reviewedAt": "2026-12-11T02:04:21Z",
-  "packageSha256": "0bdfda0cb391b0db434ceb390461e2362f43a58ac729fe00c3812581417e67dd",
+  "packageSha256": "a3abf52e880406a62af180868f424b4f4d7ef8b0abda4cfe3b3cbcb513eb912f",
   "taskReceipts": [
    {
     "taskId": "uswd-ladder-psi",
@@ -335,7 +340,7 @@
    {
     "taskId": "uswd-ladder-vol",
     "revision": "r1",
-    "sha256": "5486029bc97df466392ed25b8ff0bf014c6521ea71bcf2c09190fa8f22543b5c",
+    "sha256": "8ee0c1f232d0ef31ed6ea5eb0904dc10b3e46ca5d85759f18f18926157d1f54c",
     "sourceIds": [
      "op-math"
     ]
@@ -343,7 +348,7 @@
    {
     "taskId": "uswd-process-main",
     "revision": "r1",
-    "sha256": "37bd86ca02a214a47d3fd58746de317ddba0bb7f0f5f2ebd949dd2c56d772095",
+    "sha256": "88ec75c018e9d7cb5a3b51b2c5d619656fe450538a5c39c41d2dd70ff5ae2607",
     "sourceIds": [
      "epa-sdwa"
     ]

@@ -89,9 +89,9 @@ describe("verified CEU managed media migration", () => {
       "lime-softening", "reverse-osmosis", "sludge-dewatering",
       "sludge-digestion", "sludge-thickening",
     ].map(stem => `/ceu-covers/ceu-${stem}-cover.jpg`));
-    expect(previewSources).toHaveLength(45);
+    expect(previewSources).toHaveLength(48);
     expect(previewSources.filter(source => source.sha === "7f6045098c044aea234b3788dd2df8c73f591172")).toHaveLength(34);
-    expect(previewSources.filter(source => source.sha === "HEAD")).toHaveLength(11);
+    expect(previewSources.filter(source => source.sha === "HEAD")).toHaveLength(14);
     expect(assets.filter(([oldPath]) => releasedCovers.has(oldPath))).toHaveLength(9);
     for (const [oldPath, asset] of assets) {
       const released = releasedCovers.has(oldPath);

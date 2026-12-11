@@ -1,9 +1,10 @@
 import { getAllActiveCourseKeys, getCourseByKey } from "./courseRegistry";
-import { statePracticeBank } from "./pennsylvaniaBanks";
 
-/** Independent state SQL question banks have no interactive game release. */
+/** Independent state SQL question banks have no trusted interactive game release. */
 export function isInteractiveCourseEligible(courseKey: string): boolean {
-  return !!getCourseByKey(courseKey)?.isActive && courseKey !== "electrician-309a" && !statePracticeBank(courseKey);
+  const course = getCourseByKey(courseKey);
+  const independentStateBank = course?.examFamily === "us-state" && course.quizPath === `/us/practice/${courseKey}`;
+  return !!course?.isActive && courseKey !== "electrician-309a" && !independentStateBank;
 }
 
 /** The same canonical cohort must be compiled and validated at runtime. */

@@ -1,6 +1,7 @@
 import { getCoursesForFamily, type CourseEntry } from "./courseRegistry";
 import { US_STATE_NAMES, type USStateCode, usStateIdentity } from "./usStateNames";
 import { US_EXAM_RESEARCH } from "./usExamResearch";
+import { statePracticeBank } from "./pennsylvaniaBanks";
 
 export const US_STREAMS = [
   { key: "water-treatment", label: "Water Treatment", abbr: "WT", color: "#0369A1" },
@@ -130,10 +131,17 @@ export function matchedUSCourses(state: USStateConfig, stream?: string): CourseE
   const shared = sharedUSCourses(stream).filter(course => state.programs.some(program => program.stream === course.track && isSharedProgram(program) && program.verifiedSharedLevels.includes(course.classLevel)));
   return [...new Map([...direct, ...shared].map(course => [course.courseKey, course])).values()];
 }
+/** Independent practice is not a verified state exam match or a commercial grant. */
+export function independentUSPracticeCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
+  return getCoursesForFamily("us-state").filter(course => {
+    const bank = statePracticeBank(course.courseKey);
+    return bank && (!state || bank.stateCode === state.code) && (!stream || bank.track === stream);
+  });
+}
 /** Display context only: existing WPI product, bank and paid access identity remain unchanged. */
 export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode): string | null {
   if (!["western", "us-wpi", "us-state"].includes(course.examFamily) || !course.isActive) return null;
-  if (state && !matchedUSCourses(US_STATE_CONFIGS[state]).some(item => item.courseKey === course.courseKey)) return null;
+  if (state && ![...matchedUSCourses(US_STATE_CONFIGS[state]), ...independentUSPracticeCourses(US_STATE_CONFIGS[state])].some(item => item.courseKey === course.courseKey)) return null;
   const path = tool === "practice" ? course.quizPath : tool === "mock" ? course.mockExamPath : tool === "formula" ? course.formulaPath : course.flashcardPath;
   if (!path) return null;
   const query = new URLSearchParams({ country: "US" });

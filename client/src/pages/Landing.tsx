@@ -18,6 +18,7 @@ import HomepageProductDemo from "@/components/HomepageProductDemo";
 import HomepageCourseDiscovery from "@/components/HomepageCourseDiscovery";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
 import LearnerReviews from "@/components/LearnerReviews";
+import TrainingShowcase from "@/components/TrainingShowcase";
 import NationalWaitlistModal from "@/components/NationalWaitlistModal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
@@ -288,6 +289,8 @@ export default function Landing() {
           </div>
           <p className="homepage-availability-note">Tools vary by course. Water OIT and Ontario Class 1 Water also include five deeper games, from Calculation Ladder to Exam Escape Room. Ontario 309A offers free practice and mock exams, not interactive games.</p>
         </section>
+
+        <TrainingShowcase compact />
 
         <LearnerReviews />
 

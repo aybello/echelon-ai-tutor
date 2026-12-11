@@ -36,6 +36,14 @@ describe("App route existence contract", () => {
     expect(classifyAppRoute("/courses/class1-wastewater/interactive").kind).toBe("not-found");
     expect(classifyAppRoute("/courses/no-such-course/interactive").kind).toBe("not-found");
   });
+  it("recognizes games and formulas only for canonical active independent banks", () => {
+    for (const tool of ["games", "formula"]) {
+      expect(classifyAppRoute(`/us/${tool}/de-water-treatment`).kind).toBe("public");
+      for (const key of ["ca-water-treatment-t1", "unknown", "class1-water", "class1-wastewater"]) {
+        expect(classifyAppRoute(`/us/${tool}/${key}`).kind).toBe("not-found");
+      }
+    }
+  });
   it.each(["/404", "/ordinary-missing-page", "/class9-water", "/class3-water-quiz", "/pricing/extra", "/courses/no-such-course", "/canada/no-such-region", "/us/states/no-such-state", "/continuing-education/no-such-course", "/blog/x/extra", "/blog/%2fprivate", "/team/extra", "/activate/a/b", "/assets", "/api/no-such-endpoint", "/%2faccount", "/pricing//"])("rejects genuine unknown %s", route => {
     expect(classifyAppRoute(route).kind).toBe("not-found");
   });

@@ -52,7 +52,8 @@ export default function UsFormulaSheet() {
       return (
         f.name.toLowerCase().includes(q) ||
         f.formula.toLowerCase().includes(q) ||
-        (f.tip ?? "").toLowerCase().includes(q)
+        (f.tip ?? "").toLowerCase().includes(q) ||
+        (f.variables ?? []).some(v => `${v.sym} ${v.desc}`.toLowerCase().includes(q))
       );
     }),
   })).filter(cat => (!activeCategory || cat.id === activeCategory) && cat.formulas.length > 0);
@@ -93,10 +94,11 @@ export default function UsFormulaSheet() {
       <div className="us-formula-content" style={{ maxWidth: 900, margin: "0 auto", padding: "32px 16px 64px" }}>
         <input
           type="text"
+          aria-label="Search formulas"
           placeholder="Search formulas, variables, or topics…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          style={{ width: "100%", padding: "12px 16px", borderRadius: 10, border: "1.5px solid #E2E8F0", fontSize: 15, outline: "none", boxSizing: "border-box", marginBottom: 20, fontFamily: "inherit", background: "#fff" }}
+          style={{ width: "100%", padding: "12px 16px", borderRadius: 10, border: "1.5px solid #E2E8F0", fontSize: 15, boxSizing: "border-box", marginBottom: 20, fontFamily: "inherit", background: "#fff" }}
         />
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 28 }}>
@@ -134,7 +136,7 @@ export default function UsFormulaSheet() {
                     <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "12px 14px", marginBottom: 10, border: "1px solid #E2E8F0" }}>
                       <div style={{ fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
                       <div style={{ fontSize: 13, color: "#334155", marginBottom: 4 }}>{f.example.problem}</div>
-                      <div style={{ fontSize: 13, color: "#475569", marginBottom: 4, fontFamily: "monospace" }}>{f.example.solution}</div>
+                      <div style={{ fontSize: 13, color: "#475569", marginBottom: 4, fontFamily: "monospace", overflowWrap: "anywhere" }}>{f.example.solution}</div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#15803D" }}>✓ {f.example.answer}</div>
                     </div>
                   )}

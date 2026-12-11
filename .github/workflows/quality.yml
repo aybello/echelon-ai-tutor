@@ -103,7 +103,7 @@ jobs:
       - name: Validate guarded Pennsylvania bank importer transactions
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
-          node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs
+          node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs scripts/us-state-activation-release.test.mjs
       - name: Validate blog binding recovery guards
         run: node --test scripts/blogBindingRecovery.test.mjs
       - name: Verify database TLS hostname, trust and resumed-session behavior

@@ -169,7 +169,9 @@ suite("durable blog with an explicitly disposable database", () => {
     state.frozen = false; await step.fail("fixture_not_approved");
   });
   it("deduplicates existing slugs and recent publications inside the transaction", async () => {
-    await state.db.insert(blogPosts).values(post);
+    // MySQL TIMESTAMP rounds fractional seconds, which can make a fresh fixture appear future-dated.
+    const recentPost = { ...post, publishedAt: new Date(Math.floor(Date.now() / 1000) * 1000) };
+    await state.db.insert(blogPosts).values(recentPost);
     await enqueueWeeklyBlog(NOW); let step = (await claimBlogStep())!; await step.save(approved); step = (await claimBlogStep())!;
     expect(await step.publish(post)).toBe("already_published");
     await state.db.execute(sql`DELETE FROM blog_automation_runs WHERE id = 'weekly-echelon-blog'`);

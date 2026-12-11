@@ -53,24 +53,25 @@
       ],
       "result": { "id": "result", "prompt": "Enter the pipe volume in gallons.",
         "unitOptions": [ { "id": "gal", "label": "gal" }, { "id": "cuft", "label": "cu ft" } ],
-        "expected": "2936.5", "expectedUnitId": "gal", "absoluteTolerance": "2",
-        "explanation": "0.785 x 1 x 500 = 392.5 cu ft; x 7.48 = 2,936.5 gal." }
+        "expected": "2935.9", "expectedUnitId": "gal", "absoluteTolerance": "2",
+        "explanation": "0.785 x 1 x 500 = 392.5 cu ft; x 7.48 = 2,935.9 gal." }
     },
     {
       "id": "uswd-process-main", "revision": "r1", "mode": "build-process",
       "prompt": "Order the steps to return a repaired water main to service safely.",
       "topicId": "process-main-return", "level": "class1",
-      "assumptions": "Fictional main break repair, main isolated and repaired.",
+      "assumptions": "Fictional main isolated and repaired. The approved utility procedure requires preliminary flushing, disinfection, final flushing, then bacteriological clearance before return.",
       "sourceIds": ["epa-sdwa"],
       "configuration": "Scope: from completed repair to back in service.",
       "cards": [
         { "id": "c-flush", "label": "Flush the main" },
         { "id": "c-dis", "label": "Disinfect (chlorinate)" },
+        { "id": "c-final", "label": "Complete final flushing under the utility procedure" },
         { "id": "c-samp", "label": "Collect bacteriological samples" },
         { "id": "c-pass", "label": "Receive passing (absent) results" },
         { "id": "c-serve", "label": "Return to service" } ],
-      "correctOrder": ["c-flush", "c-dis", "c-samp", "c-pass", "c-serve"],
-      "explanation": "Flush debris, disinfect, sample, and only return to service after passing bacteriological results."
+      "correctOrder": ["c-flush", "c-dis", "c-final", "c-samp", "c-pass", "c-serve"],
+      "explanation": "Under the stated utility procedure, flush debris, disinfect, complete final flushing, sample, and return to service only after the required clearance."
     },
     {
       "id": "uswd-error-psi", "revision": "r1", "mode": "find-calculation-error",

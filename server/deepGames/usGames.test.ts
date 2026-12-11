@@ -1,5 +1,5 @@
 /**
- * Guards the US state bank deep-game packages: every inactive us-state bank that
+ * Guards the US state bank deep-game packages: every us-state bank that
  * has a game package must (a) validate against the strict DeepCoursePackage schema
  * with its own courseKey, and (b) cover all five game modes (the four task modes
  * plus an exam-escape-room mission).
@@ -13,14 +13,14 @@ import { validateDeepCoursePackage } from "./schema";
 
 const root = process.cwd();
 const usGameBanks = getAllCourses()
-  .filter(c => c.examFamily === "us-state" && !c.isActive
+  .filter(c => c.examFamily === "us-state"
     && (deepContentCourseKeys as readonly string[]).includes(c.courseKey)
     && existsSync(join(root, "content", "game-content", c.courseKey, "package-1.json")))
   .map(c => c.courseKey);
 
 describe("US deep-game packages", () => {
   it("has game packages for the US bank fleet", () => {
-    expect(usGameBanks.length).toBeGreaterThanOrEqual(90);
+    expect(usGameBanks.length).toBe(93);
   });
 
   it.each(usGameBanks)("%s validates and covers all 5 modes", (courseKey) => {

@@ -36,7 +36,9 @@ describe("individual checkout flow", () => {
     expect(oneTimeCheckout).not.toContain("customer_phone:");
     expect(oneTimeCheckout).not.toContain("phone: z.string().max");
     expect(oneTimeCheckout).toContain('currency: z.literal("cad").optional().default("cad")');
-    expect(oneTimeCheckout).toContain('const currency = "cad" as const;');
+    expect(oneTimeCheckout).toContain("const currency = productCurrency(product);");
+    expect(oneTimeCheckout).toContain("const unitAmount = productUnitAmountCents(product);");
+    expect(oneTimeCheckout).not.toContain("const currency = input.currency");
     expect(oneTimeCheckout).not.toContain('z.enum(["cad", "usd"])');
   });
 

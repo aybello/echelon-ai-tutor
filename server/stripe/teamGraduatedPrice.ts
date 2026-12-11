@@ -7,6 +7,7 @@
  */
 
 import type Stripe from "stripe";
+import { createHash } from "node:crypto";
 import { stripe } from "./stripe";
 import { CATALOGUE_VERSION, getGraduatedStripeTiers, type GraduatedBand } from "../../shared/pricingCatalogue";
 import { type TeamStreamTier, TEAM_STREAM_TIER_LABELS } from "../../shared/teamPricing";
@@ -16,10 +17,15 @@ export function buildLookupKey(
   listPriceCents: number,
   version: string = CATALOGUE_VERSION,
   currency: "cad" | "usd" = "cad",
+  bands?: readonly GraduatedBand[],
 ): string {
   // Currency is part of the key so a USD price can never alias a CAD price that
   // happens to share the same numeric amount.
-  const suffix = currency === "cad" ? "" : `_${currency}`;
+  const currencySuffix = currency === "cad" ? "" : `_${currency}`;
+  const tiers = getGraduatedStripeTiers(listPriceCents, bands);
+  const standard = getGraduatedStripeTiers(listPriceCents);
+  const bandSuffix = JSON.stringify(tiers) === JSON.stringify(standard) ? "" : `_b${createHash("sha256").update(JSON.stringify(tiers)).digest("hex").slice(0, 16)}`;
+  const suffix = currencySuffix + bandSuffix;
   return `echelon_teams_annual_${tier}_${listPriceCents}${suffix}_${version.replace(/-/g, "")}`;
 }
 
@@ -48,7 +54,7 @@ export async function getOrCreateTeamAnnualPrice(
   currency: "cad" | "usd" = "cad",
   bands?: readonly GraduatedBand[],
 ): Promise<string> {
-  const lookupKey = buildLookupKey(tier, listPriceCents, CATALOGUE_VERSION, currency);
+  const lookupKey = buildLookupKey(tier, listPriceCents, CATALOGUE_VERSION, currency, bands);
   const cached = cachedPriceIds.get(lookupKey);
   if (cached) return cached;
 

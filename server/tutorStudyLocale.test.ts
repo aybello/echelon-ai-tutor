@@ -5,6 +5,13 @@ import { buildTutorSystemPrompt } from "./_core/aiTutorPolicy";
 import { sharedUSCourses, matchedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting";
 describe("US shared WPI advisory Tutor locale", () => {
   const course = sharedUSCourses().find(item => item.examFamily === "western" && item.isActive)!;
+  it("keeps ABC practice country-wide without inventing a state", () => {
+    expect(resolveUSStudyContext("abc-water-treatment", null, "US")).toMatchObject({
+      courseKey: "abc-water-treatment", stateCode: null, stateName: null, unitConvention: "us-customary",
+    });
+    expect(resolveUSStudyContext("abc-water-treatment", "CA", "US")).toBeNull();
+    expect(resolveUSStudyContext("ny-water-treatment", null, "US")).toMatchObject({ stateCode: "NY", stateName: "New York" });
+  });
   it("propagates US country and allowlisted state without changing course identity", () => {
     expect(readTutorStudyLocale(course.courseKey, "?country=US&state=CA")).toEqual({ usCountry: "US", usState: "CA" });
     expect(readTutorStudyLocale(course.courseKey, "?country=US&state=invalid")).toEqual({ usCountry: "US" });
