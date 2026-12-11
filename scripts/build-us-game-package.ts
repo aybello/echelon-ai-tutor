@@ -22,9 +22,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sha = (v: unknown) => createHash("sha256").update(canonicalDeepPayload(v), "utf8").digest("hex");
 
 const rawPath = process.argv[2];
-if (!rawPath) { console.error("usage: tsx build-us-game-package.ts <raw.json>"); process.exit(1); }
+const courseKeyOverride = process.argv[3]; // optional: reuse one stream template for many banks
+if (!rawPath) { console.error("usage: tsx build-us-game-package.ts <raw.json> [courseKeyOverride]"); process.exit(1); }
 const raw = JSON.parse(readFileSync(rawPath, "utf8"));
-const { courseKey, version, sources } = raw;
+const { version, sources } = raw;
+const courseKey = courseKeyOverride ?? raw.courseKey;
 // strip sidecar sourceIds off tasks before hashing/validating the task body
 const tasks = raw.tasks.map((t: any) => { const { sourceIds, ...task } = t; return task; });
 const sourceIdsByTask: Record<string, string[]> = {};

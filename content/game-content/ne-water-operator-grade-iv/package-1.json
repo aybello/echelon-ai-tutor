@@ -1,0 +1,376 @@
+{
+ "courseKey": "ne-water-operator-grade-iv",
+ "version": "deep-us-20261211-v1",
+ "tasks": [
+  {
+   "id": "uswd-ladder-psi",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A tank water surface sits 115 ft above a service connection. Find the static pressure in psi.",
+   "topicId": "pressure-head",
+   "level": "class1",
+   "assumptions": "Fictional system: elevation difference 115 ft, no flow, tank vented to atmosphere.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the head-to-pressure formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "psi = head (ft) / 2.31"
+      },
+      {
+       "id": "opt-b",
+       "label": "psi = head (ft) x 2.31"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "1 psi = 2.31 ft of head, so psi = feet divided by 2.31."
+    },
+    {
+     "id": "units",
+     "prompt": "Which input is correct?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Use the 115 ft elevation difference"
+      },
+      {
+       "id": "opt-b",
+       "label": "Use the pipe diameter in inches"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Static pressure depends on the vertical head, 115 ft."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "115 / 2.31"
+      },
+      {
+       "id": "opt-b",
+       "label": "115 x 2.31"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Divide the head by 2.31."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the static pressure in psi.",
+    "unitOptions": [
+     {
+      "id": "psi",
+      "label": "psi"
+     },
+     {
+      "id": "ft",
+      "label": "ft"
+     }
+    ],
+    "expected": "49.8",
+    "expectedUnitId": "psi",
+    "absoluteTolerance": "0.2",
+    "explanation": "115 / 2.31 = 49.8 psi."
+   }
+  },
+  {
+   "id": "uswd-ladder-vol",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the volume in gallons of a 1.0-ft diameter main, 500 ft long.",
+   "topicId": "pipe-volume",
+   "level": "class1",
+   "assumptions": "Fictional main: inside diameter 1.0 ft, length 500 ft, 7.48 gal/cu ft.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the pipe-volume formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Vol = 0.785 x D^2 x L x 7.48"
+      },
+      {
+       "id": "opt-b",
+       "label": "Vol = 0.785 x D x L"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Circular volume uses 0.785 x D^2 x length, times 7.48 for gallons."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units are consistent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Diameter and length in feet"
+      },
+      {
+       "id": "opt-b",
+       "label": "Diameter in inches, length in feet"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Keep diameter and length in feet so cubic feet x 7.48 gives gallons."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "0.785 x 1.0^2 x 500 x 7.48"
+      },
+      {
+       "id": "opt-b",
+       "label": "0.785 x 1.0 x 500"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Square the diameter and include 7.48."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the pipe volume in gallons.",
+    "unitOptions": [
+     {
+      "id": "gal",
+      "label": "gal"
+     },
+     {
+      "id": "cuft",
+      "label": "cu ft"
+     }
+    ],
+    "expected": "2936.5",
+    "expectedUnitId": "gal",
+    "absoluteTolerance": "2",
+    "explanation": "0.785 x 1 x 500 = 392.5 cu ft; x 7.48 = 2,936.5 gal."
+   }
+  },
+  {
+   "id": "uswd-process-main",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the steps to return a repaired water main to service safely.",
+   "topicId": "process-main-return",
+   "level": "class1",
+   "assumptions": "Fictional main break repair, main isolated and repaired.",
+   "configuration": "Scope: from completed repair to back in service.",
+   "cards": [
+    {
+     "id": "c-flush",
+     "label": "Flush the main"
+    },
+    {
+     "id": "c-dis",
+     "label": "Disinfect (chlorinate)"
+    },
+    {
+     "id": "c-samp",
+     "label": "Collect bacteriological samples"
+    },
+    {
+     "id": "c-pass",
+     "label": "Receive passing (absent) results"
+    },
+    {
+     "id": "c-serve",
+     "label": "Return to service"
+    }
+   ],
+   "correctOrder": [
+    "c-flush",
+    "c-dis",
+    "c-samp",
+    "c-pass",
+    "c-serve"
+   ],
+   "explanation": "Flush debris, disinfect, sample, and only return to service after passing bacteriological results."
+  },
+  {
+   "id": "uswd-error-psi",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator converts 92.4 ft of head to psi. Find the first wrong line.",
+   "topicId": "pressure-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct answer is 40 psi.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: psi = head / 2.31"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 92.4 / 2.31"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 42 psi"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 92.4 / 2.31 = 40 psi",
+   "explanation": "Setup is correct; 92.4 / 2.31 = 40, not 42, so Line 3 is the first error."
+  },
+  {
+   "id": "uswd-evidence-lowpress",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "Customers in one zone report low pressure while the tank level is normal. Diagnose the likely cause.",
+   "topicId": "distribution-low-pressure",
+   "level": "class1",
+   "assumptions": "Fictional distribution zone; data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-tank",
+     "label": "Storage tank level is normal"
+    },
+    {
+     "id": "ev-zone",
+     "label": "Low pressure limited to one pressure zone"
+    },
+    {
+     "id": "ev-valve",
+     "label": "A recent valve exercise occurred on the feeder main"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the most likely cause?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "A partially closed valve on the feeder main"
+     },
+     {
+      "id": "opt-b",
+      "label": "System-wide supply failure"
+     },
+     {
+      "id": "opt-c",
+      "label": "Tank overflow"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "Normal tank level plus localized low pressure after valve work points to a valve left partly closed, throttling that zone."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which check confirms it?",
+    "options": [
+     {
+      "id": "clue-valve",
+      "label": "Verify the feeder-main valve is fully open"
+     },
+     {
+      "id": "clue-tank",
+      "label": "Inspect the tank for a leak"
+     }
+    ],
+    "correctOptionId": "clue-valve",
+    "explanation": "Confirm the recently exercised valve position; opening it should restore pressure."
+   },
+   "clueText": {
+    "clue-valve": "The feeder valve was found several turns from fully open; opening it restored zone pressure.",
+    "clue-tank": "The tank is full and not leaking, so storage is not the cause."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "uswd-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Distribution Math & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "uswd-ladder-psi",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswd-evidence-lowpress",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-sdwa",
+   "title": "US EPA Safe Drinking Water Act distribution concepts (40 CFR 141)",
+   "locator": "https://www.epa.gov/sdwa"
+  },
+  {
+   "id": "op-math",
+   "title": "General water distribution operator math (US customary)",
+   "locator": "Standard set: psi = head/2.31; pipe volume = 0.785 x D^2 x L x 7.48"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-11T02:04:21Z",
+  "packageSha256": "69d0a58e5dacfd8add5efbc125fa5283c67e5bb687b3e9bb2a659549a11ff5d1",
+  "taskReceipts": [
+   {
+    "taskId": "uswd-ladder-psi",
+    "revision": "r1",
+    "sha256": "34b77f5dbbabfcfa0bad6a53a12d9a26a13836d7a00cecccd95bca574f6d6c1c",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswd-ladder-vol",
+    "revision": "r1",
+    "sha256": "5486029bc97df466392ed25b8ff0bf014c6521ea71bcf2c09190fa8f22543b5c",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswd-process-main",
+    "revision": "r1",
+    "sha256": "37bd86ca02a214a47d3fd58746de317ddba0bb7f0f5f2ebd949dd2c56d772095",
+    "sourceIds": [
+     "epa-sdwa"
+    ]
+   },
+   {
+    "taskId": "uswd-error-psi",
+    "revision": "r1",
+    "sha256": "60f297ef6bfdc2c80bc0a405cd2594e33c9556cd3418f3c1e2b5ff0170354289",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswd-evidence-lowpress",
+    "revision": "r1",
+    "sha256": "0c943b9fb6c0ac2fcb8ad5139a6102f53cb53ac34cf03fda95a717b85b6ea87c",
+    "sourceIds": [
+     "epa-sdwa"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "uswd-escape",
+    "revision": "r1",
+    "sha256": "49f995e4e217573e4e5198b44f070423dc4981db33979eb8ebc8a5bb8db4a0df"
+   }
+  ]
+ }
+}
