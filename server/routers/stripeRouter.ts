@@ -5,7 +5,7 @@ import { TRPCError } from "@trpc/server";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { resolveAccess, resolveAccessByEmail, normalizeEmail, resolveEntitlementsByEmail } from "../_core/access";
 import { stripe } from "../stripe/stripe";
-import { ALL_PRODUCTS, getAllUnlockedExamTypes, PRODUCT_STUDY_PATHS } from "../stripe/products";
+import { ALL_PRODUCTS, INDIVIDUAL_PRODUCTS, getAllUnlockedExamTypes, PRODUCT_STUDY_PATHS, productCurrency, productUnitAmountCents } from "../stripe/products";
 import {
   getAllSubscriptionExamTypes,
   TEAM_BASE_PRICE,
@@ -19,6 +19,8 @@ import {
   getTeamVolumeTier,
   getTeamBasePriceCents,
   getTeamTotalPriceCents,
+  teamRegionCurrency,
+  teamBandsForRegion,
   TEAM_STREAM_TIER_LABELS as SHARED_TIER_LABELS,
 } from "../../shared/teamPricing";
 import { CATALOGUE_VERSION } from "../../shared/pricingCatalogue";
@@ -44,15 +46,21 @@ import {
   getCommercialAvailability,
   ORGANIZATION_COMMERCE_ENABLED,
   ORGANIZATION_COMMERCE_HOLD_MESSAGE,
+  US_TEAM_COMMERCE_ENABLED,
+  US_TEAM_COMMERCE_HOLD_MESSAGE,
 } from "../commercialAvailability";
 
 export const stripeRouter = router({
   createHiringCheckout: publicProcedure
     .input(z.object({ orgId: z.number().int().positive() }).strict())
     .mutation(async ({ ctx, input }) => createHiringCheckout(ctx, input.orgId)),
-  /** Return all products with prices for the Pricing page */
+  /**
+   * Return the publicly offered CAD catalogue for the Pricing page. US state
+   * banks (sold in USD) are deliberately excluded here — they are not part of
+   * the public CAD offer set and are surfaced only once released.
+   */
   getProducts: publicProcedure.query(() => {
-    return ALL_PRODUCTS.map(p => ({
+    return INDIVIDUAL_PRODUCTS.map(p => ({
       key: p.key,
       name: p.name,
       description: p.description,
@@ -133,8 +141,10 @@ export const stripeRouter = router({
       const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
 
       const userEmail = ctx.user?.email ?? input.email;
-      const currency = "cad" as const;
-      const unitAmount = product.priceCAD;
+      // Charge currency is governed by the product's native currency (the CAD
+      // catalogue stays CAD; US state banks are USD), never by client input.
+      const currency = productCurrency(product);
+      const unitAmount = productUnitAmountCents(product);
 
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
@@ -577,9 +587,11 @@ export const stripeRouter = router({
   createTeamCheckout: publicProcedure
     .input(z.object({
       orgName: z.string().min(2).max(200),
-      province: z.enum(["ontario", "western", "nova-scotia"]),
+      province: z.enum(["ontario", "western", "nova-scotia", "united-states"]),
       tier: z.enum(["stream-water", "stream-wastewater", "stream-water-dist", "stream-wastewater-coll", "all-access"]).default("all-access"),
-      seats: z.number().int().min(5).max(500),
+      // Floor is 2 to allow US micro-teams; Canadian regions keep the 5-seat
+      // minimum, enforced in the handler below.
+      seats: z.number().int().min(2).max(500),
       managerEmail: z.string().email(),
       analyticsContext: z.object({
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
@@ -595,12 +607,32 @@ export const stripeRouter = router({
           message: ORGANIZATION_COMMERCE_HOLD_MESSAGE,
         });
       }
+      // US team plans are priced and plumbed but held until the US banks are
+      // activated and US-team fulfilment is in place.
+      if (input.province === "united-states" && !US_TEAM_COMMERCE_ENABLED) {
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message: US_TEAM_COMMERCE_HOLD_MESSAGE,
+        });
+      }
+      // Canadian regions keep the 5-seat minimum; only US micro-teams go to 2.
+      if (input.province !== "united-states" && input.seats < 5) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Annual Teams plans require 5 to 500 operator licences.",
+        });
+      }
       const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
 
+      // Charge currency and volume bands follow the team region (USD + deeper
+      // enterprise bands for US; CAD + national bands otherwise).
+      const teamCurrency = teamRegionCurrency(input.province);
       // Graduated volume pricing: Stripe applies the band arithmetic itself
       const priceId = await getOrCreateTeamAnnualPrice(
         input.tier as TeamStreamTier,
         getTeamBasePriceCents(input.province, input.tier as TeamStreamTier),
+        teamCurrency,
+        teamBandsForRegion(input.province),
       );
 
       const expectedTotalCents = getTeamTotalPriceCents(

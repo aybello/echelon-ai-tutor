@@ -1,0 +1,314 @@
+{
+ "Safety Data Sheets and hazard communication": {
+  "title": "Safety Data Sheets and hazard communication",
+  "intro": "This module covers how to read supplier labels and find information in a Safety Data Sheet (SDS). Operators use these sources to understand hazard severity, identify recommended eye protection, and check whether products may react dangerously with each other.",
+  "keyPoints": [
+   {
+    "heading": "Label and SDS roles",
+    "body": "A supplier label uses a signal word to flag relative hazard severity. The product’s SDS provides more detail, including protective equipment guidance and information about hazardous reactions."
+   },
+   {
+    "heading": "Eye protection",
+    "body": "Look in the SDS section called Exposure Controls/Personal Protection for the supplier’s eye protection recommendations. Use the SDS for the specific product rather than assuming that similar cleaners call for the same protection."
+   },
+   {
+    "heading": "Danger versus Warning",
+    "body": "Danger indicates a more severe hazard category than Warning. Neither signal word tells you how much product is present or how concentrated it is."
+   },
+   {
+    "heading": "Chemical compatibility",
+    "body": "Use the Stability and Reactivity section of the SDS to check for incompatible materials when evaluating shared storage. This section also describes hazardous reactions that may occur."
+   }
+  ],
+  "examTips": [
+   "For recommended eye protection, look under Exposure Controls/Personal Protection.",
+   "Read Danger as a severity cue, not a concentration cue.",
+   "For incompatible materials or hazardous reactions, choose Stability and Reactivity."
+  ]
+ },
+ "Cross connections": {
+  "title": "Cross connections",
+  "intro": "A cross-connection is a path through which nonpotable water or chemicals can enter drinking water piping if flow reverses. Operators need to recognize these paths, understand what causes backflow, and know which protective measures fit the situation.",
+  "keyPoints": [
+   {
+    "heading": "Recognize contamination paths",
+    "body": "A supply outlet submerged in cleaning solution or a connected hose left in dirty water can provide a path into drinking water piping. When a property's use changes, review the new equipment and its drinking water connections for potential cross-connections."
+   },
+   {
+    "heading": "Distinguish backflow causes",
+    "body": "Backsiphonage can occur when supply pressure falls below atmospheric pressure and draws liquid through a cross-connection. Backpressure can occur when customer-side pressure, such as pressure from a process pump, exceeds supply pressure and forces liquid backward."
+   },
+   {
+    "heading": "Identify air gap reference points",
+    "body": "An air gap is the vertical separation between the supply outlet and the receiving tank's flood-level rim. Use the rim rather than the normal water level because the liquid can rise above its usual level."
+   },
+   {
+    "heading": "Protect hose connections",
+    "body": "A hose connection vacuum breaker protects against backsiphonage at a faucet. It admits air when supply pressure drops, interrupting the siphon that could pull contaminated liquid through a submerged hose."
+   },
+   {
+    "heading": "Know atmospheric vacuum breaker limits",
+    "body": "An atmospheric vacuum breaker belongs downstream of the last control valve so it can depressurize between uses. It is not designed for continuous pressure or for a downstream shutoff that can keep it pressurized."
+   }
+  ],
+  "examTips": [
+   "Distinguish supply pressure below atmospheric pressure from customer-side pressure above supply pressure.",
+   "For an air gap, look for the flood-level rim, not the normal water surface.",
+   "For an atmospheric vacuum breaker, rule out layouts with a downstream shutoff."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module explains how chlorination helps prevent waterborne illness and why its effectiveness can vary. It also covers chlorine gas behavior, hypochlorite feed and storage, and basic calculations for chlorine feed and demand.",
+  "keyPoints": [
+   {
+    "heading": "Purpose and limits",
+    "body": "After a main repair, chlorination reduces infection risk by inactivating many microorganisms that may have entered the pipe. Cryptosporidium oocysts are especially resistant to routine chlorination, so a measurable residual does not establish that they were inactivated."
+   },
+   {
+    "heading": "pH and free chlorine",
+    "body": "As pH rises, a larger share of free chlorine is present as hypochlorite ion rather than hypochlorous acid. Hypochlorite ion is less effective against many microorganisms, so disinfection can be slower even at the same free chlorine residual and temperature."
+   },
+   {
+    "heading": "Chlorine gas behavior",
+    "body": "Chlorine gas is heavier than air. Where air movement is limited, it tends to accumulate near the floor and in other low areas."
+   },
+   {
+    "heading": "Hypochlorite feed and storage",
+    "body": "A chemical metering pump feeds sodium hypochlorite solution at a controlled, adjustable rate against main pressure. Heat and sunlight speed the loss of solution strength, so cool storage out of direct sunlight helps preserve it."
+   },
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "Dose is the amount of chlorine applied, while residual is the amount measured after the contact period. The difference is the chlorine demand for that period. Use the applied dose, not the residual, to calculate the chlorine feed in pounds per day."
+   }
+  ],
+  "examTips": [
+   "When pH rises, expect a greater share of free chlorine to be hypochlorite ion.",
+   "For demand, subtract the residual from the applied dose and report the result in mg/L.",
+   "For a feed-rate calculation, check that flow is in MGD and round only the final result."
+  ],
+  "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34; chlorine demand (mg/L) = applied dose (mg/L) − residual (mg/L) after the contact period."
+ },
+ "Distribution": {
+  "title": "Distribution",
+  "intro": "This module covers service complaints, hydrants, valves, meters, pressure, and flow. Knowing how these parts and measurements fit together helps operators narrow down problems and keep system maps accurate.",
+  "keyPoints": [
+   {
+    "heading": "Service complaints and isolation",
+    "body": "Find out which fixtures have weak flow before assuming the street main is at fault. One affected fixture suggests a local issue, while several may point to the building supply or the distribution system. A curb stop isolates one customer's service line without taking the street main out of service."
+   },
+   {
+    "heading": "Hydrants and firefighting",
+    "body": "A hydrant's primary purpose is to give firefighters access to water from the distribution system. In a dry-barrel hydrant, the main valve below the barrel controls whether water enters it."
+   },
+   {
+    "heading": "Static pressure",
+    "body": "Static pressure is the pressure at a given point when water is not flowing. An open test valve keeps the gauge connected to the main, so the gauge reflects pressure at that test point."
+   },
+   {
+    "heading": "Valve records",
+    "body": "When a buried isolation valve is found somewhere other than its mapped location, report its verified position and identifying number. The number ties the field location to the correct valve record."
+   },
+   {
+    "heading": "Metering and average flow",
+    "body": "A positive-displacement meter measures total volume by counting repeated fills of a chamber of known size. A timed collection measures average flow by comparing the volume collected with the elapsed time."
+   }
+  ],
+  "examTips": [
+   "Distinguish a curb stop on a service line from an isolation valve on a main.",
+   "Look for a no-flow condition, not just a steady gauge reading, to identify static pressure.",
+   "Convert seconds to minutes before calculating gpm, and round only the final result."
+  ],
+  "formulaHint": "Average flow (gpm) = collected volume (gal) ÷ elapsed time (min); elapsed time (min) = whole minutes + seconds ÷ 60."
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers basic water chemistry, instrument readings, flow in pipes, pump efficiency, and chemical dosing. These fundamentals help operators interpret readings and calculate how much active chemical a system uses each day.",
+  "keyPoints": [
+   {
+    "heading": "pH and chemical symbols",
+    "body": "A pH below 7 is acidic, and a pH above 7 is basic. Na stands for sodium; N stands for nitrogen."
+   },
+   {
+    "heading": "Flow, volume, and pressure",
+    "body": "A reading in gpm tells you how fast water is passing through a meter. A totalizer adds up the volume that has passed, in gallons. A gauge reading in psi tells you the pressure at the gauge, not the water velocity."
+   },
+   {
+    "heading": "Pipe area and velocity",
+    "body": "At steady flow in a full pipe with no branches between sections, the same volume per minute passes through both sections. The average velocity is higher in the section with the smaller cross-sectional area."
+   },
+   {
+    "heading": "Pump efficiency",
+    "body": "Pump efficiency compares useful water horsepower with shaft input horsepower. At the same flow and total head, the pump that needs less shaft power is more efficient."
+   },
+   {
+    "heading": "Applied dose and daily use",
+    "body": "The applied dose in mg/L is the mass of chemical added per liter of water. The residual is what remains after contact. To find daily active chemical use in lb/day, multiply the flow in MGD by the applied dose in mg/L and by 8.34."
+   }
+  ],
+  "examTips": [
+   "Check the units first: gpm is flow rate, gallons are volume, and psi is pressure.",
+   "Compare shaft input power only after confirming that both pumps deliver the same flow and head.",
+   "Use the applied dose, not the residual, for chemical-use calculations and round only the final result."
+  ],
+  "formulaHint": "Active chemical (lb/day) = flow (MGD) × dose (mg/L) × 8.34; flow (ft³/s) = area (ft²) × average velocity (ft/s); pump efficiency (%) = 100 × water horsepower ÷ shaft input horsepower."
+ },
+ "Mechanical systems": {
+  "title": "Mechanical systems",
+  "intro": "This module covers how liquid and dry chemical feeders control delivery and how operators verify the actual feed rate. It also explains common causes of low chemical delivery and how to calculate the water horsepower a pump delivers.",
+  "keyPoints": [
+   {
+    "heading": "Liquid and dry feeders",
+    "body": "A diaphragm metering pump delivers small, adjustable volumes of liquid and can feed against water line pressure if rated for it. A screw feeder moves dry chemical out of a hopper, and changing the screw speed changes how much material it delivers per unit of time."
+   },
+   {
+    "heading": "Actual feed rate and solution strength",
+    "body": "A stroke setting does not confirm actual delivery; the volume of solution used over a measured time does. If solution strength changes while water flow and target dose stay the same, review the feed setting because each gallon may now contain a different mass of active chemical."
+   },
+   {
+    "heading": "Injection check valves and restrictions",
+    "body": "An injection check valve lets chemical solution enter the water line and blocks reverse flow toward the feeder. A restricted injection fitting can raise pressure in the feeder discharge line and reduce delivery even when the feeder draws normally from its tank."
+   },
+   {
+    "heading": "Air in the pump head",
+    "body": "Running a solution tank dry can trap air in a diaphragm pump head. After the tank is refilled, the motor may still run without delivering solution because the diaphragm compresses the trapped air instead of moving a full stroke of liquid."
+   },
+   {
+    "heading": "Water horsepower",
+    "body": "Water horsepower is the power the pump transfers to the water. Multiply flow in gallons per minute by total dynamic head in feet and divide by 3,960."
+   }
+  ],
+  "examTips": [
+   "Use timed solution use, not the stroke display, to find actual feed rate.",
+   "Distinguish loss of delivery after an empty tank from reduced delivery with rising discharge pressure.",
+   "Use total dynamic head in the horsepower calculation and round only the final result."
+  ],
+  "formulaHint": "Solution feed rate (gal/min) = solution volume used (gal) ÷ elapsed time (min); water horsepower (hp) = flow (gpm) × total dynamic head (ft) ÷ 3,960."
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "This module explains which distribution assignments New Mexico DS1 certification covers and how operators qualify, apply, and renew. It also covers how to count qualifying experience and determine whether training credits fall within the renewal window.",
+  "keyPoints": [
+   {
+    "heading": "DS1 coverage",
+    "body": "For systems distributing unchlorinated groundwater, DS1 covers populations of 501 to 5,000. It also covers lower population categories."
+   },
+   {
+    "heading": "Certifying program",
+    "body": "The New Mexico Environment Department’s Utility Operator Certification Program administers 20.7.4 NMAC under the Utility Operators Certification Act. Direct questions about how the certification rules apply to that program."
+   },
+   {
+    "heading": "Application and passing score",
+    "body": "Applicants must meet age, education, and experience requirements and earn 10 training credits in the required knowledge areas. Apply online and pay the nonrefundable exam fee. Passing requires 70 correct answers on the 100-question exam."
+   },
+   {
+    "heading": "Crediting experience",
+    "body": "DS1 requires one year of credited operator experience. An applicant without a high school diploma or GED may substitute an additional year of qualifying experience for the education requirement. Qualifying full-time laboratory work counts at 25 percent, so 12 months of lab work plus six months of actual public water supply operator work yields nine credited months."
+   },
+   {
+    "heading": "Renewal training window",
+    "body": "DS1 certification renews every three years. Required training credits must be earned during the three years before the renewal application is due."
+   }
+  ],
+  "examTips": [
+   "Check both the water source and the population served when matching an assignment to DS1.",
+   "Convert lab time to credited months before comparing the total with the one-year requirement.",
+   "Count back three years from the renewal application due date to identify the training window."
+  ],
+  "formulaHint": "Credited experience (months) = actual operator work (months) + 0.25 × qualifying full-time lab work (months); exam score (%) = correct answers ÷ total questions × 100."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical identification, splash protection, chemical storage, and confined-space hazards. Operators use these concepts to avoid chemical exposure and recognize when a vault emergency requires a designated rescue service.",
+  "keyPoints": [
+   {
+    "heading": "Unknown chemicals",
+    "body": "Keep unlabeled liquids out of use until their identity and hazards are verified. Appearance, smell, and proximity to a feeder do not establish what a container holds."
+   },
+   {
+    "heading": "Chemical splash protection",
+    "body": "Look in the Safety Data Sheet's exposure controls and personal protection section for recommended glove materials. When a splash could reach both the eyes and face, chemical splash goggles protect the eyes and a face shield adds facial coverage without replacing the goggles."
+   },
+   {
+    "heading": "Incompatible chemicals",
+    "body": "Keep sodium hypochlorite and acidic cleaners in separate containment trays. If leaks mix in a shared tray, the reaction can release toxic chlorine gas."
+   },
+   {
+    "heading": "Vault classification and air readings",
+    "body": "A vault large enough to enter, with restricted access and no design for continuous occupancy, is a confined space. The potential for a hazardous atmosphere makes it permit-required. Gas concentrations can change with depth, so a normal hatch reading does not establish conditions below, and normal oxygen does not rule out toxic gases."
+   },
+   {
+    "heading": "Confined-space rescue",
+    "body": "If a coworker collapses in a permit-required space, summon the designated confined-space rescue service. Do not attempt entry rescue without the required training and equipment; the same hazard can overcome a would-be rescuer."
+   }
+  ],
+  "examTips": [
+   "Look for verified identification, not clues about what an unlabeled liquid might be.",
+   "Distinguish eye protection from face coverage when choosing splash PPE.",
+   "Base permit-required status on the hazard, not on the ladder or the valve's function."
+  ]
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Distribution tanks make up the difference when customer demand exceeds pump output. This module covers how operators recognize tank types, protect stored water, improve turnover, and calculate the volume released as the water level falls.",
+  "keyPoints": [
+   {
+    "heading": "Peak demand and turnover",
+    "body": "During peak demand, storage supplies what the pump cannot deliver, and the tank can refill when demand falls. A tank that stays nearly full exchanges little water. Increasing the water-level drop between pump cycles improves turnover without using required reserves."
+   },
+   {
+    "heading": "Standpipe or elevated tank",
+    "body": "A standpipe is a tall tank whose water-holding shell rests on a ground-level foundation. A tower-style elevated tank has legs or other supports that hold a separate water vessel above ground."
+   },
+   {
+    "heading": "Roof vents and hatch seals",
+    "body": "The roof vent admits air as the water level falls, and its screen helps exclude insects and debris. Ponded water against a hatch flange does not by itself show an entry path, but a split gasket can leave a gap for rainwater to seep through."
+   },
+   {
+    "heading": "Sacrificial anodes",
+    "body": "Sacrificial anodes corrode instead of the tank steel. Nearly consumed anodes need replacement to maintain corrosion protection."
+   },
+   {
+    "heading": "Water quality after repairs",
+    "body": "Interior repairs can introduce microorganisms even in a groundwater system that normally operates without chlorine. Before returning the tank to service, disinfect it and verify bacteriological water quality; clear-looking water is not proof of microbiological safety."
+   }
+  ],
+  "examTips": [
+   "Distinguish the pump's contribution from the extra flow supplied by storage.",
+   "Look for a break in the hatch seal, not just ponded water nearby, when identifying a rainwater entry path.",
+   "Use the difference between the starting and ending water depths, and round only the final gallon result."
+  ],
+  "formulaHint": "For a vertical cylindrical tank: gallons released = 0.785 × [inside diameter (ft)]² × water-depth drop (ft) × 7.48 gal/cu ft."
+ },
+ "Water characteristics": {
+  "title": "Water characteristics",
+  "intro": "This module covers physical, chemical, and microbiological characteristics of drinking water, along with aesthetic changes customers may notice. Knowing what each result can and cannot tell you helps you interpret reports and recognize when follow-up is needed.",
+  "keyPoints": [
+   {
+    "heading": "Physical characteristics",
+    "body": "Temperature describes the physical condition of water. Turbidity indicates how much light suspended material scatters, but it cannot tell you what the material is."
+   },
+   {
+    "heading": "Hardness and pH",
+    "body": "Dissolved calcium and magnesium account for most water hardness. Hard water takes more soap to lather and can leave mineral deposits when heated. A lower pH means the water is more acidic, not that it is harder or more turbid."
+   },
+   {
+    "heading": "Chemical results and units",
+    "body": "Alkalinity and chloride are chemical characteristics. When chloride is reported in mg/L, the value gives the mass of chloride in milligrams per liter of water."
+   },
+   {
+    "heading": "Odor complaints",
+    "body": "An odor complaint flags a change in how the water smells and can help guide an investigation. Odor alone does not reveal the cause or show whether the water is safe."
+   },
+   {
+    "heading": "Total coliform",
+    "body": "Total coliform is a microbiological indicator used to assess sanitary conditions. A positive result calls for follow-up but does not by itself prove that pathogens or fecal material are present."
+   }
+  ],
+  "examTips": [
+   "Match poor soap lather and mineral scale to hardness, not pH.",
+   "Read mg/L as mass per volume, not total mass.",
+   "Separate what a result indicates from what it actually proves."
+  ]
+ }
+}

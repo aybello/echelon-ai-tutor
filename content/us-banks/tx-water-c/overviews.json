@@ -1,0 +1,252 @@
+{
+ "Rules, licensing and records": {
+  "title": "Rules, licensing and records",
+  "intro": "This module covers who sets and enforces drinking water standards in Texas, how systems inform customers, and what records support licensing and disinfection. Operators need to distinguish enforceable requirements from guidelines and know what each report or log documents.",
+  "keyPoints": [
+   {
+    "heading": "Federal rules and Texas primacy",
+    "body": "The U.S. Environmental Protection Agency (EPA) sets federal primary drinking water regulations, including enforceable maximum contaminant levels (MCLs) and treatment techniques. Under state primacy, the Texas Commission on Environmental Quality (TCEQ) has primary responsibility for enforcing those standards in Texas."
+   },
+   {
+    "heading": "Secondary standards",
+    "body": "Federal secondary standards address aesthetic qualities such as taste, odor, and appearance. They are non-enforceable federal guidelines, not primary drinking water requirements."
+   },
+   {
+    "heading": "Reports and public notices",
+    "body": "A community water system provides customers with an annual Consumer Confidence Report that summarizes drinking water quality. Required public notices are tiered by urgency: situations that call for a faster public response require more prompt notice."
+   },
+   {
+    "heading": "Field-specific experience",
+    "body": "Texas Class C and Class B public water applicants must have at least half of their experience in the field for which they seek a license. For a Class C groundwater applicant, that means at least half must be groundwater experience."
+   },
+   {
+    "heading": "Disinfection records",
+    "body": "A surface water plant's disinfection log should retain both disinfectant concentration and contact time to document the basis for CT. Recording only one of those values does not show how CT was determined."
+   }
+  ],
+  "examTips": [
+   "Look for the verb: EPA sets federal primary standards; TCEQ enforces them in Texas.",
+   "Distinguish the annual customer report from a required notice whose timing depends on urgency.",
+   "Sort experience by field before checking whether at least half matches the license sought."
+  ],
+  "formulaHint": "CT (mg·min/L) = disinfectant concentration (mg/L) × contact time (min)."
+ },
+ "Safety and operator responsibilities": {
+  "title": "Safety and operator responsibilities",
+  "intro": "This module covers chemical safety, workplace hazards, shift handoffs, and access to restricted areas. Operators protect themselves and others by controlling immediate hazards and making sure unresolved issues are reported or passed to the next shift.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazards and protection",
+    "body": "Use the safety data sheet (SDS) to review a chemical’s hazards, protective measures, and first-aid guidance. When the hazard assessment calls for splash goggles and a face shield, wear both: goggles protect the eyes, and the shield adds face protection."
+   },
+   {
+    "heading": "Clear access and walking surfaces",
+    "body": "Keep emergency eyewash access open by moving stored items to designated storage. For a known potable-water leak in a walkway, guard the wet area and remove the water to control the slip hazard. Logging the leak does not make the walkway safe."
+   },
+   {
+    "heading": "Near-miss reporting",
+    "body": "Report a near miss through the site’s safety reporting system even if no one was hurt and nothing was damaged. A close call can reveal a hazard before it causes an injury."
+   },
+   {
+    "heading": "Shift handoff",
+    "body": "Tell the incoming operator which alarm is out of service and which temporary checks must continue. Knowing about the outage is not enough if the next operator does not know what to monitor in its place."
+   },
+   {
+    "heading": "Restricted access",
+    "body": "Verify a visitor’s identity and confirm authorization under site procedures before allowing entry to a restricted room. A contractor vest or badge alone does not establish permission to enter."
+   }
+  ],
+  "examTips": [
+   "Choose the SDS for chemical hazards and first-aid information.",
+   "Distinguish immediate hazard control from maintenance documentation.",
+   "For an alarm outage, look for a handoff that covers both alarm status and interim checks."
+  ]
+ },
+ "Source water and general water quality": {
+  "title": "Source water and general water quality",
+  "intro": "This module covers how runoff can affect wells and reservoirs and what common water-quality readings reveal. Operators use these clues to distinguish possible contamination from issues such as mineral deposits or salty taste.",
+  "keyPoints": [
+   {
+    "heading": "Runoff and source protection",
+    "body": "Ground that slopes away from a well casing helps keep surface runoff from reaching potential entry points at the wellhead. At a reservoir, storm runoff can carry eroded soil through tributaries and increase raw-water turbidity."
+   },
+   {
+    "heading": "Turbidity and cloudiness",
+    "body": "Turbidity tracks how much light is scattered by particles suspended in water. At a surface water intake, raw-water turbidity is the routine reading used to track this type of cloudiness."
+   },
+   {
+    "heading": "Hardness and pH",
+    "body": "Calcium and magnesium hardness can explain chalky mineral scale, especially where water is heated. A lower pH means the water is more acidic, but pH alone does not tell you its hardness, turbidity, or chloride concentration."
+   },
+   {
+    "heading": "E. coli as an indicator",
+    "body": "Detecting E. coli in untreated well water points to possible fecal contamination. The result warrants investigation but does not identify how the contamination reached the well."
+   },
+   {
+    "heading": "Chloride and taste",
+    "body": "Chloride can contribute to a salty taste. The federal secondary drinking water standard for chloride is a non-enforceable guideline for aesthetic quality."
+   }
+  ],
+  "examTips": [
+   "For wellhead runoff protection, look at which way the ground slopes.",
+   "Match cloudiness to turbidity, chalky scale to hardness, and salty taste to chloride.",
+   "Use pH to compare acidity, not to infer other water-quality measurements."
+  ]
+ },
+ "Groundwater systems": {
+  "title": "Groundwater systems",
+  "intro": "This module covers how wells are protected, how pumping changes water levels, and how valves and pressure tanks support water delivery. It also explains where to sample untreated well water, how to interpret chlorine demand and calculate feed, and who enforces federal drinking water rules in Texas.",
+  "keyPoints": [
+   {
+    "heading": "Well protection and drawdown",
+    "body": "Grout fills the gap between the casing and the borehole wall, blocking a route for shallow contamination to reach the aquifer. Drawdown is the distance the water level falls from its static level to its pumping level at the observed pumping rate."
+   },
+   {
+    "heading": "Flow and pressure control",
+    "body": "A discharge check valve allows flow away from the well and closes when flow tends to reverse after the pump stops. In a hydropneumatic tank, compressed air expands to push stored water into the system during brief demands while the pump is off. The pump restarts when pressure reaches the cut-in setting."
+   },
+   {
+    "heading": "Untreated well sampling",
+    "body": "A dedicated discharge tap ahead of treatment and blending represents the output of an individual well. Sampling there while the well is producing captures its water before treatment changes it or another source mixes with it."
+   },
+   {
+    "heading": "Chlorine demand and feed",
+    "body": "Chlorine demand is the applied dose minus the residual after the specified contact time. At equal doses and contact times under comparable conditions, a lower residual means greater demand. To calculate chlorine applied in pounds per day, use the dose, not the residual."
+   },
+   {
+    "heading": "Drinking water primacy",
+    "body": "The U.S. Environmental Protection Agency sets federal primary drinking water regulations. The Texas Commission on Environmental Quality generally enforces those regulations in Texas as the state's primacy agency."
+   }
+  ],
+  "examTips": [
+   "For levels reported as depths from the same reference point, subtract static depth from pumping depth.",
+   "When dose and contact time are equal and conditions are comparable, pair the lower residual with the higher demand.",
+   "Use flow in MGD and dose in mg/L for the 8.34 factor, and round only the final result."
+  ],
+  "formulaHint": "Drawdown (ft) = pumping depth − static depth, measured from the same reference point; chlorine demand (mg/L) = dose − residual; chlorine applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Surface water treatment": {
+  "title": "Surface water treatment",
+  "intro": "This module covers how a conventional surface water plant forms floc, removes particles, and evaluates disinfection. Operators need to know what each stage does, where to sample blended filter effluent, and how to calculate CT and chemical feed rates.",
+  "keyPoints": [
+   {
+    "heading": "Coagulation and flocculation",
+    "body": "Rapid mixing disperses the coagulant, which destabilizes fine suspended particles. Gentle mixing during flocculation brings those particles into contact so they form larger floc without excessive breakup."
+   },
+   {
+    "heading": "Sedimentation and filtration",
+    "body": "Sedimentation uses gravity to settle floc and reduce the solids load on the filters. Granular filters capture particles that remain in the clarified water."
+   },
+   {
+    "heading": "Combined filter effluent",
+    "body": "Combined filter effluent is the blended discharge from the filters in service. A turbidity sample from the common filter outlet header before the clearwell represents that blend, not the performance of an individual filter."
+   },
+   {
+    "heading": "CT and log reduction",
+    "body": "CT is the product of disinfectant concentration and effective contact time. If concentration stays constant, a shorter effective contact time lowers CT. A 3-log Giardia treatment objective means 99.9% removal or inactivation, leaving one-thousandth of the starting amount."
+   },
+   {
+    "heading": "Chemical feed rate",
+    "body": "Convert a dose in mg/L and a flow in MGD to a feed rate in lb/day using the factor 8.34. Keep the intermediate values unrounded and round the final answer as directed."
+   }
+  ],
+  "examTips": [
+   "Distinguish particle destabilization in coagulation from floc growth in flocculation.",
+   "For combined effluent turbidity, choose the outlet where the filter flows merge.",
+   "Use effective contact time in CT calculations."
+  ],
+  "formulaHint": "Feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34; CT (mg·min/L) = disinfectant concentration (mg/L) × effective contact time (min)."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "Storage helps meet demand when pumps cannot deliver enough water on their own, and elevation affects pressure across a distribution zone. Operators need to understand how valves control flow, how tank vents are protected, and what sample taps and meters can reveal.",
+  "keyPoints": [
+   {
+    "heading": "Elevation and static pressure",
+    "body": "With little or no flow, friction loss is small. Within the same pressure zone, a higher hydrant has less vertical distance below the water surface and therefore lower static pressure."
+   },
+   {
+    "heading": "Storage and reserve",
+    "body": "When demand exceeds pump delivery, the tank makes up the difference and its level falls even while the pumps run. To find the time until reserve at a steady draw with no inflow, count only the gallons above reserve."
+   },
+   {
+    "heading": "Check valves and isolation valves",
+    "body": "A discharge check valve closes when flow starts to reverse, preventing backward flow through an idle booster pump. Main isolation valve locations determine which feeds to a damaged segment can be shut off and which nearby mains can stay in service."
+   },
+   {
+    "heading": "Tank vents and sample taps",
+    "body": "A vent lets air move as the tank level changes, while its screen keeps out insects and debris. For a bacteriological sample that represents the main, use a designated tap fed directly from it to minimize the influence of building plumbing."
+   },
+   {
+    "heading": "What forward meter flow means",
+    "body": "Forward flow at a service meter shows that water is moving toward the property. The reading alone cannot distinguish a downstream leak from water use someone overlooked."
+   }
+  ],
+  "examTips": [
+   "When flow is negligible, compare elevations before considering friction loss.",
+   "Match the valve to the job: check valves prevent reversal; isolation valves take segments out of service.",
+   "For time to reserve, subtract reserve gallons first and round only the final result."
+  ],
+  "formulaHint": "At steady draw with no inflow: time to reserve (hr) = [current volume (gal) − reserve volume (gal)] ÷ [draw rate (gpm) × 60 min/hr]."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers chlorine demand, disinfectant contact time, and residual monitoring in the distribution system. It also explains how filtration and disinfection work together and why operators check plant performance separately from the residual in the mains.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine dose, demand, and residual",
+    "body": "The dose is the amount of chlorine applied, and the residual is what remains at the measurement point. Subtracting the residual measured after contact from the applied dose gives the chlorine demand for that interval."
+   },
+   {
+    "heading": "Contact time and treatment targets",
+    "body": "CT is the product of disinfectant residual concentration and effective contact time. The minimum overall surface water treatment targets are 3-log (99.9%) for Giardia and 4-log (99.99%) for viruses, achieved through removal, inactivation, or both."
+   },
+   {
+    "heading": "UV and distribution residuals",
+    "body": "UV inactivates microorganisms as water passes through the reactor but leaves no lasting disinfectant residual. Chlorine can provide a residual in the mains. A distribution reading shows what remains at that site, not how much contact time the plant achieved."
+   },
+   {
+    "heading": "Turbidity and filtration",
+    "body": "Particles in filtered water can shield microorganisms from disinfectant exposure. Rising combined filter effluent turbidity matters even when the chlorine residual is steady, because a steady residual does not confirm that filtration is working well."
+   },
+   {
+    "heading": "Representative sampling",
+    "body": "A designated tap fed directly by a distribution main is a good choice for measuring the main's residual. Hoses, private storage, and point-of-use treatment can change the residual before it is measured."
+   }
+  ],
+  "examTips": [
+   "Use the measured residual, not the applied dose, when calculating CT.",
+   "Remember that Giardia is the 3-log target and viruses are the 4-log target.",
+   "Keep intermediate values unrounded in chlorine feed calculations."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = dose − residual (both in mg/L); CT (mg·min/L) = residual (mg/L) × effective contact time (min); chlorine applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Water utility math": {
+  "title": "Water utility math",
+  "intro": "This module covers how to calculate the pounds of chemical applied per day from the water flow and the chemical dose. The calculation helps operators understand how changes in flow or dose affect daily chemical use.",
+  "keyPoints": [
+   {
+    "heading": "Identify the inputs",
+    "body": "Use the treated-water flow in million gallons per day (MGD) and the applied dose in milligrams per liter (mg/L). The calculation gives a mass rate in pounds per day (lb/day), not a concentration."
+   },
+   {
+    "heading": "Use the 8.34 factor",
+    "body": "Multiply the flow by the dose and then by 8.34. This factor converts the product to pounds per day when the inputs are in MGD and mg/L."
+   },
+   {
+    "heading": "Track the chemical basis",
+    "body": "The result is for the chemical named in the dose. If the dose is stated as active chemical, the calculated pounds per day refer to the active ingredient, not the total product weight."
+   },
+   {
+    "heading": "Check how the result changes",
+    "body": "At a fixed dose, doubling the flow doubles the daily mass applied. At a fixed flow, doubling the dose has the same effect."
+   }
+  ],
+  "examTips": [
+   "Confirm that flow is in MGD and dose is in mg/L before multiplying.",
+   "Label the answer in lb/day and identify the chemical it represents.",
+   "Keep full precision until the final result, then round to two decimal places if requested."
+  ],
+  "formulaHint": "Daily chemical mass (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ }
+}

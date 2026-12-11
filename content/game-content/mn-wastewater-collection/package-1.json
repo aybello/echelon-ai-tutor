@@ -1,0 +1,376 @@
+{
+ "courseKey": "mn-wastewater-collection",
+ "version": "deep-us-20261211-v1",
+ "tasks": [
+  {
+   "id": "uswc-ladder-slope",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A sewer drops 2.0 ft over a 400-ft run. Find the slope as a percent.",
+   "topicId": "gravity-slope",
+   "level": "class1",
+   "assumptions": "Fictional gravity sewer: fall 2.0 ft, run 400 ft.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the slope formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Slope = rise / run"
+      },
+      {
+       "id": "opt-b",
+       "label": "Slope = run / rise"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Slope is vertical fall divided by horizontal run."
+    },
+    {
+     "id": "units",
+     "prompt": "How do you express it as a percent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Multiply the ratio by 100"
+      },
+      {
+       "id": "opt-b",
+       "label": "Divide the ratio by 100"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "A ratio becomes percent by multiplying by 100."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "(2.0 / 400) x 100"
+      },
+      {
+       "id": "opt-b",
+       "label": "(400 / 2.0) x 100"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Rise over run, then x 100."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the slope as a percent.",
+    "unitOptions": [
+     {
+      "id": "pct",
+      "label": "%"
+     },
+     {
+      "id": "ftft",
+      "label": "ft/ft"
+     }
+    ],
+    "expected": "0.5",
+    "expectedUnitId": "pct",
+    "absoluteTolerance": "0",
+    "explanation": "2.0 / 400 = 0.005 ft/ft = 0.5%."
+   }
+  },
+  {
+   "id": "uswc-ladder-pumpdown",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A wet well has 1,500 gal of effective volume; the pump moves 150 gpm while 50 gpm flows in. Find the draw-down time in minutes.",
+   "topicId": "lift-station-pumpdown",
+   "level": "class1",
+   "assumptions": "Fictional lift station: effective volume 1,500 gal, pump 150 gpm, inflow 50 gpm.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the draw-down formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Time = Volume / (Pump rate - Inflow)"
+      },
+      {
+       "id": "opt-b",
+       "label": "Time = Volume / (Pump rate + Inflow)"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Net removal is pump rate minus inflow."
+    },
+    {
+     "id": "units",
+     "prompt": "Which net rate is correct?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "150 - 50 = 100 gpm"
+      },
+      {
+       "id": "opt-b",
+       "label": "150 + 50 = 200 gpm"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Inflow works against the pump, so subtract it."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "1,500 / 100"
+      },
+      {
+       "id": "opt-b",
+       "label": "1,500 / 200"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Volume over net rate."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the draw-down time in minutes.",
+    "unitOptions": [
+     {
+      "id": "min",
+      "label": "min"
+     },
+     {
+      "id": "gpm",
+      "label": "gpm"
+     }
+    ],
+    "expected": "15",
+    "expectedUnitId": "min",
+    "absoluteTolerance": "0",
+    "explanation": "1,500 / (150 - 50) = 1,500 / 100 = 15 minutes."
+   }
+  },
+  {
+   "id": "uswc-process-cctv",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the steps to CCTV-inspect a sewer segment for defects.",
+   "topicId": "process-cctv-inspection",
+   "level": "class1",
+   "assumptions": "Fictional sewer inspection using a camera crawler.",
+   "configuration": "Scope: from pre-work setup to logged inspection record.",
+   "cards": [
+    {
+     "id": "c-safe",
+     "label": "Confined-space / traffic safety setup"
+    },
+    {
+     "id": "c-clean",
+     "label": "Clean the segment"
+    },
+    {
+     "id": "c-cam",
+     "label": "Run the camera crawler"
+    },
+    {
+     "id": "c-code",
+     "label": "Code defects (PACP)"
+    },
+    {
+     "id": "c-log",
+     "label": "Record and report findings"
+    }
+   ],
+   "correctOrder": [
+    "c-safe",
+    "c-clean",
+    "c-cam",
+    "c-code",
+    "c-log"
+   ],
+   "explanation": "Safety first, clean so the camera can see, inspect, code defects, then record for the asset plan."
+  },
+  {
+   "id": "uswc-error-slope",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator computes slope percent for a 3.0-ft fall over 500 ft. Find the first wrong line.",
+   "topicId": "slope-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct answer is 0.6%.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: slope = rise / run = 3.0 / 500"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 0.006 ft/ft"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 6%"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 0.006 x 100 = 0.6%",
+   "explanation": "Lines 1-2 are right; 0.006 ft/ft is 0.6%, not 6% (decimal shifted), so Line 3 is the first error."
+  },
+  {
+   "id": "uswc-evidence-h2s",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "A downstream manhole shows crown corrosion and rotten-egg odor. Diagnose the likely cause.",
+   "topicId": "odor-corrosion-h2s",
+   "level": "class1",
+   "assumptions": "Fictional collection system; data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-odor",
+     "label": "Strong rotten-egg (H2S) odor"
+    },
+    {
+     "id": "ev-crown",
+     "label": "Concrete crown corrosion above the waterline"
+    },
+    {
+     "id": "ev-slow",
+     "label": "Long detention from an upstream low-slope reach"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the mechanism?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Hydrogen-sulfide generation and crown corrosion"
+     },
+     {
+      "id": "opt-b",
+      "label": "Grease blockage only"
+     },
+     {
+      "id": "opt-c",
+      "label": "Root intrusion"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "Septic, slow-moving sewage releases H2S; bacteria convert it to sulfuric acid that corrodes the exposed concrete crown."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which action addresses the root cause?",
+    "options": [
+     {
+      "id": "clue-vel",
+      "label": "Restore self-cleaning velocity / reduce detention upstream"
+     },
+     {
+      "id": "clue-paint",
+      "label": "Repaint the manhole frame"
+     }
+    ],
+    "correctOptionId": "clue-vel",
+    "explanation": "Reducing septicity (more velocity, less detention) cuts H2S generation at the source."
+   },
+   "clueText": {
+    "clue-vel": "Flushing and correcting the flat upstream reach raised velocity and odor/corrosion eased — confirming septicity.",
+    "clue-paint": "Painting the frame does nothing about the H2S being generated upstream."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "uswc-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Collection Math & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "uswc-ladder-pumpdown",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswc-evidence-h2s",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-cwa",
+   "title": "US EPA Clean Water Act collection-system concepts (NPDES/SSO)",
+   "locator": "https://www.epa.gov/npdes"
+  },
+  {
+   "id": "op-math",
+   "title": "General collection-system operator math (US customary)",
+   "locator": "Standard set: slope = rise/run; velocity = Q/A; wet-well pump-down"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-11T02:04:21Z",
+  "packageSha256": "bf94d1896d3e67bdc47f75ab19758f9c37a135ade29555109dacd8e15367abed",
+  "taskReceipts": [
+   {
+    "taskId": "uswc-ladder-slope",
+    "revision": "r1",
+    "sha256": "648011615948151be3e7175cc2c9933eaf3b125ba47603b9b708a57f4987678b",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswc-ladder-pumpdown",
+    "revision": "r1",
+    "sha256": "9fcf3d08e5ea7d50a270e038259c3faaca4e16f122c73e4511a7e4c75e945168",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswc-process-cctv",
+    "revision": "r1",
+    "sha256": "0f61a42c208e435cd8c5bb49869ef551644caf29ed576e8f6b861970f6dd776b",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   },
+   {
+    "taskId": "uswc-error-slope",
+    "revision": "r1",
+    "sha256": "0d5e392daff2126b534a3142901a5c40312f29af1ecb4e458200e8933104f73e",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswc-evidence-h2s",
+    "revision": "r1",
+    "sha256": "dcac0669a436310fef31dce9c149f0bb554d6d4e86b8202b1a84514b37d684b7",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "uswc-escape",
+    "revision": "r1",
+    "sha256": "dce6722cc2b1edb80a42bda289d1e3f9fa7fca532a107d3532312fe099493a8d"
+   }
+  ]
+ }
+}

@@ -46,6 +46,21 @@ const renderNav = (currentPath: string) => renderToStaticMarkup(createElement(Si
 const sharedCourses = getAllCourses().filter(course => course.isActive && course.formulaPath &&
   getAllCourses().some(other => other.isActive && other.courseKey !== course.courseKey && other.formulaPath === course.formulaPath));
 
+describe("independent US bank tools", () => {
+  it("renders canonical formulas and classic drills on desktop and opened mobile menus", () => {
+    state.menuOpen = true;
+    for (const key of ["de-water-treatment", "abc-wastewater-collection"]) {
+      const course = resolveCourseKey(key)!;
+      const html = renderNav(course.quizPath);
+      expect(html).toContain(`href="/us/games/${key}`);
+      expect(html).toContain(`href="/us/formula/${key}?course=${key}`);
+      expect(html).not.toContain(`href="/courses/${key}/interactive`);
+    }
+    const inactive = resolveCourseKey("ca-water-treatment-t1")!;
+    expect(getCourseWorkspaceTabs(inactive).some(tab => tab.kind === "games")).toBe(false);
+  });
+});
+
 describe("validated shared formula context", () => {
   it("round-trips every shared formula course without a first-match fallback", () => {
     expect(sharedCourses).toHaveLength(18);

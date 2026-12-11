@@ -1,0 +1,360 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module explains how chlorine residual protects drinking water as it moves through the distribution system. It covers chlorine demand, the effects of chlorine form and pH, and why mains and tanks need disinfection after certain maintenance work.",
+  "keyPoints": [
+   {
+    "heading": "Protection in the pipes",
+    "body": "A disinfectant residual continues to protect water after it leaves the plant. It helps control microbes that enter the system or regrow in the pipes."
+   },
+   {
+    "heading": "Free and combined chlorine",
+    "body": "Total chlorine includes both free and combined chlorine, so subtract combined chlorine from total chlorine to find the free portion. At the same concentration, free chlorine inactivates microbes faster, though combined forms such as chloramines may persist longer."
+   },
+   {
+    "heading": "Effect of pH",
+    "body": "As pH rises, more free chlorine is present as hypochlorite ion rather than hypochlorous acid. Hypochlorite ion is the weaker disinfectant, so the same free chlorine residual can provide less protection at higher pH."
+   },
+   {
+    "heading": "Contamination after maintenance",
+    "body": "During a main repair, soil, trench water, and tools can introduce microbes into the pipe. During tank cleaning or repair, crews, equipment, and debris can contaminate exposed surfaces. Disinfection addresses these risks before the main or tank returns to service."
+   },
+   {
+    "heading": "Chlorine demand and dose",
+    "body": "Chlorine demand is the amount used up, found by subtracting the remaining residual from the applied dose. When two samples receive the same dose, the one with the lower residual has the higher demand. To calculate chlorine weight, use the applied dose rather than the residual."
+   }
+  ],
+  "examTips": [
+   "Check whether the problem gives total, free, or combined chlorine before subtracting.",
+   "When doses match, identify the higher demand by looking for the lower residual.",
+   "Use million gallons in the chlorine weight calculation and round only the final result."
+  ],
+  "formulaHint": "Chlorine weight (lb) = volume (MG) × dose (mg/L) × 8.34; demand = dose − residual; total chlorine = free chlorine + combined chlorine (all chlorine concentrations in mg/L)."
+ },
+ "Install equipment": {
+  "title": "Install equipment",
+  "intro": "This module covers how valves, hydrants, service fittings, and pipe supports work in a distribution system. It also covers estimating trench excavation volume from the trench dimensions.",
+  "keyPoints": [
+   {
+    "heading": "Buried valve access",
+    "body": "A valve box lets an operator reach a buried gate valve's operating nut with a key from ground level. The box does not seal the valve or support the weight of the valve or pipe."
+   },
+   {
+    "heading": "Thrust restraint and hydrant drainage",
+    "body": "A thrust block transfers pressure forces at bends, tees, and hydrant branches into firm soil, helping keep joints from separating. Crushed stone at the base of a dry-barrel hydrant gives water leaving the drain port a path into the surrounding soil. The stone provides drainage, not restraint."
+   },
+   {
+    "heading": "Service valves and meter setters",
+    "body": "The corporation stop connects the service line directly to the main. The curb stop, usually near the property line, lets the utility shut off one customer's service. A meter setter holds the meter connections at a fixed height and spacing so the meter can be replaced easily."
+   },
+   {
+    "heading": "Uniform pipe bedding",
+    "body": "Prepared bedding supports the pipe evenly along its barrel and spreads soil loads. This reduces concentrated loads that can crack the pipe. Bedding does not seal joints or replace thrust restraint."
+   },
+   {
+    "heading": "Trench excavation volume",
+    "body": "For a trench with constant width and depth, multiply its length, width, and depth in feet to find the volume in cubic feet. Divide by 27 to convert to cubic yards, and round only the final result as directed."
+   }
+  ],
+  "examTips": [
+   "Use location to tell service valves apart: corporation stop at the main, curb stop near the property line.",
+   "Distinguish the jobs of crushed stone, thrust restraint, and bedding: drainage, resistance to pressure forces, and even pipe support.",
+   "Check that all trench dimensions are in feet before multiplying."
+  ],
+  "formulaHint": "Trench volume (yd³) = [length (ft) × width (ft) × depth (ft)] ÷ 27, using 27 ft³ per yd³."
+ },
+ "Maintain equipment": {
+  "title": "Maintain equipment",
+  "intro": "Routine maintenance helps distribution operators keep valves and hydrants working, maintain water quality, and detect problems before equipment fails. Comparing equipment performance with past records or test results helps operators spot changes that need follow-up.",
+  "keyPoints": [
+   {
+    "heading": "Valve movement and turn counts",
+    "body": "Regular valve exercising confirms that valves can move and helps prevent corrosion and deposits from seizing them. A valve that stops after far fewer turns than its recorded count may have debris blocking the disc or a damaged internal part. Report the difference for follow-up."
+   },
+   {
+    "heading": "Hydrant flushing and drainage",
+    "body": "Routine hydrant flushing removes accumulated sediment and older water from distribution mains. A dry-barrel hydrant should empty through its drain port after shutdown. If water remains in the barrel, the drain may be blocked or have failed."
+   },
+   {
+    "heading": "Meter wear and accuracy",
+    "body": "As customer meter parts wear, the meter tends to record less water than actually passes through it, which can reduce billed revenue. Scheduled testing identifies meters that no longer meet accuracy requirements. A meter testing at 97 percent accuracy under-registers by about 3 percent."
+   },
+   {
+    "heading": "Early signs of bearing trouble",
+    "body": "Unusual heat, new noise, or increased vibration at a pump or motor can signal bearing trouble. Noting and reporting these changes during routine rounds can help catch a problem before a breakdown."
+   }
+  ],
+  "examTips": [
+   "Compare the observed valve turn count with that valve's maintenance record.",
+   "Distinguish flushing the main from draining a dry-barrel hydrant after shutdown.",
+   "For a meter that reads low, subtract its percent accuracy from 100 percent to find the percent under-registration."
+  ],
+  "formulaHint": "Meter accuracy (%) = (registered volume in gallons ÷ actual volume in gallons) × 100."
+ },
+ "Evaluating equipment operation": {
+  "title": "Evaluating equipment operation",
+  "intro": "Compare motor current, pressure, and flow with normal readings to spot signs of equipment trouble. Report abnormal readings or unusual sounds promptly so a small problem is less likely to become a failure or outage.",
+  "keyPoints": [
+   {
+    "heading": "Motor current and flow",
+    "body": "When a pump motor draws more amps than usual without delivering more flow, suspect mechanical drag or an electrical fault. Binding or bearing trouble can increase the load on the motor."
+   },
+   {
+    "heading": "Pressure gauge zero",
+    "body": "A gauge on an isolated line open to the atmosphere should read 0 psi. A reading well above zero under those conditions suggests the gauge is damaged or out of calibration."
+   },
+   {
+    "heading": "Prompt reporting",
+    "body": "Report unusual equipment sounds or abnormal readings soon after you notice them. Do not wait to identify the cause before reporting the symptom."
+   },
+   {
+    "heading": "Discharge pressure and flow",
+    "body": "At a booster station, higher discharge pressure paired with lower flow points to a downstream restriction, such as a partly closed valve. A worn impeller or cavitation would tend to lower discharge pressure rather than raise it."
+   }
+  ],
+  "examTips": [
+   "Compare motor amperage with flow before interpreting a rise in current.",
+   "Use atmospheric pressure as the zero reference for a vented gauge.",
+   "When discharge pressure rises as flow falls, look for a downstream restriction."
+  ]
+ },
+ "Operate equipment": {
+  "title": "Operate equipment",
+  "intro": "This module covers how distribution equipment controls flow and pressure, protects the public supply, and supports reliable service. Operators need to understand what each device does and how to interpret its readings.",
+  "keyPoints": [
+   {
+    "heading": "Gate valves and dry-barrel hydrants",
+    "body": "Slow closure of a large gate valve limits pressure surge by giving moving water time to slow down. A dry-barrel hydrant is designed to flow with its main valve fully open. Partial opening can leave the drain port open and cause seat wear."
+   },
+   {
+    "heading": "Booster pumps and backflow protection",
+    "body": "Booster pumps raise pressure in the zone they serve, helping supply higher elevations or distant areas. A reduced-pressure principle backflow assembly protects the public supply from reverse flow out of customer plumbing; it does not control pressure surges."
+   },
+   {
+    "heading": "Flow rate and total volume",
+    "body": "A flow meter's totalizer adds up the volume that has passed since startup or the last reset. The rate display shows how fast water is flowing now. A measured volume and fill time can be used to calculate the average flow rate."
+   },
+   {
+    "heading": "SCADA monitoring and control",
+    "body": "SCADA lets operators monitor and control remote tanks and booster stations from a central location. Communication links carry readings such as tank level, pressure, and pump status, along with alarms and control commands."
+   },
+   {
+    "heading": "Generator readiness",
+    "body": "Scheduled generator exercise checks whether the unit can start and carry load during an outage. Regular operation can reveal weak batteries, fuel problems, and other faults before backup power is needed."
+   }
+  ],
+  "examTips": [
+   "Connect rapid gate-valve closure with pressure surge and partial hydrant opening with drain leakage and seat wear.",
+   "Check the units: gallons indicate volume, while gallons per minute indicate flow rate.",
+   "When fill time is given in seconds, apply the seconds-to-minutes conversion and round only the final result."
+  ],
+  "formulaHint": "Pump flow (gpm) = collected volume (gal) ÷ fill time (s) × 60 s/min."
+ },
+ "System design": {
+  "title": "System design",
+  "intro": "Distribution system design affects how reliably water reaches customers, how much pressure they receive, and how long water stays in the mains. Understanding these effects helps operators anticipate problems during peak demand, heavy hydrant use, or a main outage.",
+  "keyPoints": [
+   {
+    "heading": "Main layouts and water age",
+    "body": "A grid connects mains in loops, giving water alternate routes when a section is out of service. A tree layout feeds each branch from one direction. Low demand at dead ends can let water age and lose disinfectant residual, leading to more water quality complaints."
+   },
+   {
+    "heading": "Elevation and pressure zones",
+    "body": "For the same tank water level, lower locations have higher static pressure and higher locations have lower static pressure. Pressure zones group areas so elevation differences do not leave customers with excessively high or low service pressure."
+   },
+   {
+    "heading": "Elevated storage",
+    "body": "When demand exceeds what the pumps are delivering, an elevated tank supplies the difference and helps maintain pressure. Holding water in storage does not increase its disinfectant residual."
+   },
+   {
+    "heading": "Pipe diameter and fire flow",
+    "body": "At the same flow rate, a larger main has lower water velocity and less friction loss than a smaller main. Heavy hydrant flow through an undersized main can sharply reduce pressure at the hydrant and at nearby services."
+   },
+   {
+    "heading": "Isolation valves",
+    "body": "Valves spaced along a main allow a damaged section to be isolated without shutting down the entire main. A smaller shutdown area generally leaves fewer customers without water."
+   }
+  ],
+  "examTips": [
+   "Trace the flow paths: a loop offers an alternate route, but a tree branch has only one feed.",
+   "When comparing pipe diameters, keep flow fixed: the larger pipe has lower velocity and friction loss.",
+   "For tank-fed static pressure, subtract the point elevation from the water surface elevation and round only the final result."
+  ],
+  "formulaHint": "Static pressure (psi) = 0.433 psi/ft × [tank water surface elevation (ft) − point elevation (ft)]."
+ },
+ "System inspection": {
+  "title": "System inspection",
+  "intro": "System inspections help operators spot defects at hydrants, valves, meters, storage tanks, and backflow assemblies. Knowing what to report helps keep equipment usable and protects drinking water from contamination.",
+  "keyPoints": [
+   {
+    "heading": "Hydrant and valve access",
+    "body": "Record damaged hydrant outlet threads as a defect because they can cause leaks or prevent a hose from connecting. Report dirt or asphalt packed over a valve operating nut because it can block the valve key and delay operation."
+   },
+   {
+    "heading": "Meter movement without use",
+    "body": "If a meter continues to register flow when all fixtures are off, suspect a leak in a fixture or pipe on the customer side of the meter. A meter fault is also possible, so continued movement is a clue rather than proof of a leak."
+   },
+   {
+    "heading": "Tank hatch security",
+    "body": "A locked hatch with a tight-fitting cover keeps unauthorized people, birds, and surface contaminants out of stored water. Fresh pry marks on the hatch hardware suggest attempted entry and should be reported as a security concern."
+   },
+   {
+    "heading": "Tank vent screens",
+    "body": "Air must pass through the vent as the tank water level rises or falls. An intact screen lets air move while keeping insects, birds, and debris out; report any tears."
+   },
+   {
+    "heading": "Backflow relief discharge",
+    "body": "Steady discharge from the relief port of a reduced-pressure backflow assembly suggests that a fouled or worn internal component is not sealing. The assembly should be tested and repaired by a qualified person."
+   }
+  ],
+  "examTips": [
+   "Flag defects that prevent a hose connection or block a valve key.",
+   "When a meter registers flow with no expected use, look for the likely leak downstream of the meter.",
+   "Distinguish hatch tampering, a security concern, from a torn vent screen, a contamination concern."
+  ]
+ },
+ "Water quality": {
+  "title": "Water quality",
+  "intro": "Water quality can change as treated water moves through mains and sits in storage. Operators use appearance, chlorine residual, and representative samples to recognize changes and assess the water customers receive.",
+  "keyPoints": [
+   {
+    "heading": "Discoloration and turbidity",
+    "body": "A sudden increase in flow, such as during hydrant use, can dislodge sediment and corrosion deposits and turn water reddish brown. Turbidity describes light scattering by suspended particles such as silt, rust, or organic matter."
+   },
+   {
+    "heading": "Water age and chlorine residual",
+    "body": "Water age is the time that has passed since water left treatment, including time spent in pipes and tanks. A chlorine residual below the usual reading at a remote site can reflect older water or higher chlorine demand."
+   },
+   {
+    "heading": "Dead-end flushing",
+    "body": "Flushing replaces older water in a dead-end main with fresher water. Clear water and a chlorine residual back to its normal level together indicate that the older water has been displaced."
+   },
+   {
+    "heading": "Representative sampling",
+    "body": "Sampling across the system, including remote areas, helps reveal differences that a single location could miss. Sterile bottles protect bacteriological samples from container contamination that could produce a false positive."
+   }
+  ],
+  "examTips": [
+   "Link reddish-brown water after a flow change to disturbed pipe deposits.",
+   "When a remote chlorine residual drops, consider both water age and chlorine demand.",
+   "For dead-end flushing, look for both clear water and a return to the normal residual."
+  ]
+ },
+ "Administrative duties": {
+  "title": "Administrative duties",
+  "intro": "This module covers how distribution operators document work and equipment problems, communicate with customers, and help the utility plan for repairs and replacements. These duties help the utility follow up on problems, restore service promptly, and prepare for future needs.",
+  "keyPoints": [
+   {
+    "heading": "Work orders and equipment problems",
+    "body": "A work order assigns a job and tracks it from the initial request through completion, including labor, materials, and findings. If equipment such as a valve does not operate, report the problem and document its location and condition so the utility can schedule repairs."
+   },
+   {
+    "heading": "Repair parts and replacement budgets",
+    "body": "Keeping common fittings in stock helps crews avoid repair delays, shorten outages, and reduce contamination risk. Budgeting to replace aging mains lets the utility renew pipes on a schedule rather than waiting for costly failures."
+   },
+   {
+    "heading": "Customer complaints",
+    "body": "Record where and when a problem occurred and how the utility responded. Similar complaints may point to a common cause. When a customer is upset, listen, stay courteous, and explain the next step without promising an outcome before the cause is known."
+   },
+   {
+    "heading": "Public notification",
+    "body": "A public notice alerts customers to a problem that may affect their health or how they use the water. It explains what happened, what customers should do, and how the utility is responding."
+   }
+  ],
+  "examTips": [
+   "Look for answers that pair reporting an equipment problem with recording its location and condition.",
+   "Distinguish a complaint log, which records service issues and responses, from a public notice, which tells customers how to protect themselves.",
+   "Separate stocking parts for immediate repairs from budgeting to replace aging mains."
+  ]
+ },
+ "Drinking water regulations": {
+  "title": "Drinking water regulations",
+  "intro": "Drinking water regulations set expectations for water quality, monitoring, and communication with customers. Distribution operators need to understand these requirements and how cross-connection control helps protect water after it enters the distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Federal public health protections",
+    "body": "The Safe Drinking Water Act provides a national framework for protecting public health. It establishes the basis for drinking water standards and oversight of public water systems."
+   },
+   {
+    "heading": "Standards and contaminant limits",
+    "body": "Primary standards address contaminants that can harm health. Secondary standards address aesthetic qualities such as taste and color. A maximum contaminant level (MCL) is the enforceable upper limit for a specific contaminant in drinking water supplied to customers."
+   },
+   {
+    "heading": "Monitoring and reporting",
+    "body": "Routine monitoring helps utilities spot water quality problems early. Reporting the results gives regulators and the public evidence of water quality and helps prompt action when results indicate a problem."
+   },
+   {
+    "heading": "Cross-connection control",
+    "body": "A cross-connection can allow contaminated water to flow back into drinking water piping. A control program identifies these hazards and requires protection against backflow. Its purpose is to protect everyone served by the public water system, not just customers at the site of the connection."
+   },
+   {
+    "heading": "Consumer Confidence Report",
+    "body": "This annual report tells customers where their drinking water comes from, which contaminants were detected, and how the system performed against drinking water standards. It presents that information in a form customers can understand."
+   }
+  ],
+  "examTips": [
+   "Classify standards by purpose: health effects are primary; taste and appearance are secondary.",
+   "Read an MCL as an enforceable limit for a specific contaminant, not as a test result.",
+   "When a question mentions backflow, consider the risk to the entire public system, not just one property."
+  ]
+ },
+ "Perform safety and security procedures": {
+  "title": "Perform safety and security procedures",
+  "intro": "This module covers common hazards in water distribution work, from traffic and trench cave-ins to unsafe air and unexpected equipment startup. Operators need to recognize each hazard and understand what the corresponding safeguard does.",
+  "keyPoints": [
+   {
+    "heading": "PPE and traffic control",
+    "body": "Hard hats, safety glasses, and gloves are personal protective equipment because workers wear them to reduce injury. Signs, cones, and barriers warn drivers and guide traffic around the work area, reducing collision risks for crews and motorists."
+   },
+   {
+    "heading": "Trench protection and exit",
+    "body": "Trench walls can collapse with little warning and bury workers. Shoring supports the walls, while shielding protects workers if soil falls. A ladder or other ready exit lets workers leave quickly if water rises or another hazard develops; it does not replace cave-in protection."
+   },
+   {
+    "heading": "Confined-space air",
+    "body": "A valve vault can look clean while the air contains too little oxygen or unsafe levels of toxic gas. Appearance and smell cannot establish that the air is safe, so atmospheric testing and proper entry procedures are needed before anyone enters."
+   },
+   {
+    "heading": "Chlorine leak warning signs",
+    "body": "A sharp, irritating odor or a greenish-yellow haze near chlorine cylinders can signal a leak. Chlorine gas is heavier than air and can irritate the eyes, nose, and throat. A hazardous concentration can be present even when no haze is visible."
+   },
+   {
+    "heading": "Lockout and tagout",
+    "body": "Lockout and tagout keep energy sources isolated while equipment is serviced. This prevents a pump or valve operator from starting unexpectedly and injuring a worker."
+   }
+  ],
+  "examTips": [
+   "Distinguish gear worn by workers from devices that warn or redirect traffic.",
+   "Match trench protection to cave-in hazards and a ready exit to escape.",
+   "Do not treat clear air as proof that a vault is safe or that chlorine is absent."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers two common distribution system conversions: pump flow from gallons per minute to million gallons per day, and gauge pressure from psi to feet of water head. These conversions help operators compare readings and report them in the units needed.",
+  "keyPoints": [
+   {
+    "heading": "Convert flow to a daily rate",
+    "body": "Multiply gallons per minute by 1,440 minutes per day to get gallons per day. Divide by 1,000,000 to express the same flow in million gallons per day (MGD)."
+   },
+   {
+    "heading": "Express pressure as head",
+    "body": "Feet of water head expresses pressure as the height of an equivalent water column. Using the stated conversion factor, multiply the gauge reading in psi by 2.31 to get feet of water head."
+   },
+   {
+    "heading": "Check the units",
+    "body": "Write the units beside each value so you can see what cancels. For example, multiplying gallons per minute by minutes per day cancels minutes and leaves gallons per day."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the full calculator value through intermediate steps. Round only the final answer to the requested number of decimal places and include its unit."
+   }
+  ],
+  "examTips": [
+   "Identify the requested answer unit before calculating.",
+   "Use the conversion factors given in the question.",
+   "Check the final answer for the required decimal places and unit."
+  ],
+  "formulaHint": "Flow (MGD) = flow (gpm) × 1,440 ÷ 1,000,000; head (ft of water) = pressure (psi) × 2.31."
+ }
+}

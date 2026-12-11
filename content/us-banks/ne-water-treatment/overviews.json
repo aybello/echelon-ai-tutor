@@ -1,0 +1,342 @@
+{
+ "Nebraska licensing rules": {
+  "title": "Nebraska licensing rules",
+  "intro": "This module explains how Nebraska classifies public water systems and how system class affects the license needed for responsible charge. It also covers the backflow tester credential, the minimum applicant age, and the regular license expiration date.",
+  "keyPoints": [
+   {
+    "heading": "Class III and Class IV systems",
+    "body": "A community water system that uses filtration and serves fewer than 2,000 people falls in Class III. An unfiltered non-transient non-community system with its own distribution system falls in Class IV when it serves fewer than 2,000 people."
+   },
+   {
+    "heading": "Class V systems",
+    "body": "Nebraska assigns transient non-community public water systems to Class V. A seasonal campground fits Class V when its public water system is categorized as transient non-community."
+   },
+   {
+    "heading": "Responsible-charge license",
+    "body": "The operator in responsible charge needs a license grade that meets or exceeds the system class. For a Class II system, Grade II is the minimum; Grade I also qualifies."
+   },
+   {
+    "heading": "Backflow tester credential",
+    "body": "Grade VI is the credential for backflow preventer testers. Training includes hands-on instruction, and the exam includes both written and hands-on components."
+   },
+   {
+    "heading": "Applicant age and expiration",
+    "body": "Nebraska water operator license applicants must be at least 19 years old. The regular expiration date is December 31 in odd-numbered years."
+   }
+  ],
+  "examTips": [
+   "Identify the system type before using filtration or population to choose a class.",
+   "When asked for the minimum grade, choose the lowest grade that qualifies, not a higher one that also qualifies.",
+   "Check both the calendar date and whether the expiration year is odd-numbered."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "This module explains how runoff, land use, and well condition can affect raw water. It also helps operators interpret common water quality changes and choose a sampling point that reflects incoming water before treatment.",
+  "keyPoints": [
+   {
+    "heading": "Storm runoff and turbidity",
+    "body": "Heavy rain can wash fine soil into a river and raise turbidity within hours. Suspended particles scatter light, which increases the turbidity reading."
+   },
+   {
+    "heading": "Groundwater contamination pathways",
+    "body": "Nitrate from fertilizer can leach below plant roots and travel with recharge to shallow groundwater. A loose well casing cap creates a more direct route: stormwater can enter at the surface without filtering through soil."
+   },
+   {
+    "heading": "pH and acidity",
+    "body": "A lower pH means higher hydrogen ion activity and more acidic water. A pH drop alone does not establish a change in turbidity or conductivity."
+   },
+   {
+    "heading": "Earthy odor and mineral scale",
+    "body": "Geosmin, produced by cyanobacteria and other aquatic organisms, can cause an earthy or musty odor even at low levels. Dissolved calcium and magnesium are the main contributors to hardness, which can lead to scale when water is heated."
+   },
+   {
+    "heading": "Untreated water sampling",
+    "body": "To measure incoming turbidity, use a raw-water sampling point upstream of chemical feed. This captures the water before coagulation or particle removal changes the reading."
+   }
+  ],
+  "examTips": [
+   "Link rapid turbidity increases after rain to suspended sediment.",
+   "Distinguish nitrate leaching through soil from stormwater entering through a loose well cap.",
+   "For untreated turbidity, choose a sampling point before chemical addition."
+  ]
+ },
+ "Coagulation and flocculation": {
+  "title": "Coagulation and flocculation",
+  "intro": "Coagulation prepares suspended particles to clump together, and flocculation gives those clumps time to grow before settling. Operators use jar tests and basin observations to judge how well treatment is working as raw water changes.",
+  "keyPoints": [
+   {
+    "heading": "Rapid mixing",
+    "body": "Rapid mixing spreads coagulant through the incoming water so it can destabilize particles throughout the flow. A concentrated streak suggests uneven distribution; a uniform cloud without large floc does not by itself indicate poor mixing."
+   },
+   {
+    "heading": "Floc growth",
+    "body": "Gentle mixing brings destabilized particles together without excessive force that could break growing floc. Look at the flocculation basin outlet to assess visible growth before settling. In colder water, floc may need more mixing time even when the dose and pH are unchanged."
+   },
+   {
+    "heading": "Jar-test results",
+    "body": "Favor the dose that produces the lowest settled-water turbidity, not necessarily the biggest or fastest-forming floc. After a storm, compare doses using the changed raw water because particle properties and water chemistry can shift along with turbidity."
+   },
+   {
+    "heading": "Alum, alkalinity, and pH",
+    "body": "Alum reacts with water and uses up alkalinity. When alkalinity is low, a higher alum dose can lower pH enough to impair coagulation and raise settled-water turbidity."
+   },
+   {
+    "heading": "Dry alum feed rate",
+    "body": "Plant flow and the selected dry alum dose determine the dry alum feed rate in pounds per day. For example, 3.2 MGD at 24 mg/L requires about 641 lb/day of dry alum."
+   }
+  ],
+  "examTips": [
+   "Distinguish coagulant dispersion in rapid mix from floc growth in gentle mix.",
+   "Rank jar-test doses by settled-water turbidity, not by floc size.",
+   "Keep full precision in feed-rate calculations until the final rounding."
+  ],
+  "formulaHint": "Dry alum feed (lb/day) = flow (MGD) × dry alum dose (mg/L) × 8.34."
+ },
+ "Sedimentation and clarification": {
+  "title": "Sedimentation and clarification",
+  "intro": "A sedimentation basin lets floc settle before the water reaches the filters, reducing the solids the filters must handle. Operators use flow patterns, sludge buildup, and settled-water turbidity to assess how well each basin is working.",
+  "keyPoints": [
+   {
+    "heading": "Settling and sludge removal",
+    "body": "Settleable floc sinks as water moves through the basin. If sludge builds up faster than it is removed, withdrawing it more often increases total removal as long as the amount removed per cycle stays the same."
+   },
+   {
+    "heading": "Inlet and outlet flow",
+    "body": "An inlet baffle spreads flow across the basin width so a concentrated jet does not carry floc straight toward the outlet. If one end of an outlet weir passes more water than the other, first check whether the crest is level. A lower crest has more water depth above it and passes more flow."
+   },
+   {
+    "heading": "Turbidity and coagulation",
+    "body": "Sample at the individual basin outlet to measure its settled-water turbidity before blending or filtration. If a jar test reproduces poor settling and a different coagulant dose and pH improve it, evaluate those conditions in the plant."
+   },
+   {
+    "heading": "Inclined tube settlers",
+    "body": "Closely spaced tubes shorten the distance floc must travel to reach a settling surface, improving capture at the same basin flow. Captured solids slide toward the sludge collection zone."
+   },
+   {
+    "heading": "Theoretical detention time",
+    "body": "For a rectangular basin, multiply length, width, and water depth to find the water volume in cubic feet. Convert the volume to gallons and divide by the basin flow in gallons per minute to get theoretical detention time in minutes."
+   }
+  ],
+  "examTips": [
+   "Use the individual outlet when asked about one basin's turbidity.",
+   "Check crest level first when flow is uneven along an outlet weir.",
+   "Use water depth and round detention time only after the final calculation."
+  ],
+  "formulaHint": "Rectangular basin theoretical detention time (min) = length (ft) × width (ft) × water depth (ft) × 7.48 (gal/cu ft) ÷ basin flow (gpm)."
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "Granular-media filters remove floc and other suspended particles that remain after sedimentation. Operators use head loss and effluent turbidity to judge how each filter is performing during a run and after backwashing.",
+  "keyPoints": [
+   {
+    "heading": "Particle removal and media support",
+    "body": "The filter bed captures particles that did not settle; its main job in this treatment train is not disinfection or dissolved contaminant removal. In a conventional bed, graded gravel supports the sand and helps keep it out of the underdrain openings."
+   },
+   {
+    "heading": "Head loss at steady flow",
+    "body": "As solids collect in the bed, they make it harder for water to pass through. If flow stays steady while head loss rises, solids are probably accumulating in the media."
+   },
+   {
+    "heading": "Backwash and filter-to-waste",
+    "body": "During a water backwash, upward flow expands the media bed and carries loosened solids into the wash troughs. After backwashing, filter-to-waste keeps cloudy startup water out of the clearwell while the filter ripens and its effluent stabilizes."
+   },
+   {
+    "heading": "Individual filter turbidity",
+    "body": "A nephelometer measures light scattered by particles, so it can distinguish samples that look equally clear. Check individual filter effluent readings because clearer water from other filters can mask one filter's poor performance in the combined effluent."
+   }
+  ],
+  "examTips": [
+   "Check whether flow is steady before interpreting a rise in head loss.",
+   "Distinguish backwash water carrying solids to the troughs from startup filtrate sent to waste.",
+   "Use the media surface area to calculate the filtration rate, and round only the final result."
+  ],
+  "formulaHint": "Filtration rate (gpm/sq ft) = flow (gpm) ÷ media surface area (sq ft); for a rectangular bed, area = length (ft) × width (ft)."
+ },
+ "Groundwater and specialized treatment": {
+  "title": "Groundwater and specialized treatment",
+  "intro": "This module connects common well-water symptoms to their causes and to treatments that address them. It also covers the limits of reverse osmosis and UV disinfection and how to calculate an oxidant feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Sand in well water",
+    "body": "New sand in the pumped water points first to the well screen and gravel pack, even if past turbidity readings were steady. A damaged screen or disturbed gravel pack can let sand from the surrounding formation enter the well."
+   },
+   {
+    "heading": "Aeration and iron removal",
+    "body": "Aeration strips dissolved carbon dioxide, reducing carbonic acid and raising pH. Water that starts clear but forms orange particles after air exposure can contain dissolved ferrous iron. Oxidation turns that iron into particles that a filter can capture."
+   },
+   {
+    "heading": "Hardness and taste or odor",
+    "body": "Dissolved calcium and magnesium are the principal hardness ions. Heating hard water can leave white scale, often calcium carbonate. Granular activated carbon adsorbs many dissolved organic compounds that cause taste and odor."
+   },
+   {
+    "heading": "Reverse osmosis and UV",
+    "body": "A reverse osmosis membrane passes water more readily than dissolved salts, so the concentrate outlet carries the saltiest stream. UV inactivates susceptible microorganisms in the reactor but leaves no residual. If a distribution residual must be maintained, a downstream chemical disinfectant is still needed."
+   },
+   {
+    "heading": "Oxidant feed calculations",
+    "body": "Multiply flow in MGD by dose in mg/L and by 8.34 to get pounds of active oxidant per day. At 1.25 MGD and 2.4 mg/L, the active oxidant feed is 25.02 lb/day."
+   }
+  ],
+  "examTips": [
+   "Distinguish formation sand at the well from orange iron particles that form after air exposure.",
+   "For reverse osmosis, track where the retained salts go, not just where the treated water goes.",
+   "Use MGD and mg/L with the 8.34 factor, and round only the final result."
+  ],
+  "formulaHint": "Active oxidant feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "This module explains how chlorine demand, residual, and contact time affect disinfection. Operators use these concepts to evaluate primary disinfection at the plant and check whether disinfectant persists in the distribution mains.",
+  "keyPoints": [
+   {
+    "heading": "Demand and residual",
+    "body": "Chlorine demand is the amount consumed by reactions in the water. If demand rises while the dose stays constant, less chlorine remains as residual. If demand is expected to stay the same, add the demand and target residual for the same measurement point to calculate the dose."
+   },
+   {
+    "heading": "Achieved CT",
+    "body": "For a free chlorine contact segment, multiply the free chlorine residual at the outlet by the effective contact time through the segment. At unchanged baffling, lower usable volume at the same flow or higher flow at the same volume shortens effective contact time. If the outlet residual holds steady, either change lowers achieved CT."
+   },
+   {
+    "heading": "pH and required CT",
+    "body": "At the same temperature, higher pH shifts free chlorine toward hypochlorite ion, which is less effective for Giardia inactivation. Required CT rises, but achieved CT stays the same if outlet residual and effective contact time do not change."
+   },
+   {
+    "heading": "Turbidity and shielding",
+    "body": "When filtered-water turbidity increases, particles can shield microbes from chlorine. An unchanged residual and contact time do not rule out reduced exposure for microbes attached to or embedded in particles."
+   },
+   {
+    "heading": "Residual in the mains",
+    "body": "A distribution residual shows that disinfectant persists beyond the treatment plant. Monitoring it serves a different purpose and does not replace primary disinfection monitoring."
+   }
+  ],
+  "examTips": [
+   "Use the segment outlet free chlorine residual, not the applied dose, in the CT calculation.",
+   "Separate changes in achieved CT from changes in required CT.",
+   "Match demand and target residual at the same point, and round only the final dose."
+  ],
+  "formulaHint": "Dose (mg/L) = demand (mg/L) + target residual (mg/L); achieved CT (mg·min/L) = outlet free chlorine residual (mg/L) × effective contact time (min); effective contact time (min) = usable volume (gal) ÷ flow (gpm) × baffling factor."
+ },
+ "Chemical feed and process control": {
+  "title": "Chemical feed and process control",
+  "intro": "This module covers how water flow and chemical strength affect feed rates, and how operators verify what a feeder actually delivers. It also explains how to interpret changes in chlorine residual and coagulation pH.",
+  "keyPoints": [
+   {
+    "heading": "Flow and solution strength",
+    "body": "A flow-paced feeder increases chemical delivery as water flow rises to maintain the same dose in mg/L. At a steady water flow and target active dose, a weaker solution requires a higher solution feed rate because each gallon contains less active ingredient."
+   },
+   {
+    "heading": "Metering pump output",
+    "body": "The volume lost from a calibration column divided by elapsed time gives the actual solution feed rate at the discharge pressure used for the test. A hypochlorite pump can keep cycling while delivering less solution if gas in the pump head compresses instead of displacing liquid."
+   },
+   {
+    "heading": "Lime slurry mixing",
+    "body": "Lime slurry contains solid particles that can settle when agitation stops. Mixing keeps those particles suspended so the feeder draws slurry of more consistent strength."
+   },
+   {
+    "heading": "Chlorine demand and residual",
+    "body": "Chlorine demand is the portion of the applied dose consumed before the residual is measured. If the dose and contact time are unchanged, a higher residual at the same sampling point indicates lower demand."
+   },
+   {
+    "heading": "Alum and pH buffering",
+    "body": "Alum consumes alkalinity. When raw water has low alkalinity, it has less capacity to buffer a pH change, so an alum dose increase can drive rapid-mix pH below the range that supports good floc formation."
+   }
+  ],
+  "examTips": [
+   "Check whether the question asks for active chemical mass or solution volume.",
+   "Use measured volume loss and elapsed time to find feed rate; pump cycling alone does not prove delivery.",
+   "Keep full precision during a calculation and round only the final answer."
+  ],
+  "formulaHint": "Dry alum feed (lb/day) = flow (MGD) × dry alum dose (mg/L) × 8.34; solution feed (gal/min) = calibration-column volume loss (gal) ÷ elapsed time (min)."
+ },
+ "Monitoring and regulations": {
+  "title": "Monitoring and regulations",
+  "intro": "This module covers how to interpret monitoring results, choose representative sampling points, and document sample transfers. It also reviews coliform follow-up requirements, Nebraska system classification, and operator license renewal timing.",
+  "keyPoints": [
+   {
+    "heading": "Turbidity and chlorine residual",
+    "body": "Higher filter effluent turbidity indicates that suspended particles are scattering more light. Turbidity helps operators track particle removal by filters. At a distribution tap, free chlorine residual measures the chlorine still in free form, while total chlorine can also include combined chlorine."
+   },
+   {
+    "heading": "Representative entry-point samples",
+    "body": "When two wells are supplying a common entry point, use the designated tap downstream of where their flows mix to measure the nitrate concentration of the water entering distribution. A sample from either well alone represents only that source."
+   },
+   {
+    "heading": "Sample custody",
+    "body": "The chain-of-custody form tracks who had possession of a compliance sample. It identifies who released and received the sample at each handoff and records when the transfer occurred."
+   },
+   {
+    "heading": "Coliform follow-up",
+    "body": "Under the Revised Total Coliform Rule, a total-coliform-positive routine distribution sample triggers a required set of repeat distribution samples. A negative E. coli result on the original sample does not remove that requirement."
+   },
+   {
+    "heading": "Nebraska classification and renewal",
+    "body": "A Nebraska community water system that uses filtration and serves 2,000 to 15,000 people is Class II. Nebraska water operator licenses subject to regular renewal expire on December 31 of odd-numbered years."
+   }
+  ],
+  "examTips": [
+   "Distinguish free chlorine from total chlorine before choosing a residual result.",
+   "Match the sampling tap to the water the question asks you to characterize.",
+   "Use the total coliform result to identify whether routine sampling triggers repeat sampling."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical hazards, clear access to emergency equipment, machine guarding, and emergency response. Operators need to know which hazards they can correct directly and which situations require designated responders.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazards and storage",
+    "body": "Use the product’s safety data sheet (SDS) to check splash hazards and recommended exposure controls and personal protective equipment. Store acids and sodium hypochlorite separately, with compatible containment for each. Shared containment can let leaks mix and release chlorine gas."
+   },
+   {
+    "heading": "Clear walkways and eyewash access",
+    "body": "Remove trip hazards from walkways rather than just marking them. Keep the approach to emergency eyewashes clear so someone with impaired vision can reach the equipment immediately."
+   },
+   {
+    "heading": "Machine guards",
+    "body": "A fixed guard prevents contact with a rotating pump coupling. Keep the pump out of service until the guard is replaced. Lower speed, floor markings, and a spotter do not replace a physical barrier."
+   },
+   {
+    "heading": "Chlorine alarms",
+    "body": "A chlorine detector alarm warrants staying clear and activating the facility’s emergency response plan. No noticeable odor does not mean the room is safe. The plan identifies who is equipped and authorized to assess the alarm."
+   },
+   {
+    "heading": "Confined-space rescue",
+    "body": "If an entrant stops responding in a permit-required confined space, an attendant who is not trained or equipped for entry rescue should summon the designated rescue service and remain outside. An improvised entry can create another casualty."
+   }
+  ],
+  "examTips": [
+   "Choose the action that removes an obstruction, not one that merely warns about it.",
+   "Treat a missing guard as a reason to keep equipment out of service, not to run it more slowly.",
+   "For alarms and rescue scenarios, rule out options that involve unauthorized entry."
+  ]
+ },
+ "Water treatment math": {
+  "title": "Water treatment math",
+  "intro": "This module covers how to convert a chemical dose and plant flow into pounds of chemical per day. It also explains how chlorine demand and a target residual determine the dose used in that calculation.",
+  "keyPoints": [
+   {
+    "heading": "Dose versus daily feed",
+    "body": "Dose is a concentration expressed in milligrams per liter (mg/L). Daily feed is a mass rate in pounds per day (lb/day), so the same dose requires more chemical per day at a higher flow."
+   },
+   {
+    "heading": "Use the 8.34 conversion factor",
+    "body": "Multiply flow in million gallons per day (MGD) by dose in mg/L and by 8.34 to get lb/day. For a dry alum problem with a stated dose, use that dose directly."
+   },
+   {
+    "heading": "Account for chlorine demand",
+    "body": "Chlorine demand is the portion of the dose consumed before the residual is measured. When the demand and target residual refer to the same sampling point, add them to find the dose."
+   },
+   {
+    "heading": "Round only the final result",
+    "body": "Keep the full calculator precision through intermediate steps. Round the final feed rate to the requested precision and label it in lb/day."
+   }
+  ],
+  "examTips": [
+   "Check that flow is in MGD and dose is in mg/L before using 8.34.",
+   "Do not use the target residual alone as the chlorine dose.",
+   "If one decimal place is requested, keep the trailing zero."
+  ],
+  "formulaHint": "Daily feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; chlorine dose (mg/L) = demand (mg/L) + target residual (mg/L) at the same sampling point."
+ }
+}

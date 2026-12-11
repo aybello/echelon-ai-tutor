@@ -3,10 +3,10 @@ import { useLocation } from "wouter";
 import { Building2, CheckCircle2, Users, FileText, FlaskConical, CalendarClock, ArrowRight } from "lucide-react";
 import {
   type TeamStreamTier,
-  type TeamRegion,
+  type CanadianTeamRegion,
   TEAM_REGION_LABELS,
-  TEAM_REGION_VALUES,
-  isTeamRegion,
+  CANADIAN_TEAM_REGION_VALUES,
+  isCanadianTeamRegion,
   getTeamStreamDescription,
   getTeamStreamLabel,
   TEAM_VOLUME_TIERS,
@@ -54,7 +54,7 @@ const FEATURES = [
  * family but stay distinct regions, because Nova Scotia certifies a narrower
  * set of distribution and collection classes.
  */
-function readSavedTeamRegion(): TeamRegion {
+function readSavedTeamRegion(): CanadianTeamRegion {
   if (typeof window === "undefined") return "ontario";
   const jurisdiction = readCheckoutJurisdiction(window.location.search);
   if (jurisdiction === "NS") return "nova-scotia";
@@ -65,7 +65,7 @@ function readSavedTeamRegion(): TeamRegion {
 export default function Teams() {
   const [location] = useLocation();
   const [planType, setPlanType] = useState<"annual" | "flex">("annual");
-  const [region, setRegion] = useState<TeamRegion>(() => readSavedTeamRegion());
+  const [region, setRegion] = useState<CanadianTeamRegion>(() => readSavedTeamRegion());
   const [tier, setTier] = useState<TeamStreamTier>("all-access");
   const [seats, setSeats] = useState(5);
   const [seatInput, setSeatInput] = useState("5");
@@ -201,7 +201,7 @@ export default function Teams() {
             <h2 className="text-xl font-bold text-slate-900">Configure an annual plan</h2>
             <p className="mt-1 text-sm text-slate-600">One annual licence is assigned to one named operator. Licences have a five-seat minimum and renew yearly until cancelled.</p>
             <div className="mt-6 space-y-5">
-              <div><Label htmlFor="annual-region">Province or region</Label><Select value={region} onValueChange={(value) => { if (isTeamRegion(value)) setRegion(value); }}><SelectTrigger id="annual-region" className="mt-2"><SelectValue /></SelectTrigger><SelectContent>{TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}</SelectContent></Select>{region === "nova-scotia" && <p className="mt-2 text-xs leading-relaxed text-slate-500">Nova Scotia operators prepare with the shared WPI exam content. The province certifies Water Treatment and Wastewater Treatment Classes I to IV, and Water Distribution and Wastewater Collection Classes I to III.</p>}</div>
+              <div><Label htmlFor="annual-region">Province or region</Label><Select value={region} onValueChange={(value) => { if (isCanadianTeamRegion(value)) setRegion(value); }}><SelectTrigger id="annual-region" className="mt-2"><SelectValue /></SelectTrigger><SelectContent>{CANADIAN_TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}</SelectContent></Select>{region === "nova-scotia" && <p className="mt-2 text-xs leading-relaxed text-slate-500">Nova Scotia operators prepare with the shared WPI exam content. The province certifies Water Treatment and Wastewater Treatment Classes I to IV, and Water Distribution and Wastewater Collection Classes I to III.</p>}</div>
               <div><span id="annual-access-scope-label" className="flex items-center gap-2 text-sm leading-none font-medium select-none">Annual access scope</span><div role="group" aria-labelledby="annual-access-scope-label" className="mt-2 grid gap-2 sm:grid-cols-2">{ANNUAL_TIERS.map((annualTier) => <button key={annualTier} type="button" aria-pressed={tier === annualTier} onClick={() => setTier(annualTier)} className={`teams-tier-option ${tier === annualTier ? "teams-tier-option--active" : ""} rounded-xl border p-3 text-left transition ${tier === annualTier ? "border-blue-700 bg-blue-50 ring-1 ring-blue-700" : "border-slate-200 hover:border-slate-300"}`}><div className="flex items-center justify-between gap-2"><span className="text-sm font-bold text-slate-900">{getTeamStreamLabel(region, annualTier)}</span><span className="text-sm font-bold text-blue-700">{formatTeamPriceCAD(getTeamBasePriceCents(region, annualTier))}</span></div><p className="mt-1 text-xs leading-relaxed text-slate-500">{getTeamStreamDescription(region, annualTier)}</p></button>)}</div></div>
               <div><Label htmlFor="annual-operator-licences">Annual operator licences</Label><p id="annual-operator-licences-hint" className="mt-1 text-xs text-slate-500">Graduated discounts apply only to licences in each volume band.</p><div className="mt-2 flex items-center gap-3"><Input id="annual-operator-licences" aria-describedby="annual-operator-licences-hint" type="number" min={5} max={500} value={seatInput} onChange={(event) => setSeatInput(event.target.value)} onBlur={commitSeats} onKeyDown={(event) => { if (event.key === "Enter") commitSeats(); }} className="w-28" /><span className="text-sm text-slate-500">named operators</span></div><div role="group" aria-label="Preset licence quantities" className="mt-3 flex flex-wrap gap-2">{[5, 10, 25, 50, 100].map((count) => <button key={count} type="button" aria-pressed={seats === count} onClick={() => { setSeats(count); setSeatInput(String(count)); }} className={`teams-seat-chip ${seats === count ? "teams-seat-chip--active" : ""} rounded-full border px-3 py-1 text-xs font-semibold ${seats === count ? "border-blue-900 bg-blue-900 text-white" : "border-slate-200 text-slate-600 hover:border-blue-300"}`}>{count}</button>)}</div></div>
               <div className="teams-price-summary rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-blue-50 p-5"><div className="flex justify-between gap-5"><span className="text-sm text-slate-600">Average per operator / year</span><span className="text-xl font-bold text-blue-700">{formatTeamPriceCAD(averageSeatPrice)}</span></div><div className="mt-3 flex justify-between gap-5 border-t border-blue-100 pt-3"><span className="text-sm font-medium text-slate-700">Total before tax ({seats} licences)</span><span className="text-xl font-bold text-slate-900">{formatTeamPriceCAD(annualTotal)}</span></div>{savings > 0 && <p className="mt-3 text-xs font-semibold text-blue-700">Blended discount: {effectiveDiscount}% · you save {formatTeamPriceCAD(savings)} against list price.</p>}</div>

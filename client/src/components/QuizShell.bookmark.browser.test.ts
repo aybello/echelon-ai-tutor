@@ -52,7 +52,7 @@ beforeAll(async () => {
       setup(builder) {
         builder.onResolve({ filter: /^sonner$|^wouter$|^@\/components\/|^@\/lib\/|^@shared\// }, args => {
           // Navigation stays real, including its pure eligibility dependency.
-          if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext"].includes(args.path)) return;
+          if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks"].includes(args.path)) return;
           return { path: args.path, namespace: "mock" };
         });
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {

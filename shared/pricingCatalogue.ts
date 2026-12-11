@@ -111,10 +111,11 @@ export const VOLUME_BANDS = [
   { min: 50, max: Infinity, rate: 0.20 },
 ] as const;
 
-type VolumeBand = (typeof VOLUME_BANDS)[number];
+/** Shape of one graduated discount band; callers may supply their own set. */
+export type GraduatedBand = { readonly min: number; readonly max: number; readonly rate: number };
 
 /** Number of seats a band can hold. The final band is unbounded. */
-function bandCapacity(band: VolumeBand, seatsRemaining: number): number {
+function bandCapacity(band: GraduatedBand, seatsRemaining: number): number {
   return band.max === Infinity ? seatsRemaining : band.max - band.min + 1;
 }
 
@@ -122,8 +123,12 @@ function bandCapacity(band: VolumeBand, seatsRemaining: number): number {
  * The marginal (band) unit price for the Nth seat — i.e. what the next seat
  * added to an order of `quantity - 1` seats costs.
  */
-export function getMarginalUnitPrice(unitPriceCents: number, seatIndex: number): number {
-  const band = VOLUME_BANDS.find(b => seatIndex >= b.min && seatIndex <= b.max) ?? VOLUME_BANDS[0];
+export function getMarginalUnitPrice(
+  unitPriceCents: number,
+  seatIndex: number,
+  bands: readonly GraduatedBand[] = VOLUME_BANDS,
+): number {
+  const band = bands.find(b => seatIndex >= b.min && seatIndex <= b.max) ?? bands[0];
   return Math.round(unitPriceCents * (1 - band.rate));
 }
 
@@ -134,8 +139,9 @@ export function getMarginalUnitPrice(unitPriceCents: number, seatIndex: number):
  */
 export function getGraduatedStripeTiers(
   unitPriceCents: number,
+  bands: readonly GraduatedBand[] = VOLUME_BANDS,
 ): Array<{ up_to: number | "inf"; unit_amount: number }> {
-  return VOLUME_BANDS.map(band => ({
+  return bands.map(band => ({
     up_to: band.max === Infinity ? ("inf" as const) : band.max,
     unit_amount: Math.round(unitPriceCents * (1 - band.rate)),
   }));
@@ -145,7 +151,11 @@ export function getGraduatedStripeTiers(
  * Calculate the total price for a given quantity using graduated band pricing.
  * Each seat is priced at the rate for its band — NOT retroactive.
  */
-export function calculateGraduatedTotal(unitPriceCents: number, quantity: number): {
+export function calculateGraduatedTotal(
+  unitPriceCents: number,
+  quantity: number,
+  bands: readonly GraduatedBand[] = VOLUME_BANDS,
+): {
   totalCents: number;
   effectiveDiscountRate: number;
   bandBreakdown: Array<{ band: string; seats: number; unitPrice: number; subtotal: number }>;
@@ -154,7 +164,7 @@ export function calculateGraduatedTotal(unitPriceCents: number, quantity: number
   const breakdown: Array<{ band: string; seats: number; unitPrice: number; subtotal: number }> = [];
   let seatsRemaining = quantity;
 
-  for (const band of VOLUME_BANDS) {
+  for (const band of bands) {
     if (seatsRemaining <= 0) break;
     const seatsInBand = Math.min(seatsRemaining, bandCapacity(band, seatsRemaining));
     const discountedUnit = Math.round(unitPriceCents * (1 - band.rate));

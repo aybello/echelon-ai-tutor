@@ -1,0 +1,626 @@
+{
+ "Statutes and Rules": {
+  "title": "Statutes and Rules",
+  "intro": "This module covers how operators use the discharge permit to check daily operations and keep records that support compliance reports. Accurate, traceable records help operators spot problems, verify what they report, and explain unusual results.",
+  "keyPoints": [
+   {
+    "heading": "Use the current permit",
+    "body": "Keep the current discharge permit available at the plant and use it to check operating conditions and monitoring results. If a reading is outside a permit limit, record the actual value and the time it was measured, even if the entry is late, and notify the supervisor. Never substitute an estimate for a measured value."
+   },
+   {
+    "heading": "Keep sample records traceable",
+    "body": "A monthly average is backed by the individual results used to calculate it. Keep each result with its sampling time, method, and collector so a reviewer can check the calculation."
+   },
+   {
+    "heading": "Verify and correct reports",
+    "body": "Before signing a monthly report, check reported results against the lab records on file, including results from tests you did not perform. If you find an error after submission, alert the responsible person and use the agency's correction process rather than silently replacing the report."
+   },
+   {
+    "heading": "Use records to investigate changes",
+    "body": "When exceedances recur, line up process, lab, and flow records by day to identify when conditions first changed. Document unusual events such as outages or bypasses and how the plant responded so reviewers can interpret shifts in the data."
+   }
+  ],
+  "examTips": [
+   "Use the current permit, not memory, to judge whether a result meets a limit.",
+   "Check source data before signing; use the formal correction process after submission.",
+   "For an arithmetic average, count the daily values and round only the final answer."
+  ],
+  "formulaHint": "Arithmetic average flow (MGD) = sum of daily flow values (MGD) ÷ number of daily values; round the final result as directed."
+ },
+ "Permits": {
+  "title": "Permits",
+  "intro": "A discharge permit sets enforceable effluent limits and specifies how the plant must monitor and report its discharge. Operators use representative samples, trend data, and report checks to spot problems early and document compliance accurately.",
+  "keyPoints": [
+   {
+    "heading": "Limits and monitoring frequency",
+    "body": "The permit specifies effluent limits, monitoring frequency, and reporting conditions. More frequent sampling gives operators more data to see whether a problem persists and increases lab workload, but does not by itself change the effluent limit."
+   },
+   {
+    "heading": "Effluent trends",
+    "body": "A compliance result shows how a measured value compares with its limit. Following results over time can reveal a rise before the limit is exceeded, giving operators a chance to address the process problem."
+   },
+   {
+    "heading": "Sample type and location",
+    "body": "Use the sample type specified by the permit and a location that represents the flow being measured. A stagnant corner can yield a misleading result without indicating a process problem. Relabeling a grab sample does not change how it was collected."
+   },
+   {
+    "heading": "Concentration and mass",
+    "body": "Daily mass loading depends on both concentration and flow. Even a low concentration can result in a load above the mass limit when flow is high."
+   },
+   {
+    "heading": "Reporting review",
+    "body": "Before signing the monthly report, compare the reported values with the source data. Verify that any exceedances are identified and explained."
+   }
+  ],
+  "examTips": [
+   "Distinguish a change in sampling frequency from a change in the effluent limit.",
+   "Check both the required sample type and whether the location represents the flow.",
+   "Use the stated flow in mass calculations and round only the final result."
+  ],
+  "formulaHint": "Daily mass (lb/day) = concentration (mg/L) × flow (MGD) × 8.34."
+ },
+ "Design Criteria": {
+  "title": "Design Criteria",
+  "intro": "This module covers how designers size treatment units for peak flows and expected loads. Operators can use these concepts to understand why flow equalization, standby equipment, and oxygen transfer matter when conditions change.",
+  "keyPoints": [
+   {
+    "heading": "Peak flow and current data",
+    "body": "Peak flow governs hydraulic capacity; average flow describes typical conditions. If an older study no longer reflects plant conditions, update the design basis with current flow and load data before sizing units."
+   },
+   {
+    "heading": "Clarifier surface loading",
+    "body": "Clarifier hydraulic loading is the flow through the unit divided by its settling surface area. At the same total flow, bringing another clarifier online and distributing flow across the added area reduces surface loading."
+   },
+   {
+    "heading": "Equalization and oxygen transfer",
+    "body": "Equalization holds back flow peaks and smooths the load reaching downstream units. Aeration design accounts for the oxygen demand of the expected organic load and how effectively the system transfers oxygen into the mixed liquor."
+   },
+   {
+    "heading": "Safety factors and standby capacity",
+    "body": "A safety factor provides a margin for conditions that differ from design assumptions; it does not change permit limits. Standby pumps allow a lift station to keep moving flow when a pump is out of service, without relying on operation beyond equipment ratings."
+   }
+  ],
+  "examTips": [
+   "Use peak flow, not average flow, when checking hydraulic capacity.",
+   "Count only the clarifier surface area in service when calculating surface loading.",
+   "For basin volume, multiply dimensions in feet, convert to gallons, and round only the final result."
+  ],
+  "formulaHint": "Rectangular basin volume (gal) = length (ft) × width (ft) × depth (ft) × 7.48 gal/ft³; clarifier surface loading (gal/day/ft²) = flow (gal/day) ÷ surface area in service (ft²)."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers confined-space hazards, gas monitoring, rescue decisions, personal lockout, and ventilation calculations. These concepts help wastewater operators recognize hazards they cannot see or reliably smell and prevent unexpected equipment startup.",
+  "keyPoints": [
+   {
+    "heading": "Confined spaces and entry hazards",
+    "body": "Look for restricted entry or exit and a serious hazard, such as a dangerous atmosphere. Depth or a warning sign alone does not establish that a space requires a permit. Before entry into an idle tank or wet well, the atmosphere must be tested for oxygen, flammable gases, and toxic gases, and each reading must be recorded."
+   },
+   {
+    "heading": "Atmospheric hazards and monitor checks",
+    "body": "Rusting, microbial activity, and other reactions can consume oxygen in a closed space. A rotten-egg odor can indicate toxic hydrogen sulfide, but high concentrations can dull the sense of smell. Check the gas monitor before each use because calibration drift can hide a hazard or cause a false alarm."
+   },
+   {
+    "heading": "Confined-space rescue",
+    "body": "Call trained rescue personnel if a worker collapses in a wet well. Do not attempt an improvised entry rescue; rescue entry requires proper equipment and standby support."
+   },
+   {
+    "heading": "Personal lockout",
+    "body": "A personal lock gives each worker control over whether isolated equipment can be reenergized. The equipment cannot be restarted while any worker's personal lock remains in place."
+   },
+   {
+    "heading": "Air changes per hour",
+    "body": "Air changes per hour compare the volume of air a fan moves in one hour with the room's volume. For a rectangular room, multiply the three dimensions in feet to get cubic feet. Convert the airflow from cubic feet per minute to cubic feet per hour and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Choose measured gas readings over odor or appearance.",
+   "For a collapse in a wet well, choose trained rescue over immediate entry.",
+   "Convert fan airflow to cubic feet per hour before dividing by room volume."
+  ],
+  "formulaHint": "Air changes per hour = fan airflow (ft³/min) × 60 (min/hr) ÷ room volume (ft³); rectangular room volume = length (ft) × width (ft) × height (ft)."
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers representative sampling, sample preservation and handling, and dilution calculations. These skills help operators obtain results that reflect the actual discharge and can be traced back to the samples tested.",
+  "keyPoints": [
+   {
+    "heading": "Representative Sampling",
+    "body": "Collect from a point that reflects the flow being evaluated, not simply the easiest point to reach. A grab sample captures one moment, while a composite combines portions collected across the sampling window on a time- or flow-proportional basis to represent average quality."
+   },
+   {
+    "heading": "Sample Preservation",
+    "body": "During warm storage, microorganisms can change nitrogen from one form to another and alter the measured ammonia concentration. Proper preservation and prompt analysis limit these changes. For dissolved metals analysis, acid preservation helps keep metals in solution and suppresses biological activity."
+   },
+   {
+    "heading": "Contamination Control",
+    "body": "Use clean containers and change gloves between samples. Material carried from one sample to another can bias laboratory results."
+   },
+   {
+    "heading": "Traceability",
+    "body": "Bottle labels link results to the collection time, location, and collector. Chain-of-custody records show who handled the sample, when it was handled, and under what conditions from collection through analysis."
+   },
+   {
+    "heading": "Dilution Correction",
+    "body": "Multiply the measured concentration by the dilution factor to recover the original concentration. Base the factor on the total diluted volume divided by the original sample volume, and round only the final answer."
+   }
+  ],
+  "examTips": [
+   "Match a grab sample to one moment and a composite to an average over the collection window.",
+   "Use the bottle label to identify the sample and the chain-of-custody form to verify its handling history.",
+   "Use the total diluted volume, not just the volume of water added, to find the dilution factor."
+  ],
+  "formulaHint": "Original concentration (mg/L) = measured diluted concentration (mg/L) × dilution factor; dilution factor = total diluted volume ÷ original sample volume, with both volumes in the same units (such as fl oz)."
+ },
+ "Management": {
+  "title": "Management",
+  "intro": "This module covers crew training, shift communication, supervisory decisions, and staffing. These practices help operators maintain coverage, catch problems early, and keep the plant running safely and in line with its permit.",
+  "keyPoints": [
+   {
+    "heading": "Training and backup coverage",
+    "body": "Cross-train more than one operator on each critical task so an absence does not interrupt coverage or leave expertise with one person. Introduce a new operator to a unit through a documented orientation and have a trained operator supervise initial work. Record who received training, which task it covered, when it occurred, and how competence was verified."
+   },
+   {
+    "heading": "Shift logs and handovers",
+    "body": "Supervisors should review logs each shift to spot changing conditions and missing entries while there is still time to address them. A handover gives the incoming crew the current operating status, any unusual conditions, and work that still needs attention."
+   },
+   {
+    "heading": "Process decisions",
+    "body": "When operators disagree about a process change, the supervisor should use operating data and permit requirements to choose a method. Document the decision so the crew can apply it consistently rather than relying on seniority or an unreviewed trial."
+   },
+   {
+    "heading": "Overtime and fatigue",
+    "body": "Review overtime alongside equipment and process problems. Long hours can increase fatigue and the risk of operating errors, so staffing may be a contributing factor."
+   },
+   {
+    "heading": "Annual operator hours",
+    "body": "When all operators work the same schedule, multiply the crew size by the weekly hours per operator and the number of workweeks. Use the workweeks given in the problem and round only the final result as directed."
+   }
+  ],
+  "examTips": [
+   "Check that a training record shows how competence was verified, not just who attended.",
+   "Choose operating data and permit requirements over seniority when evaluating a process decision.",
+   "Use the stated workweeks instead of assuming a 52-week schedule."
+  ],
+  "formulaHint": "Annual operator-hours = number of operators × hours per operator per week × workweeks per year."
+ },
+ "General Knowledge": {
+  "title": "General Knowledge",
+  "intro": "This module covers how water moves through the environment and sewers, what affects wastewater treatment, and how operators express flow. These basics help operators interpret plant conditions and judge whether treatment units can handle future demand.",
+  "keyPoints": [
+   {
+    "heading": "Water movement and gravity sewers",
+    "body": "Evaporation from land surfaces and transpiration from plants return water vapor to the atmosphere. Infiltration moves water into the ground, while runoff carries it across the surface. Sewers use gravity where terrain allows, reducing the need for pumps and the energy and maintenance they require."
+   },
+   {
+    "heading": "Purpose of disinfection",
+    "body": "Disinfection inactivates disease-causing microorganisms before water is used or discharged. It is not meant to remove minerals or change the water's color."
+   },
+   {
+    "heading": "BOD and temperature",
+    "body": "Biochemical oxygen demand (BOD) measures how much oxygen microorganisms consume as they break down organic matter over a specified period. Dissolved oxygen measures how much oxygen is present in the water. Wastewater temperature affects microbial activity, how much oxygen the water can hold, and how solids settle."
+   },
+   {
+    "heading": "Flow conversions",
+    "body": "One million gallons per day (MGD) is about 694 gallons per minute (gpm) or 1.55 cubic feet per second (cfs). Using 694.4 gpm per MGD, 2.5 MGD converts to 1,736 gpm."
+   },
+   {
+    "heading": "Capacity planning",
+    "body": "Compare projected flow and load with the capacity of each treatment unit to see where capacity may run short. Population growth and equipment age alone do not show how much capacity remains."
+   }
+  ],
+  "examTips": [
+   "Distinguish oxygen consumed over time (BOD) from oxygen currently in the water (DO).",
+   "Use the conversion factor given in the problem and round only the final result.",
+   "Check projected flow and load against each treatment unit, not just the plant as a whole."
+  ],
+  "formulaHint": "Flow (gpm) = flow (MGD) × 694.4; flow (cfs) ≈ flow (MGD) × 1.55."
+ },
+ "Collection": {
+  "title": "Collection",
+  "intro": "This module covers how gravity sewers carry solids, how manholes provide access, and how unwanted water enters the system. Operators use records, inspections, and flow data to prevent blockages and investigate storm-related surcharging.",
+  "keyPoints": [
+   {
+    "heading": "Manhole Access",
+    "body": "Manholes provide access to sewer lines for inspection, cleaning, and repairs. Accurate location and depth records help crews find the right access point quickly during repairs or emergencies."
+   },
+   {
+    "heading": "Slope and Solids",
+    "body": "A minimum slope helps gravity flow maintain enough velocity to carry solids. When flow is too slow, solids can settle and build up until they restrict or block the pipe."
+   },
+   {
+    "heading": "Infiltration and Inflow",
+    "body": "Infiltration is water seeping into a sewer through pipe defects such as cracks or leaky joints. Inflow enters more directly, such as through a connected roof drain, and usually responds faster to rain. Exfiltration is leakage out of the sewer."
+   },
+   {
+    "heading": "Blockage Prevention",
+    "body": "Scheduled cleaning removes buildup that can restrict a gravity sewer. Closed-circuit television inspection helps identify grease, roots, and debris before they cause a blockage or overflow."
+   },
+   {
+    "heading": "Storm Surcharging",
+    "body": "A sewer can surcharge during storms because of direct inflow, limited capacity, or both. Review flow records and inspect for inflow sources and capacity limits before choosing a remedy."
+   }
+  ],
+  "examTips": [
+   "Distinguish inflow from infiltration by how the water enters, not just by whether it is raining.",
+   "For storm surcharging, check both inflow and capacity before assuming a cause.",
+   "Convert diameter from inches to feet, halve it to get the radius, and round only the final area."
+  ],
+  "formulaHint": "Circular pipe area: A (ft²) = πr², where r (ft) = diameter (in.) ÷ 24; use the stated value of π."
+ },
+ "Pumping": {
+  "title": "Pumping",
+  "intro": "This module covers what limits pump suction, what causes pump damage, and how pumps behave when they operate together. These concepts help operators recognize trouble, track maintenance needs, and calculate hydraulic horsepower.",
+  "keyPoints": [
+   {
+    "heading": "Suction lift and cavitation",
+    "body": "Atmospheric pressure sets the theoretical limit on suction lift. The liquid's vapor pressure and suction losses reduce the lift available in practice. If local pressure falls below the liquid's vapor pressure, vapor bubbles form and collapse near the impeller, causing noise and damage."
+   },
+   {
+    "heading": "Closed-discharge operation",
+    "body": "A centrifugal pump can overheat if it runs for an extended time with its discharge closed. With no through-flow to carry heat away, the trapped liquid heats up and seals and bearings can be damaged."
+   },
+   {
+    "heading": "Seal and packing leakage",
+    "body": "A small, controlled leak can be normal with packing, so watch for changes rather than treating every drip as a fault. Excess leakage wastes liquid and can contribute to shaft or bearing damage. A leak on the suction side can also admit air."
+   },
+   {
+    "heading": "Run hours and lead alternation",
+    "body": "Run-hour records guide scheduled maintenance and show when a pump is running more than usual. Alternating the lead pump in a two-pump station balances run time and wear while confirming that both pumps can start."
+   },
+   {
+    "heading": "Parallel pump flow",
+    "body": "Adding an identical pump in parallel generally increases station flow by less than double. As flow rises, friction losses raise the head the system requires, shifting the operating point to a higher head on the system curve."
+   }
+  ],
+  "examTips": [
+   "Distinguish low-pressure cavitation from overheating caused by no through-flow.",
+   "For pumps in parallel, account for the rise in friction head as flow increases.",
+   "Use flow in gpm and total head in feet, then round only the final horsepower result."
+  ],
+  "formulaHint": "Hydraulic horsepower (hp) = flow (gpm) × total head (ft) ÷ 3,960."
+ },
+ "Preliminary Treatment": {
+  "title": "Preliminary Treatment",
+  "intro": "Preliminary treatment removes troublesome solids or cuts them into smaller pieces before they reach later treatment units. Operators need to recognize when a screen is clogging or damaged, understand how screenings are handled, and calculate flow velocity through the screen openings.",
+  "keyPoints": [
+   {
+    "heading": "Screening and grinding",
+    "body": "A bar screen upstream of pumps catches rags and bulky solids before they can clog or damage equipment. A comminutor cuts large solids into smaller pieces that continue downstream for treatment rather than removing them from the flow."
+   },
+   {
+    "heading": "Head loss and clogging",
+    "body": "As debris blocks screen openings, head loss across the screen increases. Flow can back up upstream or bypass the screen. If head loss climbs rapidly during a storm, more frequent cleaning and a check of the upstream level can help identify and address a blockage."
+   },
+   {
+    "heading": "Fine screens and damage",
+    "body": "Fine screens capture smaller solids than coarse screens, reducing the solids load on later units but usually requiring more frequent cleaning. Bent bars or unusually wide gaps can let debris through and leave downstream equipment exposed to damage."
+   },
+   {
+    "heading": "Screenings handling",
+    "body": "Washing removes organic matter from the captured material and helps limit odors. Dewatering removes water and lowers the weight, making screenings easier to handle and dispose of."
+   },
+   {
+    "heading": "Velocity through openings",
+    "body": "Use the submerged open area, not the full submerged face area, to calculate velocity through a screen. Find the open area by multiplying the screen width and submerged depth by the open-area fraction."
+   }
+  ],
+  "examTips": [
+   "Distinguish screening, which removes solids, from comminution, which leaves them in the flow.",
+   "Use rising head loss as a clue to clogging and bent bars or gaps as clues to screen damage.",
+   "Convert MGD to cfs and percent open area to a decimal before calculating; round only the final answer."
+  ],
+  "formulaHint": "Through-screen velocity (ft/s) = flow (cfs) ÷ open area (ft²); open area = width (ft) × submerged depth (ft) × open-area fraction; 1 MGD = 1.547 cfs."
+ },
+ "Primary Treatment": {
+  "title": "Primary Treatment",
+  "intro": "Primary clarification removes settleable solids and floating material before secondary treatment, reducing the solids and biochemical oxygen demand (BOD) load downstream. Operators track flow and sludge buildup because either can contribute to solids carryover.",
+  "keyPoints": [
+   {
+    "heading": "Settling and skimming",
+    "body": "Settleable solids collect at the bottom of the clarifier as primary sludge. Grease and scum collect at the surface, where a skimmer removes them before they can leave with the effluent."
+   },
+   {
+    "heading": "Flow and weir loading",
+    "body": "A storm-related flow surge shortens settling time and can carry solids over the outlet weir. A level weir distributes outflow evenly; an uneven weir can concentrate flow and cause short-circuiting."
+   },
+   {
+    "heading": "Sludge blanket trends",
+    "body": "A blanket that rises from one pumping cycle to the next indicates that solids are accumulating faster than they are being withdrawn. This trend points to a need to adjust sludge removal and warns of possible solids carryover."
+   },
+   {
+    "heading": "Sludge concentration",
+    "body": "Sludge concentration tells the operator how much of the pumped volume is solids versus water. That distinction matters for digester solids loading and the volume of sludge to pump and handle."
+   },
+   {
+    "heading": "Surface overflow rate",
+    "body": "Surface overflow rate expresses daily flow per square foot of clarifier surface. For a circular tank, use half the diameter as the radius when finding the surface area."
+   }
+  ],
+  "examTips": [
+   "Link poor settling after a storm to high flow and shorter detention time.",
+   "Look for a rising blanket across pumping cycles as a sign of insufficient sludge withdrawal.",
+   "Convert MGD to gallons per day before dividing by surface area, and round only the final result."
+  ],
+  "formulaHint": "Surface overflow rate (gpd/ft²) = flow (gpd) ÷ surface area (ft²); circular surface area (ft²) = 3.14 × [diameter (ft) ÷ 2]²."
+ },
+ "Ponds": {
+  "title": "Ponds",
+  "intro": "This module explains how facultative ponds treat wastewater and how pond design affects flow and groundwater protection. Operators use these concepts to recognize odor and seepage problems and estimate pond volume and detention time.",
+  "keyPoints": [
+   {
+    "heading": "Treatment zones",
+    "body": "A facultative pond breaks down organic matter in aerobic, anoxic, and anaerobic zones. In daylight, algae supply oxygen to bacteria near the surface, while anaerobic breakdown occurs at the bottom."
+   },
+   {
+    "heading": "Summer odors",
+    "body": "In summer, a pond can separate into layers that mix poorly, a condition called stratification. When deeper water loses oxygen, anaerobic breakdown can release gases that cause odors."
+   },
+   {
+    "heading": "Liners and vegetation",
+    "body": "A liner limits seepage through the pond bottom and sides, helping protect groundwater. Weeds and shrubs on slopes and around the inlet can damage the liner or embankment, and dense growth can conceal signs of seepage."
+   },
+   {
+    "heading": "Detention and flow paths",
+    "body": "Detention time is the average time wastewater spends in the pond. Poor inlet and outlet placement or missing baffles can cause short-circuiting, allowing some flow to reach the outlet without passing through much of the pond."
+   },
+   {
+    "heading": "Pond volume",
+    "body": "For a rectangular pond, multiply length by width and average depth to get cubic feet. At 7.48 gallons per cubic foot, a pond 300 ft long by 200 ft wide with a 6 ft average depth holds about 2.69 million gallons."
+   }
+  ],
+  "examTips": [
+   "Link daylight to algal oxygen production and summer stratification to low oxygen at depth.",
+   "If flow reaches the outlet unusually fast, look for a shortcut between the inlet and outlet.",
+   "Use average depth for volume calculations and round only the final result."
+  ],
+  "formulaHint": "Rectangular pond volume (MG) = length (ft) × width (ft) × average depth (ft) × 7.48 gal/ft³ ÷ 1,000,000 gal/MG; detention time (days) = volume (MG) ÷ flow (MGD)."
+ },
+ "Trickling Filters": {
+  "title": "Trickling Filters",
+  "intro": "A trickling filter treats wastewater with a biofilm that grows on the filter media. Operators need to understand how flow distribution and ventilation support treatment and how ponding and odor can signal trouble.",
+  "keyPoints": [
+   {
+    "heading": "Distribution and Dosing",
+    "body": "Distribution arms spread wastewater across the bed so the media stays wetted and active. A dosing siphon or pump controls the rate and timing of flow to the arms. Uneven distribution can leave some areas dry while overloading others."
+   },
+   {
+    "heading": "Media and Ventilation",
+    "body": "Media with more exposed surface area can support more attached biomass and provide more treatment capacity per unit of bed volume. Air moving through the bed supplies oxygen to the aerobic biofilm. Poor ventilation can reduce treatment performance and contribute to odor."
+   },
+   {
+    "heading": "Ponding and Odor",
+    "body": "Ponding is standing water on the bed surface and can indicate plugged media or uneven distribution. Ponding and odor are early warning signs to investigate for plugging, poor airflow, or overloading."
+   },
+   {
+    "heading": "Biofilm Sloughing",
+    "body": "Sloughing is the shedding of excess biofilm from the media. Changes in dosing or recirculation that increase wetting and hydraulic shear can help loosen excess growth. Stopping flow instead removes the wetting that keeps the biofilm active."
+   },
+   {
+    "heading": "Hydraulic Loading",
+    "body": "Hydraulic loading is the daily flow per square foot of filter bed area. For a circular bed, calculate area from the radius, not the diameter. An 80-ft-diameter bed receiving 1.6 MGD has a hydraulic loading of about 318 gpd/ft²."
+   }
+  ],
+  "examTips": [
+   "Distinguish the dosing device, which controls delivery, from the arms, which spread the flow.",
+   "Treat ponding and odor as warning signs, not proof of a single cause.",
+   "Convert MGD to gpd, halve the diameter to find the radius, and round only the final result."
+  ],
+  "formulaHint": "Hydraulic loading (gpd/ft²) = flow (gpd) ÷ circular bed area (ft²); area = 3.14 × [diameter (ft) ÷ 2]²; 1 MGD = 1,000,000 gpd."
+ },
+ "Activated Sludge": {
+  "title": "Activated Sludge",
+  "intro": "Activated sludge uses aerobic microorganisms to break down organic matter in mixed liquor. This module explains how aeration and mixing support treatment, how to recognize an oxygen imbalance, and how to calculate the pounds of suspended solids in an aeration tank.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen supply and demand",
+    "body": "Aerobic microorganisms use dissolved oxygen to break down the organic matter that contributes to biochemical oxygen demand (BOD). Low dissolved oxygen usually means demand is outpacing supply. If demand rises, evaluate both the incoming organic load and the air supply before changing blower output."
+   },
+   {
+    "heading": "Too little or too much air",
+    "body": "Dark mixed liquor with a septic odor can signal that oxygen is depleted and anaerobic conditions are developing. Excess aeration wastes energy and can break up floc, making it harder for solids to settle in the clarifier."
+   },
+   {
+    "heading": "Fine-bubble oxygen transfer",
+    "body": "Fine bubbles provide more gas-liquid contact area for the same volume of air. That extra contact area helps oxygen transfer into the mixed liquor more efficiently."
+   },
+   {
+    "heading": "Mixing and suspension",
+    "body": "Mixing keeps solids suspended and brings microorganisms into contact with dissolved oxygen and incoming wastewater. Solids that settle in the aeration tank are less available to treat the flow."
+   },
+   {
+    "heading": "MLSS inventory",
+    "body": "Mixed liquor suspended solids (MLSS) in mg/L is a concentration, not a total weight. To find the pounds in a rectangular tank, calculate the liquid volume from the tank dimensions, convert it to gallons, and apply the concentration-to-pounds formula."
+   }
+  ],
+  "examTips": [
+   "For low dissolved oxygen, check both organic loading and air supply rather than assuming a blower problem.",
+   "Distinguish signs of oxygen shortage from the energy waste and poor settling that can result from over-aeration.",
+   "Use liquid depth for tank volume and round only the final weight as directed."
+  ],
+  "formulaHint": "Rectangular tank volume (gal) = length (ft) × width (ft) × liquid depth (ft) × 7.48 gal/ft³; MLSS (lb) = volume (gal) × MLSS concentration (mg/L) × 8.34 ÷ 1,000,000."
+ },
+ "Process Control": {
+  "title": "Process Control",
+  "intro": "This module covers how operators verify instrument readings, interpret alarms, and recognize how control loops respond to changes. These skills help operators distinguish a measurement problem from a process problem before adjusting a control.",
+  "keyPoints": [
+   {
+    "heading": "Verify the measurement",
+    "body": "Confirm an out-of-range reading before drawing conclusions about the process or its control equipment. Regular calibration checks matter because sensor drift can make an abnormal condition look normal."
+   },
+   {
+    "heading": "Check local conditions",
+    "body": "One low dissolved oxygen reading does not establish that oxygen is low throughout the tank. Sensor placement, fouling, and uneven aeration near the sensor can all affect the reading."
+   },
+   {
+    "heading": "Automatic and manual control",
+    "body": "In automatic mode, the controller compares the measured value with the set point and adjusts its output to reduce the difference. In manual mode, the operator sets the output directly, and automatic adjustments remain suspended until automatic mode is restored."
+   },
+   {
+    "heading": "Alarm margin",
+    "body": "A control set point is a target; an alarm set point is a warning threshold. An alarm margin gives the operator time to respond before conditions cause harm or a violation."
+   },
+   {
+    "heading": "Tuning and stability",
+    "body": "If strong oscillation starts after a tuning change, the previous settings provide a baseline. Evaluating one tuning change at a time makes it easier to identify what caused the instability."
+   }
+  ],
+  "examTips": [
+   "When a reading is unexpected, verify it before changing a control output.",
+   "Distinguish the process target from the alarm threshold and the controller output.",
+   "For an average, keep the original precision until the final rounding step."
+  ],
+  "formulaHint": "Average dissolved oxygen (mg/L) = sum of the readings (mg/L) ÷ number of readings."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers how wastewater consumes chlorine and why operators measure what remains after contact. It also explains how to interpret changes in residual and recognize key differences between chlorine gas and liquid hypochlorite.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "The dose is the amount of chlorine added. Demand is the portion consumed by reactions in the wastewater, and residual is the amount left after those reactions."
+   },
+   {
+    "heading": "Residual after contact",
+    "body": "The residual measured after the intended contact period helps show whether enough chlorine remained to meet the disinfection goal. If both chlorine feed rate and wastewater flow stay steady while residual falls, increased chlorine demand is the likely cause."
+   },
+   {
+    "heading": "Demand curve and breakpoint",
+    "body": "A chlorine demand curve plots residual against dose for a given wastewater. At the breakpoint, chlorine demand has been satisfied and additional chlorine begins to build a free chlorine residual."
+   },
+   {
+    "heading": "Chlorine gas and hypochlorite",
+    "body": "Chlorine gas is toxic if released, so leak detection and containment matter for cylinders and feed equipment. Liquid hypochlorite is easier for some small plants to handle and avoids pressurized chlorine gas storage. It loses strength over time and still requires residual testing."
+   },
+   {
+    "heading": "Feeder checks",
+    "body": "Start-up and shutdown are times when feed problems or leaks may become apparent. Feeder checks help confirm safe operation and verify that the residual is in the expected range."
+   }
+  ],
+  "examTips": [
+   "Subtract demand from dose and round only the final result as directed.",
+   "When feed rate and flow are steady, link a falling residual to rising demand.",
+   "On a demand curve, look for free residual to build beyond the breakpoint."
+  ],
+  "formulaHint": "Chlorine residual (mg/L) = chlorine dose (mg/L) − chlorine demand (mg/L)."
+ },
+ "Sludge Digestion": {
+  "title": "Sludge Digestion",
+  "intro": "This module covers how operators keep anaerobic sludge digestion stable and recognize early signs of an upset. It also explains digester gas hazards and how to calculate the daily solids load.",
+  "keyPoints": [
+   {
+    "heading": "Temperature and mixing",
+    "body": "Methane-forming microorganisms are sensitive to temperature changes, so steady heat helps maintain their activity. Mixing distributes heat and incoming sludge throughout the tank and limits scum and grit buildup."
+   },
+   {
+    "heading": "Loading and volatile acids",
+    "body": "A sharp increase in feed raises the solids load and can upset the balance between acid formation and methane production. Rising volatile acids are an early warning that acids are being produced faster than methane formers can use them."
+   },
+   {
+    "heading": "pH and gas trends",
+    "body": "Falling pH together with declining gas production points to acid buildup. Feed loading, alkalinity, and temperature are key checks, and reducing feed can ease the load on an upset digester."
+   },
+   {
+    "heading": "Foam and gas hazards",
+    "body": "Rising foam and bubbles that lift solids to the surface indicate foaming, which can obstruct gas flow or cause overflows. Digester gas contains flammable methane and may also contain toxic hydrogen sulfide."
+   },
+   {
+    "heading": "Daily solids load",
+    "body": "Solids load is the weight of solids fed each day, not the total weight of the sludge. At 12,000 gal/day and 5% solids, using the stated factor of 8.34 lb/gal gives a solids load of 5,004 lb/day."
+   }
+  ],
+  "examTips": [
+   "Treat rising volatile acids as an early warning, not a sign of improved methane production.",
+   "Read pH and gas production together: a drop in both points to acid buildup.",
+   "Convert percent solids to a decimal before multiplying, and round only the final answer."
+  ],
+  "formulaHint": "Solids load (lb/day) = sludge flow (gal/day) × sludge weight per gallon (lb/gal, as given) × solids fraction (percent solids ÷ 100)."
+ },
+ "Biosolids Disposal": {
+  "title": "Biosolids Disposal",
+  "intro": "This module covers how sludge conditioning and belt press performance affect the cake sent for disposal. Operators track cake dryness and solids lost in the filtrate because poor dewatering can increase hauling costs and send more solids back with return flow.",
+  "keyPoints": [
+   {
+    "heading": "Conditioning and floc",
+    "body": "Polymer helps fine sludge particles gather into flocs that drain more readily and form a cohesive cake. Too little polymer can leave weak flocs, resulting in wet cake and more solids in the filtrate."
+   },
+   {
+    "heading": "Cake solids and hauling",
+    "body": "Cake solids is the percentage of the wet cake's weight made up of dry solids. For the same amount of dry solids, wetter cake weighs more and can cost more to haul and dispose of when charges are based on weight."
+   },
+   {
+    "heading": "Filtrate and belt condition",
+    "body": "Filtrate is the liquid removed by the press. Solids in a filtrate sample indicate how much material is escaping rather than staying in the cake. Worn or damaged belt fabric can let solids pass through and reduce cake dryness."
+   },
+   {
+    "heading": "Falling cake solids",
+    "body": "A steady feed rate does not mean the solids content of the incoming sludge is steady. If the cake gets wetter at the same feed rate, consider a drop in polymer dose or a change in feed solids."
+   }
+  ],
+  "examTips": [
+   "Read cake solids as percent dry solids, not percent moisture.",
+   "Treat wetter cake and more solids in the filtrate as clues to poor conditioning, not proof of a dosing problem.",
+   "Convert percent solids to a decimal and round only the final dry-solids result."
+  ],
+  "formulaHint": "Dry solids (lb/day) = sludge flow (gal/day) × assumed weight per gallon (8.34 lb/gal when specified) × solids fraction (percent solids ÷ 100)."
+ },
+ "Effluent Disposal": {
+  "title": "Effluent Disposal",
+  "intro": "Effluent disposal involves how treated wastewater mixes with a receiving stream and how that discharge can affect stream quality. Operators need to recognize poor mixing and check stream flow, effluent quality, and permit conditions before changing a discharge.",
+  "keyPoints": [
+   {
+    "heading": "Outfalls and mixing zones",
+    "body": "A diffuser divides the discharge among several ports so it mixes faster. A single port without a diffuser can leave a concentrated plume in a slow-moving stream. The mixing zone is the limited area near the outfall where mixing is still incomplete."
+   },
+   {
+    "heading": "Stream flow and dilution",
+    "body": "The dilution ratio indicates how much receiving water is available to dilute the effluent. If stream flow drops during a drought while discharge flow stays constant, dilution decreases and stream quality can decline."
+   },
+   {
+    "heading": "Temperature and dissolved oxygen",
+    "body": "Warmer water can hold less dissolved oxygen, and higher temperatures can increase biological oxygen demand. Together, these effects can stress aquatic life."
+   },
+   {
+    "heading": "Discharge changes",
+    "body": "Before changing a discharge, check the receiving stream's flow, the expected quality of the changed effluent, and the applicable permit conditions. Stream flow and effluent quality help indicate how the change could affect the receiving water."
+   },
+   {
+    "heading": "Mixed BOD",
+    "body": "Assuming complete mixing, calculate the mixed biochemical oxygen demand (BOD) as a flow-weighted average. The larger flow has more influence on the result, so a simple average of the two concentrations is not appropriate unless the flows are equal."
+   }
+  ],
+  "examTips": [
+   "Distinguish dilution from mixing: dilution affects concentration, while mixing describes how the discharge spreads.",
+   "When stream flow falls and plant flow stays constant, expect less dilution.",
+   "For mixed BOD, pair each flow with its own concentration and round only the final result."
+  ],
+  "formulaHint": "Complete-mixing BOD (mg/L) = [(effluent flow × effluent BOD) + (stream flow × stream BOD)] ÷ (effluent flow + stream flow); use MGD for both flows and mg/L for both BOD concentrations."
+ },
+ "Math Problems": {
+  "title": "Math Problems",
+  "intro": "This module covers US customary conversions for flow, liquid volume, and water pressure head. Matching units before calculating helps operators compare values reported in different units and avoid arithmetic errors.",
+  "keyPoints": [
+   {
+    "heading": "Flow in MGD and gpm",
+    "body": "MGD stands for million gallons per day, and gpm stands for gallons per minute. Since a day has 1,440 minutes, 1 MGD is 1,000,000 ÷ 1,440, or about 694.4 gpm."
+   },
+   {
+    "heading": "Pressure and water head",
+    "body": "Psi measures pressure, while water head expresses that pressure as the height of a water column. At standard cold-water conditions, 1 psi corresponds to about 2.31 feet of water head."
+   },
+   {
+    "heading": "Cubic feet and gallons",
+    "body": "Cubic feet and gallons both measure volume. Multiply cubic feet by 7.48 gallons per cubic foot to find the equivalent liquid volume in gallons."
+   },
+   {
+    "heading": "Unit setup and rounding",
+    "body": "Before doing the arithmetic, set up each conversion so the original unit cancels and the requested unit remains. Use the conversion factor supplied in the problem and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Write the requested answer unit before choosing a conversion factor.",
+   "When converting MGD to gpm, account for both the million gallons and the 1,440 minutes per day.",
+   "If asked for the nearest whole gpm, keep the decimal places until the final result."
+  ],
+  "formulaHint": "Flow (gpm) ≈ flow (MGD) × 694.4; volume (gal) ≈ volume (ft³) × 7.48; water head (ft) ≈ pressure (psi) × 2.31."
+ }
+}

@@ -1,0 +1,375 @@
+{
+ "Oklahoma operator certification rules": {
+  "title": "Oklahoma operator certification rules",
+  "intro": "This module explains who administers Oklahoma wastewater collection technician certification, which rules govern it, and how to identify the level a job requires. It also covers where to find the state's exam topics and what score counts as passing.",
+  "keyPoints": [
+   {
+    "heading": "Certifying office and rules",
+    "body": "The Water Quality Division of the Oklahoma Department of Environmental Quality (DEQ) administers wastewater collection technician certification. The governing rules are in Title 252, Chapter 710 of the Oklahoma Administrative Code (OAC)."
+   },
+   {
+    "heading": "Collection technician duties",
+    "body": "The wastewater collection technician category covers work on systems that convey sewage. Gravity sewer inspections, manhole cleaning, and lift station checks are examples of collection work."
+   },
+   {
+    "heading": "Levels and job assignments",
+    "body": "Oklahoma offers four certification levels for non-supervisory operators, commonly labeled A through D. When a technician changes jobs, use the new collection system's classification to determine the required level, then compare it with the technician's current certification."
+   },
+   {
+    "heading": "Exam scope and passing score",
+    "body": "Use the DEQ-published study guide to identify the topics covered by the state exam. Local training manuals and equipment references support job training but do not define the exam scope. The passing mark is 70 percent, so a score of exactly 70 percent passes."
+   }
+  ],
+  "examTips": [
+   "Distinguish the certifying office from the rule reference: DEQ Water Quality Division versus OAC Title 252, Chapter 710.",
+   "Use the duties to identify the certification category and the system classification to identify the required level.",
+   "Read score questions carefully: exactly 70 percent is at the passing mark, while higher scores are above it."
+  ]
+ },
+ "Collection system components and pipe materials": {
+  "title": "Collection system components and pipe materials",
+  "intro": "This module focuses on how wastewater moves from individual properties through gravity sewers and pumped lines. Knowing what each component does helps operators read system maps, identify access points, and interpret pipe elevations and grades.",
+  "keyPoints": [
+   {
+    "heading": "Service laterals and trunk sewers",
+    "body": "A service lateral connects one property to the public collection sewer. A trunk sewer combines flow from several smaller sewers and carries it downstream."
+   },
+   {
+    "heading": "Manhole channels and cleanouts",
+    "body": "The flow channel at the base of a manhole guides wastewater between incoming and outgoing pipes. A cleanout is a capped fitting that gives cleaning equipment access to a service lateral."
+   },
+   {
+    "heading": "Wet wells and force mains",
+    "body": "A lift station's wet well receives incoming wastewater and holds it between pump cycles. When the pumps run, the force main carries wastewater under pressure and can convey it uphill."
+   },
+   {
+    "heading": "Invert elevation and pipe grade",
+    "body": "The invert is the lowest point inside a pipe, not the outside bottom or the pipe centerline. For a downhill gravity sewer, subtract the downstream invert elevation from the upstream invert elevation to find the vertical drop. A 3.60-ft drop over a 480-ft run gives a 0.75% slope."
+   }
+  ],
+  "examTips": [
+   "Distinguish a lateral from a trunk sewer by how many properties or sewers feed it.",
+   "Separate the wet well's storage role from the force main's pressurized conveyance role.",
+   "Use invert elevations in feet and round the percent slope only after the calculation."
+  ],
+  "formulaHint": "Downward slope (%) = [(upstream invert elevation in ft − downstream invert elevation in ft) ÷ pipe run length in ft] × 100."
+ },
+ "Gravity sewers, slope and flow": {
+  "title": "Gravity sewers, slope and flow",
+  "intro": "This module explains how pipe elevations establish the intended flow direction and how to calculate slope and discharge. It also shows why velocity matters for solids transport and how a low spot can cause pooling in a clear pipe.",
+  "keyPoints": [
+   {
+    "heading": "Invert and flow direction",
+    "body": "The invert is the lowest interior point of the pipe at a given location. On a straight gravity reach without downstream backup, the lower invert marks the intended downstream end. Manhole rim elevations and shaft depths alone do not establish that direction."
+   },
+   {
+    "heading": "Percent grade",
+    "body": "Downhill grade compares the drop in invert elevation with the horizontal run. Subtract the downstream invert from the upstream invert to express downhill slope as a positive percent. A 1% grade means 1 ft of drop over 100 ft of horizontal run."
+   },
+   {
+    "heading": "Partly full flow and discharge",
+    "body": "A partly full sewer carries open-channel flow because the wastewater has a free surface exposed to air. To estimate discharge, multiply mean velocity by the cross-sectional area occupied by wastewater, measured perpendicular to the pipe. Exclude the air space."
+   },
+   {
+    "heading": "Velocity and solids",
+    "body": "A mean velocity of about 2 ft/s is a general self-cleaning guideline that helps keep solids moving downstream. Meeting that target does not guarantee that deposits will not form."
+   },
+   {
+    "heading": "Localized pooling",
+    "body": "A sag is a low spot in the pipe profile that can hold water even when the pipe is clear. During low flow, a pool followed by a return to shallow flow downstream points to a sag rather than a broader backup."
+   }
+  ],
+  "examTips": [
+   "Use pipe inverts, not manhole rims, to identify the downhill end.",
+   "Use horizontal run for grade calculations and round only the final result.",
+   "For partly full flow, use only the area occupied by wastewater."
+  ],
+  "formulaHint": "Downhill grade (%) = [(upstream invert − downstream invert) in ft ÷ horizontal run in ft] × 100; discharge (ft³/s) = mean velocity (ft/s) × wastewater cross-sectional area (ft²)."
+ },
+ "Manholes and appurtenances": {
+  "title": "Manholes and appurtenances",
+  "intro": "Manholes and cleanouts give operators access to gravity sewers for inspection and cleaning. Knowing how manhole components handle flow, runoff, and traffic loads helps operators identify problems and select repairs that address them.",
+  "keyPoints": [
+   {
+    "heading": "Access for cleaning",
+    "body": "A manhole at a change in sewer alignment lets cleaning tools enter either straight reach without going around the bend. A capped cleanout provides access from grade for a cleaning cable to enter a buried service lateral."
+   },
+   {
+    "heading": "Channels, benches, and drops",
+    "body": "The bench slopes toward the channel so liquid drains off the bench and leaves fewer solids behind. When an incoming branch is well above the channel, a drop connection directs flow down to the channel and limits splashing across the bench."
+   },
+   {
+    "heading": "Inverts and sewer grade",
+    "body": "An invert is the elevation of the inside bottom of a pipe. To find the fall along a sewer reach, subtract the downstream manhole’s inlet invert from the upstream manhole’s outlet invert. Use the horizontal distance between those points to calculate percent slope."
+   },
+   {
+    "heading": "Covers and frames",
+    "body": "The traffic load rating indicates whether a cover and frame can support vehicle wheel loads. In a truck lane, use this rating to assess whether the proposed assembly can carry the expected traffic loads."
+   },
+   {
+    "heading": "Chimney leaks",
+    "body": "The adjustment rings below the frame are part of the manhole chimney. If rainwater enters through the ring joints rather than the cover seat or pipe connections, a flexible chimney seal targets those joints and accommodates some movement."
+   }
+  ],
+  "examTips": [
+   "Match the access point to the pipe: a manhole at a main sewer bend or a cleanout on a service lateral.",
+   "Identify where water enters before choosing a seal.",
+   "Use invert elevations in feet and round the percent slope only at the end."
+  ],
+  "formulaHint": "Downhill slope (%) = [(upstream outlet invert in ft − downstream inlet invert in ft) ÷ horizontal run in ft] × 100."
+ },
+ "Lift stations and pumps": {
+  "title": "Lift stations and pumps",
+  "intro": "A lift station collects sewage from a gravity sewer and pumps it into a pressurized discharge pipe. Knowing how the controls, alarms, and valves work helps operators recognize rising overflow risk and understand how one pump can remain in service while another is isolated.",
+  "keyPoints": [
+   {
+    "heading": "Wet-well storage and alarms",
+    "body": "Incoming sewage collects in the wet well until the liquid reaches the pump start level. A high wet-well level alarm signals that the liquid is above its normal operating range and that less storage remains before an overflow."
+   },
+   {
+    "heading": "Discharge valves",
+    "body": "A discharge check valve closes against reverse flow, keeping sewage in the force main from draining back through a stopped pump. A branch isolation valve shuts off one pump's discharge branch while the other pump can still use the shared header."
+   },
+   {
+    "heading": "Pump arrangement and alternation",
+    "body": "A submersible pump and its motor can operate underwater in the wet well, where the unit may be mounted on guide rails. Alternating which of two identical pumps starts first spreads starts, run time, and wear between them."
+   },
+   {
+    "heading": "Force-main flow",
+    "body": "A force main carries sewage under pressure from the pumps. A downhill segment does not make the pipe a gravity sewer."
+   },
+   {
+    "heading": "Storage between control levels",
+    "body": "For a cylindrical wet well, multiply the circular cross-sectional area by the difference between the start and stop levels to get cubic feet of storage. An 8-ft inside diameter and a 2.5-ft level difference give about 939 gal using the stated conversion factors."
+   }
+  ],
+  "examTips": [
+   "Match reverse-flow prevention to the check valve and branch shutoff to the isolation valve.",
+   "Identify a force main by pump pressure, not by the pipe slope.",
+   "Use the inside diameter and the start-to-stop level difference in feet; round only the final result."
+  ],
+  "formulaHint": "Cylindrical wet-well storage (gal) = 0.785 × [inside diameter (ft)]² × [start level − stop level (ft)] × 7.48 gal/ft³."
+ },
+ "Force mains": {
+  "title": "Force mains",
+  "intro": "A force main carries wastewater under pump pressure, so it can move flow uphill from a lift station. This module covers how pressure, pipe elevation, and discharge conditions affect the line and how to calculate average flow velocity.",
+  "keyPoints": [
+   {
+    "heading": "Pump pressure and reverse flow",
+    "body": "The pump supplies the pressure that moves wastewater through the force main. When the pump stops and flow starts to reverse, the discharge check valve closes to keep wastewater from flowing back through the pump."
+   },
+   {
+    "heading": "Thrust and pressure surges",
+    "body": "Internal pressure creates an unbalanced force at a bend, so joint restraint helps keep the connections from separating. Rapid valve closure slows the wastewater abruptly and sends a pressure wave through the line, which can produce a brief pressure spike."
+   },
+   {
+    "heading": "High points and low points",
+    "body": "Air can collect at a crest and reduce the cross-sectional area available for flow. A low-point drain allows trapped wastewater to be removed from a dip in an isolated, depressurized segment."
+   },
+   {
+    "heading": "Sulfide odor and corrosion",
+    "body": "Turbulence in a receiving manhole can release dissolved hydrogen sulfide into the air, causing odor. Microbes on moist surfaces can convert the gas to sulfuric acid, which attacks concrete."
+   },
+   {
+    "heading": "Average velocity",
+    "body": "For a full pipe, divide flow in cubic feet per second by the inside cross-sectional area in square feet. At 480 gpm, a full pipe with an 8-inch inside diameter has an average velocity of 3.07 ft/s using the stated conversion factors."
+   }
+  ],
+  "examTips": [
+   "Distinguish bend thrust from a surge caused by a sudden change in flow velocity.",
+   "Use the pipe profile: air collects at crests, while wastewater can remain in dips.",
+   "Convert gpm to cubic feet per second and inside diameter to feet before calculating velocity; round only the final result."
+  ],
+  "formulaHint": "Average velocity (ft/s) = flow (gpm) ÷ [7.48 × 60 × 0.785 × (inside diameter in inches ÷ 12)²]."
+ },
+ "Cleaning and maintenance": {
+  "title": "Cleaning and maintenance",
+  "intro": "This module covers how to match cleaning tools to deposits and obstructions in sewers and lift stations. It also explains how to verify cleaning results, track recovered debris, and calculate jetting water use.",
+  "keyPoints": [
+   {
+    "heading": "Jetting and debris recovery",
+    "body": "A high-pressure jetter loosens soft sediment and moves it toward a recovery point. Vacuuming grit from the downstream manhole removes it from the system so it cannot settle farther along the sewer."
+   },
+   {
+    "heading": "Nozzle direction",
+    "body": "Jets aimed at the pipe wall concentrate cleaning energy on attached grease. Rearward jets help pull the hose through the sewer, but more thrust does not necessarily improve cleaning at the wall."
+   },
+   {
+    "heading": "Roots and pump obstructions",
+    "body": "A root cutter trims roots that project into the sewer and catch wipes, but it does not fix the joint where the roots enter. At a lift station, wipes wrapped around an impeller can reduce flow and lengthen pump run time; clearing the obstruction addresses that cause."
+   },
+   {
+    "heading": "Inspection and work records",
+    "body": "Post-cleaning CCTV shows how far remaining grease extends, and the footage counter identifies where it lies along the reach. Recording the type and volume of recovered debris for each reach helps operators compare cleanings over time."
+   },
+   {
+    "heading": "Jetting water use",
+    "body": "Calculate each pass time using its own travel speed, then add the times when the jetter is running. If the flow rate is constant, multiply the total running time by that rate and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Distinguish moving debris with a jetter from removing it with a vacuum.",
+   "Match the record to the task: CCTV for remaining deposits, work orders for recovered debris.",
+   "Use each pass's stated speed and exclude time when the jetter is off."
+  ],
+  "formulaHint": "Pass time (min) = reach length (ft) ÷ nozzle speed (ft/min); at constant flow, water used (gal) = flow rate (gpm) × total jetting time (min)."
+ },
+ "Inspection, CCTV and condition assessment": {
+  "title": "Inspection, CCTV and condition assessment",
+  "intro": "This module covers how to log sewer conditions seen on CCTV and recognize direct inflow during a surface inspection. Accurate locations, clear footage, and reliable coverage totals help operators identify what was inspected and which findings the footage supports.",
+  "keyPoints": [
+   {
+    "heading": "Locate the reach and the defect",
+    "body": "Record the starting and ending manhole IDs in inspection order so the video can be matched to the mapped reach and its direction of travel. Clock positions locate defects around the pipe as seen in the image; 6 o’clock is the invert, or bottom."
+   },
+   {
+    "heading": "Rate only usable footage",
+    "body": "A grease-coated lens can hide defects or make them look different. Identify the affected footage in the log and mark it unsuitable for rating rather than treating unclear footage as evidence of sound pipe."
+   },
+   {
+    "heading": "Read the signs at joints",
+    "body": "Fine, branching strands extending from a joint into the flow indicate root intrusion. A step between adjoining pipe ends indicates a joint offset, even without visible separation. A visible gap between the ends indicates an open joint."
+   },
+   {
+    "heading": "Distinguish water patterns",
+    "body": "Street runoff entering through manhole cover openings is direct inflow; groundwater entering through cracks or leaking joints is infiltration. A short pool followed by shallow downstream flow, with no visible obstruction, points to a localized sag rather than backwater throughout the reach."
+   },
+   {
+    "heading": "Count unique footage",
+    "body": "When two CCTV runs overlap, subtract the shared footage once from the sum of their lengths. Compare that unique length with the full route length, and round only the final percentage to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Use the ordered manhole IDs for the reach and the clock position for the spot around the pipe.",
+   "At a joint, distinguish a step in alignment from a gap between pipe ends.",
+   "Subtract the overlap before dividing by the total route length."
+  ],
+  "formulaHint": "Route inspected (%) = [(run 1 length in ft + run 2 length in ft − overlap in ft) ÷ total route length in ft] × 100."
+ },
+ "Infiltration and inflow": {
+  "title": "Infiltration and inflow",
+  "intro": "This module explains how groundwater and stormwater enter sanitary sewers and how operators distinguish the two sources. Finding where the extra water enters helps operators target repairs and understand why even dilute wastewater can overload treatment units.",
+  "keyPoints": [
+   {
+    "heading": "Inflow versus infiltration",
+    "body": "Inflow is runoff that enters the sewer through a direct path, such as a roof drain connected to a sanitary lateral. Infiltration is groundwater that seeps through defects such as cracked pipes or leaky joints, and it can occur during dry weather when those defects are below the water table."
+   },
+   {
+    "heading": "Storm response",
+    "body": "A sharp rise in sewer flow soon after rain begins points to rapid inflow. Flow that stays above its dry-weather baseline for days while groundwater remains high suggests sustained infiltration. Record local rainfall timing and depth alongside sewer flow to compare the timing and size of each response."
+   },
+   {
+    "heading": "Comparing service areas",
+    "body": "Place temporary meters at branch outlets before the flows merge so each service area can be evaluated separately. Compare each branch's wet-weather flow with its own dry-weather baseline to see which area contributes the most excess flow."
+   },
+   {
+    "heading": "Hydraulic load and repair choice",
+    "body": "Extra water can dilute wastewater while increasing the flow rate enough to exceed a treatment unit's capacity. Match the repair to the observed entry point: raising and sealing a manhole cover assembly addresses runoff entering at the cover, while repairs below the cover leave that opening uncorrected."
+   },
+   {
+    "heading": "Dry-weather infiltration estimate",
+    "body": "If the difference between measured dry-weather flow and estimated sanitary flow is attributed to groundwater, subtract the sanitary flow to estimate infiltration. Convert the difference from million gallons per day (MGD) to gallons per day (gpd) if required, rounding only the final result."
+   }
+  ],
+  "examTips": [
+   "Classify the water by how it enters the sewer, not by how clear it looks.",
+   "Distinguish the initial storm peak from flow that stays elevated after the peak.",
+   "Do not confuse lower wastewater concentration with lower hydraulic load."
+  ],
+  "formulaHint": "Estimated infiltration (gpd) = [measured dry-weather flow (MGD) − estimated sanitary flow (MGD)] × 1,000,000 gpd per MGD."
+ },
+ "Odor, corrosion and hydrogen sulfide control": {
+  "title": "Odor, corrosion and hydrogen sulfide control",
+  "intro": "This module explains how sulfide forms in collection systems, how hydrogen sulfide moves from wastewater into the air, and how it contributes to concrete corrosion. Operators use these concepts to interpret gas readings, select odor controls, and estimate dissolved sulfide loads.",
+  "keyPoints": [
+   {
+    "heading": "Sulfide formation and detention",
+    "body": "Once dissolved oxygen is depleted, sulfate-reducing bacteria can produce sulfide. Long detention in a force main gives them more time to do so. If monitoring confirms excessive wet-well detention, pump control adjustments can shorten it within equipment and operating limits."
+   },
+   {
+    "heading": "Gas release and detection",
+    "body": "Turbulence at a force main discharge helps dissolved hydrogen sulfide escape into the air. The gas can dull the sense of smell, so a fading rotten-egg odor does not mean the air is clear. Use a suitable gas monitor to judge whether hydrogen sulfide is still present."
+   },
+   {
+    "heading": "Concrete corrosion above the flow",
+    "body": "Bacteria on damp surfaces above the wastewater can convert airborne hydrogen sulfide into sulfuric acid. The acid attacks exposed concrete, so corrosion may be most evident on moist manhole walls above the flow."
+   },
+   {
+    "heading": "Air treatment versus wastewater treatment",
+    "body": "Activated carbon captures odor compounds from extracted air; it does not treat the wastewater. Iron salts act in the wastewater by forming a low-solubility iron sulfide solid, leaving less dissolved sulfide available to escape as gas."
+   },
+   {
+    "heading": "Dissolved sulfide load",
+    "body": "Concentration describes how much dissolved sulfide is in a given volume, while load describes the mass carried per day. At 1.80 MGD and 2.50 mg/L, the dissolved sulfide load is 37.53 lb/day."
+   }
+  ],
+  "examTips": [
+   "Trust a suitable gas monitor, not your nose, when an odor fades.",
+   "Distinguish sulfide formation during long detention from gas release at a turbulent discharge.",
+   "Multiply flow, concentration, and 8.34 before rounding the final load."
+  ],
+  "formulaHint": "Dissolved sulfide load (lb/day) = flow (MGD) × dissolved sulfide concentration (mg/L) × 8.34."
+ },
+ "Safety and confined space": {
+  "title": "Safety and confined space",
+  "intro": "This module covers how to recognize confined spaces and identify hazards common in wastewater collection work. It also explains what an attendant does during a permitted entry and how traffic control and splash protection address hazards outside the space.",
+  "keyPoints": [
+   {
+    "heading": "Confined space vs. permit status",
+    "body": "A space is confined if it is large enough for a worker to enter, has limited entry or exit, and is not designed for people to occupy continuously. A manhole can meet all three criteria, but whether it requires a permit depends on a separate hazard evaluation."
+   },
+   {
+    "heading": "Atmospheric hazards",
+    "body": "An oxygen reading below 19.5 percent indicates oxygen deficiency. An oxygen reading alone cannot tell you whether combustible gases are present. Hydrogen sulfide can dull your sense of smell, so a fading rotten-egg odor does not mean the gas is gone."
+   },
+   {
+    "heading": "Attendant responsibilities",
+    "body": "During a permitted entry, the attendant stays outside the space and keeps an accurate count of entrants. The attendant stays in contact with entrants to monitor their status."
+   },
+   {
+    "heading": "Engulfment and traffic",
+    "body": "A sudden surge of wastewater can engulf an entrant, making it hard to escape or breathe. At street level, a temporary traffic-control zone directs drivers around the work area and separates workers from moving vehicles."
+   },
+   {
+    "heading": "Eye and face protection",
+    "body": "A hose can still contain wastewater and splash when disconnected, even after pressure is relieved. Chemical splash goggles seal around the eyes, while a face shield worn over them protects the rest of the face."
+   }
+  ],
+  "examTips": [
+   "Check the three confined-space criteria before deciding whether a permit is needed.",
+   "Compare oxygen readings with 19.5 percent, and don't use odor to judge whether hydrogen sulfide is present.",
+   "For protection of both eyes and face, look for splash goggles paired with a face shield."
+  ]
+ },
+ "Administration, records and regulations": {
+  "title": "Administration, records and regulations",
+  "intro": "This module covers Oklahoma certification for wastewater collection technicians and the records that support day-to-day sewer operations. Clear records help crews find assets, understand past work, and pick up unresolved issues at shift change.",
+  "keyPoints": [
+   {
+    "heading": "Certification office and category",
+    "body": "The Oklahoma DEQ Water Quality Division administers wastewater collection technician certification. Sanitary sewer work falls under the wastewater collection system technician category, not the distribution category, even though the two share a study guide."
+   },
+   {
+    "heading": "Passing score",
+    "body": "Oklahoma DEQ sets a passing score of 70 percent for its operator certification exams. Record a result below 70 percent as not passing in the training record."
+   },
+   {
+    "heading": "Work orders and shift handoffs",
+    "body": "A completed work order should identify the sewer segment, give the work date, and describe the maintenance performed. A lift station alarm handoff should capture when the alarm occurred, the station's current condition, and any outstanding follow-up, even if the alarm has cleared."
+   },
+   {
+    "heading": "CCTV defect locations",
+    "body": "Record the starting manhole, the direction of camera travel, and the distance to the defect in feet. Footage is measured along the pipe; the distance alone does not tell a repair crew where to start or which way to measure."
+   },
+   {
+    "heading": "Map corrections",
+    "body": "When a field survey locates a replacement manhole away from its mapped position, correct the map. Reference the survey so future users can tell what supported the change."
+   }
+  ],
+  "examTips": [
+   "Choose the certification category by the work performed, not by the study guide title.",
+   "Compare the exam score directly with the 70 percent passing mark.",
+   "For CCTV locations, look for all three details: starting manhole, travel direction, and footage."
+  ]
+ }
+}

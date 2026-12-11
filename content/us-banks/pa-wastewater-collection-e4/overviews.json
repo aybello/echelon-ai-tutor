@@ -1,0 +1,162 @@
+{
+ "Collection systems": {
+  "title": "Collection systems",
+  "intro": "This module covers how sanitary sewer networks gather wastewater and move it toward treatment using gravity, pumps, or vacuum. Operators need to recognize when stormwater adds unwanted flow, when a gravity sewer is over capacity, and how to express pipe slope as a percent.",
+  "keyPoints": [
+   {
+    "heading": "Collection and conveyance",
+    "body": "Sanitary sewers collect wastewater from homes, businesses, and industries; separate storm drains are intended to handle runoff. Building sewers and small local lines gather wastewater, while larger interceptors and force mains carry the combined flow toward treatment."
+   },
+   {
+    "heading": "Force mains and grinder pumps",
+    "body": "A force main carries pressurized wastewater from a pump station and may discharge to a gravity manhole or a treatment plant at a higher elevation. In a low-pressure system, a grinder pump breaks solids into a slurry and pumps it through a small-diameter pressure line."
+   },
+   {
+    "heading": "Vacuum sewers",
+    "body": "A central station maintains a partial vacuum in the sewer lines. When a collection sump fills, its normally closed valve opens, allowing the pressure difference to draw wastewater into the line."
+   },
+   {
+    "heading": "Inflow and surcharge",
+    "body": "A roof drain connected to a sanitary sewer introduces stormwater as inflow, which can overload pipes and the treatment plant during wet weather. A gravity sewer is surcharged when it flows full under pressure and the hydraulic grade rises above the pipe crown, increasing the risk of manhole overflows."
+   },
+   {
+    "heading": "Gravity sewer slope",
+    "body": "Percent slope expresses vertical fall relative to horizontal run. A fall of 1.8 ft over a run of 450 ft gives a slope of 0.40%."
+   }
+  ],
+  "examTips": [
+   "Identify what moves the flow: gravity, pump pressure, or a vacuum pressure difference.",
+   "Classify roof runoff piped into a sanitary sewer as inflow.",
+   "Use feet for both fall and run, multiply the ratio by 100, and round only the final result."
+  ],
+  "formulaHint": "Slope (%) = [vertical fall (ft) ÷ horizontal run (ft)] × 100."
+ },
+ "Pumping stations": {
+  "title": "Pumping stations",
+  "intro": "This module covers common wastewater pump station layouts, how pumps move flow, and how to calculate percent run time. These basics help operators recognize equipment arrangements, anticipate how flow changes with discharge head, and interpret run-time meter readings.",
+  "keyPoints": [
+   {
+    "heading": "Wet well and pump location",
+    "body": "A wet well receives wastewater. In a wet well/dry well station, suction piping connects the wet well to pumps housed with their motors in a separate dry room. In a submersible station, pumps with sealed motors operate below the liquid surface and are often mounted on guide rails for removal."
+   },
+   {
+    "heading": "Suction lift and packaged stations",
+    "body": "A suction-lift pump sits above the wastewater and lowers inlet pressure so atmospheric pressure pushes liquid up the suction pipe. This limits suction lift to much less than the head the pump can develop on the discharge side. A packaged station arrives factory-assembled and tested, with pumps, piping, and controls already installed."
+   },
+   {
+    "heading": "Vacuum sewer applications",
+    "body": "Vacuum sewers can suit flat terrain with a high water table, where deep gravity trenches would be costly. Their shallow, small-diameter lines can follow the ground without the deep excavation a gravity system might require."
+   },
+   {
+    "heading": "Pump action and flow",
+    "body": "A centrifugal pump's rotating impeller speeds up the liquid, and the casing converts much of that velocity into pressure. Centrifugal flow falls as discharge head rises. A positive-displacement pump moves nearly the same volume per revolution or stroke, so its flow changes little as discharge pressure rises."
+   },
+   {
+    "heading": "Percent run time",
+    "body": "Subtract the starting meter reading from the ending reading to find the hours the pump ran. Compare those run hours with the total elapsed hours, and round only the final percentage."
+   }
+  ],
+  "examTips": [
+   "Use pump location to distinguish dry-well, submersible, and suction-lift layouts.",
+   "When discharge head rises, expect centrifugal flow to fall and positive-displacement flow to stay nearly steady.",
+   "Use the actual elapsed hours as the denominator; use 24 only for a full day."
+  ],
+  "formulaHint": "Percent run time (%) = [(ending meter reading in hours − starting meter reading in hours) ÷ elapsed time in hours] × 100."
+ },
+ "Industrial pretreatment": {
+  "title": "Industrial pretreatment",
+  "intro": "Industrial pretreatment reduces harmful pollutants before industrial wastewater enters the public sewer. Operators need to recognize which discharges can clog or damage the collection system, endanger crews, or disrupt treatment downstream.",
+  "keyPoints": [
+   {
+    "heading": "Grease buildup",
+    "body": "Fats, oil, and grease from food processing can cool and stick to sewer walls. These deposits trap debris, narrow the flow path, and contribute to blockages and pump station problems."
+   },
+   {
+    "heading": "Corrosion and flammable vapors",
+    "body": "Strongly acidic or alkaline wastewater can corrode pipes, manholes, and pump components, so pretreatment often includes pH adjustment. Fuels and solvents can release vapors that collect in poorly ventilated sewer spaces and create a fire or explosion hazard."
+   },
+   {
+    "heading": "Organic loading and shock loads",
+    "body": "High-strength organic waste increases oxygen demand and can exceed the plant’s biological treatment capacity, worsening effluent quality. A brief surge in organic load or toxicity can upset treatment even when the daily average looks acceptable because the biological process cannot adjust quickly."
+   },
+   {
+    "heading": "Toxic pollutants",
+    "body": "Treatment does not destroy every pollutant. Metals that reach the plant may pass through in the effluent or accumulate in sludge, so controlling them at the source helps protect receiving waters and biosolids."
+   },
+   {
+    "heading": "BOD mass loading",
+    "body": "The daily biochemical oxygen demand (BOD) load depends on both flow and concentration. A flow of 0.25 MGD at 600 mg/L carries a BOD load of 1,251 lb/day."
+   }
+  ],
+  "examTips": [
+   "Match each discharge to its main hazard: grease to clogs, extreme pH to corrosion, and flammable liquids to vapor hazards.",
+   "Check whether the load arrives steadily or in a short surge; equal daily loads can affect treatment differently.",
+   "Use MGD for flow and mg/L for concentration, and round only the final result."
+  ],
+  "formulaHint": "BOD load (lb/day) = flow (million gallons per day, MGD) × BOD concentration (mg/L) × 8.34."
+ },
+ "Work hazards": {
+  "title": "Work hazards",
+  "intro": "This module covers how traffic controls protect wastewater collection crews working in streets and how to calculate the horizontal run of a sloped trench wall. Operators should know which controls give drivers time to react, which guide traffic, and which provide separation from the crew.",
+  "keyPoints": [
+   {
+    "heading": "Advance warning",
+    "body": "Signs upstream of the work give drivers time to recognize the hazard and reduce speed before they reach the crew. Faster, heavier traffic generally calls for earlier warning and more protection than light, slow traffic."
+   },
+   {
+    "heading": "Traffic routing",
+    "body": "The transition area moves vehicles out of their usual path through a lane shift or merge. Cones and barrels guide drivers along the intended route and mark the edge of the work space."
+   },
+   {
+    "heading": "Buffers and shielding",
+    "body": "A buffer is an unoccupied area that gives a stray vehicle room to slow or stop before reaching workers. A properly positioned heavy truck can add shielding, but it does not replace other traffic controls."
+   },
+   {
+    "heading": "Worker visibility",
+    "body": "High-visibility garments help drivers spot workers sooner in daylight or at night. The garments make workers easier to see but provide no physical barrier against vehicles."
+   },
+   {
+    "heading": "Trench slope geometry",
+    "body": "A horizontal-to-vertical slope ratio gives the sideways run for each foot of depth. At a stated slope of 1.5H:1V, a 7-ft-deep trench wall extends 10.5 ft horizontally on each side."
+   }
+  ],
+  "examTips": [
+   "Separate advance warning, which buys reaction time, from the transition, which changes the traffic path.",
+   "Distinguish an empty buffer from the physical shielding a truck can provide.",
+   "Use the stated H:V ratio and check whether the question asks for one side or both."
+  ],
+  "formulaHint": "Horizontal run per side (ft) = trench depth (ft) × (H ÷ V) for a stated H:V slope."
+ },
+ "Flow, hydraulics and math": {
+  "title": "Flow, hydraulics and math",
+  "intro": "This module covers how operators measure sewer flow, recognize misleading readings, and determine where a pump will operate. Flow records reveal daily patterns, peaks, and storm effects that help operators assess capacity, schedule pumps, and investigate infiltration and inflow (I/I).",
+  "keyPoints": [
+   {
+    "heading": "Full and partly full pipes",
+    "body": "In a full pipe, a magnetic meter uses the voltage induced by moving conductive liquid to determine velocity, then multiplies velocity by the full pipe area. In a partly full sewer, an area-velocity meter measures depth and velocity and uses the pipe shape and depth to find the wetted area."
+   },
+   {
+    "heading": "Depth-based flow measurement",
+    "body": "A flume or weir provides a known relationship between upstream depth and flow, so a table or formula can turn a level reading into a flow rate. Downstream backwater can slow the water without lowering the measured depth, making a free-flow conversion overstate the actual flow."
+   },
+   {
+    "heading": "Total dynamic head",
+    "body": "Total dynamic head is the head a pump must overcome at a given flow. It includes static lift between liquid levels, pipe friction, and losses through fittings and valves."
+   },
+   {
+    "heading": "Pump operating point",
+    "body": "The pump curve shows the head a pump can deliver at different flows, while the system curve shows the head the piping system requires. Their intersection gives the operating flow and head."
+   },
+   {
+    "heading": "Flow unit conversion",
+    "body": "Multiply flow in million gallons per day (MGD) by 694.4 to get gallons per minute (gpm). For example, 2.4 MGD converts to 1,666.56 gpm, or 1,667 gpm rounded to the nearest whole gpm."
+   }
+  ],
+  "examTips": [
+   "Use full pipe area only when the pipe is full; otherwise use the wetted area.",
+   "Check for downstream backwater before trusting a depth-only flow estimate.",
+   "Keep the unrounded conversion result until the final answer."
+  ],
+  "formulaHint": "Flow (ft³/s) = area (ft²) × velocity (ft/s); total dynamic head (ft) = static lift (ft) + pipe friction loss (ft) + minor losses (ft); flow (gpm) = flow (MGD) × 694.4."
+ }
+}

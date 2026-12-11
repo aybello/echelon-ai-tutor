@@ -1,0 +1,180 @@
+{
+ "Wisconsin certification rules": {
+  "title": "Wisconsin certification rules",
+  "intro": "The Wisconsin Department of Natural Resources (DNR) certifies municipal waterworks operators by subclass. This module explains how to match your work to the right exam and use the DNR study guide to decide what to study.",
+  "keyPoints": [
+   {
+    "heading": "Surface water treatment",
+    "body": "Subclass S covers surface water treatment. Treating water drawn from a lake is an example of work in this subclass."
+   },
+   {
+    "heading": "Subclass-specific exams",
+    "body": "To fulfill the exam requirement, pass the exam for the subclass you are seeking. Subclass D is for water distribution, so passing the Subclass S exam does not meet the Subclass D exam requirement."
+   },
+   {
+    "heading": "Official study guide",
+    "body": "Use the DNR Subclass S study guide to find the official exam objectives. The guide organizes these numbered objectives by chapter."
+   },
+   {
+    "heading": "Headings versus objectives",
+    "body": "Chapter headings identify broad subjects, such as filtration. Read the numbered objectives within each chapter to see what you are expected to know about that subject."
+   }
+  ],
+  "examTips": [
+   "Match treatment work to Subclass S and distribution work to Subclass D.",
+   "Check that your study guide matches the subclass exam you plan to take.",
+   "Use the numbered objectives as a checklist rather than relying on chapter titles."
+  ]
+ },
+ "Principles, structure and function": {
+  "title": "Principles, structure and function",
+  "intro": "This module covers how to read ion charges, identify surface-water sources and their watersheds, and explain why streams keep flowing during dry weather. It also explains how seasonal lake mixing can change the quality of water reaching an intake.",
+  "keyPoints": [
+   {
+    "heading": "Ion charges",
+    "body": "The superscript on an ion shows its net electrical charge. Chloride (Cl⁻) is an anion with a charge of −1, while dissolved calcium (Ca²⁺) is a cation with a charge of +2."
+   },
+   {
+    "heading": "Surface water and watersheds",
+    "body": "A river intake draws surface water directly, while an intake that taps an aquifer draws groundwater. A reservoir's watershed includes the land that drains toward it, regardless of utility boundaries or distance from the intake."
+   },
+   {
+    "heading": "Groundwater and baseflow",
+    "body": "Groundwater can discharge into a stream and keep it flowing between storms. The portion of streamflow supplied by groundwater is called baseflow."
+   },
+   {
+    "heading": "Fall mixing and turnover",
+    "body": "As a lake's surface cools in fall, the temperature and density differences between upper and lower water shrink, making it easier for wind to mix the layers. During turnover, mixing can carry oxygen-rich surface water downward and manganese-rich deep water upward toward a shallow intake."
+   }
+  ],
+  "examTips": [
+   "Use the superscript sign to classify an ion and the number to read its charge magnitude.",
+   "Trace where runoff drains when identifying a watershed; ignore service boundaries.",
+   "When turnover changes intake water quality, track oxygen downward and manganese upward."
+  ]
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "This module covers why surface water plants use common treatment chemicals, how they control corrosion, and how they estimate daily chemical use. Operators also need to know how to evaluate whether a change in chlorine feed location will affect disinfection byproducts.",
+  "keyPoints": [
+   {
+    "heading": "Chlorination and byproducts",
+    "body": "Use simulated chlorination to compare how proposed feed locations affect total trihalomethane (TTHM) and five haloacetic acid (HAA5) formation. Represent the expected chlorine dose, pH, temperature, and contact time, and measure both byproduct groups using approved chromatographic methods."
+   },
+   {
+    "heading": "Adsorption and oxidation",
+    "body": "Powdered activated carbon adsorbs dissolved compounds that cause taste and odor, including earthy tastes during algal blooms. Potassium permanganate oxidizes dissolved manganese into solid manganese oxides that clarification and filtration can remove."
+   },
+   {
+    "heading": "Fluoride and pH adjustment",
+    "body": "Hydrofluosilicic acid supplies fluoride to help prevent tooth decay at the intended drinking-water concentration. Alum can lower pH, while caustic soda (sodium hydroxide) can raise it toward the plant's coagulation target."
+   },
+   {
+    "heading": "Corrosion control",
+    "body": "Orthophosphate can help form protective scales that limit lead release from plumbing. A magnesium sacrificial anode protects a steel tank by corroding preferentially, so the anode is consumed instead of the steel it protects."
+   },
+   {
+    "heading": "Daily chemical use",
+    "body": "A dose in mg/L expresses chemical mass per volume of water treated. Combine it with flow in MGD to find pounds applied per day, keeping the result on the same chemical basis as the stated dose."
+   }
+  ],
+  "examTips": [
+   "For a chlorine feed-point comparison, look for a test that measures both TTHMs and HAA5s under expected conditions.",
+   "Distinguish adsorption of dissolved taste and odor compounds from oxidation of manganese into removable solids.",
+   "Confirm that flow is in MGD and dose is in mg/L, then round only the final lb/day result."
+  ],
+  "formulaHint": "Chemical applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Monitoring and troubleshooting": {
+  "title": "Monitoring and troubleshooting",
+  "intro": "This module covers how to interpret disinfection, turbidity, and drinking water monitoring results. Operators need to know which measurements go into a calculation and how to distinguish a federal limit from a treatment requirement or an operating target.",
+  "keyPoints": [
+   {
+    "heading": "Free-chlorine CT",
+    "body": "For a contact segment, CT uses the measured free-chlorine residual and the effective contact time, not the applied dose or theoretical detention time. A residual of 1.35 mg/L and an effective contact time of 28 minutes give a CT of 37.8 mg·min/L."
+   },
+   {
+    "heading": "Pathogen reduction",
+    "body": "The federal Surface Water Treatment Rule requires at least 3-log Giardia reduction and 4-log virus reduction. Removal and inactivation both count toward the total reduction for each."
+   },
+   {
+    "heading": "Disinfectant residual limits",
+    "body": "The federal maximum residual disinfectant level (MRDL) is 4.0 mg/L as Cl2 for chlorine and also 4.0 mg/L as Cl2 for chloramines. An MRDL is a regulatory ceiling, not an operating target."
+   },
+   {
+    "heading": "Nitrate and fluoride limits",
+    "body": "The federal nitrate maximum contaminant level (MCL) is 10 mg/L as nitrogen; a result expressed as nitrate uses a different mass basis. The federal primary fluoride MCL is 4.0 mg/L, distinct from the 0.7 mg/L fluoridation target and the 2.0 mg/L secondary standard."
+   },
+   {
+    "heading": "Turbidity measurement and regulation",
+    "body": "A nephelometer measures light scattered by particles and reports turbidity in nephelometric turbidity units (NTU). At conventional surface water plants, federal filtered-water turbidity criteria are part of a treatment technique, not an MCL."
+   }
+  ],
+  "examTips": [
+   "Use the measured residual and effective contact time for CT, and round only the final result.",
+   "Check the reporting basis before comparing a result with a federal limit.",
+   "Distinguish turbidity performance criteria from contaminant limits and operating targets."
+  ],
+  "formulaHint": "Free-chlorine CT (mg·min/L) = measured free-chlorine residual (mg/L) × effective contact time (min)."
+ },
+ "Safety and calculations": {
+  "title": "Safety and calculations",
+  "intro": "This module covers common treatment plant hazards, the protections designed for them, and theoretical basin detention time. Operators need to recognize what each safeguard does and keep units consistent when calculating how long water is expected to remain in a basin.",
+  "keyPoints": [
+   {
+    "heading": "Restricted access and air hazards",
+    "body": "A below-grade vault with a narrow opening can be a confined-space hazard because getting out or reaching someone inside may be difficult. The air inside the vault can differ from the air above it."
+   },
+   {
+    "heading": "Traction and balance",
+    "body": "Condensation can make a smooth floor slippery without leaving a visible puddle. A secure stair handrail provides a grip to help someone regain balance after a misstep."
+   },
+   {
+    "heading": "Guards and splash protection",
+    "body": "A coupling guard keeps hands, clothing, and tools away from rotating parts that could catch them. Chemical splash goggles fit closely around the eyes to help keep corrosive liquid splashes out."
+   },
+   {
+    "heading": "Chemical detection and storage",
+    "body": "A fixed chlorine gas detector monitors room air for chlorine, not chlorine in water, cylinder weight, or feed rate. Use product labels and safety data sheets to identify incompatible chemicals and determine which products need separate storage."
+   },
+   {
+    "heading": "Theoretical detention time",
+    "body": "For a rectangular basin, use the inside length, inside width, and water depth to calculate water volume. Convert cubic feet to gallons before dividing by steady flow in gallons per minute, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Match each safeguard to the specific hazard it controls.",
+   "Distinguish chlorine gas in room air from chlorine measured in water.",
+   "Use water depth, not total basin depth, and check that gallons cancel to leave minutes."
+  ],
+  "formulaHint": "Rectangular basin volume (cu ft) = inside length (ft) × inside width (ft) × water depth (ft); theoretical detention time (min) = volume (cu ft) × 7.48 gal/cu ft ÷ flow (gpm)."
+ },
+ "Surface water math": {
+  "title": "Surface water math",
+  "intro": "This module covers how to calculate theoretical detention time in rectangular and circular sedimentation basins. The calculation helps operators estimate how long water would spend in a basin based on its water volume and flow rate.",
+  "keyPoints": [
+   {
+    "heading": "Rectangular basin volume",
+    "body": "Multiply the basin length by its width to find the surface area. Multiply that area by the water depth to get volume in cubic feet when all dimensions are in feet."
+   },
+   {
+    "heading": "Circular basin volume",
+    "body": "Square the inside diameter and multiply by 0.785 to estimate the surface area. Multiply that area by the uniform water depth to get volume in cubic feet."
+   },
+   {
+    "heading": "Volume divided by flow",
+    "body": "Multiply cubic feet by 7.48 to convert basin volume to gallons. Divide that volume by the flow rate in gallons per minute to get theoretical detention time in minutes."
+   },
+   {
+    "heading": "Daily flow and time units",
+    "body": "Multiply a flow in million gallons per day (MGD) by 1,000,000 to express it in gallons per day. Dividing basin gallons by gallons per day gives detention time in days; multiply by 24 to get hours."
+   }
+  ],
+  "examTips": [
+   "Use the water depth, not the full basin depth.",
+   "Check whether the requested answer is in minutes or hours.",
+   "Keep intermediate values unrounded and round only the final answer as requested."
+  ],
+  "formulaHint": "Volume (ft³) = water depth (ft) × surface area (ft²), with area = length × width or 0.785 × inside diameter²; detention time = volume (ft³) × 7.48 gal/ft³ ÷ flow (gal/min or gal/day), giving minutes or days, respectively."
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "Rules, licensing and records": {
+  "title": "Rules, licensing and records",
+  "intro": "This module covers who sets and enforces drinking water rules, what systems communicate to customers, and which treatment measures operators review for compliance. Knowing these distinctions helps operators interpret records and recognize when customers need to be informed.",
+  "keyPoints": [
+   {
+    "heading": "Primary rules and secondary guidelines",
+    "body": "EPA sets federal primary drinking water regulations, and TCEQ enforces them in Texas under state primacy. Federal secondary standards are non-enforceable guidelines for aesthetic qualities such as taste, odor, and appearance."
+   },
+   {
+    "heading": "Annual reports and public notices",
+    "body": "Community water systems provide a Consumer Confidence Report each year to inform customers about their drinking water. Public notification tiers for violations reflect the health concern and how urgently affected customers need to know, not the system’s size or staffing."
+   },
+   {
+    "heading": "Disinfection CT",
+    "body": "CT combines disinfectant concentration and contact time into a single measure. It is the product of the two values, with concentration in mg/L and time in minutes."
+   },
+   {
+    "heading": "Combined filter effluent",
+    "body": "Combined filter effluent turbidity describes the water after the flows from the filters are blended. It is a key filtration compliance measure under the Surface Water Treatment Rules."
+   },
+   {
+    "heading": "Surface water treatment objectives",
+    "body": "The Surface Water Treatment Rules require at least 3-log treatment for Giardia and 4-log treatment for viruses. These objectives can be met through removal, inactivation, or a combination of the two."
+   }
+  ],
+  "examTips": [
+   "Separate EPA’s rule-setting role from TCEQ’s enforcement role in Texas.",
+   "Distinguish the annual Consumer Confidence Report from violation notices tied to health concern and urgency.",
+   "Pair combined filter effluent with turbidity, and remember 3-log for Giardia and 4-log for viruses."
+  ],
+  "formulaHint": "CT (mg·min/L) = disinfectant concentration (mg/L) × contact time (min)."
+ },
+ "Safety and operator responsibilities": {
+  "title": "Safety and operator responsibilities",
+  "intro": "This module covers chemical safety, protective equipment, emergency access, near-miss reporting, and shift handoffs. These responsibilities help operators prevent injuries and keep unresolved operating issues from being overlooked at shift change.",
+  "keyPoints": [
+   {
+    "heading": "Chemical information and identification",
+    "body": "Use the current safety data sheet (SDS) for information on a chemical’s hazards, recommended protection, and first aid. Treat an unlabeled container as unidentified until its contents are confirmed. Appearance, location, and the feed schedule do not establish what it contains."
+   },
+   {
+    "heading": "Protective equipment",
+    "body": "Select protective equipment based on the hazard assessment for the work as it will actually be performed, including any new splash exposure. Follow posted hearing protection requirements for entry, even if the area seems quiet or the visit will be brief."
+   },
+   {
+    "heading": "Eyewash access",
+    "body": "Keep the route to the eyewash station clear wherever it serves active chemical handling. If access is blocked, restoring it takes priority over continuing chemical handling. Warning coworkers about the obstruction does not restore access."
+   },
+   {
+    "heading": "Near-miss reporting",
+    "body": "Report near misses even when no one is injured and nothing is damaged. A near miss reveals a hazard the utility can address before a similar event causes harm."
+   },
+   {
+    "heading": "Shift handoffs",
+    "body": "When equipment remains out of service, tell the incoming operator its current status, why it is still out of service, and what checks are pending. This makes clear what must be verified before the equipment returns to service."
+   }
+  ],
+  "examTips": [
+   "Distinguish the SDS for a known chemical from the confirmation needed for an unlabeled container.",
+   "Base protection choices on the current task assessment or posted entry requirement, not on habit or perception.",
+   "For a shift handoff, look for all three details: status, reason, and pending checks."
+  ]
+ },
+ "Source water and general water quality": {
+  "title": "Source water and general water quality",
+  "intro": "This module explains what common water-quality readings tell you and how water reaches a river intake. These concepts help operators interpret changes in raw water and distinguish aesthetic complaints from health concerns.",
+  "keyPoints": [
+   {
+    "heading": "Turbidity vs. conductivity",
+    "body": "Turbidity measures how much particles scatter light. Storm runoff can carry fine particles into a river and raise turbidity. Conductivity measures how readily water carries an electrical current; a rise generally points to more dissolved ions, even if turbidity does not change."
+   },
+   {
+    "heading": "Hardness and scale",
+    "body": "Calcium and magnesium account for most water hardness. When hard water is heated, calcium carbonate can come out of solution and form white scale on heating elements."
+   },
+   {
+    "heading": "pH vs. alkalinity",
+    "body": "pH indicates whether water is acidic or basic and to what degree. Alkalinity measures the water's capacity to neutralize added acid, so it answers a different question than pH."
+   },
+   {
+    "heading": "Odor and secondary standards",
+    "body": "When considered as an aesthetic issue, odor is addressed by federal secondary drinking-water standards. These are non-enforceable federal guidelines for qualities such as taste, odor, and appearance."
+   },
+   {
+    "heading": "Drainage and baseflow",
+    "body": "The upstream surface drainage area shows which land can send runoff into the river above an intake. Utility service boundaries do not show where runoff flows. Between storms, groundwater seeping into the channel can sustain river flow as baseflow."
+   }
+  ],
+  "examTips": [
+   "Link light scattering to turbidity and dissolved ions to conductivity.",
+   "Choose alkalinity for acid-neutralizing capacity and pH for acidity or basicity.",
+   "Use upstream drainage boundaries, not service boundaries, to assess whether runoff can reach an intake."
+  ]
+ },
+ "Groundwater systems": {
+  "title": "Groundwater systems",
+  "intro": "This module covers well water levels, confined aquifer pressure, and the functions of common well components. It also explains how to collect a sample that represents one untreated well, recognize signs of hardness, and calculate daily chlorine demand from flow and applied dose.",
+  "keyPoints": [
+   {
+    "heading": "Static level and drawdown",
+    "body": "Static water level is the depth to water after the well has stopped pumping and fully recovered. Drawdown at a given pumping rate is the stabilized pumping depth minus the static depth, with both depths measured from the same reference point."
+   },
+   {
+    "heading": "Confined aquifer pressure",
+    "body": "Pressure in a confined aquifer can lift water in the well casing above the top of the aquifer. The water does not have to reach the ground surface for this to occur."
+   },
+   {
+    "heading": "Vent screens and check valves",
+    "body": "A screened vent lets air move as the well water level changes while limiting entry of insects and debris. A discharge check valve prevents water in a pressurized common header from flowing backward through a stopped pump."
+   },
+   {
+    "heading": "Untreated samples and hardness",
+    "body": "A dedicated tap on the well discharge before chemical addition or blending gives a sample that represents that well's untreated water. Dissolved calcium and magnesium cause hardness, which reduces soap lather and can leave white mineral scale, especially when the water is heated."
+   },
+   {
+    "heading": "Daily chlorine requirement",
+    "body": "Multiply flow in million gallons per day by the applied chlorine dose in milligrams per liter and by 8.34 to get pounds per day. For example, 1.25 MGD at 2.4 mg/L requires 25.02 lb/day."
+   }
+  ],
+  "examTips": [
+   "Use the same reference point for both water-level readings.",
+   "Trace the discharge line to locate the sample tap before treatment and blending.",
+   "Keep full precision until the final chlorine calculation, then round as requested."
+  ],
+  "formulaHint": "Drawdown (ft) = pumping depth (ft) − static depth (ft); chlorine requirement (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34."
+ },
+ "Surface water treatment": {
+  "title": "Surface water treatment",
+  "intro": "This module follows surface water through coagulation, flocculation, sedimentation, filtration, and disinfection. Knowing what each stage does helps operators interpret jar tests, rising filter head loss, and changes in chlorine residual.",
+  "keyPoints": [
+   {
+    "heading": "Rapid mixing and flocculation",
+    "body": "Rapid mixing spreads coagulant throughout the incoming water so it can interact with suspended particles. The gentler mixing that follows encourages destabilized particles to collide and form larger floc without breaking it apart."
+   },
+   {
+    "heading": "Jar tests and pH",
+    "body": "Coagulation pH affects how well alum forms floc that can settle. If jars with the same alum dose and otherwise matching conditions produce different settled turbidity, the difference points to the effect of pH."
+   },
+   {
+    "heading": "Settling and filter head loss",
+    "body": "Sedimentation uses gravity to remove settleable floc and reduce the solids load on the filters. As a granular filter captures particles, resistance in the bed increases, so head loss can rise even when flow stays constant."
+   },
+   {
+    "heading": "Chlorine demand",
+    "body": "Chlorine demand is the difference between the applied dose and the residual measured after a given contact time. At the same dose and contact time, the sample with the lower residual has the higher demand."
+   },
+   {
+    "heading": "Baseline treatment goals",
+    "body": "The baseline Surface Water Treatment Rule goals for total removal or inactivation are 3-log for Giardia and 4-log for viruses. These correspond to 99.9% and 99.99%, respectively."
+   }
+  ],
+  "examTips": [
+   "Distinguish rapid coagulant dispersion from gentle floc growth.",
+   "Compare jars at the same alum dose to isolate the effect of pH.",
+   "Keep full precision in alum feed calculations and round only the final result."
+  ],
+  "formulaHint": "Alum feed (lb/day) = flow (MGD) × alum dose (mg/L) × 8.34; chlorine demand (mg/L) = chlorine dose (mg/L) − chlorine residual (mg/L)."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "This module covers how elevation affects pressure, how water turnover affects disinfectant residual, and how to calculate usable storage. It also explains how common valves and protective features help operators control flow and protect drinking water.",
+  "keyPoints": [
+   {
+    "heading": "Elevation and pressure control",
+    "body": "At very low flow, friction loss is small, so customers at higher elevations have less pressure head than customers at lower elevations when the hydraulic grade is the same. A pressure-reducing valve adjusts to changes in demand to maintain a lower downstream pressure at its setpoint, within its operating range."
+   },
+   {
+    "heading": "Tank turnover and ventilation",
+    "body": "A tank that stays nearly full for days can have limited water exchange, allowing water age to increase and disinfectant residual to decline. Greater exchange can help preserve the residual. The tank vent allows air to move in and out as the water level changes, while an intact screen helps exclude insects and debris."
+   },
+   {
+    "heading": "Air-gap protection",
+    "body": "A properly sized air gap physically separates a potable outlet from the receiving tank. The separation is measured above the flood-level rim, not above the normal water surface."
+   },
+   {
+    "heading": "Isolation and reverse-flow control",
+    "body": "Main isolation valves separate a selected pipe segment from the pressurized network. Other sections can remain supplied where alternate connections exist. A pump discharge check valve serves a different purpose: it blocks reverse flow from a shared discharge header through an idle pump."
+   },
+   {
+    "heading": "Usable cylindrical storage",
+    "body": "Usable storage is the volume between the starting water level and the minimum operating level, not the tank's full capacity. In a cylindrical standpipe, multiply the inside cross-sectional area by the usable drawdown depth, then convert cubic feet to gallons."
+   }
+  ],
+  "examTips": [
+   "At very low flow, compare elevations before attributing a pressure difference to friction.",
+   "Match the valve to its job: regulate pressure, isolate a main, or block reverse flow.",
+   "Halve the inside diameter to find the radius, use only the usable drawdown, and round at the end."
+  ],
+  "formulaHint": "Usable volume (gal) = π × [inside diameter (ft) ÷ 2]² × usable drawdown (ft) × 7.48 gal/cu ft; use the value of π specified in the problem."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers how operators interpret chlorine dose, demand, residual, and contact time. It also explains how filtration and disinfection work together and how federal limits for disinfection byproducts are evaluated.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "The dose is the amount of chlorine applied, and the residual is the concentration that remains. The difference between the dose and the residual after the specified contact period is the chlorine demand. A distribution tap test measures only the residual at that location; it does not measure the original dose or count organisms."
+   },
+   {
+    "heading": "Concentration and contact time",
+    "body": "CT combines the measured disinfectant residual with the effective contact time. Use the residual, not the applied dose, to calculate CT in mg·min/L."
+   },
+   {
+    "heading": "Two treatment barriers",
+    "body": "Filtration physically removes organisms, while disinfection inactivates susceptible organisms that pass through. Federal surface water treatment goals call for at least 3-log removal or inactivation of Giardia and 4-log removal or inactivation of viruses. Rising combined filter effluent turbidity can signal poorer particle removal even when the chlorine residual is steady."
+   },
+   {
+    "heading": "Disinfection byproduct limits",
+    "body": "The federal maximum contaminant levels are 0.080 mg/L for total trihalomethanes (TTHM) and 0.060 mg/L for the five regulated haloacetic acids (HAA5). Compliance is based on a running annual average calculated separately for each sampling location."
+   },
+   {
+    "heading": "Daily chlorine mass",
+    "body": "Multiply plant flow in MGD by the applied chlorine dose in mg/L and by 8.34 to obtain the chlorine application rate in lb/day. Use the dose rather than the residual because the calculation measures how much chlorine is applied."
+   }
+  ],
+  "examTips": [
+   "Use residual for CT and applied dose for daily chlorine mass.",
+   "Treat rising filter effluent turbidity as a filtration warning even if residual is steady.",
+   "Keep byproduct averages separate by sampling location."
+  ],
+  "formulaHint": "Demand (mg/L) = dose (mg/L) − residual after contact (mg/L); CT (mg·min/L) = residual (mg/L) × effective contact time (min); chlorine applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Water utility math": {
+  "title": "Water utility math",
+  "intro": "This module connects plant flow, chemical dose, and the pounds of active chemical fed per day. Operators use these calculations to find the daily feed required for a given dose or to check the dose represented by a known feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Match the units",
+    "body": "Use 8.34 when flow is in million gallons per day (MGD), dose is in milligrams per liter (mg/L), and daily feed is in pounds per day (lb/day). Check that the given values match these units before using the formula."
+   },
+   {
+    "heading": "Find the daily feed",
+    "body": "Multiply flow by dose and by 8.34 to calculate the daily active chemical feed. At the same dose, a higher flow requires more pounds per day."
+   },
+   {
+    "heading": "Find the applied dose",
+    "body": "Divide the daily active chemical feed by the product of flow and 8.34. At the same feed rate, a higher flow gives a lower dose."
+   },
+   {
+    "heading": "Use the active chemical basis",
+    "body": "The dose and feed rate in these calculations both refer to active chemical. A result in pounds of active chemical per day is not necessarily the total pounds of chemical product per day."
+   }
+  ],
+  "examTips": [
+   "Identify the requested unit before choosing whether to multiply or divide.",
+   "When solving for dose, put the entire product of flow and 8.34 in the denominator.",
+   "Keep intermediate values unrounded and round the final answer to two decimal places as directed."
+  ],
+  "formulaHint": "Active feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = active feed (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

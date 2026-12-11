@@ -1,0 +1,385 @@
+{
+ "courseKey": "ut-wastewater-treatment",
+ "version": "deep-us-20261211-v1",
+ "tasks": [
+  {
+   "id": "cawwt-ladder-loading",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the BOD loading in lb/day for a plant treating 2.0 MGD of influent at 180 mg/L BOD.",
+   "topicId": "loading-pounds-formula",
+   "level": "class1",
+   "assumptions": "Fictional steady-state plant: flow 2.0 MGD, influent BOD 180 mg/L, water weighs 8.34 lb/gal.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the correct loading formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "lb/day = MGD x mg/L x 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "lb/day = MGD x mg/L / 8.34"
+      },
+      {
+       "id": "opt-c",
+       "label": "lb/day = mg/L / (MGD x 8.34)"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The pounds formula multiplies flow (MGD) by concentration (mg/L) by 8.34 lb/gal."
+    },
+    {
+     "id": "units",
+     "prompt": "Which quantities keep the units consistent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Flow in MGD and concentration in mg/L"
+      },
+      {
+       "id": "opt-b",
+       "label": "Flow in gpm and concentration in percent"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The 8.34 pounds formula expects MGD and mg/L to return lb/day."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the correct substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "2.0 x 180 x 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "2.0 x 180 / 8.34"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Substitute flow, concentration, and 8.34 directly."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the BOD loading in lb/day.",
+    "unitOptions": [
+     {
+      "id": "lb-day",
+      "label": "lb/day"
+     },
+     {
+      "id": "mg-L",
+      "label": "mg/L"
+     }
+    ],
+    "expected": "3002.4",
+    "expectedUnitId": "lb-day",
+    "absoluteTolerance": "1",
+    "explanation": "2.0 x 180 x 8.34 = 3,002.4 lb/day."
+   }
+  },
+  {
+   "id": "cawwt-ladder-dt",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the detention time in hours for a 100,000-gallon tank receiving 200,000 gal/hr.",
+   "topicId": "hydraulics-detention-time",
+   "level": "class1",
+   "assumptions": "Fictional tank: volume 100,000 gal, flow 200,000 gal/hr, steady state.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the detention-time formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "DT = Volume / Flow"
+      },
+      {
+       "id": "opt-b",
+       "label": "DT = Flow / Volume"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Detention time is tank volume divided by flow rate."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units give hours?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Gallons divided by gallons-per-hour"
+      },
+      {
+       "id": "opt-b",
+       "label": "Gallons divided by MGD"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "gal / (gal/hr) = hours."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the correct substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "100,000 / 200,000"
+      },
+      {
+       "id": "opt-b",
+       "label": "200,000 / 100,000"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Volume over flow: 100,000 / 200,000."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the detention time in hours.",
+    "unitOptions": [
+     {
+      "id": "h",
+      "label": "h"
+     },
+     {
+      "id": "gal",
+      "label": "gal"
+     }
+    ],
+    "expected": "0.5",
+    "expectedUnitId": "h",
+    "absoluteTolerance": "0",
+    "explanation": "100,000 gal / 200,000 gal/hr = 0.5 h (30 minutes)."
+   }
+  },
+  {
+   "id": "cawwt-process-train",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the unit processes in a conventional activated-sludge wastewater train.",
+   "topicId": "process-treatment-train",
+   "level": "class1",
+   "assumptions": "Fictional municipal plant, influent through disinfected effluent.",
+   "configuration": "Scope: raw influent to disinfected effluent, conventional activated sludge.",
+   "cards": [
+    {
+     "id": "c-bar",
+     "label": "Bar screen (remove large debris)"
+    },
+    {
+     "id": "c-grit",
+     "label": "Grit removal"
+    },
+    {
+     "id": "c-primary",
+     "label": "Primary clarifier"
+    },
+    {
+     "id": "c-aer",
+     "label": "Aeration basin (activated sludge)"
+    },
+    {
+     "id": "c-sec",
+     "label": "Secondary clarifier"
+    },
+    {
+     "id": "c-dis",
+     "label": "Disinfection"
+    }
+   ],
+   "correctOrder": [
+    "c-bar",
+    "c-grit",
+    "c-primary",
+    "c-aer",
+    "c-sec",
+    "c-dis"
+   ],
+   "explanation": "Preliminary (screening, grit) precedes primary settling, then biological aeration, secondary clarification, and disinfection before discharge."
+  },
+  {
+   "id": "cawwt-error-fm",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator computes BOD loading = 1.5 MGD x 220 mg/L x 8.34. Find the first wrong line.",
+   "topicId": "loading-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct answer is 2,752.2 lb/day.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: lb/day = 1.5 x 220 x 8.34"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 330 x 8.34"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 2,547.2 lb/day"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 330 x 8.34 = 2,752.2 lb/day",
+   "explanation": "Lines 1 and 2 are correct; 330 x 8.34 = 2,752.2, not 2,547.2, so Line 3 is the first error."
+  },
+  {
+   "id": "cawwt-evidence-bulking",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "A secondary clarifier shows a rising sludge blanket and turbid effluent. Diagnose the likely cause.",
+   "topicId": "activated-sludge-settleability",
+   "level": "class1",
+   "assumptions": "Fictional activated-sludge plant; recent data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-svi",
+     "label": "SVI = 240 mL/g (rising over a week)"
+    },
+    {
+     "id": "ev-do",
+     "label": "Aeration-basin DO = 0.8 mg/L"
+    },
+    {
+     "id": "ev-micro",
+     "label": "Microscopy: abundant filamentous organisms"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the most likely condition?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Filamentous bulking sludge"
+     },
+     {
+      "id": "opt-b",
+      "label": "Pin floc from over-oxidation"
+     },
+     {
+      "id": "opt-c",
+      "label": "Hydraulic washout from storm flow"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "High SVI, low DO, and filaments together indicate filamentous bulking, which settles poorly and carries over solids."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which check best confirms the cause?",
+    "options": [
+     {
+      "id": "clue-do",
+      "label": "Trend aeration DO and loading"
+     },
+     {
+      "id": "clue-flow",
+      "label": "Check influent flow for storm spikes"
+     }
+    ],
+    "correctOptionId": "clue-do",
+    "explanation": "Low DO favoring filaments is the controllable driver; confirm by trending DO against loading."
+   },
+   "clueText": {
+    "clue-do": "DO has sat near 0.8 mg/L for days while loading held steady — a classic low-DO filament trigger.",
+    "clue-flow": "Influent flow was steady with no storm spikes, so hydraulic washout is unlikely."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "cawwt-escape-loading",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Loading & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "cawwt-ladder-loading",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "cawwt-evidence-bulking",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-cwa",
+   "title": "US EPA Clean Water Act secondary treatment concepts (40 CFR 133)",
+   "locator": "https://www.epa.gov/npdes"
+  },
+  {
+   "id": "op-math",
+   "title": "General wastewater operator math (US customary)",
+   "locator": "Standard operator formula set: lb/day = MGD x mg/L x 8.34; F/M; SVI"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-11T02:04:21Z",
+  "packageSha256": "813b1195f634584dee6bbde748537920b5377e0ac1623257ba81ea2248e926b4",
+  "taskReceipts": [
+   {
+    "taskId": "cawwt-ladder-loading",
+    "revision": "r1",
+    "sha256": "0cd1de99b53cb405fbf1117c80a378266fe7a4ed38f62bde2c89ad7727ce5a47",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "cawwt-ladder-dt",
+    "revision": "r1",
+    "sha256": "b129cb6bf3f8cabdc39d50d879f914287935324df814f0dbb8623026ceaa2495",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "cawwt-process-train",
+    "revision": "r1",
+    "sha256": "467d4be0126c716120cfaa714c1e19d6caf9109881b1f27eb3131c2e78699dc3",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   },
+   {
+    "taskId": "cawwt-error-fm",
+    "revision": "r1",
+    "sha256": "bad2011ba240acd88ce122cf216494573147e85e7feb09f389683ca6b80459e9",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "cawwt-evidence-bulking",
+    "revision": "r1",
+    "sha256": "c61d992cab877d5d27ed71958f8f8e9e6cb1d3de3ef9fada31ae28d30c764c0b",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "cawwt-escape-loading",
+    "revision": "r1",
+    "sha256": "58369d2d21d28af956645730ba4a26f1154080b2d3ef1d3bf9248088a8faa739"
+   }
+  ]
+ }
+}

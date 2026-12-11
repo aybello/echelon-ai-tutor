@@ -88,7 +88,7 @@ describe("interactive HTTP batches through Express", () => {
     expect(session).toMatchObject({ locked: false, mode: "rapid-swipe", totalAvailableCount: 2, filters: { topicId: null, difficulty: null, requestedSize: 20 } });
     expect(session.examples).toEqual(pkg!.examples.filter(example => example.mode === "rapid-swipe"));
     expect(sessionEngine.getCatalog).toHaveBeenCalledWith("class1-water", true);
-    expect(sessionEngine.startSession).toHaveBeenCalledWith(valid, true);
+    expect(sessionEngine.startSession).toHaveBeenCalledWith(valid, true, []);
   });
   it("returns separately indexed full sessions for a batch and sets response-wide private no-store", async () => {
     const response = await request(path, JSON.stringify({ 0: envelope(valid), 1: envelope(valid) }));
@@ -125,7 +125,7 @@ describe("interactive HTTP batches through Express", () => {
     const response = await request("interactive.startSession", JSON.stringify(envelope(valid)));
     expect(response.status).toBe(200);
     expect(response.cache).toBe("private, no-store");
-    expect(response.json().result.data.json).toEqual({ courseKey: "class1-water", available: false, locked: false, version: null, sessionId: "synthetic-absent", mode: "rapid-swipe", totalAvailableCount: 0, examples: [], filters: { topicId: null, difficulty: null, requestedSize: 20 } });
+    expect(response.json().result.data.json).toEqual({ courseKey: "class1-water", available: false, locked: false, version: null, sessionId: "synthetic-absent", mode: "rapid-swipe", totalAvailableCount: 0, examples: [], filters: { topicId: null, difficulty: null, requestedSize: 20 }, activityTracking: { tracking: false, recorded: false, source: "observed" } });
   });
   it("fails closed with no-store for an invalid registered package", async () => {
     vi.mocked(getInteractiveContentEngine).mockReturnValue({ startSession: () => { throw new Error("private-artifact-error"); } } as unknown as InteractiveContentEngine);

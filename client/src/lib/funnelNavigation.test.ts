@@ -57,7 +57,9 @@ describe("rendered funnel navigation", () => {
     expect(html).toContain(`href="/pricing?product=${product}&amp;province=${province}"`);
   });
 
-  it.each(ALL_PRODUCTS)("renders the canonical preview and CAD price for $key", product => {
+  // USD-native US state banks are not offered through the CAD pricing funnel
+  // (and have no PRODUCT_STUDY_PATHS entry); they are covered by their own tests.
+  it.each(ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad"))("renders the canonical preview and CAD price for $key", product => {
     // Each product is exercised in its own jurisdiction context. US courses are
     // reached through country=US, never through a province code, and they are
     // still priced in CAD like every other course.

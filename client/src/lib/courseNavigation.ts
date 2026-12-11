@@ -2,6 +2,7 @@ import { getAllCourses, resolveCourseKey, type CourseEntry } from "@shared/cours
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { withUSStudyContext } from "@shared/usStudyContext";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
 /** Use the quiz's registry key, never a derived label or path, for the activity surface. */
 export function getCourseInteractiveHref(courseKey: string | undefined, search: string): string | undefined {
@@ -75,7 +76,8 @@ export function getCourseWorkspaceTabs(course: CourseEntry): CourseWorkspaceTab[
     tabs.push({ label: "Flashcards", href: course.flashcardPath, kind: "flashcards" });
   }
 
-  const gamesHref = getCourseInteractiveHref(course.courseKey, "");
+  const gamesHref = getCourseInteractiveHref(course.courseKey, "") ??
+    (course.isActive && statePracticeBank(course.courseKey) ? `/us/games/${course.courseKey}` : undefined);
   if (gamesHref) tabs.push({ label: "Games", href: gamesHref, kind: "games" });
 
   tabs.push({ label: "Notes", href: `${course.quizPath}?panel=notes`, kind: "notes" });

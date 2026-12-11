@@ -1,0 +1,630 @@
+{
+ "Statutes and Rules": {
+  "title": "Statutes and Rules",
+  "intro": "Texas wastewater rules protect surface water and groundwater from pollution. Operators use their facility’s discharge permit to find out what limits apply to treated wastewater and what they must monitor and report.",
+  "keyPoints": [
+   {
+    "heading": "Discharge permit",
+    "body": "A TCEQ discharge permit sets the conditions under which a facility may release treated wastewater to waters of the state. Check the facility’s permit for effluent limits and monitoring and reporting requirements."
+   },
+   {
+    "heading": "Legal obligations",
+    "body": "State rules and permit conditions are legally binding. If local staff believe a different practice would work better, they must use the proper process to change any applicable requirement before departing from it."
+   },
+   {
+    "heading": "Self-reporting",
+    "body": "The permittee collects its own discharge flow and quality measurements and submits the required results and operating data to TCEQ. Accurate reporting is part of permit compliance."
+   },
+   {
+    "heading": "Missed monitoring",
+    "body": "A missed required sample must be reported. Failing to report it can lead to enforcement even if the effluent met its quality limits."
+   },
+   {
+    "heading": "Operator licensing",
+    "body": "The operator in charge must hold the license class required for the facility. Holding the right license does not replace the duty to operate within applicable rules and permit conditions."
+   }
+  ],
+  "examTips": [
+   "Look to the facility’s discharge permit for its effluent limits.",
+   "Evaluate reporting compliance separately from effluent quality.",
+   "Match the operator-in-charge license class to the facility’s requirements."
+  ]
+ },
+ "Permits": {
+  "title": "Permits",
+  "intro": "A discharge permit tells operators what the plant must meet, monitor, and report. This module explains how to read permit requirements and use test results and flow records to show compliance.",
+  "keyPoints": [
+   {
+    "heading": "Enforceable conditions",
+    "body": "A permit condition is a requirement the permit holder must follow, not a recommendation. Conditions can set discharge limits, monitoring schedules, and reporting requirements."
+   },
+   {
+    "heading": "Design capacity and effluent",
+    "body": "Permitted design capacity identifies the highest daily flow the plant is designed and permitted to treat. It is not the plant’s actual average flow. Effluent is treated wastewater leaving the plant for disposal or reuse; an effluent quality limit does not specify flow capacity."
+   },
+   {
+    "heading": "Monitoring frequency and sample type",
+    "body": "Monitoring frequency tells you how often to measure a parameter and record the result. A grab sample represents conditions at one moment, while a composite combines portions collected over time to reflect average conditions. Use the sample type the permit specifies for that parameter."
+   },
+   {
+    "heading": "Monthly and daily limits",
+    "body": "A monthly average limit addresses performance over the month, while a daily maximum limit catches short-term spikes. Both limits apply, so an acceptable monthly average does not excuse a daily exceedance."
+   },
+   {
+    "heading": "Flow records and reporting",
+    "body": "Recorded daily flow totals and the average calculated from them show how much wastewater actually flowed. Use those entries in the discharge monitoring report to demonstrate whether the plant met its flow requirement."
+   }
+  ],
+  "examTips": [
+   "Distinguish permitted design capacity from measured average flow.",
+   "Check both the required sample type and the testing frequency for each parameter.",
+   "Divide the monthly flow total by the number of days in the month and round only the final result."
+  ],
+  "formulaHint": "Average daily flow (MGD) = total flow for the period (million gallons) ÷ number of days in the period."
+ },
+ "Design Criteria": {
+  "title": "Design Criteria",
+  "intro": "This module covers how TCEQ design criteria set minimum standards for wastewater collection and treatment facilities. Operators need to distinguish those standards from daily operating settings and know when a proposed change calls for review by a qualified design professional.",
+  "keyPoints": [
+   {
+    "heading": "Minimum standards",
+    "body": "TCEQ design criteria establish the minimum acceptable standards for designing and building sewerage system components. A design may exceed these standards but cannot fall below them. This baseline helps systems work as intended and protects public health and the environment."
+   },
+   {
+    "heading": "New and modified equipment",
+    "body": "Use the criteria that apply to the type of unit being built or modified. New pump stations are covered as pumping systems; the criteria are not limited to facilities that discharge to a river."
+   },
+   {
+    "heading": "Design review",
+    "body": "A qualified design professional should use the applicable criteria to verify that a proposed change meets minimum standards. A visual inspection or one test result alone does not establish design compliance."
+   },
+   {
+    "heading": "Design versus operation",
+    "body": "Design criteria do not prescribe a single treatment process or site layout or establish plant-specific discharge limits. Daily process set points come from the operating plan, not the design criteria."
+   },
+   {
+    "heading": "Rectangular tank volume",
+    "body": "Multiplying length, width, and depth in feet gives volume in cubic feet. Multiply by 7.48 gallons per cubic foot to convert to gallons, and round only the final answer as directed."
+   }
+  ],
+  "examTips": [
+   "Treat a minimum criterion as a floor, not a target or a ceiling.",
+   "For a proposed unit change, look for qualified design review against the applicable criteria.",
+   "Keep the dimensions in feet and convert the resulting cubic feet to gallons."
+  ],
+  "formulaHint": "Rectangular tank volume (gal) = length (ft) × width (ft) × depth (ft) × 7.48 gal/ft³."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Safe work at a wastewater plant starts with recognizing the hazards of each task. This module covers how operators limit contact with contaminants, prevent equipment injuries, and recognize hazards from gases and chemicals.",
+  "keyPoints": [
+   {
+    "heading": "Recognize hazards first",
+    "body": "Look at what the job involves before starting. The hazards you identify determine which controls and protective equipment you need."
+   },
+   {
+    "heading": "Limit contact with wastewater",
+    "body": "Disease-causing organisms can be present in raw wastewater and on surfaces it contaminates. Gloves and eye protection reduce skin and eye contact with contaminants during sampling."
+   },
+   {
+    "heading": "Control hazardous energy",
+    "body": "Lockout/tagout prevents unexpected startup and protects workers from the release of stored energy during servicing. A jammed bar screen must be stopped and locked out before anyone reaches into it."
+   },
+   {
+    "heading": "Verify conditions before entry",
+    "body": "If a space may contain hazardous gas, test its atmosphere and follow the entry procedure for that space. A timed blower run, an oxygen reading taken only at the opening, or readings from a prior shift do not establish safe entry conditions."
+   },
+   {
+    "heading": "Use chemical safety data",
+    "body": "Chemical safety data explains a chemical’s hazards and what first aid is appropriate after exposure. It is not a source for plant feed settings or discharge limits."
+   }
+  ],
+  "examTips": [
+   "For a question about what to do first, choose hazard identification before selecting protection.",
+   "Do not confuse stopping equipment with locking it out.",
+   "Reject entry answers that substitute earlier readings or blower run time for atmospheric testing."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers how to choose a sample type and location, identify the sample, and limit changes before testing. These choices help operators tell whether a lab result reflects the wastewater flow or process they intended to measure.",
+  "keyPoints": [
+   {
+    "heading": "Grab and composite samples",
+    "body": "A grab sample captures conditions at one location at one moment. A composite combines portions collected over time and better represents average conditions when flow or wastewater quality varies."
+   },
+   {
+    "heading": "Representative locations",
+    "body": "Choose a point that reflects the flow or process being measured. In a channel, a well-mixed area is more representative than a stagnant pocket, surface film, or settled material."
+   },
+   {
+    "heading": "Preservation and holding time",
+    "body": "Preservation slows chemical and biological changes after collection. A long delay before analysis can leave the result unrepresentative of conditions when the sample was taken."
+   },
+   {
+    "heading": "Sample identification",
+    "body": "Label the container at collection so the sample can be matched to its site, collection time, and requested tests. A label does not document later custody transfers or reset the holding time."
+   },
+   {
+    "heading": "Composite volume",
+    "body": "For equal portions, multiply the number of portions by the volume of each portion. Convert the total to the requested unit before rounding."
+   }
+  ],
+  "examTips": [
+   "Match a grab to a single moment and a composite to an average over time.",
+   "Favor well-mixed flow over the nearest or quietest sampling point.",
+   "Keep preservation, sample identification, and holding time distinct."
+  ],
+  "formulaHint": "Total volume (US fl oz) = number of equal portions × volume per portion (US fl oz); if the question gives mL and asks for L, divide the total mL by 1,000."
+ },
+ "Management": {
+  "title": "Management",
+  "intro": "Plant management turns technical decisions into work that crews can plan, fund, and carry out. For operators, sound management helps keep equipment dependable and treatment on track when problems arise or shifts change.",
+  "keyPoints": [
+   {
+    "heading": "Plan and fund the work",
+    "body": "A technical decision needs a work plan, funding, and people to carry it out. A repair reserve helps cover unexpected costs without delaying essential treatment, but it does not replace preventive maintenance or cost tracking."
+   },
+   {
+    "heading": "Protect reliability and treatment",
+    "body": "Schedule inspections and repairs before equipment fails to keep it dependable. When repair options cost the same, give more weight to equipment reliability and the plant’s treatment needs than to crew familiarity or scheduling convenience."
+   },
+   {
+    "heading": "Keep an asset history",
+    "body": "Work orders and records of repairs and inspections show what was done and when. This history supports planning and accountability. A scheduled date does not prove work was completed, and repair counts alone do not show how much service life remains."
+   },
+   {
+    "heading": "Resolve disagreements through established authority",
+    "body": "When operators disagree about an unusual process condition, the supervisor should follow plant procedures and the chain of command, then document the decision. Check current conditions and likely treatment effects rather than assuming an earlier response still fits."
+   },
+   {
+    "heading": "Keep crews informed at shift change",
+    "body": "The incoming crew needs to know the current process condition, which work is still open, and any safety concerns. A good handoff gives the next crew the information it needs to continue the work."
+   }
+  ],
+  "examTips": [
+   "If repair costs are equal, compare the effects on reliability and treatment.",
+   "Distinguish a maintenance schedule from a record of completed work.",
+   "For supervisor decisions, look for procedures, chain of command, and documentation."
+  ]
+ },
+ "General Knowledge": {
+  "title": "General Knowledge",
+  "intro": "This module covers where wastewater comes from, what it carries, and how operators describe its strength. These basics help operators understand treatment demands and what happens to solids during settling.",
+  "keyPoints": [
+   {
+    "heading": "Sources and composition",
+    "body": "Wastewater is mostly water, with smaller amounts of dissolved substances and suspended particles. Domestic wastewater comes mainly from routine water use in homes, businesses, and institutions."
+   },
+   {
+    "heading": "Pathogens",
+    "body": "Human and animal waste can introduce pathogens into the sewer. Pathogens are organisms that can cause disease."
+   },
+   {
+    "heading": "BOD and wastewater strength",
+    "body": "Biochemical oxygen demand (BOD) describes how much oxygen microorganisms use as they break down organic matter in a sample. Stronger influent carries more organic matter and solids, so it requires more treatment capacity and closer process attention."
+   },
+   {
+    "heading": "Suspended solids and sludge",
+    "body": "Suspended solids are particles carried in the liquid that can be captured by filtration, while dissolved material passes through the filter. Particles that settle to the bottom of a sedimentation basin form sludge, which must be removed and treated."
+   }
+  ],
+  "examTips": [
+   "For BOD, focus on oxygen used by microorganisms, not oxygen already present in the sample.",
+   "Distinguish wastewater strength from flow rate.",
+   "Use filtration to distinguish suspended from dissolved material; use settling to identify sludge formation."
+  ]
+ },
+ "Collection": {
+  "title": "Collection",
+  "intro": "This module covers how sewer lines convey wastewater and how access structures support inspection, cleaning, and repair. Operators need to distinguish gravity flow from pressurized flow, recognize where corrosion matters, and calculate pipe cross-sectional area.",
+  "keyPoints": [
+   {
+    "heading": "Laterals and interceptors",
+    "body": "A sewer lateral connects one building to the public sewer main. An interceptor receives wastewater from multiple mains, while a storm inlet collects runoff."
+   },
+   {
+    "heading": "Manholes and cleanouts",
+    "body": "A manhole gives crews access to a gravity sewer for inspection, cleaning, and repair. A cleanout is a fitting that provides access from the surface to clean the line."
+   },
+   {
+    "heading": "Force mains and siphons",
+    "body": "A force main conveys wastewater under pressure, typically from a pump station. A sewer siphon flows full and under pressure to carry wastewater beneath an obstacle such as a creek."
+   },
+   {
+    "heading": "Elevation changes and corrosion",
+    "body": "A drop manhole guides wastewater through a steep change in elevation to limit turbulence and damage. Sewer pipe materials should resist corrosion from wastewater and gases such as hydrogen sulfide."
+   },
+   {
+    "heading": "Circular pipe area",
+    "body": "Use the inside diameter in feet to find the full cross-sectional area in square feet. Square the diameter before multiplying by 0.785, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Use the connection as a clue: one building to the public main means a lateral.",
+   "Distinguish a force main from a siphon: look for pumped flow versus a crossing beneath an obstacle.",
+   "When the formula uses diameter, do not substitute radius."
+  ],
+  "formulaHint": "Circular pipe area: A = 0.785 × D², where D is the inside diameter in ft and A is in ft²."
+ },
+ "Pumping": {
+  "title": "Pumping",
+  "intro": "This module covers how centrifugal pumps move wastewater and how wet wells and check valves support pump operation. It also explains conditions that can damage a pump and how to calculate water horsepower from flow and total head.",
+  "keyPoints": [
+   {
+    "heading": "Impellers and priming",
+    "body": "A spinning impeller drives liquid outward, adding velocity and pressure. A centrifugal pump without a flooded inlet needs priming to replace air in the casing with liquid so it can develop suction and move flow."
+   },
+   {
+    "heading": "Wet well and suction",
+    "body": "A wet well collects incoming wastewater and holds it where the pumps can draw from it. If the level drops too far, a pump can lose suction and run dry, which can damage its parts."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "Cavitation occurs when vapor bubbles form in the liquid and then collapse. The collapse can produce noise and damage the impeller."
+   },
+   {
+    "heading": "Discharge valves",
+    "body": "A discharge check valve keeps wastewater from flowing backward through the pump after it stops. If the pump runs too long with its discharge valve shut, the trapped liquid can heat up and damage the casing."
+   },
+   {
+    "heading": "Water horsepower",
+    "body": "Water horsepower is the power delivered to the liquid. At 800 gpm and 60 ft of total head, the calculated water horsepower is 12.12 hp."
+   }
+  ],
+  "examTips": [
+   "Distinguish air in the casing, which prevents pumping, from collapsing vapor bubbles, which damage the impeller.",
+   "Link low wet-well level to loss of suction and a closed discharge to heat buildup.",
+   "Use flow in gpm and total head in feet, and round only the final result."
+  ],
+  "formulaHint": "Water horsepower (hp) = flow (gpm) × total head (ft) ÷ 3,960."
+ },
+ "Preliminary Treatment": {
+  "title": "Preliminary Treatment",
+  "intro": "Preliminary treatment at the headworks helps keep incoming debris from clogging or damaging equipment downstream. This module covers screening, size reduction, screenings handling, and estimating flow through a rectangular screen channel.",
+  "keyPoints": [
+   {
+    "heading": "Bar screens",
+    "body": "Bar screens catch large debris, such as sticks and rags, before it reaches pumps and other equipment. Manual and mechanical screens catch the same kinds of debris; the difference is whether workers rake the screen by hand or machinery removes the screenings."
+   },
+   {
+    "heading": "Screen blockage",
+    "body": "Debris buildup restricts flow through a bar screen. A blockage can raise the upstream water level and reduce the amount of flow the channel can carry."
+   },
+   {
+    "heading": "Comminutors",
+    "body": "A comminutor cuts solids into smaller pieces that continue downstream rather than removing them from the flow. Large or hard objects can jam or damage its cutters."
+   },
+   {
+    "heading": "Screenings handling",
+    "body": "Screenings can contain sharp objects that cause cuts and contaminated rags that carry pathogens. Washing and dewatering help reduce odor and bulk before disposal."
+   },
+   {
+    "heading": "Channel flow",
+    "body": "For a rectangular channel, multiply channel width by the depth of the flowing water to find the cross-sectional flow area. Multiply that area by flow velocity to find the discharge in cubic feet per second."
+   }
+  ],
+  "examTips": [
+   "Distinguish debris removal by a bar screen from size reduction by a comminutor.",
+   "When a screen clogs, look for a rise in water level on the upstream side.",
+   "Use the flowing water depth in channel calculations and round only the final result as directed."
+  ],
+  "formulaHint": "Rectangular channel flow: Q (ft³/s, or cfs) = A (ft²) × v (ft/s), where A = channel width (ft) × water depth (ft)."
+ },
+ "Primary Treatment": {
+  "title": "Primary Treatment",
+  "intro": "Primary treatment uses gravity to settle solids and skimming to remove floating material. Operators need to know where these materials collect and how sludge buildup can affect the quality of the outgoing water.",
+  "keyPoints": [
+   {
+    "heading": "Settling and skimming",
+    "body": "In a primary clarifier, settleable solids sink and become sludge. Grease and other light material collect at the surface as scum, which is skimmed off. Aeration and disinfection are not primary clarifier functions."
+   },
+   {
+    "heading": "Sludge collection",
+    "body": "In a rectangular clarifier, a collector moves settled sludge along the bottom to a hopper for pumping. Regular removal limits buildup; accumulated sludge can rise and spill over the outlet weirs, lowering effluent quality."
+   },
+   {
+    "heading": "Outlet weirs",
+    "body": "A weir is an overflow edge that establishes the clarifier's water level. Clarified water flows over the edge and is collected as effluent."
+   },
+   {
+    "heading": "Imhoff tank compartments",
+    "body": "The upper compartment settles solids from incoming wastewater. Those solids pass through a slot into the lower compartment, where they digest without disturbing settling above."
+   },
+   {
+    "heading": "Tank volume",
+    "body": "For a rectangular clarifier, multiply length, width, and water depth in feet to get cubic feet. Convert that volume to gallons and round only the final result as requested."
+   }
+  ],
+  "examTips": [
+   "Match scum with surface skimming and sludge with bottom collection.",
+   "Distinguish the hopper that receives sludge from the weir that passes effluent.",
+   "Use water depth, not total tank height, in volume calculations."
+  ],
+  "formulaHint": "Rectangular tank volume (gal) = length (ft) × width (ft) × water depth (ft) × 7.48 gal/ft³."
+ },
+ "Ponds": {
+  "title": "Ponds",
+  "intro": "Treatment ponds use biological processes to treat wastewater over time. Operators need to understand how oxygen supply and flow through a pond affect treatment and how to estimate lagoon volume.",
+  "keyPoints": [
+   {
+    "heading": "Stabilization ponds",
+    "body": "A stabilization pond is a broad, shallow basin that treats wastewater through natural biological activity. Long detention gives those processes time to work."
+   },
+   {
+    "heading": "Facultative pond zones",
+    "body": "Natural surface aeration and oxygen from algae support an aerobic upper zone. A broad surface exposes algae to the sunlight they need for photosynthesis. Settled solids break down in the anaerobic bottom zone, and a thin transition zone may separate the two."
+   },
+   {
+    "heading": "Mechanical aeration",
+    "body": "An aerated lagoon uses mechanical equipment to transfer oxygen into wastewater. It needs dependable power because an interruption can quickly reduce the oxygen available for biological treatment."
+   },
+   {
+    "heading": "Odor and oxygen",
+    "body": "Overloading can leave a pond short of oxygen and lead to more widespread anaerobic conditions. Anaerobic breakdown can release foul-smelling gases."
+   },
+   {
+    "heading": "Flow and detention",
+    "body": "Inlet and outlet placement helps keep wastewater from taking a direct path through the pond. Reducing this short-circuiting gives wastewater more time for treatment."
+   }
+  ],
+  "examTips": [
+   "Distinguish facultative ponds from aerated lagoons by how they get oxygen.",
+   "Connect foul odors with low oxygen and possible overloading.",
+   "Use average depth for lagoon volume and round only the final answer."
+  ],
+  "formulaHint": "Rectangular lagoon volume (MG) = length (ft) × width (ft) × average depth (ft) × 7.48 gal/ft³ ÷ 1,000,000 gal/MG."
+ },
+ "Trickling Filters": {
+  "title": "Trickling Filters",
+  "intro": "A trickling filter uses microorganisms attached to fixed media to remove organic material from wastewater. Operators need to know how even flow, good drainage, and adequate airflow support treatment and how to recognize signs of poor performance.",
+  "keyPoints": [
+   {
+    "heading": "Attached growth",
+    "body": "Wastewater passes over stationary media coated with a layer of microorganisms called a biofilm. The microorganisms remove organic material from the water as it flows past."
+   },
+   {
+    "heading": "Even distribution",
+    "body": "Spreading wastewater evenly across the bed allows more of the media surface to treat the flow. A clogged or unevenly operating distributor arm can leave dry areas that contribute little to treatment."
+   },
+   {
+    "heading": "Underdrains and airflow",
+    "body": "The underdrain collects liquid leaving the media and provides a path for air to move through the bed. Ventilation supplies the oxygen the biofilm needs to break down organic material."
+   },
+   {
+    "heading": "Surface ponding",
+    "body": "Standing water on the filter surface indicates that water is not draining well through the media. Ponding can reduce treatment effectiveness and lead to odors."
+   },
+   {
+    "heading": "Media volume",
+    "body": "For a circular bed, find the surface area from the diameter, then multiply by the media depth. With diameter and depth in feet, the result is in cubic feet."
+   }
+  ],
+  "examTips": [
+   "Link dry spots to uneven distribution and standing water to poor drainage.",
+   "Remember both underdrain functions: collecting liquid and providing an air path.",
+   "Use diameter, not radius, with the 0.785 factor and round only the final result."
+  ],
+  "formulaHint": "Circular bed area (ft²) = 0.785 × diameter (ft)²; media volume (ft³) = area (ft²) × media depth (ft)."
+ },
+ "Activated Sludge": {
+  "title": "Activated Sludge",
+  "intro": "Activated sludge uses suspended microorganisms to break down organic matter before the solids settle in a clarifier. This module helps operators understand why aeration matters, distinguish common basin designs, and calculate tank volume in gallons.",
+  "keyPoints": [
+   {
+    "heading": "Microbes and settling",
+    "body": "In the aeration basin, microorganisms use organic matter as food and grow in clumps called flocs. The wastewater and suspended biomass together are called mixed liquor. The flocs settle later in a clarifier."
+   },
+   {
+    "heading": "Food and oxygen",
+    "body": "Organic matter supplies food for energy and growth, while aeration supplies oxygen for aerobic respiration. The availability of both affects how well the microorganisms treat the wastewater."
+   },
+   {
+    "heading": "Plug flow and complete mix",
+    "body": "In conventional plug flow, influent and return sludge enter at the same end and travel along the basin. In complete mix, incoming wastewater disperses throughout the basin so the contents are uniform."
+   },
+   {
+    "heading": "Extended aeration",
+    "body": "Extended aeration combines a long detention time with a low food supply for the microorganisms. It produces more stable sludge and less excess sludge."
+   },
+   {
+    "heading": "Rectangular tank volume",
+    "body": "Multiply length, width, and depth in feet to find the volume in cubic feet. At 7.48 gallons per cubic foot, a basin measuring 60 ft by 25 ft by 15 ft holds 168,300 gal."
+   }
+  ],
+  "examTips": [
+   "Distinguish aeration, which supplies oxygen, from clarification, which lets flocs settle.",
+   "Look for flow along the basin in plug flow and uniform contents in complete mix.",
+   "Calculate cubic feet before converting to gallons, and round only the final result."
+  ],
+  "formulaHint": "Rectangular tank volume (gal) = length (ft) × width (ft) × depth (ft) × 7.48 gal/ft³."
+ },
+ "Process Control": {
+  "title": "Process Control",
+  "intro": "Process control uses measurements and observations to show how well activated sludge treatment is working. Operators compare current results with past readings and plant conditions to catch changes and decide whether an adjustment is needed.",
+  "keyPoints": [
+   {
+    "heading": "Biomass and oxygen",
+    "body": "Mixed liquor suspended solids (MLSS) measures the suspended solids in the aeration tank and serves as an indicator of how much biomass is present. Dissolved oxygen (DO) indicates whether aeration is meeting the microorganisms’ oxygen demand."
+   },
+   {
+    "heading": "Settling and compaction",
+    "body": "A settleability test shows how readily activated sludge settles and how tightly it compacts. Both behaviors help explain how well the clarifier separates sludge from the treated water."
+   },
+   {
+    "heading": "Organisms and sludge age",
+    "body": "A microscope reveals the types and condition of organisms in mixed liquor, giving clues about process stability. Sludge age, also called solids retention time (SRT), is the average time solids remain in the system before removal."
+   },
+   {
+    "heading": "Daily records and trends",
+    "body": "A daily process log makes changes easier to spot over time. Compare an unusual reading with earlier results and current plant conditions to judge whether it reflects a real process change or a measurement problem."
+   },
+   {
+    "heading": "Percent solids",
+    "body": "Percent solids is the share of the original wet sample weight that remains after drying. Use the same weight unit for both values and round only the final percentage."
+   }
+  ],
+  "examTips": [
+   "Use MLSS for biomass estimates and DO for oxygen availability.",
+   "Distinguish settleability, which describes sludge behavior, from SRT, which describes time in the system.",
+   "For percent solids, put dry weight on top and original wet weight on the bottom."
+  ],
+  "formulaHint": "Percent solids (%) = dry sample weight (lb) ÷ original wet sample weight (lb) × 100."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module explains what happens to chlorine after it is added to wastewater. Understanding dose, demand, and residual helps operators interpret effluent readings and recognize when a change in wastewater quality may affect disinfection.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "Dose is the total chlorine added. Demand is the portion consumed by reactions with the wastewater, and residual is the portion left to continue disinfecting. Dose and residual are equal only when there is no demand."
+   },
+   {
+    "heading": "Changes in chlorine demand",
+    "body": "More ammonia or other chlorine-reactive substances usually increase demand. At the same dose, higher demand leaves less residual, so a sudden drop can indicate a change in wastewater quality or loading."
+   },
+   {
+    "heading": "Breakpoint chlorination",
+    "body": "The breakpoint marks the transition on the chlorination curve after enough chlorine has been added to oxidize ammonia. Beyond that point, additional chlorine produces a free chlorine residual."
+   },
+   {
+    "heading": "Effluent residual monitoring",
+    "body": "The effluent chlorine residual helps operators assess disinfection performance. It also provides a measurement to compare with applicable residual requirements."
+   },
+   {
+    "heading": "Daily chlorine feed",
+    "body": "The chlorine dose in mg/L is a concentration; the feed in lb/day is a daily mass. At 2.0 MGD and a dose of 6.0 mg/L, the daily feed is about 100 lb/day."
+   }
+  ],
+  "examTips": [
+   "Separate what was added, what was consumed, and what remains.",
+   "If the dose stays steady and residual falls, look for increased demand.",
+   "Keep intermediate digits and round only the final lb/day result."
+  ],
+  "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; on the same concentration basis, residual (mg/L) = dose (mg/L) − demand (mg/L)."
+ },
+ "Sludge Digestion": {
+  "title": "Sludge Digestion",
+  "intro": "Sludge digestion uses microorganisms to stabilize organic solids so they are less likely to decay and produce odors. This module compares aerobic and anaerobic digestion and explains how operators recognize an upset and calculate digester volume.",
+  "keyPoints": [
+   {
+    "heading": "Stabilization",
+    "body": "Digestion reduces the amount of volatile solids and makes the sludge less prone to decay and odor. It does not sterilize the sludge or turn it into a dewatered cake."
+   },
+   {
+    "heading": "Oxygen and digestion",
+    "body": "Aerobic microorganisms need a continuous supply of oxygen to break down solids. Anaerobic digestion occurs without air in a closed tank and yields stabilized sludge and biogas made up mainly of methane and carbon dioxide."
+   },
+   {
+    "heading": "Biogas hazards",
+    "body": "Methane in digester gas can catch fire. The gas can also contain hydrogen sulfide, which is toxic to workers."
+   },
+   {
+    "heading": "Heat and detention time",
+    "body": "Heat helps digestion microorganisms work at an effective rate. Detention time is how long sludge remains in the digester before removal, which affects how well it stabilizes."
+   },
+   {
+    "heading": "Signs of an upset",
+    "body": "Falling gas production and pH, together with rising volatile acids, can indicate an anaerobic digester upset. Steady gas production and stable pH suggest normal operation."
+   }
+  ],
+  "examTips": [
+   "Distinguish biological stabilization from dewatering and sterilization.",
+   "Remember that oxygen is an input for aerobic digestion, while methane is a product of anaerobic digestion.",
+   "Use the diameter, not the radius, in the 0.785 × D² formula and round only after converting to gallons."
+  ],
+  "formulaHint": "Circular tank area (ft²) = 0.785 × diameter (ft)²; volume (gal) = area (ft²) × depth (ft) × 7.48 gal/ft³."
+ },
+ "Biosolids Disposal": {
+  "title": "Biosolids Disposal",
+  "intro": "This module covers how thickening and dewatering reduce the amount of wet sludge an operator must handle. It also explains how to calculate the daily dry solids load from sludge flow and percent solids.",
+  "keyPoints": [
+   {
+    "heading": "Thickening",
+    "body": "Thickening increases the proportion of solids while reducing sludge volume. In a gravity thickener, sludge settles in a tank and becomes more concentrated before withdrawal."
+   },
+   {
+    "heading": "Dewatering",
+    "body": "Dewatering takes out more water, leaving a drier material often called cake. Common methods include belt filter presses, centrifuges, and drying beds. A press applies pressure to move water through a filter while retaining the solids."
+   },
+   {
+    "heading": "Polymer conditioning",
+    "body": "Polymer helps small solids particles gather into larger clumps called flocs. These clumps release water more readily during dewatering."
+   },
+   {
+    "heading": "Drying bed conditions",
+    "body": "Drying beds lose water through drainage and evaporation, which can occur at the same time. Warm, dry weather generally speeds evaporation. Odors and vectors can also be concerns."
+   },
+   {
+    "heading": "Dry solids load",
+    "body": "Dry solids load measures the pounds of solids alone in the daily sludge flow. At 40,000 gal/day and 2% solids, using the stated value of 8.34 lb/gal gives a load of 6,672 lb/day."
+   }
+  ],
+  "examTips": [
+   "Distinguish thickening, which concentrates sludge, from dewatering, which produces a drier material.",
+   "Associate polymer with floc formation and easier water release.",
+   "Convert percent solids to a decimal before multiplying, and round only the final result."
+  ],
+  "formulaHint": "Dry solids load (lb/day) = sludge flow (gal/day) × assumed sludge density (lb/gal) × (percent solids ÷ 100)."
+ },
+ "Effluent Disposal": {
+  "title": "Effluent Disposal",
+  "intro": "This module covers the quality of treated wastewater leaving the plant for discharge or reuse. Operators use outlet measurements to assess that water and understand how it may affect a receiving stream.",
+  "keyPoints": [
+   {
+    "heading": "Secondary Effluent",
+    "body": "Secondary effluent contains less organic matter and fewer suspended solids than the incoming wastewater. Some nutrients can remain, so secondary treatment does not produce pure water."
+   },
+   {
+    "heading": "Outlet Sampling",
+    "body": "An outlet sample represents the treated water leaving the plant for discharge or reuse. A composite combines portions collected at different times to represent average quality over the sampling period, while a grab sample represents one point in time."
+   },
+   {
+    "heading": "Chlorine Residual",
+    "body": "Chlorine residual is the chlorine that remains in the water when it is tested. The reading helps operators assess disinfection and check whether dechlorination has removed enough residual chlorine."
+   },
+   {
+    "heading": "Receiving Water Effects",
+    "body": "Excess suspended solids can settle over habitat and increase oxygen demand. Temperature can affect receiving-water organisms, while dissolved oxygen measures the oxygen in the effluent that those organisms can use."
+   },
+   {
+    "heading": "Reuse Pond Storage",
+    "body": "Reuse pond volume can be expressed in gallons or acre-feet. Using 325,829 gallons per acre-foot, a pond holding 2.0 million gallons stores about 6.14 acre-ft."
+   }
+  ],
+  "examTips": [
+   "Distinguish a grab sample's snapshot from a composite sample's average.",
+   "Match chlorine residual with disinfection and dechlorination, and dissolved oxygen with oxygen available to aquatic organisms.",
+   "When converting gallons to acre-feet, divide and round only the final result."
+  ],
+  "formulaHint": "Volume (acre-ft) = volume (gal) ÷ 325,829 gal per acre-ft."
+ },
+ "Math Problems": {
+  "title": "Math Problems",
+  "intro": "This module covers tank area and volume, flow conversions, and chemical feed calculations. These skills help operators report tank capacity, compare flows in different units, and express chemical feed as a daily mass.",
+  "keyPoints": [
+   {
+    "heading": "Rectangular tanks",
+    "body": "Multiply length by width to find the area in square feet. Multiply that area by the water depth in feet to find the volume in cubic feet."
+   },
+   {
+    "heading": "Round tanks and volume units",
+    "body": "For a round tank, multiply 0.785 by the square of the diameter to find the surface area, then multiply by water depth to find volume. With dimensions in feet, the result is in cubic feet. Multiply by 7.48 gallons per cubic foot to express the volume in gallons; tank volumes may also be reported in million gallons."
+   },
+   {
+    "heading": "Flow conversions",
+    "body": "MGD means million gallons per day, and gpm means gallons per minute. Convert MGD to gallons per day first, then divide by 1,440 minutes per day. A flow of 1 MGD is about 694 gpm."
+   },
+   {
+    "heading": "Chemical feed rate",
+    "body": "Chemical feed rate is the mass of chemical added per day, not the concentration itself. Multiply flow in MGD by concentration in mg/L and by 8.34 to get pounds per day."
+   }
+  ],
+  "examTips": [
+   "Check whether the answer calls for square feet, cubic feet, gallons, or a rate.",
+   "Use the diameter, not the radius, in the 0.785 × D² formula.",
+   "Keep intermediate values unrounded and round only the final answer."
+  ],
+  "formulaHint": "With dimensions in feet: rectangular area (ft²) = length × width; round area (ft²) = 0.785 × diameter²; volume (ft³) = area × water depth; gallons = ft³ × 7.48; gpm = MGD × 1,000,000 ÷ 1,440; feed rate (lb/day) = MGD × mg/L × 8.34."
+ }
+}

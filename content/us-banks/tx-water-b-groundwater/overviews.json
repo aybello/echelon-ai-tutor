@@ -1,0 +1,284 @@
+{
+ "Rules and regulations": {
+  "title": "Rules and regulations",
+  "intro": "This module covers who sets and enforces drinking water standards in Texas, what utilities report to customers, and what counts toward a Class B groundwater license. Operators need to distinguish health-related violations from aesthetic concerns and routine reports from violation notices.",
+  "keyPoints": [
+   {
+    "heading": "Federal standards and Texas enforcement",
+    "body": "EPA sets federal primary drinking water standards. Under primacy, TCEQ enforces those standards in Texas."
+   },
+   {
+    "heading": "Secondary standards",
+    "body": "Federal secondary standards are non-enforceable guidelines for qualities such as taste, odor, and appearance. Exceeding a secondary guideline does not by itself mean a primary standard was violated."
+   },
+   {
+    "heading": "Customer reports and notices",
+    "body": "Community water systems provide customers with a Consumer Confidence Report each year to summarize drinking water quality. Public notification tiers depend on urgency: a more immediate health concern calls for faster notice."
+   },
+   {
+    "heading": "Groundwater field experience",
+    "body": "Class B applicants must have at least half of their experience in the field of the license they seek. For a Class B groundwater license, that means groundwater work."
+   },
+   {
+    "heading": "Experience substitutions",
+    "body": "Microbiology is a named discipline for degree-based experience substitution; a job-related degree does not qualify on relevance alone. A block of 20 eligible training credits beyond required training replaces six months of experience. The class cap limits the total substitution, not the value of that block."
+   }
+  ],
+  "examTips": [
+   "Distinguish EPA standard-setting from TCEQ enforcement.",
+   "Use urgency to identify the notification tier; do not confuse a violation notice with the annual report.",
+   "Check the groundwater experience share separately from any substitution credit."
+  ],
+  "formulaHint": "Groundwater experience must be at least half of total experience; 20 eligible extra training credits equal 6 months of experience, subject to the total substitution cap."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how operators recognize job hazards, communicate chemical risks, and learn from near misses. These practices help protect utility crews and contractors during field repairs, lab work, and shared-site projects.",
+  "keyPoints": [
+   {
+    "heading": "Job-specific tailgate briefings",
+    "body": "Focus the briefing on the hazards of the work planned that day. Where vehicles pass near the job, discuss where they travel, where crew members should stand, and what conditions call for stopping work."
+   },
+   {
+    "heading": "Chemical information and eye protection",
+    "body": "Use the chemical’s safety data sheet (SDS) to check its hazards, recommended protective equipment, and first-aid information. For corrosive splash hazards, choose chemical splash goggles that fit over or work with prescription glasses. Ordinary glasses are not a substitute, and a face shield supplements rather than replaces goggles."
+   },
+   {
+    "heading": "Chemical labels and shared worksites",
+    "body": "A secondary container used by other employees or shifts needs a workplace label that identifies the product and communicates its hazards. The immediate-use exception does not apply to a shared container. Before contractor work begins, exchange information on chemical hazards, SDS access, and precautions for workers who may be exposed."
+   },
+   {
+    "heading": "Excavation oversight",
+    "body": "Before workers enter a trench, the designated excavation competent person evaluates cave-in hazards. That person must be able to recognize existing and foreseeable hazards and have the authority to correct unsafe conditions promptly."
+   },
+   {
+    "heading": "Near-miss follow-up",
+    "body": "Record and investigate near misses even when nobody is hurt. Find out what allowed the event to occur so the utility can correct the hazard before it causes an injury."
+   }
+  ],
+  "examTips": [
+   "Choose a briefing topic that addresses the immediate job hazard and makes clear when to stop work.",
+   "Distinguish the SDS, which gives detailed chemical guidance, from the workplace label, which identifies the product and communicates its hazards.",
+   "For trench oversight, look for both hazard recognition and authority to correct unsafe conditions."
+  ]
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers shift handoffs, verification of operator skills, and basic groundwater well construction. It also explains how to recognize galvanic corrosion and cross-connections that can threaten potable water quality.",
+  "keyPoints": [
+   {
+    "heading": "Handoffs and skill checks",
+    "body": "When a well restriction carries into the next shift, tell the incoming operator what limit applies, why it is in place, and when to check it again. If a gauge-reading error recurs after a reminder, watch the operator take a reading to verify technique and give specific feedback."
+   },
+   {
+    "heading": "Grout seals outside the casing",
+    "body": "Grout seals the gap between the casing and the borehole wall. This helps prevent shallow water or water from other formations from traveling along the outside of the casing."
+   },
+   {
+    "heading": "Screens and well development",
+    "body": "A screen admits groundwater from the producing zone while holding back formation material or the filter pack, as applicable. Before the well enters service, development removes loose fine particles near the intake, improving flow from the formation and reducing sediment in the pumped water."
+   },
+   {
+    "heading": "Galvanic corrosion",
+    "body": "Dissimilar metals in electrical contact in a wet assembly can form a galvanic cell. In a copper-to-steel connection, this can accelerate localized corrosion of the steel."
+   },
+   {
+    "heading": "Cross-connections",
+    "body": "A hose attached to a potable tap and submerged in a nonpotable mixture creates a cross-connection. The hose provides a route for the mixture to enter the potable system if backflow occurs."
+   }
+  ],
+  "examTips": [
+   "For a continuing restriction, look for the limit, its reason, and the next check.",
+   "Distinguish the jobs: grout seals, the screen admits water and limits sand entry, and development removes fines.",
+   "Identify the cross-connection by tracing the path from the nonpotable mixture to the potable tap."
+  ]
+ },
+ "Production and treatment": {
+  "title": "Production and treatment",
+  "intro": "This module covers screened wells, pump discharge, and basic groundwater treatment. Operators use these concepts to interpret well performance, recognize reverse flow, and understand how water quality and plant flow affect treatment.",
+  "keyPoints": [
+   {
+    "heading": "Well screens and development",
+    "body": "A properly sized filter pack keeps formation grains out while allowing groundwater to reach the screen. During well development, less sand in the discharge at the same pumping rate indicates that less loose material is entering the well."
+   },
+   {
+    "heading": "Drawdown and reverse flow",
+    "body": "Drawdown is the drop from the nonpumping water level to the stabilized pumping level at a given discharge rate. When a pump stops, the check valve in its discharge branch prevents water in the common header from flowing backward through that branch."
+   },
+   {
+    "heading": "Aeration and odor",
+    "body": "Aeration moves dissolved hydrogen sulfide from the water into the air, reducing the rotten-egg odor. The aerator vent carries that air away."
+   },
+   {
+    "heading": "pH and alkalinity",
+    "body": "Total alkalinity describes how much acid water can neutralize. Two waters can start at the same pH but respond differently to acid because their alkalinities differ."
+   },
+   {
+    "heading": "Chlorine dose and flow pacing",
+    "body": "A flow-paced hypochlorite feeder uses measured flow entering treatment to adjust the feed rate and keep the applied dose per gallon steady. The applied chlorine dose equals the chlorine demand plus the desired residual at the monitoring point."
+   }
+  ],
+  "examTips": [
+   "Compare discharge sand content at the same pumping rate.",
+   "Use the stabilized pumping level, not a startup reading, to find drawdown.",
+   "Add chlorine demand and target residual before converting to lb/day; round only the final result."
+  ],
+  "formulaHint": "Drawdown (ft) = stabilized pumping depth to water (ft) − nonpumping depth to water (ft), measured from the same reference point; chlorine feed (lb/day) = flow (MGD) × [demand + target residual] (mg/L) × 8.34."
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers how sample handling, instrument checks, and lab calculations affect groundwater test results. Operators need to tell whether a reading reflects conditions at collection or a change or interference introduced during testing.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine and sample timing",
+    "body": "Sodium thiosulfate in a sterile coliform sample bottle neutralizes leftover chlorine so it cannot keep killing bacteria after collection. When chlorine itself is being measured, the immediate reading best represents the residual at collection because reactions in the sample can consume chlorine during a hold."
+   },
+   {
+    "heading": "Turbidity interference",
+    "body": "A nephelometric turbidity meter measures scattered light. Air bubbles scatter light too, so they can make the reading falsely high until they disappear."
+   },
+   {
+    "heading": "Blanks and duplicates",
+    "body": "A reagent blank goes through the test without the target substance and can reveal background signal or contamination from reagents or preparation. Close agreement between duplicate results shows repeatability for that sample, but both results can still share the same bias."
+   },
+   {
+    "heading": "pH and alkalinity",
+    "body": "pH describes how acidic or basic the water is, while alkalinity describes its capacity to neutralize acid. At the same starting pH, lower-alkalinity water resists a pH drop less. For two-point calibration, choose buffers on either side of the expected sample pH; pH 7 and 10 bracket pH 8.3."
+   },
+   {
+    "heading": "Dilution calculations",
+    "body": "To recover the original concentration, multiply the diluted result by the ratio of final volume to original sample volume. Use matching volume units so they cancel, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "If turbidity falls as bubbles clear, look for light-scattering interference.",
+   "Use blanks to assess background and duplicates to assess repeatability.",
+   "For residual at collection, favor the immediate reading over a held-sample result."
+  ],
+  "formulaHint": "Original concentration (mg/L) = diluted concentration (mg/L) × final volume (fl oz) ÷ original sample volume (fl oz); matching volume units cancel, so mL also work."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "Storage balances differences between well output and customer demand and helps maintain pressure in a gravity-fed zone. Operators also need to protect stored water, recognize signs of poor turnover or hidden leaks, and limit service interruptions during repairs.",
+  "keyPoints": [
+   {
+    "heading": "Demand equalization",
+    "body": "When customer demand exceeds well production, equalization storage supplies the shortfall. Storage refills when production exceeds demand."
+   },
+   {
+    "heading": "Elevation and pressure",
+    "body": "When flow is negligible, pressure in a gravity-fed zone depends mainly on how far the service is below the tank water surface. A higher service has less pressure than a lower service supplied by the same tank."
+   },
+   {
+    "heading": "Air gaps and vent screens",
+    "body": "An open air gap between a drinking-water outlet and a receiving tank's flood-level rim breaks the backflow path. An intact vent screen keeps insects and other pests out while letting air move as the tank fills and drains."
+   },
+   {
+    "heading": "Turnover and disinfectant residual",
+    "body": "A tank can stay nearly full while exchanging very little water. An adequate inlet residual and repeatedly low outlet residual can indicate that stored water is aging and disinfectant is decaying. Increasing routine turnover addresses the likely cause while preserving required reserves."
+   },
+   {
+    "heading": "Leak detection and isolation",
+    "body": "A sustained rise in low-demand inflow points to possible hidden leakage when metered use and tank levels are steady and the inlet meter checks out. In a looped system, sectional valves let operators take a damaged main segment out of service while keeping unaffected sections supplied where feasible."
+   }
+  ],
+  "examTips": [
+   "Compare demand with production to tell whether storage is supplying water or refilling.",
+   "For near-static pressure, compare service elevation with the tank water surface, not the tank bottom.",
+   "Account for metered use, storage changes, and inlet meter accuracy before attributing extra inflow to leakage."
+  ],
+  "formulaHint": "Storage supply rate (gal/min) = demand rate − production rate when demand exceeds production; near-static pressure (psi) ≈ 0.433 × vertical head (ft)."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module explains how chlorine demand, pH, and chemical strength affect groundwater disinfection. It also covers what a residual reading can tell you, why coliform sample bottles contain a chlorine neutralizer, and how to calculate the chlorine feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Demand and residual",
+    "body": "Chlorine demand is the amount of applied chlorine consumed. At the same dose and contact time, with negligible ammonia, a lower free residual indicates greater demand. A measurable free residual confirms that free chlorine was present at the sampling point, but it does not prove adequate contact time, tank turnover, or bacteriological quality."
+   },
+   {
+    "heading": "pH and chlorine form",
+    "body": "Raising pH shifts free chlorine from hypochlorous acid toward hypochlorite ion. Hypochlorous acid is the more effective disinfecting form, so the same free chlorine residual can be less effective at a higher pH even when temperature and contact time stay the same."
+   },
+   {
+    "heading": "Chlorine feed and storage",
+    "body": "Motive water flowing through a gas chlorinator ejector creates the vacuum that draws chlorine into the water stream. Sodium hypochlorite loses available chlorine in storage, and heat accelerates the loss. A pump delivering the same volume can therefore feed less chlorine as the solution weakens."
+   },
+   {
+    "heading": "Coliform sample preservation",
+    "body": "Sodium thiosulfate in a sterile coliform sample bottle neutralizes chlorine left in the water. This prevents the residual from continuing to kill bacteria after collection."
+   },
+   {
+    "heading": "Chlorine gas behavior",
+    "body": "Chlorine gas is denser than air and can collect in low spots or depressions. Air movement also affects where the gas travels, so density alone does not determine where it will be present."
+   }
+  ],
+  "examTips": [
+   "When dose and contact time match and ammonia is negligible, link the lower free residual to higher demand.",
+   "Treat a residual reading as evidence of chlorine at the tap, not proof of bacteriological quality.",
+   "Add demand and target residual before converting to lb/day, and round only the final result."
+  ],
+  "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × [chlorine demand (mg/L) + target residual (mg/L)] × 8.34."
+ },
+ "Lower-class foundations": {
+  "title": "Lower-class foundations",
+  "intro": "This module covers Texas Class B Groundwater experience requirements, drinking water standards and reporting, and basic responsibilities for safety and shift oversight. It also explains how to use water-level readings to determine well drawdown.",
+  "keyPoints": [
+   {
+    "heading": "Groundwater experience",
+    "body": "At least half of the experience required for a Texas Class B Groundwater license must be in groundwater. Distribution experience does not count toward that groundwater-specific share."
+   },
+   {
+    "heading": "Standards and customer reporting",
+    "body": "Federal primary drinking water standards set enforceable limits or treatment techniques. Federal secondary guidelines address aesthetic qualities such as taste, odor, and appearance. Community water systems communicate drinking water quality to customers each year through the Consumer Confidence Report."
+   },
+   {
+    "heading": "Trench and chemical safety",
+    "body": "Rain can weaken trench soil and affect protective systems, so a competent person must reassess the trench and its protections before workers return. Removing water or checking access alone does not establish that the trench is safe. A chemical's safety data sheet describes its hazards, exposure precautions, and first-aid measures."
+   },
+   {
+    "heading": "Coaching and follow-up",
+    "body": "When shifts repeatedly record a result in different places, show both shifts where the entry belongs rather than repeating a general reminder. Review their next logs to verify that both shifts made the correction."
+   },
+   {
+    "heading": "Well drawdown",
+    "body": "Static depth is measured before pumping, while pumping depth is measured after the water level stabilizes during pumping. When both depths are measured from the same reference point, the increase in depth is the drawdown."
+   }
+  ],
+  "examTips": [
+   "Check the groundwater-specific share separately from total experience.",
+   "Distinguish enforceable primary standards from aesthetic secondary guidelines.",
+   "For drawdown, confirm that both depths use the same reference point before subtracting."
+  ],
+  "formulaHint": "Drawdown (ft) = stabilized pumping depth (ft) − static depth (ft)."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers how to use water flow and chlorine dose to calculate pounds of chlorine per day. It also shows how to account for product strength so you can distinguish the amount of available chlorine needed from the weight of the liquid product.",
+  "keyPoints": [
+   {
+    "heading": "Flow and dose",
+    "body": "Flow in MGD is the volume of water treated each day, expressed in million gallons. Dose in mg/L is the amount of chlorine applied per liter of water."
+   },
+   {
+    "heading": "Chlorine pounds per day",
+    "body": "Multiply flow in MGD by dose in mg/L and the conversion factor 8.34. The result is pounds of chlorine per day, not pounds of liquid product per day."
+   },
+   {
+    "heading": "Product strength",
+    "body": "Available chlorine by weight tells you what fraction of the product's weight counts as chlorine. Convert the percentage to a decimal by dividing by 100, then divide the required chlorine pounds per day by that fraction to find the liquid product pounds per day."
+   },
+   {
+    "heading": "Check the result",
+    "body": "A product that is less than 100% available chlorine must weigh more than the chlorine it supplies. Keep intermediate values unrounded and round only the final result to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Check whether the question asks for chlorine or liquid product.",
+   "Convert percent strength to a decimal before dividing.",
+   "Label the final answer in lb/day and round as requested."
+  ],
+  "formulaHint": "Chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34; liquid product (lb/day) = chlorine (lb/day) ÷ available chlorine fraction by weight."
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "Statutes and rules": {
+  "title": "Statutes and rules",
+  "intro": "This module covers how federal discharge law and Texas rules apply to wastewater collection and discharge. Operators need to know who administers permits, which rules apply to collection facilities and licensing, and how monitoring results are reported.",
+  "keyPoints": [
+   {
+    "heading": "Federal law and Texas permits",
+    "body": "The federal Clean Water Act requires an NPDES permit to discharge pollutants to waters of the United States. In Texas, the Texas Commission on Environmental Quality (TCEQ) administers those permitting requirements under delegated authority through the Texas Pollutant Discharge Elimination System (TPDES)."
+   },
+   {
+    "heading": "Collection system standards",
+    "body": "30 TAC Chapter 217 sets minimum design and construction standards for sewerage systems. Those standards cover gravity sewers and lift stations."
+   },
+   {
+    "heading": "Initial Class I licensure",
+    "body": "Under 30 TAC §30.340, passing the Class I exam is only one part of qualifying for an initial license. Applicants must also meet the general licensing requirements and the requirements for Class I."
+   },
+   {
+    "heading": "Discharge monitoring reports",
+    "body": "Permitted facilities monitor their effluent as required by their discharge permits. They submit the required self-monitoring results on a discharge monitoring report (DMR)."
+   },
+   {
+    "heading": "TSS limits by averaging period",
+    "body": "Federal secondary treatment concentration limits for total suspended solids (TSS) are 30 mg/L for the 30-day average and 45 mg/L for the 7-day average. Compare each reported average only with the limit for the same period."
+   }
+  ],
+  "examTips": [
+   "Distinguish the federal law (Clean Water Act), Texas program (TPDES), and administering agency (TCEQ).",
+   "Do not confuse passing the Class I exam with meeting all licensing requirements.",
+   "Label each TSS average by its time period before checking it against a limit."
+  ]
+ },
+ "Design criteria": {
+  "title": "Design criteria",
+  "intro": "This module covers Texas minimum design and construction standards for sewer mains and lift stations, along with basic choices about pipe slope, access, and installation. These choices matter to operators because they affect how wastewater moves, where solids settle, and how easily crews can inspect and clean the system.",
+  "keyPoints": [
+   {
+    "heading": "Texas design standards",
+    "body": "30 TAC Chapter 217 establishes minimum requirements for the design and construction of sewerage facilities. These requirements apply to facilities such as collection mains and lift stations."
+   },
+   {
+    "heading": "Gravity flow and pumping",
+    "body": "A steady downhill grade supports gravity flow and avoids flat stretches and low spots where solids can settle. Where wastewater cannot reach the receiving sewer by gravity, a lift station can pump it through a force main to a higher discharge point."
+   },
+   {
+    "heading": "Access at bends",
+    "body": "A manhole at a change in direction provides direct access to the bend. Crews can inspect and clean the sewer in either direction from that access point."
+   },
+   {
+    "heading": "Pipe support and traffic loads",
+    "body": "Bedding supports the pipe barrel evenly and helps preserve the planned grade. Under a roadway, evaluate pipe strength, soil cover, and backfill together because traffic loads reach the buried pipe through the soil."
+   },
+   {
+    "heading": "Groundwater infiltration",
+    "body": "Watertight joints compatible with the pipe material limit groundwater entry at pipe connections. Pipe slope and diameter affect flow but do not seal joints."
+   }
+  ],
+  "examTips": [
+   "Check the entire gravity sewer profile for flat stretches and low spots, not just the elevations at its ends.",
+   "Match a bend with a manhole and a required rise with a lift station and force main.",
+   "For traffic loads, look for an answer that considers pipe strength, cover, and backfill together."
+  ]
+ },
+ "Wastewater characteristics": {
+  "title": "Wastewater characteristics",
+  "intro": "This module covers where household wastewater comes from, why residential sewer flow changes during the day, and what common wastewater tests measure. These basics help operators interpret flow patterns, recognize likely sources of buildup, and calculate the daily BOD5 load delivered to a treatment plant.",
+  "keyPoints": [
+   {
+    "heading": "Household sources and flow",
+    "body": "Domestic wastewater includes used water from household fixtures such as showers and toilets. Even in dry weather, residential sewer flow can peak in the morning as more people use water."
+   },
+   {
+    "heading": "Grease buildup",
+    "body": "Fats, oils, and grease from food service wastewater can collect on sewer walls. Waxy deposits can restrict flow and contribute to blockages."
+   },
+   {
+    "heading": "pH",
+    "body": "A pH of 7 is neutral. Values below 7 are acidic, and values above 7 are alkaline."
+   },
+   {
+    "heading": "Settleable and suspended solids",
+    "body": "Settleable solids sink by gravity when a sample is left undisturbed. Total suspended solids (TSS) measures the dry mass of particles caught by the test filter, including fine particles."
+   },
+   {
+    "heading": "BOD5 and daily load",
+    "body": "Five-day biochemical oxygen demand (BOD5) measures the dissolved oxygen microorganisms use while breaking down material in a sample over five days. Under the same test conditions, a higher BOD5 means more oxygen was used. Daily BOD5 load depends on both the concentration and the flow."
+   }
+  ],
+  "examTips": [
+   "On dry days, connect recurring residential flow peaks to household water use.",
+   "Distinguish solids that sink from particles that a test filter captures.",
+   "Use flow in MGD and concentration in mg/L, and round only the final load as directed."
+  ],
+  "formulaHint": "Daily BOD5 load (lb/day) = flow (MGD) × BOD5 concentration (mg/L) × 8.34."
+ },
+ "Wastewater treatment": {
+  "title": "Wastewater treatment",
+  "intro": "Sanitary sewers carry domestic wastewater to a treatment plant to reduce pollution and health risks before discharge. This module explains what each treatment stage does so collection operators can connect what they see at the plant with the purpose of the equipment.",
+  "keyPoints": [
+   {
+    "heading": "Screening and grit removal",
+    "body": "Inlet bar screens intercept bulky material such as rags and wipes before it can plug or damage equipment. Grit chambers remove dense particles such as sand and fine gravel that can wear down pumps and accumulate in tanks."
+   },
+   {
+    "heading": "Primary clarification",
+    "body": "After screening and grit removal, a primary clarifier slows the flow so gravity can separate settleable solids from the wastewater. The solids that collect at the bottom are removed as sludge."
+   },
+   {
+    "heading": "Biological treatment",
+    "body": "In a trickling filter, microbes grow on fixed media and break down biodegradable material as wastewater flows over them. In activated sludge, aerobic microbes need dissolved oxygen to break down dissolved and fine organic matter. Adequate mixing does not make up for low dissolved oxygen."
+   },
+   {
+    "heading": "UV disinfection",
+    "body": "After clarification, ultraviolet light inactivates disease-causing organisms in the treated wastewater. This lowers the risk of disease transmission when the effluent is discharged."
+   }
+  ],
+  "examTips": [
+   "Match bulky debris to screening and abrasive particles to grit removal.",
+   "When a question mentions gravity settling, think primary clarification.",
+   "When mixing is adequate but dissolved oxygen is low, focus on the effect on aerobic treatment."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Collection system work exposes operators to sewage, loud equipment, and hazards around the work area. This module covers how to reduce those risks and protect both the crew and the public.",
+  "keyPoints": [
+   {
+    "heading": "Sewage exposure",
+    "body": "After handling sewage-contaminated equipment, wash your hands with soap and clean water before eating to keep germs from reaching food or your mouth. When sewage could splash toward your face, wear splash goggles to protect your eyes and a face shield for added facial coverage."
+   },
+   {
+    "heading": "Noise protection",
+    "body": "Put on hearing protection rated for the noise before entering a posted hearing protection area. Ordinary earbuds are not a substitute for rated hearing protectors."
+   },
+   {
+    "heading": "Open manholes and walkways",
+    "body": "Use a rigid barrier to keep pedestrians away from an open manhole. Signs and markings warn people but do not block access. Route cords out of walkways to remove the trip hazard."
+   },
+   {
+    "heading": "Suspended loads",
+    "body": "A suspended load can swing or fall. Walk around the entire area the load could reach, not just around the spot directly beneath it."
+   },
+   {
+    "heading": "Heavy covers",
+    "body": "Use a lifting aid designed for manhole covers to reduce back strain. The aid reduces the force and awkward posture involved in moving a cover by hand."
+   }
+  ],
+  "examTips": [
+   "Choose a rigid barrier over a warning alone when the goal is to block access.",
+   "For facial splash hazards, select splash goggles and a face shield together.",
+   "When a cord crosses a walkway, choose rerouting over marking it."
+  ]
+ },
+ "Traffic control devices": {
+  "title": "Traffic control devices",
+  "intro": "Traffic control devices warn drivers about sewer work, guide them along open travel paths, and mark street closures and temporary pedestrian routes. Operators need to recognize what each device communicates so its message matches the conditions at the work site.",
+  "keyPoints": [
+   {
+    "heading": "Advance warning and tapers",
+    "body": "An advance warning sign alerts drivers to a change before they reach it. An angled line of cones forms a taper that guides traffic out of a closing lane and into the open travel path."
+   },
+   {
+    "heading": "Flagging and full closures",
+    "body": "A flagger uses a handheld STOP/SLOW paddle to stop traffic or direct it to proceed slowly when opposing traffic takes turns using one lane. For a full street closure, a barricade across the approach marks the closure, and a ROAD CLOSED sign tells drivers not to enter."
+   },
+   {
+    "heading": "Nighttime visibility",
+    "body": "Retroreflective bands on drums return light toward its source. That makes the drums easier for drivers to see when headlights shine on them."
+   },
+   {
+    "heading": "Accessible pedestrian routes",
+    "body": "A continuous, cane-detectable edge gives pedestrians using a long cane a physical boundary to follow along a temporary path. Painted lines and elevated tape do not provide that continuous cue at cane level."
+   },
+   {
+    "heading": "Arrow board caution displays",
+    "body": "A nondirectional caution display draws attention to shoulder work without telling drivers to merge. It fits when the adjacent travel lane remains open and drivers do not need to change lanes."
+   }
+  ],
+  "examTips": [
+   "Distinguish advance warning from the taper that guides drivers out of a closing lane.",
+   "Check whether traffic alternates through one lane or the entire street is closed.",
+   "If drivers do not need to merge, look for a nondirectional caution display."
+  ]
+ },
+ "Collection system facilities": {
+  "title": "Collection system facilities",
+  "intro": "This module covers the pipes, access structures, and lift station components that move wastewater through a collection system. Knowing what each facility does helps operators trace the flow path, read sewer profiles, and identify access points.",
+  "keyPoints": [
+   {
+    "heading": "Building sewer laterals",
+    "body": "A building sewer lateral connects an individual building to a collection main. It carries wastewater from that building into the larger sewer network."
+   },
+   {
+    "heading": "Manholes and cleanouts",
+    "body": "A manhole at a sewer bend gives crews access from the surface to both the upstream and downstream pipe segments. A cleanout is a capped opening that gives cleaning equipment access to the inside of a lateral or sewer line."
+   },
+   {
+    "heading": "Inverts and gravity flow",
+    "body": "The invert is the lowest point on the pipe's inside surface. In a conventional gravity sewer, the invert elevation drops in the direction of flow. Manhole cover elevations and trench grade do not establish the slope inside the pipe."
+   },
+   {
+    "heading": "Wet wells and force mains",
+    "body": "A lift station's wet well receives incoming wastewater and holds it between pump cycles. A force main carries the station's pumped discharge under pressure, allowing wastewater to travel uphill to a discharge point such as a gravity sewer."
+   }
+  ],
+  "examTips": [
+   "On a gravity sewer profile, follow the flow arrow and compare pipe invert elevations, not cover elevations.",
+   "Distinguish a manhole serving two pipe segments at a bend from a capped cleanout that admits cleaning equipment.",
+   "At a lift station, identify the wet well by where flow collects and the force main by where pumped flow leaves."
+  ]
+ },
+ "System construction": {
+  "title": "System construction",
+  "intro": "This module covers how gravity sewer pipe is supported, joined, and kept on the specified line and slope. It also explains how operators check delivered pipe against project specifications, what a trench box does, and how a manhole channel directs flow.",
+  "keyPoints": [
+   {
+    "heading": "Bedding and haunch support",
+    "body": "Bedding spreads the load along the pipe barrel so an uneven trench bottom does not create points of concentrated loading. The haunches are beneath the lower sides of the pipe, where embedment fills voids and helps flexible pipe resist changes in shape."
+   },
+   {
+    "heading": "PVC joints and pipe markings",
+    "body": "In a gasketed bell-and-spigot PVC joint, the compressed rubber gasket makes the seal without cement, tape, or grout. Compare the nominal size and class markings on delivered pipe with the project specifications."
+   },
+   {
+    "heading": "Alignment and slope",
+    "body": "A pipe laser provides a reference for both the alignment and the slope of a straight gravity sewer run. That reference helps the crew keep each section on the specified line and grade."
+   },
+   {
+    "heading": "Trench shielding",
+    "body": "A trench box shields workers inside it if the trench walls cave in. Shoring serves a different purpose: it supports the trench walls."
+   },
+   {
+    "heading": "Manhole flow channel",
+    "body": "The channel in the manhole base gives wastewater a defined route from the inlet to the outlet. Keeping flow in the channel helps limit solids buildup on the surrounding bench."
+   }
+  ],
+  "examTips": [
+   "Distinguish bedding under the barrel from haunch support under the lower sides.",
+   "For a gasketed PVC joint, focus on gasket compression rather than adhesives.",
+   "Match cave-in shielding to a trench box and wall support to shoring."
+  ]
+ },
+ "System inspection": {
+  "title": "System inspection",
+  "intro": "This module covers how operators recognize and document conditions in gravity sewer mains and at manhole covers. It also explains how to interpret rooftop smoke during testing and why inspection matters before accepting a new main.",
+  "keyPoints": [
+   {
+    "heading": "CCTV records and locations",
+    "body": "A sewer CCTV crawler records the appearance and location of interior defects such as cracks and displaced joints. Label the video with the IDs of the manholes at both ends so the footage can be matched to the correct reach on the system map."
+   },
+   {
+    "heading": "Roots and blocked views",
+    "body": "Fine, branching strands extending into the pipe from a joint indicate root intrusion at that joint. If grease hides a joint, recommend cleaning the reach and making another camera pass before assigning a condition rating."
+   },
+   {
+    "heading": "Manhole cover movement",
+    "body": "A cover that rocks as traffic passes is a warning sign visible from street level. The cover may not be seated securely, or the frame or seating surface may be damaged."
+   },
+   {
+    "heading": "Normal smoke path",
+    "body": "During smoke testing, a connected plumbing vent can carry test smoke to the roof. Smoke emerging there follows an expected path and does not by itself indicate a defect."
+   },
+   {
+    "heading": "Inspection before acceptance",
+    "body": "Inspect a newly installed gravity main before the utility accepts it. This allows installation defects to be documented while the contractor can still correct them."
+   }
+  ],
+  "examTips": [
+   "Identify a recorded reach by both end manhole IDs.",
+   "Treat a grease-covered joint as not yet rated, not defect-free.",
+   "Recognize rooftop vent smoke as an expected test result."
+  ]
+ },
+ "System operation": {
+  "title": "System operation",
+  "intro": "This module covers how operators choose sewer cleaning equipment, handle recovered debris, and plan maintenance to prevent recurring backups. It also explains how to calculate average wastewater velocity in a gravity sewer.",
+  "keyPoints": [
+   {
+    "heading": "Cleaning and recovery tools",
+    "body": "A sewer jetting machine uses high-pressure water to loosen deposits from pipe walls. A vacuum recovery unit draws wet solids through a hose into a debris tank. A hand-operated sewer rod can break up a small, soft obstruction in a short lateral accessible from a cleanout."
+   },
+   {
+    "heading": "Grease buildup and prevention",
+    "body": "Fats, oils, and grease from kitchens can cool and harden into waxy deposits in a sewer. When buildup causes backups on a recurring schedule, plan cleaning before the next backup would typically occur."
+   },
+   {
+    "heading": "Debris disposal",
+    "body": "Take recovered wipes, grit, and grease to a facility approved to accept sewer debris. Do not return the material to the sewer or dump it at an undesignated site."
+   },
+   {
+    "heading": "Maintenance records",
+    "body": "Record the type of debris and where it was found within the sewer reach. These details help the next crew recognize recurring buildup and focus future cleaning."
+   },
+   {
+    "heading": "Average flow velocity",
+    "body": "Divide the flow rate by the cross-sectional area occupied by wastewater, not the full pipe area unless the pipe is full. With flow in cubic feet per second and area in square feet, the result is in feet per second."
+   }
+  ],
+  "examTips": [
+   "Match the tool to the task: loosen wall deposits, recover wet solids, or break up a soft lateral obstruction.",
+   "For recurring backups, choose a cleaning schedule that acts before the usual backup period.",
+   "Use the wetted area in velocity calculations and round only the final result as directed."
+  ],
+  "formulaHint": "Average wastewater velocity (ft/s) = flow rate (ft³/s) ÷ wetted cross-sectional area (ft²)."
+ },
+ "Pumping": {
+  "title": "Pumping",
+  "intro": "This module covers how lift stations collect wastewater in a wet well and pump it through a pressurized discharge line. Operators need to understand how pumps respond to changing levels, what a high-level alarm means, and how much wastewater is stored between pump settings.",
+  "keyPoints": [
+   {
+    "heading": "Wet well storage",
+    "body": "The wet well holds incoming wastewater while the pumps are off. As the level rises to the start setpoint, the controls call for a pump to run. A submersible pump and its sealed motor are designed to operate below the wastewater surface in the wet well."
+   },
+   {
+    "heading": "Force mains and check valves",
+    "body": "A force main carries wastewater under pressure supplied by the lift station pumps. When a pump stops, its discharge check valve closes as flow tends to reverse, preventing wastewater from flowing back through the stopped pump."
+   },
+   {
+    "heading": "Lead and lag pumps",
+    "body": "Duplex controls can alternate which pump leads after each normal cycle to share routine starts and running time. If the lead pump is running and the level rises to the lag start setpoint, the lag pump starts alongside it to add capacity."
+   },
+   {
+    "heading": "High-level alarm",
+    "body": "The high wet well alarm indicates that wastewater has risen above the alarm setpoint, beyond the normal pump control range. It reports a level condition, not its cause."
+   },
+   {
+    "heading": "Volume between settings",
+    "body": "For a rectangular wet well, use the inside length and width to find the plan area. Multiply that area by the change in wastewater depth between the start and stop settings, not by the total wet well depth."
+   }
+  ],
+  "examTips": [
+   "Distinguish the force main that carries flow from the check valve that prevents backflow.",
+   "Remember that lead alternation shares routine duty, while lag startup adds capacity.",
+   "Use inside dimensions in feet and round only after converting the volume to gallons."
+  ],
+  "formulaHint": "Rectangular wet well storage (gal) = inside length (ft) × inside width (ft) × depth change (ft) × 7.48 gal/cu ft."
+ },
+ "Equipment maintenance": {
+  "title": "Equipment maintenance",
+  "intro": "This module covers tool selection, motor lubrication, pump alignment, equipment damage, and service records. These basics help operators prevent avoidable wear, recognize when equipment should be taken out of service, and plan the next maintenance visit.",
+  "keyPoints": [
+   {
+    "heading": "Choose the right tool",
+    "body": "Use a calibrated torque wrench when a fastener must be tightened to the manufacturer's specified torque. For loosening a tight hex-head bolt with slightly rounded corners, a correctly sized six-point socket grips the flats rather than relying on the corners."
+   },
+   {
+    "heading": "Match the grease and quantity",
+    "body": "Use the motor manufacturer's specification to select grease suited to the bearing and its operating conditions. Follow the specified quantity as well: a bearing can run hotter when it churns excess grease, creating drag."
+   },
+   {
+    "heading": "Check shaft alignment",
+    "body": "If pump vibration increases after a motor replacement, check whether the motor and pump shafts are aligned. A flexible coupling can accommodate small deviations, but excessive misalignment still causes vibration and wear."
+   },
+   {
+    "heading": "Remove damaged cables from service",
+    "body": "A cut that exposes the inner layers of an inspection camera's push cable can allow moisture past the protective jacket. Take the cable out of service and tag it for repair or replacement."
+   },
+   {
+    "heading": "Log completed service",
+    "body": "Record the service date, equipment meter reading, and work performed. The date and reading provide a starting point for calendar-based and usage-based service intervals, while the work entry shows which tasks are complete."
+   }
+  ],
+  "examTips": [
+   "Distinguish tightening to a specified torque from gripping a worn bolt head.",
+   "If bearing heat rises just after overgreasing, think grease churning.",
+   "For a service-log question, look for the date, meter reading, and work performed."
+  ]
+ },
+ "Management": {
+  "title": "Management",
+  "intro": "Collection system management means setting work priorities, keeping clear records, and planning for staffing, supplies, and follow-up. These practices help crews respond to urgent reports, carry work across shifts, and investigate recurring problems.",
+  "keyPoints": [
+   {
+    "heading": "Handoffs and Work Orders",
+    "body": "At shift change, record where the problem occurred, what the crew completed, and what still needs attention. Use both upstream and downstream manhole IDs in work orders so the serviced reach can be verified on the system map."
+   },
+   {
+    "heading": "Overflow Priority",
+    "body": "A report of an active sewage overflow takes priority over routine cleaning. If only one crew is available, redirect it to assess the report because sewage may expose the public and enter storm drainage."
+   },
+   {
+    "heading": "Training With Review",
+    "body": "Give a new operator practice by assigning them to log defects during a camera inspection. Have an experienced operator check the entries before the record is finalized."
+   },
+   {
+    "heading": "Inventory Reordering",
+    "body": "Set the reorder point for frequently used parts based on expected use during the supplier's delivery lead time. Reorder while stock remains so crews are less likely to run out before the shipment arrives."
+   },
+   {
+    "heading": "Recurring Backups",
+    "body": "Restoring flow does not establish why backups keep happening. Use a post-cleaning camera inspection to look for defects, then compare their locations with past backup locations to help decide whether continued cleaning or repair is warranted."
+   }
+  ],
+  "examTips": [
+   "For recordkeeping questions, distinguish pending work from completed work and identify the reach by both manhole IDs.",
+   "When routine work competes with a reported active overflow, prioritize assessing the overflow.",
+   "For repeat backups, look for inspection evidence that links defects to backup locations."
+  ]
+ },
+ "General information": {
+  "title": "General information",
+  "intro": "This module covers how sewage releases can spread disease and harm aquatic life. Operators need to recognize these risks even when contaminated water looks clear or the damage takes time to appear.",
+  "keyPoints": [
+   {
+    "heading": "Germs and human exposure",
+    "body": "Sewage can leave disease-causing organisms on surfaces, where children can pick them up and transfer them from their hands to their mouths. Settling can make wastewater look clear without removing all of these organisms. Clear water is not proof of disinfection."
+   },
+   {
+    "heading": "Drinking-water wells",
+    "body": "A damaged well seal can let contaminated surface water enter a shallow well. If sewage pools around the casing, germs can reach the drinking-water supply through that opening."
+   },
+   {
+    "heading": "Dissolved oxygen",
+    "body": "Microorganisms consume dissolved oxygen as they break down organic matter in sewage. The added organic matter drives the oxygen loss, but low dissolved oxygen is the direct reason fish may struggle to breathe."
+   },
+   {
+    "heading": "Nutrients and algae",
+    "body": "Wastewater can increase the amount of nitrogen and phosphorus available to algae. An ongoing leak can supply enough extra nutrients to promote an algal bloom."
+   },
+   {
+    "heading": "Streambed habitat",
+    "body": "Sewage solids can settle in slow-moving water and cover the streambed. They can fill gaps between pieces of gravel where bottom-dwelling insects feed and shelter."
+   }
+  ],
+  "examTips": [
+   "Trace how germs could reach a person, even when the water looks clear.",
+   "For gasping fish, distinguish the organic load from the immediate problem: low dissolved oxygen.",
+   "Link algal blooms to extra nutrients and buried streambed habitat to settled solids."
+  ]
+ },
+ "Math problems": {
+  "title": "Math problems",
+  "intro": "This module covers how to find a gravity sewer’s percent slope from its vertical drop and horizontal run, or find the drop from a known slope and run. These calculations help operators interpret pipe grades and compare invert elevations.",
+  "keyPoints": [
+   {
+    "heading": "Identify drop and run",
+    "body": "Invert drop is the decrease in elevation at the inside bottom of the pipe. The run is the horizontal distance, not the distance measured along the sloping pipe."
+   },
+   {
+    "heading": "Find percent slope",
+    "body": "Divide the vertical drop by the horizontal run, using feet for both measurements. Multiply the resulting ratio by 100 to express it as a percent."
+   },
+   {
+    "heading": "Find invert drop",
+    "body": "Divide the stated percent slope by 100 to convert it to a decimal. Multiply that decimal by the horizontal run in feet to get the drop in feet."
+   },
+   {
+    "heading": "Round the final answer",
+    "body": "Keep intermediate values unrounded. When the problem calls for two decimal places, apply that rounding only to the final result."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question asks for a percent or a drop in feet.",
+   "Use the horizontal run as the denominator when finding slope.",
+   "When finding drop, check that you divided the percent by 100 before multiplying."
+  ],
+  "formulaHint": "Slope (%) = [drop (ft) ÷ horizontal run (ft)] × 100; drop (ft) = [slope (%) ÷ 100] × horizontal run (ft)."
+ }
+}

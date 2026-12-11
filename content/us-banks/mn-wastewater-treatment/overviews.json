@@ -1,0 +1,348 @@
+{
+ "Minnesota wastewater operator certification rules": {
+  "title": "Minnesota wastewater operator certification rules",
+  "intro": "This module explains who certifies Minnesota operators and how wastewater treatment facilities, separate collection systems, and public water supplies are classified. Knowing which system you work with helps you identify the right agency and class labels.",
+  "keyPoints": [
+   {
+    "heading": "Certification agencies",
+    "body": "The Minnesota Pollution Control Agency (MPCA) administers wastewater facility operator certification under Minn. R. ch. 9400. The Minnesota Department of Health (MDH) certifies public water-supply operators."
+   },
+   {
+    "heading": "Wastewater treatment classes",
+    "body": "Minnesota wastewater treatment facilities fall into Classes A through D. MPCA uses a point-rating system to determine the facility class."
+   },
+   {
+    "heading": "Separate wastewater systems",
+    "body": "Distinctly separate wastewater collection, pumping, and conveyance systems are Type S, with classes S-A through S-D. The class is based on population served, not on pump capacity, sewer length, or flow."
+   },
+   {
+    "heading": "Public water-supply classes",
+    "body": "MDH classifies public water-supply systems from A through E, and the system class determines the applicable waterworks operator class. Waterworks operator certification covers both public water treatment and distribution."
+   }
+  ],
+  "examTips": [
+   "Match wastewater to MPCA and public water supply to MDH.",
+   "Identify the system type before choosing A–D, S-A–S-D, or A–E.",
+   "Distinguish treatment facility points from Type S population served."
+  ]
+ },
+ "Preliminary and primary treatment": {
+  "title": "Preliminary and primary treatment",
+  "intro": "Preliminary treatment removes large debris and dense grit before they cause problems in downstream equipment. Primary clarification uses gravity to reduce the solids load on the aeration basin, but dissolved organic matter can still contribute to biochemical oxygen demand (BOD).",
+  "keyPoints": [
+   {
+    "heading": "Screening and screenings",
+    "body": "Coarse bar screens catch rags and other bulky debris that can foul pumps. Pressing the captured screenings removes free water so less liquid is hauled away with the debris."
+   },
+   {
+    "heading": "Grit removal",
+    "body": "Grit chambers target dense mineral particles such as sand and small stones. A buildup of this material in a primary sludge hopper points to the upstream grit chamber as the first unit to check."
+   },
+   {
+    "heading": "Settling and remaining BOD",
+    "body": "A conventional primary clarifier lets settleable suspended solids sink, reducing the particulate load on the aeration basin. Dissolved biodegradable organics do not settle by gravity and can still exert BOD in the primary effluent."
+   },
+   {
+    "heading": "Scum and sludge collection",
+    "body": "The surface skimmer directs floating grease and other scum into the scum trough. The sludge collector moves settled solids along the clarifier floor."
+   },
+   {
+    "heading": "Screen head loss",
+    "body": "Debris buildup increases the difference in water level across a screen. If flow and the downstream level stay steady while the upstream level rises, suspect that debris is restricting the openings."
+   }
+  ],
+  "examTips": [
+   "Match rags to coarse screening and sand or small stones to grit removal.",
+   "Distinguish floating scum, settled sludge, and dissolved organics by where each ends up.",
+   "Convert the open-area percentage to a decimal and round only the final velocity."
+  ],
+  "formulaHint": "Velocity through screen openings (ft/s) = flow (ft³/s) ÷ [submerged width (ft) × submerged depth (ft) × open-area fraction]."
+ },
+ "Activated sludge": {
+  "title": "Activated sludge",
+  "intro": "Activated sludge uses microorganisms to treat wastewater in the aeration basin. This module covers how operators track oxygen and solids, assess settling, and manage the biomass returned to or removed from the process.",
+  "keyPoints": [
+   {
+    "heading": "Floc and clarification",
+    "body": "Fine biological particles group into flocs that settle more readily by gravity. The secondary clarifier separates floc from the mixed liquor, producing clarified effluent and collecting sludge for return or wasting."
+   },
+   {
+    "heading": "Return versus waste sludge",
+    "body": "Return activated sludge (RAS) carries settled biomass back to the aeration basin so it can keep treating wastewater. Changing the return rate mainly shifts solids between the basin and clarifier. Increasing the waste activated sludge (WAS) rate removes excess biomass from the system."
+   },
+   {
+    "heading": "Dissolved oxygen",
+    "body": "Mixed liquor dissolved oxygen (DO) indicates how much oxygen is available to the biomass where the sample is taken. Use that reading rather than visible bubbling to assess oxygen availability in an aeration zone."
+   },
+   {
+    "heading": "Suspended solids inventory",
+    "body": "Mixed liquor suspended solids (MLSS) is the concentration of suspended material in the aeration basin mixture. It includes biomass and other particles, so it does not directly measure the number of active organisms. Use MLSS and basin volume to calculate the total pounds of suspended solids."
+   },
+   {
+    "heading": "Settling and compaction",
+    "body": "The sludge interface in a settling cylinder marks the top of the settled sludge layer. Comparing its position at 5 and 30 minutes helps show how quickly the floc settles and how much the sludge compacts."
+   }
+  ],
+  "examTips": [
+   "Distinguish moving solids within the process (RAS) from removing them (WAS).",
+   "Choose local mixed liquor DO over bubble appearance when judging oxygen availability.",
+   "Use basin volume in million gallons for the solids calculation and round only the final result."
+  ],
+  "formulaHint": "Suspended solids inventory (lb) = basin volume (MG) × MLSS (mg/L) × 8.34."
+ },
+ "Fixed-film: trickling filters and RBCs": {
+  "title": "Fixed-film: trickling filters and RBCs",
+  "intro": "Trickling filters and rotating biological contactors (RBCs) treat wastewater with microorganisms attached to a surface. This module explains how that growth helps treatment, how it can affect drainage or drive load, and how to calculate trickling-filter hydraulic loading.",
+  "keyPoints": [
+   {
+    "heading": "Attached growth and settling",
+    "body": "Most biological treatment in a trickling filter occurs in the biofilm on the media, where microorganisms consume dissolved organic matter. Biofilm that breaks loose travels downstream and can settle as sludge in the secondary clarifier."
+   },
+   {
+    "heading": "RBC rotation and drive load",
+    "body": "As RBC disks turn, the attached growth alternates between contact with wastewater and exposure to air, where it takes up oxygen. Thick, uneven growth can increase drag and create an unbalanced load, raising motor current even when shaft speed stays the same."
+   },
+   {
+    "heading": "Spray patterns and media wetting",
+    "body": "Weak spray limited to a few nearby nozzles points to a local restriction when the rest of the distributor sprays normally. At low influent flow, treated-effluent recirculation within the design range adds distributor flow and helps keep more of the media wet."
+   },
+   {
+    "heading": "Localized ponding",
+    "body": "Excess biofilm can bridge the gaps between pieces of media and restrict drainage. That can cause ponding in one area even when total flow and spray distribution have not changed."
+   },
+   {
+    "heading": "Hydraulic loading",
+    "body": "Surface hydraulic loading uses all flow applied to the filter, including primary effluent and recirculated flow. For a circular filter, divide that combined flow by the circular surface area."
+   }
+  ],
+  "examTips": [
+   "Compare nearby spray patterns before blaming the entire distributor.",
+   "If RBC motor current rises at the same speed, look for thick, uneven growth as a clue to added drive load.",
+   "Include recirculation, halve the diameter to find the radius, and round only the final result."
+  ],
+  "formulaHint": "Total hydraulic loading (gpd/sq ft) = [primary effluent flow (gpd) + recirculated flow (gpd)] ÷ [π × (diameter in ft ÷ 2)²]."
+ },
+ "Stabilization ponds and lagoons": {
+  "title": "Stabilization ponds and lagoons",
+  "intro": "This module explains how ponds and lagoons treat wastewater through settling and biological activity. Operators use these principles to interpret oxygen and flow changes, recognize erosion, estimate detention time, and evaluate whether a seasonal discharge may begin.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen and decomposition",
+    "body": "In sunlight, algae can add oxygen to the surface water faster than organisms consume it. Near the bottom, settled organic matter can break down anaerobically where little oxygen is available. In winter, snow blocks light needed for photosynthesis, while ice restricts oxygen transfer from the air."
+   },
+   {
+    "heading": "Cells in series and parallel",
+    "body": "In series, the first cell receives raw wastewater and reduces the solids and organic load; the next cell provides more time for settling and biological treatment. In parallel, if total flow is steady but one cell gets less flow and the other gets more, suspect a restriction in the low-flow cell’s inlet branch."
+   },
+   {
+    "heading": "Wind-driven erosion",
+    "body": "Wind pushes waves across the lagoon toward the downwind bank. Repeated wave impacts can erode the interior slope in a band near the waterline."
+   },
+   {
+    "heading": "Seasonal discharge",
+    "body": "Use the facility’s permit conditions and applicable monitoring results to determine whether a seasonal release may begin. The usual release date alone does not establish that discharge is allowed."
+   },
+   {
+    "heading": "Available volume and detention time",
+    "body": "Settled sludge takes up space that would otherwise hold wastewater. Base nominal detention time on the volume below the normal operating water level minus the sludge volume, then divide by average influent flow."
+   }
+  ],
+  "examTips": [
+   "For winter oxygen questions, distinguish snow blocking light from ice limiting air-water exchange.",
+   "Trace the wind across the pond to identify which bank receives the waves.",
+   "Subtract sludge volume before dividing by flow, and round only the final result."
+  ],
+  "formulaHint": "Nominal detention time (days) = [volume below normal operating water level (million gal) − settled sludge volume (million gal)] ÷ average influent flow (MGD)."
+ },
+ "Disinfection and dechlorination": {
+  "title": "Disinfection and dechlorination",
+  "intro": "This module explains how chlorine and UV disinfect wastewater and how operators assess the treated effluent. It also explains why chlorine residual is reduced after disinfection to protect aquatic life.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand and residual",
+    "body": "Chlorine demand is the portion of the applied dose consumed by reactions in the wastewater. Residual is what remains after the specified contact period. If the dose stays the same and demand rises, the residual falls."
+   },
+   {
+    "heading": "Contact time and temperature",
+    "body": "A damaged baffle can let some flow take a shortcut through the basin, leaving it with less contact time than intended. Colder water slows bacterial inactivation by chlorine, so bacterial reduction can decline even when free chlorine residual, pH, and contact time stay about the same."
+   },
+   {
+    "heading": "pH and free chlorine",
+    "body": "As pH rises, more of the free chlorine is present as hypochlorite ion and less as hypochlorous acid. Hypochlorite ion is generally less effective for disinfection, so an unchanged free chlorine reading does not guarantee unchanged effectiveness."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "Dechlorination reduces the chlorine residual after the required contact period and before discharge. This protects fish and other aquatic organisms from chlorine toxicity."
+   },
+   {
+    "heading": "UV and bacterial indicators",
+    "body": "Germicidal UV damages microbial DNA or RNA, interfering with reproduction. E. coli is a fecal indicator: compare the measured effluent concentration with the applicable permit limit, not with a chlorine residual target."
+   }
+  ],
+  "examTips": [
+   "For demand calculations, subtract total chlorine residual, not free residual, and round only the final result.",
+   "When a basin has a shortcut from inlet to outlet, focus on the reduced contact time for part of the flow.",
+   "When free chlorine residual is unchanged, check whether pH or temperature could explain weaker disinfection."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = applied chlorine dose (mg/L) − total chlorine residual (mg/L) after the specified contact period."
+ },
+ "Nutrient removal": {
+  "title": "Nutrient removal",
+  "intro": "This module explains how wastewater treatment changes the forms of nitrogen and removes phosphorus. Operators use trends in nutrient concentrations and basin conditions to identify which processes are working and why performance may decline.",
+  "keyPoints": [
+   {
+    "heading": "Aerobic nitrification",
+    "body": "Nitrifying organisms use dissolved oxygen to convert ammonia first to nitrite and then to nitrate. Falling ammonia and rising nitrate across an aeration basin indicate nitrification, not nitrogen removal."
+   },
+   {
+    "heading": "Temperature and alkalinity",
+    "body": "Nitrifiers grow more slowly in cold wastewater, so wasting less can increase solids retention time and help retain enough nitrifying biomass. Nitrification also consumes alkalinity. If the remaining alkalinity cannot buffer the wastewater, pH can fall and inhibit nitrification."
+   },
+   {
+    "heading": "Anoxic denitrification",
+    "body": "In a mixed anoxic zone, microbes use biodegradable carbon to reduce nitrate to nitrogen gas, which can leave the liquid. If an internal recycle carries dissolved oxygen into the zone, microbes use some of that carbon to consume the oxygen first, leaving less carbon for nitrate removal."
+   },
+   {
+    "heading": "Biological phosphate release",
+    "body": "In the anaerobic zone, phosphorus-accumulating organisms take up and store volatile fatty acids while releasing phosphate. A rise in soluble orthophosphate across that zone is therefore expected."
+   },
+   {
+    "heading": "Chemical phosphorus removal",
+    "body": "Ferric chloride reacts with dissolved phosphate to form insoluble solids. The clarifier removes phosphorus from the effluent by capturing those solids."
+   }
+  ],
+  "examTips": [
+   "Distinguish nitrate formation during nitrification from nitrogen gas production during denitrification.",
+   "When ammonia rises, use temperature, dissolved oxygen, alkalinity, and pH trends to narrow down the cause.",
+   "For equal influent and effluent flows, subtract effluent total phosphorus from influent total phosphorus and round only the final result."
+  ],
+  "formulaHint": "At equal influent and effluent flows: total phosphorus removed (lb/day) = flow (MGD) × [influent total phosphorus − effluent total phosphorus] (mg/L) × 8.34."
+ },
+ "Solids thickening, digestion and dewatering": {
+  "title": "Solids thickening, digestion and dewatering",
+  "intro": "This module explains how thickening reduces sludge volume before digestion, how digestion stabilizes sludge, and how a belt filter press removes water. The key is to distinguish sludge volume and wet weight from the amount of dry solids being handled.",
+  "keyPoints": [
+   {
+    "heading": "Thickening before digestion",
+    "body": "Thickening removes some water before sludge enters the digester. The digester receives a more concentrated feed and can take in roughly the same dry solids load at a lower sludge volume."
+   },
+   {
+    "heading": "Why solids float",
+    "body": "In dissolved air flotation, releasing pressurized recycle forms fine bubbles that attach to sludge flocs and carry them to the surface. In a gravity thickener, gas that forms during a long hold can lift previously settled clumps, even when the feed concentration stays the same."
+   },
+   {
+    "heading": "Aerobic and anaerobic digestion",
+    "body": "In aerobic digestion, the air supply provides oxygen that microorganisms use to break down biodegradable material and stabilize sludge. Dissolved oxygen can fall when aeration stops because microorganisms continue to consume it. In anaerobic digestion, methane provides most of the fuel value in the biogas."
+   },
+   {
+    "heading": "Belt press drainage and cake solids",
+    "body": "Free water first passes through the belt in the gravity drainage zone, before the conditioned sludge reaches the compression zones. Percent total solids is the dry share of the wet cake weight, so at equal wet weights, the cake with the higher percent total solids contains more dry solids."
+   },
+   {
+    "heading": "Dry solids captured",
+    "body": "Feed flow and total solids concentration determine the incoming dry solids load. Multiply that load by the capture fraction to find the dry solids load in the thickener underflow."
+   }
+  ],
+  "examTips": [
+   "Distinguish intended flotation from gas lifting settled sludge after a long hold.",
+   "Check whether a comparison holds wet weight or dry solids load constant.",
+   "Convert percent capture to a decimal and round only the final result."
+  ],
+  "formulaHint": "Underflow dry solids (lb/day) = feed flow (MGD) × feed total solids (mg/L) × 8.34 × (percent capture ÷ 100); cake dry solids (lb) = wet cake weight (lb) × (percent total solids ÷ 100)."
+ },
+ "Monitoring, process control and NPDES": {
+  "title": "Monitoring, process control and NPDES",
+  "intro": "This module covers how operators use the discharge permit to guide effluent sampling and reporting. It also explains how to track treatment conditions, spot trends in monitoring results, and calculate the mass of solids discharged per day.",
+  "keyPoints": [
+   {
+    "heading": "Permit requirements",
+    "body": "Use the facility's current discharge permit to verify where and how often to collect compliance samples. Report a validated exceedance and follow the permit's notification requirements even if a later sample meets the limit."
+   },
+   {
+    "heading": "Grab and composite samples",
+    "body": "A grab sample represents conditions at one location at one time. A flow-proportional composite combines equal portions collected after equal volumes of flow pass, so higher-flow periods contribute more to the sample."
+   },
+   {
+    "heading": "Sample custody",
+    "body": "The chain-of-custody record tracks who handled a sample as it moved from collection to the laboratory. It documents when each transfer took place."
+   },
+   {
+    "heading": "Process checks and trends",
+    "body": "Dissolved oxygen measured in the aeration basin's mixed liquor directly indicates how much oxygen is available for aerobic treatment. Plot effluent turbidity against sample date to spot gradual changes."
+   },
+   {
+    "heading": "Daily solids loading",
+    "body": "Use the average effluent flow and the total suspended solids concentration for the same day to express the solids discharge as a mass per day. Round only the final result to the precision requested."
+   }
+  ],
+  "examTips": [
+   "Check the current permit rather than assuming a standard sampling schedule.",
+   "For a flow-proportional composite, look for equal volumes of flow between sample portions, not equal time intervals.",
+   "Keep a valid exceedance reportable even when the follow-up result is compliant."
+  ],
+  "formulaHint": "Daily TSS load (lb/day) = average effluent flow (MGD) × effluent TSS concentration (mg/L) × 8.34."
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers how to collect and track wastewater samples, interpret common lab results, and recognize when a test fails a quality check. These skills help operators distinguish useful measurements from results that may not represent the sample or process.",
+  "keyPoints": [
+   {
+    "heading": "Sample timing and custody",
+    "body": "A grab sample represents one collection time, even if it is split into several containers. A composite combines portions collected at different times to represent a period such as a full shift. The chain-of-custody form records who held the sample and when it changed hands from collection through receipt."
+   },
+   {
+    "heading": "Total suspended solids",
+    "body": "Total suspended solids (TSS) is the dry mass caught on a filter per unit volume of sample. Use the filter's mass gain, not its final mass, and convert the sample volume to liters to report TSS in mg/L."
+   },
+   {
+    "heading": "Dissolved oxygen and BOD",
+    "body": "A dissolved oxygen reading in the aeration basin shows how much oxygen is present at the time of measurement, not how much oxygen the sample will consume. A biochemical oxygen demand (BOD) bottle must meet both the residual oxygen and oxygen depletion criteria. Enough oxygen remaining does not make up for too little depletion."
+   },
+   {
+    "heading": "Ammonia reported as nitrogen",
+    "body": "An ammonia result in mg/L as N gives the mass of nitrogen in the measured ammonia per liter. It does not give the mass of the entire ammonia molecule."
+   },
+   {
+    "heading": "TSS method blanks",
+    "body": "A method blank contains no wastewater but is processed alongside samples to check for material introduced during testing. If the blank filter gains too much mass, first look for solids introduced by the blank water, equipment, or handling."
+   }
+  ],
+  "examTips": [
+   "For a full-shift sample, look for portions collected at different times, not a split grab.",
+   "Check BOD depletion and residual oxygen separately before accepting a bottle.",
+   "For TSS, subtract the starting filter mass and round only the final concentration."
+  ],
+  "formulaHint": "TSS (mg/L) = (final dry filter mass − initial filter mass), in mg, ÷ [sample volume (mL) ÷ 1,000 mL/L]."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers clear access routes, equipment safeguards, chemical identification, and exposure assessment in wastewater facilities. It emphasizes removing hazards where possible and relying on measurements rather than assumptions when judging exposure.",
+  "keyPoints": [
+   {
+    "heading": "Clear walkways and eyewash access",
+    "body": "Route hoses away from walking paths rather than relying on signs, markings, or better lighting to warn people about a trip hazard. Keep the approach to an eyewash clear because someone with a chemical splash may have impaired vision and need immediate access."
+   },
+   {
+    "heading": "Guards and stored energy",
+    "body": "Keep equipment out of service if a guard that prevents contact with moving parts is missing. Slower operation or a floor barricade does not replace the guard. Electrical isolation can leave hydraulic pressure that can still move parts or release fluid unexpectedly."
+   },
+   {
+    "heading": "Unknown chemicals",
+    "body": "Keep an unlabeled container out of use until its contents are reliably identified. Its location, the liquid's color, or a shift log entry alone does not establish what it contains."
+   },
+   {
+    "heading": "Personal noise exposure",
+    "body": "Having to raise your voice suggests that noise exposure should be assessed, but it does not establish whether exposure is excessive. Personal noise measurements during representative work account for both the sound levels workers encounter and how long they are exposed."
+   },
+   {
+    "heading": "Hydrogen sulfide and odor",
+    "body": "Hydrogen sulfide can dull the sense of smell, so a fading rotten-egg odor does not mean the gas is gone. Use atmospheric measurements, not odor, to assess exposure."
+   }
+  ],
+  "examTips": [
+   "Choose the option that removes an obstruction rather than just marking it.",
+   "Check for stored energy even after electrical power is isolated.",
+   "Match the measurement to the hazard: personal noise exposure for noise and atmospheric monitoring for hydrogen sulfide."
+  ]
+ }
+}

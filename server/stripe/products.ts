@@ -13,8 +13,12 @@ export type {
 
 export {
   INDIVIDUAL_PRODUCTS,
+  US_STATE_PRODUCTS,
   ALL_PRODUCTS,
   PRODUCT_STUDY_PATHS,
   getUnlockedExamTypes,
   getAllUnlockedExamTypes,
+  productCurrency,
+  productUnitAmountCents,
+  formatProductPrice,
 } from "../../shared/products";

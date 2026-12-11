@@ -1,0 +1,215 @@
+{
+ "Rules and regulations": {
+  "title": "Rules and regulations",
+  "intro": "This module covers who sets and enforces drinking water standards, what utilities must communicate to customers, and where to find Texas operator licensing rules. Knowing these distinctions helps operators identify the right agency, rule, or reporting requirement.",
+  "keyPoints": [
+   {
+    "heading": "Federal standards and Texas enforcement",
+    "body": "The U.S. Environmental Protection Agency (EPA) sets national primary drinking water regulations. Under state primacy, the Texas Commission on Environmental Quality (TCEQ) has primary responsibility for enforcing federal drinking water standards in Texas."
+   },
+   {
+    "heading": "Secondary guidelines",
+    "body": "Federal secondary standards are non-enforceable guidelines for aesthetic qualities such as taste, odor, and appearance. Exceeding a secondary guideline does not by itself mean the system has violated a primary standard."
+   },
+   {
+    "heading": "Reports and public notices",
+    "body": "Community water systems provide a Consumer Confidence Report to customers each year. When a violation requires public notice, the urgency of the health risk determines the federal notification tier and how promptly customers must be notified."
+   },
+   {
+    "heading": "Texas rule references",
+    "body": "For operator licensing, consult 30 TAC Chapter 30, Subchapters A and K. Chapter 290 addresses public water systems and drinking water requirements."
+   },
+   {
+    "heading": "Class C distribution experience",
+    "body": "At least half of a Class C applicant's experience must be in the field of the license sought. For a distribution license, that field is distribution, so groundwater experience does not count toward the distribution share."
+   }
+  ],
+  "examTips": [
+   "Distinguish who sets the federal standards (EPA) from who primarily enforces them in Texas (TCEQ).",
+   "Separate the annual Consumer Confidence Report from public notices, whose timing depends on health-risk urgency.",
+   "Use Chapter 30 for licensing questions and Chapter 290 for public water system requirements."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers protective equipment, ways to remove common job hazards, and provisions for emergency response and escape. Knowing what each measure does helps operators choose protection that matches the hazard.",
+  "keyPoints": [
+   {
+    "heading": "Chemical Eye Protection",
+    "body": "Close-fitting chemical splash goggles help keep liquid disinfectant out of the eyes. If a splash reaches an eye, a plumbed emergency eyewash station provides a gentle, continuous rinse for immediate irrigation."
+   },
+   {
+    "heading": "Visibility Near Traffic",
+    "body": "A high-visibility vest helps drivers spot workers near moving traffic. Conspicuous fabric and reflective bands make workers easier to see as daylight fades."
+   },
+   {
+    "heading": "Trip and Lifting Hazards",
+    "body": "Moving a hose out of a walking aisle removes the trip hazard; signs and cones only warn people about it. A hoist rated for a heavy, awkward load bears the weight, while good lifting posture alone does not eliminate strain."
+   },
+   {
+    "heading": "Overhead Impact",
+    "body": "A hard hat rated for overhead impact helps absorb and spread the force of a falling tool. It does not make it safe to stand beneath a suspended load."
+   },
+   {
+    "heading": "Trench Exit",
+    "body": "A secured ladder within easy reach gives a worker a direct way out of a trench. Spotters, radios, and barriers serve other purposes and cannot substitute for an exit."
+   }
+  ],
+  "examTips": [
+   "Distinguish equipment that prevents eye exposure from equipment used after a splash.",
+   "When asked to eliminate a hazard, choose the option that removes it rather than marks it.",
+   "For a trench escape question, look for an actual exit route."
+  ]
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers how to interpret tap water appearance, where well water comes from, and how contamination can enter a distribution system. It also explains why operators test clear water and record where and when samples were collected.",
+  "keyPoints": [
+   {
+    "heading": "Cloudiness and turbidity",
+    "body": "Cloudiness is a physical observation, not a chemical or bacteriological result. Water that clears from the bottom up usually contains tiny air bubbles that rise and escape. Turbidity measures how particles and other material scatter light."
+   },
+   {
+    "heading": "Groundwater storage",
+    "body": "Groundwater occupies saturated pores or fractures in soil or rock. Water can flow from these openings into a municipal well."
+   },
+   {
+    "heading": "Bacteriological monitoring",
+    "body": "Routine total coliform testing helps flag possible sanitary problems or breaches in distribution system integrity. Clear water can still have bacteriological problems. Record the sampling site, collection date, and time so the result can be interpreted and followed up."
+   },
+   {
+    "heading": "Cross connections",
+    "body": "A cross connection is a pathway between drinking water plumbing and a potential source of contamination. A hose attached to a drinking water tap can create such a pathway when its end is submerged in dirty water."
+   },
+   {
+    "heading": "Giardia and illness",
+    "body": "Giardia is an intestinal parasite that can spread through contaminated drinking water. Infection can cause diarrhea and cramping."
+   }
+  ],
+  "examTips": [
+   "Use bottom-up clearing as a clue that rising air bubbles caused the cloudiness.",
+   "Do not treat clear appearance as evidence of bacteriological quality.",
+   "Remember the three details that identify a sample: site, date, and time."
+  ]
+ },
+ "Distribution": {
+  "title": "Distribution",
+  "intro": "This module covers how storage and pumps provide service pressure and how distribution equipment helps operators isolate mains, flush dead ends, and measure flow. It also covers keeping valve locations up to date and calculating water volumes from meter readings or tank levels.",
+  "keyPoints": [
+   {
+    "heading": "Pressure and Pumping",
+    "body": "Gravity pressure depends on how far the tank water surface is above the tap. When water flows, friction lowers the pressure available at the tap. A booster station adds the head needed to serve customers above a reservoir’s water surface."
+   },
+   {
+    "heading": "Main Isolation and Valve Records",
+    "body": "Main isolation valves determine which part of the system can be shut down while nearby areas remain in service. Record measured offsets from permanent landmarks so crews can find valve boxes even if pavement hides the covers."
+   },
+   {
+    "heading": "Hydrant Flow and Dead-End Flushing",
+    "body": "A pitot gauge measures velocity pressure in the stream from a flowing hydrant outlet. Estimating flow also requires the outlet size and its discharge coefficient. A blowoff assembly provides a controlled flushing outlet where a main has no hydrant."
+   },
+   {
+    "heading": "Meter Totalizers",
+    "body": "A totalizer keeps a running record of the volume that has passed through a meter. Subtract the beginning reading from the ending reading to find the volume registered during that interval."
+   },
+   {
+    "heading": "Storage Volume",
+    "body": "For a vertical cylindrical tank, the volume released equals the inside cross-sectional area times the drop in water level. Use feet to obtain cubic feet, then multiply by 7.48 to convert to gallons."
+   }
+  ],
+  "examTips": [
+   "Compare the tank water surface with the tap elevation, not with ground level.",
+   "Distinguish the velocity pressure a pitot gauge reads from the flow it helps estimate.",
+   "Halve the inside tank diameter before squaring, and round only the final result."
+  ],
+  "formulaHint": "Cylindrical tank volume released (gal) = π × [inside diameter (ft) ÷ 2]² × level drop (ft) × 7.48 gal/ft³; metered volume = ending totalizer reading − beginning reading, in the meter’s volume units."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers chlorine demand, residual testing, coliform sample integrity, and chlorine gas alarm response. These concepts help operators verify that disinfectant persists through the distribution system, maintain reliable monitoring records, and avoid exposure during an alarm.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand",
+    "body": "Chlorine demand is the amount of applied chlorine used up by reactions in the water during a specified contact period. Calculate it by subtracting the residual measured at the end of that period from the applied dose."
+   },
+   {
+    "heading": "Residual monitoring",
+    "body": "Entry-point and far-end readings help show whether disinfectant remains as water moves through the network. Use a DPD free chlorine test to measure free chlorine; total chlorine includes both free and combined chlorine. Log the sampling location, collection time, and whether the result is free or total chlorine."
+   },
+   {
+    "heading": "Coliform sample integrity",
+    "body": "Sodium thiosulfate in a sterile sample bottle neutralizes chlorine so it cannot keep killing bacteria before analysis. Touching the inside of the cap can introduce bacteria from outside the water system, so use a fresh sterile bottle if that happens."
+   },
+   {
+    "heading": "Chlorine gas alarms",
+    "body": "A chlorine gas alarm signals a possible inhalation hazard. If you are outside the feed room, stay clear and activate the utility's emergency response plan rather than entering to investigate."
+   }
+  ],
+  "examTips": [
+   "Subtract the residual from the dose and round only the final answer as directed.",
+   "Check whether a question asks for free or total chlorine before choosing a test.",
+   "Distinguish chlorine neutralization from contamination prevention when answering sampling questions."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = applied chlorine dose (mg/L) − chlorine residual after the stated contact period (mg/L)."
+ },
+ "Lower-class foundations": {
+  "title": "Lower-class foundations",
+  "intro": "This module covers basic distribution pressure, water metering, and common routes for contamination. It also explains how sample handling affects lab results, why soil piles increase trench hazards, and which report customers can use to learn about their drinking water quality.",
+  "keyPoints": [
+   {
+    "heading": "Gravity head and backsiphonage",
+    "body": "An elevated tank can maintain pressure after its pump stops because the water surface is above the point of use. As the tank level falls, the available gravity head decreases. If service pressure falls below atmospheric pressure, backsiphonage can draw contaminated water through a submerged hose."
+   },
+   {
+    "heading": "Low-flow meter accuracy",
+    "body": "A meter that reads accurately at higher flows can still undercount water at low flows. A slow, steady leak may therefore use more water than the meter records."
+   },
+   {
+    "heading": "Sample integrity and well openings",
+    "body": "In a coliform sample from chlorinated water, the required neutralizer stops residual chlorine from continuing to disinfect the sample. Without it, bacteria present at collection may be inactivated before testing. A gap around a conduit at the well cap gives contaminated surface water a direct path into the casing."
+   },
+   {
+    "heading": "Trench-edge loading",
+    "body": "Excavated soil piled near a trench edge adds weight to the surrounding ground and increases stress on the trench wall. Walls can look intact even when that extra load raises the risk of a cave-in."
+   },
+   {
+    "heading": "Annual water quality report",
+    "body": "Community water systems provide customers with a Consumer Confidence Report each year. This report summarizes the quality of the system's drinking water."
+   }
+  ],
+  "examTips": [
+   "Use the tank's water surface, not its bottom, as the upper reference for gravity head.",
+   "When a meter under-registers at low flow, look for a slow, steady leak.",
+   "Distinguish contamination entering the system from chlorine altering a sample after collection."
+  ],
+  "formulaHint": "Gravity head (ft of water) = tank water-surface elevation (ft) − point-of-use elevation (ft)."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module connects water flow, applied chlorine dose, and the pounds of chlorine applied per day. Operators use this relationship to interpret a daily feed rate or calculate the dose it represents at a given flow.",
+  "keyPoints": [
+   {
+    "heading": "Match quantities to units",
+    "body": "Express flow in million gallons per day (MGD) and dose in milligrams per liter (mg/L). The daily chlorine application rate is expressed in pounds per day (lb/day)."
+   },
+   {
+    "heading": "Find pounds per day",
+    "body": "Multiply flow in MGD by the applied dose in mg/L and by 8.34. The factor 8.34 converts the product of flow and dose to lb/day when the inputs use those units."
+   },
+   {
+    "heading": "Find the applied dose",
+    "body": "Divide the chlorine application rate in lb/day by the product of flow in MGD and 8.34. Keep both factors in the denominator so the result is in mg/L."
+   },
+   {
+    "heading": "Check how flow affects dose",
+    "body": "At the same dose, a higher flow corresponds to more pounds of chlorine applied per day. At the same daily chlorine application rate, a higher flow corresponds to a lower dose."
+   }
+  ],
+  "examTips": [
+   "Identify whether the answer should be in lb/day or mg/L before choosing a formula.",
+   "Use parentheses around flow × 8.34 when calculating dose.",
+   "Keep intermediate values unrounded and round only the final answer to two decimal places."
+  ],
+  "formulaHint": "Chlorine application rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = chlorine application rate (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

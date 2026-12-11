@@ -1,0 +1,279 @@
+{
+ "Treatment fundamentals": {
+  "title": "Treatment fundamentals",
+  "intro": "Wastewater treatment reduces pollution before discharge to protect receiving waters and public health. This module explains what each treatment stage removes and how tank volume and flow determine detention time.",
+  "keyPoints": [
+   {
+    "heading": "Preliminary treatment",
+    "body": "Screens intercept rags and other large debris, while grit removal separates heavy particles such as sand and gravel. Removing these materials early helps prevent clogs and wear in downstream pumps, pipes, and tanks."
+   },
+   {
+    "heading": "Primary treatment",
+    "body": "Primary clarification physically separates solids that sink and material that floats. A sloped clarifier floor directs settled solids toward a collection point for removal."
+   },
+   {
+    "heading": "Secondary treatment",
+    "body": "Secondary treatment follows primary settling and relies on microorganisms. They consume much of the dissolved organic matter that physical settling leaves behind."
+   },
+   {
+    "heading": "Tertiary treatment",
+    "body": "Tertiary treatment provides additional cleanup after the secondary stage. Filtration is one way to capture fine suspended solids still present in the secondary effluent."
+   },
+   {
+    "heading": "Detention time",
+    "body": "Detention time describes how long water spends in a tank on average. For the same tank volume, a higher flow means a shorter detention time."
+   }
+  ],
+  "examTips": [
+   "Distinguish preliminary equipment protection from primary settling.",
+   "Match dissolved organic removal to secondary treatment and fine-solids filtration after secondary to tertiary treatment.",
+   "Check the flow rate's time unit before calculating detention time."
+  ],
+  "formulaHint": "Detention time (min) = tank volume (gal) ÷ flow rate (gal/min)."
+ },
+ "Disinfection and chlorination": {
+  "title": "Disinfection and chlorination",
+  "intro": "Disinfection inactivates disease-causing organisms that remain in treated wastewater before discharge. This module covers how chlorine and UV work, what chlorine measurements tell operators, and why indicator bacteria are monitored.",
+  "keyPoints": [
+   {
+    "heading": "Purpose of disinfection",
+    "body": "Disinfection targets pathogens that survive earlier treatment. Its purpose is distinct from reducing oxygen demand or adjusting pH."
+   },
+   {
+    "heading": "Chlorine contact time",
+    "body": "Chlorine needs time in contact with microorganisms to inactivate them. A contact basin provides that time as wastewater flows through it."
+   },
+   {
+    "heading": "Chlorine demand and residual",
+    "body": "Demand is the portion of the chlorine dose consumed by substances in the wastewater over a specified contact time. Measuring demand helps operators determine the dose needed to leave a residual. Free residual consists of hypochlorous acid and hypochlorite ion; chloramines are part of the combined residual."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "Chlorine remaining after disinfection can harm fish and other aquatic organisms in the receiving water. Dechlorination reduces that residual before discharge when required."
+   },
+   {
+    "heading": "UV and indicator bacteria",
+    "body": "UV light damages microbial genetic material, preventing reproduction. Fecal coliforms and E. coli are associated with animal intestines, so their presence suggests fecal contamination and the possible presence of pathogens."
+   }
+  ],
+  "examTips": [
+   "Distinguish chlorine consumed as demand from chlorine remaining as residual.",
+   "Classify chloramines as combined residual, not free residual.",
+   "Treat indicator counts as evidence of fecal contamination, not a direct pathogen count."
+  ],
+  "formulaHint": "Chlorine demand = chlorine dose − residual after the specified contact time, with all concentrations in mg/L."
+ },
+ "Solids handling and disposal": {
+  "title": "Solids handling and disposal",
+  "intro": "This module traces solids from primary clarification through thickening, digestion, dewatering, and final disposal or use. Operators need to know which steps remove water and which step stabilizes organic solids, because those changes affect handling and hauling.",
+  "keyPoints": [
+   {
+    "heading": "Primary sludge and scum",
+    "body": "Primary sludge consists of solids that settle to the bottom of the primary clarifier. Scum consists of grease and other floatable material that collects at the surface, where skimmers remove it."
+   },
+   {
+    "heading": "Thickening",
+    "body": "Thickening removes some water before further treatment. The smaller sludge volume reduces the amount of material to handle and can lower digestion and disposal costs."
+   },
+   {
+    "heading": "Anaerobic digestion",
+    "body": "Anaerobic digestion breaks down volatile organic solids, stabilizing sludge and reducing odors and pathogens. It also produces biogas, which contains more methane than any other gas; carbon dioxide makes up most of the remainder. Methane is the main combustible component."
+   },
+   {
+    "heading": "Dewatering",
+    "body": "Dewatering removes additional water from digested sludge, reducing its wet weight and volume. Centrifuges and belt presses can produce a cake that is easier and less costly to handle and haul."
+   },
+   {
+    "heading": "Final destinations",
+    "body": "Dewatered sludge cake may go to a landfill or be beneficially used at an approved land application site. Sludge quality helps determine which route is suitable."
+   }
+  ],
+  "examTips": [
+   "Use location to tell them apart: settled solids are primary sludge; floating material is scum.",
+   "Match the goal to the process: thicken before further treatment, digest to stabilize, and dewater to make cake.",
+   "For digester gas questions, remember that methane is both the largest component and the main combustible gas."
+  ]
+ },
+ "Chemical feed systems": {
+  "title": "Chemical feed systems",
+  "intro": "A chemical feed system delivers a controlled amount of chemical to achieve a treatment goal. Operators need to understand how feed equipment responds to changing flow and how different chemicals support treatment.",
+  "keyPoints": [
+   {
+    "heading": "Dose and feed rate",
+    "body": "Dose is the amount of chemical applied per volume of water, commonly expressed in mg/L. Feed rate is the amount delivered per unit of time, such as lb/day."
+   },
+   {
+    "heading": "Metering pumps",
+    "body": "Positive displacement metering pumps are used when small chemical flows must be controlled accurately. Each stroke or revolution delivers a set volume."
+   },
+   {
+    "heading": "Flow-paced control",
+    "body": "Flow pacing changes the chemical feed rate in proportion to the measured flow being treated. If flow increases, the feed rate must increase to maintain the same dose."
+   },
+   {
+    "heading": "Coagulants and polymers",
+    "body": "Coagulants such as alum and ferric chloride help fine particles and some dissolved material form flocs that can be settled or filtered out. In sludge dewatering, polymers link solids into larger flocs that release water more readily during pressing."
+   },
+   {
+    "heading": "Raising pH",
+    "body": "Excess acidity can interfere with treatment. Alkaline chemicals such as lime and caustic soda raise pH."
+   }
+  ],
+  "examTips": [
+   "Use the units to distinguish dose (mg/L) from feed rate (lb/day).",
+   "At a constant dose, expect feed rate to rise and fall with flow.",
+   "Match the chemical to the goal: coagulation, sludge dewatering, or raising pH."
+  ],
+  "formulaHint": "Chemical feed rate (lb/day) = dose (mg/L) × flow (million gal/day) × 8.34."
+ },
+ "Pumps, hydraulics and maintenance": {
+  "title": "Pumps, hydraulics and maintenance",
+  "intro": "This module covers how pumps move wastewater, what determines the head they must add, and how wet wells supply flow to pumps. It also explains how to recognize cavitation, distinguish maintenance types, and interpret a motor’s service factor.",
+  "keyPoints": [
+   {
+    "heading": "Centrifugal pumps and wet wells",
+    "body": "A wet well collects incoming wastewater and supplies it to the pump inlet. In a centrifugal pump, the rotating impeller sends liquid outward and increases its speed. The volute or diffuser converts some of that velocity head into pressure head."
+   },
+   {
+    "heading": "Total dynamic head",
+    "body": "Total dynamic head is the head a pump must add to move liquid through the system. It accounts for elevation difference, friction losses, and any differences in pressure head and velocity head."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "Vapor bubbles form where pressure in the pump drops low enough. When the bubbles collapse in a higher-pressure region, they can produce noise and vibration and damage impeller surfaces."
+   },
+   {
+    "heading": "Preventive versus corrective maintenance",
+    "body": "Preventive maintenance uses scheduled inspections, lubrication, and servicing to reduce unplanned failures. Corrective maintenance restores equipment after a fault or failure occurs."
+   },
+   {
+    "heading": "Motor service factor",
+    "body": "The service factor is a multiplier applied to the motor’s rated load to determine the continuous load it can carry under specified conditions. It does not describe motor speed or efficiency."
+   }
+  ],
+  "examTips": [
+   "Separate elevation change from friction loss when identifying head components.",
+   "Connect cavitation noise and vibration with collapsing vapor bubbles.",
+   "Classify maintenance by what triggers it: a schedule or a malfunction."
+  ],
+  "formulaHint": "Total dynamic head (ft) = elevation change + friction losses + pressure-head change + velocity-head change, all in feet of liquid."
+ },
+ "Flow measurement": {
+  "title": "Flow measurement",
+  "intro": "Flow readings help operators assess hydraulic loading, set chemical feed, and report how much wastewater the plant treats. This module covers how common meters determine flow, how rate differs from total volume, and why readings need to be checked.",
+  "keyPoints": [
+   {
+    "heading": "Rate and total volume",
+    "body": "Flow rate describes how quickly wastewater moves through the plant and is commonly expressed in gallons per minute (gpm) or million gallons per day (MGD). Totalized flow is the volume accumulated over a reporting period, expressed in gallons."
+   },
+   {
+    "heading": "Weirs",
+    "body": "A weir creates a hydraulic control in an open channel. The water surface elevation upstream, measured relative to the crest, gives the head used to determine discharge from the weir's head-discharge relationship."
+   },
+   {
+    "heading": "Parshall flumes",
+    "body": "A Parshall flume is a calibrated open-channel device that measures flow with little head loss. Under free-flow conditions, its upstream water depth corresponds to a known discharge."
+   },
+   {
+    "heading": "Magnetic flowmeters",
+    "body": "A conductive liquid moving through a magnetic field generates a voltage proportional to its velocity. A magnetic flowmeter uses that signal to determine flow rate."
+   },
+   {
+    "heading": "Meter accuracy",
+    "body": "Meter readings can drift over time as equipment wears or becomes fouled. Scheduled checks against a known reference help detect drift and determine when calibration is needed."
+   }
+  ],
+  "examTips": [
+   "Check the units first: gpm and MGD are rates; gallons alone indicate volume.",
+   "For a weir, identify the crest as the reference for head; for a Parshall flume, look for the free-flow condition.",
+   "Associate magnetic meters with conductive liquid and induced voltage, not water depth."
+  ],
+  "formulaHint": "At constant flow, total volume (gal) = flow rate (gpm) × elapsed time (min); weirs and free-flow Parshall flumes use device-specific head-discharge relationships."
+ },
+ "Laboratory and administration": {
+  "title": "Laboratory and administration",
+  "intro": "Laboratory tests give operators data on water and solids so they can evaluate treatment performance. Reliable samples, complete records, and sound administrative planning help operators make informed decisions and keep the plant running reliably.",
+  "keyPoints": [
+   {
+    "heading": "Testing and sample quality",
+    "body": "Routine testing shows how well the treatment process is working. A sample must reflect the flow it is meant to represent; even a precise test can give a misleading picture if the sample reflects only one spot."
+   },
+   {
+    "heading": "Duplicate analyses",
+    "body": "Analyzing the same sample twice checks test precision by showing how closely the results agree. Poor agreement flags a potential problem to review before reporting the result."
+   },
+   {
+    "heading": "Laboratory and operating records",
+    "body": "Laboratory records show how results change over time and document the testing performed. Operating records show what staff did and what results followed, helping operators evaluate past performance and make process decisions."
+   },
+   {
+    "heading": "Administration and maintenance planning",
+    "body": "Plant administration supports safe, reliable operation through recordkeeping, budgeting, staffing, and reporting. A maintenance budget helps the plant plan for repairs, replacements, and spare parts rather than waiting for equipment to fail."
+   }
+  ],
+  "examTips": [
+   "Distinguish sample representativeness from agreement between duplicate results.",
+   "Connect complete records with both trend tracking and documentation.",
+   "Link maintenance budgeting to planned repairs and replacements, not just breakdown response."
+  ]
+ },
+ "General chemistry for wastewater": {
+  "title": "General chemistry for wastewater",
+  "intro": "This module covers pH, acid–base reactions, electron transfer, concentration units, and dissolved oxygen. These basics help operators interpret water quality readings and understand why warmer water holds less oxygen.",
+  "keyPoints": [
+   {
+    "heading": "pH and neutrality",
+    "body": "A solution is neutral when hydrogen and hydroxide ions are present at equal concentrations. At 77°F, a pH of 7 is neutral, a lower pH is acidic, and a higher pH is basic."
+   },
+   {
+    "heading": "Oxidation and reduction",
+    "body": "A substance is oxidized when it gives up electrons and reduced when it gains them. These changes occur together: the electrons lost by one substance are gained by another."
+   },
+   {
+    "heading": "Acids and bases",
+    "body": "In the Brønsted model, an acid gives a proton to another substance. A base is the proton acceptor."
+   },
+   {
+    "heading": "Concentration in mg/L",
+    "body": "Milligrams per liter (mg/L) expresses the mass of a substance per volume of water. In dilute water samples, the numerical value in mg/L is approximately equal to the value in parts per million (ppm)."
+   },
+   {
+    "heading": "Temperature and dissolved oxygen",
+    "body": "At the same gas pressure, oxygen is less soluble in warmer water. That means warm water can hold less dissolved oxygen than cooler water."
+   }
+  ],
+  "examTips": [
+   "Use pH 7 as the neutral reference at 77°F.",
+   "Track what is transferred: electrons in oxidation–reduction, protons in Brønsted acid–base reactions.",
+   "Treat mg/L and ppm as numerically close only for dilute water samples."
+  ]
+ },
+ "Basic math": {
+  "title": "Basic math",
+  "intro": "This module covers converting wastewater flow from million gallons per day to gallons per minute and calculating the gallons held in a cylindrical tank. These skills help operators compare flow figures reported in different units and estimate how much water a tank holds at a given depth.",
+  "keyPoints": [
+   {
+    "heading": "Flow conversion",
+    "body": "MGD means million gallons per day, and gpm means gallons per minute. Multiply a flow in MGD by 694.4 to express the same flow in gpm."
+   },
+   {
+    "heading": "Cylindrical tank dimensions",
+    "body": "The factor 0.785 multiplies the diameter squared to give the tank’s cross-sectional area. Use the diameter, not the radius, and multiply the area by the water depth, not the full tank height."
+   },
+   {
+    "heading": "Volume in gallons",
+    "body": "When diameter and water depth are both in feet, the cylinder formula gives volume in cubic feet. Multiply cubic feet by 7.48 to convert the volume to gallons."
+   },
+   {
+    "heading": "Rounding and units",
+    "body": "Use the conversion factors stated in the question and keep intermediate results unrounded. Round only the final result to the requested precision and label it with the requested unit."
+   }
+  ],
+  "examTips": [
+   "Identify the requested unit before choosing a conversion factor.",
+   "Square the diameter before multiplying by the water depth.",
+   "If asked for a whole number, round after the last conversion."
+  ],
+  "formulaHint": "Flow (gpm) = flow (MGD) × 694.4; cylindrical tank volume (gal) = 0.785 × diameter (ft)² × water depth (ft) × 7.48."
+ }
+}

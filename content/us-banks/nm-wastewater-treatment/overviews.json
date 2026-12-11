@@ -1,0 +1,478 @@
+{
+ "New Mexico wastewater operator certification rules": {
+  "title": "New Mexico wastewater operator certification rules",
+  "intro": "New Mexico certifies treatment plant operators separately from collection system operators. This module explains who issues certificates, how operators qualify and renew, and how a plant’s treatment process and service population affect the certification level it requires.",
+  "keyPoints": [
+   {
+    "heading": "Agency and discipline",
+    "body": "The New Mexico Environment Department issues operator certificates through its Utility Operator Certification Program. Public Wastewater Facility certification applies to treatment plant operation, while Wastewater Collection certification applies to sewer system work."
+   },
+   {
+    "heading": "Exam and renewal",
+    "body": "Operators demonstrate certification knowledge by passing a written exam. A prep course does not replace the exam. For renewal, check that your records show enough qualifying continuing education; routine plant duties and the original exam do not satisfy that requirement."
+   },
+   {
+    "heading": "Treatment processes and WW2",
+    "body": "Primary settling followed by oxidation ponds is an example of a WW2 treatment train. Activated sludge processes, including extended aeration and sequencing batch treatment, are covered at higher levels."
+   },
+   {
+    "heading": "Higher certificates cover lower levels",
+    "body": "A current higher-level certificate meets lower-level requirements within the same discipline. A current New Mexico WW3 certificate therefore meets a WW2 treatment facility’s certification requirement for either a temporary or permanent assignment."
+   },
+   {
+    "heading": "Recheck the level after process changes",
+    "body": "Both the treatment process and the population served affect the required certification level. Recheck the facility’s level before assigning staff after a process change, even if the service population stays the same."
+   }
+  ],
+  "examTips": [
+   "Identify the discipline from the operator’s duties, not the job title.",
+   "Distinguish the written exam for certification from continuing education for renewal.",
+   "Check the discipline and whether the certificate is current before comparing levels."
+  ]
+ },
+ "General wastewater facility operation": {
+  "title": "General wastewater facility operation",
+  "intro": "This module covers how operators use water levels, equipment behavior, and sample results to identify where a process problem is likely to be. It also covers what to record during an equipment change and how to estimate a daily BOD load.",
+  "keyPoints": [
+   {
+    "heading": "Screening and primary clarification",
+    "body": "At steady flow, a growing water-level difference across a bar screen points to debris reducing the open area. In a primary clarifier, the surface skimmer directs floating grease and scum into the scum trough, while the bottom scraper moves settled solids."
+   },
+   {
+    "heading": "Localized treatment problems",
+    "body": "Normal distributor speed and steady total flow do not guarantee even wetting of a trickling filter. Blocked outlet ports can leave a recurring dry strip. In an aerated lagoon, a dissolved oxygen drop confined to the area near an out-of-service aerator points to reduced oxygen transfer and mixing in that area."
+   },
+   {
+    "heading": "Dechlorination performance",
+    "body": "An expected chlorine residual leaving the contact basin and a confirmed high residual after dechlorination point to the removal stage. Inadequate dechlorination chemical delivery or poor mixing can leave excess chlorine in the effluent."
+   },
+   {
+    "heading": "Shift handoff",
+    "body": "When service transfers from a duty pump to a standby pump, log when the transfer occurred, which pump is running, which is out of service, and why the change was made. These details give the next operator the current lineup and a basis for follow-up."
+   },
+   {
+    "heading": "Daily BOD load",
+    "body": "A 24-hour flow-proportional composite gives higher-flow periods more weight, making it useful when both discharge flow and biochemical oxygen demand (BOD) concentration vary. Pair the composite concentration with the average flow for the same day to estimate the BOD discharged in pounds per day."
+   }
+  ],
+  "examTips": [
+   "Use steady flow as a baseline when interpreting a change in water level.",
+   "Distinguish a localized change from a plant-wide shift before choosing a cause.",
+   "Keep full precision during load calculations and round only the final result."
+  ],
+  "formulaHint": "Daily BOD load (lb/day) = average daily flow (MGD) × BOD concentration (mg/L) × 8.34."
+ },
+ "Plant pretreatment and preliminary treatment": {
+  "title": "Plant pretreatment and preliminary treatment",
+  "intro": "This module covers grease control at the source and how plant headworks handle coarse solids, grit, and peak flows. Operators use these controls to protect equipment, limit wear, and reduce sudden changes in flow to downstream units.",
+  "keyPoints": [
+   {
+    "heading": "Screening and cutting",
+    "body": "Bar screens catch rags, wipes, and other bulky debris before it can foul downstream pumps. A comminutor cuts coarse solids into smaller pieces but does not remove them from the wastewater."
+   },
+   {
+    "heading": "Screen head loss",
+    "body": "The difference in water levels across a screen indicates its head loss. If flow and the downstream level stay steady while the upstream level rises, debris is likely blocking some of the screen openings."
+   },
+   {
+    "heading": "Grit separation",
+    "body": "Grit removal separates dense mineral particles, such as sand, that can wear pump parts. In an aerated grit chamber, rolling circulation keeps lighter organics suspended as grit settles. Weaker circulation can allow more organics to settle with the grit."
+   },
+   {
+    "heading": "Grease control at the source",
+    "body": "A properly sized grease interceptor captures fats, oils, and grease from kitchen wastewater before they enter the sewer. Regular servicing maintains the interceptor’s capacity."
+   },
+   {
+    "heading": "Flow equalization",
+    "body": "An equalization basin holds part of the influent during a peak and releases it gradually when downstream capacity is available. This reduces hydraulic surges at units such as the primary clarifier."
+   }
+  ],
+  "examTips": [
+   "Distinguish debris removal by screening from size reduction by comminution.",
+   "When flow is steady, compare levels on both sides of the screen to identify increasing head loss.",
+   "Use the clear opening area, not the full submerged face area, and round only the final velocity."
+  ],
+  "formulaHint": "Average velocity through screen openings (ft/sec) = flow (cu ft/sec) ÷ [submerged width (ft) × submerged depth (ft) × open-area fraction as a decimal]."
+ },
+ "Primary sedimentation": {
+  "title": "Primary sedimentation",
+  "intro": "Primary sedimentation uses gravity to remove settleable solids from wastewater before biological treatment. Operators use effluent quality, flow distribution, and sludge blanket trends to tell whether solids are settling and being removed as intended.",
+  "keyPoints": [
+   {
+    "heading": "Scum and sludge",
+    "body": "Surface skimmers direct floating grease and debris to the scum trough. Bottom collectors move settled solids to the sludge withdrawal point."
+   },
+   {
+    "heading": "Settling performance",
+    "body": "A drop in settleable solids from inlet to outlet indicates effective settling; dissolved material generally passes through. At the same flow, capturing more settleable organic solids reduces the particulate biochemical oxygen demand (BOD) load reaching a downstream trickling filter."
+   },
+   {
+    "heading": "Surface overflow rate",
+    "body": "When flow rises without an increase in settling surface area, the surface overflow rate rises. More slowly settling particles can then escape in the effluent. Count only clarifiers in service when determining available settling area."
+   },
+   {
+    "heading": "Uneven weir flow",
+    "body": "An out-of-level weir can concentrate discharge at low sections even when total flow is normal. If a clean peripheral weir spills unevenly, compare crest elevations around the basin."
+   },
+   {
+    "heading": "Sludge withdrawal and retention",
+    "body": "A rising sludge blanket under steady influent conditions can point to reduced withdrawal capacity, especially if the pump delivers less flow during runs. Sludge held too long can become septic and release gas. Bubbles can lift settled solids to the surface."
+   }
+  ],
+  "examTips": [
+   "Use the change in settleable solids to judge gravity settling, not the change in dissolved material.",
+   "Distinguish basin-wide overflow rate from local loading at a low weir section.",
+   "Convert MGD to gpd, exclude idle basins, and round only the final result."
+  ],
+  "formulaHint": "Surface overflow rate (gpd/sq ft) = flow (gpd) ÷ in-service settling surface area (sq ft); for equal flow splits, use total flow and combined area. Rectangular area = length (ft) × width (ft); 1 MGD = 1,000,000 gpd."
+ },
+ "Trickling filters": {
+  "title": "Trickling filters",
+  "intro": "This module explains how a trickling filter treats wastewater with a layer of microorganisms attached to its media. Operators need to understand how water and air move through the bed, how to recognize common operating conditions, and how to calculate hydraulic loading.",
+  "keyPoints": [
+   {
+    "heading": "Attached-growth treatment",
+    "body": "As primary effluent flows over the media, microorganisms in the attached biofilm consume most of the soluble organic matter removed by the filter. The open passages in the underdrain admit air to support this aerobic growth and collect the flow leaving the bed."
+   },
+   {
+    "heading": "Distribution and wetting",
+    "body": "A rotary distributor spreads wastewater over the media so more of the bed contributes to treatment. At low forward flow, increasing recirculation within the design range helps keep more of the media wet between distributor passes."
+   },
+   {
+    "heading": "Sloughing and settling",
+    "body": "Pieces of biofilm can break away as the film grows, a process called sloughing. These pieces may appear as brown flakes in the filter discharge; the secondary clarifier settles them out."
+   },
+   {
+    "heading": "Ponding in rock media",
+    "body": "If water pools on a rock-media bed despite even distribution and a freely draining outlet, first suspect restricted flow within the bed. Excess growth or debris can plug spaces between the rocks."
+   },
+   {
+    "heading": "Total hydraulic loading",
+    "body": "Total hydraulic loading includes both forward and recirculated flow because both pass over the bed. For a circular filter, use the bed's circular surface area, not the combined surface area of the media."
+   }
+  ],
+  "examTips": [
+   "Distinguish soluble organic matter consumed by the biofilm from detached solids settled in the clarifier.",
+   "When ponding occurs despite even distribution and free outlet drainage, look for clues that the bed is plugged.",
+   "Convert total flow from MGD to gpd, use half the diameter as the radius, and round only the final result."
+  ],
+  "formulaHint": "Total hydraulic loading (gpd/sq ft) = [forward flow (MGD) + recirculated flow (MGD)] × 1,000,000 ÷ [π × (diameter in ft ÷ 2)²]."
+ },
+ "Wastewater treatment ponds and lagoons": {
+  "title": "Wastewater treatment ponds and lagoons",
+  "intro": "This module covers oxygen patterns, flow through pond cells, effluent solids, and berm erosion. These concepts help operators interpret what they see in the field and distinguish theoretical detention time from how water actually moves through a pond.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen supply and demand",
+    "body": "Mechanical aerators replace oxygen that microbes use to break down organic matter, even when the influent already contains dissolved oxygen. On a sunny, calm afternoon, algae can oxygenate the surface of a facultative pond while decomposition keeps the bottom oxygen-poor. At night, photosynthesis stops but respiration continues, so surface dissolved oxygen is typically lowest just before sunrise."
+   },
+   {
+    "heading": "Algae and effluent solids",
+    "body": "Algae that grow in a pond count toward total suspended solids when they leave in the effluent. Green effluent with abundant algal cells can therefore have higher suspended solids even when influent solids stay steady."
+   },
+   {
+    "heading": "Cells in series",
+    "body": "The first cell receives plant influent, and the second receives the first cell's partially treated effluent. The second cell provides more time for treatment and settling."
+   },
+   {
+    "heading": "Detention time and short-circuiting",
+    "body": "Theoretical detention time is the pond water volume divided by the daily flow in matching units. A sharp outlet tracer peak well before that time points to short-circuiting: some flow takes a direct route and bypasses much of the pond volume."
+   },
+   {
+    "heading": "Berm erosion",
+    "body": "Fresh downhill grooves on a berm's outer slope after a storm point to concentrated surface runoff. The runoff cuts channels as it carries soil down the slope."
+   }
+  ],
+  "examTips": [
+   "For the daily low in surface dissolved oxygen, think just before sunrise.",
+   "Treat an early, sharp tracer peak as evidence that only part of the flow is taking a shortcut.",
+   "Convert MGD to gal/day before dividing, and round only the final result."
+  ],
+  "formulaHint": "Rectangular pond volume (cu ft) = length (ft) × width (ft) × average water depth (ft); theoretical detention time (days) = [volume (cu ft) × 7.48 gal/cu ft] ÷ [flow (MGD) × 1,000,000 gal/MG]."
+ },
+ "Disinfection and dechlorination": {
+  "title": "Disinfection and dechlorination",
+  "intro": "This module covers chlorine demand and residual, contact basin detention time, UV disinfection, and dechlorination. These concepts help operators interpret test results, recognize conditions that can reduce disinfection effectiveness, and understand why chlorine residual is removed before discharge.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand and residual",
+    "body": "Chlorine demand is the amount consumed during the contact period. When dose and contact time are equal, a lower total residual indicates greater demand. To leave a target residual, the applied dose must account for both the demand and the residual."
+   },
+   {
+    "heading": "Free and combined chlorine",
+    "body": "Ammonia reacts with chlorine to form chloramines. Chloramines count toward the combined portion of total chlorine residual, so free chlorine can fall while a total residual remains."
+   },
+   {
+    "heading": "Contact basin detention time",
+    "body": "Nominal detention time is based on the operating water volume and the flow through the basin. At a fixed volume, doubling the flow cuts the nominal detention time in half."
+   },
+   {
+    "heading": "UV exposure and solids",
+    "body": "UV light damages microbial genetic material and can prevent replication without leaving a chemical residual. Suspended particles can shield organisms from UV light, reducing disinfection effectiveness even when lamp output is steady."
+   },
+   {
+    "heading": "Dechlorination and final sampling",
+    "body": "Dechlorination removes chlorine remaining after the required contact period to reduce toxicity to aquatic life. A final discharge sample taken after sodium bisulfite has mixed and reacted measures the residual remaining after dechlorination."
+   }
+  ],
+  "examTips": [
+   "Hold dose and contact time constant when comparing chlorine demand from total residual results.",
+   "Check whether a residual reading is free or total before interpreting the effect of ammonia.",
+   "For a post-dechlorination residual, choose the sampling point after mixing and reaction."
+  ],
+  "formulaHint": "Applied chlorine dose (mg/L) = chlorine demand (mg/L) + target residual (mg/L); nominal detention time (min) = operating basin volume (gal) ÷ flow (gal/min)."
+ },
+ "Effluent polishing": {
+  "title": "Effluent polishing",
+  "intro": "Effluent polishing removes fine solids, algae, and phosphorus-bearing floc that remain after earlier treatment. Operators use changes in solids, turbidity, head loss, and UV absorbance to tell what polishing is removing and what may still affect discharge quality or UV disinfection.",
+  "keyPoints": [
+   {
+    "heading": "Fine solids and algal BOD",
+    "body": "A sand filter captures fine particles that escape secondary clarification, so lower outlet suspended solids show that it is doing its main job. In lagoon effluent, capturing suspended algae can lower measured biochemical oxygen demand (BOD) because the cells consume oxygen as they break down."
+   },
+   {
+    "heading": "Filter loading and backwash recovery",
+    "body": "At constant flow, rising head loss with low outlet turbidity points to solids building up in the bed while the filter still captures particles. A freshly backwashed bed may briefly pass fines as it settles back into effective filtration. Returning that initial filtrate for treatment keeps the turbidity spike out of the discharge."
+   },
+   {
+    "heading": "Phosphorus in escaping floc",
+    "body": "Coagulation can move phosphorus from dissolved form into floc, but the floc must also be removed. If dissolved phosphorus drops while total phosphorus remains high and floc is visible in the effluent, check the polishing clarifier for floc carryover."
+   },
+   {
+    "heading": "Clarity versus UV penetration",
+    "body": "Removing algae can lower turbidity without lowering UV absorbance at 254 nm. Persistently high absorbance suggests dissolved material may still limit UV penetration, even when the filtered water looks clearer."
+   },
+   {
+    "heading": "Solids removal and detention time",
+    "body": "When inlet and outlet flows are equal, use the drop in suspended solids concentration to calculate the mass removed per day. For theoretical basin detention time, calculate volume using the operating water depth, not the wall height."
+   }
+  ],
+  "examTips": [
+   "At steady flow, read head loss and outlet turbidity together: rising resistance alone does not show solids breakthrough.",
+   "If an outlet turbidity spike follows backwash while inlet turbidity stays steady, look to the filter rather than the incoming water.",
+   "Keep full precision through the calculation and round only the final answer."
+  ],
+  "formulaHint": "Solids removed (lb/day) = flow (MGD) × [inlet TSS − outlet TSS] (mg/L) × 8.34; theoretical detention time (hr) = length (ft) × width (ft) × water depth (ft) × 7.48 (gal/cu ft) ÷ flow (gal/day) × 24 (hr/day)."
+ },
+ "Solids digestion and handling": {
+  "title": "Solids digestion and handling",
+  "intro": "This module covers how thickening, digestion, and dewatering change sludge and how liquid returned from digestion can affect the headworks. Operators use solids loading and changes in process readings to distinguish stabilization problems from water-removal problems.",
+  "keyPoints": [
+   {
+    "heading": "Thickening versus stabilization",
+    "body": "Gravity thickening separates water from sludge, leaving less volume at a higher solids concentration. Digestion serves a different purpose: microorganisms break down biodegradable organic matter so the sludge is less prone to decay."
+   },
+   {
+    "heading": "Anaerobic digester trends",
+    "body": "At steady feed and temperature, rising volatile fatty acids and falling methane production suggest that acids are forming faster than methane-forming organisms can consume them. Falling alkalinity means the digester has less capacity to buffer those acids."
+   },
+   {
+    "heading": "Aerobic digester oxygen demand",
+    "body": "A higher sludge feed can increase biological oxygen demand even when air delivery and mixing appear unchanged. Dissolved oxygen falls when the biomass uses oxygen faster than aeration transfers it into the sludge."
+   },
+   {
+    "heading": "Dewatering and drying",
+    "body": "On sand drying beds, drainage removes much of the free water early, while evaporation continues after underdrain flow slows. On a belt filter press, firm flocs combined with stripes of solids just after the wash station point to uneven washing. Blinded belt pores restrict drainage and can produce wetter cake."
+   },
+   {
+    "heading": "Supernatant return loads",
+    "body": "As organic nitrogen breaks down in a digester, ammonia can accumulate in the liquid above the sludge. Returning that liquid to the headworks in a short batch can produce a brief ammonia spike even when sewer flow and quality are steady."
+   }
+  ],
+  "examTips": [
+   "Distinguish a drop in sludge volume from stabilization of organic matter.",
+   "Use volatile acids, alkalinity, and methane trends together to interpret anaerobic digester performance.",
+   "Use total solids concentration for dry-solids loading and round only the final result."
+  ],
+  "formulaHint": "Dry-solids loading (lb/day) = sludge flow (MGD) × total solids concentration (mg/L) × 8.34."
+ },
+ "Mechanical systems and pumps": {
+  "title": "Mechanical systems and pumps",
+  "intro": "This module covers pump components, drive systems, and wet-well controls. Knowing what each part does helps operators recognize abnormal pump behavior and estimate discharge flow from a change in wet-well level.",
+  "keyPoints": [
+   {
+    "heading": "Flow control and pump starts",
+    "body": "A discharge check valve prevents wastewater in the force main from returning through a stopped pump. A tethered float switch changes position as the wet-well level rises and sends a start signal to the pump controls."
+   },
+   {
+    "heading": "Torque and speed",
+    "body": "A flexible coupling transfers torque from the motor shaft to the pump shaft, while bearings support shaft loads. A gear reducer lowers output speed and increases output torque, with some power lost to friction."
+   },
+   {
+    "heading": "Leakage at the shaft",
+    "body": "A mechanical seal limits leakage where the spinning shaft passes through the fixed pump casing. A casing gasket seals a joint between stationary parts."
+   },
+   {
+    "heading": "Pressure and cavitation",
+    "body": "A discharge gauge marked in psi reads pressure at its tap, not flow. With wet-well level and pump speed steady, unusually high suction vacuum, gravel-like noise, and fluctuating discharge pressure point to a suction restriction. Low pressure at the impeller inlet can form vapor bubbles that collapse, causing cavitation."
+   },
+   {
+    "heading": "Wet-well drawdown",
+    "body": "In a rectangular wet well, multiply the inside length and width by the drop in liquid level to find the volume lost. The pump removes both that net volume and the influent that enters during the test, so add the influent rate to the net drawdown rate."
+   }
+  ],
+  "examTips": [
+   "Distinguish a coupling that transfers torque from bearings that support loads.",
+   "Use steady level and speed as clues when interpreting higher suction vacuum.",
+   "Add influent after converting drawdown to gpm, and round only the final result."
+  ],
+  "formulaHint": "Pump discharge (gpm) = [inside length (ft) × inside width (ft) × level drop (ft) × 7.48 gal/ft³] ÷ elapsed time (min) + influent (gpm)."
+ },
+ "Collection systems": {
+  "title": "Collection systems",
+  "intro": "This module explains how sewers move wastewater by gravity or pump pressure and how operators monitor and inspect the system. It also covers common causes of blockages, how rainfall affects sewer flow, and how to calculate flow in gallons per minute.",
+  "keyPoints": [
+   {
+    "heading": "Gravity sewers and force mains",
+    "body": "The invert is the inside bottom of a pipe. In a gravity sewer, the invert slopes toward the outlet so wastewater flows downhill. A force main carries wastewater under pump pressure and runs full while the pump operates."
+   },
+   {
+    "heading": "Manhole access and entry",
+    "body": "A manhole over a gravity main gives inspection equipment direct access to the sewer. No detectable odor does not mean the atmosphere is safe. The utility’s confined-space entry program governs whether personnel may enter."
+   },
+   {
+    "heading": "Lift station controls",
+    "body": "Float switches detect wastewater level in the wet well. As the level rises or falls to the control elevations, the switches signal the pumps to start or stop."
+   },
+   {
+    "heading": "Grease blockages",
+    "body": "Fats, oils, and grease from kitchen drains can cool and build up on sewer walls. These deposits narrow the flow opening and catch debris, which can lead to recurring blockages."
+   },
+   {
+    "heading": "Storm-related flow",
+    "body": "A sharp rise in sewer flow during rain followed by a quick return toward normal suggests direct runoff entry through a connection such as an area drain. Groundwater infiltration typically responds more slowly and lasts longer."
+   }
+  ],
+  "examTips": [
+   "Distinguish gravity sewers from force mains by what drives the flow: downward grade or pump pressure.",
+   "Use the timing of the flow rise and fall to distinguish direct runoff from groundwater infiltration.",
+   "Use only the cross-sectional area occupied by wastewater, and round after converting to gpm."
+  ],
+  "formulaHint": "Flow (gpm) = flowing area (sq ft) × average velocity (ft/s) × 7.48 gal/cu ft × 60 s/min."
+ },
+ "Laboratory procedures": {
+  "title": "Laboratory procedures",
+  "intro": "This module covers instrument calibration, duplicate analyses, sample handling, and the measurement of solids and oxygen demand. These concepts help operators tell whether a result reflects the wastewater or was affected by handling or test conditions.",
+  "keyPoints": [
+   {
+    "heading": "pH calibration and precision",
+    "body": "Select two fresh calibration buffers, one below and one above the expected sample pH, to check meter response over the range of interest. Compare duplicate results from the same well-mixed sample to assess precision. Close agreement shows repeatability, not necessarily accuracy."
+   },
+   {
+    "heading": "Chlorine residual and dissolved oxygen",
+    "body": "Analyze chlorine residual as soon as practical after collection because it can change quickly. Shaking a partly filled bottle promotes oxygen exchange with the air above the sample. The dissolved oxygen reading can shift either up or down."
+   },
+   {
+    "heading": "Light and BOD",
+    "body": "Light can cause algae to produce oxygen during biochemical oxygen demand (BOD) incubation. That added oxygen reduces the measured depletion and can bias the BOD result low."
+   },
+   {
+    "heading": "Total suspended solids",
+    "body": "The increase in dry filter mass is the mass of solids retained from the tested portion. Divide that mass by the sample volume to find the total suspended solids (TSS) concentration."
+   },
+   {
+    "heading": "Settleable solids",
+    "body": "An Imhoff cone measures the volume of the bottom deposit after the specified settling period. Do not count particles still suspended above the deposit."
+   }
+  ],
+  "examTips": [
+   "For duplicate results, choose precision rather than accuracy.",
+   "Distinguish dry solids mass on a filter from settled solids volume in a cone.",
+   "Subtract the filter tare, convert units, and round only the final TSS result."
+  ],
+  "formulaHint": "TSS (mg/L) = [(final dry filter mass in g − initial dry filter mass in g) × 1,000 mg/g] ÷ [sample volume in mL ÷ 1,000 mL/L]."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "A cross-connection is a link that can let wastewater, reclaimed water, or chemicals flow into a potable water line. Operators need to recognize these links, understand what can reverse flow, and know which protection fits the hazard.",
+  "keyPoints": [
+   {
+    "heading": "Recognize cross-connections",
+    "body": "A potable washdown hose with its outlet under wastewater creates a cross-connection even while water is flowing in the intended direction. An unintended tie between reclaimed-water and potable piping also creates a path for contamination."
+   },
+   {
+    "heading": "Distinguish the two causes of backflow",
+    "body": "Backsiphonage can draw liquid through a submerged outlet when potable supply pressure drops below atmospheric pressure. Backpressure can force liquid into a potable line when pressure on the nonpotable side is higher than potable line pressure, even if both are above atmospheric pressure."
+   },
+   {
+    "heading": "Use the flood-level rim",
+    "body": "An air gap separates the potable outlet from the receiving tank's flood-level rim, not its usual liquid surface. An outlet below that rim can be submerged if the tank fills, even if the outlet stays dry in normal operation."
+   },
+   {
+    "heading": "Match protection to the hazard",
+    "body": "When an air gap is impractical, a reduced-pressure principle assembly protects a health-hazard connection against both backpressure and backsiphonage. Double-check assemblies are for lower-hazard connections. An atmospheric vacuum breaker addresses backsiphonage but is not designed for continuous pressure, which a closed downstream nozzle can maintain if the upstream valve stays open."
+   },
+   {
+    "heading": "Verify performance after repair",
+    "body": "A documented field performance test by a qualified tester is the best evidence that a repaired reduced-pressure assembly is ready for service. Normal flow and a dry work area do not show that its check valves and relief valve work as intended."
+   }
+  ],
+  "examTips": [
+   "For a backflow question, identify which pressure changed and which side is now higher.",
+   "For an air-gap question, compare the outlet with the flood-level rim, not the usual liquid level.",
+   "For an atmospheric vacuum breaker, look for a downstream shutoff that can keep it pressurized."
+  ]
+ },
+ "Sampling, reporting and regulations": {
+  "title": "Sampling, reporting and regulations",
+  "intro": "Compliance monitoring depends on sampling at the location named in the discharge permit and choosing a sample type that matches what needs to be measured. Operators also need to track sample custody, evaluate sample problems, and report results or monitoring gaps accurately.",
+  "keyPoints": [
+   {
+    "heading": "Permit sampling location",
+    "body": "Collect routine compliance samples at the station specified in the discharge permit. A more convenient upstream tap or a receiving-water location does not represent the designated compliance point."
+   },
+   {
+    "heading": "Grab and composite samples",
+    "body": "A grab sample represents conditions at one collection time, while a composite combines portions collected over a period. In a flow-proportional composite, taking equal-sized portions for each equal volume discharged gives higher-flow periods more weight."
+   },
+   {
+    "heading": "Sample custody",
+    "body": "The chain-of-custody record tracks who possessed the samples. Transfer signatures identify who released and who received them."
+   },
+   {
+    "heading": "Data acceptance",
+    "body": "Sample temperature and holding time are separate acceptance criteria. If a sample falls outside the method's temperature criterion, document the excursion and check the applicable acceptance criteria before using the result, even if the holding time was met."
+   },
+   {
+    "heading": "Reports and monitoring gaps",
+    "body": "Submit required effluent monitoring results on the Discharge Monitoring Report for the reporting period, using lab and plant records as support. Document any missed required sample and follow the applicable reporting instructions rather than substituting a value."
+   }
+  ],
+  "examTips": [
+   "Choose the permit-designated station over the most convenient tap.",
+   "Match a specific-time measurement to a grab sample and flow weighting to equal discharge-volume intervals.",
+   "Separate a missed sample from a collected sample that needs an acceptance review."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers slip hazards, chemical splashes, noise, exposed machinery, and emergencies in enclosed spaces. Operators need to recognize when to restrict access, use designated protection, or stay out and call for help.",
+  "keyPoints": [
+   {
+    "heading": "Slips and missing guards",
+    "body": "Close off sludge-slick walkways until cleanup makes them safe to use. Keep machinery with an exposed drive coupling out of service until its guard is replaced. A warning sign cannot physically prevent contact with moving parts."
+   },
+   {
+    "heading": "Chemical hazards and splash protection",
+    "body": "Use the product safety data sheet (SDS) to identify health hazards and recommended protective equipment. When a splash can reach both the eyes and face, wear chemical splash goggles with a face shield. The shield adds facial coverage but does not replace the goggles."
+   },
+   {
+    "heading": "Posted hearing protection",
+    "body": "Wear the designated hearing protection in posted areas. A quick gauge reading is not an exception."
+   },
+   {
+    "heading": "Confined-space rescue",
+    "body": "An attendant who is not trained and equipped for entry rescue should stay outside a permit-required confined space and summon the designated rescue service. Ventilation or an escape respirator does not qualify the attendant to enter for rescue."
+   },
+   {
+    "heading": "Hydrogen sulfide alarms",
+    "body": "Leave the affected area and report a hydrogen sulfide monitor alarm even if you smell nothing. Hydrogen sulfide can dull your sense of smell, so odor is not a reliable safety check."
+   }
+  ],
+  "examTips": [
+   "For a slip hazard, choose the answer that keeps foot traffic away until cleanup.",
+   "For a splash to the eyes and face, look for goggles plus a face shield.",
+   "When odor and a gas monitor disagree, trust the monitor."
+  ]
+ }
+}

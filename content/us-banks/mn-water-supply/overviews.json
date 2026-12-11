@@ -1,0 +1,378 @@
+{
+ "Minnesota waterworks operator certification rules": {
+  "title": "Minnesota waterworks operator certification rules",
+  "intro": "This module covers who certifies Minnesota public drinking-water operators, what the credential covers, and how its classes are applied. These distinctions help operators prepare for certification and identify the class that applies when they change systems.",
+  "keyPoints": [
+   {
+    "heading": "Certifying agencies",
+    "body": "The Minnesota Department of Health (MDH) certifies operators of public drinking-water systems. The Minnesota Pollution Control Agency (MPCA) handles wastewater operator certification."
+   },
+   {
+    "heading": "Certificate scope",
+    "body": "The waterworks credential covers both drinking-water treatment and distribution. Operators who work only with mains, valves, or storage still use a waterworks certificate in the system’s class rather than a separate distribution credential."
+   },
+   {
+    "heading": "Classes and job changes",
+    "body": "Minnesota’s public waterworks certification series includes Classes A through E. When an operator changes systems, the new system’s classification determines the applicable class, not the former system’s class or the operator’s work schedule."
+   },
+   {
+    "heading": "State certification exam",
+    "body": "Applicants for public waterworks certification prepare for a state waterworks operator exam. MDH administers that exam."
+   }
+  ],
+  "examTips": [
+   "Identify whether the job serves drinking water or wastewater before choosing the agency.",
+   "For a job transfer, use the new system’s classification.",
+   "Treat distribution duties as part of the waterworks credential."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "This module explains how runoff, groundwater recharge, and biological activity affect raw-water quality. Recognizing these changes helps operators interpret test results and anticipate how a change in source water may affect treatment.",
+  "keyPoints": [
+   {
+    "heading": "Runoff, turbidity, and true color",
+    "body": "Storm runoff can carry fine sediment into rivers, raising turbidity as the particles scatter light. True color remains after suspended particles are removed and can come from dissolved organic matter released by decaying vegetation."
+   },
+   {
+    "heading": "Hardness and alkalinity",
+    "body": "Dissolved calcium and magnesium contribute to hardness, which reduces soap lather and can leave scale when water is heated. Alkalinity buffers changes in pH. Because alum consumes alkalinity, the same dose can cause a larger pH drop in water with lower alkalinity, even if the starting pH is unchanged."
+   },
+   {
+    "heading": "Well-water contamination",
+    "body": "E. coli in an untreated well sample indicates fecal contamination and raises concern that other intestinal pathogens may be present. Nitrate from fertilized land can dissolve and move through soil with recharge into shallow groundwater."
+   },
+   {
+    "heading": "Earthy odors",
+    "body": "Some cyanobacteria produce geosmin in source water. Geosmin can cause an earthy odor even at low concentrations."
+   },
+   {
+    "heading": "Suspended solids loading",
+    "body": "Concentration in mg/L tells you how much suspended material is in a given volume, while loading in lb/day tells you how much enters the plant each day. When flow is constant, use the difference between the new and original concentrations to calculate the added daily load."
+   }
+  ],
+  "examTips": [
+   "Check whether color remains after particles are removed before attributing it to suspended sediment.",
+   "Compare alkalinity, not just starting pH, when predicting the effect of the same alum dose.",
+   "For added loading at constant flow, subtract the original concentration from the new one and round only the final result."
+  ],
+  "formulaHint": "Added suspended solids load (lb/day) = flow (MGD) × [new concentration − original concentration] (mg/L) × 8.34."
+ },
+ "Coagulation, flocculation, sedimentation and filtration": {
+  "title": "Coagulation, flocculation, sedimentation and filtration",
+  "intro": "This module explains how treatment turns suspended particles into floc, settles it out, and captures remaining particles in a filter. Knowing what each stage does helps operators interpret changes in raw-water turbidity and filter performance.",
+  "keyPoints": [
+   {
+    "heading": "Coagulation and flocculation",
+    "body": "Rapid mixing distributes coagulant through incoming water so it can destabilize suspended particles. The gentler mixing that follows brings those particles into contact so they can stick together and grow into floc that settles more readily."
+   },
+   {
+    "heading": "Gravity settling",
+    "body": "In a conventional sedimentation basin, gravity pulls settleable floc to the floor as water moves across the basin. The clarified water continues toward the outlet."
+   },
+   {
+    "heading": "Turbidity",
+    "body": "Turbidity describes water cloudiness caused by suspended material. A turbidimeter measures light scattered by that material, so readings from two filters compare the cloudiness of their water."
+   },
+   {
+    "heading": "Filter head loss and backwash",
+    "body": "As a rapid gravity filter traps solids, the flow paths through the media narrow and head loss rises even at a steady filtration rate. At normal terminal head loss, backwashing releases trapped solids and carries them to waste, restoring the filter's capacity."
+   },
+   {
+    "heading": "Jar tests and coagulant dose",
+    "body": "When raw-water conditions change, a jar test compares floc growth and settling at different coagulant doses under controlled conditions. Applied dose is the mass of active coagulant added per volume of raw water when raw-water volume is the stated basis."
+   }
+  ],
+  "examTips": [
+   "Distinguish rapid mixing, which spreads coagulant, from gentle mixing, which grows floc.",
+   "Keep turbidity (cloudiness) separate from head loss (resistance to flow).",
+   "Match the volume units before calculating dose, and round only the final result."
+  ],
+  "formulaHint": "Applied dose (mg/L) = stock strength (mg/mL) × stock volume (mL) ÷ raw-water volume (L); for raw-water volumes in US gallons, use 1 gal ≈ 3.785 L."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "This module covers how chlorine demand, pH, and contact time affect disinfection. It also explains how residual monitoring helps operators assess whether disinfectant remains as water moves through the distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "The dose is the amount of chlorine applied; the residual is what remains after some of that dose reacts. If incoming water contains more chlorine-reactive material, demand rises and the residual can fall even when the applied dose stays the same."
+   },
+   {
+    "heading": "Detention time and CT",
+    "body": "Nominal detention time is basin volume divided by flow, so it decreases when more water passes through the same operating volume per minute. CT uses effective contact time, not nominal detention time, and multiplies it by the disinfectant residual."
+   },
+   {
+    "heading": "UV and distribution residual",
+    "body": "UV inactivates organisms in the reactor but does not leave a disinfectant residual. Chlorine can provide that residual in the mains, where it can decline as water travels and ages. An outlet measurement does not show how much residual remains at a distant site."
+   },
+   {
+    "heading": "Free chlorine and pH",
+    "body": "As pH rises, a smaller share of free chlorine is present as hypochlorous acid and a larger share as hypochlorite ion. Hypochlorous acid is generally the more effective disinfecting form, so an unchanged free chlorine reading can mask a change in the mix."
+   },
+   {
+    "heading": "Grab sample timing",
+    "body": "Chlorine can keep reacting after a grab sample is collected. Test promptly so the result better represents the residual at the sampling point."
+   }
+  ],
+  "examTips": [
+   "Use residual for CT and applied dose for chlorine feed calculations.",
+   "Match volume and flow units before calculating detention time.",
+   "Keep intermediate values unrounded and round the final result as requested."
+  ],
+  "formulaHint": "Nominal detention time (min) = operating volume (gal) ÷ flow (gpm); CT (mg·min/L) = residual (mg/L) × effective contact time (min); chlorine applied (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34."
+ },
+ "Corrosion control, iron, manganese and softening": {
+  "title": "Corrosion control, iron, manganese and softening",
+  "intro": "This module connects changes in water chemistry to scale, staining, and plumbing corrosion. Operators can use these clues to distinguish likely causes, explain how softening works, and calculate the daily amount of active corrosion inhibitor needed.",
+  "keyPoints": [
+   {
+    "heading": "Hardness and soap",
+    "body": "Calcium and magnesium account for most drinking-water hardness. Heating hard water can leave a white mineral scale. These ions also react with soap, so softened water typically needs less soap to produce a lather."
+   },
+   {
+    "heading": "Iron oxidation and staining",
+    "body": "Fresh well water can look clear even when it contains dissolved ferrous iron. Contact with air can oxidize the iron and produce reddish-orange solids that stain fixtures."
+   },
+   {
+    "heading": "Sodium-cycle softening",
+    "body": "A sodium-cycle resin exchanges sodium for calcium and magnesium as water passes through it. During regeneration, sodium from the salt brine displaces the accumulated hardness ions and restores the resin's ability to soften water."
+   },
+   {
+    "heading": "pH and corrosion",
+    "body": "When temperature and mineral content stay steady, a drop in finished-water pH can increase metal dissolution or destabilize protective pipe scale. Increased corrosion is a more likely concern than increased mineral precipitation or manganese oxidation, which a pH drop generally does not favor."
+   },
+   {
+    "heading": "Orthophosphate and lead",
+    "body": "Orthophosphate can help form a protective scale of low-solubility lead compounds on lead surfaces. This scale can reduce the amount of lead that dissolves into drinking water."
+   }
+  ],
+  "examTips": [
+   "Distinguish white scale on heated surfaces from reddish-orange iron staining.",
+   "For softener questions, track which ions the resin takes up during service and which ion the brine restores.",
+   "Check that the dose is stated as active ingredient, and round only the final feed-rate result."
+  ],
+  "formulaHint": "Active ingredient required (lb/day) = flow (MGD) × active ingredient dose (mg/L) × 8.34."
+ },
+ "Distribution components, mains and storage": {
+  "title": "Distribution components, mains and storage",
+  "intro": "This module covers the devices that control flow in a distribution system and the effects of main layout, elevation, and elevated storage on service. Operators use these concepts to understand which areas can stay in service during a main break, how pressure responds to demand, and how much water a main holds.",
+  "keyPoints": [
+   {
+    "heading": "Isolation and alternate supply",
+    "body": "Main line isolation valves take selected pipe sections out of service. Valve placement determines which nearby mains can remain pressurized. A loop offers an alternate supply route during isolation if the remaining route has enough capacity."
+   },
+   {
+    "heading": "Check valves and air release",
+    "body": "A discharge check valve blocks reverse flow from a pressurized header through a stopped pump. An air release valve at a main’s high point vents trapped air while the pipe stays pressurized, restoring flow area."
+   },
+   {
+    "heading": "Hydrants and fire flow",
+    "body": "A fire hydrant serves as a high-flow outlet for a controlled fire-flow test. Pressure readings during the discharge show how the system responds to the added demand."
+   },
+   {
+    "heading": "Storage elevation and pressure zones",
+    "body": "With little or no flow, pressure from an elevated tank depends on how far its water surface is above the point of use. A separate boosted zone can raise static pressure at higher elevations without changing static pressure in the original zone. Larger mains reduce friction loss during flow but do not raise static pressure."
+   },
+   {
+    "heading": "Water volume in a main",
+    "body": "A full main holds its inside cross-sectional area times its length. Use the inside diameter in feet to find the area in square feet, then convert the resulting cubic feet to gallons."
+   }
+  ],
+  "examTips": [
+   "Distinguish a valve that isolates a pipe section from one that blocks reverse flow.",
+   "If pressure is low at zero flow, look for a way to add head rather than reduce friction.",
+   "Convert inside diameter to feet before squaring it, and round only the final volume."
+  ],
+  "formulaHint": "Full-main volume (gal) = 0.785 × [inside diameter (in) ÷ 12]² × length (ft) × 7.48 gal/ft³; static head (ft) = tank water-surface elevation (ft) − point-of-use elevation (ft)."
+ },
+ "Pumping, pressure and hydraulics": {
+  "title": "Pumping, pressure and hydraulics",
+  "intro": "This module explains how elevation, tank level, and pipe friction affect pressure and flow in a distribution system. It also covers how to read pump gauges, recognize cavitation, and understand why adding a parallel pump may not double the flow.",
+  "keyPoints": [
+   {
+    "heading": "Static pressure and elevation",
+    "body": "With no flow in a connected main, the hydraulic grade is the same throughout. A higher point has less pressure head because more of the total head is elevation head. When a vented elevated tank supplies the zone at very low demand, a rise in tank water level increases pressure at a fixed point if other conditions stay the same."
+   },
+   {
+    "heading": "Pipe friction and parallel pumps",
+    "body": "At the same flow, a larger main has lower velocity and less friction head loss than a smaller main of equal length and roughness. Starting a second pump in parallel raises the combined flow and increases friction loss in the shared main. Each pump may then deliver less flow than one pump would deliver alone."
+   },
+   {
+    "heading": "Pump pressure rise",
+    "body": "Subtract suction pressure from discharge pressure to find the pump's pressure rise. When the gauge taps are at the same elevation and the pipes have the same diameter at steady flow, the difference represents the head added by the pump once converted to feet of water."
+   },
+   {
+    "heading": "Reverse flow at shutdown",
+    "body": "When a booster stops, pressure in the discharge main can drive water backward through the pump. A discharge check valve is intended to close as flow tends to reverse."
+   },
+   {
+    "heading": "Cavitation clues",
+    "body": "A falling source water level reduces available suction head. If pressure near the impeller drops low enough, vapor bubbles form and collapse, causing cavitation. Gravel-like noise and fluctuating discharge flow are common clues in this situation."
+   }
+  ],
+  "examTips": [
+   "Check whether water is flowing before accounting for friction loss.",
+   "Subtract suction pressure from discharge pressure, not the other way around.",
+   "Do not assume two parallel pumps double the flow; account for added loss in the shared main."
+  ],
+  "formulaHint": "Pressure head (ft of water) = gauge pressure (psi) × 2.31 ft of water per psi; pump pressure rise (psi) = discharge pressure (psi) − suction pressure (psi)."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "Cross-connection control keeps nonpotable liquids from flowing into drinking water piping. Operators need to recognize connections that could admit contaminants, identify what could reverse the flow, and match the protection to the hazard.",
+  "keyPoints": [
+   {
+    "heading": "Recognizing cross-connections",
+    "body": "A cross-connection is a link through which nonpotable liquid could enter potable piping. A drinking water hose submerged in a chemical solution creates that link even when no reverse flow is occurring."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backsiphonage can occur when supply pressure drops below atmospheric pressure and draws liquid through a submerged outlet. Backpressure can occur when pressure on the nonpotable side, such as pressure from a process pump, exceeds supply pressure at the connection."
+   },
+   {
+    "heading": "Air gaps",
+    "body": "An air gap physically separates the potable outlet from the receiving tank. The separation is measured vertically from the outlet to the tank's flood-level rim, not to the normal liquid surface."
+   },
+   {
+    "heading": "Protection against both mechanisms",
+    "body": "A reduced pressure principle assembly protects against backsiphonage and backpressure when a health-hazard connection must remain piped. A double check valve assembly is a testable option for a documented low-hazard connection where either mechanism is possible."
+   },
+   {
+    "heading": "Pressure vacuum breaker limits",
+    "body": "A properly installed pressure vacuum breaker protects against backsiphonage only. It can serve an irrigation branch with no backpressure potential when the assembly is not exposed to freezing."
+   }
+  ],
+  "examTips": [
+   "Distinguish a drop in supply pressure from a rise in process pressure.",
+   "Use the tank's flood-level rim, not the liquid surface, to identify an air gap.",
+   "Check both the hazard level and the possible backflow mechanisms before choosing an assembly."
+  ]
+ },
+ "Chemical feed and process control": {
+  "title": "Chemical feed and process control",
+  "intro": "This module covers how water flow, chemical strength, and raw-water quality affect chemical feed. It also explains how operators verify readings and pump output before changing the feed.",
+  "keyPoints": [
+   {
+    "heading": "Flow pacing and product strength",
+    "body": "At a fixed dose in mg/L, higher water flow requires more chemical mass per minute. At the same water flow and target active dose, a liquid product with more active ingredient per gallon requires a lower feed rate in gallons per minute."
+   },
+   {
+    "heading": "Jar tests and coagulation pH",
+    "body": "Use current raw water in jar tests to compare floc formation and settling at different coagulant doses. Alum consumes alkalinity, so increasing the dose can push pH below the range that worked in jar tests when the water has limited buffering capacity."
+   },
+   {
+    "heading": "Verify readings and pump output",
+    "body": "Check an unexpected online pH change against a fresh grab sample measured with a calibrated meter. An open-discharge pump check can miss underfeeding, so compare expected output with actual delivery at normal discharge pressure."
+   },
+   {
+    "heading": "Chlorine demand",
+    "body": "Chlorine demand is the applied dose minus the measured residual over the specified contact interval. If the verified residual falls while the verified dose and contact time stay the same, demand has increased."
+   },
+   {
+    "heading": "Dry chemical feed calculations",
+    "body": "Convert a dry chemical dose in mg/L to a daily feed rate in lb/day using the water flow in MGD and the factor 8.34. For example, 2.4 MGD at 27 mg/L requires 540.4 lb/day of dry alum when rounded to one decimal place."
+   }
+  ],
+  "examTips": [
+   "Distinguish the target dose from the amount of chemical fed per minute.",
+   "Check whether pump output was measured at normal discharge pressure.",
+   "Keep full precision until the final rounding step."
+  ],
+  "formulaHint": "Dry chemical feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; chlorine demand (mg/L) = applied dose (mg/L) − residual (mg/L) at the stated contact time."
+ },
+ "Monitoring, regulations and reporting": {
+  "title": "Monitoring, regulations and reporting",
+  "intro": "This module covers how Minnesota water operators plan compliance sampling, keep sample records, and communicate water quality information. It also explains when to contact the Minnesota Department of Health (MDH) about monitoring schedules, missed samples, or collection problems.",
+  "keyPoints": [
+   {
+    "heading": "MDH oversight and missed monitoring",
+    "body": "MDH oversees public drinking water compliance in Minnesota and is the contact for questions about sampling schedules. Document any missed monitoring and ask MDH what reporting and follow-up are required. A late sample does not show that monitoring occurred within the assigned period."
+   },
+   {
+    "heading": "Annual customer report",
+    "body": "The Consumer Confidence Report is a community water system’s annual water quality report to its customers. It summarizes drinking water quality and identifies detected contaminants."
+   },
+   {
+    "heading": "Sample custody",
+    "body": "The chain-of-custody record tracks who held a compliance sample from collection through laboratory receipt. It also records when custody changed hands."
+   },
+   {
+    "heading": "Distribution sampling",
+    "body": "Use the current sample siting plan to select taps that represent water quality across the distribution system. If monitoring instructions require a chlorine residual with a routine coliform sample, record the residual measured at that same tap when the sample was collected."
+   },
+   {
+    "heading": "First-draw sampling deviations",
+    "body": "Using a tap during the required stagnation period can affect lead and copper results from a first-draw sample. Document the deviation and consult MDH on how to handle the sample."
+   }
+  ],
+  "examTips": [
+   "Distinguish the customer-facing Consumer Confidence Report from the chain-of-custody record.",
+   "Use the siting plan to identify the tap and match any required chlorine residual to the sample’s location and collection time.",
+   "For missed monitoring or a stagnation deviation, choose documentation and MDH consultation rather than assuming the sample meets requirements."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers how sample handling, field measurements, and laboratory checks affect drinking water test results. Operators use these concepts to judge whether a result reflects the water itself or an issue with sampling or analysis.",
+  "keyPoints": [
+   {
+    "heading": "Sample integrity and tracking",
+    "body": "Sodium thiosulfate in a coliform sample bottle neutralizes residual chlorine that could otherwise injure or kill bacteria after collection. The chain-of-custody form records who released and received each sample and when the handoff occurred."
+   },
+   {
+    "heading": "Chlorine residual and turbidity",
+    "body": "Free chlorine can react with substances in the sample, so a prompt test at the collection site best reflects the residual there. Bubbles in a turbidity cell scatter light and can make the reading falsely high."
+   },
+   {
+    "heading": "pH calibration",
+    "body": "For a two-point calibration, choose the closest available fresh buffer below the expected sample pH and the closest one above it. For an expected pH of 8.4, buffers at pH 7 and pH 10 provide the closest bracket among the listed standards."
+   },
+   {
+    "heading": "Blanks and duplicates",
+    "body": "Excess color in an iron-free reagent blank points first to possible contamination from reagents or glassware. Close agreement between duplicate portions of a well-mixed sample shows good precision, but both results can still share the same bias."
+   },
+   {
+    "heading": "Percent removal",
+    "body": "Percent removal compares the drop in concentration with the concentration before treatment, not the concentration after treatment. A decrease in iron from 1.80 mg/L to 0.27 mg/L represents 85.0 percent removal."
+   }
+  ],
+  "examTips": [
+   "If turbidity falls as visible bubbles clear, suspect light scattering by the bubbles.",
+   "Use blanks to spot background interference and duplicates to judge repeatability.",
+   "Keep full precision during a percent-removal calculation and round only the final result."
+  ],
+  "formulaHint": "Percent removal = [(before-treatment concentration − after-treatment concentration) ÷ before-treatment concentration] × 100; use the same units for both concentrations (mg/L in the iron example)."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical hazards, safe walkways, near-miss reporting, hazardous energy, confined spaces, and alarm response. Recognizing these risks helps operators prevent injuries during routine rounds, maintenance, and emergencies.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazards and eyewash access",
+    "body": "Use the product's safety data sheet (SDS) to identify splash hazards and recommended personal protective equipment. Keep eyewash stations unobstructed so workers can reach them promptly, even if a splash makes it hard to see."
+   },
+   {
+    "heading": "Housekeeping and near misses",
+    "body": "Remove trip hazards from walkways rather than just marking them. Report events that could have caused injury as near misses, even when no one was hurt, so the utility can identify and correct hazards."
+   },
+   {
+    "heading": "Electrical and hydraulic energy",
+    "body": "Electrical lockout prevents motor startup but does not isolate a pump from a pressurized header or relieve trapped pressure. Before a pump casing is opened, verify that the pump is isolated and trapped pressure has been relieved."
+   },
+   {
+    "heading": "Confined-space rescue readiness",
+    "body": "Acceptable pre-entry air readings do not replace rescue arrangements for a permit-required confined space. Postpone entry if the designated rescue service is unavailable."
+   },
+   {
+    "heading": "Chlorine alarm response",
+    "body": "Treat a chlorine detector alarm as actionable even when no release is visible. Stay clear and initiate the site's emergency response rather than opening the door or entering to investigate."
+   }
+  ],
+  "examTips": [
+   "Favor removing a walkway hazard over marking it.",
+   "Check for pressure hazards separately from electrical lockout.",
+   "Check rescue availability separately from air readings."
+  ]
+ }
+}

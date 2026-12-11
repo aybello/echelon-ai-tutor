@@ -1,0 +1,279 @@
+{
+ "Delaware licensing and endorsements": {
+  "title": "Delaware licensing and endorsements",
+  "intro": "This module covers who issues Delaware public water system operator licenses and which duties the base license covers. It also explains the licensing period, how continuing education is counted, and when an operator can apply through reciprocity.",
+  "keyPoints": [
+   {
+    "heading": "Licensing and exams",
+    "body": "The Delaware Division of Public Health, part of the Department of Health and Social Services, issues public water system operator licenses. The operator licensing Advisory Council writes and scores the exams and recommends candidates for licensure."
+   },
+   {
+    "heading": "Base-license duties",
+    "body": "The base license covers hypochlorination, including the use of liquid sodium hypochlorite. It also covers distribution operation and maintenance for systems rated below 500 gpm at 20 psi."
+   },
+   {
+    "heading": "License period and education",
+    "body": "Delaware uses a two-year licensing period for public water system operators. For continuing education, one CEU equals 10 educational contact hours."
+   },
+   {
+    "heading": "Reciprocity versus renewal",
+    "body": "An operator with an equivalent license from another state can apply for Delaware licensure through reciprocity. Renewal is the process for keeping an existing Delaware license current."
+   }
+  ],
+  "examTips": [
+   "Separate the license issuer from the council that handles exams.",
+   "Look for liquid hypochlorite and check distribution ratings against the flow limit at 20 psi.",
+   "Choose reciprocity for an equivalent out-of-state license and renewal for an existing Delaware license."
+  ],
+  "formulaHint": "Educational contact hours = CEUs × 10 contact hours per CEU."
+ },
+ "Disinfection endorsement": {
+  "title": "Disinfection endorsement",
+  "intro": "This module covers chlorine demand, residual, and the effects of pH and hypochlorite storage on disinfection. It also explains how to calculate a chlorine feed rate, verify cylinder use, and recognize how chlorine gas equipment and alarms are meant to work.",
+  "keyPoints": [
+   {
+    "heading": "Demand and residual",
+    "body": "Chlorine demand over a given contact time is the applied dose minus the total residual. Total residual includes both free and combined chlorine. With equal doses and contact times, a lower total residual means greater demand."
+   },
+   {
+    "heading": "Hypochlorite form and strength",
+    "body": "Sodium hypochlorite is usually supplied as a liquid, while calcium hypochlorite is usually supplied as a dry solid. Sodium hypochlorite loses strength during storage, and warmth speeds that loss. A pump can deliver the expected liquid volume while feeding less available chlorine."
+   },
+   {
+    "heading": "pH and free chlorine",
+    "body": "Free chlorine includes hypochlorous acid and hypochlorite ion. As pH rises, a smaller share is present as hypochlorous acid, the more effective disinfecting form. The same free chlorine reading at a higher pH therefore does not imply the same disinfecting effectiveness."
+   },
+   {
+    "heading": "Gas alarms and vacuum loss",
+    "body": "Treat a chlorine gas detector alarm as a possible release: stay clear and activate the emergency response plan rather than entering to investigate. A vacuum-operated regulator is designed to close its gas inlet when vacuum is lost."
+   },
+   {
+    "heading": "Checking cylinder use",
+    "body": "If no cylinders were changed, the drop in cylinder scale weight measures the pounds of chlorine withdrawn. Use that weight change to check the recorded feed total; cylinder pressure varies with temperature and is not a reliable measure of mass used."
+   }
+  ],
+  "examTips": [
+   "Use total residual, not free residual alone, to calculate chlorine demand.",
+   "If pump output and water demand are unchanged but residual drops, consider loss of hypochlorite strength.",
+   "Add demand and target residual before converting the dose to lb/day, and round only the final result."
+  ],
+  "formulaHint": "Demand (mg/L) = dose − total residual, both in mg/L; chlorine feed (lb/day) = flow (MGD) × [demand + target residual (both in mg/L)] × 8.34."
+ },
+ "Chemical feed endorsement": {
+  "title": "Chemical feed endorsement",
+  "intro": "This module covers what common treatment chemicals do, how feed rates relate to plant flow, and how to recognize chemical compatibility and containment concerns. These concepts help operators match each chemical to its purpose and maintain the intended dose as flow changes.",
+  "keyPoints": [
+   {
+    "heading": "pH and alkalinity",
+    "body": "pH indicates how acidic or basic water is, while alkalinity describes how much acid the water can neutralize. Waters with the same pH can have different alkalinities."
+   },
+   {
+    "heading": "Compatibility and containment",
+    "body": "Check the chemical supplier’s safety data sheet (SDS) for incompatible materials and conditions to avoid. A berm around a tank provides secondary containment by holding leaked liquid and limiting its spread."
+   },
+   {
+    "heading": "Dose and feed rate",
+    "body": "At a fixed target dose and solution strength, the metering pump must deliver more solution per minute as plant flow rises. For a dry product such as soda ash, plant flow and product dose determine how many pounds of product are fed each day."
+   },
+   {
+    "heading": "Lead and manganese control",
+    "body": "Orthophosphate helps form and maintain protective scales inside plumbing, limiting lead release. Potassium permanganate oxidizes dissolved manganese so it can form solid particles that filters can capture."
+   },
+   {
+    "heading": "Fluoridation",
+    "body": "Fluoridation adjusts the fluoride level to help prevent tooth decay. Its purpose is different from disinfection."
+   }
+  ],
+  "examTips": [
+   "Use alkalinity, not pH alone, to compare acid-neutralizing capacity.",
+   "Distinguish a dose in mg/L from a feed rate in lb/day.",
+   "Use the stated product dose and round only the final result."
+  ],
+  "formulaHint": "Dry chemical feed (lb/day) = plant flow (MGD) × product dose (mg/L) × 8.34."
+ },
+ "Filtration endorsement": {
+  "title": "Filtration endorsement",
+  "intro": "This module covers how media beds, activated carbon, reverse osmosis, and ion exchange remove different contaminants. Knowing what each process removes helps operators interpret changes in head loss and treated-water hardness and calculate the loading on filters in service.",
+  "keyPoints": [
+   {
+    "heading": "Rapid sand head loss",
+    "body": "As suspended solids collect in a rapid sand bed, they restrict the spaces between media grains. If flow stays constant, the bed needs more head to pass the same amount of water, so head loss rises."
+   },
+   {
+    "heading": "Slow sand and greensand",
+    "body": "The biologically active surface layer on a mature slow sand filter is a normal part of treatment. Greensand treatment supports oxidation of dissolved manganese into solid particles that the bed can capture."
+   },
+   {
+    "heading": "Activated carbon",
+    "body": "Granular activated carbon has a large internal surface area where dissolved taste-and-odor compounds can adsorb. Water can look clear and still contain compounds that affect its taste or smell."
+   },
+   {
+    "heading": "RO concentrate and pretreatment",
+    "body": "The concentrate stream carries most of the salts rejected by the membrane to the reject outlet. An upstream cartridge filter catches fine suspended particles that could foul membrane channels; it does not remove dissolved salts."
+   },
+   {
+    "heading": "Softener capacity",
+    "body": "Sodium-cycle resin exchanges sodium for calcium and magnesium. As those hardness minerals occupy more exchange sites, hardness can rise in the treated water even when incoming hardness stays steady."
+   }
+  ],
+  "examTips": [
+   "When head loss rises, check whether flow stayed constant before interpreting the change.",
+   "Distinguish suspended particles caught by a cartridge from dissolved salts rejected by an RO membrane.",
+   "For equally loaded filters, count only the beds in service and round only the final rate."
+  ],
+  "formulaHint": "Filtration rate (gpm/sq ft) = total flow through equally loaded operating filters (gpm) ÷ combined operating bed area (sq ft); rectangular bed area = width (ft) × length (ft)."
+ },
+ "Surface water operations (coagulation to sedimentation)": {
+  "title": "Surface water operations (coagulation to sedimentation)",
+  "intro": "This module follows suspended particles from coagulant addition through floc growth and settling. Knowing what each stage does helps operators compare coagulant doses and recognize when more suspended material is reaching the filters.",
+  "keyPoints": [
+   {
+    "heading": "Rapid mix and flocculation",
+    "body": "Rapid mixing spreads the coagulant through the incoming water so it can contact suspended particles. Flocculation uses gentler mixing to bring small clusters into contact and grow them into floc large enough to settle."
+   },
+   {
+    "heading": "Settling and sludge collection",
+    "body": "Gravity carries most well-formed floc to the basin floor. Sludge collection equipment moves the settled solids toward the withdrawal point."
+   },
+   {
+    "heading": "Basin outlets and turbidity",
+    "body": "Outlet weirs collect clarified water near the surface and spread the withdrawal across the outlet. Higher-than-usual settled-water turbidity signals that more light-scattering material is headed to the filters."
+   },
+   {
+    "heading": "Jar testing",
+    "body": "Jar tests model coagulation, flocculation, and settling on a bench scale. When raw water changes, comparing several coagulant doses helps the operator evaluate treatment results before adjusting the plant feed."
+   },
+   {
+    "heading": "Dry alum feed rate",
+    "body": "Use the treated flow and the dry alum dose to calculate the pounds of alum needed per day. For example, 2.4 MGD at 28 mg/L requires 560.4 lb/day when rounded to one decimal place."
+   }
+  ],
+  "examTips": [
+   "Distinguish rapid mixing, which spreads coagulant, from gentle mixing, which grows floc.",
+   "Look for settled-water turbidity when asked what indicates solids carryover to the filters.",
+   "Keep intermediate values unrounded and round the final feed rate as directed."
+  ],
+  "formulaHint": "Dry alum feed rate (lb/day) = flow (MGD) × dry alum dose (mg/L) × 8.34."
+ },
+ "Other specified treatment (aeration, dechlorination, membranes)": {
+  "title": "Other specified treatment (aeration, dechlorination, membranes)",
+  "intro": "Aeration removes some dissolved gases, dechlorination protects chlorine-sensitive equipment, and membranes separate water from particles or dissolved salts. Operators need to know which water-quality changes to expect and which measurements directly verify treatment performance.",
+  "keyPoints": [
+   {
+    "heading": "Gas transfer in packed towers",
+    "body": "Aeration can reduce rotten-egg odor by moving dissolved hydrogen sulfide from the water into the air. In a countercurrent packed tower, water descends through the packing while air rises through it."
+   },
+   {
+    "heading": "Carbon dioxide, pH, and alkalinity",
+    "body": "Stripping dissolved carbon dioxide reduces carbonic acid and raises pH. Total alkalinity changes little if no chemicals are added and mineral precipitation is negligible."
+   },
+   {
+    "heading": "Dechlorination before reverse osmosis",
+    "body": "Sodium bisulfite consumes residual chlorine before it reaches chlorine-sensitive reverse osmosis membranes. A chlorine residual test on the dechlorinated water directly measures how much chlorine remains."
+   },
+   {
+    "heading": "Reverse osmosis streams",
+    "body": "Permeate is the water that crosses the membrane. Salts rejected by the membrane stay on the feed side and leave primarily in the concentrate stream."
+   },
+   {
+    "heading": "Ultrafiltration and turbidity",
+    "body": "An intact ultrafiltration membrane retains fine suspended particles that scatter light. As a result, the filtered water should have lower turbidity than the feed."
+   }
+  ],
+  "examTips": [
+   "Trace both flows through the packing: countercurrent means opposite directions.",
+   "Distinguish pH from alkalinity: removing carbon dioxide can raise one without appreciably changing the other.",
+   "To verify dechlorination, choose the measurement that directly reports remaining chlorine."
+  ]
+ },
+ "Water quality, sampling and regulations": {
+  "title": "Water quality, sampling and regulations",
+  "intro": "This module covers Delaware operator licensing, public water system classification, and common water quality measurements. Operators need to know what each measurement tells them, how sample handling can affect a result, and which concerns are health-related rather than aesthetic.",
+  "keyPoints": [
+   {
+    "heading": "Licensing and renewal",
+    "body": "The Delaware Division of Public Health issues public water system operator licenses. The Advisory Council prepares and grades exams and recommends applicants for licensure, but does not issue licenses. Renewal requires approved continuing education; routine job duties do not count in its place."
+   },
+   {
+    "heading": "Public water system classification",
+    "body": "A system that regularly supplies the same group of people but has no year-round residents is non-transient non-community. A workplace serving the same employees year-round illustrates this distinction: the users are regulars, not residents."
+   },
+   {
+    "heading": "Raw-water turbidity",
+    "body": "Turbidity indicates cloudiness by measuring light scattered by suspended material. Raw-water turbidity readings can show how source-water clarity changes after a storm."
+   },
+   {
+    "heading": "Chlorine residual sampling",
+    "body": "Chlorine residual can change after collection as chlorine reacts or decays. Measuring it promptly at the tap gives a better indication of the residual at collection than testing after storage or transport."
+   },
+   {
+    "heading": "Nitrate and iron",
+    "body": "Elevated nitrate can cause methemoglobinemia in infants, reducing the blood's ability to carry oxygen. The federal secondary standard for iron addresses aesthetic effects such as staining, discoloration, and metallic taste."
+   }
+  ],
+  "examTips": [
+   "Distinguish the agency that issues licenses from the council that handles exams and recommendations.",
+   "Classify a system by whether it serves residents or regularly serves the same nonresidents.",
+   "Match cloudiness to turbidity, reduced oxygen delivery in infants to nitrate, and orange staining to iron."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical hazards, equipment servicing, confined spaces, and common causes of slips and lifting injuries. It helps operators recognize when to restrict access, defer work, or leave an emergency to designated responders.",
+  "keyPoints": [
+   {
+    "heading": "Chemical information and storage",
+    "body": "Use the product’s safety data sheet (SDS) to check exposure hazards and first-aid guidance. Store pH adjustment acids apart from sodium hypochlorite so spills cannot mix. Contact between the two can release chlorine gas."
+   },
+   {
+    "heading": "Hazardous energy isolation",
+    "body": "Stopping a pump at the panel or changing its control mode does not isolate hazardous energy. Use the equipment’s lockout/tagout procedure before servicing that requires removing a guard."
+   },
+   {
+    "heading": "Slips and lifting strain",
+    "body": "Polymer on a damp floor can make the surface extremely slippery, so keep foot traffic out while cleanup is arranged. When turning with a load, pivot your feet instead of twisting your torso. Hold the load close to reduce strain on your lower back."
+   },
+   {
+    "heading": "Permit-required spaces",
+    "body": "An open cover and no unusual odor do not show that a vault’s atmosphere is safe. Stay out of a permit-required confined space until its entry requirements are met."
+   },
+   {
+    "heading": "Chlorine alarms",
+    "body": "Treat a chlorine alarm as a possible hazardous release. If you have no assigned emergency response role, move clear of the affected area and notify designated responders rather than investigating."
+   }
+  ],
+  "examTips": [
+   "For a chemical splash, look for the product-specific SDS.",
+   "Distinguish a stop command from actual energy isolation.",
+   "Do not mistake an open cover or lack of odor for clearance to enter."
+  ]
+ },
+ "Treatment math": {
+  "title": "Treatment math",
+  "intro": "This module covers how to convert between chemical dose and daily chemical use. Operators use these calculations to estimate how many pounds a dose requires or to determine the applied dose from feed records and treated flow.",
+  "keyPoints": [
+   {
+    "heading": "Calculate daily chemical use",
+    "body": "Multiply flow in million gallons per day (MGD) by dose in milligrams per liter (mg/L), then multiply by 8.34. The result is the chemical feed rate in pounds per day (lb/day)."
+   },
+   {
+    "heading": "Find the applied dose",
+    "body": "Divide the feed rate in lb/day by the product of treated flow in MGD and 8.34. Keep both flow and 8.34 in the denominator to obtain a dose in mg/L."
+   },
+   {
+    "heading": "Match the chemical basis",
+    "body": "A dose stated on a dry-product basis gives a feed rate in pounds of dry product per day. A feed rate stated in pounds of active chemical per day gives a dose on an active-chemical basis."
+   },
+   {
+    "heading": "Round only at the end",
+    "body": "Keep intermediate values unrounded so rounding does not shift the final answer. Report the result to the requested number of decimal places and include the units."
+   }
+  ],
+  "examTips": [
+   "Use the requested answer units to decide whether to solve for feed rate or dose.",
+   "When calculating dose, enter flow times 8.34 in parentheses.",
+   "Check whether the given quantity refers to dry product or active chemical."
+  ],
+  "formulaHint": "Feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = feed rate (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}
