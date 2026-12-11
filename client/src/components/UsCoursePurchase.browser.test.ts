@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser } from "@playwright/test";
 import { build } from "esbuild";
+import { existsSync } from "node:fs";
 let browser: Browser;
 let script: string;
 beforeAll(async () => {
@@ -8,7 +9,8 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import Purchase from './client/src/components/UsCoursePurchase';
-      createRoot(document.getElementById('root')).render(<Purchase courseKey={window.__key} />);` },
+      function Harness(){React.useEffect(()=>{window.__rendered=true},[]);return <Purchase courseKey={window.__key} />;}
+      createRoot(document.getElementById('root')).render(<Harness />);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "offline-checkout", setup(builder) {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
@@ -20,7 +22,7 @@ beforeAll(async () => {
     } }],
   });
   script = result.outputFiles[0].text;
-  browser = await chromium.launch({ headless: true, executablePath: "/usr/bin/chromium" });
+  browser = await chromium.launch({ headless: true, executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
@@ -65,6 +67,6 @@ describe("US native purchase control", () => {
   });
   it("never renders a buy control for a held bank", async () => {
     const page = await mount(390, "tx-water-a");
-    try { expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }
+    try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }
   });
 });
