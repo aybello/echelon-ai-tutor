@@ -8,7 +8,7 @@
 
 import type Stripe from "stripe";
 import { stripe } from "./stripe";
-import { CATALOGUE_VERSION, getGraduatedStripeTiers } from "../../shared/pricingCatalogue";
+import { CATALOGUE_VERSION, getGraduatedStripeTiers, type GraduatedBand } from "../../shared/pricingCatalogue";
 import { type TeamStreamTier, TEAM_STREAM_TIER_LABELS } from "../../shared/teamPricing";
 
 export function buildLookupKey(
@@ -25,8 +25,9 @@ export function buildLookupKey(
 
 export function buildGraduatedTiers(
   listPriceCents: number,
+  bands?: readonly GraduatedBand[],
 ): Array<{ up_to: number | "inf"; unit_amount: number }> {
-  return getGraduatedStripeTiers(listPriceCents);
+  return getGraduatedStripeTiers(listPriceCents, bands);
 }
 
 const cachedPriceIds = new Map<string, string>();
@@ -45,6 +46,7 @@ export async function getOrCreateTeamAnnualPrice(
   tier: TeamStreamTier,
   listPriceCents: number,
   currency: "cad" | "usd" = "cad",
+  bands?: readonly GraduatedBand[],
 ): Promise<string> {
   const lookupKey = buildLookupKey(tier, listPriceCents, CATALOGUE_VERSION, currency);
   const cached = cachedPriceIds.get(lookupKey);
@@ -56,7 +58,7 @@ export async function getOrCreateTeamAnnualPrice(
     return existing.data[0].id;
   }
 
-  const tiers = buildGraduatedTiers(listPriceCents) as unknown as Stripe.PriceCreateParams.Tier[];
+  const tiers = buildGraduatedTiers(listPriceCents, bands) as unknown as Stripe.PriceCreateParams.Tier[];
   try {
     const price = await stripe.prices.create({
       currency,

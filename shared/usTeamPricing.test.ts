@@ -1,14 +1,17 @@
 import { describe, it, expect } from "vitest";
 import {
   US_TEAM_BASE_PRICE_USD,
+  US_TEAM_VOLUME_BANDS,
   getUsTeamBasePriceUsdCents,
   getUsTeamTotalPriceUsdCents,
   getUsTeamEffectiveSeatPriceUsdCents,
   getTeamTotalPriceCents,
   getTeamBasePriceCents,
+  getTeamEffectiveDiscountPct,
   formatTeamPriceUSD,
   teamRegionCurrency,
   teamRegionExamFamily,
+  teamBandsForRegion,
   isTeamRegion,
   isCanadianTeamRegion,
   TEAM_REGION_VALUES,
@@ -16,32 +19,44 @@ import {
 } from "./teamPricing";
 
 describe("US team pricing (USD)", () => {
-  it("prices one stream at US$449 and all streams at US$549 per operator", () => {
+  it("prices one stream at US$449 and all streams at US$749 (widened gap)", () => {
     expect(getUsTeamBasePriceUsdCents("stream-water")).toBe(44900);
     expect(getUsTeamBasePriceUsdCents("stream-wastewater")).toBe(44900);
     expect(getUsTeamBasePriceUsdCents("stream-water-dist")).toBe(44900);
     expect(getUsTeamBasePriceUsdCents("stream-wastewater-coll")).toBe(44900);
-    expect(getUsTeamBasePriceUsdCents("all-access")).toBe(54900);
+    expect(getUsTeamBasePriceUsdCents("all-access")).toBe(74900);
   });
 
-  it("applies the same graduated volume bands as the CAD ladder", () => {
-    // Same numeric base → identical graduated totals; only the currency differs.
-    for (const seats of [1, 9, 10, 24, 25, 49, 50, 120]) {
-      expect(getUsTeamTotalPriceUsdCents("all-access", seats)).toBe(
-        getTeamTotalPriceCents("ontario", "all-access", seats),
-      );
-    }
+  it("applies deeper enterprise volume bands (25% marginal at 100+, 30% at 250+)", () => {
+    expect(US_TEAM_VOLUME_BANDS.map(b => b.rate)).toEqual([0, 0.10, 0.15, 0.20, 0.25, 0.30]);
+    // Graduated (non-retroactive): the blended discount rises with order size.
+    expect(getTeamEffectiveDiscountPct("united-states", "all-access", 1)).toBe(0);
+    const d60 = getTeamEffectiveDiscountPct("united-states", "all-access", 60);
+    const d120 = getTeamEffectiveDiscountPct("united-states", "all-access", 120);
+    const d300 = getTeamEffectiveDiscountPct("united-states", "all-access", 300);
+    expect(d60).toBeLessThan(d120);
+    expect(d120).toBeLessThan(d300);
+    // The deeper US bands beat the national ladder for the same large order.
+    expect(d300).toBeGreaterThan(getTeamEffectiveDiscountPct("ontario", "all-access", 300));
   });
 
   it("gives a discounted effective seat price above the volume thresholds", () => {
     const list = getUsTeamBasePriceUsdCents("stream-water");
-    expect(getUsTeamEffectiveSeatPriceUsdCents("stream-water", 1)).toBe(list); // no discount
-    expect(getUsTeamEffectiveSeatPriceUsdCents("stream-water", 60)).toBeLessThan(list); // volume discount
+    expect(getUsTeamEffectiveSeatPriceUsdCents("stream-water", 1)).toBe(list);
+    expect(getUsTeamEffectiveSeatPriceUsdCents("stream-water", 120)).toBeLessThan(list);
+  });
+
+  it("matches the region-aware total via the United States region", () => {
+    for (const seats of [2, 9, 10, 60, 120, 300]) {
+      expect(getTeamTotalPriceCents("united-states", "all-access", seats)).toBe(
+        getUsTeamTotalPriceUsdCents("all-access", seats),
+      );
+    }
   });
 
   it("formats USD team amounts", () => {
     expect(formatTeamPriceUSD(44900)).toBe("US$449");
-    expect(formatTeamPriceUSD(54900)).toBe("US$549");
+    expect(formatTeamPriceUSD(74900)).toBe("US$749");
   });
 
   it("covers every stream tier", () => {
@@ -66,13 +81,17 @@ describe("United States team region", () => {
     expect(teamRegionExamFamily("nova-scotia")).toBe("western");
   });
 
-  it("prices US team base at the same $449/$549 figures", () => {
+  it("prices US team base at $449 one-stream / $749 all-streams", () => {
     expect(getTeamBasePriceCents("united-states", "stream-water")).toBe(44900);
-    expect(getTeamBasePriceCents("united-states", "all-access")).toBe(54900);
+    expect(getTeamBasePriceCents("united-states", "all-access")).toBe(74900);
+  });
+
+  it("uses deeper bands only for the US region", () => {
+    expect(teamBandsForRegion("united-states")).toBe(US_TEAM_VOLUME_BANDS);
+    expect(teamBandsForRegion("ontario").map(b => b.rate)).toEqual([0, 0.10, 0.15, 0.20]);
   });
 
   it("is excluded from the public (Canadian) team region UI set", () => {
-    // Valid as a region, but not offered in the client selector while held.
     expect(TEAM_REGION_VALUES).toContain("united-states");
     expect(CANADIAN_TEAM_REGION_VALUES).not.toContain("united-states");
     expect(isCanadianTeamRegion("united-states")).toBe(false);

@@ -366,6 +366,10 @@ export interface EchelonBundle {
   shortName: string;
   description: string;
   priceCAD: number; // cents
+  /** Native sale currency; omitted means "cad". US path bundles set "usd". */
+  currency?: "cad" | "usd";
+  /** USD price in cents, set only for currency: "usd" bundles. */
+  priceUSD?: number;
   examTypes: string[];
   badge?: string;
   highlight?: boolean;
@@ -449,6 +453,64 @@ export const US_STATE_PRODUCTS: EchelonProduct[] = US_STATE_PRACTICE_BANKS.map((
   } satisfies EchelonProduct;
 });
 
+// ── US individual "certification path" bundles (USD) ──────────────────────────
+//
+// Where a state publishes a true level ladder, an operator can buy the whole
+// path at a discount instead of one level at a time. These are curated per
+// state ladder (not auto-generated) so a bundle only ever groups genuine
+// consecutive levels of the same credential — never different exam types.
+// Priced at 25% off the sum of member USD prices, rounded to a whole dollar.
+// Held like the banks: not in ALL_PRODUCTS, so not purchasable until released.
+const US_PATH_DISCOUNT = 0.25;
+
+const US_PATH_BUNDLE_DEFS: ReadonlyArray<{ key: string; shortName: string; name: string; members: readonly string[] }> = [
+  {
+    key: "us-path-tx-water",
+    shortName: "TX Water (A–C)",
+    name: "Texas Public Water System Operator — Full Path (Class C → A)",
+    members: ["tx-water-c", "tx-water-b", "tx-water-a"],
+  },
+  {
+    key: "us-path-tx-wastewater",
+    shortName: "TX Wastewater (A–D)",
+    name: "Texas Wastewater Treatment — Full Path (Class D → A)",
+    members: ["tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a"],
+  },
+  {
+    key: "us-path-tx-wastewater-collection",
+    shortName: "TX Collection (I–III)",
+    name: "Texas Wastewater Collection — Full Path (Class I → III)",
+    members: ["tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii"],
+  },
+  {
+    key: "us-path-tx-water-distribution",
+    shortName: "TX Distribution (B–C)",
+    name: "Texas Water Distribution — Full Path (Class C → B)",
+    members: ["tx-water-c-distribution", "tx-water-b-distribution"],
+  },
+];
+
+export const US_STATE_BUNDLES: EchelonBundle[] = US_PATH_BUNDLE_DEFS.map((def) => {
+  const sum = def.members.reduce((total, key) => {
+    const price = usStateUsdPriceCents(key);
+    if (price == null) throw new Error(`US path bundle ${def.key} references unknown bank ${key}`);
+    return total + price;
+  }, 0);
+  const priceUSD = Math.round((sum * (1 - US_PATH_DISCOUNT)) / 100) * 100;
+  const savings = sum - priceUSD;
+  return {
+    key: def.key,
+    shortName: def.shortName,
+    name: def.name,
+    description: `All ${def.members.length} levels of this credential in one pass — save US$${(savings / 100).toFixed(0)} versus buying each level separately. Original practice questions with worked solutions; independent preparation, not endorsed by any state agency.`,
+    currency: "usd",
+    priceUSD,
+    priceCAD: priceUSD, // defensive mirror; sale currency is USD (see `currency`)
+    examTypes: [...def.members],
+    badge: "Save 25%",
+  } satisfies EchelonBundle;
+});
+
 /** Native sale currency for a product; the Canadian catalogue defaults to CAD. */
 export function productCurrency(product: Pick<EchelonProduct, "currency">): "cad" | "usd" {
   return product.currency ?? "cad";
@@ -469,6 +531,7 @@ export function getProductByKey(key: string): EchelonProduct | EchelonBundle | u
   return (
     INDIVIDUAL_PRODUCTS.find(p => p.key === key) ??
     US_STATE_PRODUCTS.find(p => p.key === key) ??
+    US_STATE_BUNDLES.find(b => b.key === key) ??
     BUNDLES.find(b => b.key === key)
   );
 }

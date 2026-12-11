@@ -20,6 +20,7 @@ import {
   getTeamBasePriceCents,
   getTeamTotalPriceCents,
   teamRegionCurrency,
+  teamBandsForRegion,
   TEAM_STREAM_TIER_LABELS as SHARED_TIER_LABELS,
 } from "../../shared/teamPricing";
 import { CATALOGUE_VERSION } from "../../shared/pricingCatalogue";
@@ -588,7 +589,9 @@ export const stripeRouter = router({
       orgName: z.string().min(2).max(200),
       province: z.enum(["ontario", "western", "nova-scotia", "united-states"]),
       tier: z.enum(["stream-water", "stream-wastewater", "stream-water-dist", "stream-wastewater-coll", "all-access"]).default("all-access"),
-      seats: z.number().int().min(5).max(500),
+      // Floor is 2 to allow US micro-teams; Canadian regions keep the 5-seat
+      // minimum, enforced in the handler below.
+      seats: z.number().int().min(2).max(500),
       managerEmail: z.string().email(),
       analyticsContext: z.object({
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
@@ -612,15 +615,24 @@ export const stripeRouter = router({
           message: US_TEAM_COMMERCE_HOLD_MESSAGE,
         });
       }
+      // Canadian regions keep the 5-seat minimum; only US micro-teams go to 2.
+      if (input.province !== "united-states" && input.seats < 5) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Annual Teams plans require 5 to 500 operator licences.",
+        });
+      }
       const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
 
-      // Charge currency follows the team region (USD for US, CAD otherwise).
+      // Charge currency and volume bands follow the team region (USD + deeper
+      // enterprise bands for US; CAD + national bands otherwise).
       const teamCurrency = teamRegionCurrency(input.province);
       // Graduated volume pricing: Stripe applies the band arithmetic itself
       const priceId = await getOrCreateTeamAnnualPrice(
         input.tier as TeamStreamTier,
         getTeamBasePriceCents(input.province, input.tier as TeamStreamTier),
         teamCurrency,
+        teamBandsForRegion(input.province),
       );
 
       const expectedTotalCents = getTeamTotalPriceCents(
