@@ -68,4 +68,13 @@ describe("recordPurchaseWithConfirmation", () => {
       payload: expect.stringContaining('"paymentCurrency":"usd"'),
     }));
   });
+  it("queues native USD state receipts with their exact course links in the purchase transaction", async () => {
+    const inserted: Array<{ table: unknown; value: any }> = [];
+    const db = { transaction: async (work: any) => work({ insert: (table: unknown) => ({ values: async (value: any) => { inserted.push({ table, value }); } }) }) } as never;
+    await recordPurchaseWithConfirmation(db, { email: "buyer@echelon.test", productKey: "tx-water-c-distribution", productName: "Texas Class C", amountCAD: 12900, paymentCurrency: "usd", stripeSessionId: "cs_us_atomic" });
+    expect(inserted.map(row => row.table)).toEqual([purchases, purchaseEmailOutbox]);
+    expect(inserted[0].value).not.toHaveProperty("paymentCurrency");
+    expect(JSON.parse(inserted[1].value.payload)).toMatchObject({ paymentCurrency: "usd", amountCAD: 12900, quizPath: "/us/practice/tx-water-c-distribution", mockPath: "/us/mock/tx-water-c-distribution" });
+  });
+
 });

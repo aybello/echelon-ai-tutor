@@ -1,3 +1,4 @@
+import QuizGate from "@/components/QuizGate";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
 import QuizModeBar from "@/components/QuizModeBar";
@@ -123,11 +124,15 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
       isFreePreview={!session.trialUnlocked}
       freeLimit={session.sessionSize}
       gate={session.trialDone && !session.trialUnlocked ? (
-        <div role="status" style={{ padding: 24, background: "#0F172A", color: "white" }}>
-          <h2>Free preview complete</h2>
-          <p>Full {bank.stateName} course-pass sales are not available yet. No other state or Canadian pass unlocks this course.</p>
-          <a href={state ? `/us/states/${state.slug}` : "/us/courses"}>Back to {state ? `${state.name} preparation` : "US practice banks"}</a>
-        </div>
+        <QuizGate
+          questionsAnswered={session.history.length}
+          productKey={course.productKey}
+          examType={courseKey}
+          history={session.history}
+          onUnlocked={() => {}}
+          onDismiss={session.resetSession}
+          backPath={state ? `/us/states/${state.slug}` : "/us/courses"}
+        />
       ) : undefined}
     />
   );

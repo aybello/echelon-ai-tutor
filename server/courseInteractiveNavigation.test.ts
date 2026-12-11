@@ -68,8 +68,10 @@ describe("course-specific interactive navigation", () => {
     expect(quiz).toContain("const bank = statePracticeBank(courseKey)!");
     const gate = quiz.slice(quiz.indexOf("gate={"));
     expect(gate).toContain("session.trialDone && !session.trialUnlocked");
-    expect(gate).toContain("Full {bank.stateName} course-pass sales are not available yet. No other state or Canadian pass unlocks this course.");
-    expect(gate).toContain('href={state ? `/us/states/${state.slug}` : "/us/courses"}');
+    expect(gate).toContain("<QuizGate");
+    expect(gate).toContain("productKey={course.productKey}");
+    expect(gate).toContain('backPath={state ? `/us/states/${state.slug}` : "/us/courses"}');
+    expect(gate).not.toContain("course-pass sales are not available yet");
     expect(gate).not.toContain('bank.stateName.toLowerCase()');
     expect(gate).not.toMatch(/Pennsylvania|pennsylvania|Florida|florida/);
   });

@@ -9,6 +9,7 @@ import {
 import { getDb } from "./db";
 import { sendPurchaseConfirmationEmail, type PurchaseConfirmationPayload } from "./email";
 import { PRODUCT_STUDY_PATHS } from "./stripe/products";
+import { getCourseByKey } from "../shared/courseRegistry";
 
 type Database = NonNullable<Awaited<ReturnType<typeof getDb>>>;
 
@@ -26,7 +27,9 @@ type PurchaseRecordInput = InsertPurchase & { paymentCurrency?: "cad" | "usd" };
 /** Purchase and delivery intent commit together. No historical email backfill. */
 export async function recordPurchaseWithConfirmation(db: Database, purchase: PurchaseRecordInput) {
   const { paymentCurrency = "cad", ...purchaseValues } = purchase;
-  const paths = PRODUCT_STUDY_PATHS[purchase.productKey] ?? { quizPath: "/quiz", mockPath: "/quiz" };
+  const course = getCourseByKey(purchase.productKey);
+  const paths = course ? { quizPath: course.quizPath, mockPath: course.mockExamPath }
+    : PRODUCT_STUDY_PATHS[purchase.productKey] ?? { quizPath: "/quiz", mockPath: "/quiz" };
   const payload: PurchaseConfirmationPayload = {
     email: purchase.email, productKey: purchase.productKey, productName: purchase.productName,
     amountCAD: purchase.amountCAD, paymentCurrency, accessExpiresAt: purchase.accessExpiresAt ?? null, ...paths,

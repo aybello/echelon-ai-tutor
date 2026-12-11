@@ -36,7 +36,7 @@ export function previewResult(path: string, input: any): any {
     // Synthetic preview money only. Mirrors the live stats contract, including
     // the revenueBreakdown added when team flex revenue was made visible, so the
     // preview renders the same ledger rows the real dashboard does.
-    case "admin.stats": return { totalRevenueCAD:1980, purchaseCount:20, subscriptionCount:0, trialCount:12, feedbackCount:8, avgRating:4.8, revenueBreakdown:{ purchasesCAD:1500, subscriptionsCAD:180, teamFlexGrossCAD:400, teamFlexAddedCAD:300, teamFlexAlreadyCountedCAD:100, paidFlexOrders:2, flexLicencesSold:5 } };
+    case "admin.stats": return { totalRevenueCAD:1980, totalRevenueUSD:0, purchaseCount:20, subscriptionCount:0, trialCount:12, feedbackCount:8, avgRating:4.8, revenueBreakdown:{ purchasesCAD:1500, purchasesUSD:0, subscriptionsCAD:180, teamFlexGrossCAD:400, teamFlexAddedCAD:300, teamFlexAlreadyCountedCAD:100, paidFlexOrders:2, flexLicencesSold:5 } };
     case "admin.getCeuKpis": return { enrollments:0, learningStarted:0, modulesCompleted:0, finalStarted:0, finalSubmitted:0, retries:0, completed:0, certificatesViewed:0, evaluations:0, averageRating:null };
     case "admin.gameActivity": return { players:0, identifiedPlayers:0, anonymousBrowsers:0, roundsStarted:0, roundsCompleted:0, questionsAnswered:0, returningPlayers:0, popularCourses:[], popularModes:[], firstTrackedAt:null };
     case "admin.learnerSearch": return { learners:members.filter(member => `${member.name} ${member.email}`.toLowerCase().includes(input.query.toLowerCase())).map(member => ({key:`user:${member.id}`, selection:{userId:member.id}, name:member.name, email:member.email})), partial:false };

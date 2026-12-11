@@ -45,10 +45,10 @@ describe("owner-authorized US state practice activation", () => {
       }
     }
   });
-  it("does not turn activation into a SKU, free-full-access or Canadian subscription grant", () => {
+  it("releases individual offers without granting free-full-access or Canadian subscriptions", () => {
     for (const key of release.bankKeys) {
       expect(getActiveIndividualProductByKey(key)).toBeUndefined();
-      expect(resolvePurchaseGateOffer({ productKey: key }).available).toBe(false);
+      expect(resolvePurchaseGateOffer({ productKey: key }).available).toBe(true);
       expect(FREE_EXAM_TYPES.has(key)).toBe(false);
       expect(eligibleCourseKeys()).not.toContain(key);
       for (const family of ["ontario", "western", "us-state"] as const) {

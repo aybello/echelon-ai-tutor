@@ -34,7 +34,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     title={`${course.displayName} Practice Mock`}
     badge={`${bank.stateName.toUpperCase()} · INDEPENDENT PRACTICE`}
     noindex
-    metaDescription={`Echelon practice session, not an official ${bank.stateName} exam blueprint or prediction. Full course-pass sales are not available yet.`}
+    metaDescription={`Echelon practice session, not an official ${bank.stateName} exam blueprint or prediction.`}
     examQuestions={PA_PRACTICE_MOCK.count}
     examDuration={PA_PRACTICE_MOCK.duration}
     passThreshold={PA_PRACTICE_MOCK.passThreshold}
@@ -46,7 +46,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     formulaPath={course.formulaPath ?? undefined}
     formulaLabel={course.formulaPath ? "Formula sheet" : undefined}
     currentPath={course.mockExamPath}
-    infoLine={`Echelon practice settings only: 100 questions, 3 hours, 70% practice target. Not ${bank.stateName} exam requirements. Full course-pass sales are not available yet.`}
+    infoLine={`Echelon practice settings only: 100 questions, 3 hours, 70% practice target. Not ${bank.stateName} exam requirements.`}
     stream={course.track === "wastewater-collection" || course.track === "wastewater-treatment" ? "wastewater" : "water"}
     showProvinceSelector={false}
     accentColor="#0369A1"

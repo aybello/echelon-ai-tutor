@@ -3,7 +3,13 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/trpc", () => ({ trpc: { dashboardAuth: { me: { useQuery: () => ({ data: null }) } } } }));
+vi.mock("@/lib/trpc", () => ({ trpc: {
+  dashboardAuth: { me: { useQuery: () => ({ data: null }) } },
+  stripe: {
+    getCommercialAvailability: { useQuery: () => ({ data: { products: [] }, isLoading: false, isError: false }) },
+    createCheckoutSession: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
+  },
+} }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
@@ -28,7 +34,8 @@ describe("Texas published course identity", () => {
     const html = renderToStaticMarkup(createElement(USStatePage));
     expect(html).toContain("State-specific preparation available");
     expect(html).toContain("State-specific / no shared course.");
-    expect(html).toContain("Other Texas credentials below remain research needs");
+    expect(html).toContain("Unlisted credentials and missing local exam mappings remain research needs.");
+    expect(html).toContain("Checkout is temporarily unavailable");
     expect(html).not.toContain("Dedicated prep is not available or being sold yet");
   });
 });

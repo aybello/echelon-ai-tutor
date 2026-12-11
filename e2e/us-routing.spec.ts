@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { independentUSPracticeCourses, matchedUSCourses, sharedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting";
 import { getAllCourses } from "../shared/courseRegistry";
+import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 
 async function mockServices(page: Page) {
   await page.route("https://analytics.example.test/**", route => route.fulfill({body:""}));
@@ -11,6 +12,7 @@ async function mockServices(page: Page) {
       let data: unknown = {success:true};
       if (["auth.me","dashboardAuth.me"].includes(path)) data = null;
       else if (path === "stripe.checkAccess") data = {hasAccess:true,unlockedExamTypes:getAllCourses().map(course=>course.courseKey)};
+      else if (path === "stripe.getCommercialAvailability") data = {products:US_COMMERCIAL_RELEASE_KEYS.map(key=>({key,questionCount:250}))};
       else if (path === "quiz.getBankMeta") data = {modules:["Math & Calculations"],totalQuestions:20};
       else if (path === "quiz.getModuleOverviews") data = {};
       else if (["quiz.getRandomQuestions","quiz.getQuestions"].includes(path)) data = {questions:Array.from({length:20},(_,i)=>({id:i+1,module:"Math & Calculations",difficulty:"medium",question:"A pump delivers 120 L/min. How much water is delivered in one hour?",options:["7200 L","120 L","2 L","1200 L"],correctAnswer:0,correctIndex:0,explanation:"120 L/min multiplied by 60 min is 7200 L.",isCalc:true})),total:20,hasMore:false,locked:false};

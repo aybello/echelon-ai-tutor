@@ -3,6 +3,9 @@ import React, { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import UsBankQuiz from './UsBankQuiz';
 vi.mock('@/components/QuizShell',()=>({default:({gate}:{gate:unknown})=>gate}));
+// This parent-boundary test captures the standard gate's identity and return path.
+// The gate's mounted interactions are covered by its own browser tests.
+vi.mock('@/components/QuizGate',()=>({default:({backPath,productKey,examType}:{backPath:string;productKey:string;examType:string})=>createElement('a',{href:backPath,'data-product':productKey,'data-exam':examType},'Course gate')}));
 vi.mock('@/hooks/usePageMeta',()=>({usePageMeta:vi.fn()}));
 vi.mock('@/hooks/useQuestionBank',()=>({useQuestionBank:()=>({questions:[],modules:[],isLoading:false,dbUnavailable:false})}));
 vi.mock('@/hooks/useQuizSession',()=>({useQuizSession:()=>({trialDone:true,trialUnlocked:false,quizSettings:{timedMode:false},history:[],sessionSize:15})}));
@@ -11,13 +14,15 @@ describe('activated practice preview completion navigation',()=>{
   it('uses the canonical hyphenated state slug rather than a lowercased label',()=>{
     const html=renderToStaticMarkup(createElement(UsBankQuiz,{courseKey:'ny-water-treatment'}));
     expect(html).toContain('href="/us/states/new-york"');
-    expect(html).toContain('Free preview complete');
+    expect(html).toContain('data-product="ny-water-treatment"');
+    expect(html).toContain('data-exam="ny-water-treatment"');
     expect(html).not.toContain('/us/states/new york');
   });
   it('returns a multi-state ABC preview to the US catalogue, not an invented state',()=>{
     const html=renderToStaticMarkup(createElement(UsBankQuiz,{courseKey:'abc-water-treatment'}));
     expect(html).toContain('href="/us/courses"');
-    expect(html).toContain('Back to US practice banks');
+    expect(html).toContain('data-product="abc-water-treatment"');
+    expect(html).toContain('data-exam="abc-water-treatment"');
     expect(html).not.toContain('/us/states/');
   });
 });

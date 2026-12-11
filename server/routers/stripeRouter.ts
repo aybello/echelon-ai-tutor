@@ -190,7 +190,9 @@ export const stripeRouter = router({
         // Recovery keeps a reopenable link to this exact cart and gives us the
         // email they consented to share, so an abandoned checkout becomes one
         // polite follow-up instead of a buyer we never see again.
-        after_expiration: {
+        // Native-USD banks must re-enter through this mutation so availability
+        // is checked again, not reopen an expired cart directly on Stripe.
+        after_expiration: currency === "usd" ? undefined : {
           recovery: { enabled: true, allow_promotion_codes: true },
         },
         success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}`,

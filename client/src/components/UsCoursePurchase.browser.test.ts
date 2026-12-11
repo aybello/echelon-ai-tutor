@@ -1,0 +1,72 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { build } from "esbuild";
+import { existsSync } from "node:fs";
+let browser: Browser;
+let script: string;
+beforeAll(async () => {
+  const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import React from 'react'; import {createRoot} from 'react-dom/client';
+      import Purchase from './client/src/components/UsCoursePurchase';
+      function Harness(){React.useEffect(()=>{window.__rendered=true},[]);return <Purchase courseKey={window.__key} />;}
+      createRoot(document.getElementById('root')).render(<Harness />);` },
+    alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
+    plugins: [{ name: "offline-checkout", setup(builder) {
+      builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
+        export const trpc={stripe:{
+          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error})},
+          createCheckoutSession:{useMutation:(options)=>({isPending:window.__pending,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
+        }};` }));
+    } }],
+  });
+  script = result.outputFiles[0].text;
+  browser = await chromium.launch({ headless: true, executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined });
+}, 30000);
+afterAll(async () => { await browser?.close(); });
+
+async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false) {
+  const page = await browser.newPage({ viewport: { width, height: 844 } });
+  page.setDefaultTimeout(2500);
+  await page.route("**/*", route => route.request().isNavigationRequest()
+    ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+  await page.goto("https://commerce.echelon.test/us/courses");
+  await page.evaluate(({ key, availability, loading, error, pending }) => { Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending, __calls: [] }); }, { key, availability, loading, error, pending });
+  await page.addScriptTag({ content: script });
+  return page;
+}
+describe("US native purchase control", () => {
+  it.each([320, 390, 1280])("shows USD terms and starts only the selected product after a deliberate click at %ipx", async width => {
+    const page = await mount(width);
+    try {
+      const buy = page.getByRole("button", { name: "Buy course pass · US$129" });
+      await expect.poll(() => buy.count()).toBe(1);
+      expect(await buy.isEnabled()).toBe(true);
+      expect(await page.locator("body").innerText()).toContain("12 months of course access");
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await buy.click();
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "tx-water-c-distribution", utmSource: "us-course-catalogue" }]);
+      expect(await page.getByRole("alert").innerText()).toContain("Please try again");
+    } finally { await page.close(); }
+  });
+  it.each([
+    { data: undefined, loading: true, error: false },
+    { data: { products: [] }, loading: false, error: false },
+    { data: { products: [{ key: "tx-water-c-distribution" }] }, loading: false, error: true },
+  ])("fails closed for unavailable or loading inventory", async ({ data, loading, error }) => {
+    const page = await mount(390, "tx-water-c-distribution", data, loading, error);
+    try { const buy = page.getByRole("button"); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
+    finally { await page.close(); }
+  });
+  it("disables repeated submission while checkout is pending", async () => {
+    const page = await mount(390, "tx-water-c-distribution", { products: [{ key: "tx-water-c-distribution" }] }, false, false, true);
+    try { const buy = page.getByRole("button", { name: "Opening checkout…" }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
+    finally { await page.close(); }
+  });
+  it("never renders a buy control for a held bank", async () => {
+    const page = await mount(390, "tx-water-a");
+    try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }
+  });
+});

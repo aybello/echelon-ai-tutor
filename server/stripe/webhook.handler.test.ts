@@ -916,6 +916,44 @@ describe("checkout profile updates", () => {
 });
 
 describe("Individual Exam Pass fulfillment", () => {
+  it.each([
+    { label: "valid native USD", currency: "usd", subtotal: 12900, total: 12900, accepted: true },
+    { label: "valid Stripe discount", currency: "usd", subtotal: 12900, total: 9900, accepted: true },
+    { label: "wrong CAD currency", currency: "cad", subtotal: 12900, total: 12900, accepted: false },
+    { label: "wrong subtotal", currency: "usd", subtotal: 7900, total: 7900, accepted: false },
+  ])("validates $label before native USD purchase writes", async ({ currency, subtotal, total, accepted }) => {
+    const Stripe = (await import("stripe")).default;
+    const event = { id: "evt_native_usd", type: "checkout.session.completed", data: { object: {
+      id: "cs_native_usd", mode: "payment", payment_status: "paid", currency,
+      amount_subtotal: subtotal, amount_total: total, payment_intent: "pi_native_usd",
+      metadata: { product_key: "tx-water-c-distribution", product_name: "Texas Class C",
+        entitlement_type: INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
+        individual_access_policy: INDIVIDUAL_EXAM_PASS_POLICY_VERSION },
+      customer_details: { email: "buyer@echelon.test", phone: null, name: null },
+    } } };
+    const payload = JSON.stringify(event);
+    const signature = Stripe.webhooks.generateTestHeaderString({ payload, secret: process.env.STRIPE_WEBHOOK_SECRET! });
+    mockConstructEvent.mockImplementation((body, sig, secret) => Stripe.webhooks.constructEvent(body, sig, secret));
+    mockRetrieveCheckout.mockResolvedValue(event.data.object);
+    const db = dbWithNoOrganization();
+    mockGetDb.mockResolvedValue(db);
+    const response = makeResponse();
+    const req = makeRequest(); req.body = Buffer.from(payload); req.headers["stripe-signature"] = signature;
+    await captureWebhookHandler()(req, response);
+    if (accepted) {
+      expect(mockRecordPurchase).toHaveBeenCalledOnce();
+      expect(mockRecordPurchase).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ productKey: "tx-water-c-distribution", amountCAD: total, paymentCurrency: "usd", accessExpiresAt: new Date("2027-09-17T22:36:40.000Z") }));
+      expect(response.statusCode).toBe(200);
+    } else {
+      expect(mockRecordPurchase).not.toHaveBeenCalled();
+      expect(mockRetrievePaymentIntent).not.toHaveBeenCalled();
+      expect(mockTrackEvent).not.toHaveBeenCalledWith("checkout_completed", expect.anything());
+      expect(mockTrackEvent).not.toHaveBeenCalledWith("access_activated", expect.anything());
+      expect(mockTrackEvent).toHaveBeenCalledWith("stripe_provisioning_failed", expect.anything());
+      expect(response.statusCode).toBe(503);
+    }
+  });
+
   it("records a paid completed checkout from the successful charge timestamp", async () => {
     const handler = captureWebhookHandler();
     const response = makeResponse();

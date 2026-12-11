@@ -1,3 +1,4 @@
+import { USD_NATIVE_PURCHASE_KEYS } from "../../shared/purchaseCurrency";
 import { readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
 import { adminAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
 import { readGameActivity } from "../gameAnalytics";
@@ -658,7 +659,10 @@ export const adminRouter = router({
       // written by automated checks, refunds and zero-amount catalogue rows.
       // Counting those overstated reported revenue by roughly 77 percent.
       db
-        .select({ total: sql<number>`COALESCE(SUM(amountCAD), 0)` })
+        .select({
+          total: sql<number>`COALESCE(SUM(CASE WHEN ${inArray(purchases.productKey, USD_NATIVE_PURCHASE_KEYS)} THEN 0 ELSE ${purchases.amountCAD} END), 0)`,
+          totalUSD: sql<number>`COALESCE(SUM(CASE WHEN ${inArray(purchases.productKey, USD_NATIVE_PURCHASE_KEYS)} THEN ${purchases.amountCAD} ELSE 0 END), 0)`,
+        })
         .from(purchases)
         .where(
           and(
@@ -744,6 +748,8 @@ export const adminRouter = router({
       purchaseCount: Number(purchaseCount),
       subscriptionCount: Number(subscriptionCount),
       totalRevenueCAD: totalRevenueCents / 100,
+      // Native USD state products are never converted or added to CAD totals.
+      totalRevenueUSD: Number(purchaseRevenueRows[0]?.totalUSD ?? 0) / 100,
       // Breakdown so the headline figure can be explained, not just trusted.
       revenueBreakdown: {
         purchasesCAD: purchaseCents / 100,

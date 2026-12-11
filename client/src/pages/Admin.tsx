@@ -1,3 +1,4 @@
+import { formatPurchaseAmount } from "@shared/purchaseCurrency";
 import AdminLearnerActivity, { useLearnerActivityRefresh } from "@/components/AdminLearnerActivity";
 import AdminGamesActivity from "@/components/AdminGamesActivity";
 import AdminFeatureRequests from "@/components/AdminFeatureRequests";
@@ -576,10 +577,10 @@ export default function Admin() {
   const founderLedgerRows = [
     {
       label: "Recorded order value",
-      value: formatAdminCurrency(stats.data?.totalRevenueCAD),
+      value: stats.data ? `${formatAdminCurrency(stats.data.totalRevenueCAD)} + US$${stats.data.totalRevenueUSD.toFixed(2)}` : "—",
       scope: ADMIN_REVENUE_SCOPE_DISCLOSURE,
       definition: stats.data?.revenueBreakdown
-        ? `${formatAdminCurrency(stats.data.revenueBreakdown.purchasesCAD)} individual purchases, ${formatAdminCurrency(stats.data.revenueBreakdown.subscriptionsCAD)} active subscriptions, ${formatAdminCurrency(stats.data.revenueBreakdown.teamFlexAddedCAD)} team orders. Team money is paid in Stripe but stored separately, so it is added here and deduplicated against purchases. Not net of refunds, disputes or fees.`
+        ? `${formatAdminCurrency(stats.data.revenueBreakdown.purchasesCAD)} CAD individual purchases plus US$${stats.data.totalRevenueUSD.toFixed(2)} USD individual purchases, ${formatAdminCurrency(stats.data.revenueBreakdown.subscriptionsCAD)} active subscriptions, ${formatAdminCurrency(stats.data.revenueBreakdown.teamFlexAddedCAD)} team orders. Team money is paid in Stripe but stored separately, so it is added here and deduplicated against purchases. Not net of refunds, disputes or fees.`
         : "Individual purchases, active subscriptions and team orders, deduplicated by Stripe payment. Not net of refunds, disputes or fees.",
       action: "Review purchases",
       tab: "revenue" as Tab,
@@ -1375,7 +1376,7 @@ export default function Admin() {
                   <p style={{ fontSize: 12, color: "#64748B", marginTop: 5 }}>Includes qualifying individual purchases, active paid subscriptions and team payments — with known recovery backfill duplicates removed.</p>
                   <p style={{ fontSize: 12, color: "#64748B", marginTop: 5 }}>{ADMIN_REVENUE_SCOPE_DISCLOSURE} Not net of refunds, disputes or fees.</p>
                 </div>
-                <strong style={{ color: "#0F766E", fontSize: 24 }}>{stats.isLoading ? "…" : stats.data ? formatAdminCurrency(stats.data.totalRevenueCAD) : "Unavailable"}</strong>
+                <strong style={{ color: "#0F766E", fontSize: 24 }}>{stats.isLoading ? "…" : stats.data ? `${formatAdminCurrency(stats.data.totalRevenueCAD)} + US$${stats.data.totalRevenueUSD.toFixed(2)}` : "Unavailable"}</strong>
               </div>
               {stats.error && <p role="alert" className="admin-panel-error">Revenue breakdown could not be loaded. Refresh the page to retry.</p>}
               {stats.data && (
@@ -1392,7 +1393,7 @@ export default function Admin() {
                   ))}
                 </div>
               )}
-              <p style={{ color: "#64748B", fontSize: 11, marginTop: 12 }}>The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
+              <p style={{ color: "#64748B", fontSize: 11, marginTop: 12 }}>Native-USD state-bank orders are shown separately and are not converted or added to Canadian dollar totals. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
             </section>
             <section aria-label="Team Flex order ledger" style={{ padding: "18px 20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -1507,7 +1508,7 @@ export default function Admin() {
                         <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{row.email}</td>
                         <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{(row as any).phone ?? <span style={{ color: "#334155" }}>—</span>}</td>
                         <td style={{ padding: "12px 16px" }}>
-                          <span style={{ fontSize: 14, fontWeight: 800, color: "#34D399" }}>CA${(row.amountCAD / 100).toFixed(2)}</span>
+                          <span style={{ fontSize: 14, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD)}</span>
                         </td>
                         <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
                       </tr>
@@ -1658,7 +1659,7 @@ export default function Admin() {
                             <td style={{ padding: "12px 16px" }}>
                               {row.type === "subscription"
                                 ? <span style={{ fontSize: 12, color: "#94A3B8" }}>Monthly</span>
-                                : <span style={{ fontSize: 13, fontWeight: 800, color: "#34D399" }}>CA${(row.amountCAD / 100).toFixed(2)}</span>
+                                : <span style={{ fontSize: 13, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD)}</span>
                               }
                             </td>
                             <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>

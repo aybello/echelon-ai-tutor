@@ -3,6 +3,7 @@ import { resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
+import { getReleasedUSProduct } from "./usCommercialRelease";
 
 export const FUNNEL_PROVINCES = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
 export type FunnelProvince = typeof FUNNEL_PROVINCES[number];
@@ -45,6 +46,10 @@ export function availablePricingSelection(search: string, liveKeys?: ReadonlySet
 }
 
 export function buildPricingHref(productKey?: string | null, province?: string | null, search = ""): string {
+  if (productKey && getReleasedUSProduct(productKey)) {
+    const course = resolveCourseKey(productKey)!;
+    return withUSStudyContext(course.quizPath, productKey, "country=US");
+  }
   const product = getActiveIndividualProductByKey(productKey ?? "");
   const params = new URLSearchParams();
   if (product && (funnelProvince(province) !== "NS" || isNovaScotiaCourseSupported(product.key))) params.set("product", product.key);
