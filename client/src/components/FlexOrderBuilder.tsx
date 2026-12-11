@@ -8,10 +8,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { calculateBlendedDiscount } from "@shared/pricingCatalogue";
 import {
-  type TeamRegion,
+  type CanadianTeamRegion,
   TEAM_REGION_LABELS,
-  TEAM_REGION_VALUES,
-  isTeamRegion,
+  CANADIAN_TEAM_REGION_VALUES,
+  isCanadianTeamRegion,
   teamRegionExamFamily,
 } from "@shared/teamPricing";
 import { isNovaScotiaCourseSupported } from "@shared/novaScotiaPreparation";
@@ -89,7 +89,7 @@ const PRICES: Record<string, Record<CourseOption["band"], { three: number; six: 
   },
 };
 
-function getItemPrice(province: TeamRegion, band: CourseOption["band"], termMonths: 3 | 6): number {
+function getItemPrice(province: CanadianTeamRegion, band: CourseOption["band"], termMonths: 3 | 6): number {
   // Nova Scotia prepares with the shared WPI exam family, so it reads western prices.
   const price = PRICES[teamRegionExamFamily(province)][band];
   return termMonths === 3 ? price.three : price.six;
@@ -99,8 +99,8 @@ function formatCAD(cents: number): string {
   return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
 }
 
-export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?: TeamRegion } = {}) {
-  const [province, setProvince] = useState<TeamRegion>(initialRegion);
+export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?: CanadianTeamRegion } = {}) {
+  const [province, setProvince] = useState<CanadianTeamRegion>(initialRegion);
   const [organizationName, setOrganizationName] = useState("");
   const [billingEmail, setBillingEmail] = useState("");
   const [managerEmail, setManagerEmail] = useState("");
@@ -180,10 +180,10 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
 
         <div className="space-y-1.5">
           <Label htmlFor="flex-region" className="font-medium text-gray-700">Province or region</Label>
-          <Select value={province} onValueChange={(value) => { if (!isTeamRegion(value)) return; setProvince(value); setItems([{ courseKey: "", termMonths: 3, quantity: 1 }]); }}>
+          <Select value={province} onValueChange={(value) => { if (!isCanadianTeamRegion(value)) return; setProvince(value); setItems([{ courseKey: "", termMonths: 3, quantity: 1 }]); }}>
             <SelectTrigger id="flex-region" aria-describedby="flex-region-hint" className="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}
+              {CANADIAN_TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}
             </SelectContent>
           </Select>
           <p id="flex-region-hint" className="text-xs text-gray-500">Changing the region clears the course selections in this order.</p>

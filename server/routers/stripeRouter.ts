@@ -19,6 +19,7 @@ import {
   getTeamVolumeTier,
   getTeamBasePriceCents,
   getTeamTotalPriceCents,
+  teamRegionCurrency,
   TEAM_STREAM_TIER_LABELS as SHARED_TIER_LABELS,
 } from "../../shared/teamPricing";
 import { CATALOGUE_VERSION } from "../../shared/pricingCatalogue";
@@ -44,6 +45,8 @@ import {
   getCommercialAvailability,
   ORGANIZATION_COMMERCE_ENABLED,
   ORGANIZATION_COMMERCE_HOLD_MESSAGE,
+  US_TEAM_COMMERCE_ENABLED,
+  US_TEAM_COMMERCE_HOLD_MESSAGE,
 } from "../commercialAvailability";
 
 export const stripeRouter = router({
@@ -583,7 +586,7 @@ export const stripeRouter = router({
   createTeamCheckout: publicProcedure
     .input(z.object({
       orgName: z.string().min(2).max(200),
-      province: z.enum(["ontario", "western", "nova-scotia"]),
+      province: z.enum(["ontario", "western", "nova-scotia", "united-states"]),
       tier: z.enum(["stream-water", "stream-wastewater", "stream-water-dist", "stream-wastewater-coll", "all-access"]).default("all-access"),
       seats: z.number().int().min(5).max(500),
       managerEmail: z.string().email(),
@@ -601,12 +604,23 @@ export const stripeRouter = router({
           message: ORGANIZATION_COMMERCE_HOLD_MESSAGE,
         });
       }
+      // US team plans are priced and plumbed but held until the US banks are
+      // activated and US-team fulfilment is in place.
+      if (input.province === "united-states" && !US_TEAM_COMMERCE_ENABLED) {
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message: US_TEAM_COMMERCE_HOLD_MESSAGE,
+        });
+      }
       const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
 
+      // Charge currency follows the team region (USD for US, CAD otherwise).
+      const teamCurrency = teamRegionCurrency(input.province);
       // Graduated volume pricing: Stripe applies the band arithmetic itself
       const priceId = await getOrCreateTeamAnnualPrice(
         input.tier as TeamStreamTier,
         getTeamBasePriceCents(input.province, input.tier as TeamStreamTier),
+        teamCurrency,
       );
 
       const expectedTotalCents = getTeamTotalPriceCents(

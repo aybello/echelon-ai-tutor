@@ -20,14 +20,15 @@ import {
   getMarginalUnitPrice,
 } from "./pricingCatalogue";
 
-export type TeamRegion = "ontario" | "western" | "nova-scotia";
+export type TeamRegion = "ontario" | "western" | "nova-scotia" | "united-states";
 
-export const TEAM_REGION_VALUES = ["ontario", "western", "nova-scotia"] as const;
+export const TEAM_REGION_VALUES = ["ontario", "western", "nova-scotia", "united-states"] as const;
 
 export const TEAM_REGION_LABELS: Record<TeamRegion, string> = {
   ontario: "Ontario (MOECP / OWWCO)",
   western: "Western Canada (WPI)",
   "nova-scotia": "Nova Scotia (NSECC)",
+  "united-states": "United States",
 };
 
 export function isTeamRegion(value: unknown): value is TeamRegion {
@@ -35,12 +36,34 @@ export function isTeamRegion(value: unknown): value is TeamRegion {
 }
 
 /**
+ * The Canadian team regions. The United States is a valid team region for
+ * pricing, validation and (held) checkout, but is not offered in the public
+ * team UI yet — client region selectors and state use this narrower set so a
+ * US option never surfaces while US team commerce is held.
+ */
+export type CanadianTeamRegion = Exclude<TeamRegion, "united-states">;
+
+export const CANADIAN_TEAM_REGION_VALUES = ["ontario", "western", "nova-scotia"] as const;
+
+export function isCanadianTeamRegion(value: unknown): value is CanadianTeamRegion {
+  return typeof value === "string" && (CANADIAN_TEAM_REGION_VALUES as readonly string[]).includes(value);
+}
+
+/**
  * Nova Scotia prepares operators with the shared WPI exam family, so its team
  * orders resolve against western course keys while keeping its own region
- * identity for pricing display, analytics and certified-class scope.
+ * identity for pricing display, analytics and certified-class scope. The
+ * United States region resolves against the dedicated US state-bank family.
  */
-export function teamRegionExamFamily(region: TeamRegion): "ontario" | "western" {
-  return region === "ontario" ? "ontario" : "western";
+export function teamRegionExamFamily(region: TeamRegion): "ontario" | "western" | "us-state" {
+  if (region === "ontario") return "ontario";
+  if (region === "united-states") return "us-state";
+  return "western";
+}
+
+/** Sale currency for a team region: USD for the United States, CAD otherwise. */
+export function teamRegionCurrency(region: TeamRegion): "cad" | "usd" {
+  return region === "united-states" ? "usd" : "cad";
 }
 
 export type TeamStreamTier =
@@ -99,6 +122,9 @@ export const TEAM_BASE_PRICE: Record<TeamRegion, Record<TeamStreamTier, number>>
   ontario: { ...NATIONAL_TEAM_BASE_PRICE },
   western: { ...NATIONAL_TEAM_BASE_PRICE },
   "nova-scotia": { ...NATIONAL_TEAM_BASE_PRICE },
+  // Same per-operator figures as the national base (US$449 / US$549); the USD
+  // sale currency is applied via teamRegionCurrency, not the cents here.
+  "united-states": { ...NATIONAL_TEAM_BASE_PRICE },
 };
 
 /**
