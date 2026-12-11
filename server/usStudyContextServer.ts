@@ -55,12 +55,13 @@ export function resolveUSStudyContext(
   // An unrecognized state silently becomes "no state", never an error and
   // never a pass-through of attacker-supplied text.
   const identity = requestedState ? usStateIdentity(requestedState) : undefined;
+  const bankState = pa ? getStateByCode(pa.stateCode) : undefined;
 
   return {
     courseKey: course.courseKey,
     stream: course.track as ResolvedUSStudyContext["stream"],
-    stateCode: pa ? pa.stateCode : identity?.code ?? null,
-    stateName: pa ? pa.stateName : identity?.name ?? null,
+    stateCode: pa ? bankState?.code ?? null : identity?.code ?? null,
+    stateName: pa ? bankState?.name ?? null : identity?.name ?? null,
     unitConvention: "us-customary",
     criteriaEdition: pa ? `${pa.stateName} original practice; not an official exam blueprint` : course.examFamily === "us-state"
       ? "state-specific public operator criteria"

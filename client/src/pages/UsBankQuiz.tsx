@@ -8,10 +8,12 @@ import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 import { getCourseByKey } from "@shared/courseRegistry";
+import { getStateByCode } from "@shared/usExamRouting";
 import { statePracticeBank, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
 export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
+  const state = getStateByCode(bank.stateCode);
 
   usePageMeta({
     title: `${course.displayName} Practice Questions`,
@@ -122,7 +124,7 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
         <div role="status" style={{ padding: 24, background: "#0F172A", color: "white" }}>
           <h2>Free preview complete</h2>
           <p>Full {bank.stateName} course-pass sales are not available yet. No other state or Canadian pass unlocks this course.</p>
-          <a href={`/us/states/${bank.stateName.toLowerCase()}`}>Back to {bank.stateName} preparation</a>
+          <a href={state ? `/us/states/${state.slug}` : "/us/courses"}>Back to {state ? `${state.name} preparation` : "US practice banks"}</a>
         </div>
       ) : undefined}
     />

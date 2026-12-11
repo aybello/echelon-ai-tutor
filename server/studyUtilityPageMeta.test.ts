@@ -46,6 +46,15 @@ describe("study-utility SSR page metadata", () => {
     expect(h1s.size).toBe(utility.length);
   });
 
+  it("keeps independent US mocks and flashcards truthful about scope and availability", () => {
+    for (const path of ["/us/mock/ny-water-treatment", "/us/flashcards/ny-water-treatment"]) {
+      const page = utility.find(item => item.path === path)!;
+      expect(page.description).toContain("Full course-pass sales are not available yet.");
+      expect(page.bodyHtml).not.toContain("weighted to the published blueprint");
+      expect(JSON.parse(page.jsonLd!).isAccessibleForFree).toBe(false);
+    }
+  });
+
   it("covers every standalone hub page that ranks in Google", () => {
     const requiredHubs = [
       "/formulas",

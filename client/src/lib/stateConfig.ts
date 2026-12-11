@@ -1,5 +1,5 @@
 /** US pages use per-stream source evidence. State identity never implies full exam coverage. */
-export { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getStateBySlug, getStateByCode, sharedUSCourses, matchedUSCourses, usCourseHref, usProgramLabel, isSharedProgram, getUSProgramCoverage } from "@shared/usExamRouting";
+export { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getStateBySlug, getStateByCode, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, usCourseHref, usProgramLabel, isSharedProgram, getUSProgramCoverage } from "@shared/usExamRouting";
 export type { USStateConfig, USProgramEvidence, USProgramCoverage, USProgramCoverageKind, USStreamKey } from "@shared/usExamRouting";
 export type { USStateCode } from "@shared/usStateNames";
 export const US_LEVELS = [

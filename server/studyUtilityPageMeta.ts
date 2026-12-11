@@ -16,6 +16,7 @@
  */
 
 import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
+import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 
 const SITE_URL = "https://echeloninstitute.ca";
 
@@ -45,6 +46,7 @@ function buildLearningResourceJsonLd(args: {
   title: string;
   description: string;
   learningResourceType: string;
+  isAccessibleForFree?: boolean;
 }): string {
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -54,7 +56,7 @@ function buildLearningResourceJsonLd(args: {
     url: `${SITE_URL}${args.path}`,
     inLanguage: "en-CA",
     learningResourceType: args.learningResourceType,
-    isAccessibleForFree: true,
+    isAccessibleForFree: args.isAccessibleForFree ?? true,
     provider: {
       "@type": "EducationalOrganization",
       name: "Echelon Institute",
@@ -66,9 +68,10 @@ function buildLearningResourceJsonLd(args: {
 function mockPageMeta(course: CourseEntry): StudyUtilityPageMeta {
   const path = course.mockExamPath;
   const display = course.displayName;
+  const independent = Boolean(statePracticeBank(course.courseKey));
   const title = `${display} Mock Exam | Echelon Institute`;
   const fullDescription = `Take a full-length ${display} mock exam with a realistic timer, question flags, and module-level scoring. Prepare for the certification exam under real test conditions.`;
-  const description = fullDescription.length < 200
+  const description = independent ? `Independent ${display} practice mock. Not an official exam blueprint. Full course-pass sales are not available yet.` : fullDescription.length < 200
     ? fullDescription
     : `Prepare for ${display} with a timed mock exam, question flags, and module-level scoring.`;
   return {
@@ -83,8 +86,14 @@ function mockPageMeta(course: CourseEntry): StudyUtilityPageMeta {
       title,
       description,
       learningResourceType: "Mock Exam",
+      isAccessibleForFree: !independent,
     }),
-    bodyHtml: `
+    bodyHtml: independent ? `
+      <h2>Independent Practice Mock</h2>
+      <p>${escapeHtml(display)} uses Echelon practice settings, not an official exam blueprint or prediction. Full course-pass sales are not available yet.</p>
+      <h2>Try the Practice Preview</h2>
+      <p><a href="${SITE_URL}${course.quizPath}">Open the ${escapeHtml(display)} practice preview</a>. No other state or Canadian pass unlocks full access to this bank.</p>
+    ` : `
       <h2>Full-Length Timed Mock Exam</h2>
       <p>The ${escapeHtml(display)} mock exam simulates the real certification test format, with a timer, question flags, review mode, and module-level scoring so you can see exactly where to focus your remaining study time.</p>
       <h2>What the Mock Exam Covers</h2>
@@ -109,8 +118,11 @@ function flashcardPageMeta(course: CourseEntry): StudyUtilityPageMeta | null {
   if (!course.flashcardPath) return null;
   const path = course.flashcardPath;
   const display = course.displayName;
+  const independent = Boolean(statePracticeBank(course.courseKey));
   const title = `${display} Flashcards | Echelon Institute`;
-  const description = `Study ${display} concepts with explanation-backed flashcards organized by exam module. Review definitions, formulas, and process concepts.`;
+  const fullDescription = `Study ${display} concepts with explanation-backed flashcards organized by exam module. Review definitions, formulas, and process concepts.`;
+  const description = independent ? `Review ${display} concepts with explanation-backed flashcards. Independent practice. Full course-pass sales are not available yet.` : fullDescription.length < 200 ? fullDescription
+    : `Review ${display} with explanation-backed flashcards organized by module.`;
   return {
     path,
     title,
@@ -123,8 +135,13 @@ function flashcardPageMeta(course: CourseEntry): StudyUtilityPageMeta | null {
       title,
       description,
       learningResourceType: "Flashcards",
+      isAccessibleForFree: !independent,
     }),
-    bodyHtml: `
+    bodyHtml: independent ? `
+      <h2>Independent Concept Review</h2>
+      <p>${escapeHtml(display)} flashcards support independent practice, not an official exam blueprint. Full course-pass sales are not available yet.</p>
+      <p><a href="${SITE_URL}${course.quizPath}">Try the ${escapeHtml(display)} practice preview</a>.</p>
+    ` : `
       <h2>Concept Review by Module</h2>
       <p>Review ${escapeHtml(display)} concepts with explanation-backed flashcards organized by module. Each card includes the concept, a plain-language explanation, and links to the underlying practice questions.</p>
       <h2>Study Alongside Practice</h2>
