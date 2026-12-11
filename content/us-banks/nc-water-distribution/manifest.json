@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nc-water-distribution",
+  "state": "NC",
+  "stream": "water-distribution",
+  "label": "Water Distribution Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the North Carolina Water Distribution Operator certification, organized by the NC certification framework (15A NCAC 18D) plus general operator practice. Not an official NC exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 48,
+  "sha256": "5d7d44196406035629e2c7a26b2abbeee57cb607417c0418924fb4e5efc31cfe",
+  "modules": {
+    "North Carolina operator certification rules": 22,
+    "Distribution system components and hydraulics": 30,
+    "Mains, pipe and installation": 32,
+    "Valves and hydrants": 22,
+    "Storage facilities": 28,
+    "Pumping systems and pressure": 32,
+    "Disinfection and water quality in distribution": 28,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16
+  },
+  "difficulty": {
+    "easy": 65,
+    "medium": 150,
+    "hard": 35
+  },
+  "topics": {
+    "North Carolina operator certification rules": 22,
+    "Distribution system components and hydraulics": 24,
+    "Mains, pipe and installation": 22,
+    "Valves and hydrants": 20,
+    "Storage facilities": 18,
+    "Pumping systems and pressure": 20,
+    "Disinfection and water quality in distribution": 20,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16,
+    "Distribution system components and hydraulics calculations": 6,
+    "Mains, pipe and installation calculations": 10,
+    "Valves and hydrants calculations": 2,
+    "Storage facilities calculations": 10,
+    "Pumping systems and pressure calculations": 12,
+    "Disinfection and water quality in distribution calculations": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 48,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 202,
+      "longestRate": 0.16336633663366337,
+      "shortestRate": 0.22277227722772278,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

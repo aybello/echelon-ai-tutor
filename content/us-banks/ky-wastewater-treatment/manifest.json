@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ky-wastewater-treatment",
+  "state": "KY",
+  "stream": "wastewater-treatment",
+  "label": "Kentucky Wastewater Treatment Plant Operator, Classes I-IV (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kentucky wastewater treatment plant operator exams (Classes I-IV), built on the 401 KAR Chapter 11 framework plus general domestic wastewater treatment operation. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 66,
+  "sha256": "f1196e5e66e6af97a1e87fac699e39fa8d22bd9d2410f95faaa97487434e5ac9",
+  "modules": {
+    "Kentucky wastewater operator certification rules": 19,
+    "Preliminary and primary treatment": 25,
+    "Activated sludge": 37,
+    "Trickling filters and fixed-film": 19,
+    "Lagoons and ponds": 20,
+    "Disinfection and dechlorination": 24,
+    "Nutrient removal": 16,
+    "Solids thickening, digestion and dewatering": 26,
+    "Effluent monitoring and NPDES": 16,
+    "Laboratory and process control": 24,
+    "Collection system basics": 12,
+    "Safety": 12
+  },
+  "difficulty": {
+    "easy": 59,
+    "medium": 155,
+    "hard": 36
+  },
+  "topics": {
+    "Kentucky wastewater operator certification rules": 19,
+    "Preliminary and primary treatment": 17,
+    "Activated sludge": 23,
+    "Trickling filters and fixed-film": 13,
+    "Lagoons and ponds": 14,
+    "Disinfection and dechlorination": 16,
+    "Nutrient removal": 12,
+    "Solids thickening, digestion and dewatering": 18,
+    "Effluent monitoring and NPDES": 14,
+    "Laboratory and process control": 16,
+    "Collection system basics": 10,
+    "Safety": 12,
+    "Preliminary and primary treatment calculations": 8,
+    "Activated sludge calculations": 14,
+    "Trickling filters and fixed-film calculations": 6,
+    "Lagoons and ponds calculations": 6,
+    "Disinfection and dechlorination calculations": 8,
+    "Nutrient removal calculations": 4,
+    "Solids thickening, digestion and dewatering calculations": 8,
+    "Effluent monitoring and NPDES calculations": 2,
+    "Laboratory and process control calculations": 8,
+    "Collection system basics calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 66,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 184,
+      "longestRate": 0.15217391304347827,
+      "shortestRate": 0.2608695652173913,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

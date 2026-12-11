@@ -1,0 +1,69 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "de-water-treatment",
+  "state": "DE",
+  "stream": "water-treatment",
+  "label": "Delaware Water Treatment Operator (base license + treatment endorsements) (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Delaware water treatment operator license (base license plus treatment endorsements), organized by the 16 DE Admin. Code 4463 endorsement topic outline (disinfection, chemical feed, filtration, surface water operations, other specified treatment) plus general treatment practice. Not an official DHSS exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 73,
+  "sha256": "47d2015627ae60b33edd1a5a212a7b0104e9cdc2c76a37bd9c6af844557163fe",
+  "modules": {
+    "Delaware licensing and endorsements": 24,
+    "Disinfection endorsement": 38,
+    "Chemical feed endorsement": 34,
+    "Filtration endorsement": 37,
+    "Surface water operations (coagulation to sedimentation)": 39,
+    "Other specified treatment (aeration, dechlorination, membranes)": 19,
+    "Water quality, sampling and regulations": 21,
+    "Safety": 13,
+    "Treatment math": 25
+  },
+  "difficulty": {
+    "easy": 54,
+    "medium": 157,
+    "hard": 39
+  },
+  "topics": {
+    "Delaware licensing and endorsements": 24,
+    "Disinfection endorsement": 26,
+    "Chemical feed endorsement": 22,
+    "Filtration endorsement": 25,
+    "Surface water operations (coagulation to sedimentation)": 27,
+    "Other specified treatment (aeration, dechlorination, membranes)": 19,
+    "Water quality, sampling and regulations": 21,
+    "Safety": 13,
+    "Disinfection endorsement calculations": 12,
+    "Chemical feed endorsement calculations": 12,
+    "Filtration endorsement calculations": 12,
+    "Surface water operations (coagulation to sedimentation) calculations": 12,
+    "Treatment math calculations": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 73,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 177,
+      "longestRate": 0.1694915254237288,
+      "shortestRate": 0.24293785310734464,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

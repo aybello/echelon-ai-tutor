@@ -1,0 +1,63 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "newea-collection-grade-1",
+  "state": "NH",
+  "stream": "wastewater-collection",
+  "label": "NEWEA Collection Systems Grade I, New Hampshire and New England (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the NEWEA Collection Systems Certification Grade I exam (voluntary New England program; the New Hampshire collection route), weighted to the official Rev 06/2026 Grade I outline percentages. Not an official NEWEA exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "60dcb4ac84bdfa4aad391a9c12ce2b236f8f2904e28d1c700f58101e815cdcdc",
+  "modules": {
+    "Equipment operation, evaluation and maintenance": 70,
+    "Collection system operation, maintenance and restoration": 50,
+    "Lift station operation and maintenance": 35,
+    "Collection system monitoring, evaluation and adjustment": 47,
+    "Safety and administrative procedures": 26,
+    "Applied math": 22
+  },
+  "difficulty": {
+    "easy": 69,
+    "medium": 144,
+    "hard": 37
+  },
+  "topics": {
+    "Equipment operation, evaluation and maintenance (NEWEA Grade I depth)": 62,
+    "Collection system operation, maintenance and restoration (NEWEA Grade I depth)": 44,
+    "Lift station operation and maintenance (NEWEA Grade I depth)": 25,
+    "Collection system monitoring, evaluation and adjustment (NEWEA Grade I depth)": 35,
+    "Safety and administrative procedures (NEWEA Grade I depth)": 26,
+    "Equipment operation, evaluation and maintenance calculations": 8,
+    "Collection system operation, maintenance and restoration calculations": 6,
+    "Lift station operation and maintenance calculations": 10,
+    "Collection system monitoring, evaluation and adjustment calculations": 12,
+    "Applied math calculations": 22
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.21875,
+      "shortestRate": 0.22916666666666666,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,126 @@
+# US State Operator Bank — Stream Coverage Matrix
+
+Living tracker for the "all 50 states" practice-bank build. Updated as banks land.
+**Rationale & decision log:** see [`STATE-BANK-RATIONALE.md`](./STATE-BANK-RATIONALE.md) for *why* each choice was made.
+
+## What this tracks
+
+Every US state operator-certification program, covered across up to four **streams**:
+
+| Code | Stream | Typical license names |
+|------|--------|-----------------------|
+| **WT** | Water treatment | water treatment plant operator, water supply, surface/groundwater |
+| **WD** | Water distribution | water distribution operator |
+| **WWT** | Wastewater treatment | wastewater/domestic wastewater treatment plant operator |
+| **WWC** | Wastewater collection | wastewater collection system operator |
+
+**Status values**
+- `built` — practice bank authored, reviewed, and wired **inactive** in the registry (not priced, not activated, not published).
+- `in-review` — generated and building clean; planted-error review in progress.
+- `planned` — source/blueprint in hand, not yet generated.
+- `not-offered` — the state issues no separate license for this stream (documented reason).
+- `—` — not yet started.
+
+Rule of thumb: **one foundation bank per stream**, split into multiple banks only where the state's own exam catalog clearly splits (e.g. Texas A/B/C/D grades, Kentucky surface vs groundwater). A higher grade that simply scales the same body of knowledge is covered by the one foundation bank.
+
+## Coverage
+
+| State | WT | WD | WWT | WWC | Notes |
+|-------|----|----|-----|-----|-------|
+| Texas (TX) | built | built | built | built | **4/4.** 15 banks across A/B/C/D grades + surface/ground/dist splits; TCEQ NTK-verified. |
+| California (CA) | built | built | built | built | **4/4.** SWRCB T/D/WWT/collection. |
+| Pennsylvania (PA) | built | built | built | built | **4/4.** Origin state; WD + collection active (released), WT + WWT inactive. |
+| New Mexico (NM) | built | built | built | built | **4/4.** NMED WS (treatment) / DS (distribution) / WW (wastewater) / CS (collection). |
+| Wisconsin (WI) | built | built | built | built | **4/4.** WI DNR; collection = Subclass SS. |
+| Kentucky (KY) | built | built | built | built | **4/4.** WT split surface/groundwater; WWT + collection Classes I–IV (401 KAR 11). |
+| Utah (UT) | built | built | built | built | **4/4.** WWT + collection Grades I–IV (R317-10, WPI/ABC Need-to-Know). |
+| Delaware (DE) | built | built | built | not-offered | Single combined wastewater operator cert (Levels I–IV, 7 DE Admin. Code 7204); **no separate collection license**. Effectively complete (3 real streams). |
+| Florida (FL) | built | built | built | not-offered | Class A–D. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
+| Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
+| Oklahoma (OK) | built | built | built | built | **4/4.** OK DEQ waterworks / distribution tech / wastewater works / collection tech (OAC 252:710, levels A–D). |
+| North Dakota (ND) | built | built | built | built | **4/4.** ND DEQ four tracks (NDAC 33.1-19): WT, WD, WWT, collection. |
+| Kansas (KS) | built | built | built | not-offered | **Effectively complete.** KDHE water supply (combined treatment+distribution, Small/Class 1–4) + wastewater (K.A.R. 28-16); no separate collection certificate. |
+| Ohio (OH) | built | built | built | built | **4/4.** Ohio EPA fields: Water Supply / Water Distribution / Water Reclamation / Wastewater Collection (OAC 3745-7; WPI/ABC exams). Built as state-labeled banks with OH rules modules. |
+| North Carolina (NC) | built | built | built | built | **4/4.** WW-1…4 treatment + CS-1…4 collection (15A NCAC 08G); DW treatment + distribution (15A NCAC 18D). State-specific NTK. |
+| Alaska (AK) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Uses WPI/ABC standardized exams since 2005 (all 4 streams). Covered by shared `abc-*` banks. |
+| South Carolina (SC) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | SCECB adopted WPI 2025 standardized exams (water treatment, distribution, biological wastewater Class D–A). Shared `abc-*`. |
+| Arizona (AZ) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | ADEQ uses WPI/ABC exams. Shared `abc-*`. |
+| Montana (MT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ uses ABC standardized exams. Shared `abc-*`. |
+| Washington (WA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | ABC develops all WA waterworks exams; WA wastewater also ABC. Shared `abc-*`. |
+| New Jersey (NJ) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NJDEP licenses T/W/S/C via PSI on ABC Need-to-Know content (N.J.A.C. 7:10A training separate). Shared `abc-*`; NJ training/rules are a later supplement. |
+| Virginia (VA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPOR Class 1–4 map to ABC national exam (accepts ABC exam scores). Shared `abc-*`; VA class mapping is a later supplement. |
+| Massachusetts (MA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Wastewater = ABC exams via AMP (257 CMR 2.00); DW = standardized WPI Need-to-Know (post-2025, 236 CMR 4). Shared `abc-*`. No separate MA collection license — collection sits within wastewater grades. |
+| Colorado (CO) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | CDPHE/CCWP administers ABC standardized exams; separate treatment (A–D) & distribution (1–4); collection 1–4; Class S small-system hybrid. Shared `abc-*`. |
+| Tennessee (TN) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Fleming Training Center / PSI exams, ABC-based references (transitioning to TN formula manuals 2025; question base still ABC). Shared `abc-*`; revisit if TN moves to a distinct bank. |
+| Indiana (IN) | built | built | built | not-offered | **Effectively complete.** WT grades + DSS/DSM/DSL distribution (327 IAC 8-12); municipal wastewater I-SP…IV (327 IAC 5-23). No separate IN collection license (classified within the treatment facility). |
+| Georgia (GA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Ga. Board of Examiners (Ga. Comp. R. 750); exams via PSI on ABC/WPI Need-to-Know (water, distribution, wastewater, collection). Shared `abc-*`. |
+| Missouri (MO) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MoDNR A/B/C/D exams map to ABC Need-to-Know (100 + 10 pretest); separate distribution 1–3. Shared `abc-*`. |
+| Maryland (MD) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDE Board of Waterworks & Waste Systems Operators; computer exams coordinated through ABC. Shared `abc-*`. |
+| New York (NY) | built | built | shared:ABC | shared:ABC | **Complete.** DW treatment + distribution built (NYSDOH 10 NYCRR Subpart 5-4); wastewater treatment + collection = ABC national exam (NYSDEC/NYWEA) → shared `abc-*`. |
+| Minnesota (MN) | built | built | built | built | **4/4.** `mn-water-supply` is a combined MDH Class A–E cert (covers WT+WD); MPCA wastewater facility Class A–D + Type S collection (Minn. R. 9400). |
+| Michigan (MI) | built | built | built | not-offered | **Effectively complete.** DW treatment (1976 PA 399) + distribution; municipal wastewater Class A–D (Part 41 NREPA; Class A/B are essay-format — MC bank best for C/D). No separate collection license. |
+| Illinois (IL) | built | built | built | built | **Effectively 4/4.** `il-water-supply` is a combined treatment+distribution cert (Part 681 — IL issues no distribution-only cert), so it covers WT and WD; `il-wastewater-treatment` (Class 1–4) + `il-wastewater-collection` (Part 380). |
+| Louisiana (LA) | built | built | built | built | **4/4.** LDH five categories, Classes 1–4 (Water Production/Treatment/Distribution, Wastewater Treatment/Collection). |
+| Alabama (AL) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | All ADEM exams are WPI/ABC standardized national exams via PSI (70% pass). Shared `abc-*`. |
+| Oregon (OR) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ wastewater = ABC/WPI standardized (SWWS + I–IV); drinking water (OHA) standardized. Shared `abc-*`. |
+| Connecticut (CT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPH water = ABC/WPI standardized (PSI); DEEP wastewater Class I–IV computer exams ABC/AMP. Shared `abc-*`. |
+| Iowa (IA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Iowa DNR; ABC Model Standards conformance, remote-proctored ABC/AMP exams (567-81). Shared `abc-*`. |
+| New Hampshire (NH) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NHDES / NEIWPCC; WPI-based computer exams via PSI. Shared `abc-*`. |
+| Maine (ME) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MEDEP / NEIWPCC; customized exams in conjunction with WPI, via PSI. Shared `abc-*`. |
+| Mississippi (MS) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDEQ wastewater moved to WPI/ABC standardized exams (2026); MSDH water via PSI (300+ centers). Shared `abc-*`. |
+
+| Nevada (NV) | shared:ABC | shared:ABC | shared:ABC | not-offered | NDEP/NWEA standardized exams Grades I–IV (ABC, with state-specific module); DW split treatment/distribution. No separate NV collection exam. Shared `abc-*`. |
+| Idaho (ID) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | IDOPL Board of DW & WW Professionals (IDAPA 24.05.01); applications require ABC Testing scores (Class III+). Shared `abc-*`. |
+
+| Vermont (VT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | VT DEC drinking water = ABC/PSI computer exams; wastewater uses WEF/ABC materials. Shared `abc-*`. |
+| Hawaii (HI) | shared:ABC | shared:ABC | shared:ABC | not-offered | HI DOH Board of Certification ABC exams (HAR Title 11 Ch 61, grades 1–4); SDWB water via PSI/ABC. No separate HI collection cert. Shared `abc-*`. |
+| South Dakota (SD) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | SD DANR exams supplied by ABC/WPI via PSI (ARSD 74:21). Shared `abc-*`. |
+| Wyoming (WY) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | WY DEQ ABC/WPI standardized exams via ABC/PSI (water treatment, distribution, wastewater treatment, collection, well, small system). Shared `abc-*`. |
+
+| West Virginia (WV) | built | built | built | not-offered | **Effectively complete.** wv-water-treatment, wv-water-distribution (W. Va. Code 16-1-9G), wv-wastewater-treatment (64 CSR 5). Wastewater classes I–IV/C/H/HR/S; collection is a defined facility, not a separate certificate. |
+| Rhode Island (RI) | shared:ABC | shared:ABC | built | not-offered | **Complete.** DW shared:ABC (WPI-ABC); ri-wastewater-treatment built (RI DEM Board, RIGL 42-17.4). Certificate matches treatment-facility grade; no separate collection grade. |
+| Arkansas (AR) | shared:ABC | shared:ABC | built | not-offered | **Complete.** DW shared:ABC (ADH); ar-wastewater-treatment built (ADEQ Rule 3 / 8 CAR 22). Licensing is treatment-plant-based; collection certification is a voluntary AWEA offering, not a mandatory state license. |
+
+**Regional shared cert**
+- **NEWEA collection (New England)** — `newea-collection-grade-1`. The New England Water Environment Association administers a collection-system grade recognized across several New England states; counts toward collection coverage for those states pending per-state confirmation.
+
+## Shared-provider strategy (ABC / WPI) — efficiency lever for the long tail
+
+A large bloc of states do **not** write their own operator exam; they administer the **Association of Boards of Certification (ABC) / Water Professionals International (WPI)** standardized exams, built on ABC/WPI **Need-to-Know Criteria**. The exam content is essentially the same nationwide; only the state licensing rules, class names and point-score classifications differ. Verified so far:
+- **New York** — wastewater = ABC national exam (NYSDEC/NYWEA administer); drinking water is a separate NY program.
+- **Georgia** — own board/classes (Ga. Comp. R. 750-3/750-4) but study content is ABC/WPI Need-to-Know.
+- **Ohio, Utah** — ABC/WPI exams via WPI, with state rules (OAC 3745-7 / R317-10). *(Built as state-labeled banks already; the content base is ABC.)*
+
+**Plan for ABC/WPI states:** build **one shared ABC/WPI bank per stream** grounded in the ABC Need-to-Know Criteria, then map each ABC state's stream to the shared bank in the US config and mark the matrix cell `shared:ABC/WPI`. This replaces ~30 near-duplicate state builds. Build **state-specific** banks only where the state publishes its own NTK/outline (TX TCEQ, CA SWRCB, NC, NY drinking water, etc.).
+
+**Shared ABC/WPI bank family — BUILT (registered inactive, 250 items each):**
+- `abc-water-treatment`, `abc-water-distribution`, `abc-wastewater-treatment`, `abc-wastewater-collection` — multi-state reference banks (stateCode `US`), WPI/ABC Need-to-Know task domains, no state rules. Adopting states add their own licensing-rules supplement + the WPI Program-Specific Module (10–20 local questions).
+
+**Verified WPI/ABC-exam states** (use the shared banks for the relevant streams; a thin state-rules module is a later pass): **AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA** (all four core streams), plus **OH** (built state-labeled), **NY** (wastewater only; drinking water is NY-specific). WPI reports 40+ state certifying authorities use these exams — the rest of the long tail resolves to `shared:ABC/WPI` as each is confirmed from its official page.
+
+**Confirmed state-specific (own exam/NTK — all built):** TX, CA, NC, IL, MI, IN, MN, NY (drinking water), OK, ND, LA, KS, WV, RI (wastewater), AR (wastewater). Plus the originally-built set (PA, NM, WI, KY, UT, DE, FL, NE).
+
+*(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
+
+## Status summary — ALL 50 states fully resolved (no open cells)
+- **Built — full 4/4 (14):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, NY, OK, ND, LA.
+- **Built — complete for every license the state issues (11):** DE, FL, NE, IL, MI, IN, KS, HI, WV, RI, AR *(the "missing" 4th stream is not a separate state license, documented per state)*.
+- **Resolved `shared:ABC`** via the 4 shared WPI/ABC banks **(25):** AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA, AL, OR, CT, IA, NH, ME, MS, NV, ID, VT, SD, WY *(+ RI/AR drinking water)*.
+
+**Every one of the 50 states' four stream cells is now a bank, a shared:ABC mapping, or a documented not-offered reason — no cell is left open.** 96 US banks in the registry (93 inactive).
+
+Optional deeper passes (not required for coverage; left for later): per-state licensing-rules supplement modules on the shared `abc-*` banks, and deeper class/grade splits where a state's catalog warrants more than one bank per stream (as Texas already has).
+
+## Known source blocks / quirks
+- **Louisiana** LDH NTK PDFs → HTTP 403; need a public mirror or alternate outline.
+- **North Dakota** SG-WT (treatment) → HTTP 503 (site down); retry later.
+- **Florida** wastewater collection → not a separate state license (document as not-offered).
+- **New Mexico** naming: "Water Supply" (WS) = treatment; "Distribution System" (DS) = distribution; "Public Wastewater Facility" (WW) = wastewater treatment; "Collection System" (CS) = collection.
+- **Nebraska**: water "grades" (I–VI) and wastewater "grades" scale one knowledge body → one foundation bank per stream, not one per grade.
+
+## Next up (pipeline)
+1. Close partial started states: ND + LA treatment and wastewater (resolve source blocks — LA NTK 403, ND SG-WT 503).
+2. Open new states — target by population: NY, OH, GA, NC, MI, NJ, VA, WA, AZ, MA, IN, TN, MO, MD, CO, MN, SC, AL, OR, OK, CT, … through all 50.
+3. For each new state, verify the real stream catalog first (how many licenses, treatment vs distribution vs collection split) before generating.
+
+*The daily scheduled task continues this build until every state's real exam catalog is either a bank or a documented reason.*

@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "abc-water-distribution",
+  "state": "US",
+  "stream": "water-distribution",
+  "label": "WPI/ABC Water Distribution Operator (multi-state reference)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the WPI/ABC Water Distribution Operator (multi-state reference), aligned to the WPI/ABC Need-to-Know task domains and general operator practice. A multi-state reference bank for the states that administer the standardized WPI/ABC exam; it does not contain any specific state rules. Not an official WPI/ABC exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 50,
+  "sha256": "c726c25d6c66096337f268a27f5aa89e868f4da442aa9aeb4ca4d8742d52f042",
+  "modules": {
+    "WPI/ABC program overview": 18,
+    "Distribution system components and hydraulics": 30,
+    "Mains, pipe and installation": 32,
+    "Valves and hydrants": 22,
+    "Storage facilities": 28,
+    "Pumping and pressure": 34,
+    "Disinfection and water quality in distribution": 30,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16
+  },
+  "difficulty": {
+    "easy": 62,
+    "medium": 155,
+    "hard": 33
+  },
+  "topics": {
+    "WPI/ABC program overview": 18,
+    "Distribution system components and hydraulics": 24,
+    "Mains, pipe and installation": 22,
+    "Valves and hydrants": 20,
+    "Storage facilities": 18,
+    "Pumping and pressure": 20,
+    "Disinfection and water quality in distribution": 22,
+    "Backflow and cross-connection control": 20,
+    "Sampling, corrosion and regulations": 20,
+    "Safety": 16,
+    "Distribution system components and hydraulics calculations": 6,
+    "Mains, pipe and installation calculations": 10,
+    "Valves and hydrants calculations": 2,
+    "Storage facilities calculations": 10,
+    "Pumping and pressure calculations": 14,
+    "Disinfection and water quality in distribution calculations": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 50,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 200,
+      "longestRate": 0.185,
+      "shortestRate": 0.235,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
