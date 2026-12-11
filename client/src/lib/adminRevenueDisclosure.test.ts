@@ -33,7 +33,7 @@ import Admin from "../pages/Admin";
 const disclosure = "Hiring add-on payments are not included; this is not a complete cash/receipts reconciliation.";
 const caveat = "Not net of refunds, disputes or fees.";
 const stats = {
-  totalRevenueCAD: 175, purchaseCount: 1, subscriptionCount: 1,
+  totalRevenueCAD: 175, totalRevenueUSD: 129, purchaseCount: 1, subscriptionCount: 1,
   revenueBreakdown: { purchasesCAD: 100, subscriptionsCAD: 25, teamFlexAddedCAD: 50,
     teamFlexGrossCAD: 60, teamFlexAlreadyCountedCAD: 10, paidFlexOrders: 1, flexLicencesSold: 2 },
 };
@@ -59,7 +59,11 @@ for (const tab of ["insights", "revenue"]) {
         expect(scope).toMatch(/individual purchases|Individual purchases/);
         expect(scope).toContain("subscriptions");
         expect(scope).toMatch(/team orders|team payments/);
-        if (state === "loaded") expect(scope).toContain("CA$175.00");
+        if (state === "loaded") {
+          expect(scope).toContain("CA$175.00");
+          expect(scope).toContain("US$129.00");
+          expect(scope).not.toContain("CA$304.00");
+        }
         if (tab === "insights") {
           // The scope warning must be visible without opening the definition.
           expect(scope!.split("<details")[0]).toContain(disclosure);
