@@ -16,8 +16,8 @@ export function isDeepCourseSupported(courseKey: string): courseKey is DeepCours
   if (!deepContentCourseKeys.includes(courseKey as (typeof deepContentCourseKeys)[number])) return false;
   const course = getCourseByKey(courseKey);
   return !!course?.isActive && course.courseKey === courseKey
-    && (course.provinceOrRegion === "ontario" || course.provinceOrRegion === "western")
-    && (course.examFamily === "ontario" || course.examFamily === "western");
+    && (course.provinceOrRegion === "ontario" || course.provinceOrRegion === "western" || course.provinceOrRegion === "united-states")
+    && (course.examFamily === "ontario" || course.examFamily === "western" || course.examFamily === "us-state");
 }
 
 function moduleMap(moduleUrl: string): Readonly<Record<DeepCourseKey, string>> {
