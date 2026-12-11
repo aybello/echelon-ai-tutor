@@ -1,0 +1,413 @@
+{
+ "New Mexico operator certification rules": {
+  "title": "New Mexico operator certification rules",
+  "intro": "This module covers who administers New Mexico operator certification, how operators earn and renew it, and what determines the required Water Supply level. Knowing these distinctions helps you identify the credential that matches a treatment assignment and prepare for the right exam.",
+  "keyPoints": [
+   {
+    "heading": "Agency and discipline",
+    "body": "The New Mexico Environment Department runs the Utility Operator Certification Program and is the agency to contact to verify an operator's certification. Water Supply is the discipline for treating water in a public drinking-water system."
+   },
+   {
+    "heading": "Initial certification and renewal",
+    "body": "Initial certification requires a written exam. An exam-preparation course can help you study but does not count in place of the exam. Renewal requires continuing education."
+   },
+   {
+    "heading": "Exam content and weighting",
+    "body": "The Need-to-Know Criteria outline the exam topics and their relative weights for each certification level. Use the criteria for your level to decide which subjects deserve the most study time."
+   },
+   {
+    "heading": "WS1 treatment scope",
+    "body": "WS1 covers groundwater production and basic treatment for the smallest public water systems. Bringing well water into service with basic treatment is a typical example of this scope."
+   },
+   {
+    "heading": "Required Water Supply level",
+    "body": "The required level depends on both the treatment process and the population served. Two systems serving similar populations can require different levels if their treatment processes differ."
+   }
+  ],
+  "examTips": [
+   "Identify the certification discipline from the operator's duties before choosing a level.",
+   "Keep the initial written exam separate from continuing education for renewal.",
+   "Use the WS1 Need-to-Know Criteria to prioritize study topics by exam weight."
+  ]
+ },
+ "General water supply operation": {
+  "title": "General water supply operation",
+  "intro": "This module covers basic well and pump measurements, the role of storage, and how operators protect and monitor drinking water. It also explains how to calculate daily chlorine use from flow and dose and distinguishes New Mexico’s treatment and distribution certification disciplines.",
+  "keyPoints": [
+   {
+    "heading": "Well levels and pump head",
+    "body": "Static water level is the stabilized level in a well while it is not being pumped. Total pump head describes the energy a pump adds per unit weight of water and is usually expressed in feet of water."
+   },
+   {
+    "heading": "Storage and peak demand",
+    "body": "Storage allows a system to keep production relatively steady as demand changes. Water stored during low-demand periods can help meet peak demand when customers use more than the plant is producing."
+   },
+   {
+    "heading": "Air-gap protection",
+    "body": "An air gap is the open vertical space between a potable water outlet and the receiving vessel’s flood-level rim. Adequate separation keeps rising water in the vessel from reaching the outlet."
+   },
+   {
+    "heading": "Distribution sampling",
+    "body": "A free chlorine test measures the residual at the sampling point, not the dose applied at the plant. Use the bacteriological sample siting plan to locate taps selected to represent distribution system water quality."
+   },
+   {
+    "heading": "New Mexico certification disciplines",
+    "body": "New Mexico’s Water Supply operator certification covers public drinking water treatment. Water Distribution operator certification covers distribution system operation, including mains."
+   }
+  ],
+  "examTips": [
+   "Distinguish a stabilized nonpumping water level from a level measured during pumping.",
+   "Use the siting plan, not convenience, to identify a routine bacteriological sampling tap.",
+   "For chlorine mass calculations, use the applied dose and round only the final result."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (MGD) × chlorine dose (mg/L) × 8.34."
+ },
+ "Wells and source water production": {
+  "title": "Wells and source water production",
+  "intro": "This module covers how pumping changes water levels, what well components do, and how groundwater recharge differs from well recovery. These concepts help operators interpret well readings and relate pumping rate to drawdown.",
+  "keyPoints": [
+   {
+    "heading": "Static level and drawdown",
+    "body": "The static water level is the level after pumping stops and the water level fully recovers. Drawdown is the vertical drop from that recovered level to the level during pumping."
+   },
+   {
+    "heading": "Casing, screen, and vent",
+    "body": "Casing holds the borehole walls in place, reducing the chance of collapse. In a sand and gravel aquifer, a properly sized screen lets groundwater enter while limiting the entry of sediment or filter-pack material. Vent mesh keeps insects and debris out while allowing air to pass as the water level changes."
+   },
+   {
+    "heading": "Recharge versus recovery",
+    "body": "Recharge occurs when infiltrating water reaches the saturated zone and adds to the groundwater there. A rise in water level after pumping stops can reflect a change in local hydraulic head without new water entering the aquifer."
+   },
+   {
+    "heading": "Nonflowing artesian wells",
+    "body": "Pressure in a confined aquifer can raise water in a well above the aquifer's top. If the water level remains below land surface, the well is artesian but does not flow at the surface."
+   },
+   {
+    "heading": "Specific capacity",
+    "body": "Specific capacity expresses how many gallons per minute a well produces per foot of drawdown at the stated pumping rate. Use the pumping rate and its corresponding drawdown, and round only the final result as directed."
+   }
+  ],
+  "examTips": [
+   "Use depth readings taken from the same measuring point when calculating drawdown.",
+   "Do not treat water-level recovery by itself as evidence of recharge.",
+   "Compare the water level with the aquifer top to identify artesian conditions and with land surface to determine whether the well flows."
+  ],
+  "formulaHint": "Drawdown (ft) = pumping depth to water (ft) − static depth to water (ft); specific capacity (gpm/ft) = pumping rate (gpm) ÷ drawdown (ft)."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers how chlorine behaves in treated water and how to interpret residual readings. It also explains why disinfection at the plant and maintaining a residual in the mains serve different purposes.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand",
+    "body": "Chlorine demand is the applied dose minus the total residual after a given contact time. Total residual is the sum of free and combined chlorine. If dose and contact time stay the same, a lower total residual means demand has increased."
+   },
+   {
+    "heading": "Free chlorine and pH",
+    "body": "Free chlorine residual measures hypochlorous acid and hypochlorite ion together. At the same temperature and free residual, higher pH shifts a larger share toward hypochlorite ion. Hypochlorous acid is the more effective disinfecting form under typical drinking-water conditions."
+   },
+   {
+    "heading": "Protection in the mains",
+    "body": "A distribution residual helps limit microbial growth after water leaves the plant. UV inactivates susceptible microorganisms in the reactor but leaves no disinfectant residual, so a plant may use chlorine to provide continuing protection in the mains."
+   },
+   {
+    "heading": "Reliable residual readings",
+    "body": "Test grab samples promptly because chlorine can keep reacting after collection. Record the sampling location and collection time with each reading so trends and unusual results can be traced."
+   },
+   {
+    "heading": "Daily chlorine applied",
+    "body": "Use plant flow in MGD and the applied dose in mg/L to calculate the pounds of chlorine applied per day. Use the applied dose, not the measured residual, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Add free and combined residuals before calculating demand.",
+   "If pH rises, expect a smaller share of hypochlorous acid even if free residual stays constant.",
+   "Distinguish primary disinfection at the plant from residual protection in the mains."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (MGD) × dose (mg/L) × 8.34; demand = dose − (free residual + combined residual), all in mg/L."
+ },
+ "Chemical stabilization and corrosion control": {
+  "title": "Chemical stabilization and corrosion control",
+  "intro": "This module covers how pH, alkalinity, and treatment adjustments affect finished-water chemistry. It also explains what operators can infer about pipe corrosion, lead release, and calcium carbonate saturation, and how to calculate daily active chemical use.",
+  "keyPoints": [
+   {
+    "heading": "pH and alkalinity",
+    "body": "A lower pH means higher hydrogen ion activity. Total alkalinity tells you how much acid the water can neutralize, so waters with identical pH can have different alkalinities. A pH change alone does not show whether alkalinity or calcium hardness changed."
+   },
+   {
+    "heading": "Aeration and alkalinity adjustment",
+    "body": "Aeration can raise pH by removing dissolved carbon dioxide and reducing carbonic acidity without adding alkalinity. Sodium bicarbonate raises alkalinity with a smaller pH increase than sodium hydroxide or calcium hydroxide. Adding carbon dioxide can lower pH but does not increase alkalinity."
+   },
+   {
+    "heading": "Pipe metals and lead release",
+    "body": "When different metals are in electrical contact in water, galvanic corrosion can accelerate attack on the less noble metal near the connection. Under suitable water chemistry, orthophosphate can help form less soluble lead compounds on pipe surfaces, reducing lead release."
+   },
+   {
+    "heading": "Calcium carbonate saturation",
+    "body": "A negative Langelier Saturation Index means the water is undersaturated with calcium carbonate under the measured conditions. The index does not directly tell you how fast metal piping is corroding."
+   },
+   {
+    "heading": "Daily active chemical use",
+    "body": "A dose stated as active chemical gives an answer in pounds of active chemical per day. For example, 0.75 MGD at an active dose of 12 mg/L gives 75.06 lb/day using the 8.34 conversion factor."
+   }
+  ],
+  "examTips": [
+   "Compare total alkalinity, not pH, when asked which water can neutralize more acid.",
+   "Read a negative Langelier index as calcium carbonate undersaturation, not a measured corrosion rate.",
+   "Use the active dose in the mass calculation and round only the final answer as directed."
+  ],
+  "formulaHint": "Active chemical use (lb/day) = flow (MGD) × active dose (mg/L) × 8.34."
+ },
+ "Fluoridation": {
+  "title": "Fluoridation",
+  "intro": "Drinking water fluoridation helps prevent tooth decay. This module explains how to account for fluoride already in the source, relate feed and water flow to the added dose, and interpret finished-water results.",
+  "keyPoints": [
+   {
+    "heading": "Background fluoride and units",
+    "body": "A raw well sample taken before fluoride is added measures the source's background fluoride. Report fluoride concentration in milligrams per liter (mg/L); pounds per day (lb/day) measures a mass rate, not a concentration."
+   },
+   {
+    "heading": "Feed strength and water flow",
+    "body": "When the fluoride mass feed rate stays constant, a higher water flow lowers the added concentration. If pump volume per minute and water flow stay constant, cutting the feed solution concentration in half cuts the added dose in half."
+   },
+   {
+    "heading": "Storage tank lag",
+    "body": "A change at the tank inlet may not appear right away at the outlet, even if the sample tap is flushed. Water already in storage can continue to supply the outlet and mix with incoming water, so the outlet concentration changes as the tank turns over."
+   },
+   {
+    "heading": "Operating target versus federal limit",
+    "body": "The operating target guides routine fluoridation. A result above that target does not by itself establish a maximum contaminant level (MCL) violation; compliance is evaluated against the applicable federal limit under compliance monitoring requirements."
+   },
+   {
+    "heading": "Daily fluoride mass",
+    "body": "Subtract the background concentration from the finished-water target to find the concentration that must be added. Use that difference and the flow in million gallons per day (MGD) to calculate the pounds of fluoride needed per day."
+   }
+  ],
+  "examTips": [
+   "Subtract background fluoride before converting the added dose to lb/day.",
+   "Check whether the pump rate is given as mass or volume per minute.",
+   "Keep intermediate values unrounded and round only the final result."
+  ],
+  "formulaHint": "Fluoride to add (lb/day) = [finished-water target (mg/L) − background fluoride (mg/L)] × flow (MGD) × 8.34."
+ },
+ "Aeration, filtration and iron/manganese removal": {
+  "title": "Aeration, filtration and iron/manganese removal",
+  "intro": "This module explains how aeration helps prepare dissolved iron for filtration and reduces hydrogen sulfide odor. Operators use deposit color, filter pressure readings, and detention time to interpret what is happening in the treatment process.",
+  "keyPoints": [
+   {
+    "heading": "Aeration and iron oxidation",
+    "body": "A cascade aerator adds dissolved oxygen to the water. Oxygen helps convert dissolved ferrous iron into solid particles that a granular filter can capture."
+   },
+   {
+    "heading": "Iron and manganese deposits",
+    "body": "Clear well water can develop orange-brown flakes after exposure to air because dissolved iron oxidizes and forms solids. Dark gray or black stains point first to manganese, while iron deposits are more often orange or reddish brown."
+   },
+   {
+    "heading": "Filtration and head loss",
+    "body": "A granular filter traps oxidized iron particles in or on the media bed. If inlet pressure rises while outlet pressure and flow stay steady, head loss has increased, often because solids have accumulated in the bed."
+   },
+   {
+    "heading": "Hydrogen sulfide removal",
+    "body": "Dissolved hydrogen sulfide can give well water a rotten-egg odor. In a tower aerator, moving air carries away hydrogen sulfide as it leaves the water."
+   },
+   {
+    "heading": "Detention time and oxidation",
+    "body": "At a fixed operating volume, more flow means less time for the water to react. Even with the same oxidant dose per gallon, some ferrous iron may reach the filter before it forms solids."
+   }
+  ],
+  "examTips": [
+   "Distinguish oxygen transfer into water from hydrogen sulfide transfer out of water.",
+   "Compare inlet and outlet pressures when judging head loss at steady flow.",
+   "Use the operating volume and round only the final detention-time result as directed."
+  ],
+  "formulaHint": "Theoretical detention time (min) = operating volume (gal) ÷ flow rate (gpm); filter pressure drop (psi) = inlet pressure (psi) − outlet pressure (psi)."
+ },
+ "Mechanical systems and pumps": {
+  "title": "Mechanical systems and pumps",
+  "intro": "This module covers pump components, flow measurement, and how centrifugal pumps respond to changes on the suction and discharge sides. These concepts help operators interpret readings and recognize common pump problems.",
+  "keyPoints": [
+   {
+    "heading": "Backflow and flow measurement",
+    "body": "A discharge check valve closes when the pressure difference would otherwise drive water backward through a stopped pump. A discharge flowmeter directly measures delivery in gallons per minute (gpm); pressure, motor current, and speed do not."
+   },
+   {
+    "heading": "Seals, couplings, and bearings",
+    "body": "A mechanical shaft seal limits leakage where the rotating shaft passes through the pump casing. A flexible coupling transfers torque from the motor shaft to the pump shaft, while bearings support the shafts."
+   },
+   {
+    "heading": "Priming and cavitation",
+    "body": "A non-self-priming centrifugal pump lifting water from below needs a water-filled casing and suction line. A clogged suction strainer increases suction losses. If local pressure drops below water's vapor pressure, vapor bubbles form and collapse in higher-pressure areas, causing gravel-like noise and fluctuating discharge pressure."
+   },
+   {
+    "heading": "Discharge throttling",
+    "body": "Partially closing the discharge throttling valve increases system resistance. At constant speed and with the rest of the system unchanged, the operating point typically shifts to lower flow and higher pump head."
+   },
+   {
+    "heading": "Water horsepower",
+    "body": "Water horsepower is the power delivered to the water, not the power drawn by the motor. Calculate it using flow in gpm and total dynamic head in feet."
+   }
+  ],
+  "examTips": [
+   "Match the component to its job: prevent backflow, limit leakage, transmit torque, or support a shaft.",
+   "Link gravel-like noise and unstable discharge pressure after a suction restriction to cavitation.",
+   "Use total dynamic head in the horsepower calculation and round only the final result."
+  ],
+  "formulaHint": "Water horsepower (hp) = [flow (gpm) × total dynamic head (ft)] ÷ 3,960."
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Water storage helps maintain pressure when pumps are off and covers short periods when demand exceeds production. Operators also need to recognize how tank controls, water turnover, and withdrawals affect water quality and system operation.",
+  "keyPoints": [
+   {
+    "heading": "Gravity head and demand",
+    "body": "Pressure from an elevated tank depends on how far its water surface is above the tap. Pipe friction lowers the pressure available while water flows. Equalization storage gains water when production exceeds demand and makes up the shortfall when demand exceeds production."
+   },
+   {
+    "heading": "Vent protection",
+    "body": "Air enters through the vent as the water level drops. An intact screen keeps insects and other small animals from entering with that air."
+   },
+   {
+    "heading": "Turnover and sediment",
+    "body": "Small changes in tank level can leave water in storage long enough for chlorine residual to decline even when the incoming residual is steady. Exchanging more water per cycle within approved operating limits improves turnover. A large withdrawal can stir up settled material near the outlet and briefly raise outlet turbidity without a change at the inlet."
+   },
+   {
+    "heading": "Level controls",
+    "body": "A smaller gap between pump start and stop levels means less water is exchanged per cycle, so the pump cycles more often if demand and pump output stay the same. If a tank overflows while the display shows a midrange level and still calls for filling, the transmitter may be reading below the actual level."
+   },
+   {
+    "heading": "Withdrawal volume",
+    "body": "In a vertical cylindrical tank, the volume withdrawn equals the tank's cross-sectional area multiplied by the drop in water level. Use the inside diameter to find the area, then convert cubic feet to gallons."
+   }
+  ],
+  "examTips": [
+   "Compare the tank's water surface with the tap elevation, not the tank floor.",
+   "When a tank overflows, compare the actual level with the displayed level and fill command.",
+   "Use feet for both diameter and level drop, and round only the final gallon result."
+  ],
+  "formulaHint": "Vertical cylindrical tank withdrawal (gal) = 0.785 × [inside diameter (ft)]² × level drop (ft) × 7.48 gal/cu ft."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "This module covers how to spot connections that could let nonpotable water or chemicals enter a drinking water system. Operators need to recognize what can reverse flow and which type of protection fits the hazard and pressure conditions.",
+  "keyPoints": [
+   {
+    "heading": "Cross-connections and air gaps",
+    "body": "A cross-connection is a path between a potable supply and a nonpotable source, such as a drinking water hose that ends below the liquid surface in a process tank. An air gap breaks that path with open space between the fill outlet and the tank’s flood-level rim, not just the current liquid surface."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backsiphonage can draw liquid through a submerged connection when potable pressure falls below atmospheric pressure. Backpressure can push liquid toward the potable system when downstream pressure exceeds supply pressure, even if the supply is still under positive pressure."
+   },
+   {
+    "heading": "Health-hazard protection",
+    "body": "When an air gap is impractical at a health-hazard connection, a testable reduced-pressure principle assembly can protect against both backpressure and backsiphonage. Vacuum breakers do not protect against backpressure."
+   },
+   {
+    "heading": "Double-check valve assemblies",
+    "body": "A double-check valve assembly can protect a non-health-hazard connection where backpressure is possible, if the utility accepts it. Two spring-loaded checks in series provide redundant protection against reverse flow without an air inlet."
+   },
+   {
+    "heading": "Atmospheric vacuum breakers",
+    "body": "An atmospheric vacuum breaker is not designed for continuous pressure. If a timer valve is downstream and the supply stays on, closing the timer leaves the breaker pressurized between watering cycles."
+   }
+  ],
+  "examTips": [
+   "For an air gap, look for open space above the flood-level rim, not the current water level.",
+   "Distinguish a drop below atmospheric pressure from downstream pressure that exceeds supply pressure.",
+   "Match the protection to both the hazard and the reversal mechanism, then check for continuous pressure if an atmospheric vacuum breaker is proposed."
+  ]
+ },
+ "Taste and odor control": {
+  "title": "Taste and odor control",
+  "intro": "Taste and odor complaints can originate in the source water, at the treatment plant, in the distribution system, or inside a building. Knowing how to connect each complaint with other clues helps operators narrow down the cause and understand which treatment mechanisms can help.",
+  "keyPoints": [
+   {
+    "heading": "Dissolved iron",
+    "body": "Well water can look clear at first even when it contains dissolved iron. Iron can give the water a metallic taste and form orange-brown particles as it oxidizes."
+   },
+   {
+    "heading": "Rotten-egg odor",
+    "body": "If the odor occurs only at hot-water taps in one building, start by considering the water heater or hot-water plumbing rather than the public supply. When dissolved hydrogen sulfide is confirmed in well water, air stripping removes it by transferring the gas from water to air."
+   },
+   {
+    "heading": "Geosmin and activated carbon",
+    "body": "Geosmin associated with a reservoir bloom can give finished water an earthy odor. Powdered activated carbon adsorbs dissolved geosmin onto its surface, and filtration can then remove the carbon particles."
+   },
+   {
+    "heading": "Water age at dead ends",
+    "body": "Low demand can leave water in a dead-end main longer. The added time allows the disinfectant residual to decline and stale tastes to develop even when water leaving the plant tastes normal."
+   },
+   {
+    "heading": "Medicinal taste after chlorination",
+    "body": "Chlorine can react with phenols in source water to form chlorophenols, which can give water a medicinal taste. This reaction can occur even if the applied chlorine dose has not changed."
+   }
+  ],
+  "examTips": [
+   "Compare hot and cold taps and check whether nearby buildings report the same odor.",
+   "Distinguish air stripping, which transfers a gas to air, from adsorption, which captures a dissolved compound on carbon.",
+   "Use taste or odor together with clues like deposit color, disinfectant residual, or when the complaint began."
+  ]
+ },
+ "Sampling, reporting and regulations": {
+  "title": "Sampling, reporting and regulations",
+  "intro": "This module covers how operators select monitoring sites, verify sample records, and respond to results or missed sampling. These responsibilities help the system demonstrate compliance and explain drinking water quality to customers.",
+  "keyPoints": [
+   {
+    "heading": "Coliform sites and follow-up",
+    "body": "Use the system’s approved siting plan to identify locations for routine distribution-system coliform monitoring. A routine sample that is positive for total coliform requires repeat sampling even if it is negative for E. coli."
+   },
+   {
+    "heading": "Sample identity",
+    "body": "If a bottle label and field sheet name different sources for the same sample ID, do not guess which is correct. Check the original collection records to resolve the conflict before assigning the result to a source."
+   },
+   {
+    "heading": "Laboratory certification",
+    "body": "For compliance nitrate testing, verify that the laboratory’s certification is current and covers nitrate analysis in drinking water. Certification for another analyte or sample type does not qualify the laboratory for that analysis."
+   },
+   {
+    "heading": "Compliance limits and customer reports",
+    "body": "A maximum contaminant level (MCL) is an enforceable drinking water limit, unlike a nonenforceable health goal. A community water system’s annual Consumer Confidence Report tells customers where their water comes from and summarizes monitoring results and relevant compliance information."
+   },
+   {
+    "heading": "Missed monitoring",
+    "body": "If required monitoring was missed, document the gap and contact the primacy agency to determine reporting and follow-up obligations. Sampling after the monitoring period ends does not erase the missed requirement."
+   }
+  ],
+  "examTips": [
+   "Use the approved siting plan, not convenience, to choose routine coliform sites.",
+   "Check both the analyte and sample type when verifying lab certification.",
+   "Do not treat a negative E. coli result as a reason to skip required repeat sampling."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical exposure, common plant hazards, and the risks of equipment servicing and vault entry. The goal is to recognize what makes a task unsafe and choose a control that addresses the hazard directly.",
+  "keyPoints": [
+   {
+    "heading": "Chemical protection and eyewash access",
+    "body": "Use the product’s safety data sheet (SDS) to identify contact hazards and recommended personal protective equipment. Keep the eyewash path clear even if the unit passed its function check, because a splash can impair vision and the worker needs immediate access."
+   },
+   {
+    "heading": "Slip hazards and damaged cords",
+    "body": "Block access to a wet aisle and reroute foot traffic while the leak and puddle are addressed. Take equipment with exposed cord conductors out of service for repair or replacement. Tape, a dry floor, or a protected outlet does not make a damaged cord safe to use."
+   },
+   {
+    "heading": "Mechanical lifting",
+    "body": "Use a properly rated hoist for a load that is too heavy or awkward to carry safely. The hoist supports the load instead of relying on the operator’s strength or grip."
+   },
+   {
+    "heading": "Energy isolation",
+    "body": "A pump stopped at its control panel may still respond to a remote start command. Lockout at the energy-isolating device prevents the motor from being energized by that command; a control setting alone does not isolate the power source."
+   },
+   {
+    "heading": "Oxygen deficiency",
+    "body": "Oxygen below the acceptable entry range is an entry hazard on its own. A reading of zero combustible gas does not show that the atmosphere is safe to breathe."
+   }
+  ],
+  "examTips": [
+   "Distinguish a stop command from actual energy isolation.",
+   "Evaluate oxygen and combustible-gas readings separately.",
+   "Check whether emergency equipment is reachable, not just whether it works."
+  ]
+ }
+}

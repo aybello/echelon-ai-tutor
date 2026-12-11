@@ -1,0 +1,383 @@
+{
+ "Collection system": {
+  "title": "Collection system",
+  "intro": "This module follows wastewater from a building into the sewer network and explains how gravity and pressure move it onward. Knowing the role of each pipe and access point helps operators identify where flow enters the system and where inspection or cleaning access is available.",
+  "keyPoints": [
+   {
+    "heading": "Laterals and connections",
+    "body": "A service lateral carries wastewater from one building to the collection main. The service connection is the junction where the lateral enters the main, not the full length of the lateral."
+   },
+   {
+    "heading": "Collectors and interceptors",
+    "body": "Collector or trunk mains combine flow from multiple laterals or branches and carry it toward a larger sewer. An interceptor receives flow from multiple mains rather than serving a single building."
+   },
+   {
+    "heading": "Cleanouts and manholes",
+    "body": "A cleanout near the property line provides access for clearing blockages in a lateral. Manholes provide access to gravity mains for inspection and cleaning and are commonly located at junctions and changes in direction, pipe size, or slope."
+   },
+   {
+    "heading": "Gravity sewers",
+    "body": "A gravity sewer depends on a sustained downhill pipe slope to move wastewater. The pipe slope is set by design and does not have to match the slope of the ground above it."
+   },
+   {
+    "heading": "Force mains",
+    "body": "A force main carries wastewater under pressure from a lift station. It can carry flow over high ground or to a discharge point that gravity alone cannot reach."
+   }
+  ],
+  "examTips": [
+   "Distinguish the lateral pipe from the connection where it joins the main.",
+   "Match lateral cleaning access to a cleanout and gravity main access to a manhole.",
+   "Use pipe slope as the clue for gravity flow and lift-station discharge as the clue for a force main."
+  ]
+ },
+ "Lift stations": {
+  "title": "Lift stations",
+  "intro": "This module covers how a lift station collects wastewater and uses pumps to move it into a force main. Knowing what the controls, alarms, and operating records do helps operators recognize pumping problems, respond to overflow risks, and plan maintenance.",
+  "keyPoints": [
+   {
+    "heading": "Wet well and level control",
+    "body": "Incoming wastewater collects in the wet well before it is pumped out. Floats or other level sensors signal the pump controls to start or stop pumps as the water level changes."
+   },
+   {
+    "heading": "Lead and lag pumps",
+    "body": "The lead pump is set to start first. The lag pump adds capacity when inflow exceeds what the lead pump can handle and can take over if the lead pump fails."
+   },
+   {
+    "heading": "Alarms and low-level cutoff",
+    "body": "Alarms alert operators to problems such as a high wet well level, pump failure, or power loss. A low-level cutoff protects the pump by stopping it before it runs dry. A high-level alarm warns of a possible overflow; it does not provide dry-run protection."
+   },
+   {
+    "heading": "Discharge check valve",
+    "body": "A check valve lets wastewater flow from the pump into the force main. When the pump stops, the valve prevents wastewater from flowing backward into the wet well."
+   },
+   {
+    "heading": "Pump run-time records",
+    "body": "Run-time records track operating hours for each pump. Operators use those hours to plan maintenance and assess future pumping capacity needs."
+   }
+  ],
+  "examTips": [
+   "For rising level that the lead pump cannot keep up with, think lag pump.",
+   "Separate the high-level warning from the low-level pump stop.",
+   "For reverse flow after a pump stops, look for the discharge check valve."
+  ]
+ },
+ "Mechanical systems": {
+  "title": "Mechanical systems",
+  "intro": "This module covers how chemical feed pumps meter liquid chemicals, how operators verify actual flow, and how to calculate the required dose. A pump setting alone does not show how much chemical is being delivered.",
+  "keyPoints": [
+   {
+    "heading": "Chemical metering",
+    "body": "A chemical feed pump meters chemical at a controlled rate. Diaphragm metering pumps are suited to delivering small, precise amounts of liquid chemical."
+   },
+   {
+    "heading": "Actual feed rate",
+    "body": "A rotameter gives a visible reading of chemical flow so the operator can compare actual delivery with the pump setting. A clogged injector or feed line can reduce delivery and cause underdosing."
+   },
+   {
+    "heading": "Calibration and accuracy",
+    "body": "Wear and changing line conditions can shift pump output even when the setting stays the same, so feeders need periodic calibration. Meter accuracy means closeness to the true value, not how quickly the meter responds or how much flow it can handle."
+   },
+   {
+    "heading": "Dose and feed calculations",
+    "body": "Use the target dose and wastewater flow to calculate the required chemical mass per day. Account for chemical strength when determining how much feed solution must be delivered."
+   }
+  ],
+  "examTips": [
+   "Distinguish the pump setting from the flow shown on the indicator.",
+   "Consider a restriction if actual feed is below the setting.",
+   "Keep full precision until the final rounding step."
+  ],
+  "formulaHint": "Chemical mass (lb/day) = wastewater flow (MGD) × target dose (mg/L) × 8.34; account for chemical strength when converting that mass to a solution feed rate."
+ },
+ "Wastewater characteristics": {
+  "title": "Wastewater characteristics",
+  "intro": "Wastewater characteristics tell operators what is in the flow and how it may behave in the collection system. They help explain why pipes lose capacity, why odors and corrosion can change, and why wastewater can lower dissolved oxygen in a receiving stream.",
+  "keyPoints": [
+   {
+    "heading": "Organic strength and oxygen demand",
+    "body": "Biochemical oxygen demand (BOD) indicates organic strength by measuring how much oxygen microorganisms consume as they break down organic matter. A high-BOD discharge can lower dissolved oxygen in a receiving stream, leaving less oxygen for aquatic life."
+   },
+   {
+    "heading": "Suspended versus dissolved solids",
+    "body": "Total suspended solids (TSS) are the material captured by a standard filter. Dissolved salts pass through the filter and are not counted as TSS."
+   },
+   {
+    "heading": "Acidity and basicity",
+    "body": "pH expresses hydrogen ion activity on a logarithmic scale. A pH below 7 is acidic, 7 is neutral, and a pH above 7 is basic."
+   },
+   {
+    "heading": "Food-processing waste and grease",
+    "body": "Food-processing wastewater typically contains more grease and has a higher BOD than domestic sewage. As grease cools, it can harden and build up on pipe walls, narrowing the flow path and potentially blocking it."
+   },
+   {
+    "heading": "Temperature effects",
+    "body": "Warmer wastewater generally speeds up biological activity and gas release. These changes can affect odor and corrosion in the collection system."
+   }
+  ],
+  "examTips": [
+   "Distinguish BOD, the oxygen demand, from dissolved oxygen, the oxygen available in the water.",
+   "For TSS, focus on what the filter catches, not what passes through.",
+   "Link grease to reduced flow area and warmer wastewater to faster biological activity and gas release."
+  ]
+ },
+ "Sampling and measurement": {
+  "title": "Sampling and measurement",
+  "intro": "This module explains how to choose a sample type, recognize common sewer gas concerns, and interpret what effluent toxicity testing measures. These distinctions help operators tell whether a result describes one moment, averages conditions over time, or shows an effect on test organisms.",
+  "keyPoints": [
+   {
+    "heading": "Composite samples",
+    "body": "A composite combines portions collected at different times to represent average conditions during the sampling period. That average can mask brief changes."
+   },
+   {
+    "heading": "Grab samples",
+    "body": "A grab sample captures conditions at a single point in time. It is useful when a parameter such as chlorine or pH can change quickly and the value at that moment matters."
+   },
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "Hydrogen sulfide is associated with septic conditions in collection systems. Decaying sludge and biofilm can contribute to its formation."
+   },
+   {
+    "heading": "Methane",
+    "body": "Methane is a sewer atmosphere hazard because it can form a flammable mixture with air. The concern is whether the mixture can ignite."
+   },
+   {
+    "heading": "Effluent toxicity",
+    "body": "Toxicity testing checks whether effluent harms test organisms exposed to it. A bacterial count answers a different question and does not measure that effect."
+   }
+  ],
+  "examTips": [
+   "Look for the time clue: an average over a period points to a composite; a momentary value points to a grab.",
+   "Link septic decay with hydrogen sulfide and flammability with methane.",
+   "Distinguish harm to test organisms from a count of bacteria."
+  ]
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "This module explains how a physical connection can let sewage or other contaminants flow into a drinking water supply. Collection operators need to recognize these connections and understand how backflow prevention protects public health.",
+  "keyPoints": [
+   {
+    "heading": "Cross-connections and backflow",
+    "body": "A cross-connection is a physical link between a drinking water system and a potential source of contamination. Backflow is the reversal of normal flow through that link, which can carry contaminants into the drinking water system."
+   },
+   {
+    "heading": "Backsiphonage",
+    "body": "Backsiphonage can occur when drinking water supply pressure drops below the pressure on the connected side. A hose attached to an unprotected hose bib can provide a path for contaminants if its open end is submerged in a tank."
+   },
+   {
+    "heading": "Backpressure",
+    "body": "Backpressure can cause reverse flow when pressure on the connected side exceeds the drinking water supply pressure. A pump or boiler can raise downstream pressure enough to push water toward the supply."
+   },
+   {
+    "heading": "Prevention and testing",
+    "body": "A backflow prevention device is designed to block reverse flow into the drinking water supply. Check and relief valves can wear or foul without visible signs, so scheduled testing verifies that the assembly still works."
+   }
+  ],
+  "examTips": [
+   "Distinguish the cross-connection (the physical link) from backflow (the reverse movement).",
+   "Look for a supply pressure drop to identify backsiphonage and a downstream pressure increase to identify backpressure.",
+   "Remember that a normal-looking assembly can still have a failed valve."
+  ]
+ },
+ "Safety awareness": {
+  "title": "Safety awareness",
+  "intro": "Collection system operators need to recognize hazards around roads, excavations, confined spaces, and equipment. Knowing what safety data sheets and personal protective equipment are for helps operators understand how chemical hazards and personal exposure are addressed.",
+  "keyPoints": [
+   {
+    "heading": "Roadways and excavations",
+    "body": "Passing vehicles can strike crew members or equipment at a roadside work site. An open trench presents a separate hazard: its walls can collapse suddenly, even when there is no visible warning."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "A confined space is big enough for a worker to enter, but access or escape is restricted. It is not intended for people to occupy continuously."
+   },
+   {
+    "heading": "Electrical and mechanical hazards",
+    "body": "A powered motor or control panel can expose workers to electrical shock or arc injury. Rotation is a separate mechanical hazard because moving parts can snag hair, loose clothing, or tools."
+   },
+   {
+    "heading": "Safety data sheets",
+    "body": "A safety data sheet (SDS) identifies the hazards of a chemical product. It also provides information on how the product should be handled and stored."
+   },
+   {
+    "heading": "Personal protective equipment",
+    "body": "Personal protective equipment (PPE) is worn to reduce a worker's exposure. It is the last line of protection and supplements, rather than replaces, controls that address the hazard at its source."
+   }
+  ],
+  "examTips": [
+   "Classify roadway and trench hazards by what can cause the injury: a vehicle strike or a wall collapse.",
+   "Check all three confined-space features: room to enter, restricted access or exit, and no design for continuous occupancy.",
+   "Distinguish the SDS, which provides information, from PPE, which reduces exposure."
+  ]
+ },
+ "Units and flow concepts": {
+  "title": "Units and flow concepts",
+  "intro": "This module covers the units used to describe wastewater flow, water volume and weight, pressure head, and concentration. Knowing what each unit measures helps collection system operators interpret readings and compare values reported in different units.",
+  "keyPoints": [
+   {
+    "heading": "Flow is volume per time",
+    "body": "Collection system flow is commonly reported in gallons per minute (gpm) or million gallons per day (MGD). A day has 1,440 minutes, so 1 MGD is about 694.4 gpm."
+   },
+   {
+    "heading": "Cubic feet and gallons",
+    "body": "One cubic foot holds about 7.48 gallons. When converting flow from cubic feet per second (cfs) to gpm, both the volume and time units change: 1 cfs is about 448.8 gpm."
+   },
+   {
+    "heading": "Pressure and water head",
+    "body": "Water head expresses pressure as the equivalent height of a water column. Each pound per square inch (psi) corresponds to about 2.31 feet of water head."
+   },
+   {
+    "heading": "Water volume and weight",
+    "body": "Water weighs about 8.34 pounds per gallon. Multiply the volume in gallons by this factor to estimate the weight in pounds."
+   },
+   {
+    "heading": "Concentration in mg/L",
+    "body": "Milligrams per liter (mg/L) tells how many milligrams of a substance are present per liter of sample. It measures concentration, not flow rate."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question asks for flow, volume, weight, head, or concentration.",
+   "When converting MGD to gpm, multiply by one million and then divide by 1,440.",
+   "Write out the units and check that they cancel to the requested unit."
+  ],
+  "formulaHint": "gpm ≈ MGD × 694.4 or cfs × 448.8; gallons ≈ cubic feet × 7.48; water weight (lb) ≈ gallons × 8.34; water head (ft) ≈ psi × 2.31."
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "New Mexico’s operator certification rules explain who may run a public wastewater facility and what the facility must do to maintain certified coverage. This module also distinguishes wastewater collection from potable water distribution and explains the operator’s duty to protect the public.",
+  "keyPoints": [
+   {
+    "heading": "Operation and supervision",
+    "body": "A public wastewater facility must be operated or supervised by a certified operator whose credential meets or exceeds the facility’s required level. A person who does not hold that credential may operate only under qualifying supervision."
+   },
+   {
+    "heading": "Operator records and staffing",
+    "body": "The facility must keep the names of all certified operators it employs on file with the New Mexico Environment Department at all times. A replacement operator must hold certification at the required level. The facility needs enough certified operators to protect health, public welfare, and the environment. After finding a violation, the department may specify the required number in writing."
+   },
+   {
+    "heading": "System scope",
+    "body": "The department may limit a certificate to distribution work or to collection work. A collection system uses pipes or conduits, pump stations, force mains, and related equipment to gather wastewater and carry it to treatment and disposal. Distribution systems convey potable water."
+   },
+   {
+    "heading": "Professional and legal duties",
+    "body": "The first duty in the professional conduct code is to safeguard the public’s health, safety, and welfare while doing the job. Reporting to the appropriate authority is a separate duty. Meeting certification requirements does not replace compliance with other applicable state and federal rules."
+   }
+  ],
+  "examTips": [
+   "Check both the required certification level and whether qualifying supervision is in place.",
+   "Distinguish whose names must be on file from how many certified operators are needed.",
+   "Use what the system carries to tell collection from distribution: wastewater versus potable water."
+  ]
+ },
+ "Flow and hydraulics math": {
+  "title": "Flow and hydraulics math",
+  "intro": "This module connects pipe diameter, average velocity, and flow rate for a circular sewer flowing full. Operators use these relationships to calculate flow or velocity and express the result in the units needed.",
+  "keyPoints": [
+   {
+    "heading": "Full-pipe area",
+    "body": "Divide the diameter in inches by 12 to get feet before squaring it. For a circular pipe flowing full, multiply the squared diameter by 0.785 to get the flow area in square feet."
+   },
+   {
+    "heading": "Flow from velocity",
+    "body": "Multiply the flow area in ft² by the average velocity in ft/s to get cubic feet per second (cfs). Multiply by 7.48 gal/ft³ and then by 60 s/min to convert cfs to gallons per minute (gpm)."
+   },
+   {
+    "heading": "Velocity from flow",
+    "body": "If flow is given in million gallons per day (MGD), multiply it by 1.547 to get cfs. Divide the flow in cfs by the full-pipe area in ft² to get average velocity in ft/s."
+   },
+   {
+    "heading": "Units and rounding",
+    "body": "Track units through the calculation so you can check that they cancel to the unit requested. Keep intermediate values unrounded and round only the final answer to the requested precision."
+   }
+  ],
+  "examTips": [
+   "Confirm that the sewer is flowing full before using the full-circle area.",
+   "Write Q = A × v, then solve for the unknown before substituting values.",
+   "Check the requested units and decimal places before recording your answer."
+  ],
+  "formulaHint": "A (ft²) = 0.785 × D² with D in ft; Q (cfs) = A × v with v in ft/s; v = Q ÷ A; Q (gpm) = Q (cfs) × 7.48 × 60; Q (cfs) = Q (MGD) × 1.547."
+ },
+ "Collection system math": {
+  "title": "Collection system math",
+  "intro": "This module covers how to calculate liquid volume in round manholes and wet wells. Operators use these calculations to estimate how many gallons a structure holds at a given liquid depth.",
+  "keyPoints": [
+   {
+    "heading": "Use the inside diameter",
+    "body": "For a round structure, calculate the inside cross-sectional area as 0.785 times the diameter squared. Use the diameter, not the radius, with this formula."
+   },
+   {
+    "heading": "Convert dimensions to feet",
+    "body": "If the diameter is given in inches, divide by 12 before squaring it. Using feet for the diameter gives an area in square feet."
+   },
+   {
+    "heading": "Use the liquid depth",
+    "body": "Multiply the cross-sectional area by the liquid depth in feet to get cubic feet. Use the full inside depth only when the structure is full."
+   },
+   {
+    "heading": "Convert and round",
+    "body": "Multiply cubic feet by 7.48 gallons per cubic foot. Keep intermediate values unrounded and round the final gallon result as directed."
+   }
+  ],
+  "examTips": [
+   "Convert inches to feet before squaring the diameter.",
+   "Check whether the problem gives liquid depth or total depth.",
+   "Round only after converting cubic feet to gallons."
+  ],
+  "formulaHint": "Diameter (ft) = diameter (in) ÷ 12; area (ft²) = 0.785 × diameter (ft)²; volume (ft³) = area (ft²) × liquid depth (ft); volume (gal) = volume (ft³) × 7.48 gal/ft³."
+ },
+ "Removal and loading calculations": {
+  "title": "Removal and loading calculations",
+  "intro": "This module focuses on using influent and effluent concentrations to calculate percent removal for TSS and BOD. The result tells operators how much the concentration decreased relative to its starting value.",
+  "keyPoints": [
+   {
+    "heading": "Identify the two concentrations",
+    "body": "Influent is the water entering the process, and effluent is the water leaving it. Compare influent and effluent values for the same measure: total suspended solids (TSS) or biochemical oxygen demand (BOD)."
+   },
+   {
+    "heading": "Find the concentration drop",
+    "body": "Subtract the effluent concentration from the influent concentration. When both values are in mg/L, the difference is also in mg/L and is not yet a percentage."
+   },
+   {
+    "heading": "Use influent as the baseline",
+    "body": "Divide the concentration drop by the influent concentration. The matching units cancel, and multiplying by 100 converts the resulting fraction to a percent."
+   },
+   {
+    "heading": "Round only the final result",
+    "body": "Keep the unrounded value through the calculation. If the question asks for one decimal place, show one digit after the decimal point, even if it is zero."
+   }
+  ],
+  "examTips": [
+   "Label the influent and effluent values before subtracting.",
+   "Check that the denominator is the influent concentration.",
+   "Multiply by 100 before rounding and adding the percent sign."
+  ],
+  "formulaHint": "Percent removal = [(influent concentration − effluent concentration) ÷ influent concentration] × 100; use mg/L for both concentrations as given."
+ },
+ "Units and conversions": {
+  "title": "Units and conversions",
+  "intro": "This module covers how to express the same flow rate in cubic feet per second, gallons per minute, or million gallons per day. Converting to a common unit helps operators compare flow readings reported in different units.",
+  "keyPoints": [
+   {
+    "heading": "Read the units",
+    "body": "Cfs means cubic feet per second, gpm means gallons per minute, and MGD means million gallons per day. Each unit expresses a volume passing in a given amount of time."
+   },
+   {
+    "heading": "Convert cfs to gpm",
+    "body": "Multiply the flow in cfs by 448.8 to get gpm. The conversion factor accounts for both the change from cubic feet to gallons and the change from seconds to minutes."
+   },
+   {
+    "heading": "Convert MGD to cfs",
+    "body": "Multiply the flow in MGD by 1.547 to get cfs. The factor already accounts for the million gallons in each MGD, so do not multiply by one million separately."
+   },
+   {
+    "heading": "Round after converting",
+    "body": "Use the conversion factor as given and round only the final result. A whole-number answer has no decimal places, while an answer to two decimal places is rounded to the nearest hundredth."
+   }
+  ],
+  "examTips": [
+   "Mark the starting unit and the requested unit before choosing a factor.",
+   "Check that the starting unit cancels and the requested unit remains.",
+   "Round the final value as directed and include its unit."
+  ],
+  "formulaHint": "Flow (gpm) = flow (cfs) × 448.8; flow (cfs) = flow (MGD) × 1.547."
+ }
+}

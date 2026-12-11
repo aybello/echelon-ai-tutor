@@ -1,0 +1,370 @@
+{
+ "Illinois water supply operator certification rules": {
+  "title": "Illinois water supply operator certification rules",
+  "intro": "This module explains where to find Illinois public water supply operator certification rules and how the certificate applies to treatment and distribution work. It also covers what to expect on the state exam and what designation follows a passing score.",
+  "keyPoints": [
+   {
+    "heading": "Where to find the rules",
+    "body": "Illinois public water supply operator certification is governed by 35 Ill. Adm. Code Part 681. Use that part to look up certification rules for community drinking water operators."
+   },
+   {
+    "heading": "Treatment and distribution",
+    "body": "The community water supply operator certificate covers both treatment and distribution. Employees who work on mains, valves, or storage tanks follow the same certification route; Illinois does not issue a separate distribution-only certificate."
+   },
+   {
+    "heading": "Exam format",
+    "body": "The Illinois Environmental Protection Agency (IEPA) operator certification exam has about 100 questions. Candidates have three hours to complete it."
+   },
+   {
+    "heading": "Passing and initial designation",
+    "body": "The passing score on the IEPA certification exam is 70. A candidate who passes is initially designated an Operator in Training."
+   }
+  ],
+  "examTips": [
+   "Pair Part 681 with public water supply operator certification.",
+   "Use about 100 questions and a three-hour limit for a full-length practice session.",
+   "Remember the passing score of 70 and the initial designation of Operator in Training."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "This module covers how water and contaminants reach river intakes and wells, and what common raw-water measurements reveal. Operators use these concepts to interpret changes in source water and estimate the daily mass of suspended solids entering a plant.",
+  "keyPoints": [
+   {
+    "heading": "Watersheds and confined aquifers",
+    "body": "Use drainage divides on a watershed map to identify land that can send surface runoff to the river upstream of an intake. A low-permeability clay layer over water-bearing sand suggests confinement when the well water level rises above the top of the sand, indicating pressure."
+   },
+   {
+    "heading": "Suspended particles and dissolved ions",
+    "body": "Turbidity tracks light scattering from suspended particles such as fine silt. Specific conductance, reported at a reference temperature, reflects how readily dissolved ions carry current and can flag a change in dissolved mineral content."
+   },
+   {
+    "heading": "pH and alkalinity",
+    "body": "Total alkalinity measures how much acid water can neutralize. Two waters with the same starting pH can have different alkalinities and respond differently to the same acid dose."
+   },
+   {
+    "heading": "Nitrate and recharge",
+    "body": "Nitrate from fertilized land can move downward with recharge and reach a shallow well downgradient. In oxygen-rich conditions, nitrate is mobile because it generally does not bind strongly to soil."
+   },
+   {
+    "heading": "Low oxygen and dissolved metals",
+    "body": "A reservoir can have a warm surface layer and a cold bottom layer with little dissolved oxygen. Under low-oxygen conditions, iron and manganese in bottom sediments can dissolve into the water and raise concentrations at a deep intake."
+   }
+  ],
+  "examTips": [
+   "Trace runoff to the river upstream of the intake, not just to the nearest stretch of river.",
+   "Match cloudiness to turbidity, dissolved ions to specific conductance, and acid-neutralizing capacity to alkalinity.",
+   "Check that flow is in MGD and concentration is in mg/L, then round only the final load."
+  ],
+  "formulaHint": "Suspended-solids load (lb/day) = flow (MGD) × suspended-solids concentration (mg/L) × 8.34."
+ },
+ "Coagulation, flocculation, sedimentation and filtration": {
+  "title": "Coagulation, flocculation, sedimentation and filtration",
+  "intro": "This module follows suspended particles from coagulant addition through settling and filtration. It explains how each stage reduces the solids load and how operators use filter readings to distinguish rising flow resistance from declining water clarity.",
+  "keyPoints": [
+   {
+    "heading": "Coagulant dispersion and floc growth",
+    "body": "Rapid mixing spreads alum throughout the incoming water so it can destabilize suspended particles. Flocculation uses gentler mixing to bring those particles together into larger clumps that settle more readily."
+   },
+   {
+    "heading": "Gravity settling",
+    "body": "A conventional sedimentation basin gives floc time to settle under gravity. Removing settleable floc before filtration reduces the amount of solids the filters must capture."
+   },
+   {
+    "heading": "Head loss and backwashing",
+    "body": "At a steady flow, rising head loss indicates that trapped solids are increasing resistance through the filter bed. Backwashing removes those solids so the filter can serve another run."
+   },
+   {
+    "heading": "Clarity and filter loading",
+    "body": "Turbidity at an individual filter outlet is the most direct routine indicator of suspended particles passing through that filter. Head loss and flow describe how water moves through the filter, not how clear it is. If plant flow stays constant while active filter area shrinks, the flow per square foot increases."
+   },
+   {
+    "heading": "Daily dry coagulant use",
+    "body": "Multiply plant flow in MGD by the dry coagulant dose in mg/L and the factor 8.34 to find pounds used per day. For example, 2.4 MGD at 27 mg/L requires 540.4 lb/day when rounded to one decimal place."
+   }
+  ],
+  "examTips": [
+   "Distinguish rapid coagulant dispersion from gentle mixing that grows floc.",
+   "Use individual filter outlet turbidity to assess particle passage and head loss to assess flow resistance.",
+   "Use active filter area for loading calculations, and round chemical-use results only at the end."
+  ],
+  "formulaHint": "Dry coagulant use (lb/day) = flow (MGD) × dose (mg/L) × 8.34; filtration rate (gpm/ft²) = flow through the active filters (gpm) ÷ their total area (ft²)."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "This module explains how chlorine demand, turbidity, temperature, and contact time affect disinfection. It also shows how to calculate CT for a contact segment and why a disinfectant residual matters in the distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand and residuals",
+    "body": "When chlorine demand rises, more of the applied chlorine is consumed, so the same dose can leave a lower free residual. Total chlorine includes both free and combined chlorine; the difference between total and free residuals in the same sample is the combined residual."
+   },
+   {
+    "heading": "Turbidity and particle shielding",
+    "body": "Particles can shield microorganisms from chlorine. A free chlorine residual near its target does not rule out reduced disinfection when turbidity rises."
+   },
+   {
+    "heading": "CT for a contact segment",
+    "body": "Use the disinfectant residual at the segment outlet and the effective contact time at the current flow. Do not substitute the applied dose or a residual measured farther downstream."
+   },
+   {
+    "heading": "Cold water and required CT",
+    "body": "Free chlorine generally inactivates microorganisms more slowly in colder water, so the same inactivation target requires a higher CT. If the outlet residual and effective contact time stay the same, the CT provided does not change."
+   },
+   {
+    "heading": "Residuals in distribution",
+    "body": "UV inactivates microorganisms in the reactor but leaves no persistent residual, so downstream chlorine can provide a distribution residual. Slow turnover at dead ends increases water age, giving chlorine more time to react with substances in the water and at pipe surfaces."
+   }
+  ],
+  "examTips": [
+   "For combined chlorine, subtract the free residual from the total residual in the same sample.",
+   "Distinguish CT provided from CT required: colder water can raise the requirement without changing the CT provided.",
+   "For CT calculations, use the outlet residual and effective contact time for the same segment, then round only the final result as directed."
+  ],
+  "formulaHint": "CT (mg-min/L) = segment outlet disinfectant residual (mg/L) × effective contact time (min); combined chlorine (mg/L) = total chlorine (mg/L) − free chlorine (mg/L)."
+ },
+ "Corrosion control, fluoridation, iron and manganese, softening": {
+  "title": "Corrosion control, fluoridation, iron and manganese, softening",
+  "intro": "The practice items focus on how corrosion control affects metal release and how water flow affects fluoride dosing. Operators need to distinguish what each corrosion measurement shows and account for product strength when calculating chemical feed requirements.",
+  "keyPoints": [
+   {
+    "heading": "Orthophosphate and lead",
+    "body": "Orthophosphate can help form a less soluble lead-containing scale on plumbing surfaces. This limits how much lead dissolves into the water."
+   },
+   {
+    "heading": "Galvanic corrosion",
+    "body": "Copper and steel can form a galvanic cell when they touch electrically and both are in contact with water. The more active steel can corrode faster near the joint even when flow velocity is low."
+   },
+   {
+    "heading": "Interpreting corrosion measurements",
+    "body": "If an unfiltered sample contains much more lead than its filtered split, particles caught by the filter carried much of the lead. The filtered result measures the lead that passed through the filter. Lower weight loss on steel coupons shows less steel corrosion under rack conditions, not necessarily less lead or copper release from customer plumbing."
+   },
+   {
+    "heading": "Fluoridation and flow",
+    "body": "Fluoridation helps prevent tooth decay. If the fluoride feed rate stays constant while water flow rises, the added dose falls because the same amount of fluoride is spread through more water. A no-flow interlock prevents feed into a stopped line, reducing the risk of a concentrated slug when flow resumes."
+   },
+   {
+    "heading": "Active dose versus product weight",
+    "body": "An active dose refers to the active ingredient, not the weight of the whole liquid product. A product that is 30% active by weight contains 0.30 lb of active ingredient per pound of product, so the required product mass is greater than the required active mass."
+   }
+  ],
+  "examTips": [
+   "Match the conclusion to what was measured: filter-retained lead or steel coupon weight loss.",
+   "Distinguish the fluoride dose added by the plant from fluoride already in the source water.",
+   "Convert percent active to a decimal weight fraction and round only the final result."
+  ],
+  "formulaHint": "Liquid product required (lb/day) = flow (MGD) × active dose (mg/L) × 8.34 ÷ active weight fraction."
+ },
+ "Distribution components, mains and storage": {
+  "title": "Distribution components, mains and storage",
+  "intro": "This module covers how mains, valves, hydrants, service lines, and elevated tanks work together to deliver water. Knowing what each part does helps operators identify where to isolate a main, recognize alternate supply routes, and understand changes in pressure.",
+  "keyPoints": [
+   {
+    "heading": "Isolation and alternate routes",
+    "body": "Mainline isolation valves separate a section of pipe so repairs do not have to interrupt service throughout the surrounding network. Connecting a dead-end main to another main creates a loop that gives water a second route to customers if one route is out of service."
+   },
+   {
+    "heading": "Hydrants and service lines",
+    "body": "A fire hydrant provides a high-flow outlet from the distribution main for firefighting. A customer service line is the smaller branch that carries water from the street main to an individual customer's meter."
+   },
+   {
+    "heading": "Check valves and air release",
+    "body": "A check valve on a booster pump's discharge limits backward flow through the pump when it stops and discharge pressure exceeds suction pressure. An air release valve at a local high point lets trapped air escape so it does not restrict flow through the main."
+   },
+   {
+    "heading": "Tank level and pressure",
+    "body": "A higher water surface in an elevated tank provides more gravity head at a fixed point in the system. With demand and valve positions unchanged, pressure at that point tends to rise as the tank fills."
+   },
+   {
+    "heading": "Full main volume",
+    "body": "Use the pipe's inside diameter to calculate its circular cross-sectional area. With diameter and length in feet, multiplying area by length gives cubic feet, which can then be converted to gallons."
+   }
+  ],
+  "examTips": [
+   "Distinguish a valve that isolates a main segment from one that limits reverse flow.",
+   "For gravity pressure questions, track the tank's water surface, not the tank structure.",
+   "Convert inches to feet before squaring the diameter, and round only the final result."
+  ],
+  "formulaHint": "Full main volume (gal) = 0.785 × [inside diameter (in.) ÷ 12 (in./ft)]² × length (ft) × 7.48 (gal/ft³)."
+ },
+ "Pumping, pressure and hydraulics": {
+  "title": "Pumping, pressure and hydraulics",
+  "intro": "This module explains how elevation, water movement, and pump controls affect pressure and flow. These relationships help operators interpret instrument readings and predict how a booster station will respond to changes in demand.",
+  "keyPoints": [
+   {
+    "heading": "Static pressure and elevation",
+    "body": "When water is at rest in a connected main, gauge pressure is lower at higher elevations. There is no friction head loss under no-flow conditions, so the pressure difference comes from the difference in elevation."
+   },
+   {
+    "heading": "Flow and friction loss",
+    "body": "In a main with unchanged diameter and condition, higher flow means higher velocity and greater friction head loss. A pressure gauge reads psi, not delivery rate; a discharge flowmeter measures flow directly in gallons per minute (gpm)."
+   },
+   {
+    "heading": "Check valves and stored water",
+    "body": "A discharge check valve closes when higher pressure on the discharge side would otherwise push water backward through a stopped pump. Between pump starts, compressed air in a hydropneumatic tank expands and pushes stored water into the system to meet small demands."
+   },
+   {
+    "heading": "Pump speed and throttling",
+    "body": "A variable-frequency drive changes motor frequency to vary pump speed, changing the head and flow the pump can deliver. At fixed speed, partially closing the discharge control valve increases system resistance and shifts the operating point to lower flow and higher pump head on the normal downward-sloping pump curve."
+   }
+  ],
+  "examTips": [
+   "Check for no-flow conditions before using elevation alone to compare pressures.",
+   "For a delivery rate in gpm, look for a flowmeter reading, not a pressure reading.",
+   "Convert the elevation rise to psi before subtracting it, and round only the final answer."
+  ],
+  "formulaHint": "With no flow: upper pressure (psi) = lower pressure (psi) − elevation rise (ft) ÷ 2.31 (ft of water per psi)."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "Cross-connection control keeps nonpotable liquids from flowing backward into the drinking water supply. Operators need to spot connections that could allow backflow, identify what could reverse the flow, and recognize suitable protection.",
+  "keyPoints": [
+   {
+    "heading": "Cross-connections",
+    "body": "A cross-connection is a link through which nonpotable liquid could enter potable plumbing. A hose outlet submerged in nonpotable liquid creates that path even if water is currently flowing out of the hose."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backsiphonage can occur when potable supply pressure falls below atmospheric pressure, drawing liquid through a submerged outlet. Backpressure can reverse flow when pressure on the nonpotable side exceeds pressure in the connected potable line."
+   },
+   {
+    "heading": "Air gaps",
+    "body": "An air gap is a clear vertical separation between the potable outlet and the receiving vessel's flood-level rim. This physical break removes the path that liquid could follow back into the supply."
+   },
+   {
+    "heading": "Testable assemblies",
+    "body": "Where the utility allows it, a double check valve assembly protects a low-hazard connection against both backsiphonage and backpressure. When mechanical protection is permitted at a health-hazard connection, a reduced pressure principle assembly protects against both mechanisms."
+   },
+   {
+    "heading": "Pressure vacuum breakers",
+    "body": "A pressure vacuum breaker protects against backsiphonage, not backpressure. It needs the required vertical clearance above the highest downstream outlet, so adding a higher outlet can make the existing installation unsuitable."
+   }
+  ],
+  "examTips": [
+   "Distinguish a drop below atmospheric pressure from nonpotable pressure overpowering supply pressure.",
+   "Check the hazard level and what the utility permits before choosing a mechanical assembly.",
+   "Use the flood-level rim to judge an air gap and the highest downstream outlet to judge breaker clearance."
+  ]
+ },
+ "Chemical feed and process control": {
+  "title": "Chemical feed and process control",
+  "intro": "This module covers how to match chemical feed to water flow, verify feeder output, and interpret changes in treatment performance. These skills help operators maintain the intended dose and distinguish a feed problem from a change in water quality.",
+  "keyPoints": [
+   {
+    "heading": "Flow pacing and interlocks",
+    "body": "At a fixed dose in mg/L, the chemical mass fed per minute changes in direct proportion to water flow. A no-flow interlock stops the feeder serving an idle line so chemical does not build up in standing water."
+   },
+   {
+    "heading": "Pump output and solution strength",
+    "body": "The volume of solution delivered over a measured time shows the pump’s actual output, which may differ from the controller setting. At the same water flow and target active dose, a weaker solution requires more gallons per minute because each gallon contains less active chemical."
+   },
+   {
+    "heading": "Jar tests and alum chemistry",
+    "body": "After raw-water turbidity changes, a jar test compares floc formation and settling at different coagulant doses and provides a starting point for a plant adjustment. Alum consumes alkalinity, so water with less alkalinity can experience a larger pH drop at the same alum dose. The lower pH can worsen floc formation."
+   },
+   {
+    "heading": "Chlorine dose and residual",
+    "body": "At the same applied chlorine dose, higher chlorine demand leaves less free residual. If dose, flow, and clearwell level are steady and a grab sample confirms a lower outlet residual, investigate increased demand first rather than assuming analyzer drift."
+   }
+  ],
+  "examTips": [
+   "Distinguish dose in mg/L from chemical feed in lb/day and solution feed in gal/min.",
+   "Check whether the question gives a controller setting or a measured pump output.",
+   "For lb/day calculations, keep full precision until the final rounding."
+  ],
+  "formulaHint": "Dry chemical feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; measured solution feed (gal/min) = delivered volume (gal) ÷ elapsed time (min)."
+ },
+ "Monitoring, regulations and reporting": {
+  "title": "Monitoring, regulations and reporting",
+  "intro": "This module covers drinking water standards, compliance sampling records, and reporting to customers and regulators. It also explains how repeat sampling and filter-specific monitoring help operators recognize problems that routine results may not fully show.",
+  "keyPoints": [
+   {
+    "heading": "Standards and customer reports",
+    "body": "A maximum contaminant level (MCL) is an enforceable limit, not a health goal or a laboratory detection level. A community water system’s annual Consumer Confidence Report summarizes drinking water quality, including reported contaminants and any violations."
+   },
+   {
+    "heading": "Laboratory certification and custody",
+    "body": "Verify that the laboratory’s certification is current and covers the specific drinking water compliance analysis. The signed chain-of-custody record identifies who held the sample and documents transfers from collection through delivery."
+   },
+   {
+    "heading": "Missed monitoring",
+    "body": "When a required sample is missed, document the omission and meet the applicable reporting requirements. Neither an estimate nor a result from a different monitoring period replaces the missing sample."
+   },
+   {
+    "heading": "Total coliform repeat sites",
+    "body": "Without approved alternative sites, the standard three-sample repeat set covers the original tap, one tap within five service connections upstream, and one tap within five service connections downstream. An approved repeat sampling plan may specify other sites."
+   },
+   {
+    "heading": "Individual filter trends",
+    "body": "Use the individual filter effluent turbidity trend to spot a spike from one filter, including near the end of its run. Blending with water from other filters can mask that spike in the combined effluent reading."
+   }
+  ],
+  "examTips": [
+   "Distinguish an enforceable MCL from a health goal or a detection level.",
+   "Use the signed chain-of-custody record to trace who had the sample.",
+   "Check for an approved repeat sampling plan before applying the standard site pattern."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers sample handling, instrument readings, and laboratory quality checks used in drinking water treatment and distribution. These concepts help operators tell whether a result reflects the water or was affected by sample handling or measurement.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine residual and sample custody",
+    "body": "Measure free chlorine residual promptly because reactions after collection can consume chlorine and make a delayed reading less representative of conditions at the tap. A chain-of-custody record identifies the samples, who handled them, and when custody changed."
+   },
+   {
+    "heading": "Turbidity and pH readings",
+    "body": "Air bubbles scatter light in a nephelometric turbidimeter and can make turbidity read high. For a two-point pH calibration, choose buffers on opposite sides of the expected sample pH; pH 7 and pH 10 bracket an expected pH near 8."
+   },
+   {
+    "heading": "Blanks and duplicates",
+    "body": "A reagent blank contains no plant sample, so a measurable nitrate result calls for checking the reagents and laboratory handling first. Duplicate measurements that differ beyond the laboratory's acceptance criterion indicate poor precision, not which result is closer to the true value."
+   },
+   {
+    "heading": "Dissolved and total recoverable iron",
+    "body": "Dissolved iron is measured in a filtered portion of the sample. Total recoverable iron is measured in an unfiltered portion and can be higher because it includes iron recovered from particles as well as dissolved iron."
+   },
+   {
+    "heading": "Total dissolved solids",
+    "body": "The increase in dish mass after a filtered sample is evaporated and dried is the mass of the residue. Total dissolved solids is that residue mass divided by the original volume of the filtered sample."
+   }
+  ],
+  "examTips": [
+   "Check for bubbles before attributing a high turbidity reading to particles.",
+   "Distinguish a positive blank from poor agreement between duplicates.",
+   "Subtract the empty dish mass and round only the final TDS result."
+  ],
+  "formulaHint": "TDS (mg/L, standard U.S. water lab reporting) = [(dish with dry residue − empty dish), in g] × 1,000 ÷ [sample volume in mL ÷ 1,000]."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers chemical exposure, slips, vehicle traffic, noise, and electrical hazards at a water treatment plant. It focuses on choosing controls that keep people away from hazards and recognizing when to rely on the plant’s emergency plan.",
+  "keyPoints": [
+   {
+    "heading": "Chemical PPE and eyewash access",
+    "body": "Use the product safety data sheet first to check recommended glove materials and other exposure controls. An emergency eyewash must be readily accessible; a locked door can delay someone whose vision is impaired by a splash."
+   },
+   {
+    "heading": "Keep people out of hazard areas",
+    "body": "Block access to a slick walkway while the source of the slip hazard is being corrected. Keep pedestrians out of a truck’s backing path: alarms, lighting, and high-visibility vests can improve awareness but do not provide physical separation."
+   },
+   {
+    "heading": "Earmuff fit",
+    "body": "Earmuffs depend on a continuous cushion seal around each ear. Thick safety-glasses temples can break that seal and reduce noise protection."
+   },
+   {
+    "heading": "Chlorine gas alarms",
+    "body": "Treat a chlorine gas alarm as a potential inhalation hazard. Withdraw and activate the emergency plan so trained, equipped responders can assess the situation."
+   },
+   {
+    "heading": "Ground-fault protection",
+    "body": "A ground-fault circuit interrupter (GFCI) detects a difference between outgoing and returning current. That imbalance can indicate that current is leaking through an unintended path, including through a person."
+   }
+  ],
+  "examTips": [
+   "For product-specific glove recommendations, look for the safety data sheet.",
+   "When asked for the most direct control, favor keeping people out of the hazard area over warning them about it.",
+   "Associate a GFCI with current imbalance, not simply high current."
+  ]
+ }
+}

@@ -1,0 +1,469 @@
+{
+ "The distribution operator": {
+  "title": "The distribution operator",
+  "intro": "This module covers Kentucky distribution system classifications, operator certification, and renewal. It also explains how operators protect the accuracy of monitoring records and communicate risks when their professional judgment is overruled.",
+  "keyPoints": [
+   {
+    "heading": "System class and operator credentials",
+    "body": "Class I includes systems serving 1,500 people or fewer; Class II starts at 1,501. Kentucky certifies treatment and distribution operators separately. Direct responsible charge of a Class II distribution system requires a full Class IID or higher distribution certificate."
+   },
+   {
+    "heading": "Class IID experience",
+    "body": "An applicant with a GED needs 24 months of acceptable distribution operating experience for Class IID eligibility. At least six of those months must be at a system serving 1,500 people or more."
+   },
+   {
+    "heading": "Exam and renewal",
+    "body": "The exam passing score is 70 percent or higher. An applicant who does not pass may submit a new exam registration form and fee. For regular renewal, a Class IIID operator needs 24 hours of approved training in the two years immediately before the certificate expires."
+   },
+   {
+    "heading": "Monitoring record accuracy",
+    "body": "A sample result represents the tap actually sampled, not the tap on the schedule. If the wrong tap was used, document the discrepancy and follow the approved resampling process."
+   },
+   {
+    "heading": "Duty to communicate risk",
+    "body": "If an employer overrules an operator’s judgment in a situation that could endanger the public or the environment, the operator must explain the possible consequences to the employer. The duty to communicate the risk remains even though the employer made the decision."
+   }
+  ],
+  "examTips": [
+   "Distinguish the 1,501-person Class II cutoff from the 1,500-person experience threshold.",
+   "Check that the certificate matches both the system type and the required class.",
+   "Count only approved training hours earned within the two-year renewal window."
+  ]
+ },
+ "Water quality": {
+  "title": "Water quality",
+  "intro": "This module covers how to interpret water appearance, customer complaints, and routine monitoring results. These clues help distribution operators distinguish aesthetic concerns from trends that warrant investigation.",
+  "keyPoints": [
+   {
+    "heading": "Turbidity and trapped air",
+    "body": "A turbidimeter measures light scattered by suspended particles and reports turbidity in nephelometric turbidity units (NTU). Cloudiness that clears from the bottom up without leaving sediment points to rising air bubbles. Settling particles tend to leave clearer water at the top first."
+   },
+   {
+    "heading": "Hardness and iron staining",
+    "body": "Dissolved calcium and magnesium cause hardness, which reduces soap lather and can contribute to calcium carbonate scale. Iron can leave reddish stains on fixtures and laundry. EPA’s secondary standard for iron addresses aesthetic concerns such as staining."
+   },
+   {
+    "heading": "Disinfectant residual",
+    "body": "Disinfectant remaining in treated water helps limit microbial growth as the water moves through the distribution system. Monitoring at remote points shows whether a residual persists beyond the system entry."
+   },
+   {
+    "heading": "The pH scale",
+    "body": "pH is logarithmic: lower pH means a higher hydrogen ion concentration. A drop of one pH unit represents a tenfold increase in hydrogen ion concentration."
+   },
+   {
+    "heading": "Bacterial count trends",
+    "body": "Heterotrophic plate counts track bacteria that grow under the test conditions. A sustained rise suggests increased bacterial growth worth investigating, but the counts alone cannot identify specific pathogens or show how bacteria entered the system."
+   }
+  ],
+  "examTips": [
+   "Use the direction of clearing to distinguish rising air bubbles from settling particles.",
+   "Associate poor lather and white scale with hardness, and reddish stains with iron.",
+   "Treat rising plate counts as a reason to investigate, not proof of a specific pathogen."
+  ],
+  "formulaHint": "Hydrogen ion concentration ratio (final ÷ initial) = 10^(initial pH − final pH); the ratio is unitless."
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Storage tanks help maintain distribution pressure when demand outpaces pump delivery. Operators need to understand how tank elevation, protective fittings, and reliable level readings support dependable operation.",
+  "keyPoints": [
+   {
+    "heading": "Demand and pressure",
+    "body": "When customers draw water faster than pumps supply it, a connected tank makes up the shortfall. During a brief pump outage, an elevated tank can provide pressure by gravity because its water surface is above the area it serves."
+   },
+   {
+    "heading": "Vents and screens",
+    "body": "As a covered tank drains, its vent lets air replace the departing water so a vacuum does not form. An intact screen lets air pass while keeping out insects, small animals, and debris."
+   },
+   {
+    "heading": "Overflow drainage",
+    "body": "Overflow should discharge away from the tank foundation. Even when the outlet is screened and fitted with a flapper, water that pools beside the foundation can erode supporting soil."
+   },
+   {
+    "heading": "Level verification",
+    "body": "If a remote level reading stays nearly flat while the local indicator shows normal filling and drawdown, the transmitter or telemetry may be at fault. Compare the transmitted reading with a reliable local measurement before changing the pump schedule."
+   },
+   {
+    "heading": "Primary and secondary standards",
+    "body": "Secondary drinking water standards address aesthetic qualities such as taste, odor, and color. Primary standards protect public health."
+   }
+  ],
+  "examTips": [
+   "For gravity pressure, focus on the water surface elevation relative to the service area.",
+   "Distinguish the vent's airflow function from the screen's pest-exclusion function.",
+   "Use the difference between operating depths, not the full tank depth, and round only the final gallon result."
+  ],
+  "formulaHint": "Rectangular tank volume between operating limits (gal) = inside length (ft) × inside width (ft) × (upper water depth − lower water depth) (ft) × 7.48 gal/ft³."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection protects drinking water by killing or inactivating disease-causing organisms, even when the water looks the same. This module explains how operators interpret chlorine residuals and recognize storage and pipe conditions that help protect water quality in the distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Disinfection and clarity",
+    "body": "Disinfection targets pathogens rather than physically removing them. An unchanged appearance does not tell you whether disinfection worked."
+   },
+   {
+    "heading": "Residual protection",
+    "body": "A disinfectant residual helps protect water from contamination as it moves through the system, so monitoring matters even at distant sites. A residual reading does not count pathogens. UV inactivates microorganisms but leaves no chemical residual."
+   },
+   {
+    "heading": "Hypochlorite storage",
+    "body": "Heat and direct light accelerate the loss of available chlorine in sodium hypochlorite. Cool storage away from direct light helps preserve its strength."
+   },
+   {
+    "heading": "Pipe cleanliness and seals",
+    "body": "Protective end covers keep dirt, water, and debris out of staged pipe. A gouge where a gasket seats can interfere with the seal and cause the joint to leak."
+   },
+   {
+    "heading": "Chlorine demand",
+    "body": "Chlorine demand is the amount of applied chlorine consumed before the residual is measured. If the dose stays the same and the residual falls at the same site after comparable travel times, the pattern suggests increased demand along the flow path."
+   }
+  ],
+  "examTips": [
+   "Distinguish microbial inactivation from visible changes in clarity.",
+   "For UV questions, separate treatment effectiveness from residual protection.",
+   "Subtract residual from dose, then round only the final result."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = applied chlorine dose (mg/L) − measured chlorine residual (mg/L) after the stated contact period."
+ },
+ "Bacteriological sampling": {
+  "title": "Bacteriological sampling",
+  "intro": "Bacteriological sampling helps operators spot possible contamination in the distribution system. Where samples are collected, how they are preserved, and how they are recorded all affect what operators can conclude from the results.",
+  "keyPoints": [
+   {
+    "heading": "Total coliforms are indicators",
+    "body": "A positive total coliform result signals a possible route for contamination. It does not identify a specific pathogen or pinpoint where contamination entered."
+   },
+   {
+    "heading": "Chlorine neutralization",
+    "body": "Sodium thiosulfate in the sample bottle neutralizes chlorine in the collected water. This prevents residual chlorine from continuing to kill bacteria after collection and altering the result."
+   },
+   {
+    "heading": "Representative sample taps",
+    "body": "A fixed, nonleaking tap with steady flow is preferable for routine sampling. A stable water temperature suggests that water from the distribution main has replaced water that was sitting in the tap and nearby plumbing."
+   },
+   {
+    "heading": "Routine coverage and repeat sites",
+    "body": "When a new dead-end extension is added, include a site there while retaining sites that cover the existing service area. After a routine total-coliform-positive result, the three repeat sites are the original site and one site within five service connections in each direction."
+   },
+   {
+    "heading": "Special sample records",
+    "body": "A sample collected to evaluate a newly installed main is recorded as a special sample. It still requires reporting paperwork but does not count toward routine compliance monitoring."
+   }
+  ],
+  "examTips": [
+   "Treat a positive total coliform result as a warning, not proof of a specific pathogen.",
+   "For repeat sites, remember the original tap plus one nearby site in each direction.",
+   "Keep new-main evaluation samples out of the routine count."
+  ]
+ },
+ "Pipes and services": {
+  "title": "Pipes and services",
+  "intro": "This module covers how to identify, locate, and support water mains and how service lines connect to them. It also explains how flow patterns affect chlorine residual and flushing, and how to estimate the volume of water in a full main.",
+  "keyPoints": [
+   {
+    "heading": "Main records and locating",
+    "body": "Record pipe material by segment as well as diameter and location so crews can select compatible repair fittings. PVC does not conduct a locating signal, so a tracer wire provides a conductive path that crews can detect from the surface."
+   },
+   {
+    "heading": "Service shutoffs",
+    "body": "A corporation stop connects the service line at the main or tapping saddle and provides a shutoff at the tap. A curb stop is farther along the service line."
+   },
+   {
+    "heading": "Pipe support and thrust",
+    "body": "Bedding supports the pipe continuously and spreads the load so the pipe does not bear on isolated rock points. At a bend where disturbed soil cannot provide firm backing for a thrust block, an engineered restrained-joint system can resist fitting movement."
+   },
+   {
+    "heading": "Water turnover and flushing",
+    "body": "Water stays longer in a low-demand dead end, giving chlorine residual more time to decline. In a grid, unidirectional flushing concentrates flow in the target main rather than splitting it among several paths, increasing velocity and improving sediment removal."
+   },
+   {
+    "heading": "Volume of a full main",
+    "body": "Use the inside diameter to find the area available to hold water. Multiply that area by the main's length to get cubic feet, then convert to gallons."
+   }
+  ],
+  "examTips": [
+   "Distinguish the corporation stop at the tap from the curb stop farther along the service.",
+   "Distinguish bedding, which supports the pipe, from joint restraint, which resists fitting movement.",
+   "Convert inside diameter from inches to feet before squaring it, and round only the final result."
+  ],
+  "formulaHint": "Full-main volume (gal) = 0.785 × [inside diameter (in.) ÷ 12]² × length (ft) × 7.48 gal/cu ft."
+ },
+ "Valves": {
+  "title": "Valves",
+  "intro": "This module explains how distribution valves isolate piping, prevent reverse flow, and protect mains from negative pressure. Operators compare valve designs by how much head they lose, whether they obstruct mechanical cleaning, and how closure affects surge.",
+  "keyPoints": [
+   {
+    "heading": "Gate valves and isolation",
+    "body": "A gate valve on a hydrant branch is normally wide open during service and shut completely to isolate the hydrant. It adds little head loss when fully open and is not intended to regulate flow while partly open."
+   },
+   {
+    "heading": "Reverse flow and vacuum relief",
+    "body": "A discharge check valve blocks flow back toward a stopped pump, helping preserve pressure on the discharge side. Vacuum relief serves a different purpose: it lets air enter at a high point as a main drains, reducing the risk of pipe collapse from negative pressure."
+   },
+   {
+    "heading": "Ball and plug designs",
+    "body": "A ball valve uses a sphere with a passage through it; a quarter turn moves that passage into or out of line with the pipe. A plug valve can also operate with a quarter turn, but its closure is typically tapered or cylindrical rather than spherical."
+   },
+   {
+    "heading": "Cleaning clearance and head loss",
+    "body": "A butterfly valve typically has a shorter body than a comparable gate valve, but its disc stays in the flow path and prevents mechanical cleaning through the valve. A globe valve's internal flow path causes relatively high head loss even when the valve is fully open."
+   },
+   {
+    "heading": "Low-loss isolation and surge",
+    "body": "A full-port plug valve provides low-head-loss, quarter-turn isolation. When slow closure is needed to limit surge, the actuator controls closing speed; the plug design does not provide that control by itself."
+   }
+  ],
+  "examTips": [
+   "Use closure shape, not quarter-turn motion alone, to distinguish a ball valve from a plug valve.",
+   "Distinguish backward water flow after pump shutdown from negative pressure in a draining main.",
+   "Separate the valve's open-flow head loss from the actuator's effect on closing surge."
+  ]
+ },
+ "Hydrants": {
+  "title": "Hydrants",
+  "intro": "This module covers hydrant design, major parts, flushing equipment, and fire-flow measurement. These concepts help operators recognize suitable equipment, limit pressure surges, and plan routine hydrant maintenance.",
+  "keyPoints": [
+   {
+    "heading": "Freeze protection and the bonnet",
+    "body": "A dry-barrel hydrant is suited to locations that freeze because its main valve shuts off water below ground and the barrel drains after use. The bonnet is the top cover that protects the packing and operating-nut mechanism."
+   },
+   {
+    "heading": "Blow-offs and diffusers",
+    "body": "A blow-off assembly provides a permanent outlet for flushing sediment from a dead-end main that does not need a hydrant for fire flow. A diffuser redirects hydrant discharge and softens its impact on nearby surfaces; it does not dechlorinate the water."
+   },
+   {
+    "heading": "Fire-flow measurement",
+    "body": "A pitot tube gauge measures pressure in the flowing jet. That pressure and the discharge nozzle diameter are used to estimate flow in gallons per minute."
+   },
+   {
+    "heading": "Pressure surges",
+    "body": "Opening or closing a hydrant rapidly can cause a sudden change in water velocity and produce a pressure surge. Slow operation limits the severity of the surge."
+   },
+   {
+    "heading": "Routine maintenance",
+    "body": "Even when no defects are known, hydrants should receive routine inspection and maintenance at least annually. The recommended interval is no more than 12 months."
+   }
+  ],
+  "examTips": [
+   "For freezing sites, look for a below-grade main valve and a barrel that drains after use.",
+   "Distinguish the flushing outlet from the diffuser that controls the discharge stream.",
+   "For fire-flow estimates, pair the pitot reading with the nozzle diameter."
+  ],
+  "formulaHint": "Pitot-based discharge equation: use jet pressure (psi) and nozzle diameter (in.) to estimate flow (gpm)."
+ },
+ "Meters": {
+  "title": "Meters",
+  "intro": "This module covers how distribution meters record water use, how operators match meters to flow conditions, and how utilities collect readings. Accurate readings support usage-based billing and help operators distinguish metering losses from physical leakage.",
+  "keyPoints": [
+   {
+    "heading": "Billing and remote readings",
+    "body": "A service meter keeps a running total of the volume delivered to a customer. The difference between two consecutive readings gives the volume to bill for that period. Automatic Meter Reading (AMR) collects register readings remotely, reducing routine visits to meter vaults."
+   },
+   {
+    "heading": "Match the meter to the flow",
+    "body": "A nutating-disc displacement meter measures repeated increments of known volume, making it suitable for intermittent residential use and trickle flows. A rugged propeller-type velocity meter gives relatively low head loss at sustained high flows, where a compound meter's ability to measure low flows is not needed."
+   },
+   {
+    "heading": "Straight pipe for ultrasonic meters",
+    "body": "The study guidance recommends at least 10 pipe diameters of straight, unobstructed pipe upstream of an ultrasonic meter. Nearby pumps and throttled valves can disturb the velocity profile and make readings less accurate."
+   },
+   {
+    "heading": "Proportional fire-service meters",
+    "body": "A proportional fire-service meter routes a known share of the main flow through a smaller bypass meter. The register scales the bypass measurement to report total volume."
+   },
+   {
+    "heading": "Meter error and water balance",
+    "body": "When worn customer meters under-register, billed volume falls and apparent loss rises even if physical leakage stays the same. With no change in storage and no authorized unbilled use, system input minus billed volume gives the unaccounted-for volume."
+   }
+  ],
+  "examTips": [
+   "Subtract the previous register reading from the current reading to find billing-period use.",
+   "Choose a meter based on the expected flow range, not just the pipe size.",
+   "Use incoming volume as the percent-loss denominator and round only the final result."
+  ],
+  "formulaHint": "Billing-period use (gal) = current reading − previous reading; with no storage change or authorized unbilled use, unaccounted-for volume (%) = 100 × (incoming volume − billed volume) ÷ incoming volume, using gallons or million gallons consistently."
+ },
+ "Basic hydraulics": {
+  "title": "Basic hydraulics",
+  "intro": "This module explains how elevation affects pressure, how outlet size affects discharge, and how flow divides at a junction. These concepts help operators interpret hydrant readings, estimate unmetered flow, and compare friction losses in mains.",
+  "keyPoints": [
+   {
+    "heading": "Static and residual pressure",
+    "body": "Static pressure is measured with the water at rest. Residual pressure is the pressure that remains in the main while water is being drawn."
+   },
+   {
+    "heading": "Elevation and pressure head",
+    "body": "With no flow, gauge pressure depends on the vertical distance below the water surface, not on the volume stored. A lower gauge beneath the same water surface has more pressure head. The hydraulic grade line at a gauge is its elevation plus its pressure head, both in feet, and represents the level water would reach in an open standpipe."
+   },
+   {
+    "heading": "Outlet area and discharge",
+    "body": "Discharge equals cross-sectional area times average velocity. At the same velocity, discharge through a circular outlet is proportional to the square of its inside diameter."
+   },
+   {
+    "heading": "Flow balance at a tee",
+    "body": "At a steady-flow tee with one inlet, two outlets, and no storage, the inlet flow equals the sum of the branch flows. Find an unmetered branch flow by subtracting the measured branch flow from the inlet flow."
+   },
+   {
+    "heading": "Friction loss and C-factor",
+    "body": "A lower Hazen-Williams C-factor indicates greater resistance to flow. When length, inside diameter, and flow are the same, the main with the lower C-factor loses more head to friction."
+   }
+  ],
+  "examTips": [
+   "Check whether water is being drawn before labeling a pressure reading.",
+   "Use the same flow units for all readings in a junction balance.",
+   "Convert outlet diameter to feet before squaring it, and round only the final discharge."
+  ],
+  "formulaHint": "HGL (ft) = gauge elevation (ft) + pressure head (ft); Q (gpm) = 0.785 × [inside diameter (in.) ÷ 12]² × average velocity (ft/s) × 448.8; unmetered branch flow (gpm) = inlet flow (gpm) − measured branch flow (gpm)."
+ },
+ "Centrifugal pumps": {
+  "title": "Centrifugal pumps",
+  "intro": "This module explains how centrifugal pumps move finished water, build pressure, and work together in a distribution station. Reading pump curves and relating pressure to head help operators evaluate pump performance at the station’s normal flow and head.",
+  "keyPoints": [
+   {
+    "heading": "High-service pumping",
+    "body": "A high-service pump moves finished water from storage, such as a clearwell, into the distribution mains. It supplies the pressure needed to serve the network."
+   },
+   {
+    "heading": "Impeller eye and volute",
+    "body": "In a primed pump drawing from a vented tank below it, the spinning impeller lowers pressure at its eye, and atmospheric pressure on the tank surface pushes water toward the eye. Water leaves the impeller at high speed, then slows in the volute, converting some velocity head to pressure head."
+   },
+   {
+    "heading": "Pump curves and efficiency",
+    "body": "The head-versus-flow curve shows the head a pump develops at a given flow for a particular speed and impeller diameter. When comparing pumps that meet the normal duty, favor one whose best efficiency point is close to the normal flow and head."
+   },
+   {
+    "heading": "Parallel and series pumps",
+    "body": "For pumps in parallel, add their flows at the same head; actual station flow is where the combined pump curve meets the system curve. For pumps in series, the same flow passes through each pump, so add their heads at that flow."
+   },
+   {
+    "heading": "Pressure rise and added head",
+    "body": "When the suction and discharge gauges are at the same elevation and velocity heads are equal, the pressure rise represents the head added by the pump. Use discharge pressure minus suction pressure, not discharge pressure alone."
+   }
+  ],
+  "examTips": [
+   "Start at the given flow on the head-versus-flow curve and read the corresponding head in feet.",
+   "Before adding curve values, identify what stays the same: head in parallel or flow in series.",
+   "Check the elevation and velocity-head assumptions before converting pressure rise, and round only the final result."
+  ],
+  "formulaHint": "With equal gauge elevations and equal velocity heads: pump head added (ft) = [discharge pressure (psig) − suction pressure (psig)] × 2.31 ft of water per psi."
+ },
+ "Corrosion": {
+  "title": "Corrosion",
+  "intro": "Corrosion and related deposits can affect tap water quality, damage metal surfaces, and increase friction loss in water mains. This module covers how to recognize these effects and distinguish the ways corrosion controls protect metal.",
+  "keyPoints": [
+   {
+    "heading": "Lead release during stagnation",
+    "body": "Water that stands in plumbing can pick up lead from materials it contacts. When incoming water is low in lead, a higher first-draw result than a flushed result points to release within the building plumbing."
+   },
+   {
+    "heading": "Galvanic corrosion and sacrificial anodes",
+    "body": "Different metals in electrical contact and exposed to water can produce a galvanic current that speeds corrosion of the more anodic metal. A sacrificial anode uses this effect deliberately: it loses material while protecting the steel."
+   },
+   {
+    "heading": "Linings and orthophosphate",
+    "body": "An intact tank lining keeps stored water from contacting the steel. Orthophosphate helps a thin protective layer form on the pipe wall, reducing corrosion of the material beneath it."
+   },
+   {
+    "heading": "Alkalinity and pH buffering",
+    "body": "Alkalinity measures the water's capacity to neutralize acid, not its starting pH. Carbonate and bicarbonate contribute to this capacity, so water with higher alkalinity generally undergoes a smaller pH drop when the same amount of acid is added."
+   },
+   {
+    "heading": "Tuberculation and flow",
+    "body": "Tuberculation narrows the open flow area and roughens the inside of a main. At the same flow rate, the smaller area raises average velocity, and the narrowing and roughness increase friction loss."
+   }
+  ],
+  "examTips": [
+   "Compare first-draw and flushed lead results to identify the effect of water sitting in plumbing.",
+   "At a submerged joint between different metals, look for preferential attack on the more anodic metal.",
+   "When flow is fixed, use the actual open area rather than the nominal pipe diameter to reason about velocity."
+  ],
+  "formulaHint": "Average velocity: v (ft/s) = Q (ft³/s) ÷ A (ft²), where A is the open flow area."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "Cross-connection control keeps water from tanks, process piping, and other nonpotable sources out of the drinking water supply. Operators need to recognize these connections before backflow occurs and match the protection to the hazard and the way flow could reverse.",
+  "keyPoints": [
+   {
+    "heading": "Connections and flow reversal",
+    "body": "A cross-connection exists whenever potable piping has a physical link to a nonpotable source, even if no backflow has occurred. A fill hose submerged in a tank creates that link. Backpressure drives water backward when downstream pressure exceeds supply pressure; backsiphonage occurs when a drop in supply pressure draws water backward."
+   },
+   {
+    "heading": "Containment versus isolation",
+    "body": "Containment at the service connection prevents water from the premises from flowing back into the public main. Isolation provides protection at individual points of use within the premises."
+   },
+   {
+    "heading": "Air gaps and single checks",
+    "body": "An air gap is an adequate open vertical separation between a potable outlet and the receiving vessel's flood-level rim. It breaks the physical link and protects against both backpressure and backsiphonage. A single check valve may resist reverse flow, but it does not satisfy a requirement for approved backflow protection at the connection."
+   },
+   {
+    "heading": "Pressure vacuum breakers",
+    "body": "A pressure vacuum breaker is testable in place and can remain under continuous pressure. It protects against backsiphonage only, not backpressure."
+   },
+   {
+    "heading": "High-hazard mechanical protection",
+    "body": "A reduced pressure zone (RPZ) assembly is suitable for a health hazard where both backpressure and backsiphonage are possible. A double-check assembly is not suitable for that high-hazard connection."
+   }
+  ],
+  "examTips": [
+   "Look for a physical link even when no reverse flow has been reported.",
+   "Use the protection location to distinguish service-level containment from point-of-use isolation.",
+   "Check both the hazard level and the possible reversal mechanisms before choosing an assembly."
+  ]
+ },
+ "Kentucky certification rules": {
+  "title": "Kentucky certification rules",
+  "intro": "This module explains how Kentucky classifies distribution systems, what qualifies an applicant for Class ID, and how certification exams and expiration dates work. Knowing these rules helps operators track their eligibility and confirm they hold the right certificate for direct responsible charge.",
+  "keyPoints": [
+   {
+    "heading": "System class and operator certificates",
+    "body": "Kentucky classifies distribution systems by the population they serve. Treatment and distribution certificates are separate, so an operator in direct responsible charge of a distribution system must hold a distribution certificate of the appropriate class."
+   },
+   {
+    "heading": "Class ID qualifications",
+    "body": "A high school diploma or GED satisfies the Class ID education requirement. Applicants also need one year of experience operating a distribution system. Time spent working exclusively in treatment does not count toward that year."
+   },
+   {
+    "heading": "Exam administration and scoring",
+    "body": "The Kentucky cabinet administers distribution operator certification exams. A score of 70 percent or higher is required to pass."
+   },
+   {
+    "heading": "Certificate expiration",
+    "body": "Kentucky distribution operator certificates expire on June 30 in even-numbered years. Use that date when setting a recurring expiration reminder."
+   }
+  ],
+  "examTips": [
+   "For direct responsible charge, check both the certificate type and its class.",
+   "When totaling Class ID experience, count only time spent operating a distribution system.",
+   "Remember the expiration pattern: June 30 in even-numbered years."
+  ]
+ },
+ "Water distribution math": {
+  "title": "Water distribution math",
+  "intro": "This module covers how to convert a chlorine dose and water flow into pounds of active chlorine per day. It also shows how to account for dry chemical strength so operators can distinguish the active chlorine requirement from the total product weight.",
+  "keyPoints": [
+   {
+    "heading": "Flow and dose",
+    "body": "Flow in million gallons per day (MGD) tells you how much water is treated each day. Dose in milligrams per liter (mg/L) tells you how much active chlorine is needed per unit volume of water."
+   },
+   {
+    "heading": "Active chlorine weight",
+    "body": "Multiply the flow in MGD by the active dose in mg/L and by 8.34. The conversion factor gives the result in pounds of active chlorine per day, not pounds of dry product per day."
+   },
+   {
+    "heading": "Dry chemical strength",
+    "body": "Available chlorine by weight is the fraction of the dry product that counts toward the active dose. Convert the percentage to a decimal and divide the active chlorine requirement by that fraction to find the total dry chemical weight per day."
+   },
+   {
+    "heading": "Check the result",
+    "body": "When the product is less than 100 percent available chlorine, the dry chemical weight must be greater than the active chlorine weight. Keep full precision through the calculation and round only the final result as requested."
+   }
+  ],
+  "examTips": [
+   "Check whether the question asks for active chlorine or total dry chemical.",
+   "Convert the available chlorine percentage to a decimal before dividing.",
+   "Label the final result in lb/day and round it to the requested precision."
+  ],
+  "formulaHint": "Active chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dry chemical (lb/day) = active chlorine (lb/day) ÷ available chlorine fraction."
+ }
+}

@@ -13,6 +13,8 @@
  */
 
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
+import { US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
+import { usStateUsdPriceCents } from "./usStatePricing";
 
 export interface EchelonProduct {
   key: string;
@@ -20,6 +22,17 @@ export interface EchelonProduct {
   shortName: string;
   description: string;
   priceCAD: number; // cents
+  /**
+   * Native sale currency. Omitted means "cad" (the whole Canadian catalogue).
+   * US state banks are sold in USD and set this to "usd".
+   */
+  currency?: "cad" | "usd";
+  /**
+   * USD price in cents, set only for currency: "usd" products. For those
+   * products priceCAD mirrors this value defensively so no code path can ever
+   * resolve a zero amount; the real charge currency is governed by `currency`.
+   */
+  priceUSD?: number;
   examTypes: string[];
   badge?: string;
   highlight?: boolean;
@@ -353,6 +366,10 @@ export interface EchelonBundle {
   shortName: string;
   description: string;
   priceCAD: number; // cents
+  /** Native sale currency; omitted means "cad". US path bundles set "usd". */
+  currency?: "cad" | "usd";
+  /** USD price in cents, set only for currency: "usd" bundles. */
+  priceUSD?: number;
   examTypes: string[];
   badge?: string;
   highlight?: boolean;
@@ -400,9 +417,121 @@ export const BUNDLES: EchelonBundle[] = [
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
+// ── US state banks (sold in USD) ──────────────────────────────────────────────
+//
+// Generated from the canonical state-bank list and the USD price ladder. These
+// are a SEPARATE currency catalogue from the Canadian products above. They are
+// deliberately NOT part of INDIVIDUAL_PRODUCTS, so they never appear in public
+// CAD pricing/offer helpers, and they are NOT on the commercial release
+// allowlist, so checkout is refused until a bank is explicitly released. They
+// are included in ALL_PRODUCTS and getProductByKey so validation and
+// entitlement resolve correctly once a bank is released.
+
+const US_TRACK_LABEL: Record<string, string> = {
+  "water-treatment": "Water Treatment",
+  "water-distribution": "Water Distribution",
+  "wastewater-treatment": "Wastewater Treatment",
+  "wastewater-collection": "Wastewater Collection",
+};
+
+export const US_STATE_PRODUCTS: EchelonProduct[] = US_STATE_PRACTICE_BANKS.map((bank) => {
+  const priceUSD = usStateUsdPriceCents(bank.courseKey);
+  if (priceUSD == null) {
+    // A bank without a USD price is a packaging error; fail loudly at module load.
+    throw new Error(`US state bank ${bank.courseKey} has no USD price in usStatePricing.ts`);
+  }
+  const trackLabel = US_TRACK_LABEL[bank.track] ?? "Operator";
+  return {
+    key: bank.courseKey,
+    shortName: `${bank.stateCode} ${trackLabel}`,
+    name: `${bank.label} Practice Pass`,
+    description: `Independent US ${trackLabel.toLowerCase()} operator exam preparation — original practice questions with worked solutions. Echelon is an independent preparation provider and is not endorsed by any state agency or certifying body. Confirm your state's current requirements. Adaptive difficulty, AI Tutor, score history. Unlimited attempts.`,
+    currency: "usd",
+    priceUSD,
+    priceCAD: priceUSD, // defensive mirror; the sale currency is USD (see `currency`)
+    examTypes: [bank.courseKey],
+  } satisfies EchelonProduct;
+});
+
+// ── US individual "certification path" bundles (USD) ──────────────────────────
+//
+// Where a state publishes a true level ladder, an operator can buy the whole
+// path at a discount instead of one level at a time. These are curated per
+// state ladder (not auto-generated) so a bundle only ever groups genuine
+// consecutive levels of the same credential — never different exam types.
+// Priced at 25% off the sum of member USD prices, rounded to a whole dollar.
+// Held like the banks: not in ALL_PRODUCTS, so not purchasable until released.
+const US_PATH_DISCOUNT = 0.25;
+
+const US_PATH_BUNDLE_DEFS: ReadonlyArray<{ key: string; shortName: string; name: string; members: readonly string[] }> = [
+  {
+    key: "us-path-tx-water",
+    shortName: "TX Water (A–C)",
+    name: "Texas Public Water System Operator — Full Path (Class C → A)",
+    members: ["tx-water-c", "tx-water-b", "tx-water-a"],
+  },
+  {
+    key: "us-path-tx-wastewater",
+    shortName: "TX Wastewater (A–D)",
+    name: "Texas Wastewater Treatment — Full Path (Class D → A)",
+    members: ["tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a"],
+  },
+  {
+    key: "us-path-tx-wastewater-collection",
+    shortName: "TX Collection (I–III)",
+    name: "Texas Wastewater Collection — Full Path (Class I → III)",
+    members: ["tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii"],
+  },
+  {
+    key: "us-path-tx-water-distribution",
+    shortName: "TX Distribution (B–C)",
+    name: "Texas Water Distribution — Full Path (Class C → B)",
+    members: ["tx-water-c-distribution", "tx-water-b-distribution"],
+  },
+];
+
+export const US_STATE_BUNDLES: EchelonBundle[] = US_PATH_BUNDLE_DEFS.map((def) => {
+  const sum = def.members.reduce((total, key) => {
+    const price = usStateUsdPriceCents(key);
+    if (price == null) throw new Error(`US path bundle ${def.key} references unknown bank ${key}`);
+    return total + price;
+  }, 0);
+  const priceUSD = Math.round((sum * (1 - US_PATH_DISCOUNT)) / 100) * 100;
+  const savings = sum - priceUSD;
+  return {
+    key: def.key,
+    shortName: def.shortName,
+    name: def.name,
+    description: `All ${def.members.length} levels of this credential in one pass — save US$${(savings / 100).toFixed(0)} versus buying each level separately. Original practice questions with worked solutions; independent preparation, not endorsed by any state agency.`,
+    currency: "usd",
+    priceUSD,
+    priceCAD: priceUSD, // defensive mirror; sale currency is USD (see `currency`)
+    examTypes: [...def.members],
+    badge: "Save 25%",
+  } satisfies EchelonBundle;
+});
+
+/** Native sale currency for a product; the Canadian catalogue defaults to CAD. */
+export function productCurrency(product: Pick<EchelonProduct, "currency">): "cad" | "usd" {
+  return product.currency ?? "cad";
+}
+
+/** The amount to charge, in the product's native currency (cents). */
+export function productUnitAmountCents(product: EchelonProduct): number {
+  return productCurrency(product) === "usd" ? (product.priceUSD ?? product.priceCAD) : product.priceCAD;
+}
+
+/** Currency-aware price label, e.g. "US$129" or "CA$149". */
+export function formatProductPrice(product: EchelonProduct): string {
+  const cents = productUnitAmountCents(product);
+  return productCurrency(product) === "usd" ? `US$${(cents / 100).toFixed(0)}` : `CA$${(cents / 100).toFixed(0)}`;
+}
+
 export function getProductByKey(key: string): EchelonProduct | EchelonBundle | undefined {
   return (
     INDIVIDUAL_PRODUCTS.find(p => p.key === key) ??
+    US_STATE_PRODUCTS.find(p => p.key === key) ??
+    US_STATE_BUNDLES.find(b => b.key === key) ??
     BUNDLES.find(b => b.key === key)
   );
 }
@@ -421,7 +550,10 @@ export function formatPriceCAD(cents: number): string {
 }
 
 // ── Backward-compatible flat list ─────────────────────────────────────────────
-export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS];
+// US state banks are included so checkout validation and entitlement resolve,
+// but they remain gated by the commercial release allowlist (unpurchasable
+// until explicitly released).
+export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS];
 
 /** Every currently supported individual course, deduplicated. */
 export const ALL_INDIVIDUAL_EXAM_TYPES = Array.from(

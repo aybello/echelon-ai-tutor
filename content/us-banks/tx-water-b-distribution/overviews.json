@@ -1,0 +1,251 @@
+{
+ "Rules and regulations": {
+  "title": "Rules and regulations",
+  "intro": "This module covers who enforces drinking water standards in Texas, how systems communicate with customers, and what counts toward a Class B Distribution license. Operators need to distinguish enforceable standards from aesthetic guidelines and routine reports from notices driven by urgency.",
+  "keyPoints": [
+   {
+    "heading": "Federal standards, Texas enforcement",
+    "body": "EPA sets federal primary drinking water standards and retains enforcement authority. Under Texas's primacy program, the Texas Commission on Environmental Quality (TCEQ) has lead enforcement responsibility for community water systems in the state."
+   },
+   {
+    "heading": "Secondary standards",
+    "body": "Federal secondary standards are non-enforceable guidelines for aesthetic qualities such as taste, odor, and appearance. Do not treat an aesthetic guideline as an enforceable federal primary standard."
+   },
+   {
+    "heading": "Reports and public notices",
+    "body": "Community water systems provide customers with a Consumer Confidence Report each year to explain their drinking water quality. When a separate public notice is required, its tier depends on how urgently customers need the information."
+   },
+   {
+    "heading": "Licensing rules and field experience",
+    "body": "Texas licensing rules specific to public water system operators are in 30 TAC Chapter 30, Subchapter K. At least half of the experience for a Class B Distribution applicant must be in distribution. An even split between distribution and groundwater meets that field-specific requirement."
+   },
+   {
+    "heading": "Degree-based experience credit",
+    "body": "Applicants may request experience credit based on a degree in a named discipline. A bachelor's degree in microbiology is one example for a Class B public water system license."
+   }
+  ],
+  "examTips": [
+   "Distinguish who sets federal primary standards from who leads enforcement in Texas.",
+   "Match annual water quality reporting to the Consumer Confidence Report and notice tiers to urgency.",
+   "When comparing applicants, check the share of experience in distribution, not just the total."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how distribution crews recognize and control hazards in shops, labs, and field work zones. Operators need to know when to remove a hazard, when to pause work, and when changing conditions make existing controls inadequate.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazards and eyewash access",
+    "body": "Use the product safety data sheet (SDS) to identify exposure hazards, recommended controls, and protective equipment. Keep corrosive chemical work on hold if the eyewash is blocked; extra gloves or a warning sign cannot replace immediate access."
+   },
+   {
+    "heading": "Site-specific safety briefings",
+    "body": "A tailgate briefing should focus on the day's tasks and actual site conditions. Connect each hazard to the controls the crew will use and clarify who is responsible for each one."
+   },
+   {
+    "heading": "Trip hazards and near misses",
+    "body": "Keep pedestrian routes clear by moving hoses out of walkways rather than asking people to step over them. Document near misses even when no one is hurt, and review the underlying control, such as how tools are secured on a truck."
+   },
+   {
+    "heading": "Nighttime traffic control",
+    "body": "Traffic controls that worked in daylight may be harder to see after dusk. If drivers start braking late, reassess device visibility and advance warning before work resumes."
+   },
+   {
+    "heading": "Backing with a spotter",
+    "body": "When a designated spotter is part of the backing plan, the driver must stop backing if visual contact is lost. Mirrors and warning signals do not replace that contact."
+   }
+  ],
+  "examTips": [
+   "Choose the option that removes a trip hazard rather than merely marking it.",
+   "When a control is unavailable or conditions change, look for the answer that pauses work until the control is restored or reassessed.",
+   "Treat a near miss as a reason to document the event and review what failed."
+  ]
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers shift handoffs, asset records, maintenance priorities, and common water quality concerns. These basics help operators track how the system is configured, identify risks, and answer customer questions.",
+  "keyPoints": [
+   {
+    "heading": "Shift Handoffs and Valve Codes",
+    "body": "When a valve is left in a temporary position, record its ID, actual position, affected service area, and who is responsible for returning it to normal. To check that crews interpret position codes consistently, have everyone code the same examples independently, then discuss any differences."
+   },
+   {
+    "heading": "Break Records and Valve Priorities",
+    "body": "Link repair work orders to mapped pipe segments so repeated breaks can be traced to the same asset. When valves are in similar condition and equally likely to fail, prioritize inspection by the consequences of failure, such as losing the ability to isolate a hospital feed."
+   },
+   {
+    "heading": "Cross-Connections and Backflow",
+    "body": "A cross-connection provides a route from a nonpotable source into potable piping. A hose linking a wash tank to a drinking water line creates that route even if no reverse flow is observed; backflow can occur if pressure conditions favor it."
+   },
+   {
+    "heading": "Annual Water Quality Report",
+    "body": "The Consumer Confidence Report is a community water system’s annual drinking water quality summary. Direct customers to this report when they ask for that overview."
+   },
+   {
+    "heading": "Source Blending and Hardness",
+    "body": "When sources differ in hardness, changing their shares in a blend can change hardness at customer taps. Compare each source’s hardness with the receiving zone’s blend history to see whether the timing and direction of the change fit."
+   }
+  ],
+  "examTips": [
+   "For a temporary valve setting, identify the current position and who will restore it.",
+   "When failure likelihood is comparable, rank valves by the impact of losing isolation.",
+   "For a suspected blend effect, check whether the source data explain both when hardness changed and whether it rose or fell."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers how to interpret common distribution water test results, protect sample integrity, and document sample transfers. It also explains how to calculate the original chlorine residual from a diluted test reading.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine residuals and dilution",
+    "body": "Total chlorine is the sum of free and combined chlorine residuals. For a DPD test diluted with chlorine-demand-free water, multiply the measured residual by the ratio of final diluted volume to original sample volume."
+   },
+   {
+    "heading": "Coliform sample integrity",
+    "body": "Sodium thiosulfate in a coliform sample bottle neutralizes residual chlorine so it does not continue disinfecting the sample before analysis. The chain-of-custody record identifies who handled or received the sample and when custody changed."
+   },
+   {
+    "heading": "pH and alkalinity",
+    "body": "Lower pH means greater hydrogen ion activity and more acidic water. Alkalinity describes the water's capacity to neutralize acid, so two waters with the same pH can respond differently to the same acid addition. A pH reading alone does not establish alkalinity or dissolved salt content."
+   },
+   {
+    "heading": "Turbidity",
+    "body": "A nephelometric meter measures light scattered by material in the water. An increase in turbidity signals more scattering but does not identify the material responsible."
+   },
+   {
+    "heading": "Colorimetric blanks",
+    "body": "The blank specified by the test method sets the instrument's baseline. The instrument measures the developed sample color relative to that background."
+   }
+  ],
+  "examTips": [
+   "Subtract free chlorine from total chlorine to find combined chlorine.",
+   "Use pH to compare acidity and alkalinity to compare acid-neutralizing capacity.",
+   "Use sample plus dilution water for the final volume, and round only the final result."
+  ],
+  "formulaHint": "Combined chlorine = total chlorine − free chlorine (mg/L); original residual (mg/L) = diluted reading (mg/L) × final diluted volume ÷ original sample volume (use the same volume units for both)."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "This module covers how storage meets peak demand, how elevation affects service pressure, and how operators assess conditions in the distribution system. It also explains the protective roles of tank vents and overflows and how to calculate the volume released during a drawdown.",
+  "keyPoints": [
+   {
+    "heading": "Storage and peak demand",
+    "body": "Usable storage makes up the shortfall when demand exceeds what the pumps can supply. Storage can refill when pumping capacity exceeds demand."
+   },
+   {
+    "heading": "Pressure and elevation",
+    "body": "When friction losses are negligible, pressure depends on how far the service point lies below the tank water surface. A customer at a higher elevation therefore has less pressure from the same tank. To check a reported pressure drop, record pressure at a service connection in the affected area during the suspected low-pressure period."
+   },
+   {
+    "heading": "Valve records and break history",
+    "body": "Verified valve locations and records of which mains they control help operators isolate a repair segment without unnecessarily interrupting nearby service. Repeated breaks along a short reach warrant checking for shared factors such as pipe condition, bedding, or operating stress."
+   },
+   {
+    "heading": "Tank vents and overflows",
+    "body": "An intact vent screen keeps out insects and debris while allowing air to move as the water level changes. An overflow gives excess water a way out if level control fails. Correct the level-control problem rather than capping the overflow."
+   },
+   {
+    "heading": "Drawdown volume",
+    "body": "For a cylindrical tank, the volume released equals the inside cross-sectional area times the drop in water level. Use half the inside diameter as the radius, then convert the volume from cubic feet to gallons."
+   }
+  ],
+  "examTips": [
+   "For near-static pressure, compare each service elevation with the tank water surface.",
+   "Look for breaks clustered on one short reach when deciding where to assess pipe condition.",
+   "Use the water-level drop, not the full tank depth, and round only the final gallon result."
+  ],
+  "formulaHint": "Cylindrical drawdown volume (gal) = π × [inside diameter (ft) ÷ 2]² × water-level drop (ft) × 7.48 gal/cu ft."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers chlorine demand, residual, contact time, and the amount of available chlorine needed for a given flow. It also explains how to interpret distribution samples and gas alarms, and how removal and inactivation count toward federal surface-water treatment goals.",
+  "keyPoints": [
+   {
+    "heading": "Demand, Dose, and Residual",
+    "body": "Chlorine demand is the amount of chlorine the water consumes. If dose and contact time stay the same, a lower residual indicates higher demand. To estimate the required feed in pounds of available chlorine per day, add demand and target residual before applying the flow conversion."
+   },
+   {
+    "heading": "CT and Treatment Goals",
+    "body": "CT is disinfectant concentration multiplied by effective contact time, so a longer effective time gives a higher CT when concentration stays the same. Federal surface-water treatment rules require at least 3-log reduction of Giardia and 4-log reduction of viruses through removal, inactivation, or both."
+   },
+   {
+    "heading": "Distribution Monitoring",
+    "body": "A measurable residual at a distant tap shows that some disinfectant remains at that location. It does not establish treatment CT or replace bacteriological testing. A neutralizer in the sample bottle prevents chlorine from continuing to kill or injure bacteria after collection and biasing the result."
+   },
+   {
+    "heading": "Hypochlorite Strength",
+    "body": "Sodium hypochlorite breaks down during storage, and heat speeds that breakdown. An older solution stored in a hot area can deliver less available chlorine per gallon than a fresh solution that started at the same strength."
+   },
+   {
+    "heading": "Chlorine Gas Alarms",
+    "body": "A gas detector measures chlorine in air; a residual test measures chlorine in water. A steady water residual does not rule out a gas release, so treat the alarm as a possible release and follow the site emergency plan."
+   }
+  ],
+  "examTips": [
+   "When comparing residuals, check that dose and contact time stayed the same.",
+   "For feed calculations, add demand and target residual and round only the final result.",
+   "Keep the monitoring results distinct: a tap residual is not proof of CT, and a steady water residual does not cancel an air alarm."
+  ],
+  "formulaHint": "CT (mg·min/L) = disinfectant concentration (mg/L) × effective contact time (min); available chlorine feed (lb/day) = flow (MGD) × [demand + target residual] (mg/L) × 8.34."
+ },
+ "Lower-class foundations": {
+  "title": "Lower-class foundations",
+  "intro": "This module reviews water quality reporting, chlorine demand, distribution pressure, backflow, meter accuracy, and chemical safety. These basics help operators answer customer questions, interpret field readings, and recognize risks to the public supply.",
+  "keyPoints": [
+   {
+    "heading": "Water quality guidelines and reporting",
+    "body": "Federal secondary drinking water standards are non-enforceable guidelines for aesthetic qualities such as taste, odor, and appearance. Community water systems provide customers with an annual Consumer Confidence Report that summarizes their drinking water quality."
+   },
+   {
+    "heading": "Chlorine demand",
+    "body": "Chlorine demand is the difference between the dose applied and the residual measured after a specified contact period. The residual is what remains at the end of that period, not what was consumed."
+   },
+   {
+    "heading": "Gravity pressure and backflow",
+    "body": "An elevated tank can maintain pressure without a running booster pump because its water surface is above the point of service. If customer-side pressure exceeds pressure in the public main, water can flow backward. A suitable backflow prevention assembly protects the main from that reversal."
+   },
+   {
+    "heading": "Low-flow meter accuracy",
+    "body": "A meter under-registers when it records less volume than the test reference at the same flow rate. Passing a high-flow test does not establish accuracy at low flow."
+   },
+   {
+    "heading": "Chemical safety information",
+    "body": "A safety data sheet identifies a chemical's hazards. It also provides guidance on handling, protective measures, and emergency response."
+   }
+  ],
+  "examTips": [
+   "Distinguish an aesthetic guideline from the annual customer water quality report.",
+   "Subtract the residual measured after the stated contact period from the dose.",
+   "Compare pressures on both sides of a connection to recognize backpressure."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = chlorine dose (mg/L) − chlorine residual (mg/L) after the specified contact period."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers how to calculate the pounds of available chlorine applied per day and how chlorine dose, demand, and residual relate. Operators use these calculations to connect a concentration to a daily mass and estimate the dose needed for a target residual when demand stays constant.",
+  "keyPoints": [
+   {
+    "heading": "Daily chlorine mass",
+    "body": "The 8.34 factor converts flow in million gallons per day (MGD) times dose in milligrams per liter (mg/L) to pounds per day (lb/day). Use the applied dose, not the measured residual, to calculate the mass of available chlorine applied."
+   },
+   {
+    "heading": "Chlorine demand",
+    "body": "Demand is the applied dose minus the residual measured after the specified contact period. Dose, demand, and residual are all expressed in mg/L."
+   },
+   {
+    "heading": "Target residual",
+    "body": "If demand stays constant and the contact period is unchanged, the required dose equals demand plus the target residual. Under those assumptions, the dose must change by the same amount as the residual."
+   },
+   {
+    "heading": "Units and rounding",
+    "body": "Daily mass answers are in lb/day, while dose and residual answers are in mg/L. Keep intermediate values unrounded and round the final answer to the precision requested."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question asks for lb/day or mg/L.",
+   "Keep the measured residual separate from the target residual.",
+   "Check that demand is assumed constant before using it to find a new dose."
+  ],
+  "formulaHint": "Available chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34; demand = applied dose − measured residual; required dose = demand + target residual (all concentration terms in mg/L)."
+ }
+}

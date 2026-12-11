@@ -58,11 +58,23 @@ export function validateOneTimeCheckout(
     });
   }
 
+  // A product sold natively in USD must be paid in USD; a native-CAD product in
+  // CAD (a historical USD session for one is handled by the legacy allowlist).
+  const nativeCurrency = product.currency ?? "cad";
+  if (nativeCurrency === "usd" && currency !== "usd") {
+    throw new TRPCError({
+      code: "BAD_REQUEST",
+      message: "Checkout currency does not match the product.",
+    });
+  }
+
   // amount_subtotal is the catalogue amount before promotion codes.
   // amount_total may be lower when a valid Stripe promotion is applied.
   const expectedSubtotal = currency === "cad"
     ? product.priceCAD
-    : legacyUsdSubtotalForProduct(productKey);
+    : nativeCurrency === "usd"
+      ? product.priceUSD
+      : legacyUsdSubtotalForProduct(productKey);
   if (expectedSubtotal == null) {
     throw new TRPCError({
       code: "BAD_REQUEST",

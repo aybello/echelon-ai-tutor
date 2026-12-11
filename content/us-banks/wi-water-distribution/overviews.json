@@ -1,0 +1,181 @@
+{
+ "Wisconsin certification rules": {
+  "title": "Wisconsin certification rules",
+  "intro": "This module explains who certifies Wisconsin municipal waterworks operators and how job duties determine which subclass exam to take. Knowing the difference between distribution and surface water treatment helps you choose the right exam and study guide.",
+  "keyPoints": [
+   {
+    "heading": "Certification authority",
+    "body": "The Wisconsin Department of Natural Resources administers municipal waterworks operator certification. It certifies operators by subclass."
+   },
+   {
+    "heading": "Distribution and treatment",
+    "body": "Subclass D covers water distribution work, such as maintaining mains, exercising valves, and inspecting hydrants. Subclass S covers surface water treatment, such as treating river water."
+   },
+   {
+    "heading": "Duties determine the subclass",
+    "body": "Choose the subclass based on the work the operator actually performs. A crew that distributes purchased finished water remains in Subclass D even if its supplier treats surface water. Operators at the same utility can prepare for different exams if their duties differ."
+   },
+   {
+    "heading": "Passing the exam",
+    "body": "To meet the exam requirement, pass the exam for the subclass that matches your assignment. Training and work experience do not replace a passing result."
+   },
+   {
+    "heading": "Study guide organization",
+    "body": "The study guide groups numbered learning objectives into chapters. Use those objectives to identify the knowledge that may be tested."
+   }
+  ],
+  "examTips": [
+   "Identify the operator's duties before choosing a subclass.",
+   "Distinguish treating surface water from distributing finished water.",
+   "Use the numbered learning objectives as a study checklist."
+  ]
+ },
+ "Principles, structure and function": {
+  "title": "Principles, structure and function",
+  "intro": "This module explains how finished water reaches customers and how operators use meter totals to track where it goes. It also covers what microbial indicators and water chemistry can reveal about sanitary conditions, corrosion, and deposits.",
+  "keyPoints": [
+   {
+    "heading": "Distribution assets",
+    "body": "Mains carry finished water through the distribution system, and valves control flow within the network. Service lines connect individual customers to the mains."
+   },
+   {
+    "heading": "Water accounting",
+    "body": "Compare the volume recorded by supply meters with the volume recorded by customer meters over the same period. Before treating a difference as unaccounted-for water, consider changes in stored volume and authorized uses that are not metered."
+   },
+   {
+    "heading": "Microbial indicators",
+    "body": "A pathogen is an organism capable of causing disease. A total coliform detection, even when E. coli is not detected, can flag a problem with system integrity or sanitary conditions. That result alone does not prove fecal contamination or identify a pathogen."
+   },
+   {
+    "heading": "pH and steel corrosion",
+    "body": "Lower pH means greater hydrogen ion activity, even when hardness stays about the same. Dissolved oxygen can take part in reactions that corrode unlined steel. Its effect depends on water chemistry and pipe conditions."
+   },
+   {
+    "heading": "Manganese deposits",
+    "body": "Dissolved manganese can oxidize into dark solid particles that settle in mains or reach customers when deposits are disturbed. Manganese-rich deposits and elevated manganese in the source water support manganese as the cause."
+   }
+  ],
+  "examTips": [
+   "Match meter totals by time period before comparing volumes.",
+   "Distinguish a sanitary warning from proof of fecal contamination.",
+   "Use pH, not hardness, to compare hydrogen ion activity."
+  ],
+  "formulaHint": "Unaccounted-for volume (gal) = metered supply (gal) − metered customer use (gal) − authorized unmetered use (gal) − net increase in stored volume (gal), all for the same period."
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "This module covers how flow and elevation affect distribution pressure and how pipe handling, storage, and bedding protect new mains. Operators need these concepts to interpret pressure readings correctly and prevent damage before and after installation.",
+  "keyPoints": [
+   {
+    "heading": "Static and residual pressure",
+    "body": "Static pressure is the stable main pressure without the added demand of a flow test or flushing. A brief surge does not represent static pressure. Compare the pressure measured while the specified fire flow is being delivered with the minimum fire-flow pressure requirement."
+   },
+   {
+    "heading": "Elevation and pressure",
+    "body": "Under comparable static conditions in the same pressure zone, lower sites have higher pressure when no local boosting or regulation intervenes. Check the lowest service elevation first for excessive static pressure. With no flow, the height of the tank water surface above the gauge determines the pressure head."
+   },
+   {
+    "heading": "Pipe handling and storage",
+    "body": "Approved padded rigging protects ductile iron pipe linings, coatings, and joint ends from impact and abrasion during unloading. Stable, chocked supports keep stored pipe from rolling, and protected ends keep debris out of the pipe and joints."
+   },
+   {
+    "heading": "Foundation and bedding",
+    "body": "Soft areas in a trench bottom can settle unevenly and shift joints, so the foundation needs uniform support before the pipe is laid. Suitable bedding distributes the load along the pipe barrel, while large rocks directly beneath it can concentrate the load and damage the pipe wall."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question calls for a stable static reading or a reading taken during the specified flow.",
+   "For excessive static pressure in an unregulated zone, look first at the lowest service elevation.",
+   "Subtract gauge elevation from water surface elevation before converting head to psi; round only the final result."
+  ],
+  "formulaHint": "No-flow pressure (psi) = [tank water surface elevation (ft) − gauge elevation (ft)] ÷ 2.31 ft of head per psi."
+ },
+ "Monitoring and troubleshooting": {
+  "title": "Monitoring and troubleshooting",
+  "intro": "This module covers how to read water meters, calculate average flow, and recognize when a meter reads low. It also explains how to keep bacteriological sampling representative and identify results that trigger a violation or assessment.",
+  "keyPoints": [
+   {
+    "heading": "Volume versus flow rate",
+    "body": "Use the cumulative register to track total volume in gallons (gal). A display in gallons per minute (gpm) shows a rate, not a total. If the last register digit is labeled tenths, place the decimal point immediately before it."
+   },
+   {
+    "heading": "Flow checks and meter accuracy",
+    "body": "Convert the change in register readings to gallons using the stated multiplier, then divide by elapsed minutes to find average flow. A meter that records less volume than the reference under-registers at that test flow, even if it agrees with the reference at normal flow."
+   },
+   {
+    "heading": "Representative monthly sampling",
+    "body": "The minimum number of routine monthly bacteriological samples for a community system depends on the population served. When a pressure zone is added, include representative sites in the new zone without dropping coverage of existing zones."
+   },
+   {
+    "heading": "E. coli MCL violations",
+    "body": "Under the Revised Total Coliform Rule, an E. coli-positive repeat after a total-coliform-positive routine sample constitutes an E. coli maximum contaminant level (MCL) violation. A total-coliform-positive repeat after an E. coli-positive routine sample also qualifies; a total-coliform-negative repeat does not meet that paired-result criterion."
+   },
+   {
+    "heading": "Level 1 assessment trigger",
+    "body": "For a system collecting fewer than 40 routine and repeat samples in a month, two or more total-coliform-positive samples that month trigger a Level 1 assessment. This count-based trigger applies even when those samples are E. coli-negative and all required repeats were collected."
+   }
+  ],
+  "examTips": [
+   "Check whether the question asks for total gallons or gallons per minute.",
+   "Apply the register multiplier before dividing by elapsed minutes, and round only the final result.",
+   "Label each bacteriological result as routine or repeat before checking the violation criteria."
+  ],
+  "formulaHint": "Volume (gal) = (ending register reading − starting register reading) × gallons per displayed unit; average flow (gpm) = volume (gal) ÷ elapsed time (min)."
+ },
+ "Safety and calculations": {
+  "title": "Safety and calculations",
+  "intro": "This module covers excavation safety during water main work and conversion of pump flow readings from gallons per minute to million gallons per day. Operators need to understand what trench protection can do, when changing conditions call for reassessment, and what a converted flow rate means.",
+  "keyPoints": [
+   {
+    "heading": "Shoring versus shielding",
+    "body": "Shoring braces the trench walls to resist movement. A trench box shields workers inside it if soil collapses; it is not designed to stabilize the walls."
+   },
+   {
+    "heading": "Federal OSHA and the competent person",
+    "body": "Federal OSHA sets and enforces workplace excavation standards for private-sector contractors in Wisconsin. A competent person can identify existing and foreseeable hazards and has authority to correct them promptly, rather than simply document conditions."
+   },
+   {
+    "heading": "Changing trench conditions",
+    "body": "A heavy vehicle near the trench edge adds a surcharge, or extra load, that can increase stress on the soil and protective system. Heavy rain can also affect soil stability. An earlier inspection does not cover those changes; entry should remain on hold until the competent person reassesses conditions."
+   },
+   {
+    "heading": "Flow rate conversion",
+    "body": "Gallons per minute (gpm) and million gallons per day (MGD) express the same type of measurement: volume per unit of time. Converting between them does not reveal pump runtime or total volume delivered. Using 694.5 gpm per MGD, 347.25 gpm converts to 0.50 MGD."
+   }
+  ],
+  "examTips": [
+   "Distinguish bracing trench walls from shielding workers inside a box.",
+   "Treat new rainfall or heavier loading near the trench edge as reasons to reassess, even if the shoring looks unchanged.",
+   "Divide by the stated conversion factor and round only the final result."
+  ],
+  "formulaHint": "Flow (MGD) = flow (gpm) ÷ 694.5, using the stated factor of 694.5 gpm per MGD."
+ },
+ "Distribution math": {
+  "title": "Distribution math",
+  "intro": "This module covers converting gallons per minute (gpm) to million gallons per day (MGD) and combining flows from pumps that discharge into the same main. These calculations help operators enter the correct flow in reports that use MGD.",
+  "keyPoints": [
+   {
+    "heading": "Recognize the units",
+    "body": "Both gpm and MGD describe flow rates, not total volumes. Use the unit requested for the final answer."
+   },
+   {
+    "heading": "Convert gpm to MGD",
+    "body": "Use the stated factor of 694.5 gpm per MGD. Divide the flow in gpm by 694.5 so the gpm units cancel and the answer is in MGD."
+   },
+   {
+    "heading": "Add pump flows first",
+    "body": "When pumps discharge into the same main and their flows are given in gpm, add those rates to find the combined flow. Convert the combined gpm value to MGD."
+   },
+   {
+    "heading": "Round the final result",
+    "body": "Keep the full calculated value until the conversion is complete. If the question calls for three decimal places, include trailing zeros as needed."
+   }
+  ],
+  "examTips": [
+   "Check which unit the question asks for before calculating.",
+   "For combined flow, put the sum of the pump rates in the numerator.",
+   "Check that the MGD value is numerically smaller than the gpm value."
+  ],
+  "formulaHint": "Flow (MGD) = flow (gpm) ÷ 694.5; for multiple pumps discharging into the same main, use the sum of their gpm rates."
+ }
+}

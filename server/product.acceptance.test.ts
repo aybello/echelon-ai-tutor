@@ -114,7 +114,13 @@ describe("pricing model — product catalog integrity", () => {
     for (const p of ALL_PRODUCTS) {
       expect(p.key, `key missing`).toBeTruthy();
       expect(p.priceCAD, `priceCAD missing for ${p.key}`).toBeGreaterThan(0);
-      expect(Object.hasOwn(p, "priceUSD"), `USD price must not exist for ${p.key}`).toBe(false);
+      if ((p.currency ?? "cad") === "usd") {
+        // USD-native products (US state banks) carry a positive USD price.
+        expect(p.priceUSD, `priceUSD missing for USD product ${p.key}`).toBeGreaterThan(0);
+      } else {
+        // CAD products never carry a USD price.
+        expect(Object.hasOwn(p, "priceUSD"), `USD price must not exist for CAD product ${p.key}`).toBe(false);
+      }
     }
   });
 

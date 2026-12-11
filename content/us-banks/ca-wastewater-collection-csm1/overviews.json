@@ -1,0 +1,189 @@
+{
+ "Operations and maintenance": {
+  "title": "Operations and maintenance",
+  "intro": "This module covers how wastewater moves from individual buildings through gravity sewers and pump stations toward treatment. Knowing how the pipes fit together helps operators trace flow, recognize likely restrictions, and interpret sewer slope.",
+  "keyPoints": [
+   {
+    "heading": "Laterals and sanitary flow",
+    "body": "A lateral is the service pipe that connects one building to a sewer main. A separate sanitary sewer carries wastewater from homes and businesses, while storm runoff is intended for a separate drainage system."
+   },
+   {
+    "heading": "Collector mains, trunks, and interceptors",
+    "body": "Collector mains receive flow from laterals. A trunk sewer is generally larger than the collector mains that feed it. An interceptor gathers flow from multiple sewers and carries it toward a treatment plant or pump station."
+   },
+   {
+    "heading": "Force mains",
+    "body": "A force main carries wastewater under pressure away from a pump station. It typically discharges to a manhole where gravity flow resumes or to the treatment plant headworks."
+   },
+   {
+    "heading": "Recognizing restrictions",
+    "body": "A high wastewater level in one manhole and a low level in the next downstream manhole suggest a restriction between them. The key clue is that flow backs up upstream while little reaches the downstream structure."
+   },
+   {
+    "heading": "Gravity sewer slope",
+    "body": "Slope expresses how much pipe elevation drops over a given run. It can be reported in feet per foot or as a percentage. For example, a drop of 2.4 ft over 600 ft is 0.004 ft/ft, or 0.4%."
+   }
+  ],
+  "examTips": [
+   "Identify pipes by what feeds them and where they discharge.",
+   "Check flow direction before deciding where a restriction is likely.",
+   "Use feet for both fall and run, and round only the final result as directed."
+  ],
+  "formulaHint": "Slope (ft/ft) = elevation fall (ft) ÷ run (ft); slope (%) = slope (ft/ft) × 100."
+ },
+ "Tools and equipment": {
+  "title": "Tools and equipment",
+  "intro": "This module covers how to select hand tools and equipment for common sewer collection tasks. It also explains how to measure manhole depth and calculate pump flow from a timed volume.",
+  "keyPoints": [
+   {
+    "heading": "Lifting and shifting",
+    "body": "A manhole hook or pick engages the cover’s opening so fingers stay clear of the edge. A pry bar provides leverage for lifting or shifting a heavy object slightly. A come-along is a hand-operated ratcheting winch that pulls a load a short distance or applies tension."
+   },
+   {
+    "heading": "Gripping and tightening",
+    "body": "A pipe wrench uses toothed jaws to grip and turn round pipe or fittings. A torque wrench tightens a fastener to a specified torque, helping prevent a connection from being too loose or overtightened."
+   },
+   {
+    "heading": "Measuring manhole depth",
+    "body": "A weighted tape hangs plumb instead of angling to the side. This gives the vertical distance from the manhole rim to the bottom."
+   },
+   {
+    "heading": "Mechanical sewer cleaning",
+    "body": "A rodding machine rotates rods or a cable carrying a cutter. The rotating cutter breaks up roots and hard deposits inside the sewer."
+   },
+   {
+    "heading": "Calculating pump flow",
+    "body": "Divide the volume collected in gallons by the elapsed time in seconds, then multiply by 60 to convert to gallons per minute. For example, 30 gallons collected in 45 seconds gives 40 gpm."
+   }
+  ],
+  "examTips": [
+   "Distinguish the pry bar’s leverage from the come-along’s ratcheting pull.",
+   "Choose a pipe wrench for round stock and a torque wrench for a specified tightening torque.",
+   "Check the time unit before converting to gpm, and round only the final result as directed."
+  ],
+  "formulaHint": "Pump flow (gpm) = volume collected (gal) ÷ elapsed time (sec) × 60 sec/min."
+ },
+ "Mapping": {
+  "title": "Mapping",
+  "intro": "Sewer maps show where pipes and manholes are and how wastewater moves through the collection system. Reading map symbols, pipe labels, elevations, and scales helps operators locate assets and estimate pipe lengths and depths.",
+  "keyPoints": [
+   {
+    "heading": "Flow Direction",
+    "body": "An arrow on a gravity sewer main points downstream. Follow the arrow to identify the next manhole in the direction of flow."
+   },
+   {
+    "heading": "Rim and Invert",
+    "body": "The rim elevation is measured at the top of the manhole frame. The invert elevation marks the inside bottom of the pipe, and subtracting it from the rim elevation gives the depth to that invert."
+   },
+   {
+    "heading": "Pipe Labels",
+    "body": "Pipe labels commonly list diameter, material, and length. Read the diameter in inches; VCP means vitrified clay pipe, and LF means linear feet."
+   },
+   {
+    "heading": "Map Scale",
+    "body": "A map scale tells you how many feet on the ground each inch on the map represents. Multiply the measured map length in inches by the scale in feet per inch to estimate ground distance."
+   },
+   {
+    "heading": "Legends and Grid References",
+    "body": "Use the legend to interpret symbols, line types, and abbreviations. In a map atlas, use the street index's grid letters and numbers to find the page that covers the location."
+   }
+  ],
+  "examTips": [
+   "Trace the arrow toward the downstream manhole.",
+   "Subtract invert elevation from rim elevation; do not add them.",
+   "Check that inches cancel when multiplying by a scale in feet per inch."
+  ],
+  "formulaHint": "Depth to invert (ft) = rim elevation (ft) − invert elevation (ft); ground distance (ft) = map distance (in.) × scale (ft/in.)."
+ },
+ "Safety and regulations": {
+  "title": "Safety and regulations",
+  "intro": "Collection crews face hazards from raw sewage, poor footing, overhead power lines, and pressurized equipment. Recognizing these hazards and speaking up early helps the crew control risks before someone is exposed or injured.",
+  "keyPoints": [
+   {
+    "heading": "Biological exposure",
+    "body": "Raw sewage can contain bacteria and viruses that cause illness. These organisms are biological hazards, unlike physical hazards such as cords in a walkway or a moving hose."
+   },
+   {
+    "heading": "Housekeeping and footing",
+    "body": "Hoses and cords across walkways can catch a worker’s foot, while mud and spills can make footing slippery. Clutter and some spills can also contribute to fire hazards. Keeping the site orderly reduces these risks."
+   },
+   {
+    "heading": "Hazard checks and reporting",
+    "body": "A pre-job walk-around helps the crew spot traffic, overhead lines, and uneven ground before work starts. Use that check to plan hazard controls, and alert the crew or supervisor as soon as you notice an unsafe condition."
+   },
+   {
+    "heading": "Overhead electrical hazards",
+    "body": "A raised boom, ladder, or long tool can contact an energized overhead line and cause electric shock. Consider how far equipment and tools can reach when planning the work area."
+   },
+   {
+    "heading": "Stored energy in hoses",
+    "body": "A pressurized jetter hose can whip suddenly and strike someone nearby. Stay outside the area the hose could reach if it moves."
+   }
+  ],
+  "examTips": [
+   "Classify disease-causing organisms as biological hazards and obstructions in a walkway as physical hazards.",
+   "Distinguish the pre-job hazard check from the need to report a newly noticed hazard right away.",
+   "Match overhead lines with electric shock and pressurized hoses with struck-by injuries."
+  ]
+ },
+ "Administration": {
+  "title": "Administration",
+  "intro": "This module covers how collection system operators use work orders, document field conditions, and communicate with residents. Accurate records help crews return to the right location, spot recurring problems, and account for labor and equipment use.",
+  "keyPoints": [
+   {
+    "heading": "Work Orders",
+    "body": "A work order identifies the task, assigns responsibility, and tracks the job through closeout. Record the location precisely enough for the assigned crew and future staff to find the same spot."
+   },
+   {
+    "heading": "Completed Work Records",
+    "body": "Record what the crew did and what it found, such as roots, grease, or debris. Include the date and time so staff can see how often a line needs attention. Log equipment used and its operating hours to support equipment-use and job-cost records."
+   },
+   {
+    "heading": "Field Discrepancies",
+    "body": "If an observed pipe size differs from the work order, record the size measured in the field. Notify the supervisor so maps and other records can be corrected."
+   },
+   {
+    "heading": "Public Contact",
+    "body": "When a resident approaches, greet them politely and identify your agency. A courteous introduction helps the resident know who is doing the work."
+   },
+   {
+    "heading": "Labor-Hours",
+    "body": "Labor-hours count the time worked by all crew members, not just the elapsed job time. Multiply crew size by hours per person if everyone worked the same amount of time; otherwise, add each person's hours."
+   }
+  ],
+  "examTips": [
+   "Distinguish the assigned task from the work and findings recorded at closeout.",
+   "When field conditions differ from the work order, record what you found and notify the supervisor.",
+   "Calculate total crew labor-hours before rounding the final result."
+  ],
+  "formulaHint": "Total labor-hours = sum of individual hours worked; for equal shifts, total labor-hours = number of workers × hours worked per worker."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers flow conversions among gallons per minute, million gallons per day, and cubic feet per second. Using a common unit helps collection system operators compare pump and line flows.",
+  "keyPoints": [
+   {
+    "heading": "Read the units",
+    "body": "Flow is volume per unit of time. The abbreviations gpm, MGD, and cfs mean gallons per minute, million gallons per day, and cubic feet per second, respectively."
+   },
+   {
+    "heading": "Convert gpm to MGD",
+    "body": "Use the stated equivalence of 1 MGD to 694.4 gpm. Divide the flow in gpm by 694.4 to express the same flow in MGD."
+   },
+   {
+    "heading": "Convert cfs to gpm",
+    "body": "Use the stated equivalence of 1 cfs to 448.8 gpm. Multiply the flow in cfs by 448.8 to express the same flow in gpm."
+   },
+   {
+    "heading": "Check units and rounding",
+    "body": "Set up the conversion so the starting unit cancels and the requested unit remains. Keep the calculator result unrounded until you can round the final answer to the requested number of decimal places."
+   }
+  ],
+  "examTips": [
+   "Identify the starting and target units before calculating.",
+   "Use the conversion factor given in the question.",
+   "Label the rounded answer with its flow unit."
+  ],
+  "formulaHint": "Flow in MGD = flow in gpm ÷ 694.4; flow in gpm = flow in cfs × 448.8."
+ }
+}

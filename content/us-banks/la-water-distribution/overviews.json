@@ -1,0 +1,262 @@
+{
+ "Class 1 - foundational distribution concepts": {
+  "title": "Class 1 - foundational distribution concepts",
+  "intro": "This module covers basic water quality characteristics and what they mean in a distribution system. Operators use these concepts to connect customer complaints with likely causes and to recognize why clear water is not necessarily safe to drink.",
+  "keyPoints": [
+   {
+    "heading": "Hardness and turbidity",
+    "body": "Dissolved calcium and magnesium account for most hardness, which promotes scale buildup and makes soap harder to lather. Turbidity describes the cloudiness produced when suspended particles scatter light; it is not a measure of dissolved solids."
+   },
+   {
+    "heading": "pH and corrosion",
+    "body": "Water with a pH below 7 is acidic. Acidic water can increase the likelihood of metal pipe corrosion, so pH is worth monitoring in the distribution system."
+   },
+   {
+    "heading": "Stains, tastes, and odors",
+    "body": "When groundwater containing dissolved ferrous iron is exposed to air, the iron can oxidize into reddish-brown particles that stain fixtures and laundry. Algae in source water can release compounds that cause unpleasant tastes and odors at the tap."
+   },
+   {
+    "heading": "Potability and coliforms",
+    "body": "Potable water is safe to drink, and judging its safety requires more than checking how it looks. Coliforms are relatively easy and inexpensive to test for. A positive result warns that contamination may have entered, but it does not identify a specific pathogen."
+   }
+  ],
+  "examTips": [
+   "Link scale and poor lather to hardness, not turbidity.",
+   "Connect low pH with increased corrosion risk in metal pipes.",
+   "Treat coliform detection as a warning of possible contamination, not proof of a specific pathogen."
+  ]
+ },
+ "Class 2 - distribution concepts": {
+  "title": "Class 2 - distribution concepts",
+  "intro": "This module covers what distribution water samples can tell you, how sampling practices affect results, and why cross-connections matter. Operators use these concepts to distinguish possible system problems from contamination introduced during sampling.",
+  "keyPoints": [
+   {
+    "heading": "Bacteriological indicators",
+    "body": "A total coliform detection warrants checking the sample and the distribution system, and possibly the water source. It does not by itself confirm a health effect. Heterotrophic plate counts help track general bacterial activity and changes over time; they do not identify a specific pathogen or measure disinfectant residual."
+   },
+   {
+    "heading": "Sampling technique",
+    "body": "A clean, disinfected sample tap helps prevent contamination at the outlet from being mistaken for a water quality problem in the system. Following the collection method and documenting collection details help limit sampling errors and make results easier to interpret."
+   },
+   {
+    "heading": "Sample location",
+    "body": "A service-connection sample reflects the water reaching a particular customer and can help narrow down a local water quality concern. It does not measure the capacity of the main or the treatment plant's chemical dose."
+   },
+   {
+    "heading": "Laboratory holding time",
+    "body": "The test method sets the maximum time allowed between sample collection and laboratory delivery. Delays or freezing can change the sample and make the result less representative of the water at collection."
+   },
+   {
+    "heading": "Cross-connections",
+    "body": "A cross-connection is a physical link that could allow unsafe water to enter the drinking water system. Pipes crossing near each other do not create a cross-connection unless there is a pathway between them."
+   }
+  ],
+  "examTips": [
+   "Treat a total coliform detection as a reason to investigate, not proof of illness.",
+   "Match the sample location to the question: a service connection tells you about one customer's water.",
+   "Use the test method's holding time rather than assuming a universal deadline."
+  ]
+ },
+ "Class 3 - system planning and operation concepts": {
+  "title": "Class 3 - system planning and operation concepts",
+  "intro": "This module covers how source capacity and tank storage work together during peak demand and supply interruptions. Operators use these concepts to recognize when production limits or insufficient usable storage can lead to falling tank levels and low pressure.",
+  "keyPoints": [
+   {
+    "heading": "Source capacity",
+    "body": "Use maximum-day demand to evaluate whether the source can supply the system on its highest-demand day. When production falls short, tanks make up the difference, and peak periods can bring falling tank levels and reduced pressure."
+   },
+   {
+    "heading": "Equalization storage",
+    "body": "Equalization storage covers routine periods when demand exceeds production. It refills when production exceeds demand, so hourly demand can exceed the production rate even when source capacity is adequate for the day."
+   },
+   {
+    "heading": "Emergency reserve",
+    "body": "Reserve storage is held for emergencies such as fire flow, not for routine daily peaks. Keep it separate from equalization storage when evaluating how the system meets normal demand."
+   },
+   {
+    "heading": "Supply interruptions",
+    "body": "Judge storage adequacy against peak demand and how long supply may be unavailable. For a system with one supply point, the expected time to restore that source helps determine the volume needed; annual totals and average use do not show peak needs."
+   },
+   {
+    "heading": "Usable tank volume",
+    "body": "Usable storage for peak demand is the volume between the maximum and minimum operating levels. If a tank starts at its maximum operating level and drops below its minimum before the design peak ends, despite demand and refill matching design assumptions, usable volume is insufficient."
+   }
+  ],
+  "examTips": [
+   "Use maximum-day demand for source capacity and hourly demand for routine storage drawdown.",
+   "For a single-source outage, focus on the time needed to restore supply.",
+   "Compare net peak demand with usable tank volume, not total tank capacity."
+  ],
+  "formulaHint": "Net peak demand volume (gal) = demand volume during the peak (gal) − refill volume during the same period (gal)."
+ },
+ "Class 4 - planning and program concepts": {
+  "title": "Class 4 - planning and program concepts",
+  "intro": "This module covers how operators read pump curves and use test data to verify performance. Comparing results over time helps operators distinguish a decline in performance from normal test variation.",
+  "keyPoints": [
+   {
+    "heading": "Acceptance testing",
+    "body": "Plot measured head and flow against the manufacturer's curve to check whether the pump performs as expected. Test points should span the intended operating range because one point or a narrow band cannot describe performance across that range."
+   },
+   {
+    "heading": "Shutoff head",
+    "body": "Shutoff head is the head a pump develops at zero flow with its discharge closed. On most centrifugal pump curves, it is at the high-head end, not the high-flow end."
+   },
+   {
+    "heading": "Performance trends and repeatability",
+    "body": "Compare head at the same flow rates on curves recorded under comparable test conditions. A consistent drop in head indicates reduced performance but does not identify the cause. Repeating tests under the same conditions helps distinguish a real change from test variation."
+   },
+   {
+    "heading": "Best efficiency point",
+    "body": "At the best efficiency point, the pump converts input power to energy in the water most efficiently. Operation far to the left of this point means low flow and can increase internal recirculation, heat, vibration, and wear. It can also require more energy per gallon delivered."
+   }
+  ],
+  "examTips": [
+   "Use the manufacturer's curve to evaluate acceptance test results.",
+   "Find shutoff head at zero flow, not at maximum flow.",
+   "When comparing curves, match flow rates and check that test conditions are comparable."
+  ]
+ },
+ "Louisiana certification rules": {
+  "title": "Louisiana certification rules",
+  "intro": "This module explains how Louisiana matches water distribution work to a certification category, facility class, and certificate type. It also covers exam progression and qualification points so operators can distinguish passing an exam from qualifying to serve as a designated operator.",
+  "keyPoints": [
+   {
+    "heading": "Distribution category",
+    "body": "Water distribution certification covers work on facilities that deliver drinking water from a treatment plant or other supply point to customers' premises. Choose the certification category based on the work performed."
+   },
+   {
+    "heading": "Facility class",
+    "body": "The distribution facility's class depends on the population it serves. Class 2 ends at 5,000 people, and Class 3 runs from 5,001 through 25,000. A facility serving 26,000 people is Class 4."
+   },
+   {
+    "heading": "Exam sequence",
+    "body": "Pass exams in class order within the water distribution category. An operator who has passed the Class 2 exam must pass Class 3 before moving on to Class 4, even if the target facility is already Class 4."
+   },
+   {
+    "heading": "Qualification points",
+    "body": "Beyond a high school diploma or GED, Class 2 requires 2 qualification points and Class 3 requires 5. Qualifying experience alone can satisfy the Class 2 point requirement; additional education credit is optional."
+   },
+   {
+    "heading": "Professional versus provisional",
+    "body": "A designated operator needs a current, valid professional water distribution certificate at the facility's class or higher. An applicant who passes an exam but falls short of the education and experience requirements may receive a provisional certificate for the class passed. A provisional certificate does not qualify its holder to serve as the designated operator."
+   }
+  ],
+  "examTips": [
+   "Use the facility's service population to identify its class, and watch the change from 5,000 to 5,001.",
+   "For a next-exam question, start with the last exam passed in the same category.",
+   "For a designated-operator question, check validity, category, class, and professional status."
+  ]
+ },
+ "Class 1 - foundational math": {
+  "title": "Class 1 - foundational math",
+  "intro": "This module covers two calculations: finding the cross-sectional area of a full circular pipe and converting flow from million gallons per day to gallons per minute. These skills help operators report pipe areas and compare flow rates in consistent units.",
+  "keyPoints": [
+   {
+    "heading": "Convert diameter to feet",
+    "body": "Divide the diameter in inches by 12 before using the pipe area formula. Square the converted diameter so the resulting area is in square feet."
+   },
+   {
+    "heading": "Use the full circular area",
+    "body": "For a pipe running full, multiply the squared diameter by 0.785 to find its cross-sectional area. The formula uses the diameter, not the radius."
+   },
+   {
+    "heading": "Convert MGD to gpm",
+    "body": "MGD means million gallons per day, and gpm means gallons per minute. Multiply the flow in MGD by 694.4 to express the same flow in gpm."
+   },
+   {
+    "heading": "Round the final answer",
+    "body": "Keep intermediate values unrounded and round only after completing the calculation. Follow the precision requested and label the result with the correct unit."
+   }
+  ],
+  "examTips": [
+   "Check that the diameter is in feet before squaring it.",
+   "Multiply by 694.4 when converting from MGD to gpm.",
+   "Distinguish three decimal places from the nearest whole number."
+  ],
+  "formulaHint": "Diameter (ft) = diameter (in.) ÷ 12; full-pipe area (ft²) = 0.785 × [diameter (ft)]²; flow (gpm) = flow (MGD) × 694.4."
+ },
+ "Class 2 - applied calculations": {
+  "title": "Class 2 - applied calculations",
+  "intro": "This module covers converting pump flow from gallons per minute to million gallons per day and finding flow in a full pipe from its diameter and water velocity. These calculations help operators express flow in the units needed for comparison or reporting.",
+  "keyPoints": [
+   {
+    "heading": "Convert gpm to MGD",
+    "body": "One million gallons per day (MGD) is equivalent to 694.4 gallons per minute (gpm) for these calculations. Divide the flow in gpm by 694.4 to express it in MGD."
+   },
+   {
+    "heading": "Find the full-pipe area",
+    "body": "Convert the pipe diameter from inches to feet by dividing by 12 before squaring it. For a full circular pipe, multiplying the squared diameter by 0.785 gives the cross-sectional area in square feet."
+   },
+   {
+    "heading": "Combine area and velocity",
+    "body": "Multiply the cross-sectional area by the water velocity. With area in square feet and velocity in feet per second, the result is flow in cubic feet per second."
+   },
+   {
+    "heading": "Convert and round",
+    "body": "Multiply cubic feet per second by 7.48 gallons per cubic foot and 60 seconds per minute to obtain gpm. Keep intermediate values unrounded and round the final answer to the precision requested."
+   }
+  ],
+  "examTips": [
+   "Check the requested flow unit before choosing a formula.",
+   "Convert inches to feet before squaring the diameter.",
+   "Check that your units cancel to gpm or MGD, then round."
+  ],
+  "formulaHint": "Flow (MGD) = flow (gpm) ÷ 694.4; full-pipe flow (gpm) = 0.785 × [diameter (in) ÷ 12]² × velocity (ft/s) × 7.48 × 60."
+ },
+ "Class 3 - applied calculations": {
+  "title": "Class 3 - applied calculations",
+  "intro": "This module covers how to calculate water horsepower from pump flow and total head, then use efficiency to find brake horsepower. The distinction helps operators tell how much power goes into moving the water and how much power the pump needs as input.",
+  "keyPoints": [
+   {
+    "heading": "Water horsepower",
+    "body": "Water horsepower (WHP) is the useful power transferred to the water. Multiply flow in gallons per minute by total head in feet, then divide by 3,960 to get horsepower."
+   },
+   {
+    "heading": "Brake horsepower",
+    "body": "Brake horsepower (BHP) is the input power required at the pump shaft. Divide water horsepower by the stated efficiency expressed as a decimal; for example, use 0.74 for 74%."
+   },
+   {
+    "heading": "Check the relationship",
+    "body": "At less than 100% efficiency, brake horsepower must be greater than water horsepower. If your brake horsepower is lower, check whether you multiplied by efficiency instead of dividing."
+   },
+   {
+    "heading": "Round only at the end",
+    "body": "When finding brake horsepower, carry the unrounded water horsepower into the efficiency calculation. Round the final answer to one decimal place when requested."
+   }
+  ],
+  "examTips": [
+   "Check that flow is in gpm and total head is in feet.",
+   "Convert the efficiency percentage to a decimal before dividing.",
+   "Label the result hp for water horsepower or bhp for brake horsepower."
+  ],
+  "formulaHint": "WHP (hp) = flow (gpm) × total head (ft) ÷ 3,960; BHP (bhp) = WHP ÷ efficiency (decimal)."
+ },
+ "Class 4 - advanced calculations": {
+  "title": "Class 4 - advanced calculations",
+  "intro": "This module covers how to calculate water velocity and flow in circular mains. These calculations help operators compare velocities in different pipe sizes and report flow in the units requested.",
+  "keyPoints": [
+   {
+    "heading": "Flow and velocity",
+    "body": "Volumetric flow is the pipe's cross-sectional area multiplied by the water velocity. Area in square feet times velocity in feet per second gives flow in cubic feet per second."
+   },
+   {
+    "heading": "Equal flow through different pipe sizes",
+    "body": "When two mains carry the same flow, water moves faster in the smaller main. To find the second velocity, multiply the first velocity by the square of the first diameter divided by the second diameter, using the same units for both diameters."
+   },
+   {
+    "heading": "Circular pipe area",
+    "body": "Calculate cross-sectional area by multiplying the square of the diameter by 0.785. For area in square feet, divide a diameter given in inches by 12 before squaring it."
+   },
+   {
+    "heading": "Flow conversion",
+    "body": "One million gallons per day (MGD) equals 1.547 cubic feet per second (cfs) for these calculations. Divide flow in cfs by 1.547 to express it in MGD."
+   }
+  ],
+  "examTips": [
+   "Confirm that the flow is the same in both mains before using the diameter-ratio shortcut.",
+   "Square the diameter ratio, not the starting velocity.",
+   "Keep intermediate values unrounded and round the final answer to the requested precision."
+  ],
+  "formulaHint": "Q (cfs) = A (ft²) × V (ft/s); A (ft²) = 0.785 × D² with D in feet; at equal flow, V₂ = V₁ × (D₁/D₂)²; Q (MGD) = Q (cfs) ÷ 1.547."
+ }
+}

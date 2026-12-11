@@ -1,0 +1,158 @@
+{
+  "Source water": {
+    "title": "Source water",
+    "intro": "This module covers how operators measure flow and water level and what the casing and screen do in a groundwater well. These basics help operators interpret readings and distinguish the parts that protect the well from those that admit groundwater.",
+    "keyPoints": [
+      {
+        "heading": "Venturi meters",
+        "body": "Water speeds up and its pressure drops as it enters the narrow throat. The meter uses the pressure difference between the upstream pipe and the throat to indicate flow. The gradual widening downstream recovers much of the pressure, so a venturi has less permanent pressure loss than a sharp-edged orifice plate."
+      },
+      {
+        "heading": "Weirs and open-channel flow",
+        "body": "A weir uses head, the height of the water surface above the crest, to indicate flow. As head increases, flow increases according to the weir's head-discharge relationship."
+      },
+      {
+        "heading": "Pressure and tank level",
+        "body": "When water density and the air pressure above the water stay constant, a fixed sensor reads higher pressure as the water above it gets deeper. Each additional foot of water adds about 0.433 psi."
+      },
+      {
+        "heading": "Flow rate and total volume",
+        "body": "A rate indicator shows how fast water is passing at that moment, while a totalizer records the volume that has passed over time. For a full circular pipe, cross-sectional area times average velocity gives flow in cubic feet per second when area is in square feet and velocity is in feet per second."
+      },
+      {
+        "heading": "Well casing and screen",
+        "body": "The casing supports the borehole wall and helps keep surface water from entering above the screen. The screen admits groundwater from the water-bearing zone while holding back sand and other formation material."
+      }
+    ],
+    "examTips": [
+      "Check the units: gallons indicate volume, while gallons per minute indicate flow rate.",
+      "Use the crest as the reference for weir head and the sensor elevation as the reference for tank water depth.",
+      "Convert pipe diameter from inches to feet before squaring it, and round only the final result."
+    ],
+    "formulaHint": "Full circular pipe: A (ft²) = 0.785 × [D (ft)]²; Q (gpm) = A (ft²) × v (ft/s) × 7.48 gal/ft³ × 60 s/min; water-column pressure (psi) ≈ 0.433 psi/ft × depth above sensor (ft)."
+  },
+  "Water treatment processes": {
+    "title": "Water treatment processes",
+    "intro": "This module covers what makes water cloudy, how turbidity is measured, and what a rising turbidity trend can tell an operator about filter performance. It also explains why particle removal matters for disinfection and how to calculate the daily chlorine feed.",
+    "keyPoints": [
+      {
+        "heading": "Sources of turbidity",
+        "body": "Turbidity describes the cloudiness caused by suspended particles, not the amount of dissolved minerals. Storm runoff can quickly raise river turbidity by carrying in silt and clay. Algae and other microorganisms, living or dead, can also contribute."
+      },
+      {
+        "heading": "Measuring turbidity",
+        "body": "A nephelometric turbidimeter detects light scattered to the side by particles in the sample. More scattered light gives a higher reading, reported in nephelometric turbidity units (NTU)."
+      },
+      {
+        "heading": "Particles and disinfection",
+        "body": "Particles can shelter microorganisms from contact with disinfectant. Removing particles before disinfection helps the disinfectant reach those organisms."
+      },
+      {
+        "heading": "Filter effluent trends",
+        "body": "A gradual rise in filter effluent turbidity at steady flow can signal that the filter is retaining fewer particles. Investigate the trend and check instrument performance rather than assuming the reading has drifted. Filter ripening occurs shortly after backwashing."
+      },
+      {
+        "heading": "Daily chlorine feed",
+        "body": "Use the treated flow and applied chlorine dose to calculate the pounds of chlorine fed per day. Keep the intermediate values unrounded and round only the final result as requested."
+      }
+    ],
+    "examTips": [
+      "Use NTU for turbidity, not mg/L or color units.",
+      "Distinguish a sustained rise at steady flow from ripening just after backwash.",
+      "Confirm that flow is in MGD and dose is in mg/L before applying the conversion factor."
+    ],
+    "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34."
+  },
+  "Operation and maintenance": {
+    "title": "Operation and maintenance",
+    "intro": "This module covers chemical feeders, metering pump controls, and feed rate calibration. Operators need to match the feeder to the chemical, recognize what keeps liquid flowing as intended, and verify how much chemical the equipment actually delivers.",
+    "keyPoints": [
+      {
+        "heading": "Liquid and dry feeders",
+        "body": "A diaphragm metering pump uses a flexible membrane to deliver small, adjustable volumes of liquid chemical. A dry feeder meters powder or granules, such as dry lime, from a hopper using a screw or belt."
+      },
+      {
+        "heading": "Check and anti-siphon valves",
+        "body": "Suction and discharge check valves keep liquid moving forward through the pump head rather than flowing backward between strokes. An anti-siphon valve prevents a low-pressure injection point from drawing chemical through the feed line while the pump is off."
+      },
+      {
+        "heading": "Stroke length and speed",
+        "body": "Increasing stroke length increases the volume delivered per stroke. Increasing speed adds more strokes per minute, so either adjustment raises the feed rate."
+      },
+      {
+        "heading": "Calibration and feed rate",
+        "body": "Calibration measures actual output at a given setting instead of relying on the dial. A timed drop in a calibration cylinder represents the volume pumped during that interval. Dividing the volume by elapsed time gives the feed rate."
+      }
+    ],
+    "examTips": [
+      "Match the feeder to the chemical's physical form: liquid or dry.",
+      "Distinguish check valves that prevent reverse flow during pumping from anti-siphon valves that prevent unwanted feed when the pump is off.",
+      "Use the conversion factors given in the question and round only the final result."
+    ],
+    "formulaHint": "Feed rate (gal/day) = volume pumped (gal) ÷ elapsed time (min) × 1,440. To convert gal/day to mL/min, multiply by 3,785 and divide by 1,440. To convert mL/min to gal/day, multiply by 1,440 and divide by 3,785."
+  },
+  "Laboratory procedures": {
+    "title": "Laboratory procedures",
+    "intro": "This module covers how to collect a representative water sample, limit changes before analysis, and document who handled it. These practices help operators determine whether a lab result reflects the source water. The module also covers calculating concentration from mass and final solution volume.",
+    "keyPoints": [
+      {
+        "heading": "Representative samples",
+        "body": "A clean tap fed directly by the main, without a hose or treatment device, best represents main water. Flushing clears standing water from the fixture and service line. At a well, pumping replaces water that sat in the casing and piping with water from the aquifer."
+      },
+      {
+        "heading": "Microbiological sample integrity",
+        "body": "Touching the inside of the cap or bottle neck can introduce microbes and cause a false positive. In a sample from a chlorinated supply, a dechlorinating agent neutralizes residual chlorine so it does not keep killing microbes after collection."
+      },
+      {
+        "heading": "Preservation and holding time",
+        "body": "Chilling slows biological and chemical changes but does not stop them. Analyzing a sample within its holding time helps keep the result representative of the water at collection."
+      },
+      {
+        "heading": "Chain of custody",
+        "body": "A chain-of-custody record identifies the sample and documents who collected it and who handled or received it at each transfer. It supports traceability but does not by itself prove the sample remained unchanged."
+      },
+      {
+        "heading": "Concentration",
+        "body": "In mg/L calculations, divide the mass in milligrams by the final solution volume in liters, not the amount of water added. Round only the final result to the precision requested."
+      }
+    ],
+    "examTips": [
+      "Choose the tap that delivers main water without a hose or treatment device.",
+      "Distinguish contamination, which can add microbes, from residual chlorine, which can kill them.",
+      "Check that the denominator is the final solution volume before dividing."
+    ],
+    "formulaHint": "Concentration (mg/L) = mass (mg) ÷ final solution volume (L); use liters for an answer in mg/L."
+  },
+  "Regulations, administrative duties and safety": {
+    "title": "Regulations, administrative duties and safety",
+    "intro": "This module links drinking water standards and product safety to conventional treatment and routine water quality readings. Operators need to know what each treatment stage and measurement tells them, and when a reading must be compared with an enforceable limit.",
+    "keyPoints": [
+      {
+        "heading": "Conventional treatment",
+        "body": "Coagulation destabilizes particles, and gentle mixing during flocculation brings them together into larger clumps. Sedimentation removes settleable floc, filtration captures remaining particles, and disinfection protects finished water."
+      },
+      {
+        "heading": "Water quality readings",
+        "body": "Hardness, reported as calcium carbonate, mainly reflects dissolved calcium and magnesium and helps explain scale and soap use. A pH below 7 is acidic, while low turbidity indicates clear water. Neither pH nor turbidity measures hardness."
+      },
+      {
+        "heading": "Drinking water standards",
+        "body": "A maximum contaminant level (MCL) is an enforceable upper limit for a contaminant in drinking water delivered to customers. Primary standards protect health; secondary standards address qualities such as taste, odor, color, and staining. California also enforces secondary standards."
+      },
+      {
+        "heading": "Products in contact with drinking water",
+        "body": "NSF standards are used to certify products such as treatment chemicals and pipe materials for drinking water use. Certification addresses whether the product introduces contaminants at harmful levels."
+      },
+      {
+        "heading": "Pressure and head",
+        "body": "Pressure head expresses a pressure reading as the equivalent height of a water column. Convert from psi to feet of water by multiplying by 2.31, then round only the final result to the requested precision."
+      }
+    ],
+    "examTips": [
+      "Place gentle floc formation after coagulation and before settling.",
+      "For California questions, do not confuse an aesthetic standard with an optional one.",
+      "When converting psi to feet of water, multiply rather than divide."
+    ],
+    "formulaHint": "Pressure head (ft of water) = pressure (psi) × 2.31 ft of water per psi."
+  }
+}

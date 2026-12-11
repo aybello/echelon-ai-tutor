@@ -1,0 +1,406 @@
+{
+ "Pennsylvania certification rules": {
+  "title": "Pennsylvania certification rules",
+  "intro": "This module explains who certifies Pennsylvania drinking water operators and how the state classifies water systems by size and treatment technology. Knowing the difference between a letter class and a technology subclassification helps operators identify the exams they need.",
+  "keyPoints": [
+   {
+    "heading": "State certification and federal standards",
+    "body": "The Pennsylvania Department of Environmental Protection (PA DEP) administers the state's drinking water operator certification program. Federal Part 141 contains the National Primary Drinking Water Regulations, but EPA does not issue Pennsylvania operator credentials."
+   },
+   {
+    "heading": "Class and subclassification",
+    "body": "Pennsylvania assigns Classes A through D based on system size and population served. Technology subclassifications identify the treatment process, so plants in different letter classes can share a subclassification."
+   },
+   {
+    "heading": "Conventional Filtration",
+    "body": "Pennsylvania designates Conventional Filtration as Subclassification 1. Its treatment train includes rapid mixing for coagulation, followed by flocculation, sedimentation, and granular-media filtration."
+   },
+   {
+    "heading": "Exams for Class B",
+    "body": "For a Class B drinking water treatment system, applicants must pass Part I General and the Part II exam for the applicable treatment technology. If the plant uses Conventional Filtration, the required technology exam is Part II Conventional Filtration."
+   },
+   {
+    "heading": "Administrative duties",
+    "body": "Organizing plant reports and keeping daily operating records available for review fall under the Part I General category Perform Administrative Duties. These tasks remain administrative even when the records cover equipment or treatment performance."
+   }
+  ],
+  "examTips": [
+   "Distinguish who sets federal drinking water standards from who issues the state credential.",
+   "Use size and population clues for the letter class and treatment clues for the technology subclassification.",
+   "For a Class B exam question, check that the answer includes both Part I General and the matching Part II exam."
+  ]
+ },
+ "Sampling and water analysis (Part I)": {
+  "title": "Sampling and water analysis (Part I)",
+  "intro": "This module covers what a sample represents, how to keep results tied to collection records, and what common water tests measure. These concepts help operators interpret results and estimate the daily mass of a constituent entering the plant.",
+  "keyPoints": [
+   {
+    "heading": "Sample timing and location",
+    "body": "A grab sample reflects conditions at the location and moment it was taken, not an average over time. Measure free chlorine promptly at the point of collection because the residual can change after the water is sampled."
+   },
+   {
+    "heading": "Sample identification and bottles",
+    "body": "Give each sample a unique ID so its bottle and lab result can be matched to the correct collection location and time. In a sterile bottle supplied for bacteriological sampling of chlorinated water, sodium thiosulfate neutralizes chlorine so disinfection does not continue in the bottle. Rinsing can wash out the neutralizer."
+   },
+   {
+    "heading": "pH and hardness",
+    "body": "A drop in pH means hydrogen ion activity has increased and the water has become more acidic. That change alone does not show whether buffering capacity or dissolved salt levels changed. Calcium and magnesium account for most hardness in typical source waters."
+   },
+   {
+    "heading": "Turbidity",
+    "body": "A nephelometer measures the light scattered by material in the water. Turbidity describes an optical property, not the mass of solids present."
+   },
+   {
+    "heading": "Daily mass loading",
+    "body": "Use flow and a representative concentration to estimate the mass carried per day. Keep the same reporting basis: nitrate measured as nitrogen gives a load in pounds of nitrogen per day."
+   }
+  ],
+  "examTips": [
+   "Do not treat a single grab sample as a daily average.",
+   "Distinguish light scattering from solids mass and pH from buffering capacity.",
+   "Keep intermediate digits and round only the final load to the requested precision."
+  ],
+  "formulaHint": "Daily load (lb/day) = flow (MGD) × concentration (mg/L) × 8.34."
+ },
+ "Administrative duties and records (Part I)": {
+  "title": "Administrative duties and records (Part I)",
+  "intro": "This module covers how operators maintain reliable records, communicate equipment status, and track monitoring obligations. Clear records help the next shift act on open issues and let reviewers verify what happened, when, and who was responsible.",
+  "keyPoints": [
+   {
+    "heading": "Preserve the audit trail",
+    "body": "When correcting a paper log, strike through the incorrect entry without making it unreadable. Write the corrected value and add your initials and the date so a reviewer can trace the change."
+   },
+   {
+    "heading": "Document outages and maintenance",
+    "body": "A shift handoff should identify the affected equipment, describe its current status, and flag any follow-up still pending. A completed work order should identify the asset, the service date, the work performed, and the technician."
+   },
+   {
+    "heading": "Resolve sample discrepancies",
+    "body": "If a lab report and sampling log disagree about the sample location, work with the lab to compare sample identifiers and chain-of-custody records. Resolve the discrepancy before assigning the result to a compliance site."
+   },
+   {
+    "heading": "Track collection and reporting separately",
+    "body": "Collecting a required sample on time does not mean its result was reported on time. List collection windows and reporting deadlines separately on the monitoring calendar, and name who is responsible for each."
+   },
+   {
+    "heading": "Keep communication clear and current",
+    "body": "Update the emergency response plan's contact roster when an outside response contact changes. In public summaries, explain turbidity as a measure of water cloudiness caused by particles scattering light."
+   }
+  ],
+  "examTips": [
+   "Choose the correction that leaves the original entry readable and identifies who made the change and when.",
+   "For a handoff, look for the equipment ID, current status, and next action.",
+   "If sample locations conflict, verify the sample's identity before assigning the result to a site."
+  ]
+ },
+ "Equipment operation and maintenance (Part I)": {
+  "title": "Equipment operation and maintenance (Part I)",
+  "intro": "This module covers how pump and motor components protect equipment, how to recognize common operating problems, and how to document maintenance. It also shows how to calculate the volume a pump delivers at a steady flow rate.",
+  "keyPoints": [
+   {
+    "heading": "Pump and motor protection",
+    "body": "A discharge check valve closes when flow starts to reverse, limiting backflow through a stopped pump. A motor overload device interrupts operation when excess current persists long enough to risk overheating the motor."
+   },
+   {
+    "heading": "Lubrication and maintenance records",
+    "body": "Use the motor manufacturer's lubrication chart to choose the grease and service interval for a motor bearing. Replacing a seal that already leaks excessively is corrective maintenance because it fixes an existing fault. For a bearing replacement, record the equipment ID, replacement date, and bearing part number to link the work to the asset and support reordering."
+   },
+   {
+    "heading": "Recognizing cavitation",
+    "body": "A plugged intake screen can lower suction pressure enough for vapor bubbles to form in a centrifugal pump. When those bubbles collapse, they can produce a gravel-like sound."
+   },
+   {
+    "heading": "Shaft alignment",
+    "body": "A flexible coupling can tolerate some shaft offset, but excessive misalignment makes it flex repeatedly, increasing heat and wear. Restoring alignment between the pump and motor shafts addresses the cause."
+   },
+   {
+    "heading": "Pumped volume",
+    "body": "At a steady flow rate, the volume delivered equals the flow rate multiplied by the full run time. When the rate is in gallons per minute, convert hours to minutes and add any remaining minutes before multiplying."
+   }
+  ],
+  "examTips": [
+   "Match the device to the hazard: a check valve limits backflow; an overload device protects against sustained excess current.",
+   "If a fault already exists, classify the repair as corrective rather than routine maintenance.",
+   "Convert the full run time to minutes before multiplying by gpm, and round only the final result."
+  ],
+  "formulaHint": "Pumped volume (gal) = steady flow rate (gpm) × run time (min); total run time (min) = hours × 60 min/hr + remaining minutes."
+ },
+ "Source water and hydrology (Part I)": {
+  "title": "Source water and hydrology (Part I)",
+  "intro": "This module covers how runoff, snowmelt, and groundwater feed streams and how land conditions affect where water goes. Operators use these concepts to interpret changes in raw-water flow, turbidity, and temperature and to identify drainage routes that could carry contaminants to an intake.",
+  "keyPoints": [
+   {
+    "heading": "Watershed divides",
+    "body": "A surface watershed is the land area that drains to a common outlet. On a map, look for high ground, such as a ridge, that sends runoff on opposite sides toward different outlets."
+   },
+   {
+    "heading": "Runoff and infiltration",
+    "body": "Uncompacted soil with dense grass generally lets more water soak in than compacted or paved ground. Storm runoff can wash loose soil from exposed land into a river, raising raw-water turbidity as flow increases."
+   },
+   {
+    "heading": "Snowmelt and baseflow",
+    "body": "Warm weather can release water stored in snow, raising streamflow even without rain. During dry periods, groundwater seeping through the streambed can sustain flow; this contribution is called baseflow."
+   },
+   {
+    "heading": "Source-water temperature",
+    "body": "Deeper groundwater typically has a smaller annual temperature range than nearby river water. Overlying soil and rock buffer it from changes in air temperature."
+   },
+   {
+    "heading": "Drainage risks to intakes",
+    "body": "In a sanitary survey, consider whether runoff from a potential contaminant source has a direct route to the intake. An upstream fuel yard that drains into a tributary warrants close review because stormwater can carry contaminants downstream."
+   }
+  ],
+  "examTips": [
+   "Trace runoff on both sides of a ridge to locate the watershed divide.",
+   "Link rising turbidity after a storm to exposed soil upstream.",
+   "Distinguish a flow increase during a thaw from steady baseflow during a dry spell."
+  ]
+ },
+ "Safety (Part I)": {
+  "title": "Safety (Part I)",
+  "intro": "This module covers how to recognize chemical, walking-surface, equipment, and entry hazards at a drinking water treatment plant. Spotting and reporting these hazards helps operators prevent injuries and keep emergency exits accessible.",
+  "keyPoints": [
+   {
+    "heading": "Chemical hazard information",
+    "body": "Use the product’s safety data sheet (SDS) to identify splash hazards and recommended personal protective equipment. Base the choice of protection on the specific product."
+   },
+   {
+    "heading": "Walkways and exits",
+    "body": "A hose across a walkway can trip someone even when it is not in use. Keep marked emergency exits clear by relocating obstructions to approved storage; marking an obstruction does not restore access."
+   },
+   {
+    "heading": "Near-miss reporting",
+    "body": "A near miss is an event that could have caused injury but did not. Report it for review so the underlying hazard can be identified and corrected."
+   },
+   {
+    "heading": "Moving parts and stored energy",
+    "body": "A coupling guard keeps loose clothing away from rotating parts that can snag it and pull the wearer in. Electrical isolation alone does not remove trapped hydraulic pressure, which can still move an actuator unexpectedly."
+   },
+   {
+    "heading": "Confined-space evaluation",
+    "body": "Draining a basin does not resolve limited access, possible atmospheric hazards, or other entry concerns. A basin with limited access that has not been evaluated should be assessed under the plant’s confined-space program before anyone enters."
+   }
+  ],
+  "examTips": [
+   "For product-specific splash hazards and PPE, look for the SDS.",
+   "When no injury occurred, ask whether the event still could have caused one.",
+   "Distinguish electrical isolation from the removal of stored hydraulic energy."
+  ]
+ },
+ "Part 141 drinking water regulations": {
+  "title": "Part 141 drinking water regulations",
+  "intro": "40 CFR Part 141 establishes federal primary drinking water standards and related monitoring requirements for public water systems. This module connects those requirements to treatment targets, filter turbidity readings, disinfection credit, and compliance records.",
+  "keyPoints": [
+   {
+    "heading": "Federal treatment targets",
+    "body": "The Surface Water Treatment Rules require at least 3-log treatment for Giardia and 4-log treatment for viruses. Filtration and disinfection can contribute to these targets through removal or inactivation."
+   },
+   {
+    "heading": "Combined and individual filter effluent",
+    "body": "Combined filter effluent is the blended discharge from the filters in service, sampled where their outlets merge. Clearer water from other filters can dilute a spike from one filter, so a low combined reading can hide an individual filter problem."
+   },
+   {
+    "heading": "What turbidity measures",
+    "body": "A turbidimeter detects light scattered by particles in the water. Low turbidity helps operators assess filtration, but it does not directly measure pathogen levels or confirm that disinfection was effective."
+   },
+   {
+    "heading": "CT and disinfection credit",
+    "body": "CT is the product of the disinfectant residual and the effective contact time. Use the residual, not the applied dose, because disinfectant demand can reduce the amount remaining in the water."
+   },
+   {
+    "heading": "Unexpected compliance readings",
+    "body": "Keep an unexpected turbidity reading in the record and document instrument and sampling checks under the approved procedure. Clear-looking water or recent maintenance alone is not enough to invalidate the reading."
+   }
+  ],
+  "examTips": [
+   "Pair 3-log with Giardia and 4-log with viruses.",
+   "Distinguish the common outlet header from a single filter outlet.",
+   "For CT, choose the residual rather than the applied dose."
+  ],
+  "formulaHint": "CT (mg·min/L) = disinfectant residual (mg/L) × effective contact time (min)."
+ },
+ "Coagulation and flocculation": {
+  "title": "Coagulation and flocculation",
+  "intro": "Coagulation destabilizes suspended particles, and flocculation brings them together into larger clumps that can settle. Operators use jar tests and plant observations to tell whether floc is forming well and staying intact on its way to sedimentation.",
+  "keyPoints": [
+   {
+    "heading": "Rapid mix and gentle mix",
+    "body": "Rapid mixing distributes the coagulant throughout the incoming water so it can destabilize suspended particles. Gentle mixing then helps those particles collide and stick together, forming larger floc."
+   },
+   {
+    "heading": "Jar-test comparisons",
+    "body": "To compare coagulant doses, keep mixing, settling, and other test conditions comparable. To check whether colder water needs more time to form floc, compare flocculation times using raw water at its current temperature."
+   },
+   {
+    "heading": "Settling and floc breakup",
+    "body": "Floc that sinks and leaves clearer water above it is a good sign for gravity clarification. If large floc becomes fine fragments just after a narrow transfer opening, increased velocity and turbulence there likely caused excessive shear."
+   },
+   {
+    "heading": "Alum and alkalinity",
+    "body": "Alum reacts with water and consumes alkalinity. When raw-water alkalinity is low, there is less buffering capacity, so a given alum dose can cause a larger pH drop."
+   },
+   {
+    "heading": "Dry alum feed rate",
+    "body": "The required dry alum feed rate depends on both the flow and the target dose. If both change, use the new values together and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Match rapid mixing with coagulant distribution and gentle mixing with floc growth.",
+   "In a jar-test comparison, vary only the factor you want to evaluate.",
+   "When flow and dose both change, check that both inputs are the new values."
+  ],
+  "formulaHint": "Dry alum feed rate (lb/day) = flow (MGD) × dry alum dose (mg/L) × 8.34."
+ },
+ "Sedimentation and clarification": {
+  "title": "Sedimentation and clarification",
+  "intro": "Sedimentation removes much of the settleable floc before the water reaches the filters, reducing their particle load. Operators use basin-specific samples and watch for signs of solids buildup or uneven flow that can lead to floc carryover.",
+  "keyPoints": [
+   {
+    "heading": "Basin-specific sampling",
+    "body": "Sample settled water at the individual basin's outlet launder to evaluate that basin. A blended sample can hide poor performance in one basin."
+   },
+   {
+    "heading": "Sludge buildup and solids loading",
+    "body": "More frequent sludge withdrawal limits buildup when the sludge layer rises toward the outlet. During a storm, a higher suspended solids concentration can bring more solids into the basin even if flow is unchanged and jar tests still show good settling."
+   },
+   {
+    "heading": "Surface overflow rate",
+    "body": "Surface overflow rate compares basin flow with the settling surface area as viewed from above. The rate rises when flow increases at fixed area; basin depth is not part of the calculation."
+   },
+   {
+    "heading": "Floc breakup at restrictions",
+    "body": "A partly closed gate can speed up water through the opening and create enough shear to break floc. If floc is intact upstream but fragments immediately downstream, suspect the restriction rather than poor floc formation."
+   },
+   {
+    "heading": "Uneven outlet flow",
+    "body": "Check whether the weir crest is level when flow and floc carryover are concentrated at one end. A low section can draw more flow and raise local velocities enough to carry floc into the launder."
+   }
+  ],
+  "examTips": [
+   "For a single-basin performance question, choose a sample taken before blending.",
+   "Distinguish an increase in solids loading from an increase in water flow.",
+   "Convert MGD to gallons per day, use length times width for area, and round only the final result."
+  ],
+  "formulaHint": "Surface overflow rate (gpd/ft²) = basin flow (gpd) ÷ plan surface area (ft²); 1 MGD = 1,000,000 gpd."
+ },
+ "Granular-media filtration": {
+  "title": "Granular-media filtration",
+  "intro": "Granular-media filters capture particles left in settled water after clarification, even when the water looks clear. Operators use flow, head loss, and effluent turbidity to understand how a filter is performing during a run and after backwashing.",
+  "keyPoints": [
+   {
+    "heading": "Particle capture and head loss",
+    "body": "Clarification removes much of the floc, but filtration captures particles that remain. If flow stays constant while head loss rises, accumulated solids are usually increasing resistance through the bed."
+   },
+   {
+    "heading": "Backwash and filter ripening",
+    "body": "Backwashing dislodges retained solids and carries them out in the washwater. Effluent turbidity can remain elevated as the freshly washed bed ripens, so a falling reading alone does not justify returning the filter to service. The effluent stays routed to waste until it meets the plant's return-to-service target."
+   },
+   {
+    "heading": "Surface loading rate",
+    "body": "Surface loading rate is the flow through a filter per square foot of bed surface. At the same flow, a smaller bed has a higher loading rate."
+   },
+   {
+    "heading": "Sudden rate increases",
+    "body": "Taking one filter offline can abruptly raise the flow through the remaining filters. The higher rate can dislodge retained particles and cause a brief rise in effluent turbidity even when settled-water quality has not changed."
+   },
+   {
+    "heading": "What turbidity measures",
+    "body": "A turbidimeter measures light scattered by particles and other material in the water. It does not directly measure microbes, dissolved salts, or disinfectant residual."
+   }
+  ],
+  "examTips": [
+   "For a rectangular bed, multiply width by length before dividing flow by area; round only the final result.",
+   "Separate rising head loss at steady flow from a turbidity spike after a sudden flow increase.",
+   "Compare startup turbidity with the plant target, not just with the previous reading."
+  ],
+  "formulaHint": "Surface loading rate (gpm/sq ft) = filter flow (gpm) ÷ bed surface area (sq ft); rectangular bed area (sq ft) = width (ft) × length (ft)."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "This module explains how disinfectant residual and effective contact time determine achieved CT. It also covers why operators must consider water temperature, pH, and filtration performance rather than relying on a chlorine residual alone.",
+  "keyPoints": [
+   {
+    "heading": "Achieved vs. required CT",
+    "body": "Achieved CT is the measured disinfectant residual multiplied by the effective contact time. If both values stay the same, achieved CT does not change as water gets colder, but the CT needed for the same Giardia inactivation increases."
+   },
+   {
+    "heading": "Chlorine demand and pH",
+    "body": "At a fixed dose, higher chlorine demand leaves less free chlorine residual because more chlorine reacts with substances in the water. A rise in pH shifts free chlorine from hypochlorous acid toward hypochlorite ion, leaving a smaller share in the more effective hypochlorous acid form."
+   },
+   {
+    "heading": "Turbidity and disinfection",
+    "body": "Particles passing through filters can shield microorganisms from chlorine. A steady clearwell residual does not rule out reduced exposure when filtered-water turbidity rises."
+   },
+   {
+    "heading": "Federal treatment objectives",
+    "body": "Federal surface water treatment requirements call for at least 3-log treatment of Giardia and 4-log treatment of viruses. Removal, inactivation, or a combination of the two can count toward these objectives."
+   },
+   {
+    "heading": "Distribution residual",
+    "body": "Disinfectant remaining in the distribution system helps limit microbial growth in the mains. It does not increase the CT already achieved in the plant clearwell."
+   }
+  ],
+  "examTips": [
+   "Use residual, not applied dose, in the CT calculation.",
+   "When comparing achieved and required CT, identify which inputs actually changed.",
+   "If the problem specifies rounding, round only the final answer."
+  ],
+  "formulaHint": "Achieved CT (mg-min/L) = residual (mg/L) × effective contact time (min); when dose and demand are given for the same basin, residual (mg/L) = dose (mg/L) − demand (mg/L)."
+ },
+ "Process control and chemical feed": {
+  "title": "Process control and chemical feed",
+  "intro": "This module covers how jar tests, chemical feed checks, and plant observations help operators control coagulation, flocculation, and clarification. The goal is to distinguish a dose or pH problem from poor chemical dispersion, floc breakup, or uneven flow.",
+  "keyPoints": [
+   {
+    "heading": "Jar tests and pH",
+    "body": "To compare doses, use portions of one raw-water sample and keep mixing and settling conditions alike. Alum consumes alkalinity, so the same dose can lower pH more when the raw water has less buffering. Jar tests can show whether adding alkalinity restores the pH associated with good settling."
+   },
+   {
+    "heading": "Rapid mixing and floc shear",
+    "body": "A chemical streak that persists beyond rapid mixing points to a dispersion problem, even when the dose and feed rate are correct. Check the injection location and rapid-mixer performance. If floc breaks up after a paddle speed increase, reducing speed in the affected stage addresses the added shear."
+   },
+   {
+    "heading": "Actual feed and solution strength",
+    "body": "Timed drawdown measures actual volumetric feed; a pump speed display does not. At constant plant flow and target active dose, a stronger solution requires fewer gallons per hour because each gallon delivers more active coagulant."
+   },
+   {
+    "heading": "Clarifier outlet flow",
+    "body": "A low spot in an outlet weir draws more than its share of flow and can carry floc into the effluent. Leveling the weir spreads the withdrawal and addresses the cause of the localized turbidity."
+   }
+  ],
+  "examTips": [
+   "When comparing jar-test doses, change only the dose.",
+   "Distinguish active chemical mass from solution volume.",
+   "Round dry-feed calculations only after multiplying."
+  ],
+  "formulaHint": "Dry chemical feed (lb/day) = plant flow (MGD) × dry dose (mg/L) × 8.34."
+ },
+ "Water treatment math": {
+  "title": "Water treatment math",
+  "intro": "This module covers how to convert plant flow and coagulant dose into pounds of chemical per day. It also shows why the daily weight of delivered solution is greater than the weight of active coagulant it contains.",
+  "keyPoints": [
+   {
+    "heading": "Match the units",
+    "body": "Use flow in million gallons per day (MGD) and dose in milligrams per liter (mg/L) with the factor 8.34. The result is a mass rate in pounds per day (lb/day)."
+   },
+   {
+    "heading": "Check the dose basis",
+    "body": "The calculated mass rate is on the same basis as the dose. If the dose is stated as active coagulant, the first result is pounds of active coagulant per day, not pounds of delivered solution."
+   },
+   {
+    "heading": "Account for solution strength",
+    "body": "Convert the percent active by weight to a decimal mass fraction: 40% becomes 0.40. Divide the active mass rate by that fraction to find the delivered solution mass rate."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the unrounded mass rate through any solution-strength calculation. Round the final answer to the number of decimal places requested."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question asks for active coagulant or delivered solution.",
+   "Write the percent active as a decimal before dividing.",
+   "Check that the solution weighs more than its active ingredient when the strength is below 100%."
+  ],
+  "formulaHint": "Chemical mass (lb/day) = flow (MGD) × dose (mg/L) × 8.34; delivered solution (lb/day) = active chemical (lb/day) ÷ active mass fraction."
+ }
+}

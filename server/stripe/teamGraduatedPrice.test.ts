@@ -89,3 +89,15 @@ describe("Annual Stripe Price resolution", () => {
     expect(pricesList).toHaveBeenCalledTimes(2);
   });
 });
+
+
+describe("annual price identity for custom US schedules", () => {
+  it("preserves existing Canadian keys while separating currency and discount schedules", () => {
+    const base = buildLookupKey("stream-water", 44900);
+    expect(base).toBe(`echelon_teams_annual_stream-water_44900_${CATALOGUE_VERSION.replace(/-/g, "")}`);
+    const first = [{ min: 1, max: 9, rate: 0, label: "1-9" }, { min: 10, max: Infinity, rate: 0.1, label: "10+" }];
+    const second = [{ min: 1, max: 9, rate: 0, label: "1-9" }, { min: 10, max: Infinity, rate: 0.2, label: "10+" }];
+    expect(buildLookupKey("stream-water", 44900, CATALOGUE_VERSION, "usd", first)).not.toBe(buildLookupKey("stream-water", 44900, CATALOGUE_VERSION, "usd", second));
+    expect(buildLookupKey("stream-water", 44900, CATALOGUE_VERSION, "usd")).not.toBe(base);
+  });
+});

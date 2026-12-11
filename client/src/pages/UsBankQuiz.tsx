@@ -52,6 +52,8 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
       headerActions={[
         { label: "Mock Exam", href: course.mockExamPath },
         { label: "Flashcards", href: course.flashcardPath! },
+        ...(course.formulaPath ? [{ label: "Formula sheet", href: course.formulaPath }] : []),
+        { label: "Interactive drills", href: `/us/games/${courseKey}` },
       ]}
       history={session.history}
       correctCount={session.correctCount}

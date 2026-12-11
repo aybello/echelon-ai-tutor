@@ -1,0 +1,185 @@
+{
+ "Equipment operation, evaluation and maintenance": {
+  "title": "Equipment operation, evaluation and maintenance",
+  "intro": "This module covers how sewer cleaning and inspection equipment works and how to recognize common equipment problems. Operators use these concepts to identify damaged equipment, distinguish camera artifacts from pipe defects, and estimate jetting water use.",
+  "keyPoints": [
+   {
+    "heading": "Jetter thrust and water use",
+    "body": "Rear-facing nozzle jets discharge water toward the hose, producing most of the forward thrust that draws the nozzle and hose into the sewer. At a constant flow rate, water use depends on how long water actually flows through the nozzle, not the total time on site."
+   },
+   {
+    "heading": "Root cutting",
+    "body": "A sewer root-cutting head trims roots that project into the pipe. Cutting the roots clears the growth but does not repair the joint where they entered."
+   },
+   {
+    "heading": "Vacuum truck blower protection",
+    "body": "The debris tank's high-level shutoff limits liquid carryover into the blower system. Its purpose is to protect the blower as the tank fills."
+   },
+   {
+    "heading": "CCTV readings and image artifacts",
+    "body": "The cable footage counter tracks cable travel in feet and provides the distance reference for logging defects. A smear that stays in the same part of the image as the camera pans points to contamination on the lens window rather than a pipe defect."
+   },
+   {
+    "heading": "Hose damage and coupling leaks",
+    "body": "Exposed reinforcement on a high-pressure sewer hose is grounds for removing it from service; tape or a lower pressure setting does not make it safe. If an undamaged wash-water coupling leaks despite being fully latched, check its gasket for wear, pinching, or absence."
+   }
+  ],
+  "examTips": [
+   "Distinguish tools that clear obstructions from repairs that correct pipe defects.",
+   "Use the footage counter for defect location and a fixed screen blemish as a clue to check the lens window.",
+   "Use only active flow time in water-use calculations and round only the final result."
+  ],
+  "formulaHint": "Water used (gal) = nozzle flow rate (gpm) × active flow time (min)."
+ },
+ "Collection system operation, maintenance and restoration": {
+  "title": "Collection system operation, maintenance and restoration",
+  "intro": "This module covers how gravity sewers carry wastewater and what common field observations reveal about blockages, pipe defects, and unwanted water entry. These distinctions help operators tell whether a problem is in the public main or a building drain and whether it stems from a buildup or a defect.",
+  "keyPoints": [
+   {
+    "heading": "Gravity flow and slope",
+    "body": "Gravity moves wastewater along a pipe laid on a downward grade. Percent slope compares the drop in invert elevation with the horizontal run, using the same units for both. The invert is the inside bottom of the pipe."
+   },
+   {
+    "heading": "Locating a blockage",
+    "body": "A restriction in the public main can back up wastewater upstream and affect several connected buildings. An upstream backup in the main is stronger evidence of a public sewer problem than normal flow at a downstream manhole, which alone does not locate the restriction."
+   },
+   {
+    "heading": "Roots and grease",
+    "body": "Roots can enter a sewer through openings at joints, cracks, or connections. Fats, oils, and grease can collect on pipe walls as wastewater cools, forming soft, waxy deposits."
+   },
+   {
+    "heading": "Standing water in a sag",
+    "body": "A low spot in the invert can hold water even after cleaning and even when the sewer downstream is clear. If the invert rises at both ends of a short pool, the pipe profile itself can explain the standing water."
+   },
+   {
+    "heading": "Infiltration, inflow, and exfiltration",
+    "body": "Groundwater entering through a cracked joint or another pipe defect is infiltration. Storm runoff entering through a direct connection, such as a roof downspout, is inflow. Wastewater leaking out of the sewer is exfiltration."
+   }
+  ],
+  "examTips": [
+   "For simultaneous backups, look for evidence that the public main is backed up upstream.",
+   "Classify unwanted water by how it enters: through a defect or through a direct connection.",
+   "Convert an invert drop in inches to feet before calculating slope, and round only the final result."
+  ],
+  "formulaHint": "Slope (%) = (invert drop in ft ÷ horizontal run in ft) × 100; convert inches to feet by dividing by 12."
+ },
+ "Lift station operation and maintenance": {
+  "title": "Lift station operation and maintenance",
+  "intro": "A lift station collects incoming wastewater between pump cycles and uses liquid level to control when pumps run. This module explains how to interpret alarms and run-hour readings, distinguish discharge valve functions, and calculate wet well storage between operating levels.",
+  "keyPoints": [
+   {
+    "heading": "Wet well storage and alarms",
+    "body": "The wet well stores incoming wastewater while the pumps are idle. The volume between the pump stop and start levels is the storage used for normal cycling. A high-level alarm indicates that the liquid reached the alarm setpoint, not why it rose."
+   },
+   {
+    "heading": "Lead alternation and run time",
+    "body": "At a duplex station with lead alternation, the pumps take turns starting first on normal cycles to share operating time and wear. Subtract a pump’s previous accumulated run-hour reading from its current reading to find how long that pump ran between readings."
+   },
+   {
+    "heading": "Discharge valve functions",
+    "body": "The discharge check valve allows forward flow and prevents wastewater in the force main from flowing back through a stopped pump. The branch discharge isolation valve shuts off an individual pump’s discharge branch from the common header for maintenance. A check valve does not provide maintenance isolation."
+   },
+   {
+    "heading": "Standby power transfer",
+    "body": "The transfer switch selects the power source that supplies the station loads. If utility power fails and standby power is available, the switch connects the loads to the standby source."
+   }
+  ],
+  "examTips": [
+   "Treat a high-level alarm as evidence of a level condition, not a diagnosis.",
+   "Match backflow prevention to the check valve and branch shutoff to the isolation valve.",
+   "Use the difference between the start and stop levels, not the full wet well depth, to calculate cycle storage."
+  ],
+  "formulaHint": "Rectangular wet well storage (gal) = length (ft) × width (ft) × (start level − stop level) (ft) × 7.48 gal/cu ft; elapsed run time (hr) = current accumulated run hours − previous accumulated run hours."
+ },
+ "Collection system monitoring, evaluation and adjustment": {
+  "title": "Collection system monitoring, evaluation and adjustment",
+  "intro": "This module covers how to interpret sewer flow patterns, rainfall records, and inspection findings. Operators use these clues to distinguish normal wastewater flow from unwanted water entry, recognize possible restrictions, and calculate flow in partly full sewers.",
+  "keyPoints": [
+   {
+    "heading": "Recognize normal flow patterns",
+    "body": "Repeated morning and evening peaks on dry weekdays are consistent with household water use. Use that recurring pattern as a baseline when evaluating flow changes during rain."
+   },
+   {
+    "heading": "Distinguish inflow and infiltration",
+    "body": "A fast rise during rain followed by a quick return to normal points to direct stormwater inflow. Clear water seeping inward at buried joints during dry weather with high groundwater indicates infiltration. Exfiltration goes the other way: from the sewer into the surrounding soil."
+   },
+   {
+    "heading": "Match rainfall and flow timing",
+    "body": "Use timestamped rainfall readings collected within the basin at short intervals. Comparing those readings with the flow record shows whether flow spikes coincide with individual bursts of rain."
+   },
+   {
+    "heading": "Read inspection clues",
+    "body": "A fresh debris line on a manhole wall marks an approximate recent high-water elevation, not the current water level. Fibrous strands projecting inward from a joint on CCTV suggest root intrusion, which can narrow the flow opening and catch debris."
+   },
+   {
+    "heading": "Calculate discharge",
+    "body": "An area-velocity meter uses flow depth and average velocity to estimate discharge. Depth and the known cross-sectional shape give the wetted area; in a rectangular channel, that area is width times water depth."
+   }
+  ],
+  "examTips": [
+   "Use the timing of a flow change to distinguish direct inflow from normal daily peaks.",
+   "At a leaking joint, check the direction of water movement before choosing infiltration or exfiltration.",
+   "Convert dimensions to feet before calculating discharge, and round only the final result."
+  ],
+  "formulaHint": "Discharge Q (cfs) = wetted cross-sectional area A (ft²) × average velocity V (ft/s); for a rectangular channel, A = width (ft) × water depth (ft)."
+ },
+ "Safety and administrative procedures": {
+  "title": "Safety and administrative procedures",
+  "intro": "This module covers how collection system operators recognize workplace hazards, choose protection, and prevent contamination. It also explains what to report, what to pass along at shift change, and where New Hampshire operators earn their Grade I collection systems credential.",
+  "keyPoints": [
+   {
+    "heading": "Chemical safety information",
+    "body": "Use the product’s safety data sheet (SDS) to identify chemical hazards and find guidance on exposure controls and protective equipment. The SDS also provides first-aid information for exposure."
+   },
+   {
+    "heading": "Protection matched to the hazard",
+    "body": "High-visibility apparel with reflective material helps drivers see roadside workers, especially in headlights. Properly fitted hearing-protection earmuffs reduce the sound reaching the ears when equipment noise poses a hearing hazard."
+   },
+   {
+    "heading": "Hand hygiene after sewage contact",
+    "body": "Gloves do not replace handwashing. Contamination can reach the skin through small glove defects or during removal, so wash with soap and clean water before eating."
+   },
+   {
+    "heading": "Near misses and shift handoffs",
+    "body": "Report near misses even when there is no injury or damage so the crew can review and correct the hazard. When a backup pump is running, explain why the duty pump is out of service and what follow-up is still pending."
+   },
+   {
+    "heading": "New Hampshire certification",
+    "body": "NEWEA’s collection systems certification program is the route to the Grade I credential for New Hampshire operators who maintain sewer mains and lift stations. NHDES certifies wastewater treatment plant operators separately."
+   }
+  ],
+  "examTips": [
+   "Look for the SDS when asked about a product’s hazards, protective equipment, or first aid.",
+   "Match protection to the hazard: reflective apparel for traffic visibility, earmuffs for noise.",
+   "For a pump outage handoff, include both the reason for the outage and the pending follow-up."
+  ]
+ },
+ "Applied math": {
+  "title": "Applied math",
+  "intro": "This module covers how to calculate the pounds of suspended solids a sewer carries per day from its flow and solids concentration. It also covers the reverse calculation, which lets operators find the concentration when the daily load and flow are known.",
+  "keyPoints": [
+   {
+    "heading": "Load and concentration",
+    "body": "Load is the mass of suspended solids carried per day, measured in lb/day. Concentration is the mass of suspended solids per liter of wastewater, measured in mg/L."
+   },
+   {
+    "heading": "Calculate daily load",
+    "body": "Multiply the flow in million gallons per day (MGD) by the suspended solids concentration in mg/L and by 8.34. With those input units, the result is in lb/day."
+   },
+   {
+    "heading": "Solve for concentration",
+    "body": "Divide the daily load by the product of flow in MGD and 8.34. Keep both terms together in the denominator to obtain the concentration in mg/L."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the intermediate values unrounded. When the question asks for zero decimal places, round the final answer to the nearest whole number and include its unit."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question asks for lb/day or mg/L.",
+   "Confirm that the flow is in MGD before using 8.34.",
+   "Use parentheses around flow × 8.34 when calculating concentration."
+  ],
+  "formulaHint": "Load (lb/day) = flow (MGD) × concentration (mg/L) × 8.34; concentration (mg/L) = load (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

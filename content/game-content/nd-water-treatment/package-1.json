@@ -1,0 +1,376 @@
+{
+ "courseKey": "nd-water-treatment",
+ "version": "deep-us-20261211-v1",
+ "tasks": [
+  {
+   "id": "uswt-ladder-chlorine",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the chlorine feed in lb/day for 3.0 MGD dosed at 2.5 mg/L.",
+   "topicId": "disinfection-feed",
+   "level": "class1",
+   "assumptions": "Fictional plant: flow 3.0 MGD, chlorine dose 2.5 mg/L, water weighs 8.34 lb/gal.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the chemical feed formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "lb/day = MGD x mg/L x 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "lb/day = MGD / (mg/L x 8.34)"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Feed in lb/day = flow x dose x 8.34."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units are consistent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Flow in MGD, dose in mg/L"
+      },
+      {
+       "id": "opt-b",
+       "label": "Flow in gpm, dose in grains"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The pounds formula uses MGD and mg/L."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "3.0 x 2.5 x 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "3.0 x 2.5 / 8.34"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Multiply flow, dose, and 8.34."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the chlorine feed in lb/day.",
+    "unitOptions": [
+     {
+      "id": "lb-day",
+      "label": "lb/day"
+     },
+     {
+      "id": "mg-L",
+      "label": "mg/L"
+     }
+    ],
+    "expected": "62.55",
+    "expectedUnitId": "lb-day",
+    "absoluteTolerance": "0.5",
+    "explanation": "3.0 x 2.5 x 8.34 = 62.55 lb/day."
+   }
+  },
+  {
+   "id": "uswt-ladder-filt",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the filtration rate in gpm/sq ft for 700 gpm applied to a 350 sq ft filter.",
+   "topicId": "filtration-rate",
+   "level": "class1",
+   "assumptions": "Fictional filter: flow 700 gpm, surface area 350 sq ft.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the filtration-rate formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Rate = Flow / Area"
+      },
+      {
+       "id": "opt-b",
+       "label": "Rate = Area / Flow"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Filtration rate = flow divided by filter area."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units give gpm/sq ft?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "gpm divided by sq ft"
+      },
+      {
+       "id": "opt-b",
+       "label": "MGD divided by sq ft"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "gpm / sq ft yields gpm/sq ft directly."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "700 / 350"
+      },
+      {
+       "id": "opt-b",
+       "label": "350 / 700"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Flow over area: 700 / 350."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the filtration rate in gpm/sq ft.",
+    "unitOptions": [
+     {
+      "id": "gpm-sqft",
+      "label": "gpm/sq ft"
+     },
+     {
+      "id": "gpm",
+      "label": "gpm"
+     }
+    ],
+    "expected": "2",
+    "expectedUnitId": "gpm-sqft",
+    "absoluteTolerance": "0",
+    "explanation": "700 / 350 = 2 gpm/sq ft."
+   }
+  },
+  {
+   "id": "uswt-process-train",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the conventional surface-water treatment steps.",
+   "topicId": "process-conventional-train",
+   "level": "class1",
+   "assumptions": "Fictional surface-water plant, raw intake to clearwell.",
+   "configuration": "Scope: raw surface water through disinfected clearwell.",
+   "cards": [
+    {
+     "id": "c-coag",
+     "label": "Coagulation / rapid mix"
+    },
+    {
+     "id": "c-floc",
+     "label": "Flocculation"
+    },
+    {
+     "id": "c-sed",
+     "label": "Sedimentation"
+    },
+    {
+     "id": "c-filt",
+     "label": "Filtration"
+    },
+    {
+     "id": "c-dis",
+     "label": "Disinfection"
+    }
+   ],
+   "correctOrder": [
+    "c-coag",
+    "c-floc",
+    "c-sed",
+    "c-filt",
+    "c-dis"
+   ],
+   "explanation": "Coagulation and flocculation build floc, sedimentation removes it, filtration polishes, and disinfection provides the final barrier (with CT before the clearwell)."
+  },
+  {
+   "id": "uswt-error-ct",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator computes CT = 1.2 mg/L residual x 50 min contact. Find the first wrong line.",
+   "topicId": "disinfection-ct-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct CT = 60 mg-min/L.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: CT = residual x contact time"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 1.2 x 50"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 50 mg-min/L"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 1.2 x 50 = 60 mg-min/L",
+   "explanation": "The formula and setup are right; 1.2 x 50 = 60, not 50, so Line 3 is the first error."
+  },
+  {
+   "id": "uswt-evidence-turbidity",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "Filter effluent turbidity is climbing toward the limit late in the run. Diagnose the likely cause.",
+   "topicId": "filtration-breakthrough",
+   "level": "class1",
+   "assumptions": "Fictional filter near end of run; data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-turb",
+     "label": "Effluent turbidity rising from 0.08 to 0.28 NTU"
+    },
+    {
+     "id": "ev-hl",
+     "label": "Head loss near terminal value"
+    },
+    {
+     "id": "ev-run",
+     "label": "Filter run time is the longest this month"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is happening?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Turbidity breakthrough at end of run"
+     },
+     {
+      "id": "opt-b",
+      "label": "Coagulant overdose"
+     },
+     {
+      "id": "opt-c",
+      "label": "Sampling error"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "Rising effluent turbidity with high head loss at long run time is classic end-of-run breakthrough; the filter needs backwashing."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which action confirms and resolves it?",
+    "options": [
+     {
+      "id": "clue-bw",
+      "label": "Backwash the filter and recheck turbidity"
+     },
+     {
+      "id": "clue-coag",
+      "label": "Cut coagulant dose in half"
+     }
+    ],
+    "correctOptionId": "clue-bw",
+    "explanation": "Backwashing restores the bed; turbidity should drop back below the limit."
+   },
+   "clueText": {
+    "clue-bw": "After backwash, effluent turbidity returns to ~0.05 NTU and head loss resets — confirming breakthrough.",
+    "clue-coag": "Cutting coagulant would worsen floc capture and raise turbidity further, so it is the wrong move."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "uswt-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Treatment Math & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "uswt-ladder-chlorine",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswt-evidence-turbidity",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-sdwa",
+   "title": "US EPA Safe Drinking Water Act surface water treatment concepts (40 CFR 141)",
+   "locator": "https://www.epa.gov/sdwa"
+  },
+  {
+   "id": "op-math",
+   "title": "General drinking water operator math (US customary)",
+   "locator": "Standard operator formula set: lb/day = MGD x mg/L x 8.34; CT; filtration rate"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-11T02:04:21Z",
+  "packageSha256": "8f8445b8643595497a3d27aa03709b95be9d22d33ecd8b5bf62772ba1c30b02b",
+  "taskReceipts": [
+   {
+    "taskId": "uswt-ladder-chlorine",
+    "revision": "r1",
+    "sha256": "32d478c5dd69c767ca9c9d12a24642449e7c2dfce9b2610a13bde65895f9a072",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswt-ladder-filt",
+    "revision": "r1",
+    "sha256": "158e5f06370753bf2196385118b5da56a4439c6643b1f078df3265aa0c019e65",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswt-process-train",
+    "revision": "r1",
+    "sha256": "3e24aec2a3cdce9778470788a9505c2da47d6fee824d655d376164173c28fcfc",
+    "sourceIds": [
+     "epa-sdwa"
+    ]
+   },
+   {
+    "taskId": "uswt-error-ct",
+    "revision": "r1",
+    "sha256": "923537311e6ee68574fe79cdfd6a9bd9cfefef851429cb43e28988cf72ea73d5",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswt-evidence-turbidity",
+    "revision": "r1",
+    "sha256": "4ea11bd999ade23db81fe65fcf6bdc7f820cd0f8b285ad6cafcfac90baf9665a",
+    "sourceIds": [
+     "epa-sdwa"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "uswt-escape",
+    "revision": "r1",
+    "sha256": "529eb6d2d4d9226cc1b78cdef9420a05891e8015ff0cfc1b227b1ba26a030b45"
+   }
+  ]
+ }
+}

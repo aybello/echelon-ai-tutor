@@ -139,10 +139,10 @@ export function independentUSPracticeCourses(state?: USStateConfig, stream?: str
   });
 }
 /** Display context only: existing WPI product, bank and paid access identity remain unchanged. */
-export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "flashcards", state?: USStateCode): string | null {
+export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode): string | null {
   if (!["western", "us-wpi", "us-state"].includes(course.examFamily) || !course.isActive) return null;
   if (state && ![...matchedUSCourses(US_STATE_CONFIGS[state]), ...independentUSPracticeCourses(US_STATE_CONFIGS[state])].some(item => item.courseKey === course.courseKey)) return null;
-  const path = tool === "practice" ? course.quizPath : tool === "mock" ? course.mockExamPath : course.flashcardPath;
+  const path = tool === "practice" ? course.quizPath : tool === "mock" ? course.mockExamPath : tool === "formula" ? course.formulaPath : course.flashcardPath;
   if (!path) return null;
   const query = new URLSearchParams({ country: "US" });
   if (state) query.set("state", state);

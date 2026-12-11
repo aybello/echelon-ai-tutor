@@ -1,0 +1,430 @@
+{
+ "North Dakota certification rules": {
+  "title": "North Dakota certification rules",
+  "intro": "This module covers what counts as a water distribution and storage system, how North Dakota classifies it, and who can take direct responsible charge. It also explains how to match operating experience to the certificate grade you seek.",
+  "keyPoints": [
+   {
+    "heading": "Distribution system boundaries",
+    "body": "The distribution and storage system begins where it receives water and carries that water to customers’ premises. When a town buys treated water, its receiving connection, storage tank, and distribution mains are part of its system."
+   },
+   {
+    "heading": "Population and complexity",
+    "body": "A system serving fewer than 500 people is Class IA by population. The department may assign a higher class when special features or difficult flow or volume conditions make the system more complex to operate."
+   },
+   {
+    "heading": "Direct responsible charge",
+    "body": "The designated operator must hold a certificate grade at least as high as the system class, so a Class II system requires Grade II or higher. Running a major pressure zone and giving technical direction to its operators demonstrates active operational responsibility."
+   },
+   {
+    "heading": "Grade IA and Grade I experience",
+    "body": "Grade IA requires a high school education or equivalent and at least six months operating a Class IA or higher system. Grade I requires at least one year operating a Class I or higher system. Experience at a higher-class system does not shorten the Grade I minimum."
+   }
+  ],
+  "examTips": [
+   "Identify the population-based class before checking for reasons to raise it.",
+   "Use the system class as the minimum certificate grade for direct responsible charge.",
+   "Check both the class of the system where the applicant worked and the time spent operating it."
+  ]
+ },
+ "Public health and water characteristics": {
+  "title": "Public health and water characteristics",
+  "intro": "This module covers drinking-water safety, observable water characteristics, and basic lab terms. Operators use these distinctions to interpret sample results and explain why appearance, taste, and hardness do not establish whether water is safe to drink.",
+  "keyPoints": [
+   {
+    "heading": "Potability and pathogens",
+    "body": "Potable water is safe for drinking. A pathogenic bacterium can cause illness in people; changes in taste, color, or deposits do not define it as pathogenic."
+   },
+   {
+    "heading": "Turbidity and odor",
+    "body": "Turbidity describes cloudiness by measuring how suspended particles scatter light. Dissolved hydrogen sulfide can produce a rotten-egg odor even at low concentrations."
+   },
+   {
+    "heading": "Concentration units",
+    "body": "A result in mg/L gives the mass of a substance in milligrams per liter of water. The milligram measures mass, while the liter measures volume."
+   },
+   {
+    "heading": "Acidic pH",
+    "body": "On the standard pH scale, 7 is the conventional neutral reference. A reading below 7 is acidic even when the number is positive."
+   },
+   {
+    "heading": "Organic contaminants",
+    "body": "A carbon-based herbicide is an organic chemical contaminant. Classify it as a chemical, not as a microorganism or a radioactive substance."
+   }
+  ],
+  "examTips": [
+   "Do not use clear appearance or good taste as proof of potability.",
+   "Match particle-related cloudiness to turbidity and rotten-egg odor to hydrogen sulfide.",
+   "Compare a pH reading with 7, not 0, when deciding whether it is acidic."
+  ]
+ },
+ "Drinking water regulations and sampling": {
+  "title": "Drinking water regulations and sampling",
+  "intro": "This module covers who is responsible for drinking water monitoring, how sampling plans and records support that work, and what a positive total coliform result means. It also covers when population changes can affect sampling requirements and when construction plans need review.",
+  "keyPoints": [
+   {
+    "heading": "Monitoring responsibility",
+    "body": "The public water system must ensure required samples are collected on schedule, even when a contract laboratory analyzes them. The population served helps determine the number of routine bacteriological samples, so check the monitoring schedule when the official service population changes."
+   },
+   {
+    "heading": "Sampling sites and records",
+    "body": "If a routine sampling tap is unavailable, use a suitable alternate identified in the sampling plan to keep the sample representative of the distribution system. If the plan lists no suitable alternate, seek guidance before substituting a site. The collection log ties the bottle ID to the actual collection site and time."
+   },
+   {
+    "heading": "Chlorine neutralization",
+    "body": "Sodium thiosulfate in a bacteriological sample bottle neutralizes residual chlorine. This prevents chlorine from continuing to kill bacteria after the sample is collected."
+   },
+   {
+    "heading": "Total coliform results",
+    "body": "Total coliforms are indicators, so a positive result points to a possible problem that needs follow-up. The result alone does not identify a pathogen, the source, or the cause."
+   },
+   {
+    "heading": "Plan review",
+    "body": "Submit plans and specifications for review before construction of new facilities or changes to existing systems. Replacing a storage tank on the same site does not remove the need for review."
+   }
+  ],
+  "examTips": [
+   "Distinguish the system's duty to meet the monitoring schedule from the lab's role in testing.",
+   "Use the sampling plan to identify approved sites and the collection log to trace an actual sample.",
+   "Treat a positive total coliform result as a reason for follow-up, not proof of a specific pathogen."
+  ]
+ },
+ "Disinfection and chlorination": {
+  "title": "Disinfection and chlorination",
+  "intro": "Disinfection inactivates microorganisms that can cause disease. This module covers how operators interpret chlorine residuals, distinguish routine distribution guidance from new-main guidance, and calculate the amount of chlorine applied per day.",
+  "keyPoints": [
+   {
+    "heading": "Purpose of disinfection",
+    "body": "Disinfection targets disease-causing microorganisms. It does not sterilize the water or remove dissolved substances."
+   },
+   {
+    "heading": "Two concentrations, two uses",
+    "body": "The North Dakota study guide recommends 1.0 mg/L of free chlorine in the distribution system. It lists 50 mg/L as the minimum chlorine concentration for new-main disinfection, not as a routine distribution residual."
+   },
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "The dose is the amount applied, while the residual is the chlorine that remains at the sampling point. If dose and contact time are unchanged, an increase in chlorine-reactive material can raise demand and leave less free chlorine at the tap."
+   },
+   {
+    "heading": "Free and total chlorine",
+    "body": "Free chlorine excludes combined chlorine, while total chlorine includes both. For a routine free chlorine check, measure at collection with a field kit because the residual can change after sampling."
+   },
+   {
+    "heading": "Daily chlorine application",
+    "body": "Use the applied dose, not the downstream residual, to calculate pounds of chlorine applied per day. A flow of 0.72 million gallons per day and a dose of 2.5 mg/L give 15.01 lb/day when rounded to two decimal places."
+   }
+  ],
+  "examTips": [
+   "Identify whether the question concerns routine distribution or new-main disinfection before choosing a concentration.",
+   "Subtract free chlorine from total chlorine to find combined chlorine.",
+   "Use the applied dose for feed calculations and round only the final result."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = flow (million gal/day) × applied dose (mg/L) × 8.34; combined chlorine (mg/L) = total chlorine (mg/L) − free chlorine (mg/L)."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "A cross-connection gives nonpotable water a route into drinking-water plumbing. Operators need to recognize these connections, understand what can reverse the flow, and know how to verify whether a backflow assembly passed its field test.",
+  "keyPoints": [
+   {
+    "heading": "Cross-connections and air gaps",
+    "body": "A potable-water hose dipped into a nonpotable liquid creates a cross-connection. An air gap provides open space between the outlet and the receiving container’s flood-level rim. Use the rim, not the normal liquid surface, as the reference point."
+   },
+   {
+    "heading": "Two causes of backflow",
+    "body": "Backsiphonage can draw liquid into the drinking-water line when supply pressure falls below atmospheric pressure. Backpressure can force liquid into the drinking-water line when pressure on the connected nonpotable side exceeds supply pressure."
+   },
+   {
+    "heading": "Protection for health hazards",
+    "body": "Where the water supplier allows mechanical protection for a health hazard, a reduced-pressure principle assembly protects against both backsiphonage and backpressure. A pressure vacuum breaker does not protect against backpressure, and a double-check assembly is intended for lower hazards."
+   },
+   {
+    "heading": "Atmospheric vacuum breaker limits",
+    "body": "An atmospheric vacuum breaker is not designed for continuous pressure or for a shutoff downstream of it. Closing a downstream nozzle while the supply valve stays open leaves the breaker pressurized even though flow has stopped."
+   },
+   {
+    "heading": "Field test records",
+    "body": "Check the assembly’s most recent field test report to determine whether it passed. Purchase, installation, and meter records do not show the field test outcome."
+   }
+  ],
+  "examTips": [
+   "Distinguish a drop in supply pressure from a rise in customer-side pressure.",
+   "Use the flood-level rim, not the normal water level, to identify an air gap.",
+   "For vacuum breaker questions, check for backpressure or a downstream shutoff."
+  ]
+ },
+ "Pipe, installation and hydraulics": {
+  "title": "Pipe, installation and hydraulics",
+  "intro": "This module covers water main placement, pipe support, joint sealing, and basic hydraulics. These concepts help operators check installation dimensions, distinguish water speed from flow rate, and understand how main layout affects service reliability.",
+  "keyPoints": [
+   {
+    "heading": "Separation and cover",
+    "body": "The North Dakota study guide lists a minimum horizontal separation of 10 feet between parallel water and sanitary sewer lines and a minimum water main cover of 7.5 feet. Horizontal clearance is measured between the outside pipe walls; cover is measured vertically from the top of the pipe to finished grade."
+   },
+   {
+    "heading": "Bedding and joint seals",
+    "body": "A smooth, stable bed supports the pipe evenly and reduces stress from rocks or other isolated bearing points. In a push-on joint, the rubber gasket compresses between the bell and spigot to seal the joint."
+   },
+   {
+    "heading": "Fire protection main size",
+    "body": "The North Dakota study guide lists 6 inches as the minimum main diameter for fire protection. A larger main may be needed to deliver the required fire flow."
+   },
+   {
+    "heading": "Looped mains",
+    "body": "A loop gives water another route to customers when a section of main is out of service. The alternate path must remain open and connected to the supply."
+   },
+   {
+    "heading": "Velocity and flow rate",
+    "body": "Velocity describes how fast water moves and is measured in feet per second. Flow rate describes how much water passes per unit of time and may be expressed in gallons per minute or cubic feet per second."
+   }
+  ],
+  "examTips": [
+   "Mark the measurement endpoints before comparing separation or cover with a minimum.",
+   "Use outside radii, not full diameters, for pipe clearance and round only the final result.",
+   "Check the units: feet per second measures velocity, while gallons per minute measures flow rate."
+  ],
+  "formulaHint": "Horizontal wall-to-wall clearance (ft) = centerline spacing (ft) − sum of outside diameters (in.) ÷ 24, using 12 in. per ft and radius = diameter ÷ 2."
+ },
+ "Valves": {
+  "title": "Valves",
+  "intro": "This module covers how distribution valves isolate mains, prevent reverse flow, regulate pressure, and control tank filling. Knowing what each valve does helps operators recognize which device fits a situation and why valve closure can affect system pressure.",
+  "keyPoints": [
+   {
+    "heading": "Main isolation and water hammer",
+    "body": "Main isolation valves shut off a selected stretch of main while allowing other areas to remain in service if the network layout permits. Closing a valve gradually limits how quickly water velocity changes, reducing the risk of a pressure surge called water hammer."
+   },
+   {
+    "heading": "Reverse-flow prevention",
+    "body": "A discharge check valve lets water flow away from a booster pump. When the pump stops and water tends to flow back through it, the check valve closes."
+   },
+   {
+    "heading": "Pressure reduction and relief",
+    "body": "A pressure reducing valve adjusts its opening as demand changes to maintain a lower downstream pressure. A relief valve protects the header by opening a path to an approved outlet when header pressure exceeds its setpoint."
+   },
+   {
+    "heading": "Tank fill control",
+    "body": "An altitude valve senses pressure that corresponds to the water level in a storage tank. It shuts off inflow at the selected high level without relying on an electrical level control."
+   },
+   {
+    "heading": "Butterfly valve design",
+    "body": "A resilient-seated butterfly valve uses a disk that rotates a quarter turn between fully open and fully closed. Its short body makes it suitable where space along the main is limited."
+   }
+  ],
+  "examTips": [
+   "Use the valve map to identify which isolation valves bound the section to be taken out of service.",
+   "Distinguish pressure reduction from relief: one regulates downstream pressure, while the other opens an outlet when pressure is too high.",
+   "Match the valve to what it responds to: a tendency toward reverse flow points to a check valve, and tank-level pressure points to an altitude valve."
+  ]
+ },
+ "Fire hydrants": {
+  "title": "Fire hydrants",
+  "intro": "This module covers hydrant types, installation features, and common drainage problems. These concepts help operators prevent freeze damage, recognize likely faults, and isolate a hydrant for service without shutting down the main.",
+  "keyPoints": [
+   {
+    "heading": "Dry-barrel and wet-barrel designs",
+    "body": "A dry-barrel hydrant has its main valve at the base below the frost line. When the valve is closed, the barrel can drain so water does not remain where it could freeze. A wet-barrel hydrant normally stays pressurized, and each outlet has its own valve."
+   },
+   {
+    "heading": "Fire protection and isolation",
+    "body": "The North Dakota study guide lists 6 inches as the minimum main diameter for supplying fire protection, but hydraulic design may call for a larger main. An isolation valve on the hydrant branch lets operators take the hydrant out of service while the main remains in operation."
+   },
+   {
+    "heading": "Flow control and automatic drains",
+    "body": "On a dry-barrel hydrant with automatic drains, partial opening can leave the drains open while the barrel is pressurized. An outlet control valve can reduce discharge while the hydrant stays fully open and the drains stay closed."
+   },
+   {
+    "heading": "Breakaway flange height",
+    "body": "The breakaway flange belongs at the manufacturer's specified height above the surrounding grade so the upper barrel can separate as designed if struck. If regrading buries the flange, restore its specified clearance above grade."
+   },
+   {
+    "heading": "Standing water in a dry barrel",
+    "body": "If a closed dry-barrel hydrant drains to the soil and groundwater is below its base, a steady water level points first to blocked drain ports or surrounding drain material. A rising level points more strongly to leakage past the main valve."
+   }
+  ],
+  "examTips": [
+   "Identify the hydrant type by where its valves are and whether the barrel stays pressurized.",
+   "Distinguish the 6-inch study-guide minimum from the diameter needed to meet hydraulic demand.",
+   "Use the water-level trend to distinguish a blocked drain path from likely main-valve leakage."
+  ]
+ },
+ "Service lines and tapping": {
+  "title": "Service lines and tapping",
+  "intro": "This module covers service-line shutoffs, tapping equipment, pipe support, and records for locating buried services. Knowing how these parts fit together helps operators isolate one customer, choose equipment that fits the main, and find buried fittings later.",
+  "keyPoints": [
+   {
+    "heading": "Service shutoffs",
+    "body": "The corporation stop is the shutoff at the service connection to the main. The curb stop is farther downstream, typically near the property line, and lets the utility shut off one service while the main continues serving other customers."
+   },
+   {
+    "heading": "Saddle fit and wet taps",
+    "body": "A tapping saddle must match the main material and actual outside diameter to fit and seal; outlet size alone does not establish compatibility. A wet tap keeps the main pressurized and in service when the pipe and fittings are approved for the work and the equipment is rated for the main pressure."
+   },
+   {
+    "heading": "Bedding near the tap",
+    "body": "Even bedding supports the service line near the main connection and limits movement as backfill settles. An unsupported span can put a bending load on the corporation stop."
+   },
+   {
+    "heading": "Tracing and location records",
+    "body": "Tracer wire along a buried polyethylene service carries a signal an electronic locator can follow. A box or post marks only one spot, not the pipe route. Before backfill, record measured offsets from durable reference points to both the main tap and the curb stop."
+   }
+  ],
+  "examTips": [
+   "Match the shutoff to its location: corporation stop at the main, curb stop near the property line.",
+   "Check saddle fit against the main material and actual outside diameter, not just the outlet size.",
+   "Distinguish route tracing with tracer wire from finding individual fittings with measured offsets."
+  ]
+ },
+ "Pumps and pumping stations": {
+  "title": "Pumps and pumping stations",
+  "intro": "This module covers how pumps move water, how booster stations support higher pressure zones, and how station components protect normal operation. It also explains how to read shutoff head on a pump curve and calculate the horsepower delivered to the water.",
+  "keyPoints": [
+   {
+    "heading": "Impellers and priming",
+    "body": "The impeller rotates with the shaft, and its vanes transfer energy to the water. For a manually primed centrifugal pump above the source water level, priming replaces air in the casing and suction line with water so the pump can establish flow."
+   },
+   {
+    "heading": "Boosting pressure and preventing reverse flow",
+    "body": "When the supply main has adequate capacity, a booster station adds head to maintain usable pressure at higher elevations. A discharge check valve closes when flow starts to reverse, preventing a pressurized header from sending water backward through a stopped pump."
+   },
+   {
+    "heading": "Chemical metering",
+    "body": "A positive-displacement diaphragm metering pump delivers a small, repeatable volume with each stroke. That makes it suitable for controlled feeding of a solution such as a corrosion-control chemical."
+   },
+   {
+    "heading": "Reservoir vent screens",
+    "body": "A reservoir vent lets air enter and leave as the water level changes. Its screen lets air pass while keeping out insects and other small pests."
+   },
+   {
+    "heading": "Shutoff head and water horsepower",
+    "body": "Shutoff head is the head a centrifugal pump develops at zero discharge flow for a given speed. Water horsepower is the power delivered to the water, calculated from flow and total dynamic head."
+   }
+  ],
+  "examTips": [
+   "Find shutoff head at zero flow on the curve for the specified pump speed.",
+   "Distinguish a booster's job of adding head from a check valve's job of preventing reverse flow.",
+   "Use gpm and feet of total dynamic head, then round only the final horsepower result."
+  ],
+  "formulaHint": "Water horsepower (hp) = flow (gpm) × total dynamic head (ft) ÷ 3,960."
+ },
+ "Reservoirs and storage": {
+  "title": "Reservoirs and storage",
+  "intro": "Storage helps a distribution system meet short peaks in demand, but the amount of water in a tank does not by itself determine delivery pressure. Operators need to know how tanks fill and drain, how to protect tank openings from contamination, and how to calculate stored volume.",
+  "keyPoints": [
+   {
+    "heading": "Peak demand and refill",
+    "body": "An elevated tank supplies the difference when customer demand exceeds pump output, and its water level falls. The tank can refill when pumps deliver more water than customers are using."
+   },
+   {
+    "heading": "Water level and inlet control",
+    "body": "An inlet altitude valve senses the head from the tank's water level and closes at the high-water setting, even if the supply main stays pressurized. A deeper daily drawdown can improve turnover, but a lower refill setting must still leave enough pressure and emergency storage."
+   },
+   {
+    "heading": "Stored volume versus pressure",
+    "body": "Gravity pressure depends on the height of the water surface relative to the point of use, not on stored gallons alone. A nearly full ground-level reservoir may still need a booster pump to serve customers uphill."
+   },
+   {
+    "heading": "Hatch and vent protection",
+    "body": "A hatch cover that extends over the raised rim directs rain away from the opening, while a lock limits unauthorized access. An intact vent screen excludes birds and insects without blocking the airflow needed as the water level rises or falls."
+   },
+   {
+    "heading": "Overflow protection",
+    "body": "An air gap above the flood level keeps backed-up stormwater from reaching the overflow outlet. A pest screen cannot provide that separation."
+   }
+  ],
+  "examTips": [
+   "For gravity pressure questions, compare the tank's water surface elevation with the customer's elevation.",
+   "Match the protection to the hazard: an overlapping cover for rain, a screen for pests, and an air gap for backed-up water.",
+   "For rectangular tank volume, use inside dimensions and actual water depth, then round only the final result."
+  ],
+  "formulaHint": "Rectangular stored volume (gal) = inside length (ft) × inside width (ft) × water depth (ft) × 7.48 gal/ft³."
+ },
+ "Meters": {
+  "title": "Meters",
+  "intro": "This module covers how distribution meters measure water use and flow rate. Operators use these concepts to calculate gallons from register readings, select a meter for the expected flow range, and tell a metering problem from a remote reading problem.",
+  "keyPoints": [
+   {
+    "heading": "Register totals",
+    "body": "A register accumulates volume as water passes through the meter. If the same meter remained in service and the register did not roll over, subtract the earlier reading from the later one. If the display shows counts rather than gallons, multiply the difference by the gallons per count."
+   },
+   {
+    "heading": "Flow direction and displacement",
+    "body": "The arrow on the meter body marks the intended flow direction and should point downstream. In a positive-displacement meter, each measuring cycle represents a known volume, and the register totals those volumes."
+   },
+   {
+    "heading": "Wide flow ranges",
+    "body": "A compound meter has separate measuring elements for low and high flows. Size it for the full expected range so it can measure both light use and peak demand."
+   },
+   {
+    "heading": "Venturi flow indication",
+    "body": "Water speeds up as it passes through the narrow throat of a Venturi meter. With clear pressure taps and normal operation, a larger pressure difference between the inlet and throat indicates a higher flow rate."
+   },
+   {
+    "heading": "Accuracy and remote readings",
+    "body": "A meter that reads accurately at normal flow can still under-register at very low flow. To check, compare the registered volume with a reference volume at low flow. If the local register advances but the remote reading stays fixed, check the remote connection and transmitter first."
+   }
+  ],
+  "examTips": [
+   "Check whether the register displays gallons or scaled counts.",
+   "Match the accuracy test flow to the flow where under-registration is suspected.",
+   "Compare local and remote readings before blaming the meter for a frozen display."
+  ],
+  "formulaHint": "Volume used (gal) = later reading − earlier reading for a gallon register; for a count register, volume used (gal) = (later count − earlier count) × gallons per count."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how distribution operators reduce common risks in pump houses, chemical handling areas, vaults, and street work zones. It emphasizes removing hazards where possible and choosing controls and protective equipment that match the task.",
+  "keyPoints": [
+   {
+    "heading": "Trips and lifting strains",
+    "body": "Keep walkways clear by routing hoses away from foot traffic. Better lighting and markings make a hose easier to see but do not remove the obstruction. Use a lift cart for a load that is too heavy to lift comfortably; good posture and rest breaks do not reduce the load's weight."
+   },
+   {
+    "heading": "Chemical guidance and eye protection",
+    "body": "Consult the product's safety data sheet (SDS) for its hazards and guidance on handling, storage, and spills. When the SDS calls for eye protection against splashes, wear chemical splash goggles. A face shield can add protection but does not replace the goggles."
+   },
+   {
+    "heading": "Eyewash readiness",
+    "body": "Keep the eyewash station accessible in chemical handling areas. It flushes chemical splashes from the eyes; it is not designed to neutralize chemicals or remove embedded objects."
+   },
+   {
+    "heading": "Smoking near vaults",
+    "body": "Smoke only in a designated outdoor smoking area away from the vault and its opening. An open hatch or a running fan does not make smoking inside the vault safe."
+   },
+   {
+    "heading": "Traffic control",
+    "body": "Set up temporary traffic controls suited to the work zone before starting work in a travel lane. These controls warn drivers in advance and guide them around the work area. High-visibility clothing and vehicle flashers supplement traffic controls but do not replace them."
+   }
+  ],
+  "examTips": [
+   "Choose the option that removes a trip hazard over one that only makes it more visible.",
+   "Use the product's SDS to identify chemical-specific precautions.",
+   "Distinguish the primary control from equipment that only supplements it."
+  ]
+ },
+ "Distribution math": {
+  "title": "Distribution math",
+  "intro": "This module covers how water flow, chlorine dose, and daily chlorine feed rate are related. Operators use these calculations to find how many pounds of chlorine a given dose requires or to determine the dose a known feed rate provides.",
+  "keyPoints": [
+   {
+    "heading": "Know your units",
+    "body": "MGD means million gallons per day and measures water flow. A chlorine dose is expressed in milligrams per liter (mg/L), while a daily chlorine feed rate is expressed in pounds per day (lb/day)."
+   },
+   {
+    "heading": "Calculate daily chlorine feed",
+    "body": "Multiply the flow in MGD by the dose in mg/L and by 8.34 to find the feed rate in lb/day. At the same dose, a higher flow requires more pounds of chlorine per day."
+   },
+   {
+    "heading": "Calculate chlorine dose",
+    "body": "Divide the feed rate in lb/day by the product of flow in MGD and 8.34. At the same feed rate, a higher flow results in a lower dose."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the full calculator value through intermediate steps. Round only the final result to the requested precision and label it with the correct unit."
+   }
+  ],
+  "examTips": [
+   "Use the requested answer unit to decide whether to solve for feed rate or dose.",
+   "When calculating dose, put flow times 8.34 in parentheses.",
+   "If two decimal places are requested, include any trailing zero."
+  ],
+  "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = chlorine feed (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

@@ -1,0 +1,633 @@
+{
+ "Statutes and Rules": {
+  "title": "Statutes and Rules",
+  "intro": "This module covers Texas wastewater discharge permits, effluent reporting, and initial Class B licensing. Operators need these rules to know how to report monitoring results, check compliance, and count experience toward a license.",
+  "keyPoints": [
+   {
+    "heading": "Discharge permits and reporting",
+    "body": "TCEQ administers the delegated federal NPDES program in Texas through the Texas Pollutant Discharge Elimination System (TPDES). This program covers municipal wastewater discharges to waters of the United States. Permittees monitor their effluent as required by the permit and submit the results on discharge monitoring reports (DMRs)."
+   },
+   {
+    "heading": "Initial Class B licensing",
+    "body": "An initial Class B applicant must meet both the general and class-specific licensing requirements and pass the applicable wastewater licensing exam. Meeting the other requirements does not replace the exam."
+   },
+   {
+    "heading": "Collection-system experience",
+    "body": "Collection-system work counts at half its actual duration toward a wastewater treatment license. One year of collection-system work earns six months of credited experience."
+   },
+   {
+    "heading": "Education and training substitutions",
+    "body": "A block of 16 eligible semester hours or 20 eligible extra training credit hours can substitute for six months of experience, subject to the Class B substitution cap. A bachelor's degree in microbiology is an example of a degree type and discipline eligible for substitution."
+   },
+   {
+    "heading": "Federal secondary-treatment TSS limits",
+    "body": "Where the federal secondary-treatment concentration limits apply, compare the 30-day average total suspended solids (TSS) with 30 mg/L and the 7-day average with 45 mg/L. Evaluate each average separately: meeting one limit does not offset exceeding the other."
+   }
+  ],
+  "examTips": [
+   "Distinguish the TPDES permit from the DMR used to report monitoring results.",
+   "Halve collection-system work time and check the Class B cap on education and training substitutions.",
+   "Match each TSS average to the limit for the same averaging period."
+  ],
+  "formulaHint": "Credited collection-system experience (years) = 0.5 × years worked; 16 eligible semester hours or 20 eligible extra training credit hours = 6 months of experience substitution, subject to the Class B cap."
+ },
+ "Permits": {
+  "title": "Permits",
+  "intro": "This module covers who permits wastewater discharges in Texas and how operators use the permit to guide sampling, evaluate results, and report them. Knowing which requirements apply helps operators identify missed samples and distinguish a passing result from a permit exceedance.",
+  "keyPoints": [
+   {
+    "heading": "Texas discharge permitting",
+    "body": "The Texas Commission on Environmental Quality (TCEQ) administers the delegated federal discharge permitting program in Texas. A municipal plant discharging treated effluent to waters of the United States is regulated under the Texas Pollutant Discharge Elimination System (TPDES)."
+   },
+   {
+    "heading": "Monitoring and reporting",
+    "body": "Use the discharge monitoring report (DMR) to submit required self-monitoring results for the reporting period. Lab and operating records support the report but do not replace it. A sample from another location may be useful for process control, but it does not replace a required sample at the permit-designated point. Address any missed sample under the applicable permit provisions."
+   },
+   {
+    "heading": "pH and TSS limits",
+    "body": "When federal secondary-treatment criteria apply, the pH range is 6.0 to 9.0 unless the permit allows otherwise. The total suspended solids (TSS) limits are 45 mg/L for the 7-day average and 30 mg/L for the 30-day average. Evaluate each average against its own limit; passing one does not offset exceeding the other."
+   },
+   {
+    "heading": "BOD5 concentration and removal",
+    "body": "Under the federal secondary-treatment criteria covered here, the 30-day BOD5 concentration limit is 30 mg/L and the 30-day removal requirement is at least 85 percent. These are separate tests: dilute influent can yield a low effluent concentration without meeting the required percent removal."
+   },
+   {
+    "heading": "Permit effective dates",
+    "body": "Follow the monitoring schedule in the permit currently in effect. Start using a revised frequency on the revision's stated effective date, not when the revision arrives or when a report is submitted."
+   }
+  ],
+  "examTips": [
+   "Match each result to its own limit and averaging period.",
+   "Check the sampling point before counting a result as permit monitoring.",
+   "Use the revision's effective date when choosing the applicable schedule."
+  ],
+  "formulaHint": "BOD5 removal (%) = [(30-day average influent concentration − 30-day average effluent concentration) ÷ 30-day average influent concentration] × 100; use mg/L for both concentrations."
+ },
+ "Design Criteria": {
+  "title": "Design Criteria",
+  "intro": "Design reviews use the load and operating conditions that govern each unit, not just plantwide averages. Operators use these checks to spot hydraulic backups, inadequate contact time, and equipment that cannot keep up with its assigned load.",
+  "keyPoints": [
+   {
+    "heading": "Peak Flow and Firm Pump Capacity",
+    "body": "Check influent channels against projected peak hourly flow because daily averages hide short surges. For firm lift station capacity, compare the combined delivery of the remaining pumps at design head with design peak flow, assuming the largest pump is out of service."
+   },
+   {
+    "heading": "Equalization Storage",
+    "body": "Base storage on the volume that builds up when inflow exceeds the controlled release rate. Both the size and duration of the excess matter, so use the flow pattern over time rather than the peak rate alone."
+   },
+   {
+    "heading": "Contact Basin Flow Paths",
+    "body": "Early tracer arrival at peak flow shows that some water takes a shortcut through the basin, reducing effective contact time. Baffles can spread the flow and lengthen the shortest path."
+   },
+   {
+    "heading": "Blower and Dewatering Loads",
+    "body": "Check blower capacity against peak oxygen demand for carbon oxidation and nitrification, using oxygen transfer under actual plant conditions. Rate dewatering capacity by the dry solids that accumulate between runs divided by the operating hours available per run."
+   },
+   {
+    "heading": "Hydraulic Profile",
+    "body": "Trace the water surface upstream at peak flow with effluent filters near their terminal head loss. This shows whether the water level rises enough to back up into the secondary clarifiers."
+   }
+  ],
+  "examTips": [
+   "Use peak hourly flow for channel checks and design-head delivery for firm pumping checks.",
+   "For equalization, turn the excess flow rate into a volume using the duration of the surge.",
+   "For dewatering, count only the hours the unit is scheduled to run."
+  ],
+  "formulaHint": "Equalization storage (gal) = accumulated inflow minus release during the surge (sum of excess gpm × interval minutes); dewatering capacity (lb dry solids/hr) = lb dry solids accumulated between runs ÷ operating hours per run."
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers how to control common hazards around a wastewater treatment plant, from slippery walkways to chemical splashes and moving equipment. It also explains when operators should hold work because a required safeguard is missing.",
+  "keyPoints": [
+   {
+    "heading": "Separate people from hazards",
+    "body": "Block access to a slippery walkway and provide a dry route while the hazard remains. Where pedestrian and forklift routes cross at a blind spot, a marked walkway separated from forklift traffic addresses the conflict more directly than warnings alone."
+   },
+   {
+    "heading": "Chemical identity and splash protection",
+    "body": "Hold a delivery with a mismatched label until the product's identity and compatibility with the receiving system are verified. If residual liquid could splash both the eyes and face, use chemical splash goggles with a face shield; the shield does not replace the goggles."
+   },
+   {
+    "heading": "Confined-space rescue readiness",
+    "body": "Acceptable atmospheric readings describe current conditions; they do not establish rescue readiness. Hold a permit-required entry if a suitable rescue service is unavailable."
+   },
+   {
+    "heading": "Keep machine safeguards active",
+    "body": "Use a safeguarded diagnostic method instead of bypassing a guard interlock to observe moving equipment. Reduced speed, close observation, and an emergency stop do not replace the interlock."
+   },
+   {
+    "heading": "Heat acclimatization",
+    "body": "Workers can lose some heat acclimatization during time away. Increase their heat exposure gradually and schedule more recovery breaks rather than relying on extra water or a work partner alone."
+   }
+  ],
+  "examTips": [
+   "Favor keeping people away from a hazard over warning them about it.",
+   "Check every required safeguard before allowing work to proceed.",
+   "Match splash protection to both the eyes and the face."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "This module covers representative sampling, laboratory quality checks, and compliance reporting. It also shows how operators use settling and solids measurements to calculate the sludge volume index.",
+  "keyPoints": [
+   {
+    "heading": "Representative samples",
+    "body": "Mix a total suspended solids (TSS) sample and take the test portion promptly so solids do not settle again. For a 24-hour composite that represents total discharge volume, collect equal portions after equal volumes of discharge pass, rather than at equal time intervals."
+   },
+   {
+    "heading": "Calibration and blanks",
+    "body": "If a pH check buffer falls outside the lab's acceptance range, restore calibration and verify the buffer reading before testing compliance samples. If a TSS blank fails, investigate before releasing batch results. Close duplicate results do not rule out a bias affecting both measurements."
+   },
+   {
+    "heading": "Valid BOD₅ results",
+    "body": "When batch controls pass, use only dilutions that meet the method criteria for both dissolved oxygen uptake and dissolved oxygen remaining. Exclude bottles that run out of oxygen or show too little uptake."
+   },
+   {
+    "heading": "Sample identity and reporting",
+    "body": "Resolve conflicting sample IDs with the collector and original collection records, and document the resolution before assigning results. If a draft discharge monitoring report disagrees with the finalized lab record, correct the entry to match the verified result and document the change before submission."
+   },
+   {
+    "heading": "Sludge volume index",
+    "body": "Sludge volume index (SVI) expresses the volume occupied by settled sludge per gram of mixed liquor suspended solids (MLSS). Use the 30-minute settled volume and the MLSS concentration from the same sample, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Check both oxygen criteria before selecting a BOD₅ dilution.",
+   "Match composite sampler triggers to discharge volume, not elapsed time.",
+   "Use collection records, not receipt order or temperature, to resolve sample identity."
+  ],
+  "formulaHint": "SVI (mL/g) = 30-minute settled sludge volume (mL/L) × 1,000 (mg/g) ÷ MLSS (mg/L)."
+ },
+ "Management": {
+  "title": "Management",
+  "intro": "This module covers shift handoffs, work priorities, spare parts, permit reporting, and experience credit for a Class B license. These management decisions help operators keep the plant running reliably and carry out permit responsibilities across shifts.",
+  "keyPoints": [
+   {
+    "heading": "Handoffs and procedure changes",
+    "body": "When handing off a temporary adjustment, identify the current setting, why it changed, and who will review it and when. When a revised decision chart is approved, distribute it, remove outdated copies, and brief operators so all shifts use it consistently."
+   },
+   {
+    "heading": "Staffing and work priorities",
+    "body": "When staffing is short, assign permit sampling and time-sensitive process checks to qualified staff. Defer flexible work, such as routine housekeeping, when it can safely wait."
+   },
+   {
+    "heading": "Critical spare parts",
+    "body": "Order a replacement promptly when the last spare for critical equipment is used. Set the reorder point with supplier lead time in mind so replenishment can arrive before stock runs out."
+   },
+   {
+    "heading": "Permit reporting and missed samples",
+    "body": "Submit routine TPDES effluent self-monitoring results to the permitting authority on the discharge monitoring report. Lab reports and operating logs support that report but do not replace it. If a sampling window closes without a required sample, document the omission, check the permit's reporting instructions, and investigate the cause. A later sample or estimate does not establish a result for the missed window."
+   },
+   {
+    "heading": "Class B experience credit",
+    "body": "Wastewater collection work earns half a year of treatment-license experience credit per year worked. At least half of the required experience must come from operating or maintaining a domestic wastewater treatment facility."
+   }
+  ],
+  "examTips": [
+   "For a temporary change, look for a named reviewer and a review time.",
+   "Prioritize fixed sampling windows and time-sensitive checks over flexible work.",
+   "Separate the official discharge monitoring report from its supporting records."
+  ],
+  "formulaHint": "Collection experience credit (years) = 0.5 × years worked in collection; required domestic treatment experience (years) ≥ 0.5 × total required experience (years)."
+ },
+ "General Knowledge": {
+  "title": "General Knowledge",
+  "intro": "This module covers Texas discharge permitting, Class B experience credit, and accurate compliance reporting. It also shows how operators use loading and capacity checks to interpret process changes and assess proposed equipment outages.",
+  "keyPoints": [
+   {
+    "heading": "Texas discharge permits",
+    "body": "TCEQ administers the delegated federal NPDES program in Texas through the Texas Pollutant Discharge Elimination System (TPDES). TPDES is the program through which TCEQ permits municipal wastewater plants to discharge treated effluent to waters of the United States."
+   },
+   {
+    "heading": "Class B experience credit",
+    "body": "Collection-system work earns wastewater treatment experience credit at half the time worked. For Class B applicants, 20 eligible extra training credit hours can replace six months of experience, provided the substitution stays within the Class B cap."
+   },
+   {
+    "heading": "Corrected compliance data",
+    "body": "When the lab corrects a transcription error before the discharge monitoring report is submitted, use the corrected result to recalculate the affected compliance value. Keep a record of the correction and the revision so the reported value can be traced."
+   },
+   {
+    "heading": "Biological and clarifier loading",
+    "body": "The food-to-microorganism ratio (F/M) rises when daily BOD load increases while MLVSS mass stays constant. If effluent TSS rises after a clarifier is taken offline but bench settling remains normal, check flow per unit of settling area in service before assuming the sludge settles poorly."
+   },
+   {
+    "heading": "Aeration capacity during outages",
+    "body": "A blower that meets average demand may not meet peak oxygen demand on its own. Before approving an outage, compare the blower capacity that will remain available with the peak oxygen demand expected during the outage."
+   }
+  ],
+  "examTips": [
+   "Distinguish half-time collection credit from training-hour substitution.",
+   "Use the corrected lab value before deciding whether a result meets the permit limit.",
+   "Use settling area in service for clarifier loading and expected peak demand for blower capacity."
+  ],
+  "formulaHint": "F/M = daily BOD load (lb/day) ÷ aeration basin MLVSS mass (lb); clarifier surface loading = flow (gal/day) ÷ settling area in service (ft²)."
+ },
+ "Collection": {
+  "title": "Collection",
+  "intro": "This module covers how operators use flow patterns, water levels, and inspection findings to troubleshoot sewers and lift stations. The goal is to locate the cause of a problem before choosing a fix, especially when blockages, backups, or odors recur.",
+  "keyPoints": [
+   {
+    "heading": "Inflow vs. infiltration",
+    "body": "A flow spike that starts soon after heavy rain and fades quickly points to stormwater entering through a direct connection. Groundwater infiltration typically keeps sewer flow elevated longer after the rain stops."
+   },
+   {
+    "heading": "Recurring grease and roots",
+    "body": "When grease repeatedly builds up below restaurants, check upstream grease interceptors and their service records; cleaning the sewer removes the buildup but not its source. When roots repeatedly enter at the same offset joint, repairing the joint closes the opening that root cutting leaves behind."
+   },
+   {
+    "heading": "Downstream capacity",
+    "body": "A downstream gravity sewer can limit flow and cause a backup upstream. If the receiving trunk rises before a clear branch backs up, look downstream of the junction first."
+   },
+   {
+    "heading": "Lift station performance and readings",
+    "body": "With the same wet-well drawdown range and comparable inflow and discharge pressure, a longer drawdown indicates less flow from the pump. Check the pump and its discharge branch first. If an independent measurement shows the level changing while the display stays flat, check the level sensor and signal path."
+   },
+   {
+    "heading": "Force main odors",
+    "body": "Long residence times during low flow can allow wastewater to become septic and produce sulfide. If odors peak at the force-main discharge when pumping resumes, reducing residence time targets sulfide formation rather than shifting the odor elsewhere."
+   }
+  ],
+  "examTips": [
+   "Use both the rise and the recession of wet-weather flow to distinguish inflow from infiltration.",
+   "In a backup, identify where the water level rose first before choosing where to investigate.",
+   "Compare pump drawdown times only at matched levels and similar inflow and discharge pressure."
+  ]
+ },
+ "Pumping": {
+  "title": "Pumping",
+  "intro": "This module covers wet-well controls, centrifugal pump behavior, and flow checks. These concepts help operators explain frequent cycling, diagnose abnormal readings, and estimate pump discharge from wet-well drawdown.",
+  "keyPoints": [
+   {
+    "heading": "Wet-well controls",
+    "body": "In a constant-area wet well, a narrower start-to-stop level band means less volume fills and drains each cycle. At unchanged inflow and pump capacity, the pump starts more often and runs for less time per cycle. Alternating the lead pump shares routine run time, while a higher lag start level brings the second pump on during peak inflow."
+   },
+   {
+    "heading": "Discharge check valves",
+    "body": "A discharge check valve blocks backflow from the common header into a stopped pump’s branch. Sustained reverse flow in that branch while another pump pressurizes the header points to the stopped pump’s check valve."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "When available net positive suction head is below the pump’s requirement at the operating flow, vapor bubbles can form near the impeller inlet and collapse as pressure rises. This can cause gravel-like noise and vibration even without a visible air-core vortex."
+   },
+   {
+    "heading": "Pump and system head",
+    "body": "At constant speed and unchanged liquid levels, a restriction downstream of the pressure tap can lower flow while raising measured discharge pressure. Slowing a centrifugal pump reduces its shutoff head. If that head is below the static lift, the pump cannot deliver forward flow, even though pipe friction loss is zero at zero flow."
+   },
+   {
+    "heading": "Drawdown and meter checks",
+    "body": "Pump discharge equals the wet-well volume lost per minute plus any inflow. At the same pump speed, unchanged drawdown time over the same volume and unchanged inflow imply unchanged pump output. If recirculation has been ruled out, a lower meter reading points to the meter or its signal."
+   }
+  ],
+  "examTips": [
+   "Distinguish the start-to-stop band from the higher level that calls for the lag pump.",
+   "For a slowed pump with no forward flow, compare shutoff head with static lift before considering friction.",
+   "Use the level drop, not the starting depth, to calculate drawdown volume, and round only the final result."
+  ],
+  "formulaHint": "Rectangular wet well: pump discharge (gpm) = length (ft) × width (ft) × level drop (ft) × 7.48 gal/ft³ ÷ elapsed time (min) + inflow (gpm)."
+ },
+ "Preliminary Treatment": {
+  "title": "Preliminary Treatment",
+  "intro": "Preliminary treatment controls debris and removes grit before they cause problems farther into the plant. Operators use water levels, flow conditions, and the makeup of collected grit to tell whether the problem is with screening, instrumentation, or grit separation.",
+  "keyPoints": [
+   {
+    "heading": "Screen Head Difference",
+    "body": "At steady flow, a rising upstream level with a steady downstream level indicates that debris is blocking screen openings. If local readings show enough head difference to start cleaning but the controller reads below the setpoint and the rake runs manually, check the level sensors and input scaling first."
+   },
+   {
+    "heading": "Screening and Comminution",
+    "body": "An intact screen protects pumps only from flow that passes through it. If wipes begin plugging a pump after a bypass goes into service, verify that the bypass flow is screened. A comminutor cuts debris without removing it, so fibers can pass through pumps and mat on downstream equipment."
+   },
+   {
+    "heading": "Low Flow in Grit Channels",
+    "body": "Splitting low flow between parallel horizontal-flow grit channels can slow the water enough for lighter organic solids to settle with the grit. Using one channel within its design range increases velocity and helps keep those organics suspended."
+   },
+   {
+    "heading": "Grit Carryover at Peak Flow",
+    "body": "A grit chamber that separates sand effectively in dry weather can lose sand during storm peaks even when the collector and classifier are working. Higher velocity and shorter settling time can carry sand through to the primary clarifier."
+   },
+   {
+    "heading": "Roll in Aerated Grit Chambers",
+    "body": "A weak roll can allow lighter organic solids to settle with the grit even when the classifier wash is working. Restoring the design roll helps keep organics suspended while denser grit settles."
+   }
+  ],
+  "examTips": [
+   "When a rake runs manually but not automatically, compare local and controller head readings before blaming the rake.",
+   "Trace the active flow path; an intact screen cannot protect a pump from unscreened bypass flow.",
+   "Distinguish organics settling with grit from sand carrying through at peak flow."
+  ]
+ },
+ "Primary Treatment": {
+  "title": "Primary Treatment",
+  "intro": "Primary clarification removes solids that settle and collects material that floats before wastewater moves on to biological treatment. Operators use flow, solids measurements, and basin observations to diagnose poor performance and assess how changes in primary capture affect downstream treatment.",
+  "keyPoints": [
+   {
+    "heading": "Settling and scum removal",
+    "body": "Gravity settling removes suspended particles and the biochemical oxygen demand (BOD) they carry, but it does little to remove dissolved BOD. A scum baffle holds back floating grease; the surface skimmer moves it into the scum trough."
+   },
+   {
+    "heading": "Hydraulic and recycle loading",
+    "body": "When effluent total suspended solids (TSS) rise during a flow surge despite normal settleability and sludge blankets, suspect excessive hydraulic loading. Putting an available clarifier in service and balancing flow across the basins lowers surface loading. If TSS rises after a recycle batch, check its flow and solids concentration; upstream influent readings exclude that added load."
+   },
+   {
+    "heading": "Sludge retention and rising solids",
+    "body": "A deep blanket held too long can turn septic and produce gas that lifts settled solids. Bubbles and rising dark solids point to this problem even when the incoming wastewater has little odor. More frequent sludge withdrawal shortens the time sludge stays in the basin."
+   },
+   {
+    "heading": "Representative TSS sampling",
+    "body": "Use paired flow-proportional influent and effluent composites from comparable operating periods to evaluate TSS removal. Weighting samples by the volume treated reduces the bias of convenience grabs when flow and TSS vary throughout the day."
+   },
+   {
+    "heading": "Carbon for denitrification",
+    "body": "Capturing more particulate organics can leave less usable carbon for downstream denitrification. If more nitrate leaves the anoxic zone while its incoming flow, nitrate loading, and dissolved oxygen remain similar, evaluate carbon availability before keeping the new setting."
+   }
+  ],
+  "examTips": [
+   "For grease held at the outlet baffle, check the skimmer and scum trough first.",
+   "Distinguish a flow surge from a recycle solids load by checking where flow and TSS were measured.",
+   "Subtract effluent TSS from influent TSS and round only the final load."
+  ],
+  "formulaHint": "TSS load removed (lb/day) = flow (MGD) × [influent TSS (mg/L) − effluent TSS (mg/L)] × 8.34."
+ },
+ "Ponds": {
+  "title": "Ponds",
+  "intro": "This module covers how oxygen, organic loading, flow patterns, and temperature affect wastewater ponds and lagoons. Comparing these conditions with changes in effluent quality helps operators identify what to investigate first.",
+  "keyPoints": [
+   {
+    "heading": "Daily oxygen cycle and organic loading",
+    "body": "Surface dissolved oxygen in a facultative pond is usually lowest just before sunrise because respiration continues overnight without photosynthesis. Low afternoon oxygen and widespread odors can point to increased organic loading. At the same flow, a higher influent BOD5 concentration means a greater daily organic load."
+   },
+   {
+    "heading": "Algae and effluent solids",
+    "body": "Algal cells leaving a pond count toward effluent total suspended solids (TSS). Green effluent and abundant algae under the microscope can explain rising TSS even when filtered BOD5 stays near its usual level."
+   },
+   {
+    "heading": "Short-circuiting and sludge buildup",
+    "body": "If most of a tracer exits much earlier than expected at unchanged flow and water level, suspect a direct flow path that bypasses much of the pond. Sludge buildup reduces usable volume and detention time even when the water level stays the same. A survey showing substantial volume loss supports evaluating sludge removal options."
+   },
+   {
+    "heading": "Localized aeration problems",
+    "body": "Normal oxygen near operating aerators does not mean the entire lagoon is well mixed. If low oxygen and fresh deposits are confined to one corner while influent loading is steady, check aerator output and circulation in that area first."
+   },
+   {
+    "heading": "Cold-weather nitrification",
+    "body": "Cooling slows the biological conversion of ammonia to nitrate. When effluent ammonia rises and nitrate falls while influent ammonia loading, dissolved oxygen, and pH stay near normal, slower nitrification is the best fit."
+   }
+  ],
+  "examTips": [
+   "Choose a pre-sunrise reading to check for the daily surface oxygen minimum.",
+   "Use the timing of most tracer recovery, not just its first arrival, to judge short-circuiting.",
+   "Distinguish a low-oxygen corner from a pond-wide oxygen problem before choosing what to investigate."
+  ],
+  "formulaHint": "BOD5 load (lb/day) = flow (MGD) × BOD5 (mg/L) × 8.34; nominal detention time (days) = usable volume (gal) ÷ flow (gal/day)."
+ },
+ "Trickling Filters": {
+  "title": "Trickling Filters",
+  "intro": "This module covers how media wetting, drainage, airflow, and organic loading affect trickling filter performance. It also explains how solids shed from the media affect the secondary clarifier and how first-stage treatment can influence ammonia removal in a two-stage system.",
+  "keyPoints": [
+   {
+    "heading": "Distributor Coverage",
+    "body": "Weak spray at only a few outlets points to partial blockage at those outlets rather than reduced pump delivery, which would affect coverage more broadly. If coverage drops across the bed during low flow and the outlets are clear, increasing treated effluent recirculation can improve wetting when the filter and clarifier have spare hydraulic capacity."
+   },
+   {
+    "heading": "Media Drainage and Airflow",
+    "body": "Persistent ponding in one area of rock media, despite even spray and a normal underdrain water level, points to growth and debris plugging the spaces between rocks. Blocked underdrain air openings are a separate problem: they can limit oxygen, increase septic odors, and reduce BOD removal. Restoring airflow addresses that cause."
+   },
+   {
+    "heading": "Sloughing and Solids Capture",
+    "body": "When biological growth sheds from the media, the secondary clarifier receives more solids. Prioritize checks of solids capture and sludge withdrawal to limit final effluent carryover. A steady filtered BOD at the filter outlet does not by itself show that the filter's BOD removal rate is unchanged."
+   },
+   {
+    "heading": "Peak Organic Loading",
+    "body": "A high-BOD sidestream can sharply increase organic loading even when filter flow changes very little. Spreading the return over a longer period reduces the peak organic load."
+   },
+   {
+    "heading": "Two-Stage Nitrification",
+    "body": "When first-stage BOD removal declines, more soluble BOD can reach the second stage. Faster-growing organisms that consume organic matter can compete with nitrifiers for oxygen and space on the media, allowing effluent ammonia to rise even when temperature, pH, and hydraulic loading are stable."
+   }
+  ],
+  "examTips": [
+   "Check whether weak spray is limited to a few outlets or spread across the bed.",
+   "After sloughing, assess clarifier solids capture rather than relying on filtered BOD.",
+   "Compare changes in flow and inlet BOD to distinguish hydraulic loading from organic loading."
+  ]
+ },
+ "Activated Sludge": {
+  "title": "Activated Sludge",
+  "intro": "This module covers how aeration, sludge return and wasting, and secondary clarification affect treatment. Operators use these relationships to respond to low dissolved oxygen, diagnose solids carryover, and recognize when low alkalinity is limiting ammonia removal.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen demand and airflow",
+    "body": "A peak in organic loading increases biological oxygen demand and can drive dissolved oxygen below the operating target. When low readings are confirmed and spare blower capacity is available, increasing airflow during the peak directly addresses the oxygen shortfall."
+   },
+   {
+    "heading": "Sludge return versus wasting",
+    "body": "Return activated sludge moves settled solids from the clarifier back to aeration. If return pumping stops while solids keep settling, the clarifier blanket starts to rise. Increasing waste activated sludge withdrawal gradually lowers the total solids inventory when loading and effluent solids losses are stable."
+   },
+   {
+    "heading": "Rising sludge versus hydraulic carryover",
+    "body": "Floc that settles first and later floats with attached bubbles points to nitrogen gas produced when nitrate is reduced in settled sludge. When bench settling and compaction remain normal but effluent solids rise during a flow surge, high upward flow in the clarifier can carry solids over the weirs."
+   },
+   {
+    "heading": "Filamentous bulking",
+    "body": "Filaments that bridge flocs form a loose structure that settles slowly and compacts poorly, even when the liquid above the blanket is clear. A rising sludge volume index at steady mixed liquor suspended solids supports this diagnosis when microscopy shows extensive filament bridging."
+   },
+   {
+    "heading": "Alkalinity and nitrification",
+    "body": "Nitrification consumes alkalinity, reducing the buffering that helps keep pH stable. If effluent ammonia rises as pH falls and residual alkalinity runs low, restoring alkalinity is the priority when dissolved oxygen, temperature, and sludge age remain near target."
+   }
+  ],
+  "examTips": [
+   "Distinguish returning solids within the system from wasting solids out of it.",
+   "Use the settling pattern to separate gas flotation, hydraulic carryover, and poor compaction.",
+   "Use flow in MGD and concentration in mg/L for BOD5 loading; round only the final result."
+  ],
+  "formulaHint": "BOD5 load (lb/day) = flow (MGD) × BOD5 concentration (mg/L) × 8.34."
+ },
+ "Process Control": {
+  "title": "Process Control",
+  "intro": "This module covers how to interpret changes in aeration, biomass, and final clarifier performance in an activated sludge plant. Recognizing which conditions changed and which stayed steady helps operators distinguish an oxygen shortage, a solids inventory problem, and hydraulic overload.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen demand and air distribution",
+    "body": "An increase in biodegradable loading raises microbial oxygen demand, so dissolved oxygen can fall even if blower output stays constant. In a plug-flow basin with low dissolved oxygen at the inlet and excess at the outlet, shifting available air toward the inlet better matches demand when blower capacity is limited."
+   },
+   {
+    "heading": "Clarifier blankets and peak flow",
+    "body": "When the sludge blanket rises despite stable aeration conditions and organic loading, first check the actual return activated sludge flow and its recent trend. If solids carry over at peak flow but bench settling remains good, suspect hydraulic overload. A ready standby clarifier adds settling area and lowers the surface overflow rate."
+   },
+   {
+    "heading": "Gas-lifted sludge",
+    "body": "Sludge that settles initially but later floats in bubbly clumps can indicate denitrification, especially when nitrate enters the clarifier and solids remain in the blanket for a long time. Increasing sludge withdrawal shortens blanket residence and limits the time for nitrogen gas to form and lift solids."
+   },
+   {
+    "heading": "Wasting and nitrification",
+    "body": "Increased wasting lowers solids retention time and can wash out slow-growing nitrifiers. If nitrification declines after wasting increases while dissolved oxygen, pH, and temperature remain near normal, reducing wasting helps rebuild the nitrifier population."
+   },
+   {
+    "heading": "Organic load and biomass",
+    "body": "The food-to-microorganism ratio compares daily BOD₅ loading with the mass of mixed liquor volatile suspended solids (MLVSS) in the aeration basin. At constant loading and basin volume, a drop in MLVSS raises the ratio. For multiple influent streams, add their individual loads rather than averaging their concentrations."
+   }
+  ],
+  "examTips": [
+   "Distinguish good bench settling with peak-flow carryover from a rising blanket linked to reduced return flow.",
+   "Use dissolved oxygen readings by zone to distinguish uneven air supply relative to demand from a basin-wide oxygen deficit.",
+   "Pair each stream's flow with its own BOD₅ concentration and round only the final load."
+  ],
+  "formulaHint": "Total BOD₅ load (lb/day) = 8.34 × Σ[flow (MGD) × BOD₅ (mg/L)]; F/M (lb BOD₅/lb MLVSS/day) = BOD₅ load (lb/day) ÷ aeration basin MLVSS mass (lb)."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers chlorine demand and residual, effective contact time, UV performance, and dechlorination. Operators use these concepts to troubleshoot treatment problems and distinguish process-control readings from results used for permit compliance.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine demand and sample timing",
+    "body": "At the same flow and chlorine feed rate, stronger wastewater can consume more chlorine and leave a lower outlet residual. Chlorine can also continue reacting after collection, so a delayed test may understate the residual present when the sample was taken."
+   },
+   {
+    "heading": "Effective contact time",
+    "body": "A normal outlet residual does not prove that all flow received enough contact time. When a tracer arrives well ahead of the nominal detention time, part of the flow may be short-circuiting through the basin, which can explain higher bacterial indicator counts."
+   },
+   {
+    "heading": "UV sleeve fouling",
+    "body": "Film on quartz sleeves can block UV light from reaching the wastewater even when flow, influent UV transmittance, and lamp power are steady. If intensity recovers after the sleeves are cleaned, that supports fouling as the cause."
+   },
+   {
+    "heading": "Excess sulfite",
+    "body": "Sulfite can consume dissolved oxygen after it has neutralized the chlorine residual. A drop in dissolved oxygen across dechlorination after a feed increase, with final chlorine residual below detection, points to possible overfeed. Verify final residual when adjusting the sulfite dose."
+   },
+   {
+    "heading": "Permit monitoring and records",
+    "body": "Use the monitoring point named in the permit for the reportable result; readings elsewhere may help with process control but do not replace it. Keep a valid exceedance in the compliance record and follow applicable reporting requirements even if a later sample meets the limit."
+   }
+  ],
+  "examTips": [
+   "Distinguish chlorine consumed by demand from chlorine left as residual.",
+   "If bacterial indicator counts rise despite a normal residual, check tracer evidence for short-circuiting.",
+   "In feed-rate calculations, add demand and target residual before multiplying, and round only the final answer."
+  ],
+  "formulaHint": "Chlorine feed (lb/day) = flow (MGD) × [chlorine demand (mg/L) + target residual (mg/L)] × 8.34."
+ },
+ "Sludge Digestion": {
+  "title": "Sludge Digestion",
+  "intro": "Digestion stabilizes waste sludge by breaking down biodegradable solids, making the sludge less likely to putrefy during dewatering and later handling. This module covers how operators interpret digester trends, manage peak oxygen demand, and calculate daily volatile solids loading.",
+  "keyPoints": [
+   {
+    "heading": "Sludge stability and fuel value",
+    "body": "Digestion makes sludge more stable by breaking down biodegradable organic matter. Methane supplies most of the fuel value in anaerobic digester gas, which can fire a boiler to help maintain digester temperature."
+   },
+   {
+    "heading": "Early signs of anaerobic overload",
+    "body": "Rising volatile acids and falling alkalinity after a feed increase indicate that the digester is using up its buffering capacity, even if pH has not dropped. Reducing feed loading while tracking both trends gives methane-forming organisms time to catch up with acid production."
+   },
+   {
+    "heading": "Mixing and stratification",
+    "body": "An average temperature near target can hide differences within the digester. When both temperature and solids concentration vary more by depth while feed and withdrawal remain steady, investigate mixing first."
+   },
+   {
+    "heading": "Aerobic oxygen demand and nitrification",
+    "body": "If dissolved oxygen dips after large feeds despite normal airflow, smaller, more frequent transfers can reduce the peaks in oxygen demand. If dissolved oxygen stays adequate while ammonia falls and nitrate rises, nitrification can explain the accompanying decline in alkalinity and pH."
+   },
+   {
+    "heading": "Supernatant return loading",
+    "body": "Returning ammonia-rich anaerobic digester supernatant in a short burst can raise aeration-basin ammonia and oxygen demand. Metering the same daily return volume over a longer period lowers peak oxygen demand for nitrification without reducing the total daily ammonia load."
+   }
+  ],
+  "examTips": [
+   "Check volatile acids and alkalinity together rather than waiting for pH to fall.",
+   "Distinguish a short-lived load peak from an increase in total daily load.",
+   "Convert the volatile solids percentage to a decimal and round only the final load."
+  ],
+  "formulaHint": "Volatile solids load (lb VS/day) = feed flow (MGD) × total solids (mg/L) × 8.34 × (volatile solids percent ÷ 100)."
+ },
+ "Biosolids Disposal": {
+  "title": "Biosolids Disposal",
+  "intro": "This module covers landfill shipments, land application decisions, and dry-solids calculations. Operators use these concepts to control disposal costs, verify deliveries, and avoid releasing biosolids when records or field conditions do not support the intended use.",
+  "keyPoints": [
+   {
+    "heading": "Dewatering and landfill acceptance",
+    "body": "For the same dry-solids mass, cake with a higher solids percentage contains less water and costs less to dispose of when the landfill bills by the wet ton. If a load is rejected for draining free liquid, improve dewatering and verify that the cake meets the landfill's acceptance criteria before reshipping."
+   },
+   {
+    "heading": "Delivery records",
+    "body": "When an invoice and the plant log disagree, match signed landfill receipts to individual load IDs. This verifies which loads reached the landfill and helps identify missing or duplicate entries."
+   },
+   {
+    "heading": "Evidence for lot release",
+    "body": "If a required result is voided and no valid qualifying result exists for that lot, hold it until a valid result is available. A pathogen reduction result does not demonstrate vector attraction reduction; confirm and document an applicable method separately."
+   },
+   {
+    "heading": "Land application timing",
+    "body": "Meeting Class B pathogen criteria does not remove applicable harvest restrictions, so check the proposed harvest date before releasing the lot. If the field has ponding and active runoff, defer application and reassess after it drains; reducing the application rate does not correct those conditions."
+   },
+   {
+    "heading": "Dry-solids mass",
+    "body": "Multiply liquid volume by density to find the shipment's total weight in pounds. Multiply that weight by the solids fraction to find the pounds of dry solids, and round only the final result as requested."
+   }
+  ],
+  "examTips": [
+   "For wet-ton billing, hold dry-solids mass constant and compare how much water each load carries.",
+   "Check that each required result applies to the lot being released.",
+   "Convert percent solids to a decimal before multiplying: 2.5% = 0.025."
+  ],
+  "formulaHint": "Dry solids (lb) = volume (gal) × density (lb/gal) × (percent solids by weight ÷ 100)."
+ },
+ "Effluent Disposal": {
+  "title": "Effluent Disposal",
+  "intro": "This module covers discharge permits, effluent monitoring, and how treated wastewater affects the receiving river. Operators use these concepts to recognize permit exceedances and distinguish treatment problems from changes in river flow or outfall performance.",
+  "keyPoints": [
+   {
+    "heading": "Permits and reporting",
+    "body": "Before discharging treated effluent to waters of the United States, verify that TCEQ has issued a TPDES discharge permit. TPDES implements federal NPDES permitting in Texas. Submit required effluent monitoring results on the discharge monitoring report (DMR), backed by plant logs and laboratory records."
+   },
+   {
+    "heading": "Evaluate each limit separately",
+    "body": "Compare each TSS average with the permit limit for the same averaging period. Meeting the 30-day limit does not offset exceeding the 7-day limit. If a pH limit applies to every required reading, record a confirmed out-of-range reading as an excursion and follow the permit's reporting terms, even if later readings are within range."
+   },
+   {
+    "heading": "Solids and UV disinfection",
+    "body": "Solids carried over from a secondary clarifier can raise turbidity, lower UV transmittance, and shield microorganisms. Normal lamp output does not rule out poor disinfection; investigate the source of the solids and restore clarification performance."
+   },
+   {
+    "heading": "River flow and dissolved oxygen",
+    "body": "When upstream river flow drops, effluent makes up a larger share of the downstream flow if the discharge rate stays steady. With less dilution, unchanged effluent biochemical oxygen demand (BOD) can have a greater effect on downstream dissolved oxygen."
+   },
+   {
+    "heading": "Outfall flow distribution",
+    "body": "A diffuser spreads effluent across the channel, but restricted ports can shift flow toward other ports without changing the total discharge rate. A persistent plume near one end is a reason to assess flow distribution and check for port restrictions."
+   }
+  ],
+  "examTips": [
+   "Identify the DMR as the reporting document and logs and lab records as supporting documentation.",
+   "Match each result to its own permit limit and averaging period.",
+   "If lamp output is normal but turbidity rises and UV transmittance falls, look upstream for solids carryover."
+  ]
+ },
+ "Math Problems": {
+  "title": "Math Problems",
+  "intro": "This module covers two calculations: the daily BOD5 load entering an aeration system and the nominal detention time in an aeration basin. These calculations tell operators how much BOD5 enters each day and how long wastewater is expected to remain in the basin at a steady flow.",
+  "keyPoints": [
+   {
+    "heading": "Concentration vs. load",
+    "body": "BOD5 concentration in mg/L does not tell you how many pounds enter the system each day. At the same concentration, a higher influent flow brings in a larger daily load."
+   },
+   {
+    "heading": "Calculate daily BOD5 load",
+    "body": "Multiply the influent flow in million gallons per day (MGD) by the BOD5 concentration in mg/L. Multiply that product by 8.34 to get the load in lb/day."
+   },
+   {
+    "heading": "Calculate nominal detention time",
+    "body": "Divide the basin volume at its operating level, in million gallons, by the steady flow in MGD. The million-gallon units cancel, leaving days; multiply by 24 to convert to hours."
+   },
+   {
+    "heading": "Interpret the time estimate",
+    "body": "Nominal detention time is based on basin volume and flow, not on a direct measurement of how long individual portions of wastewater stay in the basin. At a fixed basin volume, higher flow means a shorter nominal detention time."
+   }
+  ],
+  "examTips": [
+   "Check whether the question asks for a load in lb/day or a time in hours.",
+   "For detention time, put basin volume in the numerator and flow in the denominator.",
+   "Keep full precision during the calculation and round only the final answer as directed."
+  ],
+  "formulaHint": "BOD5 load (lb/day) = flow (MGD) × BOD5 concentration (mg/L) × 8.34; nominal detention time (hr) = [operating volume (million gal) ÷ flow (MGD)] × 24 hr/day."
+ }
+}

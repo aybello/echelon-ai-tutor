@@ -71,6 +71,16 @@ export const ORGANIZATION_COMMERCE_ENABLED = true;
 export const ORGANIZATION_COMMERCE_HOLD_MESSAGE =
   "Team checkout is temporarily unavailable. Please contact abello@echeloninstitute.ca for help.";
 
+/**
+ * US team checkout is held until the US state banks are activated and the
+ * US-team fulfilment (stream → US course assignment) is in place. The USD
+ * pricing, region and checkout plumbing exist, but a US-region team order is
+ * refused while this is false, keeping the US catalogue non-purchasable.
+ */
+export const US_TEAM_COMMERCE_ENABLED = false;
+export const US_TEAM_COMMERCE_HOLD_MESSAGE =
+  "US team plans are not open for purchase yet. Contact abello@echeloninstitute.ca to be notified.";
+
 export type CommercialAvailability = {
   key: string;
   questionCount: number;

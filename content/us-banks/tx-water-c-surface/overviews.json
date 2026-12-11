@@ -1,0 +1,242 @@
+{
+ "Rules and regulations": {
+  "title": "Rules and regulations",
+  "intro": "This module covers who sets and enforces drinking water standards in Texas, how systems inform customers, and where to find operator licensing rules. These distinctions help operators identify the requirements that apply to their systems and their licenses.",
+  "keyPoints": [
+   {
+    "heading": "Primary and secondary standards",
+    "body": "EPA sets federal primary drinking water standards, and the Texas Commission on Environmental Quality (TCEQ) enforces them in Texas under primacy. Federal secondary standards are non-enforceable guidelines for aesthetic qualities such as taste, odor, and appearance."
+   },
+   {
+    "heading": "Customer reports and notices",
+    "body": "Community water systems provide customers with a Consumer Confidence Report each year to explain their drinking water quality. Public notification tiers, by contrast, reflect how urgently customers need to learn about a violation or other situation."
+   },
+   {
+    "heading": "Texas rule references",
+    "body": "Use 30 TAC Chapter 290, Subchapter F, to find Texas drinking water standards. In 30 TAC Chapter 30, Subchapter A covers general occupational licensing, while Subchapter K covers public water system operators."
+   },
+   {
+    "heading": "Class C Surface Water experience",
+    "body": "At least half of the qualifying experience for a Class C Surface Water license must be in surface water. Distribution experience may count toward overall qualifying experience, but it does not count toward the surface water share."
+   }
+  ],
+  "examTips": [
+   "Separate standard-setting from enforcement: EPA sets federal primary standards; TCEQ enforces them in Texas.",
+   "Use the timing clue: annual water quality reporting points to the Consumer Confidence Report; urgency points to the public notification tier.",
+   "When checking the surface water share, leave distribution experience out of that share."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "This module covers everyday plant hazards, chemical exposure, and safety around roadside work. It emphasizes which actions protect operators, coworkers, and drivers before a hazard causes harm.",
+  "keyPoints": [
+   {
+    "heading": "Walkways and work zones",
+    "body": "Block access to a slippery walkway before leaving to arrange cleanup. For a lane closure, place warnings where approaching drivers can see them early enough to react. Controls at the work site do not make up for a warning hidden by a bend."
+   },
+   {
+    "heading": "Chemical splashes and product information",
+    "body": "After a chemical splash to the eyes, immediate flushing at an eyewash station takes priority over reporting or looking up instructions. Use the product’s safety data sheet (SDS) to learn its specific exposure hazards and first-aid guidance; delivery and inventory records are not substitutes."
+   },
+   {
+    "heading": "Chlorine alarms",
+    "body": "Treat a chlorine gas alarm as a possible release. Stay clear of the affected area and activate the plant’s emergency response plan rather than entering to investigate."
+   },
+   {
+    "heading": "Hearing protection",
+    "body": "Wear hearing protectors suited to the assessed noise exposure when entering a designated hearing-protection area, even for a brief routine check. Ordinary earbuds and unrelated head protection are not substitutes."
+   },
+   {
+    "heading": "Machine guards",
+    "body": "Restore guards over rotating parts before restarting equipment after maintenance. Running at a lower speed or warning coworkers does not replace the physical barrier."
+   }
+  ],
+  "examTips": [
+   "For a first-action question, choose the action that limits exposure immediately.",
+   "Match hearing protection to the assessed noise exposure.",
+   "Check whether drivers can see the warning before they reach the closure."
+  ]
+ },
+ "General": {
+  "title": "General",
+  "intro": "This module covers waterborne illness, basic water quality measurements, backflow protection, and drinking water reporting. These concepts help operators interpret test results, recognize contamination risks, and explain water quality concerns to customers.",
+  "keyPoints": [
+   {
+    "heading": "Giardia and turbidity",
+    "body": "Giardia duodenalis is a protozoan parasite whose cysts can survive in water and cause infection when swallowed. Raw-water turbidity indicates cloudiness from suspended particles by measuring how much light they scatter."
+   },
+   {
+    "heading": "Alkalinity and hardness",
+    "body": "Alkalinity describes how well water neutralizes added acid and resists a drop in pH. Hardness comes mainly from dissolved calcium and magnesium. Hard water makes soap harder to lather and can leave mineral scale."
+   },
+   {
+    "heading": "Air gaps",
+    "body": "An air gap protects the potable supply from backflow by maintaining the required vertical clearance between the outlet and the receiving tank’s flood-level rim. Clearance above the normal water level or a valve in the line does not provide that physical separation."
+   },
+   {
+    "heading": "Customer reports and taste guidelines",
+    "body": "A community water system provides customers with an annual Consumer Confidence Report summarizing drinking water quality. Federal secondary drinking water standards are non-enforceable guidelines for aesthetic concerns, such as salty taste from chloride."
+   }
+  ],
+  "examTips": [
+   "Match cloudiness to turbidity, resistance to a pH drop to alkalinity, and poor soap lather to hardness.",
+   "Use the flood-level rim, not the normal water level, as the reference for an air gap.",
+   "Distinguish the annual customer report from secondary guidelines that address taste."
+  ]
+ },
+ "Production and treatment": {
+  "title": "Production and treatment",
+  "intro": "This module follows surface water from the intake through filtration and explains what each treatment unit does. Operators use these distinctions to interpret changes such as rising filter head loss and to calculate daily alum feed.",
+  "keyPoints": [
+   {
+    "heading": "Screening and aeration",
+    "body": "A coarse intake screen catches large debris before it reaches the raw-water pumps. Aeration addresses a different problem: contact with air can move dissolved hydrogen sulfide out of the water and reduce its rotten-egg odor."
+   },
+   {
+    "heading": "Rapid mixing and flocculation",
+    "body": "Rapid mixing spreads alum quickly throughout the incoming water so it can act on suspended particles. Flocculation then moves the water gently so small clusters collide and grow without being torn apart by excessive mixing."
+   },
+   {
+    "heading": "Settling and filtration",
+    "body": "A conventional sedimentation basin slows the flow so most well-formed floc settles by gravity and collects near the bottom. Granular filters capture fine suspended particles that escape settling, even when the water leaving the basin looks clear."
+   },
+   {
+    "heading": "Filter head loss",
+    "body": "Solids trapped in the filter bed restrict flow through the spaces between media grains. If filter flow stays constant while head loss rises, the bed is usually offering more resistance as solids accumulate."
+   },
+   {
+    "heading": "Daily alum feed",
+    "body": "The dose in mg/L is a concentration, not a daily feed weight. To find pounds of alum fed per day, multiply the dose by the treated flow in million gallons per day and the conversion factor 8.34."
+   }
+  ],
+  "examTips": [
+   "Distinguish rapid mixing, which spreads alum, from gentle mixing, which grows floc.",
+   "Check whether filter flow is steady before interpreting a rise in head loss.",
+   "Use flow in MGD and dose in mg/L, and round only the final result as directed."
+  ],
+  "formulaHint": "Alum feed (lb/day) = treated flow (MGD) × alum dose (mg/L) × 8.34 [(lb/day)/(MGD × mg/L)]."
+ },
+ "Storage and distribution": {
+  "title": "Storage and distribution",
+  "intro": "This module covers how storage helps maintain pressure and meet short periods of high demand. It also explains how distribution equipment protects water quality, measures customer use, and limits service interruptions.",
+  "keyPoints": [
+   {
+    "heading": "Storage and pressure",
+    "body": "The water surface in an elevated tank provides the head needed to feed its pressure zone by gravity when distribution pumps are off. Usable storage also makes up the shortfall when demand exceeds plant production. The stored supply can be replenished as demand drops."
+   },
+   {
+    "heading": "Tank mixing and turnover",
+    "body": "When a tank inlet is close to its outlet, incoming water can reach the outlet before mixing with older water elsewhere in the tank. This short-circuiting can raise the outlet disinfectant residual even while the residual on the far side remains low."
+   },
+   {
+    "heading": "Overflows and air gaps",
+    "body": "An intact overflow screen helps keep insects out without blocking the discharge of excess water. At a nonpotable tank fill point, an air gap keeps the potable outlet physically separate from the receiving tank by leaving open space above the flood rim."
+   },
+   {
+    "heading": "Main isolation",
+    "body": "Isolation valves allow a section of main to be taken out of service for repair. Valve placement determines whether adjacent mains can stay pressurized while the damaged section is isolated."
+   },
+   {
+    "heading": "Customer metering",
+    "body": "A service meter records the volume delivered through an individual customer connection for billing. A measurement for a larger area does not show how much water one customer used."
+   }
+  ],
+  "examTips": [
+   "Distinguish the head that supports pressure from the stored volume that covers a demand shortfall.",
+   "Match each device to its job: isolate a main section, meter a customer, screen an overflow, or separate potable and nonpotable water.",
+   "If the outlet residual rises but the far-side residual stays low, look for short-circuiting rather than good mixing."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "This module covers how chlorine dose, demand, residual, and contact time relate to disinfection. Operators use these concepts to interpret test results, recognize changes in water quality, and understand how filtration and disinfection work together to meet treatment targets.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "Dose is the amount of chlorine applied, demand is the amount consumed by reactions in the water, and residual is what remains. If dose and contact time stay the same, a lower residual at the same sampling point suggests higher demand."
+   },
+   {
+    "heading": "Free and total chlorine",
+    "body": "A DPD test specified for free chlorine reports the free chlorine remaining at the sampling point. It excludes chlorine bound in chloramines. A total chlorine test accounts for both free and combined chlorine."
+   },
+   {
+    "heading": "CT and effective contact time",
+    "body": "CT is the disinfectant concentration multiplied by the effective contact time for the contact segment. Water temperature and pH can affect the CT needed to achieve a given level of inactivation."
+   },
+   {
+    "heading": "Combined treatment targets",
+    "body": "Conventional surface water treatment must account for at least 3-log removal or inactivation of Giardia and 4-log removal or inactivation of viruses. These are combined targets for filtration and disinfection, not separate targets for each process."
+   },
+   {
+    "heading": "Chlorine gas accumulation",
+    "body": "Chlorine gas is denser than air and can collect in low places. Floor-level sumps are especially prone to accumulation where air movement is limited."
+   }
+  ],
+  "examTips": [
+   "When comparing residuals, check whether dose, contact time, and sampling point stayed the same.",
+   "Check whether the DPD test measures free chlorine or total chlorine.",
+   "Use effective contact time for CT and round only the final calculation result."
+  ],
+  "formulaHint": "Chlorine demand (mg/L) = dose (mg/L) − residual (mg/L); CT (mg·min/L) = disinfectant concentration (mg/L) × effective contact time (min)."
+ },
+ "Lower-class foundations": {
+  "title": "Lower-class foundations",
+  "intro": "This module covers how runoff affects source water, how settling helps protect filters, and how sampling and reporting support drinking water quality. It also explains how pressure drops, storage, and metering affect distribution operations.",
+  "keyPoints": [
+   {
+    "heading": "Runoff and settling",
+    "body": "After heavy rain, surface runoff can carry soil from the watershed into streams that feed a reservoir, increasing raw-water turbidity. In the sedimentation basin, gravity removes settleable floc so less solid material reaches the filters."
+   },
+   {
+    "heading": "Coliform sample integrity",
+    "body": "A chlorine-neutralizing agent in a sterile coliform sample bottle prevents residual chlorine from continuing to inactivate bacteria after collection. Rinsing the bottle can remove the agent and bias the result."
+   },
+   {
+    "heading": "Annual water quality report",
+    "body": "The Consumer Confidence Report is the annual drinking water quality report for customers of a community water system. It is the document to recommend when customers want a summary of their system's water quality."
+   },
+   {
+    "heading": "Backsiphonage",
+    "body": "A submerged hose can create a path from nonpotable water into the potable supply. If supply pressure drops, such as during a main break, backsiphonage can draw water back through the hose."
+   },
+   {
+    "heading": "Storage and measured delivery",
+    "body": "Finished-water storage supplies the shortfall when customer demand briefly exceeds plant production and can refill when production exceeds demand. The change in a zone inlet meter's totalizer shows how much water entered the zone. Pump run time and starts describe equipment operation, not measured delivery."
+   }
+  ],
+  "examTips": [
+   "Trace the path from rainfall to higher turbidity: runoff carries soil into the source water.",
+   "Link a pressure drop and a submerged hose to backsiphonage.",
+   "For measured delivery, use inlet totalizer readings rather than pump logs."
+  ],
+  "formulaHint": "Delivered volume (gal) = ending totalizer reading (gal) − starting totalizer reading (gal)."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers the relationship between plant flow, chemical dose, and the pounds of active chemical applied each day. Operators use this relationship to calculate the daily feed for a given dose or determine the dose from a known feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Identify the quantities",
+    "body": "Flow is expressed in million gallons per day (MGD), dose in milligrams per liter (mg/L), and active chemical feed in pounds per day (lb/day). Dose is a concentration, while feed rate is a mass per unit of time."
+   },
+   {
+    "heading": "Calculate daily feed",
+    "body": "Multiply flow by dose and by 8.34 to find the pounds of active chemical applied per day. At a fixed dose, higher flow requires a higher daily feed."
+   },
+   {
+    "heading": "Calculate dose",
+    "body": "Divide the active chemical feed rate by the product of flow and 8.34. At a fixed feed rate, higher flow gives a lower dose."
+   },
+   {
+    "heading": "Round at the end",
+    "body": "Keep the unrounded values during the calculation. Round the final answer to the number of decimal places requested and include the correct unit."
+   }
+  ],
+  "examTips": [
+   "Use the requested unit to decide whether to solve for feed rate or dose.",
+   "Put parentheses around flow × 8.34 when calculating dose.",
+   "Use the active chemical mass given in the problem."
+  ],
+  "formulaHint": "Active feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34; dose (mg/L) = active feed (lb/day) ÷ [flow (MGD) × 8.34]."
+ }
+}

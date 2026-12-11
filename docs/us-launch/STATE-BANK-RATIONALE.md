@@ -190,3 +190,39 @@ not sold, and locked to learners — see §8.
    stream (Texas-style).
 3. **Product mapping** of shared banks onto individual state pages.
 4. **Human SME review** before anything is activated or sold.
+
+---
+
+## 11. Full course toolset (added after the banks)
+
+Each US bank now carries the same tool set a released course (e.g. OIT) exposes.
+Three of the four study tools already worked generically from the question bank
+(practice quiz, mock exam, flashcards via `UsBankStudyRoute`); the following were
+added so every bank is a complete course, all still **inactive**:
+
+- **Formula sheets** — a generic `/us/formula/:courseKey` page keyed by stream
+  (`shared/usFormulaSheets.ts`, US-customary, worked examples). `formulaPath` set
+  on the 93 inactive banks (active US courses left null to respect the
+  study-utility SSR static-meta gate until activation).
+- **Topic notes** — per-module study overviews in
+  `content/us-banks/<bank>/overviews.json` (generated grounded in each bank's own
+  questions; 1,085 overviews), seeded into the `module_overviews` table by
+  `scripts/push-us-overviews.mjs`. The quiz was already wired to render them
+  ("Read topic notes").
+- **Deep games (5 modes)** — calculation-ladder, build-process,
+  find-calculation-error, evidence-detective, exam-escape-room. The engine
+  (`isDeepCourseSupported`) now accepts `united-states`/`us-state`; all 93 keys are
+  in `deepContentCourseKeys`; packages are built per **stream** from
+  `scripts/game-templates/*.json` by `scripts/build-all-us-games.ts`, receipt-
+  stamped and validated with the repo's own `validateDeepCoursePackage`. Games
+  teach universal process/math, so content is per-stream, not per-state.
+
+**Why per-stream content for formulas and games:** the math and processes are
+universal to the discipline; only the state licensing rules differ (and those
+live in the question bank + the rules module overview). This mirrors the shared
+`abc-*` strategy — reuse canonical content, avoid ~90 near-duplicate hand builds.
+
+Activation steps still required before any of this is user-visible: activate the
+bank, run `push-us-overviews.mjs`, add the bank's static page-meta, and surface
+the formula/games links on the state page. Nothing here is active, priced, or
+on main.

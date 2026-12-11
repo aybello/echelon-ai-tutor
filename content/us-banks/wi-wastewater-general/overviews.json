@@ -1,0 +1,427 @@
+{
+ "Terminology": {
+  "title": "Terminology",
+  "intro": "This module covers common terms for incoming waste, sample types, flow measurement, pump stations, and oxygen readings. Using these terms correctly helps operators label samples and interpret plant readings.",
+  "keyPoints": [
+   {
+    "heading": "Influent and septage",
+    "body": "Plant influent is untreated wastewater entering the treatment plant. Septage is high-strength waste pumped out of septic tanks that a plant may receive from a hauler."
+   },
+   {
+    "heading": "Composite samples",
+    "body": "A grab sample represents a single collection. A composite combines multiple grabs, and a 24-hour composite represents grabs collected over a 24-hour period."
+   },
+   {
+    "heading": "Open-channel flumes",
+    "body": "A flume constricts an open channel so the resulting flow conditions can be used to determine the flow rate. Wastewater passes through the constriction rather than over a crest."
+   },
+   {
+    "heading": "Wet wells",
+    "body": "The wet well is the receiving chamber at a lift station. Incoming wastewater collects there before pumps move it to a higher elevation."
+   },
+   {
+    "heading": "DO, BOD, and TSS",
+    "body": "Dissolved oxygen (DO) measures free oxygen present in the liquid, not oxygen bound in nitrate. Biochemical oxygen demand (BOD) reflects organic strength by measuring how much oxygen is used during a specified test period. Similar total suspended solids (TSS) results do not imply similar BOD."
+   }
+  ],
+  "examTips": [
+   "Use the collection span of the grabs to label a composite sample.",
+   "Look for a channel constriction, rather than a crest, to identify a flume.",
+   "Distinguish oxygen present in the liquid (DO) from oxygen used during a test (BOD)."
+  ]
+ },
+ "Influent sources and conveyance": {
+  "title": "Influent sources and conveyance",
+  "intro": "This module covers how wastewater reaches the treatment plant, where unwanted clearwater comes from, and why sewage is treated before discharge. Recognizing how sewer flow responds to rain and high groundwater helps operators anticipate overloads in the collection system and at the plant.",
+  "keyPoints": [
+   {
+    "heading": "From sewers to treatment",
+    "body": "Early sewers improved sanitation near homes but moved untreated waste into rivers. The 1972 Clean Water Act sought to restore and preserve the chemical, physical, and biological health of the nation's waters. Wastewater treatment destroys pathogens to protect public health and removes pollutants to protect the environment."
+   },
+   {
+    "heading": "Wastewater routes and sources",
+    "body": "Wastewater leaves a building through its building sewer, moves through the collection system, and enters the plant at the headworks. It is treated before discharge to receiving waters. Septage and holding tank waste commonly arrive by truck; roof runoff and groundwater can enter sewers as unwanted clearwater."
+   },
+   {
+    "heading": "Inflow versus infiltration",
+    "body": "Inflow produces a rapid increase in sewer flow during rain and drops off soon after the rain ends. Infiltration occurs as groundwater seeps into sewers, causing a slower rise in flow that persists while groundwater remains high."
+   },
+   {
+    "heading": "Hydraulic overload",
+    "body": "Excess inflow and infiltration can surcharge a sewer main when incoming flow exceeds its capacity. The extra flow reaching the plant can overload aeration basins and clarifiers, washing solids out of the treatment process and into the clarifier effluent."
+   }
+  ],
+  "examTips": [
+   "Use the timing of a flow rise and its duration to distinguish inflow from infiltration.",
+   "Separate trucked waste sources from unwanted clearwater entering sewers.",
+   "Trace flow from the building sewer to the receiving water, with headworks before treatment."
+  ]
+ },
+ "Wastewater characteristics, flow monitoring and sampling": {
+  "title": "Wastewater characteristics, flow monitoring and sampling",
+  "intro": "This module covers how to recognize typical domestic influent, connect unusual wastewater characteristics to likely sources, and convert average flow to million gallons per day. These skills help operators spot discharges that could disrupt treatment and report flow in the correct units.",
+  "keyPoints": [
+   {
+    "heading": "Domestic influent and slug loads",
+    "body": "Fresh domestic influent is usually gray and smells earthy or musty. A slug load is a large pollutant load released over a short time, even from a source that normally discharges steadily. It can upset treatment or pass through to the final effluent."
+   },
+   {
+    "heading": "Dairy pH and brewery BOD",
+    "body": "Dairy wash and rinse water can swing between low and high pH as equipment cleaning alternates between acidic and caustic products. Carbohydrate and protein residues from brewing and equipment washing can raise biochemical oxygen demand (BOD). The typical brewery wastewater range given here is 1,000 to 4,000 mg/L."
+   },
+   {
+    "heading": "Metals and sludge quality",
+    "body": "Low BOD does not mean a metal-finishing discharge is harmless. Dissolved metals can inhibit treatment microorganisms and build up in sludge, limiting or preventing its use on land."
+   },
+   {
+    "heading": "Detergents and restaurant grease",
+    "body": "Surfactants in detergents can cause aeration basin foam and impair solids settling in clarifiers. Regular inspection of restaurant grease traps and interceptors helps keep fats, oils, and grease out of sewer mains, where they can cause blockages."
+   },
+   {
+    "heading": "Average flow conversion",
+    "body": "To convert average gallons per minute to million gallons per day, multiply by 1,440 minutes per day and divide by 1,000,000 gallons per million gallons. Using this conversion, 425 gpm equals 0.612 MGD."
+   }
+  ],
+  "examTips": [
+   "Think about how quickly a pollutant load arrives, not just whether flow is usually steady.",
+   "Do not use low BOD to rule out metal toxicity.",
+   "Track the units in flow conversions and round only the final result."
+  ],
+  "formulaHint": "Average flow (MGD) = average flow (gpm) × 1,440 min/day ÷ 1,000,000 gal per million gal."
+ },
+ "Preliminary and primary treatment": {
+  "title": "Preliminary and primary treatment",
+  "intro": "Preliminary treatment removes bulky debris and grit and can smooth out peaks in incoming flow before wastewater reaches primary treatment. Knowing what each unit does helps operators distinguish the causes of pump clogging and wear and recognize what a primary clarifier removes.",
+  "keyPoints": [
+   {
+    "heading": "Screening and screenings handling",
+    "body": "Mechanically cleaned bar screens catch bulky material such as plastic strips and rags before it can clog downstream pumps. Equipment that washes, dewaters, and bags screenings reduces the need for operators to handle the debris directly."
+   },
+   {
+    "heading": "Grit removal",
+    "body": "Sand and other grit can abrade pump parts even when screens are catching rags. In an aerated grit chamber, air creates a rolling current that keeps lighter material suspended while heavier grit settles. In a side-fed vortex chamber, a downward spiral near the wall carries grit toward the bottom."
+   },
+   {
+    "heading": "Preliminary flow equalization",
+    "body": "An equalization basin temporarily stores part of the incoming wastewater during a flow peak and releases it later. This reduces swings in the flow reaching downstream treatment units."
+   },
+   {
+    "heading": "Primary clarification",
+    "body": "A conventional primary clarifier collects solids that settle to the bottom after wastewater passes through the headworks. Floatable material, such as grease, is skimmed from the surface."
+   },
+   {
+    "heading": "Rectangular channel flow",
+    "body": "Use channel width and water depth to find the cross-sectional area occupied by the flow. Multiply that area by the average velocity to get cubic feet per second, and round only the final result."
+   }
+  ],
+  "examTips": [
+   "Think screening for rag clogs and grit removal for sand-related pump wear.",
+   "Distinguish the air-driven roll in an aerated chamber from the downward spiral near the wall in a vortex chamber.",
+   "Use water depth, not total channel depth, when calculating flow area."
+  ],
+  "formulaHint": "Rectangular channel flow: Q (cfs) = width (ft) × water depth (ft) × average velocity (ft/s)."
+ },
+ "Secondary biological treatment": {
+  "title": "Secondary biological treatment",
+  "intro": "Secondary treatment uses microorganisms to remove organic matter left after primary settling. This module explains where those microorganisms grow, how aeration supports them, and how operators distinguish and track the solids that settle in the final clarifier.",
+  "keyPoints": [
+   {
+    "heading": "Purpose and removal",
+    "body": "Microorganisms consume dissolved and suspended organic matter, producing treated effluent and biological solids. From plant influent to secondary effluent, overall removal can reach 85% to 95% for both biochemical oxygen demand (BOD) and suspended solids."
+   },
+   {
+    "heading": "Suspended and attached growth",
+    "body": "A sequencing batch reactor is an activated sludge process in which microorganisms remain suspended in the wastewater. In a trickling filter, microorganisms grow as a film on the media and consume organic matter as wastewater passes over them."
+   },
+   {
+    "heading": "Aeration and mixing",
+    "body": "The blower supplies compressed air, and submerged diffusers spread it through the mixed liquor. The dispersed air supplies oxygen and helps keep the tank contents mixed."
+   },
+   {
+    "heading": "Return and waste sludge",
+    "body": "Settled biological solids sent from the final clarifier back to the aeration tank are return activated sludge (RAS). Solids withdrawn from the treatment system are waste activated sludge (WAS)."
+   },
+   {
+    "heading": "Sludge blanket depth",
+    "body": "A sludge blanket finder measures the depth of settled sludge directly in the final clarifier. A settling test shows how a sample settles in a separate vessel, not how deep the blanket is in the clarifier."
+   }
+  ],
+  "examTips": [
+   "Apply the 85% to 95% range to overall plant removal, not to the aeration tank alone.",
+   "Classify biological processes by where the microorganisms grow: in suspension or on media.",
+   "Trace the solids to their destination: back to aeration means RAS; out of the treatment system means WAS."
+  ]
+ },
+ "Final clarification and tertiary treatment": {
+  "title": "Final clarification and tertiary treatment",
+  "intro": "Final clarification separates biological solids from water leaving the aeration tank. Operators need to know where the water and solids go, why high flows can cause solids carryover, and how tertiary filtration captures fine particles that remain.",
+  "keyPoints": [
+   {
+    "heading": "Inlet flow and settling",
+    "body": "In a center-fed circular clarifier, the center stilling well slows and spreads the incoming mixed liquor. This lets biological solids settle in the basin while clarified water moves toward the outlet."
+   },
+   {
+    "heading": "Return and waste sludge",
+    "body": "Return activated sludge carries settled solids back to the aeration tank. Waste activated sludge removes settled solids from the biological treatment process and sends them to sludge processing."
+   },
+   {
+    "heading": "Flow surges and carryover",
+    "body": "Biological solids are only slightly denser than water, so they do not settle readily during a flow surge. A wet-weather surge can sweep solids into the effluent before they settle."
+   },
+   {
+    "heading": "Outlet and scum control",
+    "body": "Clarified water passes over the effluent weir into the trough, which carries it out of the basin. The surface scum baffle keeps floating material out of the trough, while the scum beach receives material collected by the skimmer."
+   },
+   {
+    "heading": "Tertiary filtration",
+    "body": "A mixed-media effluent filter treats water after secondary treatment. Its filter bed traps fine suspended particles that remain in the secondary effluent."
+   }
+  ],
+  "examTips": [
+   "Distinguish return sludge from waste sludge by tracing each stream to its destination.",
+   "When a flow surge increases solids carryover, connect it to how slowly biological solids settle.",
+   "Trace outlet water over the weir and into the trough; match floating material control to the scum baffle."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection reduces the number of disease-causing organisms released in treated wastewater, helping protect downstream drinking water sources and recreational users. This module covers UV and chlorine disinfection, chlorine feed and contact time, and removal of excess chlorine before discharge.",
+  "keyPoints": [
+   {
+    "heading": "Downstream protection",
+    "body": "The main public health goal is to reduce the release of disease-causing organisms. Where disinfection is seasonal, its timing can reflect the months when people swim or boat downstream."
+   },
+   {
+    "heading": "UV inactivation",
+    "body": "Ultraviolet light inactivates disease-causing organisms by damaging their ability to reproduce. The key concept is loss of reproductive ability, not physical removal from the effluent."
+   },
+   {
+    "heading": "Chlorine feed",
+    "body": "At a fixed dose per gallon, a flow-proportional sodium hypochlorite pump delivers more solution per minute as effluent flow rises. In gas chlorination equipment, a vacuum draws chlorine gas into the treated wastewater."
+   },
+   {
+    "heading": "Contact and dechlorination",
+    "body": "A chlorine contact tank gives chlorine time to react with the treated wastewater and kill disease-causing organisms. After that contact time, sodium bisulfite can remove excess chlorine. Sodium hypochlorite adds chlorine; it does not remove it."
+   }
+  ],
+  "examTips": [
+   "For UV questions, focus on whether organisms can still reproduce.",
+   "Distinguish dose per gallon from the amount of solution fed per minute.",
+   "Keep full precision until the final chlorine mass result, then round as requested."
+  ],
+  "formulaHint": "Chlorine applied (lb/day) = effluent flow (MGD) × chlorine dose (mg/L) × 8.34."
+ },
+ "Ponds and lagoons": {
+  "title": "Ponds and lagoons",
+  "intro": "Ponds and lagoons use bacteria to break down organic matter in wastewater. Operators need to recognize the different designs and understand how liners, outlet controls, and settling ponds support treatment.",
+  "keyPoints": [
+   {
+    "heading": "Liners and depth control",
+    "body": "A clay or synthetic liner limits wastewater seepage into groundwater. A telescopic valve changes the outlet elevation to control the pond’s operating depth."
+   },
+   {
+    "heading": "Secondary biological treatment",
+    "body": "Earthen ponds arranged in series can provide secondary biological treatment. Long detention gives bacteria time to break down organic matter."
+   },
+   {
+    "heading": "Design and detention",
+    "body": "Non-aerated stabilization ponds are typically less than 10 ft deep, and most systems provide at least 150 days of detention. Mechanically aerated lagoons are usually more than 10 ft deep and can treat wastewater effectively with about 60 days of detention. These figures describe typical designs, not regulatory limits."
+   },
+   {
+    "heading": "Settling after aeration",
+    "body": "Subsurface diffusers mix wastewater in an aerated lagoon. A downstream lagoon without aeration provides calmer conditions so suspended solids can settle before discharge."
+   },
+   {
+    "heading": "Oxygen from algae",
+    "body": "In sunlight, algae use carbon dioxide to make carbohydrates and release oxygen. Bacteria use that oxygen to break down organic matter in the pond."
+   }
+  ],
+  "examTips": [
+   "Match liners with seepage control and telescopic valves with depth control.",
+   "Use aeration, depth, and detention time together to identify the design.",
+   "Distinguish mixing in the aerated lagoon from settling in the quiet downstream lagoon."
+  ]
+ },
+ "Equipment": {
+  "title": "Equipment",
+  "intro": "This module covers how to identify common wastewater pumps by how they move liquid or how they are installed. It also connects pump design to common operating problems and shows how wet well drawdown can be used to estimate pump capacity.",
+  "keyPoints": [
+   {
+    "heading": "Centrifugal and submersible pumps",
+    "body": "The centrifugal pump is the most common pump type in wastewater treatment and moves liquid with an impeller that spins inside a casing. Submersible describes the installation: both the motor and pump are below the liquid surface, so a pump can be both centrifugal and submersible."
+   },
+   {
+    "heading": "Positive displacement pumps",
+    "body": "A piston pump draws in and pushes out sludge as a rigid piston moves back and forth. A self-priming rotary lobe pump uses paired rotors to carry sludge in pockets between the lobes and casing. A peristaltic pump is a small positive displacement pump commonly used for sampling and chemical feed."
+   },
+   {
+    "heading": "Progressive cavity pump wear",
+    "body": "A progressive cavity pump has a spiral-shaped rotor inside a flexible rubber stator. Running dry or handling sludge with excessive grit can shorten its service life."
+   },
+   {
+    "heading": "Airlift pump plugging",
+    "body": "An airlift pump uses compressed air to move return sludge by displacement. Intermittent return flow after the return rate drops points to possible plugging, which is more likely at low return rates."
+   },
+   {
+    "heading": "Wet well drawdown",
+    "body": "With no influent entering a rectangular wet well, the drop in water level represents the volume pumped out when multiplied by the well's length and width. Convert that volume from cubic feet to gallons and divide by the elapsed pumping time in minutes to find the average rate."
+   }
+  ],
+  "examTips": [
+   "Distinguish how a pump moves liquid from where its motor and pump are installed.",
+   "Match the moving part to the pump type: a reciprocating piston, paired lobed rotors, or a spiral rotor in a rubber stator.",
+   "Check that influent is shut off for the drawdown calculation, and round only the final result."
+  ],
+  "formulaHint": "Rectangular wet well with no influent: average pump rate (gpm) = length (ft) × width (ft) × drawdown (ft) × 7.48 gal/ft³ ÷ pumping time (min)."
+ },
+ "Treatment plant and equipment maintenance": {
+  "title": "Treatment plant and equipment maintenance",
+  "intro": "Preventive maintenance helps prevent unexpected breakdowns and keeps wastewater treatment steady. Operators need to know what to inspect, where to find equipment-specific service requirements, and what to check before taking a basin out of service.",
+  "keyPoints": [
+   {
+    "heading": "Follow through on scheduled work",
+    "body": "Equipment labels and work orders identify what needs attention, but they do not show whether the work was done. Record completed tasks and follow up on overdue work to keep the preventive maintenance schedule on track."
+   },
+   {
+    "heading": "Control wet-well buildup upstream",
+    "body": "When grease and grit return after a wet-well cleanout, verify that upstream grease traps and solids interceptors are being maintained. Cleanouts remove material that has already reached the wet well; upstream controls help keep it from reaching the station."
+   },
+   {
+    "heading": "Match service tasks to equipment",
+    "body": "Use the equipment operation and maintenance manuals to confirm the lubricant and service interval for each pump and drive. Match water-seal flushing to the pump, clog checks to the discharge check valve, and temperature checks to the motor."
+   },
+   {
+    "heading": "Assess a planned basin outage",
+    "body": "Before draining an aeration basin, evaluate how emptying it could affect the structure and how taking it offline could affect treatment. Review the plant's WPDES permit to determine whether and how to notify the Wisconsin DNR of the scheduled maintenance."
+   },
+   {
+    "heading": "Check final clarifiers daily",
+    "body": "During the daily walk-through, check the condition of the overflow weirs and the scum collection system. Also look for floating solids and oil leaks, listen for unusual noise, and note unusual vibration."
+   }
+  ],
+  "examTips": [
+   "If work orders already exist but tasks are overdue, look for completion tracking and follow-up.",
+   "When buildup keeps returning, choose source control over another cleanout.",
+   "For a planned basin outage, consider structural effects, treatment impacts, and permit notification."
+  ]
+ },
+ "Biosolids processing and land application": {
+  "title": "Biosolids processing and land application",
+  "intro": "This module focuses on where wastewater sludge comes from and how plants remove water from it. Knowing the source and concentration of sludge helps operators understand why it behaves differently during processing and how much volume goes to storage.",
+  "keyPoints": [
+   {
+    "heading": "Primary and secondary sludge",
+    "body": "Primary sludge settles from raw wastewater before biological treatment. Its particles are generally coarser and denser than secondary solids and tend to settle faster. Secondary sludge is mostly microorganisms, and water held inside their cells makes it harder to dewater."
+   },
+   {
+    "heading": "Return versus wasting",
+    "body": "Returning settled activated sludge sends microorganisms back to aeration. Wasting removes excess biomass from the process so the solids inventory does not keep growing."
+   },
+   {
+    "heading": "Thickening versus dewatering",
+    "body": "Thickening removes some water, raising the solids concentration and reducing the volume sent to storage. Thickened sludge typically contains 3–6% solids, while dewatering removes more water and typically yields cake at 15–30% solids."
+   },
+   {
+    "heading": "Settling versus flotation",
+    "body": "In a circular gravity thickener, solids settle below the center feed well, and bottom scrapers move them toward the outlet. In dissolved air flotation, a drop in pressure creates small bubbles that attach to suspended solids and lift them to the surface for skimming."
+   }
+  ],
+  "examTips": [
+   "Trace the sludge back to its source: raw wastewater settling or biological treatment.",
+   "Distinguish return sludge, which stays in the process, from waste sludge, which leaves it.",
+   "Use the conversion given in the question and round only the final result."
+  ],
+  "formulaHint": "Percent solids = suspended solids (mg/L) ÷ 10,000, using the stated assumption that 10,000 mg/L equals 1% solids."
+ },
+ "Effluent discharge, permitting and reporting": {
+  "title": "Effluent discharge, permitting and reporting",
+  "intro": "This module covers how operators measure final effluent flow, collect representative samples, and enter daily flow on the Discharge Monitoring Report (DMR). Reliable measurements and samples support permit reporting and help operators understand how the discharge can affect the receiving water.",
+  "keyPoints": [
+   {
+    "heading": "Effluent flow and DMR dates",
+    "body": "Measure effluent flow near the end of treatment. A V-notch weir or Parshall flume is a common choice for an open channel. Assign a 24-hour flow total to the date when most of the flow was received, not automatically to the date the totalizer was read."
+   },
+   {
+    "heading": "Representative composite samples",
+    "body": "Locate the intake in a well-mixed channel, 1 to 2 feet below the surface and clear of settled solids. If each programmed aliquot is collected but the bottle falls short of the half-full target, a larger aliquot adds volume without changing the sample count when daily flow and the gallon interval stay the same."
+   },
+   {
+    "heading": "Refrigeration and sampler logs",
+    "body": "Keep refrigerated composite samples below 42.8°F without letting them freeze. Record the temperature at the sampler along with the sample ID, start and collection dates and times, operator initials, and comments."
+   },
+   {
+    "heading": "BOD holding time",
+    "body": "For a 24-hour composite sample, the 48-hour biochemical oxygen demand (BOD) holding period starts when the final aliquot is collected. The lab certified for the test must analyze the sample within that window, which does not start at lab receipt."
+   },
+   {
+    "heading": "Receiving-water oxygen",
+    "body": "Effluent with a high oxygen demand can lower dissolved oxygen downstream. That leaves less oxygen available to fish and other aquatic life."
+   }
+  ],
+  "examTips": [
+   "Separate the DMR reporting date from the date the totalizer was read.",
+   "Count the BOD holding time from the final aliquot, not the first.",
+   "Check whether the question asks for more volume per aliquot or more aliquots."
+  ],
+  "formulaHint": "Daily flow (MGD) = 24-hour discharge total (gal) ÷ 1,000,000; 672,000 gal over 24 hours equals 0.672 MGD."
+ },
+ "Safety and plant management": {
+  "title": "Safety and plant management",
+  "intro": "This module covers wastewater exposure, hazardous gases, equipment isolation, confined-space entry, and Wisconsin public employee safety rules. Operators need to recognize these hazards and know which protections and plant procedures apply to their work.",
+  "keyPoints": [
+   {
+    "heading": "Wastewater exposure and eye protection",
+    "body": "Wastewater exposure can cause illnesses such as giardiasis. Chemical splash goggles are personal protective equipment because the operator wears them to protect the eyes, unlike safeguards installed at the worksite."
+   },
+   {
+    "heading": "Engine exhaust and digester gas",
+    "body": "Fuel-powered engine exhaust can contain carbon monoxide, which can accumulate in poorly ventilated areas. Methane from anaerobic digestion poses a different hazard: it can form an explosive mixture with air that a spark can ignite."
+   },
+   {
+    "heading": "Lockout/tagout and energy isolation",
+    "body": "Stopping equipment at a control panel does not isolate it from its power source. Lockout/tagout addresses the risk of unexpected startup during maintenance."
+   },
+   {
+    "heading": "Confined-space entry",
+    "body": "Operators need to recognize spaces the plant has designated as confined spaces. The plant's confined-space entry procedures govern whether entry is permitted, even for an inspection."
+   },
+   {
+    "heading": "Wisconsin public employee safety",
+    "body": "Wisconsin municipal wastewater plants are public employers covered by SPS 332, Public Employee Safety and Health. For exam purposes, distinguish that standard from 29 CFR Part 1910, which the guide identifies for non-public employers."
+   }
+  ],
+  "examTips": [
+   "Match the gas to its source: carbon monoxide to engine exhaust, methane to anaerobic digestion.",
+   "Distinguish a stop command from actual energy isolation.",
+   "Check whether the employer is public or non-public before choosing a safety standard."
+  ]
+ },
+ "Calculations": {
+  "title": "Calculations",
+  "intro": "This module covers two composite sampling calculations: how many gallons of wastewater pass between sampling triggers and how much sample to collect at each trigger. Keeping those quantities separate helps operators set the sampler to collect the intended number of portions and total sample volume.",
+  "keyPoints": [
+   {
+    "heading": "Flow between triggers",
+    "body": "A flow-proportional sampler triggers after a set volume of wastewater passes, not after a fixed amount of time. Divide the daily wastewater flow by the desired number of portions per day to find the trigger interval in gallons."
+   },
+   {
+    "heading": "Volume per portion",
+    "body": "For a composite made of equal portions, divide the target composite volume by the total number of portions. If the target volume is given in milliliters, the result is in milliliters per portion."
+   },
+   {
+    "heading": "Match the sampling periods",
+    "body": "Use a portion count that covers the same period as the volume in the numerator. For example, a daily flow in gal/day pairs with a portion count in portions/day."
+   },
+   {
+    "heading": "Check units and rounding",
+    "body": "Gallons per portion describe wastewater passing the sampler, while milliliters per portion describe sample collected. Keep full precision until the final result, then round as directed."
+   }
+  ],
+  "examTips": [
+   "Decide whether the question asks for wastewater flow or collected sample volume.",
+   "Check that the volume and portion count cover the same period.",
+   "Multiply your unrounded result by the portion count to check the starting volume."
+  ],
+  "formulaHint": "Trigger interval (gal/portion) = daily flow (gal/day) ÷ portions/day; collected volume (mL/portion) = target composite volume (mL) ÷ total portions."
+ }
+}

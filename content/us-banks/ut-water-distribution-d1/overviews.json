@@ -1,0 +1,176 @@
+{
+ "Math": {
+  "title": "Math",
+  "intro": "This module covers flow conversions, the relationship between water pressure and head, and how pipe diameter affects water velocity. These relationships help operators compare flow rates reported in different units and interpret pressure and velocity in a distribution system.",
+  "keyPoints": [
+   {
+    "heading": "Flow conversion factor",
+    "body": "A day contains 1,440 minutes. Dividing 1,000,000 gallons by 1,440 minutes gives about 694.4 gallons per minute (gpm) for each million gallons per day (MGD)."
+   },
+   {
+    "heading": "Conversion direction",
+    "body": "Using 694.4 gpm per MGD, multiply by 694.4 to convert MGD to gpm and divide by 694.4 to convert gpm to MGD. Keep the intermediate digits and round the final answer to the requested precision."
+   },
+   {
+    "heading": "Pressure and water head",
+    "body": "In standing water, pressure increases by about 0.433 psi for each foot of depth. In the reverse conversion, 1 psi corresponds to about 2.31 feet of water head."
+   },
+   {
+    "heading": "Diameter and velocity",
+    "body": "At the same flow rate, velocity in a full pipe is inversely proportional to its cross-sectional area. Area changes with the square of diameter, so doubling the diameter reduces velocity to one-fourth, while halving the diameter makes velocity four times as high."
+   }
+  ],
+  "examTips": [
+   "Write the conversion factor so the starting flow unit cancels.",
+   "Check whether the answer calls for psi or feet of water head.",
+   "Square the diameter ratio before calculating the velocity change."
+  ],
+  "formulaHint": "Flow: gpm = MGD × 694.4, MGD = gpm ÷ 694.4; head and pressure: psi ≈ 0.433 × head (ft), head (ft) ≈ 2.31 × psi; same flow in full pipes: v₂ = v₁ × (D₁/D₂)², with velocities in ft/s and diameters in matching units."
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "This module covers service connections, main fittings, pressure zones, and flushing. Operators use these concepts to identify what each component does, understand how elevation affects pressure, and estimate how much water a flush discharges.",
+  "keyPoints": [
+   {
+    "heading": "Service lines and curb stops",
+    "body": "The service line carries water from the distribution main to the customer's meter or property line. The curb stop is a valve on that line that can shut off the customer's supply without shutting down the main."
+   },
+   {
+    "heading": "High-point vents and low-point outlets",
+    "body": "Air release valves vent trapped air at high points, where it can restrict flow. Blowoffs at low points and dead ends provide an outlet for draining water and flushing out sediment."
+   },
+   {
+    "heading": "Pressure zones and tank elevation",
+    "body": "Pressure zones keep pressure usable across different ground elevations by limiting excessive pressure at lower elevations while maintaining enough pressure higher up. In a tank-fed zone, the difference between the tank's water surface and the customer's elevation determines static pressure; pipe size affects flow, not static head."
+   },
+   {
+    "heading": "Flushing after repairs",
+    "body": "Repair work can introduce sediment and debris into a main. Flushing carries that material out before the main returns to normal use; it does not verify joint integrity or adjust pH."
+   },
+   {
+    "heading": "Flush volume",
+    "body": "For a full pipe, multiply its cross-sectional area by the water velocity to find the flow rate in cubic feet per second. Convert that rate to gallons per minute and multiply by the flushing time in minutes. A 6-inch main flushed at 2.5 ft/s for 15 minutes discharges about 3,303 gal."
+   }
+  ],
+  "examTips": [
+   "Match the fitting to the job: vent air at high points; drain or flush at low points and dead ends.",
+   "For static pressure in a tank-fed zone, compare water surface elevation with customer elevation.",
+   "Convert pipe diameter from inches to feet before squaring it, and round only the final volume."
+  ],
+  "formulaHint": "Full-pipe area (ft²) = 0.785 × diameter (ft)²; flow (gpm) = area (ft²) × velocity (ft/s) × 7.48 gal/ft³ × 60 s/min; volume (gal) = flow (gpm) × time (min)."
+ },
+ "Pumps": {
+  "title": "Pumps",
+  "intro": "This module covers centrifugal pump performance, motor protection, booster stations, and water horsepower. These concepts help operators recognize conditions that can overheat a motor and understand how booster stations support delivery to higher or more distant service areas.",
+  "keyPoints": [
+   {
+    "heading": "Pump Curve and Shutoff Head",
+    "body": "Shutoff head is the maximum head a centrifugal pump produces while running at zero flow with its discharge closed. Far to the right of the best efficiency point, flow is higher and head is lower, but the motor may draw more power and become overloaded."
+   },
+   {
+    "heading": "Motor Switching and Overheating",
+    "body": "A motor starter switches power to the motor and provides overload protection. A motor that is too small for its pump can draw more current than it is rated for, heating the windings. In a three-phase motor, unbalanced supply voltage causes unequal winding currents, which can lead to overheating and shorten motor life."
+   },
+   {
+    "heading": "Booster Stations and Bypasses",
+    "body": "A booster station adds head to help deliver water to higher elevations or more distant service areas. A bypass provides another flow path so water can keep moving when a pump is out of service."
+   },
+   {
+    "heading": "Water Horsepower",
+    "body": "Water horsepower is the power imparted to the water, not the power drawn by the motor. Use the flow in gallons per minute and the total dynamic head in feet to calculate it."
+   }
+  ],
+  "examTips": [
+   "For shutoff head, picture a running pump with zero discharge flow.",
+   "Do not assume lower head means lower motor power draw.",
+   "Keep full precision until the final horsepower result, then round as requested."
+  ],
+  "formulaHint": "Water horsepower (hp) = flow (gpm) × total dynamic head (ft) ÷ 3,960."
+ },
+ "Chemical feed": {
+  "title": "Chemical feed",
+  "intro": "This module covers how chlorine reacts in water and how operators calculate and verify chemical feed rates. Knowing the difference between dose, demand, and residual helps operators interpret readings before changing the feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Free and combined chlorine",
+    "body": "Free chlorine consists of hypochlorous acid and hypochlorite ion. Combined chlorine includes chloramines, which disinfect more slowly than free chlorine."
+   },
+   {
+    "heading": "Demand and breakpoint",
+    "body": "Chlorine demand is the amount consumed by reactions with organic and inorganic substances in the water. At breakpoint, the demand has been met, so adding more chlorine increases the free chlorine residual."
+   },
+   {
+    "heading": "Unexpected residual readings",
+    "body": "A lower residual at a tap than at the plant may reflect a meter problem, a sampling problem, or an actual loss of chlorine in the distribution system. Verify the meter and resample at the tap before changing the dose."
+   },
+   {
+    "heading": "Metering and calibration",
+    "body": "A metering pump delivers chemical at a measured, adjustable rate. Calibration verifies actual output because wear, line conditions, and settings can affect delivery. It does not replace residual testing."
+   },
+   {
+    "heading": "From dose to feed rate",
+    "body": "A dose in mg/L describes how much chemical is needed per volume of water. Multiply the dose by the flow in million gallons per day and the conversion factor 8.34 to get the required feed rate in pounds per day."
+   }
+  ],
+  "examTips": [
+   "Distinguish the dose added, the demand consumed, and the residual remaining.",
+   "Verify an unexpected reading before choosing a dose change.",
+   "Keep intermediate values unrounded and round only the final feed rate."
+  ],
+  "formulaHint": "Chemical feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34."
+ },
+ "Safety and security": {
+  "title": "Safety and security",
+  "intro": "This module covers chemical exposure, trench stability after rain, and hazardous energy around pumps. Recognizing these hazards helps operators choose protections that prevent poisoning, cave-ins, electric shock, and unexpected equipment startup.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine gas and ventilation",
+    "body": "Chlorine gas can injure the lungs and eyes even at low concentrations. It is not flammable; the main concern is inhalation. Ventilation limits the buildup of vapors and gases around chemical feeders and containers."
+   },
+   {
+    "heading": "Chemical information and protection",
+    "body": "A Safety Data Sheet (SDS) describes a product’s hazards, safe handling, and recommended protective equipment. When handling concentrated chemicals, use gloves and goggles that resist the chemical and protect against splashes."
+   },
+   {
+    "heading": "Trench stability after rain",
+    "body": "Rain can saturate soil and reduce its strength, increasing the risk of a trench wall collapsing. A trench that appeared stable when dug may be less stable after overnight rain."
+   },
+   {
+    "heading": "Pump energy isolation",
+    "body": "An energized pump motor can cause electric shock. Lockout-tagout prevents energy from being restored and the pump from starting unexpectedly during repair. Testing verifies that the equipment is de-energized; a stopped pump is not necessarily de-energized."
+   }
+  ],
+  "examTips": [
+   "Distinguish what each chemical safeguard does: the SDS informs, ventilation limits buildup, and gloves and goggles protect against splashes.",
+   "When a trench has been exposed to rain, look first for weakened soil and cave-in risk.",
+   "In pump repair questions, connect lockout-tagout with preventing restart and testing with confirming that power is off."
+  ]
+ },
+ "Rules": {
+  "title": "Rules",
+  "intro": "This module covers how Utah’s drinking water operator certification exam is organized and where Distribution Grade I (D1) fits in the certification system. Knowing the exam format and topic weights helps you plan your study time.",
+  "keyPoints": [
+   {
+    "heading": "Exam format and passing score",
+    "body": "The proctored exam has 100 multiple-choice questions and a three-hour time limit. A score of at least 70% is required to pass."
+   },
+   {
+    "heading": "Distribution grades",
+    "body": "Utah’s distribution discipline includes Small System (SS) and Distribution Grades I through IV (D1 through D4). Codes T1 through T4 refer to treatment grades, not distribution grades."
+   },
+   {
+    "heading": "Exam categories",
+    "body": "The six categories are Math, Operation and Maintenance, Pumps, Chemical Feed, Rules, and Safety and Security. Treatment and Sampling are not listed as separate exam categories."
+   },
+   {
+    "heading": "D1 topic weights",
+    "body": "Operation and Maintenance has the largest share of the D1 exam at 22 questions, followed by Rules at 19 and Safety and Security at 16. Math and Chemical Feed each account for 15 questions."
+   }
+  ],
+  "examTips": [
+   "Practice with a timed 100-question set to build a steady pace.",
+   "Use the D1 outline to prioritize Operation and Maintenance and Rules without skipping smaller categories.",
+   "Review distribution grade codes separately from treatment grade codes."
+  ]
+ }
+}

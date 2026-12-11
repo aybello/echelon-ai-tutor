@@ -1,0 +1,130 @@
+{
+ "Network components": {
+  "title": "Network components",
+  "intro": "This module covers how mains carry finished water, how network layouts affect service, and how to calculate flow velocity. Operators use these concepts to anticipate service interruptions and recognize where slow-moving water can lead to quality complaints.",
+  "keyPoints": [
+   {
+    "heading": "Transmission and distribution mains",
+    "body": "Transmission mains move large volumes of finished water from a plant or source to storage or to the distribution grid, usually with few or no direct customer connections. Distribution mains are typically smaller and run along streets, feeding customer service lines and hydrants."
+   },
+   {
+    "heading": "Branched and looped layouts",
+    "body": "A branch has only one supply path, so a break cuts off downstream customers unless another connection or storage can supply them. In a looped grid, flow can split between paths, and an alternate route can maintain service around a break. Looping does not generate pressure or eliminate the need to pump to higher elevations."
+   },
+   {
+    "heading": "Dead ends and water quality",
+    "body": "A dead-end main has no connection at its far end and receives water from only one direction, limiting the paths available for fire flow. When demand is low, water stays in the main longer, disinfectant residual can decline, and solids can settle. This can lead to taste, odor, or discoloration complaints."
+   },
+   {
+    "heading": "Dead-end flushing fixtures",
+    "body": "A hydrant or blow-off at the end of a main provides an outlet for flushing. It allows crews to remove older water and settled sediment from a section that otherwise sees little flow."
+   },
+   {
+    "heading": "Pipe velocity",
+    "body": "Average velocity is the volumetric flow rate divided by the pipe’s cross-sectional area. To get velocity in ft/s, convert flow from gpm to cfs and use the diameter in feet to calculate area in square feet."
+   }
+  ],
+  "examTips": [
+   "Distinguish mains by what they supply: bulk-water destinations or street-level connections.",
+   "Trace supply paths around a break to check whether downstream customers can still receive water.",
+   "Convert flow and diameter before calculating velocity, and round only the final result."
+  ],
+  "formulaHint": "Velocity (ft/s) = Q (cfs) ÷ A (ft²); Q (cfs) = Q (gpm) ÷ 448.8; A (ft²) = 0.785 × [D (ft)]²."
+ },
+ "Hydraulics": {
+  "title": "Hydraulics",
+  "intro": "This module explains how elevation and water use affect pressure in a distribution system. Operators use these relationships to interpret gauge readings and understand why pressure varies across a service area.",
+  "keyPoints": [
+   {
+    "heading": "Static Pressure",
+    "body": "Static pressure is measured when water is not moving. It depends mainly on the vertical distance below the water surface that sets the pressure and does not include friction loss from flow."
+   },
+   {
+    "heading": "Residual Pressure",
+    "body": "Residual pressure is the pressure that remains while water is flowing. In a hydrant flow test, it is read at a nearby closed hydrant, not at the hydrant discharging water."
+   },
+   {
+    "heading": "Head and Elevation",
+    "body": "Pressure head expresses pressure as an equivalent height of water. With no flow, each foot of elevation gain lowers pressure by about 0.433 psi. Within a zone, lower locations usually have higher pressure because they sit beneath a taller water column."
+   },
+   {
+    "heading": "Friction Loss",
+    "body": "Moving water loses head to friction in the main. Pressure at a point is usually lower during heavy demand than it is at the same point under no-flow conditions."
+   },
+   {
+    "heading": "Pressure Zones",
+    "body": "Large elevation differences can leave low areas with excessive pressure and high areas with too little. Dividing a service area into pressure zones helps keep pressures in a workable range."
+   }
+  ],
+  "examTips": [
+   "Identify whether the water is still or flowing before choosing static or residual pressure.",
+   "When the water surface stays fixed, an elevation gain means a pressure drop.",
+   "Check the conversion direction: 65 psi × 2.31 ft/psi = 150.15 ft of head. Round only the final result."
+  ],
+  "formulaHint": "Pressure head (ft) = pressure (psi) × 2.31 ft/psi; with no flow, pressure change (psi) ≈ −0.433 psi/ft × elevation change (ft)."
+ },
+ "Storage": {
+  "title": "Storage",
+  "intro": "Distribution tanks balance changes in demand, help stabilize pressure, and hold water for fires and service interruptions. Operators need to distinguish the volume available for daily use from reserves and water that cannot be delivered at usable pressure.",
+  "keyPoints": [
+   {
+    "heading": "Equalizing storage",
+    "body": "Equalizing storage supplies the difference when demand exceeds the supply rate and refills when demand drops. By covering peak-hour demand above the pumping rate, a tank can allow a pump station to be sized for maximum-day demand rather than peak-hour demand."
+   },
+   {
+    "heading": "Operating volume",
+    "body": "The operating volume lies between the normal high and low water levels and is the first volume used when demand exceeds supply. Fire and emergency reserves sit below this band and are not intended for routine cycling."
+   },
+   {
+    "heading": "Fire and emergency reserves",
+    "body": "Fire reserve is based on the required fire flow and how long it must be sustained. Emergency storage covers service interruptions such as a source outage or a major water main failure."
+   },
+   {
+    "heading": "Floating tanks and pressure",
+    "body": "A floating tank is open to the distribution system, so its water surface elevation sets the hydraulic grade near the tank. As the tank fills and drains, it helps limit pressure changes in the zone it serves."
+   },
+   {
+    "heading": "Dead storage",
+    "body": "Water below the level needed to deliver it at usable pressure is dead storage. It is physically in the tank but does not count toward usable volume."
+   }
+  ],
+  "examTips": [
+   "Match daily demand swings to equalizing storage, outages to emergency storage, and firefighting to fire reserve.",
+   "Use the normal high and low levels to identify the operating band; exclude dead storage from usable volume.",
+   "Convert hours to minutes before multiplying by a flow in gpm, and round only the final result."
+  ],
+  "formulaHint": "Fire reserve (gal) = fire flow (gpm) × duration (hr) × 60 min/hr."
+ },
+ "Water quality and monitoring": {
+  "title": "Water quality and monitoring",
+  "intro": "This module explains why disinfectant residual matters, how free chlorine and chloramine differ, and why residual changes as water travels through the system. Operators need to recognize what affects a field reading and distinguish a measured residual from the dose applied during treatment.",
+  "keyPoints": [
+   {
+    "heading": "Protection after treatment",
+    "body": "A disinfectant residual continues to limit microbial regrowth after water leaves the plant. It provides some protection if a small amount of contamination enters the system, but it does not fix leaks or remove sediment."
+   },
+   {
+    "heading": "Free chlorine and chloramine",
+    "body": "Free chlorine consists mainly of hypochlorous acid and hypochlorite ion. Chloramine forms when chlorine reacts with ammonia. It disinfects more slowly than free chlorine but generally lasts longer in the distribution system."
+   },
+   {
+    "heading": "Why residual declines",
+    "body": "Reactions with pipe walls, deposits, biofilm, and organic matter consume disinfectant. Residual also decays over time, and warmer water generally speeds chlorine decay."
+   },
+   {
+    "heading": "Prompt field measurement",
+    "body": "A residual can change soon after the sample is collected. A prompt colorimeter reading better reflects the residual at the sampling point."
+   },
+   {
+    "heading": "Chlorine feed rate",
+    "body": "Use the applied dose, not the measured residual, to calculate pounds of chlorine fed per day. At 1.5 million gallons per day and a dose of 2.0 mg/L, the calculated feed rate is 25.02 lb/day."
+   }
+  ],
+  "examTips": [
+   "Distinguish faster disinfection from longer persistence when comparing free chlorine and chloramine.",
+   "Account for water temperature and pipe reactions when explaining a lower residual.",
+   "Use flow in MGD and applied dose in mg/L, and round only the final result."
+  ],
+  "formulaHint": "Chlorine feed rate (lb/day) = flow (MGD) × applied dose (mg/L) × 8.34."
+ }
+}
