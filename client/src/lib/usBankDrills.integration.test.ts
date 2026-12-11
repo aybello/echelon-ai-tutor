@@ -48,6 +48,29 @@ describe("US bank-driven classic drills", () => {
     expect(new Set(examples.map(e => e.id)).size).toBe(examples.length);
   });
 
+  it.runIf(available.length > 0)("splits a shared bank into difficulty tiers so higher classes differ", () => {
+    const bank = available[0];
+    const dir = resolve(REPO_ROOT, "content/us-banks", bank, "questions");
+    const file = readdirSync(dir).find(f => f.endsWith(".json"))!;
+    const raw = JSON.parse(readFileSync(resolve(dir, file), "utf8"));
+    const arr: any[] = Array.isArray(raw) ? raw : (raw.questions ?? []);
+    // Keep the difficulty tag (the live page filters on it before adapting).
+    const db = arr.map((q) => ({
+      question: q.question, options: q.options, correctIndex: q.correctIndex,
+      explanation: q.explanation, difficulty: String(q.difficulty ?? "").toLowerCase(),
+    }));
+    const tier = (d: string) => adaptCourseQuestionsToInteractiveDrills(db.filter(q => q.difficulty === d)).examples.length;
+    const all = adaptCourseQuestionsToInteractiveDrills(db).examples.length;
+    const easy = tier("easy"), medium = tier("medium"), hard = tier("hard");
+    // Each tier is a strict subset of "all", and the tiers together are bounded by it.
+    expect(all).toBeGreaterThan(0);
+    expect(easy).toBeLessThan(all);
+    expect(hard).toBeLessThan(all);
+    expect(easy + medium + hard).toBeLessThanOrEqual(all);
+    // A Hard deck is genuinely different from (and smaller than) the Easy deck.
+    expect(hard).not.toBe(easy);
+  });
+
   it("does not fabricate an answer key from a correctAnswer text field", () => {
     // A question with a conflicting text `correctAnswer` and a numeric
     // correctIndex (the raw file shape) must be rejected, not misread.

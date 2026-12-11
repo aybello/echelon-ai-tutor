@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { statePracticeBank, PA_PRACTICE_MOCK, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
@@ -52,9 +52,21 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     accentColor="#0369A1"
   />;
 }
+/** Difficulty bands the learner can target. A higher-class operator focuses on
+ * Medium/Hard; an entry learner on Easy/Medium. The system has no per-class
+ * signal (banks span the whole class ladder), so the learner picks the band. */
+type GamesDifficulty = "all" | "easy" | "medium" | "hard";
+const GAMES_DIFFICULTY_TABS: { id: GamesDifficulty; label: string }[] = [
+  { id: "all", label: "All levels" },
+  { id: "easy", label: "Easy" },
+  { id: "medium", label: "Medium" },
+  { id: "hard", label: "Hard" },
+];
+
 function UsBankGames({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
+  const [difficulty, setDifficulty] = useState<GamesDifficulty>("all");
   usePageMeta({
     title: `${course.displayName} Interactive Drills`,
     description: `Quick interactive drills built from the ${bank.stateName} practice bank. Independent preparation, not an official exam.`,
@@ -63,11 +75,20 @@ function UsBankGames({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const { questions, isLoading, dbUnavailable } = useQuestionBank(courseKey, "full", "practice");
   // The classic drills (Rapid Swipe, Tap-the-Flaw, Odd-One-Out, Cause-Effect,
   // Before/After) are generated client-side from this bank's own questions via
-  // the shared adapter — no trusted interactive-engine content is loaded.
-  const examples = useMemo(
-    () => adaptCourseQuestionsToInteractiveDrills(questions).examples,
-    [questions],
-  );
+  // the shared adapter — no trusted interactive-engine content is loaded. We
+  // filter by the question's own difficulty tag BEFORE adapting, so a learner
+  // preparing for a higher class can drill harder items than an entry learner.
+  const byTier = useMemo(() => {
+    const build = (qs: typeof questions) => adaptCourseQuestionsToInteractiveDrills(qs).examples;
+    const at = (d: GamesDifficulty) => questions.filter(q => (q.difficulty ?? "").toLowerCase() === d);
+    return {
+      all: build(questions),
+      easy: build(at("easy")),
+      medium: build(at("medium")),
+      hard: build(at("hard")),
+    } as Record<GamesDifficulty, ReturnType<typeof build>>;
+  }, [questions]);
+  const examples = byTier[difficulty];
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
   return (
@@ -79,19 +100,45 @@ function UsBankGames({ courseKey }: { courseKey: StatePracticeCourseKey }) {
             <a href={course.flashcardPath ?? course.quizPath} style={{ color: "#0369A1" }}>Flashcards</a>
             <a href={course.mockExamPath} style={{ color: "#0369A1" }}>Mock exam</a>
           </nav>
-          <header style={{ marginBottom: 20 }}>
+          <header style={{ marginBottom: 16 }}>
             <p style={{ textTransform: "uppercase", letterSpacing: "0.08em", fontSize: 12, color: "#0369A1", fontWeight: 800, margin: 0 }}>Interactive drills</p>
             <h1 style={{ fontSize: 26, margin: "6px 0 8px", color: "#0F172A" }}>{course.displayName}</h1>
             <p style={{ color: "#475569", margin: 0, fontSize: 15 }}>
-              Fast, low-stakes reps built from your {bank.stateName} practice bank. Choose an activity and go.
+              Fast, low-stakes reps built from your {bank.stateName} practice bank. Preparing for a higher class? Focus on Medium and Hard.
             </p>
           </header>
+          <div role="group" aria-label="Difficulty" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
+            {GAMES_DIFFICULTY_TABS.map(tab => {
+              const count = byTier[tab.id].length;
+              const active = tab.id === difficulty;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setDifficulty(tab.id)}
+                  aria-pressed={active}
+                  disabled={count === 0}
+                  style={{
+                    border: `1.5px solid ${active ? "#0369A1" : "#CBD5E1"}`,
+                    background: active ? "#0369A1" : count === 0 ? "#F1F5F9" : "#fff",
+                    color: active ? "#fff" : count === 0 ? "#94A3B8" : "#0F172A",
+                    borderRadius: 999, padding: "7px 14px", fontSize: 14, fontWeight: 700,
+                    cursor: count === 0 ? "not-allowed" : "pointer", fontFamily: "inherit",
+                  }}
+                >
+                  {tab.label} <span style={{ fontWeight: 500, opacity: 0.8 }}>({count})</span>
+                </button>
+              );
+            })}
+          </div>
           {examples.length === 0 ? (
             <p role="status" style={{ padding: 24, background: "#F1F5F9", borderRadius: 12, color: "#475569" }}>
-              Interactive drills are not available for this course yet. Try the practice questions or flashcards.
+              {difficulty === "all"
+                ? "Interactive drills are not available for this course yet. Try the practice questions or flashcards."
+                : `No ${difficulty} drills in this bank — pick another level above.`}
             </p>
           ) : (
-            <InteractiveDrill examples={examples} />
+            <InteractiveDrill key={difficulty} examples={examples} />
           )}
         </main>
       </PurchaseGate>
