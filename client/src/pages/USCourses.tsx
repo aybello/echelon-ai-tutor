@@ -1,7 +1,7 @@
 import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
-import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, usCourseHref } from "@/lib/stateConfig";
+import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, usCourseHref } from "@/lib/stateConfig";
 
 export default function USCourses() {
   const search = useSearch();
@@ -12,6 +12,8 @@ export default function USCourses() {
   const stream = US_STREAMS.find(item => item.key === query.get("stream"));
   const invalidState = !!requestedState && !state;
   const courses = invalidState ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
+  const practiceCourses = invalidState ? [] : independentUSPracticeCourses(state, stream?.key)
+    .filter(course => !courses.some(matched => matched.courseKey === course.courseKey));
   const texasClassD = state?.code === "TX" ? courses.find(course => course.courseKey === "us-texas-class-d-water") : undefined;
   const streamCourses = courses.filter(course => course.courseKey !== "us-texas-class-d-water");
   const statePrograms = state ? state.programs.filter(program => !stream || program.stream === stream.key) : [];
@@ -74,6 +76,15 @@ export default function USCourses() {
           </div>
         </article>)}</div>
       </section>)}
+      {practiceCourses.length > 0 && <section className="us-course-section" data-independent-practice>
+        <h2>{state ? `${state.name} practice banks` : "State and multi-state practice banks"}</h2>
+        <p>Try 15 original practice questions. These banks are not official exam blueprints. Full course passes are not on sale.</p>
+        <div className="us-card-grid">{practiceCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
+          <span className="us-badge">Independent practice · free preview</span>
+          <h3>{course.displayName}</h3>
+          <div className="us-actions"><Link href={usCourseHref(course, "practice", state?.code)!} className="us-action">Practice Quiz</Link></div>
+        </article>)}</div>
+      </section>}
       <section className="us-notice"><h2>Need a state-specific course?</h2><p>Our dedicated US Class I courses cover standardized exam content in US customary units. Texas Class D Water preparation is listed separately for Texas learners. These courses do not replace state eligibility or licensing requirements.</p><Link href="/us/states" className="us-action us-action-secondary">Check state-specific needs</Link></section>
     </main>
   </USPageLayout>;

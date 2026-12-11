@@ -1,7 +1,7 @@
 import { Link, useParams } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
-import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usCourseHref, usProgramLabel } from "@/lib/stateConfig";
+import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, independentUSPracticeCourses, usCourseHref, usProgramLabel } from "@/lib/stateConfig";
 
 export default function USStatePage() {
   const params = useParams<{ slug: string }>();
@@ -20,6 +20,8 @@ export default function USStatePage() {
         const program = state.programs.find(item => item.stream === stream.key)!;
         const coverage = getUSProgramCoverage(program);
         const courses = matchedUSCourses(state, stream.key).filter(course => course.courseKey !== "us-texas-class-d-water");
+        const practiceCourses = independentUSPracticeCourses(state, stream.key)
+          .filter(course => !courses.some(matched => matched.courseKey === course.courseKey));
         return <section key={stream.key} className="us-card us-program" data-program={stream.key}>
           <span className={`us-badge us-coverage-${coverage.kind}`} data-coverage={coverage.kind}>{courses.some(course => course.examFamily === "us-state") ? "State-specific preparation available" : usProgramLabel(program)}</span><h2>{stream.label}</h2>
           {program.authorityName && <p><strong>Program authority:</strong> {program.authorityName}</p>}
@@ -34,6 +36,14 @@ export default function USStatePage() {
               {course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state.code)!} className="us-action us-action-secondary">Flashcards</Link>}
             </div>
           </article>)}</div> : <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
+          {practiceCourses.length > 0 && <div data-independent-practice>
+            <h3>Independent practice</h3>
+            <p>Try 15 original questions. Not an official exam blueprint. Full course passes are not on sale.</p>
+            <div className="us-card-grid">{practiceCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
+              <h4>{course.displayName}</h4>
+              <Link href={usCourseHref(course, "practice", state.code)!} className="us-action">Practice Quiz</Link>
+            </article>)}</div>
+          </div>}
           {program.sources.length > 0 && <details><summary>Sources and exam scope</summary><ul>{program.sources.map((source, index) => <li key={`${source.url}-${index}`}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><p>{source.evidence}</p></li>)}</ul></details>}
         </section>;
       })}

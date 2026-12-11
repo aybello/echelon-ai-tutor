@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/** Owner-authorized additive publication. No customer reads, grants, updates or deletes. */
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mkdirSync, openSync, writeFileSync, fsyncSync, closeSync, realpathSync } from 'node:fs';
+import { ROOT, RELEASE_KEY, ACTOR, COLUMNS, assert, digest, loadPackage, verifyStored, projectStored } from './lib/usStateActivation.mjs';
+const sqlColumns=COLUMNS.map(k=>'`'+k+'`').join(',');
+export function privateWrite(file,payload) {
+  mkdirSync(dirname(file),{recursive:true,mode:0o700});
+  const fd=openSync(file,'wx',0o600);
+  try { writeFileSync(fd,JSON.stringify(payload,null,2)+'\n');fsyncSync(fd); } finally {closeSync(fd);}
+  const directory=openSync(dirname(file),'r');try {fsyncSync(directory);}finally {closeSync(directory);}
+}
+const slots=values=>values.map(()=>'?').join(',');
+async function cohort(connection,key,lock=false) {
+  const [rows]=await connection.execute(`SELECT id,${sqlColumns},reviewStatus,reviewedBy,reviewedAt FROM questions WHERE bankKey = ? ORDER BY questionNum${lock?' FOR UPDATE':''}`,[key]);return rows;
+}
+async function metadata(connection,keys,lock=false) {
+  const [rows]=await connection.execute(`SELECT * FROM question_bank_meta WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey${lock?' FOR UPDATE':''}`,keys);return rows;
+}
+async function snapshots(connection,lock=false) {
+  const [rows]=await connection.execute(`SELECT questionId,bankKey,questionNum,sourceContentVersion,contentHash,payload FROM question_content_snapshots WHERE releaseKey = ? ORDER BY questionId${lock?' FOR UPDATE':''}`,[RELEASE_KEY]);return rows;
+}
+async function outside(connection,keys) {
+  const [questions]=await connection.execute(`SELECT bankKey,reviewStatus,COUNT(*) AS n FROM questions WHERE bankKey NOT IN (${slots(keys)}) GROUP BY bankKey,reviewStatus ORDER BY bankKey,reviewStatus`,keys);
+  const [meta]=await connection.execute(`SELECT * FROM question_bank_meta WHERE bankKey NOT IN (${slots(keys)}) ORDER BY bankKey`,keys);
+  return {questionStatusHash:digest(questions),metadataHash:digest(meta)};
+}
+export async function preflight(connection,pkg) {
+  const counts=[];
+  for (const bank of pkg.banks) counts.push({bankKey:bank.key,questions:(await cohort(connection,bank.key)).length});
+  const meta=await metadata(connection,pkg.banks.map(b=>b.key));const receipts=await snapshots(connection);
+  const empty=counts.every(b=>b.questions===0)&&meta.length===0&&receipts.length===0;
+  return {mode:'read-only-preflight',empty,packageSha256:pkg.packageSha256,counts,metadataCount:meta.length,snapshotCount:receipts.length};
+}
+function verifyMeta(pkg,rows) {
+  assert(rows.length===pkg.banks.length,'Metadata count mismatch');
+  for (const bank of pkg.banks) {
+    const m=rows.find(row=>row.bankKey===bank.key);
+    assert(m && m.modules===JSON.stringify(bank.modules) && Number(m.totalQuestions)===bank.count && Number(m.contentVersion)===1 && Number(m.blueprintVersion)===1 && m.moduleTargets===null && m.formulaLinks===null && m.minCalcPerMock===null && m.recallTargetPct===null,'Metadata readback mismatch');
+  }
+}
+function verifySnapshots(pkg,stored,receipts) {
+  assert(receipts.length===pkg.total && new Set(receipts.map(r=>r.questionId)).size===pkg.total,'Snapshot count/identity mismatch');
+  const byId=new Map(receipts.map(r=>[r.questionId,r]));
+  for (const bank of pkg.banks) for (const row of stored.get(bank.key)) {
+    const receipt=byId.get(row.id),source=bank.crosswalk.find(s=>s.questionNum===row.questionNum);
+    assert(receipt && receipt.bankKey===bank.key && receipt.questionNum===row.questionNum && Number(receipt.sourceContentVersion)===0,'Snapshot source mismatch');
+    const payload=JSON.parse(receipt.payload);
+    const expected={kind:'additive-insert',before:null,packageSha256:pkg.packageSha256,sourceItemId:source.itemId,inserted:{id:row.id,...projectStored(row),reviewStatus:'approved',reviewedBy:ACTOR,reviewedAt:payload.inserted.reviewedAt}};
+    assert(receipt.contentHash===digest(payload) && digest(payload)===digest(expected) && new Date(row.reviewedAt).toISOString()===payload.inserted.reviewedAt,'Snapshot exact payload mismatch');
+  }
+}
+/** Testable low-level transaction. CLI reloads and pins all source bytes before entry. */
+export async function transact(connection,pkg,{beforeCommit}={}) {
+  assert(typeof beforeCommit==='function','Durable private receipt callback required');
+  assert(pkg.releaseKey===RELEASE_KEY && pkg.reviewAttribution===ACTOR && pkg.total===pkg.banks.reduce((n,b)=>n+b.count,0),'Invalid package envelope');
+  const {packageSha256,...payload}=pkg; assert(digest(payload)===packageSha256,'Package mutated after validation');
+  for (const bank of pkg.banks) assert(bank.rows.length===bank.count && digest(bank.rows)===bank.payloadSha256 && bank.crosswalk.length===bank.count,'Invalid package rows');
+  const keys=pkg.banks.map(b=>b.key);assert(new Set(keys).size===keys.length,'Duplicate bank keys');
+  const [locks]=await connection.execute('SELECT GET_LOCK(?, 10) AS acquired',[RELEASE_KEY]);assert(Number(locks[0]?.acquired)===1,'Release lock unavailable');
+  let started=false,committed=false;
+  try {
+    await connection.beginTransaction();started=true;
+    const baseline=await outside(connection,keys),stored=new Map();
+    for (const bank of pkg.banks) assert((await cohort(connection,bank.key,true)).length===0,'Target questions already exist; reconcile, never overwrite');
+    assert((await metadata(connection,keys,true)).length===0 && (await snapshots(connection,true)).length===0,'Target metadata/snapshots already exist; reconcile, never overwrite');
+    await beforeCommit({phase:'empty-target-baseline',packageSha256,banks:keys,questions:[],metadata:[],outside:baseline});
+    // Whole-second precision round-trips through MySQL DATETIME without false claims.
+    const reviewedAt=new Date(Math.floor(Date.now()/1000)*1000);
+    for (const bank of pkg.banks) {
+      const fields=[...COLUMNS,'reviewStatus','reviewedBy','reviewedAt'];
+      const values=bank.rows.flatMap(row=>[...COLUMNS.map(k=>row[k]),'approved',ACTOR,reviewedAt]);
+      const [insert]=await connection.execute(`INSERT INTO questions (${fields.map(k=>'`'+k+'`').join(',')}) VALUES ${bank.rows.map(()=>`(${slots(fields)})`).join(',')}`,values);
+      assert(insert.affectedRows===bank.count,'Question insert count mismatch');
+      const rows=verifyStored(bank,await cohort(connection,bank.key,true),'approved');
+      assert(rows.every(row=>row.reviewedBy===ACTOR && new Date(row.reviewedAt).getTime()===reviewedAt.getTime()),'Review attribution mismatch');stored.set(bank.key,rows);
+      const snapshotValues=rows.flatMap(row=>{
+        const source=bank.crosswalk.find(s=>s.questionNum===row.questionNum);
+        assert(source && source.payloadSha256===digest(projectStored(row)),'Source crosswalk mismatch');
+        const payload={kind:'additive-insert',before:null,packageSha256,sourceItemId:source.itemId,inserted:{id:row.id,...projectStored(row),reviewStatus:'approved',reviewedBy:ACTOR,reviewedAt:reviewedAt.toISOString()}};
+        return [RELEASE_KEY,bank.key,row.id,row.questionNum,0,digest(payload),JSON.stringify(payload)];
+      });
+      const [snap]=await connection.execute(`INSERT INTO question_content_snapshots (releaseKey,bankKey,questionId,questionNum,sourceContentVersion,contentHash,payload) VALUES ${rows.map(()=>'(?,?,?,?,?,?,?)').join(',')}`,snapshotValues);assert(snap.affectedRows===bank.count,'Snapshot insert count mismatch');
+      const [meta]=await connection.execute('INSERT INTO question_bank_meta (bankKey,modules,moduleTargets,formulaLinks,totalQuestions,contentVersion,blueprintVersion,minCalcPerMock,recallTargetPct) VALUES (?,?,NULL,NULL,?,1,1,NULL,NULL)',[bank.key,JSON.stringify(bank.modules),bank.count]);assert(meta.affectedRows===1,'Metadata insert count mismatch');
+    }
+    verifyMeta(pkg,await metadata(connection,keys,true));verifySnapshots(pkg,stored,await snapshots(connection,true));
+    assert(digest(await outside(connection,keys))===digest(baseline),'Outside-bank inventory changed');
+    const crosswalk=pkg.banks.flatMap(bank=>bank.crosswalk.map(item=>({...item,bankKey:bank.key,databaseId:stored.get(bank.key).find(row=>row.questionNum===item.questionNum).id})));
+    const result={mode:'publish',packageSha256,rows:pkg.total,banks:keys.length,reviewAttribution:ACTOR,outside:baseline,crosswalk};
+    await beforeCommit({phase:'verified-before-commit',...result});
+    await connection.commit();committed=true;return result;
+  } catch(error) {if(started&&!committed) await connection.rollback();throw error;}
+  finally {await connection.execute('SELECT RELEASE_LOCK(?) AS released',[RELEASE_KEY]);}
+}
+export async function main(argv=process.argv.slice(2)) {
+  const args=new Map();for(const arg of argv){const i=arg.indexOf('=');assert(i>0,'Arguments require --name=value');const name=arg.slice(0,i);assert(!args.has(name),'Duplicate argument');args.set(name,arg.slice(i+1));}
+  assert([...args.keys()].every(k=>['--mode','--out','--confirm','--target-sha256'].includes(k)),'Unknown argument');
+  const mode=args.get('--mode')??'dry-run';assert(['dry-run','preflight','publish'].includes(mode),'Unknown mode');
+  const pkg=loadPackage(),out=resolve(args.get('--out')??'/home/ubuntu/reviews/us-bank-activation-2026-12-10/import');
+  mkdirSync(out,{recursive:true,mode:0o700});const realOut=realpathSync(out),realRoot=realpathSync(ROOT);
+  assert(realOut!==realRoot&&!realOut.startsWith(realRoot+'/'),'Private artifacts must be outside repository');
+  const operation=`${Date.now()}-${process.pid}`;
+  if(mode==='dry-run') {const result={mode,packageSha256:pkg.packageSha256,rows:pkg.total,banks:pkg.banks.map(({rows,crosswalk,...b})=>b),dbConnected:false};privateWrite(resolve(out,`${operation}-dry-run.json`),result);console.log(JSON.stringify({mode,packageSha256:pkg.packageSha256,rows:pkg.total,dbConnected:false}));return;}
+  const {activeScriptConnection}=await import('./lib/activeScriptConnection.mjs');const target=activeScriptConnection();
+  assert(target.external && target.options.ssl?.rejectUnauthorized===true && target.options.ssl?.verifyIdentity===true,'Authoritative verified-TLS target required');
+  const identity={host:target.options.host,port:target.options.port,database:target.options.database},targetSha256=digest(identity);
+  if(mode==='publish') assert(args.get('--confirm')===pkg.packageSha256&&args.get('--target-sha256')===targetSha256,'Exact package and target confirmation required');
+  const {default:mysql}=await import('mysql2/promise');const connection=await mysql.createConnection(target.options);
+  try {
+    privateWrite(resolve(out,`${operation}-${mode}-prepared.json`),{mode,packageSha256:pkg.packageSha256,targetSha256,identity});
+    const result=mode==='preflight'?await preflight(connection,pkg):await transact(connection,pkg,{beforeCommit:receipt=>privateWrite(resolve(out,`${operation}-${mode}-${receipt.phase}.json`),receipt)});
+    privateWrite(resolve(out,`${operation}-${mode}-receipt.json`),result);console.log(JSON.stringify({mode,packageSha256:pkg.packageSha256,targetSha256,rows:result.rows??0,empty:result.empty}));
+  } finally {await connection.end();}
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) main().catch(error=>{console.error('US activation failed:',error.message);process.exitCode=1;});

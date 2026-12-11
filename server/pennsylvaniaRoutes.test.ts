@@ -42,8 +42,8 @@ beforeEach(()=>{
 describe('Independent state practice protected quiz and mock boundaries',()=>{
   it('covers every registered state bank without vacuous access cohorts',()=>{
     expect(US_STATE_PRACTICE_BANKS).toHaveLength(96);
-    expect(activeBanks).toHaveLength(3);
-    expect(inactiveBanks).toHaveLength(93);
+    expect(activeBanks).toHaveLength(81);
+    expect(inactiveBanks).toHaveLength(15);
     expect(US_STATE_PRACTICE_BANKS.every(bank => getCourseByKey(bank.courseKey))).toBe(true);
     expect(activeBanks.length + inactiveBanks.length).toBe(US_STATE_PRACTICE_BANKS.length);
   });
@@ -60,7 +60,8 @@ describe('Independent state practice protected quiz and mock boundaries',()=>{
       owned.clear();owned.add(key);const result=await caller('learner@example.test').quiz.getQuestions({bankKey:bank.courseKey});expect(result.locked).toBe(true);expect(result.questions).toHaveLength(15);
       await expect(caller('learner@example.test').exam.startMock({courseKey:bank.courseKey})).rejects.toMatchObject({code:'FORBIDDEN'});
     }
-    expect(resolveUSStudyContext(bank.courseKey,'TX','US')).toBeNull();expect(resolveUSStudyContext(bank.courseKey,'PA','CA')).toBeNull();
+    const wrongState = bank.stateCode === 'TX' ? 'CA' : 'TX';
+    expect(resolveUSStudyContext(bank.courseKey,wrongState,'US')).toBeNull();expect(resolveUSStudyContext(bank.courseKey,'PA','CA')).toBeNull();
   });
   it.each(activeBanks)('allows a hypothetical exact owned $courseKey bounded working set only from its own bank',async bank=>{
     owned.add(bank.courseKey);const result=await caller('learner@example.test').quiz.getQuestions({bankKey:bank.courseKey});
