@@ -1,4 +1,4 @@
-import { siteForHostname } from "@shared/sitePolicy";
+import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, Redirect, useLocation, useSearch } from "wouter";
@@ -281,7 +281,7 @@ function Router() {
     <Suspense fallback={<PageLoader />}>
       <MarketingPageViewTracker />
       <Switch>
-        <Route path={"/"} component={siteForHostname(window.location.hostname)?.region === "US" ? USLanding : Landing} />
+        <Route path={"/"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USLanding : Landing} />
         <Route path={"/quiz"} component={Home} />
         <Route path={"/oit"} component={OitHub} />
         <Route path={"/interactive-learning"} component={InteractiveLearning} />
@@ -309,7 +309,7 @@ function Router() {
         <Route path={"/command"} component={IncidentCommand} />
         <Route path={"/formulas"} component={Formulas} />
         <Route path={"/about"} component={About} />
-        <Route path={"/partnerships"} component={siteForHostname(window.location.hostname)?.region === "US" ? USTeams : Partnerships} />
+        <Route path={"/partnerships"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USTeams : Partnerships} />
         <Route path={"/class1"}>{() => <Redirect to="/class1-water" />}</Route>
         <Route path={"/class1-mock"} component={Class1MockExam} />
         <Route path={"/wqa"} component={WQAQuiz} />
@@ -486,7 +486,7 @@ function Router() {
         <Route path={"/quick-10"} component={Quick10} />
         <Route path={"/training-hours"} component={TrainingHours} />
         <Route path={"/training-hours/records/:reportId"} component={AttestedTrainingRecord} />
-        <Route path={"/teams"} component={siteForHostname(window.location.hostname)?.region === "US" ? USTeams : Teams} />
+        <Route path={"/teams"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USTeams : Teams} />
         <Route path={"/team/login"}>{() => { window.location.replace("/account?next=/team"); return null; }}</Route>
         <Route path={"/team"} component={OrgDashboard} />
         <Route path={"/team/training-hours"} component={TeamTrainingHours} />

@@ -54,4 +54,9 @@ describe("regional site policy", () => {
     expect(courseEmailOrigin("us-state")).toBe("https://echelonpass.com");
     expect(courseEmailOrigin("western")).toBe("https://echeloninstitute.ca");
   });
+  it("case-folds legacy US employer recovery and rejects nonstandard public ports", () => {
+    expect(marketingRegion("echeloninstitute.ca", "/US/TEAMS/missing")).toBe("US");
+    expect(hostnameFromAuthority("echelonpass.com:8443")).toBeUndefined();
+  });
+
 });

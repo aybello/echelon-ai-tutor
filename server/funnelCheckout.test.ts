@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stripeRouter } from "./routers/stripeRouter";
 import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
+import { ENV } from "./_core/env";
 import { ALL_PRODUCTS } from "../shared/products";
 
 const mocks = vi.hoisted(() => ({ create: vi.fn(), getDb: vi.fn(), availability: vi.fn(), track: vi.fn(), paymentSchemaReady: vi.fn() }));
@@ -119,4 +120,16 @@ it("rejects unknown employer authority with a US Origin before any writes", asyn
   await expect(stripeRouter.createCaller(ctx).createTeamCheckout({ orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 5 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it("accepts configured development loopback authority before Flex business validation", async () => {
+  const previous = ENV.appBaseUrl;
+  ENV.appBaseUrl = "http://localhost:3000";
+  mocks.getDb.mockResolvedValue(null);
+  try {
+    const ctx = { user: null, studentEmail: null, req: { headers: { host: "localhost:3000", origin: "http://localhost:3000" } }, res: {} } as TrpcContext;
+    await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.not.toMatchObject({ code: "BAD_REQUEST", message: "Unsupported request origin." });
+    expect(mocks.getDb).toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  } finally { ENV.appBaseUrl = previous; }
 });

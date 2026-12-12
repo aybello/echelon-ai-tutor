@@ -1,4 +1,4 @@
-import { countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
+import { hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -68,7 +68,7 @@ interface SiteNavProps {
 }
 
 /** US discovery links only; existing course workspaces keep their own context. */
-export function usMarketingCatalogueHref(currentPath: string, search: string, hostname = typeof window === "undefined" ? undefined : window.location.hostname) {
+export function usMarketingCatalogueHref(currentPath: string, search: string, hostname = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host)) {
   const [pathname, pathSearch] = currentPath.split("#")[0].split("?");
   const path = pathname.replace(/\/$/, "") || "/";
   const slug = /^\/us\/states\/([^/]+)$/.exec(path)?.[1];
@@ -185,11 +185,11 @@ export default function SiteNav({
   const course = getCourseForPath(currentPath, search) ?? (progressCourseKey ? resolveCourseKey(progressCourseKey) : undefined);
   const sharedFormula = !course && isSharedFormulaPath(currentPath);
   const learningMode = variant === "learning" || (variant === "auto" && !!course);
-  const regionalUS = marketingRegion(window.location.hostname, currentPath) === "US";
+  const regionalUS = marketingRegion(hostnameFromAuthority(window.location.host), currentPath) === "US";
   const isEmployerRoute = isEmployerPath(currentPath);
   const teamsHref = regionalUS ? "/us/teams" : "/teams";
   const isHomepage = currentPath.split('?')[0] === '/' && !learningMode && !regionalUS;
-  const onUSHost = siteForHostname(window.location.hostname)?.region === "US";
+  const onUSHost = siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
   const regionalCoursesHref = usMarketingCatalogueHref(currentPath, search) ?? (regionalUS ? usCatalogueHref(readUSStudyContext(search).state?.code) : undefined);
   const regionalCourseLinks = regionalCoursesHref ? [
     { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
@@ -261,7 +261,7 @@ export default function SiteNav({
           {isHomepage && <Link href="/continuing-education" className="echelon-nav-link">Continuing education</Link>}
           {!isEmployerRoute && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>Teams</Link>}
           {!isHomepage && <>
-            <Link href="/partnerships" className={`echelon-nav-link${isPathActive(currentPath, "/partnerships") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/partnerships") ? "page" : undefined}>Partnerships</Link>
+            <Link href={regionalUS ? "/us/teams" : "/partnerships"} className={`echelon-nav-link${isPathActive(currentPath, "/partnerships") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/partnerships") ? "page" : undefined}>Partnerships</Link>
             {!regionalUS && <Link href="/jobs" className={`echelon-nav-link${isPathActive(currentPath, "/jobs") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/jobs") ? "page" : undefined}>Jobs</Link>}
             <Link href="/blog" className={`echelon-nav-link${isPathActive(currentPath, "/blog") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/blog") ? "page" : undefined}>Blog</Link>
           </>}

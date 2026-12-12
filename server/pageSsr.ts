@@ -1,3 +1,6 @@
+import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
+import { getCourseByKey } from "../shared/courseRegistry";
+import { formatProductPrice } from "../shared/products";
 import { hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
@@ -62,6 +65,7 @@ const PUBLISHER_LOGO =
 export interface PageMeta {
   path: string;
   hostname?: string;
+  requestPath?: string;
   title: string;
   description: string;
   h1: string;
@@ -750,7 +754,10 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support for active course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
       <h2 id="course-prices">Individual Access and Course Pricing</h2>
-      <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. <a href="/us/courses#course-prices">Review course pricing and access terms</a>.</p>
+      <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. Course passes provide 12 months of access from successful payment. Review the selected course preview and current checkout availability before purchasing.</p>
+      <h3>Released US practice-bank prices</h3>
+      <ul>${US_COMMERCIAL_RELEASE_KEYS.map(key => { const product = getReleasedUSProduct(key); const course = getCourseByKey(key); return product && course ? `<li><a href="${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatProductPrice(product)}.</li>` : ""; }).join("")}</ul>
+      <p>Shared WPI and dedicated Class I prices are listed with their courses above.</p>
 
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. Your certifying authority controls eligibility, exam content, permitted references, and certification. The authority's current documents control.</p>
@@ -1151,7 +1158,7 @@ function buildSeoHead(meta: PageMeta): string {
 
 /** Rich crawlable HTML body shell with H1, H2s, body copy, and internal links */
 function buildSsrBody(meta: PageMeta): string {
-  return brandedShell(`<h1>${escapeHtml(meta.h1)}</h1>${meta.bodyHtml ?? ""}`, meta.hostname, meta.path);
+  return brandedShell(`<h1>${escapeHtml(meta.h1)}</h1>${meta.bodyHtml ?? ""}`, meta.hostname, meta.requestPath ?? meta.path);
 }
 
 export function injectSeoIntoTemplate(template: string, meta: PageMeta): string {
@@ -1300,7 +1307,7 @@ export function registerPageSsrRoutes(
 
         try {
           const template = getIndexHtml(isDev);
-          let renderMeta = regionalPageMeta(meta, hostnameFromAuthority(req.headers.host));
+          let renderMeta = { ...regionalPageMeta(meta, hostnameFromAuthority(req.headers.host)), requestPath: req.originalUrl };
           let blogUnavailable = false;
           if (pagePath === "/blog") {
             try {

@@ -288,7 +288,10 @@ export const teamFlexRouter = router({
     }))
     .mutation(async ({ ctx, input }) => {
       const authority = ctx.req.headers.host;
-      const hostname = hostnameFromAuthority(authority);
+      let hostname = hostnameFromAuthority(authority);
+      if (!ENV.isProduction && authority) {
+        try { hostname = new URL(`http://${authority}`).hostname; } catch { /* Rejected below. */ }
+      }
       const baseUrl = checkoutOrigin(hostname, authority, ctx.req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl);
       if (!baseUrl) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
       if (siteForHostname(hostname)?.region === "US") {

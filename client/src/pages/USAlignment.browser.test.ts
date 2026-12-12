@@ -48,7 +48,7 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await context.route("**/*", route => route.request().resourceType() === "document"
-    ? route.fulfill({ contentType: "text/html", body: `<html><head><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>${script}</script></body></html>` })
+    ? route.fulfill({ contentType: "text/html", body: `<html><head><script id="initial-page-schema" type="application/ld+json">{"@type":"WebPage","name":"Initial document"}</script><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>${script}</script></body></html>` })
     : route.abort());
   try {
     await page.goto(`https://${host}${path}`);
@@ -202,4 +202,24 @@ it("exposes a real US-domain entry from Canadian legacy US pages", async () => {
     expect(await page.locator('.echelon-desktop-links a[href="https://echelonpass.com/"]').count()).toBe(1);
     expect(await page.locator('.us-footer a[href="https://echelonpass.com/"]').count()).toBe(1);
   }, "echeloninstitute.ca");
+});
+
+it("retains initial document schema and removes it only after changing pages", async () => {
+  await fixture("/us/resources", 1440, async page => {
+    expect(await page.locator("head #initial-page-schema").count()).toBe(1);
+    await page.locator('.us-footer a[href="/us/teams"]').first().click();
+    await page.waitForURL("**/us/teams");
+    expect(await page.locator("head #initial-page-schema").count()).toBe(0);
+  }, "echelonpass.com");
+});
+it("keeps Canadian legacy US employer links in the US journey", async () => {
+  await fixture("/us/resources", 1440, async page => {
+    expect(await page.locator('.echelon-desktop-links a').filter({hasText: "Partnerships"}).getAttribute("href")).toBe("/us/teams");
+  }, "echeloninstitute.ca");
+});
+it("does not promote a nonstandard public authority to the US host", async () => {
+  await fixture("/us", 390, async page => {
+    expect(await page.locator('.us-subnav a').first().getAttribute("href")).toBe("/us");
+    expect(await page.locator('.echelon-desktop-links a[href="https://echelonpass.com/"]').count()).toBe(1);
+  }, "echelonpass.com:8443");
 });

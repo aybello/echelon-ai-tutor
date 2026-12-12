@@ -29,7 +29,7 @@ function pathOnly(raw: string): string | null {
 }
 
 export function marketingRegion(hostname: string | undefined, path: string): SiteRegion {
-  const clean = pathOnly(path);
+  const clean = pathOnly(path)?.toLowerCase();
   return siteForHostname(hostname)?.region === "US" || clean === "/us" || clean?.startsWith("/us/") ? "US" : "CA";
 }
 

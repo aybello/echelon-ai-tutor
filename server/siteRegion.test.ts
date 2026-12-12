@@ -87,4 +87,18 @@ describe("regional initial HTML", () => {
     expect(ca).not.toContain("echelonpass.com"); expect(ca).toContain("https://echeloninstitute.ca/jobs");
     expect(regionalRobots("www.echelonpass.com")).toContain("Sitemap: https://echelonpass.com/sitemap.xml");
   });
+  it("preserves validated source pricing context and exposes actual native prices", async () => {
+    const get = await setup();
+    const result = await get("echelonpass.com", "/us/courses?state=TX&stream=water-distribution");
+    expect(result.html).toContain('href="/us/courses?state=TX&amp;stream=water-distribution#course-prices"');
+    expect(result.html).toContain("Released US practice-bank prices");
+    expect(result.html).toMatch(/US\$[1-9][0-9]+/);
+    expect(result.html).not.toContain("Review course pricing and access terms");
+    const missing = await get("echeloninstitute.ca", "/US/TEAMS/missing");
+    expect(missing.status).toBe(404);
+    expect(missing.html).toContain('href="/us/teams"');
+    expect(missing.html).not.toMatch(/href="(?:\/pricing|\/us\/courses)/);
+    expect((await get("echelonpass.com:8443", "/")).html).toContain('rel="canonical" href="https://echeloninstitute.ca/"');
+  });
+
 });
