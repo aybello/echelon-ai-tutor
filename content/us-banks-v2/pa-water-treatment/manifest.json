@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "pa-water-treatment",
+  "state": "PA",
+  "stream": "water-treatment",
+  "label": "Pennsylvania Drinking Water Treatment: Part I General + Conventional Filtration (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Pennsylvania drinking water treatment certification path (Part I General exam plus Part II Subclassification 1 Conventional Filtration), organized by the DEP Appendix A need-to-know categories. Not an official DEP exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "4d0db8a556e010efadf629ccdc0825d7316b91b493b1f834a0cfceb259418230",
+  "modules": {
+    "Pennsylvania certification rules": 32,
+    "Sampling and water analysis (Part I)": 56,
+    "Administrative duties and records (Part I)": 28,
+    "Equipment operation and maintenance (Part I)": 44,
+    "Source water and hydrology (Part I)": 28,
+    "Safety (Part I)": 28,
+    "Part 141 drinking water regulations": 28,
+    "Coagulation and flocculation": 48,
+    "Sedimentation and clarification": 40,
+    "Granular-media filtration": 48,
+    "Disinfection and CT": 46,
+    "Process control and chemical feed": 44,
+    "Water treatment math": 30
+  },
+  "difficulty": {
+    "easy": 112,
+    "medium": 312,
+    "hard": 76
+  },
+  "topics": {
+    "Pennsylvania certification rules": 32,
+    "Sampling and water analysis (Part I)": 40,
+    "Administrative duties and records (Part I)": 28,
+    "Equipment operation and maintenance (Part I)": 32,
+    "Source water and hydrology (Part I)": 28,
+    "Safety (Part I)": 28,
+    "Part 141 drinking water regulations": 28,
+    "Coagulation and flocculation": 32,
+    "Sedimentation and clarification": 24,
+    "Granular-media filtration": 32,
+    "Disinfection and CT": 26,
+    "Process control and chemical feed": 20,
+    "Sampling and water analysis (Part I) calculations": 16,
+    "Equipment operation and maintenance (Part I) calculations": 12,
+    "Coagulation and flocculation calculations": 16,
+    "Sedimentation and clarification calculations": 16,
+    "Granular-media filtration calculations": 16,
+    "Disinfection and CT calculations": 20,
+    "Process control and chemical feed calculations": 24,
+    "Water treatment math calculations": 30
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2057142857142857,
+      "shortestRate": 0.25142857142857145,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
