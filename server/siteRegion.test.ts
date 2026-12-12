@@ -6,19 +6,19 @@ vi.mock("./db", () => ({ getDb: vi.fn(async () => null) }));
 import { registerPageSsrRoutes } from "./pageSsr";
 import { prepareAppFallback } from "./staticHead";
 import { buildDynamicSitemap } from "./blogSsr";
-import { regionalRobots } from "../shared/sitePolicy";
+import { hostnameFromAuthority, regionalRobots } from "../shared/sitePolicy";
 
 const template = readFileSync("client/index.html", "utf8");
 const servers: Server[] = [];
 afterAll(async () => { for (const server of servers) await new Promise<void>(resolve => server.close(() => resolve())); });
 async function setup() {
-  const app = express(); registerPageSsrRoutes(app, true, undefined, async () => []);
-  app.use((req, res) => { const result = prepareAppFallback(template, req.originalUrl, req.hostname); res.status(result.status).send(result.html); });
+  const app = express(); app.set("trust proxy", 1); registerPageSsrRoutes(app, true, undefined, async () => []);
+  app.use((req, res) => { const result = prepareAppFallback(template, req.originalUrl, hostnameFromAuthority(req.headers.host)); res.status(result.status).send(result.html); });
   const server = app.listen(0, "127.0.0.1"); servers.push(server);
   await new Promise<void>(resolve => server.once("listening", resolve));
   const port = (server.address() as { port: number }).port;
-  return (host: string, path: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
-    const req = request({ host: "127.0.0.1", port, path, headers: { host } }, res => {
+  return (host: string, path: string, forwardedHost?: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
+    const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}) } }, res => {
       let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html }));
     }); req.on("error", reject); req.end();
   });
@@ -39,6 +39,16 @@ describe("regional initial HTML", () => {
         expect(schemas[0]).toMatchObject({ inLanguage: "en-US", url: "https://echelonpass.com/", isPartOf: { url: "https://echelonpass.com/" } });
         expect(html).toContain("Prepare for your operator exam."); expect(html).toContain('href="/us/states"'); expect(html).not.toContain("Prices are in Canadian dollars"); }
     }
+  });
+  it("ignores conflicting forwarded authority under the production proxy setting", async () => {
+    const get = await setup();
+    const ca = await get("echeloninstitute.ca", "/", "echelonpass.com");
+    expect(ca.html).toContain('rel="canonical" href="https://echeloninstitute.ca/"');
+    const us = await get("echelonpass.com", "/", "echeloninstitute.ca");
+    expect(us.html).toContain('rel="canonical" href="https://echelonpass.com/"');
+    const employerMissing = await get("echelonpass.com", "/us/teams/missing");
+    expect(employerMissing.status).toBe(404);
+    expect(employerMissing.html).not.toMatch(/href="(?:\/pricing|\/us\/courses)/);
   });
   it("serves useful new resources and enquiry pages without employer diversion", async () => {
     const get = await setup();

@@ -1,4 +1,4 @@
-import { regionalRobots } from "../../shared/sitePolicy";
+import { hostnameFromAuthority, regionalRobots } from "../../shared/sitePolicy";
 import { registerManagedJobs, requireManagedJob } from "../jobs/managedJobs";
 import {
   runPurchaseEmailDelivery,
@@ -703,7 +703,7 @@ async function startServer() {
   // Must be registered BEFORE serveStatic (which adds a wildcard catch-all).
   app.get("/sitemap.xml", async (req, res) => {
     try {
-      const xml = await buildDynamicSitemap(req.hostname);
+      const xml = await buildDynamicSitemap(hostnameFromAuthority(req.headers.host));
       res
         .status(200)
         .set({ "Content-Type": "application/xml; charset=utf-8" })
@@ -714,7 +714,7 @@ async function startServer() {
     }
   });
 
-  app.get("/robots.txt", (req, res) => res.type("text/plain").set("Cache-Control", "no-store").send(regionalRobots(req.hostname)));
+  app.get("/robots.txt", (req, res) => res.type("text/plain").set("Cache-Control", "no-store").send(regionalRobots(hostnameFromAuthority(req.headers.host))));
 
   // ── Static file serving / SPA catch-all — must be LAST ────────────────────────────
   // In production, serve built assets and then fall through to index.html. In dev,

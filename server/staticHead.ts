@@ -1,4 +1,4 @@
-import { canonicalPage, countryEntry, isEmployerPath, marketingRegion } from "../shared/sitePolicy";
+import { canonicalPage, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 import { classifyAppRoute } from "../shared/appRoutes";
 
@@ -28,7 +28,7 @@ export function brandedShell(body: string, hostname?: string, path = "/"): strin
   return `<div data-ssr-fallback="true" id="ssr-page-shell">
     <header class="ssr-brand"><a href="${employer ? us ? "/us/teams" : "/teams" : "/"}">Echelon Institute</a><span>Exam prep for water and wastewater operators</span></header>
     <div class="ssr-content">${body}</div>
-    <nav class="ssr-nav" aria-label="Site navigation">${links}<a href="/blog">Blog</a><a href="${countryEntry(us ? "CA" : "US", employer)}" referrerpolicy="no-referrer">${us ? "Canada" : "US"}</a><a href="/account">Sign in</a></nav>
+    <nav class="ssr-nav" aria-label="Site navigation">${links}<a href="/blog">Blog</a><a href="${countryEntry(siteForHostname(hostname)?.region === "US" ? "CA" : "US", employer)}" referrerpolicy="no-referrer">${siteForHostname(hostname)?.region === "US" ? "Canada" : "US"}</a><a href="/account">Sign in</a></nav>
   </div>`;
 }
 
@@ -47,7 +47,7 @@ export function prepareAppFallback(template: string, url: string, hostname?: str
     <meta property="og:description" content="${escapeHtml(description)}" />
     ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />` : ""}`;
   const body = missing
-    ? brandedShell(`<h1>Page Not Found</h1><p>The page you are looking for does not exist.</p><p><a href="/">Return home</a> or choose a course below.</p>`, hostname, route.path)
+    ? brandedShell(`<h1>Page Not Found</h1><p>The page you are looking for does not exist.</p><p><a href="${isEmployerPath(route.path) ? marketingRegion(hostname, route.path) === "US" ? "/us/teams" : "/teams" : "/"}">Return home</a>.</p>`, hostname, route.path)
     : `<div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`;
   const html = replaceAppRoot(replaceStaticHead(template, head, title), body);
   return { html, status: missing ? 404 : 200 };

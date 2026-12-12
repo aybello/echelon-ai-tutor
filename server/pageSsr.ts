@@ -1,4 +1,4 @@
-import { canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
+import { hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
  * Server-Side Rendering for Static Public Pages
@@ -470,7 +470,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon covers Ontario OIT and Class 1–4 treatment, distribution, and collection streams, WPI-aligned Class I–IV preparation used by candidates in Western Canada and supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Course inclusions and question totals vary. Echelon is independent and is not endorsed by a certifying authority.</p>
 
       <h2>Contact Us</h2>
-      <p>Questions about Echelon? Reach us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>. For team and organizational inquiries, visit the <a href="${SITE_URL}/pricing">pricing page</a>.</p>
+      <p>Questions about Echelon? Reach us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>. For team and organizational inquiries, visit <a href="${SITE_URL}/teams">team training</a>.</p>
     `,
   },
   {
@@ -609,7 +609,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>The Echelon AI tutor is a 24/7 study assistant trained on water and wastewater operator content. It explains concepts, walks through calculation steps, clarifies regulations, and answers questions about any topic in your course — all in plain language.</p>
 
       <h2>Team Plans for Utilities</h2>
-      <p>Echelon offers bulk seat pricing for utilities, municipalities, and training organizations. Contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit the <a href="${SITE_URL}/pricing">pricing page</a>.</p>
+      <p>Echelon supports utilities, municipalities, and training organizations. Contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit <a href="${SITE_URL}/teams">team training</a>.</p>
 
       <h2>How Much Does It Cost?</h2>
       <p>For paid operator courses, individuals purchase one 12-month Exam Pass for a selected course with a one-time payment. Ontario 309A practice and mock exams are free. Visit <a href="${SITE_URL}/pricing">echeloninstitute.ca/pricing</a> for current pricing.</p>
@@ -706,7 +706,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p><a href="${SITE_URL}/us/states">Find your state</a> before choosing preparation. Exam providers, classifications, and requirements can differ by stream and level. Your certifying authority controls eligibility, exam content, permitted references, and certification.</p>
 
       <h2>Dedicated US Class I Courses</h2>
-      <p>Echelon offers dedicated US Class I courses in Water Treatment and Water Distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units with cited public sources and worked calculation steps. Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection at Class I to IV. Every course teaches standardized exam content and does not cover a state's own regulations. <a href="${SITE_URL}/us/courses">Browse the course catalogue</a>.</p>
+      <p>Echelon offers dedicated US Class I courses in Water Treatment and Water Distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units with cited public sources and worked calculation steps. Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection at Class I to IV. Shared WPI courses teach standardized exam content; dedicated state practice follows the scope and limitations on its state page. <a href="${SITE_URL}/us/courses">Browse the course catalogue</a>.</p>
 
       <h2>Study Tools in Your Selected Course</h2>
       <p>Use topic-based practice and explanations, flashcards, formula references, timed mock exams, and progress tracking. Active course-pass holders can use the AI Tutor for concepts and calculations. Practice scores and mock exams are study tools, not a guarantee of an exam result or an exact copy of your state's test.</p>
@@ -749,7 +749,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Review the Course Before Purchasing</h2>
       <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support for active course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
-      <h2>Individual Access and Course Pricing</h2>
+      <h2 id="course-prices">Individual Access and Course Pricing</h2>
       <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. <a href="/us/courses#course-prices">Review course pricing and access terms</a>.</p>
 
       <h2>Independent Preparation</h2>
@@ -1051,7 +1051,7 @@ export const STATIC_PAGE_META: PageMeta[] = [
 
 /** Build a map for O(1) lookup */
 STATIC_PAGE_META.push(
-  { path: "/us/resources", ...US_DOCUMENTS.resources, h1: "US operator study resources", bodyHtml: `<h2>Study a process</h2><p><a href="/guides">Technical guides</a> and <a href="/equipment-lab">Equipment Lab</a> explain treatment processes and equipment. Training walkthroughs use Canadian facilities as learning examples, not US plant guidance.</p><h2>Check a calculation</h2><p>Explore the <a href="/formulas">formula library</a> and confirm permitted references on your <a href="/us/states">state exam page</a>.</p><h2>Keep learning</h2><p><a href="/continuing-education">Noncredit lessons</a> offer completion certificates, not state CEU approval or contact hours.</p>` },
+  { path: "/us/resources", ...US_DOCUMENTS.resources, h1: "Build your understanding.", bodyHtml: `<h2>Study a process</h2><p><a href="/guides">Technical guides</a> and <a href="/equipment-lab">Equipment Lab</a> explain treatment processes and equipment. Training walkthroughs use Canadian facilities as learning examples, not US plant guidance.</p><h2>Check a calculation</h2><p>Explore the <a href="/formulas">formula library</a> and confirm permitted references on your <a href="/us/states">state exam page</a>.</p><h2>Keep learning</h2><p><a href="/continuing-education">Noncredit lessons</a> offer completion certificates, not state CEU approval or contact hours.</p>` },
   { path: "/us/teams", ...US_DOCUMENTS.teams, h1: "Training built around your team.", bodyHtml: `<h2>Discuss your training needs</h2><p>Share your states, certification streams, local grades and operator count. We will confirm course fit and delivery options before proposing a plan.</p><p><a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Discuss US team training</a></p><h2>Process walkthroughs</h2><p>Ask about equipment explanations and narrated process training. US team training is arranged by enquiry; online US team checkout is not available.</p><p><a href="/team/login">Existing manager sign-in</a></p>` },
 );
 
@@ -1300,16 +1300,16 @@ export function registerPageSsrRoutes(
 
         try {
           const template = getIndexHtml(isDev);
-          let renderMeta = regionalPageMeta(meta, req.hostname);
+          let renderMeta = regionalPageMeta(meta, hostnameFromAuthority(req.headers.host));
           let blogUnavailable = false;
           if (pagePath === "/blog") {
             try {
               const posts = await loadBlogLinks();
-              const body = (meta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, () => renderPublicBlogLinks(posts));
+              const body = (renderMeta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, () => renderPublicBlogLinks(posts));
               renderMeta = { ...renderMeta, bodyHtml: body };
             } catch {
               blogUnavailable = true;
-              renderMeta = { ...renderMeta, bodyHtml: (meta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, "<h2>Published Articles</h2><p>Articles are temporarily unavailable. Please reload or use the interactive blog when it is ready.</p>") };
+              renderMeta = { ...renderMeta, bodyHtml: (renderMeta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, "<h2>Published Articles</h2><p>Articles are temporarily unavailable. Please reload or use the interactive blog when it is ready.</p>") };
             }
           }
           const seoHtml = injectSeoIntoTemplate(template, renderMeta);

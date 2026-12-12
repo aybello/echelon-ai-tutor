@@ -62,10 +62,12 @@ function requestCheckoutOrigin(req: { hostname?: string; headers: { host?: strin
   if (!base) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
   return base;
 }
-function assertUSNotEmployerCheckout(req: { headers: { host?: string } }) {
-  if (siteForHostname(req.headers.host?.toLowerCase().replace(/:443$/, ""))?.region === "US") {
+function assertUSNotEmployerCheckout(req: { headers: { host?: string; origin?: string } }) {
+  const origin = requestCheckoutOrigin(req);
+  if (new URL(origin).hostname.endsWith("echelonpass.com")) {
     throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
   }
+  return origin;
 }
 
 export const stripeRouter = router({
@@ -620,7 +622,7 @@ export const stripeRouter = router({
       }).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
-      assertUSNotEmployerCheckout(ctx.req);
+      const appBaseUrl = assertUSNotEmployerCheckout(ctx.req);
       if (!ORGANIZATION_COMMERCE_ENABLED) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
@@ -642,8 +644,6 @@ export const stripeRouter = router({
           message: "Annual Teams plans require 5 to 500 operator licences.",
         });
       }
-      const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
-
       // Charge currency and volume bands follow the team region (USD + deeper
       // enterprise bands for US; CAD + national bands otherwise).
       const teamCurrency = teamRegionCurrency(input.province);

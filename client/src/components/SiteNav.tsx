@@ -1,4 +1,4 @@
-import { countryEntry, isEmployerPath, marketingRegion } from "@shared/sitePolicy";
+import { countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -189,7 +189,8 @@ export default function SiteNav({
   const isEmployerRoute = isEmployerPath(currentPath);
   const teamsHref = regionalUS ? "/us/teams" : "/teams";
   const isHomepage = currentPath.split('?')[0] === '/' && !learningMode && !regionalUS;
-  const regionalCoursesHref = learningMode ? undefined : usMarketingCatalogueHref(currentPath, search);
+  const onUSHost = siteForHostname(window.location.hostname)?.region === "US";
+  const regionalCoursesHref = usMarketingCatalogueHref(currentPath, search) ?? (regionalUS ? usCatalogueHref(readUSStudyContext(search).state?.code) : undefined);
   const regionalCourseLinks = regionalCoursesHref ? [
     { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
     { label: "State finder", href: "/us/states", description: "Find courses by state" },
@@ -264,7 +265,7 @@ export default function SiteNav({
             {!regionalUS && <Link href="/jobs" className={`echelon-nav-link${isPathActive(currentPath, "/jobs") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/jobs") ? "page" : undefined}>Jobs</Link>}
             <Link href="/blog" className={`echelon-nav-link${isPathActive(currentPath, "/blog") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/blog") ? "page" : undefined}>Blog</Link>
           </>}
-          <a href={countryEntry(regionalUS ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer" className="echelon-nav-link">{regionalUS ? "Canada" : "US"}</a>
+          <a href={countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer" className="echelon-nav-link">{onUSHost ? "Canada" : "US"}</a>
           <ResourcesMenu currentPath={currentPath} links={resourceLinks} />
         </div>
 
@@ -378,7 +379,7 @@ export default function SiteNav({
                 <a key={item.href} href={item.href === "/#courses" && isUSCourse ? usCatalogueHref(usContext.state?.code) : item.href} className={isPathActive(currentPath, item.href) ? "is-active" : ""} onClick={() => setMenuOpen(false)}>{item.label}</a>
               ))}
             </div>
-            <a href={countryEntry(regionalUS ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer">{regionalUS ? "Canada" : "US"}</a>
+            <a href={countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer">{onUSHost ? "Canada" : "US"}</a>
             {!isEmployerRoute && <div className="echelon-mobile-resources">
               <span>Course options</span>
               {(regionalCourseLinks ?? COURSE_LINKS).map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}

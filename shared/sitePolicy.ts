@@ -16,6 +16,12 @@ export function siteForHostname(hostname?: string) {
   return SITES.find(site => site.host === hostname?.toLowerCase());
 }
 
+/** Raw HTTP authority only; forwarded headers never select a public region. */
+export function hostnameFromAuthority(authority?: string): string | undefined {
+  const hostname = authority?.toLowerCase().replace(/:443$/, "");
+  return siteForHostname(hostname)?.host;
+}
+
 function pathOnly(raw: string): string | null {
   const path = raw.split(/[?#]/, 1)[0];
   if (!path?.startsWith("/") || path.startsWith("//") || /[\\\s\x00-\x1f\x7f]/.test(path)) return null;
@@ -28,7 +34,7 @@ export function marketingRegion(hostname: string | undefined, path: string): Sit
 }
 
 export function isEmployerPath(raw: string): boolean {
-  const path = pathOnly(raw);
+  const path = pathOnly(raw)?.toLowerCase();
   return !!path && ["/teams", "/team", "/us/teams", "/partnerships", "/course-pass/claim"].some(root => path === root || path.startsWith(root + "/"));
 }
 

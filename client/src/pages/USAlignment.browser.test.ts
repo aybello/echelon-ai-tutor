@@ -183,7 +183,7 @@ for (const width of [320, 390, 1440]) {
       expect(await page.locator('.us-footer a', {hasText: 'Canada'}).getAttribute('href')).toBe('https://echeloninstitute.ca/');
       expect(await page.locator('.echelon-desktop-links a[href="/jobs"]').count()).toBe(0);
     }, "echelonpass.com");
-    for (const path of ["/us/teams", "/teams"]) await fixture(path, width, async page => {
+    for (const path of ["/us/teams", "/teams", "/Teams"]) await fixture(path, width, async page => {
       expect(await page.locator('a[href*="/pricing"], a[href*="#course-prices"], a[href*="/us/courses"]').count()).toBe(0);
       expect(await page.locator('a[href^="mailto:"]').count()).toBeGreaterThan(0);
       if (width < 1000) await page.getByRole('button', {name:'Open navigation menu'}).click();
@@ -196,3 +196,10 @@ for (const width of [320, 390, 1440]) {
     }, "echelonpass.com");
   }, 30000);
 }
+
+it("exposes a real US-domain entry from Canadian legacy US pages", async () => {
+  await fixture("/us", 390, async page => {
+    expect(await page.locator('.echelon-desktop-links a[href="https://echelonpass.com/"]').count()).toBe(1);
+    expect(await page.locator('.us-footer a[href="https://echelonpass.com/"]').count()).toBe(1);
+  }, "echeloninstitute.ca");
+});

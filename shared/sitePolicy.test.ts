@@ -1,6 +1,6 @@
 import { getAllCourses } from "./courseRegistry";
 import { describe, expect, it } from "vitest";
-import { canonicalPage, checkoutOrigin, countryEntry, courseEmailOrigin, isEmployerPath, marketingRegion, regionalRobots, siteForHostname } from "./sitePolicy";
+import { canonicalPage, checkoutOrigin, countryEntry, courseEmailOrigin, hostnameFromAuthority, isEmployerPath, marketingRegion, regionalRobots, siteForHostname } from "./sitePolicy";
 
 describe("regional site policy", () => {
   for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com", "www.echelonpass.com"]) {
@@ -44,6 +44,9 @@ describe("regional site policy", () => {
     }
   });
   it("keeps country switches clean and employer-specific", () => {
+    expect(hostnameFromAuthority("echelonpass.com:443")).toBe("echelonpass.com");
+    expect(hostnameFromAuthority("evil.test")).toBeUndefined();
+    expect(isEmployerPath("/Teams")).toBe(true);
     expect(countryEntry("US")).toBe("https://echelonpass.com/");
     expect(countryEntry("CA", true)).toBe("https://echeloninstitute.ca/partnerships");
     for (const path of ["/teams", "/team/login", "/us/teams", "/partnerships", "/course-pass/claim"]) expect(isEmployerPath(path)).toBe(true);

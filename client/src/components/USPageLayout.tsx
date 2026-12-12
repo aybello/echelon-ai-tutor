@@ -35,7 +35,7 @@ export default function USPageLayout({ children }: { children: ReactNode }) {
     <footer className="us-footer"><div className="us-main">
       <div className="us-footer-row">
         <Link href={employer ? "/us/teams" : home} className="us-footer-brand"><img src={ECHELON_LOGO_URL} alt="" width={32} height={32} /><strong>Echelon Institute</strong></Link>
-        <nav aria-label="Footer navigation"><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{footerLinks.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</nav>
+        <nav aria-label="Footer navigation"><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{siteForHostname(window.location.hostname)?.region !== "US" && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US</a>}{footerLinks.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</nav>
       </div>
       <p className="us-disclaimer">Independent exam preparation. Not affiliated with or endorsed by WPI, ABC or a state certification authority. State rules, exam versions and local grade names can differ. Confirm your exam before choosing a course.</p>
     </div></footer>

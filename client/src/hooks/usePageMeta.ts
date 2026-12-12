@@ -40,6 +40,8 @@ export function usePageMeta({ title, description, keywords, path, noindex }: Pag
     setMeta("twitter:description", description);
     setMeta("twitter:image", OG_IMAGE);
     setMeta("robots", blocked ? "noindex, nofollow" : "index, follow");
+    // Server-owned page schema must not describe the previous route after SPA navigation.
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
     document.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach(el => el.remove());
     document.querySelectorAll('meta[property="og:url"]').forEach(el => el.remove());
     if (canonical) {

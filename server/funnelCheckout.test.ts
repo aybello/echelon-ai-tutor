@@ -113,3 +113,10 @@ it("blocks US Flex and Hiring acquisition before database or Stripe writes", asy
   await expect(stripeRouter.createCaller(ctx).createHiringCheckout({ orgId: 1 })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
 });
+
+it("rejects unknown employer authority with a US Origin before any writes", async () => {
+  const ctx = { user: null, studentEmail: null, req: { headers: { host: "preview.example.test", origin: "https://echelonpass.com" } }, res: {} } as TrpcContext;
+  await expect(stripeRouter.createCaller(ctx).createTeamCheckout({ orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 5 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
+});
