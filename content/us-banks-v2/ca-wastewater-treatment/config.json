@@ -2,13 +2,13 @@
   "id": "ca-wastewater-treatment",
   "bankKey": "ca-wastewater-treatment",
   "itemPrefix": "CA-WWT",
-  "version": "2026-12-10-v2",
+  "version": "2026-12-10-v2-ca750",
   "state": "CA",
   "stream": "wastewater-treatment",
   "label": "California Wastewater Treatment Plant Operator, Grades II-III (practice bank)",
   "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exams at Grades II and III, organized by the SWRCB Grade II/III examination-information subject lists. Not an official SWRCB exam or answer key.",
   "scope": "Practice bank for the SWRCB Grade II and III wastewater treatment exams, following the published exam-information subjects. Grades I, IV and V are not separately targeted. No SWRCB weights claimed. Not affiliated with or endorsed by the State Water Resources Control Board.",
-  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for California wastewater treatment Grades II-III, in US customary units, organized by the SWRCB Grade II/III examination-information subject lists (read 2026-12-10). This is a local content package, not a production import.",
+  "reviewIntro": "750 original practice questions (525 conceptual, 225 calculations) for California wastewater treatment Grades II-III, in US customary units, organized by the SWRCB Grade II/III examination-information subject lists (read 2026-12-10) and federal Clean Water Act/40 CFR 133 secondary-treatment concepts. This is a local content package, not a production import.",
   "sources": {
     "CAOOC": [
       "California SWRCB Office of Operator Certification, wastewater treatment plant operator Grade II and III examination information sheets, read 2026-12-10",
@@ -20,7 +20,7 @@
     ]
   },
   "startNumber": 1,
-  "count": 500,
-  "calcCount": 150,
+  "count": 750,
+  "calcCount": 225,
   "blueprintBasis": "California SWRCB Grade II and III wastewater treatment examination-information subject lists + federal CWA/40 CFR 133; no published weights."
 }

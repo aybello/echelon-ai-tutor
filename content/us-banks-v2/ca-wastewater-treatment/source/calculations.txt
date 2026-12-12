@@ -169,3 +169,98 @@ A tank holds 0.5 million gallons and the flow is 2.0 MGD. What is the detention 
 A plant treats 2.5 MGD and removes 20 mg/L of a parameter. What mass is removed per day?|Mass (lb/day) = flow (MGD) × concentration (mg/L) × 8.34|2.5 * 20 * 8.34|pounds per day|1|350.0,450.0,500.0|m
 A process lowers a parameter from 18 mg/L to 3 mg/L. What is the percent reduction?|Reduction (%) = (in − out) ÷ in × 100|(18 - 3) / 18 * 100|percent|1|75.0,90.0,80.0|m
 A channel carries 3.0 cubic feet per second through a flow area of 2.5 square feet. What is the velocity?|Velocity (ft/sec) = flow (cfs) ÷ cross-sectional area (sq ft)|3.0 / 2.5|ft/sec|1|1.0,1.5,2.0|e
+
+@Activated sludge|CAOOC|Activated sludge calculations
+An aeration basin receives 2 MGD at BOD5 of 160 mg/L. It holds 0.8 MG at 2200 mg/L MLVSS. What is the F/M ratio?|F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34)|(2*160*8.34)/(2200*0.8*8.34)|lb BOD5/lb MLVSS/day|3|0.218,0.145,0.273|m
+An aeration basin receives 3 MGD at BOD5 of 200 mg/L. It holds 1.1 MG at 2600 mg/L MLVSS. What is the F/M ratio?|F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34)|(3*200*8.34)/(2600*1.1*8.34)|lb BOD5/lb MLVSS/day|3|0.252,0.168,0.315|m
+An aeration basin receives 1.5 MGD at BOD5 of 140 mg/L. It holds 0.6 MG at 2000 mg/L MLVSS. What is the F/M ratio?|F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34)|(1.5*140*8.34)/(2000*0.6*8.34)|lb BOD5/lb MLVSS/day|3|0.21,0.14,0.262|m
+A 1-L mixed liquor sample settles to 280 mL in 30 minutes at 2600 mg/L MLSS. What is the SVI?|SVI = settled volume x 1000 / MLSS|280*1000/2600|mL/g|1|129.2,86.2,161.5|m
+A 1-L mixed liquor sample settles to 340 mL in 30 minutes at 3000 mg/L MLSS. What is the SVI?|SVI = settled volume x 1000 / MLSS|340*1000/3000|mL/g|1|136,90.7,170|m
+A 1-L mixed liquor sample settles to 220 mL in 30 minutes at 2400 mg/L MLSS. What is the SVI?|SVI = settled volume x 1000 / MLSS|220*1000/2400|mL/g|1|110,73.3,137.5|m
+An operator wastes 0.05 MGD at 8000 mg/L suspended solids. How many pounds of dry solids are wasted per day?|Pounds per day = flow x concentration x 8.34|0.05*8000*8.34|lb/day|0|4003,2669,5004|m
+An operator wastes 0.038 MGD at 7500 mg/L suspended solids. How many pounds of dry solids are wasted per day?|Pounds per day = flow x concentration x 8.34|0.038*7500*8.34|lb/day|0|2852,1902,3565|m
+A system holds 1 MG at 3000 mg/L MLSS, wastes 0.06 MGD at 8200 mg/L, and discharges 2.5 MGD at 14 mg/L TSS. What is the MCRT using basin solids?|MCRT = basin solids / (waste solids + effluent solids) per day|(1*3000*8.34)/(0.06*8200*8.34+2.5*14*8.34)|days|2|6.83,4.55,8.54|m
+A system holds 1.2 MG at 3200 mg/L MLSS, wastes 0.055 MGD at 8600 mg/L, and discharges 3 MGD at 12 mg/L TSS. What is the MCRT using basin solids?|MCRT = basin solids / (waste solids + effluent solids) per day|(1.2*3200*8.34)/(0.055*8600*8.34+3*12*8.34)|days|2|9.05,6.04,11.32|m
+An aeration basin holds 1.0 MG and receives 2.0 MGD. What is the hydraulic detention time in hours? Use volume (MG) / flow (MGD) x 24.|Detention time = volume / flow x 24|1.0/2.0*24|hr|1|14.4,9.6,18|m
+Mixed liquor is 3,000 mg/L MLSS and 2,400 mg/L MLVSS. What percent of the MLSS is volatile?|Percent volatile = MLVSS / MLSS x 100|2400/3000*100|percent|0|96,64,120|m
+Return sludge is 9,000 mg/L and MLSS is 3,000 mg/L with no wasting. What RAS flow balances a 3.0 MGD primary effluent clarifier? Use flow x MLSS / (RAS conc minus MLSS).|RAS = flow x MLSS / (RAS concentration - MLSS)|3.0*3000/(9000-3000)|MGD|2|1.8,1.2,2.25|m
+An aeration basin is 1.1 MG at 3,100 mg/L MLSS. How many pounds of solids are under aeration? Use MG x mg/L x 8.34.|Pounds = MG x mg/L x 8.34|1.1*3100*8.34|lb|0|34127,22752,42659|m
+
+@Process control|CAOOC|Process control calculations
+Influent BOD is 180 mg/L and effluent BOD is 20 mg/L. What is the percent BOD removal?|Percent removal = (in - out) / in x 100|(180-20)/180*100|percent|1|106.7,71.1,133.3|m
+Influent BOD is 220 mg/L and effluent BOD is 15 mg/L. What is the percent BOD removal?|Percent removal = (in - out) / in x 100|(220-15)/220*100|percent|1|111.8,74.5,139.8|m
+Influent BOD is 160 mg/L and effluent BOD is 25 mg/L. What is the percent BOD removal?|Percent removal = (in - out) / in x 100|(160-25)/160*100|percent|1|101.3,67.5,126.6|m
+Influent TSS is 210 mg/L and effluent TSS is 18 mg/L. What is the percent TSS removal?|Percent removal = (in - out) / in x 100|(210-18)/210*100|percent|1|109.7,73.1,137.1|m
+Influent TSS is 240 mg/L and effluent TSS is 22 mg/L. What is the percent TSS removal?|Percent removal = (in - out) / in x 100|(240-22)/240*100|percent|1|109,72.7,136.3|m
+A plant treats 2.5 MGD with influent BOD of 150 mg/L. How many pounds of BOD per day enter? Use mg/L x MGD x 8.34.|Pounds per day = mg/L x MGD x 8.34|150*2.5*8.34|lb/day|0|3753,2502,4691|m
+A plant treats 1.8 MGD with influent BOD of 180 mg/L. How many pounds of BOD per day enter? Use mg/L x MGD x 8.34.|Pounds per day = mg/L x MGD x 8.34|180*1.8*8.34|lb/day|0|3243,2162,4053|m
+A basin solids inventory is 9,200 lb and total daily solids wasted plus lost is 1,500 lb. What is the sludge age in days? Use inventory / daily loss.|Sludge age = inventory / daily solids loss|9200/1500|days|2|7.36,4.91,9.2|m
+Three MLSS results are 2,950, 3,050 and 3,000 mg/L. What is the average?|Average = sum / count|(2950+3050+3000)/3|mg/L|0|9000,3600,2400|m
+An aerator must supply 1,200 lb/day of oxygen at a transfer rate of 2.0 lb O2 per hp-hour. How many hp-hours per day are needed? Use pounds / rate.|hp-hours = oxygen required / transfer rate|1200/2.0|hp-hr/day|0|720,480,900|m
+A clarifier is 60 ft in diameter and receives 2.0 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).|SOR = flow / (0.785 x d^2)|2000000/(0.785*60*60)|gpd/sq ft|0|849,566,1062|m
+A pump runs 14 hours in a day. What percent of the day does it run? Use hours / 24 x 100.|Percent runtime = hours / 24 x 100|14/24*100|percent|1|70,46.7,87.5|m
+
+@Wastewater math|CAOOC|Wastewater math calculations
+Convert 3.5 MGD to gallons per minute. Use 1,000,000 gal/MG and 1,440 min/day.|gpm = MGD x 1,000,000 / 1,440|3.5*1000000/1440|gpm|0|2917,1944,3646|m
+How many gallons are in a tank of 1,500 cubic feet? Use 7.48 gallons per cubic foot.|Gallons = cubic feet x 7.48|1500*7.48|gal|0|13464,8976,16830|m
+A basin is 40 ft long, 20 ft wide and 12 ft deep. What is its volume in cubic feet?|Volume = L x W x D|40*20*12|cu ft|0|11520,7680,14400|m
+What pressure does 48 ft of water head produce? Use 0.433 psi per foot.|Pressure = head x 0.433|48*0.433|psi|2|24.94,16.63,31.18|m
+A channel carries 1.8 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.|gpm = cfs x 448.8|1.8*448.8|gpm|0|969,646,1212|m
+A flow is 900 gpm. What is this in MGD? Use gpm x 1,440 / 1,000,000.|MGD = gpm x 1,440 / 1,000,000|900*1440/1000000|MGD|3|1.555,1.037,1.944|m
+How many pounds are in 3.0 MG of water dosed at 10 mg/L? Use mg/L x MG x 8.34.|Pounds = mg/L x MG x 8.34|10*3.0*8.34|lb|1|300.2,200.2,375.3|m
+A round tank is 30 ft across with 10 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.|Gallons = 0.785 x d^2 x depth x 7.48|0.785*30*30*10*7.48|gal|0|63415,42277,79269|m
+
+@Sampling and wastewater analysis|CAOOC|Sampling and wastewater analysis calculations
+Three BOD results are 198, 202, 200 mg/L. What is the average?|Average = sum / count|(198+202+200)/3|mg/L|1|240,160,300|m
+Three BOD results are 185, 190, 187 mg/L. What is the average?|Average = sum / count|(185+190+187)/3|mg/L|1|224.8,149.9,281|m
+Three BOD results are 305, 295, 300 mg/L. What is the average?|Average = sum / count|(305+295+300)/3|mg/L|1|360,240,450|m
+A composite uses 50 mL aliquots taken 24 times. What total volume is collected? Use aliquot x count.|Total = aliquot x number of aliquots|50*24|mL|0|74,1440,960|m
+A DO result is 6.4 mg/L at the start and 2.1 mg/L after 5 days (undiluted). What is the BOD? Use initial minus final DO.|BOD = initial DO - final DO|6.4-2.1|mg/L|1|8.5,5.2,3.4|m
+A 300 mL BOD bottle uses 15 mL of sample. What is the dilution factor? Use bottle volume / sample volume.|Dilution factor = bottle / sample|300/15|times|0|24,16,30|m
+A sample weighs 0.0250 g of solids from 50 mL. What is the TSS in mg/L? Use grams x 1,000,000 / mL.|TSS = grams x 1,000,000 / mL|0.0250*1000000/50|mg/L|0|600,400,750|m
+An Imhoff cone shows 12 mL/L settleable solids in a 1-L sample. Over 2.0 MGD, how many gallons of settleable volume is that per day? Use mL/L as a fraction: (12/1000) x 2,000,000.|Volume = (mL/L / 1000) x daily gallons|(12/1000)*2000000|gal/day|0|28800,19200,36000|m
+
+@Disinfection|CAOOC|Disinfection calculations
+A plant treats 2 MGD and doses chlorine at 8 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.|Pounds per day = mg/L x MGD x 8.34|8*2*8.34|lb/day|1|160.1,106.8,200.2|m
+A plant treats 3 MGD and doses chlorine at 6 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.|Pounds per day = mg/L x MGD x 8.34|6*3*8.34|lb/day|1|180.1,120.1,225.2|m
+A plant treats 1.5 MGD and doses chlorine at 10 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.|Pounds per day = mg/L x MGD x 8.34|10*1.5*8.34|lb/day|1|150.1,100.1,187.6|m
+A plant treats 4 MGD and doses chlorine at 5 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.|Pounds per day = mg/L x MGD x 8.34|5*4*8.34|lb/day|1|200.2,133.4,250.2|m
+A chlorine dose of 9 mg/L leaves a 2.5 mg/L residual. What is the chlorine demand?|Demand = dose minus residual|9-2.5|mg/L|1|11.5,7.8,5.2|m
+A chlorine dose of 12 mg/L leaves a 3 mg/L residual. What is the chlorine demand?|Demand = dose minus residual|12-3|mg/L|1|15,10.8,7.2|m
+A chlorine contact tank holds 0.05 MG and flow is 2.0 MGD. What is the contact time in minutes? Use volume / flow x 1,440.|Contact time = volume / flow x 1,440|0.05/2.0*1440|min|1|43.2,28.8,54|m
+A plant doses 7 mg/L chlorine over 2.5 MGD using 12.5% hypochlorite (8.34 lb/gal). How many gallons of product per day? Use (mg/L x MGD x 8.34) / (8.34 x 0.125).|Gallons/day = pounds/day / (8.34 x strength)|7*2.5*8.34/(8.34*0.125)|gal/day|2|168,112,210|m
+
+@Anaerobic sludge digestion|CAOOC|Anaerobic sludge digestion calculations
+Raw sludge is 70% volatile solids and digested sludge is 30% volatile solids. Using the Van Kleeck relationship with these as decimals, what is the volatile solids reduction? Use (vin - vout) / (vin - vin*vout) with decimals.|VS reduction = (in - out) / (in - in x out)|(0.7-0.3)/(0.7-0.7*0.3)*100|percent|1|98,65.3,122.4|m
+Raw sludge is 68% volatile solids and digested sludge is 34% volatile solids. Using the Van Kleeck relationship with these as decimals, what is the volatile solids reduction? Use (vin - vout) / (vin - vin*vout) with decimals.|VS reduction = (in - out) / (in - in x out)|(0.68-0.34)/(0.68-0.68*0.34)*100|percent|1|90.9,60.6,113.6|m
+A digester receives 0.03 MGD of sludge at 5% total solids, 70% of which is volatile. How many pounds of volatile solids per day? Use MGD x (%TS/100) x 1,000,000 x 8.34 x VS fraction / 1,000,000... use flow x (ts/100 x 8.34 x 1,000,000) x vsfrac.|VS lb/day = MGD x %TS as decimal x 8.34 x 1,000,000 x VS fraction|0.03*0.05*8.34*1000000*0.7|lb/day|0|10508,7006,13136|m
+A digester receives 0.045 MGD of sludge at 4% total solids, 72% of which is volatile. How many pounds of volatile solids per day? Use MGD x (%TS/100) x 1,000,000 x 8.34 x VS fraction / 1,000,000... use flow x (ts/100 x 8.34 x 1,000,000) x vsfrac.|VS lb/day = MGD x %TS as decimal x 8.34 x 1,000,000 x VS fraction|0.045*0.04*8.34*1000000*0.72|lb/day|0|12970,8647,16213|m
+A digester is 50 ft in diameter and 25 ft deep. What is its volume in cubic feet? Use 0.785 x diameter squared x depth.|Volume = 0.785 x d^2 x depth|0.785*50*50*25|cu ft|0|58875,39250,73594|m
+A digester holds 150,000 gal and is fed 7,500 gal/day of sludge. What is the detention time in days? Use volume / daily feed.|Detention time = volume / feed|150000/7500|days|0|24,16,30|m
+Digester gas is produced at 12,000 cu ft/day from 800 lb of volatile solids destroyed. What is the gas yield? Use gas / VS destroyed.|Gas yield = gas / VS destroyed|12000/800|cu ft/lb|1|18,12,22.5|m
+A digester volatile solids loading is 9,000 lb/day in 15,000 cu ft. What is the loading rate? Use pounds / (volume / 1000).|Loading = pounds / (1000 cu ft)|9000/(15000/1000)|lb VS/1000 cu ft/day|0|720,480,900|m
+
+@Preliminary and primary treatment|CAOOC|Preliminary and primary treatment calculations
+A primary clarifier 50 ft in diameter receives 2 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).|SOR = flow / (0.785 x d^2)|2000000/(0.785*50*50)|gpd/sq ft|0|1223,815,1529|m
+A primary clarifier 70 ft in diameter receives 3.5 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).|SOR = flow / (0.785 x d^2)|3500000/(0.785*70*70)|gpd/sq ft|0|1092,728,1365|m
+A primary clarifier is 60 ft across with 10 ft side water depth. What is the detention time at 2.5 MGD? Use volume (gal) / flow (gpd) x 24. Volume = 0.785 x d^2 x depth x 7.48.|Detention time = volume / flow x 24|(0.785*60*60*10*7.48)/2500000*24|hr|2|2.44,1.62,3.04|m
+A weir is 180 ft long and the clarifier passes 2.0 MGD. What is the weir overflow rate? Use flow (gpd) / weir length.|Weir overflow rate = flow / weir length|2000000/180|gpd/ft|0|13333,8889,16667|m
+A grit channel removes 4.5 cu ft of grit per million gallons at 3.0 MGD. How many cubic feet of grit per day? Use rate x MGD.|Grit per day = rate x MGD|4.5*3.0|cu ft/day|1|7.5,16.2,10.8|m
+Primary influent BOD is 200 mg/L and primary effluent is 130 mg/L. What is the percent BOD removal across the primary?|Percent removal = (in - out) / in x 100|(200-130)/200*100|percent|0|42,28,53|m
+
+@Trickling filters|CAOOC|Trickling filters calculations
+A trickling filter receives 1,000 lb BOD/day in 20,000 cu ft of media. What is the organic loading? Use pounds / (volume / 1000).|Loading = pounds / (1000 cu ft)|1000/(20000/1000)|lb BOD/1000 cu ft/day|0|60,40,75|m
+A trickling filter 80 ft in diameter receives 1.5 MGD (no recirculation). What is the hydraulic loading? Use flow (gpd) / (0.785 x d^2).|Hydraulic loading = flow / area|1500000/(0.785*80*80)|gpd/sq ft|0|358,239,448|m
+A filter gets 2.0 MGD forward flow and 2.0 MGD recirculation. What is the recirculation ratio? Use recirculated / forward.|Recirculation ratio = recirculated flow / forward flow|2.0/2.0|ratio|1|4,1.2,0.8|m
+A filter is 90 ft across and 6 ft of media deep. What is the media volume in cubic feet? Use 0.785 x d^2 x depth.|Volume = 0.785 x d^2 x depth|0.785*90*90*6|cu ft|0|45781,30521,57227|m
+
+@Stabilization ponds|CAOOC|Stabilization ponds calculations
+A pond is 400 ft by 300 ft. What is its surface area in acres? Use length x width / 43,560.|Acres = (L x W) / 43,560|400*300/43560|acres|2|3.31,2.2,4.13|m
+A 10-acre pond receives 300 lb BOD/day. What is the organic loading in lb BOD per acre per day? Use pounds / acres.|Loading = pounds / acres|300/10|lb BOD/acre/day|0|36,24,45|m
+A pond holds 15 MG and receives 0.5 MGD. What is the detention time in days? Use volume / flow.|Detention time = volume / flow|15/0.5|days|0|36,24,45|m
+A pond is 350 ft by 250 ft with 5 ft depth. What is its volume in gallons? Use L x W x depth x 7.48.|Volume = L x W x depth x 7.48|350*250*5*7.48|gal|0|3927000,2618000,4908750|m
+
+@Sludge handling and tertiary treatment|CAOOC|Sludge handling and tertiary treatment calculations
+A sludge is thickened from 1.0% to 4.0% solids. By what factor is the volume reduced? Use final percent / initial percent.|Volume reduction factor = final % / initial %|4.0/1.0|times|0|5,3,6|m
+A dewatering unit feeds 40 gpm of 3% sludge. How many pounds of dry solids per hour? Use gpm x 60 x 8.34 x (%/100).|Dry solids = gpm x 60 x 8.34 x fraction|40*60*8.34*0.03|lb/hr|0|721,480,901|m
+A tertiary filter 400 sq ft treats 1.0 MGD. What is the filtration rate in gpm per sq ft? Use (MGD x 1,000,000 / 1,440) / area.|Rate = flow (gpm) / area|(1000000/1440)/400|gpm/sq ft|2|2.08,1.39,2.6|m
