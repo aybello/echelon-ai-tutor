@@ -448,3 +448,282 @@ How should a crew record a defect found but not yet repaired?|Note it and flag i
 @Administration|CWEAHB|Workplace basics
 Why does a new Grade 1 worker follow the crew leader's direction?|The work is under direct supervision|The crew leader owns the work truck|The crew leader sets the sewer rates|The crew leader drew the system map|Grade 1 duties are carried out under direct supervision, so the crew leader assigns and directs the tasks.|e
 A worker is unsure whether a task is safe to do alone. Best step?|Ask the supervisor first|Try it and stop if it feels unsafe|Wait until the next shift to ask|Ask a nearby resident what to do|Checking with the supervisor first settles whether the task is safe and how it should be done before it begins.|m
+
+@Operations and maintenance|CWEAHB|Cleaning methods
+What does high-velocity water (hydro) jetting do in a sewer line?|Uses pressurized water to scour and flush debris downstream|Pumps air to dry out the pipe in that setting for the system|Adds chlorine to the flow|Paints the pipe|A jetter uses high-pressure water through a nozzle to cut and flush grease, debris and roots toward a manhole.|m
+Why is debris flushed toward a manhole during cleaning?|So it can be removed rather than left in the line|To raise the system pressure in that setting for the system|To add chlorine|To color the water|Cleaning moves material to a manhole where a vactor or bucket removes it instead of pushing it downstream.|m
+What is balling used for in sewer cleaning?|A spinning ball that forces a scouring flow past it|Measuring the pipe slope in that setting for the system|Disinfecting the line|Painting the invert|A cleaning ball partially blocks flow so water jets around it at high velocity, scouring the pipe wall.|m
+Why schedule cleaning of known problem segments more often?|They build grease or roots faster and can back up|They carry the most flow|To raise the system pressure in that setting for the system|To color the pipe|Segments prone to grease, roots or sags are cleaned on a shorter cycle to prevent stoppages and overflows.|m
+What should a crew do with material vacuumed from a manhole?|Dispose of it properly as collected debris|Return it to the sewer downstream in that setting|Leave it on the street|Add it to a creek|Vacuumed grit and debris are hauled and disposed of properly, not returned to the sewer or left on site.|m
+Why control jetting pressure and nozzle choice?|To clean effectively without damaging the pipe|To raise the system pressure in that setting for the system|To add chlorine|To color the water|Matching pressure and nozzle to the pipe cleans debris while avoiding damage to the pipe or joints.|m
+
+@Operations and maintenance|CWEAHB|Gravity flow basics
+What makes wastewater move in a gravity sewer?|The downhill slope of the pipe|A pump at every manhole|Air pressure in the pipe in that setting|Added chlorine|Gravity sewers flow because the pipe is laid on a downward slope from upstream to downstream.|e
+Why are gravity sewers designed to flow partly full?|To allow air space for ventilation and peak flow|To keep the pipe fully charged in that setting for the system|To raise the pressure|To color the flow|Partly full flow provides headspace for ventilation of sewer gases and capacity for peak flows.|m
+What does the invert of a sewer pipe refer to?|The lowest inside surface of the pipe|The top inside surface of the pipe in that setting|The manhole cover|The pump impeller|The invert is the bottom inside of the pipe; invert elevations set the slope between structures.|m
+Why can too little slope cause problems in a gravity sewer?|Low velocity lets solids settle and deposit|It raises the pressure in that setting for the system|It adds chlorine|It cools the pipe|Insufficient slope gives low velocity, so solids settle out and can build up to a stoppage.|m
+What is the cleansing velocity goal in gravity sewers meant to do?|Keep solids moving so they do not settle|Keep the pipe pressurized in that setting|Raise the system pressure|Color the flow|A target scouring velocity (often around 2 ft/s) keeps solids in suspension so they do not deposit.|m
+
+@Operations and maintenance|CWEAHB|Manholes and structures
+What is the main purpose of a manhole in a collection system?|Provide access for inspection and maintenance|Add chlorine to the flow|Pump the wastewater uphill in that setting for the system|Store sludge|Manholes give access for cleaning, inspection and monitoring at junctions, changes in direction and grade.|e
+Where are manholes typically located?|At junctions, changes in grade or direction, and intervals|Only at the treatment plant in that setting for the system at the site|Only at customer homes|Randomly in fields|Manholes are placed at pipe junctions, size or grade changes, direction changes and regular spacing.|m
+What problem does a manhole with heavy inflow during rain indicate?|Infiltration or inflow entering the structure|Excellent watertightness|A rise in system pressure in that setting for the system|A warmer pipe|Water pouring in during rain points to inflow through the cover or infiltration through walls and joints.|m
+Why inspect manhole frames and covers?|Damaged frames admit inflow and are a hazard|To raise the system pressure in that setting for the system|To add chlorine|To color the ring|Loose or broken frames and covers let in inflow and create traffic and fall hazards needing repair.|m
+What is a drop manhole used for?|To bring a high incoming line down to the outgoing invert|To store debris|To pump wastewater in that setting for the system at the site|To add chlorine|A drop connection lets a higher sewer discharge down to a lower outgoing pipe without excessive turbulence.|m
+
+@Operations and maintenance|CWEAHB|Pipe materials, joints and common defects
+What is a common cause of pipe joint leakage in older sewers?|Deteriorated or offset joints and failed gaskets|Freshly installed gaskets in that setting for the system|High system pressure|New pipe coating|Aged joints offset, crack or lose gasket integrity, admitting infiltration or leaking exfiltration.|m
+Why is vitrified clay pipe resistant to many sewer conditions?|It resists corrosion from sewer gases and chemicals|It flexes more than any plastic in that setting for the system|It raises system pressure|It adds chlorine|VCP resists the acids formed from sewer gas and many chemicals, though it is brittle and can crack.|m
+What defect does a sag (belly) in a sewer cause?|Standing water and solids deposition at the low point|Faster flow through the segment in that setting for the system|A rise in system pressure|A warmer pipe|A sag holds water and collects solids and grease, leading to recurring stoppages at that point.|m
+What is crown corrosion in a concrete sewer caused by?|Acid formed from hydrogen sulfide at the pipe crown|Fresh concrete curing in that setting for the system|High system pressure|Added chlorine|Sulfide gas oxidizes to sulfuric acid on moist pipe crowns, corroding concrete over time (the crown).|h
+Why are offset joints a concern during a CCTV inspection?|They can catch debris and admit infiltration|They speed up the flow|They raise the pressure in that setting for the system|They color the pipe|Offset joints snag debris and open paths for infiltration, so they are logged for repair planning.|m
+
+@Operations and maintenance|CWEAHB|Mechanical cleaning equipment in gravity lines
+What does a rodding machine do in a sewer line?|Drive a rotating rod with a tool to clear blockages|Pump the line dry in that setting for the system at the site|Add chlorine|Paint the invert|A rodder pushes a continuous or sectional rod with cutters or augers to break up roots and blockages.|m
+What is a bucket machine used for?|Pull a bucket through to remove heavy debris and grit|Add chlorine to the flow in that setting for the system|Measure the slope|Paint the pipe|Bucket machines drag a bucket between manholes to remove heavy sand, grit and debris from large lines.|m
+Why match the cutter size to the pipe diameter?|To clear the line without damaging the pipe|To raise the system pressure in that setting|To add chlorine|To color the tool|An oversized or undersized cutter can damage the pipe or leave debris, so it is matched to the line.|m
+
+@Operations and maintenance|CWEAHB|Principles of root control
+What is a principle of root control in sewers?|Remove roots and limit regrowth near joints and cracks|Add nutrients to feed the roots in that setting for the system|Raise the system pressure|Color the roots|Roots enter at joints and cracks seeking water; control removes them and discourages regrowth.|m
+Why do roots commonly enter at pipe joints?|Joints offer moisture and small openings|Joints are the strongest part|Joints carry the highest pressure in that setting|Joints are painted|Roots seek moisture and nutrients and intrude through the small gaps at joints and cracks.|m
+What tool is often used to cut roots in a sewer?|A rotating root cutter on a rodder or jetter|A manhole cover|A pressure gauge in that setting for the system|A paint brush|Powered root cutters on rodding or jetting equipment shear roots from the pipe wall.|m
+
+@Operations and maintenance|CWEAHB|Roots, grease, FOG and overflow awareness
+What does FOG stand for in collection-system maintenance?|Fats, oils and grease|Flow of groundwater in that setting|Fine organic grit|Ferric oxide gas|FOG is fats, oils and grease that congeal in sewers and cause blockages and overflows.|e
+Why is grease a major cause of sewer blockages?|It congeals and narrows the pipe, trapping debris|It dissolves and flushes away easily in that setting|It raises the system pressure|It colors the pipe|Cooled grease solidifies on pipe walls, restricting flow and catching other solids until a stoppage forms.|m
+What program helps reduce FOG at the source?|A grease control program with interceptors at food businesses|Adding more water to the sewer in that setting for the system at the site|Raising the system pressure|Painting pipes|Source control (grease interceptors, inspections, education at food service) reduces FOG entering the system.|m
+What does a sanitary sewer overflow (SSO) mean?|An unpermitted release of sewage from the collection system|Normal treated effluent discharge in that setting for the system|A planned reservoir release|A painted outfall|An SSO is a release of raw or partly treated sewage from the collection system before the treatment plant.|m
+What commonly triggers a dry-weather SSO?|A blockage from grease, roots or debris|Heavy rainfall only in that setting for the system|A planned bypass|Fresh pipe coating|Dry-weather overflows usually stem from blockages (FOG, roots, debris) or structural or equipment failures.|m
+
+@Operations and maintenance|CWEAHB|Spills and emergency response
+What is the first priority at an active sewer spill?|Stop or contain the spill and protect public health|Finish the paperwork first in that setting for the system|Raise the system pressure|Repaint the manhole|Response first works to stop/contain the overflow, protect people and keep sewage from waterways.|m
+Why keep spill sewage out of storm drains and creeks?|They lead to waterways and cause pollution|They raise the system pressure in that setting|They add chlorine|They warm the water|Storm drains discharge to creeks and the ocean, so spills are contained and recovered before reaching them.|m
+Why is a spill volume estimated and documented?|For required reporting and corrective follow-up|To bill the customer|To raise the pressure in that setting for the system|To color the report|Estimating and recording spill volume supports regulatory reporting (for example to the state) and follow-up.|m
+After containing a spill, what cleanup step protects the public?|Recover sewage and disinfect or clean the affected area|Leave the area to dry|Raise the system pressure in that setting for the system|Repaint the curb|Crews recover spilled sewage and clean/disinfect the area, posting warnings where needed to protect the public.|m
+
+@Operations and maintenance|CMOM|Spills and emergency response
+What is the purpose of a spill (SSO) response plan?|To guide fast, consistent action to stop and report spills|To set the sewer rate in that setting for the system at the site|To raise the pressure|To paint manholes|An SSO response plan defines roles, steps, containment, cleanup and reporting for quick, consistent action.|m
+
+@Operations and maintenance|CWEAHB|Infiltration and inflow awareness
+What is infiltration in a collection system?|Groundwater entering through cracks, joints and defects|Stormwater entering through roof drains in that setting for the system|Grease building on pipe walls|Chlorine added to flow|Infiltration is groundwater seeping into the sewer through cracks, bad joints and defective pipe.|m
+What is inflow in a collection system?|Stormwater entering through direct connections and openings|Groundwater seeping through pipe walls in that setting for the system|Grease congealing in the line|Added chlorine|Inflow is stormwater entering rapidly through roof leaders, area drains, manhole covers and cross connections.|m
+How is inflow often detected during wet weather?|Flows rise sharply soon after rain begins|Flows stay flat during storms in that setting|Flows drop during rain|Flows only change in summer|Inflow responds quickly to rain, so flow spikes shortly after a storm indicate direct stormwater entry.|m
+
+@Operations and maintenance|CMOM|Infiltration and inflow awareness
+Why is excessive infiltration and inflow a problem?|It overloads sewers and the plant, risking overflows|It improves treatment|It raises the system pressure usefully in that setting|It colors the water|High I&I consumes capacity, dilutes sewage and can cause overflows and higher treatment costs.|m
+
+@Operations and maintenance|CWEAHB|Inspection methods and what defects look like
+What does CCTV inspection of a sewer provide?|A recorded internal view to find and rate defects|A measure of the system pressure in that setting for the system|A chlorine residual reading|A paint thickness|Closed-circuit television gives a recorded internal view to locate, code and prioritize pipe defects.|m
+Why code and log defects found during inspection?|To prioritize repairs and track pipe condition|To raise the system pressure in that setting for the system|To bill the customer|To color the video|Standard defect coding (for example PACP) ranks severity and supports repair planning and asset management.|m
+What does smoke testing help locate?|Inflow sources and illegal or defective connections|The chlorine residual in that setting for the system|The pump curve|The pipe color|Smoke testing pushes smoke through the line to reveal cross connections, broken cleanouts and inflow paths.|m
+What does a visible grease ring in a CCTV view indicate?|Grease accumulation narrowing the pipe|A healthy, clean pipe|A rise in system pressure in that setting|Fresh pipe coating|A grease ring or deposit on the wall shows FOG buildup that restricts flow and risks a stoppage.|m
+
+@Operations and maintenance|CWEAHB|Preventive and corrective maintenance
+What is the goal of preventive maintenance in a collection system?|Prevent failures by cleaning and inspecting on a schedule|React only after a backup happens in that setting for the system|Raise the system pressure|Color the pipe|PM cleans and inspects on a planned cycle to prevent stoppages and overflows before they occur.|m
+What is the difference between preventive and corrective maintenance?|Preventive is planned; corrective fixes a failure|They are the same activity|Corrective work is also planned in that setting for the system|Preventive only paints pipe|Preventive work is scheduled to avoid failures; corrective work repairs something that has already failed.|m
+Why track maintenance history for each segment?|To spot recurring problems and set cleaning frequency|To bill the customer|To raise the pressure in that setting for the system at the site|To color the map|History reveals repeat trouble spots so crews can shorten cleaning cycles and plan repairs.|m
+
+@Operations and maintenance|CWEAHB|Repair of gravity systems
+What is a point repair in a gravity sewer?|Replacing or sealing a short damaged section|Replacing the entire sewer main in that setting|Adding chlorine to the line|Painting the pipe|A point (spot) repair replaces or seals a short failed section rather than the whole line.|m
+What is cured-in-place pipe (CIPP) used for?|Rehabilitating a pipe by installing a liner inside it|Pumping the line dry in that setting for the system at the site|Adding chlorine|Painting the manhole|CIPP installs a resin liner cured inside the existing pipe, forming a new pipe within the old one.|m
+Why is bypass pumping often needed during a sewer repair?|To keep flow moving around the work area|To raise the system pressure in that setting|To add chlorine|To color the flow|Bypass pumping routes flow around the repair so the line can be taken out of service safely.|m
+
+@Operations and maintenance|CWEAHB|Pump removal and bypass pumping
+What must be verified before pulling a pump for service?|Energy is locked out and the wet well is managed|The pump is painted|The flow is chlorinated in that setting for the system|The map is colored|Before removal, energy is isolated (LOTO) and flow/wet-well level is controlled, often with bypass pumping.|m
+Why size bypass pumps and piping for peak flow?|To avoid an overflow if flow surges during the work|To raise the system pressure in that setting for the system|To add chlorine|To color the hose|Bypass capacity is sized for expected peak flow so the work does not cause a backup or overflow.|m
+Why monitor a bypass pumping operation continuously?|A failure could quickly cause a spill|To bill the customer|To raise the pressure in that setting for the system|To color the hose|Bypass setups can fail (clog, lose prime, lose power), so continuous monitoring prevents a rapid overflow.|m
+
+@Operations and maintenance|CWEAHB|Types of collection systems and their parts
+What are the two main sewer types by what they carry?|Sanitary sewers and storm sewers|Clean and painted sewers in that setting|Hot and cold sewers|Open and closed basins|Sanitary sewers carry wastewater; storm sewers carry runoff. Combined sewers carry both in older systems.|m
+What is a lateral in a collection system?|The pipe connecting a building to the main sewer|The largest trunk sewer in town in that setting for the system|The manhole cover|The pump impeller|A service lateral connects a building drain to the public sewer main.|m
+What is a force main?|A pressurized pipe that carries pumped wastewater|A gravity pipe flowing partly full in that setting|A manhole access shaft|A storm inlet|A force main carries wastewater under pressure from a pump station to a discharge point or gravity sewer.|m
+
+@Operations and maintenance|CWEAHB|Force mains and pump station basics
+What does a lift (pump) station do?|Raise wastewater from a lower to a higher elevation|Disinfect the wastewater|Store sludge for digestion in that setting for the system|Measure the slope|A lift station pumps wastewater up where gravity flow cannot continue, discharging to a force main or sewer.|m
+Why do wet wells need ventilation and gas monitoring?|They can accumulate toxic or explosive gases|They are routinely safe to enter in that setting|They raise the system pressure|They color the water|Wet wells collect sewage and can build up hydrogen sulfide and low-oxygen or explosive atmospheres.|m
+What can cause a force main to surge when a pump stops?|A pressure transient from the sudden flow change|A slow, steady demand rise|A constant pressure overnight in that setting for the system|A painted valve|Stopping a pump abruptly can cause surge (water hammer) in a force main, so controls limit the transient.|h
+
+@Safety and regulations|CWEAHB|Bloodborne pathogens and first aid
+Why are collection-system workers at risk from bloodborne pathogens?|Sewage can contain infectious organisms and sharps|Sewage is sterile|Pathogens raise the pressure in that setting for the system|Pathogens color the water|Raw sewage may carry infectious agents and hidden sharps, so hygiene, PPE and care reduce exposure risk.|m
+What hygiene step reduces infection risk for sewer crews?|Washing hands and not eating with soiled hands|Skipping gloves to work faster in that setting for the system|Raising the system pressure|Painting tools|Handwashing, keeping hands from the face, and washing before eating cut the risk of ingesting pathogens.|m
+What should a worker do after a cut exposed to sewage?|Clean the wound and report it for medical follow-up|Ignore it and keep working in that setting for the system|Raise the system pressure|Repaint the tool|An exposed cut is cleaned promptly and reported so medical follow-up and tetanus status can be addressed.|m
+Why are immunizations recommended for wastewater workers?|To protect against diseases they may be exposed to|To raise the system pressure in that setting for the system|To speed up cleaning|To color the water|Recommended vaccinations (for example tetanus, hepatitis) protect workers from exposure-related illness.|m
+
+@Safety and regulations|CWEAHB|Cal-OSHA and job-site hazards
+What does Cal-OSHA regulate for a collection-system crew?|Workplace safety and health requirements|The sewer service rate in that setting for the system|The pipe color|The map scale|Cal-OSHA sets and enforces occupational safety and health rules that protect crews on the job.|m
+Why is a job-site safety briefing (tailgate) held?|To review hazards and controls before work starts|To bill the customer|To raise the pressure in that setting for the system|To color the plan|A tailgate briefing reviews the task hazards, controls and emergency plan so the crew works safely.|m
+What is the purpose of an Injury and Illness Prevention Program?|A written program to find and correct workplace hazards|A sewer billing schedule in that setting for the system at the site|A pipe color code|A map legend|Cal-OSHA requires an IIPP to identify, evaluate and correct hazards and to train workers.|m
+Why report near-misses as well as injuries?|They reveal hazards before someone is hurt|To bill the worker|To raise the pressure in that setting for the system|To color the log|Near-miss reporting surfaces hazards so they can be corrected before they cause an injury.|m
+
+@Safety and regulations|CWEAHB|Confined-space awareness
+What makes a manhole a confined space?|Limited entry and not designed for continuous occupancy|It is brightly lit and open in that setting for the system|It carries high pressure|It is painted inside|A manhole has limited access and is not meant for continuous occupancy, meeting the confined-space definition.|m
+What must be done before entering a permit-required confined space?|Test the atmosphere and set up entry controls|Enter quickly to save time in that setting for the system|Raise the system pressure|Paint the walls|Entry requires atmospheric testing, ventilation, an attendant, retrieval gear and a permit as applicable.|h
+What is the attendant job during a confined-space entry?|Monitor the entrant and summon rescue if needed|Enter with the worker to help in that setting for the system|Raise the system pressure|Read the map|The attendant stays outside, watches the entrant and conditions, and summons trained rescue if needed.|m
+Why is non-entry rescue equipment preferred for confined spaces?|Rescuers face the same hazards if they enter|Entry rescue is the faster option in that setting|It raises the pressure|It colors the space|Many confined-space deaths are would-be rescuers, so retrieval systems allow non-entry rescue when possible.|h
+
+@Safety and regulations|CWEAHB|Electrical, lockout/tagout and mechanical energy awareness
+What is the purpose of lockout/tagout before servicing equipment?|To isolate energy so equipment does not start|To raise the equipment output in that setting for the system|To meter the energy|To color the lock|LOTO isolates and secures hazardous energy so machinery cannot start while being serviced.|m
+Why verify zero energy after locking out?|To confirm the isolation actually worked|To raise the output in that setting for the system|To bill the crew|To color the panel|After applying locks, workers test that the equipment will not operate, confirming energy is truly isolated.|m
+What mechanical energy hazard exists at a pump station?|Stored energy in rotating or spring-loaded parts|No stored energy ever exists in that setting for the system|Only the sewer rate|Only the pipe color|Rotating assemblies and stored mechanical energy can injure workers, so they are released or blocked before work.|m
+
+@Safety and regulations|CWEAHB|Hazardous atmospheres and gas detection awareness
+Why is hydrogen sulfide dangerous in sewers?|It is toxic and can deaden the sense of smell|It is harmless at any level in that setting for the system|It raises the pressure|It sweetens the air|H2S is toxic; at higher levels it paralyzes smell, so odor is not a reliable warning and detectors are used.|h
+What does a 4-gas monitor commonly measure?|Oxygen, combustible gas, hydrogen sulfide and carbon monoxide|The water pressure in that setting for the system at the site during the work|The pipe slope|The pipe color|A typical multi-gas meter reads oxygen level, LEL combustibles, H2S and CO before and during entry.|m
+Why can a sewer atmosphere be oxygen-deficient?|Gases and biological activity displace or consume oxygen|Oxygen is added by the flow in that setting for the system|High pressure makes oxygen|Paint uses oxygen|Decomposition and heavier gases can displace or consume oxygen, creating a deadly low-oxygen atmosphere.|h
+Why bump-test a gas detector before use?|To confirm sensors and alarms respond correctly|To raise the reading in that setting for the system|To add chlorine|To color the meter|A bump test exposes the detector to known gas to verify sensors and alarms work before relying on it.|m
+
+@Safety and regulations|CWEAHB|Hazardous materials and chemical safety awareness
+What does a safety data sheet provide?|Hazards, handling, PPE and first aid for a chemical|The sewer service rate in that setting for the system|The pipe slope|The map scale|An SDS describes a chemical hazards, safe handling, required PPE, first aid and emergency response.|m
+Why store incompatible chemicals separately?|They can react to produce heat or toxic gas|It raises the pressure in that setting for the system|It colors drums|It bills the supplier|Incompatible chemicals can react dangerously (heat, fire, toxic gas), so they are separated in storage.|m
+What is the purpose of hazard labeling on containers?|To warn workers of the contents and hazards|To set the sewer rate in that setting for the system|To color the shelf|To raise the pressure|Labels identify contents and hazards so workers handle and store chemicals safely and respond to spills.|m
+
+@Safety and regulations|CWEAHB|Heat-related illness
+What is an early sign of heat-related illness?|Heavy sweating, cramps, weakness or dizziness|A lower body temperature|A rise in system pressure|A color change in urine only in that setting for the system|Early heat illness shows as cramps, heavy sweating, weakness, headache and dizziness, warning of worse to come.|m
+How can crews prevent heat illness in hot weather?|Drink water, take shade breaks and pace the work|Skip breaks to finish faster in that setting for the system|Raise the system pressure|Wear no hat ever|Hydration, rest in shade, acclimatization and pacing prevent heat illness, as Cal-OSHA heat rules require.|m
+What should a crew do for a worker with heat exhaustion?|Move them to shade, cool them and give water if alert|Have them keep working in that setting for the system at the site|Raise the pressure|Repaint the truck|A worker with heat exhaustion is moved to a cool area, cooled and hydrated, with medical help if not improving.|m
+
+@Safety and regulations|CWEAHB|Job-site hazard recognition
+What is the first step in job-site hazard recognition?|Survey the site for hazards before starting work|Start digging immediately in that setting for the system|Raise the system pressure|Paint the area|Crews size up the site for traffic, utilities, atmosphere and other hazards before beginning the task.|m
+Why identify overhead and underground hazards before work?|To avoid contact with power lines and buried utilities|To raise the pressure in that setting for the system at the site|To color the site|To bill faster|Spotting overhead power lines and buried utilities prevents electrocution and utility strikes during work.|m
+What hazard do passing vehicles create at a street job site?|Risk of being struck without proper traffic control|No hazard at all|A rise in system pressure in that setting for the system|A color change|Traffic is a leading hazard for street crews, managed with work-zone traffic control and high-visibility gear.|m
+Why is housekeeping important at a work site?|Clutter and spills cause slips, trips and falls|It raises the pressure in that setting for the system|It colors the site|It bills faster|Good housekeeping removes trip and slip hazards and keeps the work area safe and efficient.|m
+
+@Safety and regulations|CWEAHB|Personal protective equipment and hygiene
+What basic PPE is worn when working in the street?|High-visibility clothing and appropriate protection|A respirator at the desk in that setting for the system|Sandals and shorts|A paper hat|High-visibility apparel plus head, eye, hand and foot protection as the task requires is baseline street PPE.|m
+Why remove and clean soiled PPE and clothing properly?|To avoid spreading sewage contamination|To raise the system pressure in that setting|To color the gear|To bill the laundry|Soiled PPE is cleaned or disposed of properly to avoid carrying sewage pathogens home or to others.|m
+Why wear gloves and eye protection when handling sewage or chemicals?|To protect skin and eyes from contact and splashes|To raise the pressure in that setting for the system|To color the hands|To bill the task|Gloves and eye/face protection guard against pathogen contact and chemical splashes during the work.|m
+
+@Safety and regulations|CWEAHB|Traffic control and work-zone awareness
+Why set up a traffic control zone around street work?|To protect workers and guide vehicles safely past|To raise the system pressure in that setting for the system|To add chlorine|To color the road|A work-zone layout (advance warning, taper, buffer) protects the crew and directs traffic safely around them.|m
+What is the purpose of an advance warning sign in a work zone?|To alert drivers before they reach the work area|To bill the driver|To raise the pressure in that setting for the system|To color the road|Advance warning signs give drivers time to slow and change lanes before reaching the work area.|m
+
+@Safety and regulations|CWEAHB|Traffic control devices
+What does a cone taper do in a work zone?|Guide traffic smoothly out of the closed lane|Speed vehicles into the work area in that setting|Raise the system pressure|Color the lane|A taper of cones channels traffic out of the closed lane gradually, reducing abrupt moves near workers.|m
+Why must traffic control devices be clean and visible?|Faded or dirty devices fail to warn drivers|To raise the pressure in that setting for the system|To bill the city|To color them|Reflective, clean and correctly placed devices are needed so drivers see and react to the work zone.|m
+
+@Safety and regulations|CWEAHB|Trenching and shoring awareness
+Why is a trench five feet or deeper a serious hazard?|Unprotected walls can collapse and bury a worker|It raises the system pressure in that setting for the system|It adds chlorine|It is colder|Trenches around five feet and deeper generally need a protective system because cave-ins can bury and kill.|h
+What is the role of a competent person at an excavation?|Evaluate the trench and choose the protective system|Bill the customer|Raise the pressure in that setting for the system at the site|Color the soil|A competent person inspects conditions and selects sloping, shoring or shielding and can stop unsafe work.|m
+Where should the spoil pile be kept from a trench edge?|Set back so it does not fall in or load the wall|Right at the trench lip in that setting for the system|Inside the trench|On the cover|Spoil is kept back (commonly at least two feet) so it does not slide in or surcharge the trench wall.|m
+
+@Safety and regulations|CWEAHB|Trenching methods
+What does a trench shield (box) protect against?|Injury if the trench walls collapse|High system pressure|Chemical splashes only in that setting|Faded paint|A trench box shields workers inside it from cave-in forces, though it does not stop the soil from moving.|m
+What is sloping as a trench protective method?|Cutting the walls back to a safe angle|Making the walls vertical in that setting|Raising the pressure|Painting the walls|Sloping lays the trench walls back to a stable angle based on soil type to prevent cave-ins.|m
+Why is soil classification important for trench safety?|It determines the safe slope or support needed|It sets the sewer rate in that setting for the system|It colors the soil|It raises the pressure|Soil type (stable rock to Type C) sets the allowable slope and the shoring or shielding required.|m
+
+@Safety and regulations|CWEAHB|Underground Service Alert and 811
+In California, what must be done before digging?|Call 811 (USA) so utilities are marked|Dig first and call later|Raise the system pressure in that setting|Paint the curb|State law requires notifying the regional one-call center (USA, 811) so utilities mark their lines before digging.|m
+What do the colored marks from a utility locate indicate?|The type of buried utility and its approximate location|The sewer service rate in that setting for the system at the site|The soil class|The pipe age|Standard colors (for example red electric, yellow gas, green sewer) mark utility type and approximate location.|m
+Why wait for the marking before excavating after calling 811?|So utilities are located and strikes are avoided|To raise the pressure in that setting for the system|To color the site|To bill faster|Work waits until the legal response time passes and marks are in place so buried lines are not struck.|m
+
+@Safety and regulations|CWEAHB|Utility-location awareness
+What is potholing (daylighting) used for near a dig?|To expose and confirm a utility location by hand|To fill the trench|To raise the pressure in that setting for the system|To paint the pipe|Careful hand or vacuum excavation (potholing) exposes utilities to confirm depth and location before machine digging.|m
+Why hand-dig near marked utilities?|To avoid striking lines that machines could damage|To go slower for billing in that setting for the system|To raise the pressure|To color the soil|Hand digging (or vacuum excavation) in the tolerance zone near marks prevents utility strikes and injuries.|m
+
+@Safety and regulations|CWEAHB|General regulatory and permit awareness
+What does an NPDES or waste discharge requirement relate to for a collection system?|Permitted limits and conditions on the agency|The pipe color|The map scale|The truck paint in that setting for the system|Collection systems operate under permits/WDRs with conditions, including spill reporting and system maintenance.|m
+Why are SSOs reported to the state in California?|Regulations require reporting of sanitary sewer overflows|To bill the customer|To raise the pressure in that setting for the system at the site|To color the report|California requires SSOs to be reported (for example through the statewide online system) within set timeframes.|m
+What is a purpose of a sewer system management plan (SSMP)?|To guide operation, maintenance and overflow prevention|To set the water rate in that setting for the system at the site|To color the map|To paint pipes|An SSMP documents how the agency operates, maintains and funds the system to prevent and respond to SSOs.|m
+Why keep records of cleaning, inspection and repairs?|To show compliance and support planning|To bill the customer|To raise the pressure in that setting for the system|To color files|Records demonstrate regulatory compliance and support maintenance planning, budgeting and asset management.|m
+
+@Tools and equipment|CWEAHB|Cleaning equipment
+What is a combination (vactor) truck used for?|Jetting a line and vacuuming debris from the manhole|Painting pipes|Reading maps|Drying the pipe in that setting for the system at the site|A combination truck both high-pressure jets the line and vacuums the loosened debris from the manhole.|m
+Why inspect jetter hoses before use?|A failing high-pressure hose can burst and injure|To raise the pressure in that setting for the system|To color the hose|To bill the job|High-pressure hoses are checked for wear and damage because a burst hose can cause serious injury.|m
+What does the nozzle choice on a jetter affect?|How the water cuts and flushes the debris|The sewer rate|The map scale|The truck color in that setting for the system|Different nozzles balance cutting, flushing and propulsion for grease, roots, sand or general cleaning.|m
+Why control the water supply on a cleaning truck?|Running the tank dry can damage the pump|To raise the sewer rate in that setting for the system|To color the water|To bill faster|Operators watch the water level so the high-pressure pump is not run dry, which would damage it.|m
+
+@Tools and equipment|CWEAHB|Hand tools and small tools
+Why keep hand tools in good condition?|Worn or damaged tools are unsafe and work poorly|They raise the pressure in that setting for the system|They color the job|They bill faster|Damaged tools (cracked handles, mushroomed heads) fail and cause injury, so they are maintained or replaced.|m
+What is a manhole pick or hook used for?|Lifting or prying a manhole cover safely|Measuring the slope in that setting for the system|Pumping the line|Painting the ring|A manhole hook/pick lifts heavy covers while keeping hands clear, reducing pinch and back injuries.|m
+Why use the right tool for a task rather than improvising?|Improvised tools fail and cause injuries|It raises the pressure in that setting for the system|It colors the work|It bills faster|Using a tool as designed prevents failures and injuries that come from makeshift methods.|m
+
+@Tools and equipment|CWEAHB|Inspection equipment
+What does a push camera inspect?|A short run of smaller pipe such as a lateral|The entire trunk sewer at once in that setting|The pump curve|The pipe color|A push (pole) camera is fed into smaller lines like laterals to view defects over a short distance.|m
+Why keep inspection camera lenses clean?|Dirty lenses obscure defects on the recording|To raise the pressure in that setting for the system|To color the video|To bill faster|A clean lens is needed to clearly see and code defects; grease or film hides problems on the footage.|m
+What does a crawler (transporter) camera do in a sewer?|Travel through larger lines recording the interior|Pump the line dry in that setting for the system at the site|Add chlorine|Paint the pipe|A motorized crawler carries the camera through larger mains to record and locate defects.|m
+
+@Tools and equipment|CWEAHB|Lifting, hoisting and vehicle-mounted equipment
+Why use a tripod and winch at a manhole entry?|To lower and retrieve a worker and gear safely|To raise the system pressure in that setting for the system|To color the hole|To bill faster|A tripod with a winch/retrieval line supports safe entry and non-entry rescue at a manhole.|m
+Why check the rated capacity of a hoist or sling?|Overloading can cause failure and dropped loads|To raise the pressure in that setting for the system|To color the sling|To bill faster|Lifting gear is used within its rated capacity; overloading risks failure and serious injury.|m
+Why inspect slings and chains before a lift?|Damaged rigging can fail under load|To raise the pressure in that setting|To color the chain|To bill faster|Frayed, cut or cracked rigging is removed from service because it can fail during a lift.|m
+
+@Tools and equipment|CWEAHB|Locating equipment
+What does a pipe/utility locator detect?|A signal on a conductive line or tracer wire|The chlorine residual in that setting for the system|The sewer rate|The pipe color|Electromagnetic locators trace metallic pipe or tracer wire by the signal they carry or that is applied.|m
+What is a sonde used for in sewer work?|To locate a camera position from the surface|To measure the sewer rate in that setting for the system|To color the pipe|To pump the line|A sonde transmitter in the camera head lets crews mark the camera position and depth from the surface.|m
+Why verify a locate with a second method when possible?|To reduce the chance of a mislocated utility|To raise the pressure in that setting for the system|To color the mark|To bill faster|Confirming with another method or potholing lowers the risk of acting on a single, possibly wrong, locate.|m
+
+@Tools and equipment|CWEAHB|Maintenance and care of tools
+Why follow a maintenance schedule for equipment?|To keep it reliable and safe and extend its life|To raise the sewer rate in that setting for the system|To color the tool|To bill faster|Scheduled service keeps equipment reliable and safe and avoids failures during critical work.|m
+Why clean equipment after working in sewage?|To remove contamination and prevent corrosion|To raise the pressure in that setting for the system|To color the gear|To bill faster|Cleaning removes pathogens and corrosive residue, protecting workers and extending equipment life.|m
+Why keep records of equipment maintenance?|To track service and spot recurring problems|To bill the vendor|To raise the pressure in that setting for the system|To color files|Maintenance records show what was serviced and when and reveal repeat issues needing attention.|m
+
+@Tools and equipment|CWEAHB|Pneumatic plugs and their hazards
+What is a pneumatic (inflatable) plug used for?|To block flow in a pipe during testing or repair|To measure the slope in that setting for the system|To add chlorine|To paint the pipe|An inflatable plug seals a pipe to stop or divert flow for testing, repairs or bypass setups.|m
+Why is a blown-out pneumatic plug dangerous?|It can launch violently and injure workers|It gently deflates with no risk in that setting|It raises the sewer rate|It colors the pipe|A pressurized plug that slips or fails can rocket out of the pipe with deadly force, so they are restrained and rated.|h
+Why use a restrained and properly rated plug for the pipe size?|An undersized or unrestrained plug can fail or eject|To raise the pressure in that setting for the system at the site|To color the plug|To bill faster|Matching the plug to pipe size/pressure and restraining it prevents sudden ejection and injury.|m
+Why monitor upstream level when a plug is set?|Backed-up flow can overflow or over-pressurize the plug|To raise the pressure in that setting for the system at the site|To color the water|To bill faster|A set plug backs up flow, so the upstream level is watched to prevent overflow and plug blowout.|m
+
+@Tools and equipment|CWEAHB|Pumps and portable equipment
+What is a portable bypass pump used for?|Moving flow around a blockage or repair|Adding chlorine to the line in that setting|Measuring the slope|Painting the pipe|Portable pumps route flow around a work area or blockage to prevent backups during the task.|m
+Why prime a centrifugal pump before starting?|It will not move water until the casing is filled|Priming raises the sewer rate in that setting for the system|Priming colors the water|Priming bills faster|A centrifugal pump needs its casing filled (primed) to develop suction and move water.|m
+What causes a trash pump to lose suction?|Air leaks or a clogged suction intake|Too much downstream pressure in that setting|A color change|A high sewer rate|Air on the suction side or a plugged intake stops the pump from drawing flow, so these are checked.|m
+
+@Tools and equipment|CWEAHB|Reading and using gauges and meters
+Why read a pressure gauge during bypass or jetting work?|To keep pressure within safe operating limits|To bill the customer in that setting for the system|To color the dial|To raise the rate|Watching pressure keeps the operation within safe limits for the pump, hose and pipe.|m
+Why calibrate or verify gauges periodically?|A wrong reading leads to unsafe or poor operation|To raise the sewer rate in that setting for the system|To color the gauge|To bill faster|Gauges drift, so periodic verification keeps readings accurate for safe and effective operation.|m
+What does a flow meter on a portable pump tell the operator?|How much flow is being moved|The pipe color in that setting|The soil class|The map scale|A flow meter shows the rate being pumped, helping confirm bypass capacity is adequate.|m
+
+@Tools and equipment|CWEAHB|Shoring equipment
+What is the purpose of shoring equipment?|To support trench walls and prevent cave-ins|To raise the sewer rate in that setting for the system|To color the trench|To pump the line|Shoring (hydraulic, timber or shields) supports excavation walls to protect workers from collapse.|m
+Why inspect hydraulic shores before use?|Leaks or damage can let the shore fail|To raise the pressure in that setting for the system|To color the shore|To bill faster|Damaged or leaking hydraulic shores can lose support, so they are inspected before and during use.|m
+Why install and remove shoring in the correct sequence?|To keep workers protected the whole time|To raise the pressure in that setting for the system|To color the trench|To bill faster|Shoring is installed before entry and removed from the bottom up/last, keeping workers protected throughout.|m
+
+@Tools and equipment|CWEAHB|Tools for clearing vegetation
+Why clear vegetation around easements and manholes?|To keep access for maintenance and inspection|To raise the sewer rate in that setting for the system|To color the area|To bill faster|Clearing brush keeps crews able to find and reach manholes and easement lines for maintenance.|m
+Why wear eye and hearing protection when using a string trimmer or saw?|Flying debris and noise can injure the worker|To raise the pressure in that setting for the system|To color the tool|To bill faster|Vegetation tools throw debris and are loud, so eye and hearing protection are worn during use.|m
+
+@Tools and equipment|CWEAHB|Vehicles and heavy equipment
+Why do heavy-equipment operators use a spotter near a trench?|To watch for workers and hazards out of the operators view|To raise the sewer rate in that setting for the system at the site|To color the machine|To bill faster|A spotter guides the operator and keeps people clear of swing paths and the trench edge.|m
+Why set the parking brake and chock wheels on a work truck?|To keep it from rolling at the site|To raise the pressure in that setting|To color the truck|To bill faster|Chocks and the parking brake keep a parked vehicle from rolling into workers, traffic or the excavation.|m
+Why perform a pre-trip inspection of a work vehicle?|To find safety defects before driving|To raise the pressure in that setting for the system|To color the truck|To bill faster|A pre-trip check finds brake, tire, light and fluid problems before the vehicle is driven or used.|m
+
+@Administration|CWEAHB|Customer service and public communication
+How should a worker respond to a resident reporting a sewer backup?|Listen, get the location and route it for prompt response|Ignore it until the next week in that setting for the system|Raise the sewer rate|Repaint the manhole|Prompt, courteous handling gathers the details and dispatches a response, protecting property and public trust.|m
+Why is professional conduct important on a public job site?|Crews represent the agency to the public|It raises the sewer rate in that setting for the system|It colors the truck|It bills faster|Workers are the visible face of the agency, so professional, courteous conduct maintains public confidence.|m
+Why explain work and timelines to affected residents when possible?|It reduces confusion and complaints|It raises the sewer rate in that setting|It colors the work|It bills faster|Clear communication about the work and its duration eases disruption and reduces complaints.|m
+What is a good practice when a resident is upset about a spill?|Stay calm, be respectful and get them accurate information|Argue about who is at fault in that setting for the system at the site|Raise the sewer rate|Repaint the curb|Remaining calm and respectful and providing accurate information helps manage the situation and trust.|m
+
+@Administration|CWEAHB|Documentation and reports
+Why document field work accurately?|Records support compliance, billing and planning|To raise the pressure in that setting for the system|To color the file|To slow the job|Accurate documentation supports regulatory compliance, cost tracking, planning and future reference.|m
+Why record the location and extent of a defect found in the field?|So repairs can be planned and prioritized|To bill the resident|To raise the pressure in that setting for the system|To color the map|Recording defect location and severity lets the agency plan, prioritize and budget repairs.|m
+Why note the date and crew on a completed task?|To track who did the work and when|To raise the pressure in that setting|To color the log|To bill faster|Recording date and crew supports accountability, follow-up and maintenance history.|m
+Why keep photographs or video of field conditions when useful?|They document conditions clearly for the record|They raise the pressure in that setting for the system|They color the file|They bill faster|Images document conditions (defects, spills, repairs) clearly and support reports and claims.|m
+
+@Administration|CWEAHB|Work orders and work records
+What is the purpose of a work order?|To authorize and document a specific task|To set the sewer rate in that setting for the system|To color the truck|To raise the pressure|A work order authorizes a task and records what was requested, done, materials used and time spent.|m
+Why close out a work order with what was done?|To complete the record and support history|To bill the resident|To raise the pressure in that setting for the system|To color the form|Recording the completed actions, parts and time finishes the record and builds useful maintenance history.|m
+Why record materials and time on a work order?|To track cost and resources used|To raise the pressure in that setting|To color the form|To slow the job|Logging materials and labor supports cost accounting, budgeting and resource planning.|m
+How do work orders support preventive maintenance?|They schedule and track recurring tasks|They raise the sewer rate in that setting|They color the map|They bill faster|A work-order system schedules PM, tracks completion and flags overdue tasks across the system.|m
+
+@Administration|CWEAHB|Workplace basics
+Why follow the agency chain of command for issues?|So problems are handled by the right people in order|To raise the pressure in that setting for the system at the site|To color the memo|To bill faster|Following the chain of command routes issues to the right authority and keeps communication clear.|m
+Why arrive prepared with the right tools and information?|Preparation makes the job safer and more efficient|It raises the sewer rate in that setting for the system|It colors the work|It bills faster|Being prepared with tools, materials and job info reduces delays, return trips and safety risks.|m
+Why follow standard operating procedures?|They promote safe, consistent and correct work|They raise the sewer rate in that setting for the system|They color the work|They bill faster|SOPs capture the safe, correct way to do tasks so work is consistent and hazards are controlled.|m
+Why report equipment problems promptly?|So repairs happen before a failure during critical work|To raise the pressure in that setting for the system at the site|To color the log|To bill faster|Early reporting of equipment issues allows repair before a breakdown interrupts important work.|m
+Why is teamwork important on a collection-system crew?|Many tasks require coordination to be done safely|It raises the sewer rate in that setting for the system|It colors the work|It bills faster|Entries, lifts and traffic work need coordinated roles, so teamwork keeps the crew safe and effective.|m
+
+@Mapping|CWEAHB|Reading collection-system maps and symbols
+What does a collection-system map typically show?|Sewer lines, manholes, flow direction and sizes|The water rate|The truck routes in that setting for the system at the site|Paint colors|System maps show mains, manholes, laterals, pipe sizes, materials and flow direction for the crew.|m
+What does an arrow on a sewer line on a map usually indicate?|The direction of flow|The pipe color in that setting|The soil type|The crew name|Flow-direction arrows show which way wastewater moves, essential for cleaning and tracing problems.|m
+What does a circle symbol commonly represent on a sewer map?|A manhole|A pump impeller|A valve|A traffic cone|A circle (often numbered) typically marks a manhole, an access point in the system.|m
+Why are pipe sizes and materials shown on maps?|They guide cleaning methods and repair planning|They set the sewer rate in that setting for the system|They color the map|They bill faster|Knowing size and material helps crews pick cleaning tools and plan repairs for each segment.|m
+
+@Mapping|CWEAHB|Using maps in the field
+Why carry up-to-date maps in the field?|To locate lines and manholes and plan the work|To raise the sewer rate in that setting for the system|To color the truck|To bill faster|Current maps let crews find structures, understand flow and plan the task before and during the work.|m
+How do maps help during a sewer backup response?|They show the segment and upstream and downstream access|They set the sewer rate in that setting for the system at the site|They color the map|They bill faster|Maps show the affected segment and the nearest manholes to isolate, clean and relieve the backup.|m
+Why orient a map to the field before using it?|To match map features to what is on the ground|To raise the pressure in that setting for the system|To color the map|To bill faster|Orienting the map to real-world landmarks helps the crew correctly match symbols to field features.|m
+
+@Mapping|CWEAHB|Map discrepancies in the field
+What should a crew do when the field does not match the map?|Note the discrepancy and report it for map correction|Ignore it and move on in that setting for the system at the site|Raise the sewer rate|Repaint the manhole|Field discrepancies are documented and reported so the map/GIS can be corrected for everyone.|m
+Why are map discrepancies important to fix?|Wrong maps cause delays and unsafe assumptions|They raise the pressure in that setting for the system|They color the map|They bill faster|Inaccurate maps waste time and can lead to wrong isolation or utility assumptions, so they are corrected.|m
+What field information helps correct a map discrepancy?|Measured location, size and connections observed|The sewer rate|The truck color in that setting for the system at the site|The weather|Recording measured positions, sizes and how lines connect gives the office what it needs to fix the map.|m

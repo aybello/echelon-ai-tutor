@@ -168,3 +168,98 @@ A sewer starts at station 1+50 and ends at station 8+25. Stations are in feet. H
 A level reads 6.40 ft on a rod at point A and 5.10 ft at point B. Point A elevation is 75.00 ft. A higher rod reading means lower ground. What is the elevation of point B?|Elevation B = A elevation plus rod A minus rod B|75+6.40-5.10|ft|2|77.56,75.04,78.82|h
 A manhole has a rim elevation of 102.40 ft and an invert elevation of 94.80 ft. How deep is it to the invert?|Depth = rim elevation minus invert elevation|102.40-94.80|ft|2|3.8,15.2,11.4|m
 A sewer starts at station 5+00 and ends at station 9+40. Stations are in feet. How long is the sewer in feet?|Length = ending station minus starting station|(940-500)|ft|0|441,439,443|m
+
+@Math|CWEAHB|Area and volume
+How many gallons are in 300 ft of 8-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*8*8*300|gal|1|940,626.7,1175|m
+How many gallons are in 500 ft of 12-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*12*12*500|gal|1|3525.1,2350.1,4406.4|m
+How many gallons are in 400 ft of 6-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*6*6*400|gal|1|705,470,881.3|m
+How many gallons are in 250 ft of 10-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*10*10*250|gal|1|1224,816,1530|m
+How many gallons are in 200 ft of 15-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*15*15*200|gal|1|2203.2,1468.8,2754|m
+A tank is 40 ft long, 20 ft wide and 12 ft deep. What is its volume in cubic feet?|Volume = L x W x D|40*20*12|cu ft|0|11520,7680,14400|m
+A tank is 30 ft long, 15 ft wide and 10 ft deep. What is its volume in cubic feet?|Volume = L x W x D|30*15*10|cu ft|0|5400,3600,6750|m
+A tank is 50 ft long, 25 ft wide and 8 ft deep. What is its volume in cubic feet?|Volume = L x W x D|50*25*8|cu ft|0|12000,8000,15000|m
+A round wet well is 4 ft across with 20 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.|Gallons = 0.785 x d^2 x depth x 7.48|0.785*4*4*20*7.48|gal|0|2255,1503,2818|m
+A round wet well is 5 ft across with 15 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.|Gallons = 0.785 x d^2 x depth x 7.48|0.785*5*5*15*7.48|gal|0|2642,1762,3303|m
+A manhole is 4 ft in diameter. What is its cross-section area? Use 0.785 x diameter squared.|Area = 0.785 x d^2|0.785*4*4|sq ft|2|15.07,10.05,18.84|m
+
+@Math|CWEAHB|Distance and elevation
+A sewer invert is 102.5 ft at the upstream manhole and 100 ft at the downstream manhole. What is the fall between them?|Fall = upstream invert - downstream invert|102.5-100|ft|2|202.5,3,2|m
+A sewer invert is 215.4 ft at the upstream manhole and 210.9 ft at the downstream manhole. What is the fall between them?|Fall = upstream invert - downstream invert|215.4-210.9|ft|2|426.3,5.4,3.6|m
+A sewer invert is 88.2 ft at the upstream manhole and 85.6 ft at the downstream manhole. What is the fall between them?|Fall = upstream invert - downstream invert|88.2-85.6|ft|2|173.8,3.12,2.08|m
+Station A is at 1250 ft and station B is at 980 ft along a line. What is the distance between them?|Distance = A - B|1250-980|ft|0|2230,324,216|m
+Station A is at 640 ft and station B is at 415 ft along a line. What is the distance between them?|Distance = A - B|640-415|ft|0|1055,270,180|m
+
+@Math|CWEAHB|Flow and velocity
+Flow is 300 gpm in a 8-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).|Velocity = 0.408 x gpm / d^2|0.408*300/(8*8)|ft/s|2|2.29,1.53,2.87|m
+Flow is 500 gpm in a 10-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).|Velocity = 0.408 x gpm / d^2|0.408*500/(10*10)|ft/s|2|2.45,1.63,3.06|m
+Flow is 180 gpm in a 6-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).|Velocity = 0.408 x gpm / d^2|0.408*180/(6*6)|ft/s|2|2.45,1.63,3.06|m
+A line carries 1.2 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.|gpm = cfs x 448.8|1.2*448.8|gpm|0|646,431,808|m
+A line carries 2.5 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.|gpm = cfs x 448.8|2.5*448.8|gpm|0|1346,898,1683|m
+A line carries 0.75 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.|gpm = cfs x 448.8|0.75*448.8|gpm|0|404,269,505|m
+Water flows 2 ft/s through a pipe with a cross-section area of 0.35 sq ft. What is the flow in cfs? Use velocity x area.|Q = velocity x area|2*0.35|cfs|3|0.84,0.56,1.05|m
+Water flows 3 ft/s through a pipe with a cross-section area of 0.55 sq ft. What is the flow in cfs? Use velocity x area.|Q = velocity x area|3*0.55|cfs|3|1.98,1.32,2.475|m
+A pipe section holds 1,200 gallons and empties in 8 minutes. What is the flow in gpm?|Flow = gallons / minutes|1200/8|gpm|0|180,120,225|m
+
+@Math|CWEAHB|Percentages, averages and rates
+What percent is 18 of 120? Use part / whole x 100.|Percent = part / whole x 100|18/120*100|percent|1|18,12,22.5|m
+What percent is 45 of 300? Use part / whole x 100.|Percent = part / whole x 100|45/300*100|percent|1|18,12,22.5|m
+What percent is 7 of 56? Use part / whole x 100.|Percent = part / whole x 100|7/56*100|percent|1|15,10,18.8|m
+Three readings are 12, 14, 13. What is the average?|Average = sum / count|(12+14+13)/3|units|1|15.6,10.4,19.5|m
+Three readings are 28, 32, 30. What is the average?|Average = sum / count|(28+32+30)/3|units|1|36,24,45|m
+Three readings are 5, 9, 7. What is the average?|Average = sum / count|(5+9+7)/3|units|1|8.4,5.6,10.5|m
+A crew cleans 6 manholes in 3 hours. What is the rate per hour?|Rate = count / hours|6/3|per hour|2|2.4,1.6,3|m
+A crew cleans 10 manholes in 4 hours. What is the rate per hour?|Rate = count / hours|10/4|per hour|2|3,2,3.75|m
+A crew completed 34 of 40 scheduled inspections. What percent is complete? Use done / scheduled x 100.|Percent = done / scheduled x 100|34/40*100|percent|0|102,68,128|m
+
+@Math|CWEAHB|Slope and grade
+A sewer drops 2 ft over 400 ft of length. What is the slope in percent? Use fall / run x 100.|Slope percent = fall / run x 100|2/400*100|percent|3|0.6,0.4,0.75|m
+A sewer drops 1.5 ft over 300 ft of length. What is the slope in percent? Use fall / run x 100.|Slope percent = fall / run x 100|1.5/300*100|percent|3|0.6,0.4,0.75|m
+A sewer drops 3.2 ft over 800 ft of length. What is the slope in percent? Use fall / run x 100.|Slope percent = fall / run x 100|3.2/800*100|percent|3|0.48,0.32,0.6|m
+A line falls 4 ft over 500 ft. What is the slope in feet per 100 feet? Use fall / run x 100.|Slope = fall / run x 100|4/500*100|ft/100 ft|3|0.96,0.64,1.2|m
+A line falls 2.5 ft over 250 ft. What is the slope in feet per 100 feet? Use fall / run x 100.|Slope = fall / run x 100|2.5/250*100|ft/100 ft|3|1.2,0.8,1.5|m
+
+@Math|CWEAHB|Spill calculations
+An overflow runs at 25 gpm for 45 minutes. What is the spill volume?|Volume = rate x time|25*45|gal|0|70,1350,900|m
+An overflow runs at 60 gpm for 30 minutes. What is the spill volume?|Volume = rate x time|60*30|gal|0|90,2160,1440|m
+An overflow runs at 15 gpm for 120 minutes. What is the spill volume?|Volume = rate x time|15*120|gal|0|135,2160,1440|m
+A spill is estimated at 500 gph for 3 hours. What is the total spill volume?|Volume = rate x time|500*3|gal|0|503,1800,1200|m
+A spill is estimated at 1200 gph for 2 hours. What is the total spill volume?|Volume = rate x time|1200*2|gal|0|1202,2880,1920|m
+A spill filled a containment 10 ft by 8 ft to a depth of 0.5 ft. How many gallons were contained? Use L x W x depth x 7.48.|Volume = L x W x depth x 7.48|10*8*0.5*7.48|gal|1|359,239.4,448.8|m
+
+@Math|CWEAHB|Unit conversions
+How many gallons are in 25 cubic feet? Use 7.48 gallons per cubic foot.|Gallons = cubic feet x 7.48|25*7.48|gal|1|224.4,149.6,280.5|m
+How many cubic feet are in 900 gallons? Use 7.48 gallons per cubic foot.|Cubic feet = gallons / 7.48|900/7.48|cu ft|1|144.4,96.3,180.5|m
+Convert 2.0 MGD to gallons per minute. Use 1,000,000 gal/MG and 1,440 min/day.|gpm = MGD x 1,000,000 / 1,440|2.0*1000000/1440|gpm|0|1667,1111,2083|m
+How many feet are in 3.5 miles? Use 5,280 feet per mile.|Feet = miles x 5,280|3.5*5280|ft|0|22176,14784,27720|m
+How many minutes are in 2.5 hours?|Minutes = hours x 60|2.5*60|min|0|63,180,120|m
+A pipe is 18 inches in diameter. What is that in feet? Use inches / 12.|Feet = inches / 12|18/12|ft|2|1.8,1.2,2.25|m
+
+@Operations and maintenance|CWEAHB|Slope, flow, volume and travel time
+Water moves at 2 ft/s through a 500 ft segment. How many seconds for it to travel the length? Use length / velocity.|Travel time = length / velocity|500/2|sec|0|300,200,375|m
+Water moves at 2.5 ft/s through a 800 ft segment. How many seconds for it to travel the length? Use length / velocity.|Travel time = length / velocity|800/2.5|sec|0|384,256,480|m
+Water moves at 1.5 ft/s through a 300 ft segment. How many seconds for it to travel the length? Use length / velocity.|Travel time = length / velocity|300/1.5|sec|0|240,160,300|m
+How many gallons are stored in 400 ft of 8-inch pipe flowing full? Use 0.0408 x diameter squared x length.|Gallons = 0.0408 x d^2 x L|0.0408*8*8*400|gal|1|1253.4,835.6,1566.7|m
+How many gallons are stored in 600 ft of 10-inch pipe flowing full? Use 0.0408 x diameter squared x length.|Gallons = 0.0408 x d^2 x L|0.0408*10*10*600|gal|1|2937.6,1958.4,3672|m
+A segment falls 1.8 ft over 360 ft. What is the slope percent? Use fall / run x 100.|Slope percent = fall / run x 100|1.8/360*100|percent|3|0.6,0.4,0.75|m
+A segment falls 2.4 ft over 480 ft. What is the slope percent? Use fall / run x 100.|Slope percent = fall / run x 100|2.4/480*100|percent|3|0.6,0.4,0.75|m
+A jetter advances 300 ft in 10 minutes. What is the advance rate in feet per minute?|Rate = distance / time|300/10|ft/min|0|310,36,24|m
+A crew cleans 2,400 ft of line in a 6-hour shift. What is the rate in feet per hour?|Rate = feet / hours|2400/6|ft/hr|0|480,320,600|m
+A wet well is 6 ft across and the level drops 4 ft when a pump runs. How many gallons were pumped? Use 0.785 x d^2 x drop x 7.48.|Gallons = 0.785 x d^2 x drop x 7.48|0.785*6*6*4*7.48|gal|0|1015,676,1268|m
+A pump moves 350 gpm and must empty 3,500 gallons. How many minutes will that take?|Time = volume / rate|3500/350|min|0|12,8,15|m
+A force main is 1,000 ft of 8-inch pipe. How many gallons does it hold full? Use 0.0408 x diameter squared x length.|Gallons = 0.0408 x d^2 x L|0.0408*8*8*1000|gal|0|3133,2089,3917|m
+A segment is 450 ft and water travels it in 180 seconds. What is the velocity in ft/s?|Velocity = length / time|450/180|ft/s|2|3,2,3.75|m
+
+@Tools and equipment|CWEAHB|Equipment calculations
+A jetter tank holds 1,500 gal and the pump uses 60 gpm. How many minutes of jetting before the tank is empty?|Time = volume / rate|1500/60|min|0|30,20,38|m
+A bypass pump moves 400 gpm. How many gallons in 45 minutes?|Volume = rate x time|400*45|gal|0|445,21600,14400|m
+A gauge reads 90 psi. How many feet of head is that? Use 2.31 ft per psi.|Head = psi x 2.31|90*2.31|ft|1|249.5,166.3,311.9|m
+A hose is rated for 2,500 psi and operated at 1,800 psi. What percent of the rating is in use? Use operating / rating x 100.|Percent = operating / rating x 100|1800/2500*100|percent|0|86,58,108|m
+A reel holds 800 ft of hose and 320 ft is deployed. What percent remains on the reel? Use (total - used) / total x 100.|Percent remaining = (total - used) / total x 100|(800-320)/800*100|percent|0|72,48,90|m
+A pump runs 6.5 hours and uses 1.2 gal of fuel per hour. How many gallons of fuel are used?|Fuel = hours x rate|6.5*1.2|gal|1|7.7,9.4,6.2|m
+
+@Administration|CWEAHB|Time, materials and records arithmetic
+A task used 3.5 hours of a crew of 4. How many labor-hours is that?|Labor-hours = hours x crew size|3.5*4|labor-hr|1|7.5,16.8,11.2|m
+A crew used 12 bags of material at 94 lb each. What is the total weight?|Total = bags x weight|12*94|lb|0|106,1354,902|m
+A shift is 8 hours and 1.5 hours were on breaks. What percent of the shift was worked? Use (shift - breaks) / shift x 100.|Percent worked = (shift - breaks) / shift x 100|(8-1.5)/8*100|percent|1|97.5,65,121.9|m
+A job is quoted at 20 labor-hours and 14 are done. What percent remains? Use (total - done) / total x 100.|Percent remaining = (total - done) / total x 100|(20-14)/20*100|percent|0|36,24,45|m
+A truck traveled 48 miles and used 6 gallons of fuel. What is the fuel economy in miles per gallon?|Economy = miles / gallons|48/6|mpg|1|9.6,6.4,12|m

@@ -1,6 +1,6 @@
-# California Collection System Maintenance, Grade 1 (CWEA): 500-question review
+# California Collection System Maintenance, Grade 1 (CWEA): 750-question review
 
-500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the six domains of the CWEA CSM Grade 1 outline (operations and maintenance 28%, tools and equipment 20%, mapping 5%, safety and regulations 26%, administration 11%, math 10%). The first 250 were written to that outline's weights; a fifth batch of 45 was added after the bank was compared with the official Grade 1 exam content outline (handbook v2025.01) and found to be missing several sub-domains. More questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
+750 original practice questions: 525 conceptual and 225 calculations, in US customary units, following the six domains of the CWEA CSM Grade 1 outline (operations and maintenance 28%, tools and equipment 20%, mapping 5%, safety and regulations 26%, administration 11%, math 10%). The additions keep those domain proportions and are grounded in the CWEA CSM Grade 1 candidate handbook (v2025.01) and EPA CMOM collection-system guidance. More questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -4554,33 +4554,2308 @@ A worker is unsure whether a task is safe to do alone. Best step?
 
 Checking with the supervisor first settles whether the task is safe and how it should be done before it begins.
 
-### 351: Slope, flow, volume and travel time (medium)
+### 351: Cleaning methods (medium)
+
+What does high-velocity water (hydro) jetting do in a sewer line?
+
+- **A.** Pumps air to dry out the pipe in that setting for the system
+- **B.** Adds chlorine to the flow
+- **C.** Paints the pipe
+- **D.** Uses pressurized water to scour and flush debris downstream
+
+**Answer: D. Uses pressurized water to scour and flush debris downstream**
+
+A jetter uses high-pressure water through a nozzle to cut and flush grease, debris and roots toward a manhole.
+
+### 352: Cleaning methods (medium)
+
+Why is debris flushed toward a manhole during cleaning?
+
+- **A.** To raise the system pressure in that setting for the system
+- **B.** To color the water
+- **C.** So it can be removed rather than left in the line
+- **D.** To add chlorine
+
+**Answer: C. So it can be removed rather than left in the line**
+
+Cleaning moves material to a manhole where a vactor or bucket removes it instead of pushing it downstream.
+
+### 353: Cleaning methods (medium)
+
+What is balling used for in sewer cleaning?
+
+- **A.** Measuring the pipe slope in that setting for the system
+- **B.** Disinfecting the line
+- **C.** A spinning ball that forces a scouring flow past it
+- **D.** Painting the invert
+
+**Answer: C. A spinning ball that forces a scouring flow past it**
+
+A cleaning ball partially blocks flow so water jets around it at high velocity, scouring the pipe wall.
+
+### 354: Cleaning methods (medium)
+
+Why schedule cleaning of known problem segments more often?
+
+- **A.** To raise the system pressure in that setting for the system
+- **B.** They build grease or roots faster and can back up
+- **C.** They carry the most flow
+- **D.** To color the pipe
+
+**Answer: B. They build grease or roots faster and can back up**
+
+Segments prone to grease, roots or sags are cleaned on a shorter cycle to prevent stoppages and overflows.
+
+### 355: Cleaning methods (medium)
+
+What should a crew do with material vacuumed from a manhole?
+
+- **A.** Add it to a creek
+- **B.** Return it to the sewer downstream in that setting
+- **C.** Leave it on the street
+- **D.** Dispose of it properly as collected debris
+
+**Answer: D. Dispose of it properly as collected debris**
+
+Vacuumed grit and debris are hauled and disposed of properly, not returned to the sewer or left on site.
+
+### 356: Cleaning methods (medium)
+
+Why control jetting pressure and nozzle choice?
+
+- **A.** To clean effectively without damaging the pipe
+- **B.** To raise the system pressure in that setting for the system
+- **C.** To color the water
+- **D.** To add chlorine
+
+**Answer: A. To clean effectively without damaging the pipe**
+
+Matching pressure and nozzle to the pipe cleans debris while avoiding damage to the pipe or joints.
+
+### 357: Gravity flow basics (easy)
+
+What makes wastewater move in a gravity sewer?
+
+- **A.** The downhill slope of the pipe
+- **B.** A pump at every manhole
+- **C.** Added chlorine
+- **D.** Air pressure in the pipe in that setting
+
+**Answer: A. The downhill slope of the pipe**
+
+Gravity sewers flow because the pipe is laid on a downward slope from upstream to downstream.
+
+### 358: Gravity flow basics (medium)
+
+Why are gravity sewers designed to flow partly full?
+
+- **A.** To keep the pipe fully charged in that setting for the system
+- **B.** To color the flow
+- **C.** To allow air space for ventilation and peak flow
+- **D.** To raise the pressure
+
+**Answer: C. To allow air space for ventilation and peak flow**
+
+Partly full flow provides headspace for ventilation of sewer gases and capacity for peak flows.
+
+### 359: Gravity flow basics (medium)
+
+What does the invert of a sewer pipe refer to?
+
+- **A.** The manhole cover
+- **B.** The lowest inside surface of the pipe
+- **C.** The pump impeller
+- **D.** The top inside surface of the pipe in that setting
+
+**Answer: B. The lowest inside surface of the pipe**
+
+The invert is the bottom inside of the pipe; invert elevations set the slope between structures.
+
+### 360: Gravity flow basics (medium)
+
+Why can too little slope cause problems in a gravity sewer?
+
+- **A.** It adds chlorine
+- **B.** It raises the pressure in that setting for the system
+- **C.** It cools the pipe
+- **D.** Low velocity lets solids settle and deposit
+
+**Answer: D. Low velocity lets solids settle and deposit**
+
+Insufficient slope gives low velocity, so solids settle out and can build up to a stoppage.
+
+### 361: Gravity flow basics (medium)
+
+What is the cleansing velocity goal in gravity sewers meant to do?
+
+- **A.** Color the flow
+- **B.** Keep solids moving so they do not settle
+- **C.** Keep the pipe pressurized in that setting
+- **D.** Raise the system pressure
+
+**Answer: B. Keep solids moving so they do not settle**
+
+A target scouring velocity (often around 2 ft/s) keeps solids in suspension so they do not deposit.
+
+### 362: Manholes and structures (easy)
+
+What is the main purpose of a manhole in a collection system?
+
+- **A.** Provide access for inspection and maintenance
+- **B.** Store sludge
+- **C.** Pump the wastewater uphill in that setting for the system
+- **D.** Add chlorine to the flow
+
+**Answer: A. Provide access for inspection and maintenance**
+
+Manholes give access for cleaning, inspection and monitoring at junctions, changes in direction and grade.
+
+### 363: Manholes and structures (medium)
+
+Where are manholes typically located?
+
+- **A.** Only at customer homes
+- **B.** Only at the treatment plant in that setting for the system at the site
+- **C.** At junctions, changes in grade or direction, and intervals
+- **D.** Randomly in fields
+
+**Answer: C. At junctions, changes in grade or direction, and intervals**
+
+Manholes are placed at pipe junctions, size or grade changes, direction changes and regular spacing.
+
+### 364: Manholes and structures (medium)
+
+What problem does a manhole with heavy inflow during rain indicate?
+
+- **A.** A warmer pipe
+- **B.** A rise in system pressure in that setting for the system
+- **C.** Excellent watertightness
+- **D.** Infiltration or inflow entering the structure
+
+**Answer: D. Infiltration or inflow entering the structure**
+
+Water pouring in during rain points to inflow through the cover or infiltration through walls and joints.
+
+### 365: Manholes and structures (medium)
+
+Why inspect manhole frames and covers?
+
+- **A.** Damaged frames admit inflow and are a hazard
+- **B.** To raise the system pressure in that setting for the system
+- **C.** To color the ring
+- **D.** To add chlorine
+
+**Answer: A. Damaged frames admit inflow and are a hazard**
+
+Loose or broken frames and covers let in inflow and create traffic and fall hazards needing repair.
+
+### 366: Manholes and structures (medium)
+
+What is a drop manhole used for?
+
+- **A.** To pump wastewater in that setting for the system at the site
+- **B.** To store debris
+- **C.** To bring a high incoming line down to the outgoing invert
+- **D.** To add chlorine
+
+**Answer: C. To bring a high incoming line down to the outgoing invert**
+
+A drop connection lets a higher sewer discharge down to a lower outgoing pipe without excessive turbulence.
+
+### 367: Pipe materials, joints and common defects (medium)
+
+What is a common cause of pipe joint leakage in older sewers?
+
+- **A.** New pipe coating
+- **B.** Deteriorated or offset joints and failed gaskets
+- **C.** High system pressure
+- **D.** Freshly installed gaskets in that setting for the system
+
+**Answer: B. Deteriorated or offset joints and failed gaskets**
+
+Aged joints offset, crack or lose gasket integrity, admitting infiltration or leaking exfiltration.
+
+### 368: Pipe materials, joints and common defects (medium)
+
+Why is vitrified clay pipe resistant to many sewer conditions?
+
+- **A.** It adds chlorine
+- **B.** It raises system pressure
+- **C.** It flexes more than any plastic in that setting for the system
+- **D.** It resists corrosion from sewer gases and chemicals
+
+**Answer: D. It resists corrosion from sewer gases and chemicals**
+
+VCP resists the acids formed from sewer gas and many chemicals, though it is brittle and can crack.
+
+### 369: Pipe materials, joints and common defects (medium)
+
+What defect does a sag (belly) in a sewer cause?
+
+- **A.** A rise in system pressure
+- **B.** A warmer pipe
+- **C.** Faster flow through the segment in that setting for the system
+- **D.** Standing water and solids deposition at the low point
+
+**Answer: D. Standing water and solids deposition at the low point**
+
+A sag holds water and collects solids and grease, leading to recurring stoppages at that point.
+
+### 370: Pipe materials, joints and common defects (hard)
+
+What is crown corrosion in a concrete sewer caused by?
+
+- **A.** Fresh concrete curing in that setting for the system
+- **B.** Acid formed from hydrogen sulfide at the pipe crown
+- **C.** Added chlorine
+- **D.** High system pressure
+
+**Answer: B. Acid formed from hydrogen sulfide at the pipe crown**
+
+Sulfide gas oxidizes to sulfuric acid on moist pipe crowns, corroding concrete over time (the crown).
+
+### 371: Pipe materials, joints and common defects (medium)
+
+Why are offset joints a concern during a CCTV inspection?
+
+- **A.** They can catch debris and admit infiltration
+- **B.** They raise the pressure in that setting for the system
+- **C.** They color the pipe
+- **D.** They speed up the flow
+
+**Answer: A. They can catch debris and admit infiltration**
+
+Offset joints snag debris and open paths for infiltration, so they are logged for repair planning.
+
+### 372: Mechanical cleaning equipment in gravity lines (medium)
+
+What does a rodding machine do in a sewer line?
+
+- **A.** Add chlorine
+- **B.** Pump the line dry in that setting for the system at the site
+- **C.** Drive a rotating rod with a tool to clear blockages
+- **D.** Paint the invert
+
+**Answer: C. Drive a rotating rod with a tool to clear blockages**
+
+A rodder pushes a continuous or sectional rod with cutters or augers to break up roots and blockages.
+
+### 373: Mechanical cleaning equipment in gravity lines (medium)
+
+What is a bucket machine used for?
+
+- **A.** Pull a bucket through to remove heavy debris and grit
+- **B.** Paint the pipe
+- **C.** Measure the slope
+- **D.** Add chlorine to the flow in that setting for the system
+
+**Answer: A. Pull a bucket through to remove heavy debris and grit**
+
+Bucket machines drag a bucket between manholes to remove heavy sand, grit and debris from large lines.
+
+### 374: Mechanical cleaning equipment in gravity lines (medium)
+
+Why match the cutter size to the pipe diameter?
+
+- **A.** To raise the system pressure in that setting
+- **B.** To color the tool
+- **C.** To clear the line without damaging the pipe
+- **D.** To add chlorine
+
+**Answer: C. To clear the line without damaging the pipe**
+
+An oversized or undersized cutter can damage the pipe or leave debris, so it is matched to the line.
+
+### 375: Principles of root control (medium)
+
+What is a principle of root control in sewers?
+
+- **A.** Raise the system pressure
+- **B.** Remove roots and limit regrowth near joints and cracks
+- **C.** Add nutrients to feed the roots in that setting for the system
+- **D.** Color the roots
+
+**Answer: B. Remove roots and limit regrowth near joints and cracks**
+
+Roots enter at joints and cracks seeking water; control removes them and discourages regrowth.
+
+### 376: Principles of root control (medium)
+
+Why do roots commonly enter at pipe joints?
+
+- **A.** Joints are the strongest part
+- **B.** Joints carry the highest pressure in that setting
+- **C.** Joints are painted
+- **D.** Joints offer moisture and small openings
+
+**Answer: D. Joints offer moisture and small openings**
+
+Roots seek moisture and nutrients and intrude through the small gaps at joints and cracks.
+
+### 377: Principles of root control (medium)
+
+What tool is often used to cut roots in a sewer?
+
+- **A.** A manhole cover
+- **B.** A paint brush
+- **C.** A pressure gauge in that setting for the system
+- **D.** A rotating root cutter on a rodder or jetter
+
+**Answer: D. A rotating root cutter on a rodder or jetter**
+
+Powered root cutters on rodding or jetting equipment shear roots from the pipe wall.
+
+### 378: Roots, grease, FOG and overflow awareness (easy)
+
+What does FOG stand for in collection-system maintenance?
+
+- **A.** Fine organic grit
+- **B.** Ferric oxide gas
+- **C.** Fats, oils and grease
+- **D.** Flow of groundwater in that setting
+
+**Answer: C. Fats, oils and grease**
+
+FOG is fats, oils and grease that congeal in sewers and cause blockages and overflows.
+
+### 379: Roots, grease, FOG and overflow awareness (medium)
+
+Why is grease a major cause of sewer blockages?
+
+- **A.** It colors the pipe
+- **B.** It congeals and narrows the pipe, trapping debris
+- **C.** It raises the system pressure
+- **D.** It dissolves and flushes away easily in that setting
+
+**Answer: B. It congeals and narrows the pipe, trapping debris**
+
+Cooled grease solidifies on pipe walls, restricting flow and catching other solids until a stoppage forms.
+
+### 380: Roots, grease, FOG and overflow awareness (medium)
+
+What program helps reduce FOG at the source?
+
+- **A.** A grease control program with interceptors at food businesses
+- **B.** Adding more water to the sewer in that setting for the system at the site
+- **C.** Raising the system pressure
+- **D.** Painting pipes
+
+**Answer: A. A grease control program with interceptors at food businesses**
+
+Source control (grease interceptors, inspections, education at food service) reduces FOG entering the system.
+
+### 381: Roots, grease, FOG and overflow awareness (medium)
+
+What does a sanitary sewer overflow (SSO) mean?
+
+- **A.** A painted outfall
+- **B.** Normal treated effluent discharge in that setting for the system
+- **C.** A planned reservoir release
+- **D.** An unpermitted release of sewage from the collection system
+
+**Answer: D. An unpermitted release of sewage from the collection system**
+
+An SSO is a release of raw or partly treated sewage from the collection system before the treatment plant.
+
+### 382: Roots, grease, FOG and overflow awareness (medium)
+
+What commonly triggers a dry-weather SSO?
+
+- **A.** A blockage from grease, roots or debris
+- **B.** Fresh pipe coating
+- **C.** A planned bypass
+- **D.** Heavy rainfall only in that setting for the system
+
+**Answer: A. A blockage from grease, roots or debris**
+
+Dry-weather overflows usually stem from blockages (FOG, roots, debris) or structural or equipment failures.
+
+### 383: Spills and emergency response (medium)
+
+What is the first priority at an active sewer spill?
+
+- **A.** Raise the system pressure
+- **B.** Finish the paperwork first in that setting for the system
+- **C.** Stop or contain the spill and protect public health
+- **D.** Repaint the manhole
+
+**Answer: C. Stop or contain the spill and protect public health**
+
+Response first works to stop/contain the overflow, protect people and keep sewage from waterways.
+
+### 384: Spills and emergency response (medium)
+
+Why keep spill sewage out of storm drains and creeks?
+
+- **A.** They warm the water
+- **B.** They lead to waterways and cause pollution
+- **C.** They add chlorine
+- **D.** They raise the system pressure in that setting
+
+**Answer: B. They lead to waterways and cause pollution**
+
+Storm drains discharge to creeks and the ocean, so spills are contained and recovered before reaching them.
+
+### 385: Spills and emergency response (medium)
+
+Why is a spill volume estimated and documented?
+
+- **A.** For required reporting and corrective follow-up
+- **B.** To color the report
+- **C.** To raise the pressure in that setting for the system
+- **D.** To bill the customer
+
+**Answer: A. For required reporting and corrective follow-up**
+
+Estimating and recording spill volume supports regulatory reporting (for example to the state) and follow-up.
+
+### 386: Spills and emergency response (medium)
+
+After containing a spill, what cleanup step protects the public?
+
+- **A.** Raise the system pressure in that setting for the system
+- **B.** Recover sewage and disinfect or clean the affected area
+- **C.** Repaint the curb
+- **D.** Leave the area to dry
+
+**Answer: B. Recover sewage and disinfect or clean the affected area**
+
+Crews recover spilled sewage and clean/disinfect the area, posting warnings where needed to protect the public.
+
+### 387: Spills and emergency response (medium)
+
+What is the purpose of a spill (SSO) response plan?
+
+- **A.** To paint manholes
+- **B.** To raise the pressure
+- **C.** To set the sewer rate in that setting for the system at the site
+- **D.** To guide fast, consistent action to stop and report spills
+
+**Answer: D. To guide fast, consistent action to stop and report spills**
+
+An SSO response plan defines roles, steps, containment, cleanup and reporting for quick, consistent action.
+
+### 388: Infiltration and inflow awareness (medium)
+
+What is infiltration in a collection system?
+
+- **A.** Grease building on pipe walls
+- **B.** Chlorine added to flow
+- **C.** Groundwater entering through cracks, joints and defects
+- **D.** Stormwater entering through roof drains in that setting for the system
+
+**Answer: C. Groundwater entering through cracks, joints and defects**
+
+Infiltration is groundwater seeping into the sewer through cracks, bad joints and defective pipe.
+
+### 389: Infiltration and inflow awareness (medium)
+
+What is inflow in a collection system?
+
+- **A.** Stormwater entering through direct connections and openings
+- **B.** Grease congealing in the line
+- **C.** Groundwater seeping through pipe walls in that setting for the system
+- **D.** Added chlorine
+
+**Answer: A. Stormwater entering through direct connections and openings**
+
+Inflow is stormwater entering rapidly through roof leaders, area drains, manhole covers and cross connections.
+
+### 390: Infiltration and inflow awareness (medium)
+
+How is inflow often detected during wet weather?
+
+- **A.** Flows drop during rain
+- **B.** Flows rise sharply soon after rain begins
+- **C.** Flows stay flat during storms in that setting
+- **D.** Flows only change in summer
+
+**Answer: B. Flows rise sharply soon after rain begins**
+
+Inflow responds quickly to rain, so flow spikes shortly after a storm indicate direct stormwater entry.
+
+### 391: Infiltration and inflow awareness (medium)
+
+Why is excessive infiltration and inflow a problem?
+
+- **A.** It raises the system pressure usefully in that setting
+- **B.** It colors the water
+- **C.** It improves treatment
+- **D.** It overloads sewers and the plant, risking overflows
+
+**Answer: D. It overloads sewers and the plant, risking overflows**
+
+High I&I consumes capacity, dilutes sewage and can cause overflows and higher treatment costs.
+
+### 392: Inspection methods and what defects look like (medium)
+
+What does CCTV inspection of a sewer provide?
+
+- **A.** A chlorine residual reading
+- **B.** A measure of the system pressure in that setting for the system
+- **C.** A recorded internal view to find and rate defects
+- **D.** A paint thickness
+
+**Answer: C. A recorded internal view to find and rate defects**
+
+Closed-circuit television gives a recorded internal view to locate, code and prioritize pipe defects.
+
+### 393: Inspection methods and what defects look like (medium)
+
+Why code and log defects found during inspection?
+
+- **A.** To color the video
+- **B.** To raise the system pressure in that setting for the system
+- **C.** To bill the customer
+- **D.** To prioritize repairs and track pipe condition
+
+**Answer: D. To prioritize repairs and track pipe condition**
+
+Standard defect coding (for example PACP) ranks severity and supports repair planning and asset management.
+
+### 394: Inspection methods and what defects look like (medium)
+
+What does smoke testing help locate?
+
+- **A.** The chlorine residual in that setting for the system
+- **B.** The pipe color
+- **C.** Inflow sources and illegal or defective connections
+- **D.** The pump curve
+
+**Answer: C. Inflow sources and illegal or defective connections**
+
+Smoke testing pushes smoke through the line to reveal cross connections, broken cleanouts and inflow paths.
+
+### 395: Inspection methods and what defects look like (medium)
+
+What does a visible grease ring in a CCTV view indicate?
+
+- **A.** Fresh pipe coating
+- **B.** Grease accumulation narrowing the pipe
+- **C.** A healthy, clean pipe
+- **D.** A rise in system pressure in that setting
+
+**Answer: B. Grease accumulation narrowing the pipe**
+
+A grease ring or deposit on the wall shows FOG buildup that restricts flow and risks a stoppage.
+
+### 396: Preventive and corrective maintenance (medium)
+
+What is the goal of preventive maintenance in a collection system?
+
+- **A.** Prevent failures by cleaning and inspecting on a schedule
+- **B.** React only after a backup happens in that setting for the system
+- **C.** Color the pipe
+- **D.** Raise the system pressure
+
+**Answer: A. Prevent failures by cleaning and inspecting on a schedule**
+
+PM cleans and inspects on a planned cycle to prevent stoppages and overflows before they occur.
+
+### 397: Preventive and corrective maintenance (medium)
+
+What is the difference between preventive and corrective maintenance?
+
+- **A.** They are the same activity
+- **B.** Preventive only paints pipe
+- **C.** Corrective work is also planned in that setting for the system
+- **D.** Preventive is planned; corrective fixes a failure
+
+**Answer: D. Preventive is planned; corrective fixes a failure**
+
+Preventive work is scheduled to avoid failures; corrective work repairs something that has already failed.
+
+### 398: Preventive and corrective maintenance (medium)
+
+Why track maintenance history for each segment?
+
+- **A.** To color the map
+- **B.** To bill the customer
+- **C.** To spot recurring problems and set cleaning frequency
+- **D.** To raise the pressure in that setting for the system at the site
+
+**Answer: C. To spot recurring problems and set cleaning frequency**
+
+History reveals repeat trouble spots so crews can shorten cleaning cycles and plan repairs.
+
+### 399: Repair of gravity systems (medium)
+
+What is a point repair in a gravity sewer?
+
+- **A.** Replacing or sealing a short damaged section
+- **B.** Adding chlorine to the line
+- **C.** Painting the pipe
+- **D.** Replacing the entire sewer main in that setting
+
+**Answer: A. Replacing or sealing a short damaged section**
+
+A point (spot) repair replaces or seals a short failed section rather than the whole line.
+
+### 400: Repair of gravity systems (medium)
+
+What is cured-in-place pipe (CIPP) used for?
+
+- **A.** Adding chlorine
+- **B.** Rehabilitating a pipe by installing a liner inside it
+- **C.** Painting the manhole
+- **D.** Pumping the line dry in that setting for the system at the site
+
+**Answer: B. Rehabilitating a pipe by installing a liner inside it**
+
+CIPP installs a resin liner cured inside the existing pipe, forming a new pipe within the old one.
+
+### 401: Repair of gravity systems (medium)
+
+Why is bypass pumping often needed during a sewer repair?
+
+- **A.** To color the flow
+- **B.** To add chlorine
+- **C.** To raise the system pressure in that setting
+- **D.** To keep flow moving around the work area
+
+**Answer: D. To keep flow moving around the work area**
+
+Bypass pumping routes flow around the repair so the line can be taken out of service safely.
+
+### 402: Pump removal and bypass pumping (medium)
+
+What must be verified before pulling a pump for service?
+
+- **A.** Energy is locked out and the wet well is managed
+- **B.** The flow is chlorinated in that setting for the system
+- **C.** The pump is painted
+- **D.** The map is colored
+
+**Answer: A. Energy is locked out and the wet well is managed**
+
+Before removal, energy is isolated (LOTO) and flow/wet-well level is controlled, often with bypass pumping.
+
+### 403: Pump removal and bypass pumping (medium)
+
+Why size bypass pumps and piping for peak flow?
+
+- **A.** To raise the system pressure in that setting for the system
+- **B.** To color the hose
+- **C.** To avoid an overflow if flow surges during the work
+- **D.** To add chlorine
+
+**Answer: C. To avoid an overflow if flow surges during the work**
+
+Bypass capacity is sized for expected peak flow so the work does not cause a backup or overflow.
+
+### 404: Pump removal and bypass pumping (medium)
+
+Why monitor a bypass pumping operation continuously?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** A failure could quickly cause a spill
+- **C.** To bill the customer
+- **D.** To color the hose
+
+**Answer: B. A failure could quickly cause a spill**
+
+Bypass setups can fail (clog, lose prime, lose power), so continuous monitoring prevents a rapid overflow.
+
+### 405: Types of collection systems and their parts (medium)
+
+What are the two main sewer types by what they carry?
+
+- **A.** Sanitary sewers and storm sewers
+- **B.** Open and closed basins
+- **C.** Hot and cold sewers
+- **D.** Clean and painted sewers in that setting
+
+**Answer: A. Sanitary sewers and storm sewers**
+
+Sanitary sewers carry wastewater; storm sewers carry runoff. Combined sewers carry both in older systems.
+
+### 406: Types of collection systems and their parts (medium)
+
+What is a lateral in a collection system?
+
+- **A.** The largest trunk sewer in town in that setting for the system
+- **B.** The pipe connecting a building to the main sewer
+- **C.** The manhole cover
+- **D.** The pump impeller
+
+**Answer: B. The pipe connecting a building to the main sewer**
+
+A service lateral connects a building drain to the public sewer main.
+
+### 407: Types of collection systems and their parts (medium)
+
+What is a force main?
+
+- **A.** A manhole access shaft
+- **B.** A storm inlet
+- **C.** A gravity pipe flowing partly full in that setting
+- **D.** A pressurized pipe that carries pumped wastewater
+
+**Answer: D. A pressurized pipe that carries pumped wastewater**
+
+A force main carries wastewater under pressure from a pump station to a discharge point or gravity sewer.
+
+### 408: Force mains and pump station basics (medium)
+
+What does a lift (pump) station do?
+
+- **A.** Measure the slope
+- **B.** Store sludge for digestion in that setting for the system
+- **C.** Raise wastewater from a lower to a higher elevation
+- **D.** Disinfect the wastewater
+
+**Answer: C. Raise wastewater from a lower to a higher elevation**
+
+A lift station pumps wastewater up where gravity flow cannot continue, discharging to a force main or sewer.
+
+### 409: Force mains and pump station basics (medium)
+
+Why do wet wells need ventilation and gas monitoring?
+
+- **A.** They are routinely safe to enter in that setting
+- **B.** They can accumulate toxic or explosive gases
+- **C.** They color the water
+- **D.** They raise the system pressure
+
+**Answer: B. They can accumulate toxic or explosive gases**
+
+Wet wells collect sewage and can build up hydrogen sulfide and low-oxygen or explosive atmospheres.
+
+### 410: Force mains and pump station basics (hard)
+
+What can cause a force main to surge when a pump stops?
+
+- **A.** A constant pressure overnight in that setting for the system
+- **B.** A slow, steady demand rise
+- **C.** A painted valve
+- **D.** A pressure transient from the sudden flow change
+
+**Answer: D. A pressure transient from the sudden flow change**
+
+Stopping a pump abruptly can cause surge (water hammer) in a force main, so controls limit the transient.
+
+### 411: Bloodborne pathogens and first aid (medium)
+
+Why are collection-system workers at risk from bloodborne pathogens?
+
+- **A.** Sewage can contain infectious organisms and sharps
+- **B.** Sewage is sterile
+- **C.** Pathogens raise the pressure in that setting for the system
+- **D.** Pathogens color the water
+
+**Answer: A. Sewage can contain infectious organisms and sharps**
+
+Raw sewage may carry infectious agents and hidden sharps, so hygiene, PPE and care reduce exposure risk.
+
+### 412: Bloodborne pathogens and first aid (medium)
+
+What hygiene step reduces infection risk for sewer crews?
+
+- **A.** Painting tools
+- **B.** Raising the system pressure
+- **C.** Washing hands and not eating with soiled hands
+- **D.** Skipping gloves to work faster in that setting for the system
+
+**Answer: C. Washing hands and not eating with soiled hands**
+
+Handwashing, keeping hands from the face, and washing before eating cut the risk of ingesting pathogens.
+
+### 413: Bloodborne pathogens and first aid (medium)
+
+What should a worker do after a cut exposed to sewage?
+
+- **A.** Raise the system pressure
+- **B.** Repaint the tool
+- **C.** Clean the wound and report it for medical follow-up
+- **D.** Ignore it and keep working in that setting for the system
+
+**Answer: C. Clean the wound and report it for medical follow-up**
+
+An exposed cut is cleaned promptly and reported so medical follow-up and tetanus status can be addressed.
+
+### 414: Bloodborne pathogens and first aid (medium)
+
+Why are immunizations recommended for wastewater workers?
+
+- **A.** To protect against diseases they may be exposed to
+- **B.** To speed up cleaning
+- **C.** To raise the system pressure in that setting for the system
+- **D.** To color the water
+
+**Answer: A. To protect against diseases they may be exposed to**
+
+Recommended vaccinations (for example tetanus, hepatitis) protect workers from exposure-related illness.
+
+### 415: Cal-OSHA and job-site hazards (medium)
+
+What does Cal-OSHA regulate for a collection-system crew?
+
+- **A.** The pipe color
+- **B.** Workplace safety and health requirements
+- **C.** The sewer service rate in that setting for the system
+- **D.** The map scale
+
+**Answer: B. Workplace safety and health requirements**
+
+Cal-OSHA sets and enforces occupational safety and health rules that protect crews on the job.
+
+### 416: Cal-OSHA and job-site hazards (medium)
+
+Why is a job-site safety briefing (tailgate) held?
+
+- **A.** To color the plan
+- **B.** To raise the pressure in that setting for the system
+- **C.** To bill the customer
+- **D.** To review hazards and controls before work starts
+
+**Answer: D. To review hazards and controls before work starts**
+
+A tailgate briefing reviews the task hazards, controls and emergency plan so the crew works safely.
+
+### 417: Cal-OSHA and job-site hazards (medium)
+
+What is the purpose of an Injury and Illness Prevention Program?
+
+- **A.** A map legend
+- **B.** A written program to find and correct workplace hazards
+- **C.** A sewer billing schedule in that setting for the system at the site
+- **D.** A pipe color code
+
+**Answer: B. A written program to find and correct workplace hazards**
+
+Cal-OSHA requires an IIPP to identify, evaluate and correct hazards and to train workers.
+
+### 418: Cal-OSHA and job-site hazards (medium)
+
+Why report near-misses as well as injuries?
+
+- **A.** They reveal hazards before someone is hurt
+- **B.** To bill the worker
+- **C.** To color the log
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: A. They reveal hazards before someone is hurt**
+
+Near-miss reporting surfaces hazards so they can be corrected before they cause an injury.
+
+### 419: Confined-space awareness (medium)
+
+What makes a manhole a confined space?
+
+- **A.** It is painted inside
+- **B.** It carries high pressure
+- **C.** Limited entry and not designed for continuous occupancy
+- **D.** It is brightly lit and open in that setting for the system
+
+**Answer: C. Limited entry and not designed for continuous occupancy**
+
+A manhole has limited access and is not meant for continuous occupancy, meeting the confined-space definition.
+
+### 420: Confined-space awareness (hard)
+
+What must be done before entering a permit-required confined space?
+
+- **A.** Paint the walls
+- **B.** Raise the system pressure
+- **C.** Enter quickly to save time in that setting for the system
+- **D.** Test the atmosphere and set up entry controls
+
+**Answer: D. Test the atmosphere and set up entry controls**
+
+Entry requires atmospheric testing, ventilation, an attendant, retrieval gear and a permit as applicable.
+
+### 421: Confined-space awareness (medium)
+
+What is the attendant job during a confined-space entry?
+
+- **A.** Raise the system pressure
+- **B.** Enter with the worker to help in that setting for the system
+- **C.** Read the map
+- **D.** Monitor the entrant and summon rescue if needed
+
+**Answer: D. Monitor the entrant and summon rescue if needed**
+
+The attendant stays outside, watches the entrant and conditions, and summons trained rescue if needed.
+
+### 422: Confined-space awareness (hard)
+
+Why is non-entry rescue equipment preferred for confined spaces?
+
+- **A.** Rescuers face the same hazards if they enter
+- **B.** It colors the space
+- **C.** Entry rescue is the faster option in that setting
+- **D.** It raises the pressure
+
+**Answer: A. Rescuers face the same hazards if they enter**
+
+Many confined-space deaths are would-be rescuers, so retrieval systems allow non-entry rescue when possible.
+
+### 423: Electrical, lockout/tagout and mechanical energy awareness (medium)
+
+What is the purpose of lockout/tagout before servicing equipment?
+
+- **A.** To raise the equipment output in that setting for the system
+- **B.** To meter the energy
+- **C.** To isolate energy so equipment does not start
+- **D.** To color the lock
+
+**Answer: C. To isolate energy so equipment does not start**
+
+LOTO isolates and secures hazardous energy so machinery cannot start while being serviced.
+
+### 424: Electrical, lockout/tagout and mechanical energy awareness (medium)
+
+Why verify zero energy after locking out?
+
+- **A.** To color the panel
+- **B.** To confirm the isolation actually worked
+- **C.** To bill the crew
+- **D.** To raise the output in that setting for the system
+
+**Answer: B. To confirm the isolation actually worked**
+
+After applying locks, workers test that the equipment will not operate, confirming energy is truly isolated.
+
+### 425: Electrical, lockout/tagout and mechanical energy awareness (medium)
+
+What mechanical energy hazard exists at a pump station?
+
+- **A.** Only the pipe color
+- **B.** No stored energy ever exists in that setting for the system
+- **C.** Stored energy in rotating or spring-loaded parts
+- **D.** Only the sewer rate
+
+**Answer: C. Stored energy in rotating or spring-loaded parts**
+
+Rotating assemblies and stored mechanical energy can injure workers, so they are released or blocked before work.
+
+### 426: Hazardous atmospheres and gas detection awareness (hard)
+
+Why is hydrogen sulfide dangerous in sewers?
+
+- **A.** It is harmless at any level in that setting for the system
+- **B.** It is toxic and can deaden the sense of smell
+- **C.** It sweetens the air
+- **D.** It raises the pressure
+
+**Answer: B. It is toxic and can deaden the sense of smell**
+
+H2S is toxic; at higher levels it paralyzes smell, so odor is not a reliable warning and detectors are used.
+
+### 427: Hazardous atmospheres and gas detection awareness (medium)
+
+What does a 4-gas monitor commonly measure?
+
+- **A.** The water pressure in that setting for the system at the site during the work
+- **B.** The pipe slope
+- **C.** The pipe color
+- **D.** Oxygen, combustible gas, hydrogen sulfide and carbon monoxide
+
+**Answer: D. Oxygen, combustible gas, hydrogen sulfide and carbon monoxide**
+
+A typical multi-gas meter reads oxygen level, LEL combustibles, H2S and CO before and during entry.
+
+### 428: Hazardous atmospheres and gas detection awareness (hard)
+
+Why can a sewer atmosphere be oxygen-deficient?
+
+- **A.** Gases and biological activity displace or consume oxygen
+- **B.** Paint uses oxygen
+- **C.** Oxygen is added by the flow in that setting for the system
+- **D.** High pressure makes oxygen
+
+**Answer: A. Gases and biological activity displace or consume oxygen**
+
+Decomposition and heavier gases can displace or consume oxygen, creating a deadly low-oxygen atmosphere.
+
+### 429: Hazardous atmospheres and gas detection awareness (medium)
+
+Why bump-test a gas detector before use?
+
+- **A.** To color the meter
+- **B.** To raise the reading in that setting for the system
+- **C.** To add chlorine
+- **D.** To confirm sensors and alarms respond correctly
+
+**Answer: D. To confirm sensors and alarms respond correctly**
+
+A bump test exposes the detector to known gas to verify sensors and alarms work before relying on it.
+
+### 430: Hazardous materials and chemical safety awareness (medium)
+
+What does a safety data sheet provide?
+
+- **A.** Hazards, handling, PPE and first aid for a chemical
+- **B.** The map scale
+- **C.** The pipe slope
+- **D.** The sewer service rate in that setting for the system
+
+**Answer: A. Hazards, handling, PPE and first aid for a chemical**
+
+An SDS describes a chemical hazards, safe handling, required PPE, first aid and emergency response.
+
+### 431: Hazardous materials and chemical safety awareness (medium)
+
+Why store incompatible chemicals separately?
+
+- **A.** It colors drums
+- **B.** It raises the pressure in that setting for the system
+- **C.** They can react to produce heat or toxic gas
+- **D.** It bills the supplier
+
+**Answer: C. They can react to produce heat or toxic gas**
+
+Incompatible chemicals can react dangerously (heat, fire, toxic gas), so they are separated in storage.
+
+### 432: Hazardous materials and chemical safety awareness (medium)
+
+What is the purpose of hazard labeling on containers?
+
+- **A.** To color the shelf
+- **B.** To warn workers of the contents and hazards
+- **C.** To raise the pressure
+- **D.** To set the sewer rate in that setting for the system
+
+**Answer: B. To warn workers of the contents and hazards**
+
+Labels identify contents and hazards so workers handle and store chemicals safely and respond to spills.
+
+### 433: Heat-related illness (medium)
+
+What is an early sign of heat-related illness?
+
+- **A.** Heavy sweating, cramps, weakness or dizziness
+- **B.** A lower body temperature
+- **C.** A rise in system pressure
+- **D.** A color change in urine only in that setting for the system
+
+**Answer: A. Heavy sweating, cramps, weakness or dizziness**
+
+Early heat illness shows as cramps, heavy sweating, weakness, headache and dizziness, warning of worse to come.
+
+### 434: Heat-related illness (medium)
+
+How can crews prevent heat illness in hot weather?
+
+- **A.** Skip breaks to finish faster in that setting for the system
+- **B.** Wear no hat ever
+- **C.** Raise the system pressure
+- **D.** Drink water, take shade breaks and pace the work
+
+**Answer: D. Drink water, take shade breaks and pace the work**
+
+Hydration, rest in shade, acclimatization and pacing prevent heat illness, as Cal-OSHA heat rules require.
+
+### 435: Heat-related illness (medium)
+
+What should a crew do for a worker with heat exhaustion?
+
+- **A.** Raise the pressure
+- **B.** Repaint the truck
+- **C.** Move them to shade, cool them and give water if alert
+- **D.** Have them keep working in that setting for the system at the site
+
+**Answer: C. Move them to shade, cool them and give water if alert**
+
+A worker with heat exhaustion is moved to a cool area, cooled and hydrated, with medical help if not improving.
+
+### 436: Job-site hazard recognition (medium)
+
+What is the first step in job-site hazard recognition?
+
+- **A.** Paint the area
+- **B.** Survey the site for hazards before starting work
+- **C.** Raise the system pressure
+- **D.** Start digging immediately in that setting for the system
+
+**Answer: B. Survey the site for hazards before starting work**
+
+Crews size up the site for traffic, utilities, atmosphere and other hazards before beginning the task.
+
+### 437: Job-site hazard recognition (medium)
+
+Why identify overhead and underground hazards before work?
+
+- **A.** To raise the pressure in that setting for the system at the site
+- **B.** To avoid contact with power lines and buried utilities
+- **C.** To bill faster
+- **D.** To color the site
+
+**Answer: B. To avoid contact with power lines and buried utilities**
+
+Spotting overhead power lines and buried utilities prevents electrocution and utility strikes during work.
+
+### 438: Job-site hazard recognition (medium)
+
+What hazard do passing vehicles create at a street job site?
+
+- **A.** A rise in system pressure in that setting for the system
+- **B.** A color change
+- **C.** No hazard at all
+- **D.** Risk of being struck without proper traffic control
+
+**Answer: D. Risk of being struck without proper traffic control**
+
+Traffic is a leading hazard for street crews, managed with work-zone traffic control and high-visibility gear.
+
+### 439: Job-site hazard recognition (medium)
+
+Why is housekeeping important at a work site?
+
+- **A.** Clutter and spills cause slips, trips and falls
+- **B.** It bills faster
+- **C.** It raises the pressure in that setting for the system
+- **D.** It colors the site
+
+**Answer: A. Clutter and spills cause slips, trips and falls**
+
+Good housekeeping removes trip and slip hazards and keeps the work area safe and efficient.
+
+### 440: Personal protective equipment and hygiene (medium)
+
+What basic PPE is worn when working in the street?
+
+- **A.** A paper hat
+- **B.** Sandals and shorts
+- **C.** High-visibility clothing and appropriate protection
+- **D.** A respirator at the desk in that setting for the system
+
+**Answer: C. High-visibility clothing and appropriate protection**
+
+High-visibility apparel plus head, eye, hand and foot protection as the task requires is baseline street PPE.
+
+### 441: Personal protective equipment and hygiene (medium)
+
+Why remove and clean soiled PPE and clothing properly?
+
+- **A.** To avoid spreading sewage contamination
+- **B.** To bill the laundry
+- **C.** To raise the system pressure in that setting
+- **D.** To color the gear
+
+**Answer: A. To avoid spreading sewage contamination**
+
+Soiled PPE is cleaned or disposed of properly to avoid carrying sewage pathogens home or to others.
+
+### 442: Personal protective equipment and hygiene (medium)
+
+Why wear gloves and eye protection when handling sewage or chemicals?
+
+- **A.** To color the hands
+- **B.** To bill the task
+- **C.** To raise the pressure in that setting for the system
+- **D.** To protect skin and eyes from contact and splashes
+
+**Answer: D. To protect skin and eyes from contact and splashes**
+
+Gloves and eye/face protection guard against pathogen contact and chemical splashes during the work.
+
+### 443: Traffic control and work-zone awareness (medium)
+
+Why set up a traffic control zone around street work?
+
+- **A.** To raise the system pressure in that setting for the system
+- **B.** To protect workers and guide vehicles safely past
+- **C.** To add chlorine
+- **D.** To color the road
+
+**Answer: B. To protect workers and guide vehicles safely past**
+
+A work-zone layout (advance warning, taper, buffer) protects the crew and directs traffic safely around them.
+
+### 444: Traffic control and work-zone awareness (medium)
+
+What is the purpose of an advance warning sign in a work zone?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To color the road
+- **C.** To alert drivers before they reach the work area
+- **D.** To bill the driver
+
+**Answer: C. To alert drivers before they reach the work area**
+
+Advance warning signs give drivers time to slow and change lanes before reaching the work area.
+
+### 445: Traffic control devices (medium)
+
+What does a cone taper do in a work zone?
+
+- **A.** Speed vehicles into the work area in that setting
+- **B.** Color the lane
+- **C.** Raise the system pressure
+- **D.** Guide traffic smoothly out of the closed lane
+
+**Answer: D. Guide traffic smoothly out of the closed lane**
+
+A taper of cones channels traffic out of the closed lane gradually, reducing abrupt moves near workers.
+
+### 446: Traffic control devices (medium)
+
+Why must traffic control devices be clean and visible?
+
+- **A.** Faded or dirty devices fail to warn drivers
+- **B.** To color them
+- **C.** To bill the city
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: A. Faded or dirty devices fail to warn drivers**
+
+Reflective, clean and correctly placed devices are needed so drivers see and react to the work zone.
+
+### 447: Trenching and shoring awareness (hard)
+
+Why is a trench five feet or deeper a serious hazard?
+
+- **A.** It is colder
+- **B.** Unprotected walls can collapse and bury a worker
+- **C.** It adds chlorine
+- **D.** It raises the system pressure in that setting for the system
+
+**Answer: B. Unprotected walls can collapse and bury a worker**
+
+Trenches around five feet and deeper generally need a protective system because cave-ins can bury and kill.
+
+### 448: Trenching and shoring awareness (medium)
+
+What is the role of a competent person at an excavation?
+
+- **A.** Bill the customer
+- **B.** Color the soil
+- **C.** Evaluate the trench and choose the protective system
+- **D.** Raise the pressure in that setting for the system at the site
+
+**Answer: C. Evaluate the trench and choose the protective system**
+
+A competent person inspects conditions and selects sloping, shoring or shielding and can stop unsafe work.
+
+### 449: Trenching and shoring awareness (medium)
+
+Where should the spoil pile be kept from a trench edge?
+
+- **A.** Inside the trench
+- **B.** Set back so it does not fall in or load the wall
+- **C.** Right at the trench lip in that setting for the system
+- **D.** On the cover
+
+**Answer: B. Set back so it does not fall in or load the wall**
+
+Spoil is kept back (commonly at least two feet) so it does not slide in or surcharge the trench wall.
+
+### 450: Trenching methods (medium)
+
+What does a trench shield (box) protect against?
+
+- **A.** Injury if the trench walls collapse
+- **B.** Faded paint
+- **C.** High system pressure
+- **D.** Chemical splashes only in that setting
+
+**Answer: A. Injury if the trench walls collapse**
+
+A trench box shields workers inside it from cave-in forces, though it does not stop the soil from moving.
+
+### 451: Trenching methods (medium)
+
+What is sloping as a trench protective method?
+
+- **A.** Painting the walls
+- **B.** Raising the pressure
+- **C.** Making the walls vertical in that setting
+- **D.** Cutting the walls back to a safe angle
+
+**Answer: D. Cutting the walls back to a safe angle**
+
+Sloping lays the trench walls back to a stable angle based on soil type to prevent cave-ins.
+
+### 452: Trenching methods (medium)
+
+Why is soil classification important for trench safety?
+
+- **A.** It sets the sewer rate in that setting for the system
+- **B.** It raises the pressure
+- **C.** It determines the safe slope or support needed
+- **D.** It colors the soil
+
+**Answer: C. It determines the safe slope or support needed**
+
+Soil type (stable rock to Type C) sets the allowable slope and the shoring or shielding required.
+
+### 453: Underground Service Alert and 811 (medium)
+
+In California, what must be done before digging?
+
+- **A.** Paint the curb
+- **B.** Raise the system pressure in that setting
+- **C.** Dig first and call later
+- **D.** Call 811 (USA) so utilities are marked
+
+**Answer: D. Call 811 (USA) so utilities are marked**
+
+State law requires notifying the regional one-call center (USA, 811) so utilities mark their lines before digging.
+
+### 454: Underground Service Alert and 811 (medium)
+
+What do the colored marks from a utility locate indicate?
+
+- **A.** The type of buried utility and its approximate location
+- **B.** The pipe age
+- **C.** The soil class
+- **D.** The sewer service rate in that setting for the system at the site
+
+**Answer: A. The type of buried utility and its approximate location**
+
+Standard colors (for example red electric, yellow gas, green sewer) mark utility type and approximate location.
+
+### 455: Underground Service Alert and 811 (medium)
+
+Why wait for the marking before excavating after calling 811?
+
+- **A.** To bill faster
+- **B.** So utilities are located and strikes are avoided
+- **C.** To color the site
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: B. So utilities are located and strikes are avoided**
+
+Work waits until the legal response time passes and marks are in place so buried lines are not struck.
+
+### 456: Utility-location awareness (medium)
+
+What is potholing (daylighting) used for near a dig?
+
+- **A.** To fill the trench
+- **B.** To raise the pressure in that setting for the system
+- **C.** To expose and confirm a utility location by hand
+- **D.** To paint the pipe
+
+**Answer: C. To expose and confirm a utility location by hand**
+
+Careful hand or vacuum excavation (potholing) exposes utilities to confirm depth and location before machine digging.
+
+### 457: Utility-location awareness (medium)
+
+Why hand-dig near marked utilities?
+
+- **A.** To color the soil
+- **B.** To avoid striking lines that machines could damage
+- **C.** To go slower for billing in that setting for the system
+- **D.** To raise the pressure
+
+**Answer: B. To avoid striking lines that machines could damage**
+
+Hand digging (or vacuum excavation) in the tolerance zone near marks prevents utility strikes and injuries.
+
+### 458: General regulatory and permit awareness (medium)
+
+What does an NPDES or waste discharge requirement relate to for a collection system?
+
+- **A.** The truck paint in that setting for the system
+- **B.** The pipe color
+- **C.** The map scale
+- **D.** Permitted limits and conditions on the agency
+
+**Answer: D. Permitted limits and conditions on the agency**
+
+Collection systems operate under permits/WDRs with conditions, including spill reporting and system maintenance.
+
+### 459: General regulatory and permit awareness (medium)
+
+Why are SSOs reported to the state in California?
+
+- **A.** Regulations require reporting of sanitary sewer overflows
+- **B.** To color the report
+- **C.** To bill the customer
+- **D.** To raise the pressure in that setting for the system at the site
+
+**Answer: A. Regulations require reporting of sanitary sewer overflows**
+
+California requires SSOs to be reported (for example through the statewide online system) within set timeframes.
+
+### 460: General regulatory and permit awareness (medium)
+
+What is a purpose of a sewer system management plan (SSMP)?
+
+- **A.** To color the map
+- **B.** To set the water rate in that setting for the system at the site
+- **C.** To guide operation, maintenance and overflow prevention
+- **D.** To paint pipes
+
+**Answer: C. To guide operation, maintenance and overflow prevention**
+
+An SSMP documents how the agency operates, maintains and funds the system to prevent and respond to SSOs.
+
+### 461: General regulatory and permit awareness (medium)
+
+Why keep records of cleaning, inspection and repairs?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To bill the customer
+- **C.** To show compliance and support planning
+- **D.** To color files
+
+**Answer: C. To show compliance and support planning**
+
+Records demonstrate regulatory compliance and support maintenance planning, budgeting and asset management.
+
+### 462: Cleaning equipment (medium)
+
+What is a combination (vactor) truck used for?
+
+- **A.** Jetting a line and vacuuming debris from the manhole
+- **B.** Reading maps
+- **C.** Painting pipes
+- **D.** Drying the pipe in that setting for the system at the site
+
+**Answer: A. Jetting a line and vacuuming debris from the manhole**
+
+A combination truck both high-pressure jets the line and vacuums the loosened debris from the manhole.
+
+### 463: Cleaning equipment (medium)
+
+Why inspect jetter hoses before use?
+
+- **A.** To bill the job
+- **B.** A failing high-pressure hose can burst and injure
+- **C.** To raise the pressure in that setting for the system
+- **D.** To color the hose
+
+**Answer: B. A failing high-pressure hose can burst and injure**
+
+High-pressure hoses are checked for wear and damage because a burst hose can cause serious injury.
+
+### 464: Cleaning equipment (medium)
+
+What does the nozzle choice on a jetter affect?
+
+- **A.** The map scale
+- **B.** The truck color in that setting for the system
+- **C.** The sewer rate
+- **D.** How the water cuts and flushes the debris
+
+**Answer: D. How the water cuts and flushes the debris**
+
+Different nozzles balance cutting, flushing and propulsion for grease, roots, sand or general cleaning.
+
+### 465: Cleaning equipment (medium)
+
+Why control the water supply on a cleaning truck?
+
+- **A.** To bill faster
+- **B.** To raise the sewer rate in that setting for the system
+- **C.** Running the tank dry can damage the pump
+- **D.** To color the water
+
+**Answer: C. Running the tank dry can damage the pump**
+
+Operators watch the water level so the high-pressure pump is not run dry, which would damage it.
+
+### 466: Hand tools and small tools (medium)
+
+Why keep hand tools in good condition?
+
+- **A.** Worn or damaged tools are unsafe and work poorly
+- **B.** They bill faster
+- **C.** They raise the pressure in that setting for the system
+- **D.** They color the job
+
+**Answer: A. Worn or damaged tools are unsafe and work poorly**
+
+Damaged tools (cracked handles, mushroomed heads) fail and cause injury, so they are maintained or replaced.
+
+### 467: Hand tools and small tools (medium)
+
+What is a manhole pick or hook used for?
+
+- **A.** Measuring the slope in that setting for the system
+- **B.** Painting the ring
+- **C.** Pumping the line
+- **D.** Lifting or prying a manhole cover safely
+
+**Answer: D. Lifting or prying a manhole cover safely**
+
+A manhole hook/pick lifts heavy covers while keeping hands clear, reducing pinch and back injuries.
+
+### 468: Hand tools and small tools (medium)
+
+Why use the right tool for a task rather than improvising?
+
+- **A.** It raises the pressure in that setting for the system
+- **B.** Improvised tools fail and cause injuries
+- **C.** It colors the work
+- **D.** It bills faster
+
+**Answer: B. Improvised tools fail and cause injuries**
+
+Using a tool as designed prevents failures and injuries that come from makeshift methods.
+
+### 469: Inspection equipment (medium)
+
+What does a push camera inspect?
+
+- **A.** The entire trunk sewer at once in that setting
+- **B.** The pump curve
+- **C.** A short run of smaller pipe such as a lateral
+- **D.** The pipe color
+
+**Answer: C. A short run of smaller pipe such as a lateral**
+
+A push (pole) camera is fed into smaller lines like laterals to view defects over a short distance.
+
+### 470: Inspection equipment (medium)
+
+Why keep inspection camera lenses clean?
+
+- **A.** Dirty lenses obscure defects on the recording
+- **B.** To raise the pressure in that setting for the system
+- **C.** To color the video
+- **D.** To bill faster
+
+**Answer: A. Dirty lenses obscure defects on the recording**
+
+A clean lens is needed to clearly see and code defects; grease or film hides problems on the footage.
+
+### 471: Inspection equipment (medium)
+
+What does a crawler (transporter) camera do in a sewer?
+
+- **A.** Add chlorine
+- **B.** Pump the line dry in that setting for the system at the site
+- **C.** Paint the pipe
+- **D.** Travel through larger lines recording the interior
+
+**Answer: D. Travel through larger lines recording the interior**
+
+A motorized crawler carries the camera through larger mains to record and locate defects.
+
+### 472: Lifting, hoisting and vehicle-mounted equipment (medium)
+
+Why use a tripod and winch at a manhole entry?
+
+- **A.** To color the hole
+- **B.** To lower and retrieve a worker and gear safely
+- **C.** To bill faster
+- **D.** To raise the system pressure in that setting for the system
+
+**Answer: B. To lower and retrieve a worker and gear safely**
+
+A tripod with a winch/retrieval line supports safe entry and non-entry rescue at a manhole.
+
+### 473: Lifting, hoisting and vehicle-mounted equipment (medium)
+
+Why check the rated capacity of a hoist or sling?
+
+- **A.** To color the sling
+- **B.** To raise the pressure in that setting for the system
+- **C.** Overloading can cause failure and dropped loads
+- **D.** To bill faster
+
+**Answer: C. Overloading can cause failure and dropped loads**
+
+Lifting gear is used within its rated capacity; overloading risks failure and serious injury.
+
+### 474: Lifting, hoisting and vehicle-mounted equipment (medium)
+
+Why inspect slings and chains before a lift?
+
+- **A.** To color the chain
+- **B.** To bill faster
+- **C.** To raise the pressure in that setting
+- **D.** Damaged rigging can fail under load
+
+**Answer: D. Damaged rigging can fail under load**
+
+Frayed, cut or cracked rigging is removed from service because it can fail during a lift.
+
+### 475: Locating equipment (medium)
+
+What does a pipe/utility locator detect?
+
+- **A.** The pipe color
+- **B.** A signal on a conductive line or tracer wire
+- **C.** The chlorine residual in that setting for the system
+- **D.** The sewer rate
+
+**Answer: B. A signal on a conductive line or tracer wire**
+
+Electromagnetic locators trace metallic pipe or tracer wire by the signal they carry or that is applied.
+
+### 476: Locating equipment (medium)
+
+What is a sonde used for in sewer work?
+
+- **A.** To locate a camera position from the surface
+- **B.** To pump the line
+- **C.** To color the pipe
+- **D.** To measure the sewer rate in that setting for the system
+
+**Answer: A. To locate a camera position from the surface**
+
+A sonde transmitter in the camera head lets crews mark the camera position and depth from the surface.
+
+### 477: Locating equipment (medium)
+
+Why verify a locate with a second method when possible?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To reduce the chance of a mislocated utility
+- **C.** To bill faster
+- **D.** To color the mark
+
+**Answer: B. To reduce the chance of a mislocated utility**
+
+Confirming with another method or potholing lowers the risk of acting on a single, possibly wrong, locate.
+
+### 478: Maintenance and care of tools (medium)
+
+Why follow a maintenance schedule for equipment?
+
+- **A.** To keep it reliable and safe and extend its life
+- **B.** To color the tool
+- **C.** To bill faster
+- **D.** To raise the sewer rate in that setting for the system
+
+**Answer: A. To keep it reliable and safe and extend its life**
+
+Scheduled service keeps equipment reliable and safe and avoids failures during critical work.
+
+### 479: Maintenance and care of tools (medium)
+
+Why clean equipment after working in sewage?
+
+- **A.** To bill faster
+- **B.** To raise the pressure in that setting for the system
+- **C.** To color the gear
+- **D.** To remove contamination and prevent corrosion
+
+**Answer: D. To remove contamination and prevent corrosion**
+
+Cleaning removes pathogens and corrosive residue, protecting workers and extending equipment life.
+
+### 480: Maintenance and care of tools (medium)
+
+Why keep records of equipment maintenance?
+
+- **A.** To color files
+- **B.** To bill the vendor
+- **C.** To track service and spot recurring problems
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: C. To track service and spot recurring problems**
+
+Maintenance records show what was serviced and when and reveal repeat issues needing attention.
+
+### 481: Pneumatic plugs and their hazards (medium)
+
+What is a pneumatic (inflatable) plug used for?
+
+- **A.** To add chlorine
+- **B.** To paint the pipe
+- **C.** To measure the slope in that setting for the system
+- **D.** To block flow in a pipe during testing or repair
+
+**Answer: D. To block flow in a pipe during testing or repair**
+
+An inflatable plug seals a pipe to stop or divert flow for testing, repairs or bypass setups.
+
+### 482: Pneumatic plugs and their hazards (hard)
+
+Why is a blown-out pneumatic plug dangerous?
+
+- **A.** It can launch violently and injure workers
+- **B.** It raises the sewer rate
+- **C.** It gently deflates with no risk in that setting
+- **D.** It colors the pipe
+
+**Answer: A. It can launch violently and injure workers**
+
+A pressurized plug that slips or fails can rocket out of the pipe with deadly force, so they are restrained and rated.
+
+### 483: Pneumatic plugs and their hazards (medium)
+
+Why use a restrained and properly rated plug for the pipe size?
+
+- **A.** To color the plug
+- **B.** To raise the pressure in that setting for the system at the site
+- **C.** An undersized or unrestrained plug can fail or eject
+- **D.** To bill faster
+
+**Answer: C. An undersized or unrestrained plug can fail or eject**
+
+Matching the plug to pipe size/pressure and restraining it prevents sudden ejection and injury.
+
+### 484: Pneumatic plugs and their hazards (medium)
+
+Why monitor upstream level when a plug is set?
+
+- **A.** To raise the pressure in that setting for the system at the site
+- **B.** Backed-up flow can overflow or over-pressurize the plug
+- **C.** To bill faster
+- **D.** To color the water
+
+**Answer: B. Backed-up flow can overflow or over-pressurize the plug**
+
+A set plug backs up flow, so the upstream level is watched to prevent overflow and plug blowout.
+
+### 485: Pumps and portable equipment (medium)
+
+What is a portable bypass pump used for?
+
+- **A.** Painting the pipe
+- **B.** Adding chlorine to the line in that setting
+- **C.** Measuring the slope
+- **D.** Moving flow around a blockage or repair
+
+**Answer: D. Moving flow around a blockage or repair**
+
+Portable pumps route flow around a work area or blockage to prevent backups during the task.
+
+### 486: Pumps and portable equipment (medium)
+
+Why prime a centrifugal pump before starting?
+
+- **A.** Priming bills faster
+- **B.** It will not move water until the casing is filled
+- **C.** Priming raises the sewer rate in that setting for the system
+- **D.** Priming colors the water
+
+**Answer: B. It will not move water until the casing is filled**
+
+A centrifugal pump needs its casing filled (primed) to develop suction and move water.
+
+### 487: Pumps and portable equipment (medium)
+
+What causes a trash pump to lose suction?
+
+- **A.** A high sewer rate
+- **B.** Too much downstream pressure in that setting
+- **C.** Air leaks or a clogged suction intake
+- **D.** A color change
+
+**Answer: C. Air leaks or a clogged suction intake**
+
+Air on the suction side or a plugged intake stops the pump from drawing flow, so these are checked.
+
+### 488: Reading and using gauges and meters (medium)
+
+Why read a pressure gauge during bypass or jetting work?
+
+- **A.** To keep pressure within safe operating limits
+- **B.** To color the dial
+- **C.** To raise the rate
+- **D.** To bill the customer in that setting for the system
+
+**Answer: A. To keep pressure within safe operating limits**
+
+Watching pressure keeps the operation within safe limits for the pump, hose and pipe.
+
+### 489: Reading and using gauges and meters (medium)
+
+Why calibrate or verify gauges periodically?
+
+- **A.** A wrong reading leads to unsafe or poor operation
+- **B.** To bill faster
+- **C.** To color the gauge
+- **D.** To raise the sewer rate in that setting for the system
+
+**Answer: A. A wrong reading leads to unsafe or poor operation**
+
+Gauges drift, so periodic verification keeps readings accurate for safe and effective operation.
+
+### 490: Reading and using gauges and meters (medium)
+
+What does a flow meter on a portable pump tell the operator?
+
+- **A.** The soil class
+- **B.** How much flow is being moved
+- **C.** The pipe color in that setting
+- **D.** The map scale
+
+**Answer: B. How much flow is being moved**
+
+A flow meter shows the rate being pumped, helping confirm bypass capacity is adequate.
+
+### 491: Shoring equipment (medium)
+
+What is the purpose of shoring equipment?
+
+- **A.** To raise the sewer rate in that setting for the system
+- **B.** To pump the line
+- **C.** To support trench walls and prevent cave-ins
+- **D.** To color the trench
+
+**Answer: C. To support trench walls and prevent cave-ins**
+
+Shoring (hydraulic, timber or shields) supports excavation walls to protect workers from collapse.
+
+### 492: Shoring equipment (medium)
+
+Why inspect hydraulic shores before use?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To bill faster
+- **C.** To color the shore
+- **D.** Leaks or damage can let the shore fail
+
+**Answer: D. Leaks or damage can let the shore fail**
+
+Damaged or leaking hydraulic shores can lose support, so they are inspected before and during use.
+
+### 493: Shoring equipment (medium)
+
+Why install and remove shoring in the correct sequence?
+
+- **A.** To color the trench
+- **B.** To keep workers protected the whole time
+- **C.** To bill faster
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: B. To keep workers protected the whole time**
+
+Shoring is installed before entry and removed from the bottom up/last, keeping workers protected throughout.
+
+### 494: Tools for clearing vegetation (medium)
+
+Why clear vegetation around easements and manholes?
+
+- **A.** To bill faster
+- **B.** To color the area
+- **C.** To raise the sewer rate in that setting for the system
+- **D.** To keep access for maintenance and inspection
+
+**Answer: D. To keep access for maintenance and inspection**
+
+Clearing brush keeps crews able to find and reach manholes and easement lines for maintenance.
+
+### 495: Tools for clearing vegetation (medium)
+
+Why wear eye and hearing protection when using a string trimmer or saw?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To color the tool
+- **C.** Flying debris and noise can injure the worker
+- **D.** To bill faster
+
+**Answer: C. Flying debris and noise can injure the worker**
+
+Vegetation tools throw debris and are loud, so eye and hearing protection are worn during use.
+
+### 496: Vehicles and heavy equipment (medium)
+
+Why do heavy-equipment operators use a spotter near a trench?
+
+- **A.** To watch for workers and hazards out of the operators view
+- **B.** To bill faster
+- **C.** To raise the sewer rate in that setting for the system at the site
+- **D.** To color the machine
+
+**Answer: A. To watch for workers and hazards out of the operators view**
+
+A spotter guides the operator and keeps people clear of swing paths and the trench edge.
+
+### 497: Vehicles and heavy equipment (medium)
+
+Why set the parking brake and chock wheels on a work truck?
+
+- **A.** To keep it from rolling at the site
+- **B.** To color the truck
+- **C.** To bill faster
+- **D.** To raise the pressure in that setting
+
+**Answer: A. To keep it from rolling at the site**
+
+Chocks and the parking brake keep a parked vehicle from rolling into workers, traffic or the excavation.
+
+### 498: Vehicles and heavy equipment (medium)
+
+Why perform a pre-trip inspection of a work vehicle?
+
+- **A.** To bill faster
+- **B.** To find safety defects before driving
+- **C.** To color the truck
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: B. To find safety defects before driving**
+
+A pre-trip check finds brake, tire, light and fluid problems before the vehicle is driven or used.
+
+### 499: Customer service and public communication (medium)
+
+How should a worker respond to a resident reporting a sewer backup?
+
+- **A.** Repaint the manhole
+- **B.** Raise the sewer rate
+- **C.** Ignore it until the next week in that setting for the system
+- **D.** Listen, get the location and route it for prompt response
+
+**Answer: D. Listen, get the location and route it for prompt response**
+
+Prompt, courteous handling gathers the details and dispatches a response, protecting property and public trust.
+
+### 500: Customer service and public communication (medium)
+
+Why is professional conduct important on a public job site?
+
+- **A.** It bills faster
+- **B.** It raises the sewer rate in that setting for the system
+- **C.** Crews represent the agency to the public
+- **D.** It colors the truck
+
+**Answer: C. Crews represent the agency to the public**
+
+Workers are the visible face of the agency, so professional, courteous conduct maintains public confidence.
+
+### 501: Customer service and public communication (medium)
+
+Why explain work and timelines to affected residents when possible?
+
+- **A.** It reduces confusion and complaints
+- **B.** It colors the work
+- **C.** It raises the sewer rate in that setting
+- **D.** It bills faster
+
+**Answer: A. It reduces confusion and complaints**
+
+Clear communication about the work and its duration eases disruption and reduces complaints.
+
+### 502: Customer service and public communication (medium)
+
+What is a good practice when a resident is upset about a spill?
+
+- **A.** Argue about who is at fault in that setting for the system at the site
+- **B.** Raise the sewer rate
+- **C.** Repaint the curb
+- **D.** Stay calm, be respectful and get them accurate information
+
+**Answer: D. Stay calm, be respectful and get them accurate information**
+
+Remaining calm and respectful and providing accurate information helps manage the situation and trust.
+
+### 503: Documentation and reports (medium)
+
+Why document field work accurately?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** Records support compliance, billing and planning
+- **C.** To color the file
+- **D.** To slow the job
+
+**Answer: B. Records support compliance, billing and planning**
+
+Accurate documentation supports regulatory compliance, cost tracking, planning and future reference.
+
+### 504: Documentation and reports (medium)
+
+Why record the location and extent of a defect found in the field?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To color the map
+- **C.** So repairs can be planned and prioritized
+- **D.** To bill the resident
+
+**Answer: C. So repairs can be planned and prioritized**
+
+Recording defect location and severity lets the agency plan, prioritize and budget repairs.
+
+### 505: Documentation and reports (medium)
+
+Why note the date and crew on a completed task?
+
+- **A.** To track who did the work and when
+- **B.** To bill faster
+- **C.** To color the log
+- **D.** To raise the pressure in that setting
+
+**Answer: A. To track who did the work and when**
+
+Recording date and crew supports accountability, follow-up and maintenance history.
+
+### 506: Documentation and reports (medium)
+
+Why keep photographs or video of field conditions when useful?
+
+- **A.** They color the file
+- **B.** They bill faster
+- **C.** They document conditions clearly for the record
+- **D.** They raise the pressure in that setting for the system
+
+**Answer: C. They document conditions clearly for the record**
+
+Images document conditions (defects, spills, repairs) clearly and support reports and claims.
+
+### 507: Work orders and work records (medium)
+
+What is the purpose of a work order?
+
+- **A.** To color the truck
+- **B.** To raise the pressure
+- **C.** To set the sewer rate in that setting for the system
+- **D.** To authorize and document a specific task
+
+**Answer: D. To authorize and document a specific task**
+
+A work order authorizes a task and records what was requested, done, materials used and time spent.
+
+### 508: Work orders and work records (medium)
+
+Why close out a work order with what was done?
+
+- **A.** To raise the pressure in that setting for the system
+- **B.** To complete the record and support history
+- **C.** To color the form
+- **D.** To bill the resident
+
+**Answer: B. To complete the record and support history**
+
+Recording the completed actions, parts and time finishes the record and builds useful maintenance history.
+
+### 509: Work orders and work records (medium)
+
+Why record materials and time on a work order?
+
+- **A.** To slow the job
+- **B.** To track cost and resources used
+- **C.** To color the form
+- **D.** To raise the pressure in that setting
+
+**Answer: B. To track cost and resources used**
+
+Logging materials and labor supports cost accounting, budgeting and resource planning.
+
+### 510: Work orders and work records (medium)
+
+How do work orders support preventive maintenance?
+
+- **A.** They color the map
+- **B.** They bill faster
+- **C.** They schedule and track recurring tasks
+- **D.** They raise the sewer rate in that setting
+
+**Answer: C. They schedule and track recurring tasks**
+
+A work-order system schedules PM, tracks completion and flags overdue tasks across the system.
+
+### 511: Workplace basics (medium)
+
+Why follow the agency chain of command for issues?
+
+- **A.** So problems are handled by the right people in order
+- **B.** To raise the pressure in that setting for the system at the site
+- **C.** To color the memo
+- **D.** To bill faster
+
+**Answer: A. So problems are handled by the right people in order**
+
+Following the chain of command routes issues to the right authority and keeps communication clear.
+
+### 512: Workplace basics (medium)
+
+Why arrive prepared with the right tools and information?
+
+- **A.** It bills faster
+- **B.** It raises the sewer rate in that setting for the system
+- **C.** It colors the work
+- **D.** Preparation makes the job safer and more efficient
+
+**Answer: D. Preparation makes the job safer and more efficient**
+
+Being prepared with tools, materials and job info reduces delays, return trips and safety risks.
+
+### 513: Workplace basics (medium)
+
+Why follow standard operating procedures?
+
+- **A.** They raise the sewer rate in that setting for the system
+- **B.** They promote safe, consistent and correct work
+- **C.** They bill faster
+- **D.** They color the work
+
+**Answer: B. They promote safe, consistent and correct work**
+
+SOPs capture the safe, correct way to do tasks so work is consistent and hazards are controlled.
+
+### 514: Workplace basics (medium)
+
+Why report equipment problems promptly?
+
+- **A.** To bill faster
+- **B.** To raise the pressure in that setting for the system at the site
+- **C.** So repairs happen before a failure during critical work
+- **D.** To color the log
+
+**Answer: C. So repairs happen before a failure during critical work**
+
+Early reporting of equipment issues allows repair before a breakdown interrupts important work.
+
+### 515: Workplace basics (medium)
+
+Why is teamwork important on a collection-system crew?
+
+- **A.** It raises the sewer rate in that setting for the system
+- **B.** It colors the work
+- **C.** It bills faster
+- **D.** Many tasks require coordination to be done safely
+
+**Answer: D. Many tasks require coordination to be done safely**
+
+Entries, lifts and traffic work need coordinated roles, so teamwork keeps the crew safe and effective.
+
+### 516: Reading collection-system maps and symbols (medium)
+
+What does a collection-system map typically show?
+
+- **A.** Sewer lines, manholes, flow direction and sizes
+- **B.** The truck routes in that setting for the system at the site
+- **C.** The water rate
+- **D.** Paint colors
+
+**Answer: A. Sewer lines, manholes, flow direction and sizes**
+
+System maps show mains, manholes, laterals, pipe sizes, materials and flow direction for the crew.
+
+### 517: Reading collection-system maps and symbols (medium)
+
+What does an arrow on a sewer line on a map usually indicate?
+
+- **A.** The crew name
+- **B.** The soil type
+- **C.** The pipe color in that setting
+- **D.** The direction of flow
+
+**Answer: D. The direction of flow**
+
+Flow-direction arrows show which way wastewater moves, essential for cleaning and tracing problems.
+
+### 518: Reading collection-system maps and symbols (medium)
+
+What does a circle symbol commonly represent on a sewer map?
+
+- **A.** A valve
+- **B.** A manhole
+- **C.** A pump impeller
+- **D.** A traffic cone
+
+**Answer: B. A manhole**
+
+A circle (often numbered) typically marks a manhole, an access point in the system.
+
+### 519: Reading collection-system maps and symbols (medium)
+
+Why are pipe sizes and materials shown on maps?
+
+- **A.** They set the sewer rate in that setting for the system
+- **B.** They color the map
+- **C.** They guide cleaning methods and repair planning
+- **D.** They bill faster
+
+**Answer: C. They guide cleaning methods and repair planning**
+
+Knowing size and material helps crews pick cleaning tools and plan repairs for each segment.
+
+### 520: Using maps in the field (medium)
+
+Why carry up-to-date maps in the field?
+
+- **A.** To locate lines and manholes and plan the work
+- **B.** To color the truck
+- **C.** To bill faster
+- **D.** To raise the sewer rate in that setting for the system
+
+**Answer: A. To locate lines and manholes and plan the work**
+
+Current maps let crews find structures, understand flow and plan the task before and during the work.
+
+### 521: Using maps in the field (medium)
+
+How do maps help during a sewer backup response?
+
+- **A.** They set the sewer rate in that setting for the system at the site
+- **B.** They bill faster
+- **C.** They color the map
+- **D.** They show the segment and upstream and downstream access
+
+**Answer: D. They show the segment and upstream and downstream access**
+
+Maps show the affected segment and the nearest manholes to isolate, clean and relieve the backup.
+
+### 522: Using maps in the field (medium)
+
+Why orient a map to the field before using it?
+
+- **A.** To bill faster
+- **B.** To match map features to what is on the ground
+- **C.** To raise the pressure in that setting for the system
+- **D.** To color the map
+
+**Answer: B. To match map features to what is on the ground**
+
+Orienting the map to real-world landmarks helps the crew correctly match symbols to field features.
+
+### 523: Map discrepancies in the field (medium)
+
+What should a crew do when the field does not match the map?
+
+- **A.** Ignore it and move on in that setting for the system at the site
+- **B.** Repaint the manhole
+- **C.** Note the discrepancy and report it for map correction
+- **D.** Raise the sewer rate
+
+**Answer: C. Note the discrepancy and report it for map correction**
+
+Field discrepancies are documented and reported so the map/GIS can be corrected for everyone.
+
+### 524: Map discrepancies in the field (medium)
+
+Why are map discrepancies important to fix?
+
+- **A.** Wrong maps cause delays and unsafe assumptions
+- **B.** They color the map
+- **C.** They raise the pressure in that setting for the system
+- **D.** They bill faster
+
+**Answer: A. Wrong maps cause delays and unsafe assumptions**
+
+Inaccurate maps waste time and can lead to wrong isolation or utility assumptions, so they are corrected.
+
+### 525: Map discrepancies in the field (medium)
+
+What field information helps correct a map discrepancy?
+
+- **A.** The sewer rate
+- **B.** Measured location, size and connections observed
+- **C.** The truck color in that setting for the system at the site
+- **D.** The weather
+
+**Answer: B. Measured location, size and connections observed**
+
+Recording measured positions, sizes and how lines connect gives the office what it needs to fix the map.
+
+### 526: Slope, flow, volume and travel time (medium)
 
 A sewer drops 2.4 ft over a run of 600 ft. What is the slope as a percent?
 
-- **A.** 0.0 %
-- **B.** 250.0 %
-- **C.** 40.0 %
-- **D.** 0.4 %
+- **A.** 0.4 %
+- **B.** 40.0 %
+- **C.** 0.0 %
+- **D.** 250.0 %
 
-**Answer: D. 0.4 %**
+**Answer: A. 0.4 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 2.4 ÷ 600 × 100 = 0.4 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 352: Slope, flow, volume and travel time (hard)
+### 527: Slope, flow, volume and travel time (hard)
 
 A full 18-in sewer (1.5 ft diameter) has a velocity of 2.0 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 4 gpm
-- **B.** 1,346 gpm
-- **C.** 1,585 gpm
-- **D.** 396 gpm
+- **A.** 396 gpm
+- **B.** 4 gpm
+- **C.** 1,346 gpm
+- **D.** 1,585 gpm
 
-**Answer: C. 1,585 gpm**
+**Answer: D. 1,585 gpm**
 
 Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 1.5 × 1.5 × 2 × 448.8 = 1,585 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 353: Slope, flow, volume and travel time (medium)
+### 528: Slope, flow, volume and travel time (medium)
 
 A round manhole is 4 ft in diameter and holds 9 ft of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons does it hold?
 
@@ -4593,514 +6868,514 @@ A round manhole is 4 ft in diameter and holds 9 ft of water. Use volume = 0.785 
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 4 × 4 × 9 × 7.48 = 846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 354: Slope, flow, volume and travel time (medium)
+### 529: Slope, flow, volume and travel time (medium)
 
 Flow travels through 2,400 ft of sewer at an average velocity of 3.0 ft/s. How many minutes does it take to travel that distance?
 
-- **A.** 48,000.0 min
-- **B.** 13.3 min
+- **A.** 13.3 min
+- **B.** 0.1 min
 - **C.** 800.0 min
-- **D.** 0.1 min
+- **D.** 48,000.0 min
 
-**Answer: B. 13.3 min**
+**Answer: A. 13.3 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 2400 ÷ 3 ÷ 60 = 13.3 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 355: Slope, flow, volume and travel time (medium)
+### 530: Slope, flow, volume and travel time (medium)
 
 A basin averages 288,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?
 
-- **A.** 415 gpm
-- **B.** 4,800 gpm
-- **C.** 12,000 gpm
+- **A.** 4,800 gpm
+- **B.** 12,000 gpm
+- **C.** 415 gpm
 - **D.** 200 gpm
 
 **Answer: D. 200 gpm**
 
 gpm = gallons per day divided by 1,440. Substitute the stated values: 288000 ÷ 1440 = 200 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 356: Slope, flow, volume and travel time (medium)
+### 531: Slope, flow, volume and travel time (medium)
 
 A 10-in sewer (0.833 ft diameter) is 400 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the pipe hold when full?
 
-- **A.** 1,630 gal
-- **B.** 218 gal
+- **A.** 218 gal
+- **B.** 1,630 gal
 - **C.** 234,872 gal
 - **D.** 408 gal
 
-**Answer: A. 1,630 gal**
+**Answer: B. 1,630 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.833 × 0.833 × 400 × 7.48 = 1,630 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 357: Slope, flow, volume and travel time (hard)
+### 532: Slope, flow, volume and travel time (hard)
 
 A jetting nozzle uses 70 gpm and the crew cleans 1,200 ft of sewer at 20 ft/min. How many gallons of water are used?
 
-- **A.** 4,200 gal
+- **A.** 84,000 gal
 - **B.** 343 gal
-- **C.** 17 gal
-- **D.** 84,000 gal
+- **C.** 4,200 gal
+- **D.** 17 gal
 
-**Answer: A. 4,200 gal**
+**Answer: C. 4,200 gal**
 
 Gallons = (length divided by pace) times gpm. Substitute the stated values: 1200 ÷ 20 × 70 = 4,200 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 358: Slope, flow, volume and travel time (hard)
+### 533: Slope, flow, volume and travel time (hard)
 
 A circular wet well is 6 ft in diameter. With the pumps off, the level rises 2.0 ft in 10 minutes. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?
 
-- **A.** 423 gpm
-- **B.** 11 gpm
-- **C.** 42 gpm
-- **D.** 6 gpm
+- **A.** 42 gpm
+- **B.** 423 gpm
+- **C.** 6 gpm
+- **D.** 11 gpm
 
-**Answer: C. 42 gpm**
+**Answer: A. 42 gpm**
 
 Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 6 × 6 × 2 × 7.48 ÷ 10 = 42 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 359: Equipment calculations (medium)
+### 534: Equipment calculations (medium)
 
 A pump fills a 30 gal container in 45 seconds. What is the pump flow in gpm?
 
-- **A.** 1,350 gpm
+- **A.** 1 gpm
 - **B.** 40 gpm
-- **C.** 90 gpm
-- **D.** 1 gpm
+- **C.** 1,350 gpm
+- **D.** 90 gpm
 
 **Answer: B. 40 gpm**
 
 gpm = gallons divided by seconds, times 60. Substitute the stated values: 30 ÷ 45 × 60 = 40 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 360: Equipment calculations (hard)
+### 535: Equipment calculations (hard)
 
 A 4-in discharge hose (0.333 ft diameter) is 100 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the full hose hold?
 
-- **A.** 9,396 gal
-- **B.** 260 gal
-- **C.** 9 gal
-- **D.** 65 gal
+- **A.** 260 gal
+- **B.** 9 gal
+- **C.** 65 gal
+- **D.** 9,396 gal
 
-**Answer: D. 65 gal**
+**Answer: C. 65 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.333 × 0.333 × 100 × 7.48 = 65 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 361: Equipment calculations (hard)
+### 536: Equipment calculations (hard)
 
 A jetting truck carries a 1,500 gal water tank. The crew keeps 10 percent of the tank in reserve, and the jetter uses 60 gpm. How many minutes can the jetter run before the tank is down to the reserve?
 
 - **A.** 27.8 min
-- **B.** 22.5 min
-- **C.** 25.0 min
-- **D.** 2.5 min
+- **B.** 25.0 min
+- **C.** 2.5 min
+- **D.** 22.5 min
 
-**Answer: B. 22.5 min**
+**Answer: D. 22.5 min**
 
 Minutes = tank times 0.9 divided by gpm. Substitute the stated values: 1500 × 0.9 ÷ 60 = 22.5 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 362: Equipment calculations (medium)
+### 537: Equipment calculations (medium)
 
 A trash pump moves 900 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?
 
-- **A.** 2.01 cfs
+- **A.** 403,920.00 cfs
 - **B.** 15.00 cfs
 - **C.** 120.32 cfs
-- **D.** 403,920.00 cfs
+- **D.** 2.01 cfs
 
-**Answer: A. 2.01 cfs**
+**Answer: D. 2.01 cfs**
 
 cfs = gpm divided by 448.8. Substitute the stated values: 900 ÷ 448.8 = 2.01 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 363: Time, materials and records arithmetic (medium)
+### 538: Time, materials and records arithmetic (medium)
 
 A 3-person crew works 6.5 hours each on a cleaning job. How many labor-hours (total hours worked by all crew members) should be recorded for the job?
 
-- **A.** 2.2 labor-hours
-- **B.** 9.5 labor-hours
-- **C.** 19.5 labor-hours
-- **D.** 195.0 labor-hours
+- **A.** 19.5 labor-hours
+- **B.** 195.0 labor-hours
+- **C.** 2.2 labor-hours
+- **D.** 9.5 labor-hours
 
-**Answer: C. 19.5 labor-hours**
+**Answer: A. 19.5 labor-hours**
 
 Labor-hours = number of workers times hours worked. Substitute the stated values: 3 × 6.5 = 19.5 labor-hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 364: Time, materials and records arithmetic (hard)
+### 539: Time, materials and records arithmetic (hard)
 
 A stockroom has 480 ft of pipe. One job uses 6 sections that are each 20 ft long, and a second job uses 4 sections that are each 20 ft long. How many feet of pipe remain?
 
 - **A.** 360 ft
 - **B.** 400 ft
-- **C.** 200 ft
-- **D.** 280 ft
+- **C.** 280 ft
+- **D.** 200 ft
 
-**Answer: D. 280 ft**
+**Answer: C. 280 ft**
 
 Remaining = starting feet minus the feet used on both jobs. Substitute the stated values: 480-(6 × 20+4 × 20) = 280 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 365: Time, materials and records arithmetic (medium)
+### 540: Time, materials and records arithmetic (medium)
 
 A work truck odometer reads 45230 miles at the start of a shift and 45312 miles at the end. The truck uses 1 gallon of fuel for every 8 miles. How many gallons were used?
 
-- **A.** 10.25 gal
-- **B.** 656.00 gal
-- **C.** 74.00 gal
+- **A.** 74.00 gal
+- **B.** 10.25 gal
+- **C.** 656.00 gal
 - **D.** 0.10 gal
 
-**Answer: A. 10.25 gal**
+**Answer: B. 10.25 gal**
 
 Gallons = (end reading minus start reading) divided by miles per gallon. Substitute the stated values: (45312-45230) ÷ 8 = 10.25 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 366: Unit conversions (medium)
+### 541: Unit conversions (medium)
 
 A pump delivers 450 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
 - **A.** 290.890 MGD
-- **B.** 312,480.000 MGD
-- **C.** 0.648 MGD
-- **D.** 1.543 MGD
+- **B.** 1.543 MGD
+- **C.** 312,480.000 MGD
+- **D.** 0.648 MGD
 
-**Answer: C. 0.648 MGD**
+**Answer: D. 0.648 MGD**
 
 MGD = gpm divided by 694.4. Substitute the stated values: 450 ÷ 694.4 = 0.648 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 367: Unit conversions (medium)
+### 542: Unit conversions (medium)
 
 A line carries 1.8 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 8,078 gpm
-- **B.** 808 gpm
-- **C.** 1,250 gpm
-- **D.** 249 gpm
+- **A.** 808 gpm
+- **B.** 8,078 gpm
+- **C.** 249 gpm
+- **D.** 1,250 gpm
 
-**Answer: B. 808 gpm**
+**Answer: A. 808 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 1.8 × 448.8 = 808 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 368: Unit conversions (medium)
+### 543: Unit conversions (medium)
 
 A sewer run measures 238 ft 6 in. Use 12 in = 1 ft. What is the length in feet?
 
 - **A.** 2,862.0 ft
-- **B.** 1,428.0 ft
-- **C.** 244.0 ft
-- **D.** 238.5 ft
+- **B.** 244.0 ft
+- **C.** 238.5 ft
+- **D.** 1,428.0 ft
 
-**Answer: D. 238.5 ft**
+**Answer: C. 238.5 ft**
 
 Feet = whole feet plus inches divided by 12. Substitute the stated values: 238+6 ÷ 12 = 238.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 369: Unit conversions (hard)
+### 544: Unit conversions (hard)
 
 A basin averages 0.36 MGD. Use 1 MGD = 1,000,000 gal per day and 1,440 min per day. What is the average flow in gpm?
 
-- **A.** 518 gpm
-- **B.** 4 gpm
-- **C.** 360,000 gpm
-- **D.** 250 gpm
+- **A.** 360,000 gpm
+- **B.** 250 gpm
+- **C.** 518 gpm
+- **D.** 4 gpm
 
-**Answer: D. 250 gpm**
+**Answer: B. 250 gpm**
 
 gpm = MGD times 1,000,000 divided by 1,440. Substitute the stated values: 0.36 × 1000000 ÷ 1440 = 250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 370: Unit conversions (hard)
+### 545: Unit conversions (hard)
 
 A line carries a steady 2.4 cfs for 3 hours. Use 3,600 sec per hour and 1 ft³ = 7.48 gal. How many gallons pass in that time?
 
-- **A.** 3,232 gal
-- **B.** 193,882 gal
-- **C.** 3,465 gal
-- **D.** 25,920 gal
+- **A.** 25,920 gal
+- **B.** 3,465 gal
+- **C.** 3,232 gal
+- **D.** 193,882 gal
 
-**Answer: B. 193,882 gal**
+**Answer: D. 193,882 gal**
 
 Gallons = cfs times seconds times 7.48. Substitute the stated values: 2.4 × 3 × 3600 × 7.48 = 193,882 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 371: Area and volume (medium)
+### 546: Area and volume (medium)
 
 A round manhole has a diameter of 4 ft. Use area = 0.785 × D². What is the floor area in square feet?
 
 - **A.** 12.56 ft²
-- **B.** 50.24 ft²
+- **B.** 3.14 ft²
 - **C.** 6.28 ft²
-- **D.** 3.14 ft²
+- **D.** 50.24 ft²
 
 **Answer: A. 12.56 ft²**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 4 × 4 = 12.56 ft². Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 372: Area and volume (medium)
+### 547: Area and volume (medium)
 
 A rectangular vault is 8 ft long and 6 ft wide and holds 3.5 ft of water. Use 1 ft³ = 7.48 gal. How many gallons are in the vault?
 
 - **A.** 22 gal
-- **B.** 168 gal
-- **C.** 1,257 gal
+- **B.** 1,257 gal
+- **C.** 168 gal
 - **D.** 131 gal
 
-**Answer: C. 1,257 gal**
+**Answer: B. 1,257 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 8 × 6 × 3.5 × 7.48 = 1,257 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 373: Area and volume (medium)
+### 548: Area and volume (medium)
 
 A 12-in sewer (1.0 ft diameter) is 300 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the pipe hold when full?
 
-- **A.** 1,762 gal
-- **B.** 440 gal
-- **C.** 236 gal
-- **D.** 7,046 gal
+- **A.** 440 gal
+- **B.** 7,046 gal
+- **C.** 1,762 gal
+- **D.** 236 gal
 
-**Answer: A. 1,762 gal**
+**Answer: C. 1,762 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1 × 1 × 300 × 7.48 = 1,762 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 374: Area and volume (hard)
+### 549: Area and volume (hard)
 
 A 4-ft diameter manhole has 7.5 ft of water standing in it. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons must be pumped out?
 
-- **A.** 94 gal
-- **B.** 176 gal
-- **C.** 705 gal
-- **D.** 2,818 gal
+- **A.** 176 gal
+- **B.** 94 gal
+- **C.** 2,818 gal
+- **D.** 705 gal
 
-**Answer: C. 705 gal**
+**Answer: D. 705 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 4 × 4 × 7.5 × 7.48 = 705 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 375: Area and volume (hard)
+### 550: Area and volume (hard)
 
 A 15-in sewer (1.25 ft diameter) is 400 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the full pipe hold?
 
-- **A.** 2,936 gal
-- **B.** 3,670 gal
+- **A.** 3,670 gal
+- **B.** 491 gal
 - **C.** 14,680 gal
-- **D.** 491 gal
+- **D.** 2,936 gal
 
-**Answer: B. 3,670 gal**
+**Answer: A. 3,670 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1.25 × 1.25 × 400 × 7.48 = 3,670 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 376: Flow and velocity (medium)
+### 551: Flow and velocity (medium)
 
 A full 12-in pipe has a flow area of 0.785 ft² and a velocity of 2.5 ft/s. Use Q = A × V. What is the flow in cfs?
 
 - **A.** 0.31 cfs
-- **B.** 3.29 cfs
+- **B.** 1.96 cfs
 - **C.** 4.91 cfs
-- **D.** 1.96 cfs
+- **D.** 3.29 cfs
 
-**Answer: D. 1.96 cfs**
+**Answer: B. 1.96 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 0.785 × 2.5 = 1.96 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 377: Flow and velocity (medium)
+### 552: Flow and velocity (medium)
 
 Flow moves through a 300 ft pipe run at an average velocity of 2.5 ft/s. How many minutes does it take to travel the run?
 
-- **A.** 120.0 min
-- **B.** 750.0 min
-- **C.** 0.5 min
-- **D.** 2.0 min
+- **A.** 750.0 min
+- **B.** 0.5 min
+- **C.** 2.0 min
+- **D.** 120.0 min
 
-**Answer: D. 2.0 min**
+**Answer: C. 2.0 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 300 ÷ 2.5 ÷ 60 = 2.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 378: Flow and velocity (hard)
+### 553: Flow and velocity (hard)
 
 A 15-in pipe has a flow area of 1.23 ft² and a velocity of 3.0 ft/s. Use Q = A × V and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 28 gpm
-- **B.** 2,562 gpm
+- **A.** 2,562 gpm
+- **B.** 4 gpm
 - **C.** 1,656 gpm
-- **D.** 4 gpm
+- **D.** 28 gpm
 
 **Answer: C. 1,656 gpm**
 
 Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 1.23 × 3 × 448.8 = 1,656 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 379: Flow and velocity (hard)
+### 554: Flow and velocity (hard)
 
 A flow of 2.0 cfs moves through an 18-in pipe with a flow area of 1.77 ft². Use V = Q ÷ A. What is the velocity in ft/s?
 
 - **A.** 1.33 ft/s
-- **B.** 1.13 ft/s
+- **B.** 3.54 ft/s
 - **C.** 0.89 ft/s
-- **D.** 3.54 ft/s
+- **D.** 1.13 ft/s
 
-**Answer: B. 1.13 ft/s**
+**Answer: D. 1.13 ft/s**
 
 Velocity = flow divided by area. Substitute the stated values: 2 ÷ 1.77 = 1.13 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 380: Flow and velocity (hard)
+### 555: Flow and velocity (hard)
 
 Flow passes through a 220 ft reach at 2.0 ft/s and then a 180 ft reach at 1.5 ft/s. How many minutes does it take to travel both reaches?
 
 - **A.** 3.83 min
-- **B.** 230.00 min
+- **B.** 3.33 min
 - **C.** 3.81 min
-- **D.** 3.33 min
+- **D.** 230.00 min
 
 **Answer: A. 3.83 min**
 
 Minutes = (time in reach one plus time in reach two) divided by 60. Substitute the stated values: (220 ÷ 2+180 ÷ 1.5) ÷ 60 = 3.83 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 381: Slope and grade (medium)
+### 556: Slope and grade (medium)
 
 A sewer drops 1.6 ft over a 200 ft run. What is the slope as a percent?
 
-- **A.** 0.4 %
-- **B.** 125.0 %
-- **C.** 80.0 %
-- **D.** 0.8 %
+- **A.** 125.0 %
+- **B.** 0.8 %
+- **C.** 0.4 %
+- **D.** 80.0 %
 
-**Answer: D. 0.8 %**
+**Answer: B. 0.8 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 1.6 ÷ 200 × 100 = 0.8 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 382: Slope and grade (medium)
+### 557: Slope and grade (medium)
 
 The upstream invert is 104.20 ft and the downstream invert is 103.40 ft. The manholes are 160 ft apart. What is the slope in ft/ft?
 
-- **A.** 0.005 ft/ft
+- **A.** 200.000 ft/ft
 - **B.** 0.050 ft/ft
-- **C.** 200.000 ft/ft
-- **D.** 0.500 ft/ft
+- **C.** 0.500 ft/ft
+- **D.** 0.005 ft/ft
 
-**Answer: A. 0.005 ft/ft**
+**Answer: D. 0.005 ft/ft**
 
 Slope = (upstream invert minus downstream invert) divided by length. Substitute the stated values: (104.2-103.4) ÷ 160 = 0.005 ft/ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 383: Slope and grade (hard)
+### 558: Slope and grade (hard)
 
 The invert out of one manhole is 98.40 ft. The next manhole is 220 ft away and the pipe is laid at a 0.5 percent slope. What is the invert elevation at the downstream manhole?
 
-- **A.** -11.60 ft
+- **A.** 97.30 ft
 - **B.** 99.50 ft
-- **C.** 97.30 ft
+- **C.** -11.60 ft
 - **D.** 98.29 ft
 
-**Answer: C. 97.30 ft**
+**Answer: A. 97.30 ft**
 
 Downstream invert = upstream invert minus (length times percent divided by 100). Substitute the stated values: 98.4-220 × 0.5 ÷ 100 = 97.30 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 384: Slope and grade (medium)
+### 559: Slope and grade (medium)
 
 The upstream invert is 101.75 ft and the downstream invert is 100.95 ft, with 250 ft between manholes. What is the slope as a percent?
 
 - **A.** 0.64 %
 - **B.** 0.32 %
-- **C.** 3.20 %
-- **D.** 312.50 %
+- **C.** 312.50 %
+- **D.** 3.20 %
 
 **Answer: B. 0.32 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: (101.75-100.95) ÷ 250 × 100 = 0.32 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 385: Slope and grade (medium)
+### 560: Slope and grade (medium)
 
 A new 300 ft sewer must be laid at a minimum slope of 0.4 percent. What is the minimum fall in feet over the run?
 
-- **A.** 1.2 ft
-- **B.** 12.0 ft
-- **C.** 750.0 ft
-- **D.** 120.0 ft
+- **A.** 120.0 ft
+- **B.** 750.0 ft
+- **C.** 1.2 ft
+- **D.** 12.0 ft
 
-**Answer: A. 1.2 ft**
+**Answer: C. 1.2 ft**
 
 Fall = length times percent divided by 100. Substitute the stated values: 300 × 0.4 ÷ 100 = 1.2 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 386: Percentages, averages and rates (medium)
+### 561: Percentages, averages and rates (medium)
 
 A crew plans to clean 2,500 ft of sewer and has finished 1,850 ft. What percent of the planned footage has been cleaned?
 
-- **A.** 135 %
-- **B.** 74 %
-- **C.** 650 %
-- **D.** 26 %
+- **A.** 650 %
+- **B.** 135 %
+- **C.** 26 %
+- **D.** 74 %
 
-**Answer: B. 74 %**
+**Answer: D. 74 %**
 
 Percent = footage cleaned divided by footage planned times 100. Substitute the stated values: 1850 ÷ 2500 × 100 = 74 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 387: Percentages, averages and rates (medium)
+### 562: Percentages, averages and rates (medium)
 
 Four velocity readings are 4.2, 3.8, 4.6 and 4.0 ft/s. What is the average reading?
 
-- **A.** 4.60 ft/s
-- **B.** 5.53 ft/s
-- **C.** 16.60 ft/s
-- **D.** 4.15 ft/s
+- **A.** 4.15 ft/s
+- **B.** 4.60 ft/s
+- **C.** 5.53 ft/s
+- **D.** 16.60 ft/s
 
-**Answer: D. 4.15 ft/s**
+**Answer: A. 4.15 ft/s**
 
 Average = sum of readings divided by number of readings. Substitute the stated values: (4.2+3.8+4.6+4.0) ÷ 4 = 4.15 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 388: Percentages, averages and rates (medium)
+### 563: Percentages, averages and rates (medium)
 
 A crew cleans 1,260 ft of sewer in 4.5 hours. How many feet are cleaned per hour?
 
-- **A.** 1,256 ft/hr
-- **B.** 840 ft/hr
-- **C.** 280 ft/hr
-- **D.** 5,670 ft/hr
+- **A.** 840 ft/hr
+- **B.** 280 ft/hr
+- **C.** 5,670 ft/hr
+- **D.** 1,256 ft/hr
 
-**Answer: C. 280 ft/hr**
+**Answer: B. 280 ft/hr**
 
 Feet per hour = footage divided by hours. Substitute the stated values: 1260 ÷ 4.5 = 280 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 389: Percentages, averages and rates (hard)
+### 564: Percentages, averages and rates (hard)
 
 A service area has 18,000 people and an average flow of 1.35 MGD. Use 1 MGD = 1,000,000 gal per day. What is the flow in gallons per person per day?
 
-- **A.** 75 gal/person/day
-- **B.** 1,350,000 gal/person/day
-- **C.** 13,333 gal/person/day
-- **D.** 7,500 gal/person/day
+- **A.** 1,350,000 gal/person/day
+- **B.** 7,500 gal/person/day
+- **C.** 75 gal/person/day
+- **D.** 13,333 gal/person/day
 
-**Answer: A. 75 gal/person/day**
+**Answer: C. 75 gal/person/day**
 
 Gallons per person per day = flow in gallons per day divided by population. Substitute the stated values: 1.35 × 1000000 ÷ 18000 = 75 gal/person/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 390: Percentages, averages and rates (hard)
+### 565: Percentages, averages and rates (hard)
 
 Dry-weather flow in a basin is 0.8 MGD and the peak wet-weather flow is 2.0 MGD. By what percent does the peak exceed the dry-weather flow?
 
 - **A.** 60 %
-- **B.** 150 %
-- **C.** 250 %
-- **D.** 40 %
+- **B.** 40 %
+- **C.** 150 %
+- **D.** 250 %
 
-**Answer: B. 150 %**
+**Answer: C. 150 %**
 
 Percent increase = (peak minus dry) divided by dry times 100. Substitute the stated values: (2.0-0.8) ÷ 0.8 × 100 = 150 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 391: Spill calculations (medium)
+### 566: Spill calculations (medium)
 
 A broken main spills at a steady 30 gpm for 2.5 hours. How many gallons spilled?
 
-- **A.** 450 gal
-- **B.** 9,000 gal
-- **C.** 75 gal
-- **D.** 4,500 gal
+- **A.** 4,500 gal
+- **B.** 450 gal
+- **C.** 9,000 gal
+- **D.** 75 gal
 
-**Answer: D. 4,500 gal**
+**Answer: A. 4,500 gal**
 
 Gallons = flow in gpm times minutes (2.5 hr x 60). Substitute the stated values: 30 × 2.5 × 60 = 4,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 392: Spill calculations (hard)
+### 567: Spill calculations (hard)
 
 A manhole is 4 ft in diameter and the sewage rose 1.5 ft above the normal level before overflowing and stopping. Use 0.785 for the area factor and 7.48 gal per cubic ft. How many gallons were held in that 1.5 ft depth?
 
-- **A.** 563 gal
-- **B.** 19 gal
-- **C.** 141 gal
-- **D.** 2,250 gal
+- **A.** 2,250 gal
+- **B.** 141 gal
+- **C.** 19 gal
+- **D.** 563 gal
 
-**Answer: C. 141 gal**
+**Answer: B. 141 gal**
 
 Gallons = 0.785 x D squared x depth x 7.48. Substitute the stated values: 0.785 × 4 × 4 × 1.5 × 7.48 = 141 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 393: Spill calculations (hard)
+### 568: Spill calculations (hard)
 
 Sewage covers a flat paved area of 20 ft by 15 ft to an average depth of 0.1 ft. Use 7.48 gal per cubic ft. About how many gallons spilled?
 
@@ -5113,298 +7388,298 @@ Sewage covers a flat paved area of 20 ft by 15 ft to an average depth of 0.1 ft.
 
 Gallons = length x width x depth x 7.48. Substitute the stated values: 20 × 15 × 0.1 × 7.48 = 224 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 394: Distance and elevation (medium)
+### 569: Distance and elevation (medium)
 
 A sewer starts at station 4+50 and ends at station 7+25. Stations are in feet, so 4+50 means 450 ft. How long is the sewer in feet?
 
 - **A.** 1,175 ft
 - **B.** 175 ft
-- **C.** 275 ft
-- **D.** 375 ft
+- **C.** 375 ft
+- **D.** 275 ft
 
-**Answer: C. 275 ft**
+**Answer: D. 275 ft**
 
 Length = ending station minus starting station. Substitute the stated values: (725-450) = 275 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 395: Distance and elevation (hard)
+### 570: Distance and elevation (hard)
 
 A level reads 4.62 ft on a rod at point A and 7.18 ft on a rod at point B. Point A has an elevation of 100.00 ft. A higher rod reading means lower ground. What is the elevation of point B in feet?
 
-- **A.** 107.18 ft
-- **B.** 97.44 ft
-- **C.** 102.56 ft
-- **D.** 111.80 ft
+- **A.** 111.80 ft
+- **B.** 107.18 ft
+- **C.** 97.44 ft
+- **D.** 102.56 ft
 
-**Answer: B. 97.44 ft**
+**Answer: C. 97.44 ft**
 
 Elevation B = A elevation plus rod A minus rod B. Substitute the stated values: 100+4.62-7.18 = 97.44 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 396: Slope, flow, volume and travel time (medium)
+### 571: Slope, flow, volume and travel time (medium)
 
 A sewer drops 3.0 ft over a run of 500 ft. What is the slope as a percent?
 
 - **A.** 0.6 %
-- **B.** 0.3 %
-- **C.** 0.9 %
-- **D.** 1.2 %
+- **B.** 0.9 %
+- **C.** 1.2 %
+- **D.** 0.3 %
 
 **Answer: A. 0.6 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 3.0 ÷ 500 × 100 = 0.6 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 397: Slope, flow, volume and travel time (medium)
+### 572: Slope, flow, volume and travel time (medium)
 
 A full 12-in sewer (1.0 ft diameter) has a velocity of 2.2 ft/s. Use area = 0.785 x D squared. What is the flow in cfs?
 
 - **A.** 0.86 cfs
-- **B.** 2.59 cfs
-- **C.** 3.45 cfs
-- **D.** 1.73 cfs
+- **B.** 1.73 cfs
+- **C.** 2.59 cfs
+- **D.** 3.45 cfs
 
-**Answer: D. 1.73 cfs**
+**Answer: B. 1.73 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 0.785 × 1.0 × 1.0 × 2.2 = 1.73 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 398: Slope, flow, volume and travel time (hard)
+### 573: Slope, flow, volume and travel time (hard)
 
 A round wet well is 5 ft in diameter. With the pumps off the level rises 1.5 ft in 8 minutes. Use volume = 0.785 x D squared x H and 7.48 gal per cu ft. What is the inflow in gpm?
 
 - **A.** 41 gpm
 - **B.** 14 gpm
-- **C.** 28 gpm
-- **D.** 55 gpm
+- **C.** 55 gpm
+- **D.** 28 gpm
 
-**Answer: C. 28 gpm**
+**Answer: D. 28 gpm**
 
 Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 5 × 5 × 1.5 × 7.48 ÷ 8 = 28 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 399: Slope, flow, volume and travel time (medium)
+### 574: Slope, flow, volume and travel time (medium)
 
 Flow travels through 1,800 ft of sewer at an average velocity of 2.5 ft/s. How many minutes does it take?
 
-- **A.** 12.0 min
-- **B.** 24.0 min
-- **C.** 18.0 min
-- **D.** 6.0 min
+- **A.** 18.0 min
+- **B.** 6.0 min
+- **C.** 12.0 min
+- **D.** 24.0 min
 
-**Answer: A. 12.0 min**
+**Answer: C. 12.0 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 1800 ÷ 2.5 ÷ 60 = 12.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 400: Slope, flow, volume and travel time (medium)
+### 575: Slope, flow, volume and travel time (medium)
 
 An 8-in sewer (0.667 ft diameter) is 500 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 2,612 gal
-- **B.** 1,306 gal
-- **C.** 1,959 gal
-- **D.** 653 gal
+- **A.** 1,306 gal
+- **B.** 2,612 gal
+- **C.** 653 gal
+- **D.** 1,959 gal
 
-**Answer: B. 1,306 gal**
+**Answer: A. 1,306 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.667 × 0.667 × 500 × 7.48 = 1,306 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 401: Slope, flow, volume and travel time (medium)
+### 576: Slope, flow, volume and travel time (medium)
 
 A basin averages 360,000 gallons per day. Use 1,440 min per day. What is the average flow in gpm?
 
 - **A.** 375 gpm
-- **B.** 500 gpm
-- **C.** 125 gpm
-- **D.** 250 gpm
+- **B.** 250 gpm
+- **C.** 500 gpm
+- **D.** 125 gpm
 
-**Answer: D. 250 gpm**
+**Answer: B. 250 gpm**
 
 gpm = gallons per day divided by 1,440. Substitute the stated values: 360000 ÷ 1440 = 250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 402: Slope, flow, volume and travel time (medium)
+### 577: Slope, flow, volume and travel time (medium)
 
 A full 15-in sewer (1.25 ft diameter) has a velocity of 3.0 ft/s. Use area = 0.785 x D squared. What is the flow in cfs?
 
-- **A.** 3.68 cfs
+- **A.** 5.52 cfs
 - **B.** 7.36 cfs
-- **C.** 1.84 cfs
-- **D.** 5.52 cfs
+- **C.** 3.68 cfs
+- **D.** 1.84 cfs
 
-**Answer: A. 3.68 cfs**
+**Answer: C. 3.68 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 0.785 × 1.25 × 1.25 × 3.0 = 3.68 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 403: Slope, flow, volume and travel time (medium)
+### 578: Slope, flow, volume and travel time (medium)
 
 A round manhole is 4 ft in diameter and holds 6 ft of water. Use volume = 0.785 x D squared x depth and 7.48 gal per cu ft. How many gallons does it hold?
 
-- **A.** 282 gal
+- **A.** 1,127 gal
 - **B.** 846 gal
-- **C.** 564 gal
-- **D.** 1,127 gal
+- **C.** 282 gal
+- **D.** 564 gal
 
-**Answer: C. 564 gal**
+**Answer: D. 564 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 4 × 4 × 6 × 7.48 = 564 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 404: Slope, flow, volume and travel time (hard)
+### 579: Slope, flow, volume and travel time (hard)
 
 A jetting nozzle uses 65 gpm and the crew cleans 900 ft of sewer at 15 ft per min. How many gallons of water are used?
 
-- **A.** 7,800 gal
-- **B.** 3,900 gal
-- **C.** 1,950 gal
+- **A.** 3,900 gal
+- **B.** 1,950 gal
+- **C.** 7,800 gal
 - **D.** 5,850 gal
 
-**Answer: B. 3,900 gal**
+**Answer: A. 3,900 gal**
 
 Gallons = (length divided by pace) times gpm. Substitute the stated values: 900 ÷ 15 × 65 = 3,900 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 405: Slope, flow, volume and travel time (medium)
+### 580: Slope, flow, volume and travel time (medium)
 
 A sewer drops 4.5 ft over a run of 900 ft. What is the slope as a percent?
 
-- **A.** 0.5 %
-- **B.** 0.8 %
-- **C.** 1.0 %
-- **D.** 0.3 %
+- **A.** 0.3 %
+- **B.** 0.5 %
+- **C.** 0.8 %
+- **D.** 1.0 %
 
-**Answer: A. 0.5 %**
+**Answer: B. 0.5 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 4.5 ÷ 900 × 100 = 0.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 406: Slope, flow, volume and travel time (medium)
+### 581: Slope, flow, volume and travel time (medium)
 
 A 10-in sewer (0.833 ft diameter) is 350 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 713 gal
-- **B.** 1,426 gal
-- **C.** 2,852 gal
-- **D.** 2,139 gal
+- **A.** 2,139 gal
+- **B.** 2,852 gal
+- **C.** 1,426 gal
+- **D.** 713 gal
 
-**Answer: B. 1,426 gal**
+**Answer: C. 1,426 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.833 × 0.833 × 350 × 7.48 = 1,426 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 407: Slope, flow, volume and travel time (medium)
+### 582: Slope, flow, volume and travel time (medium)
 
 Flow travels through 2,200 ft of sewer at an average velocity of 3.0 ft/s. How many minutes does it take?
 
-- **A.** 24.4 min
+- **A.** 12.2 min
 - **B.** 18.3 min
 - **C.** 6.1 min
-- **D.** 12.2 min
+- **D.** 24.4 min
 
-**Answer: D. 12.2 min**
+**Answer: A. 12.2 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 2200 ÷ 3 ÷ 60 = 12.2 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 408: Slope, flow, volume and travel time (hard)
+### 583: Slope, flow, volume and travel time (hard)
 
 A round wet well is 6 ft in diameter. With the pumps off the level rises 2.5 ft in 12 minutes. Use volume = 0.785 x D squared x H and 7.48 gal per cu ft. What is the inflow in gpm?
 
-- **A.** 66 gpm
-- **B.** 88 gpm
-- **C.** 44 gpm
+- **A.** 88 gpm
+- **B.** 44 gpm
+- **C.** 66 gpm
 - **D.** 22 gpm
 
-**Answer: C. 44 gpm**
+**Answer: B. 44 gpm**
 
 Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 6 × 6 × 2.5 × 7.48 ÷ 12 = 44 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 409: Slope, flow, volume and travel time (medium)
+### 584: Slope, flow, volume and travel time (medium)
 
 A full 18-in sewer (1.5 ft diameter) has a velocity of 2.0 ft/s. Use area = 0.785 x D squared. What is the flow in cfs?
 
-- **A.** 1.77 cfs
-- **B.** 3.53 cfs
-- **C.** 5.30 cfs
-- **D.** 7.07 cfs
+- **A.** 7.07 cfs
+- **B.** 5.30 cfs
+- **C.** 1.77 cfs
+- **D.** 3.53 cfs
 
-**Answer: B. 3.53 cfs**
+**Answer: D. 3.53 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 0.785 × 1.5 × 1.5 × 2.0 = 3.53 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 410: Slope, flow, volume and travel time (medium)
+### 585: Slope, flow, volume and travel time (medium)
 
 A basin averages 432,000 gallons per day. Use 1,440 min per day. What is the average flow in gpm?
 
 - **A.** 600 gpm
 - **B.** 150 gpm
-- **C.** 450 gpm
-- **D.** 300 gpm
+- **C.** 300 gpm
+- **D.** 450 gpm
 
-**Answer: D. 300 gpm**
+**Answer: C. 300 gpm**
 
 gpm = gallons per day divided by 1,440. Substitute the stated values: 432000 ÷ 1440 = 300 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 411: Slope, flow, volume and travel time (medium)
+### 586: Slope, flow, volume and travel time (medium)
 
 A round manhole is 5 ft in diameter and holds 8 ft of water. Use volume = 0.785 x D squared x depth and 7.48 gal per cu ft. How many gallons does it hold?
 
-- **A.** 1,174 gal
+- **A.** 2,349 gal
 - **B.** 587 gal
-- **C.** 2,349 gal
-- **D.** 1,762 gal
+- **C.** 1,762 gal
+- **D.** 1,174 gal
 
-**Answer: A. 1,174 gal**
+**Answer: D. 1,174 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 5 × 5 × 8 × 7.48 = 1,174 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 412: Slope, flow, volume and travel time (medium)
+### 587: Slope, flow, volume and travel time (medium)
 
 Flow travels through 3,000 ft of sewer at an average velocity of 2.4 ft/s. How many minutes does it take?
 
 - **A.** 31.3 min
-- **B.** 41.7 min
-- **C.** 20.8 min
-- **D.** 10.4 min
+- **B.** 20.8 min
+- **C.** 10.4 min
+- **D.** 41.7 min
 
-**Answer: C. 20.8 min**
+**Answer: B. 20.8 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 3000 ÷ 2.4 ÷ 60 = 20.8 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 413: Slope, flow, volume and travel time (medium)
+### 588: Slope, flow, volume and travel time (medium)
 
 A 6-in lateral (0.5 ft diameter) is 120 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 352 gal
+- **A.** 176 gal
 - **B.** 264 gal
-- **C.** 176 gal
+- **C.** 352 gal
 - **D.** 88 gal
 
-**Answer: C. 176 gal**
+**Answer: A. 176 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 120 × 7.48 = 176 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 414: Slope, flow, volume and travel time (medium)
+### 589: Slope, flow, volume and travel time (medium)
 
 A sewer drops 1.2 ft over a run of 400 ft. What is the slope as a percent?
 
-- **A.** 0.3 %
-- **B.** 0.6 %
-- **C.** 0.2 %
-- **D.** 0.5 %
+- **A.** 0.6 %
+- **B.** 0.3 %
+- **C.** 0.5 %
+- **D.** 0.2 %
 
-**Answer: A. 0.3 %**
+**Answer: B. 0.3 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 1.2 ÷ 400 × 100 = 0.3 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 415: Equipment calculations (medium)
+### 590: Equipment calculations (medium)
 
 A pump fills a 50 gal container in 40 seconds. What is the pump flow in gpm?
 
-- **A.** 150 gpm
-- **B.** 75 gpm
-- **C.** 38 gpm
-- **D.** 113 gpm
+- **A.** 75 gpm
+- **B.** 150 gpm
+- **C.** 113 gpm
+- **D.** 38 gpm
 
-**Answer: B. 75 gpm**
+**Answer: A. 75 gpm**
 
 gpm = gallons divided by seconds, times 60. Substitute the stated values: 50 ÷ 40 × 60 = 75 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 416: Equipment calculations (hard)
+### 591: Equipment calculations (hard)
 
 A 3-in discharge hose (0.25 ft diameter) is 150 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 83 gal
-- **B.** 110 gal
+- **A.** 110 gal
+- **B.** 83 gal
 - **C.** 28 gal
 - **D.** 55 gal
 
@@ -5412,215 +7687,215 @@ A 3-in discharge hose (0.25 ft diameter) is 150 ft long. Use volume = 0.785 x D 
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.25 × 0.25 × 150 × 7.48 = 55 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 417: Equipment calculations (hard)
+### 592: Equipment calculations (hard)
 
 A jetting truck carries a 1,200 gal water tank. The crew keeps 15 percent of the tank in reserve, and the jetter uses 50 gpm. How many minutes can it run to the reserve?
 
 - **A.** 30.6 min
-- **B.** 20.4 min
-- **C.** 10.2 min
+- **B.** 10.2 min
+- **C.** 20.4 min
 - **D.** 40.8 min
 
-**Answer: B. 20.4 min**
+**Answer: C. 20.4 min**
 
 Minutes = tank times 0.85 divided by gpm. Substitute the stated values: 1200 × 0.85 ÷ 50 = 20.4 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 418: Equipment calculations (medium)
+### 593: Equipment calculations (medium)
 
 A trash pump moves 750 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?
 
-- **A.** 1.67 cfs
-- **B.** 0.84 cfs
-- **C.** 2.51 cfs
-- **D.** 3.34 cfs
+- **A.** 2.51 cfs
+- **B.** 3.34 cfs
+- **C.** 1.67 cfs
+- **D.** 0.84 cfs
 
-**Answer: A. 1.67 cfs**
+**Answer: C. 1.67 cfs**
 
 cfs = gpm divided by 448.8. Substitute the stated values: 750 ÷ 448.8 = 1.67 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 419: Equipment calculations (medium)
+### 594: Equipment calculations (medium)
 
 A pump fills a 25 gal container in 30 seconds. What is the pump flow in gpm?
 
-- **A.** 75 gpm
-- **B.** 100 gpm
-- **C.** 50 gpm
-- **D.** 25 gpm
+- **A.** 25 gpm
+- **B.** 75 gpm
+- **C.** 100 gpm
+- **D.** 50 gpm
 
-**Answer: C. 50 gpm**
+**Answer: D. 50 gpm**
 
 gpm = gallons divided by seconds, times 60. Substitute the stated values: 25 ÷ 30 × 60 = 50 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 420: Equipment calculations (hard)
+### 595: Equipment calculations (hard)
 
 A 6-in discharge hose (0.5 ft diameter) is 80 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 176 gal
+- **A.** 117 gal
 - **B.** 235 gal
 - **C.** 59 gal
-- **D.** 117 gal
+- **D.** 176 gal
 
-**Answer: D. 117 gal**
+**Answer: A. 117 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 80 × 7.48 = 117 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 421: Equipment calculations (medium)
+### 596: Equipment calculations (medium)
 
 A jetter uses 55 gpm and runs for 18 minutes on a line. How many gallons of water are used?
 
-- **A.** 1,980 gal
-- **B.** 495 gal
-- **C.** 1,485 gal
-- **D.** 990 gal
+- **A.** 495 gal
+- **B.** 990 gal
+- **C.** 1,980 gal
+- **D.** 1,485 gal
 
-**Answer: D. 990 gal**
+**Answer: B. 990 gal**
 
 Gallons = gpm times minutes. Substitute the stated values: 55 × 18 = 990 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 422: Equipment calculations (medium)
+### 597: Equipment calculations (medium)
 
 A vacuum truck debris tank holds 1,500 gal and is filled to 80 percent of capacity. How many gallons are held?
 
 - **A.** 1,200 gal
 - **B.** 1,800 gal
-- **C.** 600 gal
-- **D.** 2,400 gal
+- **C.** 2,400 gal
+- **D.** 600 gal
 
 **Answer: A. 1,200 gal**
 
 Gallons = tank capacity times 0.80. Substitute the stated values: 1500 × 0.80 = 1,200 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 423: Equipment calculations (medium)
+### 598: Equipment calculations (medium)
 
 A portable pump moves 1,200 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?
 
 - **A.** 1.34 cfs
-- **B.** 5.35 cfs
-- **C.** 2.67 cfs
-- **D.** 4.01 cfs
+- **B.** 2.67 cfs
+- **C.** 4.01 cfs
+- **D.** 5.35 cfs
 
-**Answer: C. 2.67 cfs**
+**Answer: B. 2.67 cfs**
 
 cfs = gpm divided by 448.8. Substitute the stated values: 1200 ÷ 448.8 = 2.67 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 424: Time, materials and records arithmetic (medium)
+### 599: Time, materials and records arithmetic (medium)
 
 A 4-person crew works 7.5 hours each on a job. How many labor-hours should be recorded?
 
 - **A.** 45.0 labor-hours
-- **B.** 30.0 labor-hours
-- **C.** 60.0 labor-hours
+- **B.** 60.0 labor-hours
+- **C.** 30.0 labor-hours
 - **D.** 15.0 labor-hours
 
-**Answer: B. 30.0 labor-hours**
+**Answer: C. 30.0 labor-hours**
 
 Labor-hours = number of workers times hours worked. Substitute the stated values: 4 × 7.5 = 30.0 labor-hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 425: Time, materials and records arithmetic (hard)
+### 600: Time, materials and records arithmetic (hard)
 
 A stockroom has 600 ft of pipe. One job uses 5 sections of 20 ft and a second uses 3 sections of 20 ft. How many feet remain?
 
 - **A.** 443 ft
 - **B.** 441 ft
-- **C.** 440 ft
-- **D.** 439 ft
+- **C.** 439 ft
+- **D.** 440 ft
 
-**Answer: C. 440 ft**
+**Answer: D. 440 ft**
 
 Remaining = starting feet minus the feet used on both jobs. Substitute the stated values: 600-(5 × 20+3 × 20) = 440 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 426: Time, materials and records arithmetic (medium)
+### 601: Time, materials and records arithmetic (medium)
 
 A work truck odometer reads 52,140 miles at shift start and 52,380 at the end. The truck uses 1 gallon for every 10 miles. How many gallons were used?
 
-- **A.** 12.00 gal
-- **B.** 24.00 gal
-- **C.** 36.00 gal
-- **D.** 48.00 gal
+- **A.** 36.00 gal
+- **B.** 48.00 gal
+- **C.** 12.00 gal
+- **D.** 24.00 gal
 
-**Answer: B. 24.00 gal**
+**Answer: D. 24.00 gal**
 
 Gallons = (end reading minus start reading) divided by miles per gallon. Substitute the stated values: (52380-52140) ÷ 10 = 24.00 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 427: Time, materials and records arithmetic (medium)
+### 602: Time, materials and records arithmetic (medium)
 
 A crew cleans 3 line segments that are each 400 ft long. How many total feet are cleaned?
 
-- **A.** 1,201 ft
-- **B.** 1,199 ft
-- **C.** 1,203 ft
-- **D.** 1,200 ft
+- **A.** 1,200 ft
+- **B.** 1,201 ft
+- **C.** 1,199 ft
+- **D.** 1,203 ft
 
-**Answer: D. 1,200 ft**
+**Answer: A. 1,200 ft**
 
 Total feet = number of segments times length each. Substitute the stated values: 3 × 400 = 1,200 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 428: Time, materials and records arithmetic (medium)
+### 603: Time, materials and records arithmetic (medium)
 
 A job uses 8 bags of patch mix at 60 lb each. What is the total weight in pounds?
 
-- **A.** 480 lb
-- **B.** 720 lb
-- **C.** 240 lb
-- **D.** 960 lb
+- **A.** 960 lb
+- **B.** 480 lb
+- **C.** 720 lb
+- **D.** 240 lb
 
-**Answer: A. 480 lb**
+**Answer: B. 480 lb**
 
 Total pounds = number of bags times pounds each. Substitute the stated values: 8 × 60 = 480 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 429: Time, materials and records arithmetic (medium)
+### 604: Time, materials and records arithmetic (medium)
 
 A shift is 8.5 hours with 1.0 hour of unpaid lunch. How many paid hours are recorded?
 
-- **A.** 11.3 hr
-- **B.** 3.8 hr
-- **C.** 15.0 hr
-- **D.** 7.5 hr
+- **A.** 3.8 hr
+- **B.** 15.0 hr
+- **C.** 7.5 hr
+- **D.** 11.3 hr
 
-**Answer: D. 7.5 hr**
+**Answer: C. 7.5 hr**
 
 Paid hours = shift hours minus unpaid lunch. Substitute the stated values: 8.5-1.0 = 7.5 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 430: Time, materials and records arithmetic (medium)
+### 605: Time, materials and records arithmetic (medium)
 
 Two crews of 3 workers each work 6 hours. How many total labor-hours are recorded?
 
-- **A.** 36.0 labor-hours
-- **B.** 54.0 labor-hours
-- **C.** 72.0 labor-hours
-- **D.** 18.0 labor-hours
+- **A.** 72.0 labor-hours
+- **B.** 18.0 labor-hours
+- **C.** 36.0 labor-hours
+- **D.** 54.0 labor-hours
 
-**Answer: A. 36.0 labor-hours**
+**Answer: C. 36.0 labor-hours**
 
 Labor-hours = crews times workers times hours. Substitute the stated values: 2 × 3 × 6 = 36.0 labor-hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 431: Unit conversions (medium)
+### 606: Unit conversions (medium)
 
 A pump delivers 520 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
-- **A.** 1.498 MGD
-- **B.** 0.374 MGD
-- **C.** 0.749 MGD
-- **D.** 1.123 MGD
+- **A.** 0.374 MGD
+- **B.** 1.498 MGD
+- **C.** 1.123 MGD
+- **D.** 0.749 MGD
 
-**Answer: C. 0.749 MGD**
+**Answer: D. 0.749 MGD**
 
 MGD = gpm divided by 694.4. Substitute the stated values: 520 ÷ 694.4 = 0.749 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 432: Unit conversions (medium)
+### 607: Unit conversions (medium)
 
 A line carries 2.2 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
 - **A.** 1,975 gpm
 - **B.** 987 gpm
-- **C.** 1,481 gpm
-- **D.** 494 gpm
+- **C.** 494 gpm
+- **D.** 1,481 gpm
 
 **Answer: B. 987 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 2.2 × 448.8 = 987 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 433: Unit conversions (medium)
+### 608: Unit conversions (medium)
 
 A sewer run measures 180 ft 9 in. Use 12 in = 1 ft. What is the length in feet?
 
@@ -5633,33 +7908,33 @@ A sewer run measures 180 ft 9 in. Use 12 in = 1 ft. What is the length in feet?
 
 Feet = whole feet plus inches divided by 12. Substitute the stated values: 180+9 ÷ 12 = 180.75 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 434: Unit conversions (hard)
+### 609: Unit conversions (hard)
 
 A basin averages 0.5 MGD. Use 1 MGD = 1,000,000 gal per day and 1,440 min per day. What is the flow in gpm?
 
-- **A.** 174 gpm
-- **B.** 521 gpm
-- **C.** 694 gpm
-- **D.** 347 gpm
+- **A.** 694 gpm
+- **B.** 174 gpm
+- **C.** 347 gpm
+- **D.** 521 gpm
 
-**Answer: D. 347 gpm**
+**Answer: C. 347 gpm**
 
 gpm = MGD times 1,000,000 divided by 1,440. Substitute the stated values: 0.5 × 1000000 ÷ 1440 = 347 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 435: Unit conversions (hard)
+### 610: Unit conversions (hard)
 
 A line carries a steady 3.0 cfs for 2 hours. Use 3,600 sec per hour and 7.48 gal per cu ft. How many gallons pass?
 
-- **A.** 323,136 gal
+- **A.** 161,568 gal
 - **B.** 242,352 gal
-- **C.** 161,568 gal
+- **C.** 323,136 gal
 - **D.** 80,784 gal
 
-**Answer: C. 161,568 gal**
+**Answer: A. 161,568 gal**
 
 Gallons = cfs times seconds times 7.48. Substitute the stated values: 3.0 × 2 × 3600 × 7.48 = 161,568 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 436: Unit conversions (medium)
+### 611: Unit conversions (medium)
 
 A pump delivers 275 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
@@ -5672,319 +7947,319 @@ A pump delivers 275 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
 MGD = gpm divided by 694.4. Substitute the stated values: 275 ÷ 694.4 = 0.396 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 437: Unit conversions (medium)
+### 612: Unit conversions (medium)
 
 A line carries 1.5 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
 - **A.** 337 gpm
-- **B.** 673 gpm
+- **B.** 1,346 gpm
 - **C.** 1,010 gpm
-- **D.** 1,346 gpm
+- **D.** 673 gpm
 
-**Answer: B. 673 gpm**
+**Answer: D. 673 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 1.5 × 448.8 = 673 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 438: Unit conversions (medium)
+### 613: Unit conversions (medium)
 
 A sewer reach measures 150 inches. Use 12 in = 1 ft. What is the length in feet?
 
-- **A.** 25.0 ft
+- **A.** 12.5 ft
 - **B.** 18.8 ft
-- **C.** 6.3 ft
-- **D.** 12.5 ft
+- **C.** 25.0 ft
+- **D.** 6.3 ft
 
-**Answer: D. 12.5 ft**
+**Answer: A. 12.5 ft**
 
 Feet = inches divided by 12. Substitute the stated values: 150 ÷ 12 = 12.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 439: Unit conversions (hard)
+### 614: Unit conversions (hard)
 
 A basin averages 0.75 MGD. Use 1 MGD = 1,000,000 gal per day and 1,440 min per day. What is the flow in gpm?
 
-- **A.** 521 gpm
-- **B.** 781 gpm
-- **C.** 260 gpm
-- **D.** 1,042 gpm
+- **A.** 781 gpm
+- **B.** 1,042 gpm
+- **C.** 521 gpm
+- **D.** 260 gpm
 
-**Answer: A. 521 gpm**
+**Answer: C. 521 gpm**
 
 gpm = MGD times 1,000,000 divided by 1,440. Substitute the stated values: 0.75 × 1000000 ÷ 1440 = 521 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 440: Unit conversions (medium)
+### 615: Unit conversions (medium)
 
 A line carries 2.5 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1,683 gpm
-- **B.** 2,244 gpm
-- **C.** 1,122 gpm
-- **D.** 561 gpm
+- **A.** 561 gpm
+- **B.** 1,122 gpm
+- **C.** 1,683 gpm
+- **D.** 2,244 gpm
 
-**Answer: C. 1,122 gpm**
+**Answer: B. 1,122 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 2.5 × 448.8 = 1,122 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 441: Area and volume (medium)
+### 616: Area and volume (medium)
 
 A round manhole has a diameter of 5 ft. Use area = 0.785 x D squared. What is the floor area in square feet?
 
-- **A.** 19.63 sq ft
+- **A.** 39.25 sq ft
 - **B.** 29.44 sq ft
 - **C.** 9.81 sq ft
-- **D.** 39.25 sq ft
+- **D.** 19.63 sq ft
 
-**Answer: A. 19.63 sq ft**
+**Answer: D. 19.63 sq ft**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 5 × 5 = 19.63 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 442: Area and volume (medium)
+### 617: Area and volume (medium)
 
 A rectangular vault is 10 ft long and 6 ft wide and holds 4 ft of water. Use 7.48 gal per cu ft. How many gallons are in the vault?
 
 - **A.** 3,590 gal
-- **B.** 2,693 gal
-- **C.** 898 gal
-- **D.** 1,795 gal
+- **B.** 898 gal
+- **C.** 1,795 gal
+- **D.** 2,693 gal
 
-**Answer: D. 1,795 gal**
+**Answer: C. 1,795 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 10 × 6 × 4 × 7.48 = 1,795 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 443: Area and volume (medium)
+### 618: Area and volume (medium)
 
 A 10-in sewer (0.833 ft diameter) is 250 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 509 gal
-- **B.** 1,019 gal
-- **C.** 2,037 gal
-- **D.** 1,528 gal
+- **A.** 1,019 gal
+- **B.** 509 gal
+- **C.** 1,528 gal
+- **D.** 2,037 gal
 
-**Answer: B. 1,019 gal**
+**Answer: A. 1,019 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.833 × 0.833 × 250 × 7.48 = 1,019 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 444: Area and volume (medium)
+### 619: Area and volume (medium)
 
 A round manhole is 6 ft in diameter and holds 5 ft of water. Use volume = 0.785 x D squared x depth and 7.48 gal per cu ft. How many gallons does it hold?
 
 - **A.** 2,114 gal
 - **B.** 1,585 gal
-- **C.** 1,057 gal
-- **D.** 528 gal
+- **C.** 528 gal
+- **D.** 1,057 gal
 
-**Answer: C. 1,057 gal**
+**Answer: D. 1,057 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 6 × 6 × 5 × 7.48 = 1,057 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 445: Area and volume (medium)
+### 620: Area and volume (medium)
 
 A 12-in sewer (1.0 ft diameter) is 250 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 734 gal
-- **B.** 2,202 gal
+- **A.** 2,202 gal
+- **B.** 1,468 gal
 - **C.** 2,936 gal
-- **D.** 1,468 gal
+- **D.** 734 gal
 
-**Answer: D. 1,468 gal**
+**Answer: B. 1,468 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1.0 × 1.0 × 250 × 7.48 = 1,468 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 446: Area and volume (medium)
+### 621: Area and volume (medium)
 
 A rectangular tank is 12 ft long, 8 ft wide and 5 ft deep. Use 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 3,590 gal
-- **B.** 5,386 gal
+- **A.** 5,386 gal
+- **B.** 1,795 gal
 - **C.** 7,181 gal
-- **D.** 1,795 gal
+- **D.** 3,590 gal
 
-**Answer: A. 3,590 gal**
+**Answer: D. 3,590 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 12 × 8 × 5 × 7.48 = 3,590 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 447: Area and volume (hard)
+### 622: Area and volume (hard)
 
 An 18-in sewer (1.5 ft diameter) is 200 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 3,963 gal
+- **A.** 5,285 gal
 - **B.** 2,642 gal
-- **C.** 5,285 gal
-- **D.** 1,321 gal
+- **C.** 1,321 gal
+- **D.** 3,963 gal
 
 **Answer: B. 2,642 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1.5 × 1.5 × 200 × 7.48 = 2,642 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 448: Area and volume (medium)
+### 623: Area and volume (medium)
 
 A round manhole has a diameter of 6 ft. Use area = 0.785 x D squared. What is the floor area in square feet?
 
-- **A.** 14.13 sq ft
-- **B.** 42.39 sq ft
-- **C.** 28.26 sq ft
-- **D.** 56.52 sq ft
+- **A.** 28.26 sq ft
+- **B.** 56.52 sq ft
+- **C.** 14.13 sq ft
+- **D.** 42.39 sq ft
 
-**Answer: C. 28.26 sq ft**
+**Answer: A. 28.26 sq ft**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 6 × 6 = 28.26 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 449: Area and volume (medium)
+### 624: Area and volume (medium)
 
 An 8-in sewer (0.667 ft diameter) is 300 ft long. Use volume = 0.785 x D squared x length and 7.48 gal per cu ft. How many gallons when full?
 
 - **A.** 1,567 gal
-- **B.** 784 gal
-- **C.** 392 gal
-- **D.** 1,176 gal
+- **B.** 1,176 gal
+- **C.** 784 gal
+- **D.** 392 gal
 
-**Answer: B. 784 gal**
+**Answer: C. 784 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.667 × 0.667 × 300 × 7.48 = 784 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 450: Area and volume (medium)
+### 625: Area and volume (medium)
 
 A cylindrical tank is 3 ft in diameter and 10 ft tall. Use volume = 0.785 x D squared x height and 7.48 gal per cu ft. How many gallons when full?
 
-- **A.** 528 gal
-- **B.** 793 gal
-- **C.** 264 gal
-- **D.** 1,057 gal
+- **A.** 264 gal
+- **B.** 528 gal
+- **C.** 1,057 gal
+- **D.** 793 gal
 
-**Answer: A. 528 gal**
+**Answer: B. 528 gal**
 
 Gallons = 0.785 times diameter squared times height times 7.48. Substitute the stated values: 0.785 × 3 × 3 × 10 × 7.48 = 528 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 451: Flow and velocity (medium)
+### 626: Flow and velocity (medium)
 
 A full 12-in pipe has a flow area of 0.785 sq ft and a velocity of 3.0 ft/s. Use Q = A x V. What is the flow in cfs?
 
-- **A.** 3.53 cfs
-- **B.** 4.71 cfs
-- **C.** 1.18 cfs
-- **D.** 2.36 cfs
+- **A.** 1.18 cfs
+- **B.** 3.53 cfs
+- **C.** 2.36 cfs
+- **D.** 4.71 cfs
 
-**Answer: D. 2.36 cfs**
+**Answer: C. 2.36 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 0.785 × 3.0 = 2.36 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 452: Flow and velocity (medium)
+### 627: Flow and velocity (medium)
 
 Flow moves through a 400 ft pipe run at an average velocity of 2.0 ft/s. How many minutes to travel the run?
 
 - **A.** 1.7 min
-- **B.** 5.0 min
-- **C.** 3.3 min
-- **D.** 6.7 min
+- **B.** 6.7 min
+- **C.** 5.0 min
+- **D.** 3.3 min
 
-**Answer: C. 3.3 min**
+**Answer: D. 3.3 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 400 ÷ 2.0 ÷ 60 = 3.3 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 453: Flow and velocity (hard)
+### 628: Flow and velocity (hard)
 
 A 15-in pipe has a flow area of 1.23 sq ft and a velocity of 2.5 ft/s. Use Q = A x V and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 2,070 gpm
-- **B.** 2,760 gpm
-- **C.** 690 gpm
-- **D.** 1,380 gpm
+- **A.** 1,380 gpm
+- **B.** 2,070 gpm
+- **C.** 2,760 gpm
+- **D.** 690 gpm
 
-**Answer: D. 1,380 gpm**
+**Answer: A. 1,380 gpm**
 
 Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 1.23 × 2.5 × 448.8 = 1,380 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 454: Flow and velocity (hard)
+### 629: Flow and velocity (hard)
 
 A flow of 2.5 cfs moves through an 18-in pipe with a flow area of 1.77 sq ft. Use V = Q divided by A. What is the velocity in ft/s?
 
-- **A.** 1.41 ft/s
+- **A.** 0.71 ft/s
 - **B.** 2.12 ft/s
-- **C.** 2.82 ft/s
-- **D.** 0.71 ft/s
+- **C.** 1.41 ft/s
+- **D.** 2.82 ft/s
 
-**Answer: A. 1.41 ft/s**
+**Answer: C. 1.41 ft/s**
 
 Velocity = flow divided by area. Substitute the stated values: 2.5 ÷ 1.77 = 1.41 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 455: Flow and velocity (hard)
+### 630: Flow and velocity (hard)
 
 Flow passes through a 250 ft reach at 1.8 ft/s and a 150 ft reach at 1.2 ft/s. How many minutes to travel both?
 
-- **A.** 6.60 min
-- **B.** 4.40 min
+- **A.** 4.40 min
+- **B.** 2.20 min
 - **C.** 8.80 min
-- **D.** 2.20 min
+- **D.** 6.60 min
 
-**Answer: B. 4.40 min**
+**Answer: A. 4.40 min**
 
 Minutes = (time in reach one plus time in reach two) divided by 60. Substitute the stated values: (250 ÷ 1.8+150 ÷ 1.2) ÷ 60 = 4.40 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 456: Flow and velocity (medium)
+### 631: Flow and velocity (medium)
 
 An 8-in pipe has a flow area of 0.349 sq ft and a velocity of 2.0 ft/s. Use Q = A x V. What is the flow in cfs?
 
 - **A.** 0.35 cfs
-- **B.** 1.40 cfs
-- **C.** 0.70 cfs
+- **B.** 0.70 cfs
+- **C.** 1.40 cfs
 - **D.** 1.05 cfs
 
-**Answer: C. 0.70 cfs**
+**Answer: B. 0.70 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 0.349 × 2.0 = 0.70 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 457: Flow and velocity (hard)
+### 632: Flow and velocity (hard)
 
 A 10-in pipe has a flow area of 0.545 sq ft and a velocity of 2.4 ft/s. Use Q = A x V and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 881 gpm
-- **B.** 587 gpm
-- **C.** 294 gpm
-- **D.** 1,174 gpm
+- **A.** 1,174 gpm
+- **B.** 294 gpm
+- **C.** 881 gpm
+- **D.** 587 gpm
 
-**Answer: B. 587 gpm**
+**Answer: D. 587 gpm**
 
 Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.545 × 2.4 × 448.8 = 587 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 458: Flow and velocity (medium)
+### 633: Flow and velocity (medium)
 
 A flow of 1.5 cfs moves through a 12-in pipe with a flow area of 0.785 sq ft. Use V = Q divided by A. What is the velocity in ft/s?
 
-- **A.** 2.87 ft/s
-- **B.** 0.96 ft/s
+- **A.** 0.96 ft/s
+- **B.** 1.91 ft/s
 - **C.** 3.82 ft/s
-- **D.** 1.91 ft/s
+- **D.** 2.87 ft/s
 
-**Answer: D. 1.91 ft/s**
+**Answer: B. 1.91 ft/s**
 
 Velocity = flow divided by area. Substitute the stated values: 1.5 ÷ 0.785 = 1.91 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 459: Flow and velocity (medium)
+### 634: Flow and velocity (medium)
 
 Flow moves through a 600 ft pipe run at an average velocity of 3.0 ft/s. How many minutes to travel the run?
 
-- **A.** 3.3 min
-- **B.** 5.0 min
+- **A.** 5.0 min
+- **B.** 6.7 min
 - **C.** 1.7 min
-- **D.** 6.7 min
+- **D.** 3.3 min
 
-**Answer: A. 3.3 min**
+**Answer: D. 3.3 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 600 ÷ 3.0 ÷ 60 = 3.3 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 460: Flow and velocity (medium)
+### 635: Flow and velocity (medium)
 
 A 24-in pipe has a flow area of 3.14 sq ft and a velocity of 2.0 ft/s. Use Q = A x V. What is the flow in cfs?
 
-- **A.** 12.56 cfs
-- **B.** 3.14 cfs
-- **C.** 6.28 cfs
-- **D.** 9.42 cfs
+- **A.** 6.28 cfs
+- **B.** 9.42 cfs
+- **C.** 3.14 cfs
+- **D.** 12.56 cfs
 
-**Answer: C. 6.28 cfs**
+**Answer: A. 6.28 cfs**
 
 Flow in cfs = area times velocity. Substitute the stated values: 3.14 × 2.0 = 6.28 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 461: Slope and grade (medium)
+### 636: Slope and grade (medium)
 
 A sewer drops 2.0 ft over a 250 ft run. What is the slope as a percent?
 
@@ -5997,509 +8272,1484 @@ A sewer drops 2.0 ft over a 250 ft run. What is the slope as a percent?
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 2.0 ÷ 250 × 100 = 0.8 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 462: Slope and grade (medium)
+### 637: Slope and grade (medium)
 
 The upstream invert is 110.50 ft and the downstream invert is 109.90 ft, 150 ft apart. What is the slope in ft/ft?
 
-- **A.** 0.004 ft/ft
-- **B.** 0.008 ft/ft
-- **C.** 0.002 ft/ft
+- **A.** 0.008 ft/ft
+- **B.** 0.002 ft/ft
+- **C.** 0.004 ft/ft
 - **D.** 0.006 ft/ft
 
-**Answer: A. 0.004 ft/ft**
+**Answer: C. 0.004 ft/ft**
 
 Slope = (upstream invert minus downstream invert) divided by length. Substitute the stated values: (110.50-109.90) ÷ 150 = 0.004 ft/ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 463: Slope and grade (hard)
+### 638: Slope and grade (hard)
 
 The invert out of one manhole is 95.60 ft. The next manhole is 200 ft away at a 0.6 percent slope. What is the downstream invert elevation?
 
-- **A.** 96.92 ft
+- **A.** 93.14 ft
 - **B.** 94.40 ft
 - **C.** 95.66 ft
-- **D.** 93.14 ft
+- **D.** 96.92 ft
 
 **Answer: B. 94.40 ft**
 
 Downstream invert = upstream invert minus (length times percent divided by 100). Substitute the stated values: 95.60-200 × 0.6 ÷ 100 = 94.40 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 464: Slope and grade (medium)
+### 639: Slope and grade (medium)
 
 The upstream invert is 102.40 ft and the downstream invert is 101.60 ft, 200 ft apart. What is the slope as a percent?
 
-- **A.** 0.80 %
-- **B.** 0.60 %
+- **A.** 0.40 %
+- **B.** 0.80 %
 - **C.** 0.20 %
-- **D.** 0.40 %
+- **D.** 0.60 %
 
-**Answer: D. 0.40 %**
+**Answer: A. 0.40 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: (102.40-101.60) ÷ 200 × 100 = 0.40 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 465: Slope and grade (medium)
+### 640: Slope and grade (medium)
 
 A new 250 ft sewer must be laid at a minimum slope of 0.5 percent. What is the minimum fall in feet?
 
-- **A.** 1.88 ft
-- **B.** 0.63 ft
-- **C.** 1.25 ft
-- **D.** 2.50 ft
+- **A.** 0.63 ft
+- **B.** 2.50 ft
+- **C.** 1.88 ft
+- **D.** 1.25 ft
 
-**Answer: C. 1.25 ft**
+**Answer: D. 1.25 ft**
 
 Fall = length times percent divided by 100. Substitute the stated values: 250 × 0.5 ÷ 100 = 1.25 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 466: Slope and grade (medium)
+### 641: Slope and grade (medium)
 
 A sewer drops 3.6 ft over a 450 ft run. What is the slope as a percent?
 
-- **A.** 0.8 %
+- **A.** 0.4 %
 - **B.** 1.2 %
-- **C.** 0.4 %
+- **C.** 0.8 %
 - **D.** 1.6 %
 
-**Answer: A. 0.8 %**
+**Answer: C. 0.8 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: 3.6 ÷ 450 × 100 = 0.8 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 467: Slope and grade (medium)
+### 642: Slope and grade (medium)
 
 The upstream invert is 120.00 ft and the downstream invert is 118.50 ft, 300 ft apart. What is the slope in ft/ft?
 
-- **A.** 0.003 ft/ft
+- **A.** 0.010 ft/ft
 - **B.** 0.008 ft/ft
-- **C.** 0.010 ft/ft
+- **C.** 0.003 ft/ft
 - **D.** 0.005 ft/ft
 
 **Answer: D. 0.005 ft/ft**
 
 Slope = (upstream invert minus downstream invert) divided by length. Substitute the stated values: (120.00-118.50) ÷ 300 = 0.005 ft/ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 468: Slope and grade (hard)
+### 643: Slope and grade (hard)
 
 The invert out of one manhole is 88.20 ft. The next manhole is 180 ft away at a 0.4 percent slope. What is the downstream invert elevation?
 
-- **A.** 88.74 ft
-- **B.** 87.48 ft
-- **C.** 86.22 ft
-- **D.** 90.00 ft
+- **A.** 87.48 ft
+- **B.** 88.74 ft
+- **C.** 90.00 ft
+- **D.** 86.22 ft
 
-**Answer: B. 87.48 ft**
+**Answer: A. 87.48 ft**
 
 Downstream invert = upstream invert minus (length times percent divided by 100). Substitute the stated values: 88.20-180 × 0.4 ÷ 100 = 87.48 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 469: Slope and grade (medium)
+### 644: Slope and grade (medium)
 
 A new 400 ft sewer must be laid at a minimum slope of 0.3 percent. What is the minimum fall in feet?
 
-- **A.** 0.6 ft
-- **B.** 2.4 ft
-- **C.** 1.2 ft
-- **D.** 1.8 ft
+- **A.** 1.8 ft
+- **B.** 1.2 ft
+- **C.** 2.4 ft
+- **D.** 0.6 ft
 
-**Answer: C. 1.2 ft**
+**Answer: B. 1.2 ft**
 
 Fall = length times percent divided by 100. Substitute the stated values: 400 × 0.3 ÷ 100 = 1.2 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 470: Slope and grade (medium)
+### 645: Slope and grade (medium)
 
 The upstream invert is 99.80 ft and the downstream invert is 99.20 ft, 120 ft apart. What is the slope as a percent?
 
-- **A.** 0.50 %
-- **B.** 0.25 %
-- **C.** 1.00 %
-- **D.** 0.75 %
+- **A.** 1.00 %
+- **B.** 0.75 %
+- **C.** 0.25 %
+- **D.** 0.50 %
 
-**Answer: A. 0.50 %**
+**Answer: D. 0.50 %**
 
 Slope percent = fall divided by length times 100. Substitute the stated values: (99.80-99.20) ÷ 120 × 100 = 0.50 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 471: Percentages, averages and rates (medium)
+### 646: Percentages, averages and rates (medium)
 
 A crew plans to clean 3,000 ft of sewer and has finished 2,100 ft. What percent is cleaned?
 
-- **A.** 140 %
-- **B.** 35 %
-- **C.** 105 %
-- **D.** 70 %
+- **A.** 35 %
+- **B.** 105 %
+- **C.** 70 %
+- **D.** 140 %
 
-**Answer: D. 70 %**
+**Answer: C. 70 %**
 
 Percent = footage cleaned divided by footage planned times 100. Substitute the stated values: 2100 ÷ 3000 × 100 = 70 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 472: Percentages, averages and rates (medium)
+### 647: Percentages, averages and rates (medium)
 
 Four velocity readings are 3.0, 3.5, 4.0 and 3.5 ft/s. What is the average reading?
 
-- **A.** 7.00 ft/s
+- **A.** 5.25 ft/s
 - **B.** 3.50 ft/s
-- **C.** 5.25 ft/s
+- **C.** 7.00 ft/s
 - **D.** 1.75 ft/s
 
 **Answer: B. 3.50 ft/s**
 
 Average = sum of readings divided by number of readings. Substitute the stated values: (3.0+3.5+4.0+3.5) ÷ 4 = 3.50 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 473: Percentages, averages and rates (medium)
+### 648: Percentages, averages and rates (medium)
 
 A crew cleans 1,600 ft of sewer in 5 hours. How many feet are cleaned per hour?
 
-- **A.** 640 ft/hr
-- **B.** 160 ft/hr
-- **C.** 320 ft/hr
-- **D.** 480 ft/hr
+- **A.** 320 ft/hr
+- **B.** 480 ft/hr
+- **C.** 160 ft/hr
+- **D.** 640 ft/hr
 
-**Answer: C. 320 ft/hr**
+**Answer: A. 320 ft/hr**
 
 Feet per hour = footage divided by hours. Substitute the stated values: 1600 ÷ 5 = 320 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 474: Percentages, averages and rates (hard)
+### 649: Percentages, averages and rates (hard)
 
 A service area has 20,000 people and an average flow of 1.6 MGD. Use 1 MGD = 1,000,000 gal per day. What is the flow in gallons per person per day?
 
-- **A.** 160 gal/person/day
-- **B.** 120 gal/person/day
-- **C.** 40 gal/person/day
-- **D.** 80 gal/person/day
+- **A.** 120 gal/person/day
+- **B.** 40 gal/person/day
+- **C.** 80 gal/person/day
+- **D.** 160 gal/person/day
 
-**Answer: D. 80 gal/person/day**
+**Answer: C. 80 gal/person/day**
 
 Gallons per person per day = flow in gallons per day divided by population. Substitute the stated values: 1.6 × 1000000 ÷ 20000 = 80 gal/person/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 475: Percentages, averages and rates (hard)
+### 650: Percentages, averages and rates (hard)
 
 Dry-weather flow is 1.0 MGD and peak wet-weather flow is 2.5 MGD. By what percent does the peak exceed dry flow?
 
-- **A.** 225 %
-- **B.** 150 %
-- **C.** 75 %
-- **D.** 300 %
+- **A.** 75 %
+- **B.** 300 %
+- **C.** 225 %
+- **D.** 150 %
 
-**Answer: B. 150 %**
+**Answer: D. 150 %**
 
 Percent increase = (peak minus dry) divided by dry times 100. Substitute the stated values: (2.5-1.0) ÷ 1.0 × 100 = 150 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 476: Percentages, averages and rates (medium)
+### 651: Percentages, averages and rates (medium)
 
 A crew plans to clean 4,500 ft of sewer and has finished 3,600 ft. What percent is cleaned?
 
-- **A.** 80 %
-- **B.** 120 %
+- **A.** 40 %
+- **B.** 80 %
 - **C.** 160 %
-- **D.** 40 %
+- **D.** 120 %
 
-**Answer: A. 80 %**
+**Answer: B. 80 %**
 
 Percent = footage cleaned divided by footage planned times 100. Substitute the stated values: 3600 ÷ 4500 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 477: Percentages, averages and rates (medium)
+### 652: Percentages, averages and rates (medium)
 
 Three velocity readings are 2.8, 3.2 and 3.0 ft/s. What is the average reading?
 
-- **A.** 1.50 ft/s
-- **B.** 3.00 ft/s
-- **C.** 4.50 ft/s
-- **D.** 6.00 ft/s
+- **A.** 3.00 ft/s
+- **B.** 4.50 ft/s
+- **C.** 6.00 ft/s
+- **D.** 1.50 ft/s
 
-**Answer: B. 3.00 ft/s**
+**Answer: A. 3.00 ft/s**
 
 Average = sum of readings divided by number of readings. Substitute the stated values: (2.8+3.2+3.0) ÷ 3 = 3.00 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 478: Percentages, averages and rates (medium)
+### 653: Percentages, averages and rates (medium)
 
 A crew cleans 900 ft of sewer in 2.5 hours. How many feet are cleaned per hour?
 
 - **A.** 360 ft/hr
-- **B.** 720 ft/hr
-- **C.** 540 ft/hr
-- **D.** 180 ft/hr
+- **B.** 180 ft/hr
+- **C.** 720 ft/hr
+- **D.** 540 ft/hr
 
 **Answer: A. 360 ft/hr**
 
 Feet per hour = footage divided by hours. Substitute the stated values: 900 ÷ 2.5 = 360 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 479: Percentages, averages and rates (hard)
+### 654: Percentages, averages and rates (hard)
 
 A service area has 24,000 people and an average flow of 1.8 MGD. Use 1 MGD = 1,000,000 gal per day. What is the flow in gallons per person per day?
 
-- **A.** 113 gal/person/day
-- **B.** 38 gal/person/day
-- **C.** 150 gal/person/day
-- **D.** 75 gal/person/day
+- **A.** 150 gal/person/day
+- **B.** 75 gal/person/day
+- **C.** 38 gal/person/day
+- **D.** 113 gal/person/day
 
-**Answer: D. 75 gal/person/day**
+**Answer: B. 75 gal/person/day**
 
 Gallons per person per day = flow in gallons per day divided by population. Substitute the stated values: 1.8 × 1000000 ÷ 24000 = 75 gal/person/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 480: Percentages, averages and rates (hard)
+### 655: Percentages, averages and rates (hard)
 
 Dry-weather flow is 0.6 MGD and peak wet-weather flow is 1.8 MGD. By what percent does the peak exceed dry flow?
 
-- **A.** 300 %
+- **A.** 400 %
 - **B.** 100 %
 - **C.** 200 %
-- **D.** 400 %
+- **D.** 300 %
 
 **Answer: C. 200 %**
 
 Percent increase = (peak minus dry) divided by dry times 100. Substitute the stated values: (1.8-0.6) ÷ 0.6 × 100 = 200 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 481: Spill calculations (medium)
+### 656: Spill calculations (medium)
 
 A broken main spills at a steady 25 gpm for 3 hours. How many gallons spilled?
 
-- **A.** 9,000 gal
-- **B.** 6,750 gal
-- **C.** 2,250 gal
+- **A.** 6,750 gal
+- **B.** 2,250 gal
+- **C.** 9,000 gal
 - **D.** 4,500 gal
 
 **Answer: D. 4,500 gal**
 
 Gallons = flow in gpm times minutes (3 hr x 60). Substitute the stated values: 25 × 3 × 60 = 4,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 482: Spill calculations (hard)
+### 657: Spill calculations (hard)
 
 A manhole is 5 ft in diameter and sewage rose 2 ft before overflowing. Use 0.785 for the area factor and 7.48 gal per cu ft. How many gallons were held in that depth?
 
-- **A.** 294 gal
-- **B.** 587 gal
+- **A.** 587 gal
+- **B.** 294 gal
 - **C.** 147 gal
 - **D.** 440 gal
 
-**Answer: A. 294 gal**
+**Answer: B. 294 gal**
 
 Gallons = 0.785 x D squared x depth x 7.48. Substitute the stated values: 0.785 × 5 × 5 × 2 × 7.48 = 294 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 483: Spill calculations (hard)
+### 658: Spill calculations (hard)
 
 Sewage covers a flat paved area of 30 ft by 20 ft to an average depth of 0.1 ft. Use 7.48 gal per cu ft. About how many gallons spilled?
 
-- **A.** 898 gal
-- **B.** 224 gal
-- **C.** 449 gal
+- **A.** 449 gal
+- **B.** 898 gal
+- **C.** 224 gal
 - **D.** 673 gal
 
-**Answer: C. 449 gal**
+**Answer: A. 449 gal**
 
 Gallons = length x width x depth x 7.48. Substitute the stated values: 30 × 20 × 0.1 × 7.48 = 449 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 484: Spill calculations (medium)
+### 659: Spill calculations (medium)
 
 A broken main spills at a steady 40 gpm for 1.5 hours. How many gallons spilled?
 
 - **A.** 1,800 gal
-- **B.** 3,600 gal
-- **C.** 5,400 gal
-- **D.** 7,200 gal
+- **B.** 7,200 gal
+- **C.** 3,600 gal
+- **D.** 5,400 gal
 
-**Answer: B. 3,600 gal**
+**Answer: C. 3,600 gal**
 
 Gallons = flow in gpm times minutes (1.5 hr x 60). Substitute the stated values: 40 × 1.5 × 60 = 3,600 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 485: Spill calculations (hard)
+### 660: Spill calculations (hard)
 
 A manhole is 4 ft in diameter and sewage rose 2.5 ft before overflowing. Use 0.785 for the area factor and 7.48 gal per cu ft. How many gallons were held in that depth?
 
-- **A.** 352 gal
-- **B.** 117 gal
-- **C.** 470 gal
+- **A.** 117 gal
+- **B.** 470 gal
+- **C.** 352 gal
 - **D.** 235 gal
 
 **Answer: D. 235 gal**
 
 Gallons = 0.785 x D squared x depth x 7.48. Substitute the stated values: 0.785 × 4 × 4 × 2.5 × 7.48 = 235 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 486: Spill calculations (hard)
+### 661: Spill calculations (hard)
 
 Sewage covers a flat paved area of 25 ft by 12 ft to an average depth of 0.15 ft. Use 7.48 gal per cu ft. About how many gallons spilled?
 
-- **A.** 505 gal
-- **B.** 337 gal
-- **C.** 168 gal
-- **D.** 673 gal
+- **A.** 337 gal
+- **B.** 673 gal
+- **C.** 505 gal
+- **D.** 168 gal
 
-**Answer: B. 337 gal**
+**Answer: A. 337 gal**
 
 Gallons = length x width x depth x 7.48. Substitute the stated values: 25 × 12 × 0.15 × 7.48 = 337 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 487: Spill calculations (medium)
+### 662: Spill calculations (medium)
 
 A broken main spills at a steady 18 gpm for 4 hours. How many gallons spilled?
 
 - **A.** 6,480 gal
 - **B.** 2,160 gal
-- **C.** 4,320 gal
-- **D.** 8,640 gal
+- **C.** 8,640 gal
+- **D.** 4,320 gal
 
-**Answer: C. 4,320 gal**
+**Answer: D. 4,320 gal**
 
 Gallons = flow in gpm times minutes (4 hr x 60). Substitute the stated values: 18 × 4 × 60 = 4,320 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 488: Spill calculations (hard)
+### 663: Spill calculations (hard)
 
 A manhole is 6 ft in diameter and sewage rose 1.0 ft before overflowing. Use 0.785 for the area factor and 7.48 gal per cu ft. How many gallons were held in that depth?
 
-- **A.** 211 gal
-- **B.** 423 gal
-- **C.** 317 gal
-- **D.** 106 gal
+- **A.** 106 gal
+- **B.** 211 gal
+- **C.** 423 gal
+- **D.** 317 gal
 
-**Answer: A. 211 gal**
+**Answer: B. 211 gal**
 
 Gallons = 0.785 x D squared x depth x 7.48. Substitute the stated values: 0.785 × 6 × 6 × 1.0 × 7.48 = 211 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 489: Spill calculations (hard)
+### 664: Spill calculations (hard)
 
 Sewage covers a flat paved area of 40 ft by 10 ft to an average depth of 0.2 ft. Use 7.48 gal per cu ft. About how many gallons spilled?
 
-- **A.** 598 gal
-- **B.** 898 gal
-- **C.** 1,197 gal
+- **A.** 898 gal
+- **B.** 1,197 gal
+- **C.** 598 gal
 - **D.** 299 gal
 
-**Answer: A. 598 gal**
+**Answer: C. 598 gal**
 
 Gallons = length x width x depth x 7.48. Substitute the stated values: 40 × 10 × 0.2 × 7.48 = 598 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 490: Spill calculations (medium)
+### 665: Spill calculations (medium)
 
 A broken main spills at a steady 50 gpm for 2 hours. How many gallons spilled?
 
-- **A.** 12,000 gal
-- **B.** 6,000 gal
-- **C.** 3,000 gal
-- **D.** 9,000 gal
+- **A.** 9,000 gal
+- **B.** 3,000 gal
+- **C.** 12,000 gal
+- **D.** 6,000 gal
 
-**Answer: B. 6,000 gal**
+**Answer: D. 6,000 gal**
 
 Gallons = flow in gpm times minutes (2 hr x 60). Substitute the stated values: 50 × 2 × 60 = 6,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 491: Distance and elevation (medium)
+### 666: Distance and elevation (medium)
 
 A sewer starts at station 3+25 and ends at station 6+00. Stations are in feet. How long is the sewer in feet?
 
 - **A.** 276 ft
-- **B.** 278 ft
+- **B.** 274 ft
 - **C.** 275 ft
-- **D.** 274 ft
+- **D.** 278 ft
 
 **Answer: C. 275 ft**
 
 Length = ending station minus starting station. Substitute the stated values: (600-325) = 275 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 492: Distance and elevation (hard)
+### 667: Distance and elevation (hard)
 
 A level reads 5.20 ft on a rod at point A and 6.80 ft at point B. Point A elevation is 100.00 ft. A higher rod reading means lower ground. What is the elevation of point B?
 
-- **A.** 99.66 ft
-- **B.** 100.92 ft
-- **C.** 97.14 ft
-- **D.** 98.40 ft
+- **A.** 97.14 ft
+- **B.** 98.40 ft
+- **C.** 100.92 ft
+- **D.** 99.66 ft
 
-**Answer: D. 98.40 ft**
+**Answer: B. 98.40 ft**
 
 Elevation B = A elevation plus rod A minus rod B. Substitute the stated values: 100+5.20-6.80 = 98.40 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 493: Distance and elevation (medium)
+### 668: Distance and elevation (medium)
 
 A sewer starts at station 0+00 and ends at station 4+75. Stations are in feet. How long is the sewer in feet?
 
-- **A.** 474 ft
-- **B.** 475 ft
-- **C.** 478 ft
-- **D.** 476 ft
+- **A.** 475 ft
+- **B.** 476 ft
+- **C.** 474 ft
+- **D.** 478 ft
 
-**Answer: B. 475 ft**
+**Answer: A. 475 ft**
 
 Length = ending station minus starting station. Substitute the stated values: (475-0) = 475 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 494: Distance and elevation (hard)
+### 669: Distance and elevation (hard)
 
 A level reads 4.00 ft on a rod at point A and 2.50 ft at point B. Point A elevation is 50.00 ft. A higher rod reading means lower ground. What is the elevation of point B?
 
 - **A.** 54.02 ft
-- **B.** 50.24 ft
+- **B.** 51.50 ft
 - **C.** 52.76 ft
-- **D.** 51.50 ft
+- **D.** 50.24 ft
 
-**Answer: D. 51.50 ft**
+**Answer: B. 51.50 ft**
 
 Elevation B = A elevation plus rod A minus rod B. Substitute the stated values: 50+4.00-2.50 = 51.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 495: Distance and elevation (medium)
+### 670: Distance and elevation (medium)
 
 A sewer starts at station 2+10 and ends at station 5+60. Stations are in feet. How long is the sewer in feet?
 
-- **A.** 351 ft
-- **B.** 349 ft
+- **A.** 349 ft
+- **B.** 353 ft
 - **C.** 350 ft
-- **D.** 353 ft
+- **D.** 351 ft
 
 **Answer: C. 350 ft**
 
 Length = ending station minus starting station. Substitute the stated values: (560-210) = 350 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 496: Distance and elevation (medium)
+### 671: Distance and elevation (medium)
 
 A manhole has a rim elevation of 215.60 ft and an invert elevation of 208.30 ft. How deep is it to the invert?
 
-- **A.** 7.30 ft
-- **B.** 10.95 ft
-- **C.** 3.65 ft
-- **D.** 14.60 ft
+- **A.** 10.95 ft
+- **B.** 3.65 ft
+- **C.** 14.60 ft
+- **D.** 7.30 ft
 
-**Answer: A. 7.30 ft**
+**Answer: D. 7.30 ft**
 
 Depth = rim elevation minus invert elevation. Substitute the stated values: 215.60-208.30 = 7.30 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 497: Distance and elevation (medium)
+### 672: Distance and elevation (medium)
 
 A sewer starts at station 1+50 and ends at station 8+25. Stations are in feet. How long is the sewer in feet?
 
 - **A.** 675 ft
-- **B.** 674 ft
-- **C.** 678 ft
+- **B.** 678 ft
+- **C.** 674 ft
 - **D.** 676 ft
 
 **Answer: A. 675 ft**
 
 Length = ending station minus starting station. Substitute the stated values: (825-150) = 675 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 498: Distance and elevation (hard)
+### 673: Distance and elevation (hard)
 
 A level reads 6.40 ft on a rod at point A and 5.10 ft at point B. Point A elevation is 75.00 ft. A higher rod reading means lower ground. What is the elevation of point B?
 
-- **A.** 78.82 ft
-- **B.** 76.30 ft
-- **C.** 75.04 ft
-- **D.** 77.56 ft
+- **A.** 76.30 ft
+- **B.** 78.82 ft
+- **C.** 77.56 ft
+- **D.** 75.04 ft
 
-**Answer: B. 76.30 ft**
+**Answer: A. 76.30 ft**
 
 Elevation B = A elevation plus rod A minus rod B. Substitute the stated values: 75+6.40-5.10 = 76.30 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 499: Distance and elevation (medium)
+### 674: Distance and elevation (medium)
 
 A manhole has a rim elevation of 102.40 ft and an invert elevation of 94.80 ft. How deep is it to the invert?
 
 - **A.** 11.40 ft
-- **B.** 15.20 ft
-- **C.** 3.80 ft
-- **D.** 7.60 ft
+- **B.** 7.60 ft
+- **C.** 15.20 ft
+- **D.** 3.80 ft
 
-**Answer: D. 7.60 ft**
+**Answer: B. 7.60 ft**
 
 Depth = rim elevation minus invert elevation. Substitute the stated values: 102.40-94.80 = 7.60 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 500: Distance and elevation (medium)
+### 675: Distance and elevation (medium)
 
 A sewer starts at station 5+00 and ends at station 9+40. Stations are in feet. How long is the sewer in feet?
 
-- **A.** 443 ft
-- **B.** 441 ft
+- **A.** 441 ft
+- **B.** 443 ft
 - **C.** 440 ft
 - **D.** 439 ft
 
 **Answer: C. 440 ft**
 
 Length = ending station minus starting station. Substitute the stated values: (940-500) = 440 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 676: Area and volume (medium)
+
+How many gallons are in 300 ft of 8-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,175.0 gal
+- **B.** 626.7 gal
+- **C.** 940.0 gal
+- **D.** 783.4 gal
+
+**Answer: D. 783.4 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 300 = 783.4 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 677: Area and volume (medium)
+
+How many gallons are in 500 ft of 12-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 2,937.6 gal
+- **B.** 4,406.4 gal
+- **C.** 3,525.1 gal
+- **D.** 2,350.1 gal
+
+**Answer: A. 2,937.6 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 12 × 12 × 500 = 2,937.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 678: Area and volume (medium)
+
+How many gallons are in 400 ft of 6-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 881.3 gal
+- **B.** 587.5 gal
+- **C.** 705.0 gal
+- **D.** 470.0 gal
+
+**Answer: B. 587.5 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 6 × 6 × 400 = 587.5 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 679: Area and volume (medium)
+
+How many gallons are in 250 ft of 10-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 816.0 gal
+- **B.** 1,224.0 gal
+- **C.** 1,530.0 gal
+- **D.** 1,020.0 gal
+
+**Answer: D. 1,020.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 10 × 10 × 250 = 1,020.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 680: Area and volume (medium)
+
+How many gallons are in 200 ft of 15-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,468.8 gal
+- **B.** 2,203.2 gal
+- **C.** 1,836.0 gal
+- **D.** 2,754.0 gal
+
+**Answer: C. 1,836.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 15 × 15 × 200 = 1,836.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 681: Area and volume (medium)
+
+A tank is 40 ft long, 20 ft wide and 12 ft deep. What is its volume in cubic feet?
+
+- **A.** 11,520 cu ft
+- **B.** 14,400 cu ft
+- **C.** 9,600 cu ft
+- **D.** 7,680 cu ft
+
+**Answer: C. 9,600 cu ft**
+
+Volume = L x W x D. Substitute the stated values: 40 × 20 × 12 = 9,600 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 682: Area and volume (medium)
+
+A tank is 30 ft long, 15 ft wide and 10 ft deep. What is its volume in cubic feet?
+
+- **A.** 6,750 cu ft
+- **B.** 4,500 cu ft
+- **C.** 5,400 cu ft
+- **D.** 3,600 cu ft
+
+**Answer: B. 4,500 cu ft**
+
+Volume = L x W x D. Substitute the stated values: 30 × 15 × 10 = 4,500 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 683: Area and volume (medium)
+
+A tank is 50 ft long, 25 ft wide and 8 ft deep. What is its volume in cubic feet?
+
+- **A.** 15,000 cu ft
+- **B.** 8,000 cu ft
+- **C.** 12,000 cu ft
+- **D.** 10,000 cu ft
+
+**Answer: D. 10,000 cu ft**
+
+Volume = L x W x D. Substitute the stated values: 50 × 25 × 8 = 10,000 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 684: Area and volume (medium)
+
+A round wet well is 4 ft across with 20 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.
+
+- **A.** 1,879 gal
+- **B.** 2,255 gal
+- **C.** 1,503 gal
+- **D.** 2,818 gal
+
+**Answer: A. 1,879 gal**
+
+Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 4 × 4 × 20 × 7.48 = 1,879 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 685: Area and volume (medium)
+
+A round wet well is 5 ft across with 15 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.
+
+- **A.** 1,762 gal
+- **B.** 2,642 gal
+- **C.** 3,303 gal
+- **D.** 2,202 gal
+
+**Answer: D. 2,202 gal**
+
+Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 5 × 5 × 15 × 7.48 = 2,202 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 686: Area and volume (medium)
+
+A manhole is 4 ft in diameter. What is its cross-section area? Use 0.785 x diameter squared.
+
+- **A.** 15.07 sq ft
+- **B.** 18.84 sq ft
+- **C.** 12.56 sq ft
+- **D.** 10.05 sq ft
+
+**Answer: C. 12.56 sq ft**
+
+Area = 0.785 x d^2. Substitute the stated values: 0.785 × 4 × 4 = 12.56 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 687: Distance and elevation (medium)
+
+A sewer invert is 102.5 ft at the upstream manhole and 100 ft at the downstream manhole. What is the fall between them?
+
+- **A.** 2.50 ft
+- **B.** 2.00 ft
+- **C.** 202.50 ft
+- **D.** 3.00 ft
+
+**Answer: A. 2.50 ft**
+
+Fall = upstream invert - downstream invert. Substitute the stated values: 102.5-100 = 2.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 688: Distance and elevation (medium)
+
+A sewer invert is 215.4 ft at the upstream manhole and 210.9 ft at the downstream manhole. What is the fall between them?
+
+- **A.** 426.30 ft
+- **B.** 4.50 ft
+- **C.** 3.60 ft
+- **D.** 5.40 ft
+
+**Answer: B. 4.50 ft**
+
+Fall = upstream invert - downstream invert. Substitute the stated values: 215.4-210.9 = 4.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 689: Distance and elevation (medium)
+
+A sewer invert is 88.2 ft at the upstream manhole and 85.6 ft at the downstream manhole. What is the fall between them?
+
+- **A.** 3.12 ft
+- **B.** 2.60 ft
+- **C.** 173.80 ft
+- **D.** 2.08 ft
+
+**Answer: B. 2.60 ft**
+
+Fall = upstream invert - downstream invert. Substitute the stated values: 88.2-85.6 = 2.60 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 690: Distance and elevation (medium)
+
+Station A is at 1250 ft and station B is at 980 ft along a line. What is the distance between them?
+
+- **A.** 270 ft
+- **B.** 324 ft
+- **C.** 2,230 ft
+- **D.** 216 ft
+
+**Answer: A. 270 ft**
+
+Distance = A - B. Substitute the stated values: 1250-980 = 270 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 691: Distance and elevation (medium)
+
+Station A is at 640 ft and station B is at 415 ft along a line. What is the distance between them?
+
+- **A.** 180 ft
+- **B.** 1,055 ft
+- **C.** 225 ft
+- **D.** 270 ft
+
+**Answer: C. 225 ft**
+
+Distance = A - B. Substitute the stated values: 640-415 = 225 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 692: Flow and velocity (medium)
+
+Flow is 300 gpm in a 8-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).
+
+- **A.** 1.53 ft/s
+- **B.** 2.87 ft/s
+- **C.** 2.29 ft/s
+- **D.** 1.91 ft/s
+
+**Answer: D. 1.91 ft/s**
+
+Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 300 ÷ (8 × 8) = 1.91 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 693: Flow and velocity (medium)
+
+Flow is 500 gpm in a 10-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).
+
+- **A.** 1.63 ft/s
+- **B.** 2.45 ft/s
+- **C.** 2.04 ft/s
+- **D.** 3.06 ft/s
+
+**Answer: C. 2.04 ft/s**
+
+Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 500 ÷ (10 × 10) = 2.04 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 694: Flow and velocity (medium)
+
+Flow is 180 gpm in a 6-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).
+
+- **A.** 2.45 ft/s
+- **B.** 3.06 ft/s
+- **C.** 1.63 ft/s
+- **D.** 2.04 ft/s
+
+**Answer: D. 2.04 ft/s**
+
+Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 180 ÷ (6 × 6) = 2.04 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 695: Flow and velocity (medium)
+
+A line carries 1.2 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
+
+- **A.** 646 gpm
+- **B.** 539 gpm
+- **C.** 431 gpm
+- **D.** 808 gpm
+
+**Answer: B. 539 gpm**
+
+gpm = cfs x 448.8. Substitute the stated values: 1.2 × 448.8 = 539 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 696: Flow and velocity (medium)
+
+A line carries 2.5 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
+
+- **A.** 1,122 gpm
+- **B.** 1,683 gpm
+- **C.** 898 gpm
+- **D.** 1,346 gpm
+
+**Answer: A. 1,122 gpm**
+
+gpm = cfs x 448.8. Substitute the stated values: 2.5 × 448.8 = 1,122 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 697: Flow and velocity (medium)
+
+A line carries 0.75 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
+
+- **A.** 269 gpm
+- **B.** 337 gpm
+- **C.** 404 gpm
+- **D.** 505 gpm
+
+**Answer: B. 337 gpm**
+
+gpm = cfs x 448.8. Substitute the stated values: 0.75 × 448.8 = 337 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 698: Flow and velocity (medium)
+
+Water flows 2 ft/s through a pipe with a cross-section area of 0.35 sq ft. What is the flow in cfs? Use velocity x area.
+
+- **A.** 1.050 cfs
+- **B.** 0.840 cfs
+- **C.** 0.560 cfs
+- **D.** 0.700 cfs
+
+**Answer: D. 0.700 cfs**
+
+Q = velocity x area. Substitute the stated values: 2 × 0.35 = 0.700 cfs. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 699: Flow and velocity (medium)
+
+Water flows 3 ft/s through a pipe with a cross-section area of 0.55 sq ft. What is the flow in cfs? Use velocity x area.
+
+- **A.** 1.980 cfs
+- **B.** 1.320 cfs
+- **C.** 1.650 cfs
+- **D.** 2.475 cfs
+
+**Answer: C. 1.650 cfs**
+
+Q = velocity x area. Substitute the stated values: 3 × 0.55 = 1.650 cfs. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 700: Flow and velocity (medium)
+
+A pipe section holds 1,200 gallons and empties in 8 minutes. What is the flow in gpm?
+
+- **A.** 150 gpm
+- **B.** 180 gpm
+- **C.** 225 gpm
+- **D.** 120 gpm
+
+**Answer: A. 150 gpm**
+
+Flow = gallons / minutes. Substitute the stated values: 1200 ÷ 8 = 150 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 701: Percentages, averages and rates (medium)
+
+What percent is 18 of 120? Use part / whole x 100.
+
+- **A.** 12.0 percent
+- **B.** 15.0 percent
+- **C.** 18.0 percent
+- **D.** 22.5 percent
+
+**Answer: B. 15.0 percent**
+
+Percent = part / whole x 100. Substitute the stated values: 18 ÷ 120 × 100 = 15.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 702: Percentages, averages and rates (medium)
+
+What percent is 45 of 300? Use part / whole x 100.
+
+- **A.** 15.0 percent
+- **B.** 22.5 percent
+- **C.** 18.0 percent
+- **D.** 12.0 percent
+
+**Answer: A. 15.0 percent**
+
+Percent = part / whole x 100. Substitute the stated values: 45 ÷ 300 × 100 = 15.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 703: Percentages, averages and rates (medium)
+
+What percent is 7 of 56? Use part / whole x 100.
+
+- **A.** 10.0 percent
+- **B.** 18.8 percent
+- **C.** 15.0 percent
+- **D.** 12.5 percent
+
+**Answer: D. 12.5 percent**
+
+Percent = part / whole x 100. Substitute the stated values: 7 ÷ 56 × 100 = 12.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 704: Percentages, averages and rates (medium)
+
+Three readings are 12, 14, 13. What is the average?
+
+- **A.** 19.5 units
+- **B.** 10.4 units
+- **C.** 13.0 units
+- **D.** 15.6 units
+
+**Answer: C. 13.0 units**
+
+Average = sum / count. Substitute the stated values: (12+14+13) ÷ 3 = 13.0 units. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 705: Percentages, averages and rates (medium)
+
+Three readings are 28, 32, 30. What is the average?
+
+- **A.** 36.0 units
+- **B.** 30.0 units
+- **C.** 45.0 units
+- **D.** 24.0 units
+
+**Answer: B. 30.0 units**
+
+Average = sum / count. Substitute the stated values: (28+32+30) ÷ 3 = 30.0 units. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 706: Percentages, averages and rates (medium)
+
+Three readings are 5, 9, 7. What is the average?
+
+- **A.** 5.6 units
+- **B.** 10.5 units
+- **C.** 8.4 units
+- **D.** 7.0 units
+
+**Answer: D. 7.0 units**
+
+Average = sum / count. Substitute the stated values: (5+9+7) ÷ 3 = 7.0 units. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 707: Percentages, averages and rates (medium)
+
+A crew cleans 6 manholes in 3 hours. What is the rate per hour?
+
+- **A.** 2.00 per hour
+- **B.** 3.00 per hour
+- **C.** 2.40 per hour
+- **D.** 1.60 per hour
+
+**Answer: A. 2.00 per hour**
+
+Rate = count / hours. Substitute the stated values: 6 ÷ 3 = 2.00 per hour. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 708: Percentages, averages and rates (medium)
+
+A crew cleans 10 manholes in 4 hours. What is the rate per hour?
+
+- **A.** 3.00 per hour
+- **B.** 3.75 per hour
+- **C.** 2.50 per hour
+- **D.** 2.00 per hour
+
+**Answer: C. 2.50 per hour**
+
+Rate = count / hours. Substitute the stated values: 10 ÷ 4 = 2.50 per hour. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 709: Percentages, averages and rates (medium)
+
+A crew completed 34 of 40 scheduled inspections. What percent is complete? Use done / scheduled x 100.
+
+- **A.** 68 percent
+- **B.** 128 percent
+- **C.** 102 percent
+- **D.** 85 percent
+
+**Answer: D. 85 percent**
+
+Percent = done / scheduled x 100. Substitute the stated values: 34 ÷ 40 × 100 = 85 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 710: Slope and grade (medium)
+
+A sewer drops 2 ft over 400 ft of length. What is the slope in percent? Use fall / run x 100.
+
+- **A.** 0.400 percent
+- **B.** 0.600 percent
+- **C.** 0.500 percent
+- **D.** 0.750 percent
+
+**Answer: C. 0.500 percent**
+
+Slope percent = fall / run x 100. Substitute the stated values: 2 ÷ 400 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 711: Slope and grade (medium)
+
+A sewer drops 1.5 ft over 300 ft of length. What is the slope in percent? Use fall / run x 100.
+
+- **A.** 0.750 percent
+- **B.** 0.500 percent
+- **C.** 0.400 percent
+- **D.** 0.600 percent
+
+**Answer: B. 0.500 percent**
+
+Slope percent = fall / run x 100. Substitute the stated values: 1.5 ÷ 300 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 712: Slope and grade (medium)
+
+A sewer drops 3.2 ft over 800 ft of length. What is the slope in percent? Use fall / run x 100.
+
+- **A.** 0.400 percent
+- **B.** 0.600 percent
+- **C.** 0.480 percent
+- **D.** 0.320 percent
+
+**Answer: A. 0.400 percent**
+
+Slope percent = fall / run x 100. Substitute the stated values: 3.2 ÷ 800 × 100 = 0.400 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 713: Slope and grade (medium)
+
+A line falls 4 ft over 500 ft. What is the slope in feet per 100 feet? Use fall / run x 100.
+
+- **A.** 1.200 ft/100 ft
+- **B.** 0.640 ft/100 ft
+- **C.** 0.960 ft/100 ft
+- **D.** 0.800 ft/100 ft
+
+**Answer: D. 0.800 ft/100 ft**
+
+Slope = fall / run x 100. Substitute the stated values: 4 ÷ 500 × 100 = 0.800 ft/100 ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 714: Slope and grade (medium)
+
+A line falls 2.5 ft over 250 ft. What is the slope in feet per 100 feet? Use fall / run x 100.
+
+- **A.** 1.200 ft/100 ft
+- **B.** 0.800 ft/100 ft
+- **C.** 1.000 ft/100 ft
+- **D.** 1.500 ft/100 ft
+
+**Answer: C. 1.000 ft/100 ft**
+
+Slope = fall / run x 100. Substitute the stated values: 2.5 ÷ 250 × 100 = 1.000 ft/100 ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 715: Spill calculations (medium)
+
+An overflow runs at 25 gpm for 45 minutes. What is the spill volume?
+
+- **A.** 1,350 gal
+- **B.** 1,125 gal
+- **C.** 900 gal
+- **D.** 70 gal
+
+**Answer: B. 1,125 gal**
+
+Volume = rate x time. Substitute the stated values: 25 × 45 = 1,125 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 716: Spill calculations (medium)
+
+An overflow runs at 60 gpm for 30 minutes. What is the spill volume?
+
+- **A.** 1,800 gal
+- **B.** 90 gal
+- **C.** 2,160 gal
+- **D.** 1,440 gal
+
+**Answer: A. 1,800 gal**
+
+Volume = rate x time. Substitute the stated values: 60 × 30 = 1,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 717: Spill calculations (medium)
+
+An overflow runs at 15 gpm for 120 minutes. What is the spill volume?
+
+- **A.** 1,440 gal
+- **B.** 1,800 gal
+- **C.** 2,160 gal
+- **D.** 135 gal
+
+**Answer: B. 1,800 gal**
+
+Volume = rate x time. Substitute the stated values: 15 × 120 = 1,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 718: Spill calculations (medium)
+
+A spill is estimated at 500 gph for 3 hours. What is the total spill volume?
+
+- **A.** 1,500 gal
+- **B.** 503 gal
+- **C.** 1,200 gal
+- **D.** 1,800 gal
+
+**Answer: A. 1,500 gal**
+
+Volume = rate x time. Substitute the stated values: 500 × 3 = 1,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 719: Spill calculations (medium)
+
+A spill is estimated at 1200 gph for 2 hours. What is the total spill volume?
+
+- **A.** 2,880 gal
+- **B.** 1,920 gal
+- **C.** 1,202 gal
+- **D.** 2,400 gal
+
+**Answer: D. 2,400 gal**
+
+Volume = rate x time. Substitute the stated values: 1200 × 2 = 2,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 720: Spill calculations (medium)
+
+A spill filled a containment 10 ft by 8 ft to a depth of 0.5 ft. How many gallons were contained? Use L x W x depth x 7.48.
+
+- **A.** 448.8 gal
+- **B.** 359.0 gal
+- **C.** 299.2 gal
+- **D.** 239.4 gal
+
+**Answer: C. 299.2 gal**
+
+Volume = L x W x depth x 7.48. Substitute the stated values: 10 × 8 × 0.5 × 7.48 = 299.2 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 721: Unit conversions (medium)
+
+How many gallons are in 25 cubic feet? Use 7.48 gallons per cubic foot.
+
+- **A.** 280.5 gal
+- **B.** 149.6 gal
+- **C.** 224.4 gal
+- **D.** 187.0 gal
+
+**Answer: D. 187.0 gal**
+
+Gallons = cubic feet x 7.48. Substitute the stated values: 25 × 7.48 = 187.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 722: Unit conversions (medium)
+
+How many cubic feet are in 900 gallons? Use 7.48 gallons per cubic foot.
+
+- **A.** 144.4 cu ft
+- **B.** 120.3 cu ft
+- **C.** 180.5 cu ft
+- **D.** 96.3 cu ft
+
+**Answer: B. 120.3 cu ft**
+
+Cubic feet = gallons / 7.48. Substitute the stated values: 900 ÷ 7.48 = 120.3 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 723: Unit conversions (medium)
+
+Convert 2.0 MGD to gallons per minute. Use 1,000,000 gal/MG and 1,440 min/day.
+
+- **A.** 1,389 gpm
+- **B.** 2,083 gpm
+- **C.** 1,667 gpm
+- **D.** 1,111 gpm
+
+**Answer: A. 1,389 gpm**
+
+gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 2.0 × 1000000 ÷ 1440 = 1,389 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 724: Unit conversions (medium)
+
+How many feet are in 3.5 miles? Use 5,280 feet per mile.
+
+- **A.** 22,176 ft
+- **B.** 14,784 ft
+- **C.** 18,480 ft
+- **D.** 27,720 ft
+
+**Answer: C. 18,480 ft**
+
+Feet = miles x 5,280. Substitute the stated values: 3.5 × 5280 = 18,480 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 725: Unit conversions (medium)
+
+How many minutes are in 2.5 hours?
+
+- **A.** 63 min
+- **B.** 120 min
+- **C.** 180 min
+- **D.** 150 min
+
+**Answer: D. 150 min**
+
+Minutes = hours x 60. Substitute the stated values: 2.5 × 60 = 150 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 726: Unit conversions (medium)
+
+A pipe is 18 inches in diameter. What is that in feet? Use inches / 12.
+
+- **A.** 1.50 ft
+- **B.** 1.20 ft
+- **C.** 1.80 ft
+- **D.** 2.25 ft
+
+**Answer: A. 1.50 ft**
+
+Feet = inches / 12. Substitute the stated values: 18 ÷ 12 = 1.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 727: Slope, flow, volume and travel time (medium)
+
+Water moves at 2 ft/s through a 500 ft segment. How many seconds for it to travel the length? Use length / velocity.
+
+- **A.** 300 sec
+- **B.** 250 sec
+- **C.** 375 sec
+- **D.** 200 sec
+
+**Answer: B. 250 sec**
+
+Travel time = length / velocity. Substitute the stated values: 500 ÷ 2 = 250 sec. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 728: Slope, flow, volume and travel time (medium)
+
+Water moves at 2.5 ft/s through a 800 ft segment. How many seconds for it to travel the length? Use length / velocity.
+
+- **A.** 256 sec
+- **B.** 384 sec
+- **C.** 320 sec
+- **D.** 480 sec
+
+**Answer: C. 320 sec**
+
+Travel time = length / velocity. Substitute the stated values: 800 ÷ 2.5 = 320 sec. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 729: Slope, flow, volume and travel time (medium)
+
+Water moves at 1.5 ft/s through a 300 ft segment. How many seconds for it to travel the length? Use length / velocity.
+
+- **A.** 300 sec
+- **B.** 240 sec
+- **C.** 160 sec
+- **D.** 200 sec
+
+**Answer: D. 200 sec**
+
+Travel time = length / velocity. Substitute the stated values: 300 ÷ 1.5 = 200 sec. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 730: Slope, flow, volume and travel time (medium)
+
+How many gallons are stored in 400 ft of 8-inch pipe flowing full? Use 0.0408 x diameter squared x length.
+
+- **A.** 835.6 gal
+- **B.** 1,253.4 gal
+- **C.** 1,044.5 gal
+- **D.** 1,566.7 gal
+
+**Answer: C. 1,044.5 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 400 = 1,044.5 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 731: Slope, flow, volume and travel time (medium)
+
+How many gallons are stored in 600 ft of 10-inch pipe flowing full? Use 0.0408 x diameter squared x length.
+
+- **A.** 3,672.0 gal
+- **B.** 2,448.0 gal
+- **C.** 2,937.6 gal
+- **D.** 1,958.4 gal
+
+**Answer: B. 2,448.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 10 × 10 × 600 = 2,448.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 732: Slope, flow, volume and travel time (medium)
+
+A segment falls 1.8 ft over 360 ft. What is the slope percent? Use fall / run x 100.
+
+- **A.** 0.500 percent
+- **B.** 0.400 percent
+- **C.** 0.600 percent
+- **D.** 0.750 percent
+
+**Answer: A. 0.500 percent**
+
+Slope percent = fall / run x 100. Substitute the stated values: 1.8 ÷ 360 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 733: Slope, flow, volume and travel time (medium)
+
+A segment falls 2.4 ft over 480 ft. What is the slope percent? Use fall / run x 100.
+
+- **A.** 0.400 percent
+- **B.** 0.500 percent
+- **C.** 0.600 percent
+- **D.** 0.750 percent
+
+**Answer: B. 0.500 percent**
+
+Slope percent = fall / run x 100. Substitute the stated values: 2.4 ÷ 480 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 734: Slope, flow, volume and travel time (medium)
+
+A jetter advances 300 ft in 10 minutes. What is the advance rate in feet per minute?
+
+- **A.** 310 ft/min
+- **B.** 36 ft/min
+- **C.** 30 ft/min
+- **D.** 24 ft/min
+
+**Answer: C. 30 ft/min**
+
+Rate = distance / time. Substitute the stated values: 300 ÷ 10 = 30 ft/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 735: Slope, flow, volume and travel time (medium)
+
+A crew cleans 2,400 ft of line in a 6-hour shift. What is the rate in feet per hour?
+
+- **A.** 400 ft/hr
+- **B.** 600 ft/hr
+- **C.** 480 ft/hr
+- **D.** 320 ft/hr
+
+**Answer: A. 400 ft/hr**
+
+Rate = feet / hours. Substitute the stated values: 2400 ÷ 6 = 400 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 736: Slope, flow, volume and travel time (medium)
+
+A wet well is 6 ft across and the level drops 4 ft when a pump runs. How many gallons were pumped? Use 0.785 x d^2 x drop x 7.48.
+
+- **A.** 1,015 gal
+- **B.** 676 gal
+- **C.** 1,268 gal
+- **D.** 846 gal
+
+**Answer: D. 846 gal**
+
+Gallons = 0.785 x d^2 x drop x 7.48. Substitute the stated values: 0.785 × 6 × 6 × 4 × 7.48 = 846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 737: Slope, flow, volume and travel time (medium)
+
+A pump moves 350 gpm and must empty 3,500 gallons. How many minutes will that take?
+
+- **A.** 12 min
+- **B.** 10 min
+- **C.** 15 min
+- **D.** 8 min
+
+**Answer: B. 10 min**
+
+Time = volume / rate. Substitute the stated values: 3500 ÷ 350 = 10 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 738: Slope, flow, volume and travel time (medium)
+
+A force main is 1,000 ft of 8-inch pipe. How many gallons does it hold full? Use 0.0408 x diameter squared x length.
+
+- **A.** 3,133 gal
+- **B.** 3,917 gal
+- **C.** 2,611 gal
+- **D.** 2,089 gal
+
+**Answer: C. 2,611 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 1000 = 2,611 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 739: Slope, flow, volume and travel time (medium)
+
+A segment is 450 ft and water travels it in 180 seconds. What is the velocity in ft/s?
+
+- **A.** 3.00 ft/s
+- **B.** 2.00 ft/s
+- **C.** 3.75 ft/s
+- **D.** 2.50 ft/s
+
+**Answer: D. 2.50 ft/s**
+
+Velocity = length / time. Substitute the stated values: 450 ÷ 180 = 2.50 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 740: Equipment calculations (medium)
+
+A jetter tank holds 1,500 gal and the pump uses 60 gpm. How many minutes of jetting before the tank is empty?
+
+- **A.** 25 min
+- **B.** 30 min
+- **C.** 38 min
+- **D.** 20 min
+
+**Answer: A. 25 min**
+
+Time = volume / rate. Substitute the stated values: 1500 ÷ 60 = 25 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 741: Equipment calculations (medium)
+
+A bypass pump moves 400 gpm. How many gallons in 45 minutes?
+
+- **A.** 14,400 gal
+- **B.** 445 gal
+- **C.** 21,600 gal
+- **D.** 18,000 gal
+
+**Answer: D. 18,000 gal**
+
+Volume = rate x time. Substitute the stated values: 400 × 45 = 18,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 742: Equipment calculations (medium)
+
+A gauge reads 90 psi. How many feet of head is that? Use 2.31 ft per psi.
+
+- **A.** 311.9 ft
+- **B.** 207.9 ft
+- **C.** 249.5 ft
+- **D.** 166.3 ft
+
+**Answer: B. 207.9 ft**
+
+Head = psi x 2.31. Substitute the stated values: 90 × 2.31 = 207.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 743: Equipment calculations (medium)
+
+A hose is rated for 2,500 psi and operated at 1,800 psi. What percent of the rating is in use? Use operating / rating x 100.
+
+- **A.** 72 percent
+- **B.** 108 percent
+- **C.** 58 percent
+- **D.** 86 percent
+
+**Answer: A. 72 percent**
+
+Percent = operating / rating x 100. Substitute the stated values: 1800 ÷ 2500 × 100 = 72 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 744: Equipment calculations (medium)
+
+A reel holds 800 ft of hose and 320 ft is deployed. What percent remains on the reel? Use (total - used) / total x 100.
+
+- **A.** 48 percent
+- **B.** 72 percent
+- **C.** 60 percent
+- **D.** 90 percent
+
+**Answer: C. 60 percent**
+
+Percent remaining = (total - used) / total x 100. Substitute the stated values: (800-320) ÷ 800 × 100 = 60 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 745: Equipment calculations (medium)
+
+A pump runs 6.5 hours and uses 1.2 gal of fuel per hour. How many gallons of fuel are used?
+
+- **A.** 7.8 gal
+- **B.** 6.2 gal
+- **C.** 7.7 gal
+- **D.** 9.4 gal
+
+**Answer: A. 7.8 gal**
+
+Fuel = hours x rate. Substitute the stated values: 6.5 × 1.2 = 7.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 746: Time, materials and records arithmetic (medium)
+
+A task used 3.5 hours of a crew of 4. How many labor-hours is that?
+
+- **A.** 7.5 labor-hr
+- **B.** 16.8 labor-hr
+- **C.** 11.2 labor-hr
+- **D.** 14.0 labor-hr
+
+**Answer: D. 14.0 labor-hr**
+
+Labor-hours = hours x crew size. Substitute the stated values: 3.5 × 4 = 14.0 labor-hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 747: Time, materials and records arithmetic (medium)
+
+A crew used 12 bags of material at 94 lb each. What is the total weight?
+
+- **A.** 1,354 lb
+- **B.** 1,128 lb
+- **C.** 106 lb
+- **D.** 902 lb
+
+**Answer: B. 1,128 lb**
+
+Total = bags x weight. Substitute the stated values: 12 × 94 = 1,128 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 748: Time, materials and records arithmetic (medium)
+
+A shift is 8 hours and 1.5 hours were on breaks. What percent of the shift was worked? Use (shift - breaks) / shift x 100.
+
+- **A.** 97.5 percent
+- **B.** 121.9 percent
+- **C.** 81.3 percent
+- **D.** 65.0 percent
+
+**Answer: C. 81.3 percent**
+
+Percent worked = (shift - breaks) / shift x 100. Substitute the stated values: (8-1.5) ÷ 8 × 100 = 81.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 749: Time, materials and records arithmetic (medium)
+
+A job is quoted at 20 labor-hours and 14 are done. What percent remains? Use (total - done) / total x 100.
+
+- **A.** 24 percent
+- **B.** 36 percent
+- **C.** 30 percent
+- **D.** 45 percent
+
+**Answer: C. 30 percent**
+
+Percent remaining = (total - done) / total x 100. Substitute the stated values: (20-14) ÷ 20 × 100 = 30 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 750: Time, materials and records arithmetic (medium)
+
+A truck traveled 48 miles and used 6 gallons of fuel. What is the fuel economy in miles per gallon?
+
+- **A.** 6.4 mpg
+- **B.** 12.0 mpg
+- **C.** 9.6 mpg
+- **D.** 8.0 mpg
+
+**Answer: D. 8.0 mpg**
+
+Economy = miles / gallons. Substitute the stated values: 48 ÷ 6 = 8.0 mpg. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.

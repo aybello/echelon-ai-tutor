@@ -1,6 +1,6 @@
-# California Water Distribution Operator, Grade D1 (State Water Board): 500-question review
+# California Water Distribution Operator, Grade D1 (State Water Board): 750-question review
 
-500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the D1 distribution exam (scaled from 100 to 500: disinfection 76, distribution system design and hydraulics 100, equipment operation, maintenance and inspections 100, drinking water regulations, management and safety 74, water mains and piping 100, water quality and water source 50). Only objectives marked for D1 are used. More questions were added at the end of the source files to reach this size. This is a local content package, not proof of a production import.
+750 original practice questions: 525 conceptual and 225 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the D1 distribution exam (disinfection, distribution system design and hydraulics, equipment operation, maintenance and inspections, drinking water regulations, management and safety, water mains and piping, and water quality and water source). Only objectives marked for D1 are used. More questions were added at the end of the source files to reach this size. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -4554,605 +4554,2880 @@ Why are routine samples collected at representative sites?
 
 Sampling representative sites ensures results reflect system-wide conditions rather than one isolated point.
 
-### 351: Chlorine demand, dosage and volume calculations (medium)
+### 351: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
+
+Why is free chlorine residual a better disinfectant than combined chlorine residual in a distribution system?
+
+- **A.** Free chlorine raises the pH of the treated water
+- **B.** Free chlorine inactivates pathogens faster at the same residual level
+- **C.** It feeds the pump
+- **D.** Free chlorine stays in the water for a longer total time in that setting
+
+**Answer: B. Free chlorine inactivates pathogens faster at the same residual level**
+
+Free available chlorine is a stronger, faster-acting disinfectant than combined (chloramine) residual at the same concentration.
+
+### 352: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
+
+A distribution operator reads 0.2 mg/L free chlorine at a far point and 1.0 mg/L at the entry point. What does the drop indicate?
+
+- **A.** The entry-point meter was reading higher than the true value in that setting
+- **B.** The pipe gained chlorine
+- **C.** Chlorine was consumed by demand as the water aged in the pipe
+- **D.** The far point received water from a second source
+
+**Answer: C. Chlorine was consumed by demand as the water aged in the pipe**
+
+Residual decays as water travels and ages because organics, biofilm and pipe-wall reactions exert ongoing demand.
+
+### 353: Purpose of disinfection, chlorine demand, residual and total chlorine (easy)
+
+What is meant by the chlorine residual at a sampling tap?
+
+- **A.** The chlorine still present and available after contact time
+- **B.** The total chlorine fed at the treatment entry point in that setting
+- **C.** The feed setpoint
+- **D.** The chlorine consumed by reactions in the water
+
+**Answer: A. The chlorine still present and available after contact time**
+
+Residual is the measured chlorine remaining in the water after demand has been satisfied; it is what protects water in the system.
+
+### 354: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
+
+Why does a system try to keep a detectable chlorine residual throughout the distribution network?
+
+- **A.** To warm the water
+- **B.** To raise the delivered pressure at each service in that setting for the system
+- **C.** To lower the hardness of the delivered water
+- **D.** To guard against regrowth and contamination as water moves to customers
+
+**Answer: D. To guard against regrowth and contamination as water moves to customers**
+
+A maintained residual provides continuing protection against microbial regrowth and intrusion while water is stored and conveyed.
+
+### 355: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
+
+An operator must raise the free chlorine residual at the far end of a long main. Which action is most direct?
+
+- **A.** Lower the system pressure during the night
+- **B.** Increase the chlorine dose fed at the source or add a booster feed
+- **C.** Flush the tank
+- **D.** Reduce the flow delivered to customers each day in that setting for the system
+
+**Answer: B. Increase the chlorine dose fed at the source or add a booster feed**
+
+Residual at a far point is raised by increasing the dose at the source or installing a booster chlorination point along the main.
+
+### 356: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
+
+Which substances in raw water typically exert the greatest chlorine demand?
+
+- **A.** Clear warm water
+- **B.** Dissolved calcium and magnesium hardness ions in that setting for the system
+- **C.** Organic matter, iron, manganese, hydrogen sulfide and ammonia
+- **D.** Dissolved oxygen and nitrogen gases
+
+**Answer: C. Organic matter, iron, manganese, hydrogen sulfide and ammonia**
+
+Reduced and organic species react with chlorine and consume it before a stable residual can form.
+
+### 357: Purpose of disinfection, chlorine demand, residual and total chlorine (easy)
+
+What is total chlorine residual?
+
+- **A.** The sum of free available chlorine and combined chlorine
+- **B.** Only the free chlorine not yet reacted
+- **C.** Only the combined chlorine bound to ammonia in that setting
+- **D.** The feed rate
+
+**Answer: A. The sum of free available chlorine and combined chlorine**
+
+Total chlorine equals free available chlorine plus combined chlorine; subtracting free from total gives combined.
+
+### 358: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
+
+An operator wants to confirm that a chlorine reading reflects disinfecting power. Which measurement is most useful?
+
+- **A.** The total dissolved solids of the sample
+- **B.** The pump speed
+- **C.** The free available chlorine residual
+- **D.** The water temperature at the tap
+
+**Answer: C. The free available chlorine residual**
+
+Free available chlorine is the fraction most responsible for disinfection, so it best reflects disinfecting capacity.
+
+### 359: Purpose of disinfection, chlorine demand, residual and total chlorine (hard)
+
+What happens to disinfection effectiveness as water temperature drops, other factors equal?
+
+- **A.** Disinfection speeds up and needs less contact time in that setting
+- **B.** Disinfection generally slows, so more contact time is needed
+- **C.** The chlorine demand falls to zero
+- **D.** The pump stops
+
+**Answer: B. Disinfection generally slows, so more contact time is needed**
+
+Lower temperatures slow disinfection kinetics, so colder water usually requires longer contact time for the same inactivation.
+
+### 360: Water main disinfection and dechlorination (medium)
+
+Before a new water main is returned to service after disinfection, which results are typically required?
+
+- **A.** A drop in the turbidity of the source reservoir
+- **B.** A new pump
+- **C.** A rise in the delivered pressure at the farthest hydrant in that setting
+- **D.** Satisfactory bacteriological samples after the chlorine is flushed out
+
+**Answer: D. Satisfactory bacteriological samples after the chlorine is flushed out**
+
+New mains are disinfected, flushed, then sampled; passing bacteriological results are needed before the main is placed in service.
+
+### 361: Water main disinfection and dechlorination (medium)
+
+Why must highly chlorinated water from main disinfection be dechlorinated before disposal to a storm drain or stream?
+
+- **A.** Concentrated chlorine is toxic to fish and other aquatic life
+- **B.** It would lower the pressure in the storm drain
+- **C.** It stains concrete
+- **D.** It would raise the temperature of the receiving stream in that setting
+
+**Answer: A. Concentrated chlorine is toxic to fish and other aquatic life**
+
+Super-chlorinated flush water must be neutralized because residual chlorine is harmful to aquatic organisms in receiving waters.
+
+### 362: Water main disinfection and dechlorination (medium)
+
+Which chemical is commonly used to dechlorinate flush water from main disinfection?
+
+- **A.** Table salt
+- **B.** Sodium thiosulfate or another reducing agent
+- **C.** Calcium hypochlorite at a higher dose in that setting
+- **D.** Hydrated lime to raise the pH
+
+**Answer: B. Sodium thiosulfate or another reducing agent**
+
+Reducing agents such as sodium thiosulfate, sodium sulfite or ascorbic acid neutralize residual chlorine in flush water.
+
+### 363: Water main disinfection and dechlorination (medium)
+
+During the continuous-feed method of main disinfection, what is a typical target?
+
+- **A.** A warm main
+- **B.** The lowest flow the pump can deliver
+- **C.** A measured chlorine concentration held for the required contact period
+- **D.** The highest pressure the main can safely hold in that setting for the system
+
+**Answer: C. A measured chlorine concentration held for the required contact period**
+
+Continuous-feed disinfection maintains a specified chlorine concentration throughout the main for a required contact time before flushing.
+
+### 364: Water main disinfection and dechlorination (medium)
+
+What should an operator do first if disinfected main water will be discharged near a storm drain?
+
+- **A.** Raise the chlorine dose to speed up the work in that setting for the system
+- **B.** Open all downstream customer services
+- **C.** Paint the curb
+- **D.** Plan neutralization and containment to protect the receiving water
+
+**Answer: D. Plan neutralization and containment to protect the receiving water**
+
+The operator plans dechlorination and erosion/containment controls so the discharge does not harm the receiving environment.
+
+### 365: Water main disinfection and dechlorination (medium)
+
+Why flush a disinfected main thoroughly before bacteriological sampling?
+
+- **A.** To raise the pressure at the sample tap in that setting for the system
+- **B.** To fill the tank
+- **C.** To warm the water in the main
+- **D.** To clear the high chlorine so the sample reflects service conditions
+
+**Answer: D. To clear the high chlorine so the sample reflects service conditions**
+
+Flushing removes the super-chlorinated water so the bacteriological sample represents normal in-service water quality.
+
+### 366: Well disinfection: contamination sources, depth, volume and dose (medium)
+
+What is the main purpose of disinfecting a new or repaired well before it is placed in service?
+
+- **A.** To increase the yield the well can produce
+- **B.** To inactivate organisms introduced during construction or repair
+- **C.** To lower the static water level in the aquifer in that setting for the system
+- **D.** To cool the pump
+
+**Answer: B. To inactivate organisms introduced during construction or repair**
+
+Well disinfection kills microorganisms introduced by drilling, construction materials or repair work before the well serves water.
+
+### 367: Well disinfection: contamination sources, depth, volume and dose (medium)
+
+Which is a common source of contamination at a wellhead?
+
+- **A.** High pressure in the distribution main nearby
+- **B.** Dissolved minerals naturally present deep in the aquifer in that setting
+- **C.** Surface water or runoff entering around a poor sanitary seal
+- **D.** A locked hatch
+
+**Answer: C. Surface water or runoff entering around a poor sanitary seal**
+
+A failed or missing sanitary seal lets surface runoff and debris enter the well, a frequent contamination pathway.
+
+### 368: Well disinfection: contamination sources, depth, volume and dose (medium)
+
+Why is the casing volume needed when disinfecting a well?
+
+- **A.** To compute how much chlorine gives the target dose in that water volume
+- **B.** To size the lid
+- **C.** To find the pressure rating of the well casing steel in that setting for the system
+- **D.** To set the retail rate charged to customers
+
+**Answer: A. To compute how much chlorine gives the target dose in that water volume**
+
+The water volume in the casing (and gravel pack) determines the amount of chlorine required to reach the target concentration.
+
+### 369: Well disinfection: contamination sources, depth, volume and dose (medium)
+
+After chlorinating a well, why is the chlorinated water usually circulated or surged in the casing?
+
+- **A.** To lower the chlorine demand of the aquifer
+- **B.** To distribute the disinfectant over all wetted surfaces
+- **C.** To raise the yield the well can deliver later in that setting
+- **D.** To warm the casing
+
+**Answer: B. To distribute the disinfectant over all wetted surfaces**
+
+Surging and circulating spread the chlorine across the casing, screen and gravel pack so all surfaces are contacted.
+
+### 370: Well disinfection: contamination sources, depth, volume and dose (medium)
+
+What protects a well from surface contamination at the ground surface?
+
+- **A.** A warm pump house
+- **B.** A higher pump horsepower on the column in that setting
+- **C.** A sanitary seal and a graded, sloped-away well pad
+- **D.** A larger distribution storage tank
+
+**Answer: C. A sanitary seal and a graded, sloped-away well pad**
+
+A sanitary seal plus a concrete pad sloped away from the casing keeps surface water and contaminants out of the well.
+
+### 371: Well disinfection: contamination sources, depth, volume and dose (medium)
+
+What is a reason to retest a well that failed its first bacteriological sample after disinfection?
+
+- **A.** To confirm the result and check that re-disinfection worked
+- **B.** To lower the aquifer static level
+- **C.** To raise the pump discharge pressure in that setting for the system
+- **D.** To cool the motor
+
+**Answer: A. To confirm the result and check that re-disinfection worked**
+
+A failed sample is investigated, the well re-disinfected if needed, and resampled to confirm the problem is corrected.
+
+### 372: Storage reservoir disinfection and contamination sources (medium)
+
+Why are storage reservoirs and tanks periodically inspected and disinfected?
+
+- **A.** To raise the chlorine demand of the stored water
+- **B.** To increase the pressure the tank delivers to town in that setting
+- **C.** To repaint the roof
+- **D.** To remove sediment and biofilm and prevent water-quality problems
+
+**Answer: D. To remove sediment and biofilm and prevent water-quality problems**
+
+Tanks accumulate sediment and biofilm that can degrade water quality, so periodic cleaning and disinfection are performed.
+
+### 373: Storage reservoir disinfection and contamination sources (medium)
+
+Which opening is a common contamination pathway into a covered storage tank?
+
+- **A.** A calibrated level transmitter line
+- **B.** A properly seated and gasketed inlet valve in that setting for the system
+- **C.** A locked door
+- **D.** An unscreened vent or overflow that lets in insects or birds
+
+**Answer: D. An unscreened vent or overflow that lets in insects or birds**
+
+Vents and overflows without proper screening are classic entry points for insects, birds and debris.
+
+### 374: Storage reservoir disinfection and contamination sources (medium)
+
+After a tank is drained, cleaned and disinfected, what confirms it is ready to return to service?
+
+- **A.** Satisfactory bacteriological samples after refilling and flushing
+- **B.** A fresh coat of paint
+- **C.** A rise in the delivered system pressure in that setting for the system
+- **D.** A drop in the raw-water turbidity
+
+**Answer: A. Satisfactory bacteriological samples after refilling and flushing**
+
+As with mains, passing bacteriological results after disinfection and flushing confirm a tank is safe to place in service.
+
+### 375: Storage reservoir disinfection and contamination sources (easy)
+
+Why should a tank hatch be locked and gasketed?
+
+- **A.** To increase the overflow rate
+- **B.** To keep out contamination and deter tampering
+- **C.** To raise the water level in the tank in that setting
+- **D.** To cool the water
+
+**Answer: B. To keep out contamination and deter tampering**
+
+A secured, gasketed hatch prevents contaminant entry and unauthorized access to finished water storage.
+
+### 376: Storage reservoir disinfection and contamination sources (medium)
+
+Which practice reduces sediment buildup that can shield organisms in a storage tank?
+
+- **A.** Increasing the delivered pressure to town
+- **B.** Raising the overflow elevation of the tank in that setting
+- **C.** Routine cleaning and controlling inflow turbidity
+- **D.** Painting the shell
+
+**Answer: C. Routine cleaning and controlling inflow turbidity**
+
+Keeping incoming turbidity low and cleaning on a schedule limits sediment that can harbor and shield microorganisms.
+
+### 377: Coliform group, pathogens and test results (medium)
+
+Why is the coliform group used as an indicator in drinking water testing?
+
+- **A.** Its presence signals that disease organisms could also be present
+- **B.** They color the water
+- **C.** Coliforms raise the turbidity of the finished water
+- **D.** Coliform bacteria are the main cause of waterborne disease in that setting
+
+**Answer: A. Its presence signals that disease organisms could also be present**
+
+Total coliforms are indicator organisms; their presence flags conditions under which pathogens may enter, prompting action.
+
+### 378: Coliform group, pathogens and test results (medium)
+
+A routine distribution sample is total coliform positive. What is a typical next step?
+
+- **A.** Immediately raise the delivered system pressure in that setting
+- **B.** Lower the chlorine dose at the source
+- **C.** Repaint the tank
+- **D.** Collect repeat samples to confirm and locate the problem
+
+**Answer: D. Collect repeat samples to confirm and locate the problem**
+
+A positive triggers repeat/confirmation sampling and investigation to find and correct the source of contamination.
+
+### 379: Coliform group, pathogens and test results (hard)
+
+What does a positive result for E. coli in a drinking water sample indicate?
+
+- **A.** A normal result for chlorinated water
+- **B.** Likely fecal contamination and an acute health risk
+- **C.** A harmless mineral reaction in the sample bottle in that setting
+- **D.** A warm sample
+
+**Answer: B. Likely fecal contamination and an acute health risk**
+
+E. coli indicates fecal contamination and is treated as an acute risk requiring prompt notification and corrective action.
+
+### 380: Coliform group, pathogens and test results (medium)
+
+Why collect distribution coliform samples from representative sites on a schedule?
+
+- **A.** So those sites can be billed at a higher rate in that setting
+- **B.** So the pumps run at a lower speed
+- **C.** So results reflect conditions throughout the whole system
+- **D.** To warm the pipe
+
+**Answer: C. So results reflect conditions throughout the whole system**
+
+A written sample siting plan with representative points lets results characterize water quality across the system over time.
+
+### 381: Coliform group, pathogens and test results (medium)
+
+What is the difference between total coliforms and fecal coliforms as indicators?
+
+- **A.** They are identical
+- **B.** Fecal coliforms more specifically indicate fecal contamination
+- **C.** Fecal coliforms are harmless soil bacteria
+- **D.** Total coliforms only occur after chlorination in that setting for the system
+
+**Answer: B. Fecal coliforms more specifically indicate fecal contamination**
+
+Total coliforms are a broad indicator group; fecal coliforms (and E. coli) point more specifically to fecal contamination.
+
+### 382: Turbidity, pH and nitrate (easy)
+
+What does turbidity measure in water?
+
+- **A.** The hardness from calcium and magnesium
+- **B.** The water color
+- **C.** The amount of dissolved chlorine present in that setting
+- **D.** The cloudiness caused by suspended particles
+
+**Answer: D. The cloudiness caused by suspended particles**
+
+Turbidity is the optical cloudiness from suspended matter; it can shield organisms and interfere with disinfection.
+
+### 383: Turbidity, pH and nitrate (medium)
+
+Why is high turbidity a disinfection concern?
+
+- **A.** Particles can shield microorganisms from the disinfectant
+- **B.** It looks clear
+- **C.** Particles raise the free chlorine residual in that setting
+- **D.** Particles increase the delivered pressure
+
+**Answer: A. Particles can shield microorganisms from the disinfectant**
+
+Suspended particles can physically shield pathogens, reducing disinfection effectiveness and masking problems.
+
+### 384: Turbidity, pH and nitrate (hard)
+
+What is the health concern associated with nitrate in drinking water?
+
+- **A.** It increases the chlorine residual
+- **B.** It adds color
+- **C.** It can cause methemoglobinemia in infants
+- **D.** It raises the hardness that scales pipes in that setting
+
+**Answer: C. It can cause methemoglobinemia in infants**
+
+Nitrate above the MCL is linked to methemoglobinemia (blue-baby syndrome) in infants, a recognized acute concern.
+
+### 385: Turbidity, pH and nitrate (hard)
+
+How does pH affect free chlorine disinfection?
+
+- **A.** Higher pH speeds disinfection by chlorine in that setting for the system
+- **B.** pH sets the color
+- **C.** pH has no effect on chlorine species
+- **D.** Lower pH favors the more effective hypochlorous acid form
+
+**Answer: D. Lower pH favors the more effective hypochlorous acid form**
+
+As pH drops, more chlorine exists as hypochlorous acid (HOCl), the stronger disinfecting species; higher pH shifts it to hypochlorite.
+
+### 386: Turbidity, pH and nitrate (medium)
+
+A distribution tap shows rising turbidity after a nearby main break repair. What is the likely cause?
+
+- **A.** A sudden drop in the chlorine demand in that setting
+- **B.** Sediment and debris disturbed during the repair
+- **C.** An increase in delivered pressure
+- **D.** A cold snap
+
+**Answer: B. Sediment and debris disturbed during the repair**
+
+Repairs disturb pipe sediment and can introduce debris, temporarily raising turbidity until the line is flushed clean.
+
+### 387: Turbidity, pH and nitrate (medium)
+
+Why might an operator track pH in the distribution system?
+
+- **A.** Because pH measures suspended solids
+- **B.** Because it sets color
+- **C.** Because pH affects corrosion and disinfection effectiveness
+- **D.** Because pH sets the delivered flow rate in that setting for the system
+
+**Answer: C. Because pH affects corrosion and disinfection effectiveness**
+
+pH influences both corrosion control (lead/copper) and the balance of chlorine species, so it is routinely monitored.
+
+### 388: Unidirectional flushing (medium)
+
+What is the goal of unidirectional flushing?
+
+- **A.** To scour mains at high velocity by controlling valve sequencing
+- **B.** To raise the static pressure across the whole town in that setting
+- **C.** To lower the chlorine residual to zero
+- **D.** To fill the tank
+
+**Answer: A. To scour mains at high velocity by controlling valve sequencing**
+
+Unidirectional flushing isolates segments with valves so water moves one way at scouring velocity, cleaning the main efficiently.
+
+### 389: Unidirectional flushing (medium)
+
+Why does unidirectional flushing use more valve operations than conventional flushing?
+
+- **A.** To save paint
+- **B.** To keep the delivered pressure as high as possible in that setting for the system
+- **C.** To direct flow one way and reach scouring velocity in each segment
+- **D.** To avoid opening any hydrants at all
+
+**Answer: C. To direct flow one way and reach scouring velocity in each segment**
+
+Closing and opening valves in sequence forces single-direction, high-velocity flow through each isolated segment.
+
+### 390: Unidirectional flushing (medium)
+
+What indicates a main-flushing program is working?
+
+- **A.** Improved clarity and residual with less customer color complaints
+- **B.** A higher chlorine demand at the source
+- **C.** A warmer main
+- **D.** A permanent rise in delivered pressure in that setting for the system
+
+**Answer: A. Improved clarity and residual with less customer color complaints**
+
+Effective flushing shows up as better clarity, more stable residual and fewer discoloration complaints from customers.
+
+### 391: Hydrologic cycle, well depth and sanitary survey (easy)
+
+In the hydrologic cycle, where does groundwater originate?
+
+- **A.** Chlorine added during treatment
+- **B.** The storage tank
+- **C.** Water condensing inside the distribution mains in that setting
+- **D.** Precipitation that infiltrates and percolates into aquifers
+
+**Answer: D. Precipitation that infiltrates and percolates into aquifers**
+
+Groundwater forms when precipitation infiltrates the surface and percolates down to saturate aquifer formations.
+
+### 392: Hydrologic cycle, well depth and sanitary survey (medium)
+
+What is the purpose of a sanitary survey of a water system?
+
+- **A.** To paint the tank
+- **B.** To evaluate sources, facilities and operations for contamination risks
+- **C.** To set the monthly rate charged to each customer in that setting for the system
+- **D.** To measure the delivered water pressure only
+
+**Answer: B. To evaluate sources, facilities and operations for contamination risks**
+
+A sanitary survey is an on-site review of sources, facilities, equipment, operation and maintenance for sanitary defects and risks.
+
+### 393: Hydrologic cycle, well depth and sanitary survey (medium)
+
+Why is the depth and construction of a well relevant to water quality?
+
+- **A.** Deeper wells deliver warmer water to the town in that setting for the system
+- **B.** Deeper, well-sealed wells are better protected from surface contamination
+- **C.** Depth sets the color
+- **D.** Shallow wells carry higher delivered pressure
+
+**Answer: B. Deeper, well-sealed wells are better protected from surface contamination**
+
+Proper depth and casing/seal construction isolate the producing zone from shallow, more easily contaminated water.
+
+### 394: Hydrologic cycle, well depth and sanitary survey (hard)
+
+A groundwater source shows sudden turbidity spikes after rain. What does this suggest?
+
+- **A.** The source may be under the influence of surface water
+- **B.** The aquifer gained dissolved minerals in that setting for the system
+- **C.** The delivered pressure increased
+- **D.** The well got colder
+
+**Answer: A. The source may be under the influence of surface water**
+
+Rapid turbidity or microbial responses to rainfall suggest groundwater under the direct influence of surface water (GWUDI).
+
+### 395: Hydrologic cycle, well depth and sanitary survey (medium)
+
+Why keep a wellhead area free of chemicals, fuel and debris?
+
+- **A.** To cool the pad
+- **B.** To raise the yield the well can produce in that setting
+- **C.** To prevent contaminants from reaching the water source
+- **D.** To increase delivered pressure
+
+**Answer: C. To prevent contaminants from reaching the water source**
+
+A clean, protected wellhead area reduces the chance that spills or debris contaminate the source through the well.
+
+### 396: Backflow conditions and cross-connections (medium)
+
+What is a cross-connection in a water system?
+
+- **A.** A joint between two sections of the same clean main in that setting for the system
+- **B.** A valve that isolates a pressure zone
+- **C.** A meter box
+- **D.** A point where the potable supply can connect to a nonpotable source
+
+**Answer: D. A point where the potable supply can connect to a nonpotable source**
+
+A cross-connection is any actual or potential link between the potable system and a source of contamination or pollution.
+
+### 397: Backflow conditions and cross-connections (medium)
+
+What condition causes backsiphonage in a distribution system?
+
+- **A.** A closed hydrant
+- **B.** A negative or reduced pressure that draws water backward
+- **C.** A steady normal pressure during the day
+- **D.** A pressure higher than the supply that pushes water back
+
+**Answer: B. A negative or reduced pressure that draws water backward**
+
+Backsiphonage results from negative pressure (for example during a main break or heavy draw) that siphons water backward.
+
+### 398: Backflow conditions and cross-connections (medium)
+
+What condition causes backpressure backflow?
+
+- **A.** A vacuum that pulls water back toward the main in that setting
+- **B.** Normal daytime demand on the system
+- **C.** A locked valve
+- **D.** A downstream pressure that exceeds the supply pressure
+
+**Answer: D. A downstream pressure that exceeds the supply pressure**
+
+Backpressure backflow occurs when a downstream source (pump, boiler, elevation) raises pressure above the supply, reversing flow.
+
+### 399: Backflow conditions and cross-connections (medium)
+
+Which situation is a high-hazard cross-connection concern?
+
+- **A.** A potable line connected to a system containing toxic chemicals
+- **B.** A residential hose bibb used to fill a clean bucket in that setting
+- **C.** A metered service feeding a single home
+- **D.** A clean hydrant
+
+**Answer: A. A potable line connected to a system containing toxic chemicals**
+
+Connections to toxic or health-hazard sources are high-hazard and require the strongest backflow protection.
+
+### 400: Backflow conditions and cross-connections (medium)
+
+Why is an air gap considered reliable backflow protection?
+
+- **A.** It is cheap
+- **B.** It adds chlorine to the passing water
+- **C.** A physical separation not defeated by pressure changes
+- **D.** It raises the delivered pressure at the tap in that setting
+
+**Answer: C. A physical separation not defeated by pressure changes**
+
+An adequate air gap is a physical vertical separation that no pressure condition can defeat, making it very reliable.
+
+### 401: Backflow prevention methods and hazards (hard)
+
+Which assembly protects against both backsiphonage and backpressure for high hazards?
+
+- **A.** A simple single check valve on the service in that setting
+- **B.** A pressure gauge at the meter
+- **C.** A hose bibb
+- **D.** A reduced-pressure principle backflow assembly
+
+**Answer: D. A reduced-pressure principle backflow assembly**
+
+The reduced-pressure principle (RP) assembly protects against both backflow directions and is used for high-hazard connections.
+
+### 402: Backflow prevention methods and hazards (medium)
+
+Why must backflow assemblies be tested periodically?
+
+- **A.** To raise the delivered pressure downstream in that setting for the system
+- **B.** To lower the chlorine demand of the line
+- **C.** To confirm the check valves and relief still function correctly
+- **D.** To clean the box
+
+**Answer: C. To confirm the check valves and relief still function correctly**
+
+Internal checks and relief valves wear or foul, so certified periodic testing verifies the assembly still prevents backflow.
+
+### 403: Backflow prevention methods and hazards (medium)
+
+Where should a backflow assembly generally be installed relative to the hazard?
+
+- **A.** As close as practical to the hazard, protecting the potable side
+- **B.** In the tank
+- **C.** At the farthest point from the hazard in the yard in that setting
+- **D.** Inside the contaminated vessel itself
+
+**Answer: A. As close as practical to the hazard, protecting the potable side**
+
+Assemblies are placed near the hazard so the protected potable piping between the main and the device is minimized.
+
+### 404: Backflow prevention methods and hazards (hard)
+
+What is a hazard of an atmospheric vacuum breaker if installed incorrectly?
+
+- **A.** It raises the delivered flow too high in that setting for the system
+- **B.** It will not protect under continuous pressure or backpressure
+- **C.** It is heavy
+- **D.** It adds chlorine to the service
+
+**Answer: B. It will not protect under continuous pressure or backpressure**
+
+Atmospheric vacuum breakers must not be under continuous pressure and offer no backpressure protection, limiting where they apply.
+
+### 405: Service connections and tapping a main (medium)
+
+When tapping a pressurized main for a new service, what does a tapping sleeve and valve allow?
+
+- **A.** Painting the pipe
+- **B.** Raising the pressure in the whole pressure zone in that setting
+- **C.** Making the connection without shutting down the main
+- **D.** Lowering the chlorine residual downstream
+
+**Answer: C. Making the connection without shutting down the main**
+
+A tapping sleeve and valve let a crew drill and connect to a live main so customers stay in service during the tap.
+
+### 406: Service connections and tapping a main (medium)
+
+Why is corporation stop used at a service tap?
+
+- **A.** It raises the delivered system pressure
+- **B.** It colors the pipe
+- **C.** It measures the customer water use for billing in that setting
+- **D.** It connects the service line to the main and can isolate it
+
+**Answer: D. It connects the service line to the main and can isolate it**
+
+The corporation stop is the valve/fitting at the main that starts the service line and allows it to be shut off at the main.
+
+### 407: Service connections and tapping a main (medium)
+
+What is the role of the curb stop on a service line?
+
+- **A.** To shut off water to an individual customer at the property
+- **B.** To meter the water for monthly billing in that setting for the system
+- **C.** To add chlorine to the service
+- **D.** To vent air
+
+**Answer: A. To shut off water to an individual customer at the property**
+
+The curb stop lets the utility turn a single service on or off, usually near the property line, without affecting others.
+
+### 408: System layout and pressure-elevation relationships (medium)
+
+How does ground elevation affect pressure in a gravity distribution system?
+
+- **A.** Elevation has no effect on static pressure in that setting for the system
+- **B.** Lower elevations see higher pressure; higher elevations see lower
+- **C.** Higher elevations see the higher pressure
+- **D.** Only flow sets it
+
+**Answer: B. Lower elevations see higher pressure; higher elevations see lower**
+
+In a system fed from a tank, static pressure rises with the elevation difference below the water surface, so low points read higher.
+
+### 409: System layout and pressure-elevation relationships (medium)
+
+Why are pressure zones used in hilly service areas?
+
+- **A.** To save paint
+- **B.** To raise the chlorine demand at high points
+- **C.** To keep pressures within an acceptable range across elevations
+- **D.** To reduce the number of valves needed in town in that setting for the system
+
+**Answer: C. To keep pressures within an acceptable range across elevations**
+
+Separate pressure zones (with tanks, PRVs or booster pumps) keep delivered pressure acceptable despite large elevation changes.
+
+### 410: System layout and pressure-elevation relationships (medium)
+
+What is the benefit of a looped (gridded) main layout over a dead-end layout?
+
+- **A.** It is warmer
+- **B.** It uses fewer valves and costs less to build in that setting for the system
+- **C.** It raises the chlorine demand everywhere
+- **D.** Water reaches points from more than one direction, improving reliability
+
+**Answer: D. Water reaches points from more than one direction, improving reliability**
+
+Looping supplies each node from multiple paths, improving reliability, flow for fire service and water quality versus dead ends.
+
+### 411: System layout and pressure-elevation relationships (medium)
+
+Why are dead-end mains more prone to water-quality complaints?
+
+- **A.** High flow scours them continuously
+- **B.** Low flow lets water age and residual decline there
+- **C.** They carry the highest pressure in town in that setting
+- **D.** They are painted
+
+**Answer: B. Low flow lets water age and residual decline there**
+
+Dead ends have little turnover, so water ages, residual drops and sediment settles, prompting color and taste complaints.
+
+### 412: Pressure, elevation, flow and storage (medium)
+
+Roughly how much pressure does a 100-foot column of water exert at its base?
+
+- **A.** About 43 psi
+- **B.** About 231 psi
+- **C.** About 12 psi
+- **D.** About 100 psi
+
+**Answer: A. About 43 psi**
+
+Each foot of water equals about 0.433 psi, so 100 feet is roughly 43 psi at the base.
+
+### 413: Pressure, elevation, flow and storage (medium)
+
+What is the approximate height of water that produces 1 psi of pressure?
+
+- **A.** About 0.433 feet
+- **B.** About 2.31 feet
+- **C.** About 10 feet
+- **D.** About 14.7 feet
+
+**Answer: B. About 2.31 feet**
+
+One psi corresponds to about 2.31 feet of water column (the inverse of 0.433 psi per foot).
+
+### 414: Pressure, elevation, flow and storage (medium)
+
+Why does distribution storage help a system meet peak demand?
+
+- **A.** Stored water supplements supply when demand exceeds source output
+- **B.** Storage raises the chlorine dose at the source
+- **C.** Storage warms water
+- **D.** Storage lowers the elevation of the service area in that setting for the system
+
+**Answer: A. Stored water supplements supply when demand exceeds source output**
+
+Tanks store water during low demand and release it during peaks and fire flows, letting smaller sources meet high demands.
+
+### 415: Pressure, elevation, flow and storage (medium)
+
+What generally happens to pressure at a tap as flow through the pipe increases?
+
+- **A.** Pressure stays exactly constant
+- **B.** Pressure doubles
+- **C.** Pressure drops because of increasing friction losses
+- **D.** Pressure rises with higher flow in that setting for the system
+
+**Answer: C. Pressure drops because of increasing friction losses**
+
+Friction loss increases with flow, so the dynamic (flowing) pressure at a point falls as the flow rate rises.
+
+### 416: Pressure, elevation, flow and storage (medium)
+
+Why is adequate pressure maintained throughout a distribution system?
+
+- **A.** To raise the hardness of the delivered water in that setting for the system
+- **B.** To warm pipes
+- **C.** To increase the chlorine demand of the mains
+- **D.** To ensure delivery, fire flow and protection against intrusion
+
+**Answer: D. To ensure delivery, fire flow and protection against intrusion**
+
+Minimum pressures ensure customer service and fire flow and help keep contaminants from intruding through leaks.
+
+### 417: Water hammer (medium)
+
+What causes water hammer in a pipeline?
+
+- **A.** A slow, steady rise in system demand in that setting for the system
+- **B.** A sudden change in flow velocity, such as a fast valve closure
+- **C.** A painted valve
+- **D.** A constant pressure held overnight
+
+**Answer: B. A sudden change in flow velocity, such as a fast valve closure**
+
+Water hammer is a pressure surge created when moving water is suddenly stopped or started, as with rapid valve operation.
+
+### 418: Water hammer (medium)
+
+Which practice reduces water hammer when operating valves?
+
+- **A.** Open and close valves slowly
+- **B.** Leave valves partly open at all times
+- **C.** Paint the stems
+- **D.** Close valves as fast as possible
+
+**Answer: A. Open and close valves slowly**
+
+Operating valves slowly lets velocity change gradually, limiting the pressure surge that damages pipe and fittings.
+
+### 419: Water hammer (medium)
+
+What can repeated severe water hammer do to a distribution main?
+
+- **A.** Raise the chlorine residual at the tap
+- **B.** Clean the pipe
+- **C.** Lower the elevation of the service area in that setting
+- **D.** Loosen joints or rupture pipe and fittings
+
+**Answer: D. Loosen joints or rupture pipe and fittings**
+
+Surge pressures can exceed pipe ratings, loosening joints, cracking pipe and damaging valves and appurtenances over time.
+
+### 420: Water hammer (hard)
+
+Why can starting a pump against an empty discharge line cause surges?
+
+- **A.** It warms the pump
+- **B.** It lowers the delivered pressure permanently in that setting
+- **C.** Rapid acceleration of water produces pressure transients
+- **D.** It raises the chlorine demand of the water
+
+**Answer: C. Rapid acceleration of water produces pressure transients**
+
+Quickly accelerating a column of water generates transient surges; controlled pump starts and valves mitigate them.
+
+### 421: Static and dynamic pressure (easy)
+
+What does static pressure in a water main describe?
+
+- **A.** The pressure measured while water is flowing in that setting
+- **B.** The pressure present when no water is flowing in the pipe
+- **C.** The tank color
+- **D.** The pressure lost to pipe friction
+
+**Answer: B. The pressure present when no water is flowing in the pipe**
+
+Static pressure is measured under no-flow conditions; it reflects elevation differences without friction losses.
+
+### 422: Static and dynamic pressure (medium)
+
+What is dynamic (residual) pressure during a flow test?
+
+- **A.** The paint thickness
+- **B.** The pressure with every valve closed in that setting
+- **C.** The pressure remaining while water is flowing
+- **D.** The elevation head of the tank only
+
+**Answer: C. The pressure remaining while water is flowing**
+
+Dynamic or residual pressure is the pressure that remains in the main while water flows, lower than static due to friction.
+
+### 423: Static and dynamic pressure (medium)
+
+Why is dynamic pressure lower than static pressure at the same point?
+
+- **A.** Friction losses occur once water starts moving
+- **B.** The pipe shrinks
+- **C.** Chlorine is consumed by flow
+- **D.** Elevation changes only when flowing in that setting
+
+**Answer: A. Friction losses occur once water starts moving**
+
+When water flows, friction and minor losses reduce the pressure, so the flowing (dynamic) value is below the static value.
+
+### 424: Static and dynamic pressure (medium)
+
+During a hydrant flow test, what do static and residual readings help determine?
+
+- **A.** The color of the stored water
+- **B.** The hardness of the delivered water in that setting for the system
+- **C.** The paint type
+- **D.** The available flow and capacity of that part of the system
+
+**Answer: D. The available flow and capacity of that part of the system**
+
+Static and residual pressures with measured flow are used to calculate available fire flow and assess system capacity.
+
+### 425: Flushing procedures and notification (medium)
+
+Why notify affected customers before a planned flushing or shutdown?
+
+- **A.** So the utility can raise their monthly rate in that setting for the system
+- **B.** To warm the main
+- **C.** So they can avoid using water and expect possible discoloration
+- **D.** So the chlorine demand can be increased
+
+**Answer: C. So they can avoid using water and expect possible discoloration**
+
+Advance notice lets customers plan around interruptions and discoloration and reduces complaints and claims.
+
+### 426: Flushing procedures and notification (medium)
+
+What is a sign that a main flush has run long enough?
+
+- **A.** The discharge runs clear with stable residual
+- **B.** The chlorine demand climbs steadily
+- **C.** The delivered pressure permanently rises in that setting
+- **D.** The pipe warms
+
+**Answer: A. The discharge runs clear with stable residual**
+
+Flushing continues until water clears and chlorine residual stabilizes at the hydrant, indicating sediment is removed.
+
+### 427: Flushing procedures and notification (medium)
+
+Why should flushing velocity be high enough during a main flush?
+
+- **A.** To raise the delivered pressure for customers
+- **B.** To lower the chlorine residual to zero
+- **C.** To cool the main
+- **D.** To scour and carry out accumulated sediment
+
+**Answer: D. To scour and carry out accumulated sediment**
+
+Adequate velocity (often around 2.5 to 5 ft/s) is needed to lift and transport settled sediment out of the main.
+
+### 428: Flushing procedures and notification (medium)
+
+What should an operator monitor to avoid draining a tank or losing pressure during flushing?
+
+- **A.** The retail billing rate
+- **B.** System pressure and tank levels during the flush
+- **C.** The paint color
+- **D.** Only the color of the water in that setting for the system
+
+**Answer: B. System pressure and tank levels during the flush**
+
+Flushing draws large volumes, so the operator watches pressures and storage levels to protect service to other customers.
+
+### 429: Temporary service lines and dewatering pumps (medium)
+
+When a temporary service line supplies customers during a main repair, why must it be disinfected?
+
+- **A.** To color it blue
+- **B.** To raise the pressure it can deliver in that setting for the system
+- **C.** To ensure it does not introduce contamination to potable water
+- **D.** To lower the chlorine demand in it
+
+**Answer: C. To ensure it does not introduce contamination to potable water**
+
+Temporary lines (often above-ground hose) must be disinfected and protected because they still carry potable water to customers.
+
+### 430: Temporary service lines and dewatering pumps (medium)
+
+What protects a temporary above-ground service line from contamination?
+
+- **A.** Painting it a bright color
+- **B.** Keeping connections off the ground and protected from debris
+- **C.** Adding a meter
+- **D.** Raising the system pressure in that setting for the system at the site
+
+**Answer: B. Keeping connections off the ground and protected from debris**
+
+Temporary lines are kept off the soil, capped when open, and connections protected so contaminants do not enter the water.
+
+### 431: Temporary service lines and dewatering pumps (medium)
+
+What is the purpose of a dewatering pump at an excavation?
+
+- **A.** To remove groundwater so the work area stays workable
+- **B.** To raise the distribution system pressure in that setting
+- **C.** To warm the trench
+- **D.** To add chlorine to the main
+
+**Answer: A. To remove groundwater so the work area stays workable**
+
+Dewatering pumps lower water in the excavation so crews can make repairs on a dry, stable surface.
+
+### 432: Temporary service lines and dewatering pumps (medium)
+
+Why keep repair parts and pipe ends clean and off the ground before installation?
+
+- **A.** To save paint
+- **B.** To raise the delivered pressure downstream in that setting
+- **C.** To lower the chlorine demand of the pipe
+- **D.** To prevent soil and contamination from entering the main
+
+**Answer: D. To prevent soil and contamination from entering the main**
+
+Keeping fittings and pipe clean and elevated before assembly reduces the contamination introduced during the repair.
+
+### 433: Excavation, notification and trench safety (medium)
+
+In California, what must a crew do before digging near buried utilities?
+
+- **A.** Lower the chlorine dose at the source
+- **B.** Paint the curb
+- **C.** Call USA/811 to have underground lines marked
+- **D.** Raise the water pressure in the area first in that setting
+
+**Answer: C. Call USA/811 to have underground lines marked**
+
+Operators must notify the regional one-call center (USA North/South, 811) so existing utilities are located and marked before excavation.
+
+### 434: Excavation, notification and trench safety (medium)
+
+Why is a trench over five feet deep of concern for worker safety?
+
+- **A.** It increases chlorine demand
+- **B.** It is colder
+- **C.** It raises the delivered pressure nearby in that setting
+- **D.** It can collapse and bury workers without protection
+
+**Answer: D. It can collapse and bury workers without protection**
+
+Trenches around five feet and deeper generally require a protective system (shoring, shielding or sloping) to prevent cave-ins.
+
+### 435: Excavation, notification and trench safety (medium)
+
+What is the purpose of a trench box (shield) in an excavation?
+
+- **A.** To protect workers if the trench walls collapse
+- **B.** To add chlorine to the water
+- **C.** To store tools
+- **D.** To raise the pressure in the main in that setting
+
+**Answer: A. To protect workers if the trench walls collapse**
+
+A trench shield protects workers inside it from cave-in forces even though it does not stop the soil from moving.
+
+### 436: Excavation, notification and trench safety (medium)
+
+Where should excavated spoil be placed relative to the trench edge?
+
+- **A.** Inside the trench with the workers
+- **B.** Set back from the edge so it does not fall or load the wall
+- **C.** In the truck cab
+- **D.** Directly on the trench lip for easy backfill in that setting
+
+**Answer: B. Set back from the edge so it does not fall or load the wall**
+
+Spoil is kept at least a couple of feet back so it does not slide in or surcharge and destabilize the trench wall.
+
+### 437: Bedding, backfill and compaction (medium)
+
+What is the purpose of pipe bedding in a trench?
+
+- **A.** To add chlorine to the main
+- **B.** To raise the water pressure inside the pipe in that setting
+- **C.** To color the soil
+- **D.** To support the pipe evenly and prevent point loading
+
+**Answer: D. To support the pipe evenly and prevent point loading**
+
+Proper bedding gives continuous, even support so the pipe is not damaged by rocks or uneven loads.
+
+### 438: Bedding, backfill and compaction (medium)
+
+Why is backfill compacted in lifts around a new main?
+
+- **A.** To limit future settlement and support the surface above
+- **B.** To raise the delivered water pressure in that setting for the system
+- **C.** To increase the chlorine residual
+- **D.** To warm the pipe
+
+**Answer: A. To limit future settlement and support the surface above**
+
+Compacting in layers (lifts) builds stable support and reduces settlement that can crack pavement or stress the pipe.
+
+### 439: Bedding, backfill and compaction (medium)
+
+What problem can large rocks in backfill against a pipe cause?
+
+- **A.** A colder pipe
+- **B.** Point loads that can crack or deform the pipe
+- **C.** An increase in chlorine residual
+- **D.** A rise in delivered system pressure in that setting
+
+**Answer: B. Point loads that can crack or deform the pipe**
+
+Rocks create concentrated point loads; select backfill around the pipe prevents cracking and protects coatings.
+
+### 440: Bedding, backfill and compaction (medium)
+
+Why avoid frozen or organic material in the backfill zone?
+
+- **A.** It looks dark
+- **B.** It raises the chlorine demand of the pipe in that setting
+- **C.** It settles or decays, leaving voids and unstable support
+- **D.** It increases delivered pressure
+
+**Answer: C. It settles or decays, leaving voids and unstable support**
+
+Frozen clods thaw and organics decompose, creating voids and settlement that undermine the pipe and surface.
+
+### 441: Connecting pipe, joints and fittings (medium)
+
+What is the purpose of a thrust block or restraint at a bend or fitting?
+
+- **A.** To resist the thrust forces that try to push the fitting apart
+- **B.** To color the joint
+- **C.** To meter the water through the bend
+- **D.** To raise the chlorine residual at the fitting in that setting for the system
+
+**Answer: A. To resist the thrust forces that try to push the fitting apart**
+
+Thrust blocks or mechanical restraint transfer the unbalanced hydraulic thrust at bends, tees and dead ends into the soil.
+
+### 442: Connecting pipe, joints and fittings (medium)
+
+What does a push-on gasketed joint rely on to stay watertight?
+
+- **A.** A welded seam around the pipe
+- **B.** A rubber gasket compressed as the spigot enters the bell
+- **C.** A threaded connection at each end in that setting for the system
+- **D.** Paint
+
+**Answer: B. A rubber gasket compressed as the spigot enters the bell**
+
+Push-on joints seal by compressing a rubber gasket in the bell as the spigot is pushed home, a common ductile-iron joint.
+
+### 443: Connecting pipe, joints and fittings (medium)
+
+Why lubricate the gasket and spigot on a push-on joint?
+
+- **A.** To raise the delivered pressure in that setting for the system
+- **B.** To add chlorine to the joint
+- **C.** To color the pipe
+- **D.** To let the spigot seat without rolling or cutting the gasket
+
+**Answer: D. To let the spigot seat without rolling or cutting the gasket**
+
+Approved lubricant lets the spigot slide home so the gasket seats correctly instead of rolling, tearing or leaking.
+
+### 444: Connecting pipe, joints and fittings (medium)
+
+What is a mechanical joint commonly used for in distribution piping?
+
+- **A.** Adding chlorine at the fitting
+- **B.** Measuring the flow through the fitting in that setting for the system
+- **C.** Joining pipe and fittings with a gland, bolts and gasket
+- **D.** Coloring the pipe
+
+**Answer: C. Joining pipe and fittings with a gland, bolts and gasket**
+
+Mechanical joints use a follower gland and bolts to compress a gasket, often at valves, fittings and restrained connections.
+
+### 445: Pipe locating methods (medium)
+
+How does an electromagnetic pipe locator find a metallic main?
+
+- **A.** It measures the water pressure inside the main in that setting
+- **B.** It reads paint
+- **C.** It senses the chlorine residual in the pipe
+- **D.** It detects the signal on a conductive pipe or tracer wire
+
+**Answer: D. It detects the signal on a conductive pipe or tracer wire**
+
+A locator applies or detects an electromagnetic signal carried by metallic pipe or a tracer wire to trace its path.
+
+### 446: Pipe locating methods (medium)
+
+Why is tracer wire installed with nonmetallic (plastic) water mains?
+
+- **A.** To raise the pressure the pipe can hold in that setting for the system
+- **B.** So the otherwise undetectable pipe can be located later
+- **C.** To color the trench
+- **D.** To add chlorine to the water
+
+**Answer: B. So the otherwise undetectable pipe can be located later**
+
+Plastic pipe does not conduct a locating signal, so a tracer wire is installed to allow electromagnetic location later.
+
+### 447: Pipe locating methods (medium)
+
+What does accurate pipe locating help prevent during excavation?
+
+- **A.** A colder trench
+- **B.** A rise in delivered water pressure in that setting
+- **C.** Striking and damaging existing buried utilities
+- **D.** An increase in chlorine demand
+
+**Answer: C. Striking and damaging existing buried utilities**
+
+Good locating reduces the chance of hitting gas, electric, communication or water lines, protecting workers and service.
+
+### 448: Pipe materials and applications (medium)
+
+What is a key advantage of PVC pipe in distribution use?
+
+- **A.** It resists internal corrosion and is relatively light
+- **B.** It carries far higher pressure than any metal pipe in that setting
+- **C.** It adds chlorine to the water it carries
+- **D.** It needs no external coating in soil
+
+**Answer: A. It resists internal corrosion and is relatively light**
+
+PVC resists internal and external corrosion and is lightweight, though it needs care in handling, bedding and sunlight exposure.
+
+### 449: Pipe materials and applications (medium)
+
+What is a common strength of ductile iron pipe?
+
+- **A.** It eliminates the need for any disinfection
+- **B.** High strength and toughness for pressure and loads
+- **C.** It eliminates the need for thrust blocks
+- **D.** It raises the chlorine residual in the water in that setting
+
+**Answer: B. High strength and toughness for pressure and loads**
+
+Ductile iron offers high strength and impact resistance; it is often cement-mortar lined to resist internal corrosion.
+
+### 450: Pipe materials and applications (hard)
+
+Why is asbestos-cement pipe handled with special precautions?
+
+- **A.** It carries a higher chlorine residual
+- **B.** It is heavier than lead
+- **C.** It delivers higher pressure than steel in that setting
+- **D.** Cutting or breaking it can release hazardous fibers
+
+**Answer: D. Cutting or breaking it can release hazardous fibers**
+
+AC pipe can release airborne asbestos fibers when cut or broken, so wetting, PPE and proper procedures are required.
+
+### 451: Pipe materials and applications (medium)
+
+Why is lead no longer used for new service lines and solder?
+
+- **A.** Lead raises the chlorine residual in that setting
+- **B.** Lead pipe is too weak for mains
+- **C.** Lead can leach into water and harm health
+- **D.** Lead is too light
+
+**Answer: C. Lead can leach into water and harm health**
+
+Lead leaches into drinking water and is a recognized health hazard, so lead pipe and lead solder are prohibited for potable use.
+
+### 452: Pipe materials and applications (medium)
+
+What lining is commonly used inside iron and steel mains?
+
+- **A.** Cement-mortar lining to resist internal corrosion
+- **B.** A coat of chlorine gel
+- **C.** A layer of lead for sealing in that setting for the system
+- **D.** Fresh paint only
+
+**Answer: A. Cement-mortar lining to resist internal corrosion**
+
+Cement-mortar lining protects the interior of iron/steel pipe from corrosion and tuberculation that would degrade water and flow.
+
+### 453: Material compatibility (medium)
+
+Why match pipe and fitting materials or use proper transition fittings?
+
+- **A.** To avoid galvanic corrosion and leaking connections
+- **B.** To add chlorine at the joint
+- **C.** To color the pipe
+- **D.** To raise the delivered pressure permanently in that setting
+
+**Answer: A. To avoid galvanic corrosion and leaking connections**
+
+Dissimilar metals in contact can drive galvanic corrosion, so compatible materials or dielectric transitions are used.
+
+### 454: Material compatibility (hard)
+
+What can happen when two dissimilar metals are joined in wet soil?
+
+- **A.** Chlorine residual rises in the pipe in that setting
+- **B.** The joint delivers higher pressure
+- **C.** Galvanic corrosion attacks the more active metal
+- **D.** The soil turns blue
+
+**Answer: C. Galvanic corrosion attacks the more active metal**
+
+In an electrolyte like wet soil, a galvanic cell forms and corrodes the more anodic (active) metal at the connection.
+
+### 455: Material compatibility (medium)
+
+Why are gaskets and lubricants selected to be approved for potable water?
+
+- **A.** So they add chlorine to the water
+- **B.** So materials do not leach contaminants into drinking water
+- **C.** So they raise the delivered pressure in that setting for the system
+- **D.** So they look clean
+
+**Answer: B. So materials do not leach contaminants into drinking water**
+
+Only NSF/potable-approved gaskets, lubricants and coatings are used so no harmful substances migrate into the water.
+
+### 456: Material compatibility (medium)
+
+What is one reason coatings and wraps are applied to buried metal pipe?
+
+- **A.** To meter the flow
+- **B.** To raise the chlorine residual inside in that setting for the system
+- **C.** To add weight
+- **D.** To isolate the metal from corrosive soil and moisture
+
+**Answer: D. To isolate the metal from corrosive soil and moisture**
+
+External coatings, wraps and sometimes cathodic protection isolate metal from aggressive soils to slow external corrosion.
+
+### 457: Service line installation (medium)
+
+Why is a new service line pressure tested before being placed in service?
+
+- **A.** To raise the chlorine residual in the line in that setting
+- **B.** To confirm there are no leaks at the joints and fittings
+- **C.** To color it
+- **D.** To warm the service line
+
+**Answer: B. To confirm there are no leaks at the joints and fittings**
+
+A pressure/leak test verifies the new service holds pressure and has no leaks before it is backfilled and energized.
+
+### 458: Service line installation (medium)
+
+What is the usual reason to bury a service line below the frost line?
+
+- **A.** To color the soil
+- **B.** To raise the delivered pressure in that setting
+- **C.** To protect it from freezing and surface loads
+- **D.** To increase chlorine demand
+
+**Answer: C. To protect it from freezing and surface loads**
+
+Burying below frost depth (and with adequate cover) protects the line from freezing and from traffic and surface loads.
+
+### 459: Service line installation (medium)
+
+Why is the service line flushed before connecting the customer?
+
+- **A.** To clear debris introduced during installation
+- **B.** To raise the delivered pressure
+- **C.** To lower the chlorine residual to zero in that setting
+- **D.** To warm the pipe
+
+**Answer: A. To clear debris introduced during installation**
+
+Flushing removes soil, cuttings and debris that entered during installation so the customer receives clean water.
+
+### 460: Service line installation (medium)
+
+What is a reason to install a service line with a slight slope or tracer wire?
+
+- **A.** To raise the system pressure
+- **B.** To add chlorine to the service in that setting for the system
+- **C.** To color the yard
+- **D.** To aid draining or future locating of the line
+
+**Answer: D. To aid draining or future locating of the line**
+
+Good practice supports draining, air release and later location of the buried service line, depending on local standards.
+
+### 461: Valve types and applications (medium)
+
+What is a gate valve primarily used for in distribution?
+
+- **A.** Measuring the flow through the main
+- **B.** Finely throttling flow to control pressure in that setting
+- **C.** Isolating sections of main fully open or fully closed
+- **D.** Adding chlorine
+
+**Answer: C. Isolating sections of main fully open or fully closed**
+
+Gate valves are isolation valves meant to be fully open or fully closed, not for throttling, which can damage them.
+
+### 462: Valve types and applications (medium)
+
+Why are butterfly valves often chosen for larger mains?
+
+- **A.** They are compact and operate with less space than gate valves
+- **B.** They add chlorine to the water
+- **C.** They meter the flow for billing
+- **D.** They seal tighter than gate valves in that setting for the system
+
+**Answer: A. They are compact and operate with less space than gate valves**
+
+Butterfly valves are shorter and lighter than comparable gate valves, saving space and weight on larger lines.
+
+### 463: Valve types and applications (medium)
+
+What is an air-release valve used for on a main?
+
+- **A.** Measuring customer water use
+- **B.** Coloring the water
+- **C.** Adding chlorine to the water in that setting for the system
+- **D.** Venting trapped air that can block flow or cause surges
+
+**Answer: D. Venting trapped air that can block flow or cause surges**
+
+Air-release valves expel accumulated air at high points that would otherwise restrict flow and contribute to surges.
+
+### 464: Valve types and applications (medium)
+
+What is the purpose of a blow-off valve at a dead end?
+
+- **A.** To color the pipe
+- **B.** To flush out sediment and stale water from that end
+- **C.** To meter flow at the dead end
+- **D.** To raise the delivered pressure there in that setting
+
+**Answer: B. To flush out sediment and stale water from that end**
+
+A blow-off lets the operator flush accumulated sediment and aged water from a dead-end main to restore quality.
+
+### 465: Valve operation, installation and malfunction (medium)
+
+Why should a large valve be closed slowly?
+
+- **A.** To avoid water hammer from a sudden flow change
+- **B.** To raise the delivered pressure faster in that setting
+- **C.** To add chlorine to the main
+- **D.** To warm the stem
+
+**Answer: A. To avoid water hammer from a sudden flow change**
+
+Closing a valve slowly limits the velocity change that creates damaging water-hammer surges.
+
+### 466: Valve operation, installation and malfunction (medium)
+
+What record is useful when exercising distribution valves?
+
+- **A.** The weather that day
+- **B.** The number of turns and direction to open or close each valve
+- **C.** The paint color on the valve box
+- **D.** The retail rate charged to each customer in that setting for the system
+
+**Answer: B. The number of turns and direction to open or close each valve**
+
+Valve records (location, size, turns, direction, condition) support operation, isolation planning and maintenance.
+
+### 467: Valve operation, installation and malfunction (medium)
+
+What does a valve that will not fully seat usually cause?
+
+- **A.** A warmer main
+- **B.** An increase in chlorine residual
+- **C.** A permanent rise in delivered pressure in that setting
+- **D.** Continued leakage past the valve when closed
+
+**Answer: D. Continued leakage past the valve when closed**
+
+Debris, wear or a bent stem can keep a valve from seating, so it leaks by and cannot fully isolate the section.
+
+### 468: Valve operation, installation and malfunction (medium)
+
+Why are distribution valves exercised on a regular schedule?
+
+- **A.** To increase delivered pressure
+- **B.** To raise the chlorine demand of the water in that setting
+- **C.** To keep them operable and locate stuck or buried valves
+- **D.** To repaint boxes
+
+**Answer: C. To keep them operable and locate stuck or buried valves**
+
+Routine exercising keeps valves from seizing, confirms they operate, and finds buried or inoperable valves before an emergency.
+
+### 469: Pressure-regulating valve maintenance (medium)
+
+What does a pressure-regulating (reducing) valve do?
+
+- **A.** Meters flow for customer billing
+- **B.** Adds chlorine
+- **C.** Raises downstream pressure above the supply in that setting for the system
+- **D.** Maintains a lower, set downstream pressure from a higher supply
+
+**Answer: D. Maintains a lower, set downstream pressure from a higher supply**
+
+A PRV automatically reduces and holds a set downstream pressure despite varying upstream pressure or flow.
+
+### 470: Pressure-regulating valve maintenance (medium)
+
+What is a sign a PRV needs maintenance?
+
+- **A.** A steady, correct downstream pressure in that setting for the system
+- **B.** Downstream pressure that drifts or no longer holds the setpoint
+- **C.** A fresh paint coat
+- **D.** A higher chlorine residual
+
+**Answer: B. Downstream pressure that drifts or no longer holds the setpoint**
+
+Erratic or drifting downstream pressure indicates worn seats, diaphragm or debris, signaling the PRV needs service.
+
+### 471: Pressure-regulating valve maintenance (medium)
+
+Why install a strainer upstream of some control valves?
+
+- **A.** To color the line
+- **B.** To add chlorine upstream
+- **C.** To keep debris from fouling the valve seat and pilot
+- **D.** To raise the delivered pressure in that setting for the system
+
+**Answer: C. To keep debris from fouling the valve seat and pilot**
+
+A strainer protects the valve seat and pilot system from grit and debris that would cause malfunction or leakage.
+
+### 472: Water meter types and sizing (medium)
+
+What type of meter is commonly used for residential service?
+
+- **A.** A positive-displacement meter
+- **B.** A weir used in open channels
+- **C.** A venturi meter sized for the main
+- **D.** A dipstick
+
+**Answer: A. A positive-displacement meter**
+
+Positive-displacement meters are accurate at the low, intermittent flows typical of residential service.
+
+### 473: Water meter types and sizing (medium)
+
+Why is meter sizing important for a service?
+
+- **A.** Meter size sets the chlorine dose
+- **B.** Size sets water color
+- **C.** A larger meter raises the delivered pressure in that setting
+- **D.** An oversized meter may miss low flows and underregister use
+
+**Answer: D. An oversized meter may miss low flows and underregister use**
+
+A meter too large for the demand can fail to register low flows, causing lost revenue and inaccurate readings.
+
+### 474: Water meter types and sizing (medium)
+
+What can cause a water meter to underregister?
+
+- **A.** A new paint coat
+- **B.** A higher chlorine residual
+- **C.** Worn internal parts or a partially clogged meter
+- **D.** A rise in the system pressure only in that setting
+
+**Answer: C. Worn internal parts or a partially clogged meter**
+
+Wear, debris and damage reduce meter accuracy, commonly causing underregistration of the water that passed through.
+
+### 475: Water meter types and sizing (medium)
+
+Why are compound meters used at some larger services?
+
+- **A.** To color the water
+- **B.** To accurately measure both high and low flows
+- **C.** To raise the delivered pressure in that setting
+- **D.** To add chlorine to the service
+
+**Answer: B. To accurately measure both high and low flows**
+
+Compound meters combine a large and small element so they register accurately across a wide range of flows.
+
+### 476: Hydrant types, parts and thrust blocks (medium)
+
+What is the purpose of a dry-barrel hydrant in freezing climates?
+
+- **A.** The barrel drains after use so water does not freeze in it
+- **B.** It adds chlorine to the flushed water in that setting for the system
+- **C.** It stays warm
+- **D.** It meters the flow during use
+
+**Answer: A. The barrel drains after use so water does not freeze in it**
+
+In a dry-barrel hydrant the main valve is below frost line and the barrel drains after use, preventing freeze damage.
+
+### 477: Hydrant types, parts and thrust blocks (medium)
+
+Why is a thrust block or restraint used at a hydrant tee and run?
+
+- **A.** To raise the chlorine residual in that setting for the system
+- **B.** To meter the flow
+- **C.** To color the barrel
+- **D.** To resist thrust and keep the hydrant from moving
+
+**Answer: D. To resist thrust and keep the hydrant from moving**
+
+The hydrant branch and valve see thrust when flowing, so blocking or restraint holds them in place.
+
+### 478: Hydrant types, parts and thrust blocks (medium)
+
+What is the function of the hydrant main valve (seat) at the base?
+
+- **A.** To add chlorine to the water in that setting
+- **B.** To color the water
+- **C.** To shut off water to the barrel at the main
+- **D.** To meter fire flow
+
+**Answer: C. To shut off water to the barrel at the main**
+
+The main valve at the base controls flow from the lateral into the barrel and shuts the hydrant off at the bottom.
+
+### 479: Hydrant types, parts and thrust blocks (medium)
+
+Why keep the hydrant drain holes clear in a dry-barrel hydrant?
+
+- **A.** So the barrel can drain and avoid freezing or standing water
+- **B.** To raise the delivered pressure in that setting for the system
+- **C.** To color the barrel
+- **D.** To add chlorine
+
+**Answer: A. So the barrel can drain and avoid freezing or standing water**
+
+Clear drain ports let the barrel empty after use; clogged drains leave water that can freeze or stagnate.
+
+### 480: Hydrant flushing, installation and testing (medium)
+
+Why open a hydrant slowly during flushing or testing?
+
+- **A.** To add chlorine to the flush
+- **B.** To avoid water hammer and sudden surges in the main
+- **C.** To raise the delivered pressure faster in that setting
+- **D.** To warm the barrel
+
+**Answer: B. To avoid water hammer and sudden surges in the main**
+
+Opening slowly lets flow build gradually and prevents the pressure surge that rapid opening would cause.
+
+### 481: Hydrant flushing, installation and testing (medium)
+
+After using a dry-barrel hydrant, what should the operator confirm?
+
+- **A.** That the paint dried
+- **B.** That the barrel has drained and the hydrant is shut tight
+- **C.** That the delivered pressure rose permanently in that setting
+- **D.** That the chlorine residual increased
+
+**Answer: B. That the barrel has drained and the hydrant is shut tight**
+
+The operator verifies the hydrant closed fully and the barrel drained so it will work and not freeze next time.
+
+### 482: Hydrant flushing, installation and testing (medium)
+
+What does a hydrant flow test measure?
+
+- **A.** Available flow and pressure for fire protection
+- **B.** The color of the stored water
+- **C.** The paint thickness
+- **D.** The hardness of the delivered water in that setting
+
+**Answer: A. Available flow and pressure for fire protection**
+
+Flow tests record static and residual pressure and discharge to compute available fire flow at that location.
+
+### 483: Hydrant flushing, installation and testing (medium)
+
+Why record and report a damaged or inoperable hydrant promptly?
+
+- **A.** So the chlorine dose can increase
+- **B.** So the rate can be raised for that block in that setting
+- **C.** So it can be painted
+- **D.** So it can be repaired and fire protection is not lost
+
+**Answer: D. So it can be repaired and fire protection is not lost**
+
+A hydrant out of service is a fire-protection gap, so prompt reporting and repair are important for public safety.
+
+### 484: Chemical feeders and power generators (medium)
+
+What does a chemical metering (feed) pump do at a well or booster site?
+
+- **A.** Measure the customer water use
+- **B.** Color the water
+- **C.** Feed a set dose of chemical such as chlorine solution
+- **D.** Raise the delivered pressure directly in that setting for the system
+
+**Answer: C. Feed a set dose of chemical such as chlorine solution**
+
+A metering pump delivers a controlled, adjustable chemical feed rate, commonly hypochlorite solution for disinfection.
+
+### 485: Chemical feeders and power generators (medium)
+
+Why calibrate a chemical feed pump?
+
+- **A.** To meter customer use
+- **B.** To color the feed
+- **C.** To confirm it delivers the intended dose accurately
+- **D.** To raise the system pressure in that setting for the system
+
+**Answer: C. To confirm it delivers the intended dose accurately**
+
+Calibration (for example a drawdown test) verifies the actual output so the dose matches the target.
+
+### 486: Chemical feeders and power generators (medium)
+
+What is the purpose of a standby generator at a key pumping facility?
+
+- **A.** To keep water flowing during a power outage
+- **B.** To warm the building
+- **C.** To raise the normal delivered pressure in that setting
+- **D.** To add chlorine to the water
+
+**Answer: A. To keep water flowing during a power outage**
+
+Standby power keeps pumps and controls running during outages so supply, pressure and disinfection continue.
+
+### 487: Chemical feeders and power generators (medium)
+
+Why test a standby generator under load periodically?
+
+- **A.** To add chlorine to the fuel
+- **B.** To raise the delivered pressure in that setting for the system
+- **C.** To color the exhaust
+- **D.** To confirm it will start and carry the load when needed
+
+**Answer: D. To confirm it will start and carry the load when needed**
+
+Routine load testing confirms the generator starts and carries the facility load so it is reliable during a real outage.
+
+### 488: Pump types and abnormal operation (hard)
+
+What is cavitation in a centrifugal pump?
+
+- **A.** Normal smooth operation at the best point in that setting for the system
+- **B.** Vapor bubbles forming and collapsing, damaging the impeller
+- **C.** Air deliberately added to raise flow
+- **D.** A paint defect
+
+**Answer: B. Vapor bubbles forming and collapsing, damaging the impeller**
+
+Cavitation forms vapor cavities at low suction pressure that collapse on the impeller, causing noise, vibration and damage.
+
+### 489: Pump types and abnormal operation (medium)
+
+What commonly causes a centrifugal pump to lose prime?
+
+- **A.** A high chlorine residual
+- **B.** Air entering the suction or a low suction water level
+- **C.** Too much delivered pressure downstream in that setting
+- **D.** Fresh paint
+
+**Answer: B. Air entering the suction or a low suction water level**
+
+Air leaks on the suction side or an uncovered suction let the pump lose prime so it cannot move water.
+
+### 490: Pump types and abnormal operation (medium)
+
+Why monitor pump bearing temperature and lubrication?
+
+- **A.** To add chlorine
+- **B.** To raise the delivered pressure in that setting for the system
+- **C.** To color the bearing
+- **D.** To catch overheating and prevent bearing failure
+
+**Answer: D. To catch overheating and prevent bearing failure**
+
+Hot or dry bearings fail quickly, so monitoring temperature and lubrication prevents costly pump damage.
+
+### 491: Inspecting mains and piping (medium)
+
+What is one purpose of inspecting mains and appurtenances routinely?
+
+- **A.** To find leaks, corrosion and damage before failure
+- **B.** To raise the chlorine residual in that setting for the system
+- **C.** To repaint boxes
+- **D.** To increase delivered pressure
+
+**Answer: A. To find leaks, corrosion and damage before failure**
+
+Routine inspection finds developing problems (leaks, corrosion, damage) so they are corrected before a failure.
+
+### 492: Inspecting mains and piping (medium)
+
+What is a common sign of a hidden water main leak?
+
+- **A.** A steady, normal pressure everywhere in that setting for the system
+- **B.** Fresh paint
+- **C.** Unexplained wet areas, pressure loss or high nighttime flow
+- **D.** A sudden drop in chlorine demand
+
+**Answer: C. Unexplained wet areas, pressure loss or high nighttime flow**
+
+Surface water, pavement damage, pressure drops and high minimum night flow can all indicate a hidden leak.
+
+### 493: Storage tank inspection, security and safety equipment (medium)
+
+Why are storage tanks inspected inside and out periodically?
+
+- **A.** To increase chlorine demand
+- **B.** To raise the delivered pressure in that setting for the system at the site
+- **C.** To repaint the town
+- **D.** To find coating failure, corrosion, sediment and security issues
+
+**Answer: D. To find coating failure, corrosion, sediment and security issues**
+
+Tank inspections check coatings, structure, sediment, screens, hatches and security to protect water quality and the asset.
+
+### 494: Storage tank inspection, security and safety equipment (medium)
+
+What security measure helps protect a finished-water storage tank?
+
+- **A.** Locked, screened access points and intrusion monitoring
+- **B.** A brighter paint color
+- **C.** A higher overflow elevation in that setting for the system
+- **D.** A larger service meter
+
+**Answer: A. Locked, screened access points and intrusion monitoring**
+
+Locked hatches, screened vents/overflows and monitoring reduce the risk of tampering and contamination of stored water.
+
+### 495: Storage tank inspection, security and safety equipment (medium)
+
+Why are vents and overflows on a tank screened?
+
+- **A.** To meter the overflow for billing in that setting for the system
+- **B.** To keep insects, birds and debris out of the water
+- **C.** To color the vent
+- **D.** To raise the stored water level
+
+**Answer: B. To keep insects, birds and debris out of the water**
+
+Screening keeps pests and debris from entering through vents and overflows, protecting stored finished water.
+
+### 496: Lead and copper sampling and the MCL (hard)
+
+How are lead and copper tap samples collected under the Lead and Copper Rule?
+
+- **A.** From the middle of the water main
+- **B.** From the tank roof
+- **C.** As first-draw samples after water has stood in the plumbing
+- **D.** As flushed samples taken after running the tap in that setting
+
+**Answer: C. As first-draw samples after water has stood in the plumbing**
+
+First-draw samples after at least six hours of standing capture corrosion by-products that accumulate in household plumbing.
+
+### 497: Lead and copper sampling and the MCL (hard)
+
+What is the copper action level at the tap under the rule?
+
+- **A.** About 1.3 mg/L measured at the tap
+- **B.** About 15 mg/L measured at the tap
+- **C.** About 0.015 mg/L measured at the tap
+- **D.** About 0.3 mg/L at the tap
+
+**Answer: A. About 1.3 mg/L measured at the tap**
+
+The copper action level is 1.3 mg/L at the tap; exceeding it in enough samples triggers corrosion-control and other actions.
+
+### 498: Lead and copper sampling and the MCL (medium)
+
+Why target older homes with lead service lines for lead sampling?
+
+- **A.** Their pressure is higher than new homes
+- **B.** They are more likely to show elevated lead from corrosion
+- **C.** They look older
+- **D.** They are billed at a higher monthly rate in that setting for the system
+
+**Answer: B. They are more likely to show elevated lead from corrosion**
+
+Tier sampling focuses on sites most likely to have lead (lead service lines, lead solder) to represent worst-case exposure.
+
+### 499: Lead and copper sampling and the MCL (medium)
+
+What does exceeding the lead action level typically require of a system?
+
+- **A.** An immediate rate increase for all customers in that setting
+- **B.** Raising the system pressure permanently
+- **C.** Repainting the tanks
+- **D.** Corrosion-control steps and public education actions
+
+**Answer: D. Corrosion-control steps and public education actions**
+
+An action-level exceedance drives corrosion-control treatment review, public education and possible service-line actions.
+
+### 500: Sample siting, sampling techniques and holding times (medium)
+
+Why follow a written sample siting plan in a distribution system?
+
+- **A.** So high-use sites can be billed more in that setting for the system
+- **B.** So the pumps run slower
+- **C.** So samples represent the whole system consistently over time
+- **D.** So pipe stays warm
+
+**Answer: C. So samples represent the whole system consistently over time**
+
+A siting plan fixes representative routine and repeat locations so results consistently characterize the system.
+
+### 501: Sample siting, sampling techniques and holding times (medium)
+
+Why are holding times observed for water samples?
+
+- **A.** To warm them
+- **B.** Because holding raises the chlorine dose
+- **C.** Because results can change if samples are analyzed too late
+- **D.** Because older samples read higher pressure in that setting for the system
+
+**Answer: C. Because results can change if samples are analyzed too late**
+
+Analytes degrade or change over time, so labs require samples analyzed within specified holding times for valid results.
+
+### 502: Sample siting, sampling techniques and holding times (medium)
+
+What is correct technique when collecting a bacteriological sample from a tap?
+
+- **A.** Rinse the sterile bottle with the sample first in that setting for the system
+- **B.** Collect during peak flushing only
+- **C.** Add chlorine to it
+- **D.** Use a clean tap, avoid touching the bottle interior, keep it sterile
+
+**Answer: D. Use a clean tap, avoid touching the bottle interior, keep it sterile**
+
+Aseptic technique with a sterile bottle and clean tap prevents external contamination that would invalidate the result.
+
+### 503: Sample siting, sampling techniques and holding times (medium)
+
+Why are some samples kept cool and transported promptly to the lab?
+
+- **A.** To raise the delivered pressure
+- **B.** To preserve the sample within its holding time and conditions
+- **C.** To increase the chlorine residual in that setting for the system
+- **D.** To color them
+
+**Answer: B. To preserve the sample within its holding time and conditions**
+
+Proper preservation (cooling, dechlorination for bacti) and prompt transport keep the sample valid for analysis.
+
+### 504: Safe Drinking Water Act (medium)
+
+What is the purpose of the federal Safe Drinking Water Act?
+
+- **A.** To protect public health by regulating public water systems
+- **B.** To design distribution mains for cities
+- **C.** To paint tanks
+- **D.** To set the retail price of water for customers in that setting
+
+**Answer: A. To protect public health by regulating public water systems**
+
+The SDWA authorizes national drinking water standards and oversight to protect the public from contaminants.
+
+### 505: Safe Drinking Water Act (medium)
+
+What is a maximum contaminant level (MCL)?
+
+- **A.** The daily chlorine feed setpoint
+- **B.** The highest level of a contaminant allowed in drinking water
+- **C.** The target pressure delivered to customers in that setting for the system
+- **D.** The tank height
+
+**Answer: B. The highest level of a contaminant allowed in drinking water**
+
+An MCL is the enforceable limit on a contaminant concentration in water delivered to users of a public system.
+
+### 506: Safe Drinking Water Act (medium)
+
+In California, which agency administers drinking water operator certification and the SDWA program?
+
+- **A.** The local fire district
+- **B.** The federal postal service
+- **C.** The county road department in that setting for the system at the site
+- **D.** The State Water Resources Control Board (Division of Drinking Water)
+
+**Answer: D. The State Water Resources Control Board (Division of Drinking Water)**
+
+California runs its drinking water program, including operator certification, through the State Water Board, Division of Drinking Water.
+
+### 507: Total Coliform Rule and public notification (medium)
+
+What is the main goal of the coliform monitoring and total coliform requirements?
+
+- **A.** To detect conditions that could allow contamination
+- **B.** To bill high-use customers at a higher rate in that setting
+- **C.** To color the water
+- **D.** To raise the delivered pressure
+
+**Answer: A. To detect conditions that could allow contamination**
+
+Coliform monitoring is an early-warning tool for sanitary defects and potential pathogen entry into the system.
+
+### 508: Total Coliform Rule and public notification (medium)
+
+Why is public notification required for certain drinking water violations?
+
+- **A.** To increase the chlorine dose
+- **B.** To color the bill
+- **C.** To inform customers of risks and actions they should take
+- **D.** To raise the monthly rate for all customers in that setting
+
+**Answer: C. To inform customers of risks and actions they should take**
+
+Public notification tells customers about violations and health risks and any protective steps, within required timeframes.
+
+### 509: Total Coliform Rule and public notification (medium)
+
+What typically follows a confirmed acute health-based violation?
+
+- **A.** Prompt public notification and corrective action
+- **B.** A reduction in the chlorine dose
+- **C.** A new tank color
+- **D.** A permanent rise in delivered pressure in that setting
+
+**Answer: A. Prompt public notification and corrective action**
+
+Acute violations require the fastest public notice and immediate corrective measures to protect health.
+
+### 510: OSHA, Cal-OSHA, IIPP and the safety program (medium)
+
+What is the purpose of an Injury and Illness Prevention Program (IIPP) in California?
+
+- **A.** A plan to raise the delivered water pressure in that setting
+- **B.** A written program to identify and control workplace hazards
+- **C.** A schedule for billing customers
+- **D.** A paint plan
+
+**Answer: B. A written program to identify and control workplace hazards**
+
+Cal-OSHA requires employers to maintain an IIPP that identifies, evaluates and corrects workplace hazards and trains workers.
+
+### 511: OSHA, Cal-OSHA, IIPP and the safety program (medium)
+
+What does Cal-OSHA primarily regulate for a water utility?
+
+- **A.** The design of distribution mains
+- **B.** The tank paint color
+- **C.** The retail price of delivered water in that setting
+- **D.** Worker occupational safety and health on the job
+
+**Answer: D. Worker occupational safety and health on the job**
+
+Cal-OSHA sets and enforces occupational safety and health standards that protect utility workers on the job.
+
+### 512: OSHA, Cal-OSHA, IIPP and the safety program (easy)
+
+Why keep records of operator safety training?
+
+- **A.** To raise the delivered pressure in that setting for the system
+- **B.** To color the file
+- **C.** To document required training and support compliance
+- **D.** To meter water use
+
+**Answer: C. To document required training and support compliance**
+
+Training records show that required safety training occurred, supporting compliance and effective hazard control.
+
+### 513: Emergency response, pressure zones and maintenance (medium)
+
+What is a key purpose of an emergency response plan for a water system?
+
+- **A.** To set the retail water rate
+- **B.** To prepare for outages, contamination and natural disasters
+- **C.** To raise the normal delivered pressure in that setting for the system
+- **D.** To choose paint
+
+**Answer: B. To prepare for outages, contamination and natural disasters**
+
+An ERP sets roles, procedures and resources so the utility can respond to outages, contamination and disasters.
+
+### 514: Emergency response, pressure zones and maintenance (medium)
+
+Why maintain minimum pressure during an emergency or main break?
+
+- **A.** To raise the retail rate for customers in that setting for the system
+- **B.** To increase chlorine demand
+- **C.** To warm the main
+- **D.** To reduce the chance of contaminants intruding through leaks
+
+**Answer: D. To reduce the chance of contaminants intruding through leaks**
+
+Keeping positive pressure limits intrusion of contaminants into the main through leaks and openings during events.
+
+### 515: Emergency response, pressure zones and maintenance (medium)
+
+What is a benefit of a documented maintenance management program?
+
+- **A.** A new meter
+- **B.** Equipment that needs no repair ever in that setting
+- **C.** Scheduled work is tracked so upkeep is not missed
+- **D.** A higher delivered pressure
+
+**Answer: C. Scheduled work is tracked so upkeep is not missed**
+
+A maintenance management system schedules and records work so preventive maintenance is performed and tracked.
+
+### 516: Trenching, traffic control and personal protective equipment (medium)
+
+Why is traffic control set up around a street excavation?
+
+- **A.** To protect workers and the public from passing vehicles
+- **B.** To raise the delivered water pressure in that setting for the system
+- **C.** To add chlorine to the main
+- **D.** To color the street
+
+**Answer: A. To protect workers and the public from passing vehicles**
+
+Traffic control (signs, cones, flaggers) directs vehicles safely around the work zone and protects crews and the public.
+
+### 517: Trenching, traffic control and personal protective equipment (medium)
+
+What personal protective equipment is basic for a distribution crew in the street?
+
+- **A.** A respirator worn at all times regardless of task in that setting
+- **B.** High-visibility clothing, hard hat and appropriate footwear
+- **C.** Gloves worn in place of other gear
+- **D.** A paint mask
+
+**Answer: B. High-visibility clothing, hard hat and appropriate footwear**
+
+High-visibility apparel, head protection and proper footwear are baseline PPE; other PPE is added for specific hazards.
+
+### 518: Trenching, traffic control and personal protective equipment (medium)
+
+Why must a competent person evaluate a trench for worker protection?
+
+- **A.** To add chlorine
+- **B.** To raise the delivered pressure in that setting for the system
+- **C.** To choose sloping, shoring or shielding for the conditions
+- **D.** To color the soil
+
+**Answer: C. To choose sloping, shoring or shielding for the conditions**
+
+A competent person assesses soil and conditions and selects the protective system required to prevent cave-ins.
+
+### 519: Hazardous materials, fire and electrical safety (medium)
+
+Why are chlorine and other chemicals stored with ventilation and separation?
+
+- **A.** To raise the chemical feed pressure in that setting
+- **B.** To meter the dose
+- **C.** To color drums
+- **D.** To limit hazardous reactions and worker exposure
+
+**Answer: D. To limit hazardous reactions and worker exposure**
+
+Proper ventilation and separation of incompatible chemicals reduce dangerous reactions and exposure for workers.
+
+### 520: Hazardous materials, fire and electrical safety (medium)
+
+Why confirm equipment is de-energized and locked out before electrical work?
+
+- **A.** To protect workers from shock and arc-flash hazards
+- **B.** To meter the energy use
+- **C.** To age the wiring
+- **D.** To raise the equipment output in that setting for the system
+
+**Answer: A. To protect workers from shock and arc-flash hazards**
+
+Lockout/tagout and verified de-energization protect workers from unexpected energization, shock and arc flash.
+
+### 521: Hazardous materials, fire and electrical safety (medium)
+
+What does a safety data sheet (SDS) provide for a stored chemical?
+
+- **A.** The drum color
+- **B.** The system delivery pressure
+- **C.** The retail price of the chemical in that setting for the system
+- **D.** Hazards, handling, first aid and emergency information
+
+**Answer: D. Hazards, handling, first aid and emergency information**
+
+An SDS gives the chemical hazards, safe handling, PPE, first aid and spill/emergency response information for workers.
+
+### 522: Confined spaces, chemical handling and asbestos-cement pipe (hard)
+
+What defines a permit-required confined space at a utility?
+
+- **A.** An open outdoor work area
+- **B.** Any room with a locked door in that setting for the system at the site
+- **C.** A space with limited entry and a serious recognized hazard
+- **D.** A painted wall
+
+**Answer: C. A space with limited entry and a serious recognized hazard**
+
+A permit-required confined space has limited entry/exit and a hazard such as bad atmosphere, engulfment or configuration danger.
+
+### 523: Confined spaces, chemical handling and asbestos-cement pipe (hard)
+
+Why test the atmosphere before entering a vault or wet well?
+
+- **A.** To color the air
+- **B.** To check for low oxygen, flammable gas and toxic gas
+- **C.** To raise the delivered pressure in that setting for the system
+- **D.** To meter the flow
+
+**Answer: B. To check for low oxygen, flammable gas and toxic gas**
+
+Atmospheric testing for oxygen, flammability and toxics is required before entry because unseen gases can be deadly.
+
+### 524: Confined spaces, chemical handling and asbestos-cement pipe (medium)
+
+What is the role of a confined-space attendant?
+
+- **A.** To monitor the entrant and summon trained rescue
+- **B.** To speed up the entry paperwork in that setting for the system
+- **C.** To read the meter
+- **D.** To raise the pressure
+
+**Answer: A. To monitor the entrant and summon trained rescue**
+
+The attendant stays outside, monitors the entrant and conditions, and can summon rescue, which is essential for safe entry.
+
+### 525: Confined spaces, chemical handling and asbestos-cement pipe (hard)
+
+Why wet asbestos-cement pipe and use precautions when cutting it?
+
+- **A.** To control hazardous airborne fibers released by cutting
+- **B.** To raise the delivered pressure in that setting for the system
+- **C.** To add chlorine to the pipe
+- **D.** To color the dust
+
+**Answer: A. To control hazardous airborne fibers released by cutting**
+
+Wetting AC pipe and using proper methods and PPE control the asbestos fibers that cutting or breaking can release.
+
+### 526: Chlorine demand, dosage and volume calculations (medium)
 
 A chlorine dose of 2.8 mg/L is fed to a water sample and the residual after contact time is 0.7 mg/L. What is the chlorine demand in mg/L?
 
 - **A.** 4.0 mg/L
-- **B.** 2.1 mg/L
-- **C.** 0.3 mg/L
+- **B.** 0.3 mg/L
+- **C.** 2.1 mg/L
 - **D.** 3.5 mg/L
 
-**Answer: B. 2.1 mg/L**
+**Answer: C. 2.1 mg/L**
 
 Demand = dose minus residual. Substitute the stated values: 2.8-0.7 = 2.1 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 352: Chlorine demand, dosage and volume calculations (medium)
+### 527: Chlorine demand, dosage and volume calculations (medium)
 
 A dose of 4.5 mg/L is fed and the measured residual is 1.2 mg/L. What is the chlorine demand in mg/L?
 
-- **A.** 5.7 mg/L
-- **B.** 0.3 mg/L
-- **C.** 3.3 mg/L
-- **D.** 3.8 mg/L
+- **A.** 3.8 mg/L
+- **B.** 5.7 mg/L
+- **C.** 0.3 mg/L
+- **D.** 3.3 mg/L
 
-**Answer: C. 3.3 mg/L**
+**Answer: D. 3.3 mg/L**
 
 Demand = dose minus residual. Substitute the stated values: 4.5-1.2 = 3.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 353: Chlorine demand, dosage and volume calculations (medium)
+### 528: Chlorine demand, dosage and volume calculations (medium)
 
 How many lb of chlorine are needed to dose 0.5 MG of water at 25 mg/L? Use 8.34 lb/gal.
 
-- **A.** 104.25 lb
-- **B.** 12.50 lb
-- **C.** 0.17 lb
-- **D.** 208.50 lb
+- **A.** 0.17 lb
+- **B.** 104.25 lb
+- **C.** 208.50 lb
+- **D.** 12.50 lb
 
-**Answer: A. 104.25 lb**
+**Answer: B. 104.25 lb**
 
 Pounds = concentration in mg/L times volume in MG times 8.34. Substitute the stated values: 25 × 0.5 × 8.34 = 104.25 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 354: Chlorine demand, dosage and volume calculations (hard)
+### 529: Chlorine demand, dosage and volume calculations (hard)
 
 A 0.25 MG tank is to be dosed at 10 mg/L with 12.5% hypochlorite. Use 8.34 lb/gal for water and assume the solution weighs 8.34 lb/gal. How many gallons of solution are needed?
 
-- **A.** 0.05 gal
-- **B.** 2.50 gal
+- **A.** 2.50 gal
+- **B.** 20.00 gal
 - **C.** 166.80 gal
-- **D.** 20.00 gal
+- **D.** 0.05 gal
 
-**Answer: D. 20.00 gal**
+**Answer: B. 20.00 gal**
 
 Gallons = pounds of chlorine needed divided by (8.34 times percent strength as a decimal). Substitute the stated values: 10 × 0.25 × 8.34 ÷ (8.34 × 0.125) = 20.00 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 355: Chlorine demand, dosage and volume calculations (hard)
+### 530: Chlorine demand, dosage and volume calculations (hard)
 
 A well casing has a 6-inch diameter (0.5 ft) and holds water 85 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons of water are in the well?
 
-- **A.** 499 gal
-- **B.** 125 gal
+- **A.** 250 gal
+- **B.** 499 gal
 - **C.** 17,969 gal
-- **D.** 250 gal
+- **D.** 125 gal
 
-**Answer: B. 125 gal**
+**Answer: D. 125 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 85 × 7.48 = 125 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 356: Chlorine demand, dosage and volume calculations (medium)
+### 531: Chlorine demand, dosage and volume calculations (medium)
 
 A well is 240 ft deep. A sounder reads 118 ft from the reference point to the water, and the reference point is at the top of the casing. What is the water depth in the well in ft?
 
-- **A.** 240 ft
-- **B.** 358 ft
+- **A.** 358 ft
+- **B.** 118 ft
 - **C.** 122 ft
-- **D.** 118 ft
+- **D.** 240 ft
 
 **Answer: C. 122 ft**
 
 Water depth = total well depth minus depth to water. Substitute the stated values: 240-118 = 122 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 357: Chlorine demand, dosage and volume calculations (hard)
+### 532: Chlorine demand, dosage and volume calculations (hard)
 
 An 8-inch well (8/12 ft) holds water 100 ft deep. Use 0.785 × D² × depth × 7.48 gal/ft³ for volume, a dose of 50 mg/L, 5% hypochlorite, and 8.34 lb/gal for the solution. How many gallons of solution are needed?
 
 - **A.** 0.26 gal
-- **B.** 1.04 gal
-- **C.** 0.11 gal
-- **D.** 0.01 gal
+- **B.** 0.01 gal
+- **C.** 1.04 gal
+- **D.** 0.11 gal
 
 **Answer: A. 0.26 gal**
 
 Gallons = well volume in MG times dose times 8.34 divided by (8.34 times strength). Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 100 × 7.48 × 50 × 8.34 ÷ 1000000 ÷ (8.34 × 0.05) = 0.26 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 358: Chlorine demand, dosage and volume calculations (medium)
+### 533: Chlorine demand, dosage and volume calculations (medium)
 
 A cylindrical reservoir is 40 ft in diameter and holds water 30 ft deep. Use 0.785 × D² × depth × 7.48 gal/ft³. How many gallons does it hold?
 
-- **A.** 37,680 gal
-- **B.** 5,037 gal
-- **C.** 281,846 gal
-- **D.** 1,127,386 gal
+- **A.** 1,127,386 gal
+- **B.** 37,680 gal
+- **C.** 5,037 gal
+- **D.** 281,846 gal
 
-**Answer: C. 281,846 gal**
+**Answer: D. 281,846 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 40 × 40 × 30 × 7.48 = 281,846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 359: Chlorine demand, dosage and volume calculations (hard)
+### 534: Chlorine demand, dosage and volume calculations (hard)
 
 A 0.3 MG tank is to be disinfected at 10 mg/L using calcium hypochlorite that is 65% available chlorine. Use 8.34 lb/gal. How many lb of calcium hypochlorite are needed?
 
-- **A.** 25.02 lb
-- **B.** 38.49 lb
-- **C.** 16.26 lb
-- **D.** 0.38 lb
+- **A.** 38.49 lb
+- **B.** 0.38 lb
+- **C.** 25.02 lb
+- **D.** 16.26 lb
 
-**Answer: B. 38.49 lb**
+**Answer: A. 38.49 lb**
 
 Pounds of product = (dose times MG times 8.34) divided by strength as a decimal. Substitute the stated values: 10 × 0.3 × 8.34 ÷ 0.65 = 38.49 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 360: Chlorine demand, dosage and volume calculations (medium)
+### 535: Chlorine demand, dosage and volume calculations (medium)
 
 A rectangular reservoir is 60 ft long, 40 ft wide and holds water 12 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold?
 
-- **A.** 169,108 gal
-- **B.** 3,850 gal
-- **C.** 28,800 gal
-- **D.** 215,424 gal
+- **A.** 28,800 gal
+- **B.** 169,108 gal
+- **C.** 215,424 gal
+- **D.** 3,850 gal
 
-**Answer: D. 215,424 gal**
+**Answer: C. 215,424 gal**
 
 Volume = length times width times depth times 7.48. Substitute the stated values: 60 × 40 × 12 × 7.48 = 215,424 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 361: Chlorine demand, dosage and volume calculations (hard)
+### 536: Chlorine demand, dosage and volume calculations (hard)
 
 A 12-inch main (1.0 ft diameter) is 1,500 ft long. Use 0.785 × D² × length × 7.48 gal/ft³ for volume, a dose of 25 mg/L, 5% hypochlorite and 8.34 lb/gal for the solution. How many gallons of solution are needed?
 
-- **A.** 4.40 gal
-- **B.** 17.62 gal
-- **C.** 0.01 gal
-- **D.** 0.22 gal
+- **A.** 17.62 gal
+- **B.** 4.40 gal
+- **C.** 0.22 gal
+- **D.** 0.01 gal
 
-**Answer: A. 4.40 gal**
+**Answer: B. 4.40 gal**
 
 Gallons = pipe volume in MG times dose times 8.34 divided by (8.34 times strength). Substitute the stated values: 0.785 × 1 × 1 × 1500 × 7.48 × 25 ÷ 1000000 ÷ 0.05 = 4.40 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 362: Chlorine demand, dosage and volume calculations (medium)
+### 537: Chlorine demand, dosage and volume calculations (medium)
 
 A crew adds 5.0 lb of chlorine to 80,000 gal of water. Use 8.34 lb/gal. What is the dose in mg/L?
 
-- **A.** 3.34 mg/L
+- **A.** 0.13 mg/L
 - **B.** 7.49 mg/L
 - **C.** 62.50 mg/L
-- **D.** 0.13 mg/L
+- **D.** 3.34 mg/L
 
 **Answer: B. 7.49 mg/L**
 
 Dose = pounds divided by (volume in MG times 8.34). Substitute the stated values: 5 ÷ (0.08 × 8.34) = 7.49 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 363: Well depth, flushing velocity and flushing volume (medium)
+### 538: Well depth, flushing velocity and flushing volume (medium)
 
 A weighted tape touches the bottom of a well at the 312 ft mark. The reference point is 3 ft above the ground surface. What is the well depth below ground in ft?
 
-- **A.** 936 ft
-- **B.** 104 ft
+- **A.** 104 ft
+- **B.** 315 ft
 - **C.** 309 ft
-- **D.** 315 ft
+- **D.** 936 ft
 
 **Answer: C. 309 ft**
 
 Depth below ground = tape reading minus height of reference point above ground. Substitute the stated values: 312-3 = 309 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 364: Well depth, flushing velocity and flushing volume (medium)
+### 539: Well depth, flushing velocity and flushing volume (medium)
 
 The static water level in a well is 112 ft below the reference point. While the pump runs, the water level is 148 ft below that point. What is the drawdown in ft?
 
-- **A.** 260 ft
-- **B.** 148 ft
-- **C.** 112 ft
-- **D.** 36 ft
+- **A.** 36 ft
+- **B.** 260 ft
+- **C.** 148 ft
+- **D.** 112 ft
 
-**Answer: D. 36 ft**
+**Answer: A. 36 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 148-112 = 36 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 365: Well depth, flushing velocity and flushing volume (hard)
+### 540: Well depth, flushing velocity and flushing volume (hard)
 
 Water flows through an 8-inch main (8/12 ft) at 1,500 gpm. Use 1 cfs = 448.8 gpm and area = 0.785 × D². What is the velocity in ft/s?
 
 - **A.** 2.39 ft/s
-- **B.** 0.07 ft/s
-- **C.** 6.39 ft/s
+- **B.** 6.39 ft/s
+- **C.** 0.07 ft/s
 - **D.** 9.58 ft/s
 
 **Answer: D. 9.58 ft/s**
 
 Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1500 ÷ 448.8 ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12)) = 9.58 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 366: Well depth, flushing velocity and flushing volume (medium)
+### 541: Well depth, flushing velocity and flushing volume (medium)
 
 How many gallons are needed to flush three volumes of a 1,000 ft run of 6-inch main (0.5 ft)? Use volume = 0.785 × D² × length × 7.48 gal/ft³.
 
 - **A.** 1,468 gal
-- **B.** 4,404 gal
-- **C.** 17,615 gal
-- **D.** 589 gal
+- **B.** 17,615 gal
+- **C.** 589 gal
+- **D.** 4,404 gal
 
-**Answer: B. 4,404 gal**
+**Answer: D. 4,404 gal**
 
 Gallons = 3 times 0.785 times diameter squared times length times 7.48. Substitute the stated values: 3 × 0.785 × 0.5 × 0.5 × 1000 × 7.48 = 4,404 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 367: Well depth, flushing velocity and flushing volume (hard)
+### 542: Well depth, flushing velocity and flushing volume (hard)
 
 A 2,000 ft run of 8-inch main (8/12 ft) is to be flushed for one volume at 600 gpm. Use 0.785 × D² × length × 7.48 gal/ft³. How many minutes will that take?
 
-- **A.** 0.11 min
-- **B.** 34.80 min
-- **C.** 8.70 min
-- **D.** 1.16 min
+- **A.** 8.70 min
+- **B.** 1.16 min
+- **C.** 34.80 min
+- **D.** 0.11 min
 
-**Answer: C. 8.70 min**
+**Answer: A. 8.70 min**
 
 Time = main volume in gallons divided by flow in gpm. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 2000 × 7.48 ÷ 600 = 8.70 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 368: Well depth, flushing velocity and flushing volume (medium)
+### 543: Well depth, flushing velocity and flushing volume (medium)
 
 What flow in gpm gives a velocity of 2.5 ft/s in a 6-inch main (0.5 ft)? Use area = 0.785 × D² and 1 cfs = 448.8 gpm.
 
-- **A.** 220.2 gpm
-- **B.** 88.1 gpm
-- **C.** 880.8 gpm
+- **A.** 880.8 gpm
+- **B.** 220.2 gpm
+- **C.** 88.1 gpm
 - **D.** 0.5 gpm
 
-**Answer: A. 220.2 gpm**
+**Answer: B. 220.2 gpm**
 
 Flow in gpm = area times velocity times 448.8. Substitute the stated values: 0.785 × 0.5 × 0.5 × 2.5 × 448.8 = 220.2 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 369: Pressure and feet of head (medium)
+### 544: Pressure and feet of head (medium)
 
 A gauge on a main reads 68 psi. Use 1 psi = 2.31 ft of head. How many feet of head does this equal?
 
-- **A.** 567.1 ft
-- **B.** 157.1 ft
-- **C.** 29.4 ft
-- **D.** 70.3 ft
+- **A.** 29.4 ft
+- **B.** 70.3 ft
+- **C.** 157.1 ft
+- **D.** 567.1 ft
 
-**Answer: B. 157.1 ft**
+**Answer: C. 157.1 ft**
 
 Feet of head = psi times 2.31. Substitute the stated values: 68 × 2.31 = 157.1 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 370: Pressure and feet of head (medium)
+### 545: Pressure and feet of head (medium)
 
 A pressure head of 185 ft is measured at a point in the system. Use 1 psi = 2.31 ft of head. What is the pressure in psi?
 
-- **A.** 15.4 psi
-- **B.** 427.4 psi
-- **C.** 80.1 psi
-- **D.** 182.7 psi
+- **A.** 80.1 psi
+- **B.** 182.7 psi
+- **C.** 427.4 psi
+- **D.** 15.4 psi
 
-**Answer: C. 80.1 psi**
+**Answer: A. 80.1 psi**
 
 Psi = feet of head divided by 2.31. Substitute the stated values: 185 ÷ 2.31 = 80.1 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 371: Pressure and feet of head (medium)
+### 546: Pressure and feet of head (medium)
 
 The water surface in a tank is 140 ft above a gauge. Use 0.433 psi per foot of water. What is the static pressure at the gauge in psi?
 
-- **A.** 60.6 psi
-- **B.** 323.4 psi
+- **A.** 323.4 psi
+- **B.** 60.0 psi
 - **C.** 139.6 psi
-- **D.** 60.0 psi
+- **D.** 60.6 psi
 
-**Answer: A. 60.6 psi**
+**Answer: D. 60.6 psi**
 
 Psi = height in feet times 0.433. Substitute the stated values: 140 × 0.433 = 60.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 372: Pressure and feet of head (hard)
+### 547: Pressure and feet of head (hard)
 
 A tank water surface is at elevation 1350 ft and a hydrant is at elevation 1180 ft. Use 0.433 psi per foot of water. What is the static pressure at the hydrant in psi?
 
-- **A.** 392.7 psi
-- **B.** 510.9 psi
-- **C.** 1,095.5 psi
-- **D.** 73.6 psi
+- **A.** 1,095.5 psi
+- **B.** 73.6 psi
+- **C.** 510.9 psi
+- **D.** 392.7 psi
 
-**Answer: D. 73.6 psi**
+**Answer: B. 73.6 psi**
 
 Psi = (tank surface elevation minus hydrant elevation) times 0.433. Substitute the stated values: (1350-1180) × 0.433 = 73.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 373: Pressure and feet of head (hard)
+### 548: Pressure and feet of head (hard)
 
 A gauge shows 78 psi static and 61 psi while a hydrant flows. Use 2.31 ft of head per psi. How many feet of head are lost between the static and flowing readings?
 
-- **A.** 321.1 ft
-- **B.** 180.2 ft
-- **C.** 7.4 ft
-- **D.** 39.3 ft
+- **A.** 180.2 ft
+- **B.** 7.4 ft
+- **C.** 39.3 ft
+- **D.** 321.1 ft
 
-**Answer: D. 39.3 ft**
+**Answer: C. 39.3 ft**
 
 Feet lost = (static psi minus flowing psi) times 2.31. Substitute the stated values: (78-61) × 2.31 = 39.3 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 374: Pipe and tank volume (medium)
+### 549: Pipe and tank volume (medium)
 
 How many gallons are in a 12-inch (1.0 ft) main that is 1000 ft long? Use volume = 0.785 x D2 x length x 7.48 gal/ft3.
 
-- **A.** 5,872 gal
-- **B.** 7,480 gal
-- **C.** 785 gal
-- **D.** 845,539 gal
+- **A.** 785 gal
+- **B.** 845,539 gal
+- **C.** 5,872 gal
+- **D.** 7,480 gal
 
-**Answer: A. 5,872 gal**
+**Answer: C. 5,872 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1 × 1 × 1000 × 7.48 = 5,872 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 375: Pipe and tank volume (hard)
+### 550: Pipe and tank volume (hard)
 
 A 6-inch (0.5 ft) main is 800 ft long. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 2,349 gal
+- **A.** 157 gal
 - **B.** 1,174 gal
-- **C.** 157 gal
+- **C.** 2,349 gal
 - **D.** 4,697 gal
 
 **Answer: B. 1,174 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 800 × 7.48 = 1,174 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 376: Pipe and tank volume (hard)
+### 551: Pipe and tank volume (hard)
 
 A cylindrical tank is 30 ft in diameter and holds water 24 ft deep. Use volume = 0.785 x D2 x depth x 7.48 gal/ft3. How many gallons are in the tank?
 
-- **A.** 4,228 gal
-- **B.** 16,956 gal
-- **C.** 126,831 gal
-- **D.** 507,324 gal
+- **A.** 16,956 gal
+- **B.** 507,324 gal
+- **C.** 4,228 gal
+- **D.** 126,831 gal
 
-**Answer: C. 126,831 gal**
+**Answer: D. 126,831 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 30 × 30 × 24 × 7.48 = 126,831 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 377: Pipe and tank volume (medium)
+### 552: Pipe and tank volume (medium)
 
 A rectangular tank is 20 ft long and 15 ft wide, and the water is 8 ft deep. Use 7.48 gal/ft3. How many gallons are in the tank?
 
 - **A.** 17,952 gal
 - **B.** 321 gal
-- **C.** 322 gal
-- **D.** 2,400 gal
+- **C.** 2,400 gal
+- **D.** 322 gal
 
 **Answer: A. 17,952 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 20 × 15 × 8 × 7.48 = 17,952 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 378: Pipe and tank volume (hard)
+### 553: Pipe and tank volume (hard)
 
 A cylindrical tank 40 ft in diameter has no inflow, and its level falls 2 ft in 1 hour. Use 0.785 x D2 x depth x 7.48 gal/ft3. What is the average outflow in gpm?
 
-- **A.** 18,789.8 gpm
-- **B.** 41.9 gpm
-- **C.** 1,252.6 gpm
-- **D.** 313.2 gpm
+- **A.** 41.9 gpm
+- **B.** 313.2 gpm
+- **C.** 18,789.8 gpm
+- **D.** 1,252.6 gpm
 
-**Answer: D. 313.2 gpm**
+**Answer: B. 313.2 gpm**
 
 Flow in gpm = 0.785 times diameter squared times drop times 7.48 divided by 60 minutes. Substitute the stated values: 0.785 × 40 × 40 × 2 × 7.48 ÷ 60 = 313.2 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 379: Area, velocity and flow rate (medium)
+### 554: Area, velocity and flow rate (medium)
 
 What is the cross-section area of a 10-inch pipe in ft2? Use area = 0.785 x D2 with D in feet (10/12 ft).
 
-- **A.** 0.654 ft2
-- **B.** 0.545 ft2
-- **C.** 78.500 ft2
+- **A.** 0.545 ft2
+- **B.** 78.500 ft2
+- **C.** 0.654 ft2
 - **D.** 0.136 ft2
 
-**Answer: B. 0.545 ft2**
+**Answer: A. 0.545 ft2**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) = 0.545 ft2. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 380: Area, velocity and flow rate (medium)
+### 555: Area, velocity and flow rate (medium)
 
 A pipe has a cross-section area of 0.35 ft2 and water moves at 4 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1.4 gpm
-- **B.** 157.1 gpm
-- **C.** 628.3 gpm
-- **D.** 5,129.1 gpm
+- **A.** 157.1 gpm
+- **B.** 1.4 gpm
+- **C.** 5,129.1 gpm
+- **D.** 628.3 gpm
 
-**Answer: C. 628.3 gpm**
+**Answer: D. 628.3 gpm**
 
 Flow in gpm = area times velocity times 448.8. Substitute the stated values: 0.35 × 4 × 448.8 = 628.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 381: Area, velocity and flow rate (hard)
+### 556: Area, velocity and flow rate (hard)
 
 A 10-inch pipe (10/12 ft) carries 900 gpm. Use area = 0.785 x D2 and 1 cfs = 448.8 gpm. What is the velocity in ft/s?
 
 - **A.** 14.71 ft/s
-- **B.** 3.68 ft/s
-- **C.** 2.01 ft/s
+- **B.** 2.01 ft/s
+- **C.** 3.68 ft/s
 - **D.** 3.07 ft/s
 
-**Answer: B. 3.68 ft/s**
+**Answer: C. 3.68 ft/s**
 
 Velocity = flow in cfs divided by area. Substitute the stated values: 900 ÷ 448.8 ÷ (0.785 × (10 ÷ 12) × (10 ÷ 12)) = 3.68 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 382: Area, velocity and flow rate (medium)
+### 557: Area, velocity and flow rate (medium)
 
 A 12-inch pipe (1.0 ft) has water moving at 3 ft/s. Use area = 0.785 x D2 and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1,346.4 gpm
-- **B.** 4,227.7 gpm
-- **C.** 2.4 gpm
+- **A.** 4,227.7 gpm
+- **B.** 2.4 gpm
+- **C.** 1,346.4 gpm
 - **D.** 1,056.9 gpm
 
 **Answer: D. 1,056.9 gpm**
 
 Flow in gpm = 0.785 times diameter squared times velocity times 448.8. Substitute the stated values: 0.785 × 1 × 1 × 3 × 448.8 = 1,056.9 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 383: Valve face area and unit conversions (medium)
+### 558: Valve face area and unit conversions (medium)
 
 A gate valve has a circular face 12 in across. Use area = 0.785 x D2. What is the face area in square inches?
 
-- **A.** 113.0 in2
-- **B.** 144.0 in2
+- **A.** 144.0 in2
+- **B.** 113.0 in2
 - **C.** 452.2 in2
 - **D.** 37.7 in2
 
-**Answer: A. 113.0 in2**
+**Answer: B. 113.0 in2**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 12 × 12 = 113.0 in2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 384: Valve face area and unit conversions (medium)
+### 559: Valve face area and unit conversions (medium)
 
 A 24-inch butterfly valve disk is 2 ft across. Use area = 0.785 x D2. What is the area of the disk in ft2?
 
-- **A.** 1.57 ft2
-- **B.** 12.56 ft2
+- **A.** 452.16 ft2
+- **B.** 1.57 ft2
 - **C.** 3.14 ft2
-- **D.** 452.16 ft2
+- **D.** 12.56 ft2
 
 **Answer: C. 3.14 ft2**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 2 × 2 = 3.14 ft2. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 385: Valve face area and unit conversions (medium)
+### 560: Valve face area and unit conversions (medium)
 
 A tank holds 150000 gal. Use 1 ft3 = 7.48 gal. How many cubic feet is this?
 
-- **A.** 1,122,000 ft3
-- **B.** 2,005 ft3
-- **C.** 17,986 ft3
-- **D.** 20,053 ft3
+- **A.** 20,053 ft3
+- **B.** 1,122,000 ft3
+- **C.** 2,005 ft3
+- **D.** 17,986 ft3
 
-**Answer: D. 20,053 ft3**
+**Answer: A. 20,053 ft3**
 
 Cubic feet = gallons divided by 7.48. Substitute the stated values: 150000 ÷ 7.48 = 20,053 ft3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 386: Valve face area and unit conversions (hard)
+### 561: Valve face area and unit conversions (hard)
 
 A flow of 1200 gpm is to be stated in MGD. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
-- **A.** 0.58 MGD
-- **B.** 1.73 MGD
-- **C.** 28.80 MGD
-- **D.** 20.00 MGD
+- **A.** 28.80 MGD
+- **B.** 20.00 MGD
+- **C.** 0.58 MGD
+- **D.** 1.73 MGD
 
-**Answer: B. 1.73 MGD**
+**Answer: D. 1.73 MGD**
 
 MGD = gpm divided by 694.4. Substitute the stated values: 1200 ÷ 694.4 = 1.73 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 387: Trench volume (medium)
+### 562: Trench volume (medium)
 
 A trench is 100 ft long, 3 ft wide and 5 ft deep. What is the volume of the trench in ft3?
 
-- **A.** 108 ft3
-- **B.** 55 ft3
-- **C.** 1,500 ft3
-- **D.** 300 ft3
+- **A.** 55 ft3
+- **B.** 1,500 ft3
+- **C.** 300 ft3
+- **D.** 108 ft3
 
-**Answer: C. 1,500 ft3**
+**Answer: B. 1,500 ft3**
 
 Volume = length times width times depth. Substitute the stated values: 100 × 3 × 5 = 1,500 ft3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 388: Trench volume (medium)
+### 563: Trench volume (medium)
 
 A trench is 60 ft long, 2.5 ft wide and 4 ft deep. Use 27 ft3 = 1 yd3. How many cubic yards of soil are removed?
 
-- **A.** 22.22 yd3
+- **A.** 80.21 yd3
 - **B.** 600.00 yd3
-- **C.** 80.21 yd3
+- **C.** 22.22 yd3
 - **D.** 66.67 yd3
 
-**Answer: A. 22.22 yd3**
+**Answer: C. 22.22 yd3**
 
 Cubic yards = length times width times depth divided by 27. Substitute the stated values: 60 × 2.5 × 4 ÷ 27 = 22.22 yd3. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 389: Trench volume (hard)
+### 564: Trench volume (hard)
 
 A trench is 80 ft long, 3 ft wide and 6 ft deep. Assume the pipe laid its full length has an outside diameter of 1.0 ft. Use pipe volume = 0.785 x D2 x length, 27 ft3 = 1 yd3, and ignore compaction and waste. How many cubic yards of in-place backfill are needed around the pipe?
 
-- **A.** 55.66 yd3
-- **B.** 53.33 yd3
-- **C.** 51.01 yd3
-- **D.** 1,377.20 yd3
+- **A.** 51.01 yd3
+- **B.** 1,377.20 yd3
+- **C.** 55.66 yd3
+- **D.** 53.33 yd3
 
-**Answer: C. 51.01 yd3**
+**Answer: A. 51.01 yd3**
 
 Backfill in yd3 = (trench volume minus pipe volume) divided by 27. Substitute the stated values: (80 × 3 × 6-0.785 × 1 × 1 × 80) ÷ 27 = 51.01 yd3. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 390: Trench volume (medium)
+### 565: Trench volume (medium)
 
 A trench is 25 ft long, 36 inches wide and 54 inches deep. Use 12 in = 1 ft. What is the trench volume in ft3?
 
-- **A.** 337.5 ft3
-- **B.** 75.0 ft3
-- **C.** 12.5 ft3
-- **D.** 48,600.0 ft3
+- **A.** 48,600.0 ft3
+- **B.** 337.5 ft3
+- **C.** 75.0 ft3
+- **D.** 12.5 ft3
 
-**Answer: A. 337.5 ft3**
+**Answer: B. 337.5 ft3**
 
 Volume = length times width (ft) times depth (ft). Substitute the stated values: 25 × (36 ÷ 12) × (54 ÷ 12) = 337.5 ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 391: Trench volume (hard)
+### 566: Trench volume (hard)
 
 A trench is 45 ft long and 2.5 ft wide. A bedding layer 6 inches (0.5 ft) deep is placed along its full length and width. Use 27 ft3 = 1 yd3. How many cubic yards of bedding material are needed?
 
-- **A.** 16.67 yd3
-- **B.** 7.52 yd3
+- **A.** 2.08 yd3
+- **B.** 16.67 yd3
 - **C.** 56.25 yd3
-- **D.** 2.08 yd3
+- **D.** 7.52 yd3
 
-**Answer: D. 2.08 yd3**
+**Answer: A. 2.08 yd3**
 
 Bedding in yd3 = length times width times layer depth divided by 27. Substitute the stated values: 45 × 2.5 × 0.5 ÷ 27 = 2.08 yd3. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 392: Pipe run volume (medium)
+### 567: Pipe run volume (medium)
 
 An 8-inch (8/12 ft) main is 500 ft long. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 174 gal
-- **B.** 1,305 gal
-- **C.** 187,898 gal
-- **D.** 1,957 gal
+- **A.** 1,957 gal
+- **B.** 187,898 gal
+- **C.** 1,305 gal
+- **D.** 174 gal
 
-**Answer: B. 1,305 gal**
+**Answer: C. 1,305 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 500 × 7.48 = 1,305 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 393: Pipe run volume (medium)
+### 568: Pipe run volume (medium)
 
 A 6-inch (0.5 ft) main is 1,200 ft long. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 3,523 gal
-- **B.** 1,762 gal
+- **A.** 2,244 gal
+- **B.** 3,523 gal
 - **C.** 236 gal
-- **D.** 2,244 gal
+- **D.** 1,762 gal
 
-**Answer: B. 1,762 gal**
+**Answer: D. 1,762 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 1200 × 7.48 = 1,762 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 394: Pipe run volume (medium)
+### 569: Pipe run volume (medium)
 
 A 1-inch (1/12 ft) service line is 80 ft long. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 3.26 gal
+- **A.** 0.44 gal
 - **B.** 0.06 gal
-- **C.** 39.15 gal
-- **D.** 0.44 gal
+- **C.** 3.26 gal
+- **D.** 39.15 gal
 
-**Answer: A. 3.26 gal**
+**Answer: C. 3.26 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × (1 ÷ 12) × (1 ÷ 12) × 80 × 7.48 = 3.26 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 395: Pipe run volume (hard)
+### 570: Pipe run volume (hard)
 
 A 10-inch (10/12 ft) main 300 ft long joins a 6-inch (0.5 ft) main 450 ft long. Use volume = 0.785 x D2 x length x 7.48 gal/ft3 for each. How many gallons do the two together hold?
 
-- **A.** 252 gal
+- **A.** 1,223 gal
 - **B.** 3,058 gal
-- **C.** 1,884 gal
-- **D.** 1,223 gal
+- **C.** 252 gal
+- **D.** 1,884 gal
 
-**Answer: C. 1,884 gal**
+**Answer: D. 1,884 gal**
 
 Total gallons = volume of the 10-inch run plus volume of the 6-inch run. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 300 × 7.48+0.785 × 0.5 × 0.5 × 450 × 7.48 = 1,884 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 396: Flushing volumes and unit conversions (hard)
+### 571: Flushing volumes and unit conversions (hard)
 
 A 1,500 ft run of 10-inch main (10/12 ft) is to be flushed with two pipe volumes. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many gallons of water are needed?
 
-- **A.** 6,116 gal
-- **B.** 1,635 gal
+- **A.** 12,233 gal
+- **B.** 6,116 gal
 - **C.** 1,761,540 gal
-- **D.** 12,233 gal
+- **D.** 1,635 gal
 
-**Answer: D. 12,233 gal**
+**Answer: A. 12,233 gal**
 
 Gallons = 2 times 0.785 times diameter squared times length times 7.48. Substitute the stated values: 2 × 0.785 × (10 ÷ 12) × (10 ÷ 12) × 1500 × 7.48 = 12,233 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 397: Flushing volumes and unit conversions (medium)
+### 572: Flushing volumes and unit conversions (medium)
 
 A service line holds 12 gal. It is flushed for three line volumes at 5 gpm. How many minutes does this take?
 
@@ -5165,389 +7440,389 @@ A service line holds 12 gal. It is flushed for three line volumes at 5 gpm. How 
 
 Minutes = 3 times line volume divided by flow in gpm. Substitute the stated values: 3 × 12 ÷ 5 = 7.2 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 398: Flushing volumes and unit conversions (medium)
+### 573: Flushing volumes and unit conversions (medium)
 
 A hydrant flows 900 gpm for 25 minutes. Use 1 ft3 = 7.48 gal. How many cubic feet of water are discharged?
 
-- **A.** 168,300 ft3
-- **B.** 22,500 ft3
-- **C.** 36 ft3
-- **D.** 3,008 ft3
+- **A.** 22,500 ft3
+- **B.** 36 ft3
+- **C.** 3,008 ft3
+- **D.** 168,300 ft3
 
-**Answer: D. 3,008 ft3**
+**Answer: C. 3,008 ft3**
 
 Cubic feet = gpm times minutes divided by 7.48. Substitute the stated values: 900 × 25 ÷ 7.48 = 3,008 ft3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 399: Flushing volumes and unit conversions (hard)
+### 574: Flushing volumes and unit conversions (hard)
 
 A 2,500 ft run of 6-inch main (0.5 ft) is flushed with two pipe volumes at 400 gpm. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many minutes does the flushing take?
 
-- **A.** 18.35 min
-- **B.** 9.17 min
-- **C.** 45.90 min
-- **D.** 1,100.96 min
+- **A.** 9.17 min
+- **B.** 18.35 min
+- **C.** 1,100.96 min
+- **D.** 45.90 min
 
-**Answer: A. 18.35 min**
+**Answer: B. 18.35 min**
 
 Minutes = 2 times main volume in gallons divided by flow in gpm. Substitute the stated values: 2 × 0.785 × 0.5 × 0.5 × 2500 × 7.48 ÷ 400 = 18.35 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 400: Flushing volumes and unit conversions (medium)
+### 575: Flushing volumes and unit conversions (medium)
 
 A flow of 0.75 MGD is to be stated in gpm. Use 1 MGD = 694.4 gpm. What is the flow in gpm?
 
 - **A.** 925.9 gpm
 - **B.** 1,080.0 gpm
-- **C.** 520.8 gpm
-- **D.** 45.0 gpm
+- **C.** 45.0 gpm
+- **D.** 520.8 gpm
 
-**Answer: C. 520.8 gpm**
+**Answer: D. 520.8 gpm**
 
 gpm = MGD times 694.4. Substitute the stated values: 0.75 × 694.4 = 520.8 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 401: Chemical feeder dosage from graduated cylinder readings (medium)
+### 576: Chemical feeder dosage from graduated cylinder readings (medium)
 
 A feeder discharges 240 mL into a graduated cylinder in 60 seconds. Use 3785 mL per gallon and 1440 min per day. How many gallons per day does the feeder deliver?
 
-- **A.** 630.8 gal/day
-- **B.** 345,600.0 gal/day
-- **C.** 3.8 gal/day
-- **D.** 91.3 gal/day
+- **A.** 91.3 gal/day
+- **B.** 3.8 gal/day
+- **C.** 630.8 gal/day
+- **D.** 345,600.0 gal/day
 
-**Answer: D. 91.3 gal/day**
+**Answer: A. 91.3 gal/day**
 
 Gal per day = mL per minute times 1440 divided by 3785. Substitute the stated values: 240 × 1440 ÷ 3785 = 91.3 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 402: Chemical feeder dosage from graduated cylinder readings (medium)
+### 577: Chemical feeder dosage from graduated cylinder readings (medium)
 
 A graduated cylinder collects 90 mL in 45 seconds. How many mL per minute is the feeder delivering?
 
-- **A.** 5,400 mL/min
+- **A.** 120 mL/min
 - **B.** 4,050 mL/min
-- **C.** 120 mL/min
+- **C.** 5,400 mL/min
 - **D.** 68 mL/min
 
-**Answer: C. 120 mL/min**
+**Answer: A. 120 mL/min**
 
 mL per minute = mL collected times 60 divided by seconds. Substitute the stated values: 90 × 60 ÷ 45 = 120 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 403: Chemical feeder dosage from graduated cylinder readings (medium)
+### 578: Chemical feeder dosage from graduated cylinder readings (medium)
 
 A feeder delivers 400 mL per minute. Use 3785 mL per gallon and 1440 min per day. How many gallons per day is this?
 
-- **A.** 152.2 gal/day
-- **B.** 6.3 gal/day
-- **C.** 1,053.0 gal/day
-- **D.** 576,000.0 gal/day
+- **A.** 576,000.0 gal/day
+- **B.** 1,053.0 gal/day
+- **C.** 6.3 gal/day
+- **D.** 152.2 gal/day
 
-**Answer: A. 152.2 gal/day**
+**Answer: D. 152.2 gal/day**
 
 Gal per day = mL per minute times 1440 divided by 3785. Substitute the stated values: 400 × 1440 ÷ 3785 = 152.2 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 404: Chemical feeder dosage from graduated cylinder readings (hard)
+### 579: Chemical feeder dosage from graduated cylinder readings (hard)
 
 A feeder delivers 180 mL per minute of a solution that weighs 9.5 lb/gal. Use 3785 mL per gallon and 1440 min per day. How many pounds of solution are fed per day?
 
-- **A.** 68.5 lb/day
-- **B.** 650.6 lb/day
-- **C.** 27.1 lb/day
-- **D.** 7.2 lb/day
+- **A.** 7.2 lb/day
+- **B.** 27.1 lb/day
+- **C.** 650.6 lb/day
+- **D.** 68.5 lb/day
 
-**Answer: B. 650.6 lb/day**
+**Answer: C. 650.6 lb/day**
 
 Lb per day = mL per minute times 1440 divided by 3785 times 9.5. Substitute the stated values: 180 × 1440 ÷ 3785 × 9.5 = 650.6 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 405: Chemical feeder dosage from graduated cylinder readings (hard)
+### 580: Chemical feeder dosage from graduated cylinder readings (hard)
 
 A feeder fills a cylinder with 500 mL in 2 minutes. The solution weighs 8.8 lb/gal. Use 3785 mL per gallon and 1440 min per day. How many pounds of solution are fed per day?
 
 - **A.** 10.8 lb/day
-- **B.** 1,674.0 lb/day
-- **C.** 837.0 lb/day
-- **D.** 95.1 lb/day
+- **B.** 837.0 lb/day
+- **C.** 95.1 lb/day
+- **D.** 1,674.0 lb/day
 
-**Answer: C. 837.0 lb/day**
+**Answer: B. 837.0 lb/day**
 
 Lb per day = (mL collected divided by minutes) times 1440 divided by 3785 times 8.8. Substitute the stated values: 500 ÷ 2 × 1440 ÷ 3785 × 8.8 = 837.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 406: Hydrant flushing flow and volume (medium)
+### 581: Hydrant flushing flow and volume (medium)
 
 A hydrant flows at 750 gpm for 20 minutes. Use 1 ft3 = 7.48 gal. How many cubic feet of water are discharged?
 
-- **A.** 112,200.0 ft3
-- **B.** 5.0 ft3
-- **C.** 15,000.0 ft3
-- **D.** 2,005.3 ft3
+- **A.** 15,000.0 ft3
+- **B.** 2,005.3 ft3
+- **C.** 112,200.0 ft3
+- **D.** 5.0 ft3
 
-**Answer: D. 2,005.3 ft3**
+**Answer: B. 2,005.3 ft3**
 
 Cubic feet = gpm times minutes divided by 7.48. Substitute the stated values: 750 × 20 ÷ 7.48 = 2,005.3 ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 407: Hydrant flushing flow and volume (medium)
+### 582: Hydrant flushing flow and volume (medium)
 
 A hydrant flows at 650 gpm for 2 hours and 15 minutes. How many gallons are discharged?
 
 - **A.** 87,750 gal
 - **B.** 1,398 gal
-- **C.** 5,850 gal
-- **D.** 117,000 gal
+- **C.** 117,000 gal
+- **D.** 5,850 gal
 
 **Answer: A. 87,750 gal**
 
 Gallons = gpm times total minutes, with 2 h 15 min equal to 135 min. Substitute the stated values: 650 × (2 × 60+15) = 87,750 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 408: Hydrant flushing flow and volume (hard)
+### 583: Hydrant flushing flow and volume (hard)
 
 A 1,200 ft run of 12-inch main (1 ft diameter) is flushed for one pipe volume at 1,000 gpm. Use volume = 0.785 x D2 x length x 7.48 gal/ft3. How many minutes does flushing take?
 
-- **A.** 7,046.20 min
-- **B.** 7.05 min
-- **C.** 125.94 min
-- **D.** 0.94 min
+- **A.** 0.94 min
+- **B.** 125.94 min
+- **C.** 7.05 min
+- **D.** 7,046.20 min
 
-**Answer: B. 7.05 min**
+**Answer: C. 7.05 min**
 
 Minutes = main volume in gallons divided by flow in gpm. Substitute the stated values: 0.785 × 1 × 1 × 1200 × 7.48 ÷ 1000 = 7.05 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 409: Hydrant flushing flow and volume (hard)
+### 584: Hydrant flushing flow and volume (hard)
 
 Two hydrants flow at 900 gpm and 650 gpm for 40 minutes at the same time. How many gallons are discharged in total?
 
 - **A.** 1,550 gal
-- **B.** 26,000 gal
-- **C.** 62,000 gal
-- **D.** 36,000 gal
+- **B.** 36,000 gal
+- **C.** 26,000 gal
+- **D.** 62,000 gal
 
-**Answer: C. 62,000 gal**
+**Answer: D. 62,000 gal**
 
 Gallons = (900 plus 650) times 40. Substitute the stated values: (900+650) × 40 = 62,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 410: Meter conversions and well drawdown (medium)
+### 585: Meter conversions and well drawdown (medium)
 
 A meter shows 4,820 ft3 used in a month. Use 1 ft3 = 7.48 gal. How many gallons were used?
 
-- **A.** 3,605.4 gal
+- **A.** 4,820.0 gal
 - **B.** 644.4 gal
-- **C.** 4,820.0 gal
+- **C.** 3,605.4 gal
 - **D.** 36,053.6 gal
 
 **Answer: D. 36,053.6 gal**
 
 Gallons = cubic feet times 7.48. Substitute the stated values: 4820 × 7.48 = 36,053.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 411: Meter conversions and well drawdown (medium)
+### 586: Meter conversions and well drawdown (medium)
 
 A customer used 38,500 gal in a month. One CCF is 100 ft3 and 1 ft3 = 7.48 gal. How many CCF is this?
 
-- **A.** 5,147.06 CCF
-- **B.** 51.47 CCF
+- **A.** 51.47 CCF
+- **B.** 5,147.06 CCF
 - **C.** 287,980.00 CCF
 - **D.** 0.51 CCF
 
-**Answer: B. 51.47 CCF**
+**Answer: A. 51.47 CCF**
 
 CCF = gallons divided by 7.48 divided by 100. Substitute the stated values: 38500 ÷ 7.48 ÷ 100 = 51.47 CCF. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 412: Meter conversions and well drawdown (medium)
+### 587: Meter conversions and well drawdown (medium)
 
 A well has a static water level of 85 ft below ground and a pumping water level of 118 ft below ground. What is the drawdown in feet?
 
-- **A.** 33 ft
-- **B.** 118 ft
-- **C.** 85 ft
-- **D.** 203 ft
+- **A.** 118 ft
+- **B.** 203 ft
+- **C.** 33 ft
+- **D.** 85 ft
 
-**Answer: A. 33 ft**
+**Answer: C. 33 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 118-85 = 33 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 413: Meter conversions and well drawdown (hard)
+### 588: Meter conversions and well drawdown (hard)
 
 A pump intake is set 175 ft below ground. While pumping, 22 ft of water stands above the intake. The static level is 128 ft below ground. What is the drawdown in feet?
 
-- **A.** 197 ft
+- **A.** 75 ft
 - **B.** 25 ft
 - **C.** 47 ft
-- **D.** 75 ft
+- **D.** 197 ft
 
 **Answer: B. 25 ft**
 
 Drawdown = (intake depth minus water above intake) minus static level. Substitute the stated values: (175-22)-128 = 25 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 414: Meter conversions and well drawdown (hard)
+### 589: Meter conversions and well drawdown (hard)
 
 A customer averages 0.12 MGD. Use 1 MGD = 694.4 gpm and 60 min per hour. How many gallons per hour is this?
 
-- **A.** 5,000 gal/hr
-- **B.** 83 gal/hr
-- **C.** 2,000 gal/hr
-- **D.** 120,000 gal/hr
+- **A.** 83 gal/hr
+- **B.** 2,000 gal/hr
+- **C.** 120,000 gal/hr
+- **D.** 5,000 gal/hr
 
-**Answer: A. 5,000 gal/hr**
+**Answer: D. 5,000 gal/hr**
 
 Gal per hour = MGD times 694.4 times 60. Substitute the stated values: 0.12 × 694.4 × 60 = 5,000 gal/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 415: Pressure zones and head (medium)
+### 590: Pressure zones and head (medium)
 
 A tank water surface is at elevation 1420 ft and a customer sits at elevation 1180 ft in the same pressure zone. Use 0.433 psi per foot of water. What is the static pressure at the customer in psi?
 
-- **A.** 614.9 psi
-- **B.** 511.0 psi
-- **C.** 103.9 psi
-- **D.** 554.4 psi
+- **A.** 103.9 psi
+- **B.** 554.4 psi
+- **C.** 614.9 psi
+- **D.** 511.0 psi
 
-**Answer: C. 103.9 psi**
+**Answer: A. 103.9 psi**
 
 Psi = (tank elevation minus customer elevation) times 0.433. Substitute the stated values: (1420-1180) × 0.433 = 103.9 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 416: Pressure zones and head (medium)
+### 591: Pressure zones and head (medium)
 
 A gauge in a pressure zone reads 58 psi. Use 2.31 ft of head per psi. What is the pressure in feet of head?
 
-- **A.** 25.1 ft
-- **B.** 310.0 ft
-- **C.** 60.3 ft
-- **D.** 134.0 ft
+- **A.** 60.3 ft
+- **B.** 25.1 ft
+- **C.** 134.0 ft
+- **D.** 310.0 ft
 
-**Answer: D. 134.0 ft**
+**Answer: C. 134.0 ft**
 
 Feet of head = psi times 2.31. Substitute the stated values: 58 × 2.31 = 134.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 417: Pressure zones and head (hard)
+### 592: Pressure zones and head (hard)
 
 A pressure gauge on a main at elevation 940 ft reads 72 psi. Use 2.31 ft of head per psi and take 940 ft as the elevation of the gauge. What is the hydraulic grade elevation in ft, which is the gauge elevation plus the pressure head?
 
-- **A.** 971.2 ft
+- **A.** 773.7 ft
 - **B.** 1,106.3 ft
 - **C.** 166.3 ft
-- **D.** 773.7 ft
+- **D.** 971.2 ft
 
 **Answer: B. 1,106.3 ft**
 
 Grade elevation = gauge elevation plus (psi times 2.31). Substitute the stated values: 940+72 × 2.31 = 1,106.3 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 418: Spill and container volumes (medium)
+### 593: Spill and container volumes (medium)
 
 A round chemical tank is 4 ft in diameter and holds liquid 5 ft deep. Use 0.785 for pi over 4 and 7.48 gal per ft3. How many gallons of liquid are in the tank?
 
-- **A.** 469.7 gal
-- **B.** 62.8 gal
-- **C.** 3,514.0 gal
-- **D.** 117.4 gal
+- **A.** 62.8 gal
+- **B.** 3,514.0 gal
+- **C.** 117.4 gal
+- **D.** 469.7 gal
 
-**Answer: A. 469.7 gal**
+**Answer: D. 469.7 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 4 × 4 × 5 × 7.48 = 469.7 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 419: Spill and container volumes (medium)
+### 594: Spill and container volumes (medium)
 
 A spill spreads over a rectangular area 6 ft by 4 ft to an even depth of 0.5 ft. Use 7.48 gal per ft3. How many gallons spilled?
 
-- **A.** 12.0 gal
-- **B.** 671.4 gal
-- **C.** 70.5 gal
-- **D.** 89.8 gal
+- **A.** 70.5 gal
+- **B.** 89.8 gal
+- **C.** 12.0 gal
+- **D.** 671.4 gal
 
-**Answer: D. 89.8 gal**
+**Answer: B. 89.8 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 6 × 4 × 0.5 × 7.48 = 89.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 420: Spill and container volumes (hard)
+### 595: Spill and container volumes (hard)
 
 A drum 2 ft in diameter and 3 ft tall is 60 percent full of liquid. Use 0.785 for pi over 4 and 7.48 gal per ft3. How many gallons are in the drum?
 
-- **A.** 10.6 gal
-- **B.** 70.5 gal
+- **A.** 28.2 gal
+- **B.** 10.6 gal
 - **C.** 42.3 gal
-- **D.** 28.2 gal
+- **D.** 70.5 gal
 
 **Answer: C. 42.3 gal**
 
 Gallons = 0.785 times diameter squared times height times 7.48 times fraction full. Substitute the stated values: 0.785 × 2 × 2 × 3 × 7.48 × 0.6 = 42.3 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 421: Chlorine demand, dosage and volume calculations (medium)
+### 596: Chlorine demand, dosage and volume calculations (medium)
 
 A plant treats 3.0 MGD and doses chlorine at 2.2 mg/L. How many pounds per day are fed?
 
-- **A.** 52.00 lb/day
-- **B.** 55.04 lb/day
+- **A.** 55.04 lb/day
+- **B.** 52.00 lb/day
 - **C.** 60.00 lb/day
 - **D.** 58.00 lb/day
 
-**Answer: B. 55.04 lb/day**
+**Answer: A. 55.04 lb/day**
 
 chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 3.0  ×  2.2  ×  8.34 = 55.04 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 422: Chlorine demand, dosage and volume calculations (medium)
+### 597: Chlorine demand, dosage and volume calculations (medium)
 
 A plant treats 5.5 MGD and doses chlorine at 1.6 mg/L. How many pounds per day are fed?
 
-- **A.** 78.00 lb/day
-- **B.** 70.00 lb/day
-- **C.** 73.39 lb/day
-- **D.** 76.00 lb/day
+- **A.** 76.00 lb/day
+- **B.** 78.00 lb/day
+- **C.** 70.00 lb/day
+- **D.** 73.39 lb/day
 
-**Answer: C. 73.39 lb/day**
+**Answer: D. 73.39 lb/day**
 
 chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 5.5  ×  1.6  ×  8.34 = 73.39 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 423: Chlorine demand, dosage and volume calculations (medium)
+### 598: Chlorine demand, dosage and volume calculations (medium)
 
 A feed of 75 lb/day serves a 4.0 MGD flow. What is the applied chlorine dose?
 
-- **A.** 2.25 mg/L
-- **B.** 2.75 mg/L
-- **C.** 2.50 mg/L
-- **D.** 2.00 mg/L
+- **A.** 2.00 mg/L
+- **B.** 2.50 mg/L
+- **C.** 2.25 mg/L
+- **D.** 2.75 mg/L
 
-**Answer: A. 2.25 mg/L**
+**Answer: C. 2.25 mg/L**
 
 dose (mg/L) = chlorine (lb/day) ÷ (flow (MGD) × 8.34). Substitute the stated values: 75  ÷  (4.0  ×  8.34) = 2.25 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 424: Chlorine demand, dosage and volume calculations (easy)
+### 599: Chlorine demand, dosage and volume calculations (easy)
 
 A chlorine dose of 3.5 mg/L leaves a residual of 0.9 mg/L. What is the chlorine demand?
 
-- **A.** 2.9 mg/L
-- **B.** 2.2 mg/L
-- **C.** 4.4 mg/L
-- **D.** 2.6 mg/L
+- **A.** 4.4 mg/L
+- **B.** 2.6 mg/L
+- **C.** 2.2 mg/L
+- **D.** 2.9 mg/L
 
-**Answer: D. 2.6 mg/L**
+**Answer: B. 2.6 mg/L**
 
 demand (mg/L) = dose − residual. Substitute the stated values: 3.5 - 0.9 = 2.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 425: Chlorine demand, dosage and volume calculations (medium)
+### 600: Chlorine demand, dosage and volume calculations (medium)
 
 A residual of 1.8 mg/L is held for 25 minutes. What is the CT value?
 
-- **A.** 40 mg/L-min
-- **B.** 55 mg/L-min
-- **C.** 45 mg/L-min
-- **D.** 50 mg/L-min
+- **A.** 45 mg/L-min
+- **B.** 40 mg/L-min
+- **C.** 50 mg/L-min
+- **D.** 55 mg/L-min
 
-**Answer: C. 45 mg/L-min**
+**Answer: A. 45 mg/L-min**
 
 CT = residual (mg/L) × contact time (min). Substitute the stated values: 1.8  ×  25 = 45 mg/L-min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 426: Chlorine demand, dosage and volume calculations (medium)
+### 601: Chlorine demand, dosage and volume calculations (medium)
 
 How many pounds of chlorine dose 0.75 MG of water at 50 mg/L?
 
-- **A.** 312.75 lb
-- **B.** 320.00 lb
-- **C.** 300.00 lb
-- **D.** 325.00 lb
+- **A.** 300.00 lb
+- **B.** 325.00 lb
+- **C.** 312.75 lb
+- **D.** 320.00 lb
 
-**Answer: A. 312.75 lb**
+**Answer: C. 312.75 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 0.75  ×  50  ×  8.34 = 312.75 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 427: Chlorine demand, dosage and volume calculations (medium)
+### 602: Chlorine demand, dosage and volume calculations (medium)
 
 A plant treats 2.0 MGD and doses chlorine at 3.0 mg/L. How many pounds per day are fed?
 
-- **A.** 48.00 lb/day
-- **B.** 52.00 lb/day
+- **A.** 52.00 lb/day
+- **B.** 48.00 lb/day
 - **C.** 54.00 lb/day
 - **D.** 50.04 lb/day
 
@@ -5555,33 +7830,33 @@ A plant treats 2.0 MGD and doses chlorine at 3.0 mg/L. How many pounds per day a
 
 chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 2.0  ×  3.0  ×  8.34 = 50.04 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 428: Chlorine demand, dosage and volume calculations (medium)
+### 603: Chlorine demand, dosage and volume calculations (medium)
 
 A feed of 120 lb/day serves a 6.0 MGD flow. What is the applied chlorine dose?
 
-- **A.** 2.60 mg/L
-- **B.** 2.40 mg/L
+- **A.** 2.40 mg/L
+- **B.** 2.60 mg/L
 - **C.** 3.00 mg/L
 - **D.** 2.00 mg/L
 
-**Answer: B. 2.40 mg/L**
+**Answer: A. 2.40 mg/L**
 
 dose (mg/L) = chlorine (lb/day) ÷ (flow (MGD) × 8.34). Substitute the stated values: 120  ÷  (6.0  ×  8.34) = 2.40 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 429: Chlorine demand, dosage and volume calculations (easy)
+### 604: Chlorine demand, dosage and volume calculations (easy)
 
 A chlorine dose of 4.0 mg/L leaves a residual of 1.1 mg/L. What is the chlorine demand?
 
-- **A.** 5.1 mg/L
-- **B.** 2.5 mg/L
-- **C.** 2.9 mg/L
-- **D.** 3.1 mg/L
+- **A.** 2.5 mg/L
+- **B.** 2.9 mg/L
+- **C.** 3.1 mg/L
+- **D.** 5.1 mg/L
 
-**Answer: C. 2.9 mg/L**
+**Answer: B. 2.9 mg/L**
 
 demand (mg/L) = dose − residual. Substitute the stated values: 4.0 - 1.1 = 2.9 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 430: Chlorine demand, dosage and volume calculations (medium)
+### 605: Chlorine demand, dosage and volume calculations (medium)
 
 A residual of 2.5 mg/L is held for 20 minutes. What is the CT value?
 
@@ -5594,137 +7869,137 @@ A residual of 2.5 mg/L is held for 20 minutes. What is the CT value?
 
 CT = residual (mg/L) × contact time (min). Substitute the stated values: 2.5  ×  20 = 50 mg/L-min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 431: Chlorine demand, dosage and volume calculations (medium)
+### 606: Chlorine demand, dosage and volume calculations (medium)
 
 A CT of 80 mg/L-min is required at a residual of 2.0 mg/L. What contact time is needed?
 
-- **A.** 40 min
+- **A.** 50 min
 - **B.** 35 min
-- **C.** 50 min
+- **C.** 40 min
 - **D.** 45 min
 
-**Answer: A. 40 min**
+**Answer: C. 40 min**
 
 time (min) = CT ÷ residual (mg/L). Substitute the stated values: 80  ÷  2.0 = 40 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 432: Chlorine demand, dosage and volume calculations (medium)
+### 607: Chlorine demand, dosage and volume calculations (medium)
 
 A plant treats 8.0 MGD and doses chlorine at 1.25 mg/L. How many pounds per day are fed?
 
-- **A.** 88.0 lb/day
-- **B.** 80.0 lb/day
-- **C.** 85.0 lb/day
-- **D.** 83.4 lb/day
+- **A.** 83.4 lb/day
+- **B.** 85.0 lb/day
+- **C.** 88.0 lb/day
+- **D.** 80.0 lb/day
 
-**Answer: D. 83.4 lb/day**
+**Answer: A. 83.4 lb/day**
 
 chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 8.0  ×  1.25  ×  8.34 = 83.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 433: Chlorine demand, dosage and volume calculations (hard)
+### 608: Chlorine demand, dosage and volume calculations (hard)
 
 How many pounds of chlorine disinfect 100 ft of 8-inch well casing at 50 mg/L?
 
-- **A.** 0.15 lb
-- **B.** 0.20 lb
-- **C.** 0.11 lb
-- **D.** 0.08 lb
+- **A.** 0.08 lb
+- **B.** 0.15 lb
+- **C.** 0.20 lb
+- **D.** 0.11 lb
 
-**Answer: C. 0.11 lb**
+**Answer: D. 0.11 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 0.0408  ×  (8  ×  8)  ×  100  ÷  1000000  ×  50  ×  8.34 = 0.11 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 434: Chlorine demand, dosage and volume calculations (medium)
+### 609: Chlorine demand, dosage and volume calculations (medium)
 
 How many pounds of chlorine dose a 1.0 MG reservoir at 25 mg/L?
 
-- **A.** 215.0 lb
-- **B.** 220.0 lb
-- **C.** 200.0 lb
-- **D.** 208.5 lb
+- **A.** 208.5 lb
+- **B.** 200.0 lb
+- **C.** 220.0 lb
+- **D.** 215.0 lb
 
-**Answer: D. 208.5 lb**
+**Answer: A. 208.5 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 1.0  ×  25  ×  8.34 = 208.5 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 435: Well depth, flushing velocity and flushing volume (medium)
+### 610: Well depth, flushing velocity and flushing volume (medium)
 
 An 8-inch main is flushed at 900 gpm. What is the flushing velocity?
 
-- **A.** 5.74 ft/s
-- **B.** 6.00 ft/s
-- **C.** 6.50 ft/s
+- **A.** 6.00 ft/s
+- **B.** 6.50 ft/s
+- **C.** 5.74 ft/s
 - **D.** 5.00 ft/s
 
-**Answer: A. 5.74 ft/s**
+**Answer: C. 5.74 ft/s**
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  900  ÷  (8  ×  8) = 5.74 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 436: Well depth, flushing velocity and flushing volume (medium)
+### 611: Well depth, flushing velocity and flushing volume (medium)
 
 A 6-inch main is flushed at 500 gpm. What is the flushing velocity?
 
-- **A.** 6.00 ft/s
-- **B.** 5.67 ft/s
+- **A.** 5.00 ft/s
+- **B.** 6.00 ft/s
 - **C.** 4.50 ft/s
-- **D.** 5.00 ft/s
+- **D.** 5.67 ft/s
 
-**Answer: B. 5.67 ft/s**
+**Answer: D. 5.67 ft/s**
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  500  ÷  (6  ×  6) = 5.67 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 437: Well depth, flushing velocity and flushing volume (easy)
+### 612: Well depth, flushing velocity and flushing volume (easy)
 
 Flushing a main for 10 minutes at 700 gpm discharges how many gallons?
 
-- **A.** 7,500 gal
-- **B.** 6,500 gal
-- **C.** 6,000 gal
-- **D.** 7,000 gal
+- **A.** 6,000 gal
+- **B.** 7,000 gal
+- **C.** 7,500 gal
+- **D.** 6,500 gal
 
-**Answer: D. 7,000 gal**
+**Answer: B. 7,000 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 10  ×  700 = 7,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 438: Well depth, flushing velocity and flushing volume (medium)
+### 613: Well depth, flushing velocity and flushing volume (medium)
 
 What flow achieves 2.5 ft/s in a 12-inch main?
 
-- **A.** 881.3 gpm
+- **A.** 950.0 gpm
 - **B.** 850.0 gpm
-- **C.** 900.0 gpm
-- **D.** 950.0 gpm
+- **C.** 881.3 gpm
+- **D.** 900.0 gpm
 
-**Answer: A. 881.3 gpm**
+**Answer: C. 881.3 gpm**
 
 flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in). Substitute the stated values: 2.448  ×  2.5  ×  (12  ×  12) = 881.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 439: Well depth, flushing velocity and flushing volume (medium)
+### 614: Well depth, flushing velocity and flushing volume (medium)
 
 How many gallons stand in 150 ft of 6-inch well casing?
 
 - **A.** 200.0 gal
 - **B.** 220.3 gal
-- **C.** 230.0 gal
-- **D.** 210.0 gal
+- **C.** 210.0 gal
+- **D.** 230.0 gal
 
 **Answer: B. 220.3 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (6  ×  6)  ×  150 = 220.3 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 440: Well depth, flushing velocity and flushing volume (easy)
+### 615: Well depth, flushing velocity and flushing volume (easy)
 
 Flushing a main for 20 minutes at 450 gpm discharges how many gallons?
 
 - **A.** 8,000 gal
-- **B.** 8,500 gal
-- **C.** 9,000 gal
-- **D.** 9,500 gal
+- **B.** 9,500 gal
+- **C.** 8,500 gal
+- **D.** 9,000 gal
 
-**Answer: C. 9,000 gal**
+**Answer: D. 9,000 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 20  ×  450 = 9,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 441: Well depth, flushing velocity and flushing volume (medium)
+### 616: Well depth, flushing velocity and flushing volume (medium)
 
 A 12-inch main is flushed at 1,500 gpm. What is the flushing velocity?
 
@@ -5737,350 +8012,350 @@ A 12-inch main is flushed at 1,500 gpm. What is the flushing velocity?
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  1500  ÷  (12  ×  12) = 4.25 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 442: Pressure and feet of head (easy)
+### 617: Pressure and feet of head (easy)
 
 A point is 120 ft below the tank water surface. What static pressure results?
 
-- **A.** 50.00 psi
+- **A.** 54.00 psi
 - **B.** 51.96 psi
-- **C.** 54.00 psi
+- **C.** 50.00 psi
 - **D.** 55.00 psi
 
 **Answer: B. 51.96 psi**
 
 psi = elevation (ft) × 0.433. Substitute the stated values: 120  ×  0.433 = 51.96 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 443: Pressure and feet of head (easy)
+### 618: Pressure and feet of head (easy)
 
 A gauge reads 80 psi. What is the equivalent head?
 
-- **A.** 180.0 ft
-- **B.** 188.0 ft
-- **C.** 190.0 ft
-- **D.** 184.8 ft
+- **A.** 190.0 ft
+- **B.** 180.0 ft
+- **C.** 184.8 ft
+- **D.** 188.0 ft
 
-**Answer: D. 184.8 ft**
+**Answer: C. 184.8 ft**
 
 head (ft) = pressure (psi) × 2.31. Substitute the stated values: 80  ×  2.31 = 184.8 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 444: Pressure and feet of head (medium)
+### 619: Pressure and feet of head (medium)
 
 A point is 200 ft below the tank water surface. What static pressure results?
 
-- **A.** 88.00 psi
+- **A.** 86.60 psi
 - **B.** 84.00 psi
-- **C.** 86.60 psi
-- **D.** 90.00 psi
+- **C.** 90.00 psi
+- **D.** 88.00 psi
 
-**Answer: C. 86.60 psi**
+**Answer: A. 86.60 psi**
 
 psi = elevation (ft) × 0.433. Substitute the stated values: 200  ×  0.433 = 86.60 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 445: Pressure and feet of head (easy)
+### 620: Pressure and feet of head (easy)
 
 A gauge reads 55 psi. What is the equivalent head?
 
 - **A.** 125.00 ft
-- **B.** 120.00 ft
-- **C.** 130.00 ft
+- **B.** 130.00 ft
+- **C.** 120.00 ft
 - **D.** 127.05 ft
 
 **Answer: D. 127.05 ft**
 
 head (ft) = pressure (psi) × 2.31. Substitute the stated values: 55  ×  2.31 = 127.05 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 446: Pressure and feet of head (medium)
+### 621: Pressure and feet of head (medium)
 
 Tank water surface is at 300 ft and a service is at 150 ft. What static pressure is available?
 
-- **A.** 62.00 psi
-- **B.** 64.95 psi
+- **A.** 67.00 psi
+- **B.** 62.00 psi
 - **C.** 70.00 psi
-- **D.** 67.00 psi
+- **D.** 64.95 psi
 
-**Answer: B. 64.95 psi**
+**Answer: D. 64.95 psi**
 
 psi = elevation difference (ft) × 0.433. Substitute the stated values: (300 - 150)  ×  0.433 = 64.95 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 447: Pressure and feet of head (medium)
+### 622: Pressure and feet of head (medium)
 
 A 14-inch main carries 1,800 gpm. What is the velocity?
 
-- **A.** 4.25 ft/s
+- **A.** 3.75 ft/s
 - **B.** 3.50 ft/s
-- **C.** 3.75 ft/s
+- **C.** 4.25 ft/s
 - **D.** 4.00 ft/s
 
-**Answer: C. 3.75 ft/s**
+**Answer: A. 3.75 ft/s**
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  1800  ÷  (14  ×  14) = 3.75 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 448: Pressure and feet of head (medium)
+### 623: Pressure and feet of head (medium)
 
 A 10-inch main carries 1,000 gpm. What is the velocity?
 
-- **A.** 4.08 ft/s
-- **B.** 3.80 ft/s
-- **C.** 4.30 ft/s
-- **D.** 4.50 ft/s
+- **A.** 4.50 ft/s
+- **B.** 4.30 ft/s
+- **C.** 4.08 ft/s
+- **D.** 3.80 ft/s
 
-**Answer: A. 4.08 ft/s**
+**Answer: C. 4.08 ft/s**
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  1000  ÷  (10  ×  10) = 4.08 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 449: Pressure and feet of head (medium)
+### 624: Pressure and feet of head (medium)
 
 An 8-inch main flows at 5 ft/s. What is the flow rate?
 
-- **A.** 750.0 gpm
+- **A.** 800.0 gpm
 - **B.** 783.4 gpm
-- **C.** 820.0 gpm
-- **D.** 800.0 gpm
+- **C.** 750.0 gpm
+- **D.** 820.0 gpm
 
 **Answer: B. 783.4 gpm**
 
 flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in). Substitute the stated values: 2.448  ×  5  ×  (8  ×  8) = 783.4 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 450: Pressure and feet of head (medium)
+### 625: Pressure and feet of head (medium)
 
 A 16-inch main flows at 3 ft/s. What is the flow rate?
 
 - **A.** 1,850.0 gpm
 - **B.** 1,800.0 gpm
-- **C.** 1,900.0 gpm
-- **D.** 1,880.1 gpm
+- **C.** 1,880.1 gpm
+- **D.** 1,900.0 gpm
 
-**Answer: D. 1,880.1 gpm**
+**Answer: C. 1,880.1 gpm**
 
 flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in). Substitute the stated values: 2.448  ×  3  ×  (16  ×  16) = 1,880.1 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 451: Pressure and feet of head (medium)
+### 626: Pressure and feet of head (medium)
 
 How many gallons are held in 800 ft of 12-inch main?
 
-- **A.** 4,800.0 gal
-- **B.** 4,600.0 gal
-- **C.** 4,700.2 gal
-- **D.** 4,500.0 gal
+- **A.** 4,700.2 gal
+- **B.** 4,500.0 gal
+- **C.** 4,600.0 gal
+- **D.** 4,800.0 gal
 
-**Answer: C. 4,700.2 gal**
+**Answer: A. 4,700.2 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (12  ×  12)  ×  800 = 4,700.2 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 452: Pressure and feet of head (medium)
+### 627: Pressure and feet of head (medium)
 
 How many gallons are held in 1,500 ft of 8-inch main?
 
-- **A.** 3,916.8 gal
-- **B.** 3,800.0 gal
-- **C.** 4,000.0 gal
+- **A.** 4,000.0 gal
+- **B.** 3,916.8 gal
+- **C.** 3,800.0 gal
 - **D.** 3,900.0 gal
 
-**Answer: A. 3,916.8 gal**
+**Answer: B. 3,916.8 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (8  ×  8)  ×  1500 = 3,916.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 453: Pressure and feet of head (medium)
+### 628: Pressure and feet of head (medium)
 
 A cylindrical tank is 30 ft in diameter and 30 ft high. What is its capacity?
 
-- **A.** 158,539 gal
+- **A.** 150,000 gal
 - **B.** 160,000 gal
-- **C.** 150,000 gal
-- **D.** 155,000 gal
+- **C.** 155,000 gal
+- **D.** 158,539 gal
 
-**Answer: A. 158,539 gal**
+**Answer: D. 158,539 gal**
 
 volume (gal) = 0.785 × diameter² (ft) × height (ft) × 7.48. Substitute the stated values: 0.785  ×  (30  ×  30)  ×  30  ×  7.48 = 158,539 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 454: Pressure and feet of head (medium)
+### 629: Pressure and feet of head (medium)
 
 A cylindrical tank is 40 ft in diameter and 25 ft high. What is its capacity?
 
-- **A.** 240,000 gal
-- **B.** 230,000 gal
-- **C.** 234,872 gal
-- **D.** 225,000 gal
+- **A.** 234,872 gal
+- **B.** 225,000 gal
+- **C.** 230,000 gal
+- **D.** 240,000 gal
 
-**Answer: C. 234,872 gal**
+**Answer: A. 234,872 gal**
 
 volume (gal) = 0.785 × diameter² (ft) × height (ft) × 7.48. Substitute the stated values: 0.785  ×  (40  ×  40)  ×  25  ×  7.48 = 234,872 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 455: Pressure and feet of head (medium)
+### 630: Pressure and feet of head (medium)
 
 What is the cross-sectional area of a 12-inch (1-ft) pipe?
 
-- **A.** 0.800 sq ft
-- **B.** 0.785 sq ft
-- **C.** 0.750 sq ft
+- **A.** 0.750 sq ft
+- **B.** 0.800 sq ft
+- **C.** 0.785 sq ft
 - **D.** 0.900 sq ft
 
-**Answer: B. 0.785 sq ft**
+**Answer: C. 0.785 sq ft**
 
 area (sq ft) = 0.785 × diameter² (ft). Substitute the stated values: 0.785  ×  (1  ×  1) = 0.785 sq ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 456: Pressure and feet of head (easy)
+### 631: Pressure and feet of head (easy)
 
 A point is 90 ft below the tank water surface. What static pressure results?
 
-- **A.** 40.00 psi
-- **B.** 37.00 psi
-- **C.** 42.00 psi
-- **D.** 38.97 psi
+- **A.** 37.00 psi
+- **B.** 38.97 psi
+- **C.** 40.00 psi
+- **D.** 42.00 psi
 
-**Answer: D. 38.97 psi**
+**Answer: B. 38.97 psi**
 
 psi = elevation (ft) × 0.433. Substitute the stated values: 90  ×  0.433 = 38.97 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 457: Pressure and feet of head (easy)
+### 632: Pressure and feet of head (easy)
 
 A gauge reads 100 psi. What is the equivalent head?
 
-- **A.** 220 ft
-- **B.** 231 ft
+- **A.** 240 ft
+- **B.** 220 ft
 - **C.** 210 ft
-- **D.** 240 ft
+- **D.** 231 ft
 
-**Answer: B. 231 ft**
+**Answer: D. 231 ft**
 
 head (ft) = pressure (psi) × 2.31. Substitute the stated values: 100  ×  2.31 = 231 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 458: Pressure and feet of head (medium)
+### 633: Pressure and feet of head (medium)
 
 A 24-inch main carries 5,000 gpm. What is the velocity?
 
-- **A.** 4.00 ft/s
-- **B.** 3.20 ft/s
-- **C.** 3.54 ft/s
-- **D.** 3.80 ft/s
+- **A.** 3.80 ft/s
+- **B.** 3.54 ft/s
+- **C.** 3.20 ft/s
+- **D.** 4.00 ft/s
 
-**Answer: C. 3.54 ft/s**
+**Answer: B. 3.54 ft/s**
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  5000  ÷  (24  ×  24) = 3.54 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 459: Pressure and feet of head (medium)
+### 634: Pressure and feet of head (medium)
 
 A 12-inch main flows at 4 ft/s. What is the flow rate?
 
-- **A.** 1,410.0 gpm
-- **B.** 1,380.0 gpm
-- **C.** 1,450.0 gpm
-- **D.** 1,350.0 gpm
+- **A.** 1,350.0 gpm
+- **B.** 1,450.0 gpm
+- **C.** 1,380.0 gpm
+- **D.** 1,410.0 gpm
 
-**Answer: A. 1,410.0 gpm**
+**Answer: D. 1,410.0 gpm**
 
 flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in). Substitute the stated values: 2.448  ×  4  ×  (12  ×  12) = 1,410.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 460: Pressure and feet of head (medium)
+### 635: Pressure and feet of head (medium)
 
 How many gallons are held in 2,000 ft of 16-inch main?
 
-- **A.** 20,000 gal
-- **B.** 21,500 gal
-- **C.** 19,500 gal
-- **D.** 20,890 gal
+- **A.** 21,500 gal
+- **B.** 20,000 gal
+- **C.** 20,890 gal
+- **D.** 19,500 gal
 
-**Answer: D. 20,890 gal**
+**Answer: C. 20,890 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (16  ×  16)  ×  2000 = 20,890 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 461: Pressure and feet of head (hard)
+### 636: Pressure and feet of head (hard)
 
 A cylindrical tank is 50 ft in diameter and 40 ft high. What is its capacity?
 
-- **A.** 595,000 gal
-- **B.** 580,000 gal
-- **C.** 587,180 gal
-- **D.** 575,000 gal
+- **A.** 587,180 gal
+- **B.** 575,000 gal
+- **C.** 580,000 gal
+- **D.** 595,000 gal
 
-**Answer: C. 587,180 gal**
+**Answer: A. 587,180 gal**
 
 volume (gal) = 0.785 × diameter² (ft) × height (ft) × 7.48. Substitute the stated values: 0.785  ×  (50  ×  50)  ×  40  ×  7.48 = 587,180 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 462: Pressure and feet of head (medium)
+### 637: Pressure and feet of head (medium)
 
 How many cubic feet equal 7,480 gallons?
 
 - **A.** 1,000 cu ft
-- **B.** 900 cu ft
+- **B.** 950 cu ft
 - **C.** 1,100 cu ft
-- **D.** 950 cu ft
+- **D.** 900 cu ft
 
 **Answer: A. 1,000 cu ft**
 
 cubic feet = gallons ÷ 7.48. Substitute the stated values: 7480  ÷  7.48 = 1,000 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 463: Pressure and feet of head (medium)
+### 638: Pressure and feet of head (medium)
 
 Convert 2.0 MGD to gallons per minute.
 
 - **A.** 1,450 gpm
-- **B.** 1,500 gpm
-- **C.** 1,300 gpm
-- **D.** 1,389 gpm
+- **B.** 1,389 gpm
+- **C.** 1,500 gpm
+- **D.** 1,300 gpm
 
-**Answer: D. 1,389 gpm**
+**Answer: B. 1,389 gpm**
 
 gpm = gallons per day ÷ 1440. Substitute the stated values: 2000000  ÷  1440 = 1,389 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 464: Pressure and feet of head (medium)
+### 639: Pressure and feet of head (medium)
 
 A point is 160 ft below the tank water surface. What static pressure results?
 
 - **A.** 72.00 psi
-- **B.** 69.28 psi
-- **C.** 71.00 psi
-- **D.** 67.00 psi
+- **B.** 67.00 psi
+- **C.** 69.28 psi
+- **D.** 71.00 psi
 
-**Answer: B. 69.28 psi**
+**Answer: C. 69.28 psi**
 
 psi = elevation (ft) × 0.433. Substitute the stated values: 160  ×  0.433 = 69.28 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 465: Pressure and feet of head (easy)
+### 640: Pressure and feet of head (easy)
 
 A gauge reads 45 psi. What is the equivalent head?
 
-- **A.** 103.95 ft
+- **A.** 106.00 ft
 - **B.** 100.00 ft
-- **C.** 106.00 ft
-- **D.** 108.00 ft
+- **C.** 108.00 ft
+- **D.** 103.95 ft
 
-**Answer: A. 103.95 ft**
+**Answer: D. 103.95 ft**
 
 head (ft) = pressure (psi) × 2.31. Substitute the stated values: 45  ×  2.31 = 103.95 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 466: Pressure and feet of head (medium)
+### 641: Pressure and feet of head (medium)
 
 How many gallons are held in 600 ft of 6-inch main?
 
-- **A.** 820.0 gal
-- **B.** 881.3 gal
-- **C.** 900.0 gal
-- **D.** 850.0 gal
+- **A.** 881.3 gal
+- **B.** 850.0 gal
+- **C.** 820.0 gal
+- **D.** 900.0 gal
 
-**Answer: B. 881.3 gal**
+**Answer: A. 881.3 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (6  ×  6)  ×  600 = 881.3 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 467: Pressure and feet of head (medium)
+### 642: Pressure and feet of head (medium)
 
 An 18-inch main carries 2,500 gpm. What is the velocity?
 
-- **A.** 3.60 ft/s
-- **B.** 3.40 ft/s
-- **C.** 2.90 ft/s
-- **D.** 3.15 ft/s
+- **A.** 2.90 ft/s
+- **B.** 3.15 ft/s
+- **C.** 3.40 ft/s
+- **D.** 3.60 ft/s
 
-**Answer: D. 3.15 ft/s**
+**Answer: B. 3.15 ft/s**
 
 velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in). Substitute the stated values: 0.408  ×  2500  ÷  (18  ×  18) = 3.15 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 468: Pressure and feet of head (medium)
+### 643: Pressure and feet of head (medium)
 
 A 10-inch main flows at 6 ft/s. What is the flow rate?
 
-- **A.** 1,500.0 gpm
-- **B.** 1,400.0 gpm
+- **A.** 1,400.0 gpm
+- **B.** 1,500.0 gpm
 - **C.** 1,468.8 gpm
 - **D.** 1,450.0 gpm
 
@@ -6088,124 +8363,124 @@ A 10-inch main flows at 6 ft/s. What is the flow rate?
 
 flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in). Substitute the stated values: 2.448  ×  6  ×  (10  ×  10) = 1,468.8 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 469: Pipe run volume (easy)
+### 644: Pipe run volume (easy)
 
 How many gallons are held in 1,000 ft of 10-inch main?
 
-- **A.** 4,200 gal
+- **A.** 4,000 gal
 - **B.** 3,900 gal
-- **C.** 4,000 gal
+- **C.** 4,200 gal
 - **D.** 4,080 gal
 
 **Answer: D. 4,080 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (10  ×  10)  ×  1000 = 4,080 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 470: Pipe run volume (medium)
+### 645: Pipe run volume (medium)
 
 How many gallons are held in 2,500 ft of 12-inch main?
 
-- **A.** 14,000 gal
-- **B.** 14,688 gal
-- **C.** 14,500 gal
-- **D.** 15,000 gal
+- **A.** 15,000 gal
+- **B.** 14,500 gal
+- **C.** 14,688 gal
+- **D.** 14,000 gal
 
-**Answer: B. 14,688 gal**
+**Answer: C. 14,688 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (12  ×  12)  ×  2500 = 14,688 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 471: Pipe run volume (easy)
+### 646: Pipe run volume (easy)
 
 Flushing a line for 15 minutes at 600 gpm discharges how many gallons?
 
-- **A.** 8,000 gal
-- **B.** 9,500 gal
-- **C.** 9,000 gal
-- **D.** 8,500 gal
+- **A.** 8,500 gal
+- **B.** 9,000 gal
+- **C.** 9,500 gal
+- **D.** 8,000 gal
 
-**Answer: C. 9,000 gal**
+**Answer: B. 9,000 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 15  ×  600 = 9,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 472: Pipe run volume (medium)
+### 647: Pipe run volume (medium)
 
 A trench is 50 ft long, 3 ft wide, and 5 ft deep. How many cubic yards are excavated?
 
 - **A.** 27.8 cu yd
-- **B.** 30.0 cu yd
-- **C.** 25.0 cu yd
-- **D.** 33.0 cu yd
+- **B.** 33.0 cu yd
+- **C.** 30.0 cu yd
+- **D.** 25.0 cu yd
 
 **Answer: A. 27.8 cu yd**
 
 cubic yards = length × width × depth (ft) ÷ 27. Substitute the stated values: 50  ×  3  ×  5  ÷  27 = 27.8 cu yd. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 473: Pipe run volume (medium)
+### 648: Pipe run volume (medium)
 
 A trench is 100 ft long, 2 ft wide, and 6 ft deep. How many cubic yards are excavated?
 
-- **A.** 48.0 cu yd
+- **A.** 40.0 cu yd
 - **B.** 50.0 cu yd
-- **C.** 40.0 cu yd
+- **C.** 48.0 cu yd
 - **D.** 44.4 cu yd
 
 **Answer: D. 44.4 cu yd**
 
 cubic yards = length × width × depth (ft) ÷ 27. Substitute the stated values: 100  ×  2  ×  6  ÷  27 = 44.4 cu yd. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 474: Pipe run volume (medium)
+### 649: Pipe run volume (medium)
 
 How many pounds of chlorine disinfect 1,200 ft of 8-inch main at 50 mg/L?
 
 - **A.** 1.60 lb
-- **B.** 1.50 lb
-- **C.** 1.31 lb
-- **D.** 1.10 lb
+- **B.** 1.10 lb
+- **C.** 1.50 lb
+- **D.** 1.31 lb
 
-**Answer: C. 1.31 lb**
+**Answer: D. 1.31 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 0.0408  ×  (8  ×  8)  ×  1200  ÷  1000000  ×  50  ×  8.34 = 1.31 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 475: Pipe run volume (medium)
+### 650: Pipe run volume (medium)
 
 How many pounds of chlorine disinfect 2,000 ft of 12-inch main at 25 mg/L?
 
-- **A.** 2.90 lb
+- **A.** 2.70 lb
 - **B.** 2.45 lb
-- **C.** 2.70 lb
-- **D.** 2.20 lb
+- **C.** 2.20 lb
+- **D.** 2.90 lb
 
 **Answer: B. 2.45 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 0.0408  ×  (12  ×  12)  ×  2000  ÷  1000000  ×  25  ×  8.34 = 2.45 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 476: Pipe run volume (medium)
+### 651: Pipe run volume (medium)
 
 How many gallons are held in 750 ft of 16-inch main?
 
 - **A.** 7,833.6 gal
-- **B.** 7,600.0 gal
+- **B.** 8,000.0 gal
 - **C.** 7,500.0 gal
-- **D.** 8,000.0 gal
+- **D.** 7,600.0 gal
 
 **Answer: A. 7,833.6 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (16  ×  16)  ×  750 = 7,833.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 477: Pipe run volume (easy)
+### 652: Pipe run volume (easy)
 
 Flushing a line for 8 minutes at 1,000 gpm discharges how many gallons?
 
-- **A.** 7,500 gal
+- **A.** 7,000 gal
 - **B.** 8,500 gal
-- **C.** 7,000 gal
-- **D.** 8,000 gal
+- **C.** 8,000 gal
+- **D.** 7,500 gal
 
-**Answer: D. 8,000 gal**
+**Answer: C. 8,000 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 8  ×  1000 = 8,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 478: Pipe run volume (medium)
+### 653: Pipe run volume (medium)
 
 A trench is 80 ft long, 3 ft wide, and 4 ft deep. How many cubic yards are excavated?
 
@@ -6218,150 +8493,150 @@ A trench is 80 ft long, 3 ft wide, and 4 ft deep. How many cubic yards are excav
 
 cubic yards = length × width × depth (ft) ÷ 27. Substitute the stated values: 80  ×  3  ×  4  ÷  27 = 35.6 cu yd. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 479: Pipe run volume (medium)
+### 654: Pipe run volume (medium)
 
 How many gallons are held in 1,800 ft of 6-inch main?
 
-- **A.** 2,643.8 gal
-- **B.** 2,600.0 gal
-- **C.** 2,500.0 gal
-- **D.** 2,700.0 gal
+- **A.** 2,700.0 gal
+- **B.** 2,643.8 gal
+- **C.** 2,600.0 gal
+- **D.** 2,500.0 gal
 
-**Answer: A. 2,643.8 gal**
+**Answer: B. 2,643.8 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (6  ×  6)  ×  1800 = 2,643.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 480: Pipe run volume (medium)
+### 655: Pipe run volume (medium)
 
 How many pounds of chlorine disinfect 500 ft of 6-inch main at 100 mg/L?
 
-- **A.** 0.70 lb
-- **B.** 0.61 lb
-- **C.** 0.50 lb
+- **A.** 0.61 lb
+- **B.** 0.50 lb
+- **C.** 0.70 lb
 - **D.** 0.80 lb
 
-**Answer: B. 0.61 lb**
+**Answer: A. 0.61 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 0.0408  ×  (6  ×  6)  ×  500  ÷  1000000  ×  100  ×  8.34 = 0.61 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 481: Pipe run volume (medium)
+### 656: Pipe run volume (medium)
 
 How many gallons are held in 3,000 ft of 8-inch main?
 
-- **A.** 7,500 gal
-- **B.** 7,834 gal
+- **A.** 8,000 gal
+- **B.** 7,500 gal
 - **C.** 7,600 gal
-- **D.** 8,000 gal
+- **D.** 7,834 gal
 
-**Answer: B. 7,834 gal**
+**Answer: D. 7,834 gal**
 
 volume (gal) = 0.0408 × diameter² (in) × length (ft). Substitute the stated values: 0.0408  ×  (8  ×  8)  ×  3000 = 7,834 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 482: Pipe run volume (medium)
+### 657: Pipe run volume (medium)
 
 Flushing a line for 25 minutes at 350 gpm discharges how many gallons?
 
 - **A.** 8,750 gal
 - **B.** 9,000 gal
-- **C.** 8,500 gal
-- **D.** 8,000 gal
+- **C.** 8,000 gal
+- **D.** 8,500 gal
 
 **Answer: A. 8,750 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 25  ×  350 = 8,750 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 483: Pipe run volume (medium)
+### 658: Pipe run volume (medium)
 
 A trench is 120 ft long, 2.5 ft wide, and 5 ft deep. How many cubic yards are excavated?
 
 - **A.** 60.0 cu yd
-- **B.** 50.0 cu yd
+- **B.** 55.6 cu yd
 - **C.** 52.0 cu yd
-- **D.** 55.6 cu yd
+- **D.** 50.0 cu yd
 
-**Answer: D. 55.6 cu yd**
+**Answer: B. 55.6 cu yd**
 
 cubic yards = length × width × depth (ft) ÷ 27. Substitute the stated values: 120  ×  2.5  ×  5  ÷  27 = 55.6 cu yd. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 484: Pipe run volume (medium)
+### 659: Pipe run volume (medium)
 
 How many pounds of chlorine disinfect 1,000 ft of 10-inch main at 50 mg/L?
 
-- **A.** 1.50 lb
-- **B.** 2.00 lb
+- **A.** 2.00 lb
+- **B.** 1.90 lb
 - **C.** 1.70 lb
-- **D.** 1.90 lb
+- **D.** 1.50 lb
 
 **Answer: C. 1.70 lb**
 
 chlorine (lb) = volume (MG) × dose (mg/L) × 8.34. Substitute the stated values: 0.0408  ×  (10  ×  10)  ×  1000  ÷  1000000  ×  50  ×  8.34 = 1.70 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 485: Hydrant flushing flow and volume (medium)
+### 660: Hydrant flushing flow and volume (medium)
 
 A pump delivers 600 gpm against 120 ft of head. What is the water horsepower?
 
-- **A.** 20.00 hp
+- **A.** 16.00 hp
 - **B.** 22.00 hp
-- **C.** 18.18 hp
-- **D.** 16.00 hp
+- **C.** 20.00 hp
+- **D.** 18.18 hp
 
-**Answer: C. 18.18 hp**
+**Answer: D. 18.18 hp**
 
 whp = flow (gpm) × head (ft) ÷ 3960. Substitute the stated values: 600  ×  120  ÷  3960 = 18.18 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 486: Hydrant flushing flow and volume (medium)
+### 661: Hydrant flushing flow and volume (medium)
 
 A pump delivers 1,000 gpm against 100 ft of head. What is the water horsepower?
 
-- **A.** 25.25 hp
+- **A.** 23.00 hp
 - **B.** 28.00 hp
-- **C.** 23.00 hp
+- **C.** 25.25 hp
 - **D.** 27.00 hp
 
-**Answer: A. 25.25 hp**
+**Answer: C. 25.25 hp**
 
 whp = flow (gpm) × head (ft) ÷ 3960. Substitute the stated values: 1000  ×  100  ÷  3960 = 25.25 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 487: Hydrant flushing flow and volume (hard)
+### 662: Hydrant flushing flow and volume (hard)
 
 A pump delivers 800 gpm against 150 ft of head at 75% efficiency. What is the brake horsepower?
 
-- **A.** 43.00 hp
-- **B.** 38.00 hp
-- **C.** 45.00 hp
+- **A.** 45.00 hp
+- **B.** 43.00 hp
+- **C.** 38.00 hp
 - **D.** 40.40 hp
 
 **Answer: D. 40.40 hp**
 
 bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency). Substitute the stated values: 800  ×  150  ÷  (3960  ×  0.75) = 40.40 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 488: Hydrant flushing flow and volume (hard)
+### 663: Hydrant flushing flow and volume (hard)
 
 A pump delivers 1,200 gpm against 90 ft of head at 80% efficiency. What is the brake horsepower?
 
-- **A.** 36.00 hp
-- **B.** 34.09 hp
+- **A.** 34.09 hp
+- **B.** 38.00 hp
 - **C.** 32.00 hp
-- **D.** 38.00 hp
+- **D.** 36.00 hp
 
-**Answer: B. 34.09 hp**
+**Answer: A. 34.09 hp**
 
 bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency). Substitute the stated values: 1200  ×  90  ÷  (3960  ×  0.80) = 34.09 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 489: Hydrant flushing flow and volume (easy)
+### 664: Hydrant flushing flow and volume (easy)
 
 Flushing a hydrant for 12 minutes at 850 gpm discharges how many gallons?
 
 - **A.** 11,000 gal
 - **B.** 10,200 gal
-- **C.** 9,500 gal
-- **D.** 10,000 gal
+- **C.** 10,000 gal
+- **D.** 9,500 gal
 
 **Answer: B. 10,200 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 12  ×  850 = 10,200 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 490: Hydrant flushing flow and volume (easy)
+### 665: Hydrant flushing flow and volume (easy)
 
 Flushing a hydrant for 6 minutes at 1,200 gpm discharges how many gallons?
 
@@ -6374,46 +8649,46 @@ Flushing a hydrant for 6 minutes at 1,200 gpm discharges how many gallons?
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 6  ×  1200 = 7,200 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 491: Hydrant flushing flow and volume (medium)
+### 666: Hydrant flushing flow and volume (medium)
 
 How many gallons are in 50,000 cubic feet?
 
-- **A.** 374,000 gal
-- **B.** 370,000 gal
-- **C.** 360,000 gal
-- **D.** 380,000 gal
+- **A.** 370,000 gal
+- **B.** 374,000 gal
+- **C.** 380,000 gal
+- **D.** 360,000 gal
 
-**Answer: A. 374,000 gal**
+**Answer: B. 374,000 gal**
 
 gallons = cubic feet × 7.48. Substitute the stated values: 50000  ×  7.48 = 374,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 492: Hydrant flushing flow and volume (easy)
+### 667: Hydrant flushing flow and volume (easy)
 
 How many gallons are in 100 cubic feet?
 
-- **A.** 700 gal
+- **A.** 748 gal
 - **B.** 750 gal
-- **C.** 748 gal
+- **C.** 700 gal
 - **D.** 800 gal
 
-**Answer: C. 748 gal**
+**Answer: A. 748 gal**
 
 gallons = cubic feet × 7.48. Substitute the stated values: 100  ×  7.48 = 748 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 493: Hydrant flushing flow and volume (medium)
+### 668: Hydrant flushing flow and volume (medium)
 
 A well has a static level of 80 ft and a pumping level of 110 ft. What is the drawdown?
 
-- **A.** 35 ft
+- **A.** 190 ft
 - **B.** 25 ft
-- **C.** 190 ft
-- **D.** 30 ft
+- **C.** 30 ft
+- **D.** 35 ft
 
-**Answer: D. 30 ft**
+**Answer: C. 30 ft**
 
 drawdown (ft) = pumping level − static level. Substitute the stated values: 110 - 80 = 30 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 494: Hydrant flushing flow and volume (medium)
+### 669: Hydrant flushing flow and volume (medium)
 
 A well has a static level of 50 ft and a pumping level of 95 ft. What is the drawdown?
 
@@ -6426,80 +8701,1055 @@ A well has a static level of 50 ft and a pumping level of 95 ft. What is the dra
 
 drawdown (ft) = pumping level − static level. Substitute the stated values: 95 - 50 = 45 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 495: Hydrant flushing flow and volume (medium)
+### 670: Hydrant flushing flow and volume (medium)
 
 A feeder draws 200 mL from a graduated cylinder in 5 minutes. What is the feed rate?
 
 - **A.** 45 mL/min
 - **B.** 40 mL/min
-- **C.** 50 mL/min
-- **D.** 35 mL/min
+- **C.** 35 mL/min
+- **D.** 50 mL/min
 
 **Answer: B. 40 mL/min**
 
 feed rate (mL/min) = volume (mL) ÷ time (min). Substitute the stated values: 200  ÷  5 = 40 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 496: Hydrant flushing flow and volume (medium)
+### 671: Hydrant flushing flow and volume (medium)
 
 A feeder draws 150 mL from a graduated cylinder in 3 minutes. What is the feed rate?
 
-- **A.** 55 mL/min
-- **B.** 60 mL/min
-- **C.** 50 mL/min
-- **D.** 45 mL/min
+- **A.** 45 mL/min
+- **B.** 55 mL/min
+- **C.** 60 mL/min
+- **D.** 50 mL/min
 
-**Answer: C. 50 mL/min**
+**Answer: D. 50 mL/min**
 
 feed rate (mL/min) = volume (mL) ÷ time (min). Substitute the stated values: 150  ÷  3 = 50 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 497: Hydrant flushing flow and volume (medium)
+### 672: Hydrant flushing flow and volume (medium)
 
 A pump delivers 450 gpm against 200 ft of head. What is the water horsepower?
 
-- **A.** 22.73 hp
+- **A.** 26.00 hp
 - **B.** 20.00 hp
-- **C.** 25.00 hp
-- **D.** 26.00 hp
+- **C.** 22.73 hp
+- **D.** 25.00 hp
 
-**Answer: A. 22.73 hp**
+**Answer: C. 22.73 hp**
 
 whp = flow (gpm) × head (ft) ÷ 3960. Substitute the stated values: 450  ×  200  ÷  3960 = 22.73 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 498: Hydrant flushing flow and volume (hard)
+### 673: Hydrant flushing flow and volume (hard)
 
 A pump delivers 1,500 gpm against 80 ft of head at 70% efficiency. What is the brake horsepower?
 
-- **A.** 46.00 hp
+- **A.** 48.00 hp
 - **B.** 43.29 hp
-- **C.** 48.00 hp
-- **D.** 40.00 hp
+- **C.** 40.00 hp
+- **D.** 46.00 hp
 
 **Answer: B. 43.29 hp**
 
 bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency). Substitute the stated values: 1500  ×  80  ÷  (3960  ×  0.70) = 43.29 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 499: Hydrant flushing flow and volume (easy)
+### 674: Hydrant flushing flow and volume (easy)
 
 Flushing a hydrant for 10 minutes at 950 gpm discharges how many gallons?
 
 - **A.** 9,000 gal
 - **B.** 10,000 gal
-- **C.** 8,800 gal
-- **D.** 9,500 gal
+- **C.** 9,500 gal
+- **D.** 8,800 gal
 
-**Answer: D. 9,500 gal**
+**Answer: C. 9,500 gal**
 
 volume (gal) = rate (gpm) × time (min). Substitute the stated values: 10  ×  950 = 9,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 500: Hydrant flushing flow and volume (easy)
+### 675: Hydrant flushing flow and volume (easy)
 
 How many gallons are in 25 cubic feet?
 
-- **A.** 175 gal
-- **B.** 200 gal
-- **C.** 187 gal
-- **D.** 180 gal
+- **A.** 187 gal
+- **B.** 175 gal
+- **C.** 180 gal
+- **D.** 200 gal
 
-**Answer: C. 187 gal**
+**Answer: A. 187 gal**
 
 gallons = cubic feet × 7.48. Substitute the stated values: 25  ×  7.48 = 187 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 676: Chlorine demand, dosage and volume calculations (medium)
+
+A chlorine dose of 3.2 mg/L is fed and the residual after contact is 0.9 mg/L. What is the chlorine demand?
+
+- **A.** 1.8 mg/L
+- **B.** 4.1 mg/L
+- **C.** 2.8 mg/L
+- **D.** 2.3 mg/L
+
+**Answer: D. 2.3 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 3.2-0.9 = 2.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 677: Chlorine demand, dosage and volume calculations (medium)
+
+A chlorine dose of 5 mg/L is fed and the residual after contact is 1.4 mg/L. What is the chlorine demand?
+
+- **A.** 2.9 mg/L
+- **B.** 3.6 mg/L
+- **C.** 6.4 mg/L
+- **D.** 4.3 mg/L
+
+**Answer: B. 3.6 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 5-1.4 = 3.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 678: Chlorine demand, dosage and volume calculations (medium)
+
+A chlorine dose of 2.6 mg/L is fed and the residual after contact is 0.6 mg/L. What is the chlorine demand?
+
+- **A.** 2.0 mg/L
+- **B.** 3.2 mg/L
+- **C.** 2.4 mg/L
+- **D.** 1.6 mg/L
+
+**Answer: A. 2.0 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 2.6-0.6 = 2.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 679: Chlorine demand, dosage and volume calculations (medium)
+
+A chlorine dose of 3.8 mg/L is fed and the residual after contact is 1.1 mg/L. What is the chlorine demand?
+
+- **A.** 4.9 mg/L
+- **B.** 3.2 mg/L
+- **C.** 2.7 mg/L
+- **D.** 2.2 mg/L
+
+**Answer: C. 2.7 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 3.8-1.1 = 2.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 680: Chlorine demand, dosage and volume calculations (medium)
+
+A chlorine dose of 4.2 mg/L is fed and the residual after contact is 1.5 mg/L. What is the chlorine demand?
+
+- **A.** 5.7 mg/L
+- **B.** 2.2 mg/L
+- **C.** 3.2 mg/L
+- **D.** 2.7 mg/L
+
+**Answer: D. 2.7 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 4.2-1.5 = 2.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 681: Chlorine demand, dosage and volume calculations (medium)
+
+How many pounds of chlorine dose 0.75 MG of water at 20 mg/L? Use 8.34 lb/gal.
+
+- **A.** 100.08 lb
+- **B.** 150.12 lb
+- **C.** 125.10 lb
+- **D.** 187.65 lb
+
+**Answer: C. 125.10 lb**
+
+Pounds = mg/L x MG x 8.34. Substitute the stated values: 20 × 0.75 × 8.34 = 125.10 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 682: Chlorine demand, dosage and volume calculations (medium)
+
+How many pounds of chlorine dose 1.2 MG of water at 15 mg/L? Use 8.34 lb/gal.
+
+- **A.** 225.18 lb
+- **B.** 150.12 lb
+- **C.** 120.10 lb
+- **D.** 180.14 lb
+
+**Answer: B. 150.12 lb**
+
+Pounds = mg/L x MG x 8.34. Substitute the stated values: 15 × 1.2 × 8.34 = 150.12 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 683: Chlorine demand, dosage and volume calculations (medium)
+
+How many pounds of chlorine dose 0.4 MG of water at 30 mg/L? Use 8.34 lb/gal.
+
+- **A.** 80.06 lb
+- **B.** 150.12 lb
+- **C.** 120.10 lb
+- **D.** 100.08 lb
+
+**Answer: D. 100.08 lb**
+
+Pounds = mg/L x MG x 8.34. Substitute the stated values: 30 × 0.4 × 8.34 = 100.08 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 684: Chlorine demand, dosage and volume calculations (medium)
+
+How many pounds of chlorine dose 2 MG of water at 8 mg/L? Use 8.34 lb/gal.
+
+- **A.** 133.44 lb
+- **B.** 200.16 lb
+- **C.** 106.75 lb
+- **D.** 160.13 lb
+
+**Answer: A. 133.44 lb**
+
+Pounds = mg/L x MG x 8.34. Substitute the stated values: 8 × 2 × 8.34 = 133.44 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 685: Chlorine demand, dosage and volume calculations (medium)
+
+A 0.30 MG tank is dosed at 8 mg/L using 12.5% hypochlorite weighing 8.34 lb/gal. How many gallons of solution are needed?
+
+- **A.** 28.80 gal
+- **B.** 15.36 gal
+- **C.** 23.04 gal
+- **D.** 19.20 gal
+
+**Answer: D. 19.20 gal**
+
+Gallons = pounds needed / (8.34 x strength as decimal). Substitute the stated values: 8 × 0.30 × 8.34 ÷ (8.34 × 0.125) = 19.20 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 686: Chlorine demand, dosage and volume calculations (medium)
+
+A 0.15 MG tank is dosed at 12 mg/L using 10% hypochlorite weighing 8.34 lb/gal. How many gallons of solution are needed?
+
+- **A.** 27.00 gal
+- **B.** 21.60 gal
+- **C.** 18.00 gal
+- **D.** 14.40 gal
+
+**Answer: C. 18.00 gal**
+
+Gallons = pounds needed / (8.34 x strength as decimal). Substitute the stated values: 12 × 0.15 × 8.34 ÷ (8.34 × 0.10) = 18.00 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 687: Chlorine demand, dosage and volume calculations (medium)
+
+A well is dosed at 50 mg/L to disinfect and the residual after 24 hours is 32 mg/L. What is the chlorine demand?
+
+- **A.** 18 mg/L
+- **B.** 22 mg/L
+- **C.** 82 mg/L
+- **D.** 14 mg/L
+
+**Answer: A. 18 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 50-32 = 18 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 688: Well depth, flushing velocity and flushing volume (medium)
+
+A well is 120 ft deep and the static water level is 35 ft below grade. What is the depth of water standing in the well?
+
+- **A.** 155 ft
+- **B.** 85 ft
+- **C.** 102 ft
+- **D.** 68 ft
+
+**Answer: B. 85 ft**
+
+Water depth = total depth minus depth to water. Substitute the stated values: 120-35 = 85 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 689: Well depth, flushing velocity and flushing volume (medium)
+
+A well is 200 ft deep and the static water level is 60 ft below grade. What is the depth of water standing in the well?
+
+- **A.** 112 ft
+- **B.** 168 ft
+- **C.** 260 ft
+- **D.** 140 ft
+
+**Answer: D. 140 ft**
+
+Water depth = total depth minus depth to water. Substitute the stated values: 200-60 = 140 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 690: Well depth, flushing velocity and flushing volume (medium)
+
+A well is 95 ft deep and the static water level is 35 ft below grade. What is the depth of water standing in the well?
+
+- **A.** 130 ft
+- **B.** 72 ft
+- **C.** 60 ft
+- **D.** 48 ft
+
+**Answer: C. 60 ft**
+
+Water depth = total depth minus depth to water. Substitute the stated values: 95-35 = 60 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 691: Well depth, flushing velocity and flushing volume (medium)
+
+How many gallons of water stand in a 8-inch diameter well casing holding 90 ft of water? Use 0.0408 x diameter squared x height (inches, feet).
+
+- **A.** 352.5 gal
+- **B.** 235.0 gal
+- **C.** 188.0 gal
+- **D.** 282.0 gal
+
+**Answer: B. 235.0 gal**
+
+Gallons = 0.0408 x d^2 x h. Substitute the stated values: 0.0408 × 8 × 8 × 90 = 235.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 692: Well depth, flushing velocity and flushing volume (medium)
+
+How many gallons of water stand in a 6-inch diameter well casing holding 120 ft of water? Use 0.0408 x diameter squared x height (inches, feet).
+
+- **A.** 176.3 gal
+- **B.** 141.0 gal
+- **C.** 264.4 gal
+- **D.** 211.5 gal
+
+**Answer: A. 176.3 gal**
+
+Gallons = 0.0408 x d^2 x h. Substitute the stated values: 0.0408 × 6 × 6 × 120 = 176.3 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 693: Well depth, flushing velocity and flushing volume (medium)
+
+Water flows at 500 gpm through a 8-inch main. What is the velocity? Use velocity = 0.408 x gpm / diameter squared (inches).
+
+- **A.** 3.82 ft/s
+- **B.** 4.78 ft/s
+- **C.** 3.19 ft/s
+- **D.** 2.55 ft/s
+
+**Answer: C. 3.19 ft/s**
+
+Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 500 ÷ (8 × 8) = 3.19 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 694: Well depth, flushing velocity and flushing volume (medium)
+
+Water flows at 350 gpm through a 6-inch main. What is the velocity? Use velocity = 0.408 x gpm / diameter squared (inches).
+
+- **A.** 5.95 ft/s
+- **B.** 4.76 ft/s
+- **C.** 3.17 ft/s
+- **D.** 3.97 ft/s
+
+**Answer: D. 3.97 ft/s**
+
+Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 350 ÷ (6 × 6) = 3.97 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 695: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 60 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 38.97 psi
+- **B.** 25.98 psi
+- **C.** 31.18 psi
+- **D.** 20.78 psi
+
+**Answer: B. 25.98 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 60 × 0.433 = 25.98 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 696: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 75 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 32.48 psi
+- **B.** 25.98 psi
+- **C.** 38.97 psi
+- **D.** 48.71 psi
+
+**Answer: A. 32.48 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 75 × 0.433 = 32.48 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 697: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 110 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 47.63 psi
+- **B.** 57.16 psi
+- **C.** 38.10 psi
+- **D.** 71.45 psi
+
+**Answer: A. 47.63 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 110 × 0.433 = 47.63 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 698: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 130 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 84.44 psi
+- **B.** 45.03 psi
+- **C.** 56.29 psi
+- **D.** 67.55 psi
+
+**Answer: C. 56.29 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 130 × 0.433 = 56.29 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 699: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 45 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 29.23 psi
+- **B.** 19.49 psi
+- **C.** 15.59 psi
+- **D.** 23.38 psi
+
+**Answer: B. 19.49 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 45 × 0.433 = 19.49 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 700: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 52 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 27.02 psi
+- **B.** 33.77 psi
+- **C.** 18.01 psi
+- **D.** 22.52 psi
+
+**Answer: D. 22.52 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 52 × 0.433 = 22.52 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 701: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 88 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 38.10 psi
+- **B.** 57.16 psi
+- **C.** 30.48 psi
+- **D.** 45.72 psi
+
+**Answer: A. 38.10 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 88 × 0.433 = 38.10 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 702: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 150 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 77.94 psi
+- **B.** 51.96 psi
+- **C.** 97.43 psi
+- **D.** 64.95 psi
+
+**Answer: D. 64.95 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 150 × 0.433 = 64.95 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 703: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 95 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 61.70 psi
+- **B.** 41.14 psi
+- **C.** 32.91 psi
+- **D.** 49.36 psi
+
+**Answer: B. 41.14 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 95 × 0.433 = 41.14 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 704: Pressure and feet of head (medium)
+
+What pressure, in psi, is produced by 38 ft of water head? Use 0.433 psi per foot.
+
+- **A.** 13.16 psi
+- **B.** 24.68 psi
+- **C.** 16.45 psi
+- **D.** 19.74 psi
+
+**Answer: C. 16.45 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 38 × 0.433 = 16.45 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 705: Pressure and feet of head (medium)
+
+How many feet of head produce 40 psi? Use 2.31 ft per psi.
+
+- **A.** 138.60 ft
+- **B.** 110.88 ft
+- **C.** 92.40 ft
+- **D.** 73.92 ft
+
+**Answer: C. 92.40 ft**
+
+Head = psi x 2.31. Substitute the stated values: 40 × 2.31 = 92.40 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 706: Pressure and feet of head (medium)
+
+How many feet of head produce 65 psi? Use 2.31 ft per psi.
+
+- **A.** 150.15 ft
+- **B.** 225.23 ft
+- **C.** 120.12 ft
+- **D.** 180.18 ft
+
+**Answer: A. 150.15 ft**
+
+Head = psi x 2.31. Substitute the stated values: 65 × 2.31 = 150.15 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 707: Pressure and feet of head (medium)
+
+How many feet of head produce 80 psi? Use 2.31 ft per psi.
+
+- **A.** 221.76 ft
+- **B.** 277.20 ft
+- **C.** 147.84 ft
+- **D.** 184.80 ft
+
+**Answer: D. 184.80 ft**
+
+Head = psi x 2.31. Substitute the stated values: 80 × 2.31 = 184.80 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 708: Pressure and feet of head (medium)
+
+How many feet of head produce 25 psi? Use 2.31 ft per psi.
+
+- **A.** 46.20 ft
+- **B.** 57.75 ft
+- **C.** 86.63 ft
+- **D.** 69.30 ft
+
+**Answer: B. 57.75 ft**
+
+Head = psi x 2.31. Substitute the stated values: 25 × 2.31 = 57.75 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 709: Pressure and feet of head (medium)
+
+How many feet of head produce 100 psi? Use 2.31 ft per psi.
+
+- **A.** 346.50 ft
+- **B.** 231.00 ft
+- **C.** 184.80 ft
+- **D.** 277.20 ft
+
+**Answer: B. 231.00 ft**
+
+Head = psi x 2.31. Substitute the stated values: 100 × 2.31 = 231.00 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 710: Pipe and tank volume (medium)
+
+How many gallons are in 500 ft of 8-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,305.6 gal
+- **B.** 1,958.4 gal
+- **C.** 1,044.5 gal
+- **D.** 1,566.7 gal
+
+**Answer: A. 1,305.6 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 500 = 1,305.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 711: Pipe and tank volume (medium)
+
+How many gallons are in 300 ft of 12-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,410.0 gal
+- **B.** 2,643.8 gal
+- **C.** 1,762.6 gal
+- **D.** 2,115.1 gal
+
+**Answer: C. 1,762.6 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 12 × 12 × 300 = 1,762.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 712: Pipe and tank volume (medium)
+
+How many gallons are in 800 ft of 6-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,410.0 gal
+- **B.** 940.0 gal
+- **C.** 1,762.6 gal
+- **D.** 1,175.0 gal
+
+**Answer: D. 1,175.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 6 × 6 × 800 = 1,175.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 713: Pipe and tank volume (medium)
+
+How many gallons are in 250 ft of 10-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,224.0 gal
+- **B.** 1,530.0 gal
+- **C.** 1,020.0 gal
+- **D.** 816.0 gal
+
+**Answer: C. 1,020.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 10 × 10 × 250 = 1,020.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 714: Pipe and tank volume (medium)
+
+A cylindrical tank is 20 ft in diameter and 16 ft of water deep. How many gallons does it hold? Use 0.785 x diameter squared x depth x 7.48 (feet).
+
+- **A.** 30,064 gal
+- **B.** 37,580 gal
+- **C.** 45,095 gal
+- **D.** 56,369 gal
+
+**Answer: B. 37,580 gal**
+
+Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 20 × 20 × 16 × 7.48 = 37,580 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 715: Pipe and tank volume (medium)
+
+A cylindrical tank is 30 ft in diameter and 24 ft of water deep. How many gallons does it hold? Use 0.785 x diameter squared x depth x 7.48 (feet).
+
+- **A.** 126,831 gal
+- **B.** 101,465 gal
+- **C.** 190,246 gal
+- **D.** 152,197 gal
+
+**Answer: A. 126,831 gal**
+
+Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 30 × 30 × 24 × 7.48 = 126,831 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 716: Area, velocity and flow rate (medium)
+
+Water moves at 3 ft/s in a 1.0 ft diameter pipe. What is the flow in cubic feet per second? Use 0.785 x diameter squared x velocity (feet).
+
+- **A.** 1.88 cfs
+- **B.** 2.83 cfs
+- **C.** 3.53 cfs
+- **D.** 2.36 cfs
+
+**Answer: D. 2.36 cfs**
+
+Q = 0.785 x d^2 x velocity. Substitute the stated values: 0.785 × 1.0 × 1.0 × 3 = 2.36 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 717: Area, velocity and flow rate (medium)
+
+Water moves at 4 ft/s in a 1.5 ft diameter pipe. What is the flow in cubic feet per second? Use 0.785 x diameter squared x velocity (feet).
+
+- **A.** 10.60 cfs
+- **B.** 5.65 cfs
+- **C.** 7.06 cfs
+- **D.** 8.48 cfs
+
+**Answer: C. 7.06 cfs**
+
+Q = 0.785 x d^2 x velocity. Substitute the stated values: 0.785 × 1.5 × 1.5 × 4 = 7.06 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 718: Area, velocity and flow rate (medium)
+
+A pipe carries 2.5 cfs. What is the flow in gallons per minute? Use 448.8 gpm per cfs.
+
+- **A.** 898 gpm
+- **B.** 1,683 gpm
+- **C.** 1,346 gpm
+- **D.** 1,122 gpm
+
+**Answer: D. 1,122 gpm**
+
+gpm = cfs x 448.8. Substitute the stated values: 2.5 × 448.8 = 1,122 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 719: Pressure zones and head (medium)
+
+A tank water surface is 180 ft above a service connection. What static pressure, in psi, does it provide? Use 0.433 psi per foot.
+
+- **A.** 77.9 psi
+- **B.** 93.5 psi
+- **C.** 62.4 psi
+- **D.** 116.9 psi
+
+**Answer: A. 77.9 psi**
+
+Pressure = elevation difference x 0.433. Substitute the stated values: 180 × 0.433 = 77.9 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 720: Pressure zones and head (medium)
+
+A service is 220 ft below the tank water surface. What static pressure, in psi, is available? Use 0.433 psi per foot.
+
+- **A.** 76.2 psi
+- **B.** 95.3 psi
+- **C.** 114.3 psi
+- **D.** 142.9 psi
+
+**Answer: B. 95.3 psi**
+
+Pressure = elevation difference x 0.433. Substitute the stated values: 220 × 0.433 = 95.3 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 721: Pressure zones and head (medium)
+
+A pressure gauge reads 72 psi at a hydrant. How many feet of head does that represent? Use 2.31 ft per psi.
+
+- **A.** 133.1 ft
+- **B.** 166.3 ft
+- **C.** 199.6 ft
+- **D.** 249.5 ft
+
+**Answer: B. 166.3 ft**
+
+Head = psi x 2.31. Substitute the stated values: 72 × 2.31 = 166.3 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 722: Trench volume (medium)
+
+A trench is 3 ft wide, 5 ft deep and 40 ft long. How many cubic yards of soil are excavated? Use width x depth x length / 27.
+
+- **A.** 33.33 cu yd
+- **B.** 17.78 cu yd
+- **C.** 22.22 cu yd
+- **D.** 26.67 cu yd
+
+**Answer: C. 22.22 cu yd**
+
+Cubic yards = (w x d x L) / 27. Substitute the stated values: 3 × 5 × 40 ÷ 27 = 22.22 cu yd. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 723: Trench volume (medium)
+
+A trench is 4 ft wide, 6 ft deep and 50 ft long. How many cubic yards of soil are excavated? Use width x depth x length / 27.
+
+- **A.** 53.33 cu yd
+- **B.** 35.56 cu yd
+- **C.** 66.67 cu yd
+- **D.** 44.44 cu yd
+
+**Answer: D. 44.44 cu yd**
+
+Cubic yards = (w x d x L) / 27. Substitute the stated values: 4 × 6 × 50 ÷ 27 = 44.44 cu yd. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 724: Trench volume (medium)
+
+A trench is 2.5 ft wide, 4 ft deep and 60 ft long. How many cubic yards of soil are excavated? Use width x depth x length / 27.
+
+- **A.** 22.22 cu yd
+- **B.** 33.33 cu yd
+- **C.** 26.67 cu yd
+- **D.** 17.78 cu yd
+
+**Answer: A. 22.22 cu yd**
+
+Cubic yards = (w x d x L) / 27. Substitute the stated values: 2.5 × 4 × 60 ÷ 27 = 22.22 cu yd. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 725: Pipe run volume (medium)
+
+A 400 ft run of 6-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 705.0 gal
+- **B.** 470.0 gal
+- **C.** 587.5 gal
+- **D.** 881.3 gal
+
+**Answer: C. 587.5 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 6 × 6 × 400 = 587.5 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 726: Pipe run volume (medium)
+
+A 600 ft run of 8-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 2,350.1 gal
+- **B.** 1,253.4 gal
+- **C.** 1,880.1 gal
+- **D.** 1,566.7 gal
+
+**Answer: D. 1,566.7 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 600 = 1,566.7 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 727: Pipe run volume (medium)
+
+A 200 ft run of 12-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 1,175.0 gal
+- **B.** 1,410.0 gal
+- **C.** 1,762.6 gal
+- **D.** 940.0 gal
+
+**Answer: A. 1,175.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 12 × 12 × 200 = 1,175.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 728: Pipe run volume (medium)
+
+A 350 ft run of 10-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 2,142.0 gal
+- **B.** 1,428.0 gal
+- **C.** 1,713.6 gal
+- **D.** 1,142.4 gal
+
+**Answer: B. 1,428.0 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 10 × 10 × 350 = 1,428.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 729: Pipe run volume (medium)
+
+A 500 ft run of 4-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).
+
+- **A.** 261.1 gal
+- **B.** 489.6 gal
+- **C.** 326.4 gal
+- **D.** 391.7 gal
+
+**Answer: C. 326.4 gal**
+
+Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 4 × 4 × 500 = 326.4 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 730: Flushing volumes and unit conversions (medium)
+
+A main is flushed at 850 gpm for 15 minutes. How many gallons are discharged?
+
+- **A.** 865 gal
+- **B.** 10,200 gal
+- **C.** 15,300 gal
+- **D.** 12,750 gal
+
+**Answer: D. 12,750 gal**
+
+Volume = rate x time. Substitute the stated values: 850 × 15 = 12,750 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 731: Flushing volumes and unit conversions (medium)
+
+A main is flushed at 1200 gpm for 10 minutes. How many gallons are discharged?
+
+- **A.** 12,000 gal
+- **B.** 9,600 gal
+- **C.** 1,210 gal
+- **D.** 14,400 gal
+
+**Answer: A. 12,000 gal**
+
+Volume = rate x time. Substitute the stated values: 1200 × 10 = 12,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 732: Flushing volumes and unit conversions (medium)
+
+A main is flushed at 600 gpm for 20 minutes. How many gallons are discharged?
+
+- **A.** 9,600 gal
+- **B.** 12,000 gal
+- **C.** 620 gal
+- **D.** 14,400 gal
+
+**Answer: B. 12,000 gal**
+
+Volume = rate x time. Substitute the stated values: 600 × 20 = 12,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 733: Flushing volumes and unit conversions (medium)
+
+How many gallons are in 60 cubic feet of water? Use 7.48 gallons per cubic foot.
+
+- **A.** 448.8 gal
+- **B.** 673.2 gal
+- **C.** 359.0 gal
+- **D.** 538.6 gal
+
+**Answer: A. 448.8 gal**
+
+Gallons = cubic feet x 7.48. Substitute the stated values: 60 × 7.48 = 448.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 734: Flushing volumes and unit conversions (medium)
+
+How many cubic feet are in 1,000 gallons? Use 7.48 gallons per cubic foot.
+
+- **A.** 107.0 cu ft
+- **B.** 200.5 cu ft
+- **C.** 133.7 cu ft
+- **D.** 160.4 cu ft
+
+**Answer: C. 133.7 cu ft**
+
+Cubic feet = gallons / 7.48. Substitute the stated values: 1000 ÷ 7.48 = 133.7 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 735: Flushing volumes and unit conversions (medium)
+
+A flush discharges 18,000 gallons. How many cubic feet is that? Use 7.48 gallons per cubic foot.
+
+- **A.** 3,610 cu ft
+- **B.** 2,406 cu ft
+- **C.** 1,925 cu ft
+- **D.** 2,888 cu ft
+
+**Answer: B. 2,406 cu ft**
+
+Cubic feet = gallons / 7.48. Substitute the stated values: 18000 ÷ 7.48 = 2,406 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 736: Flushing volumes and unit conversions (medium)
+
+Convert 2.5 MGD to gallons per minute. Use 1,000,000 gallons per MG and 1,440 minutes per day.
+
+- **A.** 2,604 gpm
+- **B.** 1,389 gpm
+- **C.** 2,083 gpm
+- **D.** 1,736 gpm
+
+**Answer: D. 1,736 gpm**
+
+gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 2.5 × 1000000 ÷ 1440 = 1,736 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 737: Chemical feeder dosage from graduated cylinder readings (medium)
+
+A metering pump draws 240 mL from a graduated cylinder in 6 minutes. What is the feed rate?
+
+- **A.** 234 mL/min
+- **B.** 32 mL/min
+- **C.** 48 mL/min
+- **D.** 40 mL/min
+
+**Answer: D. 40 mL/min**
+
+Feed rate = volume / time. Substitute the stated values: 240  ÷  6 = 40 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 738: Chemical feeder dosage from graduated cylinder readings (medium)
+
+A metering pump draws 180 mL from a graduated cylinder in 4 minutes. What is the feed rate?
+
+- **A.** 54 mL/min
+- **B.** 45 mL/min
+- **C.** 36 mL/min
+- **D.** 176 mL/min
+
+**Answer: B. 45 mL/min**
+
+Feed rate = volume / time. Substitute the stated values: 180  ÷  4 = 45 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 739: Chemical feeder dosage from graduated cylinder readings (medium)
+
+A metering pump draws 300 mL from a graduated cylinder in 5 minutes. What is the feed rate?
+
+- **A.** 60 mL/min
+- **B.** 48 mL/min
+- **C.** 72 mL/min
+- **D.** 295 mL/min
+
+**Answer: A. 60 mL/min**
+
+Feed rate = volume / time. Substitute the stated values: 300  ÷  5 = 60 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 740: Chemical feeder dosage from graduated cylinder readings (medium)
+
+A metering pump draws 120 mL from a graduated cylinder in 3 minutes. What is the feed rate?
+
+- **A.** 48 mL/min
+- **B.** 32 mL/min
+- **C.** 40 mL/min
+- **D.** 117 mL/min
+
+**Answer: C. 40 mL/min**
+
+Feed rate = volume / time. Substitute the stated values: 120  ÷  3 = 40 mL/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 741: Hydrant flushing flow and volume (medium)
+
+A hydrant flows 1000 gpm for 12 minutes. How many gallons are discharged?
+
+- **A.** 14,400 gal
+- **B.** 1,012 gal
+- **C.** 12,000 gal
+- **D.** 9,600 gal
+
+**Answer: C. 12,000 gal**
+
+Volume = rate x time. Substitute the stated values: 1000 × 12 = 12,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 742: Hydrant flushing flow and volume (medium)
+
+A hydrant flows 900 gpm for 8 minutes. How many gallons are discharged?
+
+- **A.** 908 gal
+- **B.** 8,640 gal
+- **C.** 5,760 gal
+- **D.** 7,200 gal
+
+**Answer: D. 7,200 gal**
+
+Volume = rate x time. Substitute the stated values: 900 × 8 = 7,200 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 743: Hydrant flushing flow and volume (medium)
+
+A hydrant flows 1100 gpm for 15 minutes. How many gallons are discharged?
+
+- **A.** 16,500 gal
+- **B.** 1,115 gal
+- **C.** 19,800 gal
+- **D.** 13,200 gal
+
+**Answer: A. 16,500 gal**
+
+Volume = rate x time. Substitute the stated values: 1100 × 15 = 16,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 744: Hydrant flushing flow and volume (medium)
+
+A hydrant flows 750 gpm for 20 minutes. How many gallons are discharged?
+
+- **A.** 770 gal
+- **B.** 15,000 gal
+- **C.** 18,000 gal
+- **D.** 12,000 gal
+
+**Answer: B. 15,000 gal**
+
+Volume = rate x time. Substitute the stated values: 750 × 20 = 15,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 745: Meter conversions and well drawdown (medium)
+
+A well static level is 60 ft and the pumping level is 95 ft. What is the drawdown?
+
+- **A.** 42 ft
+- **B.** 155 ft
+- **C.** 28 ft
+- **D.** 35 ft
+
+**Answer: D. 35 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 95-60 = 35 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 746: Meter conversions and well drawdown (medium)
+
+A well static level is 42 ft and the pumping level is 78 ft. What is the drawdown?
+
+- **A.** 29 ft
+- **B.** 36 ft
+- **C.** 120 ft
+- **D.** 43 ft
+
+**Answer: B. 36 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 78-42 = 36 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 747: Meter conversions and well drawdown (medium)
+
+A well produces 300 gpm with 25 ft of drawdown. What is the specific capacity in gpm per foot?
+
+- **A.** 18.0 gpm/ft
+- **B.** 9.6 gpm/ft
+- **C.** 12.0 gpm/ft
+- **D.** 14.4 gpm/ft
+
+**Answer: C. 12.0 gpm/ft**
+
+Specific capacity = yield / drawdown. Substitute the stated values: 300 ÷ 25 = 12.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 748: Meter conversions and well drawdown (medium)
+
+A well produces 450 gpm with 30 ft of drawdown. What is the specific capacity in gpm per foot?
+
+- **A.** 15.0 gpm/ft
+- **B.** 12.0 gpm/ft
+- **C.** 22.5 gpm/ft
+- **D.** 18.0 gpm/ft
+
+**Answer: A. 15.0 gpm/ft**
+
+Specific capacity = yield / drawdown. Substitute the stated values: 450 ÷ 30 = 15.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 749: Meter conversions and well drawdown (medium)
+
+A pump delivers 600 gpm against 150 ft of head. What is the water horsepower? Use gpm x head / 3960.
+
+- **A.** 18.18 hp
+- **B.** 34.09 hp
+- **C.** 27.27 hp
+- **D.** 22.73 hp
+
+**Answer: D. 22.73 hp**
+
+whp = gpm x head / 3960. Substitute the stated values: 600 × 150 ÷ 3960 = 22.73 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 750: Meter conversions and well drawdown (medium)
+
+A pump delivers 800 gpm against 120 ft of head at 75% efficiency. What is the brake horsepower? Use gpm x head / (3960 x efficiency).
+
+- **A.** 38.79 hp
+- **B.** 32.32 hp
+- **C.** 48.48 hp
+- **D.** 25.86 hp
+
+**Answer: B. 32.32 hp**
+
+bhp = gpm x head / (3960 x efficiency). Substitute the stated values: 800 × 120 ÷ (3960 × 0.75) = 32.32 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.

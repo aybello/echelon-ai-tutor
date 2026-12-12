@@ -1,6 +1,6 @@
-# California Wastewater Treatment Plant Operator, Grades II-III (practice bank): 500-question review
+# California Wastewater Treatment Plant Operator, Grades II-III (practice bank): 750-question review
 
-500 original practice questions (350 conceptual, 150 calculations) for California wastewater treatment Grades II-III, in US customary units, organized by the SWRCB Grade II/III examination-information subject lists (read 2026-12-10). This is a local content package, not a production import.
+750 original practice questions (525 conceptual, 225 calculations) for California wastewater treatment Grades II-III, in US customary units, organized by the SWRCB Grade II/III examination-information subject lists (read 2026-12-10) and federal Clean Water Act/40 CFR 133 secondary-treatment concepts. This is a local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -4554,506 +4554,2781 @@ A supervisor must decide whether a proposed change needs a permit modification. 
 
 The current permit’s terms determine whether a proposed change requires a modification before it is made.
 
-### 351: Sampling and wastewater analysis calculations (medium)
+### 351: Activated sludge (medium)
+
+What is the main purpose of the aeration basin in activated sludge?
+
+- **A.** To store sludge
+- **B.** To let microorganisms consume dissolved and colloidal organics
+- **C.** To disinfect the final effluent
+- **D.** To settle out grit before treatment in that setting for the system
+
+**Answer: B. To let microorganisms consume dissolved and colloidal organics**
+
+Aeration supplies oxygen and mixing so microbes oxidize organic matter, the core of secondary treatment.
+
+### 352: Activated sludge (medium)
+
+What does return activated sludge (RAS) maintain in the system?
+
+- **A.** A lower influent flow rate
+- **B.** A higher effluent chlorine residual in that setting for the system
+- **C.** A warmer basin
+- **D.** A target population of microorganisms in the aeration basin
+
+**Answer: D. A target population of microorganisms in the aeration basin**
+
+RAS returns settled organisms to the aeration basin to keep the needed biomass (MLSS) for treatment.
+
+### 353: Activated sludge (medium)
+
+Why is waste activated sludge (WAS) removed from the system?
+
+- **A.** To cool the sludge
+- **B.** To control the amount of microorganisms and sludge age
+- **C.** To raise the effluent pressure in that setting for the system
+- **D.** To add oxygen to the basin
+
+**Answer: B. To control the amount of microorganisms and sludge age**
+
+Wasting removes excess biomass to control MLSS, F/M and sludge age for stable operation.
+
+### 354: Activated sludge (medium)
+
+What does a rising sludge volume index (SVI) often indicate?
+
+- **A.** Excellent, rapid settling sludge in that setting
+- **B.** A warmer clarifier
+- **C.** A lower influent BOD
+- **D.** Poor settling, such as filamentous bulking
+
+**Answer: D. Poor settling, such as filamentous bulking**
+
+A high SVI means the sludge settles slowly and occupies more volume, often from filamentous bulking.
+
+### 355: Activated sludge (medium)
+
+What is the food-to-microorganism (F/M) ratio used to control?
+
+- **A.** The grit removal rate
+- **B.** The effluent chlorine residual in that setting for the system
+- **C.** The balance of applied organic load to biomass
+- **D.** The basin color
+
+**Answer: C. The balance of applied organic load to biomass**
+
+F/M relates the BOD load applied to the mass of organisms, guiding wasting and process stability.
+
+### 356: Activated sludge (medium)
+
+What does dissolved oxygen monitoring in the aeration basin help ensure?
+
+- **A.** Enough oxygen for the microorganisms
+- **B.** A warmer basin
+- **C.** A higher effluent flow in that setting
+- **D.** A lower sludge age
+
+**Answer: A. Enough oxygen for the microorganisms**
+
+Maintaining adequate DO keeps aerobic organisms active and prevents septic, poorly settling conditions.
+
+### 357: Activated sludge (medium)
+
+What is mixed liquor suspended solids (MLSS)?
+
+- **A.** The grit removed at the headworks
+- **B.** The solids in the final effluent only in that setting for the system
+- **C.** The concentration of solids in the aeration basin mixed liquor
+- **D.** The chlorine dose
+
+**Answer: C. The concentration of solids in the aeration basin mixed liquor**
+
+MLSS is the suspended solids concentration in the aerated mixed liquor, a key process-control value.
+
+### 358: Activated sludge (hard)
+
+What causes rising (floating) sludge in a secondary clarifier?
+
+- **A.** A cold clarifier
+- **B.** A drop in influent flow
+- **C.** Rapid, heavy settling of the solids in that setting for the system
+- **D.** Denitrification releasing gas that floats the solids
+
+**Answer: D. Denitrification releasing gas that floats the solids**
+
+Nitrogen gas from denitrification in the sludge blanket can buoy solids to the surface as rising sludge.
+
+### 359: Activated sludge (medium)
+
+What is a sign of an underloaded (old) sludge in activated sludge?
+
+- **A.** Pin floc and a cloudy effluent with low F/M
+- **B.** A warmer basin
+- **C.** A high influent BOD load
+- **D.** Large, fast-settling healthy floc in that setting
+
+**Answer: A. Pin floc and a cloudy effluent with low F/M**
+
+Very low F/M (old sludge) can produce dispersed pin floc and turbid effluent from over-oxidized biomass.
+
+### 360: Activated sludge (medium)
+
+How does an operator usually lower the F/M ratio?
+
+- **A.** Raise the influent BOD
+- **B.** Increase the MLSS by wasting less sludge
+- **C.** Increase wasting to drop the MLSS in that setting
+- **D.** Cool the basin
+
+**Answer: B. Increase the MLSS by wasting less sludge**
+
+Lowering F/M means more biomass per unit food, achieved by reducing wasting to build MLSS.
+
+### 361: Activated sludge (medium)
+
+What does the sludge blanket level in a clarifier tell the operator?
+
+- **A.** The grit removal efficiency
+- **B.** The basin paint
+- **C.** How deep settled solids have accumulated
+- **D.** The effluent chlorine residual in that setting
+
+**Answer: C. How deep settled solids have accumulated**
+
+The blanket depth indicates solids inventory and settling; a rising blanket can precede solids washout.
+
+### 362: Activated sludge (hard)
+
+What is a likely cause of activated sludge bulking?
+
+- **A.** Very high dissolved oxygen only in that setting
+- **B.** Overgrowth of filamentous organisms
+- **C.** A sudden drop in influent flow
+- **D.** A warmer basin
+
+**Answer: B. Overgrowth of filamentous organisms**
+
+Filamentous bulking makes sludge settle poorly; it stems from low DO, low F/M, nutrient issues or septicity.
+
+### 363: Activated sludge (medium)
+
+Why keep good mixing in the aeration basin?
+
+- **A.** To raise the effluent pressure in that setting for the system
+- **B.** To settle grit faster
+- **C.** To warm the water
+- **D.** To keep solids suspended and in contact with oxygen and food
+
+**Answer: D. To keep solids suspended and in contact with oxygen and food**
+
+Adequate mixing keeps MLSS suspended and evenly exposed to oxygen and substrate for treatment.
+
+### 364: Activated sludge (medium)
+
+What does a secondary clarifier do after aeration?
+
+- **A.** Separate the activated sludge solids from the treated water
+- **B.** Remove grit
+- **C.** Add oxygen to the mixed liquor in that setting for the system
+- **D.** Disinfect the effluent
+
+**Answer: A. Separate the activated sludge solids from the treated water**
+
+The secondary clarifier settles mixed-liquor solids, returning them as RAS and clarifying the effluent.
+
+### 365: Activated sludge (medium)
+
+What happens if the RAS rate is far too low?
+
+- **A.** The influent BOD falls
+- **B.** The aeration DO rises sharply in that setting for the system
+- **C.** The basin cools
+- **D.** Solids accumulate and the clarifier blanket rises
+
+**Answer: D. Solids accumulate and the clarifier blanket rises**
+
+Too little return lets solids build in the clarifier, raising the blanket and risking washout over the weir.
+
+### 366: Activated sludge (medium)
+
+What is the role of microorganisms in activated sludge?
+
+- **A.** They metabolize organic pollutants into cells and gas
+- **B.** They color the water
+- **C.** They remove grit mechanically
+- **D.** They add chlorine to the water in that setting for the system
+
+**Answer: A. They metabolize organic pollutants into cells and gas**
+
+Bacteria and other microbes consume organic matter, converting it to new cells, carbon dioxide and water.
+
+### 367: Activated sludge (medium)
+
+Why monitor the 30-minute settling test (settleability)?
+
+- **A.** It measures grit removal
+- **B.** It indicates how well the sludge will settle in the clarifier
+- **C.** It sets the basin color
+- **D.** It measures the chlorine residual in that setting for the system
+
+**Answer: B. It indicates how well the sludge will settle in the clarifier**
+
+The settleometer test shows settling behavior and, with MLSS, is used to compute SVI for process control.
+
+### 368: Activated sludge (medium)
+
+What does extended aeration provide compared with conventional activated sludge?
+
+- **A.** A shorter detention time and higher F/M in that setting
+- **B.** A warmer effluent
+- **C.** Longer detention and sludge age with lower F/M
+- **D.** No need for a clarifier
+
+**Answer: C. Longer detention and sludge age with lower F/M**
+
+Extended aeration runs at long sludge age and low F/M, producing a stable, well-mineralized sludge.
+
+### 369: Activated sludge (hard)
+
+What can a sudden toxic load do to activated sludge?
+
+- **A.** Cool the basin
+- **B.** Raise the influent flow
+- **C.** Improve settling immediately in that setting for the system
+- **D.** Inhibit or kill the microorganisms and upset treatment
+
+**Answer: D. Inhibit or kill the microorganisms and upset treatment**
+
+Toxic shocks can inhibit or kill the biomass, degrading treatment until the population recovers.
+
+### 370: Activated sludge (medium)
+
+Why can low aeration-basin pH harm activated sludge?
+
+- **A.** It raises the influent BOD
+- **B.** It can inhibit the microorganisms and nitrification
+- **C.** It warms the basin
+- **D.** It improves settling at once in that setting for the system
+
+**Answer: B. It can inhibit the microorganisms and nitrification**
+
+Microbial activity, especially nitrification, is pH sensitive; low pH can inhibit the process.
+
+### 371: Activated sludge (hard)
+
+What is nitrification in activated sludge?
+
+- **A.** Chlorination of the effluent
+- **B.** Settling of primary solids
+- **C.** Biological conversion of ammonia to nitrate
+- **D.** Removal of grit at the headworks in that setting
+
+**Answer: C. Biological conversion of ammonia to nitrate**
+
+Nitrifying bacteria oxidize ammonia to nitrite then nitrate; it needs adequate DO, alkalinity and sludge age.
+
+### 372: Activated sludge (hard)
+
+Why does nitrification consume alkalinity?
+
+- **A.** The reaction produces acidity that uses up buffering
+- **B.** It raises the influent flow
+- **C.** It cools the basin
+- **D.** It adds alkalinity to the water in that setting for the system
+
+**Answer: A. The reaction produces acidity that uses up buffering**
+
+Nitrification releases hydrogen ions, consuming alkalinity and lowering pH if buffering is inadequate.
+
+### 373: Sampling and wastewater analysis (medium)
+
+What does a composite sample represent?
+
+- **A.** A single instant at one moment in that setting
+- **B.** The basin color
+- **C.** The grit mass removed
+- **D.** Flow or time weighted quality over a period
+
+**Answer: D. Flow or time weighted quality over a period**
+
+A composite blends aliquots over time (often flow-weighted) to represent average conditions.
+
+### 374: Sampling and wastewater analysis (medium)
+
+When is a grab sample most appropriate?
+
+- **A.** For long-term flow totals
+- **B.** For parameters that change quickly, like chlorine residual or pH
+- **C.** For a daily average of BOD in that setting for the system at the site
+- **D.** For paint checks
+
+**Answer: B. For parameters that change quickly, like chlorine residual or pH**
+
+Grab samples capture instantaneous values for parameters that change fast or degrade, such as DO, pH and chlorine.
+
+### 375: Sampling and wastewater analysis (medium)
+
+What does BOD measure in wastewater?
+
+- **A.** The grit content
+- **B.** The chlorine residual in that setting for the system
+- **C.** Oxygen demand from biodegradable organic matter
+- **D.** The color
+
+**Answer: C. Oxygen demand from biodegradable organic matter**
+
+BOD is the oxygen microbes use to break down organics, a core measure of organic strength and treatment.
+
+### 376: Sampling and wastewater analysis (medium)
+
+What does total suspended solids (TSS) measure?
+
+- **A.** Solids retained on a filter
+- **B.** The water color
+- **C.** Dissolved salts only
+- **D.** The chlorine residual in that setting
+
+**Answer: A. Solids retained on a filter**
+
+TSS is the mass of filterable suspended solids, used for loadings and effluent compliance.
+
+### 377: Sampling and wastewater analysis (medium)
+
+Why are sample holding times and preservation important?
+
+- **A.** Results change if samples are not analyzed or preserved in time
+- **B.** They color the bottle
+- **C.** They set the retail rate
+- **D.** They raise the effluent pressure in that setting for the system at the site
+
+**Answer: A. Results change if samples are not analyzed or preserved in time**
+
+Analytes change over time, so required preservation and holding times keep results valid.
+
+### 378: Sampling and wastewater analysis (medium)
+
+What is chain of custody used for?
+
+- **A.** Billing the discharger
+- **B.** Coloring the label
+- **C.** Documenting sample handling from collection to analysis
+- **D.** Raising effluent pressure in that setting for the system
+
+**Answer: C. Documenting sample handling from collection to analysis**
+
+Chain of custody records who handled a sample and when, supporting defensible, traceable results.
+
+### 379: Sampling and wastewater analysis (medium)
+
+Why is representative sampling important?
+
+- **A.** So the bottle looks full
+- **B.** So high-strength points can be billed in that setting
+- **C.** So the basin runs warmer
+- **D.** So results reflect the actual stream being evaluated
+
+**Answer: D. So results reflect the actual stream being evaluated**
+
+Samples must represent the stream (location, timing, mixing) or the data misleads process and compliance decisions.
+
+### 380: Sampling and wastewater analysis (medium)
+
+What does the settleable solids (Imhoff cone) test show?
+
+- **A.** The chlorine residual
+- **B.** The volume of solids that settle in a set time
+- **C.** The dissolved oxygen level in that setting for the system
+- **D.** The color
+
+**Answer: B. The volume of solids that settle in a set time**
+
+The Imhoff cone measures mL/L of settleable solids after a timed settling period.
+
+### 381: Sampling and wastewater analysis (medium)
+
+Why calibrate a dissolved oxygen meter before use?
+
+- **A.** To raise the basin DO in that setting
+- **B.** To ensure accurate DO readings
+- **C.** To color the probe
+- **D.** To add chlorine
+
+**Answer: B. To ensure accurate DO readings**
+
+Calibration (air or Winkler check) ensures the DO meter reads correctly for process control and reporting.
+
+### 382: Sampling and wastewater analysis (medium)
+
+What does a high effluent TSS often indicate?
+
+- **A.** Excellent clarifier performance in that setting
+- **B.** A warmer effluent
+- **C.** Carryover of solids from the clarifier
+- **D.** A low influent flow
+
+**Answer: C. Carryover of solids from the clarifier**
+
+Elevated effluent TSS usually signals solids carryover from poor settling or a rising sludge blanket.
+
+### 383: Sampling and wastewater analysis (medium)
+
+Why measure both BOD and TSS on the effluent?
+
+- **A.** They are common secondary-treatment permit parameters
+- **B.** They set the chlorine dose
+- **C.** They measure the same thing in that setting for the system
+- **D.** They color the sample
+
+**Answer: A. They are common secondary-treatment permit parameters**
+
+BOD and TSS are the classic secondary-treatment effluent limits used to judge compliance and performance.
+
+### 384: Sampling and wastewater analysis (medium)
+
+What is the purpose of a flow-proportional composite sampler?
+
+- **A.** To grab one sample at midnight in that setting for the system
+- **B.** To warm samples
+- **C.** To remove grit
+- **D.** To collect larger aliquots when flow is higher
+
+**Answer: D. To collect larger aliquots when flow is higher**
+
+A flow-weighted composite takes aliquots proportional to flow so the blend reflects mass loading.
+
+### 385: Sampling and wastewater analysis (medium)
+
+Why keep samples cool during transport?
+
+- **A.** To slow biological and chemical change
+- **B.** To color them
+- **C.** To add chlorine
+- **D.** To raise the pressure in that setting for the system
+
+**Answer: A. To slow biological and chemical change**
+
+Chilling preserves many analytes by slowing microbial and chemical activity until analysis.
+
+### 386: Sampling and wastewater analysis (medium)
+
+What does the COD test estimate compared with BOD?
+
+- **A.** The chlorine residual
+- **B.** The water color
+- **C.** Only the settleable solids in that setting for the system
+- **D.** Oxygen demand by chemical oxidation, measured quickly
+
+**Answer: D. Oxygen demand by chemical oxidation, measured quickly**
+
+COD chemically oxidizes organics for a fast oxygen-demand estimate that correlates with, but exceeds, BOD.
+
+### 387: Sampling and wastewater analysis (medium)
+
+Why record the time and location of each sample?
+
+- **A.** To raise the effluent pressure in that setting for the system
+- **B.** To bill the point source
+- **C.** To tie results to conditions and support traceability
+- **D.** To color logs
+
+**Answer: C. To tie results to conditions and support traceability**
+
+Documenting time and location links data to operating conditions and supports valid interpretation.
+
+### 388: Sampling and wastewater analysis (medium)
+
+What does measuring MLSS and MLVSS together tell an operator?
+
+- **A.** The basin paint
+- **B.** The total and the volatile (organic) fraction of basin solids
+- **C.** The chlorine residual in that setting for the system at the site
+- **D.** The grit mass
+
+**Answer: B. The total and the volatile (organic) fraction of basin solids**
+
+MLVSS estimates the active biomass fraction of MLSS, useful for F/M and inventory calculations.
+
+### 389: Sampling and wastewater analysis (medium)
+
+Why analyze ammonia and nitrate on some plants?
+
+- **A.** To color the data
+- **B.** To set the retail rate
+- **C.** To raise effluent pressure in that setting for the system
+- **D.** To track nitrification and nutrient-removal performance
+
+**Answer: D. To track nitrification and nutrient-removal performance**
+
+Ammonia and nitrate results show how well nitrification and nutrient removal are working and meeting limits.
+
+### 390: Sampling and wastewater analysis (medium)
+
+Why is laboratory quality control (duplicates, blanks) performed?
+
+- **A.** To bill the lab
+- **B.** To color the report
+- **C.** To confirm the results are reliable
+- **D.** To raise the effluent pressure in that setting
+
+**Answer: C. To confirm the results are reliable**
+
+QC checks (blanks, duplicates, spikes) verify accuracy and precision so reported data are trustworthy.
+
+### 391: Safety and hazards (hard)
+
+Why is hydrogen sulfide a serious hazard at a wastewater plant?
+
+- **A.** It is toxic and can deaden the sense of smell at higher levels
+- **B.** It sweetens the air
+- **C.** It is harmless at any concentration in that setting for the system
+- **D.** It raises the effluent pressure
+
+**Answer: A. It is toxic and can deaden the sense of smell at higher levels**
+
+H2S is toxic; at higher concentrations it paralyzes the sense of smell, so odor is not a reliable warning.
+
+### 392: Safety and hazards (hard)
+
+Why test the atmosphere before entering a wet well or digester?
+
+- **A.** To color the air
+- **B.** To check oxygen, flammable and toxic gas levels
+- **C.** To meter the flow
+- **D.** To raise the effluent pressure in that setting for the system
+
+**Answer: B. To check oxygen, flammable and toxic gas levels**
+
+Confined spaces can have low oxygen, explosive or toxic gases, so testing before entry is required.
+
+### 393: Safety and hazards (medium)
+
+What is the purpose of lockout/tagout?
+
+- **A.** To meter energy use
+- **B.** To isolate energy so equipment will not start during service
+- **C.** To color the lock
+- **D.** To raise the equipment output in that setting for the system at the site
+
+**Answer: B. To isolate energy so equipment will not start during service**
+
+LOTO secures hazardous energy so machines cannot start unexpectedly while being serviced.
+
+### 394: Safety and hazards (medium)
+
+Why are vaccinations and good hygiene emphasized for wastewater workers?
+
+- **A.** To color the water
+- **B.** To raise the effluent pressure in that setting for the system
+- **C.** To reduce the risk of infection from pathogens
+- **D.** To speed up sampling
+
+**Answer: C. To reduce the risk of infection from pathogens**
+
+Wastewater carries pathogens, so immunizations, handwashing and PPE reduce infection risk.
+
+### 395: Safety and hazards (medium)
+
+What is a confined-space attendant responsible for?
+
+- **A.** Monitoring the entrant and summoning rescue
+- **B.** Speeding up the entry paperwork in that setting
+- **C.** Reading meters
+- **D.** Raising the pressure
+
+**Answer: A. Monitoring the entrant and summoning rescue**
+
+The attendant watches the entrant and conditions and can summon trained rescue during entry.
+
+### 396: Safety and hazards (hard)
+
+Why can methane in a digester area be dangerous?
+
+- **A.** It is harmless
+- **B.** It is heavier than grit in that setting for the system
+- **C.** It sweetens the air
+- **D.** It is flammable and can displace oxygen
+
+**Answer: D. It is flammable and can displace oxygen**
+
+Digester gas is largely methane, which is explosive and can displace oxygen in enclosed spaces.
+
+### 397: Safety and hazards (medium)
+
+Why are machine guards kept in place on equipment?
+
+- **A.** To raise the output in that setting for the system
+- **B.** To meter the flow
+- **C.** To color the guard
+- **D.** To protect workers from moving parts
+
+**Answer: D. To protect workers from moving parts**
+
+Guards prevent contact with rotating and moving parts that can cause serious injury.
+
+### 398: Safety and hazards (medium)
+
+What PPE is matched to handling sodium hypochlorite?
+
+- **A.** A paper dust mask
+- **B.** Chemical-resistant gloves and eye or face protection
+- **C.** A reflective vest by itself
+- **D.** Hearing protection by itself in that setting for the system
+
+**Answer: B. Chemical-resistant gloves and eye or face protection**
+
+Corrosive liquids like hypochlorite require splash protection: chemical gloves and goggles or face shield.
+
+### 399: Safety and hazards (medium)
+
+Why is good ventilation important in chemical and gas areas?
+
+- **A.** To limit buildup of hazardous or flammable gases
+- **B.** To meter the dose
+- **C.** To color the room
+- **D.** To raise the chemical feed pressure in that setting
+
+**Answer: A. To limit buildup of hazardous or flammable gases**
+
+Ventilation prevents accumulation of toxic or explosive gases and reduces worker exposure.
+
+### 400: Safety and hazards (medium)
+
+Why is electrical equipment near wet areas grounded with GFCI protection?
+
+- **A.** To color wires
+- **B.** To meter the energy
+- **C.** To reduce the risk of electric shock
+- **D.** To raise the output in that setting for the system
+
+**Answer: C. To reduce the risk of electric shock**
+
+Grounding and GFCIs reduce shock hazards where water and electricity are near each other.
+
+### 401: Safety and hazards (medium)
+
+What is a benefit of a written safety program and training?
+
+- **A.** The reports are colorful
+- **B.** The plant bills more
+- **C.** Hazards are identified and workers know safe procedures
+- **D.** The effluent pressure rises in that setting for the system
+
+**Answer: C. Hazards are identified and workers know safe procedures**
+
+A documented program with training identifies hazards and teaches safe work, reducing incidents.
+
+### 402: Safety and hazards (medium)
+
+Why label chemical containers and keep safety data sheets available?
+
+- **A.** So workers know the hazards and safe handling
+- **B.** To bill the supplier
+- **C.** To color drums
+- **D.** To raise the feed pressure in that setting for the system
+
+**Answer: A. So workers know the hazards and safe handling**
+
+Labels and SDSs inform workers of hazards, PPE, first aid and emergency steps for each chemical.
+
+### 403: Safety and hazards (medium)
+
+Why can mixing certain cleaning chemicals be dangerous?
+
+- **A.** They lower the pressure
+- **B.** They can react to release toxic gas
+- **C.** They add color
+- **D.** They improve cleaning speed in that setting
+
+**Answer: B. They can react to release toxic gas**
+
+Incompatible chemicals (for example bleach and acid) can react to release toxic gases, so they are kept separate.
+
+### 404: Safety and hazards (medium)
+
+Why use fall protection around open tanks and elevated work?
+
+- **A.** To color railings
+- **B.** To raise the effluent pressure in that setting
+- **C.** To meter the flow
+- **D.** To prevent falls into tanks or from heights
+
+**Answer: D. To prevent falls into tanks or from heights**
+
+Guardrails, covers and harnesses prevent falls into tanks and from elevated walkways and platforms.
+
+### 405: Safety and hazards (medium)
+
+Why are slips, trips and falls a common plant hazard?
+
+- **A.** Wet, greasy surfaces and hoses create footing hazards
+- **B.** They improve housekeeping
+- **C.** They raise the effluent pressure in that setting for the system
+- **D.** They color floors
+
+**Answer: A. Wet, greasy surfaces and hoses create footing hazards**
+
+Wet and greasy walking surfaces and clutter are leading causes of injuries, so housekeeping matters.
+
+### 406: Safety and hazards (medium)
+
+Why is traffic control used for work near roadways at a plant site?
+
+- **A.** To meter the flow
+- **B.** To protect workers from vehicles
+- **C.** To color the road
+- **D.** To raise the effluent pressure in that setting
+
+**Answer: B. To protect workers from vehicles**
+
+Signs, cones and barriers direct vehicles safely around workers near drives and roads.
+
+### 407: Safety and hazards (medium)
+
+Why respond quickly to a chlorine or chemical leak?
+
+- **A.** To color the area
+- **B.** To raise the feed pressure in that setting for the system
+- **C.** To bill the supplier
+- **D.** To protect workers and the public from exposure
+
+**Answer: D. To protect workers and the public from exposure**
+
+Prompt, planned response (evacuate, isolate, use proper PPE) limits exposure and harm from a release.
+
+### 408: Safety and hazards (medium)
+
+What does an eyewash and safety shower provide at a chemical area?
+
+- **A.** A meter for the dose
+- **B.** A color check
+- **C.** Immediate rinsing after a chemical splash
+- **D.** A higher feed pressure in that setting for the system
+
+**Answer: C. Immediate rinsing after a chemical splash**
+
+Emergency eyewash and showers let workers quickly flush chemicals from eyes and skin to limit injury.
+
+### 409: Preliminary and primary treatment (medium)
+
+What is the purpose of bar screens at the headworks?
+
+- **A.** To settle grit in that setting for the system
+- **B.** To disinfect
+- **C.** To remove large debris and rags
+- **D.** To add oxygen
+
+**Answer: C. To remove large debris and rags**
+
+Bar screens catch rags, sticks and large solids that would clog or damage downstream equipment.
+
+### 410: Preliminary and primary treatment (medium)
+
+Why is grit removed early in the treatment train?
+
+- **A.** To protect pumps and equipment from abrasion and wear
+- **B.** To raise the effluent pressure in that setting for the system
+- **C.** To add oxygen to the flow
+- **D.** To color the grit
+
+**Answer: A. To protect pumps and equipment from abrasion and wear**
+
+Grit (sand, gravel) is abrasive and settles in channels, so it is removed early to protect equipment.
+
+### 411: Preliminary and primary treatment (medium)
+
+What does a primary clarifier remove?
+
+- **A.** The grit only
+- **B.** Dissolved salts and metals in that setting for the system
+- **C.** The chlorine residual
+- **D.** Settleable solids and some floating material
+
+**Answer: D. Settleable solids and some floating material**
+
+Primary clarifiers settle organic solids and skim floatables, reducing load on secondary treatment.
+
+### 412: Preliminary and primary treatment (medium)
+
+What is scum in a primary clarifier?
+
+- **A.** Dissolved oxygen
+- **B.** Floating grease and light material skimmed from the surface
+- **C.** Chlorine residual
+- **D.** Settled grit at the bottom in that setting for the system at the site
+
+**Answer: B. Floating grease and light material skimmed from the surface**
+
+Scum is the floating grease and light solids removed by surface skimmers in the clarifier.
+
+### 413: Preliminary and primary treatment (medium)
+
+Why is flow equalization sometimes used ahead of treatment?
+
+- **A.** To raise the effluent chlorine in that setting
+- **B.** To add grit
+- **C.** To warm the flow
+- **D.** To dampen peak flows and loads on the plant
+
+**Answer: D. To dampen peak flows and loads on the plant**
+
+Equalization basins buffer peak hydraulic and organic loads, smoothing operation downstream.
+
+### 414: Preliminary and primary treatment (medium)
+
+What does a comminutor or grinder do at the headworks?
+
+- **A.** Settle grit
+- **B.** Disinfect the flow in that setting for the system
+- **C.** Shred solids so they pass without clogging
+- **D.** Color the water
+
+**Answer: C. Shred solids so they pass without clogging**
+
+Comminutors grind coarse solids to protect downstream pumps and processes from clogging.
+
+### 415: Preliminary and primary treatment (medium)
+
+What problem does excessive grit in primary sludge cause?
+
+- **A.** Lower influent flow in that setting for the system
+- **B.** Wear and deposits in pumps, pipes and digesters
+- **C.** A warmer digester
+- **D.** Better digestion
+
+**Answer: B. Wear and deposits in pumps, pipes and digesters**
+
+Grit carried forward abrades equipment and accumulates in digesters, reducing capacity.
+
+### 416: Preliminary and primary treatment (medium)
+
+Why measure primary clarifier detention time?
+
+- **A.** It affects how well solids settle
+- **B.** It sets the chlorine dose in that setting
+- **C.** It bills the user
+- **D.** It measures grit color
+
+**Answer: A. It affects how well solids settle**
+
+Detention time influences settling; too short allows carryover, too long can cause septicity.
+
+### 417: Preliminary and primary treatment (medium)
+
+What is a sign a primary clarifier is going septic?
+
+- **A.** Odors and gas bubbles rising with the sludge
+- **B.** A drop in influent flow
+- **C.** A colder tank
+- **D.** Very clear, fresh effluent in that setting for the system
+
+**Answer: A. Odors and gas bubbles rising with the sludge**
+
+Septic primary sludge produces odors and gas (floating solids) when solids sit too long without removal.
+
+### 418: Preliminary and primary treatment (medium)
+
+Why remove primary sludge on a regular schedule?
+
+- **A.** To raise the effluent pressure in that setting
+- **B.** To add oxygen
+- **C.** To color the sludge
+- **D.** To prevent septicity and solids buildup
+
+**Answer: D. To prevent septicity and solids buildup**
+
+Regular sludge withdrawal prevents septic conditions, odor and loss of clarifier capacity.
+
+### 419: Preliminary and primary treatment (medium)
+
+What does the surface overflow rate describe for a clarifier?
+
+- **A.** The chlorine dose in that setting
+- **B.** The tank color
+- **C.** Flow per unit of surface area
+- **D.** The grit mass
+
+**Answer: C. Flow per unit of surface area**
+
+SOR (gpd/sq ft) relates flow to surface area and helps judge whether solids have time to settle.
+
+### 420: Preliminary and primary treatment (medium)
+
+Why are screenings washed and dewatered before disposal?
+
+- **A.** To raise the effluent pressure in that setting
+- **B.** To reduce odor, weight and organic content
+- **C.** To color them
+- **D.** To add oxygen
+
+**Answer: B. To reduce odor, weight and organic content**
+
+Washing and compacting screenings cuts volume, weight and putrescible material for disposal.
+
+### 421: Preliminary and primary treatment (medium)
+
+What is the main benefit of primary treatment before biological treatment?
+
+- **A.** It adds nutrients
+- **B.** It disinfects the effluent in that setting for the system
+- **C.** It lowers the solids and BOD load downstream
+- **D.** It warms the water
+
+**Answer: C. It lowers the solids and BOD load downstream**
+
+Removing settleable solids and some BOD in primaries reduces load and improves secondary performance.
+
+### 422: Preliminary and primary treatment (medium)
+
+Why keep clarifier weirs level and clean?
+
+- **A.** Uneven or fouled weirs cause poor, short-circuiting flow
+- **B.** They color the water
+- **C.** They add grit
+- **D.** They set the chlorine dose in that setting for the system
+
+**Answer: A. Uneven or fouled weirs cause poor, short-circuiting flow**
+
+Level, clean weirs distribute overflow evenly; uneven weirs short-circuit flow and carry solids over.
+
+### 423: Preliminary and primary treatment (medium)
+
+What does an aerated grit chamber use air for?
+
+- **A.** To disinfect the grit
+- **B.** To control settling so grit drops but organics stay suspended
+- **C.** To raise the effluent pressure in that setting for the system at the site
+- **D.** To color the grit
+
+**Answer: B. To control settling so grit drops but organics stay suspended**
+
+Air rolls the flow so dense grit settles while lighter organics remain suspended and move on.
+
+### 424: Preliminary and primary treatment (medium)
+
+Why monitor headworks for rags and debris loading?
+
+- **A.** It warms the flow
+- **B.** It sets the chlorine dose in that setting for the system
+- **C.** It colors the bars
+- **D.** Heavy loads can blind screens and clog pumps
+
+**Answer: D. Heavy loads can blind screens and clog pumps**
+
+High debris loads blind screens and clog pumps, so monitoring and cleaning keep the headworks working.
+
+### 425: California classification and certification rules (easy)
+
+How many grades are in California wastewater treatment plant operator certification?
+
+- **A.** Five grades, Grade I through Grade V
+- **B.** Four grades, Grade I through Grade IV
+- **C.** Six grades, Grade I through Grade VI
+- **D.** Three grades only
+
+**Answer: A. Five grades, Grade I through Grade V**
+
+California's wastewater treatment plant operator certification has five grades, from Grade I through Grade V.
+
+### 426: California classification and certification rules (easy)
+
+Which office issues California wastewater treatment plant operator certificates?
+
+- **A.** The county environmental health office
+- **B.** The State Water Board Office of Operator Certification
+- **C.** The regional water board permitting office in that setting
+- **D.** The plant personnel office
+
+**Answer: B. The State Water Board Office of Operator Certification**
+
+The State Water Resources Control Board issues these certificates through its Office of Operator Certification.
+
+### 427: California classification and certification rules (medium)
+
+What does a plant classification apply to?
+
+- **A.** The operator job title
+- **B.** The individual operator credential
+- **C.** The treatment facility
+- **D.** The discharge permit number
+
+**Answer: C. The treatment facility**
+
+Plant classification applies to the facility, while a certificate grade applies to an individual operator.
+
+### 428: California classification and certification rules (medium)
+
+What does an operator certificate grade apply to?
+
+- **A.** The utility budget
+- **B.** The treatment facility in that setting
+- **C.** The discharge permit
+- **D.** The individual operator credential
+
+**Answer: D. The individual operator credential**
+
+A certificate grade is the credential held by an operator; it is separate from the facility classification.
+
+### 429: California classification and certification rules (easy)
+
+Which pair are the working mid-level California grades?
+
+- **A.** Grade I and Grade II in that setting
+- **B.** Grade II and Grade III
+- **C.** Grade IV and Grade V
+- **D.** Grade I and Grade V
+
+**Answer: B. Grade II and Grade III**
+
+Grades II and III are the working mid-level grades in the California program.
+
+### 430: California classification and certification rules (medium)
+
+May qualifying operating experience be earned in a part-time position?
+
+- **A.** Only full-time experience may qualify in that setting for the system
+- **B.** Only volunteer experience may qualify
+- **C.** Yes, part-time or full-time operating experience may qualify
+- **D.** Experience is disregarded here
+
+**Answer: C. Yes, part-time or full-time operating experience may qualify**
+
+Qualifying operating experience may be earned in a part-time or full-time position; duties and facility still matter.
+
+### 431: California classification and certification rules (medium)
+
+How is out-of-state municipal operating experience treated for California certification?
+
+- **A.** It must be repeated in California first
+- **B.** It counts only as training
+- **C.** It is rejected because it was out of state in that setting
+- **D.** It may be submitted for review as potentially qualifying
+
+**Answer: D. It may be submitted for review as potentially qualifying**
+
+Qualifying operating experience may be earned outside California; location alone does not disqualify it.
+
+### 432: California classification and certification rules (medium)
+
+Why may operating experience at a manufacturing facility not qualify?
+
+- **A.** Operations at manufacturing facilities are excluded
+- **B.** The process used was activated sludge in that setting
+- **C.** The work predated the exam
+- **D.** The plant was too small
+
+**Answer: A. Operations at manufacturing facilities are excluded**
+
+Manufacturing-facility operations are excluded from qualifying experience, regardless of the process used.
+
+### 433: California classification and certification rules (medium)
+
+How is the California operator certification examination scored?
+
+- **A.** On the math subscore alone
+- **B.** On a supervision subscore alone
+- **C.** On total points with math optional in that setting
+- **D.** On total points with a required math subscore
+
+**Answer: D. On total points with a required math subscore**
+
+The exam is scored on total points and also has a math-subscore requirement that must be met.
+
+### 434: California classification and certification rules (medium)
+
+Which topics are added at Grade III compared with Grade II?
+
+- **A.** Process control, activated sludge modifications and tertiary treatment
+- **B.** Grit removal topics
+- **C.** Basic supervision topics in that setting for the system at the site during the work
+- **D.** Safety topics
+
+**Answer: A. Process control, activated sludge modifications and tertiary treatment**
+
+Grade III adds process control, activated sludge process modifications and tertiary treatment to the shared topics.
+
+### 435: California classification and certification rules (medium)
+
+Who administers an NPDES discharge permit in California?
+
+- **A.** The plant personnel office
+- **B.** The regional water board permitting office
+- **C.** The county health office
+- **D.** The State Water Board certification office
+
+**Answer: B. The regional water board permitting office**
+
+California's delegated NPDES program is administered by the regional water boards, separate from operator certification.
+
+### 436: California classification and certification rules (medium)
+
+Does a utility job title such as Operator III confirm a state certificate grade?
+
+- **A.** Yes, the job title is the certificate in that setting for the system
+- **B.** Only at Grade V
+- **C.** No, the state certification record identifies the credential
+- **D.** Only for part-time staff
+
+**Answer: C. No, the state certification record identifies the credential**
+
+A utility job title is not the same as a state operator certificate; the state record identifies the credential.
+
+### 437: California classification and certification rules (medium)
+
+What is the relationship between a higher plant classification and operator staffing?
+
+- **A.** Higher classified plants generally require higher-graded operators
+- **B.** Classification has no link to operator grades in that setting for the system
+- **C.** Lower plants require the highest grades
+- **D.** Classification sets the chlorine dose
+
+**Answer: A. Higher classified plants generally require higher-graded operators**
+
+Facility classification is tied to the operator grades a plant must employ, with higher plants needing higher grades.
+
+### 438: California classification and certification rules (medium)
+
+Why must operators keep their certificate current?
+
+- **A.** To color the certificate
+- **B.** To bill customers
+- **C.** To raise the effluent pressure in that setting for the system
+- **D.** Certification must be maintained to legally operate at grade
+
+**Answer: D. Certification must be maintained to legally operate at grade**
+
+Operators must keep certificates current (renewal/continuing education) to serve in certified roles.
+
+### 439: California classification and certification rules (medium)
+
+What is the purpose of operator certification overall?
+
+- **A.** To raise effluent pressure
+- **B.** To design the plant
+- **C.** To ensure operators are competent to protect public health and the environment
+- **D.** To set the retail sewer rate in that setting for the system at the site during the work
+
+**Answer: C. To ensure operators are competent to protect public health and the environment**
+
+Certification confirms operators have the knowledge to run plants that protect health and water quality.
+
+### 440: Plant performance and supervision (medium)
+
+Why does an operator keep daily operating logs?
+
+- **A.** To raise the effluent pressure in that setting for the system
+- **B.** To document conditions and support process decisions
+- **C.** To color the log
+- **D.** To bill the customers
+
+**Answer: B. To document conditions and support process decisions**
+
+Daily logs record flows, readings and actions for troubleshooting, trending and compliance.
+
+### 441: Plant performance and supervision (medium)
+
+What is a benefit of trending process data over time?
+
+- **A.** It colors charts
+- **B.** It bills the user
+- **C.** It raises the effluent pressure in that setting for the system
+- **D.** It reveals gradual changes before they become problems
+
+**Answer: D. It reveals gradual changes before they become problems**
+
+Trends expose slow drifts (MLSS, DO, SVI) that single readings miss, guiding timely adjustments.
+
+### 442: Plant performance and supervision (medium)
+
+Why hold regular shift turnover communication?
+
+- **A.** So the next crew knows conditions and pending actions
+- **B.** To color notes
+- **C.** To bill the shift
+- **D.** To raise the effluent pressure in that setting for the system
+
+**Answer: A. So the next crew knows conditions and pending actions**
+
+Clear turnover passes along process status, alarms and pending work so operation stays consistent.
+
+### 443: Plant performance and supervision (medium)
+
+What is the supervisor role in plant safety?
+
+- **A.** To raise the effluent pressure in that setting for the system at the site
+- **B.** To ensure training, procedures and hazard controls are followed
+- **C.** To color the plan
+- **D.** To set the sewer rate
+
+**Answer: B. To ensure training, procedures and hazard controls are followed**
+
+Supervisors ensure staff are trained and that safe procedures and hazard controls are used.
+
+### 444: Plant performance and supervision (medium)
+
+Why is a preventive maintenance program valuable?
+
+- **A.** It bills the vendor
+- **B.** It colors equipment
+- **C.** It reduces breakdowns by servicing equipment on schedule
+- **D.** It raises the effluent pressure in that setting for the system
+
+**Answer: C. It reduces breakdowns by servicing equipment on schedule**
+
+Scheduled maintenance prevents failures and extends equipment life, improving reliability.
+
+### 445: Plant performance and supervision (medium)
+
+Why investigate the cause of a permit excursion?
+
+- **A.** To color the report
+- **B.** To bill the lab
+- **C.** To correct the problem and prevent recurrence
+- **D.** To raise the effluent pressure in that setting
+
+**Answer: C. To correct the problem and prevent recurrence**
+
+Root-cause investigation of an excursion drives corrective action so the problem does not repeat.
+
+### 446: Plant performance and supervision (medium)
+
+Why coordinate maintenance with process operation?
+
+- **A.** To raise the effluent pressure in that setting for the system at the site
+- **B.** To color the schedule
+- **C.** To bill the crew
+- **D.** To avoid taking critical units out of service at the wrong time
+
+**Answer: D. To avoid taking critical units out of service at the wrong time**
+
+Coordinating work keeps enough treatment capacity online and avoids upsets during maintenance.
+
+### 447: Plant performance and supervision (medium)
+
+What does good housekeeping contribute to a plant?
+
+- **A.** A brighter color
+- **B.** Safer, more reliable operation and easier inspection
+- **C.** A higher effluent pressure in that setting for the system
+- **D.** A larger sewer bill
+
+**Answer: B. Safer, more reliable operation and easier inspection**
+
+Clean, orderly facilities reduce hazards, reveal leaks and problems, and support reliable operation.
+
+### 448: Plant performance and supervision (medium)
+
+Why plan for wet-weather or peak flows at a plant?
+
+- **A.** To keep treatment effective when flows surge
+- **B.** To warm the influent
+- **C.** To color the flow
+- **D.** To raise the sewer rate in that setting for the system
+
+**Answer: A. To keep treatment effective when flows surge**
+
+Planning for peak and wet-weather flows (storage, operation) protects treatment and permit compliance.
+
+### 449: NPDES permits and secondary treatment (medium)
+
+What does an NPDES permit establish for a plant?
+
+- **A.** The paint color
+- **B.** The retail sewer rate
+- **C.** The operator job titles in that setting for the system at the site
+- **D.** Effluent limits and monitoring the discharge must meet
+
+**Answer: D. Effluent limits and monitoring the discharge must meet**
+
+An NPDES permit sets enforceable effluent limits, monitoring and reporting for the discharge.
+
+### 450: NPDES permits and secondary treatment (medium)
+
+What is the goal of the Clean Water Act for discharges?
+
+- **A.** To paint outfalls
+- **B.** To protect water quality by limiting pollutant discharge
+- **C.** To design treatment plants
+- **D.** To set retail water prices in that setting for the system
+
+**Answer: B. To protect water quality by limiting pollutant discharge**
+
+The CWA regulates pollutant discharges to protect the chemical, physical and biological integrity of waters.
+
+### 451: NPDES permits and secondary treatment (medium)
+
+What are typical secondary treatment effluent parameters under federal rules?
+
+- **A.** BOD and TSS limits (with pH range)
+- **B.** Temperature value
+- **C.** Grit mass value
+- **D.** Chlorine residual value in that setting
+
+**Answer: A. BOD and TSS limits (with pH range)**
+
+Federal secondary treatment standards set BOD and TSS limits (and a pH range) for publicly owned treatment works.
+
+### 452: NPDES permits and secondary treatment (medium)
+
+Why submit discharge monitoring reports?
+
+- **A.** To raise the effluent pressure in that setting for the system
+- **B.** To color the report
+- **C.** To report results and demonstrate permit compliance
+- **D.** To bill the regulator
+
+**Answer: C. To report results and demonstrate permit compliance**
+
+DMRs report monitoring results to the permitting authority to show compliance with NPDES limits.
+
+### 453: NPDES permits and secondary treatment (medium)
+
+What can happen if a plant violates its NPDES permit limits?
+
+- **A.** It may face enforcement and required corrective action
+- **B.** The outfall changes color
+- **C.** The effluent pressure rises in that setting for the system
+- **D.** The sewer rate falls
+
+**Answer: A. It may face enforcement and required corrective action**
+
+Permit violations can lead to enforcement, penalties and mandatory corrective measures.
+
+### 454: Disinfection (medium)
+
+What is the purpose of effluent disinfection?
+
+- **A.** To add nutrients
+- **B.** To warm the water in that setting for the system at the site
+- **C.** To inactivate pathogens before discharge or reuse
+- **D.** To remove grit
+
+**Answer: C. To inactivate pathogens before discharge or reuse**
+
+Disinfection inactivates pathogens so the discharge or recycled water meets health-based limits.
+
+### 455: Disinfection (medium)
+
+Why is chlorine contact time important in disinfection?
+
+- **A.** It sets the influent flow in that setting for the system
+- **B.** Pathogen inactivation depends on concentration and time
+- **C.** It removes grit
+- **D.** It colors water
+
+**Answer: B. Pathogen inactivation depends on concentration and time**
+
+Effective disinfection needs adequate residual over sufficient contact time (CT) to inactivate organisms.
+
+### 456: Disinfection (medium)
+
+Why is chlorinated effluent often dechlorinated before discharge?
+
+- **A.** It warms water
+- **B.** It raises the effluent pressure in that setting
+- **C.** It adds nutrients
+- **D.** Chlorine residual is toxic to aquatic life
+
+**Answer: D. Chlorine residual is toxic to aquatic life**
+
+Residual chlorine harms aquatic organisms, so effluent is commonly dechlorinated (for example with sulfur dioxide or bisulfite).
+
+### 457: Disinfection (medium)
+
+What is an advantage of ultraviolet (UV) disinfection?
+
+- **A.** It warms the water
+- **B.** It removes grit
+- **C.** It inactivates organisms without adding a chemical residual
+- **D.** It raises the effluent chlorine in that setting for the system
+
+**Answer: C. It inactivates organisms without adding a chemical residual**
+
+UV inactivates pathogens with light and leaves no toxic residual, though it needs clear water and clean lamps.
+
+### 458: Disinfection (medium)
+
+Why does high effluent TSS reduce disinfection effectiveness?
+
+- **A.** It raises the chlorine residual in that setting for the system
+- **B.** It warms the water
+- **C.** It lowers the influent flow
+- **D.** Particles shield organisms from the disinfectant
+
+**Answer: D. Particles shield organisms from the disinfectant**
+
+Suspended particles protect embedded organisms, so good upstream clarification improves disinfection.
+
+### 459: Disinfection (medium)
+
+What does a chlorine residual at the end of the contact tank confirm?
+
+- **A.** That enough chlorine remained through contact
+- **B.** That the influent rose in that setting for the system
+- **C.** That the tank is warm
+- **D.** That grit was removed
+
+**Answer: A. That enough chlorine remained through contact**
+
+A measured residual after contact indicates demand was met and disinfection conditions were maintained.
+
+### 460: Disinfection (medium)
+
+Why monitor UV intensity and keep lamp sleeves clean?
+
+- **A.** It raises the chlorine residual in that setting for the system
+- **B.** Fouling and low intensity reduce the UV dose delivered
+- **C.** It removes grit
+- **D.** It warms the water
+
+**Answer: B. Fouling and low intensity reduce the UV dose delivered**
+
+Dirty sleeves and aging lamps cut the delivered UV dose, so intensity is monitored and sleeves cleaned.
+
+### 461: Disinfection (medium)
+
+What is a safety concern with gaseous chlorine disinfection?
+
+- **A.** It is harmless to breathe
+- **B.** It is a toxic gas needing leak detection and controls
+- **C.** It raises the effluent pressure in that setting for the system
+- **D.** It sweetens the air
+
+**Answer: B. It is a toxic gas needing leak detection and controls**
+
+Chlorine gas is toxic and corrosive, so storage, leak detection and emergency response are essential.
+
+### 462: Disinfection (medium)
+
+Why can varying flow challenge a chlorine contact tank?
+
+- **A.** Flow has no effect on CT in that setting for the system
+- **B.** Flow sets the color
+- **C.** Higher flow shortens contact time and may lower CT
+- **D.** Higher flow raises CT
+
+**Answer: C. Higher flow shortens contact time and may lower CT**
+
+As flow rises, detention time in the contact tank falls, so dose may need adjustment to keep CT.
+
+### 463: Disinfection (medium)
+
+What is the benefit of good mixing at the chlorine injection point?
+
+- **A.** Rapid, even chlorine distribution for effective contact
+- **B.** A higher effluent pressure in that setting for the system
+- **C.** Warmer water
+- **D.** Grit removal
+
+**Answer: A. Rapid, even chlorine distribution for effective contact**
+
+Good initial mixing spreads chlorine quickly so disinfection is uniform and efficient.
+
+### 464: Disinfection (medium)
+
+Why keep disinfection records?
+
+- **A.** To color logs
+- **B.** To bill the lab
+- **C.** To raise the effluent pressure in that setting
+- **D.** To document dose, residual and compliance
+
+**Answer: D. To document dose, residual and compliance**
+
+Records of dose, residual and contact support process control and demonstrate permit compliance.
+
+### 465: Disinfection (medium)
+
+What does overdosing chlorine without dechlorination risk?
+
+- **A.** Lower influent flow
+- **B.** Toxic residual reaching the receiving water
+- **C.** A warmer effluent
+- **D.** Better aquatic health in that setting for the system
+
+**Answer: B. Toxic residual reaching the receiving water**
+
+Excess chlorine residual discharged without dechlorination can be toxic to the receiving water.
+
+### 466: Effluent disinfection and limits (medium)
+
+Why might a permit set an effluent coliform or bacteria limit?
+
+- **A.** To set the grit load
+- **B.** To color the water
+- **C.** To raise the retail rate in that setting for the system at the site
+- **D.** To protect downstream uses like recreation or shellfish
+
+**Answer: D. To protect downstream uses like recreation or shellfish**
+
+Bacteria limits protect downstream beneficial uses such as recreation, shellfish harvesting and water supply.
+
+### 467: Effluent disinfection and limits (medium)
+
+What does adequate disinfection help a plant meet?
+
+- **A.** Its grit removal target in that setting for the system
+- **B.** Its sludge age goal
+- **C.** Bacteria limits in its discharge permit
+- **D.** Its paint schedule
+
+**Answer: C. Bacteria limits in its discharge permit**
+
+Reliable disinfection lets the plant meet the bacteria (for example coliform) limits in its NPDES permit.
+
+### 468: Anaerobic sludge digestion (medium)
+
+What is produced by anaerobic digestion of sludge?
+
+- **A.** Methane-rich gas and a more stabilized biosolid
+- **B.** Free chlorine and grit in that setting for the system
+- **C.** Dissolved oxygen
+- **D.** Potable water
+
+**Answer: A. Methane-rich gas and a more stabilized biosolid**
+
+Anaerobic digestion yields biogas (mostly methane and carbon dioxide) and a stabilized, reduced-odor biosolid.
+
+### 469: Anaerobic sludge digestion (medium)
+
+Why is digester temperature controlled (for example mesophilic)?
+
+- **A.** The microorganisms work best in a stable temperature range
+- **B.** To color the sludge
+- **C.** To raise the effluent pressure in that setting for the system
+- **D.** To add oxygen
+
+**Answer: A. The microorganisms work best in a stable temperature range**
+
+Digestion microbes are temperature sensitive; a stable mesophilic range supports steady gas production.
+
+### 470: Anaerobic sludge digestion (hard)
+
+What does falling digester gas production often indicate?
+
+- **A.** A warmer basin
+- **B.** An upset such as overloading, toxicity or pH drop
+- **C.** Excellent digestion
+- **D.** A higher influent flow in that setting for the system
+
+**Answer: B. An upset such as overloading, toxicity or pH drop**
+
+Declining gas signals an upset: organic overload, toxic input, temperature swing or a pH/alkalinity problem.
+
+### 471: Anaerobic sludge digestion (hard)
+
+Why is digester pH and alkalinity monitored?
+
+- **A.** It colors the sludge
+- **B.** It measures grit
+- **C.** It sets the chlorine dose in that setting for the system
+- **D.** Low pH from volatile acids can stall methane formation
+
+**Answer: D. Low pH from volatile acids can stall methane formation**
+
+A volatile-acid to alkalinity imbalance drops pH and inhibits methanogens, so both are tracked.
+
+### 472: Anaerobic sludge digestion (medium)
+
+Why is anaerobic digestion performed without oxygen?
+
+- **A.** Oxygen speeds methane production in that setting
+- **B.** Oxygen removes grit
+- **C.** The methane-forming organisms are anaerobic
+- **D.** Oxygen colors gas
+
+**Answer: C. The methane-forming organisms are anaerobic**
+
+Methanogens are strict anaerobes, so the digester is kept free of oxygen for them to function.
+
+### 473: Anaerobic sludge digestion (hard)
+
+What is a safety hazard of digester gas?
+
+- **A.** It is harmless
+- **B.** It is heavier than water in that setting
+- **C.** It sweetens the air
+- **D.** It is flammable and can be explosive
+
+**Answer: D. It is flammable and can be explosive**
+
+Digester gas is largely methane, which is flammable and explosive, so ignition sources are controlled.
+
+### 474: Anaerobic sludge digestion (medium)
+
+Why is digester mixing provided?
+
+- **A.** To add oxygen
+- **B.** To keep contents uniform and improve contact and gas release
+- **C.** To raise the effluent pressure in that setting for the system
+- **D.** To color the sludge
+
+**Answer: B. To keep contents uniform and improve contact and gas release**
+
+Mixing keeps solids and organisms in contact, prevents stratification and aids gas release.
+
+### 475: Anaerobic sludge digestion (medium)
+
+What does volatile solids reduction measure in digestion?
+
+- **A.** How much organic matter was converted to gas
+- **B.** The color
+- **C.** The grit removed
+- **D.** The chlorine residual in that setting for the system
+
+**Answer: A. How much organic matter was converted to gas**
+
+Volatile solids reduction indicates how much organic sludge was stabilized and converted to biogas.
+
+### 476: Anaerobic sludge digestion (medium)
+
+Why is digested sludge easier to handle than raw sludge?
+
+- **A.** It is warmer
+- **B.** It raises the effluent pressure in that setting
+- **C.** It is more stable with less odor and pathogens
+- **D.** It weighs far more
+
+**Answer: C. It is more stable with less odor and pathogens**
+
+Digestion reduces odor, pathogens and volatile content, making biosolids easier to dewater and manage.
+
+### 477: Anaerobic sludge digestion (hard)
+
+What can a sudden slug of toxic material do to a digester?
+
+- **A.** Raise the influent flow
+- **B.** Inhibit the microorganisms and cut gas production
+- **C.** Cool the gas
+- **D.** Improve digestion at once in that setting for the system
+
+**Answer: B. Inhibit the microorganisms and cut gas production**
+
+Toxic inputs inhibit digester organisms, dropping gas output until the population recovers.
+
+### 478: Anaerobic sludge digestion (medium)
+
+Why is foaming in a digester a concern?
+
+- **A.** It colors sludge
+- **B.** It lowers influent flow in that setting for the system
+- **C.** It improves gas output
+- **D.** It can block gas piping and overflow the tank
+
+**Answer: D. It can block gas piping and overflow the tank**
+
+Digester foam can plug gas lines and overflow covers, so causes (filaments, overload) are addressed.
+
+### 479: Anaerobic sludge digestion (hard)
+
+What are the two broad stages of anaerobic digestion?
+
+- **A.** Aeration then settling
+- **B.** Screening then skimming
+- **C.** Acid formation then methane formation
+- **D.** Chlorination then grit removal in that setting
+
+**Answer: C. Acid formation then methane formation**
+
+Acid-forming bacteria break down organics to acids, then methanogens convert acids to methane.
+
+### 480: Anaerobic sludge digestion (medium)
+
+Why keep digester feeding steady rather than in large slugs?
+
+- **A.** Steady loading avoids pH swings and upsets
+- **B.** It sets the chlorine dose
+- **C.** It colors the sludge
+- **D.** Slug feeding improves gas in that setting for the system
+
+**Answer: A. Steady loading avoids pH swings and upsets**
+
+Uniform feeding keeps volatile acids and pH stable, avoiding upsets from sudden organic loads.
+
+### 481: Anaerobic sludge digestion (medium)
+
+What is a use for recovered digester gas?
+
+- **A.** Fuel for heating or power at the plant
+- **B.** Coloring water
+- **C.** Disinfecting the effluent in that setting
+- **D.** Removing grit
+
+**Answer: A. Fuel for heating or power at the plant**
+
+Biogas is commonly used to heat the digester and generate power, recovering energy at the plant.
+
+### 482: Sludge handling and tertiary treatment (medium)
+
+What is the goal of sludge thickening?
+
+- **A.** To add oxygen
+- **B.** To disinfect the sludge in that setting for the system
+- **C.** To increase solids concentration and reduce volume
+- **D.** To color the sludge
+
+**Answer: C. To increase solids concentration and reduce volume**
+
+Thickening (gravity, DAF) concentrates solids and cuts volume before digestion or dewatering.
+
+### 483: Sludge handling and tertiary treatment (medium)
+
+What does a belt filter press or centrifuge do?
+
+- **A.** Remove grit
+- **B.** Disinfect the effluent
+- **C.** Thicken by adding water in that setting
+- **D.** Dewater sludge to a handleable cake
+
+**Answer: D. Dewater sludge to a handleable cake**
+
+Dewatering equipment removes water to produce a drier cake for disposal or beneficial use.
+
+### 484: Sludge handling and tertiary treatment (medium)
+
+Why are polymers added before dewatering?
+
+- **A.** To raise the effluent pressure in that setting
+- **B.** To condition sludge so solids release water
+- **C.** To add nutrients
+- **D.** To color the cake
+
+**Answer: B. To condition sludge so solids release water**
+
+Conditioning polymers flocculate solids so they release water and dewater more effectively.
+
+### 485: Sludge handling and tertiary treatment (medium)
+
+What is a purpose of tertiary filtration?
+
+- **A.** To color the effluent in that setting for the system at the site
+- **B.** To add grit
+- **C.** To remove remaining suspended solids after secondary treatment
+- **D.** To warm the water
+
+**Answer: C. To remove remaining suspended solids after secondary treatment**
+
+Tertiary (for example sand or cloth) filters polish secondary effluent, lowering TSS and turbidity.
+
+### 486: Sludge handling and tertiary treatment (medium)
+
+Why is tertiary treatment used for water reuse in California?
+
+- **A.** To meet strict quality requirements for recycled water
+- **B.** To raise the sewer rate in that setting for the system at the site
+- **C.** To warm the water
+- **D.** To add grit
+
+**Answer: A. To meet strict quality requirements for recycled water**
+
+Title 22 recycled-water uses require high-quality tertiary treatment and disinfection for public protection.
+
+### 487: Sludge handling and tertiary treatment (medium)
+
+What does a drying bed rely on to dewater sludge?
+
+- **A.** Added chlorine in that setting for the system
+- **B.** Drainage and evaporation over time
+- **C.** High pressure
+- **D.** Added grit
+
+**Answer: B. Drainage and evaporation over time**
+
+Sand drying beds dewater sludge by draining free water and evaporating the rest over time.
+
+### 488: Sludge handling and tertiary treatment (medium)
+
+Why test biosolids before land application?
+
+- **A.** To color the cake
+- **B.** To bill the hauler
+- **C.** To raise the effluent pressure in that setting for the system
+- **D.** To confirm they meet pollutant and pathogen requirements
+
+**Answer: D. To confirm they meet pollutant and pathogen requirements**
+
+Biosolids are tested for metals, pathogens and other limits to confirm they meet land-application rules.
+
+### 489: Sludge handling and tertiary treatment (medium)
+
+What does nutrient removal (nitrogen and phosphorus) protect against?
+
+- **A.** Grit in the effluent in that setting for the system at the site
+- **B.** Low influent flow
+- **C.** A warm outfall
+- **D.** Excess nutrients causing algae growth in receiving waters
+
+**Answer: D. Excess nutrients causing algae growth in receiving waters**
+
+Removing N and P limits eutrophication (algal blooms and low oxygen) in receiving waters.
+
+### 490: Sludge handling and tertiary treatment (medium)
+
+Why monitor cake solids content after dewatering?
+
+- **A.** It indicates dewatering performance and disposal cost
+- **B.** It sets the chlorine dose in that setting for the system
+- **C.** It measures grit color
+- **D.** It bills the lab
+
+**Answer: A. It indicates dewatering performance and disposal cost**
+
+Higher cake solids mean less water hauled and better dewatering, affecting cost and handling.
+
+### 491: Sludge handling and tertiary treatment (medium)
+
+What is a benefit of beneficial reuse of biosolids?
+
+- **A.** Adding chlorine to water
+- **B.** Recycling nutrients and organic matter to soils
+- **C.** Raising the effluent pressure in that setting for the system
+- **D.** Coloring soil
+
+**Answer: B. Recycling nutrients and organic matter to soils**
+
+Properly treated biosolids return nutrients and organic matter to soils as a beneficial reuse.
+
+### 492: Sludge handling and tertiary treatment (medium)
+
+What is membrane filtration used for in advanced treatment?
+
+- **A.** Adding grit to water
+- **B.** Coloring effluent
+- **C.** Removing fine particles and some pathogens
+- **D.** Raising the sewer rate in that setting for the system
+
+**Answer: C. Removing fine particles and some pathogens**
+
+Membranes (MF/UF/RO) remove fine solids, pathogens and, for RO, dissolved constituents in advanced treatment.
+
+### 493: Sludge handling and tertiary treatment (medium)
+
+Why control the feed rate to a dewatering unit?
+
+- **A.** Overloading reduces cake dryness and solids capture
+- **B.** It colors the cake
+- **C.** It sets the chlorine dose in that setting for the system
+- **D.** It adds grit
+
+**Answer: A. Overloading reduces cake dryness and solids capture**
+
+Feeding beyond capacity lowers capture and cake dryness, so feed and polymer are balanced to the unit.
+
+### 494: Process control (medium)
+
+What is the main idea of process control at a plant?
+
+- **A.** Raising the effluent pressure in that setting for the system at the site
+- **B.** Adjusting operation to keep treatment stable and in compliance
+- **C.** Coloring the water
+- **D.** Billing the customers
+
+**Answer: B. Adjusting operation to keep treatment stable and in compliance**
+
+Process control uses monitoring and adjustments (wasting, aeration, chemicals) to keep treatment stable.
+
+### 495: Process control (medium)
+
+How does an operator typically respond to rising SVI from bulking?
+
+- **A.** Color the sludge
+- **B.** Immediately raise the effluent pressure in that setting for the system
+- **C.** Investigate causes and adjust aeration, wasting or nutrients
+- **D.** Stop all sampling
+
+**Answer: C. Investigate causes and adjust aeration, wasting or nutrients**
+
+Operators address bulking by checking DO, F/M, nutrients and septicity and adjusting the process.
+
+### 496: Process control (hard)
+
+Why control sludge age (MCRT/SRT)?
+
+- **A.** It measures grit
+- **B.** It sets the chlorine dose in that setting for the system
+- **C.** It colors sludge
+- **D.** It governs the type and performance of the biomass
+
+**Answer: D. It governs the type and performance of the biomass**
+
+Sludge age controls which organisms dominate (for example nitrifiers) and overall process performance.
+
+### 497: Process control (medium)
+
+What is a reason to increase aeration?
+
+- **A.** A warmer basin
+- **B.** Excellent, stable DO
+- **C.** A drop in influent BOD in that setting
+- **D.** Low dissolved oxygen in the basin
+
+**Answer: D. Low dissolved oxygen in the basin**
+
+When DO falls below target, aeration is increased so aerobic organisms stay active.
+
+### 498: Process control (medium)
+
+Why make process changes gradually?
+
+- **A.** Fast swings help the most in that setting for the system at the site
+- **B.** It sets the chlorine dose
+- **C.** Biological systems respond slowly and large swings cause upsets
+- **D.** It colors the data
+
+**Answer: C. Biological systems respond slowly and large swings cause upsets**
+
+Microbial populations adjust over days, so gradual changes avoid upsetting the process.
+
+### 499: Process control (medium)
+
+What does a mass balance help an operator do?
+
+- **A.** Color the chart
+- **B.** Track solids or flow entering and leaving a process
+- **C.** Bill the user
+- **D.** Raise the effluent pressure in that setting for the system
+
+**Answer: B. Track solids or flow entering and leaving a process**
+
+A mass balance accounts for inputs and outputs (solids, flow) to find losses and guide control.
+
+### 500: Process control (medium)
+
+Why monitor return and waste sludge rates together with MLSS?
+
+- **A.** They jointly control the basin biomass inventory
+- **B.** They measure grit
+- **C.** They color sludge
+- **D.** They set the chlorine dose in that setting for the system
+
+**Answer: A. They jointly control the basin biomass inventory**
+
+RAS, WAS and MLSS together determine the biomass kept in the system for stable treatment.
+
+### 501: Process control (medium)
+
+What is a common cause of solids washing over the clarifier weir?
+
+- **A.** Low influent flow in that setting for the system at the site during the work
+- **B.** Perfect settling
+- **C.** A warm tank
+- **D.** A rising sludge blanket from a hydraulic or settling problem
+
+**Answer: D. A rising sludge blanket from a hydraulic or settling problem**
+
+A rising blanket (from overload, bulking or low RAS) can carry solids over the weir into the effluent.
+
+### 502: Process control (hard)
+
+Why keep adequate alkalinity when nitrifying?
+
+- **A.** Nitrification consumes alkalinity and can drop pH
+- **B.** Alkalinity removes grit
+- **C.** Nitrification adds alkalinity in that setting for the system
+- **D.** Alkalinity sets the color
+
+**Answer: A. Nitrification consumes alkalinity and can drop pH**
+
+Because nitrification consumes alkalinity, operators maintain enough buffer to hold pH for the nitrifiers.
+
+### 503: Process control (medium)
+
+What does controlling F/M and sludge age help prevent?
+
+- **A.** A colorful effluent
+- **B.** Bulking and poor effluent quality
+- **C.** A warmer basin
+- **D.** Grit in the influent in that setting
+
+**Answer: B. Bulking and poor effluent quality**
+
+Keeping F/M and sludge age in range supports good floc, settling and effluent quality.
+
+### 504: Process control (medium)
+
+Why compare lab results against operating targets each day?
+
+- **A.** To raise the effluent pressure in that setting for the system
+- **B.** To color data
+- **C.** To catch drift and adjust before limits are exceeded
+- **D.** To bill the lab
+
+**Answer: C. To catch drift and adjust before limits are exceeded**
+
+Daily comparison of results to targets catches trends early so adjustments prevent violations.
+
+### 505: Process control (medium)
+
+What is one goal of nutrient process control?
+
+- **A.** Meet nitrogen or phosphorus limits reliably
+- **B.** Color the water
+- **C.** Add grit to the effluent in that setting for the system
+- **D.** Raise the sewer rate
+
+**Answer: A. Meet nitrogen or phosphorus limits reliably**
+
+Nutrient control (aeration zones, chemical addition, sludge age) keeps N and P within permit limits.
+
+### 506: Trickling filters (medium)
+
+What grows on trickling filter media?
+
+- **A.** Paint
+- **B.** A biological slime (biofilm) that treats the wastewater
+- **C.** A layer of grit
+- **D.** A chlorine residual in that setting for the system at the site
+
+**Answer: B. A biological slime (biofilm) that treats the wastewater**
+
+A fixed biofilm grows on the media and removes organics as wastewater trickles over it.
+
+### 507: Trickling filters (medium)
+
+What does the rotating distributor on a trickling filter do?
+
+- **A.** Remove grit
+- **B.** Disinfect the effluent in that setting for the system
+- **C.** Spread wastewater evenly over the media
+- **D.** Color the media
+
+**Answer: C. Spread wastewater evenly over the media**
+
+The distributor applies flow evenly across the media surface for uniform treatment.
+
+### 508: Trickling filters (medium)
+
+What is sloughing in a trickling filter?
+
+- **A.** Grit settling at the base in that setting
+- **B.** Chlorine loss
+- **C.** Media coloring
+- **D.** Periodic shedding of excess biofilm
+
+**Answer: D. Periodic shedding of excess biofilm**
+
+As biofilm thickens, pieces slough off and are carried to the clarifier for removal.
+
+### 509: Trickling filters (medium)
+
+Why is recirculation used on trickling filters?
+
+- **A.** To dilute strong influent and keep the media wet
+- **B.** To add grit
+- **C.** To color the flow
+- **D.** To raise the effluent chlorine in that setting for the system
+
+**Answer: A. To dilute strong influent and keep the media wet**
+
+Recirculating effluent dilutes high-strength flow, improves wetting and can boost removal.
+
+### 510: Trickling filters (medium)
+
+What causes ponding on a trickling filter?
+
+- **A.** Too little biofilm
+- **B.** A drop in influent flow in that setting for the system at the site
+- **C.** Clogging of the media surface by excess growth or debris
+- **D.** A warm filter
+
+**Answer: C. Clogging of the media surface by excess growth or debris**
+
+Ponding is standing water from media clogging by heavy growth or solids, reducing performance.
+
+### 511: Trickling filters (medium)
+
+Why provide ventilation through trickling filter media?
+
+- **A.** To color media
+- **B.** To supply oxygen for the aerobic biofilm
+- **C.** To raise the effluent pressure in that setting
+- **D.** To add grit
+
+**Answer: B. To supply oxygen for the aerobic biofilm**
+
+Natural or forced airflow keeps the biofilm aerobic so it treats the wastewater effectively.
+
+### 512: Trickling filters (medium)
+
+What follows a trickling filter in the treatment train?
+
+- **A.** A bar screen
+- **B.** A grit chamber in that setting for the system
+- **C.** A paint booth
+- **D.** A clarifier to settle sloughed solids
+
+**Answer: D. A clarifier to settle sloughed solids**
+
+A secondary clarifier settles the sloughed biofilm so the effluent is clarified before discharge.
+
+### 513: Trickling filters (medium)
+
+What is a filter fly (Psychoda) problem associated with?
+
+- **A.** Nuisance insects breeding in the media
+- **B.** A warm clarifier
+- **C.** Lower influent flow in that setting for the system
+- **D.** Better treatment
+
+**Answer: A. Nuisance insects breeding in the media**
+
+Filter flies can breed in trickling filter media; flushing and controls manage the nuisance.
+
+### 514: Trickling filters (medium)
+
+What does organic loading on a trickling filter describe?
+
+- **A.** The media color
+- **B.** The grit mass
+- **C.** The chlorine dose in that setting
+- **D.** BOD applied per volume of media
+
+**Answer: D. BOD applied per volume of media**
+
+Organic loading (lb BOD per 1,000 cu ft per day) helps set expected performance and recirculation.
+
+### 515: Trickling filters (medium)
+
+Why keep the distributor arms and orifices clean?
+
+- **A.** They color media
+- **B.** They add grit
+- **C.** Clogged orifices cause uneven distribution and poor treatment
+- **D.** They set the chlorine dose in that setting for the system at the site
+
+**Answer: C. Clogged orifices cause uneven distribution and poor treatment**
+
+Clean orifices keep flow even across the media; clogging causes dry spots and poor removal.
+
+### 516: Stabilization ponds (medium)
+
+How do stabilization (oxidation) ponds treat wastewater?
+
+- **A.** By adding grit
+- **B.** With bacteria and algae in a long detention basin
+- **C.** By high-pressure filtration in that setting for the system
+- **D.** By rapid chlorination only
+
+**Answer: B. With bacteria and algae in a long detention basin**
+
+Ponds rely on bacteria and algae over long detention to break down organics, driven by sunlight and oxygen.
+
+### 517: Stabilization ponds (medium)
+
+What role does algae play in a facultative pond?
+
+- **A.** It colors the pond
+- **B.** It removes grit
+- **C.** It disinfects the effluent in that setting
+- **D.** It produces oxygen used by bacteria
+
+**Answer: D. It produces oxygen used by bacteria**
+
+Algae photosynthesize and supply oxygen that aerobic bacteria use to degrade organic matter.
+
+### 518: Stabilization ponds (medium)
+
+What is a facultative pond?
+
+- **A.** A pond aerobic on top and anaerobic at the bottom
+- **B.** A grit chamber
+- **C.** A chlorine contact tank
+- **D.** A fully pressurized tank in that setting for the system
+
+**Answer: A. A pond aerobic on top and anaerobic at the bottom**
+
+Facultative ponds have an aerobic upper layer and an anaerobic lower layer, with a facultative zone between.
+
+### 519: Stabilization ponds (medium)
+
+Why is detention time in ponds relatively long?
+
+- **A.** To raise the effluent pressure in that setting
+- **B.** Fast flow improves treatment
+- **C.** Natural biological treatment works slowly
+- **D.** To color the water
+
+**Answer: C. Natural biological treatment works slowly**
+
+Ponds depend on slow natural processes, so they use long detention (days to weeks) for treatment.
+
+### 520: Stabilization ponds (medium)
+
+What can cause odor from a stabilization pond?
+
+- **A.** A cold pond
+- **B.** Overloading or anaerobic conditions near the surface
+- **C.** Excellent aeration
+- **D.** A drop in influent flow in that setting for the system
+
+**Answer: B. Overloading or anaerobic conditions near the surface**
+
+Organic overload or upset can turn ponds septic, producing odors from anaerobic activity.
+
+### 521: Stabilization ponds (medium)
+
+Why control weeds and vegetation around ponds?
+
+- **A.** They raise the pressure in that setting for the system
+- **B.** They harbor pests and can impede flow and access
+- **C.** They color the water
+- **D.** They improve treatment
+
+**Answer: B. They harbor pests and can impede flow and access**
+
+Vegetation can shelter mosquitoes and burrowing animals and block flow, so it is controlled.
+
+### 522: Stabilization ponds (medium)
+
+What is a benefit of ponds for small communities?
+
+- **A.** Lower operating complexity and cost
+- **B.** Faster treatment than any process in that setting
+- **C.** No land needed
+- **D.** Higher chlorine residual
+
+**Answer: A. Lower operating complexity and cost**
+
+Ponds are simple and low-cost to operate, suiting small systems with available land.
+
+### 523: Stabilization ponds (medium)
+
+How can effluent algae affect pond discharge quality?
+
+- **A.** It removes grit
+- **B.** It lowers influent flow in that setting
+- **C.** It warms the water
+- **D.** It can raise effluent TSS and BOD
+
+**Answer: D. It can raise effluent TSS and BOD**
+
+Algae carried in the effluent can raise measured TSS and BOD, sometimes needing a polishing step.
+
+### 524: Stabilization ponds (medium)
+
+What does freeboard on a pond berm provide?
+
+- **A.** Grit removal
+- **B.** A higher chlorine dose in that setting for the system at the site
+- **C.** Capacity to prevent overtopping during peak conditions
+- **D.** A pond color
+
+**Answer: C. Capacity to prevent overtopping during peak conditions**
+
+Freeboard is the margin between water surface and berm top, guarding against overtopping.
+
+### 525: Stabilization ponds (medium)
+
+Why monitor dissolved oxygen and pH in ponds?
+
+- **A.** They set the sewer rate in that setting for the system at the site
+- **B.** They color the water
+- **C.** They measure grit
+- **D.** They show how well the biological treatment is working
+
+**Answer: D. They show how well the biological treatment is working**
+
+DO and pH reflect photosynthesis and biological activity, indicating pond health and performance.
+
+### 526: Sampling and wastewater analysis calculations (medium)
 
 Three sampling periods contributed 2.0, 3.0, and 1.0 million gal of wastewater, respectively. Their TSS concentrations were 120, 180, and 90 mg/L, respectively. What TSS concentration should a flow-proportional composite represent? Round to the nearest mg/L.
 
-- **A.** 174 mg/L
+- **A.** 156 mg/L
 - **B.** 145 mg/L
-- **C.** 156 mg/L
+- **C.** 174 mg/L
 - **D.** 130 mg/L
 
 **Answer: B. 145 mg/L**
 
 Add the products of period volume and concentration, then divide by total volume.. Substitute the stated values: (2.0 × 120+3.0 × 180+1.0 × 90) ÷ (2.0+3.0+1.0) = 145 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 352: Sampling and wastewater analysis calculations (hard)
+### 527: Sampling and wastewater analysis calculations (hard)
 
 A seeded 300 mL BOD5 bottle contains 15 mL of wastewater. Its dissolved oxygen drops from 8.8 to 3.2 mg/L. The seed control contains twice the volume of the same seed suspension as the sample bottle, and its dissolved oxygen drops from 8.8 to 6.4 mg/L. What is the seed-corrected BOD5 of the wastewater? Round to the nearest mg/L.
 
-- **A.** 64 mg/L
+- **A.** 88 mg/L
 - **B.** 112 mg/L
-- **C.** 16 mg/L
-- **D.** 88 mg/L
+- **C.** 64 mg/L
+- **D.** 16 mg/L
 
-**Answer: D. 88 mg/L**
+**Answer: A. 88 mg/L**
 
 Subtract half the seed control's dissolved oxygen depletion from the sample bottle's depletion, then divide by the wastewater volume fraction.. Substitute the stated values: (8.8-3.2-(8.8-6.4) ÷ 2) ÷ (15 ÷ 300) = 88 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 353: Sampling and wastewater analysis calculations (medium)
+### 528: Sampling and wastewater analysis calculations (medium)
 
 An operator filters 100 mL of wastewater for a TSS test. The dry filter weighs 1.2284 g before filtration and 1.2368 g after filtration and drying. Using 1,000 mg per g and 1,000 mL per L, what is the TSS concentration to the nearest mg/L?
 
 - **A.** 12,368 mg/L
-- **B.** 84 mg/L
-- **C.** 8 mg/L
-- **D.** 840 mg/L
+- **B.** 840 mg/L
+- **C.** 84 mg/L
+- **D.** 8 mg/L
 
-**Answer: B. 84 mg/L**
+**Answer: C. 84 mg/L**
 
 Subtract the initial filter mass from the final dry mass, convert the difference to milligrams, and divide by the sample volume in liters.. Substitute the stated values: (1.2368-1.2284) × 1000 ÷ (100 ÷ 1000) = 84 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 354: Sampling and wastewater analysis calculations (medium)
+### 529: Sampling and wastewater analysis calculations (medium)
 
 A plant discharges 2.4 MGD, and its daily composite effluent sample measures 38 mg/L TSS. Using 8.34 as the conversion factor, what is the effluent TSS load to the nearest pound per day?
 
-- **A.** 76 lb/day
+- **A.** 912 lb/day
 - **B.** 317 lb/day
-- **C.** 912 lb/day
+- **C.** 76 lb/day
 - **D.** 761 lb/day
 
 **Answer: D. 761 lb/day**
 
 Multiply the flow in million gallons per day by the TSS concentration and the conversion factor.. Substitute the stated values: 2.4 × 38 × 8.34 = 761 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 355: Sampling and wastewater analysis calculations (hard)
+### 530: Sampling and wastewater analysis calculations (hard)
 
 On the same day, a plant receives 3.2 MGD at 180 mg/L BOD5 and discharges 3.0 MGD at 24 mg/L BOD5. What percentage of the influent BOD5 mass load is removed? Round to one decimal place.
 
 - **A.** 12.5 %
-- **B.** 86.7 %
-- **C.** 87.5 %
-- **D.** 85.8 %
+- **B.** 87.5 %
+- **C.** 85.8 %
+- **D.** 86.7 %
 
-**Answer: C. 87.5 %**
+**Answer: B. 87.5 %**
 
 Subtract the effluent flow times concentration from the influent flow times concentration, divide by the influent product, and multiply by one hundred.. Substitute the stated values: (3.2 × 180-3.0 × 24) ÷ (3.2 × 180) × 100 = 87.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 356: Sampling and wastewater analysis calculations (medium)
+### 531: Sampling and wastewater analysis calculations (medium)
 
 An operator doses an effluent sample with 6.2 mg/L chlorine. After 30 minutes, the measured total chlorine residual is 1.4 mg/L. What chlorine demand did the sample exert over those 30 minutes? Round to one decimal place.
 
 - **A.** 4.8 mg/L
-- **B.** 6.2 mg/L
-- **C.** 7.6 mg/L
-- **D.** 1.4 mg/L
+- **B.** 7.6 mg/L
+- **C.** 1.4 mg/L
+- **D.** 6.2 mg/L
 
 **Answer: A. 4.8 mg/L**
 
 Subtract the measured total chlorine residual from the applied chlorine dose.. Substitute the stated values: 6.2-1.4 = 4.8 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 357: Sampling and wastewater analysis calculations (medium)
+### 532: Sampling and wastewater analysis calculations (medium)
 
 An operator dilutes 20 mL of wastewater to a final volume of 100 mL using ammonia-free water. The instrument reads 3.6 mg/L as nitrogen in the diluted sample. What was the ammonia concentration in the original sample? Round to one decimal place.
 
 - **A.** 0.7 mg/L as N
-- **B.** 14.4 mg/L as N
+- **B.** 3.6 mg/L as N
 - **C.** 18.0 mg/L as N
-- **D.** 3.6 mg/L as N
+- **D.** 14.4 mg/L as N
 
 **Answer: C. 18.0 mg/L as N**
 
 Multiply the measured concentration by the final diluted volume divided by the original sample volume.. Substitute the stated values: 3.6 × (100 ÷ 20) = 18.0 mg/L as N. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 358: Sampling and wastewater analysis calculations (medium)
+### 533: Sampling and wastewater analysis calculations (medium)
 
 A lab reports 46 mg/L and 54 mg/L TSS for duplicate analyses. For its quality-control check, the lab calculates relative percent difference using the mean of the two results as the denominator. What is the relative percent difference to one decimal place?
 
-- **A.** 8.0 %
+- **A.** 16.0 %
 - **B.** 17.4 %
-- **C.** 14.8 %
-- **D.** 16.0 %
+- **C.** 8.0 %
+- **D.** 14.8 %
 
-**Answer: D. 16.0 %**
+**Answer: A. 16.0 %**
 
 Divide the absolute difference between the duplicate results by their mean and multiply by one hundred.. Substitute the stated values: (54-46) ÷ ((46+54) ÷ 2) × 100 = 16.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 359: Preliminary and primary treatment calculations (medium)
+### 534: Preliminary and primary treatment calculations (medium)
 
 At a bar screen, the upstream channel is 2.5 ft wide and the water is 1.5 ft deep. Flow is 1,346.4 gpm. What is the average approach velocity? Use 7.48 gal per cu ft and 60 seconds per minute.
 
-- **A.** 0.80 ft/s
-- **B.** 1.33 ft/s
+- **A.** 1.20 ft/s
+- **B.** 0.80 ft/s
 - **C.** 2.00 ft/s
-- **D.** 1.20 ft/s
+- **D.** 1.33 ft/s
 
-**Answer: A. 0.80 ft/s**
+**Answer: B. 0.80 ft/s**
 
 Convert flow to cubic feet per second, then divide by the wetted channel cross-sectional area.. Substitute the stated values: 1346.4 ÷ 7.48 ÷ 60 ÷ (2.5 × 1.5) = 0.80 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 360: Preliminary and primary treatment calculations (medium)
+### 535: Preliminary and primary treatment calculations (medium)
 
 A rectangular grit chamber is 42 ft long and 3 ft wide, with a water depth of 2 ft. At a flow of 840 gpm, what is the theoretical detention time in seconds? Use 7.48 gal per cu ft and 60 seconds per minute.
 
-- **A.** 45 seconds
-- **B.** 135 seconds
-- **C.** 67 seconds
-- **D.** 18 seconds
+- **A.** 67 seconds
+- **B.** 18 seconds
+- **C.** 135 seconds
+- **D.** 45 seconds
 
-**Answer: B. 135 seconds**
+**Answer: C. 135 seconds**
 
 Multiply length, width, and water depth to find volume, convert to gallons, divide by flow, and convert minutes to seconds.. Substitute the stated values: 42 × 3 × 2 × 7.48 ÷ 840 × 60 = 135 seconds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 361: Preliminary and primary treatment calculations (medium)
+### 536: Preliminary and primary treatment calculations (medium)
 
 Two circular primary clarifiers, each 50 ft in diameter, share a total flow of 3,200,000 gpd equally. What is the surface overflow rate in each clarifier? Use 0.785 times diameter squared for the surface area of one clarifier.
 
 - **A.** 408 gpd/sq ft
 - **B.** 640 gpd/sq ft
-- **C.** 815 gpd/sq ft
-- **D.** 1,631 gpd/sq ft
+- **C.** 1,631 gpd/sq ft
+- **D.** 815 gpd/sq ft
 
-**Answer: C. 815 gpd/sq ft**
+**Answer: D. 815 gpd/sq ft**
 
 Divide the total daily flow by the combined surface area of both clarifiers.. Substitute the stated values: 3200000 ÷ (2 × 0.785 × 50 × 50) = 815 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 362: Preliminary and primary treatment calculations (medium)
+### 537: Preliminary and primary treatment calculations (medium)
 
 A primary clarifier treats 2.4 MGD. The influent BOD5 is 220 mg/L, and the primary effluent BOD5 is 150 mg/L. How many pounds of BOD5 does the clarifier remove per day? Use 8.34 as the conversion factor.
 
-- **A.** 4,404 lb/day
+- **A.** 168 lb/day
 - **B.** 1,401 lb/day
 - **C.** 3,002 lb/day
-- **D.** 168 lb/day
+- **D.** 4,404 lb/day
 
 **Answer: B. 1,401 lb/day**
 
 Subtract effluent concentration from influent concentration, then multiply by flow in MGD and the conversion factor.. Substitute the stated values: (220-150) × 2.4 × 8.34 = 1,401 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 363: Preliminary and primary treatment calculations (medium)
+### 538: Preliminary and primary treatment calculations (medium)
 
 A primary clarifier discharges 1,080,000 gpd over two effluent troughs. Each trough is 36 ft long, and water spills over both long edges of each trough. The ends do not serve as weirs. What is the average weir overflow rate?
 
-- **A.** 15,000 gpd/ft
-- **B.** 30,000 gpd/ft
+- **A.** 7,500 gpd/ft
+- **B.** 15,000 gpd/ft
 - **C.** 3,750 gpd/ft
-- **D.** 7,500 gpd/ft
+- **D.** 30,000 gpd/ft
 
-**Answer: D. 7,500 gpd/ft**
+**Answer: A. 7,500 gpd/ft**
 
 Divide the daily effluent flow by the total length of the four active weir edges.. Substitute the stated values: 1080000 ÷ (2 × 2 × 36) = 7,500 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 364: Preliminary and primary treatment calculations (hard)
+### 539: Preliminary and primary treatment calculations (hard)
 
 A pump sends 792 gpm from the headworks to the primary clarifiers. Static head is 24 ft, and friction and minor losses total 11 ft. Pump efficiency is 70 percent. What brake horsepower is required at the pump shaft? Use 3,960 as the water horsepower conversion divisor.
 
-- **A.** 10.0 hp
+- **A.** 7.0 hp
 - **B.** 4.9 hp
-- **C.** 7.0 hp
+- **C.** 10.0 hp
 - **D.** 6.9 hp
 
-**Answer: A. 10.0 hp**
+**Answer: C. 10.0 hp**
 
 Add static head and head losses, multiply by flow, then divide by the conversion divisor and pump efficiency as a decimal.. Substitute the stated values: 792 × (24+11) ÷ (3960 × 0.70) = 10.0 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 365: Stabilization ponds calculations (medium)
+### 540: Stabilization ponds calculations (medium)
 
 A rectangular stabilization pond is 480 ft long and 220 ft wide, with an average operating depth of 5.0 ft and a flow of 330,000 gal/day. Using 7.48 gal per cu ft, what is the nominal detention time in days, rounded to two decimal places?
 
-- **A.** 1.60 days
-- **B.** 2.39 days
-- **C.** 23.94 days
+- **A.** 2.39 days
+- **B.** 23.94 days
+- **C.** 1.60 days
 - **D.** 11.97 days
 
 **Answer: D. 11.97 days**
 
 Multiply length by width, average depth, and gallons per cubic foot, then divide by daily flow. Substitute the stated values: 480 × 220 × 5.0 × 7.48 ÷ 330000 = 11.97 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 366: Stabilization ponds calculations (medium)
+### 541: Stabilization ponds calculations (medium)
 
 A facultative pond with 18 acres of water surface receives 0.72 MGD at an influent BOD5 of 180 mg/L. Using 8.34 as the pounds-per-day conversion factor, what is the surface organic loading, rounded to one decimal place?
 
-- **A.** 60.0 lb BOD5/acre/day
-- **B.** 83.4 lb BOD5/acre/day
-- **C.** 1,080.9 lb BOD5/acre/day
+- **A.** 83.4 lb BOD5/acre/day
+- **B.** 1,080.9 lb BOD5/acre/day
+- **C.** 60.0 lb BOD5/acre/day
 - **D.** 7.2 lb BOD5/acre/day
 
-**Answer: A. 60.0 lb BOD5/acre/day**
+**Answer: C. 60.0 lb BOD5/acre/day**
 
 Multiply flow in MGD by influent BOD5 concentration and the pounds-per-day conversion factor, then divide by surface acres. Substitute the stated values: 0.72 × 180 × 8.34 ÷ 18 = 60.0 lb BOD5/acre/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 367: Stabilization ponds calculations (medium)
+### 542: Stabilization ponds calculations (medium)
 
 During a performance check, a pond system has an influent BOD5 of 210 mg/L and an effluent BOD5 of 42 mg/L. What is the BOD5 removal efficiency based on these concentrations, rounded to the nearest whole percent?
 
-- **A.** 25 %
-- **B.** 80 %
-- **C.** 400 %
-- **D.** 20 %
+- **A.** 400 %
+- **B.** 25 %
+- **C.** 20 %
+- **D.** 80 %
 
-**Answer: B. 80 %**
+**Answer: D. 80 %**
 
 Subtract effluent BOD5 from influent BOD5, divide the difference by influent BOD5, and multiply by one hundred. Substitute the stated values: (210-42) ÷ 210 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 368: Stabilization ponds calculations (hard)
+### 543: Stabilization ponds calculations (hard)
 
 Two parallel pond cells discharge to a common channel. The east cell discharges 0.36 MGD at 24 mg/L BOD5, and the west cell discharges 0.24 MGD at 39 mg/L BOD5. What is the expected BOD5 concentration after the discharges mix, rounded to one decimal place?
 
-- **A.** 31.5 mg/L
+- **A.** 30.0 mg/L
 - **B.** 14.4 mg/L
-- **C.** 30.0 mg/L
-- **D.** 33.0 mg/L
+- **C.** 33.0 mg/L
+- **D.** 31.5 mg/L
 
-**Answer: C. 30.0 mg/L**
+**Answer: A. 30.0 mg/L**
 
 Add the products of each discharge flow and its BOD5 concentration, then divide by the combined flow. Substitute the stated values: (0.36 × 24+0.24 × 39) ÷ (0.36+0.24) = 30.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 369: Trickling filters calculations (medium)
+### 544: Trickling filters calculations (medium)
 
 A circular trickling filter is 80 ft in diameter. It receives 1.20 MGD of primary effluent and 0.80 MGD of recirculated flow. Using 0.785 for the circle area factor and 1,000,000 gal per million gal, what is the hydraulic loading on the filter surface, including recirculation?
 
-- **A.** 100 gpd/sq ft
-- **B.** 159 gpd/sq ft
+- **A.** 159 gpd/sq ft
+- **B.** 398 gpd/sq ft
 - **C.** 239 gpd/sq ft
-- **D.** 398 gpd/sq ft
+- **D.** 100 gpd/sq ft
 
-**Answer: D. 398 gpd/sq ft**
+**Answer: B. 398 gpd/sq ft**
 
 Add the forward and recirculated flows, convert to gallons per day, and divide by the filter surface area.. Substitute the stated values: (1.20+0.80) × 1000000 ÷ (0.785 × 80 × 80) = 398 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 370: Trickling filters calculations (hard)
+### 545: Trickling filters calculations (hard)
 
 A trickling filter is 70 ft in diameter and has 6 ft of media depth. It receives 0.90 MGD of primary effluent at 150 mg/L BOD5 and 0.60 MGD of recycle at 30 mg/L BOD5. Using 8.34 as the mass-loading factor and 0.785 as the circle area factor, what total organic loading is applied per 1,000 cu ft of media?
 
-- **A.** 81.3 lb BOD5/day per 1,000 cu ft
-- **B.** 55.3 lb BOD5/day per 1,000 cu ft
+- **A.** 48.8 lb BOD5/day per 1,000 cu ft
+- **B.** 81.3 lb BOD5/day per 1,000 cu ft
 - **C.** 9.2 lb BOD5/day per 1,000 cu ft
-- **D.** 48.8 lb BOD5/day per 1,000 cu ft
+- **D.** 55.3 lb BOD5/day per 1,000 cu ft
 
-**Answer: B. 55.3 lb BOD5/day per 1,000 cu ft**
+**Answer: D. 55.3 lb BOD5/day per 1,000 cu ft**
 
 Add the daily BOD5 loads from both streams and divide by the media volume expressed in thousands of cubic feet.. Substitute the stated values: (0.90 × 150+0.60 × 30) × 8.34 × 1000 ÷ (0.785 × 70 × 70 × 6) = 55.3 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 371: Trickling filters calculations (hard)
+### 546: Trickling filters calculations (hard)
 
 A trickling filter recirculation pump delivers 420 gpm against a total dynamic head equivalent to 18 psi. Pump efficiency is 70 percent. Using 2.31 ft of head per psi and 3,960 as the water horsepower divisor, what brake horsepower does the pump require?
 
 - **A.** 2.7 hp
-- **B.** 9.0 hp
-- **C.** 6.3 hp
+- **B.** 6.3 hp
+- **C.** 9.0 hp
 - **D.** 4.4 hp
 
-**Answer: C. 6.3 hp**
+**Answer: B. 6.3 hp**
 
 Convert pressure to feet of head, multiply flow by head, and divide by the water horsepower divisor and the pump efficiency as a decimal.. Substitute the stated values: 420 × 18 × 2.31 ÷ (3960 × (70 ÷ 100)) = 6.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 372: Trickling filters calculations (medium)
+### 547: Trickling filters calculations (medium)
 
 During a performance test with no recirculation or side flows, a trickling filter receives wastewater at 120 mg/L soluble BOD5. Its underdrain effluent contains 42 mg/L soluble BOD5. Inlet and outlet flows are equal and steady. What percent of the incoming soluble BOD5 is removed across the filter?
 
-- **A.** 65 percent
-- **B.** 78 percent
-- **C.** 186 percent
-- **D.** 35 percent
+- **A.** 35 percent
+- **B.** 186 percent
+- **C.** 65 percent
+- **D.** 78 percent
 
-**Answer: A. 65 percent**
+**Answer: C. 65 percent**
 
 Subtract the outlet concentration from the inlet concentration, divide by the inlet concentration, and multiply by one hundred.. Substitute the stated values: (120-42) ÷ 120 × 100 = 65 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 373: Activated sludge calculations (medium)
+### 548: Activated sludge calculations (medium)
 
 An aeration basin receives 2.40 MGD of primary effluent with a BOD5 of 180 mg/L. The basin holds 0.90 million gal and contains 3,200 mg/L MLSS and 2,400 mg/L MLVSS. What is the F/M ratio based on MLVSS?
 
-- **A.** 0.150 lb BOD5/lb MLVSS/day
-- **B.** 0.480 lb BOD5/lb MLVSS/day
-- **C.** 0.083 lb BOD5/lb MLVSS/day
-- **D.** 0.200 lb BOD5/lb MLVSS/day
+- **A.** 0.200 lb BOD5/lb MLVSS/day
+- **B.** 0.150 lb BOD5/lb MLVSS/day
+- **C.** 0.480 lb BOD5/lb MLVSS/day
+- **D.** 0.083 lb BOD5/lb MLVSS/day
 
-**Answer: D. 0.200 lb BOD5/lb MLVSS/day**
+**Answer: A. 0.200 lb BOD5/lb MLVSS/day**
 
 Divide the applied BOD5 load in pounds per day by the MLVSS inventory in pounds.. Substitute the stated values: (2.40 × 180 × 8.34) ÷ (0.90 × 2400 × 8.34) = 0.200 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 374: Activated sludge calculations (medium)
+### 549: Activated sludge calculations (medium)
 
 A 1-L mixed liquor sample settles to a sludge volume of 315 mL after 30 minutes. The sample contains 2,800 mg/L MLSS and 2,500 mg/L MLVSS. What is the sludge volume index?
 
-- **A.** 8.9 mL/g
-- **B.** 112.5 mL/g
-- **C.** 126.0 mL/g
-- **D.** 0.1 mL/g
+- **A.** 112.5 mL/g
+- **B.** 126.0 mL/g
+- **C.** 0.1 mL/g
+- **D.** 8.9 mL/g
 
-**Answer: B. 112.5 mL/g**
+**Answer: A. 112.5 mL/g**
 
 Multiply the 30-minute settled volume in milliliters per liter by one thousand and divide by MLSS in milligrams per liter.. Substitute the stated values: 315 × 1000 ÷ 2800 = 112.5 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 375: Activated sludge calculations (hard)
+### 550: Activated sludge calculations (hard)
 
 An activated sludge system has 1.10 million gal under aeration at 3,000 mg/L MLSS. It wastes 0.065 MGD at 8,500 mg/L suspended solids and discharges 2.60 MGD of effluent at 15 mg/L TSS. Using aeration basin solids as the inventory, what is the MCRT?
 
-- **A.** 84.62 days
-- **B.** 5.97 days
-- **C.** 5.58 days
-- **D.** 5.23 days
+- **A.** 5.23 days
+- **B.** 84.62 days
+- **C.** 5.97 days
+- **D.** 5.58 days
 
-**Answer: C. 5.58 days**
+**Answer: D. 5.58 days**
 
 Divide the aeration basin solids inventory by the combined daily solids losses in waste sludge and final effluent.. Substitute the stated values: (1.10 × 3000 × 8.34) ÷ (0.065 × 8500 × 8.34+2.60 × 15 × 8.34) = 5.58 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 376: Activated sludge calculations (hard)
+### 551: Activated sludge calculations (hard)
 
 At steady state, 3.00 MGD of primary effluent mixes with return activated sludge before aeration. Mixed liquor entering the secondary clarifier contains 3,200 mg/L MLSS, and the return sludge contains 9,600 mg/L suspended solids. With no separate wasting stream and negligible effluent solids, what RAS flow balances the clarifier solids?
 
-- **A.** 1.50 MGD
-- **B.** 0.50 MGD
-- **C.** 1.00 MGD
+- **A.** 1.00 MGD
+- **B.** 1.50 MGD
+- **C.** 0.50 MGD
 - **D.** 4.50 MGD
 
-**Answer: A. 1.50 MGD**
+**Answer: B. 1.50 MGD**
 
 Multiply the primary effluent flow by MLSS and divide by the difference between the return sludge concentration and MLSS.. Substitute the stated values: 3.00 × 3200 ÷ (9600-3200) = 1.50 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 377: Activated sludge calculations (medium)
+### 552: Activated sludge calculations (medium)
 
 An operator wastes 0.042 MGD from the return sludge line. The waste stream contains 7,800 mg/L suspended solids, while the aeration basin contains 3,000 mg/L MLSS. How many pounds of dry suspended solids are wasted per day?
 
-- **A.** 2,732 lb/day
-- **B.** 1,051 lb/day
-- **C.** 328 lb/day
-- **D.** 273 lb/day
+- **A.** 273 lb/day
+- **B.** 328 lb/day
+- **C.** 2,732 lb/day
+- **D.** 1,051 lb/day
 
-**Answer: A. 2,732 lb/day**
+**Answer: C. 2,732 lb/day**
 
 Multiply the waste sludge flow in MGD by the waste stream suspended solids concentration and the pounds conversion factor.. Substitute the stated values: 0.042 × 7800 × 8.34 = 2,732 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 378: Activated sludge calculations (medium)
+### 553: Activated sludge calculations (medium)
 
 Two identical rectangular aeration basins are in service. Each is 120 ft long and 28 ft wide, with 18-ft walls and a water depth of 15 ft. Both basins contain 3,100 mg/L MLSS. What is the combined MLSS inventory?
 
-- **A.** 9,747 lb
-- **B.** 23,392 lb
+- **A.** 23,392 lb
+- **B.** 2,606 lb
 - **C.** 19,494 lb
-- **D.** 2,606 lb
+- **D.** 9,747 lb
 
 **Answer: C. 19,494 lb**
 
 Calculate the combined water volume, convert it to million gallons, and multiply by MLSS and the pounds conversion factor.. Substitute the stated values: 2 × 120 × 28 × 15 × 7.48 ÷ 1000000 × 3100 × 8.34 = 19,494 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 379: Activated sludge calculations (medium)
+### 554: Activated sludge calculations (medium)
 
 Matched composite samples show that BOD5 falls from 215 mg/L in the primary effluent feeding the activated sludge stage to 18 mg/L in the secondary effluent. What is the concentration-based BOD5 removal across this stage?
 
-- **A.** 84.5 %
-- **B.** 8.4 %
+- **A.** 8.4 %
+- **B.** 91.6 %
 - **C.** 109.1 %
-- **D.** 91.6 %
+- **D.** 84.5 %
 
-**Answer: D. 91.6 %**
+**Answer: B. 91.6 %**
 
 Subtract the outlet concentration from the inlet concentration, divide by the inlet concentration, and multiply by one hundred.. Substitute the stated values: (215-18) ÷ 215 × 100 = 91.6 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 380: Activated sludge calculations (medium)
+### 555: Activated sludge calculations (medium)
 
 An aeration basin holds 0.84 million gal. It receives 2.80 MGD of primary effluent plus 1.40 MGD of return activated sludge. What is the theoretical detention time for one pass through the basin, counting both flows?
 
 - **A.** 14.4 hours
-- **B.** 4.8 hours
-- **C.** 7.2 hours
-- **D.** 0.2 hours
+- **B.** 7.2 hours
+- **C.** 0.2 hours
+- **D.** 4.8 hours
 
-**Answer: B. 4.8 hours**
+**Answer: D. 4.8 hours**
 
 Divide the basin volume by the combined primary effluent and return sludge flows, then convert days to hours.. Substitute the stated values: 0.84 ÷ (2.80+1.40) × 24 = 4.8 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 381: Activated sludge calculations (medium)
+### 556: Activated sludge calculations (medium)
 
 A nitrifying activated sludge stage treats 2.20 MGD. Ammonia nitrogen drops from 26 mg/L to 4 mg/L across the stage. Assume the decrease is due to nitrification, which consumes 7.14 lb of alkalinity as CaCO3 per lb of ammonia nitrogen oxidized. How much alkalinity does nitrification consume per day?
 
-- **A.** 404 lb/day as CaCO3
-- **B.** 2,882 lb/day as CaCO3
+- **A.** 2,882 lb/day as CaCO3
+- **B.** 3,406 lb/day as CaCO3
 - **C.** 524 lb/day as CaCO3
-- **D.** 3,406 lb/day as CaCO3
+- **D.** 404 lb/day as CaCO3
 
-**Answer: B. 2,882 lb/day as CaCO3**
+**Answer: A. 2,882 lb/day as CaCO3**
 
 Convert the ammonia nitrogen decrease to pounds oxidized per day and multiply by the alkalinity consumed per pound.. Substitute the stated values: 2.20 × (26-4) × 8.34 × 7.14 = 2,882 lb/day as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 382: Activated sludge calculations (medium)
+### 557: Activated sludge calculations (medium)
 
 Two of three identical 65-ft-diameter secondary clarifiers are in service. The operating units share 4.60 MGD of final effluent flow and return 1.60 MGD of sludge. What is the surface overflow rate based on effluent flow and the surface area in service?
 
 - **A.** 1,387 gpd/sq ft
-- **B.** 935 gpd/sq ft
-- **C.** 693 gpd/sq ft
-- **D.** 462 gpd/sq ft
+- **B.** 462 gpd/sq ft
+- **C.** 935 gpd/sq ft
+- **D.** 693 gpd/sq ft
 
-**Answer: C. 693 gpd/sq ft**
+**Answer: D. 693 gpd/sq ft**
 
 Convert the effluent flow to gallons per day and divide by the combined surface area of the two operating clarifiers.. Substitute the stated values: 4.60 × 1000000 ÷ (2 × 0.785 × 65 × 65) = 693 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 383: Activated sludge calculations (hard)
+### 558: Activated sludge calculations (hard)
 
 Two rectangular secondary clarifiers, each 80 ft long and 20 ft wide, share mixed liquor from an aeration system. The total clarifier feed consists of 3.20 MGD of primary effluent flow plus 1.60 MGD of return sludge flow, and the mixed liquor contains 3,200 mg/L MLSS. What is the average solids loading on the combined clarifier surface area?
 
-- **A.** 40.0 lb/sq ft/day
-- **B.** 80.1 lb/sq ft/day
-- **C.** 26.7 lb/sq ft/day
-- **D.** 4.8 lb/sq ft/day
+- **A.** 26.7 lb/sq ft/day
+- **B.** 40.0 lb/sq ft/day
+- **C.** 4.8 lb/sq ft/day
+- **D.** 80.1 lb/sq ft/day
 
-**Answer: A. 40.0 lb/sq ft/day**
+**Answer: B. 40.0 lb/sq ft/day**
 
 Calculate the daily solids mass in the combined clarifier feed and divide by the total surface area in service.. Substitute the stated values: (3.20+1.60) × 3200 × 8.34 ÷ (2 × 80 × 20) = 40.0 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 384: Activated sludge calculations (medium)
+### 559: Activated sludge calculations (medium)
 
 A return activated sludge pump delivers 700 gpm against 24 ft of total dynamic head. The pump is 72 percent efficient. Using the standard water horsepower relationship and assuming the sludge has the same density as water, what shaft horsepower is required?
 
-- **A.** 4.2 hp
-- **B.** 13.6 hp
-- **C.** 3.1 hp
-- **D.** 5.9 hp
+- **A.** 3.1 hp
+- **B.** 4.2 hp
+- **C.** 5.9 hp
+- **D.** 13.6 hp
 
-**Answer: D. 5.9 hp**
+**Answer: C. 5.9 hp**
 
 Calculate water horsepower from flow and head, then divide by pump efficiency expressed as a decimal.. Substitute the stated values: 700 × 24 ÷ (3960 × 0.72) = 5.9 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 385: Activated sludge calculations (medium)
+### 560: Activated sludge calculations (medium)
 
 An empty lab dish weighs 52.680 g. The dish with dried mixed liquor solids weighs 52.845 g, and after ignition it weighs 52.737 g. What percentage of the mixed liquor suspended solids is volatile?
 
 - **A.** 65.5 %
 - **B.** 152.8 %
-- **C.** 0.2 %
-- **D.** 34.5 %
+- **C.** 34.5 %
+- **D.** 0.2 %
 
 **Answer: A. 65.5 %**
 
 Divide the mass lost during ignition by the net dry solids mass, then multiply by one hundred.. Substitute the stated values: (52.845-52.737) ÷ (52.845-52.680) × 100 = 65.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 386: Activated sludge calculations (medium)
+### 561: Activated sludge calculations (medium)
 
 Two aeration basins, each with a working volume of 22,500 cu ft, share a total primary effluent flow of 1.80 MGD at 190 mg/L BOD5. What is the applied volumetric BOD5 loading per 1,000 cu ft of aeration volume?
 
-- **A.** 7.6 lb BOD5/day per 1,000 cu ft
-- **B.** 0.1 lb BOD5/day per 1,000 cu ft
-- **C.** 126.8 lb BOD5/day per 1,000 cu ft
-- **D.** 63.4 lb BOD5/day per 1,000 cu ft
+- **A.** 63.4 lb BOD5/day per 1,000 cu ft
+- **B.** 7.6 lb BOD5/day per 1,000 cu ft
+- **C.** 0.1 lb BOD5/day per 1,000 cu ft
+- **D.** 126.8 lb BOD5/day per 1,000 cu ft
 
-**Answer: D. 63.4 lb BOD5/day per 1,000 cu ft**
+**Answer: A. 63.4 lb BOD5/day per 1,000 cu ft**
 
 Convert flow and BOD5 concentration to pounds per day and divide by the combined volume expressed in thousands of cubic feet.. Substitute the stated values: 1.80 × 190 × 8.34 ÷ ((2 × 22500) ÷ 1000) = 63.4 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 387: Process control calculations (medium)
+### 562: Process control calculations (medium)
 
 An aeration basin treats 2.4 MGD of primary effluent containing 190 mg/L BOD5. The basin holds 1.6 million gal at an MLVSS concentration of 2,400 mg/L. What is the F/M ratio?
 
 - **A.** 0.190 lb BOD5/(lb MLVSS-day)
-- **B.** 0.079 lb BOD5/(lb MLVSS-day)
-- **C.** 0.119 lb BOD5/(lb MLVSS-day)
-- **D.** 0.304 lb BOD5/(lb MLVSS-day)
+- **B.** 0.119 lb BOD5/(lb MLVSS-day)
+- **C.** 0.304 lb BOD5/(lb MLVSS-day)
+- **D.** 0.079 lb BOD5/(lb MLVSS-day)
 
-**Answer: C. 0.119 lb BOD5/(lb MLVSS-day)**
+**Answer: B. 0.119 lb BOD5/(lb MLVSS-day)**
 
 Divide the daily BOD5 load by the MLVSS mass in the aeration basin; the common pounds conversion factor cancels.. Substitute the stated values: (2.4 × 190) ÷ (1.6 × 2400) = 0.119 lb BOD5/(lb MLVSS-day). Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 388: Process control calculations (medium)
+### 563: Process control calculations (medium)
 
 A mixed liquor sample settles to 360 mL/L after 30 minutes. The MLSS concentration of the sample is 3,000 mg/L. What is the sludge volume index?
 
 - **A.** 1,200 mL/g
-- **B.** 120 mL/g
-- **C.** 12 mL/g
+- **B.** 12 mL/g
+- **C.** 120 mL/g
 - **D.** 360 mL/g
 
-**Answer: B. 120 mL/g**
+**Answer: C. 120 mL/g**
 
 Multiply the 30-minute settled volume by one thousand and divide by the MLSS concentration.. Substitute the stated values: 360 × 1000 ÷ 3000 = 120 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 389: Process control calculations (hard)
+### 564: Process control calculations (hard)
 
 Aeration basins hold 1.8 million gal at 3,200 mg/L MLSS. The plant wastes 0.065 MGD at 8,600 mg/L suspended solids and discharges 2.7 MGD at 14 mg/L TSS. Using the solids inventory under aeration, what is the MCRT?
 
-- **A.** 23.4 days
-- **B.** 10.3 days
+- **A.** 10.3 days
+- **B.** 23.4 days
 - **C.** 152.4 days
 - **D.** 9.7 days
 
@@ -5061,150 +7336,150 @@ Aeration basins hold 1.8 million gal at 3,200 mg/L MLSS. The plant wastes 0.065 
 
 Divide the aeration solids inventory by the sum of the daily waste and effluent solids loads; the common pounds conversion factor cancels.. Substitute the stated values: (1.8 × 3200) ÷ (0.065 × 8600+2.7 × 14) = 9.7 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 390: Process control calculations (hard)
+### 565: Process control calculations (hard)
 
 A plant sends 2.8 MGD of forward flow to aeration. The target MLSS is 3,000 mg/L, and the return activated sludge contains 9,000 mg/L suspended solids. Using a steady-state secondary clarifier solids balance and neglecting waste and effluent solids losses, what RAS flow is needed?
 
-- **A.** 4.20 MGD
+- **A.** 1.40 MGD
 - **B.** 8.40 MGD
-- **C.** 1.40 MGD
-- **D.** 0.93 MGD
+- **C.** 0.93 MGD
+- **D.** 4.20 MGD
 
-**Answer: C. 1.40 MGD**
+**Answer: A. 1.40 MGD**
 
 Multiply forward flow by target MLSS and divide by the difference between RAS solids concentration and target MLSS.. Substitute the stated values: 2.8 × 3000 ÷ (9000-3000) = 1.40 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 391: Process control calculations (hard)
+### 566: Process control calculations (hard)
 
 Two 60-ft-diameter secondary clarifiers share the flow and solids equally. Forward flow is 3.2 MGD, total RAS flow is 1.1 MGD, and clarifier feed MLSS is 3,100 mg/L. What is the solids loading rate on each clarifier?
 
-- **A.** 19.7 lb/(sq ft-day)
-- **B.** 4.9 lb/(sq ft-day)
-- **C.** 14.6 lb/(sq ft-day)
-- **D.** 39.3 lb/(sq ft-day)
+- **A.** 39.3 lb/(sq ft-day)
+- **B.** 14.6 lb/(sq ft-day)
+- **C.** 4.9 lb/(sq ft-day)
+- **D.** 19.7 lb/(sq ft-day)
 
-**Answer: A. 19.7 lb/(sq ft-day)**
+**Answer: D. 19.7 lb/(sq ft-day)**
 
 Convert the combined forward and return flows to a daily solids load using feed MLSS, then divide by the combined clarifier surface area.. Substitute the stated values: (3.2+1.1) × 3100 × 8.34 ÷ (2 × 0.785 × 60 × 60) = 19.7 lb/(sq ft-day). Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 392: Process control calculations (medium)
+### 567: Process control calculations (medium)
 
 A rectangular aeration basin is 120 ft long and 32 ft wide, with a water depth of 15 ft. Forward flow is 2.16 MGD. What is the hydraulic detention time based on forward flow, excluding return flow?
 
-- **A.** 1.3 hours
+- **A.** 0.2 hours
 - **B.** 4.8 hours
-- **C.** 0.2 hours
-- **D.** 0.6 hours
+- **C.** 0.6 hours
+- **D.** 1.3 hours
 
 **Answer: B. 4.8 hours**
 
 Multiply length, width, and water depth, convert the volume to gallons, divide by daily forward flow, and convert days to hours.. Substitute the stated values: 120 × 32 × 15 × 7.48 × 24 ÷ (2.16 × 1000000) = 4.8 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 393: Process control calculations (medium)
+### 568: Process control calculations (medium)
 
 An operator needs to waste 2,700 lb of dry solids. The waste activated sludge pump delivers 180 gpm, and the sludge contains 9,500 mg/L suspended solids. How many hours should the pump run at this rate?
 
-- **A.** 0.4 hours
-- **B.** 3.2 hours
-- **C.** 26.3 hours
-- **D.** 189.3 hours
+- **A.** 189.3 hours
+- **B.** 0.4 hours
+- **C.** 3.2 hours
+- **D.** 26.3 hours
 
-**Answer: B. 3.2 hours**
+**Answer: C. 3.2 hours**
 
 Convert the pump flow and sludge concentration to pounds of dry solids per hour, then divide the target solids mass by that rate.. Substitute the stated values: 2700 ÷ (180 × 60 × 9500 × 8.34 ÷ 1000000) = 3.2 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 394: Process control calculations (medium)
+### 569: Process control calculations (medium)
 
 An aeration basin holds 1.2 million gal. Over a shift, MLSS increases from 2,900 to 3,400 mg/L while the basin volume stays constant. How many pounds did the MLSS inventory increase?
 
-- **A.** 4,170 lb
-- **B.** 34,027 lb
-- **C.** 5,004 lb
-- **D.** 29,023 lb
+- **A.** 29,023 lb
+- **B.** 5,004 lb
+- **C.** 34,027 lb
+- **D.** 4,170 lb
 
-**Answer: C. 5,004 lb**
+**Answer: B. 5,004 lb**
 
 Multiply the increase in MLSS concentration by the basin volume in million gallons and the pounds conversion factor.. Substitute the stated values: (3400-2900) × 1.2 × 8.34 = 5,004 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 395: Process control calculations (medium)
+### 570: Process control calculations (medium)
 
 A tertiary system has three filters, each with 180 sq ft of media surface. One filter is out of service, and the two operating filters share 1.44 MGD equally. What is the hydraulic loading rate on each operating filter?
 
-- **A.** 2.78 gpm/sq ft
+- **A.** 4.00 gpm/sq ft
 - **B.** 1.85 gpm/sq ft
-- **C.** 4.00 gpm/sq ft
+- **C.** 2.78 gpm/sq ft
 - **D.** 5.56 gpm/sq ft
 
-**Answer: A. 2.78 gpm/sq ft**
+**Answer: C. 2.78 gpm/sq ft**
 
 Convert the total daily flow to gallons per minute and divide by the combined area of the operating filters.. Substitute the stated values: 1.44 × 1000000 ÷ (1440 × 2 × 180) = 2.78 gpm/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 396: Process control calculations (medium)
+### 571: Process control calculations (medium)
 
 A return sludge pump delivers 750 gpm against 48 ft of total dynamic head. Pump efficiency is 72 percent at this operating point. What brake horsepower is required at the pump shaft?
 
-- **A.** 29.2 hp
-- **B.** 9.1 hp
-- **C.** 6.5 hp
-- **D.** 12.6 hp
+- **A.** 12.6 hp
+- **B.** 6.5 hp
+- **C.** 29.2 hp
+- **D.** 9.1 hp
 
-**Answer: D. 12.6 hp**
+**Answer: A. 12.6 hp**
 
 Multiply flow in gpm by head in feet, divide by the water horsepower constant, and divide by pump efficiency as a decimal.. Substitute the stated values: 750 × 48 ÷ (3960 × 0.72) = 12.6 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 397: Process control calculations (medium)
+### 572: Process control calculations (medium)
 
 Water enters an aeration basin with 215 mg/L alkalinity as CaCO3. Ammonia nitrogen drops from 28 to 3 mg/L due to nitrification. If nitrification consumes 7.14 mg/L alkalinity as CaCO3 per mg/L ammonia nitrogen oxidized and no other process changes alkalinity, what residual alkalinity is expected?
 
 - **A.** 15.1 mg/L as CaCO3
-- **B.** 178.5 mg/L as CaCO3
-- **C.** 190.0 mg/L as CaCO3
+- **B.** 190.0 mg/L as CaCO3
+- **C.** 178.5 mg/L as CaCO3
 - **D.** 36.5 mg/L as CaCO3
 
 **Answer: D. 36.5 mg/L as CaCO3**
 
 Multiply the ammonia nitrogen oxidized by the alkalinity consumption factor and subtract the amount consumed from the starting alkalinity.. Substitute the stated values: 215-(28-3) × 7.14 = 36.5 mg/L as CaCO3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 398: Process control calculations (hard)
+### 573: Process control calculations (hard)
 
 A plant receives two influent streams: 1.8 MGD at 250 mg/L BOD5 and 0.7 MGD at 150 mg/L BOD5. The combined effluent is 2.5 MGD at 24 mg/L BOD5. What is the plant's BOD5 removal based on mass loading?
 
-- **A.** 90.4 percent
-- **B.** 89.2 percent
+- **A.** 89.2 percent
+- **B.** 90.4 percent
 - **C.** 10.8 percent
 - **D.** 88.0 percent
 
-**Answer: B. 89.2 percent**
+**Answer: A. 89.2 percent**
 
 Add the two influent BOD5 loads, subtract the effluent load, divide by the total influent load, and multiply by one hundred; the common pounds conversion factor cancels.. Substitute the stated values: (1.8 × 250+0.7 × 150-2.5 × 24) ÷ (1.8 × 250+0.7 × 150) × 100 = 89.2 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 399: Disinfection calculations (medium)
+### 574: Disinfection calculations (medium)
 
 A contact basin receives a chlorine dose of 4.6 mg/L. At the end of the contact period, the measured chlorine residual is 0.9 mg/L. What chlorine demand did the operator observe?
 
-- **A.** 3.7 mg/L
-- **B.** 4.6 mg/L
-- **C.** 0.9 mg/L
-- **D.** 5.5 mg/L
+- **A.** 0.9 mg/L
+- **B.** 3.7 mg/L
+- **C.** 5.5 mg/L
+- **D.** 4.6 mg/L
 
-**Answer: A. 3.7 mg/L**
+**Answer: B. 3.7 mg/L**
 
 Chlorine dose minus chlorine residual. Substitute the stated values: 4.6-0.9 = 3.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 400: Disinfection calculations (medium)
+### 575: Disinfection calculations (medium)
 
 A plant treats 2.4 MGD and applies a chlorine dose of 5.5 mg/L. Using 8.34 as the conversion factor, how many pounds of chlorine are applied per day?
 
-- **A.** 1,100.9 lb/day
+- **A.** 13.2 lb/day
 - **B.** 55.0 lb/day
-- **C.** 110.1 lb/day
-- **D.** 13.2 lb/day
+- **C.** 1,100.9 lb/day
+- **D.** 110.1 lb/day
 
-**Answer: C. 110.1 lb/day**
+**Answer: D. 110.1 lb/day**
 
 Flow in MGD times chlorine dose times the conversion factor. Substitute the stated values: 2.4 × 5.5 × 8.34 = 110.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 401: Disinfection calculations (medium)
+### 576: Disinfection calculations (medium)
 
 An operator checks a chlorine contact basin with 72,000 gal of usable volume at a flow of 1,800 gpm. What is the theoretical detention time?
 
@@ -5217,103 +7492,103 @@ An operator checks a chlorine contact basin with 72,000 gal of usable volume at 
 
 Usable basin volume divided by flow in gallons per minute. Substitute the stated values: 72000 ÷ 1800 = 40.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 402: Disinfection calculations (medium)
+### 577: Disinfection calculations (medium)
 
 A plant applies a chlorine dose of 2.4 mg/L and measures an outlet residual of 1.6 mg/L. The effective contact time is 24 minutes. What is the CT value based on the outlet residual?
 
 - **A.** 38.4 mg-min/L
 - **B.** 19.2 mg-min/L
-- **C.** 15.0 mg-min/L
-- **D.** 57.6 mg-min/L
+- **C.** 57.6 mg-min/L
+- **D.** 15.0 mg-min/L
 
 **Answer: A. 38.4 mg-min/L**
 
 Outlet chlorine residual times effective contact time. Substitute the stated values: 1.6 × 24 = 38.4 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 403: Disinfection calculations (medium)
+### 578: Disinfection calculations (medium)
 
 A plant needs to apply 86.4 lb/day of available chlorine. Its sodium hypochlorite solution contains 1.2 lb of available chlorine per gallon. What daily volume of solution supplies that amount?
 
 - **A.** 10.4 gal/day
-- **B.** 72.0 gal/day
-- **C.** 3.0 gal/day
-- **D.** 103.7 gal/day
+- **B.** 103.7 gal/day
+- **C.** 72.0 gal/day
+- **D.** 3.0 gal/day
 
-**Answer: B. 72.0 gal/day**
+**Answer: C. 72.0 gal/day**
 
 Daily available chlorine requirement divided by available chlorine per gallon of solution. Substitute the stated values: 86.4 ÷ 1.2 = 72.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 404: Disinfection calculations (hard)
+### 579: Disinfection calculations (hard)
 
 A rectangular chlorine contact basin is 60 ft long and 20 ft wide, with an 8 ft water depth. Flow is 2,500 gpm. Using 7.48 gal per cubic foot and a baffling factor of 0.65, what is the effective contact time? Multiply theoretical detention time by the baffling factor.
 
-- **A.** 44.2 min
-- **B.** 28.7 min
+- **A.** 28.7 min
+- **B.** 18.7 min
 - **C.** 2.5 min
-- **D.** 18.7 min
+- **D.** 44.2 min
 
-**Answer: D. 18.7 min**
+**Answer: B. 18.7 min**
 
 Basin length times width times water depth times gallons per cubic foot, divided by flow, times the baffling factor. Substitute the stated values: 60 × 20 × 8 × 7.48 ÷ 2500 × 0.65 = 18.7 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 405: Disinfection calculations (hard)
+### 580: Disinfection calculations (hard)
 
 For 8 hours, a plant operates at 3.0 MGD with a chlorine dose of 6.0 mg/L. For the other 16 hours, it operates at 1.5 MGD with a dose of 4.0 mg/L. Using 8.34 as the conversion factor and 24 hours per day, what total mass of chlorine is applied that day?
 
-- **A.** 83.4 lb
-- **B.** 93.8 lb
-- **C.** 250.2 lb
-- **D.** 116.8 lb
+- **A.** 93.8 lb
+- **B.** 250.2 lb
+- **C.** 116.8 lb
+- **D.** 83.4 lb
 
-**Answer: A. 83.4 lb**
+**Answer: D. 83.4 lb**
 
 Sum the chlorine feed rate for each period multiplied by that period's fraction of the day. Substitute the stated values: (3.0 × 6.0 × 8 ÷ 24+1.5 × 4.0 × 16 ÷ 24) × 8.34 = 83.4 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 406: Disinfection calculations (hard)
+### 581: Disinfection calculations (hard)
 
 At 1.8 MGD, a plant plans to reduce its chlorine residual from 1.4 to 0.1 mg/L. The planning factor is 1.5 lb of active dechlorinating chemical per pound of chlorine removed, and the solution contains 4.0 lb of active chemical per gallon. Using 8.34 as the mass conversion factor, what daily solution volume is needed?
 
-- **A.** 4.88 gal/day
-- **B.** 7.32 gal/day
-- **C.** 29.27 gal/day
+- **A.** 7.32 gal/day
+- **B.** 29.27 gal/day
+- **C.** 4.88 gal/day
 - **D.** 7.88 gal/day
 
-**Answer: B. 7.32 gal/day**
+**Answer: A. 7.32 gal/day**
 
 Residual reduction times flow times the mass conversion factor times the chemical requirement per pound removed, divided by active chemical per gallon. Substitute the stated values: (1.4-0.1) × 1.8 × 8.34 × 1.5 ÷ 4.0 = 7.32 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 407: Anaerobic sludge digestion calculations (medium)
+### 582: Anaerobic sludge digestion calculations (medium)
 
 A digester has a working liquid volume of 420,000 gal. It receives 12,000 gal/day of primary sludge and 5,500 gal/day of thickened waste activated sludge. With the liquid level steady, what is the nominal hydraulic detention time?
 
-- **A.** 64.6 days
-- **B.** 35.0 days
+- **A.** 35.0 days
+- **B.** 24.0 days
 - **C.** 76.4 days
-- **D.** 24.0 days
+- **D.** 64.6 days
 
-**Answer: D. 24.0 days**
+**Answer: B. 24.0 days**
 
 Working liquid volume divided by the combined daily feed flow. Substitute the stated values: 420000 ÷ (12000+5500) = 24.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 408: Anaerobic sludge digestion calculations (medium)
+### 583: Anaerobic sludge digestion calculations (medium)
 
 A digester with a working volume of 80,000 cu ft receives 20,000 gal/day of sludge. The sludge weighs 8.34 lb/gal and contains 5.0 percent total solids by weight. Volatile solids make up 70 percent of the total solids. What is the volatile solids loading rate?
 
 - **A.** 0.004 lb VS per cu ft per day
-- **B.** 0.010 lb VS per cu ft per day
-- **C.** 0.073 lb VS per cu ft per day
-- **D.** 0.104 lb VS per cu ft per day
+- **B.** 0.104 lb VS per cu ft per day
+- **C.** 0.010 lb VS per cu ft per day
+- **D.** 0.073 lb VS per cu ft per day
 
-**Answer: C. 0.073 lb VS per cu ft per day**
+**Answer: D. 0.073 lb VS per cu ft per day**
 
 Daily feed volume times sludge weight per gallon times the total solids fraction times the volatile fraction divided by the working digester volume. Substitute the stated values: 20000 × 8.34 × 0.05 × 0.70 ÷ 80000 = 0.073 lb VS per cu ft per day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 409: Anaerobic sludge digestion calculations (hard)
+### 584: Anaerobic sludge digestion calculations (hard)
 
 During steady operation, volatile solids make up 72 percent of the dry solids in a digester feed and 55 percent in the digested sludge. Assuming fixed solids are conserved, what percent of the incoming volatile solids is destroyed?
 
-- **A.** 23.6 percent
-- **B.** 37.8 percent
+- **A.** 37.8 percent
+- **B.** 23.6 percent
 - **C.** 52.5 percent
 - **D.** 17.0 percent
 
@@ -5321,124 +7596,124 @@ During steady operation, volatile solids make up 72 percent of the dry solids in
 
 Feed volatile fraction minus digested volatile fraction divided by the product of the feed volatile fraction and the digested fixed fraction then converted to percent. Substitute the stated values: (0.72-0.55) ÷ (0.72 × (1-0.55)) × 100 = 52.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 410: Anaerobic sludge digestion calculations (medium)
+### 585: Anaerobic sludge digestion calculations (medium)
 
 A cylindrical digester is 50 ft in inside diameter and 30 ft tall. The operating sludge depth is 22 ft. Using 0.785 times diameter squared for the floor area and 7.48 gal per cu ft, what volume of sludge is in the tank?
 
 - **A.** 322,949 gal
-- **B.** 80,737 gal
-- **C.** 43,175 gal
-- **D.** 440,385 gal
+- **B.** 440,385 gal
+- **C.** 80,737 gal
+- **D.** 43,175 gal
 
 **Answer: A. 322,949 gal**
 
 Circular floor area times operating sludge depth times gallons per cubic foot. Substitute the stated values: 0.785 × 50 × 50 × 22 × 7.48 = 322,949 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 411: Anaerobic sludge digestion calculations (medium)
+### 586: Anaerobic sludge digestion calculations (medium)
 
 A digester recirculation pump moves 240 gpm against 36 ft of total dynamic head. The sludge has a specific gravity of 1.00, and pump efficiency is 70 percent. Using 3,960 as the customary horsepower conversion constant, what shaft horsepower must the pump receive?
 
-- **A.** 4.45 hp
+- **A.** 1.53 hp
 - **B.** 2.18 hp
-- **C.** 1.53 hp
-- **D.** 3.12 hp
+- **C.** 3.12 hp
+- **D.** 4.45 hp
 
-**Answer: D. 3.12 hp**
+**Answer: C. 3.12 hp**
 
 Flow times total dynamic head times specific gravity divided by the horsepower conversion constant and by pump efficiency. Substitute the stated values: 240 × 36 × 1 ÷ (3960 × 0.70) = 3.12 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 412: Anaerobic sludge digestion calculations (hard)
+### 587: Anaerobic sludge digestion calculations (hard)
 
 A digester produces 48,000 cu ft of biogas per day containing 62.5 percent methane by volume. For this estimate, count 1,000 Btu per cu ft of methane and no heat from the other gases. If the boiler delivers 75 percent of the fuel energy as useful heat, how much useful heat is delivered per day? Use 1 MMBtu = 1,000,000 Btu.
 
-- **A.** 36.0 MMBtu per day
+- **A.** 13.5 MMBtu per day
 - **B.** 22.5 MMBtu per day
-- **C.** 13.5 MMBtu per day
+- **C.** 36.0 MMBtu per day
 - **D.** 30.0 MMBtu per day
 
 **Answer: B. 22.5 MMBtu per day**
 
 Daily biogas volume times methane fraction times methane heating value times boiler efficiency divided by Btu per MMBtu. Substitute the stated values: 48000 × 0.625 × 1000 × 0.75 ÷ 1000000 = 22.5 MMBtu per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 413: Anaerobic sludge digestion calculations (medium)
+### 588: Anaerobic sludge digestion calculations (medium)
 
 During one shift, a primary sludge pump feeds a digester at 180 gpm for 35 minutes. A separate thickened sludge pump feeds the same digester at 125 gpm for 50 minutes. What total volume do the two pumps deliver during the shift?
 
-- **A.** 6,300.0 gal
+- **A.** 12,962.5 gal
 - **B.** 6,250.0 gal
-- **C.** 12,962.5 gal
+- **C.** 6,300.0 gal
 - **D.** 12,550.0 gal
 
 **Answer: D. 12,550.0 gal**
 
 First pump flow times its run time plus second pump flow times its run time. Substitute the stated values: 180 × 35+125 × 50 = 12,550.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 414: Anaerobic sludge digestion calculations (medium)
+### 589: Anaerobic sludge digestion calculations (medium)
 
 A digester withdrawal line carries 0.016 MGD of digested sludge at a total solids concentration of 35,000 mg/L. Of those solids, 65 percent are volatile. Using a conversion factor of 8.34, what total dry solids mass is withdrawn per day?
 
-- **A.** 3,035.8 lb total solids per day
-- **B.** 1,634.6 lb total solids per day
-- **C.** 4,670.4 lb total solids per day
-- **D.** 467.0 lb total solids per day
+- **A.** 1,634.6 lb total solids per day
+- **B.** 3,035.8 lb total solids per day
+- **C.** 467.0 lb total solids per day
+- **D.** 4,670.4 lb total solids per day
 
-**Answer: C. 4,670.4 lb total solids per day**
+**Answer: D. 4,670.4 lb total solids per day**
 
 Withdrawal flow in million gallons per day times total solids concentration times the pounds per day conversion factor. Substitute the stated values: 0.016 × 35000 × 8.34 = 4,670.4 lb total solids per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 415: Sludge handling and tertiary treatment calculations (medium)
+### 590: Sludge handling and tertiary treatment calculations (medium)
 
 A gravity thickener receives 24,000 gpd of sludge at 0.8% solids by weight and produces underflow at 4.0% solids by weight. Assume negligible solids loss in the overflow and equal feed and underflow densities. What is the underflow rate?
 
 - **A.** 19,200 gpd
-- **B.** 4,800 gpd
-- **C.** 4,000 gpd
-- **D.** 6,000 gpd
+- **B.** 6,000 gpd
+- **C.** 4,800 gpd
+- **D.** 4,000 gpd
 
-**Answer: B. 4,800 gpd**
+**Answer: C. 4,800 gpd**
 
 Multiply the feed flow by the feed solids percentage and divide by the underflow solids percentage. Substitute the stated values: 24000 × 0.8 ÷ 4.0 = 4,800 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 416: Sludge handling and tertiary treatment calculations (medium)
+### 591: Sludge handling and tertiary treatment calculations (medium)
 
 A tertiary filtration system has three identical filters, each 15 ft wide and 20 ft long. One filter is out of service, and a flow of 2.16 MGD splits evenly between the two operating filters. Using 1,440 minutes per day, what is the hydraulic loading rate on each operating filter?
 
-- **A.** 2.50 gpm/sq ft
-- **B.** 1.67 gpm/sq ft
+- **A.** 5.00 gpm/sq ft
+- **B.** 2.50 gpm/sq ft
 - **C.** 150.00 gpm/sq ft
-- **D.** 5.00 gpm/sq ft
+- **D.** 1.67 gpm/sq ft
 
-**Answer: A. 2.50 gpm/sq ft**
+**Answer: B. 2.50 gpm/sq ft**
 
 Convert the total flow to gallons per minute and divide by the combined area of the operating filters. Substitute the stated values: 2160000 ÷ (1440 × 2 × 15 × 20) = 2.50 gpm/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 417: Sludge handling and tertiary treatment calculations (medium)
+### 592: Sludge handling and tertiary treatment calculations (medium)
 
 A tertiary filter backwash pump delivers water at 330 gpm against 48 ft of total dynamic head. The pump is 60% efficient at this operating point. Using 3,960 as the water horsepower conversion factor, what brake horsepower is required at the pump shaft?
 
 - **A.** 6.67 hp
-- **B.** 2.40 hp
+- **B.** 4.00 hp
 - **C.** 10.00 hp
-- **D.** 4.00 hp
+- **D.** 2.40 hp
 
 **Answer: A. 6.67 hp**
 
 Multiply flow by total dynamic head and divide by the product of the water horsepower conversion factor and pump efficiency as a fraction. Substitute the stated values: 330 × 48 ÷ (3960 × 0.60) = 6.67 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 418: Wastewater math calculations (medium)
+### 593: Wastewater math calculations (medium)
 
 A plant receives 2.40 MGD of wastewater with a BOD5 concentration of 185 mg/L. Using 8.34 as the conversion factor, what is the influent BOD5 load in pounds per day?
 
-- **A.** 444 lb/day
-- **B.** 1,543 lb/day
-- **C.** 370 lb/day
-- **D.** 3,703 lb/day
+- **A.** 1,543 lb/day
+- **B.** 3,703 lb/day
+- **C.** 444 lb/day
+- **D.** 370 lb/day
 
-**Answer: D. 3,703 lb/day**
+**Answer: B. 3,703 lb/day**
 
 Multiply flow in MGD by BOD5 concentration in mg/L and by 8.34. Substitute the stated values: 2.40 × 185 × 8.34 = 3,703 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 419: Wastewater math calculations (medium)
+### 594: Wastewater math calculations (medium)
 
 An aeration basin holds 0.36 million gal at its operating level. The flow through the basin is 2.40 MGD. Using 24 hours per day, what is the theoretical hydraulic detention time in hours?
 
@@ -5451,384 +7726,384 @@ An aeration basin holds 0.36 million gal at its operating level. The flow throug
 
 Divide basin volume by daily flow, then multiply by 24 to convert days to hours. Substitute the stated values: (0.36 ÷ 2.40) × 24 = 3.60 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 420: Wastewater math calculations (medium)
+### 595: Wastewater math calculations (medium)
 
 Two circular secondary clarifiers, each 65 ft in diameter, split a total flow of 3,800,000 gpd equally. Using 0.785 times the diameter squared for the area of a circle, what is the surface overflow rate for either clarifier?
 
-- **A.** 286 gpd/sq ft
-- **B.** 573 gpd/sq ft
+- **A.** 573 gpd/sq ft
+- **B.** 1,146 gpd/sq ft
 - **C.** 450 gpd/sq ft
-- **D.** 1,146 gpd/sq ft
+- **D.** 286 gpd/sq ft
 
-**Answer: B. 573 gpd/sq ft**
+**Answer: A. 573 gpd/sq ft**
 
 Divide the total flow by the combined surface area of the two clarifiers. Substitute the stated values: 3800000 ÷ (2 × 0.785 × 65 × 65) = 573 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 421: Wastewater math calculations (hard)
+### 596: Wastewater math calculations (hard)
 
 A plant water pump delivers 950 gpm against 46 ft of total dynamic head. The pump is 72 percent efficient at this operating point. Using 3,960 as the water horsepower conversion constant, how much horsepower is required at the pump shaft?
 
-- **A.** 7.95 hp
-- **B.** 11.04 hp
-- **C.** 15.33 hp
-- **D.** 0.15 hp
+- **A.** 11.04 hp
+- **B.** 0.15 hp
+- **C.** 7.95 hp
+- **D.** 15.33 hp
 
-**Answer: C. 15.33 hp**
+**Answer: D. 15.33 hp**
 
 Multiply flow in gpm by head in feet, then divide by 3,960 and by pump efficiency as a decimal. Substitute the stated values: (950 × 46) ÷ (3960 × (72 ÷ 100)) = 15.33 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 422: Wastewater math calculations (medium)
+### 597: Wastewater math calculations (medium)
 
 An aeration basin sample settles to 310 mL/L in 30 minutes, and its MLSS concentration is 2,800 mg/L. What is the sludge volume index in mL/g? Use 1,000 mg per gram.
 
-- **A.** 110.7 mL/g
-- **B.** 1,107.1 mL/g
-- **C.** 9.0 mL/g
-- **D.** 11.1 mL/g
+- **A.** 1,107.1 mL/g
+- **B.** 11.1 mL/g
+- **C.** 110.7 mL/g
+- **D.** 9.0 mL/g
 
-**Answer: A. 110.7 mL/g**
+**Answer: C. 110.7 mL/g**
 
 Multiply the 30-minute settled volume by 1,000 and divide by the MLSS concentration. Substitute the stated values: 310 × 1000 ÷ 2800 = 110.7 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 423: Wastewater math calculations (medium)
+### 598: Wastewater math calculations (medium)
 
 On a day with equal influent and final effluent flows, a plant measures BOD5 concentrations of 216 mg/L in the raw influent, 135 mg/L after primary clarification, and 27 mg/L in the final effluent. What is the overall plant BOD5 removal efficiency?
 
-- **A.** 12.5 percent
-- **B.** 87.5 percent
+- **A.** 80.0 percent
+- **B.** 12.5 percent
 - **C.** 37.5 percent
-- **D.** 80.0 percent
+- **D.** 87.5 percent
 
-**Answer: B. 87.5 percent**
+**Answer: D. 87.5 percent**
 
 Subtract final effluent BOD5 from raw influent BOD5, divide by raw influent BOD5, and multiply by 100. Substitute the stated values: (216-27) ÷ 216 × 100 = 87.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 424: Wastewater math calculations (hard)
+### 599: Wastewater math calculations (hard)
 
 An aeration basin receives 1.80 MGD with a BOD5 concentration of 160 mg/L. The basin holds 0.72 million gal, its MLSS is 2,600 mg/L, and MLVSS is 75 percent of MLSS. Using 8.34 to convert the load and inventory to pounds, what is the basin's F/M ratio?
 
-- **A.** 0.082 lb BOD5/(lb MLVSS-day)
+- **A.** 0.205 lb BOD5/(lb MLVSS-day)
 - **B.** 0.154 lb BOD5/(lb MLVSS-day)
 - **C.** 0.615 lb BOD5/(lb MLVSS-day)
-- **D.** 0.205 lb BOD5/(lb MLVSS-day)
+- **D.** 0.082 lb BOD5/(lb MLVSS-day)
 
-**Answer: D. 0.205 lb BOD5/(lb MLVSS-day)**
+**Answer: A. 0.205 lb BOD5/(lb MLVSS-day)**
 
 Divide the incoming daily BOD5 load by the MLVSS inventory, using the volatile fraction to convert MLSS to MLVSS. Substitute the stated values: (1.80 × 160 × 8.34) ÷ (0.72 × 2600 × (75 ÷ 100) × 8.34) = 0.205 lb BOD5/(lb MLVSS-day). Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 425: Wastewater math calculations (hard)
+### 600: Wastewater math calculations (hard)
 
 For an MCRT calculation based on solids under aeration, a plant has 0.80 million gal of aeration volume at 3,000 mg/L MLSS. It wastes 0.045 MGD of sludge at 7,500 mg/L TSS, and the final effluent is 2.20 MGD at 18 mg/L TSS. Using 8.34 to convert solids quantities to pounds, what is the MCRT?
 
-- **A.** 6.36 days
-- **B.** 7.11 days
-- **C.** 13.75 days
-- **D.** 60.61 days
+- **A.** 60.61 days
+- **B.** 6.36 days
+- **C.** 7.11 days
+- **D.** 13.75 days
 
-**Answer: A. 6.36 days**
+**Answer: B. 6.36 days**
 
 Divide the aeration basin solids inventory by the sum of the daily solids losses in waste sludge and final effluent. Substitute the stated values: (0.80 × 3000 × 8.34) ÷ ((0.045 × 7500+2.20 × 18) × 8.34) = 6.36 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 426: Sampling and wastewater analysis calculations (medium)
+### 601: Sampling and wastewater analysis calculations (medium)
 
 A 50 mL sample leaves 1.5 mg of dried residue on a filter. What is the total suspended solids concentration?
 
-- **A.** 40 mg/L
-- **B.** 30 mg/L
+- **A.** 50 mg/L
+- **B.** 40 mg/L
 - **C.** 20 mg/L
-- **D.** 50 mg/L
+- **D.** 30 mg/L
 
-**Answer: B. 30 mg/L**
+**Answer: D. 30 mg/L**
 
 TSS (mg/L) = residue (mg) × 1000 ÷ sample volume (mL). Substitute the stated values: 1.5  ×  1000  ÷  50 = 30 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 427: Sampling and wastewater analysis calculations (medium)
+### 602: Sampling and wastewater analysis calculations (medium)
 
 A BOD bottle shows dissolved oxygen fall from 8.0 mg/L to 2.0 mg/L with a dilution factor of 30. What is the BOD?
 
-- **A.** 240 mg/L
+- **A.** 200 mg/L
 - **B.** 120 mg/L
 - **C.** 180 mg/L
-- **D.** 200 mg/L
+- **D.** 240 mg/L
 
 **Answer: C. 180 mg/L**
 
 BOD (mg/L) = (initial DO − final DO) × dilution factor. Substitute the stated values: (8.0 - 2.0)  ×  30 = 180 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 428: Sampling and wastewater analysis calculations (easy)
+### 603: Sampling and wastewater analysis calculations (easy)
 
 A dissolved oxygen test reads 7.8 mg/L at the start and 3.2 mg/L at the end. What is the oxygen depletion?
 
 - **A.** 6.0 mg/L
-- **B.** 3.0 mg/L
+- **B.** 4.6 mg/L
 - **C.** 5.0 mg/L
-- **D.** 4.6 mg/L
+- **D.** 3.0 mg/L
 
-**Answer: D. 4.6 mg/L**
+**Answer: B. 4.6 mg/L**
 
 DO depletion (mg/L) = initial DO − final DO. Substitute the stated values: 7.8 - 3.2 = 4.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 429: Sampling and wastewater analysis calculations (medium)
+### 604: Sampling and wastewater analysis calculations (medium)
 
 A BOD test uses 5 mL of sample in a 300 mL bottle. What is the dilution factor?
 
-- **A.** 30 to 1
-- **B.** 60 to 1
+- **A.** 60 to 1
+- **B.** 30 to 1
 - **C.** 50 to 1
 - **D.** 100 to 1
 
-**Answer: B. 60 to 1**
+**Answer: A. 60 to 1**
 
 Dilution factor = total bottle volume (mL) ÷ sample volume (mL). Substitute the stated values: 300  ÷  5 = 60 to 1. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 430: Sampling and wastewater analysis calculations (hard)
+### 605: Sampling and wastewater analysis calculations (hard)
 
 An alkalinity titration uses 8 mL of 0.02 N acid on a 100 mL sample. What is the alkalinity as calcium carbonate?
 
-- **A.** 60 mg/L as CaCO3
-- **B.** 100 mg/L as CaCO3
-- **C.** 80 mg/L as CaCO3
-- **D.** 120 mg/L as CaCO3
+- **A.** 100 mg/L as CaCO3
+- **B.** 60 mg/L as CaCO3
+- **C.** 120 mg/L as CaCO3
+- **D.** 80 mg/L as CaCO3
 
-**Answer: C. 80 mg/L as CaCO3**
+**Answer: D. 80 mg/L as CaCO3**
 
 Alkalinity (mg/L as CaCO3) = mL titrant × normality × 50,000 ÷ sample volume (mL). Substitute the stated values: 8  ×  0.02  ×  50000  ÷  100 = 80 mg/L as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 431: Sampling and wastewater analysis calculations (medium)
+### 606: Sampling and wastewater analysis calculations (medium)
 
 Two duplicate TSS results read 32 mg/L and 28 mg/L, averaging 30 mg/L. What is the percent difference from the average?
 
-- **A.** 20.0 percent
-- **B.** 15.0 percent
-- **C.** 10.0 percent
-- **D.** 13.3 percent
+- **A.** 10.0 percent
+- **B.** 20.0 percent
+- **C.** 13.3 percent
+- **D.** 15.0 percent
 
-**Answer: D. 13.3 percent**
+**Answer: C. 13.3 percent**
 
 Percent difference (%) = (higher − lower) ÷ average × 100. Substitute the stated values: (32 - 28)  ÷  30  ×  100 = 13.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 432: Sampling and wastewater analysis calculations (easy)
+### 607: Sampling and wastewater analysis calculations (easy)
 
 A sample is measured at 20 degrees Celsius. What is that temperature in degrees Fahrenheit?
 
 - **A.** 68 degrees F
-- **B.** 60 degrees F
-- **C.** 70 degrees F
+- **B.** 70 degrees F
+- **C.** 60 degrees F
 - **D.** 72 degrees F
 
 **Answer: A. 68 degrees F**
 
 Fahrenheit = Celsius × 9 ÷ 5 + 32. Substitute the stated values: 20  ×  9  ÷  5 + 32 = 68 degrees F. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 433: Sampling and wastewater analysis calculations (medium)
+### 608: Sampling and wastewater analysis calculations (medium)
 
 An effluent at 2.0 MGD carries 15 mg/L of a parameter. What mass is discharged per day?
 
-- **A.** 200.0 pounds per day
-- **B.** 350.0 pounds per day
-- **C.** 300.0 pounds per day
-- **D.** 250.2 pounds per day
+- **A.** 300.0 pounds per day
+- **B.** 250.2 pounds per day
+- **C.** 350.0 pounds per day
+- **D.** 200.0 pounds per day
 
-**Answer: D. 250.2 pounds per day**
+**Answer: B. 250.2 pounds per day**
 
 Mass (lb/day) = flow (MGD) × concentration (mg/L) × 8.34. Substitute the stated values: 2.0  ×  15  ×  8.34 = 250.2 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 434: Preliminary and primary treatment calculations (medium)
+### 609: Preliminary and primary treatment calculations (medium)
 
 A primary clarifier holds 150,000 gallons and receives a flow of 1,800,000 gallons per day. What is the detention time?
 
-- **A.** 2.0 hours
-- **B.** 2.5 hours
-- **C.** 1.5 hours
-- **D.** 3.0 hours
+- **A.** 3.0 hours
+- **B.** 1.5 hours
+- **C.** 2.0 hours
+- **D.** 2.5 hours
 
-**Answer: A. 2.0 hours**
+**Answer: C. 2.0 hours**
 
 Detention time (hr) = tank volume (gal) × 24 ÷ flow (gpd). Substitute the stated values: 150000  ×  24  ÷  1800000 = 2.0 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 435: Preliminary and primary treatment calculations (medium)
+### 610: Preliminary and primary treatment calculations (medium)
 
 A clarifier has a surface area of 2,000 square feet and treats 2,000,000 gallons per day. What is the surface overflow rate?
 
-- **A.** 1,500 gpd/sq ft
-- **B.** 1,000 gpd/sq ft
-- **C.** 1,200 gpd/sq ft
-- **D.** 800 gpd/sq ft
+- **A.** 1,200 gpd/sq ft
+- **B.** 1,500 gpd/sq ft
+- **C.** 800 gpd/sq ft
+- **D.** 1,000 gpd/sq ft
 
-**Answer: B. 1,000 gpd/sq ft**
+**Answer: D. 1,000 gpd/sq ft**
 
 Surface overflow rate (gpd/sq ft) = flow (gpd) ÷ surface area (sq ft). Substitute the stated values: 2000000  ÷  2000 = 1,000 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 436: Preliminary and primary treatment calculations (medium)
+### 611: Preliminary and primary treatment calculations (medium)
 
 A clarifier passes 1,500,000 gallons per day over 180 feet of effluent weir. What is the weir overflow rate?
 
-- **A.** 6,000 gpd/ft
-- **B.** 10,000 gpd/ft
-- **C.** 8,333 gpd/ft
-- **D.** 12,500 gpd/ft
+- **A.** 8,333 gpd/ft
+- **B.** 6,000 gpd/ft
+- **C.** 12,500 gpd/ft
+- **D.** 10,000 gpd/ft
 
-**Answer: C. 8,333 gpd/ft**
+**Answer: A. 8,333 gpd/ft**
 
 Weir overflow rate (gpd/ft) = flow (gpd) ÷ weir length (ft). Substitute the stated values: 1500000  ÷  180 = 8,333 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 437: Preliminary and primary treatment calculations (medium)
+### 612: Preliminary and primary treatment calculations (medium)
 
 A rectangular primary clarifier measures 80 ft long, 20 ft wide, and 10 ft deep. What is its volume in gallons?
 
-- **A.** 119,680 gallons
-- **B.** 100,000 gallons
+- **A.** 150,000 gallons
+- **B.** 119,680 gallons
 - **C.** 130,000 gallons
-- **D.** 150,000 gallons
+- **D.** 100,000 gallons
 
-**Answer: A. 119,680 gallons**
+**Answer: B. 119,680 gallons**
 
 Volume (gal) = length (ft) × width (ft) × depth (ft) × 7.48. Substitute the stated values: 80  ×  20  ×  10  ×  7.48 = 119,680 gallons. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 438: Preliminary and primary treatment calculations (medium)
+### 613: Preliminary and primary treatment calculations (medium)
 
 Influent BOD is 220 mg/L and primary effluent BOD is 150 mg/L. What is the BOD removal efficiency?
 
 - **A.** 45.5 percent
-- **B.** 40.0 percent
-- **C.** 25.0 percent
-- **D.** 31.8 percent
+- **B.** 25.0 percent
+- **C.** 31.8 percent
+- **D.** 40.0 percent
 
-**Answer: D. 31.8 percent**
+**Answer: C. 31.8 percent**
 
 Removal efficiency (%) = (influent − effluent) ÷ influent × 100. Substitute the stated values: (220 - 150)  ÷  220  ×  100 = 31.8 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 439: Preliminary and primary treatment calculations (medium)
+### 614: Preliminary and primary treatment calculations (medium)
 
 A grit channel carries 4.0 cubic feet per second through a cross-sectional area of 5.0 square feet. What is the flow velocity?
 
-- **A.** 1.0 ft/sec
-- **B.** 1.2 ft/sec
-- **C.** 0.8 ft/sec
-- **D.** 0.5 ft/sec
+- **A.** 0.8 ft/sec
+- **B.** 0.5 ft/sec
+- **C.** 1.2 ft/sec
+- **D.** 1.0 ft/sec
 
-**Answer: C. 0.8 ft/sec**
+**Answer: A. 0.8 ft/sec**
 
 Velocity (ft/sec) = flow (cfs) ÷ cross-sectional area (sq ft). Substitute the stated values: 4.0  ÷  5.0 = 0.8 ft/sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 440: Stabilization ponds calculations (medium)
+### 615: Stabilization ponds calculations (medium)
 
 A stabilization pond holds 15,000,000 gallons and discharges 500,000 gallons per day. What is the detention time?
 
 - **A.** 20 days
-- **B.** 30 days
+- **B.** 40 days
 - **C.** 50 days
-- **D.** 40 days
+- **D.** 30 days
 
-**Answer: B. 30 days**
+**Answer: D. 30 days**
 
 Detention time (days) = pond volume (gal) ÷ flow (gpd). Substitute the stated values: 15000000  ÷  500000 = 30 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 441: Stabilization ponds calculations (medium)
+### 616: Stabilization ponds calculations (medium)
 
 A pond surface covers 10 acres and receives 250 lb/day of BOD. What is the organic loading rate?
 
-- **A.** 50 lb BOD/acre/day
-- **B.** 35 lb BOD/acre/day
-- **C.** 15 lb BOD/acre/day
-- **D.** 25 lb BOD/acre/day
+- **A.** 15 lb BOD/acre/day
+- **B.** 25 lb BOD/acre/day
+- **C.** 35 lb BOD/acre/day
+- **D.** 50 lb BOD/acre/day
 
-**Answer: D. 25 lb BOD/acre/day**
+**Answer: B. 25 lb BOD/acre/day**
 
 Organic loading (lb BOD/acre/day) = BOD load (lb/day) ÷ surface area (acres). Substitute the stated values: 250  ÷  10 = 25 lb BOD/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 442: Stabilization ponds calculations (medium)
+### 617: Stabilization ponds calculations (medium)
 
 A pond surface measures 217,800 square feet. What is its area in acres?
 
-- **A.** 5.0 acres
-- **B.** 10.0 acres
-- **C.** 7.5 acres
-- **D.** 2.5 acres
+- **A.** 2.5 acres
+- **B.** 7.5 acres
+- **C.** 5.0 acres
+- **D.** 10.0 acres
 
-**Answer: A. 5.0 acres**
+**Answer: C. 5.0 acres**
 
 Area (acres) = area (sq ft) ÷ 43,560. Substitute the stated values: 217800  ÷  43560 = 5.0 acres. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 443: Stabilization ponds calculations (hard)
+### 618: Stabilization ponds calculations (hard)
 
 A pond covers 217,800 square feet with an average depth of 5 feet. What is its volume in gallons?
 
-- **A.** 6,000,000 gallons
-- **B.** 8,145,720 gallons
-- **C.** 10,000,000 gallons
-- **D.** 9,000,000 gallons
+- **A.** 9,000,000 gallons
+- **B.** 10,000,000 gallons
+- **C.** 6,000,000 gallons
+- **D.** 8,145,720 gallons
 
-**Answer: B. 8,145,720 gallons**
+**Answer: D. 8,145,720 gallons**
 
 Volume (gal) = area (sq ft) × depth (ft) × 7.48. Substitute the stated values: 217800  ×  5  ×  7.48 = 8,145,720 gallons. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 444: Trickling filters calculations (medium)
+### 619: Trickling filters calculations (medium)
 
 A trickling filter has a surface area of 2,500 square feet and receives 1,250,000 gallons per day. What is the hydraulic loading rate?
 
-- **A.** 600 gpd/sq ft
-- **B.** 750 gpd/sq ft
-- **C.** 500 gpd/sq ft
+- **A.** 500 gpd/sq ft
+- **B.** 600 gpd/sq ft
+- **C.** 750 gpd/sq ft
 - **D.** 400 gpd/sq ft
 
-**Answer: C. 500 gpd/sq ft**
+**Answer: A. 500 gpd/sq ft**
 
 Hydraulic loading (gpd/sq ft) = flow (gpd) ÷ surface area (sq ft). Substitute the stated values: 1250000  ÷  2500 = 500 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 445: Trickling filters calculations (medium)
+### 620: Trickling filters calculations (medium)
 
 A trickling filter with 15,000 cubic feet of media receives 900 lb/day of BOD. What is the organic loading rate?
 
-- **A.** 90 lb BOD/1000 cu ft
-- **B.** 75 lb BOD/1000 cu ft
-- **C.** 60 lb BOD/1000 cu ft
-- **D.** 45 lb BOD/1000 cu ft
+- **A.** 45 lb BOD/1000 cu ft
+- **B.** 60 lb BOD/1000 cu ft
+- **C.** 75 lb BOD/1000 cu ft
+- **D.** 90 lb BOD/1000 cu ft
 
-**Answer: C. 60 lb BOD/1000 cu ft**
+**Answer: B. 60 lb BOD/1000 cu ft**
 
 Organic loading (lb BOD/1000 cu ft) = BOD load (lb/day) ÷ (media volume in thousands of cu ft). Substitute the stated values: 900  ÷  (15000  ÷  1000) = 60 lb BOD/1000 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 446: Trickling filters calculations (medium)
+### 621: Trickling filters calculations (medium)
 
 A trickling filter recirculates 1.8 MGD while receiving an influent of 1.2 MGD. What is the recirculation ratio?
 
-- **A.** 1.0 to 1
-- **B.** 2.5 to 1
+- **A.** 2.5 to 1
+- **B.** 1.5 to 1
 - **C.** 2.0 to 1
-- **D.** 1.5 to 1
+- **D.** 1.0 to 1
 
-**Answer: D. 1.5 to 1**
+**Answer: B. 1.5 to 1**
 
 Recirculation ratio = recirculated flow (MGD) ÷ influent flow (MGD). Substitute the stated values: 1.8  ÷  1.2 = 1.5 to 1. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 447: Trickling filters calculations (medium)
+### 622: Trickling filters calculations (medium)
 
 A rotating biological contactor has 250,000 square feet of media and treats 500,000 gallons per day. What is the hydraulic loading rate?
 
-- **A.** 4.0 gpd/sq ft
-- **B.** 2.0 gpd/sq ft
+- **A.** 2.0 gpd/sq ft
+- **B.** 3.0 gpd/sq ft
 - **C.** 1.0 gpd/sq ft
-- **D.** 3.0 gpd/sq ft
+- **D.** 4.0 gpd/sq ft
 
-**Answer: B. 2.0 gpd/sq ft**
+**Answer: A. 2.0 gpd/sq ft**
 
 Hydraulic loading (gpd/sq ft) = flow (gpd) ÷ media area (sq ft). Substitute the stated values: 500000  ÷  250000 = 2.0 gpd/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 448: Activated sludge calculations (medium)
+### 623: Activated sludge calculations (medium)
 
 An aeration system receives a BOD load of 2,500 lb/day and holds 10,000 lb of MLVSS. What is the food-to-microorganism ratio?
 
-- **A.** 0.25 lb BOD/lb MLVSS
-- **B.** 0.40 lb BOD/lb MLVSS
-- **C.** 0.50 lb BOD/lb MLVSS
+- **A.** 0.40 lb BOD/lb MLVSS
+- **B.** 0.50 lb BOD/lb MLVSS
+- **C.** 0.25 lb BOD/lb MLVSS
 - **D.** 0.10 lb BOD/lb MLVSS
 
-**Answer: A. 0.25 lb BOD/lb MLVSS**
+**Answer: C. 0.25 lb BOD/lb MLVSS**
 
 F/M ratio = BOD load (lb/day) ÷ MLVSS under aeration (lb). Substitute the stated values: 2500  ÷  10000 = 0.25 lb BOD/lb MLVSS. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 449: Activated sludge calculations (medium)
+### 624: Activated sludge calculations (medium)
 
 A system holds 25,000 lb of MLSS and loses 2,500 lb/day as waste sludge plus 300 lb/day in the effluent. What is the mean cell residence time?
 
@@ -5841,46 +8116,46 @@ A system holds 25,000 lb of MLSS and loses 2,500 lb/day as waste sludge plus 300
 
 MCRT (days) = solids inventory (lb) ÷ total solids leaving (lb/day). Substitute the stated values: 25000  ÷  (2500 + 300) = 8.9 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 450: Activated sludge calculations (medium)
+### 625: Activated sludge calculations (medium)
 
 A settleometer shows 280 mL/L after 30 minutes and the MLSS is 2,800 mg/L. What is the sludge volume index?
 
 - **A.** 150 mL/g
-- **B.** 100 mL/g
-- **C.** 120 mL/g
+- **B.** 120 mL/g
+- **C.** 100 mL/g
 - **D.** 80 mL/g
 
-**Answer: B. 100 mL/g**
+**Answer: C. 100 mL/g**
 
 SVI (mL/g) = settled volume (mL/L) × 1000 ÷ MLSS (mg/L). Substitute the stated values: 280  ×  1000  ÷  2800 = 100 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 451: Activated sludge calculations (hard)
+### 626: Activated sludge calculations (hard)
 
 A 30-minute settling test gives 250 mL/L. Using the settling ratio, what return sludge ratio does this suggest?
 
-- **A.** 0.33 to 1
-- **B.** 0.50 to 1
-- **C.** 0.40 to 1
-- **D.** 0.25 to 1
+- **A.** 0.50 to 1
+- **B.** 0.40 to 1
+- **C.** 0.25 to 1
+- **D.** 0.33 to 1
 
-**Answer: A. 0.33 to 1**
+**Answer: D. 0.33 to 1**
 
 Return ratio = settled volume ÷ (1000 − settled volume). Substitute the stated values: 250  ÷  (1000 - 250) = 0.33 to 1. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 452: Activated sludge calculations (medium)
+### 627: Activated sludge calculations (medium)
 
 An aeration basin holds 1.2 million gallons at an MLSS of 2,500 mg/L. What mass of solids is under aeration?
 
 - **A.** 20,000 pounds
-- **B.** 22,500 pounds
-- **C.** 25,020 pounds
+- **B.** 25,020 pounds
+- **C.** 22,500 pounds
 - **D.** 30,000 pounds
 
-**Answer: C. 25,020 pounds**
+**Answer: B. 25,020 pounds**
 
 Solids (lb) = volume (MG) × concentration (mg/L) × 8.34. Substitute the stated values: 1.2  ×  2500  ×  8.34 = 25,020 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 453: Activated sludge calculations (medium)
+### 628: Activated sludge calculations (medium)
 
 Dissolved oxygen in a mixed liquor sample falls from 8.2 mg/L to 2.2 mg/L over 10 minutes. What is the oxygen uptake rate?
 
@@ -5893,462 +8168,462 @@ Dissolved oxygen in a mixed liquor sample falls from 8.2 mg/L to 2.2 mg/L over 1
 
 Uptake rate (mg/L/min) = DO drop (mg/L) ÷ time (min). Substitute the stated values: (8.2 - 2.2)  ÷  10 = 0.60 mg/L/min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 454: Activated sludge calculations (medium)
+### 629: Activated sludge calculations (medium)
 
 An aeration basin holds 300,000 gallons and the plant flow is 2,000,000 gallons per day. What is the aeration detention time?
 
-- **A.** 4.8 hours
-- **B.** 6.0 hours
-- **C.** 3.6 hours
-- **D.** 2.4 hours
+- **A.** 6.0 hours
+- **B.** 4.8 hours
+- **C.** 2.4 hours
+- **D.** 3.6 hours
 
-**Answer: C. 3.6 hours**
+**Answer: D. 3.6 hours**
 
 Detention time (hr) = basin volume (gal) × 24 ÷ flow (gpd). Substitute the stated values: 300000  ×  24  ÷  2000000 = 3.6 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 455: Activated sludge calculations (medium)
+### 630: Activated sludge calculations (medium)
 
 A system holds 24,000 lb of MLSS and adds 3,000 lb/day of new suspended solids. What is the sludge age?
 
-- **A.** 6.0 days
+- **A.** 10.0 days
 - **B.** 8.0 days
-- **C.** 10.0 days
-- **D.** 12.0 days
+- **C.** 12.0 days
+- **D.** 6.0 days
 
 **Answer: B. 8.0 days**
 
 Sludge age (days) = solids inventory (lb) ÷ solids added (lb/day). Substitute the stated values: 24000  ÷  3000 = 8.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 456: Activated sludge calculations (medium)
+### 631: Activated sludge calculations (medium)
 
 A waste line pumps 0.05 MGD of sludge at a concentration of 6,000 mg/L. What mass of solids is wasted per day?
 
-- **A.** 2,250 pounds per day
+- **A.** 2,502 pounds per day
 - **B.** 2,000 pounds per day
 - **C.** 3,000 pounds per day
-- **D.** 2,502 pounds per day
+- **D.** 2,250 pounds per day
 
-**Answer: D. 2,502 pounds per day**
+**Answer: A. 2,502 pounds per day**
 
 Solids wasted (lb/day) = flow (MGD) × concentration (mg/L) × 8.34. Substitute the stated values: 0.05  ×  6000  ×  8.34 = 2,502 pounds per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 457: Activated sludge calculations (medium)
+### 632: Activated sludge calculations (medium)
 
 A plant treats 2.5 MGD with an influent BOD of 180 mg/L. What is the BOD loading to the plant?
 
 - **A.** 3,500 pounds per day
-- **B.** 4,000 pounds per day
+- **B.** 3,000 pounds per day
 - **C.** 3,753 pounds per day
-- **D.** 3,000 pounds per day
+- **D.** 4,000 pounds per day
 
 **Answer: C. 3,753 pounds per day**
 
 BOD load (lb/day) = flow (MGD) × BOD (mg/L) × 8.34. Substitute the stated values: 2.5  ×  180  ×  8.34 = 3,753 pounds per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 458: Activated sludge calculations (hard)
+### 633: Activated sludge calculations (hard)
 
 An aeration basin of 160,000 cubic feet receives 3,000 lb/day of BOD. What is the volumetric BOD loading?
 
-- **A.** 15.0 lb BOD/1000 cu ft
+- **A.** 18.8 lb BOD/1000 cu ft
 - **B.** 25.0 lb BOD/1000 cu ft
 - **C.** 22.5 lb BOD/1000 cu ft
-- **D.** 18.8 lb BOD/1000 cu ft
+- **D.** 15.0 lb BOD/1000 cu ft
 
-**Answer: D. 18.8 lb BOD/1000 cu ft**
+**Answer: A. 18.8 lb BOD/1000 cu ft**
 
 Volumetric loading (lb BOD/1000 cu ft) = BOD load (lb/day) ÷ (volume in thousands of cu ft). Substitute the stated values: 3000  ÷  (160000  ÷  1000) = 18.8 lb BOD/1000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 459: Activated sludge calculations (hard)
+### 634: Activated sludge calculations (hard)
 
 A secondary clarifier of 1,200 square feet receives plant flow of 2.0 MGD plus return flow of 1.0 MGD at an MLSS of 2,500 mg/L. What is the solids loading rate?
 
-- **A.** 52.1 lb/day/sq ft
-- **B.** 60.0 lb/day/sq ft
-- **C.** 75.0 lb/day/sq ft
-- **D.** 40.0 lb/day/sq ft
+- **A.** 40.0 lb/day/sq ft
+- **B.** 75.0 lb/day/sq ft
+- **C.** 60.0 lb/day/sq ft
+- **D.** 52.1 lb/day/sq ft
 
-**Answer: A. 52.1 lb/day/sq ft**
+**Answer: D. 52.1 lb/day/sq ft**
 
 Solids loading (lb/day/sq ft) = (plant + return flow, MGD) × MLSS (mg/L) × 8.34 ÷ area (sq ft). Substitute the stated values: (2.0 + 1.0)  ×  2500  ×  8.34  ÷  1200 = 52.1 lb/day/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 460: Activated sludge calculations (easy)
+### 635: Activated sludge calculations (easy)
 
 A return activated sludge pump moves 1.0 million gallons per day. What is that rate in gallons per minute?
 
-- **A.** 500 gpm
+- **A.** 1,000 gpm
 - **B.** 694 gpm
-- **C.** 800 gpm
-- **D.** 1,000 gpm
+- **C.** 500 gpm
+- **D.** 800 gpm
 
 **Answer: B. 694 gpm**
 
 Flow (gpm) = flow (MGD) × 1,000,000 ÷ 1440. Substitute the stated values: 1.0  ×  1000000  ÷  1440 = 694 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 461: Activated sludge calculations (medium)
+### 636: Activated sludge calculations (medium)
 
 An MLSS of 25,000 lb is 78 percent volatile. What mass of MLVSS is present?
 
-- **A.** 17,000 pounds
-- **B.** 19,500 pounds
-- **C.** 21,000 pounds
-- **D.** 23,000 pounds
+- **A.** 23,000 pounds
+- **B.** 17,000 pounds
+- **C.** 19,500 pounds
+- **D.** 21,000 pounds
 
-**Answer: B. 19,500 pounds**
+**Answer: C. 19,500 pounds**
 
 MLVSS (lb) = MLSS (lb) × volatile fraction. Substitute the stated values: 25000  ×  0.78 = 19,500 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 462: Process control calculations (hard)
+### 637: Process control calculations (hard)
 
 A system holds 24,000 lb of solids, loses 250 lb/day in the effluent, and the operator targets a 10-day MCRT. About how much should be wasted per day?
 
-- **A.** 2,400 pounds per day
-- **B.** 2,600 pounds per day
-- **C.** 2,150 pounds per day
-- **D.** 1,800 pounds per day
+- **A.** 1,800 pounds per day
+- **B.** 2,400 pounds per day
+- **C.** 2,600 pounds per day
+- **D.** 2,150 pounds per day
 
-**Answer: C. 2,150 pounds per day**
+**Answer: D. 2,150 pounds per day**
 
 Waste solids (lb/day) = inventory ÷ target MCRT − effluent solids (lb/day). Substitute the stated values: 24000  ÷  10 - 250 = 2,150 pounds per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 463: Process control calculations (medium)
+### 638: Process control calculations (medium)
 
 An operator keeps the return sludge flow at 0.6 times the plant flow of 2.4 MGD. What return flow does that require?
 
-- **A.** 1.44 MGD
-- **B.** 1.00 MGD
-- **C.** 2.00 MGD
+- **A.** 2.00 MGD
+- **B.** 1.44 MGD
+- **C.** 1.00 MGD
 - **D.** 1.80 MGD
 
-**Answer: A. 1.44 MGD**
+**Answer: B. 1.44 MGD**
 
 Return flow (MGD) = plant flow (MGD) × return ratio. Substitute the stated values: 2.4  ×  0.6 = 1.44 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 464: Process control calculations (hard)
+### 639: Process control calculations (hard)
 
 An operator must waste 2,000 lb of solids per day from sludge at 6,000 mg/L. About what volume must be wasted?
 
-- **A.** 45,000 gallons per day
-- **B.** 50,000 gallons per day
+- **A.** 39,968 gallons per day
+- **B.** 45,000 gallons per day
 - **C.** 30,000 gallons per day
-- **D.** 39,968 gallons per day
+- **D.** 50,000 gallons per day
 
-**Answer: D. 39,968 gallons per day**
+**Answer: A. 39,968 gallons per day**
 
 Volume (gpd) = solids to waste (lb/day) ÷ (concentration in mg/L × 8.34) × 1,000,000. Substitute the stated values: 2000  ÷  (6000  ×  8.34)  ×  1000000 = 39,968 gallons per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 465: Process control calculations (medium)
+### 640: Process control calculations (medium)
 
 An operator increases the wasting rate from 2,000 lb/day to 2,400 lb/day. What is the percent increase?
 
 - **A.** 25.0 percent
-- **B.** 20.0 percent
-- **C.** 10.0 percent
+- **B.** 10.0 percent
+- **C.** 20.0 percent
 - **D.** 15.0 percent
 
-**Answer: B. 20.0 percent**
+**Answer: C. 20.0 percent**
 
 Percent increase (%) = (new − old) ÷ old × 100. Substitute the stated values: (2400 - 2000)  ÷  2000  ×  100 = 20.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 466: Process control calculations (medium)
+### 641: Process control calculations (medium)
 
 An operator targets an 8-day MCRT while total solids leave at 2,800 lb/day. What solids inventory supports that target?
 
-- **A.** 25,000 pounds
-- **B.** 30,000 pounds
-- **C.** 18,000 pounds
-- **D.** 22,400 pounds
+- **A.** 18,000 pounds
+- **B.** 22,400 pounds
+- **C.** 30,000 pounds
+- **D.** 25,000 pounds
 
-**Answer: D. 22,400 pounds**
+**Answer: B. 22,400 pounds**
 
 Inventory (lb) = target MCRT (days) × total solids leaving (lb/day). Substitute the stated values: 8  ×  2800 = 22,400 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 467: Process control calculations (medium)
+### 642: Process control calculations (medium)
 
 An operator wants a 6-hour aeration detention time at a flow of 3.0 MGD. What aeration volume is needed?
 
-- **A.** 0.50 MG
-- **B.** 1.00 MG
-- **C.** 0.75 MG
+- **A.** 0.75 MG
+- **B.** 0.50 MG
+- **C.** 1.00 MG
 - **D.** 1.25 MG
 
-**Answer: C. 0.75 MG**
+**Answer: A. 0.75 MG**
 
 Volume (MG) = flow (MGD) × detention time (hr) ÷ 24. Substitute the stated values: 3.0  ×  6  ÷  24 = 0.75 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 468: Process control calculations (hard)
+### 643: Process control calculations (hard)
 
 A plant treats 2.0 MGD at 150 mg/L BOD and holds 0.8 MG of mixed liquor at 2,500 mg/L MLVSS. What is the current F/M ratio?
 
-- **A.** 0.15 lb BOD/lb MLVSS
+- **A.** 0.25 lb BOD/lb MLVSS
 - **B.** 0.10 lb BOD/lb MLVSS
-- **C.** 0.20 lb BOD/lb MLVSS
-- **D.** 0.25 lb BOD/lb MLVSS
+- **C.** 0.15 lb BOD/lb MLVSS
+- **D.** 0.20 lb BOD/lb MLVSS
 
-**Answer: A. 0.15 lb BOD/lb MLVSS**
+**Answer: C. 0.15 lb BOD/lb MLVSS**
 
 F/M ratio = BOD load (lb/day) ÷ MLVSS (lb). Substitute the stated values: (2.0  ×  150  ×  8.34)  ÷  (0.8  ×  2500  ×  8.34) = 0.15 lb BOD/lb MLVSS. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 469: Process control calculations (medium)
+### 644: Process control calculations (medium)
 
 A settleometer reads 240 mL/L after 30 minutes with an MLSS of 3,000 mg/L. What is the sludge volume index?
 
-- **A.** 80 mL/g
-- **B.** 120 mL/g
-- **C.** 60 mL/g
-- **D.** 100 mL/g
+- **A.** 60 mL/g
+- **B.** 100 mL/g
+- **C.** 120 mL/g
+- **D.** 80 mL/g
 
-**Answer: A. 80 mL/g**
+**Answer: D. 80 mL/g**
 
 SVI (mL/g) = settled volume (mL/L) × 1000 ÷ MLSS (mg/L). Substitute the stated values: 240  ×  1000  ÷  3000 = 80 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 470: Process control calculations (hard)
+### 645: Process control calculations (hard)
 
 An operator estimates return sludge concentration from a sludge volume index of 100. What concentration does that estimate give?
 
-- **A.** 15,000 mg/L
-- **B.** 10,000 mg/L
-- **C.** 8,000 mg/L
-- **D.** 12,000 mg/L
+- **A.** 10,000 mg/L
+- **B.** 15,000 mg/L
+- **C.** 12,000 mg/L
+- **D.** 8,000 mg/L
 
-**Answer: B. 10,000 mg/L**
+**Answer: A. 10,000 mg/L**
 
 Estimated RAS concentration (mg/L) = 1,000,000 ÷ SVI. Substitute the stated values: 1000000  ÷  100 = 10,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 471: Process control calculations (medium)
+### 646: Process control calculations (medium)
 
 An aeration basin holds 0.9 MG and the plant flow is 3.0 MGD. What is the hydraulic retention time?
 
-- **A.** 9.6 hours
-- **B.** 8.0 hours
-- **C.** 6.0 hours
+- **A.** 8.0 hours
+- **B.** 6.0 hours
+- **C.** 9.6 hours
 - **D.** 7.2 hours
 
 **Answer: D. 7.2 hours**
 
 Retention time (hr) = volume (MG) × 24 ÷ flow (MGD). Substitute the stated values: 0.9  ×  24  ÷  3.0 = 7.2 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 472: Process control calculations (hard)
+### 647: Process control calculations (hard)
 
 A 1,500-square-foot clarifier receives 2.0 MGD of plant flow and 1.2 MGD of return flow at 3,000 mg/L MLSS. What is the solids loading rate?
 
-- **A.** 40.0 lb/day/sq ft
-- **B.** 60.0 lb/day/sq ft
-- **C.** 53.4 lb/day/sq ft
-- **D.** 75.0 lb/day/sq ft
+- **A.** 75.0 lb/day/sq ft
+- **B.** 53.4 lb/day/sq ft
+- **C.** 40.0 lb/day/sq ft
+- **D.** 60.0 lb/day/sq ft
 
-**Answer: C. 53.4 lb/day/sq ft**
+**Answer: B. 53.4 lb/day/sq ft**
 
 Solids loading (lb/day/sq ft) = (plant + return flow, MGD) × MLSS (mg/L) × 8.34 ÷ area (sq ft). Substitute the stated values: (2.0 + 1.2)  ×  3000  ×  8.34  ÷  1500 = 53.4 lb/day/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 473: Process control calculations (easy)
+### 648: Process control calculations (easy)
 
 A plant is running 2.4 MGD against a design flow of 3.2 MGD. What percent of design flow is in use?
 
 - **A.** 90.0 percent
-- **B.** 60.0 percent
-- **C.** 80.0 percent
-- **D.** 75.0 percent
+- **B.** 80.0 percent
+- **C.** 75.0 percent
+- **D.** 60.0 percent
 
-**Answer: D. 75.0 percent**
+**Answer: C. 75.0 percent**
 
 Percent of design (%) = current flow ÷ design flow × 100. Substitute the stated values: 2.4  ÷  3.2  ×  100 = 75.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 474: Disinfection calculations (medium)
+### 649: Disinfection calculations (medium)
 
 A plant treats 2.5 MGD and applies a chlorine dose of 8 mg/L. What is the chlorine feed rate?
 
 - **A.** 200.0 pounds per day
-- **B.** 166.8 pounds per day
-- **C.** 120.0 pounds per day
+- **B.** 120.0 pounds per day
+- **C.** 166.8 pounds per day
 - **D.** 250.0 pounds per day
 
-**Answer: B. 166.8 pounds per day**
+**Answer: C. 166.8 pounds per day**
 
 Chlorine feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 2.5  ×  8  ×  8.34 = 166.8 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 475: Disinfection calculations (easy)
+### 650: Disinfection calculations (easy)
 
 A chlorine dose of 10 mg/L leaves a residual of 0.6 mg/L. What is the chlorine demand?
 
 - **A.** 9.4 mg/L
 - **B.** 11.0 mg/L
-- **C.** 10.6 mg/L
-- **D.** 8.0 mg/L
+- **C.** 8.0 mg/L
+- **D.** 10.6 mg/L
 
 **Answer: A. 9.4 mg/L**
 
 Chlorine demand (mg/L) = dose (mg/L) − residual (mg/L). Substitute the stated values: 10 - 0.6 = 9.4 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 476: Disinfection calculations (medium)
+### 651: Disinfection calculations (medium)
 
 A contact tank holds a residual of 1.2 mg/L for 45 minutes. What is the CT value?
 
 - **A.** 75 mg/L-min
-- **B.** 60 mg/L-min
-- **C.** 54 mg/L-min
-- **D.** 40 mg/L-min
+- **B.** 40 mg/L-min
+- **C.** 60 mg/L-min
+- **D.** 54 mg/L-min
 
-**Answer: C. 54 mg/L-min**
+**Answer: D. 54 mg/L-min**
 
 CT value = residual (mg/L) × contact time (min). Substitute the stated values: 1.2  ×  45 = 54 mg/L-min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 477: Disinfection calculations (medium)
+### 652: Disinfection calculations (medium)
 
 A chlorine contact tank holds 50,000 gallons and the flow is 2,000,000 gallons per day. What is the contact time?
 
-- **A.** 48 minutes
+- **A.** 24 minutes
 - **B.** 36 minutes
-- **C.** 60 minutes
-- **D.** 24 minutes
+- **C.** 48 minutes
+- **D.** 60 minutes
 
 **Answer: B. 36 minutes**
 
 Contact time (min) = tank volume (gal) ÷ flow (gpd) × 1440. Substitute the stated values: 50000  ÷  2000000  ×  1440 = 36 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 478: Disinfection calculations (hard)
+### 653: Disinfection calculations (hard)
 
 A plant must feed the equivalent of 100 lb/day of chlorine using a hypochlorite that is 65 percent available chlorine. How many pounds of product are needed?
 
-- **A.** 200.0 pounds per day
-- **B.** 180.0 pounds per day
-- **C.** 120.0 pounds per day
-- **D.** 153.8 pounds per day
-
-**Answer: D. 153.8 pounds per day**
-
-Product (lb/day) = chlorine required (lb/day) ÷ available chlorine fraction. Substitute the stated values: 100  ÷  0.65 = 153.8 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 479: Disinfection calculations (medium)
-
-A plant treats 1.5 MGD and applies a sulfur dioxide dose of 5 mg/L for dechlorination. What is the sulfur dioxide feed rate?
-
-- **A.** 75.0 pounds per day
-- **B.** 90.0 pounds per day
-- **C.** 62.6 pounds per day
-- **D.** 50.0 pounds per day
-
-**Answer: C. 62.6 pounds per day**
-
-Feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 1.5  ×  5  ×  8.34 = 62.6 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 480: Disinfection calculations (easy)
-
-A chlorine dose of 9.0 mg/L meets a chlorine demand of 7.5 mg/L. What residual remains?
-
-- **A.** 1.5 mg/L
-- **B.** 2.0 mg/L
-- **C.** 2.5 mg/L
-- **D.** 1.0 mg/L
-
-**Answer: A. 1.5 mg/L**
-
-Residual (mg/L) = dose (mg/L) − demand (mg/L). Substitute the stated values: 9 - 7.5 = 1.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 481: Disinfection calculations (medium)
-
-A plant treats 3.0 MGD and applies a chlorine dose of 6 mg/L. What chlorine feed rate is required?
-
-- **A.** 150.1 pounds per day
+- **A.** 153.8 pounds per day
 - **B.** 200.0 pounds per day
 - **C.** 120.0 pounds per day
 - **D.** 180.0 pounds per day
 
-**Answer: A. 150.1 pounds per day**
+**Answer: A. 153.8 pounds per day**
+
+Product (lb/day) = chlorine required (lb/day) ÷ available chlorine fraction. Substitute the stated values: 100  ÷  0.65 = 153.8 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 654: Disinfection calculations (medium)
+
+A plant treats 1.5 MGD and applies a sulfur dioxide dose of 5 mg/L for dechlorination. What is the sulfur dioxide feed rate?
+
+- **A.** 50.0 pounds per day
+- **B.** 90.0 pounds per day
+- **C.** 75.0 pounds per day
+- **D.** 62.6 pounds per day
+
+**Answer: D. 62.6 pounds per day**
+
+Feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 1.5  ×  5  ×  8.34 = 62.6 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 655: Disinfection calculations (easy)
+
+A chlorine dose of 9.0 mg/L meets a chlorine demand of 7.5 mg/L. What residual remains?
+
+- **A.** 2.0 mg/L
+- **B.** 1.0 mg/L
+- **C.** 1.5 mg/L
+- **D.** 2.5 mg/L
+
+**Answer: C. 1.5 mg/L**
+
+Residual (mg/L) = dose (mg/L) − demand (mg/L). Substitute the stated values: 9 - 7.5 = 1.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 656: Disinfection calculations (medium)
+
+A plant treats 3.0 MGD and applies a chlorine dose of 6 mg/L. What chlorine feed rate is required?
+
+- **A.** 120.0 pounds per day
+- **B.** 150.1 pounds per day
+- **C.** 200.0 pounds per day
+- **D.** 180.0 pounds per day
+
+**Answer: B. 150.1 pounds per day**
 
 Chlorine feed (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 3.0  ×  6  ×  8.34 = 150.1 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 482: Anaerobic sludge digestion calculations (medium)
+### 657: Anaerobic sludge digestion calculations (medium)
 
 A sludge pump moves 0.04 MGD at a concentration of 50,000 mg/L. What mass of solids is pumped per day?
 
 - **A.** 20,000 pounds per day
-- **B.** 12,000 pounds per day
-- **C.** 16,680 pounds per day
-- **D.** 25,000 pounds per day
+- **B.** 16,680 pounds per day
+- **C.** 25,000 pounds per day
+- **D.** 12,000 pounds per day
 
-**Answer: C. 16,680 pounds per day**
+**Answer: B. 16,680 pounds per day**
 
 Solids (lb/day) = flow (MGD) × concentration (mg/L) × 8.34. Substitute the stated values: 0.04  ×  50000  ×  8.34 = 16,680 pounds per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 483: Anaerobic sludge digestion calculations (medium)
+### 658: Anaerobic sludge digestion calculations (medium)
 
 A 12,000-mg sample of wet sludge yields 480 mg of dry solids. What is the percent solids?
 
-- **A.** 6.0 percent
+- **A.** 3.0 percent
 - **B.** 5.0 percent
-- **C.** 3.0 percent
-- **D.** 4.0 percent
+- **C.** 4.0 percent
+- **D.** 6.0 percent
 
-**Answer: D. 4.0 percent**
+**Answer: C. 4.0 percent**
 
 Percent solids (%) = dry solids ÷ wet sludge × 100. Substitute the stated values: 480  ÷  12000  ×  100 = 4.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 484: Anaerobic sludge digestion calculations (medium)
+### 659: Anaerobic sludge digestion calculations (medium)
 
 A digester reduces volatile solids from 6,000 lb/day to 2,800 lb/day. What is the volatile solids reduction?
 
-- **A.** 45.0 percent
-- **B.** 53.3 percent
-- **C.** 60.0 percent
-- **D.** 65.0 percent
+- **A.** 60.0 percent
+- **B.** 65.0 percent
+- **C.** 45.0 percent
+- **D.** 53.3 percent
 
-**Answer: B. 53.3 percent**
+**Answer: D. 53.3 percent**
 
 VS reduction (%) = (in − out) ÷ in × 100. Substitute the stated values: (6000 - 2800)  ÷  6000  ×  100 = 53.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 485: Anaerobic sludge digestion calculations (hard)
+### 660: Anaerobic sludge digestion calculations (hard)
 
 A digester of 40,000 cubic feet receives 4,000 lb/day of volatile solids. What is the volatile solids loading rate?
 
-- **A.** 0.20 lb VS/cu ft/day
+- **A.** 0.10 lb VS/cu ft/day
 - **B.** 0.05 lb VS/cu ft/day
-- **C.** 0.10 lb VS/cu ft/day
-- **D.** 0.15 lb VS/cu ft/day
+- **C.** 0.15 lb VS/cu ft/day
+- **D.** 0.20 lb VS/cu ft/day
 
-**Answer: C. 0.10 lb VS/cu ft/day**
+**Answer: A. 0.10 lb VS/cu ft/day**
 
 VS loading (lb VS/cu ft/day) = VS load (lb/day) ÷ digester volume (cu ft). Substitute the stated values: 4000  ÷  40000 = 0.10 lb VS/cu ft/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 486: Anaerobic sludge digestion calculations (medium)
+### 661: Anaerobic sludge digestion calculations (medium)
 
 A digester holds 500,000 gallons and receives 25,000 gallons per day of sludge. What is the detention time?
 
-- **A.** 20 days
-- **B.** 15 days
-- **C.** 30 days
+- **A.** 30 days
+- **B.** 20 days
+- **C.** 15 days
 - **D.** 25 days
 
-**Answer: A. 20 days**
+**Answer: B. 20 days**
 
 Detention time (days) = digester volume (gal) ÷ flow (gpd). Substitute the stated values: 500000  ÷  25000 = 20 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 487: Anaerobic sludge digestion calculations (medium)
+### 662: Anaerobic sludge digestion calculations (medium)
 
 A clarifier removes 160 mg/L of TSS from a flow of 2.0 MGD. What mass of solids is produced per day?
 
-- **A.** 2,000.0 pounds per day
-- **B.** 2,668.8 pounds per day
+- **A.** 2,668.8 pounds per day
+- **B.** 3,500.0 pounds per day
 - **C.** 3,000.0 pounds per day
-- **D.** 3,500.0 pounds per day
+- **D.** 2,000.0 pounds per day
 
-**Answer: B. 2,668.8 pounds per day**
+**Answer: A. 2,668.8 pounds per day**
 
 Solids produced (lb/day) = flow (MGD) × TSS removed (mg/L) × 8.34. Substitute the stated values: 2.0  ×  160  ×  8.34 = 2,668.8 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 488: Anaerobic sludge digestion calculations (medium)
+### 663: Anaerobic sludge digestion calculations (medium)
 
 A digester destroys 1,500 lb/day of volatile solids and produces about 15 cubic feet of gas per pound destroyed. What is the daily gas production?
 
-- **A.** 20,000 cubic feet per day
-- **B.** 30,000 cubic feet per day
-- **C.** 15,000 cubic feet per day
-- **D.** 22,500 cubic feet per day
+- **A.** 15,000 cubic feet per day
+- **B.** 20,000 cubic feet per day
+- **C.** 22,500 cubic feet per day
+- **D.** 30,000 cubic feet per day
 
-**Answer: D. 22,500 cubic feet per day**
+**Answer: C. 22,500 cubic feet per day**
 
 Gas (cu ft/day) = volatile solids destroyed (lb/day) × 15. Substitute the stated values: 1500  ×  15 = 22,500 cubic feet per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 489: Anaerobic sludge digestion calculations (hard)
+### 664: Anaerobic sludge digestion calculations (hard)
 
 A digester sample shows 180 mg/L volatile acids and 2,400 mg/L alkalinity. What is the volatile acids to alkalinity ratio?
 
@@ -6361,145 +8636,1120 @@ A digester sample shows 180 mg/L volatile acids and 2,400 mg/L alkalinity. What 
 
 Ratio = volatile acids (mg/L) ÷ alkalinity (mg/L). Substitute the stated values: 180  ÷  2400 = 0.075 to 1. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 490: Sludge handling and tertiary treatment calculations (medium)
+### 665: Sludge handling and tertiary treatment calculations (medium)
 
 A belt press uses 40 lb/day of polymer to dewater 5 dry tons of solids per day. What is the polymer dose?
 
-- **A.** 8.0 lb/ton
-- **B.** 6.0 lb/ton
-- **C.** 10.0 lb/ton
-- **D.** 12.0 lb/ton
+- **A.** 10.0 lb/ton
+- **B.** 8.0 lb/ton
+- **C.** 12.0 lb/ton
+- **D.** 6.0 lb/ton
 
-**Answer: A. 8.0 lb/ton**
+**Answer: B. 8.0 lb/ton**
 
 Polymer dose (lb/ton) = polymer used (lb/day) ÷ dry solids (tons/day). Substitute the stated values: 40  ÷  5 = 8.0 lb/ton. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 491: Sludge handling and tertiary treatment calculations (easy)
+### 666: Sludge handling and tertiary treatment calculations (easy)
 
 A cake sample is 22 percent solids. What is its percent moisture?
 
 - **A.** 72 percent
-- **B.** 78 percent
-- **C.** 82 percent
-- **D.** 88 percent
+- **B.** 82 percent
+- **C.** 88 percent
+- **D.** 78 percent
 
-**Answer: B. 78 percent**
+**Answer: D. 78 percent**
 
 Percent moisture (%) = 100 − percent solids. Substitute the stated values: 100 - 22 = 78 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 492: Sludge handling and tertiary treatment calculations (medium)
+### 667: Sludge handling and tertiary treatment calculations (medium)
 
 A digester holds 0.5 million gallons of sludge at a concentration of 18,000 mg/L. What mass of solids is in the digester?
 
-- **A.** 60,000 pounds
-- **B.** 80,000 pounds
-- **C.** 75,060 pounds
-- **D.** 90,000 pounds
+- **A.** 75,060 pounds
+- **B.** 60,000 pounds
+- **C.** 90,000 pounds
+- **D.** 80,000 pounds
 
-**Answer: C. 75,060 pounds**
+**Answer: A. 75,060 pounds**
 
 Solids (lb) = volume (MG) × concentration (mg/L) × 8.34. Substitute the stated values: 0.5  ×  18000  ×  8.34 = 75,060 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 493: Wastewater math calculations (medium)
+### 668: Wastewater math calculations (medium)
 
 A circular tank is 70 feet in diameter. What is its surface area?
 
-- **A.** 3,846.5 square feet
+- **A.** 4,500.0 square feet
 - **B.** 5,000.0 square feet
-- **C.** 3,000.0 square feet
-- **D.** 4,500.0 square feet
+- **C.** 3,846.5 square feet
+- **D.** 3,000.0 square feet
 
-**Answer: A. 3,846.5 square feet**
+**Answer: C. 3,846.5 square feet**
 
 Area (sq ft) = 0.785 × diameter (ft) × diameter (ft). Substitute the stated values: 0.785  ×  70  ×  70 = 3,846.5 square feet. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 494: Wastewater math calculations (hard)
+### 669: Wastewater math calculations (hard)
 
 A circular tank is 60 feet in diameter with a water depth of 20 feet. What is its volume in gallons?
 
-- **A.** 350,000 gallons
-- **B.** 422,770 gallons
-- **C.** 450,000 gallons
-- **D.** 500,000 gallons
+- **A.** 450,000 gallons
+- **B.** 350,000 gallons
+- **C.** 500,000 gallons
+- **D.** 422,770 gallons
 
-**Answer: B. 422,770 gallons**
+**Answer: D. 422,770 gallons**
 
 Volume (gal) = 0.785 × diameter × diameter × depth (ft) × 7.48. Substitute the stated values: 0.785  ×  60  ×  60  ×  20  ×  7.48 = 422,770 gallons. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 495: Wastewater math calculations (easy)
+### 670: Wastewater math calculations (easy)
 
 A plant averages 3.2 million gallons per day. What is that flow in gallons per minute?
 
 - **A.** 2,500 gpm
-- **B.** 2,000 gpm
-- **C.** 2,222 gpm
-- **D.** 2,400 gpm
+- **B.** 2,222 gpm
+- **C.** 2,400 gpm
+- **D.** 2,000 gpm
 
-**Answer: C. 2,222 gpm**
+**Answer: B. 2,222 gpm**
 
 Flow (gpm) = flow (MGD) × 1,000,000 ÷ 1440. Substitute the stated values: 3.2  ×  1000000  ÷  1440 = 2,222 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 496: Wastewater math calculations (medium)
+### 671: Wastewater math calculations (medium)
 
 A channel carries 4.5 cubic feet per second. Using 0.646, what is that flow in million gallons per day?
 
-- **A.** 3.50 MGD
-- **B.** 2.00 MGD
-- **C.** 4.00 MGD
-- **D.** 2.91 MGD
+- **A.** 4.00 MGD
+- **B.** 3.50 MGD
+- **C.** 2.91 MGD
+- **D.** 2.00 MGD
 
-**Answer: D. 2.91 MGD**
+**Answer: C. 2.91 MGD**
 
 Flow (MGD) = flow (cfs) × 0.646. Substitute the stated values: 4.5  ×  0.646 = 2.91 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 497: Wastewater math calculations (medium)
+### 672: Wastewater math calculations (medium)
 
 A tank holds 0.5 million gallons and the flow is 2.0 MGD. What is the detention time?
 
-- **A.** 12.0 hours
+- **A.** 6.0 hours
 - **B.** 4.0 hours
-- **C.** 8.0 hours
-- **D.** 6.0 hours
+- **C.** 12.0 hours
+- **D.** 8.0 hours
 
-**Answer: D. 6.0 hours**
+**Answer: A. 6.0 hours**
 
 Detention time (hr) = volume (MG) × 24 ÷ flow (MGD). Substitute the stated values: 0.5  ×  24  ÷  2.0 = 6.0 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 498: Wastewater math calculations (medium)
+### 673: Wastewater math calculations (medium)
 
 A plant treats 2.5 MGD and removes 20 mg/L of a parameter. What mass is removed per day?
 
-- **A.** 350.0 pounds per day
-- **B.** 450.0 pounds per day
-- **C.** 417.0 pounds per day
-- **D.** 500.0 pounds per day
+- **A.** 450.0 pounds per day
+- **B.** 350.0 pounds per day
+- **C.** 500.0 pounds per day
+- **D.** 417.0 pounds per day
 
-**Answer: C. 417.0 pounds per day**
+**Answer: D. 417.0 pounds per day**
 
 Mass (lb/day) = flow (MGD) × concentration (mg/L) × 8.34. Substitute the stated values: 2.5  ×  20  ×  8.34 = 417.0 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 499: Wastewater math calculations (medium)
+### 674: Wastewater math calculations (medium)
 
 A process lowers a parameter from 18 mg/L to 3 mg/L. What is the percent reduction?
 
-- **A.** 80.0 percent
+- **A.** 90.0 percent
 - **B.** 83.3 percent
-- **C.** 90.0 percent
+- **C.** 80.0 percent
 - **D.** 75.0 percent
 
 **Answer: B. 83.3 percent**
 
 Reduction (%) = (in − out) ÷ in × 100. Substitute the stated values: (18 - 3)  ÷  18  ×  100 = 83.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 500: Wastewater math calculations (easy)
+### 675: Wastewater math calculations (easy)
 
 A channel carries 3.0 cubic feet per second through a flow area of 2.5 square feet. What is the velocity?
 
 - **A.** 1.2 ft/sec
-- **B.** 1.5 ft/sec
-- **C.** 2.0 ft/sec
-- **D.** 1.0 ft/sec
+- **B.** 1.0 ft/sec
+- **C.** 1.5 ft/sec
+- **D.** 2.0 ft/sec
 
 **Answer: A. 1.2 ft/sec**
 
 Velocity (ft/sec) = flow (cfs) ÷ cross-sectional area (sq ft). Substitute the stated values: 3.0  ÷  2.5 = 1.2 ft/sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 676: Activated sludge calculations (medium)
+
+An aeration basin receives 2 MGD at BOD5 of 160 mg/L. It holds 0.8 MG at 2200 mg/L MLVSS. What is the F/M ratio?
+
+- **A.** 0.273 lb BOD5/lb MLVSS/day
+- **B.** 0.145 lb BOD5/lb MLVSS/day
+- **C.** 0.182 lb BOD5/lb MLVSS/day
+- **D.** 0.218 lb BOD5/lb MLVSS/day
+
+**Answer: C. 0.182 lb BOD5/lb MLVSS/day**
+
+F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34). Substitute the stated values: (2 × 160 × 8.34) ÷ (2200 × 0.8 × 8.34) = 0.182 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 677: Activated sludge calculations (medium)
+
+An aeration basin receives 3 MGD at BOD5 of 200 mg/L. It holds 1.1 MG at 2600 mg/L MLVSS. What is the F/M ratio?
+
+- **A.** 0.252 lb BOD5/lb MLVSS/day
+- **B.** 0.315 lb BOD5/lb MLVSS/day
+- **C.** 0.168 lb BOD5/lb MLVSS/day
+- **D.** 0.210 lb BOD5/lb MLVSS/day
+
+**Answer: D. 0.210 lb BOD5/lb MLVSS/day**
+
+F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34). Substitute the stated values: (3 × 200 × 8.34) ÷ (2600 × 1.1 × 8.34) = 0.210 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 678: Activated sludge calculations (medium)
+
+An aeration basin receives 1.5 MGD at BOD5 of 140 mg/L. It holds 0.6 MG at 2000 mg/L MLVSS. What is the F/M ratio?
+
+- **A.** 0.140 lb BOD5/lb MLVSS/day
+- **B.** 0.175 lb BOD5/lb MLVSS/day
+- **C.** 0.262 lb BOD5/lb MLVSS/day
+- **D.** 0.210 lb BOD5/lb MLVSS/day
+
+**Answer: B. 0.175 lb BOD5/lb MLVSS/day**
+
+F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34). Substitute the stated values: (1.5 × 140 × 8.34) ÷ (2000 × 0.6 × 8.34) = 0.175 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 679: Activated sludge calculations (medium)
+
+A 1-L mixed liquor sample settles to 280 mL in 30 minutes at 2600 mg/L MLSS. What is the SVI?
+
+- **A.** 161.5 mL/g
+- **B.** 129.2 mL/g
+- **C.** 107.7 mL/g
+- **D.** 86.2 mL/g
+
+**Answer: C. 107.7 mL/g**
+
+SVI = settled volume x 1000 / MLSS. Substitute the stated values: 280 × 1000 ÷ 2600 = 107.7 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 680: Activated sludge calculations (medium)
+
+A 1-L mixed liquor sample settles to 340 mL in 30 minutes at 3000 mg/L MLSS. What is the SVI?
+
+- **A.** 113.3 mL/g
+- **B.** 136.0 mL/g
+- **C.** 170.0 mL/g
+- **D.** 90.7 mL/g
+
+**Answer: A. 113.3 mL/g**
+
+SVI = settled volume x 1000 / MLSS. Substitute the stated values: 340 × 1000 ÷ 3000 = 113.3 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 681: Activated sludge calculations (medium)
+
+A 1-L mixed liquor sample settles to 220 mL in 30 minutes at 2400 mg/L MLSS. What is the SVI?
+
+- **A.** 91.7 mL/g
+- **B.** 73.3 mL/g
+- **C.** 137.5 mL/g
+- **D.** 110.0 mL/g
+
+**Answer: A. 91.7 mL/g**
+
+SVI = settled volume x 1000 / MLSS. Substitute the stated values: 220 × 1000 ÷ 2400 = 91.7 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 682: Activated sludge calculations (medium)
+
+An operator wastes 0.05 MGD at 8000 mg/L suspended solids. How many pounds of dry solids are wasted per day?
+
+- **A.** 2,669 lb/day
+- **B.** 4,003 lb/day
+- **C.** 3,336 lb/day
+- **D.** 5,004 lb/day
+
+**Answer: C. 3,336 lb/day**
+
+Pounds per day = flow x concentration x 8.34. Substitute the stated values: 0.05 × 8000 × 8.34 = 3,336 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 683: Activated sludge calculations (medium)
+
+An operator wastes 0.038 MGD at 7500 mg/L suspended solids. How many pounds of dry solids are wasted per day?
+
+- **A.** 3,565 lb/day
+- **B.** 2,377 lb/day
+- **C.** 1,902 lb/day
+- **D.** 2,852 lb/day
+
+**Answer: B. 2,377 lb/day**
+
+Pounds per day = flow x concentration x 8.34. Substitute the stated values: 0.038 × 7500 × 8.34 = 2,377 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 684: Activated sludge calculations (medium)
+
+A system holds 1 MG at 3000 mg/L MLSS, wastes 0.06 MGD at 8200 mg/L, and discharges 2.5 MGD at 14 mg/L TSS. What is the MCRT using basin solids?
+
+- **A.** 8.54 days
+- **B.** 6.83 days
+- **C.** 4.55 days
+- **D.** 5.69 days
+
+**Answer: D. 5.69 days**
+
+MCRT = basin solids / (waste solids + effluent solids) per day. Substitute the stated values: (1 × 3000 × 8.34) ÷ (0.06 × 8200 × 8.34+2.5 × 14 × 8.34) = 5.69 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 685: Activated sludge calculations (medium)
+
+A system holds 1.2 MG at 3200 mg/L MLSS, wastes 0.055 MGD at 8600 mg/L, and discharges 3 MGD at 12 mg/L TSS. What is the MCRT using basin solids?
+
+- **A.** 7.54 days
+- **B.** 9.05 days
+- **C.** 6.04 days
+- **D.** 11.32 days
+
+**Answer: A. 7.54 days**
+
+MCRT = basin solids / (waste solids + effluent solids) per day. Substitute the stated values: (1.2 × 3200 × 8.34) ÷ (0.055 × 8600 × 8.34+3 × 12 × 8.34) = 7.54 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 686: Activated sludge calculations (medium)
+
+An aeration basin holds 1.0 MG and receives 2.0 MGD. What is the hydraulic detention time in hours? Use volume (MG) / flow (MGD) x 24.
+
+- **A.** 9.6 hr
+- **B.** 14.4 hr
+- **C.** 12.0 hr
+- **D.** 18.0 hr
+
+**Answer: C. 12.0 hr**
+
+Detention time = volume / flow x 24. Substitute the stated values: 1.0 ÷ 2.0 × 24 = 12.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 687: Activated sludge calculations (medium)
+
+Mixed liquor is 3,000 mg/L MLSS and 2,400 mg/L MLVSS. What percent of the MLSS is volatile?
+
+- **A.** 64 percent
+- **B.** 120 percent
+- **C.** 96 percent
+- **D.** 80 percent
+
+**Answer: D. 80 percent**
+
+Percent volatile = MLVSS / MLSS x 100. Substitute the stated values: 2400 ÷ 3000 × 100 = 80 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 688: Activated sludge calculations (medium)
+
+Return sludge is 9,000 mg/L and MLSS is 3,000 mg/L with no wasting. What RAS flow balances a 3.0 MGD primary effluent clarifier? Use flow x MLSS / (RAS conc minus MLSS).
+
+- **A.** 2.25 MGD
+- **B.** 1.50 MGD
+- **C.** 1.80 MGD
+- **D.** 1.20 MGD
+
+**Answer: B. 1.50 MGD**
+
+RAS = flow x MLSS / (RAS concentration - MLSS). Substitute the stated values: 3.0 × 3000 ÷ (9000-3000) = 1.50 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 689: Activated sludge calculations (medium)
+
+An aeration basin is 1.1 MG at 3,100 mg/L MLSS. How many pounds of solids are under aeration? Use MG x mg/L x 8.34.
+
+- **A.** 42,659 lb
+- **B.** 34,127 lb
+- **C.** 28,439 lb
+- **D.** 22,752 lb
+
+**Answer: C. 28,439 lb**
+
+Pounds = MG x mg/L x 8.34. Substitute the stated values: 1.1 × 3100 × 8.34 = 28,439 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 690: Process control calculations (medium)
+
+Influent BOD is 180 mg/L and effluent BOD is 20 mg/L. What is the percent BOD removal?
+
+- **A.** 106.7 percent
+- **B.** 133.3 percent
+- **C.** 71.1 percent
+- **D.** 88.9 percent
+
+**Answer: D. 88.9 percent**
+
+Percent removal = (in - out) / in x 100. Substitute the stated values: (180-20) ÷ 180 × 100 = 88.9 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 691: Process control calculations (medium)
+
+Influent BOD is 220 mg/L and effluent BOD is 15 mg/L. What is the percent BOD removal?
+
+- **A.** 93.2 percent
+- **B.** 111.8 percent
+- **C.** 74.5 percent
+- **D.** 139.8 percent
+
+**Answer: A. 93.2 percent**
+
+Percent removal = (in - out) / in x 100. Substitute the stated values: (220-15) ÷ 220 × 100 = 93.2 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 692: Process control calculations (medium)
+
+Influent BOD is 160 mg/L and effluent BOD is 25 mg/L. What is the percent BOD removal?
+
+- **A.** 126.6 percent
+- **B.** 84.4 percent
+- **C.** 67.5 percent
+- **D.** 101.3 percent
+
+**Answer: B. 84.4 percent**
+
+Percent removal = (in - out) / in x 100. Substitute the stated values: (160-25) ÷ 160 × 100 = 84.4 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 693: Process control calculations (medium)
+
+Influent TSS is 210 mg/L and effluent TSS is 18 mg/L. What is the percent TSS removal?
+
+- **A.** 137.1 percent
+- **B.** 91.4 percent
+- **C.** 109.7 percent
+- **D.** 73.1 percent
+
+**Answer: B. 91.4 percent**
+
+Percent removal = (in - out) / in x 100. Substitute the stated values: (210-18) ÷ 210 × 100 = 91.4 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 694: Process control calculations (medium)
+
+Influent TSS is 240 mg/L and effluent TSS is 22 mg/L. What is the percent TSS removal?
+
+- **A.** 90.8 percent
+- **B.** 72.7 percent
+- **C.** 109.0 percent
+- **D.** 136.3 percent
+
+**Answer: A. 90.8 percent**
+
+Percent removal = (in - out) / in x 100. Substitute the stated values: (240-22) ÷ 240 × 100 = 90.8 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 695: Process control calculations (medium)
+
+A plant treats 2.5 MGD with influent BOD of 150 mg/L. How many pounds of BOD per day enter? Use mg/L x MGD x 8.34.
+
+- **A.** 2,502 lb/day
+- **B.** 3,753 lb/day
+- **C.** 4,691 lb/day
+- **D.** 3,128 lb/day
+
+**Answer: D. 3,128 lb/day**
+
+Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 150 × 2.5 × 8.34 = 3,128 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 696: Process control calculations (medium)
+
+A plant treats 1.8 MGD with influent BOD of 180 mg/L. How many pounds of BOD per day enter? Use mg/L x MGD x 8.34.
+
+- **A.** 4,053 lb/day
+- **B.** 2,162 lb/day
+- **C.** 2,702 lb/day
+- **D.** 3,243 lb/day
+
+**Answer: C. 2,702 lb/day**
+
+Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 180 × 1.8 × 8.34 = 2,702 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 697: Process control calculations (medium)
+
+A basin solids inventory is 9,200 lb and total daily solids wasted plus lost is 1,500 lb. What is the sludge age in days? Use inventory / daily loss.
+
+- **A.** 9.20 days
+- **B.** 4.91 days
+- **C.** 7.36 days
+- **D.** 6.13 days
+
+**Answer: D. 6.13 days**
+
+Sludge age = inventory / daily solids loss. Substitute the stated values: 9200 ÷ 1500 = 6.13 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 698: Process control calculations (medium)
+
+Three MLSS results are 2,950, 3,050 and 3,000 mg/L. What is the average?
+
+- **A.** 3,600 mg/L
+- **B.** 3,000 mg/L
+- **C.** 9,000 mg/L
+- **D.** 2,400 mg/L
+
+**Answer: B. 3,000 mg/L**
+
+Average = sum / count. Substitute the stated values: (2950+3050+3000) ÷ 3 = 3,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 699: Process control calculations (medium)
+
+An aerator must supply 1,200 lb/day of oxygen at a transfer rate of 2.0 lb O2 per hp-hour. How many hp-hours per day are needed? Use pounds / rate.
+
+- **A.** 600 hp-hr/day
+- **B.** 720 hp-hr/day
+- **C.** 900 hp-hr/day
+- **D.** 480 hp-hr/day
+
+**Answer: A. 600 hp-hr/day**
+
+hp-hours = oxygen required / transfer rate. Substitute the stated values: 1200 ÷ 2.0 = 600 hp-hr/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 700: Process control calculations (medium)
+
+A clarifier is 60 ft in diameter and receives 2.0 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).
+
+- **A.** 849 gpd/sq ft
+- **B.** 566 gpd/sq ft
+- **C.** 708 gpd/sq ft
+- **D.** 1,062 gpd/sq ft
+
+**Answer: C. 708 gpd/sq ft**
+
+SOR = flow / (0.785 x d^2). Substitute the stated values: 2000000 ÷ (0.785 × 60 × 60) = 708 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 701: Process control calculations (medium)
+
+A pump runs 14 hours in a day. What percent of the day does it run? Use hours / 24 x 100.
+
+- **A.** 87.5 percent
+- **B.** 46.7 percent
+- **C.** 58.3 percent
+- **D.** 70.0 percent
+
+**Answer: C. 58.3 percent**
+
+Percent runtime = hours / 24 x 100. Substitute the stated values: 14 ÷ 24 × 100 = 58.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 702: Wastewater math calculations (medium)
+
+Convert 3.5 MGD to gallons per minute. Use 1,000,000 gal/MG and 1,440 min/day.
+
+- **A.** 3,646 gpm
+- **B.** 2,431 gpm
+- **C.** 1,944 gpm
+- **D.** 2,917 gpm
+
+**Answer: B. 2,431 gpm**
+
+gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 3.5 × 1000000 ÷ 1440 = 2,431 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 703: Wastewater math calculations (medium)
+
+How many gallons are in a tank of 1,500 cubic feet? Use 7.48 gallons per cubic foot.
+
+- **A.** 8,976 gal
+- **B.** 13,464 gal
+- **C.** 16,830 gal
+- **D.** 11,220 gal
+
+**Answer: D. 11,220 gal**
+
+Gallons = cubic feet x 7.48. Substitute the stated values: 1500 × 7.48 = 11,220 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 704: Wastewater math calculations (medium)
+
+A basin is 40 ft long, 20 ft wide and 12 ft deep. What is its volume in cubic feet?
+
+- **A.** 9,600 cu ft
+- **B.** 7,680 cu ft
+- **C.** 11,520 cu ft
+- **D.** 14,400 cu ft
+
+**Answer: A. 9,600 cu ft**
+
+Volume = L x W x D. Substitute the stated values: 40 × 20 × 12 = 9,600 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 705: Wastewater math calculations (medium)
+
+What pressure does 48 ft of water head produce? Use 0.433 psi per foot.
+
+- **A.** 24.94 psi
+- **B.** 16.63 psi
+- **C.** 31.18 psi
+- **D.** 20.78 psi
+
+**Answer: D. 20.78 psi**
+
+Pressure = head x 0.433. Substitute the stated values: 48 × 0.433 = 20.78 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 706: Wastewater math calculations (medium)
+
+A channel carries 1.8 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
+
+- **A.** 646 gpm
+- **B.** 808 gpm
+- **C.** 1,212 gpm
+- **D.** 969 gpm
+
+**Answer: B. 808 gpm**
+
+gpm = cfs x 448.8. Substitute the stated values: 1.8 × 448.8 = 808 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 707: Wastewater math calculations (medium)
+
+A flow is 900 gpm. What is this in MGD? Use gpm x 1,440 / 1,000,000.
+
+- **A.** 1.296 MGD
+- **B.** 1.555 MGD
+- **C.** 1.037 MGD
+- **D.** 1.944 MGD
+
+**Answer: A. 1.296 MGD**
+
+MGD = gpm x 1,440 / 1,000,000. Substitute the stated values: 900 × 1440 ÷ 1000000 = 1.296 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 708: Wastewater math calculations (medium)
+
+How many pounds are in 3.0 MG of water dosed at 10 mg/L? Use mg/L x MG x 8.34.
+
+- **A.** 300.2 lb
+- **B.** 375.3 lb
+- **C.** 250.2 lb
+- **D.** 200.2 lb
+
+**Answer: C. 250.2 lb**
+
+Pounds = mg/L x MG x 8.34. Substitute the stated values: 10 × 3.0 × 8.34 = 250.2 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 709: Wastewater math calculations (medium)
+
+A round tank is 30 ft across with 10 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.
+
+- **A.** 79,269 gal
+- **B.** 42,277 gal
+- **C.** 63,415 gal
+- **D.** 52,846 gal
+
+**Answer: D. 52,846 gal**
+
+Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 30 × 30 × 10 × 7.48 = 52,846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 710: Sampling and wastewater analysis calculations (medium)
+
+Three BOD results are 198, 202, 200 mg/L. What is the average?
+
+- **A.** 240.0 mg/L
+- **B.** 300.0 mg/L
+- **C.** 200.0 mg/L
+- **D.** 160.0 mg/L
+
+**Answer: C. 200.0 mg/L**
+
+Average = sum / count. Substitute the stated values: (198+202+200) ÷ 3 = 200.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 711: Sampling and wastewater analysis calculations (medium)
+
+Three BOD results are 185, 190, 187 mg/L. What is the average?
+
+- **A.** 187.3 mg/L
+- **B.** 281.0 mg/L
+- **C.** 224.8 mg/L
+- **D.** 149.9 mg/L
+
+**Answer: A. 187.3 mg/L**
+
+Average = sum / count. Substitute the stated values: (185+190+187) ÷ 3 = 187.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 712: Sampling and wastewater analysis calculations (medium)
+
+Three BOD results are 305, 295, 300 mg/L. What is the average?
+
+- **A.** 240.0 mg/L
+- **B.** 300.0 mg/L
+- **C.** 450.0 mg/L
+- **D.** 360.0 mg/L
+
+**Answer: B. 300.0 mg/L**
+
+Average = sum / count. Substitute the stated values: (305+295+300) ÷ 3 = 300.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 713: Sampling and wastewater analysis calculations (medium)
+
+A composite uses 50 mL aliquots taken 24 times. What total volume is collected? Use aliquot x count.
+
+- **A.** 74 mL
+- **B.** 1,440 mL
+- **C.** 960 mL
+- **D.** 1,200 mL
+
+**Answer: D. 1,200 mL**
+
+Total = aliquot x number of aliquots. Substitute the stated values: 50 × 24 = 1,200 mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 714: Sampling and wastewater analysis calculations (medium)
+
+A DO result is 6.4 mg/L at the start and 2.1 mg/L after 5 days (undiluted). What is the BOD? Use initial minus final DO.
+
+- **A.** 5.2 mg/L
+- **B.** 8.5 mg/L
+- **C.** 4.3 mg/L
+- **D.** 3.4 mg/L
+
+**Answer: C. 4.3 mg/L**
+
+BOD = initial DO - final DO. Substitute the stated values: 6.4-2.1 = 4.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 715: Sampling and wastewater analysis calculations (medium)
+
+A 300 mL BOD bottle uses 15 mL of sample. What is the dilution factor? Use bottle volume / sample volume.
+
+- **A.** 20 times
+- **B.** 16 times
+- **C.** 30 times
+- **D.** 24 times
+
+**Answer: A. 20 times**
+
+Dilution factor = bottle / sample. Substitute the stated values: 300 ÷ 15 = 20 times. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 716: Sampling and wastewater analysis calculations (medium)
+
+A sample weighs 0.0250 g of solids from 50 mL. What is the TSS in mg/L? Use grams x 1,000,000 / mL.
+
+- **A.** 400 mg/L
+- **B.** 500 mg/L
+- **C.** 600 mg/L
+- **D.** 750 mg/L
+
+**Answer: B. 500 mg/L**
+
+TSS = grams x 1,000,000 / mL. Substitute the stated values: 0.0250 × 1000000 ÷ 50 = 500 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 717: Sampling and wastewater analysis calculations (medium)
+
+An Imhoff cone shows 12 mL/L settleable solids in a 1-L sample. Over 2.0 MGD, how many gallons of settleable volume is that per day? Use mL/L as a fraction: (12/1000) x 2,000,000.
+
+- **A.** 36,000 gal/day
+- **B.** 28,800 gal/day
+- **C.** 19,200 gal/day
+- **D.** 24,000 gal/day
+
+**Answer: D. 24,000 gal/day**
+
+Volume = (mL/L / 1000) x daily gallons. Substitute the stated values: (12 ÷ 1000) × 2000000 = 24,000 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 718: Disinfection calculations (medium)
+
+A plant treats 2 MGD and doses chlorine at 8 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+
+- **A.** 200.2 lb/day
+- **B.** 133.4 lb/day
+- **C.** 160.1 lb/day
+- **D.** 106.8 lb/day
+
+**Answer: B. 133.4 lb/day**
+
+Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 8 × 2 × 8.34 = 133.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 719: Disinfection calculations (medium)
+
+A plant treats 3 MGD and doses chlorine at 6 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+
+- **A.** 120.1 lb/day
+- **B.** 225.2 lb/day
+- **C.** 150.1 lb/day
+- **D.** 180.1 lb/day
+
+**Answer: C. 150.1 lb/day**
+
+Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 6 × 3 × 8.34 = 150.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 720: Disinfection calculations (medium)
+
+A plant treats 1.5 MGD and doses chlorine at 10 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+
+- **A.** 125.1 lb/day
+- **B.** 150.1 lb/day
+- **C.** 100.1 lb/day
+- **D.** 187.6 lb/day
+
+**Answer: A. 125.1 lb/day**
+
+Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 10 × 1.5 × 8.34 = 125.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 721: Disinfection calculations (medium)
+
+A plant treats 4 MGD and doses chlorine at 5 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+
+- **A.** 250.2 lb/day
+- **B.** 166.8 lb/day
+- **C.** 200.2 lb/day
+- **D.** 133.4 lb/day
+
+**Answer: B. 166.8 lb/day**
+
+Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 5 × 4 × 8.34 = 166.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 722: Disinfection calculations (medium)
+
+A chlorine dose of 9 mg/L leaves a 2.5 mg/L residual. What is the chlorine demand?
+
+- **A.** 11.5 mg/L
+- **B.** 5.2 mg/L
+- **C.** 6.5 mg/L
+- **D.** 7.8 mg/L
+
+**Answer: C. 6.5 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 9-2.5 = 6.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 723: Disinfection calculations (medium)
+
+A chlorine dose of 12 mg/L leaves a 3 mg/L residual. What is the chlorine demand?
+
+- **A.** 7.2 mg/L
+- **B.** 15.0 mg/L
+- **C.** 10.8 mg/L
+- **D.** 9.0 mg/L
+
+**Answer: D. 9.0 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 12-3 = 9.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 724: Disinfection calculations (medium)
+
+A chlorine contact tank holds 0.05 MG and flow is 2.0 MGD. What is the contact time in minutes? Use volume / flow x 1,440.
+
+- **A.** 36.0 min
+- **B.** 54.0 min
+- **C.** 43.2 min
+- **D.** 28.8 min
+
+**Answer: A. 36.0 min**
+
+Contact time = volume / flow x 1,440. Substitute the stated values: 0.05 ÷ 2.0 × 1440 = 36.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 725: Disinfection calculations (medium)
+
+A plant doses 7 mg/L chlorine over 2.5 MGD using 12.5% hypochlorite (8.34 lb/gal). How many gallons of product per day? Use (mg/L x MGD x 8.34) / (8.34 x 0.125).
+
+- **A.** 210.00 gal/day
+- **B.** 112.00 gal/day
+- **C.** 140.00 gal/day
+- **D.** 168.00 gal/day
+
+**Answer: C. 140.00 gal/day**
+
+Gallons/day = pounds/day / (8.34 x strength). Substitute the stated values: 7 × 2.5 × 8.34 ÷ (8.34 × 0.125) = 140.00 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 726: Anaerobic sludge digestion calculations (medium)
+
+Raw sludge is 70% volatile solids and digested sludge is 30% volatile solids. Using the Van Kleeck relationship with these as decimals, what is the volatile solids reduction? Use (vin - vout) / (vin - vin*vout) with decimals.
+
+- **A.** 122.4 percent
+- **B.** 81.6 percent
+- **C.** 98.0 percent
+- **D.** 65.3 percent
+
+**Answer: B. 81.6 percent**
+
+VS reduction = (in - out) / (in - in x out). Substitute the stated values: (0.7-0.3) ÷ (0.7-0.7 × 0.3) × 100 = 81.6 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 727: Anaerobic sludge digestion calculations (medium)
+
+Raw sludge is 68% volatile solids and digested sludge is 34% volatile solids. Using the Van Kleeck relationship with these as decimals, what is the volatile solids reduction? Use (vin - vout) / (vin - vin*vout) with decimals.
+
+- **A.** 75.8 percent
+- **B.** 60.6 percent
+- **C.** 113.6 percent
+- **D.** 90.9 percent
+
+**Answer: A. 75.8 percent**
+
+VS reduction = (in - out) / (in - in x out). Substitute the stated values: (0.68-0.34) ÷ (0.68-0.68 × 0.34) × 100 = 75.8 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 728: Anaerobic sludge digestion calculations (medium)
+
+A digester receives 0.03 MGD of sludge at 5% total solids, 70% of which is volatile. How many pounds of volatile solids per day? Use MGD x (%TS/100) x 1,000,000 x 8.34 x VS fraction / 1,000,000... use flow x (ts/100 x 8.34 x 1,000,000) x vsfrac.
+
+- **A.** 7,006 lb/day
+- **B.** 13,136 lb/day
+- **C.** 10,508 lb/day
+- **D.** 8,757 lb/day
+
+**Answer: D. 8,757 lb/day**
+
+VS lb/day = MGD x %TS as decimal x 8.34 x 1,000,000 x VS fraction. Substitute the stated values: 0.03 × 0.05 × 8.34 × 1000000 × 0.7 = 8,757 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 729: Anaerobic sludge digestion calculations (medium)
+
+A digester receives 0.045 MGD of sludge at 4% total solids, 72% of which is volatile. How many pounds of volatile solids per day? Use MGD x (%TS/100) x 1,000,000 x 8.34 x VS fraction / 1,000,000... use flow x (ts/100 x 8.34 x 1,000,000) x vsfrac.
+
+- **A.** 8,647 lb/day
+- **B.** 16,213 lb/day
+- **C.** 12,970 lb/day
+- **D.** 10,809 lb/day
+
+**Answer: D. 10,809 lb/day**
+
+VS lb/day = MGD x %TS as decimal x 8.34 x 1,000,000 x VS fraction. Substitute the stated values: 0.045 × 0.04 × 8.34 × 1000000 × 0.72 = 10,809 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 730: Anaerobic sludge digestion calculations (medium)
+
+A digester is 50 ft in diameter and 25 ft deep. What is its volume in cubic feet? Use 0.785 x diameter squared x depth.
+
+- **A.** 49,063 cu ft
+- **B.** 58,875 cu ft
+- **C.** 39,250 cu ft
+- **D.** 73,594 cu ft
+
+**Answer: A. 49,063 cu ft**
+
+Volume = 0.785 x d^2 x depth. Substitute the stated values: 0.785 × 50 × 50 × 25 = 49,063 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 731: Anaerobic sludge digestion calculations (medium)
+
+A digester holds 150,000 gal and is fed 7,500 gal/day of sludge. What is the detention time in days? Use volume / daily feed.
+
+- **A.** 24 days
+- **B.** 16 days
+- **C.** 20 days
+- **D.** 30 days
+
+**Answer: C. 20 days**
+
+Detention time = volume / feed. Substitute the stated values: 150000 ÷ 7500 = 20 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 732: Anaerobic sludge digestion calculations (medium)
+
+Digester gas is produced at 12,000 cu ft/day from 800 lb of volatile solids destroyed. What is the gas yield? Use gas / VS destroyed.
+
+- **A.** 18.0 cu ft/lb
+- **B.** 15.0 cu ft/lb
+- **C.** 22.5 cu ft/lb
+- **D.** 12.0 cu ft/lb
+
+**Answer: B. 15.0 cu ft/lb**
+
+Gas yield = gas / VS destroyed. Substitute the stated values: 12000 ÷ 800 = 15.0 cu ft/lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 733: Anaerobic sludge digestion calculations (medium)
+
+A digester volatile solids loading is 9,000 lb/day in 15,000 cu ft. What is the loading rate? Use pounds / (volume / 1000).
+
+- **A.** 900 lb VS/1000 cu ft/day
+- **B.** 600 lb VS/1000 cu ft/day
+- **C.** 480 lb VS/1000 cu ft/day
+- **D.** 720 lb VS/1000 cu ft/day
+
+**Answer: B. 600 lb VS/1000 cu ft/day**
+
+Loading = pounds / (1000 cu ft). Substitute the stated values: 9000 ÷ (15000 ÷ 1000) = 600 lb VS/1000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 734: Preliminary and primary treatment calculations (medium)
+
+A primary clarifier 50 ft in diameter receives 2 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).
+
+- **A.** 1,529 gpd/sq ft
+- **B.** 815 gpd/sq ft
+- **C.** 1,223 gpd/sq ft
+- **D.** 1,019 gpd/sq ft
+
+**Answer: D. 1,019 gpd/sq ft**
+
+SOR = flow / (0.785 x d^2). Substitute the stated values: 2000000 ÷ (0.785 × 50 × 50) = 1,019 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 735: Preliminary and primary treatment calculations (medium)
+
+A primary clarifier 70 ft in diameter receives 3.5 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).
+
+- **A.** 910 gpd/sq ft
+- **B.** 728 gpd/sq ft
+- **C.** 1,365 gpd/sq ft
+- **D.** 1,092 gpd/sq ft
+
+**Answer: A. 910 gpd/sq ft**
+
+SOR = flow / (0.785 x d^2). Substitute the stated values: 3500000 ÷ (0.785 × 70 × 70) = 910 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 736: Preliminary and primary treatment calculations (medium)
+
+A primary clarifier is 60 ft across with 10 ft side water depth. What is the detention time at 2.5 MGD? Use volume (gal) / flow (gpd) x 24. Volume = 0.785 x d^2 x depth x 7.48.
+
+- **A.** 2.44 hr
+- **B.** 1.62 hr
+- **C.** 2.03 hr
+- **D.** 3.04 hr
+
+**Answer: C. 2.03 hr**
+
+Detention time = volume / flow x 24. Substitute the stated values: (0.785 × 60 × 60 × 10 × 7.48) ÷ 2500000 × 24 = 2.03 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 737: Preliminary and primary treatment calculations (medium)
+
+A weir is 180 ft long and the clarifier passes 2.0 MGD. What is the weir overflow rate? Use flow (gpd) / weir length.
+
+- **A.** 8,889 gpd/ft
+- **B.** 16,667 gpd/ft
+- **C.** 11,111 gpd/ft
+- **D.** 13,333 gpd/ft
+
+**Answer: C. 11,111 gpd/ft**
+
+Weir overflow rate = flow / weir length. Substitute the stated values: 2000000 ÷ 180 = 11,111 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 738: Preliminary and primary treatment calculations (medium)
+
+A grit channel removes 4.5 cu ft of grit per million gallons at 3.0 MGD. How many cubic feet of grit per day? Use rate x MGD.
+
+- **A.** 7.5 cu ft/day
+- **B.** 13.5 cu ft/day
+- **C.** 16.2 cu ft/day
+- **D.** 10.8 cu ft/day
+
+**Answer: B. 13.5 cu ft/day**
+
+Grit per day = rate x MGD. Substitute the stated values: 4.5 × 3.0 = 13.5 cu ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 739: Preliminary and primary treatment calculations (medium)
+
+Primary influent BOD is 200 mg/L and primary effluent is 130 mg/L. What is the percent BOD removal across the primary?
+
+- **A.** 53 percent
+- **B.** 28 percent
+- **C.** 42 percent
+- **D.** 35 percent
+
+**Answer: D. 35 percent**
+
+Percent removal = (in - out) / in x 100. Substitute the stated values: (200-130) ÷ 200 × 100 = 35 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 740: Trickling filters calculations (medium)
+
+A trickling filter receives 1,000 lb BOD/day in 20,000 cu ft of media. What is the organic loading? Use pounds / (volume / 1000).
+
+- **A.** 50 lb BOD/1000 cu ft/day
+- **B.** 75 lb BOD/1000 cu ft/day
+- **C.** 40 lb BOD/1000 cu ft/day
+- **D.** 60 lb BOD/1000 cu ft/day
+
+**Answer: A. 50 lb BOD/1000 cu ft/day**
+
+Loading = pounds / (1000 cu ft). Substitute the stated values: 1000 ÷ (20000 ÷ 1000) = 50 lb BOD/1000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 741: Trickling filters calculations (medium)
+
+A trickling filter 80 ft in diameter receives 1.5 MGD (no recirculation). What is the hydraulic loading? Use flow (gpd) / (0.785 x d^2).
+
+- **A.** 239 gpd/sq ft
+- **B.** 358 gpd/sq ft
+- **C.** 448 gpd/sq ft
+- **D.** 299 gpd/sq ft
+
+**Answer: D. 299 gpd/sq ft**
+
+Hydraulic loading = flow / area. Substitute the stated values: 1500000 ÷ (0.785 × 80 × 80) = 299 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 742: Trickling filters calculations (medium)
+
+A filter gets 2.0 MGD forward flow and 2.0 MGD recirculation. What is the recirculation ratio? Use recirculated / forward.
+
+- **A.** 1.2 ratio
+- **B.** 1.0 ratio
+- **C.** 0.8 ratio
+- **D.** 4.0 ratio
+
+**Answer: B. 1.0 ratio**
+
+Recirculation ratio = recirculated flow / forward flow. Substitute the stated values: 2.0 ÷ 2.0 = 1.0 ratio. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 743: Trickling filters calculations (medium)
+
+A filter is 90 ft across and 6 ft of media deep. What is the media volume in cubic feet? Use 0.785 x d^2 x depth.
+
+- **A.** 45,781 cu ft
+- **B.** 30,521 cu ft
+- **C.** 38,151 cu ft
+- **D.** 57,227 cu ft
+
+**Answer: C. 38,151 cu ft**
+
+Volume = 0.785 x d^2 x depth. Substitute the stated values: 0.785 × 90 × 90 × 6 = 38,151 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 744: Stabilization ponds calculations (medium)
+
+A pond is 400 ft by 300 ft. What is its surface area in acres? Use length x width / 43,560.
+
+- **A.** 2.75 acres
+- **B.** 2.20 acres
+- **C.** 4.13 acres
+- **D.** 3.31 acres
+
+**Answer: A. 2.75 acres**
+
+Acres = (L x W) / 43,560. Substitute the stated values: 400 × 300 ÷ 43560 = 2.75 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 745: Stabilization ponds calculations (medium)
+
+A 10-acre pond receives 300 lb BOD/day. What is the organic loading in lb BOD per acre per day? Use pounds / acres.
+
+- **A.** 36 lb BOD/acre/day
+- **B.** 24 lb BOD/acre/day
+- **C.** 45 lb BOD/acre/day
+- **D.** 30 lb BOD/acre/day
+
+**Answer: D. 30 lb BOD/acre/day**
+
+Loading = pounds / acres. Substitute the stated values: 300 ÷ 10 = 30 lb BOD/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 746: Stabilization ponds calculations (medium)
+
+A pond holds 15 MG and receives 0.5 MGD. What is the detention time in days? Use volume / flow.
+
+- **A.** 30 days
+- **B.** 36 days
+- **C.** 45 days
+- **D.** 24 days
+
+**Answer: A. 30 days**
+
+Detention time = volume / flow. Substitute the stated values: 15 ÷ 0.5 = 30 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 747: Stabilization ponds calculations (medium)
+
+A pond is 350 ft by 250 ft with 5 ft depth. What is its volume in gallons? Use L x W x depth x 7.48.
+
+- **A.** 2,618,000 gal
+- **B.** 3,927,000 gal
+- **C.** 3,272,500 gal
+- **D.** 4,908,750 gal
+
+**Answer: C. 3,272,500 gal**
+
+Volume = L x W x depth x 7.48. Substitute the stated values: 350 × 250 × 5 × 7.48 = 3,272,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 748: Sludge handling and tertiary treatment calculations (medium)
+
+A sludge is thickened from 1.0% to 4.0% solids. By what factor is the volume reduced? Use final percent / initial percent.
+
+- **A.** 5 times
+- **B.** 4 times
+- **C.** 3 times
+- **D.** 6 times
+
+**Answer: B. 4 times**
+
+Volume reduction factor = final % / initial %. Substitute the stated values: 4.0 ÷ 1.0 = 4 times. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 749: Sludge handling and tertiary treatment calculations (medium)
+
+A dewatering unit feeds 40 gpm of 3% sludge. How many pounds of dry solids per hour? Use gpm x 60 x 8.34 x (%/100).
+
+- **A.** 721 lb/hr
+- **B.** 480 lb/hr
+- **C.** 600 lb/hr
+- **D.** 901 lb/hr
+
+**Answer: C. 600 lb/hr**
+
+Dry solids = gpm x 60 x 8.34 x fraction. Substitute the stated values: 40 × 60 × 8.34 × 0.03 = 600 lb/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 750: Sludge handling and tertiary treatment calculations (medium)
+
+A tertiary filter 400 sq ft treats 1.0 MGD. What is the filtration rate in gpm per sq ft? Use (MGD x 1,000,000 / 1,440) / area.
+
+- **A.** 2.60 gpm/sq ft
+- **B.** 1.39 gpm/sq ft
+- **C.** 2.08 gpm/sq ft
+- **D.** 1.74 gpm/sq ft
+
+**Answer: D. 1.74 gpm/sq ft**
+
+Rate = flow (gpm) / area. Substitute the stated values: (1000000 ÷ 1440) ÷ 400 = 1.74 gpm/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
