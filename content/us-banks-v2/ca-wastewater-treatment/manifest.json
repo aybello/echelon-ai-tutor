@@ -1,0 +1,82 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-treatment",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grades II-III (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exams at Grades II and III, organized by the SWRCB Grade II/III examination-information subject lists. Not an official SWRCB exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "461402da3fb8e298755aab64b69647f271dfd14aad0fe894958750cc9187cb20",
+  "modules": {
+    "California classification and certification rules": 30,
+    "Safety and hazards": 36,
+    "Sampling and wastewater analysis": 52,
+    "Preliminary and primary treatment": 44,
+    "Stabilization ponds": 28,
+    "Trickling filters": 28,
+    "Activated sludge": 72,
+    "Process control": 48,
+    "Disinfection": 44,
+    "Anaerobic sludge digestion": 44,
+    "Sludge handling and tertiary treatment": 30,
+    "Plant performance and supervision": 28,
+    "Wastewater math": 16
+  },
+  "difficulty": {
+    "easy": 98,
+    "medium": 320,
+    "hard": 82
+  },
+  "topics": {
+    "California classification and certification rules": 30,
+    "Safety and hazards": 36,
+    "Sampling and wastewater analysis": 36,
+    "Preliminary and primary treatment": 32,
+    "Stabilization ponds": 20,
+    "Trickling filters": 20,
+    "Activated sludge": 44,
+    "Process control": 24,
+    "Disinfection": 28,
+    "Anaerobic sludge digestion": 28,
+    "Sludge handling and tertiary treatment": 24,
+    "Plant performance and supervision": 28,
+    "Sampling and wastewater analysis calculations": 16,
+    "Preliminary and primary treatment calculations": 12,
+    "Stabilization ponds calculations": 8,
+    "Trickling filters calculations": 8,
+    "Activated sludge calculations": 28,
+    "Process control calculations": 24,
+    "Disinfection calculations": 16,
+    "Anaerobic sludge digestion calculations": 16,
+    "Sludge handling and tertiary treatment calculations": 6,
+    "Wastewater math calculations": 16
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.3314285714285714,
+      "shortestRate": 0.17714285714285713,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

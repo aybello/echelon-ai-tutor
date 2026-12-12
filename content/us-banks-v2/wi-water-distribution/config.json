@@ -1,0 +1,26 @@
+{
+  "id": "wi-water-distribution",
+  "bankKey": "wi-water-distribution",
+  "itemPrefix": "WI-WD",
+  "version": "2026-12-10-v2",
+  "state": "WI",
+  "stream": "water-distribution",
+  "label": "Wisconsin Water Distribution (Subclass D) Operator (practice bank)",
+  "purpose": "Practice questions for the Wisconsin DNR Water Distribution (Subclass D) operator exam, each module built from the chapters and numbered objectives of the DNR Water Distribution (Subclass D) study guide. Not an official DNR exam or answer key.",
+  "scope": "Practice bank following the objectives of the DNR Water Distribution (Subclass D) study guide; other subclasses are out of scope. No DNR weights claimed. Not affiliated with or endorsed by Wisconsin DNR.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the Wisconsin Water Distribution (Subclass D) exam, in US customary units, each module grounded in the DNR study guide chapters/objectives (read 2026-12-10). This is a local content package, not a production import.",
+  "sources": {
+    "WIDWSG": [
+      "Wisconsin DNR Municipal Waterworks Operator Certification Water Distribution Study Guide (Subclass D), read 2026-12-10",
+      "https://dnr.wisconsin.gov/topic/opcert/muniWaterworks.html"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141, Surface Water Treatment Rules; general concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Wisconsin DNR Water Distribution (Subclass D) study guide chapters and objectives + federal SDWA; no published weights."
+}

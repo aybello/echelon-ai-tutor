@@ -1,0 +1,22 @@
+{
+  "id": "wi-wastewater-general",
+  "bankKey": "wi-wastewater-general",
+  "itemPrefix": "WI-WWG",
+  "version": "2026-12-12-v2",
+  "state": "WI",
+  "stream": "wastewater-treatment",
+  "label": "Wisconsin Wastewater-General Exam (practice bank)",
+  "purpose": "Practice questions for the Wisconsin DNR Wastewater-General exam, the common general exam in the operator-in-training and basic wastewater certification path. Each module follows sections of the DNR Basic General Wastewater Study Guide, whose key knowledges DNR says are the source of every exam question. Not an official DNR exam or answer key.",
+  "scope": "Practice bank for the Wastewater-General exam only; subclass exams (A1-A5, B, C, D, L, N, P, SS, U) and the advanced exam are not covered. Weights follow study guide section length; no DNR weights are claimed. Not affiliated with or endorsed by Wisconsin DNR.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the Wisconsin Wastewater-General exam, in US customary units, each module grounded in the DNR Basic General Wastewater Study Guide sections. This is a local content package, not a production import.",
+  "sources": {
+    "WIGUIDE": [
+      "Wisconsin DNR Basic General Wastewater Study Guide, August 2015 edition (revised June 2016), read 2026-12-10",
+      "https://dnr.wisconsin.gov/sites/default/files/topic/OpCert/StudyGuideBasicGeneral.pdf"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Wisconsin DNR Basic General Wastewater Study Guide (2015, rev. 2016) key knowledges, by section; no published weights."
+}

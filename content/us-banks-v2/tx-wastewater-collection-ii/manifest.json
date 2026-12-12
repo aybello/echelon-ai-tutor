@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v1-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-wastewater-collection-ii",
+  "state": "TX",
+  "stream": "wastewater-collection",
+  "label": "Texas Wastewater Collection System Operator, Class II (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class II wastewater collection system operator exam, organized by the 15 TCEQ need-to-know subject categories for that class. Not an official TCEQ exam or answer key; TCEQ publishes categories but no weights.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "8d13d8ab7efb652f00797dc08420489ecc6a7bca33b3c2a5cf395f8ca1917bbe",
+  "modules": {
+    "Statutes and rules": 22,
+    "Design criteria": 26,
+    "Wastewater characteristics": 37,
+    "Wastewater treatment": 18,
+    "Safety": 33,
+    "Traffic control devices": 22,
+    "Collection system facilities": 33,
+    "System construction": 29,
+    "System inspection": 29,
+    "System operation": 53,
+    "Pumping": 46,
+    "Equipment maintenance": 26,
+    "Management": 15,
+    "General information": 11,
+    "Math problems": 100
+  },
+  "difficulty": {
+    "easy": 80,
+    "medium": 347,
+    "hard": 73
+  },
+  "topics": {
+    "Statutes and rules": 22,
+    "Design criteria": 26,
+    "Wastewater characteristics": 22,
+    "Wastewater treatment": 18,
+    "Safety": 33,
+    "Traffic control devices": 22,
+    "Collection system facilities": 33,
+    "System construction": 29,
+    "System inspection": 29,
+    "System operation": 38,
+    "Pumping": 26,
+    "Equipment maintenance": 26,
+    "Management": 15,
+    "General information": 11,
+    "Wastewater characteristics calculations": 15,
+    "System operation calculations": 15,
+    "Pumping calculations": 20,
+    "Math problems calculations": 100
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.1742857142857143,
+      "shortestRate": 0.11142857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

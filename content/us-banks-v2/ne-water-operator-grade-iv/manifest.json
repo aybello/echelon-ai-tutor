@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ne-water-operator-grade-iv",
+  "state": "NE",
+  "stream": "water-distribution",
+  "label": "Nebraska Water Operator Grade IV (practice bank, distribution focus)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Nebraska Grade IV water operator exam: the Title 179 Chapter 10 licensing framework plus distribution system operation, the content DWEE's Grade 3 and 4 courses teach. Not an official DWEE exam, outline or answer key; Nebraska publishes no exam outline or weights.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "0c4e368eaa0ee4b9e71f6118a3871af449ed9cd45f5927b834f93abbd5e2264d",
+  "modules": {
+    "Nebraska licensing rules": 50,
+    "Distribution system components": 30,
+    "Pipe and installation": 30,
+    "Valves and hydrants": 30,
+    "Storage": 44,
+    "Meters and services": 24,
+    "Pumps and motors": 44,
+    "Disinfection and residuals": 64,
+    "Water quality and sampling": 32,
+    "Cross-connection control": 30,
+    "Safety": 24,
+    "Maintenance and records": 12,
+    "Hydraulics and pressure": 36,
+    "Water distribution math": 50
+  },
+  "difficulty": {
+    "easy": 115,
+    "medium": 307,
+    "hard": 78
+  },
+  "topics": {
+    "Nebraska licensing rules (Nebraska Grade IV depth)": 50,
+    "Distribution system components (Nebraska Grade IV depth)": 30,
+    "Pipe and installation (Nebraska Grade IV depth)": 30,
+    "Valves and hydrants (Nebraska Grade IV depth)": 30,
+    "Storage (Nebraska Grade IV depth)": 24,
+    "Meters and services (Nebraska Grade IV depth)": 24,
+    "Pumps and motors (Nebraska Grade IV depth)": 28,
+    "Disinfection and residuals (Nebraska Grade IV depth)": 36,
+    "Water quality and sampling (Nebraska Grade IV depth)": 32,
+    "Cross-connection control (Nebraska Grade IV depth)": 30,
+    "Safety (Nebraska Grade IV depth)": 24,
+    "Maintenance and records (Nebraska Grade IV depth)": 12,
+    "Storage calculations": 20,
+    "Pumps and motors calculations": 16,
+    "Disinfection and residuals calculations": 28,
+    "Hydraulics and pressure calculations": 36,
+    "Water distribution math calculations": 50
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2714285714285714,
+      "shortestRate": 0.14,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

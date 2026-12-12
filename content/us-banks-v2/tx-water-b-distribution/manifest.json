@@ -1,0 +1,66 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-b-distribution",
+  "state": "TX",
+  "stream": "water-distribution",
+  "label": "Texas Class B Water Distribution Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class B Water Distribution operator license exam, organized by the TCEQ need-to-know subjects for that license and the Class C Water Distribution criteria it builds on. Not an official TCEQ exam or answer key; TCEQ publishes subjects but no weights.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "28a598b8692734dd53c6aa9bf5a176c4997d086a58cfea12fcc818918ab6b491",
+  "modules": {
+    "Rules and regulations": 36,
+    "Safety": 40,
+    "General": 30,
+    "Laboratory": 70,
+    "Storage and distribution": 110,
+    "Disinfection": 74,
+    "Lower-class foundations": 50,
+    "Math": 90
+  },
+  "difficulty": {
+    "easy": 98,
+    "medium": 312,
+    "hard": 90
+  },
+  "topics": {
+    "Rules and regulations": 36,
+    "Safety": 40,
+    "General": 30,
+    "Laboratory": 50,
+    "Storage and distribution": 90,
+    "Disinfection": 54,
+    "Lower-class foundations": 50,
+    "Laboratory calculations": 20,
+    "Storage and distribution calculations": 20,
+    "Disinfection calculations": 20,
+    "Math calculations": 90
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.28,
+      "shortestRate": 0.1742857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

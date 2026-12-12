@@ -1,0 +1,87 @@
+{
+  "version": "2026-11-27-v3-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nm-cs1-wastewater-collection",
+  "state": "NM",
+  "stream": "wastewater-collection",
+  "label": "New Mexico Wastewater Collection System Level 1 (CS1)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New Mexico Wastewater Collection System Level 1 (CS1) written certification examination, technical outline only. Original items in US units. Not an official NMED examination or blueprint. Regulatory items are limited to 20.7.4 NMAC clauses that do not depend on population band, permit, reporting timeframe, fee or site. Contains no certification-level classification, permit, reporting, site-specific or emergency-response content.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "e213a6e8c696cf8c2dd2485921c4d0d95fb39d6f3b9dfc730cd58f63bdf9f07f",
+  "modules": {
+    "Collection system": 82,
+    "Lift stations": 25,
+    "Mechanical systems": 102,
+    "Wastewater characteristics": 43,
+    "Sampling and measurement": 9,
+    "Cross-connection control": 14,
+    "Safety awareness": 75,
+    "Units and flow concepts": 20,
+    "Regulations": 14,
+    "Flow and hydraulics math": 27,
+    "Collection system math": 54,
+    "Removal and loading calculations": 24,
+    "Units and conversions": 11
+  },
+  "difficulty": {
+    "medium": 312,
+    "hard": 90,
+    "easy": 98
+  },
+  "topics": {
+    "Layout, components and service connections": 22,
+    "Gravity sewers, force mains and manhole concepts": 22,
+    "Cleaning and stoppage response concepts": 18,
+    "Preventive maintenance and inspection concepts": 20,
+    "Lift station concepts: wet wells, pumps, controls and alarms": 25,
+    "Chemical feeders and metering equipment": 18,
+    "Motors, pumps and valves: operation and maintenance": 25,
+    "Wastewater characteristics: strength, solids, pH and temperature": 25,
+    "Removal efficiency concepts": 18,
+    "Grab and composite sampling": 4,
+    "Gas and toxicity topics named in the outline": 5,
+    "Cross-connection control concepts": 14,
+    "Hazard categories in the CS1 outline": 25,
+    "SDS and PPE concepts": 14,
+    "Units of measure and flow terms": 20,
+    "Fire, first aid, exposure routes, heat and falls": 36,
+    "Pump, motor and valve concepts": 16,
+    "Feeder calibration, metering and feed pulsation": 9,
+    "NM utility operator certification rules (20.7.4 NMAC)": 14,
+    "Flow, velocity and area in sewers": 19,
+    "Slope, invert and fall": 8,
+    "Pipe and manhole volumes": 27,
+    "Wet well volume and pump run time": 27,
+    "Removal efficiency percent": 16,
+    "Pounds per day loading from concentration and flow": 8,
+    "Unit conversions for flow and length": 11,
+    "Chemical feed, pump and motor calculations": 34
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.1657142857142857,
+      "shortestRate": 0.13714285714285715,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

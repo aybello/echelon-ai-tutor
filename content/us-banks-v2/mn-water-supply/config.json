@@ -1,0 +1,34 @@
+{
+  "id": "mn-water-supply",
+  "bankKey": "mn-water-supply",
+  "itemPrefix": "MN-WATER-SUPPLY",
+  "version": "2026-12-10-v2",
+  "state": "MN",
+  "stream": "water-treatment",
+  "label": "Minnesota Waterworks Operator (Class A-E, treatment & distribution)",
+  "purpose": "Practice questions for the Minnesota waterworks operator certification (MDH Class A-E, combined treatment and distribution) plus general practice. Not an official MDH exam or answer key.",
+  "scope": "Practice bank for Minnesota waterworks operators. MDH issues one waterworks certificate covering treatment and distribution. Not affiliated with or endorsed by MDH.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the Minnesota waterworks operator (Class A-E), in US customary units, with rule items from the MDH framework (read 2026-12-10). A local content package, not a production import.",
+  "sources": {
+    "MN9400": [
+      "Minnesota Rules chapter 9400 (operator certification, MPCA wastewater) and MDH/MPCA operator certification pages, read 2026-12-10",
+      "https://www.pca.state.mn.us/water/wastewater-operator-certification"
+    ],
+    "MNMDH": [
+      "Minnesota Department of Health drinking water operator certification pages and the Minnesota Water Works Operations Manual, read 2026-12-10",
+      "https://www.health.state.mn.us/communities/environment/water/wateroperator/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Minnesota MDH waterworks operator framework + general drinking water treatment and distribution practice + federal SDWA; no published per-topic weights."
+}

@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ar-wastewater-treatment",
+  "state": "AR",
+  "stream": "wastewater-treatment",
+  "label": "Wastewater Treatment Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Arkansas Wastewater Treatment Operator certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "9155f64e904f374ea815738c116f6856a9685901b0d4669116941598fb8d7d23",
+  "modules": {
+    "Arkansas operator certification rules": 33,
+    "Preliminary and primary treatment": 57,
+    "Activated sludge": 79,
+    "Fixed-film: trickling filters and RBCs": 43,
+    "Lagoons and ponds": 39,
+    "Disinfection and dechlorination": 50,
+    "Nutrient removal": 34,
+    "Solids thickening, digestion and dewatering": 55,
+    "Monitoring, process control and NPDES": 42,
+    "Laboratory": 40,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 112,
+    "medium": 326,
+    "hard": 62
+  },
+  "topics": {
+    "Arkansas operator certification rules": 33,
+    "Preliminary and primary treatment": 37,
+    "Activated sludge": 47,
+    "Fixed-film: trickling filters and RBCs": 29,
+    "Lagoons and ponds": 25,
+    "Disinfection and dechlorination": 32,
+    "Nutrient removal": 24,
+    "Solids thickening, digestion and dewatering": 35,
+    "Monitoring, process control and NPDES": 32,
+    "Laboratory": 28,
+    "Safety": 28,
+    "Preliminary and primary treatment calculations": 20,
+    "Activated sludge calculations": 32,
+    "Fixed-film: trickling filters and RBCs calculations": 14,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 18,
+    "Nutrient removal calculations": 10,
+    "Solids thickening, digestion and dewatering calculations": 20,
+    "Monitoring, process control and NPDES calculations": 10,
+    "Laboratory calculations": 12
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.28,
+      "shortestRate": 0.22285714285714286,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

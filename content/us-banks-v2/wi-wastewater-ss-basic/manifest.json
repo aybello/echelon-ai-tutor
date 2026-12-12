@@ -1,0 +1,88 @@
+{
+  "version": "2026-11-27-v1-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "wi-wastewater-ss-basic",
+  "state": "WI",
+  "stream": "wastewater-collection",
+  "label": "Wisconsin DNR Wastewater Subclass SS: Sanitary Sewer Collection System (basic)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Wisconsin DNR Wastewater Operator Certification, Subclass SS (Sanitary Sewer Collection System), basic certification examination. Original items in US units. Not an official DNR examination, blueprint or answer key. Scope is limited to the key knowledges of the DNR SS study guide (August 2018 edition). No general wastewater, treatment-subclass, advanced, eligibility, reporting-deadline, numeric regulatory limit, site procedure or safety-critical procedure items.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "800e0dffc7ade29651900c5cbe80e75355e10aef673ef375b6befbfcb14c54df",
+  "modules": {
+    "Terminology": 32,
+    "Safety": 88,
+    "System components": 88,
+    "Operation and maintenance": 84,
+    "Rehabilitation and replacement": 18,
+    "Data and records": 16,
+    "Ordinances and regulations": 24,
+    "Sampling": 16,
+    "Flow conversions": 24,
+    "Tank areas and volumes": 24,
+    "Pounds formula": 20,
+    "Pump rate": 24,
+    "Detention time": 20,
+    "Sewer grading": 22
+  },
+  "difficulty": {
+    "easy": 114,
+    "medium": 310,
+    "hard": 76
+  },
+  "topics": {
+    "Conditions and wastewater terms": 16,
+    "Flow, strength and treatment terms": 16,
+    "Hazard recognition": 18,
+    "Confined space and gas monitoring": 18,
+    "Electrical and hazardous energy": 18,
+    "Excavation, traffic and PPE": 18,
+    "Hazardous materials and pathogens": 16,
+    "Pipes and materials": 18,
+    "Manholes": 18,
+    "Lift stations and pumps": 18,
+    "Valves, level devices and flow measurement": 18,
+    "SCADA and sampling": 16,
+    "Conveyance, I/I and overflows": 18,
+    "Cleaning methods": 18,
+    "Fats, oils and grease control": 16,
+    "Inspections": 16,
+    "Lift station maintenance": 16,
+    "Rehabilitation methods": 18,
+    "Maps, GIS and records": 16,
+    "Programs, ordinances and definitions": 24,
+    "Flow-proportional and composite sampling": 16,
+    "Flow conversions and flow rate": 24,
+    "Tank areas and volumes": 24,
+    "Pounds formula": 20,
+    "Wet well pump rate": 24,
+    "Detention time": 20,
+    "Sewer grading": 22
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.08,
+      "shortestRate": 0.05142857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ny-water-distribution",
+  "state": "NY",
+  "stream": "water-distribution",
+  "label": "Water Distribution Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New York Water Distribution Operator certification, organized by the NYSDOH 10 NYCRR Subpart 5-4 framework plus general operator practice. Not an official NYSDOH exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "d025eb5d7c3693ae55abc46d5d03a3398c8806adedac1d99e1fd1a3b8cc64958",
+  "modules": {
+    "New York water operator certification rules": 38,
+    "Distribution system components and hydraulics": 60,
+    "Mains, pipe and installation": 69,
+    "Valves and hydrants": 41,
+    "Storage facilities": 62,
+    "Pumping and pressure": 73,
+    "Disinfection and water quality in distribution": 60,
+    "Backflow and cross-connection control": 35,
+    "Sampling, corrosion and regulations": 34,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 114,
+    "medium": 312,
+    "hard": 74
+  },
+  "topics": {
+    "New York water operator certification rules": 38,
+    "Distribution system components and hydraulics": 41,
+    "Mains, pipe and installation": 38,
+    "Valves and hydrants": 35,
+    "Storage facilities": 31,
+    "Pumping and pressure": 35,
+    "Disinfection and water quality in distribution": 35,
+    "Backflow and cross-connection control": 35,
+    "Sampling, corrosion and regulations": 34,
+    "Safety": 28,
+    "Distribution system components and hydraulics calculations": 19,
+    "Mains, pipe and installation calculations": 31,
+    "Valves and hydrants calculations": 6,
+    "Storage facilities calculations": 31,
+    "Pumping and pressure calculations": 38,
+    "Disinfection and water quality in distribution calculations": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.26571428571428574,
+      "shortestRate": 0.14,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

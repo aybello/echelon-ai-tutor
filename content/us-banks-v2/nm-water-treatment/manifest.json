@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nm-water-treatment",
+  "state": "NM",
+  "stream": "water-treatment",
+  "label": "New Mexico Water Supply Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New Mexico Water Supply operator certification (WS levels, water treatment), organized by the NMED Need-to-Know content areas (general operation, wells and source water, disinfection, chemical stabilization, fluoridation, aeration/filtration, mechanical systems, storage, cross-connection, taste and odor, sampling and regulations). Not an official NMED exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "1ef7e09f4c11d95c092f133ac8daa22a0c764284124982c2425b37565ea47c04",
+  "modules": {
+    "New Mexico operator certification rules": 35,
+    "General water supply operation": 58,
+    "Wells and source water production": 54,
+    "Disinfection": 65,
+    "Chemical stabilization and corrosion control": 44,
+    "Fluoridation": 32,
+    "Aeration, filtration and iron/manganese removal": 53,
+    "Mechanical systems and pumps": 49,
+    "Storage": 33,
+    "Cross-connection control": 18,
+    "Taste and odor control": 11,
+    "Sampling, reporting and regulations": 26,
+    "Safety": 22
+  },
+  "difficulty": {
+    "easy": 121,
+    "medium": 316,
+    "hard": 63
+  },
+  "topics": {
+    "New Mexico operator certification rules": 35,
+    "General water supply operation": 43,
+    "Wells and source water production": 39,
+    "Disinfection": 35,
+    "Chemical stabilization and corrosion control": 24,
+    "Fluoridation": 17,
+    "Aeration, filtration and iron/manganese removal": 33,
+    "Mechanical systems and pumps": 29,
+    "Storage": 18,
+    "Cross-connection control": 18,
+    "Taste and odor control": 11,
+    "Sampling, reporting and regulations": 26,
+    "Safety": 22,
+    "General water supply operation calculations": 15,
+    "Wells and source water production calculations": 15,
+    "Disinfection calculations": 30,
+    "Chemical stabilization and corrosion control calculations": 20,
+    "Fluoridation calculations": 15,
+    "Aeration, filtration and iron/manganese removal calculations": 20,
+    "Mechanical systems and pumps calculations": 20,
+    "Storage calculations": 15
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.18285714285714286,
+      "shortestRate": 0.18285714285714286,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

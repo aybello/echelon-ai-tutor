@@ -1,0 +1,86 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ky-water-treatment-surface",
+  "state": "KY",
+  "stream": "water-treatment",
+  "label": "Kentucky Surface Water Treatment Operator, Classes I to III (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kentucky drinking water treatment operator exams, Subclass A (surface water) Classes IA-D, IIA and IIIA, built chapter by chapter on the Kentucky Division of Compliance Assistance Surface Water Treatment Operator Certification Manual and formula sheet, with the 401 KAR 11:040 and 11:050 certification rules. Not an official cabinet exam, outline or answer key; Kentucky publishes no exam weights.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "b0f83a84e237bfd1efe093dc5fcec610e6c148641f917b60e0f1837097df7907",
+  "modules": {
+    "The surface water treatment operator": 20,
+    "Water sources": 12,
+    "Water characteristics and chemistry": 28,
+    "Coagulation": 40,
+    "Flocculation": 14,
+    "Sedimentation": 36,
+    "Alternative treatment processes": 24,
+    "Filtration": 64,
+    "Disinfection": 68,
+    "Bacteriological monitoring": 16,
+    "Iron and manganese": 12,
+    "Taste and odor control": 14,
+    "Fluoridation": 18,
+    "Stabilization": 12,
+    "Cross connections": 20,
+    "Kentucky certification rules": 44,
+    "Water treatment math": 58
+  },
+  "difficulty": {
+    "easy": 113,
+    "medium": 304,
+    "hard": 83
+  },
+  "topics": {
+    "The surface water treatment operator (manual chapter 1)": 20,
+    "Water sources (manual chapter 2)": 12,
+    "Water characteristics and chemistry (manual chapter 3)": 28,
+    "Coagulation (manual chapter 4)": 24,
+    "Flocculation (manual chapter 5)": 14,
+    "Sedimentation (manual chapter 6)": 20,
+    "Alternative treatment processes (manual chapter 7)": 24,
+    "Filtration (manual chapter 8)": 40,
+    "Disinfection (manual chapter 9)": 40,
+    "Bacteriological monitoring (manual chapter 10)": 16,
+    "Iron and manganese (manual chapter 11)": 12,
+    "Taste and odor control (manual chapter 12)": 14,
+    "Fluoridation (manual chapter 13)": 10,
+    "Stabilization (manual chapter 14)": 12,
+    "Cross connections (manual chapter 15)": 20,
+    "Kentucky operator certification rules (401 KAR 11:040 and 11:050)": 44,
+    "Coagulation calculations": 16,
+    "Sedimentation calculations": 16,
+    "Filtration calculations": 24,
+    "Disinfection calculations": 28,
+    "Fluoridation calculations": 8,
+    "Applied water treatment math (Kentucky formula sheet)": 58
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.22857142857142856,
+      "shortestRate": 0.17142857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

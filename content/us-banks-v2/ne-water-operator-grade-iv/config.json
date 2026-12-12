@@ -1,0 +1,30 @@
+{
+  "id": "ne-water-operator-grade-iv",
+  "bankKey": "ne-water-operator-grade-iv",
+  "itemPrefix": "NE-G4",
+  "version": "2026-12-10-v2",
+  "state": "NE",
+  "stream": "water-distribution",
+  "label": "Nebraska Water Operator Grade IV (practice bank, distribution focus)",
+  "purpose": "Practice questions for the Nebraska Grade IV water operator exam: the Title 179 Chapter 10 licensing framework plus distribution system operation, the content DWEE's Grade 3 and 4 courses teach. Not an official DWEE exam, outline or answer key; Nebraska publishes no exam outline or weights.",
+  "scope": "Narrow practice bank: Title 179 Chapter 10 licensing rules and distribution system operation at Grade IV depth. No exam weights or counts are claimed. Not affiliated with or endorsed by DWEE.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Nebraska Grade IV water operators, in US customary units. Licensing items come from Title 179 Chapter 10 (Cornell copy, read 2026-12-10); operations items cover distribution operation because DWEE's Grade 3 and 4 courses use a distribution text. This is a local content package, not a production import.",
+  "sources": {
+    "NE179": [
+      "Title 179 NAC Chapter 10, Licensure of Water Operators (sections 003 to 007), Cornell LII copy, read 2026-12-10 (official Secretary of State text not retrieved)",
+      "https://www.law.cornell.edu/regulations/nebraska/health-and-human-services-system/title-179/chapter-10"
+    ],
+    "NEDWEE": [
+      "Nebraska DWEE drinking water program pages and Application for Water Operator Training and Exams (WAT283, rev. 9/2024), naming the course texts, read 2026-12-06 and 2026-12-10",
+      "https://dwee.nebraska.gov/drinking-water-and-water-wells/drinking-water"
+    ],
+    "EPASDWA": [
+      "US EPA, Safe Drinking Water Act, Total Coliform and Revised Total Coliform Rules, Lead and Copper Rule; general distribution operation concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Title 179 NAC Chapter 10 (Cornell copy) + DWEE course texts (distribution O&M for Grades 3 and 4) + federal SDWA concepts; no published exam outline or weights."
+}

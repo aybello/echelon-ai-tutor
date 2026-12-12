@@ -1,0 +1,26 @@
+{
+  "id": "ky-water-treatment-groundwater",
+  "bankKey": "ky-water-treatment-groundwater",
+  "itemPrefix": "KY-GW",
+  "version": "2026-12-10-v2",
+  "state": "KY",
+  "stream": "water-treatment",
+  "label": "Kentucky Groundwater Treatment Operator, Classes I to III (practice bank)",
+  "purpose": "Practice questions for the Kentucky drinking water treatment operator exams, Subclass B (groundwater) Classes IB-D, IIB-D and IIIB, built chapter by chapter on the Kentucky Division of Compliance Assistance Groundwater Treatment Operator Certification Manual and formula sheet, with the 401 KAR 11:040 and 11:050 certification rules. Not an official cabinet exam, outline or answer key; Kentucky publishes no exam weights.",
+  "scope": "Narrow practice bank: topics follow the chapters of the state groundwater treatment manual; no exam weights or counts are claimed. Not affiliated with or endorsed by the Kentucky Energy and Environment Cabinet.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Kentucky groundwater treatment operators, Classes I to III, in US customary units. Each module follows one chapter of the state manual (read 2026-12-10), plus a certification rules module from 401 KAR 11:040 and 11:050. This is a local content package, not a production import.",
+  "sources": {
+    "KYGWM": [
+      "Kentucky Division of Compliance Assistance, Groundwater Treatment Operator Certification Manual (rev. 12/3/2014) and Groundwater Formula Sheet (9/2020), read 2026-12-10",
+      "https://eec.ky.gov/Environmental-Protection/Compliance-Assistance/operator-certification-program/Pages/test-preparation-materials.aspx"
+    ],
+    "KYKAR": [
+      "401 KAR 11:040 (classification and qualifications) and 401 KAR 11:050 (operator certification), effective 11-1-2019, read 2026-12-10",
+      "https://apps.legislature.ky.gov/law/kar/titles/401/011/050/"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Kentucky Groundwater Treatment Operator Certification Manual chapters + state formula sheet + 401 KAR 11:040/11:050; no published exam weights."
+}
