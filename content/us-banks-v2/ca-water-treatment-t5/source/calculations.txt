@@ -1,0 +1,98 @@
+# California Water Treatment Operator, Grade T5 — calculation items
+# Math objectives the ERK marks for advanced treatment operators, weighted
+# toward the regulatory and administrative math of the top grade: percent
+# removal, cost of operations, budgeting, running annual averages, demand and
+# capacity, and compliance blending, plus advanced lab math (TDS from specific
+# conductance, EC/TDS ratio) and process control calculations.
+
+@Source water|CAT5|Flow rate and velocity
+A 24-inch pipe (2.0 ft diameter) carries water at 3.5 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in gpm = area times velocity times 448.8|0.785*2*2*3.5*448.8|gpm|1|2466.2,9864.6,1233.1|m
+A rectangular channel is 6 ft wide with water 2.5 ft deep moving at 2.0 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in gpm = width times depth times velocity times 448.8|6*2.5*2*448.8|gpm|0|30,6732,26928|m
+@Source water|CAT5|Storage volume and detention time
+A standpipe is 20 ft in diameter and holds water 60 ft deep. Use volume = 0.785 x D squared x depth x 7.48 gal per cubic foot. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*20*20*60*7.48|gal|0|18840,281846,70462|m
+A rectangular basin is 100 ft by 40 ft and holds water 15 ft deep. Use 7.48 gal per cubic foot. How many gallons does it hold?|Volume = length times width times depth times 7.48|100*40*15*7.48|gal|0|60000,4488000,224400|m
+A clearwell holds 0.75 MG with steady inflow and outflow of 1800 gpm. What is the theoretical detention time in hours?|Hours = gallons divided by flow in gpm divided by 60|0.75*1000000/1800/60|hr|1|3.5,13.9,0.1|m
+A 50,000-gallon basin runs full at a steady 500 gpm. What is the theoretical detention time in minutes?|Minutes = gallons divided by flow in gpm|50000/500|min|0|10,1000,50|m
+@Source water|CAT5|Well performance
+A well has a static water level of 62 ft and a pumping water level of 148 ft. What is the drawdown?|Drawdown = pumping level minus static level|148-62|ft|1|210.0,43.0,110.0|m
+A well yields 900 gpm with a drawdown of 75 ft. What is the specific capacity?|Specific capacity = yield divided by drawdown|900/75|gpm/ft|1|0.1,67500.0,825.0|m
+A well's specific capacity has fallen from 20 gpm/ft to 14 gpm/ft. What is the percent decline?|Percent decline = original minus current, divided by original, times 100|(20-14)/20*100|percent|0|6,70,43|h
+@Source water|CAT5|Unit and pressure conversions
+Convert 3.6 MGD to gpm. Use 1,000,000 gal per MG and 1,440 min per day.|gpm = MGD times 1,000,000 divided by 1,440|3.6*1000000/1440|gpm|1|250.0,5000.0,25000.0|m
+Convert 3500 gpm to MGD. Use 1,440 min per day and 1,000,000 gal per MG.|MGD = gpm times 1,440 divided by 1,000,000|3500*1440/1000000|MGD|2|2.52,50.40,0.50|m
+A tank holds a water column 110 ft high. Use 0.433 psi per foot of water. What is the pressure at the base?|Pressure = height of water times 0.433|110*0.433|psi|1|254.0,110.0,95.3|m
+@Water treatment processes|CAT5|Chemical dose
+A plant treats 6.0 MGD at a dose of 2.5 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|6.0*2.5*8.34|lb/day|1|12.5,1251.0,62.6|m
+A plant treats 3.5 MGD at a dose of 1.8 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|3.5*1.8*8.34|lb/day|1|5.3,525.4,26.3|m
+A product supplies 65 percent available chlorine. The plant needs 40 lb/day of available chlorine. How many lb/day of product are required?|Pounds of product = pounds needed divided by the decimal purity|40/0.65|lb/day|1|26.0,615.4,40.0|h
+A plant treats 4.0 MGD with a polymer filter aid at 0.3 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|4.0*0.3*8.34|lb/day|1|1.0,100.1,5.0|m
+A lime feed treats 4.0 MGD at a dose of 15 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|4*15*8.34|lb/day|1|50.0,60.0,250.2|m
+A fluoride feed treats 2.5 MGD to add 0.7 mg/L fluoride ion. Use lb/day = flow x dose x 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|2.5*0.7*8.34|lb/day|1|1.5,146.0,7.3|m
+@Water treatment processes|CAT5|Hypochlorite and solution strength
+A plant needs 25 lb/day of available chlorine from a 12.5 percent hypochlorite weighing 8.34 lb/gal. How many gal/day of solution are needed?|Gallons per day = pounds needed divided by (lb per gal times decimal strength)|25/(8.34*0.125)|gal/day|1|2.4,240.4,208.5|h
+A feeder delivers 55 gal/day of a 10 percent hypochlorite weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?|Pounds per day = gal/day times 8.34 times decimal strength|55*8.34*0.10|lb/day|1|4.6,458.7,27.5|h
+A solution carries 8 lb of available chlorine in 50 gal weighing 8.34 lb/gal. What is the percent strength?|Percent = pounds divided by (gallons times 8.34), times 100|8/(50*8.34)*100|percent|2|0.19,19.18,3.84|h
+A polymer feed delivers 30 gal/day of a 0.5 percent solution weighing 8.34 lb/gal. How many lb/day of polymer are fed?|Pounds per day = gal/day times 8.34 times decimal strength|30*8.34*0.005|lb/day|2|0.13,12.51,2.50|h
+@Water treatment processes|CAT5|Disinfection CT and demand
+A contact basin holds a 2.2 mg/L residual with a 45-minute contact time. What is the CT value?|CT = concentration times contact time|2.2*45|mg-min/L|0|20,47,198|m
+A required CT is 120 mg-min/L and the residual is 1.5 mg/L. What contact time in minutes is needed?|Contact time = required CT divided by concentration|120/1.5|min|0|180,53,40|m
+A contact time is 70 minutes and the residual is 1.4 mg/L. What CT value is achieved?|CT = concentration times contact time|1.4*70|mg-min/L|0|50,196,20|m
+A chlorine dose is 3.5 mg/L and the measured residual is 0.9 mg/L. What is the chlorine demand?|Demand = dose minus residual|3.5-0.9|mg/L|1|4.4,0.3,1.3|m
+@Water treatment processes|CAT5|Filtration rates and production
+A filter has 360 ft squared of surface area and treats 1800 gpm. What is the filtration rate in gpm per ft squared?|Rate = flow divided by filter area|1800/360|gpm/ft2|1|0.2,2.5,10.0|m
+A filter is 30 ft by 20 ft and treats 3600 gpm. What is the loading rate in gpm per ft squared?|Rate = flow divided by filter area|3600/(30*20)|gpm/ft2|1|0.2,3.0,12.0|m
+A filter is 28 ft by 26 ft and treats 2912 gpm. What is the filtration rate in gpm per ft squared?|Rate = flow divided by filter area|2912/(28*26)|gpm/ft2|1|0.2,8.0,2.0|m
+A filter 25 ft by 20 ft is backwashed at 7500 gpm. What is the backwash rate in gpm per ft squared?|Rate = backwash flow divided by filter area|7500/(25*20)|gpm/ft2|1|1.5,30.0,7.5|m
+A filter produces a steady 3000 gpm through a 22-hour run. How many gallons does it produce in the run?|Gallons = flow times 60 times run hours|3000*60*22|gal|0|180000,3600000,1980000|h
+A filter is backwashed at 7500 gpm for 12 minutes. How many gallons of backwash water are used?|Gallons = backwash flow times minutes|7500*12|gal|0|625,180000,45000|m
+@Water treatment processes|CAT5|Coagulation and compliance blending
+A jar test selects an alum dose of 12 mg/L for a 5.5 MGD plant. Use lb/day = flow x dose x 8.34. How many lb/day of alum are fed?|Pounds per day = flow times dose times 8.34|5.5*12*8.34|lb/day|1|55.0,66.0,275.2|h
+Two equal flows are blended, one at 18 mg/L nitrate and one at 2 mg/L nitrate. What is the blended nitrate concentration?|Blended value = the sum of the two values divided by two|(18+2)/2|mg/L|1|20.0,16.0,5.0|h
+A flow of 5 MGD at 16 mg/L nitrate is blended with 3 MGD of nitrate-free water. What is the blended nitrate concentration?|Blended value = total pounds of nitrate divided by total flow|(5*16+3*0)/(5+3)|mg/L|1|16.0,80.0,6.7|h
+A flocculation basin holds 20,000 gal and the plant flow is 1.5 MGD. Use 1,440 min per day. What is the detention time in minutes?|Minutes = basin gallons divided by flow in gpm|20000/(1.5*1000000/1440)|min|1|1.9,192.0,9.6|h
+@Operation and maintenance|CAT5|Feeders and metering
+A feeder treats 5.0 MGD at a dose of 1.2 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|5.0*1.2*8.34|lb/day|1|5.0,500.4,25.0|m
+A metering pump draws down 2000 mL of solution in 4.0 minutes during calibration. What is the feed rate in mL per minute?|Rate = volume drawn divided by time|2000/4|mL per min|0|8000,125,250|m
+A pump fills a 50,000-gallon tank in 40 minutes. What is the pumping rate in gpm?|Rate = gallons divided by minutes|50000/40|gpm|0|2000000,31,625|m
+A specific capacity after rehabilitation is 850 gpm at 68 ft of drawdown. What is the specific capacity?|Specific capacity = yield divided by drawdown|850/68|gpm/ft|1|0.1,57800.0,6.3|m
+@Operation and maintenance|CAT5|Pumps, power and cost
+A pump delivers 1200 gpm against 150 ft of head. Use water horsepower = gpm x head divided by 3960. What is the water horsepower?|Water horsepower = gpm times head divided by 3960|1200*150/3960|whp|1|4.5,454.5,22.7|h
+A pump needs 45.45 water horsepower and runs at 80 percent efficiency. What is the required brake horsepower?|Brake horsepower = water horsepower divided by decimal efficiency|(1200*150/3960)/0.80|bhp|1|36.4,45.5,113.6|h
+A 50 hp pump runs 10 hours. Use 0.746 kW per hp and 0.12 dollars per kWh. What is the energy cost for the run?|Cost = horsepower times 0.746 times hours times rate|50*0.746*10*0.12|dollars|2|4.48,447.60,373.00|h
+A 40-ft-diameter tank drops 3.0 ft in 10 minutes during a drop test. Use 0.785 x D squared x drop x 7.48 for volume. What is the flow in gpm?|Flow = tank volume emptied divided by minutes|0.785*40*40*3*7.48/10|gpm|0|28185,939,5637|h
+A customer meter reads 98,000 gal against an actual 100,000 gal delivered. What is the meter accuracy?|Accuracy = meter reading divided by actual, times 100|98000/100000*100|percent|0|102,2,196|m
+A pump rated 1500 gpm must deliver 180,000 gal. How many minutes must it run?|Minutes = gallons needed divided by rate|180000/1500|min|0|270000000,12,60|m
+@Laboratory procedures|CAT5|Dilutions and solution strength
+A sample is diluted one part to four parts water and the diluted reading is 2.0 mg/L. What is the original concentration?|Original = reading times the total dilution factor of five|2.0*5|mg/L|1|0.4,8.0,2.0|m
+A 10-mL sample is brought to 100 mL total and the diluted reading is 0.3 mg/L. What is the original concentration?|Original = reading times the dilution factor of ten|0.3*10|mg/L|1|0.03,0.3,30.0|m
+A reagent is made by dissolving 5.0 g of chemical in 50 L of water. What is the concentration in mg/L?|Concentration = grams times 1,000 divided by liters|5*1000/50|mg/L|0|10,250,50|m
+An EDTA titration uses 15.0 mL of titrant on a 50-mL sample where 1 mL equals 1 mg of hardness as CaCO3. What is the hardness?|Hardness = titrant mL times 1,000 divided by sample mL|15.0*1000/50|mg/L as CaCO3|0|30,750,150|m
+@Laboratory procedures|CAT5|Conductance, counts and recovery
+A finished water reads 800 microsiemens per cm. Use a TDS factor of 0.64. What is the estimated TDS?|TDS = specific conductance times the factor|800*0.64|mg/L|0|1250,128,256|m
+A water has a measured TDS of 448 mg/L and a specific conductance of 700 microsiemens per cm. What is the EC-to-TDS ratio?|Ratio = TDS divided by specific conductance|448/700|ratio|2|1.56,0.32,1.28|h
+A matrix spike of 100 units is added and the lab measures 92 units. What is the percent recovery?|Recovery = measured divided by added, times 100|92/100*100|percent|0|108,8,184|m
+A membrane filter plate grown from 50 mL shows 45 colonies. What is the count per 100 mL?|Count = colonies divided by mL filtered, times 100|45/50*100|per 100 mL|0|23,45,180|m
+Raw water carries 4.0 mg/L TOC and the finished water carries 2.6 mg/L. What is the percent TOC removal?|Percent removal = raw minus finished, divided by raw, times 100|(4.0-2.6)/4.0*100|percent|0|65,14,70|h
+@Regulations, administrative duties and safety|CAT5|Removal and compliance math
+Influent turbidity is 12 NTU and filtered turbidity is 0.3 NTU. What is the percent removal of turbidity?|Percent removal = influent minus effluent, divided by influent, times 100|(12-0.3)/12*100|percent|1|2.5,40.0,195.0|m
+An influent carries 5000 organisms and the effluent carries 5. What is the percent removal?|Percent removal = influent minus effluent, divided by influent, times 100|(5000-5)/5000*100|percent|1|0.1,1000.0,50.0|m
+A source carries 8000 oocysts per liter and 2-log removal is required. What effluent target in oocysts per liter does 2-log removal give?|Target = influent divided by 100 for 2-log removal|8000/100|oocysts per L|0|4000,800,8|h
+Raw arsenic is 25 micrograms per liter and the limit is 10 micrograms per liter. What percent removal is needed to meet the limit?|Percent removal = raw minus limit, divided by raw, times 100|(25-10)/25*100|percent|0|40,15,120|h
+A flow of 5 MGD at 16 mg/L nitrate is blended with 3 MGD of nitrate-free water to meet the limit. What is the resulting nitrate value?|Blended value = total nitrate pounds divided by total flow|(5*16+3*0)/8|mg/L|1|16.0,80.0,6.7|h
+@Regulations, administrative duties and safety|CAT5|Cost, budget and rate math
+Chemicals cost 540 dollars per day while the plant treats 4.5 MGD. What is the chemical cost per million gallons?|Cost per MG = daily cost divided by MGD|540/4.5|dollars per MG|2|2430.00,12.00,60.00|m
+A plant feeds 150 lb/day of chlorine at 0.85 dollars per pound. What is the annual chlorine cost over 365 days?|Annual cost = pounds per day times price times 365|150*0.85*365|dollars|2|4653.75,127.50,23268.75|h
+Annual operating cost is 720,000 dollars across 6,000 connections. What is the cost per connection?|Cost per connection = annual cost divided by connections|720000/6000|dollars per connection|2|12.00,1200.00,60.00|m
+A utility must recover 600,000 dollars from 400 million gallons sold. What rate per million gallons is needed?|Rate = dollars to recover divided by million gallons sold|600000/400|dollars per MG|2|150.00,15000.00,750.00|m
+Chemicals cost 84,000 dollars of a 420,000-dollar operating budget. What percent of the budget is chemicals?|Percent = chemical cost divided by budget, times 100|84000/420000*100|percent|0|5,500,40|m
+A reserve fund holds 90,000 dollars and monthly operating cost is 15,000 dollars. How many months of operation does the reserve cover?|Months = reserve divided by monthly cost|90000/15000|months|0|1,105000,3|m
+A plant runs on 1200 kWh per day at 0.11 dollars per kWh. What is the electricity cost for a 30-day month?|Cost = daily kWh times rate times 30 days|1200*0.11*30|dollars|2|396.00,132.00,1980.00|m
+@Regulations, administrative duties and safety|CAT5|Averages, demand and capacity
+Quarterly trihalomethane results are 55, 62, 70, and 65 micrograms per liter. What is the running annual average?|Average = the sum of the four quarters divided by four|(55+62+70+65)/4|ug/L|1|252.0,65.0,70.0|h
+A monitoring site reports quarters of 78, 85, 90, and 88 micrograms per liter. What is the locational running annual average?|Average = the sum of the four quarters divided by four|(78+85+90+88)/4|ug/L|2|341.00,80.00,90.00|h
+A system delivers 2.4 MGD to 16,000 people. What is the per-capita demand in gallons per person per day?|Demand = gallons per day divided by population|2400000/16000|gpcd|0|15,1500,75|m
+Average-day demand is 3.2 MGD and plant capacity is 5.0 MGD. What percent of capacity is the average-day demand?|Percent = average demand divided by capacity, times 100|3.2/5.0*100|percent|0|156,32,128|m
+Maximum-day demand is 6.0 MGD and average-day demand is 3.0 MGD. What is the peaking factor?|Peaking factor = maximum-day demand divided by average-day demand|6.0/3.0|ratio|1|0.5,18.0,1.0|m
+A plant uses 1,250 lb of coagulant to treat 10 million gallons. What is the use rate in pounds per million gallons?|Rate = pounds used divided by million gallons treated|1250/10|lb per MG|1|12.5,12500.0,62.5|m
+A plant has 4,000 lb of chlorine on hand and uses 160 lb/day. How many days of supply are on hand?|Days = pounds on hand divided by pounds used per day|4000/160|days|0|640000,6,13|m
+A staff of 3 operators each works 2,080 hours per year. What is the total annual staff-hours?|Total = operators times annual hours each|3*2080|hours|0|2080,693,12480|m

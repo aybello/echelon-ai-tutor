@@ -1,0 +1,24 @@
+{
+  "id": "ca-water-treatment-t5",
+  "bankKey": "ca-water-treatment-t5",
+  "itemPrefix": "CA-T5-TREAT",
+  "version": "2026-12-12-cat5-v1",
+  "state": "CA",
+  "stream": "water-treatment",
+  "label": "California Water Treatment Operator, Grade T5 (State Water Board)",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade T5 Water Treatment Operator Examination, the highest treatment grade. Original items in US units, written only from objectives the State Water Board marks for the most advanced treatment operators in its Expected Range of Knowledge. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Resources Control Board.",
+  "reviewIntro": "250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the content categories in the State Water Board's Expected Range of Knowledge for the treatment exam (source water, water treatment processes, operation and maintenance, laboratory procedures, and regulations, administrative duties and safety). As the top grade, T5 shifts emphasis hardest toward regulations and administrative duties, with module proportions that push past the T4 column. Items are written for the operator in responsible charge: regulatory compliance program administration, planning, budgeting, management and supervision, advanced process control and performance evaluation, source assessment and vulnerability, and advanced laboratory methods, rather than basic equipment mechanics. This is a local content package, not proof of a production import.",
+  "sources": {
+    "CAT5": [
+      "California State Water Resources Control Board, Expected Range of Knowledge for Drinking Water Treatment Exam (Rev. 4/2020), most advanced (Grade T5) treatment objectives and question-count emphasis",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/2016/treat_range_of_know.pdf"
+    ],
+    "CADWOCP": [
+      "California State Water Resources Control Board, Drinking Water Treatment and Distribution System Operators (program page)",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/DWopcert.html"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "version": "2026-12-12-cat5-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-water-treatment-t5",
+  "state": "CA",
+  "stream": "water-treatment",
+  "label": "California Water Treatment Operator, Grade T5 (State Water Board)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade T5 Water Treatment Operator Examination, the highest treatment grade. Original items in US units, written only from objectives the State Water Board marks for the most advanced treatment operators in its Expected Range of Knowledge. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Resources Control Board.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "fca9c679006a3d82648dd98d247fe11e61704d3b9985c950031aba6b304aaa94",
+  "modules": {
+    "Source water": 30,
+    "Water treatment processes": 48,
+    "Operation and maintenance": 32,
+    "Laboratory procedures": 35,
+    "Regulations, administrative duties and safety": 105
+  },
+  "difficulty": {
+    "hard": 103,
+    "medium": 131,
+    "easy": 16
+  },
+  "topics": {
+    "Source water assessment and vulnerability": 3,
+    "Reservoir stratification and intake management": 3,
+    "Source quality variation and monitoring": 3,
+    "Groundwater treatment selection": 2,
+    "Source security and protection": 2,
+    "Aquifer and hydrology fundamentals": 5,
+    "Enhanced and advanced coagulation": 6,
+    "Filtration performance and advanced filters": 6,
+    "Disinfection control and byproducts": 5,
+    "Corrosion control and conditioning": 3,
+    "Best available technology and specialty treatment": 4,
+    "Instrumentation and SCADA": 22,
+    "Advanced instrument methods": 6,
+    "Microbiological methods": 4,
+    "Wet chemistry and quality control": 16,
+    "Compliance program administration and primacy": 6,
+    "Management and supervision": 9,
+    "Surveys, plans and performance evaluation": 8,
+    "Surface water treatment compliance": 8,
+    "Disinfection byproduct rules": 6,
+    "Coliform, lead and groundwater rules": 9,
+    "Public notification, reporting and records": 7,
+    "Certification, standards and the SDWA": 10,
+    "Discharge, replenishment and pending rules": 5,
+    "Safety program and hazards": 17,
+    "Flow rate and velocity": 2,
+    "Storage volume and detention time": 4,
+    "Well performance": 3,
+    "Unit and pressure conversions": 3,
+    "Chemical dose": 6,
+    "Hypochlorite and solution strength": 4,
+    "Disinfection CT and demand": 4,
+    "Filtration rates and production": 6,
+    "Coagulation and compliance blending": 4,
+    "Feeders and metering": 4,
+    "Pumps, power and cost": 6,
+    "Dilutions and solution strength": 4,
+    "Conductance, counts and recovery": 5,
+    "Removal and compliance math": 5,
+    "Cost, budget and rate math": 7,
+    "Averages, demand and capacity": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      63,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.3314285714285714,
+      "shortestRate": 0.14285714285714285,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
