@@ -1,0 +1,26 @@
+{
+  "id": "ny-water-treatment",
+  "bankKey": "ny-water-treatment",
+  "itemPrefix": "NY-WATER-TREATMENT",
+  "version": "2026-12-10-v2",
+  "state": "NY",
+  "stream": "water-treatment",
+  "label": "Water Treatment Operator (surface & groundwater)",
+  "purpose": "Practice questions for the New York Water Treatment Operator (surface & groundwater) certification, organized by the NYSDOH 10 NYCRR Subpart 5-4 framework plus general operator practice. Not an official NYSDOH exam or answer key.",
+  "scope": "Practice bank for New York water treatment operators (NYSDOH). NYSDOH publishes grade structures but not per-topic exam weights, so module sizes are chosen for coverage. Not affiliated with or endorsed by the New York State Department of Health.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the New York Water Treatment Operator (surface & groundwater), in US customary units, with rule items from NYSDOH 10 NYCRR Subpart 5-4 (read 2026-12-10) and operations items from general practice. This is a local content package, not a production import.",
+  "sources": {
+    "NY54": [
+      "New York 10 NYCRR Subpart 5-4 (public water system operator certification) and NYSDOH water operator certification pages, read 2026-12-10",
+      "https://www.health.ny.gov/environmental/water/drinking/operators/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "New York 10 NYCRR Subpart 5-4 + general drinking water treatment practice + federal SDWA; no published per-topic weights."
+}
