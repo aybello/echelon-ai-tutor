@@ -4,17 +4,17 @@
   "bankKey": "pa-wastewater-treatment-part1-general",
   "state": "PA",
   "stream": "wastewater-treatment",
-  "label": "Pennsylvania Wastewater Treatment: Part I General Examination component only",
+  "label": "Pennsylvania Wastewater Treatment: Independent Part I General Practice",
   "numberRange": {
     "start": 1,
     "end": 122,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the common Part I General Examination of the Pennsylvania wastewater treatment certification route only. Not a complete preparation for any Part II treatment-technology examination (activated sludge, fixed film, treatment ponds and lagoons), the wastewater master examination, the Class E / Subclass 4 collection examination, or the laboratory supervisor examination. Not a certificate. Original items in US units. Not an official exam blueprint.",
+  "purpose": "Original independent practice on selected general wastewater-treatment topics relevant to Pennsylvania Part I study, in US customary units. Not official, approved, or complete exam preparation, and not a certificate. Does not cover the full Part I examination or any Part II treatment-technology, master, collection, or laboratory-supervisor examination. Recognition-only concepts and hypothetical calculations; not site-specific operational, chemical-handling, dosing, laboratory, safety, or emergency-response instructions.",
   "file": "questions/bank-122.json",
   "count": 122,
   "calculations": 29,
-  "sha256": "566f63bc68e54294b59ec5ad01791151389b9b6bebb5d2fae43e5c0b04e2ea61",
+  "sha256": "8ccfd978fe1c24f237707326a7fd74922e49bb469053235265796073c676dd84",
   "modules": {
     "Treatment fundamentals": 24,
     "Disinfection and chlorination": 18,

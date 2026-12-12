@@ -1,17 +1,48 @@
 import type { ReactNode } from "react";
-import { Link } from "wouter";
-import { ECHELON_LOGO_URL } from "./SiteNav";
+import { Link, useLocation, useSearch } from "wouter";
+import LandingNav from "./LandingNav";
+import { ECHELON_LOGO_URL, usMarketingCatalogueHref } from "./SiteNav";
+import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
 import "./USPageLayout.css";
+
+const SECTIONS = [
+  ["US overview", "/us"],
+  ["Find your state", "/us/states"],
+  ["Courses", "/us/courses"],
+  ["Resources", "/us/resources"],
+] as const;
+
 export default function USPageLayout({ children }: { children: ReactNode }) {
-  return <div className="us-page public-redesign public-redesign-us">
-    <nav className="us-nav" aria-label="US course navigation">
-      <Link href="/us" className="us-brand"><img src={ECHELON_LOGO_URL} alt="Echelon Institute" width={28} height={28} /><span>Echelon US</span></Link>
-      <div><Link href="/us/states">Find your state</Link><Link href="/us/courses">Shared WPI courses</Link><Link href="/account">Sign in</Link></div>
-    </nav>
+  const [location] = useLocation();
+  const search = useSearch();
+  const path = location.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+  const coursesHref = usMarketingCatalogueHref(path, search) ?? "/us/courses";
+  const resourcesHref = `/us/resources${regionalDiscoverySearch(path, search)}`;
+  const employer = isEmployerPath(path);
+  const home = siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? "/" : "/us";
+  const sections = employer ? [["Team training", "/us/teams"], ["Manager sign-in", "/team/login"]] : SECTIONS;
+  const footerLinks = employer
+    ? [["Team training", "/us/teams"], ["Manager sign-in", "/team/login"], ["Privacy", "/privacy"], ["Terms", "/terms"]]
+    : [["Find a US course", coursesHref], ["Resources", resourcesHref], ["Team training", "/us/teams"], ["Partnerships", "/us/teams"], ["Privacy", "/privacy"], ["Terms", "/terms"]];
+
+  return <div className="us-page">
+    <LandingNav currentPath={path} />
+    <nav className="us-subnav" aria-label={employer ? "US team navigation" : "US course navigation"}><div className="us-main">
+      {sections.map(([label, href]) => <Link key={href} href={href === "/us/resources" ? resourcesHref : href === "/us/courses" ? coursesHref : href === "/us" ? home : href} aria-current={
+        path === href || (href === "/us" && path === "/") ? "page" : href === "/us/states" && path.startsWith("/us/states/") ? "location" : undefined
+      }>{label}</Link>)}
+    </div></nav>
     {children}
-    <footer className="us-main us-disclaimer">Independent exam preparation. Not affiliated with or endorsed by WPI, ABC or a state certification authority. State rules, exam versions and local grade names can differ. Confirm your exam before choosing a course.</footer>
+    <footer className="us-footer"><div className="us-main">
+      <div className="us-footer-row">
+        <Link href={employer ? "/us/teams" : home} className="us-footer-brand"><img src={ECHELON_LOGO_URL} alt="" width={32} height={32} /><strong>Echelon Institute</strong></Link>
+        <nav aria-label="Footer navigation"><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{siteForHostname(hostnameFromAuthority(window.location.host))?.region !== "US" && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US</a>}{footerLinks.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</nav>
+      </div>
+      <p className="us-disclaimer">Independent exam preparation. Not affiliated with or endorsed by WPI, ABC or a state certification authority. State rules, exam versions and local grade names can differ. Confirm your exam before choosing a course.</p>
+    </div></footer>
   </div>;
 }
+
 export function USHero({ title, children }: { title: string; children: ReactNode }) {
   return <section className="us-hero"><div className="us-main"><h1>{title}</h1>{children}</div></section>;
 }

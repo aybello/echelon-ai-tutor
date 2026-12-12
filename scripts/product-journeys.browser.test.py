@@ -176,6 +176,38 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         finally:
             await page.context.close()
 
+    async def test_jobs_settled_empty_and_error_are_blocked_not_timeouts(self):
+        from unittest.mock import AsyncMock
+        for text in ("No postings found", "No jobs found", "We could not load postings."):
+            with self.subTest(text=text):
+                page = await self.page("desktop")
+                original = self.audit.goto
+                try:
+                    await page.set_content('<h1>Water &amp; Wastewater Operator Jobs in Canada</h1><p>' + text + '</p>')
+                    self.audit.goto = AsyncMock()
+                    with self.assertRaisesRegex(module.Blocked, "No usable live job card"):
+                        await self.audit.jobs(page)
+                finally:
+                    self.audit.goto = original
+                    await page.context.close()
+
+    async def test_jobs_pending_is_not_treated_as_settled_empty(self):
+        from unittest.mock import AsyncMock
+        page = await self.page("desktop")
+        original = self.audit.goto
+        timeout = self.audit.args.timeout_ms
+        try:
+            await page.set_content('<h1>Water &amp; Wastewater Operator Jobs in Canada</h1><p>Loading...</p>')
+            self.audit.goto = AsyncMock()
+            self.audit.args.timeout_ms = 100
+            with self.assertRaises(Exception) as caught:
+                await self.audit.jobs(page)
+            self.assertEqual(type(caught.exception).__name__, "TimeoutError")
+        finally:
+            self.audit.goto = original
+            self.audit.args.timeout_ms = timeout
+            await page.context.close()
+
     async def test_guard_denied_quiz_is_blocked_without_masking_independent_page_errors(self):
         fixtures = serializer_fixtures()
         fixtures["score"]["json"]["selectedIndex"] = 0

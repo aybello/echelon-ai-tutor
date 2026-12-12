@@ -286,5 +286,17 @@
     "source": "prototypes/ui-ux-preview/fixtures/training-posters/dewatering-centrifuge.jpg",
     "storagePath": "/manus-storage/public/dewatering-centrifuge_50de944d.jpg",
     "sha256": "416a282cfa6826b0ece021d33a66ecce9dcb67c1f11f890a431f379f4d570b64"
+  },
+  {
+    "sha": "HEAD",
+    "source": "prototypes/ui-ux-preview/fixtures/training-posters/peel-drinking-water.jpg",
+    "storagePath": "/manus-storage/public/peel-drinking-water_d33b4eb2.jpg",
+    "sha256": "2df55efef5d4ef6f636e8ba699fcf695b6089d09672f659d1d53c2a80f7379d3"
+  },
+  {
+    "sha": "HEAD",
+    "source": "prototypes/ui-ux-preview/fixtures/training-posters/peel-wastewater.jpg",
+    "storagePath": "/manus-storage/public/peel-wastewater_0b07976f.jpg",
+    "sha256": "ffa081a62be977ed45fa5851f39387c12e842cef71c300ccac072ea882f98b73"
   }
 ]

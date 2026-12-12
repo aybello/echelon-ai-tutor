@@ -26,6 +26,22 @@ export const US_COMMERCIAL_RELEASE_KEYS = [
   "nd-wastewater-treatment", "nd-wastewater-collection", "ks-water-supply", "ks-wastewater-treatment",
   "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment", "ri-wastewater-treatment",
   "ar-wastewater-treatment",
+  // Owner-authorized December 12 fixed-cohort release.
+  "ca-wastewater-collection-csm1",
+  "ca-water-distribution-d1",
+  "ca-water-treatment-t1",
+  "fl-water-treatment-c",
+  "la-water-distribution",
+  "nm-cs1-wastewater-collection",
+  "pa-wastewater-treatment-part1-general",
+  "tx-wastewater-a",
+  "tx-wastewater-b",
+  "tx-wastewater-d",
+  "tx-wastewater-treatment-c",
+  "tx-water-a",
+  "tx-water-b",
+  "tx-water-c",
+  "ut-water-distribution-d1",
 ] as const;
 const released = new Set<string>(US_COMMERCIAL_RELEASE_KEYS);
 

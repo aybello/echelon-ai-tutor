@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-27-v3",
+  "version": "2026-12-12-v4",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "nm-cs1-wastewater-collection",
   "state": "NM",
@@ -10,11 +10,11 @@
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the New Mexico Wastewater Collection System Level 1 (CS1) written certification examination, technical outline only. Original items in US units. Not an official NMED examination or blueprint. Regulatory items are limited to 20.7.4 NMAC clauses that do not depend on population band, permit, reporting timeframe, fee or site. Contains no certification-level classification, permit, reporting, site-specific or emergency-response content.",
+  "purpose": "Original independent practice covering selected wastewater collection concepts for New Mexico CS1 learners, in US customary units. Not an official NMED examination or blueprint, and not complete exam alignment. Regulatory items are limited to selected 20.7.4 NMAC provisions that do not depend on population band, permit, reporting timeframe, fee or site. No certification-level classification, permit requirements, reporting deadlines, site-specific procedures or emergency-response procedures. Safety content is hazard recognition and awareness only, not operational, confined-space entry, rescue or emergency instruction.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 55,
-  "sha256": "c56ded033217108885d9dd482b72ed31796766ac503e07485854606d510dd8e7",
+  "sha256": "39f32e05721ed06a1aef8715ee6b09ef501c35e1825762f0454f3c67f5c4c1db",
   "modules": {
     "Collection system": 45,
     "Lift stations": 14,
@@ -77,8 +77,8 @@
     ],
     "answerCues": {
       "conceptualCount": 195,
-      "longestRate": 0.29743589743589743,
-      "shortestRate": 0.24615384615384617,
+      "longestRate": 0.2923076923076923,
+      "shortestRate": 0.2512820512820513,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

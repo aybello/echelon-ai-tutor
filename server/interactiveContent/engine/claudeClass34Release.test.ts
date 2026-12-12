@@ -52,9 +52,12 @@ describe("pinned Class 3–4 Claude publication", () => {
     // disclosure was added, changing desktop card whitespace only, not content.
     // PR #335 keeps the same visible disclosure compact beside separate USD totals;
     // only its paragraph typography and spacing change, not course content.
+    // Commit 8c099ae1 aligns US discovery with the approved Echelon presentation.
+    // The stylesheet is unchanged since that release; content pins remain intact.
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
+      "client/src/components/USPageLayout.css": "103ed294fa5d4d11e8387196ad83957d354ad2da460cb397c53ebb0d17533c8f",
       "client/src/pages/admin.css": "61d236275966e570611aa7b2f2ea16a075d041ff2656b7a99a23c6008d5337da",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
       "client/src/pages/Landing.css": "2f3992c022962044a49733a29c60cae7279dadb5a820b4e3870be5c99c7929bb",

@@ -23,7 +23,8 @@ const NOW = new Date("2026-11-12T20:00:00Z");
 const future = new Date("2027-11-12T20:00:00Z");
 const owner = "owner@example.test";
 const delegate = "delegate@example.test";
-const ctx = (email: string | null = owner) => ({ user: null, studentEmail: email, req: { headers: {}, cookies: {} }, res: { cookie: vi.fn().mockReturnThis(), clearCookie: vi.fn().mockReturnThis() } }) as any;
+// Keep origin validation real so billing tests exercise primary-owner authorization.
+const ctx = (email: string | null = owner) => ({ user: null, studentEmail: email, req: { headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" }, cookies: {} }, res: { cookie: vi.fn().mockReturnThis(), clearCookie: vi.fn().mockReturnThis() } }) as any;
 const caller = (email = owner) => orgRouter.createCaller(ctx(email));
 let data: Map<string, any[]>;
 const rows = (table: any) => {

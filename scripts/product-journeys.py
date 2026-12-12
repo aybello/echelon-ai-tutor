@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 import hashlib
 from http.client import HTTPConnection, HTTPSConnection
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -52,6 +53,18 @@ FATAL_HEADINGS = re.compile(
     r"This page could not finish loading)$", re.I)
 EMAIL = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
 URL_IN_TEXT = re.compile(r"https?://[^\s\"'<>]+")
+
+
+def chromium_launch_options() -> dict[str, Any]:
+    """Explicit system browser opt-in only; otherwise preserve Playwright's cache default."""
+    options = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage",
+               "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]}
+    executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH")
+    if executable is not None:
+        if not Path(executable).is_absolute() or re.search(r"[\x00-\x1f\x7f]", executable):
+            raise ValueError("Playwright Chromium executable must be an absolute file path without control characters")
+        options["executable_path"] = executable
+    return options
 
 
 def now() -> str:
@@ -668,7 +681,7 @@ class Audit:
         await expect(page.get_by_role("heading", name="Water & Wastewater Operator Jobs in Canada", exact=True)).to_be_visible()
         await page.wait_for_function("""() => {
           const card=document.querySelector('button h2');
-          return !!card || /No jobs found|No positions|Unable to load|could not load/i.test(document.body.innerText);
+          return !!card || /No postings found|No jobs found|No positions|Unable to load|could not load/i.test(document.body.innerText);
         }""", timeout=self.args.timeout_ms)
         cards = page.locator("button").filter(has=page.locator("h2"))
         if not await cards.count():
@@ -1108,7 +1121,7 @@ class Audit:
             print(f"Product journeys: {self.coverage['scope']}; {self.coverage['selectedCourseCount']}/{self.coverage['activeCoursesInManifest']} active courses; {self.coverage['uniqueRoutesPlanned']} unique route smokes; concurrency {self.args.concurrency}", flush=True)
             expect.set_options(timeout=self.args.timeout_ms)
             async with async_playwright() as playwright:
-                self.browser = await playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+                self.browser = await playwright.chromium.launch(**chromium_launch_options())
                 semaphore = asyncio.Semaphore(self.args.concurrency)
                 pending = [asyncio.create_task(self.run_task(t, semaphore)) for t in tasks]
                 done, not_done = await asyncio.wait(pending, timeout=self.args.max_seconds)

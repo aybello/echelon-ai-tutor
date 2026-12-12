@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stripeRouter } from "./routers/stripeRouter";
+import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
+import { ENV } from "./_core/env";
 import { ALL_PRODUCTS } from "../shared/products";
 
 const mocks = vi.hoisted(() => ({ create: vi.fn(), getDb: vi.fn(), availability: vi.fn(), track: vi.fn(), paymentSchemaReady: vi.fn() }));
@@ -11,13 +13,13 @@ vi.mock("./stripe/paymentSchemaReadiness", () => ({ assertIndividualPaymentSchem
 vi.mock("./analytics", () => ({ trackEvent: mocks.track, hashAnalyticsAnonymousId: vi.fn() }));
 vi.mock("./_core/notification", () => ({ notifyOwner: vi.fn() }));
 vi.mock("./_core/env", () => ({ ENV: {
-  appBaseUrl: "https://funnel.example.test", isProduction: false, cookieSecret: "synthetic-funnel-secret",
+  appBaseUrl: "https://echeloninstitute.ca", isProduction: false, cookieSecret: "synthetic-funnel-secret",
 } }));
 
-function caller(referrer?: string, province: string | null = null) {
+function caller(referrer?: string, province: string | null = null, host = "echeloninstitute.ca", origin: string | undefined = `https://${host}`) {
   return stripeRouter.createCaller({
     user: province ? { province } as TrpcContext["user"] : null, studentEmail: null,
-    req: { headers: { referer: referrer, origin: "https://untrusted-origin.example.test" }, protocol: "https" },
+    req: { headers: { referer: referrer, host, origin }, protocol: "https" },
     res: {},
   } as TrpcContext);
 }
@@ -33,18 +35,18 @@ beforeEach(() => {
 
 describe("individual checkout funnel cancellation", () => {
   it.each([
-    { product: "class3-water", referrer: "https://funnel.example.test/pricing?product=oit&province=ON", province: "ON" },
-    { product: "wpi-class3-water", referrer: "https://funnel.example.test/wpi-class3-water?province=AB", province: "AB" },
+    { product: "class3-water", referrer: "https://echeloninstitute.ca/pricing?product=oit&province=ON", province: "ON" },
+    { product: "wpi-class3-water", referrer: "https://echeloninstitute.ca/wpi-class3-water?province=AB", province: "AB" },
     { product: "wpi-class3-water", referrer: "https://outside.example.test/pricing?province=MB", province: "BC" },
-    { product: "class3-water", referrer: "https://funnel.example.test/pricing?province=BC", province: "ON" },
+    { product: "class3-water", referrer: "https://echeloninstitute.ca/pricing?province=BC", province: "ON" },
     { product: "wpi-class3-water", referrer: "invalid referrer", province: "BC" },
   ])("keeps $product and safe $province context without accepting a caller-selected origin", async ({ product, referrer, province }) => {
     await expect(caller(referrer).createCheckoutSession({ productKey: product })).resolves.toEqual({ url: "https://checkout.example.test/synthetic-session" });
     const canonical = ALL_PRODUCTS.find(item => item.key === product)!;
     expect(mocks.create).toHaveBeenCalledTimes(1);
     expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({
-      cancel_url: `https://funnel.example.test/pricing?product=${product}&province=${province}`,
-      success_url: "https://funnel.example.test/purchase-success?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: `https://echeloninstitute.ca/pricing?product=${product}&province=${province}`,
+      success_url: "https://echeloninstitute.ca/purchase-success?session_id={CHECKOUT_SESSION_ID}",
       line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency: "cad", unit_amount: canonical.priceCAD }) })],
       metadata: expect.objectContaining({ product_key: product, individual_access_policy: "individual-exam-pass-12-month-v1" }),
     }));
@@ -57,19 +59,19 @@ describe("individual checkout funnel cancellation", () => {
   });
 
   it("blocks unsupported Nova Scotia products before creating a Stripe session", async () => {
-    await expect(caller("https://funnel.example.test/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class4-water-dist", province: "NS" }))
+    await expect(caller("https://echeloninstitute.ca/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class4-water-dist", province: "NS" }))
       .rejects.toMatchObject({ code: "PRECONDITION_FAILED", message: expect.stringMatching(/Nova Scotia/) });
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
   it("does not allow a caller to replace Nova Scotia page context with another province", async () => {
-    await expect(caller("https://funnel.example.test/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class4-water-dist", province: "BC" }))
+    await expect(caller("https://echeloninstitute.ca/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class4-water-dist", province: "BC" }))
       .rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
   it("allows published Nova Scotia streams and enforces a signed-in Nova Scotia preference", async () => {
-    await expect(caller("https://funnel.example.test/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class3-water-dist", province: "NS" }))
+    await expect(caller("https://echeloninstitute.ca/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class3-water-dist", province: "NS" }))
       .resolves.toEqual({ url: "https://checkout.example.test/synthetic-session" });
     expect(mocks.create).toHaveBeenCalledOnce();
     mocks.create.mockClear();
@@ -83,4 +85,51 @@ describe("individual checkout funnel cancellation", () => {
       .resolves.toEqual({ url: "https://checkout.example.test/synthetic-session" });
     expect(mocks.create).toHaveBeenCalledOnce();
   });
+});
+
+for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com", "www.echelonpass.com"]) {
+  it(`returns individual checkout to its exact host ${host}`, async () => {
+    await caller(`https://${host}/wpi-class3-water?country=US&state=TX`, null, host).createCheckoutSession({ productKey: "wpi-class3-water" });
+    expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({ success_url: `https://${host}/purchase-success?session_id={CHECKOUT_SESSION_ID}`, cancel_url: expect.stringMatching(new RegExp(`^https://${host.replaceAll(".", "\\.")}/pricing`)) }));
+  });
+}
+it.each([
+  ["echelonpass.com.evil.test", "https://echelonpass.com"],
+  ["echelonpass.com", "https://evil.test"],
+  ["echelonpass.com", "https://echeloninstitute.ca"],
+  ["echelonpass.com:444", "https://echelonpass.com:444"],
+  ["echelonpass.com", "null"],
+])("rejects authority/origin %s %s before database and Stripe", async (host, origin) => {
+  await expect(caller(undefined, null, host, origin).createCheckoutSession({ productKey: "oit" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
+});
+it("keeps new US employer checkout enquiry-only even with a Canadian province", async () => {
+  await expect(caller(undefined, null, "echelonpass.com").createTeamCheckout({ orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 5 })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  expect(mocks.create).not.toHaveBeenCalled(); expect(mocks.getDb).not.toHaveBeenCalled();
+});
+
+it("blocks US Flex and Hiring acquisition before database or Stripe writes", async () => {
+  const ctx = { user: null, studentEmail: null, req: { headers: { host: "echelonpass.com", origin: "https://echelonpass.com" } }, res: {} } as TrpcContext;
+  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }], overlapAcknowledged: false })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  await expect(stripeRouter.createCaller(ctx).createHiringCheckout({ orgId: 1 })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it("rejects unknown employer authority with a US Origin before any writes", async () => {
+  const ctx = { user: null, studentEmail: null, req: { headers: { host: "preview.example.test", origin: "https://echelonpass.com" } }, res: {} } as TrpcContext;
+  await expect(stripeRouter.createCaller(ctx).createTeamCheckout({ orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 5 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it("accepts configured development loopback authority before Flex business validation", async () => {
+  const previous = ENV.appBaseUrl;
+  ENV.appBaseUrl = "http://localhost:3000";
+  mocks.getDb.mockResolvedValue(null);
+  try {
+    const ctx = { user: null, studentEmail: null, req: { headers: { host: "localhost:3000", origin: "http://localhost:3000" } }, res: {} } as TrpcContext;
+    await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.not.toMatchObject({ code: "BAD_REQUEST", message: "Unsupported request origin." });
+    expect(mocks.getDb).toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  } finally { ENV.appBaseUrl = previous; }
 });

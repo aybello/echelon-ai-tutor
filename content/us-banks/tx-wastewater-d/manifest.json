@@ -10,11 +10,11 @@
     "end": 400,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions aligned to the TCEQ need-to-know categories for the Texas Class D wastewater treatment plant operator exam. Narrow scope: 20 categories, no exam weights, no question counts. Practice questions aligned to the TCEQ need-to-know categories; not the official exam blueprint. Original items in US units.",
+  "purpose": "Original, independent practice on selected wastewater treatment topics for learners studying for the Texas Class D wastewater treatment plant operator exam.",
   "file": "questions/bank-400.json",
   "count": 400,
   "calculations": 91,
-  "sha256": "ee41dc9a6470a50458154a6e515480613a4d28a48b5d01c12c2754e16776ee8c",
+  "sha256": "55220acbf8812e8bb7e5185ebc221baa5f6a1b5789b0153bfde1bc58f1aba5a2",
   "modules": {
     "Statutes and Rules": 20,
     "Permits": 20,
@@ -97,11 +97,24 @@
     ],
     "answerCues": {
       "conceptualCount": 309,
-      "longestRate": 0.2750809061488673,
-      "shortestRate": 0.33980582524271846,
-      "longTells": [],
+      "longestRate": 0.28802588996763756,
+      "shortestRate": 0.3300970873786408,
+      "longTells": [
+        12,
+        64,
+        190,
+        252,
+        292
+      ],
       "shortTells": [],
       "qualifierTells": []
-    }
+    },
+    "acceptedCueWarnings": [
+      "conceptual.txt:16: correct answer is much longer than every wrong option",
+      "conceptual.txt:74: correct answer is much longer than every wrong option",
+      "conceptual.txt:215: correct answer is much longer than every wrong option",
+      "conceptual.txt:285: correct answer is much longer than every wrong option",
+      "conceptual.txt:331: correct answer is much longer than every wrong option"
+    ]
   }
 }

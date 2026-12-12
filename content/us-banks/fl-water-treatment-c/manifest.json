@@ -4,17 +4,17 @@
   "bankKey": "fl-water-treatment-c",
   "state": "FL",
   "stream": "water-treatment",
-  "label": "Florida Drinking Water Treatment Plant Operator, Class C (DEP)",
+  "label": "Florida Class C Drinking Water Treatment — Independent Practice",
   "numberRange": {
     "start": 1,
     "end": 150,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the Florida Department of Environmental Protection Drinking Water Treatment Plant Operator Class C examination. Original items in US units, written at general-practice depth from the subject areas DEP publishes for the Class C exam. DEP lists subject areas only, with no weights and no objectives, so this is not an official blueprint and carries no Florida-specific legal limits.",
+  "purpose": "Original independent practice in general drinking-water-treatment concepts for learners preparing for Florida Class C study. Not official DEP questions, endorsement, verified current law, complete exam coverage or official exam alignment. Supporting topic references do not independently substantiate each answer.",
   "file": "questions/bank-150.json",
   "count": 150,
   "calculations": 36,
-  "sha256": "e05bb65142af927a872685a65f1c914c6398655f411213b50105fe71ec14f988",
+  "sha256": "f8daced3559bd47401f81ea2ef8578349286ee98cab391b5c7a811b3579ba8fe",
   "modules": {
     "Source Water": 9,
     "Aeration": 7,
@@ -85,7 +85,7 @@
     "answerCues": {
       "conceptualCount": 114,
       "longestRate": 0.03508771929824561,
-      "shortestRate": 0.2543859649122807,
+      "shortestRate": 0.2719298245614035,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

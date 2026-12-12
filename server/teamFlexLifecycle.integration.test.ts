@@ -15,7 +15,7 @@ function makeCtx(studentEmail: string): TrpcContext {
   return {
     user: null,
     studentEmail,
-    req: { protocol: "https", headers: {}, cookies: {} } as any,
+    req: { protocol: "https", headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" }, cookies: {} } as any,
     res: { clearCookie: () => {}, cookie: () => {} } as any,
   };
 }

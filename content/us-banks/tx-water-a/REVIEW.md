@@ -1,6 +1,6 @@
-# Texas Public Water System Operator, Class A (practice bank; TCEQ blueprint verification pending): 271-question review
+# Texas Water Operator — Advanced General Practice (Class A topics): 271-question review
 
-250 original practice questions (175 conceptual, 75 calculations) for Texas public water system Class A, in US customary units. Module frame from the Texas Class D water package; TCEQ Class A need-to-know pages not yet verified. This is a local content package, not a production import.
+271 original independent practice questions (196 conceptual, 75 calculations), in US customary units, across water treatment, distribution, and utility-management topics at an advanced level. Texas Class A topics describe study context, not official or complete exam alignment. Safety content is recognition-only, and calculation inputs are hypothetical.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -71,7 +71,7 @@ National Primary Drinking Water Regulations include enforceable treatment techni
 
 ### 6: Rules, licensing and records (Class A depth) (medium)
 
-A Class C distribution applicant documents that 45 percent of the experience being evaluated is in distribution. The rest is in groundwater operations, and no substitution is requested. What should the supervisor flag?
+A Class C distribution applicant documents exactly the required total experience, with 45 percent in distribution. The rest is in groundwater operations, and no substitution is requested. What should the supervisor flag?
 
 - **A.** The applicant falls short of the field-specific experience share for distribution.
 - **B.** The applicant meets the distribution share by combining the two water fields.
@@ -80,7 +80,7 @@ A Class C distribution applicant documents that 45 percent of the experience bei
 
 **Answer: A. The applicant falls short of the field-specific experience share for distribution.**
 
-Under 30 TAC §30.390, at least half of a Class C applicant's experience must be in the specific field sought. Employment at the same utility does not merge the fields.
+Under 30 TAC §30.390, at least half of the required Class C experience must be in the specific field sought. Employment at the same utility does not merge the fields.
 
 ### 7: Rules, licensing and records (Class A depth) (medium)
 
@@ -93,7 +93,7 @@ A Class B surface water applicant worked at a utility with both surface water an
 
 **Answer: D. The duties and time attributable to surface water operations**
 
-Class B applicants must demonstrate that at least half of their experience is in the specific field. Utility production volumes and staffing levels do not establish the applicant's experience.
+Class B applicants must demonstrate that at least half of the required experience is in the specific field. Utility production volumes and staffing levels do not establish the applicant's experience.
 
 ### 8: Rules, licensing and records (Class A depth) (medium)
 
@@ -249,7 +249,7 @@ A Class B groundwater applicant has 64 eligible semester hours. The application 
 
 **Answer: A. Apply up to two years of substitution and document the groundwater experience share separately.**
 
-The coursework supports up to the Class B substitution cap of two years. It does not document whether at least half of the applicant's experience is in the specific field sought.
+The coursework supports up to the Class B substitution cap of two years. It does not document whether at least half of the required experience is in the specific field sought.
 
 ### 20: Rules, licensing and records (Class A depth) (hard)
 
@@ -513,7 +513,7 @@ Public notification is tiered according to the nature and urgency of the issue. 
 
 ### 40: Safety and operator responsibilities (Class A depth) (medium)
 
-A Class B public water operator applicant whose experience total meets the overall requirement seeks a surface water credential. Less than half of the applicant's experience is in surface water, and the applicant claims no substitution. What should the manager conclude?
+A Class B public water operator applicant whose experience total equals the required minimum seeks a surface water credential. Less than half of that experience is in surface water, and the applicant claims no substitution. What should the manager conclude?
 
 - **A.** The experience mix falls short of the surface water requirement
 - **B.** Distribution work counts as surface water experience within the same utility
@@ -522,7 +522,7 @@ A Class B public water operator applicant whose experience total meets the overa
 
 **Answer: A. The experience mix falls short of the surface water requirement**
 
-Class B applicants must have at least half of their experience in the specific field. Meeting the overall experience total does not resolve a shortfall in surface water experience.
+At least half of the required Class B experience must be in the specific field. Meeting the overall experience total does not resolve a shortfall in surface water experience.
 
 ### 41: Safety and operator responsibilities (Class A depth) (medium)
 
@@ -1501,12 +1501,12 @@ The minimum objectives are 99.9 percent for Giardia and 99.99 percent for viruse
 
 ### 116: Surface water treatment (Class A depth) (easy)
 
-Customers report earthy taste, but primary drinking water standards are being met. How should the manager classify the applicable federal secondary taste guideline?
+Customers report an earthy odor, but primary drinking water standards are being met. How should the manager classify the federal secondary standard for odor?
 
 - **A.** A microbial standard triggered by repeated customer complaints
 - **B.** A treatment technique requirement for source water protection
 - **C.** An aesthetic guideline rather than an enforceable primary standard
-- **D.** An enforceable limit for treatment-related taste changes
+- **D.** An enforceable limit for treatment-related odor changes
 
 **Answer: C. An aesthetic guideline rather than an enforceable primary standard**
 
@@ -2063,11 +2063,11 @@ Backup power at the booster does not replace its water supply; the plan must ide
 A new transmission main will supply a growing zone, but first-year demand is expected to be far below design demand. What should the operating plan emphasize during that period?
 
 - **A.** Set initial booster output from ultimate demand and track station energy performance.
-- **B.** Verify predicted water age with field residual trends and plan targeted turnover measures.
+- **B.** Use predicted water age and field residual trends to plan targeted turnover measures.
 - **C.** Verify design capacity with peak-flow testing and hold the starting flow pattern steady.
 - **D.** Set initial tank levels from buildout projections and track monthly systemwide demand.
 
-**Answer: B. Verify predicted water age with field residual trends and plan targeted turnover measures.**
+**Answer: B. Use predicted water age and field residual trends to plan targeted turnover measures.**
 
 A main sized for future flow can have long travel times under initial demand, so field residual trends should inform targeted measures to maintain turnover.
 
@@ -2312,11 +2312,11 @@ A UV reactor's flow and lamp power readings remain steady after a source change,
 - **A.** Compare the current flow, lamp power, and pre-change UV transmittance with the reactor's validated operating limits.
 - **B.** Compare the current flow and UV transmittance at rated lamp power with the reactor's validated operating limits.
 - **C.** Compare the current lamp power and UV transmittance at design flow with the reactor's validated operating limits.
-- **D.** Compare the current flow, lamp power, and UV transmittance with the reactor's validated operating limits.
+- **D.** Compare current flow, measured UV intensity, lamp status, and other required readings with validated limits.
 
-**Answer: D. Compare the current flow, lamp power, and UV transmittance with the reactor's validated operating limits.**
+**Answer: D. Compare current flow, measured UV intensity, lamp status, and other required readings with validated limits.**
 
-Lower UV transmittance can reduce the delivered UV dose even when flow and lamp power stay steady. The operator must check the actual operating conditions against the reactor's validated limits.
+Lamp power does not establish UV intensity in the water. The check must include current flow, sensor-measured UV intensity, lamp status, and any UV transmittance or lamp power values required by the reactor's validation.
 
 ### 179: Disinfection (Class A depth) (medium)
 

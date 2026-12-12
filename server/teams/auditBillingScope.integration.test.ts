@@ -16,7 +16,7 @@ const suffix = randomUUID();
 const emails = ["dual", "invoice", "pending", "personal-only", "other"].map(label => `billing-${label}-${suffix}@example.test`);
 const [dual, invoice, pending, personalOnly, other] = emails;
 const start = new Date(Date.now() - 86400000), end = new Date(Date.now() + 90 * 86400000);
-const ctx = (email: string | null, oauth?: string): TrpcContext => ({ user: oauth ? { id: 7101, email: oauth, openId: "synthetic-billing", role: "user" } : null, studentEmail: email, req: { headers: {} }, res: {} }) as any;
+const ctx = (email: string | null, oauth?: string): TrpcContext => ({ user: oauth ? { id: 7101, email: oauth, openId: "synthetic-billing", role: "user" } : null, studentEmail: email, req: { headers: { host: "echeloninstitute.ca" } }, res: {} }) as any;
 const caller = (email: string | null) => stripeRouter.createCaller(ctx(email));
 const suite = process.env.AUDIT_INTEGRATION_TEST_DB === "1" ? describe : describe.skip;
 let close: () => void | Promise<void>;

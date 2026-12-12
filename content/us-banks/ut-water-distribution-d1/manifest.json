@@ -4,17 +4,17 @@
   "bankKey": "ut-water-distribution-d1",
   "state": "UT",
   "stream": "water-distribution",
-  "label": "Utah Drinking Water Operator Certification: Water Distribution Grade I (D1)",
+  "label": "Utah Water Distribution Grade I (D1) — Independent Selected-Topic Practice",
   "numberRange": {
     "start": 1,
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the Utah Drinking Water Operator Certification examination, Water Distribution Grade I (D1), in the six categories the Division of Drinking Water publishes. Original items in US units. Not an official DDW examination, study guide or blueprint. Contains no Utah rule-number, state-law, monitoring, reporting or compliance claims, and no site-specific, system-classification or emergency-response content.",
+  "purpose": "250 original, independent selected-topic practice questions on water-distribution concepts associated with Utah Grade I (D1) study, in US customary units. Includes general distribution knowledge and recognition-level Utah operator-certification and federal drinking-water-rule concepts. Not an official DDW examination, endorsed study guide, complete curriculum, or assurance of current or complete exam alignment. Safety and security items, including those about chemical, electrical, trench and confined-space hazards, test hazard recognition only; they are not operational instructions, entry authorization, emergency procedures, compliance advice, or a substitute for qualified training and site-specific procedures.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 76,
-  "sha256": "ac28c0fd7f9ccc2415a71aa77318e2b8d99b999a29e855135de533100deef79f",
+  "sha256": "3cf93ff253a30e441dde6ad2849bc84ceafdebd712f5450f8d8f5f560e065965",
   "modules": {
     "Math": 38,
     "Operation and maintenance": 55,
@@ -74,11 +74,37 @@
     ],
     "answerCues": {
       "conceptualCount": 174,
-      "longestRate": 0.017241379310344827,
-      "shortestRate": 0.08045977011494253,
-      "longTells": [],
+      "longestRate": 0.09770114942528736,
+      "shortestRate": 0.10344827586206896,
+      "longTells": [
+        35,
+        46,
+        64,
+        83,
+        85,
+        90,
+        93,
+        97,
+        98,
+        102,
+        174
+      ],
       "shortTells": [],
       "qualifierTells": []
-    }
+    },
+    "acceptedCueWarnings": [
+      "conceptual.txt:30: giveaway wording in an option: \"The other closed valve guarantees isolation\"",
+      "conceptual.txt:43: correct answer is much longer than every wrong option",
+      "conceptual.txt:56: correct answer is much longer than every wrong option",
+      "conceptual.txt:79: correct answer is much longer than every wrong option",
+      "conceptual.txt:102: correct answer is much longer than every wrong option",
+      "conceptual.txt:104: correct answer is much longer than every wrong option",
+      "conceptual.txt:110: correct answer is much longer than every wrong option",
+      "conceptual.txt:114: correct answer is much longer than every wrong option",
+      "conceptual.txt:118: correct answer is much longer than every wrong option",
+      "conceptual.txt:120: correct answer is much longer than every wrong option",
+      "conceptual.txt:124: correct answer is much longer than every wrong option",
+      "conceptual.txt:206: correct answer is much longer than every wrong option"
+    ]
   }
 }

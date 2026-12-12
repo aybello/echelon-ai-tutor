@@ -10,11 +10,11 @@
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the California State Water Resources Control Board Grade D1 Water Distribution Operator Examination. Original items in US units, written only from objectives the State Water Board marks as D1 in its Expected Range of Knowledge. Not an official exam blueprint.",
+  "purpose": "Original, independent practice on selected California Grade D1 water distribution topics, informed by the cited State Water Board materials. These are not official exam questions. The bank does not claim complete or verified current exam alignment.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 70,
-  "sha256": "fed337b4cee5e1a8880fa116394e0c328fb994da5debeb39d6fd3393959ab08a",
+  "sha256": "efdbba4eddffb29a2f23e8e1f357a9588c3ab673f2c669b308927d5817a9510b",
   "modules": {
     "Disinfection": 38,
     "Water Quality and water source": 25,
@@ -101,7 +101,7 @@
     ],
     "answerCues": {
       "conceptualCount": 180,
-      "longestRate": 0.3,
+      "longestRate": 0.3055555555555556,
       "shortestRate": 0.17777777777777778,
       "longTells": [],
       "shortTells": [],

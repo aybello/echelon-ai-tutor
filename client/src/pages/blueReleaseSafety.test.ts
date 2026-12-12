@@ -15,12 +15,20 @@ describe("blue redesign purchase and accessibility safeguards", () => {
   });
   it("gives U.S. pricing disclosure and navigation a stable readable section", () => {
     const page = read("client/src/pages/USLanding.tsx");
-    const css = read("client/src/styles/PublicRedesign.css");
-    expect(page).toContain('className="us-landing-cta"');
-    expect(page).toContain('href="/pricing?country=US"');
-    expect(page).toContain('Prices are in Canadian dollars (CAD).');
-    expect(css).toContain('.public-redesign-us-landing > .us-landing-cta');
-    expect(css).toContain('.public-redesign-us-landing .us-landing-cta-disclosure a');
+    const catalogue = read("client/src/pages/USCourses.tsx");
+    const nav = read("client/src/components/SiteNav.tsx");
+    const css = read("client/src/components/USPageLayout.css");
+    expect(page).toContain("<USPageLayout>");
+    expect(page).toContain('href="/us/courses"');
+    expect(page).not.toContain('href="/pricing?country=US"');
+    expect(catalogue).toContain('id="course-prices"');
+    expect(catalogue).toContain('aria-labelledby="us-prices-title"');
+    expect(catalogue).toContain("Cards offering a course pass show its price and currency");
+    expect(catalogue).not.toContain("Prices are in Canadian dollars (CAD)");
+    expect(nav).toContain('`${regionalCoursesHref}#course-prices`');
+    expect(css).toContain(".us-page #course-prices { scroll-margin-top:");
+    expect(css).toContain(":focus-visible");
+    expect(css).toContain("min-height: 44px");
   });
   it("keeps shared accent and text tokens consistent with the approved blue", () => {
     const css = read("client/src/index.css");

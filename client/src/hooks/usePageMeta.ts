@@ -1,84 +1,56 @@
-/**
- * usePageMeta — sets document title, meta description, keywords, and og:* tags per page.
- * Call at the top of each page component.
- */
 import { useEffect } from "react";
+import { useLocation } from "wouter";
+import { canonicalPage, homeAlternates, hostnameFromAuthority } from "@shared/sitePolicy";
+import { classifyAppRoute } from "@shared/appRoutes";
 
 interface PageMetaOptions {
   title: string;
   description: string;
-  /** Comma-separated keywords for the meta keywords tag */
   keywords?: string;
-  /** Canonical path, e.g. "/quiz". Defaults to current pathname. */
   path?: string;
-  /**
-   * Set to true for private/app pages (quiz, dashboard, account, admin, auth).
-   * Injects <meta name="robots" content="noindex, nofollow"> and removes canonical.
-   */
   noindex?: boolean;
 }
-
 const BASE_TITLE = "Echelon Institute";
-const BASE_URL = "https://echeloninstitute.ca";
-const OG_IMAGE = `${BASE_URL}/og-image.png`;
-
+const OG_IMAGE = "https://echeloninstitute.ca/og-image.png";
+const initialDocumentPath = typeof window === "undefined" ? undefined : window.location.pathname;
 function setMeta(name: string, content: string, property = false) {
   const attr = property ? "property" : "name";
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute(attr, name);
-    document.head.appendChild(el);
-  }
+  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
   el.setAttribute("content", content);
 }
 
 export function usePageMeta({ title, description, keywords, path, noindex }: PageMetaOptions) {
+  const [location] = useLocation();
   useEffect(() => {
-    const fullTitle = title.toLowerCase().includes(BASE_TITLE.toLowerCase())
-      ? title
-      : `${title} | ${BASE_TITLE}`;
-    const canonicalUrl = `${BASE_URL}${path ?? window.location.pathname}`;
-
-    // Basic
+    const fullTitle = title.toLowerCase().includes(BASE_TITLE.toLowerCase()) ? title : `${title} | ${BASE_TITLE}`;
+    const route = classifyAppRoute(window.location.pathname);
+    const blocked = noindex || route.kind !== "public" || /^\/courses\/[a-z0-9-]+\/interactive$/.test(route.path);
+    const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked, path: path ?? route.path });
     document.title = fullTitle;
     setMeta("description", description);
-    if (keywords) {
-      setMeta("keywords", keywords);
-    } else {
-      document.querySelector('meta[name="keywords"]')?.remove();
-    }
-
-    // Open Graph
+    if (keywords) setMeta("keywords", keywords); else document.querySelector('meta[name="keywords"]')?.remove();
     setMeta("og:title", fullTitle, true);
     setMeta("og:description", description, true);
-    setMeta("og:url", canonicalUrl, true);
     setMeta("og:image", OG_IMAGE, true);
     setMeta("og:type", "website", true);
     setMeta("og:site_name", BASE_TITLE, true);
-    setMeta("og:locale", "en_CA", true);
-
-    // Twitter Card
+    setMeta("og:locale", canonical?.locale ?? "en_CA", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", fullTitle);
     setMeta("twitter:description", description);
     setMeta("twitter:image", OG_IMAGE);
-
-    // Robots: noindex for private/app pages, index for public SEO pages
-    setMeta("robots", noindex ? "noindex, nofollow" : "index, follow");
-
-    // Canonical link — only set for indexable pages
-    let canonical = document.querySelector<HTMLLinkElement>("link[rel='canonical']");
-    if (noindex) {
-      // Remove canonical from private pages
-      if (canonical) canonical.remove();
-    } else {
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.setAttribute("rel", "canonical");
-        document.head.appendChild(canonical);
+    setMeta("robots", blocked ? "noindex, nofollow" : "index, follow");
+    // Server-owned page schema must not describe the previous route after SPA navigation.
+    if (route.path !== initialDocumentPath) document.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
+    document.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach(el => el.remove());
+    document.querySelectorAll('meta[property="og:url"]').forEach(el => el.remove());
+    if (canonical) {
+      setMeta("og:url", canonical.href, true);
+      const link = document.createElement("link"); link.rel = "canonical"; link.href = canonical.href; document.head.appendChild(link);
+      for (const alternate of homeAlternates(path ?? route.path)) {
+        const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = alternate.language; el.href = alternate.href; document.head.appendChild(el);
       }
-      canonical.setAttribute("href", canonicalUrl);
     }
-  }, [title, description, keywords, path, noindex]);
+  }, [title, description, keywords, path, noindex, location]);
 }

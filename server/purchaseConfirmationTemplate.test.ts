@@ -1,3 +1,4 @@
+import { courseEmailOrigin } from "../shared/sitePolicy";
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isInteractiveCourseEligible } from "../shared/interactiveEligibility";
@@ -33,10 +34,10 @@ function hrefs(html: string): string[] {
   return Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1].replace(/&amp;/g, "&"));
 }
 
-function expectLinkParity(result: ReturnType<typeof render>) {
+function expectLinkParity(result: ReturnType<typeof render>, origin = SITE) {
   for (const href of hrefs(result.html)) {
     const url = new URL(href);
-    expect(url.origin).toBe(SITE);
+    expect(url.origin).toBe(origin);
     expect(url.username).toBe("");
     expect(url.password).toBe("");
     expect(url.hash).toBe("");
@@ -77,6 +78,7 @@ describe("renderPurchaseConfirmationEmail", () => {
   it.each(["wpi-class1-water", "wpi-class1-wastewater", "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("keeps %s in its own course family", productKey => {
     const course = resolveCourseKey(productKey)!;
     const result = render({ productKey, productName: `${course.shortName} Pass` });
+    const SITE = courseEmailOrigin(course.examFamily);
     const urls = hrefs(result.html);
     expect(urls).toContain(`${SITE}${course.quizPath}`);
     expect(urls).toContain(`${SITE}${course.mockExamPath}`);
@@ -84,7 +86,7 @@ describe("renderPurchaseConfirmationEmail", () => {
     expect(urls).toContain(`${SITE}/courses/${productKey}/interactive`);
     expect(urls).not.toContain(`${SITE}/quiz`);
     expect(urls).not.toContain(`${SITE}/class1-water`);
-    expectLinkParity(result);
+    expectLinkParity(result, SITE);
   });
 
   it("includes classic games for OIT wastewater without claiming the OIT water pilots", () => {
@@ -107,7 +109,7 @@ describe("renderPurchaseConfirmationEmail", () => {
   it("does not advertise games or formulas for independent state banks without those capabilities", () => {
     const result = render({ productKey: "pa-class-e-water-distribution" });
     expect(result.text).not.toMatch(/games|formula sheet/i);
-    expectLinkParity(result);
+    expectLinkParity(result, "https://echelonpass.com");
   });
 
   it("keeps a historic product name and only its supplied, verified study pair", () => {
@@ -222,8 +224,9 @@ describe("renderPurchaseConfirmationEmail", () => {
 
   it("keeps every active course's links canonical, routable and consistent with game eligibility", () => {
     for (const course of getAllCourses().filter(entry => entry.isActive)) {
+      const SITE = courseEmailOrigin(course.examFamily);
       const result = render({ productKey: course.productKey });
-      expectLinkParity(result);
+      expectLinkParity(result, SITE);
       expect(hrefs(result.html)).toContain(`${SITE}${course.quizPath}`);
       expect(hrefs(result.html).includes(`${SITE}/courses/${course.courseKey}/interactive`)).toBe(isInteractiveCourseEligible(course.courseKey));
     }

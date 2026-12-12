@@ -65,9 +65,12 @@ describe("Echelon technical visual identity", () => {
 
     expect(sharedLayout).toContain('import "./USPageLayout.css"');
     expect(globalCss).toContain('@import "./styles/PublicRedesign.css"');
-    expect(sharedCss).toMatch(/font-family:\s*(?:Manrope|"Source Sans 3")/);
+    expect(sharedCss).toMatch(/font-family:\s*['"]Source Sans 3['"]/);
+    expect(sharedCss).toContain("--us-display: Manrope");
     expect(publicCss).toContain('font-family: Manrope');
-    expect(sharedLayout).toContain('href="/us/courses"');
+    expect(sharedLayout).toContain('["Courses", "/us/courses"]');
+    expect(sharedLayout).toContain('href === "/us/courses" ? coursesHref');
+    expect(sharedLayout).toContain("<LandingNav currentPath={path} />");
     for (const name of ["USCourses", "USLanding", "USStatePage", "USStates"]) {
       const page = read(`client/src/pages/${name}.tsx`);
       if (name !== "USLanding") expect(page).toContain('from "@/components/USPageLayout"');
@@ -89,7 +92,6 @@ describe("Echelon technical visual identity", () => {
       "client/src/components/AITutor.tsx",
       "client/src/components/MockExamShell.tsx",
       "client/src/components/ReviewAITutor.tsx",
-      "client/src/pages/USLanding.tsx",
       "client/src/pages/Pricing.tsx",
       "client/src/pages/StudentDashboard.tsx",
     ].map(read);
@@ -100,5 +102,9 @@ describe("Echelon technical visual identity", () => {
       expect(source).toContain("TutorGuideMark");
       expect(source).not.toContain("🤖");
     }
+    // The shared-layout landing lists tools as text rather than rendering a tutor control.
+    const usLanding = read("client/src/pages/USLanding.tsx");
+    expect(usLanding).toContain('["AI Tutor", "With an active course pass');
+    expect(usLanding).not.toContain("🤖");
   });
 });

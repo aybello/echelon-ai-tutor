@@ -1,0 +1,58 @@
+{
+  "kind": "independent-final-content-review",
+  "releaseKey": "all-banks-activation-20261212",
+  "sourceCommit": "ed81d6855fb5d667338ef589d5366500cc93f396",
+  "bankKey": "fl-water-treatment-c",
+  "decision": "approved",
+  "independent": true,
+  "openBlockers": [],
+  "buildRun": "original-committed-package:ed81d6855fb5d667338ef589d5366500cc93f396",
+  "reviewRun": "resp_07c75737d806296f016b1d5b15ae4087d289bcb38588907285",
+  "evidenceSha256": "53f748f1508ebecafe11e94da29e54bb94094e0d4c417743806e001d0c33717f",
+  "evidence": {
+    "summarySha256": "237a043bd63ea8eef1a4228dbb180c585ff64b54091495f0e237c542a78fcab7",
+    "responses": [
+      {
+        "id": "resp_040c8ab732b24445016b1d5a1104c487d2bc005c93b67c801d",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "1990cc1b82ee39b5a723fbca55f165e4507df715b1e18063f4a3a651bd2c3397",
+        "derivedPromptEvidence": {
+          "requestSha256": "fecd974aaa15ac819b6b4e3cff5fcf6df93f43553f327a0ba6911802991caa04",
+          "responseSha256": "3ad2b9c4cd15733abfbab589bc828c1573c7c488c6b3c0f182815657bb73a0b5"
+        }
+      },
+      {
+        "id": "resp_0820e76730e4bb15016b1d599cb0b887d2a20558ca779bf5dd",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "609926d36f9e917c8f6dec328a5842077451e5efa33a7a6c44e43c5e2f328668"
+      },
+      {
+        "id": "resp_07c75737d806296f016b1d5b15ae4087d289bcb38588907285",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "c055822558070f077f0b6463d07807546442075cf50ec23ca69fc1e706577201"
+      }
+    ]
+  },
+  "originalSourceFiles": {
+    "config.json": "c6a1e220f85d76f9ac68db846ab07c9941a6add2a0fe0b4d0848794796d7084b",
+    "manifest.json": "07c1bc07331386928fabe8d949a19f0058ccc229880c083bce237eab43d76f8b",
+    "REVIEW-RESULT.md": "7609e47118c1e103cd70976bda3ebabbec93a0f43bdbdcb34f9e3daf287af0dd",
+    "source/conceptual.txt": "0f8f1be0a76062cabf7d56755e4333cec94682663b811ec0120c899a272cc25e",
+    "source/calculations.txt": "7609a24a29879c6ce91ed0eb03b07a46aac884ddbc0d7815716b80731cb12dc8",
+    "questions/bank-150.json": "e05bb65142af927a872685a65f1c914c6398655f411213b50105fe71ec14f988"
+  },
+  "reviewedFiles": {
+    "config.json": "e7e7c0053da7d52abda508d5bc81a706e4fcd187510b5ba919646b9f7628e030",
+    "manifest.json": "84f9f3524970f869862c3d6dc5c1a5efe2b08678825f4d2bfd7aedd3ce30a13b",
+    "REVIEW-RESULT.md": "7609e47118c1e103cd70976bda3ebabbec93a0f43bdbdcb34f9e3daf287af0dd",
+    "source/conceptual.txt": "560700dcdd5e1f76ba744a5dc1d120cfd606d8360d2c7a4bff5685256f343d3d",
+    "source/calculations.txt": "c8e62f9a5655679b4bb4d039dbfce1576612f2c49fdcb51071cec623f47c9345",
+    "questions/bank-150.json": "f8daced3559bd47401f81ea2ef8578349286ee98cab391b5c7a811b3579ba8fe"
+  }
+}
