@@ -267,10 +267,11 @@ export default function Partnerships() {
             {submitError && <p role="alert" style={{ color: "#B91C1C", fontSize: 13, margin: 0 }}>{submitError}</p>}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
               <div>
-                <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+                <label htmlFor="partnership-name" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
                   Your Name *
                 </label>
                 <input
+                  id="partnership-name"
                   required
                   maxLength={100}
                   disabled={submitting || !!inquiryRef.current}
@@ -286,10 +287,11 @@ export default function Partnerships() {
                 />
               </div>
               <div>
-                <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+                <label htmlFor="partnership-org" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
                   Organization *
                 </label>
                 <input
+                  id="partnership-org"
                   required
                   maxLength={128}
                   disabled={submitting || !!inquiryRef.current}
@@ -306,10 +308,11 @@ export default function Partnerships() {
               </div>
             </div>
             <div>
-              <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+              <label htmlFor="partnership-email" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
                 Work Email *
               </label>
               <input
+                id="partnership-email"
                 required
                 maxLength={320}
                 disabled={submitting || !!inquiryRef.current}
@@ -325,10 +328,11 @@ export default function Partnerships() {
               />
             </div>
             <div>
-              <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+              <label htmlFor="partnership-type" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
                 Partnership Type
               </label>
               <select
+                id="partnership-type"
                 disabled={submitting || !!inquiryRef.current}
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
@@ -347,10 +351,11 @@ export default function Partnerships() {
               </select>
             </div>
             <div>
-              <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+              <label htmlFor="partnership-message" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
                 Message *
               </label>
               <textarea
+                id="partnership-message"
                 required
                 minLength={10}
                 maxLength={2000}
