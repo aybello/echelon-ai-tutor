@@ -1,0 +1,90 @@
+{
+  "version": "2026-12-12-cacsm4-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-collection-csm4",
+  "state": "CA",
+  "stream": "wastewater-collection",
+  "label": "California Collection System Maintenance, Grade 4 (CWEA)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California Water Environment Association (CWEA) Collection System Maintenance Grade 4 certification. Original items in US units. Not an official exam blueprint.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "c34ae8096ee711673ff77f00f4de023d22c7fe6545e6fa0a5172b07542b23fa0",
+  "modules": {
+    "Operations and maintenance": 70,
+    "Collection system management": 98,
+    "Safety and regulations": 82
+  },
+  "difficulty": {
+    "medium": 126,
+    "hard": 97,
+    "easy": 27
+  },
+  "topics": {
+    "Directing the work plan and performance indicators": 7,
+    "Hydraulic modeling and capacity assurance": 7,
+    "Condition assessment program and capital prioritization": 7,
+    "Diagnosing complex problems and directing action": 8,
+    "Equipment selection and replacement programs": 6,
+    "Spill response, SERP and CIWQS certification": 10,
+    "Developing and administering the annual budget": 8,
+    "Expenditures, procurement and bid solicitation": 8,
+    "Capital planning, life-cycle and asset management": 7,
+    "Planning, GIS, CMMS and interagency coordination": 9,
+    "Performance metrics, KPIs and governance reporting": 8,
+    "Supervision, delegation, leadership and labor relations": 9,
+    "Training programs, hiring and mentoring": 5,
+    "Public relations, media and interagency communication": 4,
+    "Injury and Illness Prevention Program administration": 5,
+    "Confined space entry program": 8,
+    "Respiratory protection program": 5,
+    "Lockout/tagout and energy control": 6,
+    "Excavation, trenching and shoring safety": 8,
+    "Traffic control and MUTCD compliance": 7,
+    "Hydrogen sulfide and atmospheric hazards": 6,
+    "Bloodborne pathogens, heat illness and PPE": 6,
+    "Accident investigation, recordkeeping and training": 5,
+    "Sewer System Management Plan requirements": 6,
+    "Statewide Waste Discharge Requirements General Order": 4,
+    "Spill reporting, enforcement and environmental protection": 6,
+    "Spill volume estimation": 5,
+    "Flow, velocity and slope": 6,
+    "Pipe and wet-well volume": 5,
+    "Capacity and peaking": 5,
+    "Travel time and pump operation": 4,
+    "Budget percent and variance": 6,
+    "Depreciation and replacement reserves": 7,
+    "Rehabilitation unit costs": 6,
+    "Labor and overtime cost": 5,
+    "Cost per gallon and unit comparisons": 4,
+    "Water loss and inflow and infiltration": 5,
+    "Staffing, productivity and program progress": 7,
+    "Confined space volume and ventilation": 6,
+    "Atmospheric readings and conversions": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0,
+      "shortestRate": 0,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,102 @@
+@Operations and maintenance|CWEAHB|Spill volume estimation
+A sanitary sewer overflow runs at an estimated 45 gpm for 3 hours before it is stopped. What is the estimated spill volume?|Volume = flow rate times the duration in minutes|45*3*60|gal|0|2700,486000,135|m
+A spill ponds over a measured area of 1,200 ft² at an average depth of 0.5 ft. Use 7.48 gal per ft³. What is the estimated volume?|Volume = area times depth times 7.48|1200*0.5*7.48|gal|0|600,8976,898|m
+An overflow is estimated at 250 gpm and lasts 95 minutes. What is the estimated spill volume?|Volume = flow rate times the duration in minutes|250*95|gal|0|2375,1425000,345|m
+A spill totals 60,000 gal and crews recover 42,000 gal. What volume reached the environment?|Net reaching = total spilled minus volume recovered|60000-42000|gal|0|102000,18,1800|e
+A bypass failure releases 2.0 cfs for 25 minutes. Use 1 cfs = 448.8 gpm. What is the spill volume?|Volume = cfs times 448.8 times the minutes|2*448.8*25|gal|0|897,11220,56100|h
+
+@Operations and maintenance|CWEAHB|Flow, velocity and slope
+A sewer drops 3.6 ft over a run of 900 ft. What is the slope expressed as a percent?|Slope percent = fall divided by run times 100|3.6/900*100|%|1|4.0,2.5,250.0|e
+A full 12-in sewer (1.0 ft diameter) carries 3.5 cfs. Use area = 0.785 × D². What is the velocity?|Velocity = flow divided by cross-sectional area|3.5/(0.785*1*1)|ft/s|2|2.75,1.57,8.75|h
+A full 15-in sewer (1.25 ft diameter) flows at 2.5 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow = area times velocity, then convert to gpm|0.785*1.25*1.25*2.5*448.8|gpm|0|3,1101,1720|h
+A sewer falls 2.0 ft over 400 ft of run. What is the slope in feet per foot?|Slope = fall divided by run|2.0/400|ft/ft|3|200.000,0.050,0.002|m
+Flow travels 1,500 ft of sewer in 10 minutes. What is the average velocity?|Velocity = distance divided by time in seconds|1500/(10*60)|ft/s|1|150.0,0.4,25.0|m
+A line carries a steady 1.5 cfs. Use 1 cfs = 448.8 gpm and 1,440 min per day. What is the flow in gallons per day?|gpd = cfs times 448.8 times 1,440|1.5*448.8*1440|gal/day|0|673,969,2160|h
+
+@Operations and maintenance|CWEAHB|Pipe and wet-well volume
+A full 18-in sewer (1.5 ft diameter) is 500 ft long. Use volume = 0.785 × D² × length and 7.48 gal per ft³. How many gallons does it hold?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*1.5*1.5*500*7.48|gal|0|883,528,8808|h
+A circular wet well is 8 ft in diameter and holds 6 ft of water. Use volume = 0.785 × D² × depth and 7.48 gal per ft³. How many gallons are stored?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*8*8*6*7.48|gal|0|376,301,18038|h
+A 4-ft diameter manhole has 10 ft of standing water. Use volume = 0.785 × D² × depth and 7.48 gal per ft³. How many gallons must be pumped out?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*4*4*10*7.48|gal|0|94,126,9395|m
+A 10-ft diameter wet well rises 1.5 ft in 8 minutes with the pumps off. Use volume = 0.785 × D² × rise and 7.48 gal per ft³. What is the inflow in gpm?|Inflow = volume gained divided by the time|0.785*10*10*1.5*7.48/8|gpm|1|880.8,14.7,55.0|h
+A rectangular wet well is 10 ft long, 6 ft wide, and holds 4 ft of water. Use 7.48 gal per ft³. How many gallons are stored?|Gallons = length times width times depth times 7.48|10*6*4*7.48|gal|0|240,32,1077|m
+
+@Operations and maintenance|CWEAHB|Capacity and peaking
+A trunk sewer sees a peak flow of 6.2 MGD against an average of 2.0 MGD. What is the peaking factor?|Peaking factor = peak flow divided by average flow|6.2/2.0|ratio|1|0.3,4.2,12.4|m
+A basin averages 1.8 MGD and the design peaking factor is 2.75. What is the design peak flow?|Peak flow = average flow times the peaking factor|1.8*2.75|MGD|2|0.65,1.53,0.49|h
+A pipe rated for 5.0 MGD carries a peak of 3.2 MGD. What percent of capacity is used?|Percent used = peak divided by capacity times 100|3.2/5.0*100|%|0|156,1,160|m
+A pipe has a capacity of 4.0 cfs and a current peak of 2.6 cfs. What is the remaining capacity?|Remaining = capacity minus current peak|4.0-2.6|cfs|1|6.6,0.7,1.5|e
+A basin averages 3.6 MGD. Use 1,000,000 gal per MG and 1,440 min per day. What is the average flow in gpm?|gpm = MGD times 1,000,000 divided by 1,440|3.6*1000000/1440|gpm|0|3600,150,25000|m
+
+@Operations and maintenance|CWEAHB|Travel time and pump operation
+Flow travels through 3,000 ft of sewer at 2.5 ft/s. How many minutes does it take?|Minutes = distance divided by velocity, divided by 60|3000/2.5/60|min|1|1200.0,0.8,7500.0|m
+A pump moves 500 gpm and must empty a 12,000 gal wet well. How many minutes does it take?|Minutes = volume divided by the pump rate|12000/500|min|0|6000000,42,2|m
+A station pump discharges 850 gpm and runs 6 minutes each cycle. How many gallons move per cycle?|Gallons = pump rate times the run time|850*6|gal|0|142,5106,318|m
+A basin averages 1,800 gpm. Use 1,440 min per day and 1,000,000 gal per MG. What is the daily volume in MGD?|MGD = gpm times 1,440 divided by 1,000,000|1800*1440/1000000|MGD|3|1.250,2.500,3.888|h
+
+@Collection system management|CWEAHB|Budget percent and variance
+An annual O&M budget is $1,250,000 and year-to-date spending is $812,500. What percent of the budget has been spent?|Percent spent = spending divided by budget times 100|812500/1250000*100|%|1|154.0,43.8,81.0|m
+A program budget is $980,000 and $245,000 has been spent. What percent remains unspent?|Percent remaining = unspent amount divided by budget times 100|(980000-245000)/980000*100|%|1|25.0,400.0,12.5|m
+A line item is budgeted at $640,000 and $418,000 has been spent. How much budget remains?|Remaining = budget minus spending|640000-418000|$|0|1058000,222,0|e
+A contracted-repair line is budgeted at $500,000 but actual spending reaches $530,000. What is the overrun as a percent of budget?|Overrun percent = overrun divided by budget times 100|(530000-500000)/500000*100|%|1|94.3,106.0,5.7|m
+Labor is $1,440,000 of a $2,400,000 total division budget. What percent of the budget is labor?|Percent = labor divided by total budget times 100|1440000/2400000*100|%|1|166.7,40.0,24.0|m
+Annual revenue is $2,400,000 and total cost is $2,150,000. What is the operating surplus?|Surplus = revenue minus total cost|2400000-2150000|$|0|4550000,250,112|m
+
+@Collection system management|CWEAHB|Depreciation and replacement reserves
+A jet-vac truck costs $420,000 with a $20,000 salvage value and a 20-year life. What is the straight-line annual depreciation?|Annual depreciation = cost minus salvage, divided by life|(420000-20000)/20|$/yr|0|21000,22000,8000000|h
+A camera truck costs $380,000 with no salvage over a 10-year life. What is the annual straight-line depreciation?|Annual depreciation = cost divided by the service life|380000/10|$/yr|0|3800,380000,19000|m
+An agency must replace $1,500,000 of pipe over 50 years. What annual amount should the reserve collect?|Annual reserve = replacement cost divided by the life|1500000/50|$/yr|0|75000000,750000,15000|m
+An asset cost $300,000 and depreciates $25,000 per year. What is its book value after 4 years?|Book value = cost minus annual depreciation times years|300000-25000*4|$|0|100000,275000,250000|h
+Annual depreciation on an asset is $24,000 and the asset cost $480,000. What annual depreciation rate is this?|Rate = annual depreciation divided by cost times 100|24000/480000*100|%|1|20.0,2.0,2000.0|m
+A reserve holds $2,000,000; crews draw $450,000 and then $320,000. What balance remains?|Balance = starting reserve minus the two draws|2000000-450000-320000|$|0|2770000,1550000,130000|h
+Equipment costs $600,000 over a 20-year life with $40,000 annual O&M. What is the total annualized cost?|Annualized cost = cost divided by life, plus annual O&M|600000/20+40000|$/yr|0|30000,52000,640000|h
+
+@Collection system management|CWEAHB|Rehabilitation unit costs
+A CIPP lining project costs $480,000 for 6,000 ft of pipe. What is the cost per foot?|Cost per foot = total cost divided by the footage|480000/6000|$/ft|2|0.01,12.50,160.00|h
+An open-cut replacement costs $1,120,000 for 3,500 ft. What is the cost per foot?|Cost per foot = total cost divided by the footage|1120000/3500|$/ft|2|0.00,3.13,640.00|h
+For 2,000 ft, open-cut runs $260/ft and CIPP runs $95/ft. What is the savings by choosing CIPP?|Savings = difference in unit cost times the footage|(260-95)*2000|$|0|710000,165,490000|h
+Three recent rehab jobs cost $90, $110, and $130 per foot. What is the average unit cost?|Average = sum of the unit costs divided by three|(90+110+130)/3|$/ft|2|330.00,100.00,120.00|m
+A project estimated at $800,000 is delayed one year at 4 percent escalation. What is the escalated cost?|Escalated cost = base cost times 1.04|800000*1.04|$|0|768000,804000,32000|h
+A base estimate of $250,000 carries a 15 percent contingency. What is the total with contingency?|Total = base estimate times 1.15|250000*1.15|$|0|37500,212500,265000|h
+
+@Collection system management|CWEAHB|Labor and overtime cost
+A 4-person crew works 7.5 hours each at $46 per hour. What is the total labor cost?|Labor cost = workers times hours times hourly rate|4*7.5*46|$|0|345,1104,170|m
+A worker logs 8 regular hours at $50 and 4 overtime hours at $75. What is the day's pay?|Pay = regular hours times rate, plus overtime hours times rate|8*50+4*75|$|0|600,850,100|m
+A division has 5 full-time staff working 2,080 hours each at $55 per hour. What is the annual labor cost?|Annual cost = staff times hours times hourly rate|5*2080*55|$|0|114400,5720,2080|m
+Crews log 120 overtime hours at $78 per hour during a storm. What is the overtime cost?|Overtime cost = overtime hours times the overtime rate|120*78|$|0|1540,198,9282|m
+A $350,000 truck is used 1,400 hours per year over 7 years. What hourly rate recovers its cost?|Hourly rate = cost divided by life times annual hours|350000/(7*1400)|$/hr|2|50.00,250.00,25.00|h
+
+@Collection system management|CWEAHB|Cost per gallon and unit comparisons
+Annual O&M is $2,200,000 and the system conveys 730 MG per year. What is the cost per million gallons?|Cost per MG = annual cost divided by the MG conveyed|2200000/730|$/MG|2|301.37,30137.00,6027.40|h
+Annual cost is $1,460,000 to convey 400 MG. What is the cost per 1,000 gallons?|Cost per 1,000 gal = annual cost divided by the gallons in thousands|1460000/400000|$/1000 gal|2|0.37,36.50,3650.00|h
+A $1,800,000 budget serves 12,000 connections. What is the cost per connection?|Cost per connection = budget divided by the connections|1800000/12000|$/connection|2|15.00,1500.00,0.01|m
+A dosing program uses 30 gal of chemical per day at $4.50 per gal. What is the annual chemical cost?|Annual cost = daily gallons times price times 365|30*4.5*365|$/yr|0|4928,164250,135|m
+
+@Collection system management|CWEAHB|Water loss and inflow and infiltration
+Dry-weather flow is 1.2 MGD and the wet-weather peak is 4.8 MGD. What percent of the peak is rainfall-driven I&I?|I&I percent = peak minus dry flow, divided by peak, times 100|(4.8-1.2)/4.8*100|%|1|25.0,300.0,400.0|h
+A basin shows 2.0 MGD metered water use and 2.5 MGD of wastewater. What percent is I&I?|I&I percent = total minus metered, divided by total, times 100|(2.5-2.0)/2.5*100|%|1|80.0,25.0,125.0|m
+A system delivers 3.0 MGD and bills for 2.7 MGD. What is the daily water loss in gallons?|Loss = delivered gallons minus billed gallons|3000000-2700000|gal/day|0|5700000,30000,300|m
+Peak flow is 3.6 MGD and base flow is 2.7 MGD. What percent of the peak is excess wet-weather flow?|Excess percent = peak minus base, divided by peak, times 100|(3.6-2.7)/3.6*100|%|1|133.3,0.9,75.0|m
+A $5,000,000 project receives a grant covering 40 percent. What amount must the agency fund?|Agency share = project cost times 0.60|5000000*0.6|$|0|2000000,200000,3000|m
+
+@Collection system management|CWEAHB|Staffing, productivity and program progress
+Two crews clean 48,000 ft of sewer over 20 working days. What is the footage per crew-day?|Footage per crew-day = total footage divided by crews times days|48000/(2*20)|ft|0|2400,24000,600|m
+A program needs 12,000 labor-hours of work; each full-time position provides 2,000 hours. How many positions are required?|Positions = labor-hours needed divided by hours per position|12000/2000|FTE|0|24000000,3,1|m
+An agency has inspected 84 of its 240 pipe miles. What percent is complete?|Percent complete = miles inspected divided by total miles times 100|84/240*100|%|1|285.7,156.0,65.0|m
+A rehab program has lined 18,000 of 60,000 planned feet. What percent is complete?|Percent complete = feet lined divided by planned feet times 100|18000/60000*100|%|1|333.3,42000.0,70.0|m
+A 500-mile system has had 320 miles assessed. How many miles remain to assess?|Remaining = total miles minus miles assessed|500-320|mi|0|820,1,0|e
+A 200-mile rehabilitation backlog is worked at 25 miles per year. How many years to clear it?|Years = backlog divided by the annual rate|200/25|yr|0|5000,175,1|m
+A $3,600,000 annual budget covers a 300-mile system. What is the budget per mile?|Budget per mile = total budget divided by the miles|3600000/300|$/mi|0|1080000000,300,0|m
+
+@Safety and regulations|CWEAHB|Confined space volume and ventilation
+A manhole is 4 ft in diameter and 20 ft deep. Use volume = 0.785 × D² × depth. What is its volume?|Volume = 0.785 times diameter squared times depth|0.785*4*4*20|ft³|1|62.8,16.0,1004.8|m
+A manhole 5 ft in diameter and 15 ft deep is to be fully ventilated. Use 0.785 × D² × depth and 7.48 gal per ft³. What is its volume in gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*5*5*15*7.48|gal|0|294,147,8808|m
+A blower delivers 300 cfm into a 251 ft³ manhole and runs 10 minutes. How many air changes does this provide?|Air changes = cfm times minutes divided by the space volume|300*10/251|changes|1|0.1,25.1,3000.0|h
+A 500 ft³ space is ventilated at 250 cfm. How many minutes does one complete air change take?|Minutes = space volume divided by the blower rate|500/250|min|1|0.5,125000.0,20.0|m
+A 400 ft³ manhole must receive 5 air changes at a blower rate of 200 cfm. How long must the blower run?|Minutes = air changes times volume divided by the blower rate|5*400/200|min|1|2.0,0.4,50.0|h
+A 600 ft³ space needs 7 air changes at a blower rate of 210 cfm. How long must the blower run?|Minutes = air changes times volume divided by the blower rate|7*600/210|min|1|2.9,0.3,140.0|h
+
+@Safety and regulations|CWEAHB|Atmospheric readings and conversions
+A methane reading is 0.5 percent by volume and the lower explosive limit for methane is 5.0 percent. What is the reading as a percent of the LEL?|Percent of LEL = reading divided by the LEL times 100|0.5/5.0*100|%|1|2.5,1000.0,25.0|h
+A toxic gas reads 250 ppm. Use 10,000 ppm per 1 percent. What is this as a percent by volume?|Percent = ppm divided by 10,000|250/10000|%|3|0.250,2.500,25.000|h
+A contaminant is measured at 0.004 percent by volume. Use 10,000 ppm per 1 percent. What is the concentration in ppm?|ppm = percent times 10,000|0.004*10000|ppm|0|4,400,2|m
+A blower runs at 350 cfm for 15 minutes. What total volume of air does it deliver?|Air delivered = blower rate times the run time|350*15|ft³|0|23,365,5235|m
