@@ -1,0 +1,26 @@
+{
+  "id": "ca-wastewater-treatment-iv",
+  "bankKey": "ca-wastewater-treatment-iv",
+  "itemPrefix": "CA-WWT-IV",
+  "version": "2026-12-12-caiv-v1",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade IV (practice bank)",
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade IV, written from the subjects listed on the SWRCB Grade IV examination-information sheet. Advanced and supervisory in emphasis. Not an official SWRCB exam or answer key.",
+  "scope": "Advanced/supervisory practice bank for the SWRCB Grade IV wastewater treatment exam, following the published Grade IV examination-information subjects (safety and safety-program development, sampling and analysis, preliminary/primary/secondary treatment O&M, process control, activated sludge process modifications, anaerobic digestion, disinfection, tertiary treatment and water reclamation/reuse, sludge handling and process evaluation, and supervision/management including energy, operator training, and budget). Difficulty skews hard. No SWRCB weights claimed. Not affiliated with or endorsed by the State Water Resources Control Board.",
+  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for the California wastewater treatment Grade IV operator exam, in US customary units, written from the SWRCB Grade IV examination-information sheet (read 2026-12-12) and federal Clean Water Act/40 CFR 133 secondary-treatment and water-reuse concepts. Difficulty is skewed toward advanced process-control, tertiary, and supervisory topics. This is a local content package, not a production import.",
+  "sources": {
+    "CAOOC": [
+      "California SWRCB Office of Operator Certification, wastewater treatment plant operator Grade IV examination information sheet (Rev. 2/2021), read 2026-12-12",
+      "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/exams.html"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act NPDES program, secondary treatment (40 CFR Part 133), and water reuse; general concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "blueprintBasis": "California SWRCB Grade IV wastewater treatment examination-information subject list + federal CWA/40 CFR 133 and reuse concepts; no published weights."
+}
