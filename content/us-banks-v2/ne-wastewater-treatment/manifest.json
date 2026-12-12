@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ne-wastewater-treatment",
+  "state": "NE",
+  "stream": "wastewater-treatment",
+  "label": "Nebraska Wastewater Treatment Facility Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Nebraska wastewater treatment facility operator exams, built on the Title 197 licensing framework plus general domestic wastewater treatment operation (Nebraska publishes no per-topic exam outline). Not an official NDEE exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "eb7445274bfd8aaa52b846d8f30b3ca5a263c20eb22f4302dc6316fd5d72ff84",
+  "modules": {
+    "Nebraska wastewater operator certification rules": 43,
+    "Preliminary and primary treatment": 55,
+    "Activated sludge": 81,
+    "Trickling filters and fixed-film": 42,
+    "Lagoons and ponds": 42,
+    "Disinfection and dechlorination": 51,
+    "Solids thickening, digestion and dewatering": 55,
+    "Effluent monitoring and NPDES": 31,
+    "Collection systems": 29,
+    "Laboratory and process control": 49,
+    "Safety": 22
+  },
+  "difficulty": {
+    "easy": 138,
+    "medium": 313,
+    "hard": 49
+  },
+  "topics": {
+    "Nebraska wastewater operator certification rules": 43,
+    "Preliminary and primary treatment": 36,
+    "Activated sludge": 47,
+    "Trickling filters and fixed-film": 28,
+    "Lagoons and ponds": 28,
+    "Disinfection and dechlorination": 32,
+    "Solids thickening, digestion and dewatering": 36,
+    "Effluent monitoring and NPDES": 26,
+    "Collection systems": 22,
+    "Laboratory and process control": 30,
+    "Safety": 22,
+    "Preliminary and primary treatment calculations": 19,
+    "Activated sludge calculations": 34,
+    "Trickling filters and fixed-film calculations": 14,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 19,
+    "Solids thickening, digestion and dewatering calculations": 19,
+    "Effluent monitoring and NPDES calculations": 5,
+    "Collection systems calculations": 7,
+    "Laboratory and process control calculations": 19
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2057142857142857,
+      "shortestRate": 0.17714285714285713,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
