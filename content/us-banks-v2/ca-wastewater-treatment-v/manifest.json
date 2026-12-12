@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-12-cav-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-treatment-v",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade V (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade V, written from the subjects listed on the SWRCB Grade V examination-information sheet. The most advanced grade, with complex process control, optimization, and supervisory/administrative emphasis. Not an official SWRCB exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "652b424346a4bcc526985a192d34fc4326ff5288e9dd455aad815d600ed366d0",
+  "modules": {
+    "Safety-program development and advanced hazards": 16,
+    "Sampling QA/QC and advanced analysis": 14,
+    "Secondary and advanced treatment O&M": 16,
+    "Activated sludge modifications and nutrient removal": 30,
+    "Process control and troubleshooting": 28,
+    "Anaerobic digestion optimization": 14,
+    "Disinfection": 20,
+    "Tertiary treatment and water reclamation and reuse": 20,
+    "Sludge handling and process evaluation": 12,
+    "Supervision management and administration": 13,
+    "Activated sludge and process control": 22,
+    "Anaerobic digestion": 11,
+    "Sludge thickening and dewatering": 10,
+    "Nitrification and BOD": 8,
+    "Loading rates and tertiary": 7,
+    "Pumping efficiency and infiltration": 9
+  },
+  "difficulty": {
+    "hard": 119,
+    "medium": 131
+  },
+  "topics": {
+    "Safety-program development and advanced hazards": 16,
+    "Sampling QA/QC and advanced analysis": 14,
+    "Secondary and advanced treatment O&M": 16,
+    "Activated sludge modifications and nutrient removal": 30,
+    "Process control and troubleshooting": 28,
+    "Anaerobic digestion optimization": 14,
+    "Disinfection": 10,
+    "Effluent disinfection and discharge limits": 2,
+    "Tertiary treatment and water reclamation and reuse": 18,
+    "Federal reuse and water-quality concepts": 2,
+    "Sludge handling and process evaluation": 12,
+    "Supervision management and administration": 13,
+    "Activated sludge and process control calculations": 22,
+    "Anaerobic digestion calculations": 11,
+    "Disinfection calculations": 8,
+    "Sludge thickening and dewatering calculations": 10,
+    "Nitrification and BOD calculations": 8,
+    "Loading rates and tertiary calculations": 7,
+    "Pumping efficiency and infiltration calculations": 9
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0,
+      "shortestRate": 0,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
