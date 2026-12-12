@@ -1,0 +1,28 @@
+{
+  "id": "ca-wastewater-collection-csm3",
+  "bankKey": "ca-wastewater-collection-csm3",
+  "itemPrefix": "CA-CSM3",
+  "version": "2026-12-12-ca-csm3-v1",
+  "state": "CA",
+  "stream": "wastewater-collection",
+  "label": "California Collection System Maintenance, Grade 3 (CWEA)",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Practice questions for the California Water Environment Association (CWEA) Collection System Maintenance Grade 3 certification, written from the objectives the CWEA CSM Grade 3 examination content outline marks for that grade. Original items in US customary units. Not an official exam blueprint and not affiliated with or endorsed by CWEA.",
+  "reviewIntro": "250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the six domains of the CWEA CSM Grade 3 examination content outline (operations and maintenance 21%, tools and equipment 16%, plans/maps/as-builts 13%, safety and regulations 21%, administration 17%, math 12%). Grade 3 is a supervisory lead exam, so items emphasize overseeing and directing inspection, maintenance, root and FOG programs; CIWQS spill reporting and incident command; planning and routing with SCADA, CMMS and GIS; condition-assessment standards; comprehensive SSMP and WDR knowledge; staff training, KPIs, budgeting and process improvement; and more complex flow, volume, slope and spill calculations. Difficulty skews harder than Grade 2. Grounded in the CWEA CSM Candidate Handbook (Grade 3 outline, effective May 2025) and EPA CMOM collection-system guidance. This is a local content package, not proof of a production import.",
+  "sources": {
+    "CWEAHB": [
+      "CWEA Collection System Maintenance Candidate Handbook (Grade 3 examination content outline, effective May 2025)",
+      "https://cweawebstorage1.blob.core.windows.net/cwea-website/cert/CWEA%20Certification%20Handbook_CSM.pdf"
+    ],
+    "CWEACSM": [
+      "CWEA Collection System Maintenance Certification program page",
+      "https://www.cwea.org/certification/collection-systems-maintenance-certification/"
+    ],
+    "CMOM": [
+      "US EPA, CMOM Guide for Sanitary Sewer Collection Systems",
+      "https://www.epa.gov/sites/default/files/2015-10/documents/cmom_guide_for_collection_systems.pdf"
+    ]
+  }
+}
