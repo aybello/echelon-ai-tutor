@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "d5211adfdf86f9628c266411234c6f24302b88744aaf6add5f0d912907c5acaa",
+  "sha256": "d5eb9c322b73e15b3822b9d6c807a9208c89dec1bfaee5011ec15151b02af294",
   "modules": {
     "North Carolina operator certification rules": 38,
     "Distribution system components and hydraulics": 61,
@@ -28,9 +28,9 @@
     "Safety": 28
   },
   "difficulty": {
-    "easy": 97,
+    "easy": 96,
     "medium": 345,
-    "hard": 58
+    "hard": 59
   },
   "topics": {
     "North Carolina operator certification rules": 38,
@@ -64,7 +64,7 @@
     "answerCues": {
       "conceptualCount": 350,
       "longestRate": 0.09428571428571429,
-      "shortestRate": 0.13142857142857142,
+      "shortestRate": 0.14,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
