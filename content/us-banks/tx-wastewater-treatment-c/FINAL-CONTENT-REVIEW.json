@@ -1,0 +1,47 @@
+{
+  "kind": "independent-final-content-review",
+  "releaseKey": "all-banks-activation-20261212",
+  "sourceCommit": "ed81d6855fb5d667338ef589d5366500cc93f396",
+  "bankKey": "tx-wastewater-treatment-c",
+  "decision": "approved",
+  "independent": true,
+  "openBlockers": [],
+  "buildRun": "original-committed-package:ed81d6855fb5d667338ef589d5366500cc93f396",
+  "reviewRun": "resp_05da80a492b42716016b1d5b6e3b6487d28b9312b1840a7ca0",
+  "evidenceSha256": "714dc3c3b4b183a4d5393d57227c21e4fa50321490a82906893c4ede02f764fe",
+  "evidence": {
+    "summarySha256": "5964ba99357c48356a6109fd54e284a1020fdd33939d04deff1e7918523aa4c8",
+    "responses": [
+      {
+        "id": "resp_0907907fe8da77a6016b1d5a29b7ec87d285f7190cb6adc729",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "e833f069eb63dbbea37d77c9ad45ee7c2b471528e8709803f26465923f2eccab"
+      },
+      {
+        "id": "resp_05da80a492b42716016b1d5b6e3b6487d28b9312b1840a7ca0",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "66949f0e81f1b3dd49fea8aac006fc61b194801c871da1e4a92c0872c6f365a0"
+      }
+    ]
+  },
+  "originalSourceFiles": {
+    "config.json": "d6b9081f735035e07d952a3563a2257d9d86f62a87255b993d1c50d4953ac5ed",
+    "manifest.json": "36b0ccb74ce0e26c0e54b25c3395e734d6e29afa1f9cdeeca2102822c224acec",
+    "REVIEW-RESULT.md": "e4cf5ac528f751abd5b76d946f0e460e9688bf86210f0ef39598c941d4604eb5",
+    "source/conceptual.txt": "5efca640ae2270c746b7297b3d0d4ed0ebfe709dae0c3591ca856d6de6b7dad0",
+    "source/calculations.txt": "99e9caead4f25faab607349c86e72a8625cac873553264e97ad304a119e49f28",
+    "questions/bank-402.json": "81747ee5cb5c59ae199038e5471ebddbd244010082a6394b3a778ad6d27d267e"
+  },
+  "reviewedFiles": {
+    "config.json": "2f0ce23ebab476a569b303e78b83fa49153f8e9cb7f3b666ae6922bd730c4aed",
+    "manifest.json": "8b025b08e1b60ca0be0a66401da0898cb7b76f7348b3ff1eb3d75970c375f386",
+    "REVIEW-RESULT.md": "e4cf5ac528f751abd5b76d946f0e460e9688bf86210f0ef39598c941d4604eb5",
+    "source/conceptual.txt": "29042d70dcf7f677c4e3fbbf9721100eaca561cae2d1a4827ee6fc879f78e21a",
+    "source/calculations.txt": "8a3626ed6503bb03be6612df7de01a295c6e5e48a87adc9bc9b8457e99acc576",
+    "questions/bank-402.json": "36de504bafc2f85294a29ee169c935cb3409bc0b984251bb7c4ab61a2ec61313"
+  }
+}

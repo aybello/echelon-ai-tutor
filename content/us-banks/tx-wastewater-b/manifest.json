@@ -4,17 +4,17 @@
   "bankKey": "tx-wastewater-b",
   "state": "TX",
   "stream": "wastewater-treatment",
-  "label": "Texas Wastewater Treatment Plant Operator, Class B (practice bank; TCEQ blueprint verification pending)",
+  "label": "Texas Wastewater Treatment — Class B-Level Independent Practice",
   "numberRange": {
     "start": 1,
     "end": 302,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the Texas Class B wastewater treatment operator exam, built on the TCEQ wastewater need-to-know category structure used for Classes C and D, at Class B depth, with the 30 TAC Chapter 30 licensing framework and federal Clean Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class B need-to-know pages were unavailable during the December 2026 TCEQ outage, so category coverage and weights need verification.",
+  "purpose": "302 original independent practice questions on wastewater treatment concepts and calculations at Class B study depth in a Texas context. Includes licensing and permit-recognition scenarios. Not an official TCEQ exam, answer key, or complete exam-alignment claim; not affiliated with or endorsed by TCEQ. Safety scenarios are recognition-only study, not operational instructions or authorization to perform hazardous work.",
   "file": "questions/bank-302.json",
   "count": 302,
   "calculations": 75,
-  "sha256": "a844364b9612f7b3165941693a8a84aac4aa59938c1e09bb59294228fa34e46f",
+  "sha256": "3a1cdcc32408ea130741a56c9f04fadf3b00e9327cb56655a26ac30a07a794a9",
   "modules": {
     "Statutes and Rules": 13,
     "Permits": 13,
@@ -85,7 +85,7 @@
     ],
     "answerCues": {
       "conceptualCount": 227,
-      "longestRate": 0.2555066079295154,
+      "longestRate": 0.2599118942731278,
       "shortestRate": 0.15859030837004406,
       "longTells": [],
       "shortTells": [],

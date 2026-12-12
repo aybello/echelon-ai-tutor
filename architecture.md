@@ -2,7 +2,9 @@
 
 Reuse the existing React, TypeScript, tRPC, Express, MySQL and Stripe application. Shared product definitions own native currency and existing prices. An explicit shared US commercial key list controls frontend offers and server availability; server-side active-course and authoritative minimum-inventory checks remain mandatory. Stripe session creation chooses amount and currency from the product, never client input. Existing signed webhook validation, durable purchase recording, receipt outbox and exact-product access resolution handle fulfilment.
 
-Reuse the standard quiz and purchase gates. Add compact US catalogue purchase controls using the existing availability endpoint. Keep US pages in their existing styles and mobile layout, with readable USD prices, one-time payment and 12-month term. Keep employer routes free of individual-price links. No new framework, billing policy, content import, database schema change or hosting setting.
+Reuse the standard quiz and purchase gates. Add compact US catalogue purchase controls using the existing availability endpoint. Keep US pages in their existing styles and mobile layout, with readable USD prices, one-time payment and 12-month term. Keep employer routes free of individual-price links. No new framework, billing policy, database schema change or hosting setting.
+
+The December 12 all-bank release extends the frozen allowlist with existing reviewed inactive packages. Import only pinned, structurally validated question content, metadata and immutable insertion snapshots into verified empty target banks. Use the application's authoritative verified-TLS database selection, durable private before/after receipts and an explicit transaction. Do not update existing questions, customer rows, orders or entitlements. Publish source only after content readback and release checks. Audit separate certification and machinist storage independently rather than mistaking their absence from the legacy questions table for a missing bank. Catalogue empty states consider both matched and independent courses; shared-exam evidence is supporting detail, not an availability verdict.
 
 ## Training media extension
 

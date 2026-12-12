@@ -1,6 +1,6 @@
 # Texas Wastewater Treatment Plant Operator, Class D (Narrow practice bank): 400-question review
 
-400 original practice questions: 309 conceptual and 91 calculations, in US customary units, aligned to the 20 TCEQ Class D wastewater need-to-know categories. Narrow scope: no exam weights or question counts are published, so no category share is claimed. Practice questions aligned to the TCEQ need-to-know categories; not the official exam blueprint. This is a local content package, not a production import.
+400 original practice questions: 309 items with authored answers and 91 formula-based calculation items. Calculations use US customary and metric units as stated.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -149,16 +149,16 @@ Licensing ensures that someone with the required training and knowledge runs the
 
 ### 12: Operator licensing (easy)
 
-An operator holds a Class D license. Which plant is that operator qualified to run, according to the general purpose of licensing classes?
+An operator holds a Class D wastewater license. At which plant could that license meet the operator-in-charge requirement?
 
 - **A.** A large regional plant with the most complex treatment process in the state
-- **B.** A smaller plant that matches the Class D level of the category
+- **B.** A plant for which the applicable licensing rules allow a Class D operator to serve in that role
 - **C.** Any plant, because the class is only a title and not a limit on the work
 - **D.** Only a collection system, because class levels do not apply to treatment plants
 
-**Answer: B. A smaller plant that matches the Class D level of the category**
+**Answer: B. A plant for which the applicable licensing rules allow a Class D operator to serve in that role**
 
-Class levels match operator qualifications to the complexity of the facility. A Class D license is the entry level for the wastewater treatment plant categories, which fits a smaller, less complex plant.
+Class D is an entry-level license. Eligibility to take charge depends on the requirements for the particular facility and role, not on plant size alone.
 
 ### 13: Operator licensing (easy)
 
@@ -271,11 +271,11 @@ Which term in a discharge permit names the flow capacity the plant is designed t
 - **A.** Average monthly flow, the mean of the daily flows over a month
 - **B.** Effluent limit, the highest allowed concentration of a pollutant
 - **C.** Retention time, the average time wastewater stays in the basin
-- **D.** Permitted design capacity, the highest daily flow the plant may treat
+- **D.** Permitted design capacity, the rated treatment flow stated in the permit
 
-**Answer: D. Permitted design capacity, the highest daily flow the plant may treat**
+**Answer: D. Permitted design capacity, the rated treatment flow stated in the permit**
 
-Permits name a capacity figure that the plant is designed to treat. Average flow and retention time describe operation, and an effluent limit describes quality rather than flow.
+Design capacity is the plant's rated treatment flow on the basis stated in the permit. It does not by itself establish the highest flow the plant may treat on any one day.
 
 ### 22: Waste discharge permit terms (easy)
 
@@ -827,14 +827,14 @@ Fall protection stops a fall or limits its distance. Securing loose tools, lifti
 
 What makes a space a confined space in the context of wastewater work?
 
-- **A.** It has limited means of entry or exit and is not designed for continuous occupancy
+- **A.** It is large enough and configured for a worker to bodily enter and perform assigned work, has limited means of entry or exit, and is not designed for continuous occupancy
 - **B.** It is any outdoor area that is wider than a small vehicle in both directions
 - **C.** It is any room with a door that can be locked from the inside by the operator
 - **D.** It is any place where the water level is more than one foot from the floor
 
-**Answer: A. It has limited means of entry or exit and is not designed for continuous occupancy**
+**Answer: A. It is large enough and configured for a worker to bodily enter and perform assigned work, has limited means of entry or exit, and is not designed for continuous occupancy**
 
-A confined space has limited entry and exit and is not built for continuous work. It can have hazardous atmospheres, which is why special procedures apply.
+All three features define a confined space. A hazardous atmosphere is a separate concern, not a prerequisite for the basic definition.
 
 ### 65: Confined space and gases (medium)
 
@@ -942,7 +942,7 @@ Dizziness can signal a dangerous atmosphere. The worker should leave if safe and
 
 ### 73: Confined space and gases (medium)
 
-Why must rescue equipment be available before a confined space entry begins?
+When a confined-space entry plan requires rescue equipment, why must that equipment be available before entry begins?
 
 - **A.** So that the attendant can enter to assist an entrant before the rescue team arrives
 - **B.** So that the entry team can use retrieval equipment in place of a backup exit route
@@ -951,7 +951,7 @@ Why must rescue equipment be available before a confined space entry begins?
 
 **Answer: C. So that a rescue can start quickly if an entrant is overcome in the space**
 
-Rescue equipment must be ready at the start so that a rescue can happen without delay. Staging it does not authorize the attendant to enter or replace other entry and rescue arrangements.
+The specified equipment must be ready so that a rescue is not delayed. Staging it does not authorize the attendant to enter or replace other entry and rescue arrangements.
 
 ### 74: Sampling and preservation (easy)
 
@@ -1254,7 +1254,7 @@ Decisions should follow procedures and the chain of command, and be documented. 
 
 ### 97: Utility management duties (easy)
 
-Why is communication among shift crews important in a treatment plant?
+What is the primary operational purpose of a shift handoff at a treatment plant?
 
 - **A.** So that the plant can reduce the number of documents that the agency reviews
 - **B.** So that the plant's logs can be kept on paper rather than in electronic form
@@ -1826,7 +1826,7 @@ Blockages from grease, roots or debris are common causes of backups. A clogged v
 
 ### 141: Operation, maintenance and hazards (medium)
 
-Why is inflow a concern for the treatment plant?
+Why is stormwater inflow a concern for the hydraulic capacity of a treatment plant?
 
 - **A.** Because inflow makes the wastewater colder, which stops the treatment process
 - **B.** Because inflow removes solids from the sewer before they reach the plant
@@ -1835,7 +1835,7 @@ Why is inflow a concern for the treatment plant?
 
 **Answer: C. Because stormwater entering the sewer adds flow that the plant may not be able to treat**
 
-Inflow from stormwater can overload the system during wet weather. It does not remove solids, cool the flow or dilute chemicals in a useful way.
+Stormwater inflow can overload the plant hydraulically. Colder inflow can also cool the wastewater, and more flow at an unchanged chemical feed rate can lower the applied concentration. Neither is the hydraulic capacity problem.
 
 ### 142: Operation, maintenance and hazards (hard)
 
@@ -1930,7 +1930,7 @@ Cavitation forms vapor bubbles that collapse on the impeller, causing damage and
 
 ### 149: Pump types and operation (hard)
 
-Why should a pump not be run with its discharge valve closed for a long period?
+What hazard can develop when a centrifugal pump runs with its discharge valve closed and no flow through the pump?
 
 - **A.** It can overheat the liquid and damage the pump casing
 - **B.** It makes the motor run slower, which lowers the flow to the plant
@@ -1939,7 +1939,7 @@ Why should a pump not be run with its discharge valve closed for a long period?
 
 **Answer: A. It can overheat the liquid and damage the pump casing**
 
-Running a pump against a closed valve heats the trapped liquid and can damage the pump. The other choices describe effects that do not follow from this condition.
+At zero flow, energy from a running centrifugal pump can heat the trapped liquid and damage the pump.
 
 ### 150: Pump types and operation (easy)
 
@@ -2134,7 +2134,7 @@ Which type of screenings is most likely to be handled as a hazard during removal
 
 **Answer: B. Sharp objects and contaminated rags that can cut or infect the worker**
 
-Sharp objects and contaminated rags can injure a worker and carry pathogens. Clean filtered water, dewatered sludge and dry sand present fewer hazards.
+Sharp objects and contaminated rags in bar screenings can injure a worker and carry pathogens. The other materials are not bar screenings; drying or dewatering wastewater solids does not establish that they are safe to handle or reuse.
 
 ### 165: Screens and comminutors (medium)
 
@@ -2463,16 +2463,16 @@ A stabilization pond relies on natural biological processes over long detention 
 
 ### 190: Pond types (hard)
 
-What distinguishes a facultative pond from an aerated lagoon?
+How does the oxygen supply in a naturally aerated facultative pond differ from that in a mechanically aerated lagoon?
 
 - **A.** A facultative pond receives only sludge, while an aerated lagoon receives raw sewage
-- **B.** A facultative pond relies on natural aeration and algae, not mechanical aeration
+- **B.** The pond relies on natural surface aeration and oxygen from algae, while the lagoon adds oxygen mechanically
 - **C.** A facultative pond is covered with a roof, while an aerated lagoon is open
 - **D.** A facultative pond uses mechanical aeration, while an aerated lagoon relies on algae
 
-**Answer: B. A facultative pond relies on natural aeration and algae, not mechanical aeration**
+**Answer: B. The pond relies on natural surface aeration and oxygen from algae, while the lagoon adds oxygen mechanically**
 
-A facultative pond depends on natural surface aeration and algae, while an aerated lagoon adds oxygen mechanically. The other pairings reverse or misstate these features.
+The distinction here is the oxygen source. Facultative conditions can also occur in a partially mixed aerated lagoon with an aerobic upper zone and an anaerobic lower zone.
 
 ### 191: Pond types (medium)
 
@@ -2498,7 +2498,7 @@ Why does a pond need enough surface area to receive sunlight?
 
 **Answer: C. So that algae can produce oxygen through photosynthesis to support the aerobic zone**
 
-Sunlight drives algae growth, which produces oxygen for the aerobic zone. Pathogen kill is not the reason for the surface area, and sludge drying and recreation are not its purpose.
+Sunlight supports algal photosynthesis and oxygen production. Sunlight exposure can also help inactivate pathogens, but it does not heat the pond enough to kill all pathogens. Sludge drying and recreation are not the purpose of the sunlit area.
 
 ### 193: Pond types (medium)
 
@@ -2556,7 +2556,7 @@ Bacteria are the main decomposers in ponds, breaking down organic material in th
 
 Why does a pond need time for algae and bacteria to work together?
 
-- **A.** Because bacteria produce the carbon dioxide that algae use to make their cell walls
+- **A.** Because aerobic bacteria release oxygen as they decompose organic matter and supply it to the algae
 - **B.** Because bacteria and algae compete for sunlight and one must be removed
 - **C.** Because algae remove the bacteria from the water so that the pond is clearer
 - **D.** Because algae produce oxygen that bacteria use to break down the wastewater
@@ -3161,7 +3161,7 @@ Why is it important to record every process change?
 
 **Answer: A. So that the change can be traced, and the process repeated or reversed**
 
-Records let the effect of a change be traced, repeated or reversed. Hiding changes, avoiding memory and skipping checks are not valid reasons.
+Records let the crew trace a change and its effects without relying on memory. They support repeating or reversing a change when appropriate and do not replace checking the results.
 
 ### 244: Adjusting the process from test results (hard)
 
@@ -3269,16 +3269,16 @@ The breakpoint is where added chlorine oxidizes the ammonia and produces a free 
 
 ### 252: Chlorine chemistry and dosage (medium)
 
-Why is it important to monitor the chlorine residual at the effluent?
+Why is it important to monitor chlorine residual at the end of the disinfection contact period, before any dechlorination?
 
 - **A.** To confirm the chlorine is not in the sludge that goes to the digester for treatment
 - **B.** To confirm the air above the chlorine room is free of any odor at each shift change
 - **C.** To confirm the flow is high enough to reach the filter at the peak load of the day
-- **D.** To check that disinfection is working and the residual meets requirements
+- **D.** To help assess disinfection conditions and check the contact residual against applicable requirements
 
-**Answer: D. To check that disinfection is working and the residual meets requirements**
+**Answer: D. To help assess disinfection conditions and check the contact residual against applicable requirements**
 
-Residual monitoring checks the residual against requirements and helps assess disinfection. It does not check sludge chemistry, filter flow or room odor.
+Residual at the end of the contact period helps assess disinfection conditions. It does not check sludge chemistry, filter flow or room odor.
 
 ### 253: Chlorine chemistry and dosage (hard)
 
@@ -3434,7 +3434,7 @@ Why is the gas from an anaerobic digester a safety concern?
 
 **Answer: D. Methane is flammable, and hydrogen sulfide can be toxic to workers**
 
-Digester gas contains flammable methane and can contain toxic hydrogen sulfide. The gas is not defined by weight, cooling, oxygen removal or color as a hazard.
+Digester gas contains flammable methane and can contain toxic hydrogen sulfide. Escaped gas can also displace air in an enclosed area, leaving too little oxygen for workers. Anaerobic digestion itself does not require oxygen.
 
 ### 265: Aerobic and anaerobic processes (medium)
 
@@ -3585,12 +3585,12 @@ What is dewatering?
 
 - **A.** Removing additional water from sludge to produce a drier, more solid material
 - **B.** Removing the solids from the water so that only clean water remains for discharge
-- **C.** Pumping the sludge into a pond where it is held until the water evaporates
+- **C.** Pumping sludge into a holding tank without changing its water content
 - **D.** Adding water to a sludge to make it easier to pump through a pipe to the digester
 
 **Answer: A. Removing additional water from sludge to produce a drier, more solid material**
 
-Dewatering removes water to produce a drier, more solid cake. Adding water, removing solids and pond holding are different steps.
+Dewatering removes water to produce a drier, more solid material. Simply transferring sludge to storage without removing water is not dewatering.
 
 ### 277: Thickening and dewatering (easy)
 
@@ -3789,16 +3789,16 @@ A composite blends samples collected over time, giving an average. A single grab
 
 ### 292: Effluent characteristics and sampling (medium)
 
-Why is the effluent's chlorine residual measured?
+Why is chlorine residual measured in the final effluent after dechlorination?
 
-- **A.** To check whether disinfection is working and whether dechlorination is adequate
+- **A.** To check whether the chlorine remaining at discharge meets the applicable residual requirement
 - **B.** To check the color of the effluent so that it matches the permit's color standard
 - **C.** To check the temperature of the effluent so that it can be discharged at any time
 - **D.** To check the number of pumps that are running at the outlet structure each shift
 
-**Answer: A. To check whether disinfection is working and whether dechlorination is adequate**
+**Answer: A. To check whether the chlorine remaining at discharge meets the applicable residual requirement**
 
-Chlorine residual helps assess disinfection and whether dechlorination is adequate. Color, temperature and pump counts are checked by other means.
+The final residual helps assess dechlorination. It does not establish what residual was present during the upstream disinfection contact period.
 
 ### 293: Effluent characteristics and sampling (medium)
 
@@ -5193,7 +5193,7 @@ MG per day = gpm × 60 × hours ÷ 1,000,000. Substitute the stated values: 500 
 
 ### 400: Flow rate and dosage (hard)
 
-A plant with 3.0 MGD adds a chemical at 4.2 mg/L. The product is 12 percent strength. Use 8.34 lb/gal. How many pounds per day of product are needed?
+A plant with a flow of 3.0 MGD requires an active-ingredient dose of 4.2 mg/L. The product is 12 percent active ingredient by weight. Use 8.34 lb/gal. How many pounds per day of product are needed?
 
 - **A.** 9 lb/day
 - **B.** 105 lb/day
@@ -5202,4 +5202,4 @@ A plant with 3.0 MGD adds a chemical at 4.2 mg/L. The product is 12 percent stre
 
 **Answer: C. 876 lb/day**
 
-Product = (MGD × mg/L × 8.34) ÷ strength. Substitute the stated values: 3.0 × 4.2 × 8.34 ÷ 0.12 = 876 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Product lb/day = (MGD × active dose in mg/L × 8.34) ÷ active mass fraction. Substitute the stated values: 3.0 × 4.2 × 8.34 ÷ 0.12 = 876 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.

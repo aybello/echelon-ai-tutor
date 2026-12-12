@@ -1,0 +1,51 @@
+{
+  "kind": "independent-final-content-review",
+  "releaseKey": "all-banks-activation-20261212",
+  "sourceCommit": "ed81d6855fb5d667338ef589d5366500cc93f396",
+  "bankKey": "pa-wastewater-treatment-part1-general",
+  "decision": "approved",
+  "independent": true,
+  "openBlockers": [],
+  "buildRun": "original-committed-package:ed81d6855fb5d667338ef589d5366500cc93f396",
+  "reviewRun": "resp_0d3c609801ae1d5a016b1d5ad57f6087d2af175fb317e59e64",
+  "evidenceSha256": "6f9099dd10a6362addeb8f954c405ad0f4c3ac950ed08073d204d44961c7d508",
+  "evidence": {
+    "summarySha256": "4e4024e3e7d06afca5124270771fee2a62c0e22b5e5dc27cfb56a7019ecf63f7",
+    "responses": [
+      {
+        "id": "resp_048632efdbb04432016b1d5a203e6887d29f8d0335cdf55ff3",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "2294665344cd36eee325b385f79d1d6bc09b64a6b2467fc56d330d037d642f73",
+        "derivedPromptEvidence": {
+          "requestSha256": "479c26ecdea6d1a8d58da82b209911f6ef1f8853e8bd019991bee02c5553955b",
+          "responseSha256": "d5059287884716f1d9c9ecd02d0c0edc85c055323b5bb62162e575ecaa7e7ae9"
+        }
+      },
+      {
+        "id": "resp_0d3c609801ae1d5a016b1d5ad57f6087d2af175fb317e59e64",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "status": "completed",
+        "promptSha256": "24561bb28336fff54ac5a6554d68bb1f5b384eec3275d19d667724ab7f4c9c53"
+      }
+    ]
+  },
+  "originalSourceFiles": {
+    "config.json": "0a9d1676572039264499214e2bd7c8a7846430143538c1d5c91ccf1eb21675b2",
+    "manifest.json": "f5b7c5560dd0671562fa367a370ec992a3601ddb5746ca61ddfecc8444f5e641",
+    "REVIEW-RESULT.md": "c8cb1f48748306b156200c218e8c97f619873e99b1e37c89ec1a9461fee410f0",
+    "source/conceptual.txt": "9c567cd65c479f7a5547a19755380cdbb8f1bd5f670d9ab3ce65d46a7736d4df",
+    "source/calculations.txt": "8bbd88cb7882928170b6d41e2f5cd57278ae7350b757d07b10699a6ebcccf5d3",
+    "questions/bank-122.json": "566f63bc68e54294b59ec5ad01791151389b9b6bebb5d2fae43e5c0b04e2ea61"
+  },
+  "reviewedFiles": {
+    "config.json": "cab0d7e8c258bac55dfe88afa032847d8f82a4565e6e28275c9e8a490c58c485",
+    "manifest.json": "6a7829aca9bb5b8b8e32268e52118a61e70d002693fa2af22ec16ca4d03d1843",
+    "REVIEW-RESULT.md": "c8cb1f48748306b156200c218e8c97f619873e99b1e37c89ec1a9461fee410f0",
+    "source/conceptual.txt": "6ad4cf500102b3a844bb2e8dbff5bf9bed19f563781435464290f8c5ace7e41a",
+    "source/calculations.txt": "07909e6ed45522ea54227a2cc916fb43cb133e3b92e166ab5e0c1d255dfeb104",
+    "questions/bank-122.json": "8ccfd978fe1c24f237707326a7fd74922e49bb469053235265796073c676dd84"
+  }
+}

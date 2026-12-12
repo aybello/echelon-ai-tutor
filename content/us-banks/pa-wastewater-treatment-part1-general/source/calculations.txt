@@ -1,4 +1,4 @@
-# Pennsylvania wastewater treatment, Part I General Examination component. Calculation rows (30).
+# Pennsylvania wastewater treatment, Part I General Examination component. Calculation rows (29).
 # Format: question|formula|expression|unit|decimal places|wrong values, comma separated|level (m or h)
 @Basic math|PADEPM28|Basic math for plant operations
 A plant's average flow is 2.5 MGD. Use 1 MGD = 694.4 gpm. What is the average flow in gpm?|Flow in gpm = MGD times 694.4|2.5*694.4|gpm|0|250,2500,1388
@@ -9,7 +9,7 @@ Five daily flows were 1.8, 2.1, 2.4, 1.9 and 2.2 MGD. What is the average daily 
 A tank depth is 7 ft 4 in. Express the depth in feet, using 12 in = 1 ft.|Feet = whole feet plus inches divided by 12|7+4/12|ft|2|7.40,7.00,29.33
 A lift pump runs 14.5 hours in a 24-hour day. What percent of the day does it run?|Percent run time = hours run divided by 24 times 100|14.5/24*100|%|2|14.50,165.52,0.60
 A pump delivers 600 gpm and runs 6.5 hours in a day. Use 60 min per hour. How many gallons does it deliver that day?|Gallons = gpm times 60 times hours run|600*60*6.5|gal|0|3900,31283,468000
-A plant treats 3.2 MGD and the chlorine dose is 4.5 mg/L. Use the relation dose (lb/day) = flow (MGD) times concentration (mg/L) times 8.34. What is the dose in lb/day?|Dose in lb/day = MGD times mg/L times 8.34|3.2*4.5*8.34|lb/day|1|14.4,1200.0,144.0|h
+A plant treats 3.2 MGD and the chlorine dose is 4.5 mg/L. Use the relation chlorine feed rate (lb/day) = flow (MGD) times dose (mg/L) times 8.34. What is the chlorine feed rate in lb/day?|Chlorine feed rate in lb/day = MGD times mg/L times 8.34|3.2*4.5*8.34|lb/day|1|14.4,1200.0,144.0|h
 A chlorine contact basin holds 150,000 gal and the plant flow is 1.5 MGD. Use 24 h per day. What is the average detention time in hours?|Detention time in hours = volume divided by flow, times 24|150000/1500000*24|h|1|0.1,10.0,240.0|h
 A pressure gauge reads 35 psi. Use 1 psi = 2.31 ft of water. What is the equivalent head in feet?|Head in ft = psi times 2.31|35*2.31|ft|2|15.15,35.00,808.50
 A pump discharges 3.2 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in gpm = cfs times 448.8|3.2*448.8|gpm|1|3.2,1000.0,1792.0

@@ -1,6 +1,6 @@
-# Utah Drinking Water Operator Certification: Water Distribution Grade I (D1): 250-question review
+# Utah Water Distribution Grade I (D1) — Independent Selected-Topic Practice: 250-question review
 
-250 original practice questions: 175 conceptual and 75 calculations, in US customary units. Scope is the six DDW exam categories (Math, Operation and Maintenance, Pumps, Chemical Feed, Rules, Safety and Security) with the D1 category allocation, which is adjusted; see allocationNote. Rules items use only the DDW study-help and certification-page facts, plus general distribution recordkeeping practice. The R309-300 rule text could not be retrieved, so no item cites it. This is a local content package, not proof of a production import.
+250 original independent selected-topic practice questions: 174 conceptual and 76 calculations, in US customary units. The six categories are a study-organizing framework, not a claim of complete or current exam alignment. Utah certification-rule and federal drinking-water-rule items are recognition-level study material with supporting references, not legal or compliance advice. Safety and security questions are recognition-only, not operational instruction. References do not mean that an authority authored, endorsed or validated these questions.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -165,13 +165,13 @@ Repair work can let debris and sediment into the pipe, and flushing clears them 
 Which condition is a common cause of main breaks in older cast iron pipe?
 
 - **A.** Corrosion thinning the wall and ground movement
-- **B.** Low winter water temperature
+- **B.** A customer meter that under-registers use
 - **C.** Too many hydrants on one main line
 - **D.** Excess chlorine corroding the pipe wall within days
 
 **Answer: A. Corrosion thinning the wall and ground movement**
 
-Corrosion thins the wall and ground movement adds stress, which can cause breaks in older iron pipe. A high chlorine residual is not a usual cause of break.
+Corrosion thins the wall and ground movement adds stress, which can cause breaks in older iron pipe.
 
 ### 14: Main breaks, repairs and flushing (medium)
 
@@ -191,13 +191,13 @@ A sudden change in flow direction or speed can lift sediment off the pipe wall a
 Why do operators open a valve slowly to refill a newly repaired main?
 
 - **A.** To keep trapped air from escaping
-- **B.** To avoid a pressure surge in the pipe
+- **B.** To reduce the risk of a pressure surge
 - **C.** To give chlorine time to dissolve
 - **D.** To measure the pressure drop at the valve
 
-**Answer: B. To avoid a pressure surge in the pipe**
+**Answer: B. To reduce the risk of a pressure surge**
 
-Opening slowly lets air move out and water fill the pipe gradually, which prevents surge pressure. Fast refilling can stress joints and fittings.
+Abrupt changes in flow can create surges that stress joints and fittings. Gradual refilling reduces that risk but does not by itself vent trapped air.
 
 ### 16: Main breaks, repairs and flushing (easy)
 
@@ -292,16 +292,16 @@ A butterfly valve uses a rotating disk in the flow path and is compact for large
 
 ### 23: Valves and isolation (hard)
 
-Two gate valves isolate a section, and one leaks past its seat. What is the best practice before work?
+Two gate valves are intended to isolate a section, but one leaks past its seat. What hazard remains?
 
-- **A.** Ignore the leak if residual is steady
-- **B.** Confirm isolation with another valve first
-- **C.** Drain the section through the leaking valve
-- **D.** Start work, since the other valve blocks it
+- **A.** A steady residual proves the section is isolated
+- **B.** Water can enter and repressurize the section
+- **C.** The leaking seat reliably drains the section
+- **D.** The other closed valve guarantees isolation
 
-**Answer: B. Confirm isolation with another valve first**
+**Answer: B. Water can enter and repressurize the section**
 
-A leaking valve can let water back into the section, so isolation must be confirmed before work. Draining through the leaking valve or ignoring it creates new risks.
+A leaking seat leaves a path for water and pressure. Valve position alone does not establish isolation or authorize work.
 
 ### 24: Valves and isolation (easy)
 
@@ -344,16 +344,16 @@ Valve records and locating equipment can narrow the search and avoid damage. Ran
 
 ### 27: Valves and isolation (medium)
 
-After operating a valve, why check pressure at nearby points?
+After operating a valve, why compare pressure readings at nearby points?
 
 - **A.** To test the pump's efficiency
 - **B.** To check the handwheel's paint color
-- **C.** To confirm the intended section is isolated
+- **C.** To see whether local pressures changed as expected
 - **D.** To measure residual in the isolated pipe section
 
-**Answer: C. To confirm the intended section is isolated**
+**Answer: C. To see whether local pressures changed as expected**
 
-Checking nearby pressures confirms the valve did what was intended and that no unexpected flow is entering the section. Paint, residual and pump efficiency do not confirm isolation.
+The readings show the pressure response at the monitored points. They do not by themselves prove isolation or absence of flow.
 
 ### 28: Hydrants and flushing (easy)
 
@@ -418,11 +418,11 @@ During flushing, water stays cloudy for 10 minutes. What is the most reasonable 
 
 **Answer: A. Sediment may still be clearing**
 
-Cloudy water can persist while loose sediment is still moving, so continued flushing and a recheck are the usual response. A zone-wide chlorine loss is not shown by one hydrant.
+Persistent cloudiness is consistent with suspended sediment. One hydrant observation does not establish the cause, a flushing duration or a zone-wide chlorine loss.
 
 ### 33: Hydrants and flushing (medium)
 
-Why is hydrant flow rate important in a flushing program?
+A single full main of known diameter carries all the flow to a flushing hydrant, with no other withdrawals. Why is the hydrant flow rate important?
 
 - **A.** It sets the pressure at the storage tank
 - **B.** It sets the meter reading at the service
@@ -431,7 +431,7 @@ Why is hydrant flow rate important in a flushing program?
 
 **Answer: D. It sets the velocity that scours sediment**
 
-Flow rate determines the velocity in the main, and velocity is what scours loose deposits. Dose, meter reading and tank pressure are set elsewhere.
+In this single flow path, main flow equals hydrant flow. Dividing that flow by the pipe area gives the average velocity, which affects sediment removal.
 
 ### 34: Hydrants and flushing (easy)
 
@@ -451,13 +451,13 @@ A closed or partly closed valve, or a blocked lead, reduces the flow a hydrant c
 Which description best fits a hydrant flow test?
 
 - **A.** Confirms pump discharge pressure at the plant
-- **B.** Measures water available at set pressure
+- **B.** Uses measured flow and pressure to estimate available fire flow
 - **C.** Counts customers on a branch
 - **D.** Verifies a service meter's accuracy
 
-**Answer: B. Measures water available at set pressure**
+**Answer: B. Uses measured flow and pressure to estimate available fire flow**
 
-A flow test records the flow a hydrant can deliver while pressure is measured nearby. It is used to judge available fire flow, not customer counts, plant pressure or meters.
+Test flow and nearby pressure readings are measurements. They can be used to estimate available flow at a specified residual pressure.
 
 ### 36: Water quality in the distribution system (easy)
 
@@ -500,16 +500,16 @@ Water age rises where water is not replaced, such as in storage or dead ends. Hi
 
 ### 39: Water quality in the distribution system (medium)
 
-A zone's far end shows low residual, but the plant reads normal. What is the most likely reason?
+Confirmed measurements of the same type of chlorine residual are normal at the plant but low at the far end of a lightly used main. What is the most likely reason?
 
 - **A.** The plant pump raised the water's pH
 - **B.** Long travel and demand have used the residual
 - **C.** The far-end water is harder and masks the residual
-- **D.** The far-end meter reads free, not total
+- **D.** The far-end meter reads free chlorine while the plant measures total chlorine
 
 **Answer: B. Long travel and demand have used the residual**
 
-When water travels a long way through the system, the residual is used up by demand along the route. This is a common pattern in long or lightly used lines.
+When comparable measurements are used, a lower far-end residual is consistent with disinfectant demand acting over a longer travel time.
 
 ### 40: Water quality in the distribution system (medium)
 
@@ -552,16 +552,16 @@ Flow changes can stir up sediment and iron or manganese deposits, which show up 
 
 ### 43: Water quality in the distribution system (hard)
 
-A zone has chloramine decay and nitrification. What operational response reduces that risk?
+Which condition is associated with lower nitrification risk in a chloraminated distribution zone?
 
-- **A.** Increase storage time to rebuild residual
-- **B.** Stop the chloramine feed for a week
-- **C.** Reduce water age and flush dead ends
-- **D.** Add pump capacity to raise zone pressure
+- **A.** Longer storage with declining residual
+- **B.** Persistent loss of chloramine residual in dead ends
+- **C.** Shorter water age and less stagnation
+- **D.** Higher pressure with no change in turnover
 
-**Answer: C. Reduce water age and flush dead ends**
+**Answer: C. Shorter water age and less stagnation**
 
-Nitrification risk rises with water age and low residual, so keeping water moving and flushing dead ends helps. Longer storage and shutting off the feed make the problem worse.
+Long residence time and declining chloramine residual favor nitrification. Better water turnover reduces that risk.
 
 ### 44: Water quality in the distribution system (medium)
 
@@ -595,12 +595,12 @@ What is non-revenue water in a distribution system?
 
 - **A.** Water sent to the plant for recycling
 - **B.** Water stored in tanks for fire demand
-- **C.** Produced water that is not billed
+- **C.** System input volume minus billed authorized consumption
 - **D.** Treated water not pumped to the system
 
-**Answer: C. Produced water that is not billed**
+**Answer: C. System input volume minus billed authorized consumption**
 
-Non-revenue water is produced water that earns no bill, including leaks, unmetered use and meter error. Water stored for fire demand is not counted as lost.
+Non-revenue water includes unbilled authorized consumption, apparent losses and real losses. Treated water that never enters the distribution system is not part of its input.
 
 ### 47: Meters and water loss (medium)
 
@@ -626,7 +626,7 @@ What does shutoff head mean for a centrifugal pump?
 
 **Answer: A. Head developed with the discharge closed**
 
-Shutoff head is the maximum head at zero flow. It is measured with the discharge closed, not at the best efficiency point or with the motor off.
+Shutoff head is the head developed by the running pump at zero flow for the given speed and impeller. The peak of the curve need not occur at zero flow.
 
 ### 49: Centrifugal pumps and curves (hard)
 
@@ -773,16 +773,16 @@ Logged run hours and vibration readings reveal gradual changes such as bearing w
 
 ### 60: Pump maintenance and troubleshooting (hard)
 
-A pump's flow drops while its head holds steady. Which cause is most consistent with that pattern?
+A pump's flow falls while the measured pressure drop across its suction strainer increases. Which cause best fits both observations?
 
-- **A.** A clogged suction strainer or intake
+- **A.** A clogged suction strainer
 - **B.** Higher motor speed on the controller
 - **C.** A stuck discharge check valve
 - **D.** Higher pressure setting at the switch
 
-**Answer: A. A clogged suction strainer or intake**
+**Answer: A. A clogged suction strainer**
 
-A restriction at the suction limits how much water the pump can draw, so flow falls. A higher speed would raise flow, and a stuck check valve would stop it.
+Increasing pressure drop across the strainer despite lower flow points to a restriction there. A discharge restriction can reduce flow but does not explain that strainer reading.
 
 ### 61: Disinfectants and residuals (easy)
 
@@ -799,16 +799,16 @@ Free chlorine is the active disinfecting form, made up of hypochlorous acid and 
 
 ### 62: Disinfectants and residuals (medium)
 
-What is chlorine demand?
+What is chlorine demand over a stated contact time?
 
 - **A.** Minimum chlorine concentration allowed in storage tanks
 - **B.** Pump capacity needed for feeding
 - **C.** Chlorine that leaves as gas
-- **D.** Chlorine used up by reactions before a residual
+- **D.** The applied chlorine dose minus the total residual after that time
 
-**Answer: D. Chlorine used up by reactions before a residual**
+**Answer: D. The applied chlorine dose minus the total residual after that time**
 
-Chlorine demand is the chlorine consumed by reactions with organic and inorganic matter before a free residual remains. Pump capacity and allowable minimums are different ideas.
+Demand is the portion of the applied dose no longer present as measurable chlorine residual after the stated time. Total residual includes free and combined chlorine.
 
 ### 63: Disinfectants and residuals (hard)
 
@@ -825,16 +825,16 @@ Breakpoint is the dose at which the demand has been satisfied and free residual 
 
 ### 64: Disinfectants and residuals (medium)
 
-A residual meter reads 0.2 mg/L at a tap but 1.0 mg/L at the plant. What is the best first check?
+A residual meter reads 0.2 mg/L at a tap but 1.0 mg/L at the plant. What can be concluded from these readings alone?
 
-- **A.** Shut off the zone until readings improve
-- **B.** Check the meter and resample at the tap
-- **C.** Raise the plant dose to 2.0 mg/L
-- **D.** Replace stored water without measuring
+- **A.** The entire zone has no residual
+- **B.** Real residual loss or a measurement problem is possible
+- **C.** The plant dose must be doubled
+- **D.** The tap meter is definitely faulty
 
-**Answer: B. Check the meter and resample at the tap**
+**Answer: B. Real residual loss or a measurement problem is possible**
 
-A large gap between two readings can come from a meter, a sample problem or a real loss in the system. Checking the meter and resampling should come before changing the dose.
+A difference between two readings does not by itself distinguish a sampling or measurement problem from actual residual loss.
 
 ### 65: Feed rate and dose math (medium)
 
@@ -877,7 +877,7 @@ Feeder output can change with wear, line conditions and settings, so a measured 
 
 ### 68: Feeders and calibration (medium)
 
-A chemical feed pump delivers less than its setting. What is a common cause?
+A chemical feed pump's actual stroke length and rate match their settings, but its measured liquid volume per minute is low. What is a common cause?
 
 - **A.** Air or gas binding in the pump head
 - **B.** Chemical concentration too low
@@ -886,46 +886,46 @@ A chemical feed pump delivers less than its setting. What is a common cause?
 
 **Answer: A. Air or gas binding in the pump head**
 
-Air or gas trapped in the suction line or pump head reduces delivery. A high solution level does not cut output, and a low concentration does not reduce the pump's volume.
+Gas in the pump head can reduce the liquid volume displaced per stroke. A lower chemical concentration is not itself a reduction in liquid volume.
 
 ### 69: Feeders and calibration (hard)
 
-A large plant is choosing between chlorine gas and sodium hypochlorite. What is a key tradeoff of chlorine gas?
+Compared with sodium hypochlorite solution, which choice identifies both a storage advantage and an exposure hazard of chlorine gas?
 
 - **A.** Degrades in the feed line at room temperature
 - **B.** Weaker and needs more storage space
-- **C.** Strong and compact, but needs leak safeguards
+- **C.** Compact storage, but a leak can release toxic gas
 - **D.** Needs extra pressure or vacuum equipment
 
-**Answer: C. Strong and compact, but needs leak safeguards**
+**Answer: C. Compact storage, but a leak can release toxic gas**
 
-Chlorine gas is a high-strength product with low storage volume, but it is hazardous and requires leak safeguards. Hypochlorite is weaker, so it needs more storage volume.
+The concentrated product requires less storage volume for the same available chlorine, but a gas release presents a serious inhalation hazard.
 
 ### 70: Feeders and calibration (medium)
 
-What does the strength of a feed product mean for feeder sizing?
+For a hypochlorite product labeled by weight, which measure describes its strength for feeder sizing?
 
 - **A.** The product's temperature at the feed injection point
 - **B.** Viscosity of the product at the pump
 - **C.** Number of days in storage
-- **D.** Percent of available chlorine in the product
+- **D.** Percent of available chlorine by weight in the product
 
-**Answer: D. Percent of available chlorine in the product**
+**Answer: D. Percent of available chlorine by weight in the product**
 
-Available chlorine strength sets how much product must be fed to deliver a given chlorine dose. Temperature, storage time and viscosity do not set the chlorine content.
+Available chlorine strength relates the mass of product to the mass of available chlorine it supplies.
 
 ### 71: Feeders and calibration (hard)
 
-A chemical feed system's dilution water flow drops. What is the most likely effect?
+A feed system receives less dilution water while the flow and strength of the chemical concentrate stay unchanged. What happens to the mixed injection stream?
 
 - **A.** Solution strength falls and residual rises
 - **B.** Solution strength rises at the injection point
-- **C.** Feed rate rises to compensate on its own
-- **D.** No change, since dilution has little real effect
+- **C.** Chemical mass feed rises to compensate on its own
+- **D.** Solution strength does not change
 
 **Answer: B. Solution strength rises at the injection point**
 
-Less dilution water means the chemical is more concentrated at injection, which can damage fittings and mix poorly. A lower solution strength and automatic compensation do not follow from less dilution.
+The same chemical mass rate is carried in less total liquid, so the injection stream is more concentrated. The chemical mass rate itself has not increased.
 
 ### 72: Corrosion control (easy)
 
@@ -1046,7 +1046,7 @@ Alkalinity is the water's buffering capacity against pH change. It does not meas
 
 ### 81: pH and alkalinity (medium)
 
-What does a pH value below 7 indicate?
+For water at 77 °F (25 °C), what does a pH value below 7 indicate?
 
 - **A.** The water is acidic
 - **B.** The water has the highest residual
@@ -1055,7 +1055,7 @@ What does a pH value below 7 indicate?
 
 **Answer: A. The water is acidic**
 
-A pH below 7 is acidic, and above 7 it is basic. The other statements do not describe what a pH reading means.
+At this temperature neutral pH is approximately 7. A lower pH is acidic; the reading alone does not establish hardness, alkalinity or disinfectant residual.
 
 ### 82: pH and alkalinity (medium)
 
@@ -1072,16 +1072,16 @@ pH and alkalinity influence whether a stable protective scale forms on pipe wall
 
 ### 83: pH and alkalinity (hard)
 
-A water has low alkalinity and low pH. What is the best approach to stabilize it?
+In a classroom comparison, what effect can an alkalinity-raising base have on water with low pH and low alkalinity?
 
-- **A.** Add chlorine to raise the pH
-- **B.** Add acid to lower pH further
-- **C.** Remove alkalinity with ion exchange
-- **D.** Add a base, then test stability
+- **A.** Removal of alkalinity by ion exchange
+- **B.** Lower pH and less buffering
+- **C.** A direct measurement of chlorine residual
+- **D.** Higher pH and greater capacity to neutralize added acid
 
-**Answer: D. Add a base, then test stability**
+**Answer: D. Higher pH and greater capacity to neutralize added acid**
 
-Low alkalinity makes pH unstable, so a base or alkalinity source is added and then stability is tested. Adding acid lowers pH further, and removing alkalinity worsens stability.
+A suitable base can raise pH and alkalinity. The initial observations alone do not establish a treatment choice or dose.
 
 ### 84: pH and alkalinity (easy)
 
@@ -1098,16 +1098,16 @@ As pH rises, less free chlorine exists as hypochlorous acid, which is the more e
 
 ### 85: pH and alkalinity (medium)
 
-Why do operators check alkalinity before changing a feed?
+Why is alkalinity relevant when considering a feed that affects pH?
 
-- **A.** It shows how far pH will move
+- **A.** It indicates the water's capacity to neutralize added acid
 - **B.** It gives head loss across the pump
 - **C.** It measures iron in the pipe
 - **D.** It shows chlorine demand directly
 
-**Answer: A. It shows how far pH will move**
+**Answer: A. It indicates the water's capacity to neutralize added acid**
 
-Alkalinity indicates how much a feed will move pH, which is why it is checked before a change. It is not a direct measure of chlorine demand, head or iron.
+Alkalinity helps explain resistance to pH change. The actual change also depends on the chemical, its dose and the starting water chemistry.
 
 ### 86: pH and alkalinity (medium)
 
@@ -1124,7 +1124,7 @@ Blending two waters with different alkalinity and pH can produce a blend with it
 
 ### 87: pH and alkalinity (easy)
 
-What is the pH scale range?
+Which range is conventionally shown on an introductory pH chart for aqueous solutions at 77 °F (25 °C)?
 
 - **A.** 0 to 10
 - **B.** 1 to 12
@@ -1133,7 +1133,7 @@ What is the pH scale range?
 
 **Answer: C. 0 to 14**
 
-The pH scale runs from 0 to 14. A value of 7 is neutral, below 7 is acidic and above 7 is basic.
+The conventional chart shows 0 to 14, with neutral water near pH 7 at this temperature. The endpoints are not absolute limits on pH.
 
 ### 88: Chemical hazards (medium)
 
@@ -1163,16 +1163,16 @@ A Safety Data Sheet gives the hazards, handling and protective equipment for a p
 
 ### 90: Chemical hazards (easy)
 
-Which protective equipment is commonly used with concentrated chemicals?
+Which listed equipment is designed to protect the hands and eyes against a liquid chemical splash?
 
 - **A.** Ankle shoes and a reflective vest
 - **B.** A dust mask for pellet handling
 - **C.** Hearing protection and a hard hat for crews
-- **D.** Chemical-resistant gloves and goggles
+- **D.** Product-compatible chemical-resistant gloves and splash goggles
 
-**Answer: D. Chemical-resistant gloves and goggles**
+**Answer: D. Product-compatible chemical-resistant gloves and splash goggles**
 
-Concentrated chemicals call for gloves and eye protection that resist the product. The other items do not protect against chemical splash.
+Compatible gloves and splash goggles address hand and eye exposure to splashes. This does not establish all protection needed for a particular chemical or task.
 
 ### 91: Chemical hazards (medium)
 
@@ -1189,7 +1189,7 @@ Ventilation removes vapors and gases so they do not build up near feeders and co
 
 ### 92: Confined spaces and trenches (medium)
 
-A worker enters a trench that was open overnight after rain. What is the most important concern?
+A trench stood open overnight during rain. Which hazard can the rain increase?
 
 - **A.** No gas can build up in this trench
 - **B.** Saturated soil may have weakened the wall
@@ -1198,20 +1198,20 @@ A worker enters a trench that was open overnight after rain. What is the most im
 
 **Answer: B. Saturated soil may have weakened the wall**
 
-Rain saturates soil and reduces its strength, so an overnight trench can be less stable than when it was dug. Temperature, bedding and gas are secondary here.
+Wet soil can lose strength, increasing cave-in risk. Recognizing that hazard does not rule out atmospheric hazards or establish that entry is safe.
 
 ### 93: Confined spaces and trenches (medium)
 
-What is a hazard of working near an energized pump motor?
+Which hazard can exposed energized parts of a pump motor present?
 
-- **A.** Electrical shock without lockout and testing
+- **A.** Electrical shock from contact with energized parts
 - **B.** Heat that makes the water unsafe
-- **C.** Shock from the water in the discharge pipe line
+- **C.** Increased pressure in the discharge pipe
 - **D.** Vibration that opens the valves
 
-**Answer: A. Electrical shock without lockout and testing**
+**Answer: A. Electrical shock from contact with energized parts**
 
-Working on equipment that is still energized can cause electrical shock. Lockout and verification remove that hazard. Water in the discharge pipe and vibration do not create the electrical hazard.
+Contact with energized parts can cause shock or burns. Identifying the hazard does not establish that equipment is safe to work on.
 
 ### 94: Confined spaces and trenches (easy)
 
@@ -1254,33 +1254,33 @@ A fall through a pit opening can cause serious injury, so the entry point and fa
 
 ### 97: Confined spaces and trenches (medium)
 
-What is the purpose of a gas detector in confined space work?
+What can a continuous-reading multigas monitor equipped with an oxygen sensor indicate?
 
-- **A.** Continuously measures oxygen and gas levels
-- **B.** Sets the water level in the wet well
-- **C.** Measures pipe pressure during entry
-- **D.** Counts the number of entries in the daily log
+- **A.** Oxygen levels and readings for gases its sensors detect
+- **B.** The water level in the wet well
+- **C.** Pipe pressure during entry
+- **D.** The number of entries in the daily log
 
-**Answer: A. Continuously measures oxygen and gas levels**
+**Answer: A. Oxygen levels and readings for gases its sensors detect**
 
-A gas detector monitors the atmosphere while work continues. It does not measure pipe pressure, count entries or set water level.
+The monitor reports only conditions its sensors can detect. A reading does not establish that all hazards are absent or authorize entry.
 
 ### 98: Cross-connections and backflow (easy)
 
 What is a cross-connection?
 
 - **A.** A pipe that carries chemicals to the feed room
-- **B.** A connection between two mains in one zone
-- **C.** A valve joining a hydrant to a sewer
-- **D.** A physical link to a source unsafe to drink
+- **B.** A connection between two potable mains in one zone
+- **C.** An isolation valve on a potable hydrant lead
+- **D.** An actual or potential link between potable water and a source of contamination
 
-**Answer: D. A physical link to a source unsafe to drink**
+**Answer: D. An actual or potential link between potable water and a source of contamination**
 
-A cross-connection is a physical link that could let non-potable water or other substances enter the drinking water. Connections between mains of the same zone are normal and are not cross-connections.
+A cross-connection provides an actual or potential path for contamination to enter potable water. A connection between potable mains alone does not describe that hazard.
 
 ### 99: Cross-connections and backflow (medium)
 
-What is backflow?
+At a customer service connection, which flow is backflow into the public supply?
 
 - **A.** Water sent back to the plant for reuse
 - **B.** Flow from the main into a customer storage tank
@@ -1289,7 +1289,7 @@ What is backflow?
 
 **Answer: C. Reverse flow from a customer into the main**
 
-Backflow is reverse flow from a customer's system into the public supply. Faster flow in a smaller pipe and normal filling of a tank are not backflow.
+Backflow is an unintended reversal of flow. At this connection it is flow from the customer's system back toward the public main.
 
 ### 100: Cross-connections and backflow (medium)
 
@@ -1315,7 +1315,7 @@ What is back-siphonage?
 
 **Answer: C. Backflow from negative pressure in the supply**
 
-Back-siphonage happens when supply pressure drops below atmospheric, which can draw water back into the supply. A pump raising supply pressure does not draw water back; it can instead raise backpressure risk on the customer side.
+Back-siphonage is backflow caused by subatmospheric supply pressure. By contrast, a customer-side pump can create backpressure if it raises downstream pressure above supply pressure.
 
 ### 102: Cross-connections and backflow (hard)
 
@@ -1324,11 +1324,11 @@ What is the difference between backpressure and back-siphonage?
 - **A.** Drains versus meters, respectively
 - **B.** Supply rise, versus a drop in customer pressure
 - **C.** They are the same condition renamed
-- **D.** Customer pressure higher, versus supply drop
+- **D.** Downstream pressure above supply pressure, versus subatmospheric supply pressure drawing water back
 
-**Answer: D. Customer pressure higher, versus supply drop**
+**Answer: D. Downstream pressure above supply pressure, versus subatmospheric supply pressure drawing water back**
 
-Backpressure occurs when customer-side pressure is higher than supply pressure. Back-siphonage occurs when supply pressure falls and draws water back. They describe different pressure relationships.
+Backpressure occurs when downstream pressure exceeds supply pressure. Back-siphonage is caused by subatmospheric pressure in the supply, not merely a decrease in positive pressure.
 
 ### 103: Cross-connections and backflow (medium)
 
@@ -1354,11 +1354,11 @@ A reduced pressure zone assembly is used at a high-hazard site. What is its key 
 
 **Answer: B. A relief valve between two check valves**
 
-A reduced pressure zone assembly has two check valves with a relief valve between them, which discharges if a check fails. A single check or a vacuum breaker does not give the same protection.
+The relief valve responds when the pressure difference between the inlet and intermediate zone becomes too small. Absence of discharge is not proof that both checks work.
 
 ### 105: Cross-connections and backflow (hard)
 
-Why are cross-connections at a fire sprinkler system a concern?
+Which water-quality concern can arise at a cross-connection to a fire sprinkler system?
 
 - **A.** Sprinkler lines carry more pressure than mains
 - **B.** Sprinkler water is safe to drink
@@ -1367,7 +1367,7 @@ Why are cross-connections at a fire sprinkler system a concern?
 
 **Answer: D. Sprinkler water may contain additives**
 
-Sprinkler systems can hold water with additives that is not safe to drink, and a connection to the supply can let it back into the system. Pressure and drinkability are not the central issue.
+Stagnant sprinkler water or additives can make the water unsuitable for drinking. A reversed pressure difference can drive that water toward the potable supply through a cross-connection.
 
 ### 106: Cross-connections and backflow (easy)
 
@@ -1445,7 +1445,7 @@ A tank's access hatch is found open with no sign of a break-in. What is the most
 
 **Answer: C. Possible tampering or contamination**
 
-An open hatch can allow tampering or contamination, so it must be secured and the water evaluated. Wind may move a lid, but it should still be checked and secured.
+An open hatch compromises a sanitary and security barrier. Lack of visible forced entry neither rules out contamination or tampering nor proves either occurred.
 
 ### 112: Physical and water security (medium)
 
@@ -1644,16 +1644,16 @@ Gloves that touch contaminated material can carry it to clean pipe, so they shou
 
 ### 127: Pathogen exposure and hygiene (medium)
 
-What is the best way to keep a sample tap from becoming a contamination source?
+Which condition at a distribution sampling tap can make a bacteriological sample unrepresentative of water in the main?
 
-- **A.** Fill the bottle from a hose at the storage tank
-- **B.** Leave the tap open at full flow daily
-- **C.** Remove the cap and leave it an hour
-- **D.** Flush the tap and sanitize the outlet first
+- **A.** A label identifying the sampling location
+- **B.** An intact cover that keeps the outlet clean
+- **C.** An accurate collection-time entry
+- **D.** Contamination on the tap outlet
 
-**Answer: D. Flush the tap and sanitize the outlet first**
+**Answer: D. Contamination on the tap outlet**
 
-Flushing the tap and sanitizing its outlet removes stagnant water and surface contamination before sampling. Leaving the tap open or sampling from a hose introduces new contamination.
+Organisms from a contaminated outlet can enter the sample without being present in the main. Appropriate collection methods depend on the purpose of the sample.
 
 ### 128: Certification framework (easy)
 
@@ -2047,16 +2047,16 @@ The 15 connections qualify it as a public system, but it lacks the year-round re
 
 ### 158: Grades, classification and qualifications (easy)
 
-An applicant passes the Grade I Distribution exam but has not met the operator experience requirement. Which certificate status describes this situation?
+When a restricted Utah Grade I certificate becomes unrestricted after the experience requirement is met, what happens to its renewal date?
 
-- **A.** Restricted Grade I Distribution certificate
-- **B.** Grandparent Grade I Distribution certificate
-- **C.** Restricted Grade I Treatment certificate
-- **D.** Unrestricted Grade I Distribution certificate
+- **A.** The original renewal date is retained
+- **B.** The certificate becomes exempt from renewal
+- **C.** The operator chooses a new renewal date
+- **D.** A new three-year cycle starts on the change date
 
-**Answer: A. Restricted Grade I Distribution certificate**
+**Answer: A. The original renewal date is retained**
 
-A restricted certificate applies when the applicant has passed the exam but lacks the required operator experience.
+Under R309-300-8, removal of the experience restriction does not change the renewal date.
 
 ### 159: Grades, classification and qualifications (easy)
 
@@ -2073,16 +2073,16 @@ The sole operator at each system is in direct responsible charge. An operator in
 
 ### 160: Grades, classification and qualifications (medium)
 
-A distribution operator with a grandparent certificate transfers to another system with the same classification. How does the transfer affect use of the certificate?
+Under the cited Utah examination rule, what may an operator apply for after failing two consecutive written exams at the same grade and discipline?
 
-- **A.** It carries over because the systems have the same grade.
-- **B.** It carries over if the operator keeps the same job duties.
-- **C.** It changes to a restricted certificate at the new system.
-- **D.** It stays tied to the prior position and system.
+- **A.** Automatic certification at that grade
+- **B.** A grandparent certificate
+- **C.** A waiver of the experience requirement
+- **D.** An oral examination
 
-**Answer: D. It stays tied to the prior position and system.**
+**Answer: D. An oral examination**
 
-A grandparent certificate is limited to the position and system for which it was issued. Matching system classifications do not make it transferable.
+R309-300-7 allows an application for an oral examination after at least two consecutive written failures at the same grade and discipline. It does not award a certificate.
 
 ### 161: Grades, classification and qualifications (medium)
 
@@ -2099,16 +2099,16 @@ An approved equivalency may replace a high school diploma, but education does no
 
 ### 162: Grades, classification and qualifications (hard)
 
-A Grade I distribution system serves 1,500 people. After an upgrade, its point rating corresponds to Grade II. What classification applies, and who sets the timing for operators to certify at the higher grade?
+A distribution facility has been formally reclassified from Grade I to Grade II. Who sets the timing for its operators to certify at the higher grade?
 
-- **A.** Grade II applies, and the Director sets the timing.
-- **B.** Grade I applies, and the Commission sets the timing.
-- **C.** Grade I applies, and the Director sets the timing.
-- **D.** Grade II applies, and the Commission sets the timing.
+- **A.** The Director
+- **B.** The operator's training provider
+- **C.** The operator's employer alone
+- **D.** The Commission
 
-**Answer: A. Grade II applies, and the Director sets the timing.**
+**Answer: A. The Director**
 
-A population of 1,500 falls in Grade I, but the Grade II point rating controls because it is higher. The Director sets the certification timing after an upgrade.
+Under the cited facility-classification rule, the Director sets the timing following an upgrade in classification.
 
 ### 163: CEUs and certificate renewal (easy)
 
@@ -2255,16 +2255,16 @@ The Lead and Copper Rule relies on corrosion control and tap sampling at custome
 
 ### 174: Federal Safe Drinking Water Act duties (hard)
 
-A state with primacy identifies a violation of a National Primary Drinking Water Regulation at a community system. The violation falls in the most urgent public notification tier, and the annual Consumer Confidence Report is being prepared. What should the system do?
+A community system is preparing its Consumer Confidence Report when a violation falls in the most urgent public notification tier. Which statement distinguishes the two duties?
 
-- **A.** Wait to give public notice until it can be sent with the annual report.
-- **B.** Deliver the annual report on schedule and treat public notice as optional for the violation.
-- **C.** Give the fastest required public notice and use that notice in place of the annual report.
-- **D.** Give the fastest required public notice and deliver the annual report on its regular schedule.
+- **A.** The report schedule determines when urgent public notice is due.
+- **B.** Preparing the report makes urgent public notice optional.
+- **C.** Urgent public notice replaces the Consumer Confidence Report.
+- **D.** Urgent public notice and scheduled Consumer Confidence Report delivery are separate duties.
 
-**Answer: D. Give the fastest required public notice and deliver the annual report on its regular schedule.**
+**Answer: D. Urgent public notice and scheduled Consumer Confidence Report delivery are separate duties.**
 
-The most urgent tier requires the fastest public notice. A community system's duty to deliver an annual Consumer Confidence Report is separate from its duty to notify the public of a violation.
+Preparing the report does not postpone urgent public notice, and the notice does not cancel the separate report obligation.
 
 ### 175: Units and conversions (medium)
 
@@ -2333,7 +2333,7 @@ Divide gallons by 7.48 gal per ft³. Substitute the stated values: 12000 ÷ 7.48
 
 ### 180: Units and conversions (hard)
 
-A well runs at 1,500 gpm for 4 hours. Use 1 MG = 1,000,000 gal. How many million gallons are pumped, to two decimal places? State that the 4 hours are 240 minutes.
+A well runs at 1,500 gpm for 4 hours (240 minutes). Use 1 MG = 1,000,000 gal. How many million gallons are pumped, to two decimal places?
 
 - **A.** 0.01 MG
 - **B.** 360.00 MG
@@ -2580,7 +2580,7 @@ Pressure in psi equals feet of head times 0.433. Substitute the stated values: 8
 
 ### 199: Pressure and head (hard)
 
-A pump discharge gauge reads 62 psi. A point 90 ft higher in the same main has no other losses. Use 1 ft of water = 0.433 psi. What is the pressure at the higher point in psi, to one decimal place?
+A pump discharge gauge reads 62 psi. A point 90 ft higher in the same main has the same water velocity, with no intervening head gain or loss. Use 1 ft of water = 0.433 psi. What is the pressure at the higher point in psi, to one decimal place?
 
 - **A.** 23.0 psi
 - **B.** 44.7 psi
@@ -2589,11 +2589,11 @@ A pump discharge gauge reads 62 psi. A point 90 ft higher in the same main has n
 
 **Answer: A. 23.0 psi**
 
-Subtract the pressure lost to elevation, 0.433 psi per foot, from the gauge reading. Substitute the stated values: 62-90 × 0.433 = 23.0 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Subtract the pressure equivalent of the elevation rise from the lower gauge reading. Substitute the stated values: 62-90 × 0.433 = 23.0 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 200: Pressure and head (medium)
 
-A booster pump raises discharge pressure from 40 psi to 70 psi. Use 1 psi = 2.31 ft of water. How many feet of head does the pump add, to one decimal place?
+A booster pump's discharge pressure rises from 40 psi to 70 psi. Use 1 psi = 2.31 ft of water. What is the increase in discharge pressure head in feet, to one decimal place?
 
 - **A.** 831.6 ft
 - **B.** 13.0 ft
@@ -2602,7 +2602,7 @@ A booster pump raises discharge pressure from 40 psi to 70 psi. Use 1 psi = 2.31
 
 **Answer: D. 69.3 ft**
 
-Head added in feet equals the pressure change in psi times 2.31. Substitute the stated values: (70-40) × 2.31 = 69.3 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+The increase in discharge pressure head equals the pressure change in psi times 2.31. Substitute the stated values: (70-40) × 2.31 = 69.3 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 201: Pressure and head (medium)
 
@@ -2619,7 +2619,7 @@ Pressure in psi equals feet of head times 0.433. Substitute the stated values: 1
 
 ### 202: Pressure and head (hard)
 
-A gauge at a point reads 75 psi. A second point 40 ft lower in the same closed system is at the same flow with no losses. Use 1 ft of water = 0.433 psi. What is the pressure at the lower point in psi, to one decimal place?
+A gauge reads 75 psi. A second point 40 ft lower has the same water velocity, with no intervening head gain or loss. Use 1 ft of water = 0.433 psi. What is the pressure at the lower point in psi, to one decimal place?
 
 - **A.** 76.4 psi
 - **B.** 167.4 psi
@@ -2628,7 +2628,7 @@ A gauge at a point reads 75 psi. A second point 40 ft lower in the same closed s
 
 **Answer: D. 92.3 psi**
 
-Add the elevation pressure, 0.433 psi per foot of drop, to the reading at the higher point. Substitute the stated values: 75+40 × 0.433 = 92.3 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Add the pressure equivalent of the elevation drop to the reading at the higher point. Substitute the stated values: 75+40 × 0.433 = 92.3 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 203: Pressure and head (medium)
 
@@ -2658,7 +2658,7 @@ Head in feet equals psi times 2.31. Substitute the stated values: 90 × 2.31 = 2
 
 ### 205: Pressure and head (hard)
 
-A tank water surface is 175 ft above a service connection. Friction losses in the main are 12 psi. Use 1 ft of water = 0.433 psi. What is the residual pressure at the connection in psi, to one decimal place?
+A tank water surface is 175 ft above a service connection. Friction losses in the main are 12 psi. Neglect velocity head and other losses. Use 1 ft of water = 0.433 psi. What is the residual pressure at the connection in psi, to one decimal place?
 
 - **A.** 392.3 psi
 - **B.** 63.8 psi
@@ -2775,7 +2775,7 @@ Minutes equal gallons divided by gpm. Substitute the stated values: 25000 ÷ 125
 
 ### 214: Meters and water loss (hard)
 
-A system produced 25.0 MG and metered 21.4 MG of sales. Water loss is (produced minus sales) divided by produced, times 100. What is the percent water loss, to one decimal place?
+A distribution system received 25.0 MG of system input and had 21.4 MG of billed authorized consumption. What percentage of system input was non-revenue water, to one decimal place?
 
 - **A.** 85.6 %
 - **B.** 16.8 %
@@ -2784,7 +2784,7 @@ A system produced 25.0 MG and metered 21.4 MG of sales. Water loss is (produced 
 
 **Answer: C. 14.4 %**
 
-Percent loss equals produced minus sales, divided by produced, times 100. Substitute the stated values: (25-21.4) ÷ 25 × 100 = 14.4 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Non-revenue water percentage equals (system input minus billed authorized consumption) divided by system input, times 100. Substitute the stated values: (25-21.4) ÷ 25 × 100 = 14.4 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 215: Meters and water loss (medium)
 
@@ -2931,7 +2931,7 @@ Gallons equal gpm times minutes. Substitute the stated values: 900 × 22 × 60 =
 
 ### 226: Motors and power (medium)
 
-A 30-hp motor runs at 90% efficiency. Use 1 hp = 0.746 kW. What is the motor input power in kW, to one decimal place?
+A motor delivers 30 hp at its shaft while operating at 90% efficiency. Use 1 hp = 0.746 kW. What is the motor input power in kW, to one decimal place?
 
 - **A.** 22.4 kW
 - **B.** 33.3 kW
@@ -2940,11 +2940,11 @@ A 30-hp motor runs at 90% efficiency. Use 1 hp = 0.746 kW. What is the motor inp
 
 **Answer: C. 24.9 kW**
 
-Input kW equals hp times 0.746 divided by efficiency. Substitute the stated values: 30 × 0.746 ÷ 0.9 = 24.9 kW. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Input kW equals shaft output hp times 0.746 divided by motor efficiency. Substitute the stated values: 30 × 0.746 ÷ 0.9 = 24.9 kW. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 227: Motors and power (medium)
 
-A pump needs 25 hp of water power and the motor is 75% efficient. What motor horsepower is required, to one decimal place?
+A pump requires 25 hp at its shaft. Its direct-drive motor is 75% efficient. What electrical input power must the motor receive, expressed in hp, to one decimal place?
 
 - **A.** 33.3 hp
 - **B.** 18.8 hp
@@ -2953,11 +2953,11 @@ A pump needs 25 hp of water power and the motor is 75% efficient. What motor hor
 
 **Answer: A. 33.3 hp**
 
-Motor horsepower equals required hp divided by efficiency. Substitute the stated values: 25 ÷ 0.75 = 33.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Motor input power in hp equals shaft output in hp divided by motor efficiency. Substitute the stated values: 25 ÷ 0.75 = 33.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 228: Motors and power (medium)
 
-A 15-hp motor runs at full load for 1,200 hours a year. Use 1 hp = 0.746 kW. How many kWh does it use in a year, to the nearest whole kWh?
+A 15-hp motor runs at full load for 1,200 hours a year. Use 1 hp = 0.746 kW. How much mechanical energy does it deliver at the shaft in a year, to the nearest whole kWh?
 
 - **A.** 24,129 kWh
 - **B.** 134 kWh
@@ -2966,7 +2966,7 @@ A 15-hp motor runs at full load for 1,200 hours a year. Use 1 hp = 0.746 kW. How
 
 **Answer: D. 13,428 kWh**
 
-kWh equals hp times 0.746 kW per hp times hours. Substitute the stated values: 15 × 0.746 × 1200 = 13,428 kWh. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Annual shaft energy in kWh equals output hp times 0.746 kW per hp times hours. Substitute the stated values: 15 × 0.746 × 1200 = 13,428 kWh. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 229: Motors and power (hard)
 
@@ -2983,7 +2983,7 @@ Water horsepower divided by efficiency. Substitute the stated values: 1000 × 10
 
 ### 230: Motors and power (hard)
 
-A 22.4-kW motor runs 6 hours a day for 30 days. How many kWh does it use in the month?
+A motor draws 22.4 kW of electrical power while running. It runs 6 hours a day for 30 days. How many kWh does it use in the month?
 
 - **A.** 4,032 kWh
 - **B.** 672 kWh
@@ -2992,7 +2992,7 @@ A 22.4-kW motor runs 6 hours a day for 30 days. How many kWh does it use in the 
 
 **Answer: A. 4,032 kWh**
 
-kWh equals kW times hours per day times days. Substitute the stated values: 22.4 × 6 × 30 = 4,032 kWh. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Electrical energy in kWh equals input kW times hours per day times days. Substitute the stated values: 22.4 × 6 × 30 = 4,032 kWh. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 231: Booster stations and pressure zones (medium)
 
@@ -3074,7 +3074,7 @@ Percent drop equals the change divided by the original flow, times 100. Substitu
 
 ### 237: Pump maintenance and troubleshooting (medium)
 
-A pump's discharge pressure falls from 65 psi to 58 psi at constant speed. Use 1 psi = 2.31 ft of water. What is the drop in head in feet, to one decimal place?
+A pump's discharge pressure falls from 65 psi to 58 psi at constant speed. Use 1 psi = 2.31 ft of water. What is the drop in discharge pressure head in feet, to one decimal place?
 
 - **A.** 194.0 ft
 - **B.** 16.2 ft
@@ -3083,7 +3083,7 @@ A pump's discharge pressure falls from 65 psi to 58 psi at constant speed. Use 1
 
 **Answer: B. 16.2 ft**
 
-Head change in feet equals the pressure change in psi times 2.31. Substitute the stated values: (65-58) × 2.31 = 16.2 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Discharge pressure-head change in feet equals the discharge pressure change in psi times 2.31. Substitute the stated values: (65-58) × 2.31 = 16.2 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 238: Pump maintenance and troubleshooting (medium)
 
@@ -3135,7 +3135,7 @@ A hypochlorite solution is 12.5% available chlorine by weight and weighs 10 lb p
 
 **Answer: A. 30.0 gal/day**
 
-Gallons per day equal available chlorine lb/day divided by strength times weight per gal. Substitute the stated values: 37.5 ÷ (0.125 × 10) = 30.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide available chlorine lb/day by the product of the strength fraction and solution weight in lb/gal. Substitute the stated values: 37.5 ÷ (0.125 × 10) = 30.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 242: Feed rate and dose math (hard)
 
@@ -3174,7 +3174,7 @@ A 150 lb/day chlorine feed is used on a 6.0 MGD system. Use lb/day = MGD × mg/L
 
 **Answer: D. 3.0 mg/L**
 
-Dose in mg/L equals lb/day divided by MGD times 8.34. Substitute the stated values: 150 ÷ (6 × 8.34) = 3.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Dose in mg/L equals feed in lb/day divided by the product of flow in MGD and 8.34. Substitute the stated values: 150 ÷ (6 × 8.34) = 3.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 245: Feed rate and dose math (medium)
 

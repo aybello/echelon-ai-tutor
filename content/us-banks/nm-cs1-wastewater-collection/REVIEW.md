@@ -1,6 +1,6 @@
 # New Mexico Wastewater Collection System Level 1 (CS1): 250-question review
 
-250 original practice questions: 195 conceptual (including 8 Regulations items from 20.7.4 NMAC) and 55 calculations, in US customary units. Scope is the technical content of the March 2026 CS1 Operator Guidebook. No 20.6.2 NMAC or NPDES items: the guidebook names those rules but no clauses within them. This is a local content package, not proof of a production import.
+250 original practice questions: 195 conceptual (including 8 Regulations items from 20.7.4 NMAC) and 55 calculations, in US customary units. The bank uses selected topics from the March 2026 CS1 Operator Guidebook; the 20.7.4 NMAC provisions tested were chosen independently. No 20.6.2 NMAC or NPDES items: the guidebook names those rules but no clauses within them. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -45,7 +45,7 @@ Manholes give access where cleaning and inspection are needed, including changes
 
 ### 4: Layout, components and service connections (hard)
 
-Which collection system layout relies on natural ground slope to move wastewater toward the treatment plant?
+Which collection system layout relies on a downhill pipe grade to move wastewater toward the treatment plant?
 
 - **A.** Pressure network in which a grinder pump at each house lifts its own flow
 - **B.** Vacuum network with sealed valve pits at each customer connection
@@ -97,16 +97,16 @@ Collectors and trunk mains gather flow from many branches and convey it onward. 
 
 ### 8: Layout, components and service connections (medium)
 
-A dead-end main has which characteristic?
+A dead-end gravity sewer main has which characteristic?
 
 - **A.** Drains only by pressure from a lift station
-- **B.** A closed far end with no through flow, so solids collect
+- **B.** Terminal upstream end with no main feeding it
 - **C.** Carries the highest flow of any line in the network
 - **D.** Is the same type of structure as a combined sewer
 
-**Answer: B. A closed far end with no through flow, so solids collect**
+**Answer: B. Terminal upstream end with no main feeding it**
 
-A dead-end main is closed at one end, so flow reaching that end has no way on and solids can collect there. That end needs planned cleaning or flushing.
+Wastewater drains away from the terminal upstream end toward the outlet. Low flow near the upstream end can allow solids to settle.
 
 ### 9: Layout, components and service connections (medium)
 
@@ -188,16 +188,16 @@ Low velocity lets solids deposit on the invert. A minimum scouring velocity help
 
 ### 15: Gravity sewers, force mains and manhole concepts (medium)
 
-For a simple design check, a force main's pressure rating must exceed which value?
+Which pump pressure is relevant when checking a force main's pressure rating?
 
-- **A.** The maximum pressure the pump can develop at shutoff
+- **A.** The discharge pressure at pump shutoff
 - **B.** The volume of the wet well at normal operating level
 - **C.** The diameter of the service lateral feeding the station
 - **D.** The depth of the nearest manhole on the alignment
 
-**Answer: A. The maximum pressure the pump can develop at shutoff**
+**Answer: A. The discharge pressure at pump shutoff**
 
-A force main must withstand the pressure the pump can produce, so the rating must be above that maximum.
+Shutoff discharge pressure is one steady-pressure check, not a maximum for every point in the main. Local working pressures and transient surges must each be within the pipe's applicable limits.
 
 ### 16: Gravity sewers, force mains and manhole concepts (medium)
 
@@ -877,7 +877,7 @@ A level gauge shows the stock on hand, so operators can plan orders and avoid ru
 
 ### 68: Chemical feeders and metering equipment (medium)
 
-Which metering arrangement keeps a chemical dose in step with flow?
+Which metering arrangement keeps the applied chemical dose in mg/L constant as wastewater flow changes?
 
 - **A.** Storage tank fed by gravity from the plant
 - **B.** Constant-rate feed set by hand each morning
@@ -886,7 +886,7 @@ Which metering arrangement keeps a chemical dose in step with flow?
 
 **Answer: D. Flow-paced feed controlled by a flow signal**
 
-A flow-paced feed adjusts the chemical rate as flow changes, so the dose stays proportional to the flow.
+At a fixed chemical strength, flow-paced feed changes the chemical feed rate in proportion to wastewater flow so the applied dose in mg/L stays constant.
 
 ### 69: Chemical feeders and metering equipment (easy)
 
@@ -955,7 +955,7 @@ Cavitation makes a rattling or crackling noise and reduces output as vapor bubbl
 
 ### 74: Motors, pumps and valves: operation and maintenance (easy)
 
-Why are pump suction lines kept full of liquid?
+Why is the suction line of a non-self-priming centrifugal pump kept full of liquid when operating on suction lift?
 
 - **A.** To raise the pump's maximum rated head by a margin
 - **B.** To cut the power draw from the motor at startup
@@ -964,7 +964,7 @@ Why are pump suction lines kept full of liquid?
 
 **Answer: D. To prevent air binding and loss of prime**
 
-A pump that loses its prime cannot lift liquid until the air is cleared, so suction lines must stay filled.
+A non-self-priming centrifugal pump cannot establish normal suction lift with an air-filled casing or suction line.
 
 ### 75: Motors, pumps and valves: operation and maintenance (easy)
 
@@ -1503,14 +1503,14 @@ A backflow device stops contaminated water from flowing back into the potable su
 
 Back siphonage happens when
 
-- **A.** Supply pressure falls below that of the connected system
+- **A.** A partial vacuum in the supply draws water backward
 - **B.** Supply pressure rises above that of the connected system
 - **C.** A customer meter is installed on the service line
 - **D.** Storage tanks overflow into the public main
 
-**Answer: A. Supply pressure falls below that of the connected system**
+**Answer: A. A partial vacuum in the supply draws water backward**
 
-Back siphonage occurs when a drop in supply pressure lets the higher-pressure connected system push water back.
+Back siphonage is reverse flow caused by a partial vacuum in the supply piping. A pressurized downstream source forcing water back is an example of backpressure instead.
 
 ### 117: Cross-connection control concepts (medium)
 
@@ -1579,16 +1579,16 @@ Traffic is a hazard category for work at the roadside, where vehicles can strike
 
 ### 122: Hazard categories in the CS1 outline (medium)
 
-Which category covers spaces not designed for continuous occupancy?
+Which category describes a space large enough for a worker to enter and perform work, with limited entry or exit and no design for continuous occupancy?
 
-- **A.** Confined space that is not built for occupancy
+- **A.** Confined space with restricted entry or exit
 - **B.** Electrical panel with a removable door
 - **C.** Storage room for chlorine cylinders
 - **D.** Open excavation that is left unshored overnight
 
-**Answer: A. Confined space that is not built for occupancy**
+**Answer: A. Confined space with restricted entry or exit**
 
-A confined space is large enough to enter but not designed for continuous occupancy, and has limited entry or exit.
+A confined space meets all three conditions: it is large enough to enter and work in, has limited entry or exit and is not designed for continuous occupancy.
 
 ### 123: Hazard categories in the CS1 outline (easy)
 
@@ -2073,7 +2073,7 @@ Hydrogen sulfide can dull or paralyze the sense of smell at high levels. Smell t
 
 ### 160: Fire, first aid, exposure routes, heat and falls (easy)
 
-Which routes are the main ways wastewater can reach a worker's body?
+Which routes can expose a worker to pathogens through direct contact with liquid wastewater?
 
 - **A.** Radiation from ultraviolet lamps in the effluent channel
 - **B.** Breathing dust that settles from dried screenings
@@ -2082,7 +2082,7 @@ Which routes are the main ways wastewater can reach a worker's body?
 
 **Answer: C. Splashes into the mouth or eyes, and contact with broken skin**
 
-Raw wastewater can carry pathogens, so splashes to the mouth or eyes and contact with cuts are the main routes. Hygiene and protective gear reduce these routes.
+Liquid wastewater can reach the mouth, eyes or broken skin. Inhaling contaminated droplets or dust is a separate exposure route.
 
 ### 161: Fire, first aid, exposure routes, heat and falls (medium)
 
@@ -2827,7 +2827,7 @@ Run time equals volume divided by pump rate, converted from minutes to seconds. 
 
 ### 218: Wet well volume and pump run time (hard)
 
-A wet well is 6 ft in diameter and pumps 1.5 ft of liquid per cycle. Inflow is 150 gpm and the pump delivers 350 gpm. Use 0.785 × D² and 1 ft³ = 7.48 gal. How many cycles per hour occur, to one decimal place?
+A wet well is 6 ft in diameter and its level falls 1.5 ft from pump start to pump stop. Inflow is a constant 150 gpm and the pump delivers 350 gpm. Use 0.785 × D² and 1 ft³ = 7.48 gal. How many cycles per hour occur, to one decimal place?
 
 - **A.** 97.3 per hour
 - **B.** 16.2 per hour
@@ -2879,7 +2879,7 @@ Gallons equal rate in gpm times minutes of run time. Substitute the stated value
 
 ### 222: Wet well volume and pump run time (medium)
 
-A lift station receives an average daily flow of 0.25 MGD. What is the average pumping rate over 24 hours, in gpm, to one decimal place? (1 MGD = 1,000,000 gal per day)
+A lift station receives an average daily flow of 0.25 MGD. What average pumping rate over 24 hours would match that inflow, in gpm, to one decimal place? (1 MGD = 1,000,000 gal per day)
 
 - **A.** 173.6 gpm
 - **B.** 4,166.7 gpm
@@ -3009,7 +3009,7 @@ Influent equals effluent divided by one minus the removal fraction. Substitute t
 
 ### 232: Pounds per day loading from concentration and flow (medium)
 
-A plant treats 1.5 MGD with an influent BOD of 200 mg/L. Use 8.34 lb per gallon of water. What is the BOD load, in pounds per day, to the nearest whole pound?
+A plant treats 1.5 MGD with an influent BOD of 200 mg/L. Use 8.34 as the factor that converts MGD times mg/L to lb/day. What is the BOD load, in pounds per day, to the nearest whole pound?
 
 - **A.** 2,502 lb/day
 - **B.** 300 lb/day
@@ -3022,7 +3022,7 @@ Load in lb/day equals flow in MGD times concentration in mg/L times 8.34. Substi
 
 ### 233: Pounds per day loading from concentration and flow (hard)
 
-A plant flows 2.5 MGD with an influent BOD of 200 mg/L and an effluent BOD of 15 mg/L. Use 8.34 lb per gallon. How many pounds per day of BOD are removed, to the nearest whole pound?
+A plant flows 2.5 MGD with an influent BOD of 200 mg/L and an effluent BOD of 15 mg/L. Use 8.34 as the factor that converts MGD times mg/L to lb/day. How many pounds per day of BOD are removed, to the nearest whole pound?
 
 - **A.** 3,460 lb/day
 - **B.** 462 lb/day
@@ -3035,7 +3035,7 @@ Removed load equals flow times the concentration drop times 8.34. Substitute the
 
 ### 234: Pounds per day loading from concentration and flow (medium)
 
-A plant has a daily load of 900 lb/day and a flow of 1.8 MGD. Use 8.34 lb per gallon. What concentration, in mg/L, does this represent, to one decimal place?
+A plant has a daily load of 900 lb/day and a flow of 1.8 MGD. Use 8.34 as the factor that converts MGD times mg/L to lb/day. What concentration, in mg/L, does this represent, to one decimal place?
 
 - **A.** 60.0 mg/L
 - **B.** 66.8 mg/L
@@ -3230,7 +3230,7 @@ Active chemical per day equals gallons per hour times 24 times weight per gallon
 
 ### 249: Chemical feed, pump and motor calculations (easy)
 
-A lift station pump lifts liquid through a static height of 18.0 ft, and friction losses in the discharge pipe total 4.6 ft. What is the total dynamic head, in feet, to one decimal place?
+A lift station pump lifts liquid through a static height of 18.0 ft, and friction losses in the discharge pipe total 4.6 ft. Assume no other losses and no difference in pressure head or velocity head between endpoints. What is the total dynamic head, in feet, to one decimal place?
 
 - **A.** 4.6 ft
 - **B.** 13.4 ft
@@ -3239,7 +3239,7 @@ A lift station pump lifts liquid through a static height of 18.0 ft, and frictio
 
 **Answer: C. 22.6 ft**
 
-Total dynamic head equals static head plus friction losses. Substitute the stated values: 18+4.6 = 22.6 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Here total dynamic head equals static lift plus the stated friction losses. Substitute the stated values: 18+4.6 = 22.6 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 250: Chemical feed, pump and motor calculations (easy)
 

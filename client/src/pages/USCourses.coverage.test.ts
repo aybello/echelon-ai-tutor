@@ -2,6 +2,7 @@ import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getCourseByKey } from "@shared/courseRegistry";
 
 let search = "state=AK&stream=water-treatment";
 
@@ -17,7 +18,10 @@ vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { cou
 
 import USCourses from "./USCourses";
 
-beforeEach(() => vi.stubGlobal("React", React));
+beforeEach(() => {
+  vi.stubGlobal("React", React);
+  vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+});
 afterEach(() => vi.unstubAllGlobals());
 
 function renderCourses(query: string) {
@@ -44,11 +48,14 @@ describe("U.S. catalogue source-backed coverage notes", () => {
     expect(html).toContain("Only the listed standardized WPI classes are linked.");
   });
 
-  it("fails closed for a selected state-specific route while retaining its evidence note", () => {
+  it("does not invent a shared exam match while showing available California practice", () => {
     const html = renderCourses("state=CA&stream=water-treatment");
     expect(html).toContain('data-program-coverage="state-specific"');
     expect(html).toContain("Water Treatment · State-specific / no shared course.");
-    expect(html).toContain("No source-backed shared course is available for this state and stream.");
+    if (getCourseByKey("ca-water-treatment-t1")?.isActive) {
+      expect(html).toContain('data-course-key="ca-water-treatment-t1"');
+      expect(html).not.toContain('class="us-empty"');
+    } else expect(html).toContain("No source-backed shared course is available for this state and stream.");
   });
 
   it("shows Texas Class D once as a combined course and never under a treatment-only section for distribution", () => {

@@ -17,7 +17,11 @@ vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { cou
 
 import USStatePage from "./USStatePage";
 
-beforeEach(() => { slug = "texas"; vi.stubGlobal("React", React); });
+beforeEach(() => {
+  slug = "texas";
+  vi.stubGlobal("React", React);
+  vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+});
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Texas Class D state-page scope", () => {

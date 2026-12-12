@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
+import * as courseRegistry from "@shared/courseRegistry";
 import { courseProvinceHref } from "@shared/funnelNavigation";
 import { getCourseForPath, getCourseWorkspaceTabs, getFormulaStudyLinks } from "./courseNavigation";
 
@@ -40,7 +41,10 @@ beforeEach(() => {
   state.signedIn = false;
   vi.stubGlobal("React", React);
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 const renderNav = (currentPath: string) => renderToStaticMarkup(createElement(SiteNav, { currentPath }));
 
 const sharedCourses = getAllCourses().filter(course => course.isActive && course.formulaPath &&
@@ -49,15 +53,41 @@ const sharedCourses = getAllCourses().filter(course => course.isActive && course
 describe("independent US bank tools", () => {
   it("renders canonical formulas and classic drills on desktop and opened mobile menus", () => {
     state.menuOpen = true;
-    for (const key of ["de-water-treatment", "abc-wastewater-collection"]) {
+    for (const key of ["de-water-treatment", "abc-wastewater-collection", "ca-water-treatment-t1", "ca-water-distribution-d1", "ca-wastewater-collection-csm1"]) {
       const course = resolveCourseKey(key)!;
+      expect(course.isActive).toBe(true);
       const html = renderNav(course.quizPath);
       expect(html).toContain(`href="/us/games/${key}`);
       expect(html).toContain(`href="/us/formula/${key}?course=${key}`);
       expect(html).not.toContain(`href="/courses/${key}/interactive`);
     }
-    const inactive = resolveCourseKey("ca-water-treatment-t1")!;
+  });
+
+  it("suppresses games for an inactive clone through both resolver boundaries without retiring the real entry", () => {
+    const original = resolveCourseKey("de-water-treatment")!;
+    const inactive = { ...original, aliases: [...original.aliases], isActive: false };
+    const realGet = courseRegistry.getCourseByKey;
+    const realResolve = courseRegistry.resolveCourseKey;
+    vi.spyOn(courseRegistry, "getCourseByKey").mockImplementation(key => key === inactive.courseKey ? inactive : realGet(key));
+    vi.spyOn(courseRegistry, "resolveCourseKey").mockImplementation(key => key === inactive.courseKey ? inactive : realResolve(key));
     expect(getCourseWorkspaceTabs(inactive).some(tab => tab.kind === "games")).toBe(false);
+    expect(getAllCourses().find(course => course.courseKey === original.courseKey)).toBe(original);
+    expect(original.isActive).toBe(true);
+  });
+
+  it("round-trips new California formulas without Canadian, unknown, or alias query overrides", () => {
+    for (const key of ["ca-water-treatment-t1", "ca-water-distribution-d1", "ca-wastewater-collection-csm1"]) {
+      const course = resolveCourseKey(key)!;
+      const tabs = getCourseWorkspaceTabs(course);
+      expect(tabs.find(tab => tab.kind === "games")?.href).toBe(`/us/games/${key}`);
+      const formula = tabs.find(tab => tab.kind === "formulas")!;
+      expect(formula.href).toBe(`/us/formula/${key}?course=${key}`);
+      expect(getCourseForPath(formula.href)?.courseKey).toBe(key);
+      for (const queryKey of ["future-product", "class1-water", "class1-wastewater", "wpi-class1-wastewater-coll"]) {
+        expect(getCourseForPath(course.quizPath, `course=${queryKey}`)?.courseKey).toBe(key);
+        expect(getCourseForPath(`/us/formula/${queryKey}`, `course=${key}`)).toBeUndefined();
+      }
+    }
   });
 });
 

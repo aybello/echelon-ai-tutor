@@ -2,15 +2,15 @@
   "id": "nm-cs1-wastewater-collection",
   "bankKey": "nm-cs1-wastewater-collection",
   "itemPrefix": "NM-CS1-COLL",
-  "version": "2026-11-27-v3",
+  "version": "2026-12-12-v4",
   "state": "NM",
   "stream": "wastewater-collection",
   "label": "New Mexico Wastewater Collection System Level 1 (CS1)",
   "startNumber": 1,
   "count": 250,
   "calcCount": 55,
-  "purpose": "Practice questions for the New Mexico Wastewater Collection System Level 1 (CS1) written certification examination, technical outline only. Original items in US units. Not an official NMED examination or blueprint. Regulatory items are limited to 20.7.4 NMAC clauses that do not depend on population band, permit, reporting timeframe, fee or site. Contains no certification-level classification, permit, reporting, site-specific or emergency-response content.",
-  "reviewIntro": "250 original practice questions: 195 conceptual (including 8 Regulations items from 20.7.4 NMAC) and 55 calculations, in US customary units. Scope is the technical content of the March 2026 CS1 Operator Guidebook. No 20.6.2 NMAC or NPDES items: the guidebook names those rules but no clauses within them. This is a local content package, not proof of a production import.",
+  "purpose": "Original independent practice covering selected wastewater collection concepts for New Mexico CS1 learners, in US customary units. Not an official NMED examination or blueprint, and not complete exam alignment. Regulatory items are limited to selected 20.7.4 NMAC provisions that do not depend on population band, permit, reporting timeframe, fee or site. No certification-level classification, permit requirements, reporting deadlines, site-specific procedures or emergency-response procedures. Safety content is hazard recognition and awareness only, not operational, confined-space entry, rescue or emergency instruction.",
+  "reviewIntro": "250 original practice questions: 195 conceptual (including 8 Regulations items from 20.7.4 NMAC) and 55 calculations, in US customary units. The bank uses selected topics from the March 2026 CS1 Operator Guidebook; the 20.7.4 NMAC provisions tested were chosen independently. No 20.6.2 NMAC or NPDES items: the guidebook names those rules but no clauses within them. This is a local content package, not proof of a production import.",
   "sources": {
     "NMGB": [
       "NMED Utility Operator Certification Program, Wastewater Collection System Level 1 (CS1) Operator Guidebook with Need-to-Know Criteria, March 2026 (topic structure)",

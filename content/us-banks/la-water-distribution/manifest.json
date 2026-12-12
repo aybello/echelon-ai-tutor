@@ -4,17 +4,17 @@
   "bankKey": "la-water-distribution",
   "state": "LA",
   "stream": "water-distribution",
-  "label": "Louisiana Water Distribution Class 1-4 (practice)",
+  "label": "Louisiana Water Distribution — independent practice (Class 1–4 topics)",
   "numberRange": {
     "start": 1,
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the Louisiana Water Distribution Class 1, 2, 3 and 4 operator examinations, scoped to the distribution-system objectives in the dossier. Original items in US units. Not an official LDH examination, blueprint or Need-to-Know. Each item is labelled to one class. Excludes the Certification Law and Rules Examination, eligibility, fees, registration, renewal, state rule and statute clauses, site-specific procedures, emergency response and chemical-handling instructions.",
+  "purpose": "Original independent Louisiana water-distribution practice: technical concepts and US-unit calculations in Class 1–4 practice groupings, plus selected Louisiana operator certification rules from LAC Title 48, Part V, Chapter 73. Not official LDH content, a verified exam alignment, the Certification Law and Rules Examination, or an eligibility or compliance determination. Safety topics are conceptual and dosage calculations use supplied fictional values; neither provides operational, emergency or chemical-handling instructions.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "fd029103ef4743a13afe08587c497d4c46acd788917160a121e67a509f4193c9",
+  "sha256": "c1ee0c5ba5c55897deb37b749c338db3d6c310bf761d85f670d5f84cee174c84",
   "modules": {
     "Class 1 - foundational distribution concepts": 34,
     "Class 2 - distribution concepts": 38,
@@ -87,8 +87,8 @@
     ],
     "answerCues": {
       "conceptualCount": 175,
-      "longestRate": 0.21714285714285714,
-      "shortestRate": 0.11428571428571428,
+      "longestRate": 0.22857142857142856,
+      "shortestRate": 0.10857142857142857,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

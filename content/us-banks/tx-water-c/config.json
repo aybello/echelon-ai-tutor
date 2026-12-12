@@ -2,13 +2,13 @@
   "id": "tx-water-c",
   "bankKey": "tx-water-c",
   "itemPrefix": "TX-C-W",
-  "version": "2026-12-06-v1",
+  "version": "2026-12-12-independent-practice-v2",
   "state": "TX",
   "stream": "water-treatment-and-distribution",
-  "label": "Texas Public Water System Operator, Class C (practice bank; TCEQ blueprint verification pending)",
-  "purpose": "Practice questions for the Texas Class C public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class C depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class C need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
-  "scope": "Narrow practice bank. No TCEQ weights or counts are claimed. Not affiliated with or endorsed by TCEQ.",
-  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for Texas public water system Class C, in US customary units. Module frame from the Texas Class D water package; TCEQ Class C need-to-know pages not yet verified. This is a local content package, not a production import.",
+  "label": "Texas Water Operator General Practice — Class C-Level Topics",
+  "purpose": "Original independent general practice covering groundwater, surface-water treatment, distribution, disinfection, water utility mathematics, and selected Texas licensing and federal drinking-water concepts. Class C-level is a study-depth descriptor, not a separate combined Texas license or exam. Not an official exam, answer key, or claim of complete exam alignment.",
+  "scope": "Supplemental cross-stream general practice only. This bank is distinct from tx-water-c-groundwater, tx-water-c-surface, and tx-water-c-distribution and is not a substitute for any stream-specific exam preparation. No official topic weights, counts, complete coverage, endorsement, or affiliation are claimed. Safety items are hazard-recognition and escalation practice only, not operational, chemical-handling, electrical, confined-space-entry, rescue, or emergency-response instructions. Calculations are hypothetical study exercises, not plant operating settings.",
+  "reviewIntro": "250 original independent practice questions (175 conceptual, 75 calculations) in US customary units. Mixed groundwater, surface-water treatment, and distribution topics at a Class C study depth. No separate combined license or exam is implied; no official or complete alignment is claimed. Safety content is recognition-only and does not authorize field work.",
   "sources": {
     "TX30TAC": [
       "30 Tex. Admin. Code Chapter 30, §30.340 (wastewater) and §30.390 (public water system) qualifications for initial license, amended effective 3/23/2025, read 2026-12-06 from the Cornell LII copy (per-class tables not read)",
@@ -27,5 +27,5 @@
   "count": 250,
   "calcCount": 75,
   "needs_tceq_blueprint_verification": true,
-  "blueprintBasis": "Texas Class D water package module frame + 30 TAC §30.390 + federal SDWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06)."
+  "blueprintBasis": "Independent cross-stream topic selection using the inherited eight-module Class D package frame, selected Texas licensing rules, and federal drinking-water concepts. Not mapped or weighted to a single official Class C exam; stream-specific candidates are separate banks."
 }

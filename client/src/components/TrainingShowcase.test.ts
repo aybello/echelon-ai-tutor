@@ -1,11 +1,13 @@
 import React, { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import TrainingShowcase from "./TrainingShowcase";
 import { TRAINING_EXAMPLES } from "@/lib/trainingExamples";
+import { countryEntry, isEmployerPath } from "@shared/sitePolicy";
 
 beforeAll(() => vi.stubGlobal("React", React));
+afterAll(() => vi.unstubAllGlobals());
 const render = (compact = false) => renderToStaticMarkup(createElement(TrainingShowcase, { compact }));
 
 describe("finished training showcase", () => {
@@ -66,6 +68,25 @@ describe("finished training showcase", () => {
     const read = (file: string) => readFileSync(file, "utf8");
     expect(read("client/src/pages/Landing.tsx")).toContain("<TrainingShowcase compact");
     expect(read("client/src/pages/Partnerships.tsx")).toContain("<TrainingShowcase");
-    expect(read("client/src/components/SiteNav.tsx")).toMatch(/isEmployerRoute[^\n]+"\/partnerships"/);
+    const nav = read("client/src/components/SiteNav.tsx");
+    // Regional navigation now delegates path classification to the shared boundary policy.
+    expect(nav).toContain("const isEmployerRoute = isEmployerPath(currentPath)");
+    expect(nav).toContain('const teamsHref = regionalUS ? "/us/teams" : "/teams"');
+    expect(nav).toContain('const dashboardHref = isEmployerRoute ? "/team"');
+    expect(nav).toMatch(/isEmployerRoute\s*\?\s*<Link href=\{teamsHref\}[^>]*>Team training<\/Link>/);
+    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className="echelon-mobile-pricing-link"/);
+    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className=\{`echelon-pricing-link/);
+    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<div className="echelon-mobile-resources">\s*<span>Course options<\/span>/);
+    expect(nav).toContain('countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)');
+  });
+
+  it.each(["/partnerships", "/partnerships#contact", "/teams", "/team/login", "/us/teams", "/US/TEAMS/?state=TX", "/course-pass/claim"])("keeps %s in the employer funnel across regions", path => {
+    expect(isEmployerPath(path)).toBe(true);
+    expect(countryEntry("US", isEmployerPath(path))).toBe("https://echelonpass.com/us/teams");
+    expect(countryEntry("CA", isEmployerPath(path))).toBe("https://echeloninstitute.ca/partnerships");
+  });
+
+  it.each(["/partnerships-extra", "/teamwork", "/us/teams-extra", "/pricing"])("does not misclassify the individual route %s as employer traffic", path => {
+    expect(isEmployerPath(path)).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 # California Water Distribution Operator, Grade D1 (State Water Board): 250-question review
 
-250 original practice questions: 180 conceptual and 70 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the D1 distribution exam (scaled from 100 to 250: disinfection 38, distribution system design and hydraulics 50, equipment operation, maintenance and inspections 50, drinking water regulations, management and safety 37, water mains and piping 50, water quality and water source 25). Only objectives marked for D1 are used. This is the first release size; more questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
+250 original questions: 180 conceptual and 70 calculations. Practice-bank counts, not exam weights: disinfection 38; distribution system design and hydraulics 56; equipment operation, maintenance and inspections 50; drinking water regulations, management and safety 31; water mains and piping 50; water quality and water source 25. Safety and disinfection scenarios are for recognition only. Equipment examples are not safe-entry checklists, and calculations are hypothetical, not field dosing instructions. This material does not authorize anyone to operate a water system.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -54,7 +54,7 @@ Which condition commonly raises the chlorine demand of water?
 
 **Answer: C. Dissolved iron and organic matter reacting with chlorine**
 
-Iron, manganese, hydrogen sulfide, ammonia and organic matter react with chlorine and use some of it up before a residual can form.
+Reduced iron and reactive organic matter can consume chlorine, leaving less total residual from the same dose. Chlorine that forms chloramines with ammonia still counts as combined residual.
 
 ### 5: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
 
@@ -162,7 +162,7 @@ AWWA C651 sets out accepted methods for disinfecting new and repaired mains and 
 
 ### 13: Water main disinfection and dechlorination (medium)
 
-Which result is used to show that a newly disinfected main may go into service?
+Which result provides bacteriological evidence for placing a newly installed, disinfected main in service?
 
 - **A.** A chlorine residual that stayed strong during the contact period
 - **B.** A pressure test that holds steady for several hours after filling
@@ -171,7 +171,7 @@ Which result is used to show that a newly disinfected main may go into service?
 
 **Answer: C. Passing bacteriological samples taken after the flush**
 
-After the disinfectant is flushed out, lab samples must show no coliform. Clear water or a strong residual during contact does not prove the water is safe.
+Post-flush samples are evaluated against the bacteriological acceptance criteria. A pressure test checks mechanical integrity; clarity and contact-period residual do not establish bacteriological acceptance.
 
 ### 14: Water main disinfection and dechlorination (hard)
 
@@ -678,7 +678,7 @@ A large main break lowers the pressure in a neighborhood. Why does this raise th
 
 **Answer: A. Water can be drawn backward from a connected source**
 
-Lost supply pressure can fall below that at a connected hose or tank, allowing back-siphonage of whatever the connection touches.
+A break can reverse the pressure difference across an unprotected cross-connection, allowing water to enter the supply. Back-siphonage specifically involves subatmospheric pressure on the supply side.
 
 ### 53: Backflow conditions and cross-connections (easy)
 
@@ -964,7 +964,7 @@ What does static pressure describe?
 
 **Answer: A. Pressure in the system while the water is not flowing**
 
-Static pressure is the no-flow reading set by the height of water above the gauge. Flowing readings are dynamic.
+Static pressure here is the no-flow gauge reading. In a zone supplied solely by a vented tank, it depends on the tank water surface elevation above the gauge. Pumps or pressure controls can establish the supply head in other zones.
 
 ### 75: Static and dynamic pressure (medium)
 
@@ -1419,7 +1419,7 @@ Why is it a concern to attach copper fittings to bare buried steel pipe?
 
 **Answer: B. The steel is the less noble metal and corrodes faster**
 
-In a galvanic pair the less noble metal is attacked. Steel gives up metal to copper, so the steel next to the fitting deteriorates.
+In wet soil the connected metals can form a galvanic cell. Iron dissolves from the steel into the electrolyte, while electrons travel through the metallic connection to the copper.
 
 ### 110: Service line installation (easy)
 
@@ -1696,7 +1696,7 @@ Water pressure pushes at bends and ends of lines. A concrete block bearing on fi
 
 ### 131: Hydrant types, parts and thrust blocks (easy)
 
-Which hydrant part is turned to open the main valve?
+On a dry-barrel hydrant, which part is turned to open the main valve?
 
 - **A.** The drain port near the base
 - **B.** The nozzle cap on a side outlet
@@ -1722,16 +1722,16 @@ Flowing a hydrant pulls pressure down. A gauge on a nearby hydrant shows whether
 
 ### 133: Hydrant flushing, installation and testing (easy)
 
-Why is a hydrant opened slowly when flushing a main?
+During a hydrant flow test, what does a pitot pressure gauge measure in the stream leaving the outlet?
 
-- **A.** To keep the nozzle cap from loosening
-- **B.** To let the dirt settle in the barrel
-- **C.** To raise the chlorine residual
-- **D.** To avoid a pressure surge in the line
+- **A.** The residual pressure at a nearby nonflowing hydrant
+- **B.** The static pressure in the main before the test
+- **C.** The total volume discharged during the test
+- **D.** The velocity pressure of the outlet stream
 
-**Answer: D. To avoid a pressure surge in the line**
+**Answer: D. The velocity pressure of the outlet stream**
 
-A quick change in velocity can cause water hammer. Gradual opening lets the flow build up smoothly.
+The pitot reading reflects the speed of the outlet stream. With the outlet diameter and discharge coefficient, it can be used to estimate flow.
 
 ### 134: Hydrant flushing, installation and testing (hard)
 
@@ -1761,7 +1761,7 @@ Working the hydrant shows whether the stem turns smoothly, the outlets flow and 
 
 ### 136: Chemical feeders and power generators (easy)
 
-When a graduated cylinder is read, which part of the liquid surface gives the volume?
+When a graduated glass cylinder containing clear water is read, which part of the liquid surface gives the volume?
 
 - **A.** The top edge of the curved surface at the glass wall
 - **B.** The bottom of the curved surface, read at eye level
@@ -1770,7 +1770,7 @@ When a graduated cylinder is read, which part of the liquid surface gives the vo
 
 **Answer: B. The bottom of the curved surface, read at eye level**
 
-The liquid forms a curve called a meniscus. Reading its low point at eye level avoids errors from the viewing angle.
+Water forms a concave meniscus in clean glass. Read its low point at eye level to avoid an error from the viewing angle.
 
 ### 137: Chemical feeders and power generators (hard)
 
@@ -1826,16 +1826,16 @@ A centrifugal pump throws water outward from a rotating impeller. Piston and dia
 
 ### 141: Pump types and abnormal operation (medium)
 
-Which pump type has the motor and pump built as a sealed unit lowered into a well?
+Which term identifies a well pump designed to operate with its sealed motor submerged along with the pump?
 
 - **A.** A booster pump
 - **B.** A submersible pump
-- **C.** A vertical turbine pump
+- **C.** A line-shaft vertical turbine pump
 - **D.** A horizontal split-case pump
 
 **Answer: B. A submersible pump**
 
-A submersible pump works below the water level in the casing. A vertical turbine pump has its motor above ground on a long shaft.
+A submersible well pump has its motor downhole with the pump. A line-shaft vertical turbine pump instead drives the submerged pump from a motor at the surface.
 
 ### 142: Pump types and abnormal operation (easy)
 
@@ -1965,7 +1965,7 @@ A first-draw lead and copper sample is taken at a kitchen tap. What should the s
 
 **Answer: B. Running the tap to flush the line beforehand**
 
-Flushing would replace the standing water with fresh water from the main and hide what the plumbing contributes. Wearing gloves, labeling and capping do not change the water that sat in the plumbing.
+Running the tap displaces the water that stood at the tap, so the sample is no longer the specified first draw. Gloves, labeling and capping do not displace that water.
 
 ### 152: Lead and copper sampling and the MCL (easy)
 
@@ -1982,16 +1982,16 @@ An MCL is a legal ceiling on a contaminant in delivered drinking water. Detectio
 
 ### 153: Lead and copper sampling and the MCL (hard)
 
-Why do drinking water rules set an MCL for a contaminant?
+Why do drinking water rules set a primary MCL for a contaminant?
 
 - **A.** To state the lowest amount that a lab method can detect
 - **B.** To show how much of a contaminant a treatment process removes
 - **C.** To describe the level at which no health effect is expected
-- **D.** To protect health by capping how much consumers may be exposed to
+- **D.** To protect health by limiting its concentration in drinking water
 
-**Answer: D. To protect health by capping how much consumers may be exposed to**
+**Answer: D. To protect health by limiting its concentration in drinking water**
 
-Limits are set from health effects, and the MCL is the enforceable cap on exposure. Detection limits, removal rates and non-enforceable health goals are different measures.
+A primary MCL is an enforceable drinking water concentration limit set to protect health. It is distinct from a detection limit, a treatment removal rate or a non-enforceable health goal.
 
 ### 154: Sample siting, sampling techniques and holding times (medium)
 
@@ -2099,16 +2099,16 @@ The Act also supports source water protection along with monitoring and system p
 
 ### 162: Total Coliform Rule and public notification (medium)
 
-Why do water systems take routine bacteriological samples under the Total Coliform Rule?
+Under the Revised Total Coliform Rule, what distinguishes a repeat sample from a routine sample?
 
-- **A.** To work out the age of the water held in storage
-- **B.** To check for signs of microbial contamination in the system
-- **C.** To confirm the fluoride level at the entry point
-- **D.** To measure how hard the water is at the customer tap
+- **A.** A repeat sample is collected only at the treatment plant outlet
+- **B.** A repeat sample is collected to follow up a total-coliform-positive result
+- **C.** A repeat sample is the next regularly scheduled routine collection
+- **D.** A repeat sample is a second analysis of water from the original bottle
 
-**Answer: B. To check for signs of microbial contamination in the system**
+**Answer: B. A repeat sample is collected to follow up a total-coliform-positive result**
 
-Total coliform results act as an indicator that organisms could be entering or surviving in the system. Hardness, fluoride and water age are measured another way.
+A repeat sample is a new collection made in response to a positive result. Reanalyzing the original bottle is not repeat sampling.
 
 ### 163: Total Coliform Rule and public notification (medium)
 
@@ -2242,16 +2242,16 @@ Preventive work follows a calendar or run-hour plan. Fixing after failure is cor
 
 ### 173: Trenching, traffic control and personal protective equipment (easy)
 
-What is the purpose of a trench shield or shoring system in an excavation?
+Which item of personal protective equipment helps drivers see a worker near a roadside excavation?
 
-- **A.** To protect workers from a cave-in
-- **B.** To hold the pipe in line while the joint is made
-- **C.** To keep the trench from filling with rainwater
-- **D.** To mark the location of buried utilities
+- **A.** A high-visibility retroreflective vest
+- **B.** Work boots with protective toes
+- **C.** Safety glasses with side shields
+- **D.** A hard hat with a suspension system
 
-**Answer: A. To protect workers from a cave-in**
+**Answer: A. A high-visibility retroreflective vest**
 
-Shoring and shields support or protect against collapsing soil. Pumps handle water, locators mark utilities, and pipe supports hold alignment.
+High-visibility apparel makes the wearer easier to see. It complements work-zone traffic controls rather than replacing them.
 
 ### 174: Trenching, traffic control and personal protective equipment (easy)
 
@@ -2342,7 +2342,7 @@ What is the main health concern when cutting dry asbestos-cement pipe?
 
 **Answer: C. Breathing fibers in the dust**
 
-Cutting can release fibers that harm the lungs when inhaled, so methods that limit dust are preferred. Skin, edges and heat are lesser concerns.
+Disturbing asbestos-cement pipe can release airborne fibers that cause serious disease when inhaled. Asbestos exposure controls are required for this work.
 
 ### 181: Chlorine demand, dosage and volume calculations (medium)
 
@@ -2385,7 +2385,7 @@ Pounds = concentration in mg/L times volume in MG times 8.34. Substitute the sta
 
 ### 184: Chlorine demand, dosage and volume calculations (hard)
 
-A 0.25 MG tank is to be dosed at 10 mg/L with 12.5% hypochlorite. Use 8.34 lb/gal for water and assume the solution weighs 8.34 lb/gal. How many gallons of solution are needed?
+A tank contains 0.25 MG of water. For this calculation, use a chlorine dose of 10 mg/L and a hypochlorite solution containing 12.5% available chlorine by weight. Assume 8.34 lb/gal for both water and solution. How many gallons of solution are needed?
 
 - **A.** 20.00 gal
 - **B.** 2.50 gal
@@ -2411,7 +2411,7 @@ Volume = 0.785 times diameter squared times depth times 7.48. Substitute the sta
 
 ### 186: Chlorine demand, dosage and volume calculations (medium)
 
-A well is 240 ft deep. A sounder reads 118 ft from the reference point to the water, and the reference point is at the top of the casing. What is the water depth in the well in ft?
+Measured from the top of the casing, the bottom of a well is 240 ft down and the water surface is 118 ft down. What is the height of the water column in ft?
 
 - **A.** 240 ft
 - **B.** 122 ft
@@ -2424,7 +2424,7 @@ Water depth = total well depth minus depth to water. Substitute the stated value
 
 ### 187: Chlorine demand, dosage and volume calculations (hard)
 
-An 8-inch well (8/12 ft) holds water 100 ft deep. Use 0.785 × D² × depth × 7.48 gal/ft³ for volume, a dose of 50 mg/L, 5% hypochlorite, and 8.34 lb/gal for the solution. How many gallons of solution are needed?
+An 8-inch well (8/12 ft) holds water 100 ft deep. Use 0.785 × D² × depth × 7.48 gal/ft³ for volume, a chlorine dose of 50 mg/L, and a hypochlorite solution containing 5% available chlorine by weight. Assume 8.34 lb/gal for the solution. How many gallons of solution are needed?
 
 - **A.** 0.01 gal
 - **B.** 1.04 gal
@@ -2450,7 +2450,7 @@ Volume = 0.785 times diameter squared times depth times 7.48. Substitute the sta
 
 ### 189: Chlorine demand, dosage and volume calculations (hard)
 
-A 0.3 MG tank is to be disinfected at 10 mg/L using calcium hypochlorite that is 65% available chlorine. Use 8.34 lb/gal. How many lb of calcium hypochlorite are needed?
+A tank contains 0.3 MG of water. For a chlorine dose of 10 mg/L using calcium hypochlorite that is 65% available chlorine by weight, how many lb of product are needed? Use 8.34 lb/gal.
 
 - **A.** 38.49 lb
 - **B.** 25.02 lb
@@ -2476,7 +2476,7 @@ Volume = length times width times depth times 7.48. Substitute the stated values
 
 ### 191: Chlorine demand, dosage and volume calculations (hard)
 
-A 12-inch main (1.0 ft diameter) is 1,500 ft long. Use 0.785 × D² × length × 7.48 gal/ft³ for volume, a dose of 25 mg/L, 5% hypochlorite and 8.34 lb/gal for the solution. How many gallons of solution are needed?
+A 12-inch main (1.0 ft diameter) is 1,500 ft long. Use 0.785 × D² × length × 7.48 gal/ft³ for volume, a chlorine dose of 25 mg/L, and a hypochlorite solution containing 5% available chlorine by weight. Assume 8.34 lb/gal for the solution. How many gallons of solution are needed?
 
 - **A.** 17.62 gal
 - **B.** 0.22 gal

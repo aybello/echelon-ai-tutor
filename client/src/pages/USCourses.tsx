@@ -34,8 +34,8 @@ export default function USCourses() {
   };
   return <USPageLayout>
     <USHero title="US operator exam courses">
-      <p>Dedicated US Class I courses in water treatment and water distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units. Other streams and class levels use our shared WPI study tools.</p>
-      <p>Choose your state to see the streams and class levels with a confirmed exam route. Course content is standardized exam material and does not cover a state's own rules.</p>
+      <p>Dedicated US Class I courses in water treatment and water distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units. Shared WPI study tools are available for other streams and class levels.</p>
+      <p>Choose your state and stream to see confirmed course matches and, where available, independent state practice. Independent practice banks are not official exam blueprints.</p>
       <div className="us-filters">
         <label>State<select value={state?.code ?? (invalidState ? "invalid" : "")} onChange={event => select("state", event.target.value)}>
           <option value="">Shared catalogue, no state match selected</option>
@@ -48,9 +48,8 @@ export default function USCourses() {
       </div>
     </USHero>
     <main className="us-main">
-      {state ? <div className="us-notice" data-state-coverage="source-backed"><h2>{state.name}: source-backed course routes</h2><p>Confirmed shared WPI matches and separately registered state-specific practice are shown below. Other credentials need separate preparation.</p><ul className="us-coverage-summary"><li><strong>WPI Direct:</strong> {directPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State program + WPI component:</strong> {mixedPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State-specific / no shared course:</strong> {unavailablePrograms.length} {stream ? "selected stream" : "stream(s)"}</li></ul>{coveragePrograms.map(({ program, streamLabel, coverage }) => <p key={program.stream} className="us-coverage-note" data-program-coverage={coverage.kind}><strong>{streamLabel} · {coverage.label}.</strong> {coverage.note}</p>)}<Link href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}`} className="us-action us-action-secondary">View {state.name} exam details</Link></div>
-        : <div className="us-notice"><h2>Check your state before buying</h2><p>The catalogue below covers standardized exam content. It does not mean every state, grade or certification program uses these exams.</p><Link href="/us/states" className="us-action">Find your state</Link></div>}
-      {courses.length === 0 && <div className="us-empty" role="status">{invalidState ? "That state is not recognized. Choose a state from the list." : state ? "No source-backed shared course is available for this state and stream. Check the state page for official sources and state-specific course needs." : "No confirmed shared course match for this selection. Check the state page for official sources and dedicated-course needs."}</div>}
+      {!state && <div className="us-notice"><h2>Check your state before buying</h2><p>The catalogue includes standardized WPI preparation and independent practice banks. Confirm which exam and grade your authority uses.</p><Link href="/us/states" className="us-action">Find your state</Link></div>}
+      {courses.length === 0 && practiceCourses.length === 0 && <div className="us-empty" role="status">{invalidState ? "That state is not recognized. Choose a state from the list." : state ? "No source-backed shared course is available for this state and stream. Check the state page for official sources and state-specific course needs." : "No confirmed shared course match for this selection. Check the state page for official sources and dedicated-course needs."}</div>}
       <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
         <h2 id="us-prices-title">Course prices and access</h2>
         <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>
@@ -92,6 +91,15 @@ export default function USCourses() {
           <UsCoursePurchase courseKey={course.courseKey} />
         </article>)}</div>
       </section>}
+      {state && <div className="us-notice">
+        <details data-state-coverage="source-backed">
+          <summary><strong>{state.name}: source-backed course routes</strong></summary>
+          <p>Confirmed shared WPI matches and separately registered state-specific practice are shown above when available. Other credentials need separate preparation.</p>
+          <ul className="us-coverage-summary"><li><strong>WPI Direct:</strong> {directPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State program + WPI component:</strong> {mixedPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State-specific / no shared course:</strong> {unavailablePrograms.length} {stream ? "selected stream" : "stream(s)"}</li></ul>
+          {coveragePrograms.map(({ program, streamLabel, coverage }) => <p key={program.stream} className="us-coverage-note" data-program-coverage={coverage.kind}><strong>{streamLabel} · {coverage.label}.</strong> {coverage.note}</p>)}
+        </details>
+        <Link href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}`} className="us-action us-action-secondary">View {state.name} exam details</Link>
+      </div>}
       <section className="us-notice"><h2>Need a state-specific course?</h2><p>Our dedicated US Class I courses cover standardized exam content in US customary units. Texas Class D Water preparation is listed separately for Texas learners. These courses do not replace state eligibility or licensing requirements.</p><Link href="/us/states" className="us-action us-action-secondary">Check state-specific needs</Link></section>
     </main>
   </USPageLayout>;

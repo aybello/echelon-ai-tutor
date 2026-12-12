@@ -31,7 +31,8 @@ import { ORGANIZATION_COMMERCE_HOLD_MESSAGE } from "../commercialAvailability";
 type Row = Record<string, any>;
 const NOW = Date.parse("2026-11-28T05:00:00Z");
 const EMAIL = "owner@example.test";
-const context = { user: null, studentEmail: EMAIL, req: {}, res: {} } as unknown as TrpcContext;
+// A trusted Canadian request lets both checkout aliases reach the real billing guards.
+const context = { user: null, studentEmail: EMAIL, req: { headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" } }, res: {} } as unknown as TrpcContext;
 const adminContext = { ...context, user: { role: "admin", email: "admin@example.test" } } as unknown as TrpcContext;
 const pilotInput = () => ({ orgId: 7, startsAtMs: NOW, endsAtMs: NOW + 86_400_000, quota: 25, sourcePilotId: "synthetic-pilot" });
 const organization = () => ({ id: 7, managerEmail: EMAIL, name: "Synthetic organization", province: "ontario", tier: "all-access", status: "active", billingType: "stripe", seatsTotal: 12, stripeSubscriptionId: "sub_learner", stripeCustomerId: "cus_hiring", termStart: new Date("2026-01-01T00:00:00Z"), termEnd: new Date("2027-01-01T00:00:00Z"), createdAt: new Date("2026-01-01T00:00:00Z") });

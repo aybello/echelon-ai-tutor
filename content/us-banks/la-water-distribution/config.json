@@ -5,12 +5,12 @@
   "version": "2026-11-27-v1",
   "state": "LA",
   "stream": "water-distribution",
-  "label": "Louisiana Water Distribution Class 1-4 (practice)",
+  "label": "Louisiana Water Distribution — independent practice (Class 1–4 topics)",
   "startNumber": 1,
   "count": 250,
   "calcCount": 75,
-  "purpose": "Practice questions for the Louisiana Water Distribution Class 1, 2, 3 and 4 operator examinations, scoped to the distribution-system objectives in the dossier. Original items in US units. Not an official LDH examination, blueprint or Need-to-Know. Each item is labelled to one class. Excludes the Certification Law and Rules Examination, eligibility, fees, registration, renewal, state rule and statute clauses, site-specific procedures, emergency response and chemical-handling instructions.",
-  "reviewIntro": "250 original practice questions: 175 conceptual and 75 calculations, in US customary units, labelled Class 1 (60), Class 2 (65), Class 3 (65) and Class 4 (60). Topic scope comes from the dossier's objective summary. The LDH Need-to-Know outline itself could not be retrieved on 2026-11-27 (HTTP 403 from the origin), so item-level scope has not been checked against it. This is a local content package, not proof of a production import.",
+  "purpose": "Original independent Louisiana water-distribution practice: technical concepts and US-unit calculations in Class 1–4 practice groupings, plus selected Louisiana operator certification rules from LAC Title 48, Part V, Chapter 73. Not official LDH content, a verified exam alignment, the Certification Law and Rules Examination, or an eligibility or compliance determination. Safety topics are conceptual and dosage calculations use supplied fictional values; neither provides operational, emergency or chemical-handling instructions.",
+  "reviewIntro": "250 original practice questions: 175 conceptual and 75 calculations. The technical practice groups contain 46 Class 1, 61 Class 2, 66 Class 3 and 57 Class 4 questions. A separate module contains 20 Louisiana certification-rule questions. Technical topics follow the dossier summary; rule questions draw on LAC Title 48, Part V, Chapter 73. The LDH Need-to-Know outline was unavailable on 2026-11-27. Neither item-level nor class-by-class exam alignment has been verified.",
   "sources": {
     "LA-OBJ": [
       "Louisiana Water Distribution Class 1-4 objectives, as summarised in the Louisiana Water Distribution readiness dossier (2026-10-29), which cites LDH Operator Need-to-Know: Water Distribution. Live outline not retrieved on 2026-11-27.",
@@ -30,13 +30,14 @@
     ]
   },
   "moduleCounts": {
-    "Class 1 - foundational distribution concepts": 48,
+    "Class 1 - foundational distribution concepts": 34,
     "Class 1 - foundational math": 12,
-    "Class 2 - distribution concepts": 44,
+    "Class 2 - distribution concepts": 38,
     "Class 2 - applied calculations": 23,
     "Class 3 - system planning and operation concepts": 43,
     "Class 3 - applied calculations": 23,
     "Class 4 - planning and program concepts": 40,
-    "Class 4 - advanced calculations": 17
+    "Class 4 - advanced calculations": 17,
+    "Louisiana certification rules": 20
   }
 }

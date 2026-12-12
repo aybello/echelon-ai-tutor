@@ -253,3 +253,36 @@ it("keeps US employer dashboard actions in the manager workspace", async () => {
     expect(await page.locator('.echelon-mobile-actions a').filter({hasText: "Dashboard"}).getAttribute("href")).toBe("/team");
   }, "echelonpass.com");
 });
+
+for (const width of [390, 1440]) it(`shows California practice before scope details without a false empty warning at ${width}px`, async () => {
+  await fixture('/us/courses?state=CA&stream=wastewater-treatment', width, async page => {
+    expect(await page.locator('[data-course-key="ca-wastewater-treatment"]').count()).toBe(1);
+    expect(await page.locator('.us-empty').count()).toBe(0);
+    const details = page.locator('details[data-state-coverage]');
+    expect(await details.getAttribute('open')).toBeNull();
+    expect(await page.locator('[data-course-key="ca-wastewater-treatment"]').evaluate(element => {
+      const details = document.querySelector('details[data-state-coverage]')!;
+      return !!(element.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING);
+    })).toBe(true);
+    await details.locator('summary').click();
+    expect(await details.locator('[data-program-coverage="state-specific"]').isVisible()).toBe(true);
+  });
+  await fixture('/us/states/california', width, async page => {
+    const program = page.locator('[data-program="wastewater-treatment"]');
+    expect(await program.locator('[data-course-key="ca-wastewater-treatment"]').count()).toBe(1);
+    expect(await program.locator('.us-badge').first().textContent()).toBe('Independent practice available');
+    expect(await program.getByText('No state-matched course is linked for this stream yet.').count()).toBe(0);
+    expect(await page.getByRole('link', {name:'View courses and practice',exact:true}).getAttribute('href')).toBe('/us/courses?state=CA');
+  });
+}, 20000);
+
+it('keeps matched courses visible and invalid filters honestly empty', async () => {
+  await fixture('/us/courses?state=AK&stream=water-treatment', 390, async page => {
+    expect(await page.locator('[data-course-key]').count()).toBeGreaterThan(0);
+    expect(await page.locator('.us-empty').count()).toBe(0);
+  });
+  await fixture('/us/courses?state=invalid', 390, async page => {
+    expect(await page.locator('[data-course-key]').count()).toBe(0);
+    expect(await page.locator('.us-empty').textContent()).toContain('That state is not recognized');
+  });
+});
