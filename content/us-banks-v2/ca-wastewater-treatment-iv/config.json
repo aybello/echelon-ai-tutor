@@ -1,0 +1,26 @@
+{
+  "id": "ca-wastewater-treatment-iv",
+  "bankKey": "ca-wastewater-treatment-iv",
+  "itemPrefix": "CA-WWT-IV",
+  "version": "2026-12-12-ca-wwt-iv-v1",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade IV (practice bank)",
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade IV, written from the subjects in the SWRCB Grade IV examination-information sheet. Advanced and supervisory level. Not an official SWRCB exam or answer key.",
+  "scope": "Practice bank for the SWRCB Grade IV wastewater treatment exam (advanced/supervisory: safety, sampling and analysis, preliminary, primary and secondary treatment, process control, activated sludge process modifications, tertiary treatment and water reclamation and reuse, anaerobic sludge digestion, disinfection, sludge handling and process evaluation, and supervision and management such as energy management, safety program development, operator training and budget development). No SWRCB weights claimed. Not affiliated with or endorsed by the State Water Resources Control Board.",
+  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for the California wastewater treatment Grade IV exam, in US customary units, organized by the SWRCB Grade IV examination-information subject list (read 2026-12-12) and federal Clean Water Act concepts, weighted toward process control, advanced treatment and management. This is a local content package, not a production import.",
+  "sources": {
+    "CAOOC": [
+      "California SWRCB Office of Operator Certification, wastewater treatment plant operator Grade IV examination information sheet, read 2026-12-12",
+      "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/exams.html"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act NPDES program and secondary treatment (40 CFR Part 133); general concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "blueprintBasis": "California SWRCB Grade IV wastewater treatment examination-information subject list + federal CWA concepts; no published weights."
+}

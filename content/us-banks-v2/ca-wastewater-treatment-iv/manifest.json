@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-12-ca-wwt-iv-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-treatment-iv",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade IV (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade IV, written from the subjects in the SWRCB Grade IV examination-information sheet. Advanced and supervisory level. Not an official SWRCB exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "1addef66053414f7b5f065c4520d76c5c86ee7597e59192af48b66a035ce8b8e",
+  "modules": {
+    "California classification and certification rules": 7,
+    "Safety and hazards": 14,
+    "Sampling and wastewater analysis": 22,
+    "Preliminary and primary treatment": 16,
+    "Activated sludge": 42,
+    "Trickling filters and fixed-film": 8,
+    "Process control": 36,
+    "Stabilization ponds": 6,
+    "Disinfection": 21,
+    "Anaerobic sludge digestion": 24,
+    "Sludge handling and solids thickening": 22,
+    "Tertiary treatment and water reuse": 13,
+    "Supervision, management, and administration": 19
+  },
+  "difficulty": {
+    "medium": 137,
+    "easy": 16,
+    "hard": 97
+  },
+  "topics": {
+    "California classification and certification rules": 7,
+    "Safety and hazards": 14,
+    "Sampling and wastewater analysis": 14,
+    "Preliminary and primary treatment": 10,
+    "Activated sludge": 24,
+    "Trickling filters and fixed-film": 8,
+    "Process control": 22,
+    "Stabilization ponds": 6,
+    "Disinfection": 12,
+    "Anaerobic sludge digestion": 14,
+    "Sludge handling and solids thickening": 12,
+    "Tertiary treatment and water reuse": 13,
+    "Supervision, management, and administration": 19,
+    "Activated sludge calculations": 18,
+    "Process control calculations": 14,
+    "Anaerobic sludge digestion calculations": 10,
+    "Sludge handling and solids thickening calculations": 10,
+    "Disinfection calculations": 9,
+    "Sampling and wastewater analysis calculations": 8,
+    "Preliminary and primary treatment calculations": 6
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.22285714285714286,
+      "shortestRate": 0.022857142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
