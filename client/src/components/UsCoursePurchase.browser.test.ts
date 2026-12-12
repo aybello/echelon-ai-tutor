@@ -34,9 +34,10 @@ async function mount(width: number, key = "tx-water-c-distribution", availabilit
   await page.goto("https://commerce.echelon.test/us/courses");
   await page.evaluate(({ key, availability, loading, error, pending }) => { Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending, __calls: [] }); }, { key, availability, loading, error, pending });
   await page.addScriptTag({ content: script });
+  await page.waitForFunction(() => Boolean((window as any).__rendered));
   return page;
 }
-describe("US native purchase control", () => {
+describe("US native purchase control", { timeout: 20000 }, () => {
   it.each([320, 390, 1280])("shows USD terms and starts only the selected product after a deliberate click at %ipx", async width => {
     const page = await mount(width);
     try {

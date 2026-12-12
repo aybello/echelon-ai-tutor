@@ -118,8 +118,9 @@ function verifySnapshots(pkg,stored,receipts) {
   }
 }
 /** Module-private primitive. Only publish() supplies validated package/target/receipts. */
-async function transact(connection,pkg,{intentFile,targetSha256,beforeCommit}) {
+async function transact(connection,pkg,{intentFile,targetSha256,beforeCommit,beforeInsert}) {
   assert(typeof beforeCommit==='function','Durable private receipt callback required');
+  assert(typeof beforeInsert==='function','Continuous privilege stability callback required');
   privateDirectory(dirname(intentFile));
   assert(pkg.releaseKey===RELEASE_KEY && pkg.reviewAttribution===ACTOR && pkg.total===pkg.banks.reduce((n,b)=>n+b.count,0),'Invalid package envelope');
   const {packageSha256,...payload}=pkg; assert(digest(payload)===packageSha256,'Package mutated after validation');
@@ -143,6 +144,9 @@ async function transact(connection,pkg,{intentFile,targetSha256,beforeCommit}) {
     const initialMeta=await metadata(connection,keys,true),initialSnapshots=await snapshots(connection,keys,true);
     assert(initialMeta.length===0 && initialSnapshots.length===0,'Target metadata/snapshots already exist; reconcile, never overwrite');
     await verifyTransactionalTables(connection);
+    // The same guard must remain connected through the MDL-locked visibility
+    // scan, not merely through login. No INSERT is permitted after guard loss.
+    await beforeInsert();
     await beforeCommit({phase:'empty-target-baseline',packageSha256,banks:keys,questions:[],metadata:[],outside:baseline});
     const reviewedAt=new Date(Math.floor(Date.now()/1000)*1000);
     const verifyQuestions=async bank=>{
@@ -208,7 +212,12 @@ async function acquireGrantStability(mysql,options) {
     const [rows]=await guard.execute("SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid, CONNECTION_ID() AS connectionId, Trigger_priv AS triggerPrivilege FROM mysql.user WHERE CONCAT(User,'@',Host)=CURRENT_USER()");
     assert(rows.length===1&&rows[0].triggerPrivilege==='Y'&&typeof rows[0].account==='string'&&typeof rows[0].serverUuid==='string','Stable direct global TRIGGER privilege is required before publisher login');
     return {connection:guard,account:rows[0].account,serverUuid:rows[0].serverUuid,connectionId:rows[0].connectionId};
-  } catch(error) {try{await guard.query('UNLOCK TABLES');}finally{await guard.end();}throw error;}
+  } catch(error) {
+    error.cleanupErrors??=[];
+    try{await guard.query('UNLOCK TABLES');}catch(cleanup){error.cleanupErrors.push('guard unlock: '+cleanup.message);}
+    try{await guard.end();}catch(cleanup){error.cleanupErrors.push('guard close: '+cleanup.message);try{guard.destroy();}catch(destroy){error.cleanupErrors.push('guard destroy: '+destroy.message);}}
+    throw error;
+  }
 }
 async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}={}) {
   // No caller-supplied connection, package, target resolver or receipt callback.
@@ -223,29 +232,44 @@ async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}
   }
   const operation=`${Date.now()}-${process.pid}`;
   const {default:mysql}=await import('mysql2/promise');
-  const stability=mode==='publish'?await acquireGrantStability(mysql,target.options):null;
-  let connection,primaryError,result;
+  let connection,stability,primaryError,result;
+  const cleanupErrors=[];
+  const verifyGuard=async()=>{
+    const [guardSession]=await stability.connection.execute('SELECT CONNECTION_ID() AS connectionId');
+    assert(guardSession[0]?.connectionId===stability.connectionId,'Privilege stability guard was not continuous through trigger verification');
+  };
   try {
+    stability=mode==='publish'?await acquireGrantStability(mysql,target.options):null;
     connection=await mysql.createConnection({...target.options,timezone:'Z',multipleStatements:false});
     if(stability){
       const [session]=await connection.execute('SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid');
       assert(session[0]?.account===stability.account&&session[0]?.serverUuid===stability.serverUuid,'Publisher account/server differs from privilege stability guard');
-      const [guardSession]=await stability.connection.execute('SELECT CONNECTION_ID() AS connectionId');
-      assert(guardSession[0]?.connectionId===stability.connectionId,'Privilege stability guard was not continuous through publisher authentication');
+      await verifyGuard();
     }
     privateWrite(resolve(out,`${operation}-${mode}-prepared.json`),{mode,packageSha256:pkg.packageSha256,targetSha256,identity});
-    result=mode==='preflight'?await preflight(connection,pkg):await transact(connection,pkg,{intentFile,targetSha256,beforeCommit:receipt=>privateWrite(resolve(out,`${operation}-${mode}-${receipt.phase}.json`),{...receipt,targetSha256})});
+    result=mode==='preflight'?await preflight(connection,pkg):await transact(connection,pkg,{intentFile,targetSha256,beforeInsert:verifyGuard,beforeCommit:receipt=>privateWrite(resolve(out,`${operation}-${mode}-${receipt.phase}.json`),{...receipt,targetSha256})});
     try {privateWrite(resolve(out,`${operation}-${mode}-receipt.json`),result);}catch(cause){cause.commitOutcome=result.commitOutcome??'read-only';throw cause;}
-    return {...result,targetSha256};
   } catch(cause) {
     primaryError=cause;
-    console.error(JSON.stringify({error:cause.message,commitOutcome:cause.commitOutcome??'not-attempted',rollbackOutcome:cause.rollbackOutcome,cleanupErrors:cause.cleanupErrors??[],intentFile,recovery:'Do not retry publication. Reconcile source IDs, exact payloads, snapshots and metadata read-only against the fixed commit intent first.'}));
-    throw cause;
   } finally {
     try {if(connection){if(primaryError?.discardConnection){if(!primaryError.connectionDestroyed)connection.destroy();}else await connection.end();}}
-    catch(cause){if(primaryError)console.error('Connection cleanup:',cause.message);else if(result?.commitOutcome==='acknowledged')console.error('Committed receipt retained; connection cleanup:',cause.message);else throw cause;}
-    finally {if(stability){try{await stability.connection.query('UNLOCK TABLES');}finally{await stability.connection.end();}}}
+    catch(cause){cleanupErrors.push('writer close: '+cause.message);try{connection.destroy();}catch(destroy){cleanupErrors.push('writer destroy: '+destroy.message);}}
+    if(stability){
+      try{await stability.connection.query('UNLOCK TABLES');}catch(cause){cleanupErrors.push('guard unlock: '+cause.message);}
+      try{await stability.connection.end();}catch(cause){cleanupErrors.push('guard close: '+cause.message);try{stability.connection.destroy();}catch(destroy){cleanupErrors.push('guard destroy: '+destroy.message);}}
+    }
   }
+  const outcome=primaryError??result;
+  outcome.cleanupErrors=[...(outcome.cleanupErrors??[]),...cleanupErrors];
+  if(outcome.cleanupErrors.length){
+    try{privateWrite(resolve(out,`${operation}-${mode}-cleanup.json`),{targetSha256,commitOutcome:outcome.commitOutcome??'not-attempted',rollbackOutcome:outcome.rollbackOutcome,cleanupErrors:outcome.cleanupErrors});}
+    catch(cause){outcome.cleanupErrors.push('cleanup receipt: '+cause.message);}
+  }
+  if(primaryError){
+    console.error(JSON.stringify({error:primaryError.message,commitOutcome:primaryError.commitOutcome??'not-attempted',rollbackOutcome:primaryError.rollbackOutcome,cleanupErrors:primaryError.cleanupErrors,intentFile,recovery:'Do not retry publication. Reconcile source IDs, exact payloads, snapshots and metadata read-only against the fixed commit intent first.'}));
+    throw primaryError;
+  }
+  return {...result,targetSha256};
 }
 /** Only exported production writer: owns package, target, connection and receipts. */
 export async function publish(options={}) {return databaseOperation('publish',options);}

@@ -20,7 +20,7 @@ function sample() {
 }
 async function transact(db,pkg=sample(),{beforeCommit=()=>{},intentFile,...rest}={}) {
   const dir=intentFile?null:mkdtempSync(join(tmpdir(),'activation-intent-'));
-  try{return await fixtureTransact(db,pkg,{intentFile:intentFile??join(dir,'intent.json'),targetSha256,beforeCommit,...rest});}
+  try{return await fixtureTransact(db,pkg,{intentFile:intentFile??join(dir,'intent.json'),targetSha256,beforeCommit,beforeInsert:async()=>{},...rest});}
   finally{if(dir)rmSync(dir,{recursive:true});}
 }
 class FakeDb {
@@ -152,6 +152,14 @@ test('global privilege assignment is table READ locked before publisher authenti
   assert(operation.includes('session[0]?.account===stability.account&&session[0]?.serverUuid===stability.serverUuid'));
   assert(operation.includes('guardSession[0]?.connectionId===stability.connectionId'));
 });
+test('guard loss after an apparently valid empty trigger scan aborts before any INSERT',async()=>{
+  const db=new FakeDb(),initial=db.state();let checked=false;
+  await assert.rejects(transact(db,sample(),{beforeInsert:async()=>{
+    checked=true;assert(db.sql.at(-1).includes('information_schema.TRIGGERS'));
+    throw Error('guard connection lost after login');
+  }}),/guard connection lost/);
+  assert(checked);assert(db.rolledBack);assert(!db.sql.some(sql=>sql.startsWith('INSERT')));assert.deepEqual(db.state(),initial);
+});
 for(const [name,rows] of Object.entries({missing:[],noDirectTrigger:[{account:'operator@localhost',serverUuid:'fixture-server',triggerPrivilege:'N'}],ambiguous:[{triggerPrivilege:'Y'},{triggerPrivilege:'Y'}]}))test(`pre-login grant guard rejects ${name} before a stale SHOW GRANTS or filtered trigger zero can authorize writes`,async()=>{
   const fixture=grantFixture(rows);await assert.rejects(acquireGrantStability(fixture.mysql,{}),/before publisher login/);
   assert.deepEqual(fixture.events.slice(-2),['UNLOCK TABLES','END']);assert(!fixture.events.some(sql=>sql==='SHOW GRANTS'||sql.startsWith('INSERT')));
@@ -159,6 +167,67 @@ for(const [name,rows] of Object.entries({missing:[],noDirectTrigger:[{account:'o
 test('privilege table-lock failure aborts and closes the guard rather than falling back to SHOW GRANTS',async()=>{
   const fixture=grantFixture();fixture.connection.query=async sql=>{fixture.events.push(sql);if(sql==='LOCK TABLES mysql.user READ')throw Error('privilege lock unavailable');return [[]];};
   await assert.rejects(acquireGrantStability(fixture.mysql,{}),/privilege lock unavailable/);assert.deepEqual(fixture.events.slice(-2),['UNLOCK TABLES','END']);
+});
+// Execute the actual outer production path with only external dependencies and
+// fixed private filesystem paths replaced in an isolated test-owned module copy.
+async function outerPublication(db,{guardUnlock=false,guardClose=false,writerClose=false,guardLoss=false}={}) {
+  const dir=mkdtempSync(join(tmpdir(),'activation-outer-')),pkg=sample(),guard=grantFixture(),events=[];
+  const token=`__outer_${Math.random().toString(36).slice(2)}`;
+  let guardChecks=0;
+  guard.connection.execute=async sql=>{
+    events.push(sql);
+    if(sql.includes('FROM mysql.user'))return [[{account:'operator@localhost',serverUuid:'fixture-server',connectionId:123,triggerPrivilege:'Y'}]];
+    if(sql.includes('CONNECTION_ID')){guardChecks++;if(guardLoss&&guardChecks===2)throw Error('guard lost after scan');return [[{connectionId:123}]];}
+    return [[]];
+  };
+  guard.connection.query=async sql=>{events.push(sql);if(sql==='UNLOCK TABLES'&&guardUnlock)throw Error('guard unlock failed');return [[]];};
+  guard.connection.end=async()=>{events.push('GUARD END');if(guardClose)throw Error('guard end failed');};
+  guard.connection.destroy=()=>events.push('GUARD DESTROY');
+  const execute=db.execute.bind(db);db.execute=async(sql,args)=>sql==='SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid'?[[{account:'operator@localhost',serverUuid:'fixture-server'}]]:execute(sql,args);
+  db.end=async()=>{events.push('WRITER END');if(writerClose)throw Error('writer end failed');};
+  let auth=0;
+  globalThis[token]={pkg,mysql:{async createConnection(){return auth++===0?guard.connection:db;}},activeScriptConnection:()=>({external:true,options:{host:'offline-only.invalid',port:3306,database:'fixture',ssl:{rejectUnauthorized:true,verifyIdentity:true}}})};
+  const source=original.replace(/^#!.*\n/,'')
+    .replace("'./lib/allBanksActivation.mjs'",JSON.stringify(new URL('./lib/allBanksActivation.mjs',import.meta.url).href))
+    .replace(/const INTENT_DIRECTORY='[^']*';/,`const INTENT_DIRECTORY=${JSON.stringify(dir)};`)
+    .replace('const pkg=loadPackage();out=checkedOutput(out)',`const pkg=globalThis[${JSON.stringify(token)}].pkg;out=checkedOutput(out)`)
+    .replace("await import('./lib/activeScriptConnection.mjs')",`globalThis[${JSON.stringify(token)}]`)
+    .replace("const {default:mysql}=await import('mysql2/promise');",`const {mysql}=globalThis[${JSON.stringify(token)}];`)
+    .replace(/^if\(process\.argv\[1\].*$/m,'');
+  try{
+    const module=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+    const actualTarget=digest({host:'offline-only.invalid',port:3306,database:'fixture'});
+    try{return {result:await module.publish({out:dir,confirm:pkg.packageSha256,targetSha256:actualTarget}),events,guardChecks};}
+    catch(error){return {error,events,guardChecks};}
+  }finally{delete globalThis[token];rmSync(dir,{recursive:true});}
+}
+test('outer acknowledged publication preserves result across writer and guard cleanup failures',async()=>{
+  const db=new FakeDb();const {result,error,events,guardChecks}=await outerPublication(db,{guardUnlock:true,guardClose:true,writerClose:true});
+  assert.equal(error,undefined);assert.equal(result.commitOutcome,'acknowledged');assert.equal(guardChecks,2);
+  assert.deepEqual(result.cleanupErrors,['writer close: writer end failed','guard unlock: guard unlock failed','guard close: guard end failed']);
+  assert(events.includes('GUARD END'));assert(events.includes('GUARD DESTROY'));assert(db.destroyed);
+});
+for(const kind of ['commit','rollback'])test(`outer uncertain ${kind} preserves primary outcome despite guard cleanup errors`,async()=>{
+  const db=new FakeDb();if(kind==='commit')db.failCommit=true;else{db.failSnapshot=true;db.failRollback=true;}
+  const {error,events}=await outerPublication(db,{guardUnlock:true,guardClose:true});
+  assert.equal(error.message,kind==='commit'?'commit reply lost':'snapshot failure');
+  assert.equal(error.commitOutcome,kind==='commit'?'unknown':'not-attempted');
+  if(kind==='rollback')assert.equal(error.rollbackOutcome,'unconfirmed');
+  assert(error.cleanupErrors.includes('guard unlock: guard unlock failed'));assert(error.cleanupErrors.includes('guard close: guard end failed'));
+  assert(db.destroyed);assert(!events.includes('WRITER END'));assert(events.includes('GUARD END'));
+  assert.equal(db.sql.at(-1),kind==='commit'?'COMMIT':'ROLLBACK');
+});
+test('outer post-scan guard loss rolls back before INSERT',async()=>{
+  const db=new FakeDb(),initial=db.state();const {error,guardChecks}=await outerPublication(db,{guardLoss:true});
+  assert.equal(error.message,'guard lost after scan');assert.equal(guardChecks,2);assert(db.rolledBack);
+  assert(db.sql.some(sql=>sql.includes('information_schema.TRIGGERS')));assert(!db.sql.some(sql=>sql.startsWith('INSERT')));assert.deepEqual(db.state(),initial);
+});
+test('guard acquisition cleanup preserves initial failure even when unlock and close fail',async()=>{
+  const fixture=grantFixture();let ended=false,destroyed=false;
+  fixture.connection.query=async()=>{throw Error('original lock denial');};
+  fixture.connection.end=async()=>{ended=true;throw Error('close failure');};fixture.connection.destroy=()=>{destroyed=true;};
+  await assert.rejects(acquireGrantStability(fixture.mysql,{}),error=>error.message==='original lock denial'&&error.cleanupErrors.length===2);
+  assert(ended);assert(destroyed);
 });
 test('verified durable receipt binds exact UTC epoch before any COMMIT attempt',async()=>{
   const db=new FakeDb();db.failCommit=true;let verified;
