@@ -1,0 +1,26 @@
+{
+  "id": "ut-water-treatment",
+  "bankKey": "ut-water-treatment",
+  "itemPrefix": "UT-WT",
+  "version": "2026-12-10-v2",
+  "state": "UT",
+  "stream": "water-treatment",
+  "label": "Utah Water Treatment Operator, Grades I-IV (practice bank)",
+  "purpose": "Practice questions for the Utah water treatment operator exams, built on the R309-300 certification framework plus general surface and groundwater treatment operation (Utah publishes no exam content outline). Not an official Utah DDW exam or answer key.",
+  "scope": "Narrow practice bank: R309-300 rules plus general drinking water treatment operation at Grade I-IV depth. No exam weights claimed. Not affiliated with or endorsed by the Utah Division of Drinking Water.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Utah water treatment, in US customary units. Rule items use R309-300; operations items are general treatment practice because Utah publishes no treatment exam outline. This is a local content package, not a production import.",
+  "sources": {
+    "UTRULE": [
+      "Utah Admin. Code R309-300 (operator certification) and Utah DDW certification/study pages, read 2026-12-06",
+      "https://adminrules.utah.gov/public/rule/R309-300/Current%20Rules"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141, Surface Water Treatment Rules; general concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Utah R309-300 + general drinking water treatment operation + federal SDWA; Utah publishes no treatment exam outline."
+}
