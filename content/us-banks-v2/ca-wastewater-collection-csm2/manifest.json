@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-12-ca-csm2-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-collection-csm2",
+  "state": "CA",
+  "stream": "wastewater-collection",
+  "label": "California Collection System Maintenance, Grade 2 (CWEA)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California Water Environment Association (CWEA) Collection System Maintenance Grade 2 certification, written from the objectives the CWEA CSM Grade 2 examination content outline marks for that grade. Original items in US customary units. Not an official exam blueprint and not affiliated with or endorsed by CWEA.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "5299318e84994355e7bc2906871d362fd359c64df1c1258af3eac2250c305b80",
+  "modules": {
+    "Operations and maintenance": 69,
+    "Tools and equipment": 45,
+    "Plans, maps and as-builts": 32,
+    "Safety and regulations": 49,
+    "Administration": 30,
+    "Math": 25
+  },
+  "difficulty": {
+    "hard": 40,
+    "medium": 173,
+    "easy": 37
+  },
+  "topics": {
+    "Mechanical cleaning of gravity sewers": 5,
+    "Hydraulic cleaning and jetting": 6,
+    "Root, odor and vector control": 5,
+    "Manhole, lateral and catch-basin maintenance": 5,
+    "Locating and assessing pipe defects": 4,
+    "Excavation, trenching and shoring for repair": 4,
+    "Pipe repair, materials and trenchless methods": 5,
+    "Pumps, force mains and SCADA basics": 7,
+    "Spill response, categories and reporting": 6,
+    "CCTV inspection equipment and data": 12,
+    "Maintenance tools, vehicles and plugs": 17,
+    "Reading system maps and GIS": 12,
+    "Construction plans, profiles and specifications": 20,
+    "Safety policy, hazard control and lockout/tagout": 8,
+    "Confined space entry": 14,
+    "Underground Service Alert (USA 811)": 5,
+    "Traffic control and MUTCD": 7,
+    "Trenching, hazmat and first aid": 6,
+    "Environmental regulations, WDR and SSMP": 9,
+    "Records, reports and documentation": 6,
+    "Customer service and public communication": 6,
+    "Training, planning and supervision": 6,
+    "Slope, flow, velocity and travel time": 22,
+    "Equipment, trucks and GVWR calculations": 16,
+    "Labor, materials, cost and productivity": 12,
+    "Unit conversions and basic geometry": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0,
+      "shortestRate": 0.005714285714285714,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
