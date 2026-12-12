@@ -4,9 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let slug = "texas";
+vi.mock("@/components/LandingNav", () => ({ default: () => null }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
+  useLocation: () => [`/us/states/${slug}`, vi.fn()],
+  useSearch: () => "",
   useParams: () => ({ slug }),
 }));
 

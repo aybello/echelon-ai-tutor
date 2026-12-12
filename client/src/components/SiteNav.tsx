@@ -11,6 +11,7 @@ import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMob
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
+import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
 export const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
@@ -65,17 +66,35 @@ interface SiteNavProps {
   authenticatedOverride?: boolean;
 }
 
+/** US discovery links only; existing course workspaces keep their own context. */
+export function usMarketingCatalogueHref(currentPath: string, search: string) {
+  const [pathname, pathSearch] = currentPath.split("#")[0].split("?");
+  const path = pathname.replace(/\/$/, "");
+  const slug = /^\/us\/states\/([^/]+)$/.exec(path)?.[1];
+  if (!slug && !["/us", "/us/states", "/us/courses"].includes(path)) return undefined;
+  const query = new URLSearchParams(search || pathSearch);
+  const state = slug
+    ? US_STATE_NAMES.find(item => item.slug === slug)
+    : usStateIdentity(query.get("state"));
+  const next = new URLSearchParams();
+  if (state) next.set("state", state.code);
+  const stream = query.get("stream");
+  if (["water-treatment", "water-distribution", "wastewater-treatment", "wastewater-collection"].includes(stream ?? "")) next.set("stream", stream!);
+  return `/us/courses${next.size ? `?${next}` : ""}`;
+}
+
 function isPathActive(currentPath: string, href: string): boolean {
   const current = currentPath.split("?")[0];
+  href = href.split("?")[0];
   if (href.startsWith("/#")) return current === "/";
   return href === "/" ? current === "/" : current === href || current.startsWith(`${href}/`);
 }
 
-function CoursesMenu({ currentPath }: { currentPath: string }) {
+function CoursesMenu({ currentPath, links = COURSE_LINKS }: { currentPath: string; links?: typeof COURSE_LINKS }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const active = COURSE_LINKS.some((item) => isPathActive(currentPath, item.href));
+  const active = links.some((item) => isPathActive(currentPath, item.href));
   const closeWithFocus = () => {
     setOpen(false);
     requestAnimationFrame(() => triggerRef.current?.focus());
@@ -96,7 +115,7 @@ function CoursesMenu({ currentPath }: { currentPath: string }) {
       </button>
       {open && (
         <div id="echelon-courses-menu" className="echelon-courses-menu" aria-label="Course options">
-          {COURSE_LINKS.map((item) => (
+          {links.map((item) => (
             <Link key={item.href} href={item.href} className="echelon-resource-link" onClick={() => setOpen(false)}>
               <span>{item.label}</span>
               <small>{item.description}</small>
@@ -166,11 +185,16 @@ export default function SiteNav({
   const sharedFormula = !course && isSharedFormulaPath(currentPath);
   const learningMode = variant === "learning" || (variant === "auto" && !!course);
   const isHomepage = currentPath.split('?')[0] === '/' && !learningMode;
+  const regionalCoursesHref = learningMode ? undefined : usMarketingCatalogueHref(currentPath, search);
+  const regionalCourseLinks = regionalCoursesHref ? [
+    { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
+    { label: "State finder", href: "/us/states", description: "Find courses by state" },
+  ] : undefined;
   const primaryLinks = isHomepage
     ? NAV_LINKS.filter((item) => !["/partnerships", "/jobs", "/blog"].includes(item.href)).flatMap((item) =>
         item.href === "/#courses" ? [item, { label: "Continuing education", href: "/continuing-education" }] : [item]
       )
-    : NAV_LINKS;
+    : regionalCoursesHref ? NAV_LINKS.map(item => item.href === "/#courses" ? { ...item, href: regionalCoursesHref } : item) : NAV_LINKS;
   const resourceLinks = isHomepage ? HOMEPAGE_RESOURCE_LINKS : RESOURCE_LINKS;
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
   const destination = `${currentPath.split("?")[0]}${search ? `?${search}` : ""}`;
@@ -193,7 +217,8 @@ export default function SiteNav({
       ? `Texas / ${course.displayName.replace(/^Texas /, "")}`
       : course?.displayName;
   const dashboardHref = course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
-  const pricingHref = course ? buildPricingHref(course.courseKey, courseProvince, search) : "/pricing";
+  const pricingHref = regionalCoursesHref ? `${regionalCoursesHref}#course-prices` : (course ? buildPricingHref(course.courseKey, courseProvince, search) : "/pricing");
+  const PricingLink = regionalCoursesHref ? "a" : Link;
   const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
   const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = getMobileWorkspaceTabs(workspaceTabs);
   const activeTab = course ? getActiveWorkspaceTab(currentPath, course) : null;
@@ -220,7 +245,7 @@ export default function SiteNav({
         </Link>
 
         <div className="echelon-desktop-links">
-          {learningMode ? <Link href="/account" className="echelon-nav-link">My courses</Link> : <CoursesMenu currentPath={currentPath} />}
+          {learningMode ? <Link href="/account" className="echelon-nav-link">My courses</Link> : <CoursesMenu currentPath={currentPath} links={regionalCourseLinks} />}
           {isHomepage && <Link href="/continuing-education" className="echelon-nav-link">Continuing education</Link>}
           <Link href="/teams" className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>Teams</Link>
           {!isHomepage && <>
@@ -234,7 +259,7 @@ export default function SiteNav({
 
         <div className="echelon-nav-actions">
           {rightSlot}
-          {!isEmployerRoute && <Link href={pricingHref} className={`echelon-pricing-link${isPathActive(currentPath, "/pricing") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/pricing") ? "page" : undefined}>Pricing</Link>}
+          {!isEmployerRoute && <PricingLink href={pricingHref} className={`echelon-pricing-link${isPathActive(currentPath, "/pricing") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/pricing") ? "page" : undefined}>Pricing</PricingLink>}
           {isAdmin ? (
             <Link href="/admin" className="echelon-dashboard-link echelon-admin-link" aria-label="Admin dashboard" aria-current={isPathActive(currentPath, "/admin") ? "page" : undefined}>
               <ShieldCheck size={16} aria-hidden="true" />
@@ -344,14 +369,14 @@ export default function SiteNav({
             </div>
             <div className="echelon-mobile-resources">
               <span>Course options</span>
-              {COURSE_LINKS.map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
+              {(regionalCourseLinks ?? COURSE_LINKS).map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
             </div>
             <div className="echelon-mobile-resources">
               <span>Resources</span>
               {resourceLinks.map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
             </div>
             <div className="echelon-mobile-actions">
-              {!isEmployerRoute && <Link href={pricingHref} className="echelon-mobile-pricing-link" onClick={() => setMenuOpen(false)}>Pricing</Link>}
+              {!isEmployerRoute && <PricingLink href={pricingHref} className="echelon-mobile-pricing-link" onClick={() => setMenuOpen(false)}>Pricing</PricingLink>}
               {(!isHomepage || isSignedIn || isAdmin) && <Link href={dashboardHref} onClick={() => setMenuOpen(false)}><LayoutDashboard size={17} /> Dashboard</Link>}
               {isAdmin && <Link href="/admin" className="echelon-admin-link" onClick={() => setMenuOpen(false)}><ShieldCheck size={17} aria-hidden="true" /> Admin dashboard</Link>}
               <Link href={accountHref} onClick={() => setMenuOpen(false)}><CircleUserRound size={17} /> {isSignedIn ? "My account" : "Sign in"}</Link>

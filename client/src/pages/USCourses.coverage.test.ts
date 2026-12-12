@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let search = "state=AK&stream=water-treatment";
 
+vi.mock("@/components/LandingNav", () => ({ default: () => null }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),

@@ -1,0 +1,28 @@
+import * as React from "react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+vi.mock("@/lib/trpc", () => ({ trpc: { dashboardAuth: { me: { useQuery: () => ({ data: null }) } } } }));
+vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: null, isAuthenticated: false }) }));
+vi.mock("wouter", () => ({ useSearch: () => "", Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children) }));
+import SiteNav, { usMarketingCatalogueHref } from "../components/SiteNav";
+beforeEach(() => vi.stubGlobal("React", React));
+afterEach(() => vi.unstubAllGlobals());
+it("keeps state and stream in regional course links while rejecting unrelated query values", () => {
+  expect(usMarketingCatalogueHref("/us", "state=PA&stream=water-distribution&next=https://evil.test")).toBe("/us/courses?state=PA&stream=water-distribution");
+  expect(usMarketingCatalogueHref("/us/states/texas", "state=PA")).toBe("/us/courses?state=TX");
+  expect(usMarketingCatalogueHref("/us/courses?state=FL", "")).toBe("/us/courses?state=FL");
+  expect(usMarketingCatalogueHref("/us/courses", "state=invalid&stream=invalid")).toBe("/us/courses");
+});
+it.each(["/us/practice/pa-class-e-water-distribution", "/us/mock/example", "/us-unrelated", "/teams", "/partnerships", "/class1-water", "/"])("does not rewrite non-discovery route %s", path => {
+  expect(usMarketingCatalogueHref(path, "state=TX")).toBeUndefined();
+});
+it("shows US course prices in the catalogue and leaves Canadian pricing intact", () => {
+  expect(renderToStaticMarkup(createElement(SiteNav, { currentPath: "/us/states/texas", variant: "marketing" }))).toContain('href="/us/courses?state=TX#course-prices" class="echelon-pricing-link"');
+  expect(renderToStaticMarkup(createElement(SiteNav, { currentPath: "/", variant: "marketing" }))).toContain('href="/pricing" class="echelon-pricing-link"');
+});
+it.each(["/teams", "/team/training", "/partnerships", "/course-pass/claim"])("never displays individual pricing on employer route %s", path => {
+  const html = renderToStaticMarkup(createElement(SiteNav, { currentPath: path, variant: "marketing" }));
+  expect(html).not.toContain('href="/pricing');
+  expect(html).not.toContain('class="echelon-pricing-link');
+});
