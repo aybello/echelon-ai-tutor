@@ -71,9 +71,15 @@ test("state-specific and customized streams have no misleading shared-course but
   await page.goto(`/us/states/${state.slug}`);
   for (const program of state.programs.filter(program=>["wpi-customized","state-specific"].includes(program.examSystem))) {
     const section=page.locator(`[data-program="${program.stream}"]`);
-    await expect(section).toContainText("No state-matched course");
-    await expect(section.locator("[data-course-key]")).toHaveCount(independentUSPracticeCourses(state,program.stream).length);
-    for (const course of independentUSPracticeCourses(state,program.stream)) {
+    const independent=independentUSPracticeCourses(state,program.stream);
+    if (independent.length) {
+      await expect(section).not.toContainText("No state-matched course");
+      await expect(section.locator(".us-badge")).toContainText("Independent practice available");
+    } else {
+      await expect(section).toContainText("No state-matched course");
+    }
+    await expect(section.locator("[data-course-key]")).toHaveCount(independent.length);
+    for (const course of independent) {
       await expect(section.locator(`[data-independent-practice] [data-course-key="${course.courseKey}"]`)).toHaveCount(1);
     }
   }
@@ -122,10 +128,15 @@ test("US landing stays in bounds on phones and opens US pricing context", async 
   await page.setViewportSize({width:390,height:844});
   await mockServices(page);
   await page.goto("/us");
-  await expect(page.getByRole("heading",{level:1})).toContainText("Operator Exam");
-  const pricing=page.locator('nav').getByRole("link",{name:"Pricing",exact:true});
-  await expect(pricing).toHaveAttribute("href","/pricing?country=US");
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Prepare for your operator exam.");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await page.getByRole("button",{name:"Open navigation menu",exact:true}).click();
+  const pricing=page.locator('.echelon-mobile-menu').getByRole("link",{name:"Pricing",exact:true});
+  await expect(pricing).toHaveAttribute("href","/us/courses#course-prices");
   await expect(pricing).toBeVisible();
+  await pricing.click();
+  await expect(page).toHaveURL(/\/us\/courses#course-prices$/);
+  await expect(page.locator('#course-prices')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
   await page.screenshot({path:testInfo.outputPath("us-landing-mobile.png"),fullPage:false});
 });
