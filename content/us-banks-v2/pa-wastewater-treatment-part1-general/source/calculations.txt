@@ -1,0 +1,155 @@
+# Pennsylvania wastewater treatment, Part I General Examination component. Calculation rows (30).
+# Format: question|formula|expression|unit|decimal places|wrong values, comma separated|level (m or h)
+@Basic math|PADEPM28|Basic math for plant operations
+A plant's average flow is 2.5 MGD. Use 1 MGD = 694.4 gpm. What is the average flow in gpm?|Flow in gpm = MGD times 694.4|2.5*694.4|gpm|0|250,2500,1388
+A cylindrical tank is 20 ft in diameter and holds water 12 ft deep. Use volume = 0.785 times D squared times depth, and 1 ft³ = 7.48 gal. How many gallons does it hold?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*20*20*12*7.48|gal|0|3768,7047,56369|h
+A rectangular basin is 40 ft long, 25 ft wide and 10 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold when full?|Gallons = length times width times depth times 7.48|40*25*10*7.48|gal|0|10000,7480,149600
+Influent BOD is 220 mg/L and effluent BOD is 15 mg/L. What is the percent removal?|Percent removal = (influent minus effluent) divided by influent times 100|(220-15)/220*100|%|2|6.82,7.00,107.32
+Five daily flows were 1.8, 2.1, 2.4, 1.9 and 2.2 MGD. What is the average daily flow in MGD, rounded to two decimal places?|Average = sum of the five flows divided by 5|(1.8+2.1+2.4+1.9+2.2)/5|MGD|2|10.40,2.10,2.30
+A tank depth is 7 ft 4 in. Express the depth in feet, using 12 in = 1 ft.|Feet = whole feet plus inches divided by 12|7+4/12|ft|2|7.40,7.00,29.33
+A lift pump runs 14.5 hours in a 24-hour day. What percent of the day does it run?|Percent run time = hours run divided by 24 times 100|14.5/24*100|%|2|14.50,165.52,0.60
+A pump delivers 600 gpm and runs 6.5 hours in a day. Use 60 min per hour. How many gallons does it deliver that day?|Gallons = gpm times 60 times hours run|600*60*6.5|gal|0|3900,31283,468000
+A plant treats 3.2 MGD and the chlorine dose is 4.5 mg/L. Use the relation dose (lb/day) = flow (MGD) times concentration (mg/L) times 8.34. What is the dose in lb/day?|Dose in lb/day = MGD times mg/L times 8.34|3.2*4.5*8.34|lb/day|1|14.4,1200.0,144.0|h
+A chlorine contact basin holds 150,000 gal and the plant flow is 1.5 MGD. Use 24 h per day. What is the average detention time in hours?|Detention time in hours = volume divided by flow, times 24|150000/1500000*24|h|1|0.1,10.0,240.0|h
+A pressure gauge reads 35 psi. Use 1 psi = 2.31 ft of water. What is the equivalent head in feet?|Head in ft = psi times 2.31|35*2.31|ft|2|15.15,35.00,808.50
+A pump discharges 3.2 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in gpm = cfs times 448.8|3.2*448.8|gpm|1|3.2,1000.0,1792.0
+An 8-in pipe (0.667 ft diameter) carries 900 gpm when full. Use area = 0.785 times D squared and 1 cfs = 448.8 gpm. What is the velocity in ft/s?|Velocity = flow in cfs divided by area in square feet|(900/448.8)/(0.785*0.667*0.667)|ft/s|2|2.01,0.35,11.48|h
+A clarifier is 60 ft in diameter. Use area = 0.785 times D squared. What is the surface area in square feet?|Area = 0.785 times diameter squared|0.785*60*60|ft²|0|707,5652,942
+A sludge batch of 5,000 gal is 3% dry solids. Assume the sludge weighs 8.34 lb per gal. How many pounds of dry solids does it contain?|Dry solids in lb = gallons times 8.34 times fraction solids|5000*8.34*0.03|lb|1|150.0,41.7,12510.0
+A 4,000-gal tank fills at 50 gpm from empty. How many minutes does it take to fill?|Minutes = gallons divided by gpm|4000/50|min|0|8,200,4000
+A full 55-gal drum holds a liquid with specific gravity 1.2. Use 8.34 lb per gal of water, multiplied by the specific gravity. What is the mass of the liquid in pounds?|Mass in lb = gallons times 8.34 times specific gravity|55*8.34*1.2|lb|2|458.70,66.00,1101.00|h
+A pump moves 500 gpm against 66 ft of head. Use water horsepower = flow (gpm) times head (ft) divided by 3,960. What is the water horsepower?|Water horsepower = gpm times ft divided by 3960|500*66/3960|hp|2|33.00,0.12,132.00|h
+A sludge flow of 0.25 MGD contains 0.8% dry solids. Use 8.34 lb per gal. What is the dry solids load in lb/day?|Dry solids (lb/day) = MGD times 1,000,000 times 8.34 times fraction solids|0.25*1000000*8.34*0.008|lb/day|0|16.7,2000,166800|h
+A full 55-gal drum is drained at 1.5 gal per hour. How many hours until it is empty?|Hours = gallons divided by gallons per hour|55/1.5|h|2|82.50,3.67,0.03
+A rectangular tank is 25 ft by 12 ft by 8 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold when full?|Gallons = length times width times depth times 7.48|25*12*8*7.48|gal|0|2400,1795,35904
+A pump station wet well is 10 ft in diameter, and the level swings 3.0 ft between pump-on and pump-off. Use volume = 0.785 times D squared times H and 1 ft³ = 7.48 gal. How many gallons are held between the two levels?|Gallons = 0.785 times diameter squared times height times 7.48|0.785*10*10*3*7.48|gal|0|235,3523,7046|h
+A plant needs a dose of 8 mg/L at 2.0 MGD. The chemical product is 40 percent active. Use the relation lb/day = MGD times mg/L times 8.34, then divide by the fraction active. How many lb/day of product must be fed?|Product lb/day = MGD times mg/L times 8.34 divided by fraction active|2.0*8*8.34/0.4|lb/day|1|133.4,16.7,667.2|h
+Sludge at 4% solids is thickened to 8% solids. The dry solids stay the same, and assume the sludge density stays the same. If the sludge is 10,000 gal before thickening, what is its volume after thickening?|Volume after = volume before times (solids before divided by solids after)|10000*4/8|gal|0|20000,6000,15000|h
+A sludge sample holds 500 lb of dry solids in 6,000 gal. Use 8.34 lb per gal. What is the percent solids, rounded to two decimals?|Percent solids = dry solids (lb) divided by (gallons times 8.34) times 100|500/(6000*8.34)*100|%|2|0.10,8.34,0.60
+A chemical feed pump running continuously delivers 0.75 gal per minute. How many gallons does it deliver in one day?|Gallons per day = gpm times 60 times 24|0.75*60*24|gal|0|45,18,10800
+A plant flow is 1,436 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD, rounded to two decimals?|MGD = gpm divided by 694.4|1436/694.4|MGD|2|0.48,0.69,20.68
+A sludge produces 2,000 lb of dry solids each day at 4% solids. Use 8.34 lb per gal. What is the sludge volume in gallons per day?|Gallons = dry solids (lb) divided by (8.34 times fraction solids)|2000/(8.34*0.04)|gal/day|0|2000,500,83333|h
+A 2 MGD plant splits its flow equally among 8 tanks. Use 1 MGD = 694.4 gpm. What is the flow to each tank in gpm?|Flow per tank = MGD times 694.4 divided by number of tanks|2*694.4/8|gpm|1|1388.8,21.7,86.8
+
+@Basic math|PADEPM28|Basic math for plant operations
+What is the area of a circular tank 20 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*20*20|sq ft|1|361.1,266.9,408.2|e
+What is the area of a circular tank 55 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*55*55|sq ft|1|2730.8,2018.4,3087|e
+What is the area of a circular tank 90 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*90*90|sq ft|1|7312.3,5404.7,8266.1|e
+What is the area of a circular tank 45 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*45*45|sq ft|1|1828.1,1351.2,2066.5|e
+What is the area of a circular tank 80 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*80*80|sq ft|1|5777.6,4270.4,6531.2|e
+What is the area of a circular tank 35 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*35*35|sq ft|1|1105.9,817.4,1250.1|e
+What is the area of a circular tank 70 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*70*70|sq ft|1|4423.5,3269.5,5000.4|e
+What is the area of a circular tank 25 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*25*25|sq ft|1|564.2,417,637.8|e
+What is the area of a circular tank 60 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*60*60|sq ft|1|3249.9,2402.1,3673.8|e
+What is the area of a circular tank 100 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*100*100|sq ft|1|9027.5,6672.5,10205|e
+What is the area of a circular tank 50 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*50*50|sq ft|1|2256.9,1668.1,2551.3|e
+What is the area of a circular tank 85 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*85*85|sq ft|1|6522.4,4820.9,7373.1|e
+What is the area of a circular tank 40 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*40*40|sq ft|1|1444.4,1067.6,1632.8|e
+What is the area of a circular tank 75 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*75*75|sq ft|1|5078,3753.3,5740.3|e
+What is the area of a circular tank 30 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*30*30|sq ft|1|812.5,600.5,918.5|e
+What is the area of a circular tank 65 ft in diameter? Use 0.785 times the diameter squared.|0.785 times diameter squared|0.785*65*65|sq ft|1|3814.1,2819.1,4311.6|e
+A rectangular tank is 30 ft long, 10 ft wide, and 8 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|30*10*8*7.48|gal|0|20645,15259,23338|e
+A rectangular tank is 30 ft long, 15 ft wide, and 12 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|30*15*12*7.48|gal|0|46451,34333,52510|e
+A rectangular tank is 35 ft long, 10 ft wide, and 10 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|35*10*10*7.48|gal|0|30107,22253,34034|e
+A rectangular tank is 35 ft long, 18 ft wide, and 9 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|35*18*9*7.48|gal|0|48773,36050,55135|e
+A rectangular tank is 40 ft long, 12 ft wide, and 8 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|40*12*8*7.48|gal|0|33032,24415,37340|e
+A rectangular tank is 40 ft long, 18 ft wide, and 12 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|40*18*12*7.48|gal|0|74321,54933,84015|e
+A rectangular tank is 45 ft long, 12 ft wide, and 10 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|45*12*10*7.48|gal|0|46451,34333,52510|e
+A rectangular tank is 45 ft long, 20 ft wide, and 9 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|45*20*9*7.48|gal|0|69676,51500,78764|e
+A rectangular tank is 50 ft long, 15 ft wide, and 8 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|50*15*8*7.48|gal|0|51612,38148,58344|e
+A rectangular tank is 50 ft long, 20 ft wide, and 12 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|50*20*12*7.48|gal|0|103224,76296,116688|e
+A rectangular tank is 55 ft long, 15 ft wide, and 10 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|55*15*10*7.48|gal|0|70967,52454,80223|e
+A rectangular tank is 60 ft long, 10 ft wide, and 9 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|60*10*9*7.48|gal|0|46451,34333,52510|e
+A rectangular tank is 60 ft long, 18 ft wide, and 8 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|60*18*8*7.48|gal|0|74321,54933,84015|e
+A rectangular tank is 30 ft long, 10 ft wide, and 12 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|30*10*12*7.48|gal|0|30967,22889,35006|e
+A rectangular tank is 30 ft long, 18 ft wide, and 10 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|30*18*10*7.48|gal|0|46451,34333,52510|e
+A rectangular tank is 35 ft long, 12 ft wide, and 9 ft deep. What is its volume in gallons? Use 7.48 gal per cu ft.|Length times width times depth times 7.48|35*12*9*7.48|gal|0|32516,24033,36757|e
+A cylindrical tank 20 ft in diameter holds water 10 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*20*20*10*7.48|gal|0|27010,19964,30533|m
+A cylindrical tank 30 ft in diameter holds water 12 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*30*30*12*7.48|gal|0|72928,53903,82440|m
+A cylindrical tank 40 ft in diameter holds water 15 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*40*40*15*7.48|gal|0|162062,119785,183200|m
+A cylindrical tank 50 ft in diameter holds water 18 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*50*50*18*7.48|gal|0|303866,224596,343500|m
+A cylindrical tank 25 ft in diameter holds water 20 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*25*25*20*7.48|gal|0|84407,62388,95417|m
+A cylindrical tank 40 ft in diameter holds water 10 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*40*40*10*7.48|gal|0|108041,79856,122133|m
+A cylindrical tank 50 ft in diameter holds water 12 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*50*50*12*7.48|gal|0|202577,149731,229000|m
+A cylindrical tank 25 ft in diameter holds water 15 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*25*25*15*7.48|gal|0|63305,46791,71563|m
+A cylindrical tank 35 ft in diameter holds water 18 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*35*35*18*7.48|gal|0|148894,110052,168315|m
+A cylindrical tank 45 ft in diameter holds water 20 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*45*45*20*7.48|gal|0|273479,202137,309150|m
+A cylindrical tank 25 ft in diameter holds water 10 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*25*25*10*7.48|gal|0|42204,31194,47708|m
+A cylindrical tank 35 ft in diameter holds water 12 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*35*35*12*7.48|gal|0|99263,73368,112210|m
+A cylindrical tank 45 ft in diameter holds water 15 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*45*45*15*7.48|gal|0|205109,151603,231863|m
+A cylindrical tank 20 ft in diameter holds water 18 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*20*20*18*7.48|gal|0|48619,35935,54960|m
+A cylindrical tank 30 ft in diameter holds water 20 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*30*30*20*7.48|gal|0|121546,89839,137400|m
+A cylindrical tank 45 ft in diameter holds water 10 ft deep. What is the volume in gallons? Use 0.785 for the area factor and 7.48 gal per cu ft.|0.785 times diameter squared times depth times 7.48|0.785*45*45*10*7.48|gal|0|136740,101068,154575|m
+What percent is 20 of 200?|Part divided by whole, times one hundred|20/200*100|percent|1|11.5,8.5,13|e
+What percent is 30 of 400?|Part divided by whole, times one hundred|30/400*100|percent|1|8.6,6.4,9.8|e
+What percent is 60 of 300?|Part divided by whole, times one hundred|60/300*100|percent|1|23,17,26|e
+What percent is 90 of 250?|Part divided by whole, times one hundred|90/250*100|percent|1|41.4,30.6,46.8|e
+What percent is 30 of 200?|Part divided by whole, times one hundred|30/200*100|percent|1|17.3,12.8,19.5|e
+What percent is 45 of 400?|Part divided by whole, times one hundred|45/400*100|percent|1|12.9,9.6,14.6|e
+What percent is 75 of 300?|Part divided by whole, times one hundred|75/300*100|percent|1|28.7,21.3,32.5|e
+What percent is 20 of 250?|Part divided by whole, times one hundred|20/250*100|percent|1|9.2,6.8,10.4|e
+What percent is 45 of 200?|Part divided by whole, times one hundred|45/200*100|percent|1|25.9,19.1,29.3|e
+What percent is 60 of 400?|Part divided by whole, times one hundred|60/400*100|percent|1|17.3,12.8,19.5|e
+What percent is 90 of 300?|Part divided by whole, times one hundred|90/300*100|percent|1|34.5,25.5,39|e
+What percent is 30 of 250?|Part divided by whole, times one hundred|30/250*100|percent|1|13.8,10.2,15.6|e
+What percent is 60 of 200?|Part divided by whole, times one hundred|60/200*100|percent|1|34.5,25.5,39|e
+What percent is 75 of 400?|Part divided by whole, times one hundred|75/400*100|percent|1|21.6,15.9,24.4|e
+What percent is 20 of 300?|Part divided by whole, times one hundred|20/300*100|percent|1|7.7,5.7,8.7|e
+What percent is 45 of 250?|Part divided by whole, times one hundred|45/250*100|percent|1|20.7,15.3,23.4|e
+A flow of 0.5 MGD is dosed at 6 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|0.5*6*8.34|lb/day|1|28.8,21.3,32.5|m
+A flow of 1 MGD is dosed at 8 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|1*8*8.34|lb/day|1|76.7,56.7,86.7|m
+A flow of 1.5 MGD is dosed at 10 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|1.5*10*8.34|lb/day|1|143.9,106.3,162.6|m
+A flow of 2 MGD is dosed at 12 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|2*12*8.34|lb/day|1|230.2,170.1,260.2|m
+A flow of 2.5 MGD is dosed at 15 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|2.5*15*8.34|lb/day|1|359.7,265.8,406.6|m
+A flow of 3 MGD is dosed at 18 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|3*18*8.34|lb/day|1|517.9,382.8,585.5|m
+A flow of 1 MGD is dosed at 6 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|1*6*8.34|lb/day|1|57.5,42.5,65.1|m
+A flow of 1.5 MGD is dosed at 8 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|1.5*8*8.34|lb/day|1|115.1,85.1,130.1|m
+A flow of 2 MGD is dosed at 10 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|2*10*8.34|lb/day|1|191.8,141.8,216.8|m
+A flow of 2.5 MGD is dosed at 12 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|2.5*12*8.34|lb/day|1|287.7,212.7,325.3|m
+A flow of 3 MGD is dosed at 15 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|3*15*8.34|lb/day|1|431.6,319,487.9|m
+A flow of 0.5 MGD is dosed at 18 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|0.5*18*8.34|lb/day|1|86.3,63.8,97.6|m
+A flow of 1.5 MGD is dosed at 6 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|1.5*6*8.34|lb/day|1|86.3,63.8,97.6|m
+A flow of 2 MGD is dosed at 8 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|2*8*8.34|lb/day|1|153.5,113.4,173.5|m
+A flow of 2.5 MGD is dosed at 10 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|2.5*10*8.34|lb/day|1|239.8,177.2,271.1|m
+A flow of 3 MGD is dosed at 12 mg/L. How many pounds per day of chemical are used? Use 8.34 lb per MG per mg/L.|Flow times dose times 8.34|3*12*8.34|lb/day|1|345.3,255.2,390.3|m
+A tank holds 50000 gallons and receives 0.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|50000/1000000/0.5*24|hr|2|2.76,2.04,3.12|m
+A tank holds 60000 gallons and receives 2 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|60000/1000000/2*24|hr|2|0.83,0.61,0.94|m
+A tank holds 100000 gallons and receives 1.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|100000/1000000/1.5*24|hr|2|1.84,1.36,2.08|m
+A tank holds 150000 gallons and receives 1 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|150000/1000000/1*24|hr|2|4.14,3.06,4.68|m
+A tank holds 60000 gallons and receives 0.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|60000/1000000/0.5*24|hr|2|3.31,2.45,3.74|m
+A tank holds 80000 gallons and receives 2 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|80000/1000000/2*24|hr|2|1.1,0.82,1.25|m
+A tank holds 120000 gallons and receives 1.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|120000/1000000/1.5*24|hr|2|2.21,1.63,2.5|m
+A tank holds 50000 gallons and receives 1 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|50000/1000000/1*24|hr|2|1.38,1.02,1.56|m
+A tank holds 80000 gallons and receives 0.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|80000/1000000/0.5*24|hr|2|4.42,3.26,4.99|m
+A tank holds 100000 gallons and receives 2 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|100000/1000000/2*24|hr|2|1.38,1.02,1.56|m
+A tank holds 150000 gallons and receives 1.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|150000/1000000/1.5*24|hr|2|2.76,2.04,3.12|m
+A tank holds 60000 gallons and receives 1 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|60000/1000000/1*24|hr|2|1.66,1.22,1.87|m
+A tank holds 100000 gallons and receives 0.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|100000/1000000/0.5*24|hr|2|5.52,4.08,6.24|m
+A tank holds 120000 gallons and receives 2 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|120000/1000000/2*24|hr|2|1.66,1.22,1.87|m
+A tank holds 50000 gallons and receives 1.5 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|50000/1000000/1.5*24|hr|2|0.92,0.68,1.04|m
+A tank holds 80000 gallons and receives 1 MGD. What is the detention time in hours? Use 1,000,000 gal per MG and 24 hours per day.|Volume in MG divided by flow, times 24|80000/1000000/1*24|hr|2|2.21,1.63,2.5|m
+Convert 0.4 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|0.4*1000000/1440|gpm|0|319,236,361|e
+Convert 2 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|2*1000000/1440|gpm|0|1597,1181,1806|e
+Convert 1.25 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|1.25*1000000/1440|gpm|0|998,738,1128|e
+Convert 0.5 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|0.5*1000000/1440|gpm|0|399,295,451|e
+Convert 2.5 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|2.5*1000000/1440|gpm|0|1997,1476,2257|e
+Convert 1.5 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|1.5*1000000/1440|gpm|0|1198,885,1354|e
+Convert 0.75 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|0.75*1000000/1440|gpm|0|599,443,677|e
+Convert 3 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|3*1000000/1440|gpm|0|2396,1771,2708|e
+Convert 1.75 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|1.75*1000000/1440|gpm|0|1398,1033,1580|e
+Convert 1 MGD to gallons per minute. Use 1,440 minutes per day and 1,000,000 gal per MG.|MGD times 1,000,000 divided by 1,440|1*1000000/1440|gpm|0|799,590,903|e
+Three daily readings are 10, 20, and 8 units. What is their average?|Sum divided by the count|(10+20+8)/3|units|2|14.57,10.77,16.47|e
+Three daily readings are 10, 25, and 17 units. What is their average?|Sum divided by the count|(10+25+17)/3|units|2|19.93,14.73,22.53|e
+Three daily readings are 10, 22, and 13 units. What is their average?|Sum divided by the count|(10+22+13)/3|units|2|17.25,12.75,19.5|e
+Three daily readings are 12, 25, and 9 units. What is their average?|Sum divided by the count|(12+25+9)/3|units|2|17.63,13.03,19.93|e
+Three daily readings are 12, 22, and 8 units. What is their average?|Sum divided by the count|(12+22+8)/3|units|2|16.1,11.9,18.2|e
+Three daily readings are 14, 20, and 17 units. What is their average?|Sum divided by the count|(14+20+17)/3|units|2|19.55,14.45,22.1|e
+Three daily readings are 14, 30, and 13 units. What is their average?|Sum divided by the count|(14+30+13)/3|units|2|21.85,16.15,24.7|e
+Three daily readings are 16, 20, and 9 units. What is their average?|Sum divided by the count|(16+20+9)/3|units|2|17.25,12.75,19.5|e
+Three daily readings are 16, 30, and 8 units. What is their average?|Sum divided by the count|(16+30+8)/3|units|2|20.7,15.3,23.4|e
+Three daily readings are 16, 22, and 17 units. What is their average?|Sum divided by the count|(16+22+17)/3|units|2|21.08,15.58,23.83|e
+Three daily readings are 18, 25, and 13 units. What is their average?|Sum divided by the count|(18+25+13)/3|units|2|21.47,15.87,24.27|e
+Three daily readings are 18, 22, and 9 units. What is their average?|Sum divided by the count|(18+22+9)/3|units|2|18.78,13.88,21.23|e
+Three daily readings are 10, 25, and 8 units. What is their average?|Sum divided by the count|(10+25+8)/3|units|2|16.48,12.18,18.63|e
+Three daily readings are 10, 30, and 17 units. What is their average?|Sum divided by the count|(10+30+17)/3|units|2|21.85,16.15,24.7|e
+Three daily readings are 12, 20, and 13 units. What is their average?|Sum divided by the count|(12+20+13)/3|units|2|17.25,12.75,19.5|e
