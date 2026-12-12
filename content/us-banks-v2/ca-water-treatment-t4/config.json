@@ -1,0 +1,24 @@
+{
+  "id": "ca-water-treatment-t4",
+  "bankKey": "ca-water-treatment-t4",
+  "itemPrefix": "CA-T4-TREAT",
+  "version": "2026-12-12-cat4-v1",
+  "state": "CA",
+  "stream": "water-treatment",
+  "label": "California Water Treatment Operator, Grade T4 (State Water Board)",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade T4 Water Treatment Operator Examination. Original items in US units, written only from objectives the State Water Board marks for T4 in its Expected Range of Knowledge. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Resources Control Board.",
+  "reviewIntro": "250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the content categories in the State Water Board's Expected Range of Knowledge for the T4 treatment exam (source water, water treatment processes, operation and maintenance, laboratory procedures, and regulations, administrative duties and safety). Module proportions follow the T4 column of the Expected Range of Knowledge question table, which shifts the emphasis to regulations and administrative duties. Items are written for the advanced, supervisory level: compliance program administration, planning, management and supervision, advanced process optimization and performance evaluation, source assessment and vulnerability, and advanced laboratory methods, rather than basic equipment mechanics. This is a local content package, not proof of a production import.",
+  "sources": {
+    "CAT4": [
+      "California State Water Resources Control Board, Expected Range of Knowledge for Drinking Water Treatment Exam (Rev. 4/2020), Grade T4 objectives and question counts",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/2016/treat_range_of_know.pdf"
+    ],
+    "CADWOCP": [
+      "California State Water Resources Control Board, Drinking Water Treatment and Distribution System Operators (program page)",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/DWopcert.html"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "version": "2026-12-12-cad2-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-water-distribution-d2",
+  "state": "CA",
+  "stream": "water-distribution",
+  "label": "California Water Distribution Operator, Grade D2 (State Water Board)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade D2 Water Distribution Operator Examination. Original items in US customary units, written only from objectives the State Water Board marks for Grade D2 in its Expected Range of Knowledge. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Board.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "8336932f80dd2510b9cb66fc64abc0c659bd37f58a2533232ab646ffb037afcc",
+  "modules": {
+    "Disinfection": 50,
+    "Distribution system design and hydraulics": 50,
+    "Equipment operation, maintenance and inspections": 50,
+    "Drinking water regulations, management and safety": 25,
+    "Water mains and piping": 50,
+    "Water quality and water source": 25
+  },
+  "difficulty": {
+    "easy": 16,
+    "medium": 166,
+    "hard": 68
+  },
+  "topics": {
+    "Disinfection purpose, demand and residual": 7,
+    "Disinfectant types and factors affecting chlorination": 8,
+    "Chlorine curve, breakpoint and chloramination": 8,
+    "Disinfection by-products formation and causes": 4,
+    "Water main disinfection and dechlorination": 4,
+    "Well and storage reservoir disinfection": 7,
+    "Demand terms and system layout": 6,
+    "Storage facilities, maps and scale": 6,
+    "Head loss, cavitation and water hammer": 6,
+    "Pressure, backflow and cross-connection": 6,
+    "Valves, pressure ratings and meters": 8,
+    "Hydrants and chemical feeders": 7,
+    "Corrosion control and in-line sensors": 6,
+    "SCADA and power generators": 5,
+    "Pumps and motors operation and maintenance": 8,
+    "Inspection of mains, tanks, installation and wells": 6,
+    "MCLs, MRDL and the DBP and coliform rules": 7,
+    "SDWA, monitoring, public notification and certification": 6,
+    "Maintenance, emergency response and safety plans": 7,
+    "Safety practices and OSHA requirements": 5,
+    "Cleaning, tuberculation and flushing": 6,
+    "Excavation, dewatering and soil types": 6,
+    "Joints, fittings and thrust restraint": 6,
+    "Leak detection and pipe selection": 7,
+    "Service line installation and tapping": 5,
+    "Coliform, heterotrophic bacteria and waterborne disease": 6,
+    "Corrosivity, nitrate, hardness and pH": 6,
+    "Groundwater, wells and flushing water quality": 6,
+    "Disinfection dosage, volume and chloramination math": 12,
+    "Pressure, head and force math": 8,
+    "Volume, flow and velocity math": 10,
+    "Map scale and pressure-to-depth math": 8,
+    "Well drawdown, volume and meter math": 10,
+    "Pipe volume, trench and flushing math": 10,
+    "Pipe capacity, velocity and thrust math": 10,
+    "Flushing velocity, well depth and pressure-depth math": 7
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.29714285714285715,
+      "shortestRate": 0.1657142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

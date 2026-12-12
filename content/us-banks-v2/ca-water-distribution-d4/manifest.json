@@ -1,0 +1,92 @@
+{
+  "version": "2026-12-12-cad4-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-water-distribution-d4",
+  "state": "CA",
+  "stream": "water-distribution",
+  "label": "California Water Distribution Operator, Grade D4 (State Water Board)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade D4 Water Distribution Operator Examination. Original items in US customary units, written only from objectives the State Water Board marks for Grade D4 in its Expected Range of Knowledge. Grade D4 is a supervisory and management examination, so the items emphasize drinking water regulations, compliance programs, monitoring and reporting, planning, budgets, supervision and advanced system analysis. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Board.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "ec0afd1e126eeed3e435ffc37a8abc8d4e94493cd2ad58caf7ffec04268b0f00",
+  "modules": {
+    "Disinfection": 38,
+    "Distribution system design and hydraulics": 25,
+    "Equipment operation, maintenance and inspections": 49,
+    "Drinking water regulations, management and safety": 88,
+    "Water mains and piping": 13,
+    "Water quality and water source": 37
+  },
+  "difficulty": {
+    "hard": 124,
+    "medium": 123,
+    "easy": 3
+  },
+  "topics": {
+    "Disinfection chemistry, CT and contact time": 6,
+    "Chloramination management and nitrification": 5,
+    "Disinfection by-products: formation and control": 7,
+    "Disinfectant selection, standards and practice": 5,
+    "Hydraulic gradient and system analysis": 4,
+    "Demand analysis and storage planning": 4,
+    "Head loss, capacity and pressure analysis": 4,
+    "Pump analysis, curves and efficiency": 6,
+    "Pump and motor maintenance management": 6,
+    "Power requirements, efficiency and generators": 5,
+    "SCADA, monitoring and control": 5,
+    "Corrosion control and condition management": 5,
+    "Wells and inspection program management": 6,
+    "Safe Drinking Water Act and penalties": 5,
+    "MCLs and recognizing violations": 5,
+    "Disinfection by-product rule compliance": 4,
+    "Lead and Copper Rule compliance": 6,
+    "Coliform monitoring and assessment": 4,
+    "Public notification requirements": 6,
+    "Monitoring and sampling program management": 5,
+    "Operator certification and oversight": 3,
+    "Emergency response and vulnerability": 7,
+    "Future planning and capital management": 6,
+    "Maintenance plan management": 4,
+    "Safety plan, IIPP and OSHA": 6,
+    "Water conservation planning": 5,
+    "Water loss, condition and planning": 9,
+    "Corrosivity and Langelier interpretation": 6,
+    "Contaminants and source monitoring": 5,
+    "Groundwater, aquifers and protection": 6,
+    "Sanitary survey and source assessment": 5,
+    "Water main, well and tank disinfection practice": 7,
+    "Pressure, velocity and surge analysis": 3,
+    "Dosage, CT and volume math": 8,
+    "Hydraulic gradient, head and velocity math": 10,
+    "Pump efficiency, horsepower and pumping-cost math": 16,
+    "Water loss, production cost and planning math": 22,
+    "Water loss and pipe volume math": 4,
+    "Specific capacity, drawdown, volume and velocity math": 15
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.26857142857142857,
+      "shortestRate": 0.04,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "version": "2026-12-12-cad3-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-water-distribution-d3",
+  "state": "CA",
+  "stream": "water-distribution",
+  "label": "California Water Distribution Operator, Grade D3 (State Water Board)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade D3 Water Distribution Operator Examination. Original items in US customary units, written only from objectives the State Water Board marks for Grade D3 in its Expected Range of Knowledge. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Board.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "4b5a1f39df8847ffdf5420c82cebddad1fa2b7b7cd07947a9a43fa5aef92b6f8",
+  "modules": {
+    "Disinfection": 50,
+    "Distribution system design and hydraulics": 38,
+    "Equipment operation, maintenance and inspections": 62,
+    "Drinking water regulations, management and safety": 38,
+    "Water mains and piping": 37,
+    "Water quality and water source": 25
+  },
+  "difficulty": {
+    "hard": 107,
+    "medium": 134,
+    "easy": 9
+  },
+  "topics": {
+    "Disinfection purpose, chemistry and chlorine curve": 8,
+    "Chloramination and chlorine analysis": 7,
+    "Disinfection by-products: formation, compounds and control": 8,
+    "Water main disinfection": 5,
+    "Well and storage reservoir disinfection and CT concepts": 10,
+    "Demand, storage and system layout": 5,
+    "Head loss, corrosion and cavitation": 5,
+    "Pressure, velocity and water hammer": 5,
+    "Backflow, cross-connection and maps": 5,
+    "Valves, meters and pressure ratings": 6,
+    "Corrosion control and the galvanic series": 6,
+    "Pumps: types, curves and application": 7,
+    "Pump and motor maintenance and testing": 7,
+    "SCADA, sensors and generators": 5,
+    "Inspection of pumps, tanks, wells and installation": 6,
+    "Hydrants and chemical feeders": 5,
+    "DBP, lead-copper and coliform rules": 7,
+    "MCLs, SDWA and penalties": 6,
+    "Monitoring, public notification and certification": 6,
+    "Emergency response and vulnerability assessment": 7,
+    "Maintenance, safety plans and OSHA recordkeeping": 7,
+    "Cleaning, tuberculation and flushing": 6,
+    "Excavation, dewatering and soils": 5,
+    "Joints, fittings and thrust restraint": 5,
+    "Leak detection, pipe selection and flow demand": 6,
+    "Service line installation and tapping": 3,
+    "Coliform, corrosivity and the Langelier Index": 6,
+    "Contaminants: organic, inorganic and nitrate": 5,
+    "Groundwater, wells and flushing permits": 6,
+    "Dosage, demand, CT and volume math": 12,
+    "Pressure, head, velocity and force math": 18,
+    "Pump efficiency, horsepower, drawdown and meter math": 20,
+    "Cost of water production math": 5,
+    "Pipe volume, capacity, velocity and thrust math": 12,
+    "Velocity, specific capacity, well depth and pressure-depth math": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0.29714285714285715,
+      "shortestRate": 0.09142857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
