@@ -1,0 +1,71 @@
+{
+  "version": "2026-12-12-cai-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-treatment-i",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade I (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade I, written from the subjects listed on the SWRCB Grade I examination-information sheet. Not an official SWRCB exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "e96c2169c50aa5d7b56a20424acc314dd1e344ee519a13cbfe7a39526f843d70",
+  "modules": {
+    "California classification and certification rules": 19,
+    "Safety practices": 26,
+    "Hazards during plant operations": 22,
+    "Sampling and simple analysis": 40,
+    "Preliminary and primary treatment": 48,
+    "Stabilization ponds": 30,
+    "Anaerobic sludge digestion": 26,
+    "Disinfection": 32,
+    "Wastewater math": 7
+  },
+  "difficulty": {
+    "easy": 122,
+    "medium": 126,
+    "hard": 2
+  },
+  "topics": {
+    "California classification and certification rules": 19,
+    "Safety practices": 26,
+    "Hazards during plant operations": 22,
+    "Sampling and simple analysis": 24,
+    "Preliminary and primary treatment": 28,
+    "Stabilization ponds": 18,
+    "Anaerobic sludge digestion": 18,
+    "Disinfection": 17,
+    "Effluent disinfection and discharge limits": 3,
+    "Sampling and simple analysis calculations": 16,
+    "Preliminary and primary treatment calculations": 20,
+    "Stabilization ponds calculations": 12,
+    "Disinfection calculations": 12,
+    "Anaerobic sludge digestion calculations": 8,
+    "Wastewater math calculations": 7
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0,
+      "shortestRate": 0.03428571428571429,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
