@@ -1,0 +1,90 @@
+# California Water Distribution Operator, Grade D4 — calculation source
+# Arithmetic-only expressions; the builder recomputes each answer. Emphasis on D4 management math:
+# hydraulic gradient, cost of pumping water, water production costs, water loss rate, future-needs estimates.
+
+@Disinfection|CAD4|Dosage, CT and volume math
+A chlorine dose of 4.0 mg/L is fed and the residual after contact is 1.3 mg/L. What is the chlorine demand in mg/L?|Demand = dose minus residual|4.0-1.3|mg/L|1|5.3,2.6,0.3|m
+How many lb of chlorine are needed to dose 0.8 MG at 30 mg/L? Use 8.34 lb/gal.|Pounds = concentration times volume in MG times 8.34|30*0.8*8.34|lb|2|24.00,333.60,0.14|m
+A residual of 1.0 mg/L is held for a contact time of 100 minutes. What is the CT value in mg/L-min?|CT = residual concentration times contact time|1.0*100|mg/L-min|0|50,200,101|h
+A target CT of 150 mg/L-min must be met with a 1.25 mg/L residual. What contact time in minutes is needed?|Contact time = target CT divided by residual|150/1.25|min|0|188,96,375|h
+An 8-inch well (8/12 ft) holds water 100 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*(8/12)*(8/12)*100*7.48|gal|0|522,35,1958|h
+A cylindrical reservoir is 50 ft in diameter and holds water 22 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*50*50*22*7.48|gal|0|43175,645898,6467|m
+A 0.5 MG tank is dosed at 10 mg/L with a 12.5% hypochlorite solution weighing 8.34 lb/gal. Use 8.34 lb/gal for water. How many gallons of solution are needed?|Gallons = pounds of chlorine divided by (8.34 times strength as a decimal)|10*0.5*8.34/(8.34*0.125)|gal|2|4.00,333.60,0.08|h
+A crew adds 12 lb of chlorine to 0.2 MG of water. Use 8.34 lb/gal. What is the dose in mg/L?|Dose = pounds divided by (volume in MG times 8.34)|12/(0.2*8.34)|mg/L|2|100.08,0.14,3.60|m
+
+@Distribution system design and hydraulics|CAD4|Hydraulic gradient, head and velocity math
+A main loses 24 ft of head over a 4,000 ft run. What is the hydraulic gradient in ft per 1,000 ft?|Gradient = head loss divided by length times 1000|24/4000*1000|ft/1000ft|1|166.7,0.6,12.0|h
+A main loses 45 ft of head over a 6,000 ft run. What is the hydraulic gradient in ft per 1,000 ft?|Gradient = head loss divided by length times 1000|45/6000*1000|ft/1000ft|1|133.3,0.8,15.0|h
+A gauge reads 70 psi. Use 1 psi = 2.31 ft of head. How many feet of head does this equal?|Feet of head = psi times 2.31|70*2.31|ft|1|30.3,323.4,72.3|m
+A pressure head of 200 ft is measured. Use 1 psi = 2.31 ft. What is the pressure in psi?|Psi = feet of head divided by 2.31|200/2.31|psi|1|462.0,197.7,17.3|m
+A tank water surface is 160 ft above a gauge. Use 0.433 psi per foot of water. What is the static pressure in psi?|Psi = height in feet times 0.433|160*0.433|psi|1|369.5,159.6,34.6|m
+A tank surface is at elevation 1500 ft and a hydrant is at 1300 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?|Psi = (tank elevation minus hydrant elevation) times 0.433|(1500-1300)*0.433|psi|1|200.0,461.9,73.3|h
+A gauge reads 90 psi static and 66 psi while a hydrant flows. Use 2.31 ft per psi. How many feet of head are lost?|Feet lost = (static psi minus flowing psi) times 2.31|(90-66)*2.31|ft|1|10.4,381.2,24.0|h
+Water flows at 1,600 gpm through a 10-inch main (10/12 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?|Velocity = flow in cfs divided by pipe area|1600/448.8/(0.785*(10/12)*(10/12))|ft/s|2|3.57,16.35,0.07|h
+Water flows at 1,100 gpm through an 8-inch main (8/12 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?|Velocity = flow in cfs divided by pipe area|1100/448.8/(0.785*(8/12)*(8/12))|ft/s|2|2.45,21.08,0.07|h
+What flow in gpm moves at 3.5 ft/s through a 10-inch main (10/12 ft)? Use area = 0.785 x D squared and 448.8 gpm per cfs.|Flow = area times velocity times 448.8|0.785*(10/12)*(10/12)*3.5*448.8|gpm|1|244.7,2998.9,1.9|m
+
+@Equipment operation, maintenance and inspections|CAD4|Pump efficiency, horsepower and pumping-cost math
+A pump moves 600 gpm against 130 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?|Water horsepower = flow times head divided by 3960|600*130/3960|hp|2|78000.00,4.62,39.39|h
+A pump moves 900 gpm against 110 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?|Water horsepower = flow times head divided by 3960|900*110/3960|hp|2|99000.00,8.18,50.00|h
+A pump needs 22 water horsepower and is 78% efficient. What brake horsepower in hp is required?|Brake horsepower = water horsepower divided by efficiency|22/0.78|hp|2|17.16,56.41,0.04|h
+A pump needs 30 water horsepower and is 82% efficient. What brake horsepower in hp is required?|Brake horsepower = water horsepower divided by efficiency|30/0.82|hp|2|24.60,73.17,0.03|h
+A pump produces 24 water horsepower while drawing 32 brake horsepower. What is the pump efficiency in percent?|Efficiency = water horsepower divided by brake horsepower times 100|24/32*100|percent|1|133.3,66.7,7.5|h
+A pump produces 28 water horsepower while drawing 40 brake horsepower. What is the pump efficiency in percent?|Efficiency = water horsepower divided by brake horsepower times 100|28/40*100|percent|1|142.9,56.0,7.0|h
+A pump station draws 40 kW and runs 10 hours at $0.14 per kWh. What is the pumping cost in dollars?|Cost = power times hours times rate|40*10*0.14|dollars|2|5.60,400.00,0.56|m
+A pump station draws 25 kW and runs 16 hours at $0.16 per kWh. What is the pumping cost in dollars?|Cost = power times hours times rate|25*16*0.16|dollars|2|4.00,400.00,0.64|m
+A motor draws 35 brake horsepower. Use 0.746 kW per hp. What is the power draw in kW?|Kilowatts = brake horsepower times 0.746|35*0.746|kW|2|46.92,0.75,52.22|m
+A pump draws 30 kW and runs 12 hours at $0.15 per kWh. What is the pumping cost in dollars?|Cost = power times hours times rate|30*12*0.15|dollars|2|3.60,360.00,0.54|m
+A well yields 500 gpm at 50 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield divided by drawdown|500/50|gpm/ft|1|25000.0,0.1,5.0|h
+A well yields 720 gpm at 60 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield divided by drawdown|720/60|gpm/ft|2|43200.00,0.08,6.00|h
+A well has a static level of 140 ft and a pumping level of 200 ft. What is the drawdown in ft?|Drawdown = pumping level minus static level|200-140|ft|0|340,140,200|m
+A well has a static level of 118 ft and a pumping level of 175 ft. What is the drawdown in ft?|Drawdown = pumping level minus static level|175-118|ft|0|293,118,175|m
+A 10-inch well (10/12 ft) holds water 130 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*(10/12)*(10/12)*130*7.48|gal|0|1060,71,3977|h
+A pump moves 750 gpm against 150 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?|Water horsepower = flow times head divided by 3960|750*150/3960|hp|2|112500.00,5.00,56.82|h
+
+@Drinking water regulations, management and safety|CAD4|Water loss, production cost and planning math
+A system produces 5.0 MG and bills 4.4 MG. What is the water loss rate in percent?|Loss rate = (produced minus billed) divided by produced times 100|(5.0-4.4)/5.0*100|percent|1|88.0,0.6,13.6|h
+A system produces 8.0 MG and bills 6.8 MG. What is the water loss rate in percent?|Loss rate = (produced minus billed) divided by produced times 100|(8.0-6.8)/8.0*100|percent|1|85.0,1.2,17.6|h
+A system produces 9.0 MG and bills 7.9 MG. What is the water loss rate in percent?|Loss rate = (produced minus billed) divided by produced times 100|(9.0-7.9)/9.0*100|percent|1|87.8,1.1,14.0|h
+A system produces 6.2 MG and bills 5.5 MG. What is the unaccounted-for volume in MG?|Unaccounted volume = produced minus billed|6.2-5.5|MG|2|11.70,5.50,6.20|m
+A system produces 9.4 MG and bills 8.1 MG. What is the unaccounted-for volume in MG?|Unaccounted volume = produced minus billed|9.4-8.1|MG|1|17.5,8.1,9.4|m
+It costs $4,800 to produce 3.0 MG. What is the unit production cost in dollars per MG?|Unit cost = total cost divided by volume in MG|4800/3.0|dollars/MG|2|14400.00,0.63,1584.00|m
+A system produces 2.8 MG at $210 per MG. What is the production cost in dollars?|Cost = volume in MG times unit cost|2.8*210|dollars|2|75.00,212.80,1176.00|m
+It costs $2,100 to produce 1,500 thousand gallons. What is the unit cost in dollars per thousand gallons?|Unit cost = total cost divided by thousand-gallon units|2100/1500|dollars/kgal|2|0.71,3150000.00,2.80|m
+A system produces 1,800 thousand gallons at $1.10 per thousand gallons. What is the production cost in dollars?|Cost = thousand-gallon units times unit cost|1800*1.10|dollars|2|1636.36,0.61,3960.00|m
+A projected population of 12,000 uses 165 gal per person per day. What is the projected demand in gpd?|Demand = population times per-capita use|12000*165|gpd|0|73,12165,198000|m
+A projected population of 25,000 uses 140 gal per person per day. What is the projected demand in gpd?|Demand = population times per-capita use|25000*140|gpd|0|179,25140,350000|m
+A population of 18,000 grows 3% in a year. What is the projected population next year?|Projected = present population times growth factor|18000*1.03|people|0|540,17476,55620|m
+A projected population of 18,540 uses 150 gal per person per day. What is the projected demand in gpd?|Demand = population times per-capita use|18540*150|gpd|0|124,18690,278100|h
+A pump station draws 45 kW and runs 14 hours at $0.13 per kWh. What is the pumping cost in dollars?|Cost = power times hours times rate|45*14*0.13|dollars|2|8.19,585.00,0.82|m
+A 20 kW pump runs all 8,760 hours of a year at $0.12 per kWh. What is the annual energy cost in dollars?|Cost = power times hours times rate|20*8760*0.12|dollars|2|175200.00,2102.40,42048.00|h
+A system produces 7.5 MG and bills 6.0 MG. What is the water loss rate in percent?|Loss rate = (produced minus billed) divided by produced times 100|(7.5-6.0)/7.5*100|percent|1|80.0,1.5,24.0|h
+Labor is $420,000 of a $600,000 operating budget. What percent of the budget is labor?|Percent = labor divided by total budget times 100|420000/600000*100|percent|1|142.9,30.0,7.0|m
+A system produces 36 MG in a month at $195 per MG. What is the monthly production cost in dollars?|Cost = volume in MG times unit cost|36*195|dollars|2|0.18,231.00,3510.00|m
+A system bills 88% of the 5.0 MG it produces. What volume in MG is billed?|Billed volume = produced times billed fraction|5.0*0.88|MG|2|0.18,5.68,8.80|m
+A system produces 15.0 MG and bills 12.6 MG. What is the water loss rate in percent?|Loss rate = (produced minus billed) divided by produced times 100|(15.0-12.6)/15.0*100|percent|1|84.0,2.4,18.6|h
+It costs $9,100 to produce 6.5 MG. What is the unit production cost in dollars per MG?|Unit cost = total cost divided by volume in MG|9100/6.5|dollars/MG|2|59150.00,0.71,1386.00|m
+An average daily demand of 2.0 MGD has a peak factor of 1.8. What is the peak-day demand in MGD?|Peak demand = average demand times peak factor|2.0*1.8|MGD|2|1.11,3.80,7.20|m
+
+@Water mains and piping|CAD4|Water loss and pipe volume math
+A 12-inch main (1.0 ft) is 2,200 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times length times 7.48|0.785*1*1*2200*7.48|gal|0|1727,25836,6459|m
+A system loses an estimated 36,000 gpd across 12 miles of main. What is the loss per mile in gpd?|Loss per mile = total loss divided by miles|36000/12|gpd/mile|0|432000,2988,300|m
+An 8-inch main (8/12 ft) is 2,500 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times length times 7.48|0.785*(8/12)*(8/12)*2500*7.48|gal|0|13049,872,4349|m
+A leak runs at 15 gpm. How many gallons are lost per day?|Gallons per day = flow times 1440 minutes|15*1440|gpd|0|900,21615,10800|m
+
+@Water quality and water source|CAD4|Specific capacity, drawdown, volume and velocity math
+A well yields 600 gpm at 60 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield divided by drawdown|600/60|gpm/ft|1|36000.0,0.1,5.0|h
+A well yields 450 gpm at 50 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield divided by drawdown|450/50|gpm/ft|2|22500.00,0.11,4.50|h
+A well has a static level of 128 ft and a pumping level of 190 ft. What is the drawdown in ft?|Drawdown = pumping level minus static level|190-128|ft|0|318,128,190|m
+A well has a static level of 166 ft and a pumping level of 240 ft. What is the drawdown in ft?|Drawdown = pumping level minus static level|240-166|ft|0|406,166,240|m
+An 8-inch well (8/12 ft) holds water 85 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*(8/12)*(8/12)*85*7.48|gal|0|444,30,1664|h
+A 10-inch well (10/12 ft) holds water 115 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*(10/12)*(10/12)*115*7.48|gal|0|938,63,3517|h
+A 6-inch main (0.5 ft) is flushed at 700 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?|Velocity = flow in cfs divided by pipe area|700/448.8/(0.785*0.5*0.5)|ft/s|2|1.56,31.79,0.09|h
+An 8-inch main (8/12 ft) is flushed at 1,000 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?|Velocity = flow in cfs divided by pipe area|1000/448.8/(0.785*(8/12)*(8/12))|ft/s|2|2.23,15.96,0.06|h
+A gauge reads 32 psi at a well. Use 0.433 psi per foot of water. What depth of water in ft is above the gauge?|Depth = psi divided by 0.433|32/0.433|ft|1|13.9,147.8,64.0|h
+A gauge reads 28 psi at a point. Use 1 psi = 2.31 ft. What is the equivalent depth of water in ft?|Depth = psi times 2.31|28*2.31|ft|1|12.1,129.4,60.6|m
+A column of water 140 ft deep sits above a gauge. Use 0.433 psi per foot. What pressure in psi does it produce?|Psi = depth times 0.433|140*0.433|psi|1|323.3,139.6,30.3|m
+A tape touches the bottom of a well at 320 ft. The reference point is 3.5 ft above the ground. What is the well depth below ground in ft?|Depth below ground = tape reading minus reference height|320-3.5|ft|1|323.5,1120.0,112.0|m
+A well has a static level of 104 ft and a pumping level of 150 ft. What is the drawdown in ft?|Drawdown = pumping level minus static level|150-104|ft|0|254,104,150|m
+A well yields 840 gpm at 70 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield divided by drawdown|840/70|gpm/ft|1|58800.0,0.1,6.0|h
+A 10-inch main (10/12 ft) is flushed at 1,400 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?|Velocity = flow in cfs divided by pipe area|1400/448.8/(0.785*(10/12)*(10/12))|ft/s|2|3.12,14.31,0.06|h
