@@ -26,6 +26,16 @@ function renderCourses(query: string) {
 }
 
 describe("U.S. catalogue source-backed coverage notes", () => {
+  it("keeps price-section copy accurate for free cards and empty results", () => {
+    for (const query of ["state=TX&stream=water-distribution", "state=invalid"]) {
+      const html = renderCourses(query);
+      expect(html).toContain('id="course-prices"');
+      expect(html).toContain("Cards offering a course pass show its price and currency.");
+      expect(html).toContain("If no courses are listed, change your state or stream filters.");
+      expect(html).not.toContain("each course card below");
+    }
+  });
+
   it("renders the selected mixed-route note rather than only an aggregate count", () => {
     const html = renderCourses("state=AK&stream=water-treatment");
     expect(html).toContain('data-state-coverage="source-backed"');

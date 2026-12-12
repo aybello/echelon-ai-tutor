@@ -53,7 +53,7 @@ export default function USCourses() {
       {courses.length === 0 && <div className="us-empty" role="status">{invalidState ? "That state is not recognized. Choose a state from the list." : state ? "No source-backed shared course is available for this state and stream. Check the state page for official sources and state-specific course needs." : "No confirmed shared course match for this selection. Check the state page for official sources and dedicated-course needs."}</div>}
       <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
         <h2 id="us-prices-title">Course prices and access</h2>
-        <p>Available purchase options show the price and currency on each course card below. Open a course to see its preview and access options.</p>
+        <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>
       </section>
       {texasClassD && <section className="us-course-section">
         <h2>Texas Class D Water</h2>
