@@ -1113,7 +1113,13 @@ function buildSeoHead(meta: PageMeta): string {
   const rawJsonLd = meta.jsonLd ?? buildWebPageJsonLd(meta);
   const rewrite = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(rewrite);
-    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, rewrite(item)]));
+    if (value && typeof value === "object") {
+      const object = value as Record<string, unknown>;
+      const result = Object.fromEntries(Object.entries(object).map(([key, item]) => [key, rewrite(item)]));
+      if ("inLanguage" in object) result.inLanguage = canonical.region === "US" ? "en-US" : "en-CA";
+      if (object["@type"] === "WebSite" && object.url === SITE_URL) result.url = SITE_ORIGINS[canonical.region] + "/";
+      return result;
+    }
     if (typeof value === "string" && value.startsWith(SITE_URL + "/")) {
       const url = new URL(value);
       return canonicalPage(meta.hostname, { indexable: true, path: url.pathname })!.href + url.search + url.hash;

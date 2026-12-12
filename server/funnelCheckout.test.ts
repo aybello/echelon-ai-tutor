@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stripeRouter } from "./routers/stripeRouter";
+import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
 import { ALL_PRODUCTS } from "../shared/products";
 
@@ -104,4 +105,11 @@ it.each([
 it("keeps new US employer checkout enquiry-only even with a Canadian province", async () => {
   await expect(caller(undefined, null, "echelonpass.com").createTeamCheckout({ orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 5 })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   expect(mocks.create).not.toHaveBeenCalled(); expect(mocks.getDb).not.toHaveBeenCalled();
+});
+
+it("blocks US Flex and Hiring acquisition before database or Stripe writes", async () => {
+  const ctx = { user: null, studentEmail: null, req: { headers: { host: "echelonpass.com", origin: "https://echelonpass.com" } }, res: {} } as TrpcContext;
+  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }], overlapAcknowledged: false })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  await expect(stripeRouter.createCaller(ctx).createHiringCheckout({ orgId: 1 })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
 });

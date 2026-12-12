@@ -34,7 +34,10 @@ describe("regional initial HTML", () => {
       expect(html).toContain('hreflang="en-US" href="https://echelonpass.com/"');
       expect(html.match(/rel="canonical"/g)).toHaveLength(1);
       expect(html.match(/<title>/g)).toHaveLength(1);
-      if (us) { expect(html).toContain("Prepare for your operator exam."); expect(html).toContain('href="/us/states"'); expect(html).not.toContain("Prices are in Canadian dollars"); }
+      if (us) {
+        const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+        expect(schemas[0]).toMatchObject({ inLanguage: "en-US", url: "https://echelonpass.com/", isPartOf: { url: "https://echelonpass.com/" } });
+        expect(html).toContain("Prepare for your operator exam."); expect(html).toContain('href="/us/states"'); expect(html).not.toContain("Prices are in Canadian dollars"); }
     }
   });
   it("serves useful new resources and enquiry pages without employer diversion", async () => {
@@ -60,6 +63,10 @@ describe("regional initial HTML", () => {
       expect(result.status).toBe(path.includes("not-a-state") || path.includes("missing-route") ? 404 : 200);
       expect(result.html).toContain('content="noindex, nofollow"');
       expect(result.html).not.toMatch(/rel="canonical"|property="og:url"|hreflang=/);
+      if (result.status === 404) {
+        expect(result.html).toContain('href="/us/states"');
+        expect(result.html).not.toContain('href="/pricing"');
+      }
     }
   });
   it("separates canonical sitemap membership and regional robots", async () => {

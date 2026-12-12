@@ -1,3 +1,4 @@
+import { getAllCourses } from "./courseRegistry";
 import { describe, expect, it } from "vitest";
 import { canonicalPage, checkoutOrigin, countryEntry, courseEmailOrigin, isEmployerPath, marketingRegion, regionalRobots, siteForHostname } from "./sitePolicy";
 
@@ -34,6 +35,13 @@ describe("regional site policy", () => {
     }
     expect(canonicalPage("echeloninstitute.ca", { indexable: true, path: "/" })?.href).toBe("https://echeloninstitute.ca/");
     expect(canonicalPage("echeloninstitute.ca", { indexable: true, path: "/us" })?.href).toBe("https://echelonpass.com/");
+  });
+  it("assigns dedicated US course documents to the US origin on either host", () => {
+    for (const course of getAllCourses().filter(item => ["us-state", "us-wpi"].includes(item.examFamily))) {
+      for (const path of [`/courses/${course.courseKey}`, course.quizPath, course.mockExamPath, course.flashcardPath, course.formulaPath].filter((path): path is string => !!path)) {
+        for (const host of ["echeloninstitute.ca", "echelonpass.com"]) expect(canonicalPage(host, { indexable: true, path })?.href).toBe(`https://echelonpass.com${path}`);
+      }
+    }
   });
   it("keeps country switches clean and employer-specific", () => {
     expect(countryEntry("US")).toBe("https://echelonpass.com/");
