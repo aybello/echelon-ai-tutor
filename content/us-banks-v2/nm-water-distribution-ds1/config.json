@@ -1,0 +1,26 @@
+{
+  "id": "nm-water-distribution-ds1",
+  "bankKey": "nm-water-distribution-ds1",
+  "itemPrefix": "NM-DS1",
+  "version": "2026-12-10-v2",
+  "state": "NM",
+  "stream": "water-distribution",
+  "label": "New Mexico Water Distribution System Level 1 (DS1) (practice bank)",
+  "purpose": "Practice questions for the New Mexico DS1 operator exam, weighted to the official March 2026 NMED blueprint (10 content areas, 100 questions) and its need-to-know topics. Not an official NMED exam or answer key.",
+  "scope": "Practice bank weighted to the NMED DS1 content-area question counts (scaled 2.5 times to 250 items). Not affiliated with or endorsed by NMED.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for New Mexico DS1, in US customary units, weighted to the NMED DS1 guidebook (March 2026) content-area counts. This is a local content package, not a production import.",
+  "sources": {
+    "NMDS1": [
+      "NMED Water Distribution System - Level 1 (DS1) Operator Guidebook with Need to Know Criteria, March 2026, read 2026-12-10",
+      "https://service.web.env.nm.gov/urls/CqUPMDFn"
+    ],
+    "EPASDWA": [
+      "US EPA, Safe Drinking Water Act and 40 CFR Part 141; general distribution operation concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "NMED DS1 Operator Guidebook with Need to Know Criteria (March 2026): 10 content areas with exam question counts, scaled to 250."
+}
