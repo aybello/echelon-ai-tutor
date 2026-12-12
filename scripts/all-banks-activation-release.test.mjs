@@ -29,18 +29,21 @@ class FakeDb {
   snapshots=[{releaseKey:'other-release',bankKey:'other',questionId:1,questionNum:1,sourceContentVersion:7,contentHash:'original',payload:'protected payload'}];
   tables=['questions','question_bank_meta','question_content_snapshots'].map(tableName=>({tableName,tableType:'BASE TABLE',engine:'InnoDB'}));
   triggers=[];
+  schema='fixture';grants=['GRANT SELECT, INSERT, TRIGGER ON *.* TO `operator`@`%`'];
   sql=[];committed=false;rolledBack=false;destroyed=false;locked=true;failSnapshot=false;failCommit=false;failUnlock=false;failRollback=false;corrupt=false;lateMutation=null;
   state(){return structuredClone({rows:this.rows,meta:this.meta,snapshots:this.snapshots});}
   async beginTransaction(){this.sql.push('BEGIN');this.initial=this.state();}
   async commit(){this.sql.push('COMMIT');this.committed=true;if(this.failCommit)throw new Error('commit reply lost');}
   async rollback(){this.sql.push('ROLLBACK');if(this.failRollback)throw new Error('rollback failed');Object.assign(this,structuredClone(this.initial));this.rolledBack=true;}
   destroy(){this.destroyed=true;}
+  async query(sql){this.sql.push(sql);if(sql==='SHOW GRANTS')return [this.grants.map(grant=>({'Grants for operator':grant}))];throw new Error('Unexpected query '+sql);}
   async execute(sql,args=[]){
     this.sql.push(sql);
     if(sql.includes('GET_LOCK'))return [[{acquired:this.locked?1:0}]];
     if(sql.includes('RELEASE_LOCK')){if(this.failUnlock)throw new Error('unlock failed');return [[{released:1}]];}
     if(sql.startsWith('SET SESSION'))return [{affectedRows:0}];
     if(sql.includes('@@session.time_zone'))return [[{timeZone:'+00:00',isolationLevel:'REPEATABLE-READ'}]];
+    if(sql==='SELECT DATABASE() AS databaseName')return [[{databaseName:this.schema}]];
     if(sql.includes('information_schema.TABLES'))return [structuredClone(this.tables)];
     if(sql.includes('information_schema.TRIGGERS'))return [structuredClone(this.triggers)];
     if(sql.includes('NOT IN')){
@@ -113,6 +116,21 @@ for(const tableName of ['questions','question_bank_meta','question_content_snaps
   const db=new FakeDb(),initial=db.state();db.triggers=[{triggerName:'unsafe_hidden_write',tableName,eventName,actionTiming:'AFTER'}];
   await assert.rejects(transact(db),/must have no triggers/);assert(!db.sql.some(s=>s.startsWith('INSERT')));assert.deepEqual(db.state(),initial);assert(db.rolledBack);
   const check=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS'));assert(check>db.sql.indexOf('BEGIN'));assert(db.sql.slice(0,check).filter(s=>s.includes('FOR UPDATE')).length>=3);
+});
+for(const [name,grants]of Object.entries({
+  missing:['GRANT SELECT, INSERT ON *.* TO `operator`@`%`'],
+  roleOnly:['GRANT `trigger_role`@`%` TO `operator`@`%`'],
+  unrelatedSchema:['GRANT SELECT, INSERT, TRIGGER ON `other`.* TO `operator`@`%`'],
+  targetRevoke:['GRANT ALL PRIVILEGES ON *.* TO `operator`@`%`','REVOKE TRIGGER ON "fixture".* FROM "operator"@"%"'],
+  targetCaseRevoke:['GRANT TRIGGER ON *.* TO `operator`@`%`','REVOKE TRIGGER ON `FIXTURE`.* FROM `operator`@`%`'],
+  unknownRevoke:['GRANT TRIGGER ON *.* TO `operator`@`%`','REVOKE TRIGGER ON *.* FROM `operator`@`%`'],
+  malformedRevoke:['GRANT TRIGGER ON *.* TO `operator`@`%`','REVOKE something unrecognized'],
+}))test(`indeterminate trigger visibility ${name} refuses before any INSERT even with zero visible triggers`,async()=>{
+  const db=new FakeDb(),initial=db.state();db.grants=grants;await assert.rejects(transact(db),/TRIGGER visibility/);assert(!db.sql.some(s=>s.startsWith('INSERT')));assert(!db.sql.some(s=>s.includes('information_schema.TRIGGERS')));assert.deepEqual(db.state(),initial);assert(db.rolledBack);
+});
+test('direct global trigger visibility accepts explicit unrelated-schema partial revokes under destination locks',async()=>{
+  const db=new FakeDb();db.grants=['GRANT SELECT, INSERT, TRIGGER ON *.* TO `operator`@`%`','REVOKE INSERT, TRIGGER ON "mysql".* FROM "operator"@"%"'];await transact(db);assert(db.committed);
+  const grant=db.sql.indexOf('SHOW GRANTS'),trigger=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS')),insert=db.sql.findIndex(s=>s.startsWith('INSERT'));assert(grant>db.sql.indexOf('BEGIN')&&grant<trigger&&trigger<insert);assert(db.sql.slice(0,grant).filter(s=>s.includes('FOR UPDATE')).length>=3);
 });
 test('verified durable receipt binds exact UTC epoch before any COMMIT attempt',async()=>{
   const db=new FakeDb();db.failCommit=true;let verified;

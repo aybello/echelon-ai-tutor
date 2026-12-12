@@ -147,7 +147,7 @@ describe("actual course-page session parser", () => {
         }[args.path]!, resolveDir: process.cwd() }));
       } }],
     });
-    const browser = await chromium.launch({ headless: true });
+    const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
     const page = await browser.newPage();
     const requests: string[] = [];
     page.on("request", request => requests.push(request.url()));

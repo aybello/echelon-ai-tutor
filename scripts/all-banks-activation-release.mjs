@@ -75,6 +75,26 @@ async function verifyTransactionalTables(connection) {
   const [tables]=await connection.execute(`SELECT TABLE_NAME AS tableName,TABLE_TYPE AS tableType,ENGINE AS engine FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN (${slots(names)}) ORDER BY TABLE_NAME`,names);
   assert(tables.length===names.length && new Set(tables.map(t=>t.tableName)).size===names.length && names.every(name=>tables.some(t=>t.tableName===name&&t.tableType==='BASE TABLE'&&t.engine==='InnoDB')),'All publication destinations must be InnoDB BASE TABLEs');
   // Triggers could write customer/other tables beyond the protected inventory.
+  // A zero-row TRIGGERS result is meaningful only with effective visibility.
+  // Require a direct global grant, not a possibly inactive role. Fail closed on
+  // any target or unparseable partial revoke; grants to other schemas do not help.
+  const [current]=await connection.execute('SELECT DATABASE() AS databaseName');
+  const schema=current[0]?.databaseName;
+  assert(typeof schema==='string'&&/^[A-Za-z0-9_]+$/.test(schema),'Trigger metadata visibility is indeterminate');
+  const [grantRows]=await connection.query('SHOW GRANTS');
+  const grants=grantRows.flatMap(row=>Object.values(row));
+  const hasTrigger=privileges=>privileges.split(',').some(value=>/^(?:TRIGGER|ALL PRIVILEGES)$/i.test(value.trim()));
+  const directGlobal=grants.some(grant=>typeof grant==='string'&&/^GRANT (.+) ON \*\.\* TO /i.test(grant)&&hasTrigger(grant.match(/^GRANT (.+) ON \*\.\* TO /i)[1]));
+  const safeRevokes=grants.every(grant=>{
+    if(typeof grant!=='string')return false;
+    if(!/^REVOKE /i.test(grant))return true;
+    const revoke=grant.match(/^REVOKE (.+) ON (.+) FROM /i);
+    if(!revoke)return false;
+    if(!hasTrigger(revoke[1]))return true;
+    const otherSchema=revoke[2].match(/^(?:`([A-Za-z0-9_]+)`|"([A-Za-z0-9_]+)"|([A-Za-z0-9_]+))\.\*$/);
+    return Boolean(otherSchema&&(otherSchema[1]??otherSchema[2]??otherSchema[3]).toLowerCase()!==schema.toLowerCase());
+  });
+  assert(directGlobal&&safeRevokes,'Verified direct TRIGGER visibility is required for all publication destinations');
   // Reject every trigger, not only INSERT/UPDATE, while the same table MDL is held.
   const [triggers]=await connection.execute(`SELECT TRIGGER_NAME AS triggerName,EVENT_OBJECT_TABLE AS tableName,ACTION_TIMING AS actionTiming,EVENT_MANIPULATION AS eventName FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE() AND EVENT_OBJECT_TABLE IN (${slots(names)}) ORDER BY TRIGGER_NAME`,names);
   assert(triggers.length===0,'Publication destinations must have no triggers');
