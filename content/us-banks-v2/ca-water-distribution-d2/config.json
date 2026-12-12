@@ -1,0 +1,28 @@
+{
+  "id": "ca-water-distribution-d2",
+  "bankKey": "ca-water-distribution-d2",
+  "itemPrefix": "CA-D2-DIST",
+  "version": "2026-12-12-cad2-v1",
+  "state": "CA",
+  "stream": "water-distribution",
+  "label": "California Water Distribution Operator, Grade D2 (State Water Board)",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Practice questions for the California State Water Resources Control Board Grade D2 Water Distribution Operator Examination. Original items in US customary units, written only from objectives the State Water Board marks for Grade D2 in its Expected Range of Knowledge. Not an official exam blueprint, and not affiliated with or endorsed by the State Water Board.",
+  "reviewIntro": "250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the D2 distribution exam (scaled from 100 to 250: disinfection 50, distribution system design and hydraulics 50, equipment operation, maintenance and inspections 50, drinking water regulations, management and safety 25, water mains and piping 50, water quality and water source 25). Only objectives the Expected Range of Knowledge marks for Grade D2 are used. This is a local content package, not proof of a production import.",
+  "sources": {
+    "CAD2": [
+      "California State Water Resources Control Board, Expected Range of Knowledge for Drinking Water Distribution Exam (Rev. 4/2020), Grade D2 objectives and question counts",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/2016/dist_range_of_know.pdf"
+    ],
+    "CASTUDY": [
+      "California State Water Resources Control Board, Water Distribution Study Material",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/distributionstudymaterial.pdf"
+    ],
+    "CADWOCP": [
+      "California State Water Resources Control Board, Water Distribution Operator Certification Program",
+      "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/wdwto.html"
+    ]
+  }
+}
