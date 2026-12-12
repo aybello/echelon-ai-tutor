@@ -1,0 +1,66 @@
+{
+  "version": "2026-12-12-ca-wwt-i-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-treatment-i",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade I (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade I, written from the subjects in the SWRCB Grade I examination-information sheet. Not an official SWRCB exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 75,
+  "sha256": "d7e93f09c588023cf9933b5c4d66b12e620d775ce66e60093ac425766a96e76c",
+  "modules": {
+    "California classification and certification rules": 20,
+    "Safety and hazards": 28,
+    "Sampling and wastewater analysis": 46,
+    "Preliminary and primary treatment": 48,
+    "Stabilization ponds": 34,
+    "Anaerobic sludge digestion": 34,
+    "Disinfection": 40
+  },
+  "difficulty": {
+    "easy": 89,
+    "medium": 131,
+    "hard": 30
+  },
+  "topics": {
+    "California classification and certification rules": 20,
+    "Safety and hazards": 28,
+    "Sampling and wastewater analysis": 26,
+    "Preliminary and primary treatment": 30,
+    "Stabilization ponds": 22,
+    "Anaerobic sludge digestion": 24,
+    "Disinfection": 25,
+    "Sampling and wastewater analysis calculations": 20,
+    "Preliminary and primary treatment calculations": 18,
+    "Stabilization ponds calculations": 12,
+    "Anaerobic sludge digestion calculations": 10,
+    "Disinfection calculations": 15
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 75,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 175,
+      "longestRate": 0,
+      "shortestRate": 0,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

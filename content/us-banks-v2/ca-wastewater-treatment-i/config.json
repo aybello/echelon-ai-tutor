@@ -1,0 +1,26 @@
+{
+  "id": "ca-wastewater-treatment-i",
+  "bankKey": "ca-wastewater-treatment-i",
+  "itemPrefix": "CA-WWT-I",
+  "version": "2026-12-12-ca-wwt-i-v1",
+  "state": "CA",
+  "stream": "wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grade I (practice bank)",
+  "purpose": "Practice questions for the California SWRCB wastewater treatment plant operator exam at Grade I, written from the subjects in the SWRCB Grade I examination-information sheet. Not an official SWRCB exam or answer key.",
+  "scope": "Practice bank for the SWRCB Grade I wastewater treatment exam (entry level: basic safety practices and hazards, sampling and simple analysis, operation and maintenance of preliminary and primary treatment, stabilization ponds, anaerobic sludge digestion, disinfection, and California classification and operator certification rules). Secondary treatment, process control, and tertiary treatment are not separately targeted at Grade I. No SWRCB weights claimed. Not affiliated with or endorsed by the State Water Resources Control Board.",
+  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for the California wastewater treatment Grade I exam, in US customary units, organized by the SWRCB Grade I examination-information subject list (read 2026-12-12) and federal Clean Water Act concepts. This is a local content package, not a production import.",
+  "sources": {
+    "CAOOC": [
+      "California SWRCB Office of Operator Certification, wastewater treatment plant operator Grade I examination information sheet, read 2026-12-12",
+      "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/exams.html"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act NPDES program and secondary treatment (40 CFR Part 133); general concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "blueprintBasis": "California SWRCB Grade I wastewater treatment examination-information subject list + federal CWA concepts; no published weights."
+}
