@@ -1,5 +1,4 @@
-import { US_STATE_NAMES, usStateIdentity } from "../shared/usStateNames";
-import { canonicalPage, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "../shared/sitePolicy";
+import { regionalDiscoverySearch, canonicalPage, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 import { classifyAppRoute } from "../shared/appRoutes";
 
@@ -22,18 +21,10 @@ export function replaceStaticHead(template: string, head: string, title: string)
 export function brandedShell(body: string, hostname?: string, path = "/"): string {
   const us = marketingRegion(hostname, path) === "US";
   const employer = isEmployerPath(path);
-  const [pathname, search] = path.split("?");
-  const query = new URLSearchParams(search);
-  const slug = /^\/us\/states\/([^/]+)$/.exec(pathname)?.[1];
-  const state = slug ? US_STATE_NAMES.find(item => item.slug === slug) : usStateIdentity(query.get("state"));
-  const context = new URLSearchParams();
-  if (state) context.set("state", state.code);
-  const stream = query.get("stream");
-  if (["water-treatment", "water-distribution", "wastewater-treatment", "wastewater-collection"].includes(stream ?? "")) context.set("stream", stream!);
-  const catalogue = `/us/courses${context.size ? `?${context}` : ""}`;
+  const catalogue = `/us/courses${regionalDiscoverySearch(path)}`;
   const links = employer
     ? `<a href="${us ? "/us/teams" : "/teams"}">Team training</a><a href="/team/login">Manager sign-in</a>`
-    : us ? `<a href="${escapeHtml(catalogue)}">US courses</a><a href="/us/states">Find your state</a><a href="/us/resources">Resources</a><a href="/us/teams">Team training</a><a href="${escapeHtml(catalogue)}#course-prices">Pricing</a>`
+    : us ? `<a href="${escapeHtml(catalogue)}">US courses</a><a href="/us/states">Find your state</a><a href="${escapeHtml(`/us/resources${regionalDiscoverySearch(path)}`)}">Resources</a><a href="/us/teams">Team training</a><a href="${escapeHtml(catalogue)}#course-prices">Pricing</a>`
     : `<a href="/oit">Ontario OIT</a><a href="/canada/ontario">Ontario courses</a><a href="/wpi">WPI-aligned courses</a><a href="/electrician-309a">Free Ontario 309A prep</a><a href="/pricing">Pricing</a>`;
   return `<div data-ssr-fallback="true" id="ssr-page-shell">
     <header class="ssr-brand"><a href="${employer ? us ? "/us/teams" : "/teams" : "/"}">Echelon Institute</a><span>Exam prep for water and wastewater operators</span></header>

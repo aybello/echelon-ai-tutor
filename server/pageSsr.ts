@@ -1,7 +1,7 @@
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { formatProductPrice } from "../shared/products";
-import { hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
+import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
  * Server-Side Rendering for Static Public Pages
@@ -1158,7 +1158,10 @@ function buildSeoHead(meta: PageMeta): string {
 
 /** Rich crawlable HTML body shell with H1, H2s, body copy, and internal links */
 function buildSsrBody(meta: PageMeta): string {
-  return brandedShell(`<h1>${escapeHtml(meta.h1)}</h1>${meta.bodyHtml ?? ""}`, meta.hostname, meta.requestPath ?? meta.path);
+  const requestPath = meta.requestPath ?? meta.path;
+  const prices = escapeHtml(`/us/courses${regionalDiscoverySearch(requestPath)}#course-prices`);
+  const body = (meta.bodyHtml ?? "").replace(/href="\/us\/courses#course-prices"/g, `href="${prices}"`);
+  return brandedShell(`<h1>${escapeHtml(meta.h1)}</h1>${body}`, meta.hostname, requestPath);
 }
 
 export function injectSeoIntoTemplate(template: string, meta: PageMeta): string {

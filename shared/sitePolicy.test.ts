@@ -1,6 +1,6 @@
 import { getAllCourses } from "./courseRegistry";
 import { describe, expect, it } from "vitest";
-import { canonicalPage, checkoutOrigin, countryEntry, courseEmailOrigin, hostnameFromAuthority, isEmployerPath, marketingRegion, regionalRobots, siteForHostname } from "./sitePolicy";
+import { regionalDiscoverySearch, canonicalPage, checkoutOrigin, countryEntry, courseEmailOrigin, hostnameFromAuthority, isEmployerPath, marketingRegion, regionalRobots, siteForHostname } from "./sitePolicy";
 
 describe("regional site policy", () => {
   for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com", "www.echelonpass.com"]) {
@@ -59,4 +59,10 @@ describe("regional site policy", () => {
     expect(hostnameFromAuthority("echelonpass.com:8443")).toBeUndefined();
   });
 
+});
+
+it("normalizes and allowlists regional discovery context", () => {
+  expect(regionalDiscoverySearch("/us/states/texas/", "state=PA&stream=water-distribution&token=secret")).toBe("?state=TX&stream=water-distribution");
+  expect(regionalDiscoverySearch("/", "state=TX&stream=water-distribution")).toBe("?state=TX&stream=water-distribution");
+  expect(regionalDiscoverySearch("/", "state=bad&stream=bad&next=https://evil.test")).toBe("");
 });

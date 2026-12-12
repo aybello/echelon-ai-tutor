@@ -14,6 +14,7 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import {Route, Switch} from 'wouter';
+      import SiteNav from './client/src/components/SiteNav';
       import USResources from './client/src/pages/USResources';
       import USTeams from './client/src/pages/USTeams';
       import USLanding from './client/src/pages/USLanding';
@@ -21,7 +22,7 @@ beforeAll(async () => {
       import USStatePage from './client/src/pages/USStatePage';
       import USCourses from './client/src/pages/USCourses';
       createRoot(document.getElementById('root')).render(<Switch>
-        <Route path='/' component={USLanding}/><Route path='/us/resources' component={USResources}/><Route path='/us/teams' component={USTeams}/><Route path='/teams' component={USTeams}/><Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
+        <Route path='/dashboard'>{()=><div className='us-page'><SiteNav currentPath='/dashboard'/></div>}</Route><Route path='/' component={USLanding}/><Route path='/us/resources' component={USResources}/><Route path='/us/teams' component={USTeams}/><Route path='/teams' component={USTeams}/><Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
         <Route path='/us/states/:slug' component={USStatePage}/><Route path='/us/courses' component={USCourses}/>
       </Switch>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
@@ -222,4 +223,33 @@ it("does not promote a nonstandard public authority to the US host", async () =>
     expect(await page.locator('.us-subnav a').first().getAttribute("href")).toBe("/us");
     expect(await page.locator('.echelon-desktop-links a[href="https://echelonpass.com/"]').count()).toBe(1);
   }, "echelonpass.com:8443");
+});
+
+it("preserves the selected workspace course in mobile Pricing on the US domain", async () => {
+  await fixture("/dashboard?course=tx-water-c-distribution", 390, async page => {
+    await page.getByRole("button", {name: "Open navigation menu"}).click();
+    const href = await page.locator(".echelon-mobile-pricing-link").getAttribute("href");
+    expect(href).toContain("tx-water-c-distribution");
+    expect(href).not.toContain("#course-prices");
+  }, "echelonpass.com");
+});
+for (const width of [390, 1440]) it(`retains state and stream through Resources at ${width}px`, async () => {
+  await fixture("/?state=TX&stream=water-distribution", width, async page => {
+    expect(await page.locator('.us-subnav a').last().getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
+    if (width < 1000) {
+      await page.getByRole("button", {name: "Open navigation menu"}).click();
+      expect(await page.locator('.echelon-mobile-links a').filter({hasText: "Resources"}).getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
+      await page.getByRole("button", {name: "Close navigation menu", exact:true}).first().click();
+    }
+    await page.locator('.us-subnav a').last().click();
+    await page.waitForURL("**/us/resources?state=TX&stream=water-distribution");
+    expect(await page.getByRole("link", {name:"State formula and exam references"}).getAttribute("href")).toBe("/us/states/texas?stream=water-distribution");
+  }, "echelonpass.com");
+});
+it("keeps US employer dashboard actions in the manager workspace", async () => {
+  await fixture("/us/teams", 390, async page => {
+    expect(await page.locator('.echelon-dashboard-link').getAttribute("href")).toBe("/team");
+    await page.getByRole("button", {name: "Open navigation menu"}).click();
+    expect(await page.locator('.echelon-mobile-actions a').filter({hasText: "Dashboard"}).getAttribute("href")).toBe("/team");
+  }, "echelonpass.com");
 });

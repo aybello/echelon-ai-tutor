@@ -1,3 +1,4 @@
+import { US_STATE_NAMES, usStateIdentity } from "./usStateNames";
 import { getAllCourses, resolveCourseKey } from "./courseRegistry";
 export const SITE_ORIGINS = {
   CA: "https://echeloninstitute.ca",
@@ -36,6 +37,20 @@ export function marketingRegion(hostname: string | undefined, path: string): Sit
 export function isEmployerPath(raw: string): boolean {
   const path = pathOnly(raw)?.toLowerCase();
   return !!path && ["/teams", "/team", "/us/teams", "/partnerships", "/course-pass/claim"].some(root => path === root || path.startsWith(root + "/"));
+}
+
+/** Only validated state/stream context crosses regional discovery pages. */
+export function regionalDiscoverySearch(rawPath: string, search = ""): string {
+  const [raw, embeddedSearch] = rawPath.split("#")[0].split("?");
+  const path = raw.replace(/\/+$/, "") || "/";
+  const slug = /^\/us\/states\/([^/]+)$/i.exec(path)?.[1];
+  const query = new URLSearchParams(search || embeddedSearch);
+  const state = slug ? US_STATE_NAMES.find(item => item.slug === slug.toLowerCase()) : usStateIdentity(query.get("state"));
+  const context = new URLSearchParams();
+  if (state) context.set("state", state.code);
+  const stream = query.get("stream");
+  if (["water-treatment", "water-distribution", "wastewater-treatment", "wastewater-collection"].includes(stream ?? "")) context.set("stream", stream!);
+  return context.size ? `?${context}` : "";
 }
 
 /** A country switch is a clean entry link, never a token/session continuation. */

@@ -102,3 +102,13 @@ describe("regional initial HTML", () => {
   });
 
 });
+
+it("keeps every inline source pricing action in the selected state and stream", async () => {
+  const get = await setup();
+  for (const path of ["/?state=TX&stream=water-distribution", "/us/states?state=TX&stream=water-distribution", "/us/states/texas/?stream=water-distribution"]) {
+    const {html} = await get("echelonpass.com", path);
+    const prices = [...html.matchAll(/href="([^"]*#course-prices)"/g)].map(match => match[1]);
+    expect(prices.length).toBeGreaterThan(0);
+    expect(prices.every(href => href === "/us/courses?state=TX&amp;stream=water-distribution#course-prices")).toBe(true);
+  }
+});

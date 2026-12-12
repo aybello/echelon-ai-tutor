@@ -1,4 +1,4 @@
-import { hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
+import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -12,7 +12,6 @@ import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMob
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
-import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
 export const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
@@ -71,17 +70,10 @@ interface SiteNavProps {
 export function usMarketingCatalogueHref(currentPath: string, search: string, hostname = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host)) {
   const [pathname, pathSearch] = currentPath.split("#")[0].split("?");
   const path = pathname.replace(/\/$/, "") || "/";
-  const slug = /^\/us\/states\/([^/]+)$/.exec(path)?.[1];
-  if (!slug && marketingRegion(hostname, path) !== "US") return undefined;
-  const query = new URLSearchParams(search || pathSearch);
-  const state = slug
-    ? US_STATE_NAMES.find(item => item.slug === slug)
-    : usStateIdentity(query.get("state"));
-  const next = new URLSearchParams();
-  if (state) next.set("state", state.code);
-  const stream = query.get("stream");
-  if (["water-treatment", "water-distribution", "wastewater-treatment", "wastewater-collection"].includes(stream ?? "")) next.set("stream", stream!);
-  return `/us/courses${next.size ? `?${next}` : ""}`;
+  const statePath = /^\/us\/states\/[^/]+$/.test(path);
+  const discovery = statePath || ["/", "/us", "/us/states", "/us/courses", "/us/resources"].includes(path);
+  if ((!discovery || marketingRegion(hostname, path) !== "US") && siteForHostname(hostname)?.region !== "US") return undefined;
+  return `/us/courses${regionalDiscoverySearch(currentPath, search || pathSearch)}`;
 }
 
 function isPathActive(currentPath: string, href: string): boolean {
@@ -185,20 +177,22 @@ export default function SiteNav({
   const course = getCourseForPath(currentPath, search) ?? (progressCourseKey ? resolveCourseKey(progressCourseKey) : undefined);
   const sharedFormula = !course && isSharedFormulaPath(currentPath);
   const learningMode = variant === "learning" || (variant === "auto" && !!course);
-  const regionalUS = marketingRegion(hostnameFromAuthority(window.location.host), currentPath) === "US";
+  const hostname = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host);
+  const regionalUS = marketingRegion(hostname, currentPath) === "US";
   const isEmployerRoute = isEmployerPath(currentPath);
   const teamsHref = regionalUS ? "/us/teams" : "/teams";
   const isHomepage = currentPath.split('?')[0] === '/' && !learningMode && !regionalUS;
-  const onUSHost = siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
+  const onUSHost = siteForHostname(hostname)?.region === "US";
   const regionalCoursesHref = usMarketingCatalogueHref(currentPath, search) ?? (regionalUS ? usCatalogueHref(readUSStudyContext(search).state?.code) : undefined);
   const regionalCourseLinks = regionalCoursesHref ? [
     { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
     { label: "State finder", href: "/us/states", description: "Find courses by state" },
   ] : undefined;
+  const resourcesHref = `/us/resources${regionalDiscoverySearch(currentPath, search)}`;
   const primaryLinks = regionalUS ? [
     ...(!isEmployerRoute ? [{ label: "Courses", href: regionalCoursesHref ?? "/us/courses" }] : []),
     { label: "Teams", href: "/us/teams" },
-    { label: "Resources", href: "/us/resources" },
+    { label: "Resources", href: resourcesHref },
     { label: "Blog", href: "/blog" },
   ] : isHomepage
     ? NAV_LINKS.filter((item) => !["/partnerships", "/jobs", "/blog"].includes(item.href)).flatMap((item) =>
@@ -206,7 +200,7 @@ export default function SiteNav({
       )
     : regionalCoursesHref ? NAV_LINKS.map(item => item.href === "/#courses" ? { ...item, href: regionalCoursesHref } : item) : NAV_LINKS;
   const resourceLinks = regionalUS ? [
-    { label: "US study resources", href: "/us/resources", description: "Guides, formulas and exam references" },
+    { label: "US study resources", href: resourcesHref, description: "Guides, formulas and exam references" },
     ...RESOURCE_LINKS.filter(item => !["/career"].includes(item.href)).map(item => item.href === "/continuing-education" ? { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" } : item),
   ] : isHomepage ? HOMEPAGE_RESOURCE_LINKS : RESOURCE_LINKS;
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
@@ -228,9 +222,9 @@ export default function SiteNav({
     : course?.courseKey === "us-texas-class-d-water"
       ? `Texas / ${course.displayName.replace(/^Texas /, "")}`
       : course?.displayName;
-  const dashboardHref = course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
-  const pricingHref = regionalCoursesHref ? `${regionalCoursesHref}#course-prices` : (course ? buildPricingHref(course.courseKey, courseProvince, search) : "/pricing");
-  const PricingLink = regionalCoursesHref ? "a" : Link;
+  const dashboardHref = isEmployerRoute ? "/team" : course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
+  const pricingHref = course ? buildPricingHref(course.courseKey, courseProvince, search) : regionalCoursesHref ? `${regionalCoursesHref}#course-prices` : "/pricing";
+  const PricingLink = !course && regionalCoursesHref ? "a" : Link;
   const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
   const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = getMobileWorkspaceTabs(workspaceTabs);
   const activeTab = course ? getActiveWorkspaceTab(currentPath, course) : null;
