@@ -1,0 +1,92 @@
+@Operations and maintenance|CWEAHB|Spill volume and response
+A spill runs at 25 gpm for 90 minutes before it is stopped. How many gallons were spilled?|Gallons = rate times minutes|25*90|gal|0|1125,225,2700|m
+A spill is estimated from a puddle 20 ft by 15 ft averaging 0.5 ft deep. Use 1 ft³ = 7.48 gal. How many gallons were spilled?|Gallons = length times width times depth times 7.48|20*15*0.5*7.48|gal|0|150,2244,561|m
+A spill of 1,500 gal is recovered by a vacuum truck at 35 gpm. How many minutes does recovery take?|Minutes = gallons divided by the recovery rate|1500/35|min|1|52500.0,23.3,25.7|m
+A sewer falls 3.0 ft over a 500 ft run. What is the slope as a percent?|Slope percent = fall divided by run times 100|3.0/500*100|%|1|166.7,60.0,0.1|m
+A full 8-in sewer (0.667 ft diameter) flows at 2.5 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*0.667*0.667*2.5*448.8|gpm|0|0.9,156,785|h
+A round manhole 4 ft in diameter holds 8 ft of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons does it hold?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*4*4*8*7.48|gal|0|94,1504,240|m
+A 6 ft diameter wet well rises 1.5 ft in 8 minutes with the pumps off. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?|Inflow = volume gained divided by time|0.785*6*6*1.5*7.48/8|gpm|0|317,5,53|h
+Flow moves through 1,800 ft of sewer at an average velocity of 2.5 ft/s. How many minutes does it take to travel that distance?|Minutes = length divided by velocity, divided by 60|1800/2.5/60|min|1|720.0,0.1,45000.0|m
+A 12-in sewer (1.0 ft diameter) is 500 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the pipe hold when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*1*1*500*7.48|gal|0|393,587,11744|m
+A flow of 1.5 cfs passes through a pipe with a flow area of 0.6 ft². Use V = Q ÷ A. What is the velocity in ft/s?|Velocity = flow divided by area|1.5/0.6|ft/s|1|0.4,0.9,3.6|m
+The upstream invert is 100.50 ft and the pipe runs 300 ft at a 0.4 percent slope. What is the downstream invert elevation?|Downstream invert = upstream invert minus (length times percent divided by 100)|100.50-300*0.4/100|ft|2|101.70,88.50,99.70|h
+A manhole overflows at an estimated 8 gpm for 3 hours. How many gallons are spilled?|Gallons = rate times hours times 60|8*3*60|gal|0|24,480,1480|m
+Of a 2,000 gal spill, 1,700 gal are recovered. What percent of the spill was recovered?|Percent = gallons recovered divided by gallons spilled times 100|1700/2000*100|%|1|0.9,117.6,300.0|m
+A crew cleans 2,400 ft of sewer during a 6-hour shift. What is the cleaning rate in feet per hour?|Feet per hour = feet cleaned divided by hours|2400/6|ft/hr|0|14400,40,2406|m
+The upstream invert is 95.80 ft and the downstream invert is 94.90 ft over a 180 ft run. What is the slope in ft/ft?|Slope = (upstream invert minus downstream invert) divided by length|(95.80-94.90)/180|ft/ft|3|0.050,200.000,0.900|m
+A jetter uses 65 gpm while cleaning 1,500 ft of sewer at 25 ft/min. How many gallons of water are used?|Gallons = (length divided by pace) times gpm|1500/25*65|gal|0|23,97500,975|h
+A 5 ft diameter wet well is drawn down 3 ft by the pumps. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons are removed?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*5*5*3*7.48|gal|0|59,147,2202|m
+A rectangular containment basin 10 ft by 8 ft holds 2 ft of sewage. Use 1 ft³ = 7.48 gal. How many gallons does it hold?|Gallons = length times width times depth times 7.48|10*8*2*7.48|gal|0|160,21,598|m
+A basin discharges an average of 360,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?|gpm = gallons per day divided by 1,440|360000/1440|gpm|0|6000,15000,519|m
+A pump moves 500 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?|cfs = gpm divided by 448.8|500/448.8|cfs|2|224400.00,1.00,1.50|m
+Flow passes through a 400 ft reach at 2.0 ft/s and then a 300 ft reach at 1.5 ft/s. How many minutes does it take to travel both reaches?|Minutes = (time in reach one plus time in reach two) divided by 60|(400/2+300/1.5)/60|min|2|400.00,5.83,7.00|h
+A flow of 3.0 cfs moves through a pipe with a flow area of 1.2 ft². Use V = Q ÷ A. What is the velocity in ft/s?|Velocity = flow divided by area|3.0/1.2|ft/s|1|3.6,0.4,4.0|m
+A 15-in sewer (1.25 ft diameter) is 350 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the full pipe hold?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*1.25*1.25*350*7.48|gal|0|459,2569,9634|h
+A spill forms a circular pool 10 ft in diameter and 0.25 ft deep. Use area = 0.785 × D² and 1 ft³ = 7.48 gal. How many gallons are in the pool?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*10*10*0.25*7.48|gal|0|59,20,588|m
+A 7 ft diameter wet well rises 2 ft in 12 minutes with the pumps off. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?|Inflow = volume gained divided by time|0.785*7*7*2*7.48/12|gpm|0|575,4,96|h
+A sewer drops 0.8 ft over a 400 ft run. What is the slope as a percent?|Slope percent = fall divided by run times 100|0.8/400*100|%|1|500.0,50.0,0.1|m
+A pump discharges 3.5 cfs into a force main. Use 1 cfs = 448.8 gpm. What is the discharge in gpm?|gpm = cfs times 448.8|3.5*448.8|gpm|0|445,210,900|m
+An overflow runs at 12 gpm for 2.5 hours. How many gallons are spilled?|Gallons = rate times hours times 60|12*2.5*60|gal|0|30,300,1850|m
+
+@Tools and equipment|CWEAHB|Equipment and capacity calculations
+A pump fills a 55-gal drum in 40 seconds. What is the pump flow in gpm?|gpm = gallons divided by seconds, times 60|55/40*60|gpm|1|1.4,2200.0,90.0|m
+A jetter tank holds 1,200 gal, the jetter uses 55 gpm, and the crew keeps 100 gal in reserve. How many minutes can the jetter run before reaching the reserve?|Minutes = (tank minus reserve) divided by gpm|(1200-100)/55|min|1|21.8,1.8,60500.0|h
+A 3-in discharge hose (0.25 ft diameter) is 150 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the full hose hold?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*0.25*0.25*150*7.48|gal|0|7,220,2|h
+A vacuum debris tank holds 10 yd³. Use 1 yd³ = 27 ft³ and 1 ft³ = 7.48 gal. How many gallons does it hold?|Gallons = cubic yards times 27 times 7.48|10*27*7.48|gal|0|270,75,202|m
+A trash pump moves 1,200 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?|cfs = gpm divided by 448.8|1200/448.8|cfs|2|538560.00,2.00,3.00|m
+A camera cable reel holds 1,000 ft and 350 ft is deployed. How many feet remain on the reel?|Remaining = reel capacity minus deployed length|1000-350|ft|0|1350,35,285|m
+A pressure washer nozzle uses 18 gpm and runs for 25 minutes. How many gallons of water are used?|Gallons = gpm times minutes|18*25|gal|0|43,0.7,475|m
+A generator burns 0.8 gal of fuel per hour and runs for 6.5 hours. How many gallons are used?|Gallons = burn rate times hours|0.8*6.5|gal|1|8.1,0.1,52.0|m
+A 2,000-gal water tank is filled at 50 gpm. How many minutes does it take to fill?|Minutes = tank volume divided by fill rate|2000/50|min|1|100000.0,1.2,45.0|m
+A jetter advances 30 ft/min while cleaning a 900 ft sewer. How many minutes does the pass take?|Minutes = length divided by the advance rate|900/30|min|1|27000.0,3.3,33.0|m
+A 1,500-gal water tank is kept at a 15 percent reserve. How many gallons is the reserve?|Reserve = tank volume times 0.15|1500*0.15|gal|0|10000,1275,230|m
+A 6-in bypass hose (0.5 ft diameter) runs 150 ft to the downstream manhole. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the full hose hold?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*0.5*0.5*150*7.48|gal|0|29,440,110|h
+
+@Administration|CWEAHB|Labor, materials and records arithmetic
+A 5-person crew spends 6.5 hours each clearing a blockage. How many labor-hours go on the record?|Labor-hours = number of workers times hours worked|5*6.5|labor-hours|1|11.5,1.3,325.0|m
+A stockroom has 600 ft of pipe. One job uses 8 sections that are each 20 ft long. How many feet of pipe remain?|Remaining = starting feet minus the feet used|600-8*20|ft|0|160,760,280|m
+A work truck odometer reads 32110 miles at shift start and 32286 miles at shift end. The truck gets 9 miles per gallon. How many gallons were used?|Gallons = (end reading minus start reading) divided by miles per gallon|(32286-32110)/9|gal|2|1584.00,0.05,160.00|m
+A 3-person crew works 5 hours at a labor rate of $42 per hour. What is the total labor cost in dollars?|Cost = workers times rate times hours|3*42*5|dollars|0|50,210,126|m
+A truck is in the shop 3 days out of a 22-workday month. What percent of the workdays is it down?|Percent = days down divided by workdays times 100|3/22*100|%|1|0.1,733.3,7.3|m
+A crew completes 95 jobs over 5 days. What is the average number of jobs per day?|Jobs per day = total jobs divided by days|95/5|jobs/day|1|475.0,0.1,21.0|m
+A worker logs 46 hours in a week. How many hours are over the 40-hour mark?|Overtime = hours worked minus 40|46-40|hours|1|86.0,0.9,4.0|m
+A repair uses 15 couplings at $12.50 each. What is the total coupling cost in dollars?|Cost = quantity times unit price|15*12.50|dollars|2|27.50,1.20,200.00|m
+Three cleaning jobs cover 320 ft, 450 ft and 275 ft. What is the total footage cleaned?|Total = first plus second plus third footage|320+450+275|ft|0|348,770,1145|m
+A 2-worker crew cleans 1,200 ft in 4 hours. What is the productivity in feet per labor-hour?|Feet per labor-hour = feet divided by (workers times hours)|1200/(2*4)|ft|0|600,9600,160|h
+
+@Math|CWEAHB|Gross vehicle weight
+A truck has a curb weight of 14,500 lb and a GVWR of 26,000 lb. What is the maximum payload?|Payload = GVWR minus curb weight|26000-14500|lb|0|40500,1500,11000|m
+A truck with a curb weight of 12,000 lb carries 2,000 gal of water at 8.34 lb/gal. What is the total loaded weight?|Total weight = curb weight plus (gallons times 8.34)|12000+2000*8.34|lb|0|16680,14000,28860|h
+A truck has a GVWR of 33,000 lb and already weighs 24,500 lb with equipment. What capacity remains?|Remaining = GVWR minus current weight|33000-24500|lb|0|57500,850,8000|m
+A 1,500-gal tank is full of water at 8.34 lb/gal. How many pounds does the water weigh?|Weight = gallons times 8.34|1500*8.34|lb|0|180,12500,1251|m
+
+@Math|CWEAHB|Area
+A round manhole has a diameter of 5 ft. Use area = 0.785 × D². What is the floor area in square feet?|Area = 0.785 times diameter squared|0.785*5*5|ft²|2|3.93,7.85,78.50|m
+A trench floor is 40 ft long and 3 ft wide. What is the floor area in square feet?|Area = length times width|40*3|ft²|0|43,86,130|m
+A spill spreads as a triangle with a 12 ft base and an 8 ft height. Use area = 0.5 × base × height. What is the area in square feet?|Area = one-half times base times height|0.5*12*8|ft²|0|96,20,52|m
+An asphalt patch is 8 ft long and 5 ft wide. What is the patch area in square feet?|Area = length times width|8*5|ft²|0|13,26,45|m
+
+@Math|CWEAHB|Volume
+A 10-in sewer (0.833 ft diameter) is 250 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the pipe hold when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*0.833*0.833*250*7.48|gal|0|136,408,4074|h
+A rectangular vault is 6 ft long, 4 ft wide and 5 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold when full?|Gallons = length times width times depth times 7.48|6*4*5*7.48|gal|0|120,16,449|m
+A cylindrical tank is 4 ft in diameter and 10 ft tall. Use volume = 0.785 × D² × H. What is the volume in cubic feet?|Volume = 0.785 times diameter squared times height|0.785*4*4*10|ft³|1|31.4,62.8,251.2|m
+A 4 ft diameter manhole is 12 ft deep and full of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons does it hold?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*4*4*12*7.48|gal|0|141,94,2255|m
+
+@Math|CWEAHB|Velocity and flow
+A flow of 2.0 cfs moves through a pipe with a flow area of 0.8 ft². Use V = Q ÷ A. What is the velocity in ft/s?|Velocity = flow divided by area|2.0/0.8|ft/s|1|1.6,0.4,4.0|m
+A pipe has a flow area of 0.785 ft² and a velocity of 3.2 ft/s. Use Q = A × V. What is the flow in cfs?|Flow in cfs = area times velocity|0.785*3.2|cfs|2|0.25,4.08,2.45|m
+A full 6-in pipe (0.5 ft diameter) flows at 2.0 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*0.5*0.5*2*448.8|gpm|0|0.4,88,785|h
+Flow moves through a 500 ft pipe run at an average velocity of 2.0 ft/s. How many minutes does it take to travel the run?|Minutes = length divided by velocity, divided by 60|500/2/60|min|2|250.00,0.24,4.50|m
+Flow moves at a velocity of 2.5 ft/s. What is that velocity in feet per minute?|Feet per minute = ft per second times 60|2.5*60|ft/min|0|25,42,155|m
+
+@Math|CWEAHB|Elevation and slope
+A sewer falls 3.6 ft between two manholes set 480 ft apart. What is the slope as a percent?|Slope percent = fall divided by run times 100|3.6/480*100|%|2|133.33,75.00,7.50|m
+The upstream invert is 102.00 ft and the pipe runs 400 ft at a 0.5 percent slope. What is the downstream invert elevation?|Downstream invert = upstream invert minus (length times percent divided by 100)|102.00-400*0.5/100|ft|2|104.00,82.00,100.50|h
+A manhole rim is at 105.30 ft and the invert is at 92.80 ft. What is the depth from rim to invert?|Depth = rim elevation minus invert elevation|105.30-92.80|ft|2|198.10,1.25,13.00|m
+A sewer falls 1.2 ft over a 240 ft run. What is the slope in ft/ft?|Slope = fall divided by run|1.2/240|ft/ft|3|0.050,200.000,0.012|m
+A pipe runs 300 ft at a 1.0 percent slope. What is the total fall in feet?|Fall = length times percent divided by 100|300*1.0/100|ft|1|300.0,30.0,0.3|m
+
+@Math|CWEAHB|Spill and conversions
+A spill runs at 18 gpm for 75 minutes. How many gallons were spilled?|Gallons = rate times minutes|18*75|gal|0|24,240,1400|m
+A basin averages 0.72 MGD. Use 1 MGD = 1,000,000 gal per day and 1,440 min per day. What is the average flow in gpm?|gpm = MGD times 1,000,000 divided by 1,440|0.72*1000000/1440|gpm|0|720000,1037,8|h
+A line carries a steady 1.5 cfs for 2 hours. Use 3,600 sec per hour and 1 ft³ = 7.48 gal. How many gallons pass in that time?|Gallons = cfs times seconds times 7.48|1.5*2*3600*7.48|gal|0|2244,16200,10800|h
