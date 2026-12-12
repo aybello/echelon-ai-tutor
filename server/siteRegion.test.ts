@@ -1,0 +1,73 @@
+import { afterAll, describe, expect, it, vi } from "vitest";
+import express from "express";
+import { request, type Server } from "node:http";
+import { readFileSync } from "node:fs";
+vi.mock("./db", () => ({ getDb: vi.fn(async () => null) }));
+import { registerPageSsrRoutes } from "./pageSsr";
+import { prepareAppFallback } from "./staticHead";
+import { buildDynamicSitemap } from "./blogSsr";
+import { regionalRobots } from "../shared/sitePolicy";
+
+const template = readFileSync("client/index.html", "utf8");
+const servers: Server[] = [];
+afterAll(async () => { for (const server of servers) await new Promise<void>(resolve => server.close(() => resolve())); });
+async function setup() {
+  const app = express(); registerPageSsrRoutes(app, true, undefined, async () => []);
+  app.use((req, res) => { const result = prepareAppFallback(template, req.originalUrl, req.hostname); res.status(result.status).send(result.html); });
+  const server = app.listen(0, "127.0.0.1"); servers.push(server);
+  await new Promise<void>(resolve => server.once("listening", resolve));
+  const port = (server.address() as { port: number }).port;
+  return (host: string, path: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
+    const req = request({ host: "127.0.0.1", port, path, headers: { host } }, res => {
+      let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html }));
+    }); req.on("error", reject); req.end();
+  });
+}
+
+describe("regional initial HTML", () => {
+  it("keeps Canadian and US roots independent across interleaved host requests", async () => {
+    const get = await setup();
+    for (const host of ["echeloninstitute.ca", "echelonpass.com", "www.echeloninstitute.ca", "www.echelonpass.com", "echeloninstitute.ca"]) {
+      const {status, html} = await get(host, "/"); const us = host.includes("echelonpass");
+      expect(status).toBe(200);
+      expect(html).toContain(`rel="canonical" href="https://${us ? "echelonpass.com" : "echeloninstitute.ca"}/"`);
+      expect(html).toContain('hreflang="en-US" href="https://echelonpass.com/"');
+      expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+      expect(html.match(/<title>/g)).toHaveLength(1);
+      if (us) { expect(html).toContain("Prepare for your operator exam."); expect(html).toContain('href="/us/states"'); expect(html).not.toContain("Prices are in Canadian dollars"); }
+    }
+  });
+  it("serves useful new resources and enquiry pages without employer diversion", async () => {
+    const get = await setup();
+    for (const path of ["/us/teams", "/teams", "/partnerships"]) {
+      const {status, html} = await get("echelonpass.com", path);
+      expect(status).toBe(200); expect(html).toContain('rel="canonical" href="https://echelonpass.com/us/teams"');
+      expect(html).toContain("mailto:abello@echeloninstitute.ca");
+      expect(html).not.toMatch(/href="(?:[^" ]*)?(?:\/pricing|#course-prices|\/us\/courses)/);
+      expect(html).not.toContain("Individual Exam Pass");
+    }
+    const resources = await get("echelonpass.com", "/us/resources");
+    expect(resources.status).toBe(200); expect(resources.html).toContain("Noncredit lessons"); expect(resources.html).toContain('href="/equipment-lab"');
+    expect((await get("echeloninstitute.ca", "/teams")).html).toContain('rel="canonical" href="https://echeloninstitute.ca/teams"');
+  });
+  it("keeps US aliases canonical, shared content Canadian and missing/private documents unindexed", async () => {
+    const get = await setup();
+    expect((await get("echeloninstitute.ca", "/us")).html).toContain('rel="canonical" href="https://echelonpass.com/"');
+    expect((await get("echelonpass.com", "/us/states/texas")).html).toContain('rel="canonical" href="https://echelonpass.com/us/states/texas"');
+    expect((await get("echelonpass.com", "/formulas")).html).toContain('rel="canonical" href="https://echeloninstitute.ca/formulas"');
+    for (const path of ["/account", "/us/states/not-a-state", "/missing-route", "/courses/class1-water/interactive"]) {
+      const result = await get("echelonpass.com", path);
+      expect(result.status).toBe(path.includes("not-a-state") || path.includes("missing-route") ? 404 : 200);
+      expect(result.html).toContain('content="noindex, nofollow"');
+      expect(result.html).not.toMatch(/rel="canonical"|property="og:url"|hreflang=/);
+    }
+  });
+  it("separates canonical sitemap membership and regional robots", async () => {
+    const us = await buildDynamicSitemap("echelonpass.com"); const ca = await buildDynamicSitemap("echeloninstitute.ca");
+    expect(us).toContain("<loc>https://echelonpass.com/</loc>"); expect(us).toContain("<loc>https://echelonpass.com/us/resources</loc>");
+    expect(us).not.toMatch(/echeloninstitute\.ca|<loc>[^<]*\/jobs<|<loc>https:\/\/echelonpass.com\/us<\/loc>/);
+    expect(us.match(/<loc>https:\/\/echelonpass.com\/<\/loc>/g)).toHaveLength(1);
+    expect(ca).not.toContain("echelonpass.com"); expect(ca).toContain("https://echeloninstitute.ca/jobs");
+    expect(regionalRobots("www.echelonpass.com")).toContain("Sitemap: https://echelonpass.com/sitemap.xml");
+  });
+});

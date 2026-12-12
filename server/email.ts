@@ -1,3 +1,5 @@
+import { courseEmailOrigin } from "../shared/sitePolicy";
+import { resolveCourseKey } from "../shared/courseRegistry";
 import { renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
 import { ENV } from "./_core/env";
@@ -645,7 +647,7 @@ export interface WelcomeOnboardingEmailPayload {
 export async function sendWelcomeOnboardingEmail(payload: WelcomeOnboardingEmailPayload): Promise<void> {
   const { email, customerName, productName, quizPath, mockPath, messageId } = payload;
   const firstName = customerName?.split(" ")[0] ?? "there";
-  const siteUrl = "https://echeloninstitute.ca";
+  const siteUrl = courseEmailOrigin(resolveCourseKey(payload.productKey)?.examFamily);
   const quizUrl = `${siteUrl}${quizPath}`;
   const mockUrl = `${siteUrl}${mockPath}`;
   const loginUrl = `${siteUrl}/login`;

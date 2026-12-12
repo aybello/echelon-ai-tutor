@@ -1,3 +1,4 @@
+import { canonicalPage, countryEntry, isEmployerPath, marketingRegion } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 import { classifyAppRoute } from "../shared/appRoutes";
 
@@ -12,27 +13,34 @@ export function replaceStaticHead(template: string, head: string, title: string)
     .replace(/<title>[^<]*<\/title>/g, () => `<title>${escapeHtml(title)}</title>`)
     .replace(/<meta (?:name="(?:description|robots|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/g, "")
     .replace(/<link rel="canonical"[^>]*>/g, "")
+    .replace(/<link[^>]*hreflang=[^>]*>/g, "")
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
     .replace("</head>", () => `${head}\n</head>`);
 }
 
-export function brandedShell(body: string): string {
+export function brandedShell(body: string, hostname?: string, path = "/"): string {
+  const us = marketingRegion(hostname, path) === "US";
+  const employer = isEmployerPath(path);
+  const links = employer
+    ? `<a href="${us ? "/us/teams" : "/teams"}">Team training</a><a href="/team/login">Manager sign-in</a>`
+    : us ? `<a href="/us/courses">US courses</a><a href="/us/states">Find your state</a><a href="/us/resources">Resources</a><a href="/us/teams">Team training</a><a href="/us/courses#course-prices">Pricing</a>`
+    : `<a href="/oit">Ontario OIT</a><a href="/canada/ontario">Ontario courses</a><a href="/wpi">WPI-aligned courses</a><a href="/electrician-309a">Free Ontario 309A prep</a><a href="/pricing">Pricing</a>`;
   return `<div data-ssr-fallback="true" id="ssr-page-shell">
-    <header class="ssr-brand"><a href="/">Echelon Institute</a><span>AI-powered exam prep for skilled trades — water &amp; wastewater first</span></header>
+    <header class="ssr-brand"><a href="${employer ? us ? "/us/teams" : "/teams" : "/"}">Echelon Institute</a><span>Exam prep for water and wastewater operators</span></header>
     <div class="ssr-content">${body}</div>
-    <nav class="ssr-nav" aria-label="Site navigation"><a href="/oit">Ontario OIT</a><a href="/canada/ontario">Ontario courses</a><a href="/wpi">WPI-aligned courses</a><a href="/electrician-309a">Free Ontario 309A prep</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/account">Sign in</a></nav>
+    <nav class="ssr-nav" aria-label="Site navigation">${links}<a href="/blog">Blog</a><a href="${countryEntry(us ? "CA" : "US", employer)}" referrerpolicy="no-referrer">${us ? "Canada" : "US"}</a><a href="/account">Sign in</a></nav>
   </div>`;
 }
 
 /** Existence is based on route knowledge, never on a failed database read. */
-export function prepareAppFallback(template: string, url: string): { html: string; status: 200 | 404 } {
+export function prepareAppFallback(template: string, url: string, hostname?: string): { html: string; status: 200 | 404 } {
   const route = classifyAppRoute(url);
   const missing = route.kind === "not-found";
   const privatePage = route.kind === "private";
   const activityPage = route.kind === "public" && /^\/courses\/[a-z0-9-]+\/interactive$/.test(route.path);
   const title = missing ? "Page Not Found | Echelon Institute" : "Skilled Trades Study Resources | Echelon Institute";
   const description = missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.";
-  const canonical = !missing && !privatePage && !activityPage ? `https://echeloninstitute.ca${route.path}` : null;
+  const canonical = !missing && !privatePage && !activityPage ? canonicalPage(hostname, { indexable: true, path: route.path })?.href : null;
   const head = `<meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="${missing || privatePage || activityPage ? "noindex, nofollow" : "index, follow"}" />
     <meta property="og:title" content="${escapeHtml(title)}" />

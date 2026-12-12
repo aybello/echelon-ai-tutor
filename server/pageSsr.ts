@@ -1,3 +1,4 @@
+import { canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
  * Server-Side Rendering for Static Public Pages
@@ -60,6 +61,7 @@ const PUBLISHER_LOGO =
 
 export interface PageMeta {
   path: string;
+  hostname?: string;
   title: string;
   description: string;
   h1: string;
@@ -710,7 +712,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Use topic-based practice and explanations, flashcards, formula references, timed mock exams, and progress tracking. Active course-pass holders can use the AI Tutor for concepts and calculations. Practice scores and mock exams are study tools, not a guarantee of an exam result or an exact copy of your state's test.</p>
 
       <h2>Free Preview and Individual Exam Passes</h2>
-      <p>Review the selected course's free preview and access details before purchasing. An Individual Exam Pass is for one named learner, one selected course, and 12 months of access from successful payment. Prices are in Canadian dollars (CAD); applicable taxes are added at checkout. <a href="${SITE_URL}/pricing">Review current pricing</a>.</p>
+      <p>Review the selected course's free preview and access details before purchasing. An Individual Exam Pass is for one named learner, one selected course, and 12 months of access from successful payment. US state-bank prices are in USD; shared-course prices retain their displayed currency. Applicable taxes are shown at checkout. <a href="/us/courses#course-prices">Review current course prices</a>.</p>
 
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. The authority's current documents control. Confirm your exam version, passing score, and registration rules with that authority.</p>
@@ -747,8 +749,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Review the Course Before Purchasing</h2>
       <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support for active course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
-      <h2>Individual Access and CAD Pricing</h2>
-      <p>Each Individual Exam Pass is for one named learner and one selected course. Prices are in Canadian dollars (CAD); applicable taxes are added at checkout. <a href="${SITE_URL}/pricing">Review pricing and access terms</a>.</p>
+      <h2>Individual Access and Course Pricing</h2>
+      <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. <a href="/us/courses#course-prices">Review course pricing and access terms</a>.</p>
 
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. Your certifying authority controls eligibility, exam content, permitted references, and certification. The authority's current documents control.</p>
@@ -782,7 +784,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. Certification decisions belong to the authority, not Echelon.</p>
 
-      <p><a href="${SITE_URL}/us">Return to the US overview</a> or <a href="${SITE_URL}/pricing">review Individual Exam Pass terms and Canadian dollar (CAD) pricing</a>.</p>
+      <p><a href="${SITE_URL}/us">Return to the US overview</a> or <a href="/us/courses#course-prices">review course prices and access terms</a>.</p>
     `,
   },
 ];
@@ -1048,6 +1050,22 @@ export const STATIC_PAGE_META: PageMeta[] = [
 ];
 
 /** Build a map for O(1) lookup */
+STATIC_PAGE_META.push(
+  { path: "/us/resources", ...US_DOCUMENTS.resources, h1: "US operator study resources", bodyHtml: `<h2>Study a process</h2><p><a href="/guides">Technical guides</a> and <a href="/equipment-lab">Equipment Lab</a> explain treatment processes and equipment. Training walkthroughs use Canadian facilities as learning examples, not US plant guidance.</p><h2>Check a calculation</h2><p>Explore the <a href="/formulas">formula library</a> and confirm permitted references on your <a href="/us/states">state exam page</a>.</p><h2>Keep learning</h2><p><a href="/continuing-education">Noncredit lessons</a> offer completion certificates, not state CEU approval or contact hours.</p>` },
+  { path: "/us/teams", ...US_DOCUMENTS.teams, h1: "Training built around your team.", bodyHtml: `<h2>Discuss your training needs</h2><p>Share your states, certification streams, local grades and operator count. We will confirm course fit and delivery options before proposing a plan.</p><p><a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Discuss US team training</a></p><h2>Process walkthroughs</h2><p>Ask about equipment explanations and narrated process training. US team training is arranged by enquiry; online US team checkout is not available.</p><p><a href="/team/login">Existing manager sign-in</a></p>` },
+);
+
+export function regionalPageMeta(meta: PageMeta, hostname?: string): PageMeta {
+  const usHost = siteForHostname(hostname)?.region === "US";
+  const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
+    : usHost && ["/teams", "/partnerships"].includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
+  const copy = { ...selected, path: meta.path, hostname };
+  if ((usHost && meta.path === "/") || meta.path === "/us") Object.assign(copy, US_DOCUMENTS.home, { h1: "Prepare for your operator exam." });
+  // Public navigation is relative so the visitor remains on the chosen host.
+  copy.bodyHtml = copy.bodyHtml?.replace(/href="https:\/\/echeloninstitute\.ca(\/[^" ]*)"/g, 'href="$1"');
+  return copy;
+}
+
 const META_MAP = new Map<string, PageMeta>(
   STATIC_PAGE_META.map(m => [m.path, m])
 );
@@ -1083,36 +1101,29 @@ function escapeHtml(str: string): string {
  * variant; `/` is the entry to the Canadian variant. `x-default` should point to
  * the language-neutral fallback (we use `/` since the site is English-first).
  */
-const HREFLANG_GROUPS: ReadonlyArray<{
-  enCA: string;
-  enUS: string;
-}> = [
-  { enCA: "/", enUS: "/us" },
-  { enCA: "/wpi", enUS: "/us/courses" },
-  { enCA: "/canada/ontario", enUS: "/us/states" },
-];
-
 function buildHreflangTags(path: string): string {
-  const group = HREFLANG_GROUPS.find(
-    g => g.enCA === path || g.enUS === path
-  );
-  if (!group) return "";
-  const caUrl = `${SITE_URL}${group.enCA}`;
-  const usUrl = `${SITE_URL}${group.enUS}`;
-  return `
-    <link rel="alternate" hreflang="en-CA" href="${caUrl}" />
-    <link rel="alternate" hreflang="en-US" href="${usUrl}" />
-    <link rel="alternate" hreflang="x-default" href="${caUrl}" />`;
+  return homeAlternates(path).map(item => `<link rel="alternate" hreflang="${item.language}" href="${item.href}" />`).join("\n");
 }
 
 function buildSeoHead(meta: PageMeta): string {
-  const canonicalUrl = `${SITE_URL}${meta.path}`;
+  const canonical = canonicalPage(meta.hostname, { indexable: true, path: meta.path })!;
+  const canonicalUrl = canonical.href;
   const titleEsc = escapeHtml(meta.title);
   const descEsc = escapeHtml(meta.description);
-  const jsonLd = meta.jsonLd ?? buildWebPageJsonLd(meta);
+  const rawJsonLd = meta.jsonLd ?? buildWebPageJsonLd(meta);
+  const rewrite = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(rewrite);
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, rewrite(item)]));
+    if (typeof value === "string" && value.startsWith(SITE_URL + "/")) {
+      const url = new URL(value);
+      return canonicalPage(meta.hostname, { indexable: true, path: url.pathname })!.href + url.search + url.hash;
+    }
+    return value;
+  };
+  const jsonLd = JSON.stringify(rewrite(JSON.parse(rawJsonLd)));
   const hreflangTags = buildHreflangTags(meta.path);
   const isUsPage = meta.path === "/us" || meta.path.startsWith("/us/");
-  const ogLocale = isUsPage ? "en_US" : "en_CA";
+  const ogLocale = canonical.locale;
 
   return `
     <meta name="description" content="${descEsc}" />
@@ -1134,7 +1145,7 @@ function buildSeoHead(meta: PageMeta): string {
 
 /** Rich crawlable HTML body shell with H1, H2s, body copy, and internal links */
 function buildSsrBody(meta: PageMeta): string {
-  return brandedShell(`<h1>${escapeHtml(meta.h1)}</h1>${meta.bodyHtml ?? ""}`);
+  return brandedShell(`<h1>${escapeHtml(meta.h1)}</h1>${meta.bodyHtml ?? ""}`, meta.hostname, meta.path);
 }
 
 export function injectSeoIntoTemplate(template: string, meta: PageMeta): string {
@@ -1148,7 +1159,9 @@ export function injectSeoIntoTemplate(template: string, meta: PageMeta): string 
     // Remove default <meta name="description"> to avoid duplicates
     .replace(/<meta name="description"[^>]*>/, "")
     // Remove default canonical to avoid duplicates
-    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(/<link rel="canonical"[^>]*>/g, "")
+    .replace(/<link[^>]*hreflang=[^>]*>/g, "")
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
     // Remove default robots meta to avoid duplicates
     .replace(/<meta name="robots"[^>]*>/, "")
     // Remove all OG meta tags from the template (SSR will inject correct ones)
@@ -1281,16 +1294,16 @@ export function registerPageSsrRoutes(
 
         try {
           const template = getIndexHtml(isDev);
-          let renderMeta = meta;
+          let renderMeta = regionalPageMeta(meta, req.hostname);
           let blogUnavailable = false;
           if (pagePath === "/blog") {
             try {
               const posts = await loadBlogLinks();
               const body = (meta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, () => renderPublicBlogLinks(posts));
-              renderMeta = { ...meta, bodyHtml: body };
+              renderMeta = { ...renderMeta, bodyHtml: body };
             } catch {
               blogUnavailable = true;
-              renderMeta = { ...meta, bodyHtml: (meta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, "<h2>Published Articles</h2><p>Articles are temporarily unavailable. Please reload or use the interactive blog when it is ready.</p>") };
+              renderMeta = { ...renderMeta, bodyHtml: (meta.bodyHtml ?? "").replace(/<h2>Featured Articles<\/h2>[\s\S]*?<\/ul>/, "<h2>Published Articles</h2><p>Articles are temporarily unavailable. Please reload or use the interactive blog when it is ready.</p>") };
             }
           }
           const seoHtml = injectSeoIntoTemplate(template, renderMeta);

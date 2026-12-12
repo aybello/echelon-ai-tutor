@@ -51,7 +51,7 @@ export function registerViteFallback(app: Express, vite: ViteDevServer) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const fallback = prepareAppFallback(template, url);
+      const fallback = prepareAppFallback(template, url, req.hostname);
       const page = await vite.transformIndexHtml(url, fallback.html);
       res.set("Cache-Control", "no-store");
       res.status(fallback.status).set({ "Content-Type": "text/html" }).end(page);
@@ -105,7 +105,7 @@ export function serveStatic(app: Express) {
   app.use("*", (req, res, next) => {
     try {
       const template = fs.readFileSync(path.resolve(distPath, "index.html"), "utf8");
-      const fallback = prepareAppFallback(template, req.originalUrl);
+      const fallback = prepareAppFallback(template, req.originalUrl, req.hostname);
       res.status(fallback.status).set({ "Cache-Control": "no-store", "Content-Type": "text/html; charset=utf-8" }).end(fallback.html);
     } catch (error) { next(error); }
   });

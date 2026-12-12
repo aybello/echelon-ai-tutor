@@ -14,12 +14,14 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import {Route, Switch} from 'wouter';
+      import USResources from './client/src/pages/USResources';
+      import USTeams from './client/src/pages/USTeams';
       import USLanding from './client/src/pages/USLanding';
       import USStates from './client/src/pages/USStates';
       import USStatePage from './client/src/pages/USStatePage';
       import USCourses from './client/src/pages/USCourses';
       createRoot(document.getElementById('root')).render(<Switch>
-        <Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
+        <Route path='/' component={USLanding}/><Route path='/us/resources' component={USResources}/><Route path='/us/teams' component={USTeams}/><Route path='/teams' component={USTeams}/><Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
         <Route path='/us/states/:slug' component={USStatePage}/><Route path='/us/courses' component={USCourses}/>
       </Switch>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
@@ -35,11 +37,11 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   css = readFileSync("client/src/index.css", "utf8") + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ headless: true, executablePath: chromium.executablePath(), args: ["--no-sandbox"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(path: string, width: number, check: (page: Page) => Promise<void>) {
+async function fixture(path: string, width: number, check: (page: Page) => Promise<void>, host = "us-alignment.echelon.test") {
   const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
@@ -49,7 +51,7 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
     ? route.fulfill({ contentType: "text/html", body: `<html><head><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>${script}</script></body></html>` })
     : route.abort());
   try {
-    await page.goto(`https://us-alignment.echelon.test${path}`);
+    await page.goto(`https://${host}${path}`);
     await page.locator(".us-page").waitFor();
     await check(page);
     expect(errors).toEqual([]);
@@ -63,7 +65,7 @@ for (const width of [320, 390, 768, 1440]) {
       await fixture(path, width, async page => {
         expect(await page.locator(".echelon-site-header").count()).toBe(1);
         expect(await page.locator("h1").count()).toBe(1);
-        expect(await page.locator(".us-subnav a").allTextContents()).toEqual(["US overview", "Find your state", "Courses"]);
+        expect(await page.locator(".us-subnav a").allTextContents()).toEqual(["US overview", "Find your state", "Courses", "Resources"]);
         expect(await page.locator(".us-hero").evaluate(element => getComputedStyle(element).backgroundColor)).toBe("rgb(234, 242, 254)");
         expect(await page.locator("h1").evaluate(element => getComputedStyle(element).color)).toBe("rgb(0, 0, 0)");
         expect(await page.locator("body").textContent()).not.toContain("398 Questions");
@@ -94,7 +96,7 @@ it("keeps all contextual links aligned with visible finder selections", async ()
     await page.getByRole("combobox", { name: /^Certification stream/ }).selectOption("water-distribution");
     const catalogue = "/us/courses?state=PA&stream=water-distribution";
     expect(await page.locator(".echelon-pricing-link").getAttribute("href")).toBe(`${catalogue}#course-prices`);
-    expect(await page.locator(".us-subnav a").last().getAttribute("href")).toBe(catalogue);
+    expect(await page.locator(".us-subnav a").nth(2).getAttribute("href")).toBe(catalogue);
     expect(await page.getByRole("link", { name: "Find a US course", exact: true }).getAttribute("href")).toBe(catalogue);
     expect(await page.getByRole("link", { name: "Browse all US courses", exact: true }).getAttribute("href")).toBe("/us/courses");
   });
@@ -118,7 +120,7 @@ it("retains the selected stream through state evidence and back to courses", asy
   await fixture("/us?state=TX&stream=wastewater-collection", 390, async page => {
     await page.getByRole("link", { name: "View Texas exam details", exact: true }).click();
     await page.waitForURL("**/us/states/texas?stream=wastewater-collection", { waitUntil: "commit" });
-    await page.locator(".us-subnav a").last().click();
+    await page.locator(".us-subnav a").nth(2).click();
     await page.waitForURL("**/us/courses?state=TX&stream=wastewater-collection", { waitUntil: "commit" });
     expect(await page.getByRole("combobox", { name: /^Certification stream/ }).inputValue()).toBe("wastewater-collection");
     expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=wastewater-collection");
@@ -170,3 +172,27 @@ it("keeps state directory search and empty recovery usable", async () => {
     expect(await page.locator(".us-state-card").count()).toBe(50);
   });
 });
+
+for (const width of [320, 390, 1440]) {
+  it(`keeps EchelonPass root and employer pages regional at ${width}px`, async () => {
+    await fixture("/?state=TX", width, async page => {
+      expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echelonpass.com/");
+      await page.getByRole("combobox", {name: /^State/}).selectOption("PA");
+      expect(new URL(page.url()).pathname).toBe("/");
+      expect(await page.locator('.echelon-brand').getAttribute('href')).toBe('/');
+      expect(await page.locator('.us-footer a', {hasText: 'Canada'}).getAttribute('href')).toBe('https://echeloninstitute.ca/');
+      expect(await page.locator('.echelon-desktop-links a[href="/jobs"]').count()).toBe(0);
+    }, "echelonpass.com");
+    for (const path of ["/us/teams", "/teams"]) await fixture(path, width, async page => {
+      expect(await page.locator('a[href*="/pricing"], a[href*="#course-prices"], a[href*="/us/courses"]').count()).toBe(0);
+      expect(await page.locator('a[href^="mailto:"]').count()).toBeGreaterThan(0);
+      if (width < 1000) await page.getByRole('button', {name:'Open navigation menu'}).click();
+      expect(await page.locator('a[href*="/pricing"], a[href*="#course-prices"], a[href*="/us/courses"]').count()).toBe(0);
+      if (width < 1000) expect(await page.locator('.echelon-mobile-menu a[href="https://echeloninstitute.ca/partnerships"]').count()).toBe(1);
+    }, "echelonpass.com");
+    await fixture("/us/resources", width, async page => {
+      expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://echelonpass.com/us/resources');
+      expect(await page.getByText(/Completion certificates do not mean state CEU approval/).count()).toBe(1);
+    }, "echelonpass.com");
+  }, 30000);
+}

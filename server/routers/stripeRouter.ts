@@ -1,3 +1,4 @@
+import { checkoutOrigin, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
 import { z } from "zod";
@@ -50,10 +51,27 @@ import {
   US_TEAM_COMMERCE_HOLD_MESSAGE,
 } from "../commercialAvailability";
 
+function requestCheckoutOrigin(req: { hostname?: string; headers: { host?: string; origin?: string } }): string {
+  // Use raw Host for authority, not Express hostname (which can prefer forwarded-host).
+  const authority = req.headers.host;
+  let hostname = authority?.toLowerCase().replace(/:443$/, "");
+  if (!ENV.isProduction && authority) {
+    try { hostname = new URL(`http://${authority}`).hostname; } catch { /* Rejected below. */ }
+  }
+  const base = checkoutOrigin(hostname, authority, req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl);
+  if (!base) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
+  return base;
+}
+function assertUSNotEmployerCheckout(req: { headers: { host?: string } }) {
+  if (siteForHostname(req.headers.host?.toLowerCase().replace(/:443$/, ""))?.region === "US") {
+    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
+  }
+}
+
 export const stripeRouter = router({
   createHiringCheckout: publicProcedure
     .input(z.object({ orgId: z.number().int().positive() }).strict())
-    .mutation(async ({ ctx, input }) => createHiringCheckout(ctx, input.orgId)),
+    .mutation(async ({ ctx, input }) => { assertUSNotEmployerCheckout(ctx.req); return createHiringCheckout(ctx, input.orgId); }),
   /**
    * Return the publicly offered CAD catalogue for the Pricing page. US state
    * banks (sold in USD) are deliberately excluded here — they are not part of
@@ -103,10 +121,11 @@ export const stripeRouter = router({
     .mutation(async ({ input, ctx }) => {
       const product = ALL_PRODUCTS.find(p => p.key === input.productKey);
       if (!product) throw new Error("Product not found");
+      const appBaseUrl = requestCheckoutOrigin(ctx.req);
       let referrerProvince: string | undefined;
       try {
         const referrer = ctx.req.headers.referer;
-        const appOrigin = new URL(ENV.appBaseUrl).origin;
+        const appOrigin = appBaseUrl;
         if (referrer && new URL(referrer).origin === appOrigin) {
           referrerProvince = funnelProvince(new URL(referrer).searchParams.get("province"));
         }
@@ -138,8 +157,6 @@ export const stripeRouter = router({
           message: "This course is not currently available for purchase. Join the course launch list and we will notify you when its verified question bank is ready.",
         });
       }
-      const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
-
       const userEmail = ctx.user?.email ?? input.email;
       // Charge currency is governed by the product's native currency (the CAD
       // catalogue stays CAD; US state banks are USD), never by client input.
@@ -441,7 +458,7 @@ export const stripeRouter = router({
       }
       // Managers (email-code session) return to /team; individual subscribers return to /account
       const isManagerSession = Boolean(ctx.studentEmail && !ctx.user);
-      const appBaseUrl = ENV.appBaseUrl.replace(/\/$/, "");
+      const appBaseUrl = requestCheckoutOrigin(ctx.req);
 
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
@@ -602,7 +619,8 @@ export const stripeRouter = router({
         visitorId: z.string().min(16).max(128),
       }).optional(),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertUSNotEmployerCheckout(ctx.req);
       if (!ORGANIZATION_COMMERCE_ENABLED) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",

@@ -23,6 +23,7 @@ import { describe, expect, it } from "vitest";
 /** Every file whose text reaches a buyer on the employer surface. */
 const EMPLOYER_SURFACE_FILES = [
   "client/src/pages/Teams.tsx",
+  "client/src/pages/USTeams.tsx",
   "client/src/components/FlexOrderBuilder.tsx",
   "client/src/pages/OrgDashboard.tsx",
   "client/src/components/RecruitmentPanel.tsx",

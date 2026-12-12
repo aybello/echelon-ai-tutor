@@ -1,3 +1,4 @@
+import { US_DOCUMENTS } from "@shared/sitePolicy";
 import { ArrowRight } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
 import USPageLayout from "@/components/USPageLayout";
@@ -22,11 +23,10 @@ const STUDY_GROUPS = [
 
 export default function USLanding() {
   usePageMeta({
-    title: "US Water Operator Exam Prep | Echelon Institute",
-    description: "Find water and wastewater operator preparation by state and stream. Explore dedicated US Class I courses, shared WPI preparation and independent state practice banks.",
+    ...US_DOCUMENTS.home,
   });
 
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
   const search = useSearch();
   const query = new URLSearchParams(search);
   const stateCode = usStateIdentity(query.get("state"))?.code ?? "";
@@ -37,7 +37,7 @@ export default function USLanding() {
     const selectedStream = key === "stream" ? value : streamKey;
     if (selectedState) next.set("state", selectedState);
     if (selectedStream) next.set("stream", selectedStream);
-    navigate(`/us${next.size ? `?${next}` : ""}`, { replace: true });
+    navigate(`${location === "/" ? "/" : "/us"}${next.size ? `?${next}` : ""}`, { replace: true });
   };
   const state = US_STATE_NAMES.find(item => item.code === stateCode);
   const catalogueHref = (stream: string) => {
@@ -116,7 +116,7 @@ export default function USLanding() {
           </div>
           <aside className="us-team" aria-labelledby="us-team-title">
             <div><h2 id="us-team-title">Training a team?</h2><p>Talk to Echelon about your operators’ training needs.</p></div>
-            <Link className="us-action us-action-secondary" href="/teams">Explore team training <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className="us-action us-action-secondary" href="/us/teams">Explore team training <ArrowRight size={16} aria-hidden="true" /></Link>
           </aside>
         </section>
       </main>

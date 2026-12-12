@@ -1,3 +1,4 @@
+import { siteForHostname } from "../../shared/sitePolicy";
 import { attemptCourseFilter, attemptIdentityFilter, flexActivityFilter } from "../courseActivityScope";
 /**
  * Teams Flex Router — Production-hardened
@@ -286,6 +287,9 @@ export const teamFlexRouter = router({
       overlapAcknowledged: z.boolean().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
+      if (siteForHostname(ctx.req.headers.host?.toLowerCase().replace(/:443$/, ""))?.region === "US") {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
+      }
       if (!ORGANIZATION_COMMERCE_ENABLED) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
