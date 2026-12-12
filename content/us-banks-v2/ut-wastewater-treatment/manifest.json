@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-12-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ut-wastewater-treatment",
+  "state": "UT",
+  "stream": "wastewater-treatment",
+  "label": "Utah Wastewater Treatment Operator, Grades I-IV (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Utah wastewater treatment operator exams (Grades I-IV), aligned to the WPI/ABC Need-to-Know Criteria and the R317-10 framework, plus general domestic wastewater treatment operation. Not an official WPI/ABC or Utah exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "bea21f02e39da97de4ec2f86e486b1c0eca3be8d206b4f9951fb81a168f52d69",
+  "modules": {
+    "Utah wastewater operator certification rules": 36,
+    "Preliminary and primary treatment": 53,
+    "Activated sludge": 78,
+    "Fixed-film: trickling filters and RBCs": 40,
+    "Lagoons and ponds": 37,
+    "Disinfection and dechlorination": 48,
+    "Nutrient removal": 32,
+    "Solids thickening, digestion and dewatering": 52,
+    "Monitoring, process control and NPDES": 39,
+    "Laboratory procedures": 36,
+    "Safety": 27,
+    "Administration and math": 22
+  },
+  "difficulty": {
+    "easy": 124,
+    "medium": 311,
+    "hard": 65
+  },
+  "topics": {
+    "Utah wastewater operator certification rules": 36,
+    "Preliminary and primary treatment": 34,
+    "Activated sludge": 45,
+    "Fixed-film: trickling filters and RBCs": 26,
+    "Lagoons and ponds": 23,
+    "Disinfection and dechlorination": 30,
+    "Nutrient removal": 23,
+    "Solids thickening, digestion and dewatering": 34,
+    "Monitoring, process control and NPDES": 30,
+    "Laboratory procedures": 27,
+    "Safety": 27,
+    "Administration and math": 15,
+    "Preliminary and primary treatment calculations": 19,
+    "Activated sludge calculations": 33,
+    "Fixed-film: trickling filters and RBCs calculations": 14,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 18,
+    "Nutrient removal calculations": 9,
+    "Solids thickening, digestion and dewatering calculations": 18,
+    "Monitoring, process control and NPDES calculations": 9,
+    "Laboratory procedures calculations": 9,
+    "Administration and math calculations": 7
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.29714285714285715,
+      "shortestRate": 0.15428571428571428,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
