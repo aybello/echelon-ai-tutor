@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mn-water-supply",
+  "state": "MN",
+  "stream": "water-treatment",
+  "label": "Minnesota Waterworks Operator (Class A-E, treatment & distribution)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Minnesota waterworks operator certification (MDH Class A-E, combined treatment and distribution) plus general practice. Not an official MDH exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "a420a1edf75f2aa24da87f060ade7569cbf49d85ddc625dea336fc5d0187e246",
+  "modules": {
+    "Minnesota waterworks operator certification rules": 33,
+    "Source water and water quality": 34,
+    "Coagulation, flocculation, sedimentation and filtration": 65,
+    "Disinfection and CT": 59,
+    "Corrosion control, iron, manganese and softening": 47,
+    "Distribution components, mains and storage": 56,
+    "Pumping, pressure and hydraulics": 57,
+    "Cross-connection control": 24,
+    "Chemical feed and process control": 45,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 25,
+    "Safety": 24
+  },
+  "difficulty": {
+    "easy": 120,
+    "medium": 312,
+    "hard": 68
+  },
+  "topics": {
+    "Minnesota waterworks operator certification rules": 33,
+    "Source water and water quality": 29,
+    "Coagulation, flocculation, sedimentation and filtration": 39,
+    "Disinfection and CT": 33,
+    "Corrosion control, iron, manganese and softening": 31,
+    "Distribution components, mains and storage": 35,
+    "Pumping, pressure and hydraulics": 27,
+    "Cross-connection control": 24,
+    "Chemical feed and process control": 24,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 20,
+    "Safety": 24,
+    "Source water and water quality calculations": 5,
+    "Coagulation, flocculation, sedimentation and filtration calculations": 26,
+    "Disinfection and CT calculations": 26,
+    "Corrosion control, iron, manganese and softening calculations": 16,
+    "Distribution components, mains and storage calculations": 21,
+    "Pumping, pressure and hydraulics calculations": 30,
+    "Chemical feed and process control calculations": 21,
+    "Laboratory calculations": 5
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.16857142857142857,
+      "shortestRate": 0.23142857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
