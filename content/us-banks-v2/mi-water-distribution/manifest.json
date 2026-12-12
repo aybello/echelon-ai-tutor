@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "5642bbb5ea3d8d06bd4b5db995ba952896ccc227216ad7c468529458b2f8ac05",
+  "sha256": "d86995753d9ed867e088f43f69bf90df8246715425aa982960e6337edb4f265b",
   "modules": {
     "Michigan drinking water operator certification rules": 38,
     "Distribution system components and hydraulics": 61,
@@ -28,8 +28,8 @@
     "Safety": 28
   },
   "difficulty": {
-    "easy": 94,
-    "medium": 347,
+    "easy": 93,
+    "medium": 348,
     "hard": 59
   },
   "topics": {
@@ -64,7 +64,7 @@
     "answerCues": {
       "conceptualCount": 350,
       "longestRate": 0.09428571428571429,
-      "shortestRate": 0.15142857142857144,
+      "shortestRate": 0.15714285714285714,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
