@@ -66,7 +66,7 @@ describe("US native purchase control", () => {
     finally { await page.close(); }
   });
   it("never renders a buy control for a held bank", async () => {
-    const page = await mount(390, "tx-water-a");
+    const page = await mount(390, "future-us-bank", { products: [{ key: "future-us-bank" }] });
     try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }
   });
 });

@@ -10,8 +10,8 @@ const {preflight,privateDirectory,privateWrite}=production;
 // private primitive. Production has no injected loader, environment test flag,
 // fixture callback, or exported transaction entry point.
 const original=readFileSync(new URL('./all-banks-activation-release.mjs',import.meta.url),'utf8');
-const instrumented=original.replace(/^#!.*\n/,'').replace("'./lib/allBanksActivation.mjs'",JSON.stringify(new URL('./lib/allBanksActivation.mjs',import.meta.url).href)).replace(/^if\(process\.argv\[1\].*$/m,'')+'\nexport {transact as fixtureTransact,commitIntentPath};\n';
-const {fixtureTransact,commitIntentPath}=await import('data:text/javascript;base64,'+Buffer.from(instrumented).toString('base64'));
+const instrumented=original.replace(/^#!.*\n/,'').replace("'./lib/allBanksActivation.mjs'",JSON.stringify(new URL('./lib/allBanksActivation.mjs',import.meta.url).href)).replace(/^if\(process\.argv\[1\].*$/m,'')+'\nexport {transact as fixtureTransact,commitIntentPath,acquireGrantStability};\n';
+const {fixtureTransact,commitIntentPath,acquireGrantStability}=await import('data:text/javascript;base64,'+Buffer.from(instrumented).toString('base64'));
 const targetSha256=digest({host:'offline-only.invalid',port:3306,database:'fixture'});
 function sample() {
   const rows=[1,2].map(questionNum=>Object.fromEntries(COLUMNS.map(k=>[k,k==='bankKey'?'test-bank':k==='questionNum'?questionNum:k==='correctIndex'?0:k==='options'?'["A","B","C","D"]':k==='steps'?null:`value-${k}-${questionNum}`])));
@@ -131,6 +131,34 @@ for(const [name,grants]of Object.entries({
 test('direct global trigger visibility accepts explicit unrelated-schema partial revokes under destination locks',async()=>{
   const db=new FakeDb();db.grants=['GRANT SELECT, INSERT, TRIGGER ON *.* TO `operator`@`%`','REVOKE INSERT, TRIGGER ON "mysql".* FROM "operator"@"%"'];await transact(db);assert(db.committed);
   const grant=db.sql.indexOf('SHOW GRANTS'),trigger=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS')),insert=db.sql.findIndex(s=>s.startsWith('INSERT'));assert(grant>db.sql.indexOf('BEGIN')&&grant<trigger&&trigger<insert);assert(db.sql.slice(0,grant).filter(s=>s.includes('FOR UPDATE')).length>=3);
+});
+function grantFixture(rows=[{account:'operator@localhost',serverUuid:'fixture-server',connectionId:123,triggerPrivilege:'Y'}]) {
+  const events=[];
+  const connection={
+    async execute(sql){events.push(sql);return [sql.includes('FROM mysql.user')?rows:[]];},
+    async query(sql){events.push(sql);return [[]];},
+    async end(){events.push('END');},
+  };
+  return {events,connection,mysql:{async createConnection(options){assert.equal(options.multipleStatements,false);events.push('AUTH');return connection;}}};
+}
+test('global privilege assignment is table READ locked before publisher authentication',async()=>{
+  const fixture=grantFixture(),guard=await acquireGrantStability(fixture.mysql,{});
+  assert.equal(guard.connection,fixture.connection);assert.equal(guard.account,'operator@localhost');assert.equal(guard.serverUuid,'fixture-server');
+  assert.equal(guard.connectionId,123);assert(fixture.events.includes('SET SESSION lock_wait_timeout = 30'));
+  assert(fixture.events.at(-1).includes('FROM mysql.user'));assert(!fixture.events.at(-1).includes('LOCK IN SHARE MODE'));
+  assert(fixture.events.indexOf('LOCK TABLES mysql.user READ')<fixture.events.length-1);assert(!fixture.events.includes('UNLOCK TABLES'));
+  const operation=original.slice(original.indexOf('async function databaseOperation('));
+  assert(operation.indexOf('await acquireGrantStability(mysql,target.options)')<operation.indexOf('connection=await mysql.createConnection('));
+  assert(operation.includes('session[0]?.account===stability.account&&session[0]?.serverUuid===stability.serverUuid'));
+  assert(operation.includes('guardSession[0]?.connectionId===stability.connectionId'));
+});
+for(const [name,rows] of Object.entries({missing:[],noDirectTrigger:[{account:'operator@localhost',serverUuid:'fixture-server',triggerPrivilege:'N'}],ambiguous:[{triggerPrivilege:'Y'},{triggerPrivilege:'Y'}]}))test(`pre-login grant guard rejects ${name} before a stale SHOW GRANTS or filtered trigger zero can authorize writes`,async()=>{
+  const fixture=grantFixture(rows);await assert.rejects(acquireGrantStability(fixture.mysql,{}),/before publisher login/);
+  assert.deepEqual(fixture.events.slice(-2),['UNLOCK TABLES','END']);assert(!fixture.events.some(sql=>sql==='SHOW GRANTS'||sql.startsWith('INSERT')));
+});
+test('privilege table-lock failure aborts and closes the guard rather than falling back to SHOW GRANTS',async()=>{
+  const fixture=grantFixture();fixture.connection.query=async sql=>{fixture.events.push(sql);if(sql==='LOCK TABLES mysql.user READ')throw Error('privilege lock unavailable');return [[]];};
+  await assert.rejects(acquireGrantStability(fixture.mysql,{}),/privilege lock unavailable/);assert.deepEqual(fixture.events.slice(-2),['UNLOCK TABLES','END']);
 });
 test('verified durable receipt binds exact UTC epoch before any COMMIT attempt',async()=>{
   const db=new FakeDb();db.failCommit=true;let verified;

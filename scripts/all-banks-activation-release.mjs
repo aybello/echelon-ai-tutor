@@ -197,6 +197,19 @@ function checkedOutput(out) {
   const realOut=realpathSync(out),realRoot=realpathSync(ROOT);
   assert(realOut!==realRoot&&!realOut.startsWith(realRoot+'/'),'Private artifacts must be outside repository');return out;
 }
+async function acquireGrantStability(mysql,options) {
+  const guard=await mysql.createConnection({...options,timezone:'Z',multipleStatements:false});
+  try {
+    await guard.execute('SET SESSION lock_wait_timeout = 30');
+    // MySQL 8.0.22+ silently makes grant-table FOR SHARE reads nonlocking.
+    // A real table READ lock fences direct global grants and partial-revoke
+    // attributes before writer login, without modifying account permissions.
+    await guard.query('LOCK TABLES mysql.user READ');
+    const [rows]=await guard.execute("SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid, CONNECTION_ID() AS connectionId, Trigger_priv AS triggerPrivilege FROM mysql.user WHERE CONCAT(User,'@',Host)=CURRENT_USER()");
+    assert(rows.length===1&&rows[0].triggerPrivilege==='Y'&&typeof rows[0].account==='string'&&typeof rows[0].serverUuid==='string','Stable direct global TRIGGER privilege is required before publisher login');
+    return {connection:guard,account:rows[0].account,serverUuid:rows[0].serverUuid,connectionId:rows[0].connectionId};
+  } catch(error) {try{await guard.query('UNLOCK TABLES');}finally{await guard.end();}throw error;}
+}
 async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}={}) {
   // No caller-supplied connection, package, target resolver or receipt callback.
   const pkg=loadPackage();out=checkedOutput(out);
@@ -209,9 +222,17 @@ async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}
     prepareIntentDirectory();
   }
   const operation=`${Date.now()}-${process.pid}`;
-  const {default:mysql}=await import('mysql2/promise');const connection=await mysql.createConnection({...target.options,timezone:'Z',multipleStatements:false});
-  let primaryError,result;
+  const {default:mysql}=await import('mysql2/promise');
+  const stability=mode==='publish'?await acquireGrantStability(mysql,target.options):null;
+  let connection,primaryError,result;
   try {
+    connection=await mysql.createConnection({...target.options,timezone:'Z',multipleStatements:false});
+    if(stability){
+      const [session]=await connection.execute('SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid');
+      assert(session[0]?.account===stability.account&&session[0]?.serverUuid===stability.serverUuid,'Publisher account/server differs from privilege stability guard');
+      const [guardSession]=await stability.connection.execute('SELECT CONNECTION_ID() AS connectionId');
+      assert(guardSession[0]?.connectionId===stability.connectionId,'Privilege stability guard was not continuous through publisher authentication');
+    }
     privateWrite(resolve(out,`${operation}-${mode}-prepared.json`),{mode,packageSha256:pkg.packageSha256,targetSha256,identity});
     result=mode==='preflight'?await preflight(connection,pkg):await transact(connection,pkg,{intentFile,targetSha256,beforeCommit:receipt=>privateWrite(resolve(out,`${operation}-${mode}-${receipt.phase}.json`),{...receipt,targetSha256})});
     try {privateWrite(resolve(out,`${operation}-${mode}-receipt.json`),result);}catch(cause){cause.commitOutcome=result.commitOutcome??'read-only';throw cause;}
@@ -220,7 +241,11 @@ async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}
     primaryError=cause;
     console.error(JSON.stringify({error:cause.message,commitOutcome:cause.commitOutcome??'not-attempted',rollbackOutcome:cause.rollbackOutcome,cleanupErrors:cause.cleanupErrors??[],intentFile,recovery:'Do not retry publication. Reconcile source IDs, exact payloads, snapshots and metadata read-only against the fixed commit intent first.'}));
     throw cause;
-  } finally {try {if(primaryError?.discardConnection){if(!primaryError.connectionDestroyed)connection.destroy();}else await connection.end();}catch(cause){if(primaryError)console.error('Connection cleanup:',cause.message);else if(result?.commitOutcome==='acknowledged')console.error('Committed receipt retained; connection cleanup:',cause.message);else throw cause;}}
+  } finally {
+    try {if(connection){if(primaryError?.discardConnection){if(!primaryError.connectionDestroyed)connection.destroy();}else await connection.end();}}
+    catch(cause){if(primaryError)console.error('Connection cleanup:',cause.message);else if(result?.commitOutcome==='acknowledged')console.error('Committed receipt retained; connection cleanup:',cause.message);else throw cause;}
+    finally {if(stability){try{await stability.connection.query('UNLOCK TABLES');}finally{await stability.connection.end();}}}
+  }
 }
 /** Only exported production writer: owns package, target, connection and receipts. */
 export async function publish(options={}) {return databaseOperation('publish',options);}
