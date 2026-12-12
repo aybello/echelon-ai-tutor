@@ -169,3 +169,102 @@ A pump delivers 450 gpm against 200 ft of head. What is the water horsepower?|wh
 A pump delivers 1,500 gpm against 80 ft of head at 70% efficiency. What is the brake horsepower?|bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency)|1500 * 80 / (3960 * 0.70)|hp|2|40.00,46.00,48.00|h
 Flushing a hydrant for 10 minutes at 950 gpm discharges how many gallons?|volume (gal) = rate (gpm) × time (min)|10 * 950|gal|0|9000,10000,8800|e
 How many gallons are in 25 cubic feet?|gallons = cubic feet × 7.48|25 * 7.48|gal|0|175,200,180|e
+
+@Disinfection|CAD1|Chlorine demand, dosage and volume calculations
+A chlorine dose of 3.2 mg/L is fed and the residual after contact is 0.9 mg/L. What is the chlorine demand?|Demand = dose minus residual|3.2-0.9|mg/L|1|4.1,2.8,1.8|m
+A chlorine dose of 5 mg/L is fed and the residual after contact is 1.4 mg/L. What is the chlorine demand?|Demand = dose minus residual|5-1.4|mg/L|1|6.4,4.3,2.9|m
+A chlorine dose of 2.6 mg/L is fed and the residual after contact is 0.6 mg/L. What is the chlorine demand?|Demand = dose minus residual|2.6-0.6|mg/L|1|3.2,2.4,1.6|m
+A chlorine dose of 3.8 mg/L is fed and the residual after contact is 1.1 mg/L. What is the chlorine demand?|Demand = dose minus residual|3.8-1.1|mg/L|1|4.9,3.2,2.2|m
+A chlorine dose of 4.2 mg/L is fed and the residual after contact is 1.5 mg/L. What is the chlorine demand?|Demand = dose minus residual|4.2-1.5|mg/L|1|5.7,3.2,2.2|m
+How many pounds of chlorine dose 0.75 MG of water at 20 mg/L? Use 8.34 lb/gal.|Pounds = mg/L x MG x 8.34|20*0.75*8.34|lb|2|150.12,100.08,187.65|m
+How many pounds of chlorine dose 1.2 MG of water at 15 mg/L? Use 8.34 lb/gal.|Pounds = mg/L x MG x 8.34|15*1.2*8.34|lb|2|180.14,120.1,225.18|m
+How many pounds of chlorine dose 0.4 MG of water at 30 mg/L? Use 8.34 lb/gal.|Pounds = mg/L x MG x 8.34|30*0.4*8.34|lb|2|120.1,80.06,150.12|m
+How many pounds of chlorine dose 2 MG of water at 8 mg/L? Use 8.34 lb/gal.|Pounds = mg/L x MG x 8.34|8*2*8.34|lb|2|160.13,106.75,200.16|m
+A 0.30 MG tank is dosed at 8 mg/L using 12.5% hypochlorite weighing 8.34 lb/gal. How many gallons of solution are needed?|Gallons = pounds needed / (8.34 x strength as decimal)|8*0.30*8.34/(8.34*0.125)|gal|2|23.04,15.36,28.8|m
+A 0.15 MG tank is dosed at 12 mg/L using 10% hypochlorite weighing 8.34 lb/gal. How many gallons of solution are needed?|Gallons = pounds needed / (8.34 x strength as decimal)|12*0.15*8.34/(8.34*0.10)|gal|2|21.6,14.4,27|m
+A well is dosed at 50 mg/L to disinfect and the residual after 24 hours is 32 mg/L. What is the chlorine demand?|Demand = dose minus residual|50-32|mg/L|0|82,22,14|m
+
+@Water Quality and water source|CAD1|Well depth, flushing velocity and flushing volume
+A well is 120 ft deep and the static water level is 35 ft below grade. What is the depth of water standing in the well?|Water depth = total depth minus depth to water|120-35|ft|0|155,102,68|m
+A well is 200 ft deep and the static water level is 60 ft below grade. What is the depth of water standing in the well?|Water depth = total depth minus depth to water|200-60|ft|0|260,168,112|m
+A well is 95 ft deep and the static water level is 35 ft below grade. What is the depth of water standing in the well?|Water depth = total depth minus depth to water|95-35|ft|0|130,72,48|m
+How many gallons of water stand in a 8-inch diameter well casing holding 90 ft of water? Use 0.0408 x diameter squared x height (inches, feet).|Gallons = 0.0408 x d^2 x h|0.0408*8*8*90|gal|1|282,188,352.5|m
+How many gallons of water stand in a 6-inch diameter well casing holding 120 ft of water? Use 0.0408 x diameter squared x height (inches, feet).|Gallons = 0.0408 x d^2 x h|0.0408*6*6*120|gal|1|211.5,141,264.4|m
+Water flows at 500 gpm through a 8-inch main. What is the velocity? Use velocity = 0.408 x gpm / diameter squared (inches).|Velocity = 0.408 x gpm / d^2|0.408*500/(8*8)|ft/s|2|3.82,2.55,4.78|m
+Water flows at 350 gpm through a 6-inch main. What is the velocity? Use velocity = 0.408 x gpm / diameter squared (inches).|Velocity = 0.408 x gpm / d^2|0.408*350/(6*6)|ft/s|2|4.76,3.17,5.95|m
+
+@Distribution system design and hydraulics|CAD1|Pressure and feet of head
+What pressure, in psi, is produced by 60 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|60*0.433|psi|2|31.18,20.78,38.97|m
+What pressure, in psi, is produced by 75 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|75*0.433|psi|2|38.97,25.98,48.71|m
+What pressure, in psi, is produced by 110 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|110*0.433|psi|2|57.16,38.1,71.45|m
+What pressure, in psi, is produced by 130 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|130*0.433|psi|2|67.55,45.03,84.44|m
+What pressure, in psi, is produced by 45 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|45*0.433|psi|2|23.38,15.59,29.23|m
+What pressure, in psi, is produced by 52 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|52*0.433|psi|2|27.02,18.01,33.77|m
+What pressure, in psi, is produced by 88 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|88*0.433|psi|2|45.72,30.48,57.16|m
+What pressure, in psi, is produced by 150 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|150*0.433|psi|2|77.94,51.96,97.43|m
+What pressure, in psi, is produced by 95 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|95*0.433|psi|2|49.36,32.91,61.7|m
+What pressure, in psi, is produced by 38 ft of water head? Use 0.433 psi per foot.|Pressure = head x 0.433|38*0.433|psi|2|19.74,13.16,24.68|m
+How many feet of head produce 40 psi? Use 2.31 ft per psi.|Head = psi x 2.31|40*2.31|ft|2|110.88,73.92,138.6|m
+How many feet of head produce 65 psi? Use 2.31 ft per psi.|Head = psi x 2.31|65*2.31|ft|2|180.18,120.12,225.23|m
+How many feet of head produce 80 psi? Use 2.31 ft per psi.|Head = psi x 2.31|80*2.31|ft|2|221.76,147.84,277.2|m
+How many feet of head produce 25 psi? Use 2.31 ft per psi.|Head = psi x 2.31|25*2.31|ft|2|69.3,46.2,86.63|m
+How many feet of head produce 100 psi? Use 2.31 ft per psi.|Head = psi x 2.31|100*2.31|ft|2|277.2,184.8,346.5|m
+
+@Distribution system design and hydraulics|CAD1|Pipe and tank volume
+How many gallons are in 500 ft of 8-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*8*8*500|gal|1|1566.7,1044.5,1958.4|m
+How many gallons are in 300 ft of 12-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*12*12*300|gal|1|2115.1,1410,2643.8|m
+How many gallons are in 800 ft of 6-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*6*6*800|gal|1|1410,940,1762.6|m
+How many gallons are in 250 ft of 10-inch pipe? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*10*10*250|gal|1|1224,816,1530|m
+A cylindrical tank is 20 ft in diameter and 16 ft of water deep. How many gallons does it hold? Use 0.785 x diameter squared x depth x 7.48 (feet).|Gallons = 0.785 x d^2 x depth x 7.48|0.785*20*20*16*7.48|gal|0|45095,30064,56369|m
+A cylindrical tank is 30 ft in diameter and 24 ft of water deep. How many gallons does it hold? Use 0.785 x diameter squared x depth x 7.48 (feet).|Gallons = 0.785 x d^2 x depth x 7.48|0.785*30*30*24*7.48|gal|0|152197,101465,190246|m
+
+@Distribution system design and hydraulics|CAD1|Area, velocity and flow rate
+Water moves at 3 ft/s in a 1.0 ft diameter pipe. What is the flow in cubic feet per second? Use 0.785 x diameter squared x velocity (feet).|Q = 0.785 x d^2 x velocity|0.785*1.0*1.0*3|cfs|2|2.83,1.88,3.53|m
+Water moves at 4 ft/s in a 1.5 ft diameter pipe. What is the flow in cubic feet per second? Use 0.785 x diameter squared x velocity (feet).|Q = 0.785 x d^2 x velocity|0.785*1.5*1.5*4|cfs|2|8.48,5.65,10.6|m
+A pipe carries 2.5 cfs. What is the flow in gallons per minute? Use 448.8 gpm per cfs.|gpm = cfs x 448.8|2.5*448.8|gpm|0|1346,898,1683|m
+
+@Distribution system design and hydraulics|CAD1|Pressure zones and head
+A tank water surface is 180 ft above a service connection. What static pressure, in psi, does it provide? Use 0.433 psi per foot.|Pressure = elevation difference x 0.433|180*0.433|psi|1|93.5,62.4,116.9|m
+A service is 220 ft below the tank water surface. What static pressure, in psi, is available? Use 0.433 psi per foot.|Pressure = elevation difference x 0.433|220*0.433|psi|1|114.3,76.2,142.9|m
+A pressure gauge reads 72 psi at a hydrant. How many feet of head does that represent? Use 2.31 ft per psi.|Head = psi x 2.31|72*2.31|ft|1|199.6,133.1,249.5|m
+
+@Water mains and piping|CAD1|Trench volume
+A trench is 3 ft wide, 5 ft deep and 40 ft long. How many cubic yards of soil are excavated? Use width x depth x length / 27.|Cubic yards = (w x d x L) / 27|3*5*40/27|cu yd|2|26.67,17.78,33.33|m
+A trench is 4 ft wide, 6 ft deep and 50 ft long. How many cubic yards of soil are excavated? Use width x depth x length / 27.|Cubic yards = (w x d x L) / 27|4*6*50/27|cu yd|2|53.33,35.56,66.67|m
+A trench is 2.5 ft wide, 4 ft deep and 60 ft long. How many cubic yards of soil are excavated? Use width x depth x length / 27.|Cubic yards = (w x d x L) / 27|2.5*4*60/27|cu yd|2|26.67,17.78,33.33|m
+
+@Water mains and piping|CAD1|Pipe run volume
+A 400 ft run of 6-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*6*6*400|gal|1|705,470,881.3|m
+A 600 ft run of 8-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*8*8*600|gal|1|1880.1,1253.4,2350.1|m
+A 200 ft run of 12-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*12*12*200|gal|1|1410,940,1762.6|m
+A 350 ft run of 10-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*10*10*350|gal|1|1713.6,1142.4,2142|m
+A 500 ft run of 4-inch main is filled for disinfection. How many gallons does it hold? Use 0.0408 x diameter squared x length (inches, feet).|Gallons = 0.0408 x d^2 x L|0.0408*4*4*500|gal|1|391.7,261.1,489.6|m
+
+@Water mains and piping|CAD1|Flushing volumes and unit conversions
+A main is flushed at 850 gpm for 15 minutes. How many gallons are discharged?|Volume = rate x time|850*15|gal|0|865,15300,10200|m
+A main is flushed at 1200 gpm for 10 minutes. How many gallons are discharged?|Volume = rate x time|1200*10|gal|0|1210,14400,9600|m
+A main is flushed at 600 gpm for 20 minutes. How many gallons are discharged?|Volume = rate x time|600*20|gal|0|620,14400,9600|m
+How many gallons are in 60 cubic feet of water? Use 7.48 gallons per cubic foot.|Gallons = cubic feet x 7.48|60*7.48|gal|1|538.6,359,673.2|m
+How many cubic feet are in 1,000 gallons? Use 7.48 gallons per cubic foot.|Cubic feet = gallons / 7.48|1000/7.48|cu ft|1|160.4,107,200.5|m
+A flush discharges 18,000 gallons. How many cubic feet is that? Use 7.48 gallons per cubic foot.|Cubic feet = gallons / 7.48|18000/7.48|cu ft|0|2888,1925,3610|m
+Convert 2.5 MGD to gallons per minute. Use 1,000,000 gallons per MG and 1,440 minutes per day.|gpm = MGD x 1,000,000 / 1,440|2.5*1000000/1440|gpm|0|2083,1389,2604|m
+
+@Equipment operation, maintenance and inspections|CAD1|Chemical feeder dosage from graduated cylinder readings
+A metering pump draws 240 mL from a graduated cylinder in 6 minutes. What is the feed rate?|Feed rate = volume / time|240 / 6|mL/min|0|234,48,32|m
+A metering pump draws 180 mL from a graduated cylinder in 4 minutes. What is the feed rate?|Feed rate = volume / time|180 / 4|mL/min|0|176,54,36|m
+A metering pump draws 300 mL from a graduated cylinder in 5 minutes. What is the feed rate?|Feed rate = volume / time|300 / 5|mL/min|0|295,72,48|m
+A metering pump draws 120 mL from a graduated cylinder in 3 minutes. What is the feed rate?|Feed rate = volume / time|120 / 3|mL/min|0|117,48,32|m
+
+@Equipment operation, maintenance and inspections|CAD1|Hydrant flushing flow and volume
+A hydrant flows 1000 gpm for 12 minutes. How many gallons are discharged?|Volume = rate x time|1000*12|gal|0|1012,14400,9600|m
+A hydrant flows 900 gpm for 8 minutes. How many gallons are discharged?|Volume = rate x time|900*8|gal|0|908,8640,5760|m
+A hydrant flows 1100 gpm for 15 minutes. How many gallons are discharged?|Volume = rate x time|1100*15|gal|0|1115,19800,13200|m
+A hydrant flows 750 gpm for 20 minutes. How many gallons are discharged?|Volume = rate x time|750*20|gal|0|770,18000,12000|m
+
+@Equipment operation, maintenance and inspections|CAD1|Meter conversions and well drawdown
+A well static level is 60 ft and the pumping level is 95 ft. What is the drawdown?|Drawdown = pumping level minus static level|95-60|ft|0|155,42,28|m
+A well static level is 42 ft and the pumping level is 78 ft. What is the drawdown?|Drawdown = pumping level minus static level|78-42|ft|0|120,43,29|m
+A well produces 300 gpm with 25 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield / drawdown|300/25|gpm/ft|1|14.4,9.6,18|m
+A well produces 450 gpm with 30 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield / drawdown|450/30|gpm/ft|1|18,12,22.5|m
+A pump delivers 600 gpm against 150 ft of head. What is the water horsepower? Use gpm x head / 3960.|whp = gpm x head / 3960|600*150/3960|hp|2|27.27,18.18,34.09|m
+A pump delivers 800 gpm against 120 ft of head at 75% efficiency. What is the brake horsepower? Use gpm x head / (3960 x efficiency).|bhp = gpm x head / (3960 x efficiency)|800*120/(3960*0.75)|hp|2|38.79,25.86,48.48|m
