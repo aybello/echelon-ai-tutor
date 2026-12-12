@@ -7,3 +7,9 @@ Keep inactive and identity-held banks unavailable. Freeze this commercial releas
 US employer purchases are a separate fulfilment path. Do not enable a payment path that cannot deliver course assignments. Do not divert employers to individual plans. Complete the individual sales batch first; report any remaining employer implementation explicitly.
 
 Release requires two fresh gpt-6.2-astra Max reviews with distinct checklists on the exact final candidate, a manual trace of every affected database write path, isolated deterministic tests and browser checks, exact-head Quality and Privacy, merged-source verification, a checkpoint, publication, and actual serving/behaviour checks on root and www. No production purchase, customer-record test writes or email submission. Preserve PR333 separately.
+
+## Public training walkthroughs
+
+Father approved adding the finished Peel drinking-water and wastewater videos to the existing website showcase. Replace the older Arthur P. Kennedy video with the approved 197.22-second edition. Add the 178-second Peel wastewater walkthrough. Keep R.C. Harris and the dewatering centrifuge on Partnerships. Feature the two new Peel videos on the homepage and retain the existing employer contact path.
+
+Public video frames, titles, captions, posters, file names and copy must use Echelon branding only. Do not disclose the production model, provider, reasoning setting or private review process. Keep production provenance outside the public application. Use durable managed public storage, native user-controlled playback, no autoplay, no automatic full-video download, optional English captions, and the existing educational/not-endorsed notice. Preserve course discovery, individual and employer journeys, all prices, checkout, entitlements and production records. The separate visual-design review is advice only, not approval for a site redesign.

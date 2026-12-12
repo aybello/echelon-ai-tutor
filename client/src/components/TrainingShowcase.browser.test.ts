@@ -32,7 +32,7 @@ for (const width of [320, 390, 1440]) {
       : route.abort());
     await page.goto("https://training-showcase.echelon.test/");
     await page.waitForSelector(".training-showcase video");
-    expect(await page.locator(".training-showcase video").count()).toBe(3);
+    expect(await page.locator(".training-showcase video").count()).toBe(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     const dimensions = await page.locator(".training-showcase video").evaluateAll(videos => videos.map(element => {
       const video = element as HTMLVideoElement, rect = video.getBoundingClientRect();
@@ -49,7 +49,7 @@ for (const width of [320, 390, 1440]) {
       videos[1].dispatchEvent(new Event("play"));
       return paused;
     });
-    expect(pauseResult).toEqual([2, 3]);
+    expect(pauseResult).toEqual([2, 3, 4]);
     await page.locator(".training-showcase video").first().dispatchEvent("error");
     await page.getByRole("link", { name: "Open video: R.C. Harris Water Treatment Plant", exact: true }).waitFor();
     expect(await page.getByRole("status").textContent()).toContain("could not be loaded");
@@ -60,3 +60,20 @@ for (const width of [320, 390, 1440]) {
     await context.close();
   }, 30000);
 }
+
+it("features only the two Peel walkthroughs on the compact homepage showcase", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  const page = await context.newPage();
+  await context.route("**/*", route => route.request().resourceType() === "document"
+    ? route.fulfill({ contentType: "text/html", body: `<html><head><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>${script}</script></body></html>` })
+    : route.abort());
+  await page.goto("https://training-showcase.echelon.test/?compact");
+  await page.waitForSelector(".training-showcase video");
+  expect(await page.locator(".training-showcase video").count()).toBe(2);
+  expect(await page.locator(".training-showcase h3").allTextContents()).toEqual([
+    "Arthur P. Kennedy Water Treatment Plant", "Peel Region Wastewater Treatment",
+  ]);
+  expect(await page.getByRole("link", { name: "Talk about your plant or equipment", exact: true }).getAttribute("href")).toBe("/partnerships#contact");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await context.close();
+}, 30000);
