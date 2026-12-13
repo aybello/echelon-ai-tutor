@@ -1,6 +1,6 @@
 # California Collection System Maintenance, Grade 1 (CWEA): 750-question review
 
-750 original practice questions: 525 conceptual and 225 calculations, in US customary units, following the six domains of the CWEA CSM Grade 1 outline (operations and maintenance 28%, tools and equipment 20%, mapping 5%, safety and regulations 26%, administration 11%, math 10%). The additions keep those domain proportions and are grounded in the CWEA CSM Grade 1 candidate handbook (v2025.01) and EPA CMOM collection-system guidance. More questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
+500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the six domains of the CWEA CSM Grade 1 outline (operations and maintenance 28%, tools and equipment 20%, mapping 5%, safety and regulations 26%, administration 11%, math 10%). The first 250 were written to that outline's weights; a fifth batch of 45 was added after the bank was compared with the official Grade 1 exam content outline (handbook v2025.01) and found to be missing several sub-domains. More questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -4554,2280 +4554,2280 @@ A worker is unsure whether a task is safe to do alone. Best step?
 
 Checking with the supervisor first settles whether the task is safe and how it should be done before it begins.
 
-### 351: Cleaning methods (medium)
+### 351: Permit-required confined space entry (medium)
 
-What does high-velocity water (hydro) jetting do in a sewer line?
+Before a crew enters a manhole, the air is checked with a meter. Which condition is tested first in the sequence?
 
-- **A.** Pumps air to dry out the pipe in that setting for the system
-- **B.** Adds chlorine to the flow
-- **C.** Paints the pipe
-- **D.** Uses pressurized water to scour and flush debris downstream
+- **A.** Hydrogen sulfide
+- **B.** Explosive gas
+- **C.** Carbon monoxide
+- **D.** Oxygen content
 
-**Answer: D. Uses pressurized water to scour and flush debris downstream**
+**Answer: D. Oxygen content**
 
-A jetter uses high-pressure water through a nozzle to cut and flush grease, debris and roots toward a manhole.
+A confined-space atmosphere is checked for oxygen first, then flammable gas, then toxic gases, because the sensors and the hazards they protect against depend on that order.
 
-### 352: Cleaning methods (medium)
+### 352: Permit-required confined space entry (medium)
 
-Why is debris flushed toward a manhole during cleaning?
+A manhole atmosphere reads 18.0 percent oxygen. What does this reading mean for the planned entry?
 
-- **A.** To raise the system pressure in that setting for the system
-- **B.** To color the water
-- **C.** So it can be removed rather than left in the line
-- **D.** To add chlorine
+- **A.** The space holds a safe level of oxygen to enter
+- **B.** The reading sits inside the safe entry band
+- **C.** The space is oxygen deficient and unsafe to enter
+- **D.** The space is oxygen enriched and unsafe to enter
 
-**Answer: C. So it can be removed rather than left in the line**
+**Answer: C. The space is oxygen deficient and unsafe to enter**
 
-Cleaning moves material to a manhole where a vactor or bucket removes it instead of pushing it downstream.
+Oxygen below 19.5 percent is oxygen deficient, an immediately dangerous condition that bars entry until the space is ventilated and retested.
 
-### 353: Cleaning methods (medium)
+### 353: Permit-required confined space entry (medium)
 
-What is balling used for in sewer cleaning?
+A meter shows the flammable gas reading at 12 percent of the lower explosive limit in a manhole. What should the crew do?
 
-- **A.** Measuring the pipe slope in that setting for the system
-- **B.** Disinfecting the line
-- **C.** A spinning ball that forces a scouring flow past it
-- **D.** Painting the invert
+- **A.** Enter promptly because the level is acceptable
+- **B.** Record the value and begin the entry as planned
+- **C.** Hold off entry and ventilate until the reading drops
+- **D.** Raise the meter alarm set point and proceed
 
-**Answer: C. A spinning ball that forces a scouring flow past it**
+**Answer: C. Hold off entry and ventilate until the reading drops**
 
-A cleaning ball partially blocks flow so water jets around it at high velocity, scouring the pipe wall.
+A flammable reading at or above 10 percent of the LEL is treated as an entry hazard, so the crew ventilates and retests before anyone goes in.
 
-### 354: Cleaning methods (medium)
+### 354: Permit-required confined space entry (easy)
 
-Why schedule cleaning of known problem segments more often?
+For safe entry the oxygen level should fall inside which range?
 
-- **A.** To raise the system pressure in that setting for the system
-- **B.** They build grease or roots faster and can back up
-- **C.** They carry the most flow
-- **D.** To color the pipe
+- **A.** About 24 to 30 percent
+- **B.** About 19.5 to 23.5 percent
+- **C.** About 10 to 15 percent
+- **D.** About 5 to 9 percent
 
-**Answer: B. They build grease or roots faster and can back up**
+**Answer: B. About 19.5 to 23.5 percent**
 
-Segments prone to grease, roots or sags are cleaned on a shorter cycle to prevent stoppages and overflows.
+The accepted safe oxygen band for entry runs from 19.5 to 23.5 percent; readings outside it signal deficiency or enrichment.
 
-### 355: Cleaning methods (medium)
+### 355: Permit-required confined space entry (medium)
 
-What should a crew do with material vacuumed from a manhole?
+A manhole is classed as a permit-required confined space mainly because it can contain what?
 
-- **A.** Add it to a creek
-- **B.** Return it to the sewer downstream in that setting
-- **C.** Leave it on the street
-- **D.** Dispose of it properly as collected debris
+- **A.** A wider selection of buried pipe materials
+- **B.** A larger working crew than a pipe trench needs
+- **C.** More costly equipment than a roadside vault
+- **D.** A dangerous atmosphere that may form inside it
 
-**Answer: D. Dispose of it properly as collected debris**
+**Answer: D. A dangerous atmosphere that may form inside it**
 
-Vacuumed grit and debris are hauled and disposed of properly, not returned to the sewer or left on site.
+Manholes are permit-required because they can hold or develop a hazardous atmosphere, chiefly hydrogen sulfide and oxygen deficiency.
 
-### 356: Cleaning methods (medium)
+### 356: Permit-required confined space entry (medium)
 
-Why control jetting pressure and nozzle choice?
+During an entry the attendant at the surface has which core duty?
 
-- **A.** To clean effectively without damaging the pipe
-- **B.** To raise the system pressure in that setting for the system
-- **C.** To color the water
-- **D.** To add chlorine
+- **A.** Monitor the entrant and call for rescue if needed
+- **B.** Complete the written entry permit for the job
+- **C.** Log the equipment serial numbers in use
+- **D.** Drive the combination truck to the next site
 
-**Answer: A. To clean effectively without damaging the pipe**
+**Answer: A. Monitor the entrant and call for rescue if needed**
 
-Matching pressure and nozzle to the pipe cleans debris while avoiding damage to the pipe or joints.
+The attendant stays outside, keeps watch on the entrant, maintains contact, and summons trained rescue, and does not enter to attempt a rescue alone.
 
-### 357: Gravity flow basics (easy)
+### 357: Permit-required confined space entry (medium)
 
-What makes wastewater move in a gravity sewer?
+Continuous atmospheric monitoring is kept running during an entry for what reason?
 
-- **A.** The downhill slope of the pipe
-- **B.** A pump at every manhole
-- **C.** Added chlorine
-- **D.** Air pressure in the pipe in that setting
+- **A.** Conditions in the space can change while work goes on
+- **B.** The permit form asks for a second reading
+- **C.** The entrant prefers the sound of the alarm
+- **D.** The meter battery lasts longer when it runs
 
-**Answer: A. The downhill slope of the pipe**
+**Answer: A. Conditions in the space can change while work goes on**
 
-Gravity sewers flow because the pipe is laid on a downward slope from upstream to downstream.
+Gas levels can shift during work as sediment is disturbed or flow changes, so monitoring continues throughout rather than being a one-time check.
 
-### 358: Gravity flow basics (medium)
+### 358: Permit-required confined space entry (hard)
 
-Why are gravity sewers designed to flow partly full?
+Hydrogen sulfide in a sewer atmosphere is dangerous partly because at higher levels it does what to a worker's sense of smell?
 
-- **A.** To keep the pipe fully charged in that setting for the system
-- **B.** To color the flow
-- **C.** To allow air space for ventilation and peak flow
-- **D.** To raise the pressure
+- **A.** Sharpens the odor so it is easier to detect
+- **B.** Leaves the odor unchanged at any level
+- **C.** Deadens the sense of smell so the warning odor fades
+- **D.** Turns the odor sweet instead of rotten
 
-**Answer: C. To allow air space for ventilation and peak flow**
+**Answer: C. Deadens the sense of smell so the warning odor fades**
 
-Partly full flow provides headspace for ventilation of sewer gases and capacity for peak flows.
+At higher concentrations hydrogen sulfide quickly fatigues the sense of smell, so a worker can no longer rely on odor as a warning.
 
-### 359: Gravity flow basics (medium)
+### 359: Permit-required confined space entry (medium)
 
-What does the invert of a sewer pipe refer to?
+A crew plans to ventilate a manhole before entry. What is the purpose of the blower and ducting?
 
-- **A.** The manhole cover
-- **B.** The lowest inside surface of the pipe
-- **C.** The pump impeller
-- **D.** The top inside surface of the pipe in that setting
+- **A.** Dry the manhole walls before inspection
+- **B.** Move fresh air through the space to clear gases
+- **C.** Raise the pressure inside the sewer line
+- **D.** Cool the pipe so the flow slows down
 
-**Answer: B. The lowest inside surface of the pipe**
+**Answer: B. Move fresh air through the space to clear gases**
 
-The invert is the bottom inside of the pipe; invert elevations set the slope between structures.
+Forced-air ventilation pushes fresh air into the space and displaces accumulated hazardous gases so the atmosphere can reach a safe level.
 
-### 360: Gravity flow basics (medium)
+### 360: Permit-required confined space entry (medium)
 
-Why can too little slope cause problems in a gravity sewer?
+A retrieval harness and lifeline are staged at a manhole entry chiefly to allow what?
 
-- **A.** It adds chlorine
-- **B.** It raises the pressure in that setting for the system
-- **C.** It cools the pipe
-- **D.** Low velocity lets solids settle and deposit
+- **A.** A second worker to enter at the same time
+- **B.** Faster lowering of tools into the space
+- **C.** The attendant to leave the opening briefly
+- **D.** Non-entry rescue of a downed worker from above
 
-**Answer: D. Low velocity lets solids settle and deposit**
+**Answer: D. Non-entry rescue of a downed worker from above**
 
-Insufficient slope gives low velocity, so solids settle out and can build up to a stoppage.
+A harness and lifeline let rescuers lift a disabled entrant out from the surface, avoiding a dangerous entry by would-be rescuers.
 
-### 361: Gravity flow basics (medium)
+### 361: Traffic control and work-zone safety (medium)
 
-What is the cleansing velocity goal in gravity sewers meant to do?
+A crew sets up to open a manhole in a traffic lane. What should be placed first as vehicles approach the site?
 
-- **A.** Color the flow
-- **B.** Keep solids moving so they do not settle
-- **C.** Keep the pipe pressurized in that setting
-- **D.** Raise the system pressure
+- **A.** The truck parked across the open lane
+- **B.** Advance warning signs ahead of the work area
+- **C.** The crew's tools beside the open manhole
+- **D.** A worker to wave drivers through by hand
 
-**Answer: B. Keep solids moving so they do not settle**
+**Answer: B. Advance warning signs ahead of the work area**
 
-A target scouring velocity (often around 2 ft/s) keeps solids in suspension so they do not deposit.
+Advance warning signs come first so drivers are alerted before they reach the taper and work zone, giving them time to slow and merge.
 
-### 362: Manholes and structures (easy)
+### 362: Traffic control and work-zone safety (medium)
 
-What is the main purpose of a manhole in a collection system?
+Traffic cones in a work zone are arranged in a taper mainly to do what?
 
-- **A.** Provide access for inspection and maintenance
-- **B.** Store sludge
-- **C.** Pump the wastewater uphill in that setting for the system
-- **D.** Add chlorine to the flow
+- **A.** Guide drivers gradually out of the closed lane
+- **B.** Reserve parking for the service truck
+- **C.** Show where the crew takes its breaks
+- **D.** Mark the exact center of the roadway
 
-**Answer: A. Provide access for inspection and maintenance**
+**Answer: A. Guide drivers gradually out of the closed lane**
 
-Manholes give access for cleaning, inspection and monitoring at junctions, changes in direction and grade.
+A cone taper channels traffic smoothly out of the closed lane before the work area rather than forcing an abrupt lane change at the site.
 
-### 363: Manholes and structures (medium)
+### 363: Traffic control and work-zone safety (medium)
 
-Where are manholes typically located?
+A night job in a street needs the work zone made visible. Which measure helps most?
 
-- **A.** Only at customer homes
-- **B.** Only at the treatment plant in that setting for the system at the site
-- **C.** At junctions, changes in grade or direction, and intervals
-- **D.** Randomly in fields
+- **A.** A louder backup alarm on the truck
+- **B.** Brighter paint on the service truck
+- **C.** Reflective signs, cones and worker vests
+- **D.** A larger crew standing in the lane
 
-**Answer: C. At junctions, changes in grade or direction, and intervals**
+**Answer: C. Reflective signs, cones and worker vests**
 
-Manholes are placed at pipe junctions, size or grade changes, direction changes and regular spacing.
+Retroreflective devices and high-visibility apparel make the zone and workers visible to drivers in low light, the main night-work concern.
 
-### 364: Manholes and structures (medium)
+### 364: Sanitary sewer overflow response and reporting (hard)
 
-What problem does a manhole with heavy inflow during rain indicate?
+A crew finds raw sewage overflowing a manhole and running toward a storm drain. What is the first field priority?
 
-- **A.** A warmer pipe
-- **B.** A rise in system pressure in that setting for the system
-- **C.** Excellent watertightness
-- **D.** Infiltration or inflow entering the structure
+- **A.** Fill out the overflow report form on site
+- **B.** Measure the exact pipe slope at the site
+- **C.** Photograph the manhole for the work record
+- **D.** Stop or contain the flow before it reaches the drain
 
-**Answer: D. Infiltration or inflow entering the structure**
+**Answer: D. Stop or contain the flow before it reaches the drain**
 
-Water pouring in during rain points to inflow through the cover or infiltration through walls and joints.
+The first priority is to stop or contain the spill and keep it out of surface water and storm drains; documentation and repair follow once the release is controlled.
 
-### 365: Manholes and structures (medium)
+### 365: Sanitary sewer overflow response and reporting (hard)
 
-Why inspect manhole frames and covers?
+A sanitary sewer overflow has reached a creek. Under the statewide sewer order, who must be notified within two hours?
 
-- **A.** Damaged frames admit inflow and are a hazard
-- **B.** To raise the system pressure in that setting for the system
-- **C.** To color the ring
-- **D.** To add chlorine
+- **A.** The State Office of Emergency Services
+- **B.** The pipe manufacturer's representative
+- **C.** The equipment rental company
+- **D.** The nearest downstream water utility only
 
-**Answer: A. Damaged frames admit inflow and are a hazard**
+**Answer: A. The State Office of Emergency Services**
 
-Loose or broken frames and covers let in inflow and create traffic and fall hazards needing repair.
+California's statewide general order for sanitary sewer systems requires notifying the Office of Emergency Services within two hours for a Category 1 overflow that reaches surface water.
 
-### 366: Manholes and structures (medium)
+### 366: Sanitary sewer overflow response and reporting (medium)
 
-What is a drop manhole used for?
+Spill volume and the affected area are documented after an overflow mainly to support what?
 
-- **A.** To pump wastewater in that setting for the system at the site
-- **B.** To store debris
-- **C.** To bring a high incoming line down to the outgoing invert
-- **D.** To add chlorine
+- **A.** Setting the crew's overtime rate
+- **B.** Billing the customer for the cleanup
+- **C.** Required overflow reporting and follow-up
+- **D.** Choosing paint for the manhole lid
 
-**Answer: C. To bring a high incoming line down to the outgoing invert**
+**Answer: C. Required overflow reporting and follow-up**
 
-A drop connection lets a higher sewer discharge down to a lower outgoing pipe without excessive turbulence.
+Recording volume, duration and area is part of the regulatory overflow report and guides the cleanup and corrective-action follow-up.
 
-### 367: Pipe materials, joints and common defects (medium)
+### 367: Sanitary sewer overflow response and reporting (medium)
 
-What is a common cause of pipe joint leakage in older sewers?
+Sanitary sewer overflows in California are reported to the state through which system?
 
-- **A.** New pipe coating
-- **B.** Deteriorated or offset joints and failed gaskets
-- **C.** High system pressure
-- **D.** Freshly installed gaskets in that setting for the system
+- **A.** A phone call to the pipe supplier
+- **B.** The online CIWQS reporting database
+- **C.** A note kept in the crew truck
+- **D.** A printed form mailed each year
 
-**Answer: B. Deteriorated or offset joints and failed gaskets**
+**Answer: B. The online CIWQS reporting database**
 
-Aged joints offset, crack or lose gasket integrity, admitting infiltration or leaking exfiltration.
+Operators enter overflow events into the state's online CIWQS system, which tracks spill reports statewide under the sewer order.
 
-### 368: Pipe materials, joints and common defects (medium)
+### 368: Sanitary sewer overflow response and reporting (medium)
 
-Why is vitrified clay pipe resistant to many sewer conditions?
+After containment of a spill, recovered sewage is best handled how?
 
-- **A.** It adds chlorine
-- **B.** It raises system pressure
-- **C.** It flexes more than any plastic in that setting for the system
-- **D.** It resists corrosion from sewer gases and chemicals
+- **A.** Left in the gutter to evaporate
+- **B.** Poured into the nearest storm drain
+- **C.** Spread on the ground to dry out
+- **D.** Returned to the sewer system for treatment
 
-**Answer: D. It resists corrosion from sewer gases and chemicals**
+**Answer: D. Returned to the sewer system for treatment**
 
-VCP resists the acids formed from sewer gas and many chemicals, though it is brittle and can crack.
+Recovered sewage is pumped back into the sanitary sewer so it reaches treatment, rather than being released to the ground or storm drains.
 
-### 369: Pipe materials, joints and common defects (medium)
+### 369: Sanitary sewer overflow response and reporting (medium)
 
-What defect does a sag (belly) in a sewer cause?
+A utility's written plan for operating and maintaining its collection system to reduce overflows is called what?
 
-- **A.** A rise in system pressure
-- **B.** A warmer pipe
-- **C.** Faster flow through the segment in that setting for the system
-- **D.** Standing water and solids deposition at the low point
+- **A.** A single pipe repair order
+- **B.** A customer billing schedule
+- **C.** A monthly equipment inventory
+- **D.** A sewer system management plan
 
-**Answer: D. Standing water and solids deposition at the low point**
+**Answer: D. A sewer system management plan**
 
-A sag holds water and collects solids and grease, leading to recurring stoppages at that point.
+The sewer system management plan sets out how the agency operates, maintains and improves the system to minimize overflows, as the statewide order requires.
 
-### 370: Pipe materials, joints and common defects (hard)
+### 370: Sanitary sewer overflow response and reporting (medium)
 
-What is crown corrosion in a concrete sewer caused by?
+Which recurring field activity most directly lowers the risk of sanitary sewer overflows?
 
-- **A.** Fresh concrete curing in that setting for the system
-- **B.** Acid formed from hydrogen sulfide at the pipe crown
-- **C.** Added chlorine
-- **D.** High system pressure
+- **A.** Repainting manhole covers each year
+- **B.** Scheduled cleaning of known trouble lines
+- **C.** Filing maps in a new cabinet
+- **D.** Rotating the crew's truck assignments
 
-**Answer: B. Acid formed from hydrogen sulfide at the pipe crown**
+**Answer: B. Scheduled cleaning of known trouble lines**
 
-Sulfide gas oxidizes to sulfuric acid on moist pipe crowns, corroding concrete over time (the crown).
+Routine, scheduled cleaning of grease- and root-prone lines removes blockages before they cause backups and overflows, the core of overflow prevention.
 
-### 371: Pipe materials, joints and common defects (medium)
+### 371: Lockout, atmosphere and chemical hazards (medium)
 
-Why are offset joints a concern during a CCTV inspection?
+Before servicing a wet-well pump, a worker locks and tags the disconnect. What hazard does this guard against?
 
-- **A.** They can catch debris and admit infiltration
-- **B.** They raise the pressure in that setting for the system
-- **C.** They color the pipe
-- **D.** They speed up the flow
+- **A.** Unexpected startup of the pump during work
+- **B.** Corrosion of the pump casing over time
+- **C.** A rise in the sewage odor at the site
+- **D.** A drop in the wet-well water level
 
-**Answer: A. They can catch debris and admit infiltration**
+**Answer: A. Unexpected startup of the pump during work**
 
-Offset joints snag debris and open paths for infiltration, so they are logged for repair planning.
+Lockout/tagout keeps the pump from being energized unexpectedly while a worker is servicing it, preventing crushing and entanglement injuries.
 
-### 372: Mechanical cleaning equipment in gravity lines (medium)
+### 372: Lockout, atmosphere and chemical hazards (medium)
 
-What does a rodding machine do in a sewer line?
+A worker will handle a root-control or degreasing chemical in the field. Which document gives its hazards and first aid?
 
-- **A.** Add chlorine
-- **B.** Pump the line dry in that setting for the system at the site
-- **C.** Drive a rotating rod with a tool to clear blockages
-- **D.** Paint the invert
+- **A.** The system map legend
+- **B.** The pipe material specification
+- **C.** The safety data sheet for the product
+- **D.** The monthly cleaning schedule
 
-**Answer: C. Drive a rotating rod with a tool to clear blockages**
+**Answer: C. The safety data sheet for the product**
 
-A rodder pushes a continuous or sectional rod with cutters or augers to break up roots and blockages.
+The safety data sheet lists a product's hazards, protective equipment and first-aid steps, and must be available where the chemical is used.
 
-### 373: Mechanical cleaning equipment in gravity lines (medium)
+### 373: Selecting a cleaning method for field conditions (hard)
 
-What is a bucket machine used for?
+A gravity main backs up repeatedly and cleaning always pulls out heavy grease. Which program best addresses the cause?
 
-- **A.** Pull a bucket through to remove heavy debris and grit
-- **B.** Paint the pipe
-- **C.** Measure the slope
-- **D.** Add chlorine to the flow in that setting for the system
+- **A.** A source-control effort aimed at grease dischargers
+- **B.** A repaint of the upstream manhole rims
+- **C.** A change in the crew's shift start time
+- **D.** A switch to larger manhole covers on the line
 
-**Answer: A. Pull a bucket through to remove heavy debris and grit**
+**Answer: A. A source-control effort aimed at grease dischargers**
 
-Bucket machines drag a bucket between manholes to remove heavy sand, grit and debris from large lines.
+Repeated grease blockages point to grease entering from dischargers, so a fats-oils-grease source-control program addresses the cause while scheduled cleaning manages symptoms.
 
-### 374: Mechanical cleaning equipment in gravity lines (medium)
+### 374: Selecting a cleaning method for field conditions (medium)
 
-Why match the cutter size to the pipe diameter?
+A line shows fine sand and grit settled along the invert on camera. Which cleaning approach fits best?
 
-- **A.** To raise the system pressure in that setting
-- **B.** To color the tool
-- **C.** To clear the line without damaging the pipe
-- **D.** To add chlorine
+- **A.** A root saw run on flexible rods
+- **B.** A smoke test of the service laterals
+- **C.** A high-velocity jetter to flush grit downstream
+- **D.** A chemical foam applied to the pipe wall
 
-**Answer: C. To clear the line without damaging the pipe**
+**Answer: C. A high-velocity jetter to flush grit downstream**
 
-An oversized or undersized cutter can damage the pipe or leave debris, so it is matched to the line.
+Settled grit and sand respond to high-velocity water from a jetter, which scours the invert and carries the debris to a downstream manhole for removal.
 
-### 375: Principles of root control (medium)
+### 375: Selecting a cleaning method for field conditions (medium)
 
-What is a principle of root control in sewers?
+Heavy fine roots fill the joints of a clay line. Which combination is most suitable?
 
-- **A.** Raise the system pressure
-- **B.** Remove roots and limit regrowth near joints and cracks
-- **C.** Add nutrients to feed the roots in that setting for the system
-- **D.** Color the roots
+- **A.** A smoke test run to find where the roots enter
+- **B.** Mechanical root cutting followed by a jetter flush
+- **C.** A balling run passed through with no cutting head
+- **D.** A dye trace run from one manhole to the next
 
-**Answer: B. Remove roots and limit regrowth near joints and cracks**
+**Answer: B. Mechanical root cutting followed by a jetter flush**
 
-Roots enter at joints and cracks seeking water; control removes them and discourages regrowth.
+Fine root masses in joints are first cut mechanically, then the debris is flushed out with a jetter, a standard sequence for root-choked clay pipe.
 
-### 376: Principles of root control (medium)
+### 376: Selecting a cleaning method for field conditions (medium)
 
-Why do roots commonly enter at pipe joints?
+A crew must clear a soft blockage in a small-diameter lateral with limited access. Which tool is the common first choice?
 
-- **A.** Joints are the strongest part
-- **B.** Joints carry the highest pressure in that setting
-- **C.** Joints are painted
-- **D.** Joints offer moisture and small openings
+- **A.** A large combination vacuum and jetter truck
+- **B.** A balling run pushed through at high volume
+- **C.** A float-mounted camera raft for viewing
+- **D.** A powered rodder with a cutting or auger head
 
-**Answer: D. Joints offer moisture and small openings**
+**Answer: D. A powered rodder with a cutting or auger head**
 
-Roots seek moisture and nutrients and intrude through the small gaps at joints and cracks.
+A powered rodder threads flexible rods with a head into tight laterals to break and clear soft blockages where a large truck has no access.
 
-### 377: Principles of root control (medium)
+### 377: Selecting a cleaning method for field conditions (medium)
 
-What tool is often used to cut roots in a sewer?
+Jetting is chosen over rodding for a long, larger main mainly because jetting does what better?
 
-- **A.** A manhole cover
-- **B.** A paint brush
-- **C.** A pressure gauge in that setting for the system
-- **D.** A rotating root cutter on a rodder or jetter
+- **A.** Fits through smaller cleanouts and bends
+- **B.** Avoids the use of any nozzle head
+- **C.** Needs less water supply on the truck
+- **D.** Scours the full pipe wall and flushes debris out
 
-**Answer: D. A rotating root cutter on a rodder or jetter**
+**Answer: D. Scours the full pipe wall and flushes debris out**
 
-Powered root cutters on rodding or jetting equipment shear roots from the pipe wall.
+A jetter's high-velocity streams scour the whole wall and carry debris downstream over long runs, where rodding mainly cuts a path along the invert.
 
-### 378: Roots, grease, FOG and overflow awareness (easy)
+### 378: CCTV inspection and defect assessment (hard)
 
-What does FOG stand for in collection-system maintenance?
+A CCTV survey shows the crown of a concrete pipe eaten away with aggregate exposed. What does this most likely indicate?
 
-- **A.** Fine organic grit
-- **B.** Ferric oxide gas
-- **C.** Fats, oils and grease
-- **D.** Flow of groundwater in that setting
+- **A.** Normal wear from routine jetting runs
+- **B.** Mineral scale building on the pipe wall
+- **C.** Hydrogen sulfide corrosion above the flow line
+- **D.** A manufacturing flaw in the original pipe
 
-**Answer: C. Fats, oils and grease**
+**Answer: C. Hydrogen sulfide corrosion above the flow line**
 
-FOG is fats, oils and grease that congeal in sewers and cause blockages and overflows.
+Crown corrosion with exposed aggregate is the signature of hydrogen sulfide attack, where sulfide converts to acid on the pipe above the water line.
 
-### 379: Roots, grease, FOG and overflow awareness (medium)
+### 379: CCTV inspection and defect assessment (medium)
 
-Why is grease a major cause of sewer blockages?
+On a camera inspection, a standardized defect coding method is used mainly to do what?
 
-- **A.** It colors the pipe
-- **B.** It congeals and narrows the pipe, trapping debris
-- **C.** It raises the system pressure
-- **D.** It dissolves and flushes away easily in that setting
+- **A.** Remove the need to clean the line beforehand
+- **B.** Record pipe conditions in a consistent, comparable way
+- **C.** Cut the water the survey run uses by a third
+- **D.** Move the crawler through the pipe far more quickly
 
-**Answer: B. It congeals and narrows the pipe, trapping debris**
+**Answer: B. Record pipe conditions in a consistent, comparable way**
 
-Cooled grease solidifies on pipe walls, restricting flow and catching other solids until a stoppage forms.
+A standardized defect-coding system records observed conditions consistently so inspections can be compared over time and used to rank repairs.
 
-### 380: Roots, grease, FOG and overflow awareness (medium)
+### 380: CCTV inspection and defect assessment (medium)
 
-What program helps reduce FOG at the source?
+A camera run is scheduled after a line is cleaned rather than before. Why?
 
-- **A.** A grease control program with interceptors at food businesses
-- **B.** Adding more water to the sewer in that setting for the system at the site
-- **C.** Raising the system pressure
-- **D.** Painting pipes
+- **A.** A clean pipe lets the camera see the true wall condition
+- **B.** A dirty pipe helps the crawler move along faster
+- **C.** Cleaning first can damage the camera lens head
+- **D.** The system map is updated right after cleaning
 
-**Answer: A. A grease control program with interceptors at food businesses**
+**Answer: A. A clean pipe lets the camera see the true wall condition**
 
-Source control (grease interceptors, inspections, education at food service) reduces FOG entering the system.
+Cleaning first clears grease and debris so the camera shows the actual pipe wall and defects, not material that will be removed anyway.
 
-### 381: Roots, grease, FOG and overflow awareness (medium)
+### 381: CCTV inspection and defect assessment (medium)
 
-What does a sanitary sewer overflow (SSO) mean?
+A CCTV survey finds a lateral pipe protruding into the main. What problem does this create?
 
-- **A.** A painted outfall
-- **B.** Normal treated effluent discharge in that setting for the system
-- **C.** A planned reservoir release
-- **D.** An unpermitted release of sewage from the collection system
+- **A.** It seals the joint against groundwater
+- **B.** It raises the water pressure inside the main line
+- **C.** It improves the flow across the pipe joint there
+- **D.** It snags debris and starts blockages at that point
 
-**Answer: D. An unpermitted release of sewage from the collection system**
+**Answer: D. It snags debris and starts blockages at that point**
 
-An SSO is a release of raw or partly treated sewage from the collection system before the treatment plant.
+A protruding lateral tap catches grease, rags and debris passing in the flow, making it a frequent blockage starting point that often needs trimming.
 
-### 382: Roots, grease, FOG and overflow awareness (medium)
+### 382: Infiltration, inflow and flow behavior (hard)
 
-What commonly triggers a dry-weather SSO?
+Flows in a sewer basin spike sharply during and just after rainstorms. What is the most likely cause?
 
-- **A.** A blockage from grease, roots or debris
-- **B.** Fresh pipe coating
-- **C.** A planned bypass
-- **D.** Heavy rainfall only in that setting for the system
+- **A.** Inflow and infiltration entering the pipes
+- **B.** Colder water moving more slowly
+- **C.** Grease narrowing the pipe during rain
+- **D.** A sudden rise in customer water use
 
-**Answer: A. A blockage from grease, roots or debris**
+**Answer: A. Inflow and infiltration entering the pipes**
 
-Dry-weather overflows usually stem from blockages (FOG, roots, debris) or structural or equipment failures.
+Sharp wet-weather flow increases point to rainwater entering through inflow sources and infiltration at defects, not to normal sanitary use.
 
-### 383: Spills and emergency response (medium)
+### 383: Infiltration, inflow and flow behavior (medium)
 
-What is the first priority at an active sewer spill?
+A manhole shows a clear water stream entering through a wall crack during dry weather. What is this?
 
-- **A.** Raise the system pressure
-- **B.** Finish the paperwork first in that setting for the system
-- **C.** Stop or contain the spill and protect public health
-- **D.** Repaint the manhole
+- **A.** Inflow from a roof downspout
+- **B.** Normal sanitary flow from a home
+- **C.** Groundwater infiltration into the sewer
+- **D.** Grease washing off the pipe wall
 
-**Answer: C. Stop or contain the spill and protect public health**
+**Answer: C. Groundwater infiltration into the sewer**
 
-Response first works to stop/contain the overflow, protect people and keep sewage from waterways.
+Clear water entering through a crack in dry weather is groundwater infiltration, which adds flow the system must carry and treat needlessly.
 
-### 384: Spills and emergency response (medium)
+### 384: Infiltration, inflow and flow behavior (medium)
 
-Why keep spill sewage out of storm drains and creeks?
+Reducing infiltration and inflow in a basin mainly helps the system how?
 
-- **A.** They warm the water
-- **B.** They lead to waterways and cause pollution
-- **C.** They add chlorine
-- **D.** They raise the system pressure in that setting
+- **A.** Shortens the system map legend
+- **B.** Frees pipe and plant capacity for sanitary flow
+- **C.** Increases the grease load on the line
+- **D.** Raises the sewage temperature in winter
 
-**Answer: B. They lead to waterways and cause pollution**
+**Answer: B. Frees pipe and plant capacity for sanitary flow**
 
-Storm drains discharge to creeks and the ocean, so spills are contained and recovered before reaching them.
+Cutting infiltration and inflow removes clear water from the pipes, freeing hydraulic capacity and reducing wet-weather overflows and treatment load.
 
-### 385: Spills and emergency response (medium)
+### 385: Infiltration, inflow and flow behavior (medium)
 
-Why is a spill volume estimated and documented?
+An upstream manhole is nearly full while the next one downstream runs low. What does this pattern indicate?
 
-- **A.** For required reporting and corrective follow-up
-- **B.** To color the report
-- **C.** To raise the pressure in that setting for the system
-- **D.** To bill the customer
+- **A.** A blockage in the reach between the two manholes
+- **B.** Normal flow for that hour of the day
+- **C.** A slow leak in the upstream manhole wall
+- **D.** A pump running too fast at the downstream site
 
-**Answer: A. For required reporting and corrective follow-up**
+**Answer: A. A blockage in the reach between the two manholes**
 
-Estimating and recording spill volume supports regulatory reporting (for example to the state) and follow-up.
+Sewage backing up at the upstream manhole while the downstream one stays low means flow is obstructed in the pipe segment between them.
 
-### 386: Spills and emergency response (medium)
+### 386: Lift stations and wet wells (hard)
 
-After containing a spill, what cleanup step protects the public?
+A wet-well pump short-cycles, starting and stopping every minute or two. What is a likely cause?
 
-- **A.** Raise the system pressure in that setting for the system
-- **B.** Recover sewage and disinfect or clean the affected area
-- **C.** Repaint the curb
-- **D.** Leave the area to dry
+- **A.** The wet well is far too large for the inflow
+- **B.** The start and stop float settings are set too close
+- **C.** The incoming flow has dropped to almost zero
+- **D.** The force main runs much too long for the pump
 
-**Answer: B. Recover sewage and disinfect or clean the affected area**
+**Answer: B. The start and stop float settings are set too close**
 
-Crews recover spilled sewage and clean/disinfect the area, posting warnings where needed to protect the public.
+Floats set with too little spacing give a small working volume, so the pump cycles rapidly; widening the on/off levels lengthens each cycle and protects the motor.
 
-### 387: Spills and emergency response (medium)
+### 387: Lift stations and wet wells (hard)
 
-What is the purpose of a spill (SSO) response plan?
+A lift station alarms on high wet-well level while flow keeps arriving. What is the first thing to check?
 
-- **A.** To paint manholes
-- **B.** To raise the pressure
-- **C.** To set the sewer rate in that setting for the system at the site
-- **D.** To guide fast, consistent action to stop and report spills
+- **A.** The spelling on the station nameplate
+- **B.** The age of the station's steel access ladder
+- **C.** The paint condition on the station control panel
+- **D.** Whether the pumps are running and discharging
 
-**Answer: D. To guide fast, consistent action to stop and report spills**
+**Answer: D. Whether the pumps are running and discharging**
 
-An SSO response plan defines roles, steps, containment, cleanup and reporting for quick, consistent action.
+A high-level alarm with incoming flow points to pumps not moving water, so the operator first confirms whether the pumps are running and actually discharging.
 
-### 388: Infiltration and inflow awareness (medium)
+### 388: Lift stations and wet wells (medium)
+
+Grease and rags accumulate in a wet well and foul the pump intakes. Which practice helps most?
+
+- **A.** Raising the high-level alarm set point
+- **B.** Leaving the access hatch open for air
+- **C.** Routine wet-well cleaning on a set schedule
+- **D.** Running the pumps at a slower speed
+
+**Answer: C. Routine wet-well cleaning on a set schedule**
+
+Scheduled wet-well cleaning removes the floating grease mat and settled rags before they reach the pumps and cause clogging or impeller wear.
+
+### 389: Lift stations and wet wells (medium)
+
+A standby pump is tested at a lift station periodically for what reason?
+
+- **A.** To confirm it will run when the duty pump fails
+- **B.** To warm the wet well before storms
+- **C.** To use up the fuel in the station tank
+- **D.** To reset the station flow meter
+
+**Answer: A. To confirm it will run when the duty pump fails**
+
+Rotating and testing the standby pump confirms it starts and pumps when needed, so a duty-pump failure does not cause a backup or overflow.
+
+### 390: Manholes and structures (medium)
+
+A manhole base has a flat floor with no shaped channel. What problem is likely over time?
+
+- **A.** The frame rises above the pavement
+- **B.** Solids settle and build up at the base
+- **C.** Flow speeds up through the manhole
+- **D.** The pipe joints seal themselves
+
+**Answer: B. Solids settle and build up at the base**
+
+A smooth benched channel guides flow across the base; a flat unshaped floor lets solids settle and accumulate, seeding odors and blockages.
+
+### 391: Manholes and structures (medium)
+
+Rainwater runs into the pick holes of a manhole cover sitting in a low spot. What concern does this raise?
+
+- **A.** Lower odor levels inside the structure below
+- **B.** Stronger joints in the pipe beneath it
+- **C.** Faster sewage flow passing through the manhole
+- **D.** Stormwater inflow entering the sewer at that lid
+
+**Answer: D. Stormwater inflow entering the sewer at that lid**
+
+A cover in a low area with open pick holes lets surface water pour into the sewer, a direct inflow source that adds wet-weather flow.
+
+### 392: Manholes and structures (medium)
+
+A manhole cover in a street is found rocking under traffic. What is the best response?
+
+- **A.** Leave it since passing traffic reseats it
+- **B.** Paint the cover with a brighter safety color
+- **C.** Report it for repair to stop the hazard and noise
+- **D.** Add grease under the cover seating rim
+
+**Answer: C. Report it for repair to stop the hazard and noise**
+
+A rocking cover is a hazard to traffic and the frame and should be reported for reseating or repair; it will worsen and can injure or damage vehicles.
+
+### 393: Jetter and nozzle selection (medium)
+
+A crew needs to flush grit downstream in a 10-inch main. Which nozzle style fits this job?
+
+- **A.** A spray tip meant for surface washing
+- **B.** A nozzle with only forward-facing water jets
+- **C.** A plain capped end with no jet ports
+- **D.** A nozzle with rear jets to scour and carry debris
+
+**Answer: D. A nozzle with rear jets to scour and carry debris**
+
+Rear-facing jets drive the nozzle up the pipe and scour the walls, then the backwash carries loosened grit down to the manhole for removal.
+
+### 394: Jetter and nozzle selection (hard)
+
+A jetter hose under pressure suddenly whips at the manhole. Why is this a serious hazard?
+
+- **A.** The hose wastes a small amount of water per run
+- **B.** The pressure gauge reads slightly high
+- **C.** High-pressure water and the hose can injure a worker
+- **D.** The reel turns a few degrees too far
+
+**Answer: C. High-pressure water and the hose can injure a worker**
+
+A charged jetter hose stores energy; if it escapes the pipe it can lash and the high-pressure stream can cut skin, so hands stay clear and the reel is controlled.
+
+### 395: Jetter and nozzle selection (medium)
+
+A jetter's water tank runs low partway through a long cleaning run. What is the correct response?
+
+- **A.** Lower the hose reel speed and go on
+- **B.** Stop and refill before continuing the run
+- **C.** Raise the pump pressure to finish faster
+- **D.** Switch to a larger nozzle immediately
+
+**Answer: B. Stop and refill before continuing the run**
+
+Running the pump with an empty tank can damage it and leaves the nozzle without flushing water, so the crew stops and refills before continuing.
+
+### 396: Jetter and nozzle selection (easy)
+
+Which truck carries both a high-pressure jetter and a vacuum to remove debris?
+
+- **A.** A combination sewer cleaning truck
+- **B.** A standard flatbed utility truck
+- **C.** A closed cargo van
+- **D.** A single-axle dump truck
+
+**Answer: A. A combination sewer cleaning truck**
+
+A combination truck pairs a high-pressure water jetter with a vacuum system, so one unit can both loosen material and recover it from the manhole.
+
+### 397: Jetter and nozzle selection (medium)
+
+A rodding machine drives what through a sewer line to clear a blockage?
+
+- **A.** A soft rubber cleaning ball on a rope
+- **B.** A smoke generator and fan
+- **C.** A floating camera on a raft
+- **D.** Jointed rods fitted with a cutting head
+
+**Answer: D. Jointed rods fitted with a cutting head**
+
+A continuous or sectional rodder pushes jointed steel rods with a blade or auger head through the line to cut roots and break up soft blockages.
+
+### 398: Jetter and nozzle selection (medium)
+
+A portable gas detector is bump-tested before a shift mainly to confirm what?
+
+- **A.** The unit is the newest model available
+- **B.** The battery will last the whole month
+- **C.** The sensors respond to gas and the alarms work
+- **D.** The case color matches the crew truck
+
+**Answer: C. The sensors respond to gas and the alarms work**
+
+A bump test exposes the detector to a known gas to verify the sensors react and the alarms sound before the meter is trusted for an entry.
+
+### 399: Jetter and nozzle selection (hard)
+
+A bypass pump is set up to carry flow around a main under repair. What must the crew confirm first?
+
+- **A.** The pump and piping can handle the peak flow
+- **B.** The repair will finish within one hour
+- **C.** The pump motor is the quietest model
+- **D.** The pump is painted the agency color
+
+**Answer: A. The pump and piping can handle the peak flow**
+
+A bypass must be sized for the peak flow it will carry, or sewage will back up or overflow during the repair, so capacity is confirmed before diverting flow.
+
+### 400: Jetter and nozzle selection (medium)
+
+A root-cutting head keeps stalling in a line full of heavy roots. What is a reasonable adjustment?
+
+- **A.** Remove the cutting head and use a ball
+- **B.** Make several passes, taking smaller cuts each time
+- **C.** Raise the water temperature in the supply tank
+- **D.** Force the head harder in one long push
+
+**Answer: B. Make several passes, taking smaller cuts each time**
+
+Heavy roots are cleared in stages with lighter cuts on repeated passes, which keeps the head from stalling or binding and protects the equipment.
+
+### 401: Jetter and nozzle selection (medium)
+
+A sectional rodder is chosen over a continuous rodder for a job mainly because it offers what?
+
+- **A.** A built-in camera for viewing
+- **B.** A larger onboard water tank on the truck
+- **C.** A faster rod speed on every run
+- **D.** Easier transport and setup in tight spots
+
+**Answer: D. Easier transport and setup in tight spots**
+
+Sectional rodders break into segments that are easier to carry and set up in tight or hard-to-reach locations, where a continuous reel is awkward.
+
+### 402: Jetter and nozzle selection (medium)
+
+A grease-cutting nozzle is run slowly back through a fouled line for what reason?
+
+- **A.** To shear the grease off the wall as it withdraws
+- **B.** To cool the pump on the truck
+- **C.** To fill the whole line with water for a test
+- **D.** To mark the line for the map crew
+
+**Answer: A. To shear the grease off the wall as it withdraws**
+
+Drawing the nozzle back slowly lets the jets shear the grease mat from the pipe wall and flush it toward the manhole as the hose is retrieved.
+
+### 403: Equipment care and rigging (medium)
+
+A hoist lifts a submersible pump from a wet well while a worker guides it. Why do rigging and signals matter?
+
+- **A.** The pump runs quieter after a lift
+- **B.** The hoist uses less power that way
+- **C.** A swinging or dropped load can injure the crew
+- **D.** The wet well drains faster during the lift
+
+**Answer: C. A swinging or dropped load can injure the crew**
+
+A heavy suspended pump can swing, slip or drop; proper rigging and clear hand signals keep the load controlled and the crew clear of the hazard.
+
+### 404: Equipment care and rigging (hard)
+
+A gas detector alarms during an entry and the reading climbs. What should the entrant do?
+
+- **A.** Cover the sensor and keep working
+- **B.** Exit the space at once and stay out until it clears
+- **C.** Finish the current task first, then climb out
+- **D.** Lower the alarm set point and stay
+
+**Answer: B. Exit the space at once and stay out until it clears**
+
+A rising alarm signals a worsening atmosphere, so the entrant leaves immediately; work resumes only after ventilation brings readings back to safe levels.
+
+### 405: Reading system maps in the field (medium)
+
+A crew must locate a manhole that the map shows under a repaved street. Which map detail helps most?
+
+- **A.** Measured ties from fixed landmarks nearby
+- **B.** The north arrow drawn on the sheet
+- **C.** The title block date in the corner
+- **D.** The color chosen for the line symbol
+
+**Answer: A. Measured ties from fixed landmarks nearby**
+
+Measured distances from permanent features such as curbs or buildings let the crew find a buried structure when surface marks are gone.
+
+### 406: Reading system maps in the field (medium)
+
+A field manhole has more incoming pipes than the system map shows. What is the correct action?
+
+- **A.** Ignore the extra pipes and close out the job quietly
+- **B.** Record the field condition and flag the map for update
+- **C.** Erase the pipes from the printed sheet
+- **D.** Assume the extra pipes are abandoned
+
+**Answer: B. Record the field condition and flag the map for update**
+
+The field is the true condition, so the crew records what is found and flags the map for correction so records match reality.
+
+### 407: Reading system maps in the field (medium)
+
+A map note reads 8 VCP 300 LF beside a line. What does this most likely describe?
+
+- **A.** An 8-unit vacuum pump rated at 300 LF
+- **B.** An 8-day repair log filed under 300
+- **C.** An 8-foot valve chamber placed at 300 ft
+- **D.** An 8-inch vitrified clay pipe, 300 feet long
+
+**Answer: D. An 8-inch vitrified clay pipe, 300 feet long**
+
+On collection maps this shorthand gives the pipe size, material and length: an 8-inch vitrified clay pipe running 300 linear feet.
+
+### 408: Reading system maps in the field (medium)
+
+A map scale reads 1 inch equals 100 feet. A line measures 4 inches on the sheet. About how long is it?
+
+- **A.** About 104 feet on the ground
+- **B.** About 25 feet on the ground
+- **C.** About 400 feet on the ground
+- **D.** About 40 feet on the ground
+
+**Answer: C. About 400 feet on the ground**
+
+At a scale of 1 inch to 100 feet, 4 inches on the map represents 4 times 100, or about 400 feet in the field.
+
+### 409: Reading system maps in the field (easy)
+
+Arrows drawn along sewer lines on a map usually show what?
+
+- **A.** The order the pipes were installed
+- **B.** The direction the sewage flows in the pipe
+- **C.** The year each segment was cleaned
+- **D.** The side the crew should park on
+
+**Answer: B. The direction the sewage flows in the pipe**
+
+Flow-direction arrows tell the crew which way gravity carries the sewage, which is needed to trace a blockage upstream to its source.
+
+### 410: Reading system maps in the field (medium)
+
+To trace a reported blockage toward its source, the crew moves along the line in which direction?
+
+- **A.** Toward the largest pipe shown
+- **B.** Downstream, with the flow arrows
+- **C.** Toward the newest pipe segment
+- **D.** Upstream, against the flow arrows
+
+**Answer: D. Upstream, against the flow arrows**
+
+A blockage is found by working upstream from where backup appears, moving against the flow arrows toward the obstruction and its source.
+
+### 411: Reading system maps in the field (medium)
+
+Rim and invert elevations are shown at a manhole on the map mainly to give what?
+
+- **A.** The structure depth and the pipe slope
+- **B.** The paint color used on the lid
+- **C.** The crew assigned to that area
+- **D.** The billing zone for the parcel
+
+**Answer: A. The structure depth and the pipe slope**
+
+Rim minus invert gives the manhole depth, and inverts at successive manholes give the pipe slope, both needed for repair and cleaning planning.
+
+### 412: Reading system maps in the field (medium)
+
+An as-built drawing differs from the original design plan because it shows what?
+
+- **A.** The agency's annual budget totals
+- **B.** A list of future projects only
+- **C.** How the system was actually built in the field
+- **D.** A rough sketch drawn up before the design work
+
+**Answer: C. How the system was actually built in the field**
+
+As-built records capture the system as actually constructed, including field changes, so crews work from real conditions rather than the design intent.
+
+### 413: Reading system maps in the field (medium)
+
+A GIS layer of the collection system is most useful to a crew because it does what?
+
+- **A.** Sets the price of each repair job
+- **B.** Stores the crew's yearly vacation calendar dates
+- **C.** Ties pipe and manhole data to mapped locations
+- **D.** Prints the agency payroll each week
+
+**Answer: C. Ties pipe and manhole data to mapped locations**
+
+A geographic information system links asset data such as size, material and repair history to mapped locations, speeding field work and planning.
+
+### 414: Reading system maps in the field (medium)
+
+Two sewer lines cross on a map but no manhole is shown at the crossing. What does this most likely mean?
+
+- **A.** The pipes are at different depths and do not connect
+- **B.** The map has an error at that point
+- **C.** The pipes join through a hidden fitting right there
+- **D.** One pipe was abandoned in place
+
+**Answer: A. The pipes are at different depths and do not connect**
+
+Crossing lines with no structure usually means one pipe passes over or under the other at a different elevation with no connection between them.
+
+### 415: Reading system maps in the field (medium)
+
+A benchmark elevation is referenced on a map so that depths and slopes can be what?
+
+- **A.** Billed directly to the nearest listed customer
+- **B.** Measured from a common fixed reference point
+- **C.** Painted on each manhole cover
+- **D.** Guessed from the pipe color
+
+**Answer: B. Measured from a common fixed reference point**
+
+A benchmark is a known fixed elevation; tying inverts and rims to it lets depths and slopes across the system share one consistent reference.
+
+### 416: Reading system maps in the field (medium)
+
+A line on the map is labeled as a force main. How does it differ from a gravity sewer?
+
+- **A.** It runs during the daytime working hours
+- **B.** It is exempt from routine cleaning or inspection
+- **C.** It is sized far larger than any other pipe here
+- **D.** It carries flow under pump pressure, not by gravity
+
+**Answer: D. It carries flow under pump pressure, not by gravity**
+
+A force main carries sewage under pressure from a pump station, unlike a gravity sewer that relies on slope, so it is handled and cleaned differently.
+
+### 417: Records, work orders and reporting (medium)
+
+A crew finishes cleaning a reach but leaves the footage cleaned off the record. What is the likely effect?
+
+- **A.** The flow in the line speeds up
+- **B.** The maintenance history for that line is incomplete
+- **C.** The pipe slope changes on the map
+- **D.** The next crew is wrongly billed for the work done
+
+**Answer: B. The maintenance history for that line is incomplete**
+
+Missing footage leaves the line's cleaning history incomplete, so planners cannot judge frequency or spot a line that needs more frequent service.
+
+### 418: Records, work orders and reporting (medium)
+
+A crew member remembers the next day that a defect was left out of yesterday's log. What is the proper action?
+
+- **A.** Add a dated correction noting the missed defect
+- **B.** Rewrite the log to hide the gap
+- **C.** Tell no one and move to the next job
+- **D.** Leave it out since the job is already closed
+
+**Answer: A. Add a dated correction noting the missed defect**
+
+An accurate record is corrected with a dated entry noting what was missed, preserving the original and keeping the maintenance history truthful.
+
+### 419: Records, work orders and reporting (medium)
+
+Why are labor-hours recorded against each work order?
+
+- **A.** To decide the map's scale
+- **B.** To choose the manhole lid color
+- **C.** To track cost and plan crew workload
+- **D.** To set the pipe's flow velocity
+
+**Answer: C. To track cost and plan crew workload**
+
+Recording labor-hours ties effort to each job, supporting cost tracking, budgeting and realistic scheduling of the crew's workload.
+
+### 420: Records, work orders and reporting (medium)
+
+A supervisor directs a step be done, but a coworker suggests skipping it to save time. What is the best course?
+
+- **A.** Leave the job until the next shift
+- **B.** Do half of the step and record it as fully done
+- **C.** Skip the step as the coworker suggests
+- **D.** Follow the supervisor's direction and do the step
+
+**Answer: D. Follow the supervisor's direction and do the step**
+
+The crew follows the supervisor's direction and completes the step; skipping a required step risks the work and misrepresents what was done.
+
+### 421: Records, work orders and reporting (hard)
+
+Preventive maintenance is scheduled by line rather than done only after backups because it does what?
+
+- **A.** Shortens the system map legend
+- **B.** Raises the pressure in the gravity main
+- **C.** Speeds up the crew's lunch break
+- **D.** Removes buildup before it causes an overflow
+
+**Answer: D. Removes buildup before it causes an overflow**
+
+Scheduled preventive cleaning clears grease and roots before they block the line, cutting overflows, where a run-to-failure approach waits for backups.
+
+### 422: Records, work orders and reporting (medium)
+
+A customer calls angry about a sewer odor and asks when it will be fixed. What should the employee avoid?
+
+- **A.** Promising an exact repair time before it is known
+- **B.** Passing the report to the crew
+- **C.** Taking down the caller's address
+- **D.** Thanking the caller for reporting the odor
+
+**Answer: A. Promising an exact repair time before it is known**
+
+Committing to a firm time before the cause is assessed can mislead the customer; the employee records the report and routes it without over-promising.
+
+### 423: Records, work orders and reporting (hard)
+
+A line is cleaned far more often than its neighbors to prevent backups. What should the records prompt?
+
+- **A.** A change to the color of the manhole lid
+- **B.** A reduction in the map's scale
+- **C.** A review for a repair or a source-control fix
+- **D.** A new paint job on the truck
+
+**Answer: C. A review for a repair or a source-control fix**
+
+A line needing unusually frequent cleaning signals an underlying defect or grease source, so the record should trigger a look at a lasting repair.
+
+### 424: Records, work orders and reporting (medium)
+
+Which item belongs on a completed cleaning work order?
+
+- **A.** The supervisor's home address
+- **B.** The reach cleaned, method used and any findings
+- **C.** The paint brand on the truck
+- **D.** The crew's personal home phone numbers
+
+**Answer: B. The reach cleaned, method used and any findings**
+
+A useful record notes the segment cleaned, the method, footage and any defects found, so the maintenance history supports future planning.
+
+### 425: Records, work orders and reporting (medium)
+
+A collection agency keeps a written plan covering capacity, management, operation and maintenance. This program is known as what?
+
+- **A.** A crew vacation schedule sheet
+- **B.** A single yearly agency budget sheet
+- **C.** A CMOM program for the collection system
+- **D.** A one-time pipe warranty card
+
+**Answer: C. A CMOM program for the collection system**
+
+The CMOM framework organizes how an agency manages capacity, operations and maintenance to keep the system working and reduce overflows.
+
+### 426: Records, work orders and reporting (medium)
+
+A new worker asks why daily field logs matter so much. What is the best answer?
+
+- **A.** They set the price that is charged per foot
+- **B.** They build the history used to plan and defend work
+- **C.** They choose the crew's lunch spot
+- **D.** They decide the truck paint color
+
+**Answer: B. They build the history used to plan and defend work**
+
+Consistent field logs create the record used to schedule maintenance, justify budgets and show regulators the system is being properly managed.
+
+### 427: Grease, roots and recurring blockages (hard)
+
+A restaurant district line blocks with grease every few months despite regular cleaning. What is the best lasting step?
+
+- **A.** Increase the cleaning frequency on the line forever
+- **B.** Enlarge the pipe
+- **C.** Repaint the lids
+- **D.** Work with the grease sources on better controls
+
+**Answer: D. Work with the grease sources on better controls**
+
+Recurring grease from food-service dischargers is best addressed at the source through interceptors and best practices, while cleaning only manages the symptom.
+
+### 428: Grease, roots and recurring blockages (medium)
+
+Cold weather makes a grease blockage in a line more likely for what reason?
+
+- **A.** Cooler temperatures let grease congeal on the walls faster
+- **B.** Cold adds roots
+- **C.** Cold water carries far more grit and sand into the pipe section
+- **D.** Cold raises flow
+
+**Answer: A. Cooler temperatures let grease congeal on the walls faster**
+
+Grease solidifies more readily as temperatures drop, so it clings to pipe walls and builds up faster in cold weather, increasing blockage risk.
+
+### 429: Grease, roots and recurring blockages (medium)
+
+Roots enter a sewer pipe mainly through what feature?
+
+- **A.** The flow meter
+- **B.** The smooth center of a sound modern pipe wall
+- **C.** The manhole lid
+- **D.** Cracked joints and defects where moisture escapes
+
+**Answer: D. Cracked joints and defects where moisture escapes**
+
+Roots follow moisture and nutrients to cracks, bad joints and other defects, which is why joint repair and root control target those weak points.
+
+### 430: Grease, roots and recurring blockages (medium)
+
+A chemical root-control foam is applied to a line chiefly to do what?
+
+- **A.** Kill and slow regrowth of roots in the pipe for a time
+- **B.** Seal the lid
+- **C.** Raise the flow
+- **D.** Add structural strength to the aging pipe wall itself
+
+**Answer: A. Kill and slow regrowth of roots in the pipe for a time**
+
+Root-control foams coat the pipe and inhibit root regrowth for a period, extending the time between mechanical cuttings on a root-prone line.
+
+### 431: Grease, roots and recurring blockages (medium)
+
+After a grease blockage is cleared, the crew notes the location and date mainly so the agency can do what?
+
+- **A.** Repaint the main
+- **B.** Charge the upstream customers a higher monthly rate
+- **C.** Track the trouble spot and schedule the next cleaning
+- **D.** Resize the map
+
+**Answer: C. Track the trouble spot and schedule the next cleaning**
+
+Logging recurring trouble spots lets planners set cleaning frequency and flag candidates for repair or source control, reducing future overflows.
+
+### 432: Pipe materials and corrosion (hard)
+
+A length of sewer gives off a strong rotten-egg smell and the crown is crumbling. Which process best explains this?
+
+- **A.** Normal flushing
+- **B.** Sulfide gas turning to acid and attacking the concrete crown
+- **C.** Fresh backfill
+- **D.** A simple paint coating slowly peeling off the pipe wall
+
+**Answer: B. Sulfide gas turning to acid and attacking the concrete crown**
+
+Hydrogen sulfide released from the sewage is oxidized to sulfuric acid on the moist crown, which corrodes concrete and cement surfaces over time.
+
+### 433: Pipe materials and corrosion (hard)
+
+Why is hydrogen sulfide corrosion usually worst above the water line of a pipe?
+
+- **A.** Moist surfaces there host bacteria that make the acid
+- **B.** The flowing sewage below scrubs that surface clean daily
+- **C.** The crown is thicker
+- **D.** The invert is colder
+
+**Answer: A. Moist surfaces there host bacteria that make the acid**
+
+Bacteria on the moist crown convert sulfide gas to acid above the flow line, so corrosion concentrates there rather than in the submerged invert.
+
+### 434: Pipe materials and corrosion (medium)
+
+A gravity sewer is laid on a steady downhill grade mainly to achieve what?
+
+- **A.** A pressure high enough to push flow uphill later
+- **B.** A shorter route
+- **C.** A warmer pipe
+- **D.** A flow velocity high enough to keep solids moving
+
+**Answer: D. A flow velocity high enough to keep solids moving**
+
+Gravity sewers rely on slope to maintain a self-cleaning velocity, commonly around two feet per second, so solids are carried along rather than settling.
+
+### 435: Pipe materials and corrosion (medium)
+
+A section of line has almost no slope and solids keep settling there. What is the likely long-term result?
+
+- **A.** A cleaner pipe wall
+- **B.** A faster camera run
+- **C.** Repeated blockages and odor from the stalled solids
+- **D.** A steady rise in the water pressure in that reach
+
+**Answer: C. Repeated blockages and odor from the stalled solids**
+
+With too little slope the velocity drops below self-cleaning, so solids settle, decompose and cause recurring blockages and odor complaints.
+
+### 436: Excavation and trench safety (hard)
+
+A crew will enter a trench about six feet deep to expose a sewer main. What protection is required?
+
+- **A.** A brighter vest
+- **B.** A protective system such as shoring, shielding or sloping
+- **C.** A louder alarm
+- **D.** A single warning cone set at the edge of the trench
+
+**Answer: B. A protective system such as shoring, shielding or sloping**
+
+Trenches five feet or deeper generally require a protective system, such as shoring, a trench box or sloped walls, to guard workers against cave-in.
+
+### 437: Excavation and trench safety (medium)
+
+Spoil from a trench excavation is kept back from the edge mainly to do what?
+
+- **A.** Give the inspector a clearer view down the street
+- **B.** Lower the chance of material sliding back into the trench
+- **C.** Reduce the noise
+- **D.** Speed the backfill
+
+**Answer: B. Lower the chance of material sliding back into the trench**
+
+Keeping the spoil pile set back from the trench lip reduces surcharge load and the risk of soil sliding in on workers, a basic trench-safety rule.
+
+### 438: Excavation and trench safety (medium)
+
+Before digging near a buried sewer, the crew arranges underground utility marking chiefly to do what?
+
+- **A.** Set the flow
+- **B.** Pick the crew
+- **C.** Decide the color to paint the new manhole
+- **D.** Avoid striking gas, power or other buried lines
+
+**Answer: D. Avoid striking gas, power or other buried lines**
+
+Locating and marking buried utilities before excavation prevents dangerous and costly strikes on gas, electric, water and communication lines.
+
+### 439: Excavation and trench safety (hard)
+
+A worker in a deep trench feels lightheaded as flow backs up nearby. What is the first action?
+
+- **A.** Get the worker out of the trench and into fresh air
+- **B.** Add more shoring
+- **C.** Finish exposing the pipe joint before climbing out
+- **D.** Lower a fan
+
+**Answer: A. Get the worker out of the trench and into fresh air**
+
+A trench can hold a hazardous or oxygen-poor atmosphere; a worker showing symptoms is removed to fresh air at once before any further work continues.
+
+### 440: Spill response details (hard)
+
+A small overflow is contained with sandbags before it reaches a storm drain inlet. Why is blocking the inlet so important?
+
+- **A.** It hides the odor
+- **B.** It cools the spill
+- **C.** It keeps raw sewage out of waters the storm drain feeds
+- **D.** It makes the cleanup crew's paperwork much simpler
+
+**Answer: C. It keeps raw sewage out of waters the storm drain feeds**
+
+Storm drains discharge to creeks and the ocean, so keeping a spill out of the inlet protects surface water and limits the regulatory and public-health impact.
+
+### 441: Spill response details (medium)
+
+During spill cleanup the area is disinfected and solids are removed mainly to protect what?
+
+- **A.** Public health and the surrounding environment from pathogens
+- **B.** The map legend
+- **C.** The agency's supply of spare manhole covers in storage
+- **D.** The truck paint
+
+**Answer: A. Public health and the surrounding environment from pathogens**
+
+Removing solids and disinfecting the affected ground reduces pathogen exposure to the public and the environment after a sewage release.
+
+### 442: Spill response details (medium)
+
+A crew estimates an overflow's volume from the flow rate and how long it ran. Why does the agency need this figure?
+
+- **A.** It picks the nozzle
+- **B.** It warms the line
+- **C.** It sets the price the agency charges per service
+- **D.** It is required in the regulatory spill report and response
+
+**Answer: D. It is required in the regulatory spill report and response**
+
+Spill volume, with duration and area, is a required element of the overflow report and helps judge the severity and the needed response.
+
+### 443: Lift station and force main operation (medium)
+
+A force main is flushed or pigged periodically mainly to remove what?
+
+- **A.** The protective coating applied inside the pipe at the factory
+- **B.** Settled solids and grease that cut its capacity over time
+- **C.** The flow meter
+- **D.** The air valve
+
+**Answer: B. Settled solids and grease that cut its capacity over time**
+
+Solids and grease accumulate in a force main and reduce its carrying capacity, so periodic cleaning restores flow and lowers pumping cost.
+
+### 444: Lift station and force main operation (hard)
+
+A lift station loses power during a storm and the standby generator fails to start. What is the immediate concern?
+
+- **A.** The pipe gets cold
+- **B.** The lid gets wet
+- **C.** The wet well can overflow as inflow keeps arriving
+- **D.** The station nameplate may fade in the weather
+
+**Answer: C. The wet well can overflow as inflow keeps arriving**
+
+With no pumping and continuing inflow, the wet well fills and can overflow, so the crew arranges bypass pumping or portable power without delay.
+
+### 445: Lift station and force main operation (medium)
+
+Why are two pumps commonly installed at a lift station instead of one?
+
+- **A.** One can be painted while the other stays a plain color
+- **B.** To warm the flow
+- **C.** To fill the well
+- **D.** One can keep pumping while the other is down or serviced
+
+**Answer: D. One can keep pumping while the other is down or serviced**
+
+A duty-and-standby arrangement keeps the station pumping when one pump fails or is being serviced, guarding against a backup or overflow.
+
+### 446: Preventive maintenance planning (medium)
+
+A line with a history of grease is cleaned on a set cycle rather than after each backup. What is the main benefit of this schedule?
+
+- **A.** Blockages are headed off before they cause an overflow or backup
+- **B.** Lower truck fuel costs
+- **C.** Fewer odor calls on the line
+- **D.** Removing the material before it blocks the line and spills over
+
+**Answer: A. Blockages are headed off before they cause an overflow or backup**
+
+Routine cycle cleaning clears buildup before it chokes the line, preventing overflows, where waiting for backups means the spill has already happened.
+
+### 447: Preventive maintenance planning (hard)
+
+A supervisor ranks lines for cleaning by past blockage history and pipe condition. What is this approach called?
+
+- **A.** Cleaning the newest lines first
+- **B.** Deciding which pipes to service first based on their measured risk
+- **C.** Cleaning lines in map order
+- **D.** Setting the cleaning order by the measured risk each line carries
+
+**Answer: B. Deciding which pipes to service first based on their measured risk**
+
+Risk-based scheduling targets the lines most likely to fail first, using history and condition data, so limited crew time prevents the most overflows.
+
+### 448: Preventive maintenance planning (medium)
+
+Smoke testing a sewer segment is used chiefly to find what?
+
+- **A.** Points where smoke escapes, revealing inflow and cross connections
+- **B.** The pipe's wall thickness
+- **C.** Places where surface inflow or illegal connections enter the sewer system
+- **D.** The exact pipe slope value
+
+**Answer: C. Places where surface inflow or illegal connections enter the sewer system**
+
+Smoke pushed through a line escapes at defects, roof drains and illegal connections, revealing inflow and infiltration sources for correction.
+
+### 449: Preventive maintenance planning (medium)
+
+A dye test is poured into a suspected source and watched for at a manhole to confirm what?
+
+- **A.** The age of the pipe material
+- **B.** Whether a particular drain or line actually connects to that sewer reach
+- **C.** Whether a given drain really connects to the sewer being checked
+- **D.** The color of the manhole
+
+**Answer: B. Whether a particular drain or line actually connects to that sewer reach**
+
+Tracing dye from a suspected inflow source to a downstream manhole confirms or rules out a connection, guiding inflow-reduction work.
+
+### 450: Preventive maintenance planning (hard)
+
+An inverted siphon in a collection system is cleaned more often than ordinary pipe because it does what?
+
+- **A.** Dips below the grade line so solids settle in the low depressed barrel
+- **B.** Sits above the flow line
+- **C.** Runs below the grade line, so solids tend to settle in its barrel
+- **D.** Carries flow under pressure
+
+**Answer: A. Dips below the grade line so solids settle in the low depressed barrel**
+
+A siphon carries flow through a depressed section below the hydraulic grade; velocity drops in the barrel and solids settle, so it needs frequent cleaning.
+
+### 451: Odor control and public complaints (medium)
+
+Residents near a manhole report strong sewer odor during hot, dry weather. What is a likely contributing cause?
+
+- **A.** Cooler nighttime air only
+- **B.** A new pipe coating off-gassing
+- **C.** Warm, slow flow letting odorous gases form and vent at the manhole
+- **D.** Low flows and warmth letting sulfide gases build and escape the structure
+
+**Answer: D. Low flows and warmth letting sulfide gases build and escape the structure**
+
+Warm temperatures and low summer flows favor sulfide formation, and gases vent at manholes, so odor complaints often rise in hot, dry periods.
+
+### 452: Odor control and public complaints (hard)
+
+A utility adds a chemical upstream to control odor and corrosion in a force main. What is the chemical mainly meant to limit?
+
+- **A.** Buildup of hydrogen sulfide in the force main and its structures
+- **B.** The crew's shift length
+- **C.** Formation of hydrogen sulfide gas within the pressurized force main pipe
+- **D.** The pipe's installed length
+
+**Answer: C. Formation of hydrogen sulfide gas within the pressurized force main pipe**
+
+Chemicals such as oxidizers or hydroxide dosing suppress sulfide generation in the force main, cutting both odor and crown corrosion downstream.
+
+### 453: Odor control and public complaints (medium)
+
+A persistent odor complaint turns out to be a dry trap in a building, not the public sewer. What does this show the crew?
+
+- **A.** The pipe is too new
+- **B.** The map scale is wrong
+- **C.** The reported odor may come from the building side, not the public main
+- **D.** Not every reported sewer odor comes from a defect in the public main itself
+
+**Answer: D. Not every reported sewer odor comes from a defect in the public main itself**
+
+Odor can come from private plumbing, such as an unused dried-out trap, so the crew confirms the actual source before attributing it to the sewer.
+
+### 454: Personal protective equipment and biohazards (medium)
+
+A collection worker handling raw sewage wears gloves and eye protection and washes before eating mainly to prevent what?
+
+- **A.** Exposure to disease-causing organisms in the wastewater
+- **B.** A bad smell at lunch
+- **C.** A stain on the uniform
+- **D.** Contact with the pathogens that wastewater commonly carries
+
+**Answer: A. Exposure to disease-causing organisms in the wastewater**
+
+Wastewater carries pathogens, so barrier protection and hand hygiene before eating or touching the face reduce the risk of illness from exposure.
+
+### 455: Personal protective equipment and biohazards (medium)
+
+Why is a current tetanus immunization commonly recommended for collection crews?
+
+- **A.** It speeds up the paperwork
+- **B.** Cuts and puncture wounds in a sewage environment raise the risk of infection
+- **C.** It improves the sense of smell
+- **D.** Wounds in a sewage setting carry a higher risk of tetanus infection
+
+**Answer: B. Cuts and puncture wounds in a sewage environment raise the risk of infection**
+
+Workers risk cuts and punctures around contaminated surfaces and tools, so keeping tetanus protection current is a standard health precaution.
+
+### 456: Personal protective equipment and biohazards (medium)
+
+On a hot day a crew works a long manhole job in direct sun. Which practice guards against heat illness?
+
+- **A.** Taking shaded breaks and drinking water steadily during the shift
+- **B.** Wearing a second heavy coat
+- **C.** Scheduling rest in shade and drinking water through the work shift regularly
+- **D.** Skipping all breaks
+
+**Answer: C. Scheduling rest in shade and drinking water through the work shift regularly**
+
+Preventing heat illness means frequent water, rest in shade and pacing the work, especially in protective gear that limits the body's cooling.
+
+### 457: Customer service and chain of command (hard)
+
+A caller reports sewage backing up into a home. After getting the address, what should the employee do next?
+
+- **A.** Close the call as solved
+- **B.** Notify the response crew to check the backup
+- **C.** Send the crew to look at the reported backup right away
+- **D.** Promise a repair cost
+
+**Answer: B. Notify the response crew to check the backup**
+
+A backup into a home is urgent; the employee records the details and promptly routes the crew so the cause can be found and the backup stopped.
+
+### 458: Customer service and chain of command (medium)
+
+A field worker is unsure whether a situation calls for a regulatory notification. What is the best step?
+
+- **A.** Wait until the next week
+- **B.** Raise it with a supervisor who can decide on notification
+- **C.** Decide alone and move on
+- **D.** Report it up the chain to a supervisor to decide
+
+**Answer: D. Report it up the chain to a supervisor to decide**
+
+When unsure about a reporting obligation, the worker escalates to a supervisor rather than guessing, so required notifications are not missed.
+
+### 459: Customer service and chain of command (medium)
+
+Why should a worker avoid speculating about fault when speaking with an upset customer?
+
+- **A.** A wrong statement about blame can mislead the customer
+- **B.** It sounds unfriendly
+- **C.** Guessing at blame can mislead the customer and create problems
+- **D.** It wastes a little time
+
+**Answer: A. A wrong statement about blame can mislead the customer**
+
+Speculating about cause or liability can give wrong information and create legal and trust problems; the worker sticks to facts and routes the concern.
+
+### 460: Service laterals and connections (medium)
+
+A property owner's lateral is blocked right at the connection to the public main. Who is typically responsible for the lateral?
+
+- **A.** The pipe maker
+- **B.** The owner, out to where the lateral joins the public main
+- **C.** The property owner, out to the point of connection
+- **D.** The county map office
+
+**Answer: C. The property owner, out to the point of connection**
+
+In most agencies the property owner maintains the lateral to the point of connection, while the agency maintains the public main, though local rules vary.
+
+### 461: Service laterals and connections (medium)
+
+A new service lateral is connected to a live main with a saddle and tap. Why is the tap made carefully?
+
+- **A.** It changes the map color
+- **B.** A sloppy tap can stick into the main and catch passing debris
+- **C.** A poor tap can protrude into the main and become a snag point for debris
+- **D.** It warms the flow
+
+**Answer: C. A poor tap can protrude into the main and become a snag point for debris**
+
+A tap that intrudes into the main or leaves rough edges catches rags and grease, so a clean, flush connection avoids creating a future blockage point.
+
+### 462: Sewer system management plan elements (medium)
+
+A CMOM self-assessment reviews how well a utility operates and maintains its system. What is its main aim?
+
+- **A.** To find program gaps and set improvement priorities
+- **B.** To choose the paint color for the fleet trucks
+- **C.** To calculate the exact daily flow rate in every single pipe reach
+- **D.** To set the monthly service rate
+
+**Answer: A. To find program gaps and set improvement priorities**
+
+A CMOM review examines operations, maintenance and capacity to surface gaps, then directs resources to the improvements that most reduce overflows.
+
+### 463: Sewer system management plan elements (medium)
+
+A sewer system management plan includes an overflow emergency response element so the agency can do what?
+
+- **A.** Warm the flow in the pipe
+- **B.** Respond to a spill quickly under a set plan
+- **C.** Bill the property owners nearest the spill for the full cleanup cost
+- **D.** Repaint the manhole covers along the route
+
+**Answer: B. Respond to a spill quickly under a set plan**
+
+A written response plan means crews act fast and consistently when a spill occurs, containing it, notifying agencies and limiting public-health impact.
+
+### 464: Sewer system management plan elements (medium)
+
+Why does an SSMP call for a routine preventive maintenance program?
+
+- **A.** Raise the water pressure in the gravity mains
+- **B.** Shorten the system map
+- **C.** Replace the need to inspect any lines by camera at all later
+- **D.** Catch problems before they cause overflows
+
+**Answer: D. Catch problems before they cause overflows**
+
+Preventive maintenance in the plan keeps grease, roots and debris in check on a schedule, cutting the blockages that drive most sanitary sewer overflows.
+
+### 465: Sewer system management plan elements (medium)
+
+An SSMP's design and performance element exists mainly to ensure what over time?
+
+- **A.** Cool the pipe before use
+- **B.** Make certain the crew finishes each project within one working day
+- **C.** Keep new sewers meeting standards so capacity holds
+- **D.** Decide the color used on the system maps
+
+**Answer: C. Keep new sewers meeting standards so capacity holds**
+
+Standards for design and construction, with inspection, keep new and rehabilitated sewers sound so the system retains capacity and resists failure.
+
+### 466: Sewer system management plan elements (hard)
+
+A capacity assessment in an SSMP looks for what kind of problem in the system?
+
+- **A.** Find reaches where peak flow outruns capacity
+- **B.** Measure the ladder height
+- **C.** Locate every spot where the crew has parked its trucks before
+- **D.** Check the station nameplate for fading
+
+**Answer: A. Find reaches where peak flow outruns capacity**
+
+A capacity evaluation finds bottlenecks where peak flows outrun pipe capacity, so the agency can relieve them before they cause surcharging and overflows.
+
+### 467: Traffic and work-zone details (medium)
+
+A flagger directs traffic past a work zone on a two-lane road. What makes the flagger's own position safer?
+
+- **A.** Standing directly in the middle of the open travel lane facing away
+- **B.** Facing away from the cars
+- **C.** Holding two heavy signs at once
+- **D.** Keeping an escape route and wearing a bright vest
+
+**Answer: D. Keeping an escape route and wearing a bright vest**
+
+A flagger stays out of the travel path, keeps a planned escape route and wears high-visibility apparel so approaching drivers see the controls early.
+
+### 468: Traffic and work-zone details (medium)
+
+Cones set too close together in a long taper on a fast road can cause what problem?
+
+- **A.** Drivers speeding up to pass the entire work zone more quickly
+- **B.** A taper too short for drivers to merge safely
+- **C.** Slightly faster wear on the cones
+- **D.** A louder work zone
+
+**Answer: B. A taper too short for drivers to merge safely**
+
+A taper that is too short for the road's speed gives drivers little room to merge, raising the risk of a late, abrupt lane change into the work zone.
+
+### 469: Traffic and work-zone details (hard)
+
+Why is a buffer space left between the end of the taper and the actual work area?
+
+- **A.** A convenient place to store all the cones and signs during work
+- **B.** A cooler spot for the crew to rest
+- **C.** A protective margin if a vehicle intrudes
+- **D.** A shorter taper length
+
+**Answer: C. A protective margin if a vehicle intrudes**
+
+A buffer between traffic control and the crew absorbs an errant vehicle's intrusion, giving workers a protected margin rather than being right at the cones.
+
+### 470: Flow conditions and blockage diagnosis (hard)
+
+Sewage is seeping from the ground above a buried main with no manhole nearby. What does this most likely indicate?
+
+- **A.** A break or failed joint in the main below
+- **B.** A perfectly sound pipe simply moving water a little faster today
+- **C.** A freshly cleaned and flushed pipe wall
+- **D.** A brand-new manhole lid
+
+**Answer: A. A break or failed joint in the main below**
+
+Sewage surfacing over a main with no structure points to a pipe break or failed joint releasing flow into the soil, which then reaches the surface.
+
+### 471: Flow conditions and blockage diagnosis (medium)
+
+A camera stops at a point where the pipe is offset and the crawler cannot pass. What does an offset joint suggest?
+
+- **A.** The line was flushed clean this morning
+- **B.** The camera crawler needs a fresh battery and a brighter light head
+- **C.** The pipe runs cold here
+- **D.** Settlement or a failed joint shifted the pipe
+
+**Answer: D. Settlement or a failed joint shifted the pipe**
+
+An offset joint, where one pipe end no longer lines up with the next, usually reflects settlement or joint failure and is a blockage and infiltration point.
+
+### 472: Flow conditions and blockage diagnosis (hard)
+
+A reach runs full and sluggish though no hard blockage is found on camera. What is a likely cause?
+
+- **A.** The camera lens caught a bright glare
+- **B.** Too little slope or a sag cutting velocity
+- **C.** The pipe is fairly new
+- **D.** A brand-new cover was recently set on the upstream manhole today
+
+**Answer: B. Too little slope or a sag cutting velocity**
+
+A line that stays full and slow without a solid blockage often has inadequate slope or a sag, so velocity falls below the self-cleaning threshold.
+
+### 473: Flow conditions and blockage diagnosis (medium)
+
+Grease is found hardened on the pipe wall only above the normal water line. Why does it collect there?
+
+- **A.** The pipe stays warmer near the crown
+- **B.** The inspection camera created a glare across that part of the wall
+- **C.** Rising and falling flow leaves a film there
+- **D.** A fresh flush ran through
+
+**Answer: C. Rising and falling flow leaves a film there**
+
+As flow levels vary, grease is deposited along the wall at the fluctuating water surface, building a ring above the usual flow line over time.
+
+### 474: Confined-space and support equipment (medium)
+
+A tripod and winch are rigged over a manhole before entry mainly to provide what?
+
+- **A.** A rack to hold spare hand tools
+- **B.** A small water tank
+- **C.** A sturdy place to mount a second work light for the whole crew
+- **D.** Non-entry rescue of a worker from the surface
+
+**Answer: D. Non-entry rescue of a worker from the surface**
+
+A tripod with a winch and the entrant's harness allows non-entry rescue, lifting a disabled worker from above instead of risking a rescuer's entry.
+
+### 475: Confined-space and support equipment (hard)
+
+A blower ventilates a manhole but the intake sits near the running truck engine. Why is this a problem?
+
+- **A.** It cools the fresh air
+- **B.** It may pull engine exhaust into the space
+- **C.** It makes the blower motor run noticeably louder during the entry
+- **D.** It wastes a little engine fuel
+
+**Answer: B. It may pull engine exhaust into the space**
+
+A ventilation intake near an exhaust source can feed carbon monoxide and fumes into the space, so the intake is placed in genuinely fresh air.
+
+### 476: Confined-space and support equipment (medium)
+
+A continuous-reading gas meter is worn by the entrant rather than left at the surface so that it does what?
+
+- **A.** It samples the air at the breathing zone
+- **B.** It looks neat on the belt
+- **C.** It makes the meter battery last longer
+- **D.** It keeps the meter display clean and easy for the attendant to read
+
+**Answer: A. It samples the air at the breathing zone**
+
+A meter carried by the entrant samples the air at the breathing zone, catching pockets of gas that a surface-mounted reading would miss.
+
+### 477: Confined-space and support equipment (medium)
+
+A camera crawler loses traction in a slimy large-diameter pipe. Which adjustment commonly helps?
+
+- **A.** Pouring extra water down the manhole to float the crawler along
+- **B.** Fitting wheels or a carriage sized to the pipe
+- **C.** Using a newer label set
+- **D.** Adding a brighter lamp to the camera
+
+**Answer: B. Fitting wheels or a carriage sized to the pipe**
+
+Matching the crawler's wheels and carriage to the pipe size restores traction and keeps the camera centered for a usable inspection in large pipe.
+
+### 478: Cleaning practice and verification (medium)
+
+After jetting a line the crew runs the camera again. Why confirm the result?
+
+- **A.** To verify the blockage is cleared and the wall is clean
+- **B.** To pick a lid color
+- **C.** To warm the pipe
+- **D.** To document that the crew worked an unusually long and difficult shift that day
+
+**Answer: A. To verify the blockage is cleared and the wall is clean**
+
+A follow-up camera pass confirms the cleaning actually removed the obstruction and shows whether a repair is still needed, closing the loop on the work.
+
+### 479: Cleaning practice and verification (medium)
+
+A crew cleans from the downstream manhole toward the upstream one. Why work in that direction?
+
+- **A.** It cools flow
+- **B.** The upstream manhole holds more valuable tools than the downstream structure does
+- **C.** It saves paint
+- **D.** Loosened debris flushes down to the manhole for removal
+
+**Answer: D. Loosened debris flushes down to the manhole for removal**
+
+Pulling debris toward the downstream manhole lets the crew capture and remove it there, rather than pushing material into a reach that was already clean.
+
+### 480: Cleaning practice and verification (medium)
+
+Debris pulled to a manhole is removed rather than washed downstream to protect what?
+
+- **A.** The truck finish
+- **B.** The appearance of the manhole lid as seen from the street above by residents
+- **C.** The treatment plant and downstream lines from a slug load
+- **D.** The map legend
+
+**Answer: C. The treatment plant and downstream lines from a slug load**
+
+Removing captured debris keeps a slug of grease and grit from traveling downstream to overload another reach or reach the treatment plant at once.
+
+### 481: Cleaning practice and verification (medium)
+
+A line is cleaned but backs up again within weeks. What should the crew consider next?
+
+- **A.** A larger lid
+- **B.** A warmer line
+- **C.** Repainting every manhole cover on that street as the first corrective measure taken
+- **D.** A camera survey to find a structural defect behind it
+
+**Answer: D. A camera survey to find a structural defect behind it**
+
+A quick repeat blockage suggests an underlying defect such as a sag, offset or protruding tap, so a camera survey is the logical next diagnostic step.
+
+### 482: Hazard recognition on the job (hard)
+
+A crew smells a sharp solvent odor rising from a manhole. What does this suggest?
+
+- **A.** A possible illegal discharge creating a flammable hazard
+- **B.** A clean dry pipe
+- **C.** A routine sewage smell that needs no special caution or change to the planned entry
+- **D.** A cold morning
+
+**Answer: A. A possible illegal discharge creating a flammable hazard**
+
+A strong chemical or solvent odor can mean an illegal discharge that raises flammability and toxicity risks, so the crew tests the air and uses caution.
+
+### 483: Hazard recognition on the job (medium)
+
+Why is horseplay near an open manhole a serious safety concern?
+
+- **A.** It fades the paint
+- **B.** It slightly delays the completion of the written work order for that particular job
+- **C.** A fall into the space can cause severe injury
+- **D.** It cools the air
+
+**Answer: C. A fall into the space can cause severe injury**
+
+An open manhole is a fall hazard into a confined space; horseplay raises the chance of a serious fall or of knocking a worker or tool into the opening.
+
+### 484: Hazard recognition on the job (medium)
+
+A ladder into a manhole is wet and slick with grease. What is the best response?
+
+- **A.** Climb quickly before the grease can transfer onto the soles of the work boots
+- **B.** Clean or guard it and use three points of contact
+- **C.** Skip the entry log
+- **D.** Paint the rungs
+
+**Answer: B. Clean or guard it and use three points of contact**
+
+A slick ladder is a fall hazard; the crew cleans or protects it and keeps three points of contact, rather than rushing a descent on a greasy surface.
+
+### 485: Hazard recognition on the job (hard)
+
+Traffic is heavy and fast past a manhole job. Which decision best protects the crew?
+
+- **A.** Use a louder radio
+- **B.** Rely on the crew watching for cars while they focus on the task down in the manhole
+- **C.** Add a brighter lid
+- **D.** Set a fuller work zone or schedule off-peak hours
+
+**Answer: D. Set a fuller work zone or schedule off-peak hours**
+
+Where traffic is heavy and fast, stronger controls or off-peak scheduling protect the crew far better than depending on workers to watch for vehicles.
+
+### 486: Program records and coordination (medium)
+
+Before digging, the crew confirms a locate request was completed. Why is this record important?
+
+- **A.** It warms flow
+- **B.** It shows buried utilities were marked before excavation
+- **C.** It lets the office bill the customer for the full cost of the excavation work done
+- **D.** It picks the paint
+
+**Answer: B. It shows buried utilities were marked before excavation**
+
+A documented, completed locate confirms buried utilities were marked before the dig, protecting the crew and showing due diligence if a dispute arises.
+
+### 487: Program records and coordination (medium)
+
+Why coordinate a planned line shutdown with affected customers beforehand?
+
+- **A.** To cool pipe
+- **B.** So the crew can finish the job without filling out any of the usual completion paperwork
+- **C.** So customers can limit water use and expect the service break
+- **D.** To change the map
+
+**Answer: C. So customers can limit water use and expect the service break**
+
+Advance notice lets customers reduce water use during the shutdown and prevents backups and complaints, and it reflects good public coordination.
+
+### 488: Program records and coordination (medium)
+
+A completed work record notes the defect found, action taken and follow-up needed. Who benefits later?
+
+- **A.** The next crew and planners who use the history
+- **B.** The paint vendor
+- **C.** The map printer
+- **D.** A single customer who wanted the manhole cover on their street repainted a bright color
+
+**Answer: A. The next crew and planners who use the history**
+
+A complete record guides the next crew and the planners, who rely on the defect and action history to schedule maintenance and prioritize repairs.
+
+### 489: Program records and coordination (hard)
+
+A supervisor reviews overflow records and sees one basin dominates the spills. What does this support?
+
+- **A.** Targeting that basin for cleaning or a capital repair
+- **B.** Cooling lines
+- **C.** Repainting lids
+- **D.** Assigning the newest trucks in the fleet to that basin purely for their appearance on calls
+
+**Answer: A. Targeting that basin for cleaning or a capital repair**
+
+Concentrated overflows in one basin point to a local cause, so the data supports focusing cleaning or a capital fix there to cut the most spills.
+
+### 490: Equipment setup and flow management (medium)
+
+A crew must clean a reach while keeping flow moving to avoid an upstream backup. What setup helps?
+
+- **A.** A brighter lid
+- **B.** A bypass pump carrying flow around the work area
+- **C.** A note left at the upstream manhole asking residents to stop using water for the day
+- **D.** A warm tank
+
+**Answer: B. A bypass pump carrying flow around the work area**
+
+Bypass pumping carries flow around the work so the reach can be cleaned or repaired without surcharging the upstream system and causing a backup.
+
+### 491: Equipment setup and flow management (hard)
+
+A plug is set in a line to isolate a reach for repair. What is the main hazard to guard against?
+
+- **A.** The plug slightly changing the recorded color of the pipe segment on the system map
+- **B.** A cold pipe
+- **C.** Flow building behind the plug and releasing suddenly
+- **D.** A faded nameplate
+
+**Answer: C. Flow building behind the plug and releasing suddenly**
+
+A plugged line holds back rising flow; if the plug fails or is pulled carelessly the sudden release can injure workers, so pressure is relieved in a controlled way.
+
+### 492: Equipment setup and flow management (hard)
+
+A crew sizes a bypass pump for a reach before starting. Which flow must it be able to handle?
+
+- **A.** The average yearly flow divided evenly across all the hours in a full calendar year
+- **B.** The pipe color
+- **C.** The lid diameter
+- **D.** The peak flow the reach can see during the work
+
+**Answer: D. The peak flow the reach can see during the work**
+
+A bypass is sized for the peak flow expected during the work window, since a pump that only meets average flow will be overwhelmed at peak and overflow.
+
+### 493: Equipment setup and flow management (hard)
+
+A long force main is being drained for inspection. Why open air or vacuum valves as it drains?
+
+- **A.** To warm the line
+- **B.** To prevent a vacuum that could collapse the pipe
+- **C.** To tint flow
+- **D.** To let the crew finish the inspection without recording the time spent on the job
+
+**Answer: B. To prevent a vacuum that could collapse the pipe**
+
+Draining a force main can pull a damaging vacuum; air and vacuum valves admit air so the pipe does not collapse as the water leaves it.
+
+### 494: Collection system terms (easy)
+
+What does the term invert mean for a sewer pipe?
+
+- **A.** The manhole lid
+- **B.** The pipe's outer coating
+- **C.** The written log of each cleaning run completed over the course of a full year
+- **D.** The lowest inside point of the pipe wall
+
+**Answer: D. The lowest inside point of the pipe wall**
+
+The invert is the bottom of the inside of the pipe; invert elevations at successive manholes define the slope that drives gravity flow.
+
+### 495: Collection system terms (easy)
+
+What is a wet well at a lift station?
+
+- **A.** The dry room that houses the station's electrical panels and control instruments only
+- **B.** The force main outlet
+- **C.** The chamber that holds incoming flow before pumping
+- **D.** The access ladder
+
+**Answer: C. The chamber that holds incoming flow before pumping**
+
+The wet well is the chamber that collects incoming sewage and holds it until the pumps lift it into the force main.
+
+### 496: Collection system terms (easy)
 
 What is infiltration in a collection system?
 
-- **A.** Grease building on pipe walls
-- **B.** Chlorine added to flow
-- **C.** Groundwater entering through cracks, joints and defects
-- **D.** Stormwater entering through roof drains in that setting for the system
+- **A.** Groundwater entering pipes through defects
+- **B.** A map symbol
+- **C.** The scheduled program of flushing and rodding carried out on the system each season
+- **D.** Grease on the wall
 
-**Answer: C. Groundwater entering through cracks, joints and defects**
+**Answer: A. Groundwater entering pipes through defects**
 
-Infiltration is groundwater seeping into the sewer through cracks, bad joints and defective pipe.
+Infiltration is groundwater that seeps into the sewer through cracks, bad joints and other defects, adding flow the system must carry and treat.
 
-### 389: Infiltration and inflow awareness (medium)
+### 497: Collection system terms (easy)
 
-What is inflow in a collection system?
+What does FOG stand for in sewer maintenance?
 
-- **A.** Stormwater entering through direct connections and openings
-- **B.** Grease congealing in the line
-- **C.** Groundwater seeping through pipe walls in that setting for the system
-- **D.** Added chlorine
+- **A.** Fats, oils and grease
+- **B.** Flow over grade
+- **C.** Full open gate
+- **D.** The formal operating guide used by the agency for its vehicle fleet maintenance program
 
-**Answer: A. Stormwater entering through direct connections and openings**
+**Answer: A. Fats, oils and grease**
 
-Inflow is stormwater entering rapidly through roof leaders, area drains, manhole covers and cross connections.
+FOG refers to fats, oils and grease, the materials that congeal in sewers and cause many blockages, which source-control programs target.
 
-### 390: Infiltration and inflow awareness (medium)
+### 498: Collection system terms (easy)
 
-How is inflow often detected during wet weather?
+What is a cleanout on a sewer lateral?
 
-- **A.** Flows drop during rain
-- **B.** Flows rise sharply soon after rain begins
-- **C.** Flows stay flat during storms in that setting
-- **D.** Flows only change in summer
+- **A.** A manhole lid style
+- **B.** An access fitting for clearing the lateral
+- **C.** A type of pump seal
+- **D.** A spare length of pipe stored at the yard for emergency repairs on larger mains
 
-**Answer: B. Flows rise sharply soon after rain begins**
+**Answer: B. An access fitting for clearing the lateral**
 
-Inflow responds quickly to rain, so flow spikes shortly after a storm indicate direct stormwater entry.
+A cleanout is a capped access point on a lateral that lets a crew insert a rod or hose to clear a blockage without excavating.
 
-### 391: Infiltration and inflow awareness (medium)
-
-Why is excessive infiltration and inflow a problem?
-
-- **A.** It raises the system pressure usefully in that setting
-- **B.** It colors the water
-- **C.** It improves treatment
-- **D.** It overloads sewers and the plant, risking overflows
-
-**Answer: D. It overloads sewers and the plant, risking overflows**
-
-High I&I consumes capacity, dilutes sewage and can cause overflows and higher treatment costs.
-
-### 392: Inspection methods and what defects look like (medium)
-
-What does CCTV inspection of a sewer provide?
-
-- **A.** A chlorine residual reading
-- **B.** A measure of the system pressure in that setting for the system
-- **C.** A recorded internal view to find and rate defects
-- **D.** A paint thickness
-
-**Answer: C. A recorded internal view to find and rate defects**
-
-Closed-circuit television gives a recorded internal view to locate, code and prioritize pipe defects.
-
-### 393: Inspection methods and what defects look like (medium)
-
-Why code and log defects found during inspection?
-
-- **A.** To color the video
-- **B.** To raise the system pressure in that setting for the system
-- **C.** To bill the customer
-- **D.** To prioritize repairs and track pipe condition
-
-**Answer: D. To prioritize repairs and track pipe condition**
-
-Standard defect coding (for example PACP) ranks severity and supports repair planning and asset management.
-
-### 394: Inspection methods and what defects look like (medium)
-
-What does smoke testing help locate?
-
-- **A.** The chlorine residual in that setting for the system
-- **B.** The pipe color
-- **C.** Inflow sources and illegal or defective connections
-- **D.** The pump curve
-
-**Answer: C. Inflow sources and illegal or defective connections**
-
-Smoke testing pushes smoke through the line to reveal cross connections, broken cleanouts and inflow paths.
-
-### 395: Inspection methods and what defects look like (medium)
-
-What does a visible grease ring in a CCTV view indicate?
-
-- **A.** Fresh pipe coating
-- **B.** Grease accumulation narrowing the pipe
-- **C.** A healthy, clean pipe
-- **D.** A rise in system pressure in that setting
-
-**Answer: B. Grease accumulation narrowing the pipe**
-
-A grease ring or deposit on the wall shows FOG buildup that restricts flow and risks a stoppage.
-
-### 396: Preventive and corrective maintenance (medium)
-
-What is the goal of preventive maintenance in a collection system?
-
-- **A.** Prevent failures by cleaning and inspecting on a schedule
-- **B.** React only after a backup happens in that setting for the system
-- **C.** Color the pipe
-- **D.** Raise the system pressure
-
-**Answer: A. Prevent failures by cleaning and inspecting on a schedule**
-
-PM cleans and inspects on a planned cycle to prevent stoppages and overflows before they occur.
-
-### 397: Preventive and corrective maintenance (medium)
-
-What is the difference between preventive and corrective maintenance?
-
-- **A.** They are the same activity
-- **B.** Preventive only paints pipe
-- **C.** Corrective work is also planned in that setting for the system
-- **D.** Preventive is planned; corrective fixes a failure
-
-**Answer: D. Preventive is planned; corrective fixes a failure**
-
-Preventive work is scheduled to avoid failures; corrective work repairs something that has already failed.
-
-### 398: Preventive and corrective maintenance (medium)
-
-Why track maintenance history for each segment?
-
-- **A.** To color the map
-- **B.** To bill the customer
-- **C.** To spot recurring problems and set cleaning frequency
-- **D.** To raise the pressure in that setting for the system at the site
-
-**Answer: C. To spot recurring problems and set cleaning frequency**
-
-History reveals repeat trouble spots so crews can shorten cleaning cycles and plan repairs.
-
-### 399: Repair of gravity systems (medium)
-
-What is a point repair in a gravity sewer?
-
-- **A.** Replacing or sealing a short damaged section
-- **B.** Adding chlorine to the line
-- **C.** Painting the pipe
-- **D.** Replacing the entire sewer main in that setting
-
-**Answer: A. Replacing or sealing a short damaged section**
-
-A point (spot) repair replaces or seals a short failed section rather than the whole line.
-
-### 400: Repair of gravity systems (medium)
-
-What is cured-in-place pipe (CIPP) used for?
-
-- **A.** Adding chlorine
-- **B.** Rehabilitating a pipe by installing a liner inside it
-- **C.** Painting the manhole
-- **D.** Pumping the line dry in that setting for the system at the site
-
-**Answer: B. Rehabilitating a pipe by installing a liner inside it**
-
-CIPP installs a resin liner cured inside the existing pipe, forming a new pipe within the old one.
-
-### 401: Repair of gravity systems (medium)
-
-Why is bypass pumping often needed during a sewer repair?
-
-- **A.** To color the flow
-- **B.** To add chlorine
-- **C.** To raise the system pressure in that setting
-- **D.** To keep flow moving around the work area
-
-**Answer: D. To keep flow moving around the work area**
-
-Bypass pumping routes flow around the repair so the line can be taken out of service safely.
-
-### 402: Pump removal and bypass pumping (medium)
-
-What must be verified before pulling a pump for service?
-
-- **A.** Energy is locked out and the wet well is managed
-- **B.** The flow is chlorinated in that setting for the system
-- **C.** The pump is painted
-- **D.** The map is colored
-
-**Answer: A. Energy is locked out and the wet well is managed**
-
-Before removal, energy is isolated (LOTO) and flow/wet-well level is controlled, often with bypass pumping.
-
-### 403: Pump removal and bypass pumping (medium)
-
-Why size bypass pumps and piping for peak flow?
-
-- **A.** To raise the system pressure in that setting for the system
-- **B.** To color the hose
-- **C.** To avoid an overflow if flow surges during the work
-- **D.** To add chlorine
-
-**Answer: C. To avoid an overflow if flow surges during the work**
-
-Bypass capacity is sized for expected peak flow so the work does not cause a backup or overflow.
-
-### 404: Pump removal and bypass pumping (medium)
-
-Why monitor a bypass pumping operation continuously?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** A failure could quickly cause a spill
-- **C.** To bill the customer
-- **D.** To color the hose
-
-**Answer: B. A failure could quickly cause a spill**
-
-Bypass setups can fail (clog, lose prime, lose power), so continuous monitoring prevents a rapid overflow.
-
-### 405: Types of collection systems and their parts (medium)
-
-What are the two main sewer types by what they carry?
-
-- **A.** Sanitary sewers and storm sewers
-- **B.** Open and closed basins
-- **C.** Hot and cold sewers
-- **D.** Clean and painted sewers in that setting
-
-**Answer: A. Sanitary sewers and storm sewers**
-
-Sanitary sewers carry wastewater; storm sewers carry runoff. Combined sewers carry both in older systems.
-
-### 406: Types of collection systems and their parts (medium)
-
-What is a lateral in a collection system?
-
-- **A.** The largest trunk sewer in town in that setting for the system
-- **B.** The pipe connecting a building to the main sewer
-- **C.** The manhole cover
-- **D.** The pump impeller
-
-**Answer: B. The pipe connecting a building to the main sewer**
-
-A service lateral connects a building drain to the public sewer main.
-
-### 407: Types of collection systems and their parts (medium)
+### 499: Collection system terms (easy)
 
 What is a force main?
 
-- **A.** A manhole access shaft
-- **B.** A storm inlet
-- **C.** A gravity pipe flowing partly full in that setting
-- **D.** A pressurized pipe that carries pumped wastewater
+- **A.** A manhole channel
+- **B.** A gravity overflow weir
+- **C.** The main written record of every customer complaint received by the agency in a year
+- **D.** A pipe that carries flow under pump pressure
 
-**Answer: D. A pressurized pipe that carries pumped wastewater**
+**Answer: D. A pipe that carries flow under pump pressure**
 
-A force main carries wastewater under pressure from a pump station to a discharge point or gravity sewer.
+A force main carries sewage under pressure from a pump or lift station to a discharge point, unlike a gravity sewer that flows by slope.
 
-### 408: Force mains and pump station basics (medium)
+### 500: Collection system terms (easy)
 
-What does a lift (pump) station do?
+What is the purpose of a manhole in a collection system?
 
-- **A.** Measure the slope
-- **B.** Store sludge for digestion in that setting for the system
-- **C.** Raise wastewater from a lower to a higher elevation
-- **D.** Disinfect the wastewater
+- **A.** A grease trap
+- **B.** A pressurized tank that stores treated water for the surrounding neighborhood supply
+- **C.** Access for inspection and cleaning of the sewer
+- **D.** A flow meter housing
 
-**Answer: C. Raise wastewater from a lower to a higher elevation**
+**Answer: C. Access for inspection and cleaning of the sewer**
 
-A lift station pumps wastewater up where gravity flow cannot continue, discharging to a force main or sewer.
+Manholes give crews access to inspect, clean and maintain the sewer and occur at changes in size, grade or direction and at set intervals.
 
-### 409: Force mains and pump station basics (medium)
+### 501: Collection system terms (easy)
 
-Why do wet wells need ventilation and gas monitoring?
+What does CCTV inspection use to view the inside of a pipe?
 
-- **A.** They are routinely safe to enter in that setting
-- **B.** They can accumulate toxic or explosive gases
-- **C.** They color the water
-- **D.** They raise the system pressure
+- **A.** A remote camera moved through the line
+- **B.** A smoke generator
+- **C.** A chemical dye poured in upstream and timed as it travels to the next structure
+- **D.** A sounding rod
 
-**Answer: B. They can accumulate toxic or explosive gases**
+**Answer: A. A remote camera moved through the line**
 
-Wet wells collect sewage and can build up hydrogen sulfide and low-oxygen or explosive atmospheres.
+CCTV inspection sends a remote-controlled camera through the pipe so operators can see and code defects without entering or excavating.
 
-### 410: Force mains and pump station basics (hard)
+### 502: Collection system terms (easy)
 
-What can cause a force main to surge when a pump stops?
+What is a sanitary sewer overflow?
 
-- **A.** A constant pressure overnight in that setting for the system
-- **B.** A slow, steady demand rise
-- **C.** A painted valve
-- **D.** A pressure transient from the sudden flow change
+- **A.** A planned transfer of flow between two treatment plants during a maintenance window
+- **B.** A lab test result
+- **C.** A map revision
+- **D.** A release of sewage from the collection system
 
-**Answer: D. A pressure transient from the sudden flow change**
+**Answer: D. A release of sewage from the collection system**
 
-Stopping a pump abruptly can cause surge (water hammer) in a force main, so controls limit the transient.
+A sanitary sewer overflow is an unintended release of raw sewage from the collection system before it reaches treatment, which must be reported.
 
-### 411: Bloodborne pathogens and first aid (medium)
+### 503: Collection system terms (medium)
 
-Why are collection-system workers at risk from bloodborne pathogens?
+What does the hydraulic grade line represent in a gravity sewer?
 
-- **A.** Sewage can contain infectious organisms and sharps
-- **B.** Sewage is sterile
-- **C.** Pathogens raise the pressure in that setting for the system
-- **D.** Pathogens color the water
+- **A.** The straight property boundary drawn between two parcels on the system map sheet
+- **B.** The water surface level along the flowing pipe
+- **C.** The pipe's paint color
+- **D.** The lid elevation
 
-**Answer: A. Sewage can contain infectious organisms and sharps**
+**Answer: B. The water surface level along the flowing pipe**
 
-Raw sewage may carry infectious agents and hidden sharps, so hygiene, PPE and care reduce exposure risk.
+The hydraulic grade line is the level of the water surface along the sewer; when it rises above a pipe or manhole, surcharging and overflow can occur.
 
-### 412: Bloodborne pathogens and first aid (medium)
+### 504: Collection system terms (easy)
 
-What hygiene step reduces infection risk for sewer crews?
+What is root intrusion in a sewer?
 
-- **A.** Painting tools
-- **B.** Raising the system pressure
-- **C.** Washing hands and not eating with soiled hands
-- **D.** Skipping gloves to work faster in that setting for the system
+- **A.** A grease ring
+- **B.** A pump cycle
+- **C.** Tree roots growing in through joints and cracks
+- **D.** A sudden surge of stormwater entering through an illegally connected roof downspout
 
-**Answer: C. Washing hands and not eating with soiled hands**
+**Answer: C. Tree roots growing in through joints and cracks**
 
-Handwashing, keeping hands from the face, and washing before eating cut the risk of ingesting pathogens.
+Root intrusion is the growth of tree roots into the pipe through joints and defects, where they catch debris and block flow if not controlled.
 
-### 413: Bloodborne pathogens and first aid (medium)
+### 505: Collection system terms (easy)
 
-What should a worker do after a cut exposed to sewage?
+What does a bypass pump do during a sewer repair?
 
-- **A.** Raise the system pressure
-- **B.** Repaint the tool
-- **C.** Clean the wound and report it for medical follow-up
-- **D.** Ignore it and keep working in that setting for the system
+- **A.** Carries flow around the section being worked on
+- **B.** Tints the flow
+- **C.** Cleans the pipe wall
+- **D.** Records the total labor-hours each crew member spends at the job site that day
 
-**Answer: C. Clean the wound and report it for medical follow-up**
+**Answer: A. Carries flow around the section being worked on**
 
-An exposed cut is cleaned promptly and reported so medical follow-up and tetanus status can be addressed.
+A bypass pump moves flow around the work area so a reach can be cleaned or repaired without backing up or overflowing the upstream system.
 
-### 414: Bloodborne pathogens and first aid (medium)
+### 506: Rules and response (hard)
 
-Why are immunizations recommended for wastewater workers?
+A spill reaches a storm drain that flows to a creek. Under the statewide order this is which category of event?
 
-- **A.** To protect against diseases they may be exposed to
-- **B.** To speed up cleaning
-- **C.** To raise the system pressure in that setting for the system
-- **D.** To color the water
+- **A.** A routine cleaning
+- **B.** A map update
+- **C.** A more serious category requiring prompt agency notification
+- **D.** A minor event needing no report since the sewage was later returned to the sewer line
 
-**Answer: A. To protect against diseases they may be exposed to**
+**Answer: C. A more serious category requiring prompt agency notification**
 
-Recommended vaccinations (for example tetanus, hepatitis) protect workers from exposure-related illness.
+A spill reaching surface water is a higher-category overflow under the statewide sewer order, triggering prompt notification and detailed reporting.
 
-### 415: Cal-OSHA and job-site hazards (medium)
+### 507: Rules and response (medium)
 
-What does Cal-OSHA regulate for a collection-system crew?
+Why must spill reports be entered within the time limits set by the state order?
 
-- **A.** The pipe color
-- **B.** Workplace safety and health requirements
-- **C.** The sewer service rate in that setting for the system
-- **D.** The map scale
+- **A.** It changes flow
+- **B.** It cools pipe
+- **C.** The reporting software erases any entry that a crew member submits after their shift ends
+- **D.** Late reporting violates the order and hides the event
 
-**Answer: B. Workplace safety and health requirements**
+**Answer: D. Late reporting violates the order and hides the event**
 
-Cal-OSHA sets and enforces occupational safety and health rules that protect crews on the job.
+The statewide order sets reporting deadlines; missing them is a compliance violation and delays the public-health and environmental response to a spill.
 
-### 416: Cal-OSHA and job-site hazards (medium)
+### 508: Rules and response (hard)
 
-Why is a job-site safety briefing (tailgate) held?
+A worker is offered a confined-space entry without a completed permit. What is the correct response?
 
-- **A.** To color the plan
-- **B.** To raise the pressure in that setting for the system
-- **C.** To bill the customer
-- **D.** To review hazards and controls before work starts
+- **A.** Paint the rim
+- **B.** Decline until the permit and testing are complete
+- **C.** Log the lid
+- **D.** Enter quickly to finish before the atmosphere inside the manhole has a chance to change
 
-**Answer: D. To review hazards and controls before work starts**
+**Answer: B. Decline until the permit and testing are complete**
 
-A tailgate briefing reviews the task hazards, controls and emergency plan so the crew works safely.
+A permit-required entry proceeds only after the permit, atmospheric testing and controls are in place; a worker declines an entry that skips them.
 
-### 417: Cal-OSHA and job-site hazards (medium)
+### 509: Rules and response (medium)
 
-What is the purpose of an Injury and Illness Prevention Program?
+A new hire asks why two-way communication is kept during an entry. What is the best answer?
 
-- **A.** A map legend
-- **B.** A written program to find and correct workplace hazards
-- **C.** A sewer billing schedule in that setting for the system at the site
-- **D.** A pipe color code
+- **A.** To tint air
+- **B.** So the attendant and entrant can signal trouble fast
+- **C.** To warm the space
+- **D.** So the office can record how many words each worker says while completing the task below
 
-**Answer: B. A written program to find and correct workplace hazards**
+**Answer: B. So the attendant and entrant can signal trouble fast**
 
-Cal-OSHA requires an IIPP to identify, evaluate and correct hazards and to train workers.
+Constant communication lets the entrant call for help and the attendant order an evacuation the instant conditions change, which is central to entry safety.
 
-### 418: Cal-OSHA and job-site hazards (medium)
+### 510: Service and continuous improvement (hard)
 
-Why report near-misses as well as injuries?
+After a basin's cleaning frequency is increased, overflows there drop sharply. What does this result support?
 
-- **A.** They reveal hazards before someone is hurt
-- **B.** To bill the worker
-- **C.** To color the log
-- **D.** To raise the pressure in that setting for the system
+- **A.** Repainting the lids
+- **B.** Cooling the flow
+- **C.** Keeping or refining the new, more frequent schedule
+- **D.** Returning at once to the old schedule to save a small amount on crew overtime costs
 
-**Answer: A. They reveal hazards before someone is hurt**
+**Answer: C. Keeping or refining the new, more frequent schedule**
 
-Near-miss reporting surfaces hazards so they can be corrected before they cause an injury.
+A clear drop in overflows after more frequent cleaning validates the schedule, so the agency keeps or fine-tunes it rather than reverting.
 
-### 419: Confined-space awareness (medium)
+### 511: Service and continuous improvement (medium)
 
-What makes a manhole a confined space?
+A customer disputes that a backup came from the public main. How should the worker proceed?
 
-- **A.** It is painted inside
-- **B.** It carries high pressure
-- **C.** Limited entry and not designed for continuous occupancy
-- **D.** It is brightly lit and open in that setting for the system
+- **A.** Gather facts and route it for proper investigation
+- **B.** Tell the customer firmly that the public main could not be the source of the problem
+- **C.** Repaint the lid
+- **D.** Warm the line
 
-**Answer: C. Limited entry and not designed for continuous occupancy**
+**Answer: A. Gather facts and route it for proper investigation**
 
-A manhole has limited access and is not meant for continuous occupancy, meeting the confined-space definition.
+The worker collects the facts and routes the dispute for investigation rather than asserting a cause, since the real source must be confirmed first.
 
-### 420: Confined-space awareness (hard)
+### 512: Service and continuous improvement (medium)
 
-What must be done before entering a permit-required confined space?
+Why keep spare parts and a response plan ready for lift station failures?
 
-- **A.** Paint the walls
-- **B.** Raise the system pressure
-- **C.** Enter quickly to save time in that setting for the system
-- **D.** Test the atmosphere and set up entry controls
+- **A.** To cool pipe
+- **B.** So the station's nameplate and access ladder can be replaced on a regular yearly basis
+- **C.** To tint the flow
+- **D.** So a failure is handled fast before the well overflows
 
-**Answer: D. Test the atmosphere and set up entry controls**
+**Answer: D. So a failure is handled fast before the well overflows**
 
-Entry requires atmospheric testing, ventilation, an attendant, retrieval gear and a permit as applicable.
+Readiness with parts and a plan lets crews restore pumping or set up bypass quickly when a station fails, before the wet well overflows.
 
-### 421: Confined-space awareness (medium)
+### 513: Service and continuous improvement (hard)
 
-What is the attendant job during a confined-space entry?
+A trend report shows rising wet-weather flows across several basins over years. What does this most likely signal?
 
-- **A.** Raise the system pressure
-- **B.** Enter with the worker to help in that setting for the system
-- **C.** Read the map
-- **D.** Monitor the entrant and summon rescue if needed
+- **A.** A steady rise in the number of new customers paying their monthly bills on time
+- **B.** Growing infiltration and inflow as the system ages
+- **C.** Cooler weather
+- **D.** Cleaner pipe walls
 
-**Answer: D. Monitor the entrant and summon rescue if needed**
+**Answer: B. Growing infiltration and inflow as the system ages**
 
-The attendant stays outside, watches the entrant and conditions, and summons trained rescue if needed.
+Rising wet-weather flows over time usually mean infiltration and inflow are increasing as pipes and joints age, calling for rehabilitation work.
 
-### 422: Confined-space awareness (hard)
+### 514: Field judgment and sequencing (hard)
 
-Why is non-entry rescue equipment preferred for confined spaces?
+A crew arrives at a reported backup and sees sewage near a storm drain inlet. What comes first?
 
-- **A.** Rescuers face the same hazards if they enter
-- **B.** It colors the space
-- **C.** Entry rescue is the faster option in that setting
-- **D.** It raises the pressure
+- **A.** Repaint the lid
+- **B.** Begin filling out the detailed overflow report form while standing beside the open manhole
+- **C.** Protect the storm drain inlet from the flow
+- **D.** Start a camera run
 
-**Answer: A. Rescuers face the same hazards if they enter**
+**Answer: C. Protect the storm drain inlet from the flow**
 
-Many confined-space deaths are would-be rescuers, so retrieval systems allow non-entry rescue when possible.
+Protecting the inlet keeps sewage out of surface water; containment comes before documentation and before the camera work that diagnoses the cause.
 
-### 423: Electrical, lockout/tagout and mechanical energy awareness (medium)
+### 515: Field judgment and sequencing (hard)
 
-What is the purpose of lockout/tagout before servicing equipment?
+A line is scheduled for cleaning but the crew finds active flow surcharging the manhole. What is the prudent first step?
 
-- **A.** To raise the equipment output in that setting for the system
-- **B.** To meter the energy
-- **C.** To isolate energy so equipment does not start
-- **D.** To color the lock
+- **A.** Set up the camera to code defects while the manhole continues to surcharge and rise
+- **B.** Repaint the rim
+- **C.** Warm the pipe
+- **D.** Relieve the blockage to restore flow and prevent an overflow
 
-**Answer: C. To isolate energy so equipment does not start**
+**Answer: D. Relieve the blockage to restore flow and prevent an overflow**
 
-LOTO isolates and secures hazardous energy so machinery cannot start while being serviced.
+An actively surcharging manhole is near overflow, so clearing the blockage to restore flow takes priority over the inspection that can follow afterward.
 
-### 424: Electrical, lockout/tagout and mechanical energy awareness (medium)
+### 516: Field judgment and sequencing (hard)
 
-Why verify zero energy after locking out?
+A hydrogen sulfide reading climbs steadily as a crew ventilates a manhole. What should they do?
 
-- **A.** To color the panel
-- **B.** To confirm the isolation actually worked
-- **C.** To bill the crew
-- **D.** To raise the output in that setting for the system
+- **A.** Keep ventilating and hold off entry until it falls
+- **B.** Paint the lid
+- **C.** Enter at once since the blower will clear the gas while the work is being completed below
+- **D.** Log the time
 
-**Answer: B. To confirm the isolation actually worked**
+**Answer: A. Keep ventilating and hold off entry until it falls**
 
-After applying locks, workers test that the equipment will not operate, confirming energy is truly isolated.
+A climbing sulfide reading means the space is not yet safe, so ventilation continues and entry waits until monitoring shows the level has dropped.
 
-### 425: Electrical, lockout/tagout and mechanical energy awareness (medium)
+### 517: Field judgment and sequencing (medium)
 
-What mechanical energy hazard exists at a pump station?
+During a jetting run the hose suddenly goes slack and pressure drops. What is a likely cause?
 
-- **A.** Only the pipe color
-- **B.** No stored energy ever exists in that setting for the system
-- **C.** Stored energy in rotating or spring-loaded parts
-- **D.** Only the sewer rate
+- **A.** A new lid
+- **B.** A colder morning
+- **C.** The system map for that reach was recently redrawn at a slightly different printed scale
+- **D.** The nozzle has cleared the blockage or come loose
 
-**Answer: C. Stored energy in rotating or spring-loaded parts**
+**Answer: D. The nozzle has cleared the blockage or come loose**
 
-Rotating assemblies and stored mechanical energy can injure workers, so they are released or blocked before work.
+A sudden slack hose and pressure drop usually mean the nozzle broke through the blockage or a fitting failed, so the crew stops and checks before continuing.
 
-### 426: Hazardous atmospheres and gas detection awareness (hard)
+### 518: Field judgment and sequencing (hard)
 
-Why is hydrogen sulfide dangerous in sewers?
+A crew notices the wet-well level rising while a pump runs but shows low discharge. What does this suggest?
 
-- **A.** It is harmless at any level in that setting for the system
-- **B.** It is toxic and can deaden the sense of smell
-- **C.** It sweetens the air
-- **D.** It raises the pressure
+- **A.** A cleaner pipe
+- **B.** A clog or failure in the pump or its discharge line
+- **C.** An unusually accurate reading from the recently calibrated level float in the wet well
+- **D.** A warmer well
 
-**Answer: B. It is toxic and can deaden the sense of smell**
+**Answer: B. A clog or failure in the pump or its discharge line**
 
-H2S is toxic; at higher levels it paralyzes smell, so odor is not a reliable warning and detectors are used.
+A running pump with low discharge and a rising level points to a clogged impeller, closed valve or broken discharge line, not normal operation.
 
-### 427: Hazardous atmospheres and gas detection awareness (medium)
+### 519: Field judgment and sequencing (medium)
 
-What does a 4-gas monitor commonly measure?
+A manhole inspection finds the step rungs badly corroded. What is the correct action?
 
-- **A.** The water pressure in that setting for the system at the site during the work
-- **B.** The pipe slope
-- **C.** The pipe color
-- **D.** Oxygen, combustible gas, hydrogen sulfide and carbon monoxide
+- **A.** Climb carefully on the corroded rungs to save the time of bringing other access gear
+- **B.** Repaint the lid
+- **C.** Report them unsafe and use alternate access
+- **D.** Warm the line
 
-**Answer: D. Oxygen, combustible gas, hydrogen sulfide and carbon monoxide**
+**Answer: C. Report them unsafe and use alternate access**
 
-A typical multi-gas meter reads oxygen level, LEL combustibles, H2S and CO before and during entry.
+Corroded rungs are a fall hazard, so the crew reports them for repair and uses a ladder or tripod rather than trusting the weakened steps.
 
-### 428: Hazardous atmospheres and gas detection awareness (hard)
+### 520: Field judgment and sequencing (medium)
 
-Why can a sewer atmosphere be oxygen-deficient?
+A smoke test shows smoke rising from a downspout at a house. What does this reveal?
 
-- **A.** Gases and biological activity displace or consume oxygen
-- **B.** Paint uses oxygen
-- **C.** Oxygen is added by the flow in that setting for the system
-- **D.** High pressure makes oxygen
+- **A.** A roof drain is connected to the sanitary sewer
+- **B.** A clean lateral
+- **C.** A new pipe
+- **D.** The home's indoor plumbing vents are working exactly as the building code intends them to
 
-**Answer: A. Gases and biological activity displace or consume oxygen**
+**Answer: A. A roof drain is connected to the sanitary sewer**
 
-Decomposition and heavier gases can displace or consume oxygen, creating a deadly low-oxygen atmosphere.
+Smoke from a downspout shows the roof drain is tied into the sanitary sewer, an inflow source that should be disconnected to reduce wet-weather flow.
 
-### 429: Hazardous atmospheres and gas detection awareness (medium)
+### 521: Field judgment and sequencing (medium)
 
-Why bump-test a gas detector before use?
+A crew must choose between rodding and jetting for a line packed with settled sand. Which is generally better?
 
-- **A.** To color the meter
-- **B.** To raise the reading in that setting for the system
-- **C.** To add chlorine
-- **D.** To confirm sensors and alarms respond correctly
+- **A.** Rodding, because it records more detail about the pipe condition for the office files
+- **B.** A dye test
+- **C.** A smoke test
+- **D.** Jetting, to flush the sand down to the manhole
 
-**Answer: D. To confirm sensors and alarms respond correctly**
+**Answer: D. Jetting, to flush the sand down to the manhole**
 
-A bump test exposes the detector to known gas to verify sensors and alarms work before relying on it.
+High-velocity jetting scours and carries settled sand to the downstream manhole for removal, where rodding mainly cuts a path and leaves much of it.
 
-### 430: Hazardous materials and chemical safety awareness (medium)
+### 522: Field judgment and sequencing (medium)
 
-What does a safety data sheet provide?
+A line serving a hospital is given a higher cleaning priority. What is the main reason?
 
-- **A.** Hazards, handling, PPE and first aid for a chemical
-- **B.** The map scale
-- **C.** The pipe slope
-- **D.** The sewer service rate in that setting for the system
+- **A.** It runs cooler
+- **B.** A backup there carries greater public-health consequences
+- **C.** The pipe material used at hospitals is known to wear out faster than any other pipe
+- **D.** It looks better
 
-**Answer: A. Hazards, handling, PPE and first aid for a chemical**
+**Answer: B. A backup there carries greater public-health consequences**
 
-An SDS describes a chemical hazards, safe handling, required PPE, first aid and emergency response.
+Critical facilities such as hospitals get priority because a backup or overflow there has greater public-health and service consequences.
 
-### 431: Hazardous materials and chemical safety awareness (medium)
+### 523: Field judgment and sequencing (medium)
 
-Why store incompatible chemicals separately?
+A crew finishes a confined-space job and secures the site. What closes out the entry safely?
 
-- **A.** It colors drums
-- **B.** It raises the pressure in that setting for the system
-- **C.** They can react to produce heat or toxic gas
-- **D.** It bills the supplier
+- **A.** Leaving the manhole open a while so the remaining odor can vent out into the street
+- **B.** A warmer pipe
+- **C.** Accounting for all workers and equipment before leaving
+- **D.** A fresh paint coat
 
-**Answer: C. They can react to produce heat or toxic gas**
+**Answer: C. Accounting for all workers and equipment before leaving**
 
-Incompatible chemicals can react dangerously (heat, fire, toxic gas), so they are separated in storage.
+Closing out an entry means confirming every worker is out and accounted for and all tools are retrieved before the space is secured and traffic control removed.
 
-### 432: Hazardous materials and chemical safety awareness (medium)
+### 524: Field judgment and sequencing (medium)
 
-What is the purpose of hazard labeling on containers?
+A dye test confirms a suspected illegal storm connection to the sewer. What should follow?
 
-- **A.** To color the shelf
-- **B.** To warn workers of the contents and hazards
-- **C.** To raise the pressure
-- **D.** To set the sewer rate in that setting for the system
+- **A.** Refer it for correction to remove the inflow source
+- **B.** Repaint the lid
+- **C.** Increase the cleaning frequency on that reach and take no further action about the connection
+- **D.** Cool the flow
 
-**Answer: B. To warn workers of the contents and hazards**
+**Answer: A. Refer it for correction to remove the inflow source**
 
-Labels identify contents and hazards so workers handle and store chemicals safely and respond to spills.
+Confirming an illegal inflow connection leads to a referral for disconnection, since removing the source cuts wet-weather flow more than extra cleaning.
 
-### 433: Heat-related illness (medium)
+### 525: Field judgment and sequencing (medium)
 
-What is an early sign of heat-related illness?
+A crew sees that a manhole frame is cracked and shifting under traffic loads. What does this risk?
 
-- **A.** Heavy sweating, cramps, weakness or dizziness
-- **B.** A lower body temperature
-- **C.** A rise in system pressure
-- **D.** A color change in urine only in that setting for the system
+- **A.** A small change to the color that the manhole appears in on the printed system map
+- **B.** A collapse or cover failure that endangers traffic
+- **C.** A cooler pipe
+- **D.** A cleaner wall
 
-**Answer: A. Heavy sweating, cramps, weakness or dizziness**
+**Answer: B. A collapse or cover failure that endangers traffic**
 
-Early heat illness shows as cramps, heavy sweating, weakness, headache and dizziness, warning of worse to come.
-
-### 434: Heat-related illness (medium)
-
-How can crews prevent heat illness in hot weather?
-
-- **A.** Skip breaks to finish faster in that setting for the system
-- **B.** Wear no hat ever
-- **C.** Raise the system pressure
-- **D.** Drink water, take shade breaks and pace the work
-
-**Answer: D. Drink water, take shade breaks and pace the work**
-
-Hydration, rest in shade, acclimatization and pacing prevent heat illness, as Cal-OSHA heat rules require.
-
-### 435: Heat-related illness (medium)
-
-What should a crew do for a worker with heat exhaustion?
-
-- **A.** Raise the pressure
-- **B.** Repaint the truck
-- **C.** Move them to shade, cool them and give water if alert
-- **D.** Have them keep working in that setting for the system at the site
-
-**Answer: C. Move them to shade, cool them and give water if alert**
-
-A worker with heat exhaustion is moved to a cool area, cooled and hydrated, with medical help if not improving.
-
-### 436: Job-site hazard recognition (medium)
-
-What is the first step in job-site hazard recognition?
-
-- **A.** Paint the area
-- **B.** Survey the site for hazards before starting work
-- **C.** Raise the system pressure
-- **D.** Start digging immediately in that setting for the system
-
-**Answer: B. Survey the site for hazards before starting work**
-
-Crews size up the site for traffic, utilities, atmosphere and other hazards before beginning the task.
-
-### 437: Job-site hazard recognition (medium)
-
-Why identify overhead and underground hazards before work?
-
-- **A.** To raise the pressure in that setting for the system at the site
-- **B.** To avoid contact with power lines and buried utilities
-- **C.** To bill faster
-- **D.** To color the site
-
-**Answer: B. To avoid contact with power lines and buried utilities**
-
-Spotting overhead power lines and buried utilities prevents electrocution and utility strikes during work.
-
-### 438: Job-site hazard recognition (medium)
-
-What hazard do passing vehicles create at a street job site?
-
-- **A.** A rise in system pressure in that setting for the system
-- **B.** A color change
-- **C.** No hazard at all
-- **D.** Risk of being struck without proper traffic control
-
-**Answer: D. Risk of being struck without proper traffic control**
-
-Traffic is a leading hazard for street crews, managed with work-zone traffic control and high-visibility gear.
-
-### 439: Job-site hazard recognition (medium)
-
-Why is housekeeping important at a work site?
-
-- **A.** Clutter and spills cause slips, trips and falls
-- **B.** It bills faster
-- **C.** It raises the pressure in that setting for the system
-- **D.** It colors the site
-
-**Answer: A. Clutter and spills cause slips, trips and falls**
-
-Good housekeeping removes trip and slip hazards and keeps the work area safe and efficient.
-
-### 440: Personal protective equipment and hygiene (medium)
-
-What basic PPE is worn when working in the street?
-
-- **A.** A paper hat
-- **B.** Sandals and shorts
-- **C.** High-visibility clothing and appropriate protection
-- **D.** A respirator at the desk in that setting for the system
-
-**Answer: C. High-visibility clothing and appropriate protection**
-
-High-visibility apparel plus head, eye, hand and foot protection as the task requires is baseline street PPE.
-
-### 441: Personal protective equipment and hygiene (medium)
-
-Why remove and clean soiled PPE and clothing properly?
-
-- **A.** To avoid spreading sewage contamination
-- **B.** To bill the laundry
-- **C.** To raise the system pressure in that setting
-- **D.** To color the gear
-
-**Answer: A. To avoid spreading sewage contamination**
-
-Soiled PPE is cleaned or disposed of properly to avoid carrying sewage pathogens home or to others.
-
-### 442: Personal protective equipment and hygiene (medium)
-
-Why wear gloves and eye protection when handling sewage or chemicals?
-
-- **A.** To color the hands
-- **B.** To bill the task
-- **C.** To raise the pressure in that setting for the system
-- **D.** To protect skin and eyes from contact and splashes
-
-**Answer: D. To protect skin and eyes from contact and splashes**
-
-Gloves and eye/face protection guard against pathogen contact and chemical splashes during the work.
-
-### 443: Traffic control and work-zone awareness (medium)
-
-Why set up a traffic control zone around street work?
-
-- **A.** To raise the system pressure in that setting for the system
-- **B.** To protect workers and guide vehicles safely past
-- **C.** To add chlorine
-- **D.** To color the road
-
-**Answer: B. To protect workers and guide vehicles safely past**
-
-A work-zone layout (advance warning, taper, buffer) protects the crew and directs traffic safely around them.
-
-### 444: Traffic control and work-zone awareness (medium)
-
-What is the purpose of an advance warning sign in a work zone?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To color the road
-- **C.** To alert drivers before they reach the work area
-- **D.** To bill the driver
-
-**Answer: C. To alert drivers before they reach the work area**
-
-Advance warning signs give drivers time to slow and change lanes before reaching the work area.
-
-### 445: Traffic control devices (medium)
-
-What does a cone taper do in a work zone?
-
-- **A.** Speed vehicles into the work area in that setting
-- **B.** Color the lane
-- **C.** Raise the system pressure
-- **D.** Guide traffic smoothly out of the closed lane
-
-**Answer: D. Guide traffic smoothly out of the closed lane**
-
-A taper of cones channels traffic out of the closed lane gradually, reducing abrupt moves near workers.
-
-### 446: Traffic control devices (medium)
-
-Why must traffic control devices be clean and visible?
-
-- **A.** Faded or dirty devices fail to warn drivers
-- **B.** To color them
-- **C.** To bill the city
-- **D.** To raise the pressure in that setting for the system
-
-**Answer: A. Faded or dirty devices fail to warn drivers**
-
-Reflective, clean and correctly placed devices are needed so drivers see and react to the work zone.
-
-### 447: Trenching and shoring awareness (hard)
-
-Why is a trench five feet or deeper a serious hazard?
-
-- **A.** It is colder
-- **B.** Unprotected walls can collapse and bury a worker
-- **C.** It adds chlorine
-- **D.** It raises the system pressure in that setting for the system
-
-**Answer: B. Unprotected walls can collapse and bury a worker**
-
-Trenches around five feet and deeper generally need a protective system because cave-ins can bury and kill.
-
-### 448: Trenching and shoring awareness (medium)
-
-What is the role of a competent person at an excavation?
-
-- **A.** Bill the customer
-- **B.** Color the soil
-- **C.** Evaluate the trench and choose the protective system
-- **D.** Raise the pressure in that setting for the system at the site
-
-**Answer: C. Evaluate the trench and choose the protective system**
-
-A competent person inspects conditions and selects sloping, shoring or shielding and can stop unsafe work.
-
-### 449: Trenching and shoring awareness (medium)
-
-Where should the spoil pile be kept from a trench edge?
-
-- **A.** Inside the trench
-- **B.** Set back so it does not fall in or load the wall
-- **C.** Right at the trench lip in that setting for the system
-- **D.** On the cover
-
-**Answer: B. Set back so it does not fall in or load the wall**
-
-Spoil is kept back (commonly at least two feet) so it does not slide in or surcharge the trench wall.
-
-### 450: Trenching methods (medium)
-
-What does a trench shield (box) protect against?
-
-- **A.** Injury if the trench walls collapse
-- **B.** Faded paint
-- **C.** High system pressure
-- **D.** Chemical splashes only in that setting
-
-**Answer: A. Injury if the trench walls collapse**
-
-A trench box shields workers inside it from cave-in forces, though it does not stop the soil from moving.
-
-### 451: Trenching methods (medium)
-
-What is sloping as a trench protective method?
-
-- **A.** Painting the walls
-- **B.** Raising the pressure
-- **C.** Making the walls vertical in that setting
-- **D.** Cutting the walls back to a safe angle
-
-**Answer: D. Cutting the walls back to a safe angle**
-
-Sloping lays the trench walls back to a stable angle based on soil type to prevent cave-ins.
-
-### 452: Trenching methods (medium)
-
-Why is soil classification important for trench safety?
-
-- **A.** It sets the sewer rate in that setting for the system
-- **B.** It raises the pressure
-- **C.** It determines the safe slope or support needed
-- **D.** It colors the soil
-
-**Answer: C. It determines the safe slope or support needed**
-
-Soil type (stable rock to Type C) sets the allowable slope and the shoring or shielding required.
-
-### 453: Underground Service Alert and 811 (medium)
-
-In California, what must be done before digging?
-
-- **A.** Paint the curb
-- **B.** Raise the system pressure in that setting
-- **C.** Dig first and call later
-- **D.** Call 811 (USA) so utilities are marked
-
-**Answer: D. Call 811 (USA) so utilities are marked**
-
-State law requires notifying the regional one-call center (USA, 811) so utilities mark their lines before digging.
-
-### 454: Underground Service Alert and 811 (medium)
-
-What do the colored marks from a utility locate indicate?
-
-- **A.** The type of buried utility and its approximate location
-- **B.** The pipe age
-- **C.** The soil class
-- **D.** The sewer service rate in that setting for the system at the site
-
-**Answer: A. The type of buried utility and its approximate location**
-
-Standard colors (for example red electric, yellow gas, green sewer) mark utility type and approximate location.
-
-### 455: Underground Service Alert and 811 (medium)
-
-Why wait for the marking before excavating after calling 811?
-
-- **A.** To bill faster
-- **B.** So utilities are located and strikes are avoided
-- **C.** To color the site
-- **D.** To raise the pressure in that setting for the system
-
-**Answer: B. So utilities are located and strikes are avoided**
-
-Work waits until the legal response time passes and marks are in place so buried lines are not struck.
-
-### 456: Utility-location awareness (medium)
-
-What is potholing (daylighting) used for near a dig?
-
-- **A.** To fill the trench
-- **B.** To raise the pressure in that setting for the system
-- **C.** To expose and confirm a utility location by hand
-- **D.** To paint the pipe
-
-**Answer: C. To expose and confirm a utility location by hand**
-
-Careful hand or vacuum excavation (potholing) exposes utilities to confirm depth and location before machine digging.
-
-### 457: Utility-location awareness (medium)
-
-Why hand-dig near marked utilities?
-
-- **A.** To color the soil
-- **B.** To avoid striking lines that machines could damage
-- **C.** To go slower for billing in that setting for the system
-- **D.** To raise the pressure
-
-**Answer: B. To avoid striking lines that machines could damage**
-
-Hand digging (or vacuum excavation) in the tolerance zone near marks prevents utility strikes and injuries.
-
-### 458: General regulatory and permit awareness (medium)
-
-What does an NPDES or waste discharge requirement relate to for a collection system?
-
-- **A.** The truck paint in that setting for the system
-- **B.** The pipe color
-- **C.** The map scale
-- **D.** Permitted limits and conditions on the agency
-
-**Answer: D. Permitted limits and conditions on the agency**
-
-Collection systems operate under permits/WDRs with conditions, including spill reporting and system maintenance.
-
-### 459: General regulatory and permit awareness (medium)
-
-Why are SSOs reported to the state in California?
-
-- **A.** Regulations require reporting of sanitary sewer overflows
-- **B.** To color the report
-- **C.** To bill the customer
-- **D.** To raise the pressure in that setting for the system at the site
-
-**Answer: A. Regulations require reporting of sanitary sewer overflows**
-
-California requires SSOs to be reported (for example through the statewide online system) within set timeframes.
-
-### 460: General regulatory and permit awareness (medium)
-
-What is a purpose of a sewer system management plan (SSMP)?
-
-- **A.** To color the map
-- **B.** To set the water rate in that setting for the system at the site
-- **C.** To guide operation, maintenance and overflow prevention
-- **D.** To paint pipes
-
-**Answer: C. To guide operation, maintenance and overflow prevention**
-
-An SSMP documents how the agency operates, maintains and funds the system to prevent and respond to SSOs.
-
-### 461: General regulatory and permit awareness (medium)
-
-Why keep records of cleaning, inspection and repairs?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To bill the customer
-- **C.** To show compliance and support planning
-- **D.** To color files
-
-**Answer: C. To show compliance and support planning**
-
-Records demonstrate regulatory compliance and support maintenance planning, budgeting and asset management.
-
-### 462: Cleaning equipment (medium)
-
-What is a combination (vactor) truck used for?
-
-- **A.** Jetting a line and vacuuming debris from the manhole
-- **B.** Reading maps
-- **C.** Painting pipes
-- **D.** Drying the pipe in that setting for the system at the site
-
-**Answer: A. Jetting a line and vacuuming debris from the manhole**
-
-A combination truck both high-pressure jets the line and vacuums the loosened debris from the manhole.
-
-### 463: Cleaning equipment (medium)
-
-Why inspect jetter hoses before use?
-
-- **A.** To bill the job
-- **B.** A failing high-pressure hose can burst and injure
-- **C.** To raise the pressure in that setting for the system
-- **D.** To color the hose
-
-**Answer: B. A failing high-pressure hose can burst and injure**
-
-High-pressure hoses are checked for wear and damage because a burst hose can cause serious injury.
-
-### 464: Cleaning equipment (medium)
-
-What does the nozzle choice on a jetter affect?
-
-- **A.** The map scale
-- **B.** The truck color in that setting for the system
-- **C.** The sewer rate
-- **D.** How the water cuts and flushes the debris
-
-**Answer: D. How the water cuts and flushes the debris**
-
-Different nozzles balance cutting, flushing and propulsion for grease, roots, sand or general cleaning.
-
-### 465: Cleaning equipment (medium)
-
-Why control the water supply on a cleaning truck?
-
-- **A.** To bill faster
-- **B.** To raise the sewer rate in that setting for the system
-- **C.** Running the tank dry can damage the pump
-- **D.** To color the water
-
-**Answer: C. Running the tank dry can damage the pump**
-
-Operators watch the water level so the high-pressure pump is not run dry, which would damage it.
-
-### 466: Hand tools and small tools (medium)
-
-Why keep hand tools in good condition?
-
-- **A.** Worn or damaged tools are unsafe and work poorly
-- **B.** They bill faster
-- **C.** They raise the pressure in that setting for the system
-- **D.** They color the job
-
-**Answer: A. Worn or damaged tools are unsafe and work poorly**
-
-Damaged tools (cracked handles, mushroomed heads) fail and cause injury, so they are maintained or replaced.
-
-### 467: Hand tools and small tools (medium)
-
-What is a manhole pick or hook used for?
-
-- **A.** Measuring the slope in that setting for the system
-- **B.** Painting the ring
-- **C.** Pumping the line
-- **D.** Lifting or prying a manhole cover safely
-
-**Answer: D. Lifting or prying a manhole cover safely**
-
-A manhole hook/pick lifts heavy covers while keeping hands clear, reducing pinch and back injuries.
-
-### 468: Hand tools and small tools (medium)
-
-Why use the right tool for a task rather than improvising?
-
-- **A.** It raises the pressure in that setting for the system
-- **B.** Improvised tools fail and cause injuries
-- **C.** It colors the work
-- **D.** It bills faster
-
-**Answer: B. Improvised tools fail and cause injuries**
-
-Using a tool as designed prevents failures and injuries that come from makeshift methods.
-
-### 469: Inspection equipment (medium)
-
-What does a push camera inspect?
-
-- **A.** The entire trunk sewer at once in that setting
-- **B.** The pump curve
-- **C.** A short run of smaller pipe such as a lateral
-- **D.** The pipe color
-
-**Answer: C. A short run of smaller pipe such as a lateral**
-
-A push (pole) camera is fed into smaller lines like laterals to view defects over a short distance.
-
-### 470: Inspection equipment (medium)
-
-Why keep inspection camera lenses clean?
-
-- **A.** Dirty lenses obscure defects on the recording
-- **B.** To raise the pressure in that setting for the system
-- **C.** To color the video
-- **D.** To bill faster
-
-**Answer: A. Dirty lenses obscure defects on the recording**
-
-A clean lens is needed to clearly see and code defects; grease or film hides problems on the footage.
-
-### 471: Inspection equipment (medium)
-
-What does a crawler (transporter) camera do in a sewer?
-
-- **A.** Add chlorine
-- **B.** Pump the line dry in that setting for the system at the site
-- **C.** Paint the pipe
-- **D.** Travel through larger lines recording the interior
-
-**Answer: D. Travel through larger lines recording the interior**
-
-A motorized crawler carries the camera through larger mains to record and locate defects.
-
-### 472: Lifting, hoisting and vehicle-mounted equipment (medium)
-
-Why use a tripod and winch at a manhole entry?
-
-- **A.** To color the hole
-- **B.** To lower and retrieve a worker and gear safely
-- **C.** To bill faster
-- **D.** To raise the system pressure in that setting for the system
-
-**Answer: B. To lower and retrieve a worker and gear safely**
-
-A tripod with a winch/retrieval line supports safe entry and non-entry rescue at a manhole.
-
-### 473: Lifting, hoisting and vehicle-mounted equipment (medium)
-
-Why check the rated capacity of a hoist or sling?
-
-- **A.** To color the sling
-- **B.** To raise the pressure in that setting for the system
-- **C.** Overloading can cause failure and dropped loads
-- **D.** To bill faster
-
-**Answer: C. Overloading can cause failure and dropped loads**
-
-Lifting gear is used within its rated capacity; overloading risks failure and serious injury.
-
-### 474: Lifting, hoisting and vehicle-mounted equipment (medium)
-
-Why inspect slings and chains before a lift?
-
-- **A.** To color the chain
-- **B.** To bill faster
-- **C.** To raise the pressure in that setting
-- **D.** Damaged rigging can fail under load
-
-**Answer: D. Damaged rigging can fail under load**
-
-Frayed, cut or cracked rigging is removed from service because it can fail during a lift.
-
-### 475: Locating equipment (medium)
-
-What does a pipe/utility locator detect?
-
-- **A.** The pipe color
-- **B.** A signal on a conductive line or tracer wire
-- **C.** The chlorine residual in that setting for the system
-- **D.** The sewer rate
-
-**Answer: B. A signal on a conductive line or tracer wire**
-
-Electromagnetic locators trace metallic pipe or tracer wire by the signal they carry or that is applied.
-
-### 476: Locating equipment (medium)
-
-What is a sonde used for in sewer work?
-
-- **A.** To locate a camera position from the surface
-- **B.** To pump the line
-- **C.** To color the pipe
-- **D.** To measure the sewer rate in that setting for the system
-
-**Answer: A. To locate a camera position from the surface**
-
-A sonde transmitter in the camera head lets crews mark the camera position and depth from the surface.
-
-### 477: Locating equipment (medium)
-
-Why verify a locate with a second method when possible?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To reduce the chance of a mislocated utility
-- **C.** To bill faster
-- **D.** To color the mark
-
-**Answer: B. To reduce the chance of a mislocated utility**
-
-Confirming with another method or potholing lowers the risk of acting on a single, possibly wrong, locate.
-
-### 478: Maintenance and care of tools (medium)
-
-Why follow a maintenance schedule for equipment?
-
-- **A.** To keep it reliable and safe and extend its life
-- **B.** To color the tool
-- **C.** To bill faster
-- **D.** To raise the sewer rate in that setting for the system
-
-**Answer: A. To keep it reliable and safe and extend its life**
-
-Scheduled service keeps equipment reliable and safe and avoids failures during critical work.
-
-### 479: Maintenance and care of tools (medium)
-
-Why clean equipment after working in sewage?
-
-- **A.** To bill faster
-- **B.** To raise the pressure in that setting for the system
-- **C.** To color the gear
-- **D.** To remove contamination and prevent corrosion
-
-**Answer: D. To remove contamination and prevent corrosion**
-
-Cleaning removes pathogens and corrosive residue, protecting workers and extending equipment life.
-
-### 480: Maintenance and care of tools (medium)
-
-Why keep records of equipment maintenance?
-
-- **A.** To color files
-- **B.** To bill the vendor
-- **C.** To track service and spot recurring problems
-- **D.** To raise the pressure in that setting for the system
-
-**Answer: C. To track service and spot recurring problems**
-
-Maintenance records show what was serviced and when and reveal repeat issues needing attention.
-
-### 481: Pneumatic plugs and their hazards (medium)
-
-What is a pneumatic (inflatable) plug used for?
-
-- **A.** To add chlorine
-- **B.** To paint the pipe
-- **C.** To measure the slope in that setting for the system
-- **D.** To block flow in a pipe during testing or repair
-
-**Answer: D. To block flow in a pipe during testing or repair**
-
-An inflatable plug seals a pipe to stop or divert flow for testing, repairs or bypass setups.
-
-### 482: Pneumatic plugs and their hazards (hard)
-
-Why is a blown-out pneumatic plug dangerous?
-
-- **A.** It can launch violently and injure workers
-- **B.** It raises the sewer rate
-- **C.** It gently deflates with no risk in that setting
-- **D.** It colors the pipe
-
-**Answer: A. It can launch violently and injure workers**
-
-A pressurized plug that slips or fails can rocket out of the pipe with deadly force, so they are restrained and rated.
-
-### 483: Pneumatic plugs and their hazards (medium)
-
-Why use a restrained and properly rated plug for the pipe size?
-
-- **A.** To color the plug
-- **B.** To raise the pressure in that setting for the system at the site
-- **C.** An undersized or unrestrained plug can fail or eject
-- **D.** To bill faster
-
-**Answer: C. An undersized or unrestrained plug can fail or eject**
-
-Matching the plug to pipe size/pressure and restraining it prevents sudden ejection and injury.
-
-### 484: Pneumatic plugs and their hazards (medium)
-
-Why monitor upstream level when a plug is set?
-
-- **A.** To raise the pressure in that setting for the system at the site
-- **B.** Backed-up flow can overflow or over-pressurize the plug
-- **C.** To bill faster
-- **D.** To color the water
-
-**Answer: B. Backed-up flow can overflow or over-pressurize the plug**
-
-A set plug backs up flow, so the upstream level is watched to prevent overflow and plug blowout.
-
-### 485: Pumps and portable equipment (medium)
-
-What is a portable bypass pump used for?
-
-- **A.** Painting the pipe
-- **B.** Adding chlorine to the line in that setting
-- **C.** Measuring the slope
-- **D.** Moving flow around a blockage or repair
-
-**Answer: D. Moving flow around a blockage or repair**
-
-Portable pumps route flow around a work area or blockage to prevent backups during the task.
-
-### 486: Pumps and portable equipment (medium)
-
-Why prime a centrifugal pump before starting?
-
-- **A.** Priming bills faster
-- **B.** It will not move water until the casing is filled
-- **C.** Priming raises the sewer rate in that setting for the system
-- **D.** Priming colors the water
-
-**Answer: B. It will not move water until the casing is filled**
-
-A centrifugal pump needs its casing filled (primed) to develop suction and move water.
-
-### 487: Pumps and portable equipment (medium)
-
-What causes a trash pump to lose suction?
-
-- **A.** A high sewer rate
-- **B.** Too much downstream pressure in that setting
-- **C.** Air leaks or a clogged suction intake
-- **D.** A color change
-
-**Answer: C. Air leaks or a clogged suction intake**
-
-Air on the suction side or a plugged intake stops the pump from drawing flow, so these are checked.
-
-### 488: Reading and using gauges and meters (medium)
-
-Why read a pressure gauge during bypass or jetting work?
-
-- **A.** To keep pressure within safe operating limits
-- **B.** To color the dial
-- **C.** To raise the rate
-- **D.** To bill the customer in that setting for the system
-
-**Answer: A. To keep pressure within safe operating limits**
-
-Watching pressure keeps the operation within safe limits for the pump, hose and pipe.
-
-### 489: Reading and using gauges and meters (medium)
-
-Why calibrate or verify gauges periodically?
-
-- **A.** A wrong reading leads to unsafe or poor operation
-- **B.** To bill faster
-- **C.** To color the gauge
-- **D.** To raise the sewer rate in that setting for the system
-
-**Answer: A. A wrong reading leads to unsafe or poor operation**
-
-Gauges drift, so periodic verification keeps readings accurate for safe and effective operation.
-
-### 490: Reading and using gauges and meters (medium)
-
-What does a flow meter on a portable pump tell the operator?
-
-- **A.** The soil class
-- **B.** How much flow is being moved
-- **C.** The pipe color in that setting
-- **D.** The map scale
-
-**Answer: B. How much flow is being moved**
-
-A flow meter shows the rate being pumped, helping confirm bypass capacity is adequate.
-
-### 491: Shoring equipment (medium)
-
-What is the purpose of shoring equipment?
-
-- **A.** To raise the sewer rate in that setting for the system
-- **B.** To pump the line
-- **C.** To support trench walls and prevent cave-ins
-- **D.** To color the trench
-
-**Answer: C. To support trench walls and prevent cave-ins**
-
-Shoring (hydraulic, timber or shields) supports excavation walls to protect workers from collapse.
-
-### 492: Shoring equipment (medium)
-
-Why inspect hydraulic shores before use?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To bill faster
-- **C.** To color the shore
-- **D.** Leaks or damage can let the shore fail
-
-**Answer: D. Leaks or damage can let the shore fail**
-
-Damaged or leaking hydraulic shores can lose support, so they are inspected before and during use.
-
-### 493: Shoring equipment (medium)
-
-Why install and remove shoring in the correct sequence?
-
-- **A.** To color the trench
-- **B.** To keep workers protected the whole time
-- **C.** To bill faster
-- **D.** To raise the pressure in that setting for the system
-
-**Answer: B. To keep workers protected the whole time**
-
-Shoring is installed before entry and removed from the bottom up/last, keeping workers protected throughout.
-
-### 494: Tools for clearing vegetation (medium)
-
-Why clear vegetation around easements and manholes?
-
-- **A.** To bill faster
-- **B.** To color the area
-- **C.** To raise the sewer rate in that setting for the system
-- **D.** To keep access for maintenance and inspection
-
-**Answer: D. To keep access for maintenance and inspection**
-
-Clearing brush keeps crews able to find and reach manholes and easement lines for maintenance.
-
-### 495: Tools for clearing vegetation (medium)
-
-Why wear eye and hearing protection when using a string trimmer or saw?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To color the tool
-- **C.** Flying debris and noise can injure the worker
-- **D.** To bill faster
-
-**Answer: C. Flying debris and noise can injure the worker**
-
-Vegetation tools throw debris and are loud, so eye and hearing protection are worn during use.
-
-### 496: Vehicles and heavy equipment (medium)
-
-Why do heavy-equipment operators use a spotter near a trench?
-
-- **A.** To watch for workers and hazards out of the operators view
-- **B.** To bill faster
-- **C.** To raise the sewer rate in that setting for the system at the site
-- **D.** To color the machine
-
-**Answer: A. To watch for workers and hazards out of the operators view**
-
-A spotter guides the operator and keeps people clear of swing paths and the trench edge.
-
-### 497: Vehicles and heavy equipment (medium)
-
-Why set the parking brake and chock wheels on a work truck?
-
-- **A.** To keep it from rolling at the site
-- **B.** To color the truck
-- **C.** To bill faster
-- **D.** To raise the pressure in that setting
-
-**Answer: A. To keep it from rolling at the site**
-
-Chocks and the parking brake keep a parked vehicle from rolling into workers, traffic or the excavation.
-
-### 498: Vehicles and heavy equipment (medium)
-
-Why perform a pre-trip inspection of a work vehicle?
-
-- **A.** To bill faster
-- **B.** To find safety defects before driving
-- **C.** To color the truck
-- **D.** To raise the pressure in that setting for the system
-
-**Answer: B. To find safety defects before driving**
-
-A pre-trip check finds brake, tire, light and fluid problems before the vehicle is driven or used.
-
-### 499: Customer service and public communication (medium)
-
-How should a worker respond to a resident reporting a sewer backup?
-
-- **A.** Repaint the manhole
-- **B.** Raise the sewer rate
-- **C.** Ignore it until the next week in that setting for the system
-- **D.** Listen, get the location and route it for prompt response
-
-**Answer: D. Listen, get the location and route it for prompt response**
-
-Prompt, courteous handling gathers the details and dispatches a response, protecting property and public trust.
-
-### 500: Customer service and public communication (medium)
-
-Why is professional conduct important on a public job site?
-
-- **A.** It bills faster
-- **B.** It raises the sewer rate in that setting for the system
-- **C.** Crews represent the agency to the public
-- **D.** It colors the truck
-
-**Answer: C. Crews represent the agency to the public**
-
-Workers are the visible face of the agency, so professional, courteous conduct maintains public confidence.
-
-### 501: Customer service and public communication (medium)
-
-Why explain work and timelines to affected residents when possible?
-
-- **A.** It reduces confusion and complaints
-- **B.** It colors the work
-- **C.** It raises the sewer rate in that setting
-- **D.** It bills faster
-
-**Answer: A. It reduces confusion and complaints**
-
-Clear communication about the work and its duration eases disruption and reduces complaints.
-
-### 502: Customer service and public communication (medium)
-
-What is a good practice when a resident is upset about a spill?
-
-- **A.** Argue about who is at fault in that setting for the system at the site
-- **B.** Raise the sewer rate
-- **C.** Repaint the curb
-- **D.** Stay calm, be respectful and get them accurate information
-
-**Answer: D. Stay calm, be respectful and get them accurate information**
-
-Remaining calm and respectful and providing accurate information helps manage the situation and trust.
-
-### 503: Documentation and reports (medium)
-
-Why document field work accurately?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** Records support compliance, billing and planning
-- **C.** To color the file
-- **D.** To slow the job
-
-**Answer: B. Records support compliance, billing and planning**
-
-Accurate documentation supports regulatory compliance, cost tracking, planning and future reference.
-
-### 504: Documentation and reports (medium)
-
-Why record the location and extent of a defect found in the field?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To color the map
-- **C.** So repairs can be planned and prioritized
-- **D.** To bill the resident
-
-**Answer: C. So repairs can be planned and prioritized**
-
-Recording defect location and severity lets the agency plan, prioritize and budget repairs.
-
-### 505: Documentation and reports (medium)
-
-Why note the date and crew on a completed task?
-
-- **A.** To track who did the work and when
-- **B.** To bill faster
-- **C.** To color the log
-- **D.** To raise the pressure in that setting
-
-**Answer: A. To track who did the work and when**
-
-Recording date and crew supports accountability, follow-up and maintenance history.
-
-### 506: Documentation and reports (medium)
-
-Why keep photographs or video of field conditions when useful?
-
-- **A.** They color the file
-- **B.** They bill faster
-- **C.** They document conditions clearly for the record
-- **D.** They raise the pressure in that setting for the system
-
-**Answer: C. They document conditions clearly for the record**
-
-Images document conditions (defects, spills, repairs) clearly and support reports and claims.
-
-### 507: Work orders and work records (medium)
-
-What is the purpose of a work order?
-
-- **A.** To color the truck
-- **B.** To raise the pressure
-- **C.** To set the sewer rate in that setting for the system
-- **D.** To authorize and document a specific task
-
-**Answer: D. To authorize and document a specific task**
-
-A work order authorizes a task and records what was requested, done, materials used and time spent.
-
-### 508: Work orders and work records (medium)
-
-Why close out a work order with what was done?
-
-- **A.** To raise the pressure in that setting for the system
-- **B.** To complete the record and support history
-- **C.** To color the form
-- **D.** To bill the resident
-
-**Answer: B. To complete the record and support history**
-
-Recording the completed actions, parts and time finishes the record and builds useful maintenance history.
-
-### 509: Work orders and work records (medium)
-
-Why record materials and time on a work order?
-
-- **A.** To slow the job
-- **B.** To track cost and resources used
-- **C.** To color the form
-- **D.** To raise the pressure in that setting
-
-**Answer: B. To track cost and resources used**
-
-Logging materials and labor supports cost accounting, budgeting and resource planning.
-
-### 510: Work orders and work records (medium)
-
-How do work orders support preventive maintenance?
-
-- **A.** They color the map
-- **B.** They bill faster
-- **C.** They schedule and track recurring tasks
-- **D.** They raise the sewer rate in that setting
-
-**Answer: C. They schedule and track recurring tasks**
-
-A work-order system schedules PM, tracks completion and flags overdue tasks across the system.
-
-### 511: Workplace basics (medium)
-
-Why follow the agency chain of command for issues?
-
-- **A.** So problems are handled by the right people in order
-- **B.** To raise the pressure in that setting for the system at the site
-- **C.** To color the memo
-- **D.** To bill faster
-
-**Answer: A. So problems are handled by the right people in order**
-
-Following the chain of command routes issues to the right authority and keeps communication clear.
-
-### 512: Workplace basics (medium)
-
-Why arrive prepared with the right tools and information?
-
-- **A.** It bills faster
-- **B.** It raises the sewer rate in that setting for the system
-- **C.** It colors the work
-- **D.** Preparation makes the job safer and more efficient
-
-**Answer: D. Preparation makes the job safer and more efficient**
-
-Being prepared with tools, materials and job info reduces delays, return trips and safety risks.
-
-### 513: Workplace basics (medium)
-
-Why follow standard operating procedures?
-
-- **A.** They raise the sewer rate in that setting for the system
-- **B.** They promote safe, consistent and correct work
-- **C.** They bill faster
-- **D.** They color the work
-
-**Answer: B. They promote safe, consistent and correct work**
-
-SOPs capture the safe, correct way to do tasks so work is consistent and hazards are controlled.
-
-### 514: Workplace basics (medium)
-
-Why report equipment problems promptly?
-
-- **A.** To bill faster
-- **B.** To raise the pressure in that setting for the system at the site
-- **C.** So repairs happen before a failure during critical work
-- **D.** To color the log
-
-**Answer: C. So repairs happen before a failure during critical work**
-
-Early reporting of equipment issues allows repair before a breakdown interrupts important work.
-
-### 515: Workplace basics (medium)
-
-Why is teamwork important on a collection-system crew?
-
-- **A.** It raises the sewer rate in that setting for the system
-- **B.** It colors the work
-- **C.** It bills faster
-- **D.** Many tasks require coordination to be done safely
-
-**Answer: D. Many tasks require coordination to be done safely**
-
-Entries, lifts and traffic work need coordinated roles, so teamwork keeps the crew safe and effective.
-
-### 516: Reading collection-system maps and symbols (medium)
-
-What does a collection-system map typically show?
-
-- **A.** Sewer lines, manholes, flow direction and sizes
-- **B.** The truck routes in that setting for the system at the site
-- **C.** The water rate
-- **D.** Paint colors
-
-**Answer: A. Sewer lines, manholes, flow direction and sizes**
-
-System maps show mains, manholes, laterals, pipe sizes, materials and flow direction for the crew.
-
-### 517: Reading collection-system maps and symbols (medium)
-
-What does an arrow on a sewer line on a map usually indicate?
-
-- **A.** The crew name
-- **B.** The soil type
-- **C.** The pipe color in that setting
-- **D.** The direction of flow
-
-**Answer: D. The direction of flow**
-
-Flow-direction arrows show which way wastewater moves, essential for cleaning and tracing problems.
-
-### 518: Reading collection-system maps and symbols (medium)
-
-What does a circle symbol commonly represent on a sewer map?
-
-- **A.** A valve
-- **B.** A manhole
-- **C.** A pump impeller
-- **D.** A traffic cone
-
-**Answer: B. A manhole**
-
-A circle (often numbered) typically marks a manhole, an access point in the system.
-
-### 519: Reading collection-system maps and symbols (medium)
-
-Why are pipe sizes and materials shown on maps?
-
-- **A.** They set the sewer rate in that setting for the system
-- **B.** They color the map
-- **C.** They guide cleaning methods and repair planning
-- **D.** They bill faster
-
-**Answer: C. They guide cleaning methods and repair planning**
-
-Knowing size and material helps crews pick cleaning tools and plan repairs for each segment.
-
-### 520: Using maps in the field (medium)
-
-Why carry up-to-date maps in the field?
-
-- **A.** To locate lines and manholes and plan the work
-- **B.** To color the truck
-- **C.** To bill faster
-- **D.** To raise the sewer rate in that setting for the system
-
-**Answer: A. To locate lines and manholes and plan the work**
-
-Current maps let crews find structures, understand flow and plan the task before and during the work.
-
-### 521: Using maps in the field (medium)
-
-How do maps help during a sewer backup response?
-
-- **A.** They set the sewer rate in that setting for the system at the site
-- **B.** They bill faster
-- **C.** They color the map
-- **D.** They show the segment and upstream and downstream access
-
-**Answer: D. They show the segment and upstream and downstream access**
-
-Maps show the affected segment and the nearest manholes to isolate, clean and relieve the backup.
-
-### 522: Using maps in the field (medium)
-
-Why orient a map to the field before using it?
-
-- **A.** To bill faster
-- **B.** To match map features to what is on the ground
-- **C.** To raise the pressure in that setting for the system
-- **D.** To color the map
-
-**Answer: B. To match map features to what is on the ground**
-
-Orienting the map to real-world landmarks helps the crew correctly match symbols to field features.
-
-### 523: Map discrepancies in the field (medium)
-
-What should a crew do when the field does not match the map?
-
-- **A.** Ignore it and move on in that setting for the system at the site
-- **B.** Repaint the manhole
-- **C.** Note the discrepancy and report it for map correction
-- **D.** Raise the sewer rate
-
-**Answer: C. Note the discrepancy and report it for map correction**
-
-Field discrepancies are documented and reported so the map/GIS can be corrected for everyone.
-
-### 524: Map discrepancies in the field (medium)
-
-Why are map discrepancies important to fix?
-
-- **A.** Wrong maps cause delays and unsafe assumptions
-- **B.** They color the map
-- **C.** They raise the pressure in that setting for the system
-- **D.** They bill faster
-
-**Answer: A. Wrong maps cause delays and unsafe assumptions**
-
-Inaccurate maps waste time and can lead to wrong isolation or utility assumptions, so they are corrected.
-
-### 525: Map discrepancies in the field (medium)
-
-What field information helps correct a map discrepancy?
-
-- **A.** The sewer rate
-- **B.** Measured location, size and connections observed
-- **C.** The truck color in that setting for the system at the site
-- **D.** The weather
-
-**Answer: B. Measured location, size and connections observed**
-
-Recording measured positions, sizes and how lines connect gives the office what it needs to fix the map.
+A cracked, shifting frame can fail under traffic, dropping the cover or collapsing the top of the structure, so it is reported for prompt repair.
 
 ### 526: Slope, flow, volume and travel time (medium)
 
@@ -8779,977 +8779,977 @@ A sewer starts at station 5+00 and ends at station 9+40. Stations are in feet. H
 
 Length = ending station minus starting station. Substitute the stated values: (940-500) = 440 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 676: Area and volume (medium)
+### 676: Pipe and line volume (medium)
 
-How many gallons are in 300 ft of 8-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+An 8-in sewer (0.667 ft diameter) runs 500 ft between manholes. Use volume = 0.785 x D squared x length x 7.48 gal per cu ft. How many gallons does it hold full?
 
-- **A.** 1,175.0 gal
-- **B.** 626.7 gal
-- **C.** 940.0 gal
-- **D.** 783.4 gal
+- **A.** 653 gal
+- **B.** 1,740 gal
+- **C.** 980 gal
+- **D.** 1,306 gal
 
-**Answer: D. 783.4 gal**
+**Answer: D. 1,306 gal**
 
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 300 = 783.4 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 0.667 × 0.667 × 500 × 7.48 = 1,306 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 677: Area and volume (medium)
+### 677: Pipe and line volume (medium)
 
-How many gallons are in 500 ft of 12-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+A 6-in lateral (0.5 ft diameter) runs 220 ft to the main. Use volume = 0.785 x D squared x length x 7.48. How many gallons does it hold when full?
 
-- **A.** 2,937.6 gal
-- **B.** 4,406.4 gal
-- **C.** 3,525.1 gal
-- **D.** 2,350.1 gal
+- **A.** 323 gal
+- **B.** 431 gal
+- **C.** 646 gal
+- **D.** 215 gal
 
-**Answer: A. 2,937.6 gal**
+**Answer: A. 323 gal**
 
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 12 × 12 × 500 = 2,937.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 220 × 7.48 = 323 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 678: Area and volume (medium)
+### 678: Pipe and line volume (hard)
 
-How many gallons are in 400 ft of 6-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+A 21-in trunk sewer (1.75 ft diameter) runs 300 ft. Use volume = 0.785 x D squared x length x 7.48. How many gallons does the full pipe hold?
 
-- **A.** 881.3 gal
-- **B.** 587.5 gal
-- **C.** 705.0 gal
-- **D.** 470.0 gal
+- **A.** 4,046 gal
+- **B.** 5,395 gal
+- **C.** 2,697 gal
+- **D.** 8,092 gal
 
-**Answer: B. 587.5 gal**
+**Answer: B. 5,395 gal**
 
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 6 × 6 × 400 = 587.5 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 1.75 × 1.75 × 300 × 7.48 = 5,395 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 679: Area and volume (medium)
+### 679: Pipe and line volume (medium)
 
-How many gallons are in 250 ft of 10-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+A crew must fill a 10-in line (0.833 ft diameter) 600 ft long for a test. Use volume = 0.785 x D squared x length x 7.48. How many gallons are needed?
 
-- **A.** 816.0 gal
-- **B.** 1,224.0 gal
-- **C.** 1,530.0 gal
-- **D.** 1,020.0 gal
+- **A.** 3,666 gal
+- **B.** 1,222 gal
+- **C.** 1,833 gal
+- **D.** 2,445 gal
 
-**Answer: D. 1,020.0 gal**
+**Answer: D. 2,445 gal**
 
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 10 × 10 × 250 = 1,020.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 0.833 × 0.833 × 600 × 7.48 = 2,445 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 680: Area and volume (medium)
+### 680: Pipe and line volume (medium)
 
-How many gallons are in 200 ft of 15-inch sewer pipe? Use 0.0408 x diameter squared x length (inches, feet).
+A 4-ft diameter manhole holds water 9 ft deep. Use volume = 0.785 x D squared x depth x 7.48. How many gallons must be pumped out?
 
-- **A.** 1,468.8 gal
-- **B.** 2,203.2 gal
-- **C.** 1,836.0 gal
-- **D.** 2,754.0 gal
+- **A.** 1,691 gal
+- **B.** 423 gal
+- **C.** 846 gal
+- **D.** 169 gal
 
-**Answer: C. 1,836.0 gal**
+**Answer: C. 846 gal**
 
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 15 × 15 × 200 = 1,836.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x depth x 7.48. Substitute the stated values: 0.785 × 4 × 4 × 9 × 7.48 = 846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 681: Area and volume (medium)
+### 681: Pipe and line volume (medium)
 
-A tank is 40 ft long, 20 ft wide and 12 ft deep. What is its volume in cubic feet?
+A 5-ft diameter wet well holds water 6 ft deep. Use volume = 0.785 x D squared x depth x 7.48. How many gallons are stored?
 
-- **A.** 11,520 cu ft
-- **B.** 14,400 cu ft
-- **C.** 9,600 cu ft
-- **D.** 7,680 cu ft
+- **A.** 2,201 gal
+- **B.** 1,101 gal
+- **C.** 881 gal
+- **D.** 587 gal
 
-**Answer: C. 9,600 cu ft**
+**Answer: C. 881 gal**
 
-Volume = L x W x D. Substitute the stated values: 40 × 20 × 12 = 9,600 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x depth x 7.48. Substitute the stated values: 0.785 × 5 × 5 × 6 × 7.48 = 881 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 682: Area and volume (medium)
+### 682: Pipe and line volume (medium)
 
-A tank is 30 ft long, 15 ft wide and 10 ft deep. What is its volume in cubic feet?
+A 15-in sewer (1.25 ft diameter) runs 450 ft. Use volume = 0.785 x D squared x length x 7.48. How many gallons when full?
 
-- **A.** 6,750 cu ft
-- **B.** 4,500 cu ft
-- **C.** 5,400 cu ft
-- **D.** 3,600 cu ft
+- **A.** 2,752 gal
+- **B.** 4,129 gal
+- **C.** 2,064 gal
+- **D.** 8,255 gal
 
-**Answer: B. 4,500 cu ft**
+**Answer: B. 4,129 gal**
 
-Volume = L x W x D. Substitute the stated values: 30 × 15 × 10 = 4,500 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 1.25 × 1.25 × 450 × 7.48 = 4,129 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 683: Area and volume (medium)
+### 683: Pipe and line volume (medium)
 
-A tank is 50 ft long, 25 ft wide and 8 ft deep. What is its volume in cubic feet?
+A 12-in sewer (1.0 ft diameter) runs 520 ft. Use volume = 0.785 x D squared x length x 7.48. How many gallons does it hold full?
 
-- **A.** 15,000 cu ft
-- **B.** 8,000 cu ft
-- **C.** 12,000 cu ft
-- **D.** 10,000 cu ft
+- **A.** 1,527 gal
+- **B.** 4,580 gal
+- **C.** 2,290 gal
+- **D.** 3,053 gal
 
-**Answer: D. 10,000 cu ft**
+**Answer: D. 3,053 gal**
 
-Volume = L x W x D. Substitute the stated values: 50 × 25 × 8 = 10,000 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 1.0 × 1.0 × 520 × 7.48 = 3,053 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 684: Area and volume (medium)
+### 684: Flow velocity and gravity-main capacity (medium)
 
-A round wet well is 4 ft across with 20 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.
+A 10-in pipe has a flow area of 0.545 sq ft and flows at 2.8 ft/s. Use Q = A x V and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1,879 gal
-- **B.** 2,255 gal
-- **C.** 1,503 gal
-- **D.** 2,818 gal
+- **A.** 685 gpm
+- **B.** 457 gpm
+- **C.** 1,370 gpm
+- **D.** 342 gpm
 
-**Answer: A. 1,879 gal**
+**Answer: A. 685 gpm**
 
-Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 4 × 4 × 20 × 7.48 = 1,879 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Flow = area x velocity x 448.8. Substitute the stated values: 0.545 × 2.8 × 448.8 = 685 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 685: Area and volume (medium)
+### 685: Flow velocity and gravity-main capacity (medium)
 
-A round wet well is 5 ft across with 15 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.
+A 12-in pipe has a flow area of 0.785 sq ft and flows at 3.2 ft/s. Use Q = A x V and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1,762 gal
-- **B.** 2,642 gal
-- **C.** 3,303 gal
-- **D.** 2,202 gal
+- **A.** 1,800 gpm
+- **B.** 563 gpm
+- **C.** 352 gpm
+- **D.** 1,127 gpm
 
-**Answer: D. 2,202 gal**
+**Answer: D. 1,127 gpm**
 
-Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 5 × 5 × 15 × 7.48 = 2,202 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Flow = area x velocity x 448.8. Substitute the stated values: 0.785 × 3.2 × 448.8 = 1,127 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 686: Area and volume (medium)
+### 686: Flow velocity and gravity-main capacity (medium)
 
-A manhole is 4 ft in diameter. What is its cross-section area? Use 0.785 x diameter squared.
+A 15-in pipe has a flow area of 1.23 sq ft and flows at 2.2 ft/s. Use Q = A x V and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 15.07 sq ft
-- **B.** 18.84 sq ft
-- **C.** 12.56 sq ft
-- **D.** 10.05 sq ft
+- **A.** 607 gpm
+- **B.** 304 gpm
+- **C.** 1,214 gpm
+- **D.** 2,428 gpm
 
-**Answer: C. 12.56 sq ft**
+**Answer: C. 1,214 gpm**
 
-Area = 0.785 x d^2. Substitute the stated values: 0.785 × 4 × 4 = 12.56 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flow = area x velocity x 448.8. Substitute the stated values: 1.23 × 2.2 × 448.8 = 1,214 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 687: Distance and elevation (medium)
+### 687: Flow velocity and gravity-main capacity (medium)
 
-A sewer invert is 102.5 ft at the upstream manhole and 100 ft at the downstream manhole. What is the fall between them?
+A 24-in pipe has a flow area of 3.14 sq ft and flows at 2.5 ft/s. Use Q = A x V. What is the flow in cfs?
 
-- **A.** 2.50 ft
-- **B.** 2.00 ft
-- **C.** 202.50 ft
-- **D.** 3.00 ft
+- **A.** 7.85 cfs
+- **B.** 15.70 cfs
+- **C.** 6.28 cfs
+- **D.** 3.14 cfs
 
-**Answer: A. 2.50 ft**
+**Answer: A. 7.85 cfs**
 
-Fall = upstream invert - downstream invert. Substitute the stated values: 102.5-100 = 2.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flow = area x velocity. Substitute the stated values: 3.14 × 2.5 = 7.85 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 688: Distance and elevation (medium)
+### 688: Flow velocity and gravity-main capacity (medium)
 
-A sewer invert is 215.4 ft at the upstream manhole and 210.9 ft at the downstream manhole. What is the fall between them?
+An 18-in pipe has a flow area of 1.77 sq ft and flows at 3.0 ft/s. Use Q = A x V. What is the flow in cfs?
 
-- **A.** 426.30 ft
-- **B.** 4.50 ft
-- **C.** 3.60 ft
-- **D.** 5.40 ft
+- **A.** 1.77 cfs
+- **B.** 5.31 cfs
+- **C.** 2.65 cfs
+- **D.** 8.85 cfs
 
-**Answer: B. 4.50 ft**
+**Answer: B. 5.31 cfs**
 
-Fall = upstream invert - downstream invert. Substitute the stated values: 215.4-210.9 = 4.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flow = area x velocity. Substitute the stated values: 1.77 × 3.0 = 5.31 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 689: Distance and elevation (medium)
+### 689: Flow velocity and gravity-main capacity (medium)
 
-A sewer invert is 88.2 ft at the upstream manhole and 85.6 ft at the downstream manhole. What is the fall between them?
+A pipe carries 4.2 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 3.12 ft
-- **B.** 2.60 ft
-- **C.** 173.80 ft
-- **D.** 2.08 ft
+- **A.** 2,826 gpm
+- **B.** 1,885 gpm
+- **C.** 1,046 gpm
+- **D.** 942 gpm
 
-**Answer: B. 2.60 ft**
+**Answer: B. 1,885 gpm**
 
-Fall = upstream invert - downstream invert. Substitute the stated values: 88.2-85.6 = 2.60 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flow in gpm = cfs x 448.8. Substitute the stated values: 4.2 × 448.8 = 1,885 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 690: Distance and elevation (medium)
+### 690: Flow velocity and gravity-main capacity (medium)
 
-Station A is at 1250 ft and station B is at 980 ft along a line. What is the distance between them?
-
-- **A.** 270 ft
-- **B.** 324 ft
-- **C.** 2,230 ft
-- **D.** 216 ft
-
-**Answer: A. 270 ft**
-
-Distance = A - B. Substitute the stated values: 1250-980 = 270 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 691: Distance and elevation (medium)
-
-Station A is at 640 ft and station B is at 415 ft along a line. What is the distance between them?
-
-- **A.** 180 ft
-- **B.** 1,055 ft
-- **C.** 225 ft
-- **D.** 270 ft
-
-**Answer: C. 225 ft**
-
-Distance = A - B. Substitute the stated values: 640-415 = 225 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 692: Flow and velocity (medium)
-
-Flow is 300 gpm in a 8-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).
-
-- **A.** 1.53 ft/s
-- **B.** 2.87 ft/s
-- **C.** 2.29 ft/s
-- **D.** 1.91 ft/s
-
-**Answer: D. 1.91 ft/s**
-
-Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 300 ÷ (8 × 8) = 1.91 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 693: Flow and velocity (medium)
-
-Flow is 500 gpm in a 10-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).
-
-- **A.** 1.63 ft/s
-- **B.** 2.45 ft/s
-- **C.** 2.04 ft/s
-- **D.** 3.06 ft/s
-
-**Answer: C. 2.04 ft/s**
-
-Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 500 ÷ (10 × 10) = 2.04 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 694: Flow and velocity (medium)
-
-Flow is 180 gpm in a 6-inch pipe. What is the velocity? Use 0.408 x gpm / diameter squared (inches).
-
-- **A.** 2.45 ft/s
-- **B.** 3.06 ft/s
-- **C.** 1.63 ft/s
-- **D.** 2.04 ft/s
-
-**Answer: D. 2.04 ft/s**
-
-Velocity = 0.408 x gpm / d^2. Substitute the stated values: 0.408 × 180 ÷ (6 × 6) = 2.04 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 695: Flow and velocity (medium)
-
-A line carries 1.2 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
-
-- **A.** 646 gpm
-- **B.** 539 gpm
-- **C.** 431 gpm
-- **D.** 808 gpm
-
-**Answer: B. 539 gpm**
-
-gpm = cfs x 448.8. Substitute the stated values: 1.2 × 448.8 = 539 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 696: Flow and velocity (medium)
-
-A line carries 2.5 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
-
-- **A.** 1,122 gpm
-- **B.** 1,683 gpm
-- **C.** 898 gpm
-- **D.** 1,346 gpm
-
-**Answer: A. 1,122 gpm**
-
-gpm = cfs x 448.8. Substitute the stated values: 2.5 × 448.8 = 1,122 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 697: Flow and velocity (medium)
-
-A line carries 0.75 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
-
-- **A.** 269 gpm
-- **B.** 337 gpm
-- **C.** 404 gpm
-- **D.** 505 gpm
-
-**Answer: B. 337 gpm**
-
-gpm = cfs x 448.8. Substitute the stated values: 0.75 × 448.8 = 337 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 698: Flow and velocity (medium)
-
-Water flows 2 ft/s through a pipe with a cross-section area of 0.35 sq ft. What is the flow in cfs? Use velocity x area.
-
-- **A.** 1.050 cfs
-- **B.** 0.840 cfs
-- **C.** 0.560 cfs
-- **D.** 0.700 cfs
-
-**Answer: D. 0.700 cfs**
-
-Q = velocity x area. Substitute the stated values: 2 × 0.35 = 0.700 cfs. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 699: Flow and velocity (medium)
-
-Water flows 3 ft/s through a pipe with a cross-section area of 0.55 sq ft. What is the flow in cfs? Use velocity x area.
-
-- **A.** 1.980 cfs
-- **B.** 1.320 cfs
-- **C.** 1.650 cfs
-- **D.** 2.475 cfs
-
-**Answer: C. 1.650 cfs**
-
-Q = velocity x area. Substitute the stated values: 3 × 0.55 = 1.650 cfs. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 700: Flow and velocity (medium)
-
-A pipe section holds 1,200 gallons and empties in 8 minutes. What is the flow in gpm?
-
-- **A.** 150 gpm
-- **B.** 180 gpm
-- **C.** 225 gpm
-- **D.** 120 gpm
-
-**Answer: A. 150 gpm**
-
-Flow = gallons / minutes. Substitute the stated values: 1200 ÷ 8 = 150 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 701: Percentages, averages and rates (medium)
-
-What percent is 18 of 120? Use part / whole x 100.
-
-- **A.** 12.0 percent
-- **B.** 15.0 percent
-- **C.** 18.0 percent
-- **D.** 22.5 percent
-
-**Answer: B. 15.0 percent**
-
-Percent = part / whole x 100. Substitute the stated values: 18 ÷ 120 × 100 = 15.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 702: Percentages, averages and rates (medium)
-
-What percent is 45 of 300? Use part / whole x 100.
-
-- **A.** 15.0 percent
-- **B.** 22.5 percent
-- **C.** 18.0 percent
-- **D.** 12.0 percent
-
-**Answer: A. 15.0 percent**
-
-Percent = part / whole x 100. Substitute the stated values: 45 ÷ 300 × 100 = 15.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 703: Percentages, averages and rates (medium)
-
-What percent is 7 of 56? Use part / whole x 100.
-
-- **A.** 10.0 percent
-- **B.** 18.8 percent
-- **C.** 15.0 percent
-- **D.** 12.5 percent
-
-**Answer: D. 12.5 percent**
-
-Percent = part / whole x 100. Substitute the stated values: 7 ÷ 56 × 100 = 12.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 704: Percentages, averages and rates (medium)
-
-Three readings are 12, 14, 13. What is the average?
-
-- **A.** 19.5 units
-- **B.** 10.4 units
-- **C.** 13.0 units
-- **D.** 15.6 units
-
-**Answer: C. 13.0 units**
-
-Average = sum / count. Substitute the stated values: (12+14+13) ÷ 3 = 13.0 units. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 705: Percentages, averages and rates (medium)
-
-Three readings are 28, 32, 30. What is the average?
-
-- **A.** 36.0 units
-- **B.** 30.0 units
-- **C.** 45.0 units
-- **D.** 24.0 units
-
-**Answer: B. 30.0 units**
-
-Average = sum / count. Substitute the stated values: (28+32+30) ÷ 3 = 30.0 units. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 706: Percentages, averages and rates (medium)
-
-Three readings are 5, 9, 7. What is the average?
-
-- **A.** 5.6 units
-- **B.** 10.5 units
-- **C.** 8.4 units
-- **D.** 7.0 units
-
-**Answer: D. 7.0 units**
-
-Average = sum / count. Substitute the stated values: (5+9+7) ÷ 3 = 7.0 units. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 707: Percentages, averages and rates (medium)
-
-A crew cleans 6 manholes in 3 hours. What is the rate per hour?
-
-- **A.** 2.00 per hour
-- **B.** 3.00 per hour
-- **C.** 2.40 per hour
-- **D.** 1.60 per hour
-
-**Answer: A. 2.00 per hour**
-
-Rate = count / hours. Substitute the stated values: 6 ÷ 3 = 2.00 per hour. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 708: Percentages, averages and rates (medium)
-
-A crew cleans 10 manholes in 4 hours. What is the rate per hour?
-
-- **A.** 3.00 per hour
-- **B.** 3.75 per hour
-- **C.** 2.50 per hour
-- **D.** 2.00 per hour
-
-**Answer: C. 2.50 per hour**
-
-Rate = count / hours. Substitute the stated values: 10 ÷ 4 = 2.50 per hour. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 709: Percentages, averages and rates (medium)
-
-A crew completed 34 of 40 scheduled inspections. What percent is complete? Use done / scheduled x 100.
-
-- **A.** 68 percent
-- **B.** 128 percent
-- **C.** 102 percent
-- **D.** 85 percent
-
-**Answer: D. 85 percent**
-
-Percent = done / scheduled x 100. Substitute the stated values: 34 ÷ 40 × 100 = 85 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 710: Slope and grade (medium)
-
-A sewer drops 2 ft over 400 ft of length. What is the slope in percent? Use fall / run x 100.
-
-- **A.** 0.400 percent
-- **B.** 0.600 percent
-- **C.** 0.500 percent
-- **D.** 0.750 percent
-
-**Answer: C. 0.500 percent**
-
-Slope percent = fall / run x 100. Substitute the stated values: 2 ÷ 400 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 711: Slope and grade (medium)
-
-A sewer drops 1.5 ft over 300 ft of length. What is the slope in percent? Use fall / run x 100.
-
-- **A.** 0.750 percent
-- **B.** 0.500 percent
-- **C.** 0.400 percent
-- **D.** 0.600 percent
-
-**Answer: B. 0.500 percent**
-
-Slope percent = fall / run x 100. Substitute the stated values: 1.5 ÷ 300 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 712: Slope and grade (medium)
-
-A sewer drops 3.2 ft over 800 ft of length. What is the slope in percent? Use fall / run x 100.
-
-- **A.** 0.400 percent
-- **B.** 0.600 percent
-- **C.** 0.480 percent
-- **D.** 0.320 percent
-
-**Answer: A. 0.400 percent**
-
-Slope percent = fall / run x 100. Substitute the stated values: 3.2 ÷ 800 × 100 = 0.400 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 713: Slope and grade (medium)
-
-A line falls 4 ft over 500 ft. What is the slope in feet per 100 feet? Use fall / run x 100.
-
-- **A.** 1.200 ft/100 ft
-- **B.** 0.640 ft/100 ft
-- **C.** 0.960 ft/100 ft
-- **D.** 0.800 ft/100 ft
-
-**Answer: D. 0.800 ft/100 ft**
-
-Slope = fall / run x 100. Substitute the stated values: 4 ÷ 500 × 100 = 0.800 ft/100 ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 714: Slope and grade (medium)
-
-A line falls 2.5 ft over 250 ft. What is the slope in feet per 100 feet? Use fall / run x 100.
-
-- **A.** 1.200 ft/100 ft
-- **B.** 0.800 ft/100 ft
-- **C.** 1.000 ft/100 ft
-- **D.** 1.500 ft/100 ft
-
-**Answer: C. 1.000 ft/100 ft**
-
-Slope = fall / run x 100. Substitute the stated values: 2.5 ÷ 250 × 100 = 1.000 ft/100 ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 715: Spill calculations (medium)
-
-An overflow runs at 25 gpm for 45 minutes. What is the spill volume?
-
-- **A.** 1,350 gal
-- **B.** 1,125 gal
-- **C.** 900 gal
-- **D.** 70 gal
-
-**Answer: B. 1,125 gal**
-
-Volume = rate x time. Substitute the stated values: 25 × 45 = 1,125 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 716: Spill calculations (medium)
-
-An overflow runs at 60 gpm for 30 minutes. What is the spill volume?
-
-- **A.** 1,800 gal
-- **B.** 90 gal
-- **C.** 2,160 gal
-- **D.** 1,440 gal
-
-**Answer: A. 1,800 gal**
-
-Volume = rate x time. Substitute the stated values: 60 × 30 = 1,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 717: Spill calculations (medium)
-
-An overflow runs at 15 gpm for 120 minutes. What is the spill volume?
-
-- **A.** 1,440 gal
-- **B.** 1,800 gal
-- **C.** 2,160 gal
-- **D.** 135 gal
-
-**Answer: B. 1,800 gal**
-
-Volume = rate x time. Substitute the stated values: 15 × 120 = 1,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 718: Spill calculations (medium)
-
-A spill is estimated at 500 gph for 3 hours. What is the total spill volume?
-
-- **A.** 1,500 gal
-- **B.** 503 gal
-- **C.** 1,200 gal
-- **D.** 1,800 gal
-
-**Answer: A. 1,500 gal**
-
-Volume = rate x time. Substitute the stated values: 500 × 3 = 1,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 719: Spill calculations (medium)
-
-A spill is estimated at 1200 gph for 2 hours. What is the total spill volume?
-
-- **A.** 2,880 gal
-- **B.** 1,920 gal
-- **C.** 1,202 gal
-- **D.** 2,400 gal
-
-**Answer: D. 2,400 gal**
-
-Volume = rate x time. Substitute the stated values: 1200 × 2 = 2,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 720: Spill calculations (medium)
-
-A spill filled a containment 10 ft by 8 ft to a depth of 0.5 ft. How many gallons were contained? Use L x W x depth x 7.48.
-
-- **A.** 448.8 gal
-- **B.** 359.0 gal
-- **C.** 299.2 gal
-- **D.** 239.4 gal
-
-**Answer: C. 299.2 gal**
-
-Volume = L x W x depth x 7.48. Substitute the stated values: 10 × 8 × 0.5 × 7.48 = 299.2 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 721: Unit conversions (medium)
-
-How many gallons are in 25 cubic feet? Use 7.48 gallons per cubic foot.
-
-- **A.** 280.5 gal
-- **B.** 149.6 gal
-- **C.** 224.4 gal
-- **D.** 187.0 gal
-
-**Answer: D. 187.0 gal**
-
-Gallons = cubic feet x 7.48. Substitute the stated values: 25 × 7.48 = 187.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 722: Unit conversions (medium)
-
-How many cubic feet are in 900 gallons? Use 7.48 gallons per cubic foot.
-
-- **A.** 144.4 cu ft
-- **B.** 120.3 cu ft
-- **C.** 180.5 cu ft
-- **D.** 96.3 cu ft
-
-**Answer: B. 120.3 cu ft**
-
-Cubic feet = gallons / 7.48. Substitute the stated values: 900 ÷ 7.48 = 120.3 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 723: Unit conversions (medium)
-
-Convert 2.0 MGD to gallons per minute. Use 1,000,000 gal/MG and 1,440 min/day.
-
-- **A.** 1,389 gpm
-- **B.** 2,083 gpm
-- **C.** 1,667 gpm
-- **D.** 1,111 gpm
-
-**Answer: A. 1,389 gpm**
-
-gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 2.0 × 1000000 ÷ 1440 = 1,389 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 724: Unit conversions (medium)
-
-How many feet are in 3.5 miles? Use 5,280 feet per mile.
-
-- **A.** 22,176 ft
-- **B.** 14,784 ft
-- **C.** 18,480 ft
-- **D.** 27,720 ft
-
-**Answer: C. 18,480 ft**
-
-Feet = miles x 5,280. Substitute the stated values: 3.5 × 5280 = 18,480 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 725: Unit conversions (medium)
-
-How many minutes are in 2.5 hours?
-
-- **A.** 63 min
-- **B.** 120 min
-- **C.** 180 min
-- **D.** 150 min
-
-**Answer: D. 150 min**
-
-Minutes = hours x 60. Substitute the stated values: 2.5 × 60 = 150 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 726: Unit conversions (medium)
-
-A pipe is 18 inches in diameter. What is that in feet? Use inches / 12.
-
-- **A.** 1.50 ft
-- **B.** 1.20 ft
-- **C.** 1.80 ft
-- **D.** 2.25 ft
-
-**Answer: A. 1.50 ft**
-
-Feet = inches / 12. Substitute the stated values: 18 ÷ 12 = 1.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 727: Slope, flow, volume and travel time (medium)
-
-Water moves at 2 ft/s through a 500 ft segment. How many seconds for it to travel the length? Use length / velocity.
-
-- **A.** 300 sec
-- **B.** 250 sec
-- **C.** 375 sec
-- **D.** 200 sec
-
-**Answer: B. 250 sec**
-
-Travel time = length / velocity. Substitute the stated values: 500 ÷ 2 = 250 sec. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 728: Slope, flow, volume and travel time (medium)
-
-Water moves at 2.5 ft/s through a 800 ft segment. How many seconds for it to travel the length? Use length / velocity.
-
-- **A.** 256 sec
-- **B.** 384 sec
-- **C.** 320 sec
-- **D.** 480 sec
-
-**Answer: C. 320 sec**
-
-Travel time = length / velocity. Substitute the stated values: 800 ÷ 2.5 = 320 sec. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 729: Slope, flow, volume and travel time (medium)
-
-Water moves at 1.5 ft/s through a 300 ft segment. How many seconds for it to travel the length? Use length / velocity.
-
-- **A.** 300 sec
-- **B.** 240 sec
-- **C.** 160 sec
-- **D.** 200 sec
-
-**Answer: D. 200 sec**
-
-Travel time = length / velocity. Substitute the stated values: 300 ÷ 1.5 = 200 sec. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 730: Slope, flow, volume and travel time (medium)
-
-How many gallons are stored in 400 ft of 8-inch pipe flowing full? Use 0.0408 x diameter squared x length.
-
-- **A.** 835.6 gal
-- **B.** 1,253.4 gal
-- **C.** 1,044.5 gal
-- **D.** 1,566.7 gal
-
-**Answer: C. 1,044.5 gal**
-
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 400 = 1,044.5 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 731: Slope, flow, volume and travel time (medium)
-
-How many gallons are stored in 600 ft of 10-inch pipe flowing full? Use 0.0408 x diameter squared x length.
-
-- **A.** 3,672.0 gal
-- **B.** 2,448.0 gal
-- **C.** 2,937.6 gal
-- **D.** 1,958.4 gal
-
-**Answer: B. 2,448.0 gal**
-
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 10 × 10 × 600 = 2,448.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 732: Slope, flow, volume and travel time (medium)
-
-A segment falls 1.8 ft over 360 ft. What is the slope percent? Use fall / run x 100.
-
-- **A.** 0.500 percent
-- **B.** 0.400 percent
-- **C.** 0.600 percent
-- **D.** 0.750 percent
-
-**Answer: A. 0.500 percent**
-
-Slope percent = fall / run x 100. Substitute the stated values: 1.8 ÷ 360 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 733: Slope, flow, volume and travel time (medium)
-
-A segment falls 2.4 ft over 480 ft. What is the slope percent? Use fall / run x 100.
-
-- **A.** 0.400 percent
-- **B.** 0.500 percent
-- **C.** 0.600 percent
-- **D.** 0.750 percent
-
-**Answer: B. 0.500 percent**
-
-Slope percent = fall / run x 100. Substitute the stated values: 2.4 ÷ 480 × 100 = 0.500 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 734: Slope, flow, volume and travel time (medium)
-
-A jetter advances 300 ft in 10 minutes. What is the advance rate in feet per minute?
-
-- **A.** 310 ft/min
-- **B.** 36 ft/min
-- **C.** 30 ft/min
-- **D.** 24 ft/min
-
-**Answer: C. 30 ft/min**
-
-Rate = distance / time. Substitute the stated values: 300 ÷ 10 = 30 ft/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 735: Slope, flow, volume and travel time (medium)
-
-A crew cleans 2,400 ft of line in a 6-hour shift. What is the rate in feet per hour?
-
-- **A.** 400 ft/hr
-- **B.** 600 ft/hr
-- **C.** 480 ft/hr
-- **D.** 320 ft/hr
-
-**Answer: A. 400 ft/hr**
-
-Rate = feet / hours. Substitute the stated values: 2400 ÷ 6 = 400 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 736: Slope, flow, volume and travel time (medium)
-
-A wet well is 6 ft across and the level drops 4 ft when a pump runs. How many gallons were pumped? Use 0.785 x d^2 x drop x 7.48.
-
-- **A.** 1,015 gal
-- **B.** 676 gal
-- **C.** 1,268 gal
-- **D.** 846 gal
-
-**Answer: D. 846 gal**
-
-Gallons = 0.785 x d^2 x drop x 7.48. Substitute the stated values: 0.785 × 6 × 6 × 4 × 7.48 = 846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 737: Slope, flow, volume and travel time (medium)
-
-A pump moves 350 gpm and must empty 3,500 gallons. How many minutes will that take?
-
-- **A.** 12 min
-- **B.** 10 min
-- **C.** 15 min
-- **D.** 8 min
-
-**Answer: B. 10 min**
-
-Time = volume / rate. Substitute the stated values: 3500 ÷ 350 = 10 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 738: Slope, flow, volume and travel time (medium)
-
-A force main is 1,000 ft of 8-inch pipe. How many gallons does it hold full? Use 0.0408 x diameter squared x length.
-
-- **A.** 3,133 gal
-- **B.** 3,917 gal
-- **C.** 2,611 gal
-- **D.** 2,089 gal
-
-**Answer: C. 2,611 gal**
-
-Gallons = 0.0408 x d^2 x L. Substitute the stated values: 0.0408 × 8 × 8 × 1000 = 2,611 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 739: Slope, flow, volume and travel time (medium)
-
-A segment is 450 ft and water travels it in 180 seconds. What is the velocity in ft/s?
+A flow of 2.1 cfs runs in a pipe with a flow area of 0.70 sq ft. Use V = Q / A. What is the velocity in ft/s?
 
 - **A.** 3.00 ft/s
-- **B.** 2.00 ft/s
-- **C.** 3.75 ft/s
-- **D.** 2.50 ft/s
+- **B.** 6.00 ft/s
+- **C.** 1.47 ft/s
+- **D.** 0.33 ft/s
 
-**Answer: D. 2.50 ft/s**
+**Answer: A. 3.00 ft/s**
 
-Velocity = length / time. Substitute the stated values: 450 ÷ 180 = 2.50 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Velocity = flow divided by area. Substitute the stated values: 2.1 ÷ 0.70 = 3.00 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 740: Equipment calculations (medium)
+### 691: Flow velocity and gravity-main capacity (hard)
 
-A jetter tank holds 1,500 gal and the pump uses 60 gpm. How many minutes of jetting before the tank is empty?
+A 2.0 ft/s velocity is wanted in a pipe with a flow area of 0.55 sq ft. Use Q = A x V and 1 cfs = 448.8 gpm. What minimum flow in gpm gives that velocity?
 
-- **A.** 25 min
+- **A.** 123 gpm
+- **B.** 247 gpm
+- **C.** 494 gpm
+- **D.** 988 gpm
+
+**Answer: C. 494 gpm**
+
+Flow = area x velocity x 448.8. Substitute the stated values: 0.55 × 2.0 × 448.8 = 494 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 692: Flow velocity and gravity-main capacity (hard)
+
+A gravity main must keep at least 2.0 ft/s. The flow area is 0.785 sq ft at the depth of flow. Use Q = A x V. What flow in cfs meets the minimum velocity?
+
+- **A.** 3.14 cfs
+- **B.** 0.79 cfs
+- **C.** 0.39 cfs
+- **D.** 1.57 cfs
+
+**Answer: D. 1.57 cfs**
+
+Flow = area x velocity. Substitute the stated values: 0.785 × 2.0 = 1.57 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 693: Slope, grade and invert (medium)
+
+A sewer drops 3.0 ft of invert over a 400 ft run. Use slope percent = drop divided by run times 100. What is the slope in percent?
+
+- **A.** 1.33 percent
+- **B.** 0.38 percent
+- **C.** 0.75 percent
+- **D.** 13.33 percent
+
+**Answer: C. 0.75 percent**
+
+Slope percent = drop / run x 100. Substitute the stated values: 3.0 ÷ 400 × 100 = 0.75 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 694: Slope, grade and invert (medium)
+
+A line is laid at 0.40 percent over a 350 ft run. Use drop = slope as a decimal times run. How much does the invert drop in ft?
+
+- **A.** 0.14 ft
+- **B.** 3.50 ft
+- **C.** 14.00 ft
+- **D.** 1.40 ft
+
+**Answer: D. 1.40 ft**
+
+Drop = slope decimal x run. Substitute the stated values: 0.0040 × 350 = 1.40 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 695: Slope, grade and invert (medium)
+
+Two manholes are 500 ft apart with inverts at 102.5 ft and 100.0 ft. Find the slope percent. Use slope = drop divided by run times 100.
+
+- **A.** 0.05 percent
+- **B.** 0.50 percent
+- **C.** 5.00 percent
+- **D.** 2.50 percent
+
+**Answer: B. 0.50 percent**
+
+Slope percent = drop / run x 100. Substitute the stated values: 2.5 ÷ 500 × 100 = 0.50 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 696: Slope, grade and invert (medium)
+
+A reach must drop at 0.50 percent over 600 ft. Use drop = slope decimal x run. What invert drop in ft is needed?
+
+- **A.** 3.0 ft
+- **B.** 12.0 ft
+- **C.** 30.0 ft
+- **D.** 0.3 ft
+
+**Answer: A. 3.0 ft**
+
+Drop = slope decimal x run. Substitute the stated values: 0.0050 × 600 = 3.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 697: Slope, grade and invert (easy)
+
+A manhole rim is at 110.0 ft and the invert is at 101.5 ft. How deep is the manhole to the invert in ft?
+
+- **A.** 8.0 ft
+- **B.** 8.5 ft
+- **C.** 211.5 ft
+- **D.** 9.5 ft
+
+**Answer: B. 8.5 ft**
+
+Depth = rim elevation minus invert elevation. Substitute the stated values: 110.0-101.5 = 8.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 698: Slope, grade and invert (medium)
+
+A line slopes 0.80 percent. Over an 850 ft run, what is the invert drop in ft? Use drop = slope decimal x run.
+
+- **A.** 10.63 ft
+- **B.** 0.68 ft
+- **C.** 68.00 ft
+- **D.** 6.80 ft
+
+**Answer: D. 6.80 ft**
+
+Drop = slope decimal x run. Substitute the stated values: 0.0080 × 850 = 6.80 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 699: Slope, grade and invert (medium)
+
+A pipe falls 1.8 ft over 300 ft. What is the slope in percent? Use slope = drop divided by run times 100.
+
+- **A.** 0.06 percent
+- **B.** 6.00 percent
+- **C.** 0.60 percent
+- **D.** 1.67 percent
+
+**Answer: C. 0.60 percent**
+
+Slope percent = drop / run x 100. Substitute the stated values: 1.8 ÷ 300 × 100 = 0.60 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 700: Spill volume estimation (hard)
+
+A manhole overflows at an estimated 25 gpm for 90 minutes before it is stopped. How many gallons spilled? Use gallons = rate times minutes.
+
+- **A.** 2,250 gal
+- **B.** 115 gal
+- **C.** 278 gal
+- **D.** 2,250,000 gal
+
+**Answer: A. 2,250 gal**
+
+Gallons = flow rate x minutes. Substitute the stated values: 25 × 90 = 2,250 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 701: Spill volume estimation (hard)
+
+An overflow runs at 40 gpm for 2.5 hours. Use gallons = rate times minutes and 60 minutes per hour. How many gallons were released?
+
+- **A.** 360 gal
+- **B.** 6,000 gal
+- **C.** 100 gal
+- **D.** 2,400 gal
+
+**Answer: B. 6,000 gal**
+
+Gallons = rate x hours x 60. Substitute the stated values: 40 × 2.5 × 60 = 6,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 702: Spill volume estimation (hard)
+
+A spill is estimated at 15 gpm and ran about 3 hours before discovery. Use gallons = rate x hours x 60. How many gallons spilled?
+
+- **A.** 2,700 gal
+- **B.** 162,000 gal
+- **C.** 45 gal
+- **D.** 450 gal
+
+**Answer: A. 2,700 gal**
+
+Gallons = rate x hours x 60. Substitute the stated values: 15 × 3 × 60 = 2,700 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 703: Spill volume estimation (medium)
+
+A crew estimates an overflow at 60 gpm for 45 minutes. How many gallons reached the ground? Use gallons = rate times minutes.
+
+- **A.** 1,500 gal
+- **B.** 27,000 gal
+- **C.** 105 gal
+- **D.** 2,700 gal
+
+**Answer: D. 2,700 gal**
+
+Gallons = flow rate x minutes. Substitute the stated values: 60 × 45 = 2,700 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 704: Spill volume estimation (medium)
+
+A spill pooled to about 300 gal and ran for 60 minutes. Use rate = gallons divided by minutes. What was the average spill rate in gpm?
+
+- **A.** 3.0 gpm
+- **B.** 0.2 gpm
+- **C.** 5.0 gpm
+- **D.** 18,000.0 gpm
+
+**Answer: C. 5.0 gpm**
+
+Rate = gallons / minutes. Substitute the stated values: 300 ÷ 60 = 5.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 705: Spill volume estimation (medium)
+
+A tank truck recovers 1800 gal from a spill in 30 minutes of pumping. Use rate = gallons divided by minutes. What is the recovery rate in gpm?
+
+- **A.** 54,000 gpm
+- **B.** 60 gpm
+- **C.** 90 gpm
+- **D.** 54 gpm
+
+**Answer: B. 60 gpm**
+
+Rate = gallons / minutes. Substitute the stated values: 1800 ÷ 30 = 60 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 706: Travel time and detention (medium)
+
+Water moves at 2.5 ft/s in a 900 ft reach. Use time in seconds = length divided by velocity, then 60 s per minute. What is the travel time in minutes?
+
+- **A.** 360.0 min
+- **B.** 2.5 min
+- **C.** 3.6 min
+- **D.** 6.0 min
+
+**Answer: D. 6.0 min**
+
+Time minutes = length / velocity / 60. Substitute the stated values: 900 ÷ 2.5 ÷ 60 = 6.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 707: Travel time and detention (medium)
+
+Flow travels a 1500 ft line at 3.0 ft/s. Use time in minutes = length divided by velocity divided by 60. What is the travel time in minutes?
+
+- **A.** 8.3 min
+- **B.** 25.0 min
+- **C.** 4.2 min
+- **D.** 500.0 min
+
+**Answer: A. 8.3 min**
+
+Time minutes = length / velocity / 60. Substitute the stated values: 1500 ÷ 3.0 ÷ 60 = 8.3 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 708: Travel time and detention (medium)
+
+A wet well holds 3000 gal and the average inflow is 50 gpm. Use detention minutes = volume divided by flow. How long to fill it from empty?
+
+- **A.** 150,000 min
+- **B.** 600 min
+- **C.** 60 min
+- **D.** 15 min
+
+**Answer: C. 60 min**
+
+Detention = volume / flow. Substitute the stated values: 3000 ÷ 50 = 60 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 709: Travel time and detention (medium)
+
+A 2000 gal wet well receives 80 gpm. Use detention minutes = volume divided by flow. What is the fill time in minutes?
+
+- **A.** 2.5 min
+- **B.** 160.0 min
+- **C.** 160,000.0 min
+- **D.** 25.0 min
+
+**Answer: D. 25.0 min**
+
+Detention = volume / flow. Substitute the stated values: 2000 ÷ 80 = 25.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 710: Travel time and detention (hard)
+
+A pump moves 120 gpm and inflow is 40 gpm. Use net rate = pump minus inflow and time = volume divided by net rate. How long to pump a 2400 gal well down?
+
+- **A.** 80 min
+- **B.** 20 min
+- **C.** 30 min
+- **D.** 60 min
+
+**Answer: C. 30 min**
+
+Time = volume / (pump rate minus inflow). Substitute the stated values: 2400 ÷ (120-40) = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 711: Travel time and detention (medium)
+
+A pump rated 150 gpm empties a wet well holding 4500 gal with no inflow. Use time = volume divided by rate. How many minutes to pump it down?
+
+- **A.** 45 min
 - **B.** 30 min
-- **C.** 38 min
-- **D.** 20 min
+- **C.** 3 min
+- **D.** 675,000 min
 
-**Answer: A. 25 min**
+**Answer: B. 30 min**
 
-Time = volume / rate. Substitute the stated values: 1500 ÷ 60 = 25 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Time = volume / rate. Substitute the stated values: 4500 ÷ 150 = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 741: Equipment calculations (medium)
+### 712: Cleaning and pump rates (medium)
 
-A bypass pump moves 400 gpm. How many gallons in 45 minutes?
+A jetter supplies 60 gpm for a 40 minute run. Use gallons = rate times minutes. How much water is used?
 
-- **A.** 14,400 gal
-- **B.** 445 gal
-- **C.** 21,600 gal
-- **D.** 18,000 gal
+- **A.** 2,400 gal
+- **B.** 24,000 gal
+- **C.** 100 gal
+- **D.** 2 gal
 
-**Answer: D. 18,000 gal**
+**Answer: A. 2,400 gal**
 
-Volume = rate x time. Substitute the stated values: 400 × 45 = 18,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = rate x minutes. Substitute the stated values: 60 × 40 = 2,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 742: Equipment calculations (medium)
+### 713: Cleaning and pump rates (medium)
 
-A gauge reads 90 psi. How many feet of head is that? Use 2.31 ft per psi.
+A combination truck's water tank holds 1500 gal. At 60 gpm, how many minutes of jetting before refill? Use minutes = tank divided by rate.
 
-- **A.** 311.9 ft
-- **B.** 207.9 ft
-- **C.** 249.5 ft
-- **D.** 166.3 ft
+- **A.** 15 min
+- **B.** 90 min
+- **C.** 90,000 min
+- **D.** 25 min
 
-**Answer: B. 207.9 ft**
+**Answer: D. 25 min**
 
-Head = psi x 2.31. Substitute the stated values: 90 × 2.31 = 207.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Minutes = tank volume / flow rate. Substitute the stated values: 1500 ÷ 60 = 25 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 743: Equipment calculations (medium)
+### 714: Cleaning and pump rates (hard)
 
-A hose is rated for 2,500 psi and operated at 1,800 psi. What percent of the rating is in use? Use operating / rating x 100.
+A jetter runs 50 gpm. Over a 1200 ft line pulled at 30 ft per minute, how many gallons are used for the pass? Use minutes = length divided by speed, then gallons = rate times minutes.
 
-- **A.** 72 percent
-- **B.** 108 percent
-- **C.** 58 percent
-- **D.** 86 percent
+- **A.** 40 gal
+- **B.** 60 gal
+- **C.** 2,000 gal
+- **D.** 720 gal
 
-**Answer: A. 72 percent**
+**Answer: C. 2,000 gal**
 
-Percent = operating / rating x 100. Substitute the stated values: 1800 ÷ 2500 × 100 = 72 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = (length / speed) x rate. Substitute the stated values: (1200 ÷ 30) × 50 = 2,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 744: Equipment calculations (medium)
+### 715: Cleaning and pump rates (medium)
 
-A reel holds 800 ft of hose and 320 ft is deployed. What percent remains on the reel? Use (total - used) / total x 100.
+A root-foam chemical is dosed at 0.5 gal per linear foot on a 350 ft reach. Use gallons = dose per foot times length. How many gallons are needed?
 
-- **A.** 48 percent
-- **B.** 72 percent
-- **C.** 60 percent
-- **D.** 90 percent
+- **A.** 70 gal
+- **B.** 175 gal
+- **C.** 175,000 gal
+- **D.** 700 gal
 
-**Answer: C. 60 percent**
+**Answer: B. 175 gal**
 
-Percent remaining = (total - used) / total x 100. Substitute the stated values: (800-320) ÷ 800 × 100 = 60 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = dose per foot x length. Substitute the stated values: 0.5 × 350 = 175 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 745: Equipment calculations (medium)
+### 716: Cleaning and pump rates (medium)
 
-A pump runs 6.5 hours and uses 1.2 gal of fuel per hour. How many gallons of fuel are used?
+A degreaser is dosed at 2 gal per 100 ft on a 650 ft reach. Use gallons = dose per 100 ft times length divided by 100. How many gallons are used?
 
-- **A.** 7.8 gal
-- **B.** 6.2 gal
-- **C.** 7.7 gal
-- **D.** 9.4 gal
+- **A.** 13.0 gal
+- **B.** 3.3 gal
+- **C.** 26.0 gal
+- **D.** 650.0 gal
 
-**Answer: A. 7.8 gal**
+**Answer: A. 13.0 gal**
 
-Fuel = hours x rate. Substitute the stated values: 6.5 × 1.2 = 7.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = (length / 100) x dose. Substitute the stated values: (650 ÷ 100) × 2 = 13.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 746: Time, materials and records arithmetic (medium)
+### 717: Cleaning and pump rates (hard)
 
-A task used 3.5 hours of a crew of 4. How many labor-hours is that?
+A bypass pump must carry a peak of 350 gpm. The crew has pumps rated 150 gpm each. Use pumps = peak divided by rating, rounded up. How many pumps at minimum are needed?
 
-- **A.** 7.5 labor-hr
-- **B.** 16.8 labor-hr
-- **C.** 11.2 labor-hr
-- **D.** 14.0 labor-hr
+- **A.** 52.50 pumps
+- **B.** 2.33 pumps
+- **C.** 0.43 pumps
+- **D.** 1.00 pumps
 
-**Answer: D. 14.0 labor-hr**
+**Answer: B. 2.33 pumps**
 
-Labor-hours = hours x crew size. Substitute the stated values: 3.5 × 4 = 14.0 labor-hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Pumps = peak flow / rating. Substitute the stated values: 350 ÷ 150 = 2.33 pumps. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 747: Time, materials and records arithmetic (medium)
+### 718: Cleaning and pump rates (medium)
 
-A crew used 12 bags of material at 94 lb each. What is the total weight?
+A pump runs 18 hours in a day at 95 gpm. Use gallons = rate x minutes x hours, with 60 min per hour. How many gallons are pumped?
 
-- **A.** 1,354 lb
-- **B.** 1,128 lb
-- **C.** 106 lb
-- **D.** 902 lb
+- **A.** 102,600 gal
+- **B.** 1,710 gal
+- **C.** 205,200,000 gal
+- **D.** 5,700 gal
 
-**Answer: B. 1,128 lb**
+**Answer: A. 102,600 gal**
 
-Total = bags x weight. Substitute the stated values: 12 × 94 = 1,128 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = rate x 60 x hours. Substitute the stated values: 95 × 60 × 18 = 102,600 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 748: Time, materials and records arithmetic (medium)
+### 719: General collection math (easy)
 
-A shift is 8 hours and 1.5 hours were on breaks. What percent of the shift was worked? Use (shift - breaks) / shift x 100.
+A crew of 4 works 6 hours each clearing a blockage. How many labor-hours are recorded? Use labor-hours = crew times hours.
 
-- **A.** 97.5 percent
-- **B.** 121.9 percent
-- **C.** 81.3 percent
-- **D.** 65.0 percent
+- **A.** 2 hours
+- **B.** 1,440 hours
+- **C.** 10 hours
+- **D.** 24 hours
 
-**Answer: C. 81.3 percent**
+**Answer: D. 24 hours**
 
-Percent worked = (shift - breaks) / shift x 100. Substitute the stated values: (8-1.5) ÷ 8 × 100 = 81.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Labor-hours = crew x hours. Substitute the stated values: 4 × 6 = 24 hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 749: Time, materials and records arithmetic (medium)
+### 720: General collection math (easy)
 
-A job is quoted at 20 labor-hours and 14 are done. What percent remains? Use (total - done) / total x 100.
+A line is cleaned 5 times in a year, each run averaging 2.5 hours. Use total = runs times hours. How many hours were spent?
 
-- **A.** 24 percent
-- **B.** 36 percent
-- **C.** 30 percent
-- **D.** 45 percent
+- **A.** 750.0 hours
+- **B.** 2.0 hours
+- **C.** 12.5 hours
+- **D.** 7.5 hours
 
-**Answer: C. 30 percent**
+**Answer: C. 12.5 hours**
 
-Percent remaining = (total - done) / total x 100. Substitute the stated values: (20-14) ÷ 20 × 100 = 30 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Total hours = runs x hours. Substitute the stated values: 5 × 2.5 = 12.5 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 750: Time, materials and records arithmetic (medium)
+### 721: General collection math (medium)
 
-A truck traveled 48 miles and used 6 gallons of fuel. What is the fuel economy in miles per gallon?
+A 3-person crew spends 90 minutes at a manhole. Use labor-hours = crew times minutes divided by 60. How many labor-hours is that?
 
-- **A.** 6.4 mpg
-- **B.** 12.0 mpg
-- **C.** 9.6 mpg
-- **D.** 8.0 mpg
+- **A.** 30.0 hours
+- **B.** 1.5 hours
+- **C.** 270.0 hours
+- **D.** 4.5 hours
 
-**Answer: D. 8.0 mpg**
+**Answer: D. 4.5 hours**
 
-Economy = miles / gallons. Substitute the stated values: 48 ÷ 6 = 8.0 mpg. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Labor-hours = crew x minutes / 60. Substitute the stated values: 3 × 90 ÷ 60 = 4.5 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 722: General collection math (medium)
+
+A district maintains 48 miles of sewer and cleans 12 miles this quarter. Use percent = cleaned divided by total times 100. What percent was cleaned?
+
+- **A.** 4 percent
+- **B.** 25 percent
+- **C.** 36 percent
+- **D.** 400 percent
+
+**Answer: B. 25 percent**
+
+Percent = cleaned / total x 100. Substitute the stated values: 12 ÷ 48 × 100 = 25 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 723: General collection math (medium)
+
+A basin averages 0.9 MGD. Use 1 MGD = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?
+
+- **A.** 625 gpm
+- **B.** 1,296,000 gpm
+- **C.** 900 gpm
+- **D.** 450 gpm
+
+**Answer: A. 625 gpm**
+
+Flow gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 0.9 × 1000000 ÷ 1440 = 625 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 724: General collection math (medium)
+
+A pump station logs 0.42 MG pumped in a day. Use 1 MG = 1,000,000 gal and 1,440 min per day. What is the average rate in gpm?
+
+- **A.** 420 gpm
+- **B.** 210 gpm
+- **C.** 292 gpm
+- **D.** 605 gpm
+
+**Answer: C. 292 gpm**
+
+Rate gpm = MG x 1,000,000 / 1,440. Substitute the stated values: 0.42 × 1000000 ÷ 1440 = 292 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 725: General collection math (easy)
+
+A crew cleans 2,400 ft of a 9,600 ft route. What percent of the route is done? Use percent = cleaned divided by total times 100.
+
+- **A.** 4 percent
+- **B.** 250 percent
+- **C.** 40 percent
+- **D.** 25 percent
+
+**Answer: D. 25 percent**
+
+Percent = cleaned / total x 100. Substitute the stated values: 2400 ÷ 9600 × 100 = 25 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 726: Velocity and capacity checks (medium)
+
+A 10-in pipe (0.545 sq ft area) flows at 1.5 ft/s. Use Q = A x V and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 367 gpm
+- **B.** 122 gpm
+- **C.** 733 gpm
+- **D.** 489 gpm
+
+**Answer: A. 367 gpm**
+
+Flow = area x velocity x 448.8. Substitute the stated values: 0.545 × 1.5 × 448.8 = 367 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 727: Velocity and capacity checks (hard)
+
+A reach must reach 2.5 ft/s. With a flow area of 0.90 sq ft, use Q = A x V and 1 cfs = 448.8 gpm. What flow in gpm gives that?
+
+- **A.** 404 gpm
+- **B.** 1,010 gpm
+- **C.** 1,346 gpm
+- **D.** 2,020 gpm
+
+**Answer: B. 1,010 gpm**
+
+Flow = area x velocity x 448.8. Substitute the stated values: 0.90 × 2.5 × 448.8 = 1,010 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 728: Velocity and capacity checks (medium)
+
+A 12-in pipe carries 3.0 cfs with a flow area of 0.60 sq ft. Use V = Q divided by A. What is the velocity in ft/s?
+
+- **A.** 0.20 ft/s
+- **B.** 1.80 ft/s
+- **C.** 5.00 ft/s
+- **D.** 50.00 ft/s
+
+**Answer: C. 5.00 ft/s**
+
+Velocity = flow / area. Substitute the stated values: 3.0 ÷ 0.60 = 5.00 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 729: Velocity and capacity checks (medium)
+
+A pipe flows 1.8 cfs at a flow area of 0.90 sq ft. Use V = Q / A. What is the velocity in ft/s?
+
+- **A.** 16.20 ft/s
+- **B.** 0.50 ft/s
+- **C.** 1.62 ft/s
+- **D.** 2.00 ft/s
+
+**Answer: D. 2.00 ft/s**
+
+Velocity = flow / area. Substitute the stated values: 1.8 ÷ 0.90 = 2.00 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 730: Velocity and capacity checks (hard)
+
+A 36-in pipe (7.07 sq ft area) flows at 2.2 ft/s. Use Q = A x V. What is the flow in cfs?
+
+- **A.** 31.11 cfs
+- **B.** 3.21 cfs
+- **C.** 15.55 cfs
+- **D.** 9.27 cfs
+
+**Answer: C. 15.55 cfs**
+
+Flow = area x velocity. Substitute the stated values: 7.07 × 2.2 = 15.55 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 731: Volume and pump-down (medium)
+
+A 6-ft diameter wet well is drawn down 4 ft. Use volume = 0.785 x D squared x depth x 7.48. How many gallons are removed?
+
+- **A.** 169 gal
+- **B.** 846 gal
+- **C.** 211 gal
+- **D.** 2,113 gal
+
+**Answer: B. 846 gal**
+
+Volume = 0.785 x D x D x depth x 7.48. Substitute the stated values: 0.785 × 6 × 6 × 4 × 7.48 = 846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 732: Volume and pump-down (medium)
+
+A 4-ft diameter manhole is surcharged 11 ft above the invert. Use volume = 0.785 x D squared x depth x 7.48. How many gallons stand in it?
+
+- **A.** 1,033 gal
+- **B.** 4,136 gal
+- **C.** 207 gal
+- **D.** 517 gal
+
+**Answer: A. 1,033 gal**
+
+Volume = 0.785 x D x D x depth x 7.48. Substitute the stated values: 0.785 × 4 × 4 × 11 × 7.48 = 1,033 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 733: Volume and pump-down (hard)
+
+A pump rated 200 gpm draws down a 6000 gal well with 50 gpm inflow. Use time = volume divided by (pump minus inflow). How many minutes?
+
+- **A.** 24 min
+- **B.** 40 min
+- **C.** 30 min
+- **D.** 120 min
+
+**Answer: B. 40 min**
+
+Time = volume / (pump minus inflow). Substitute the stated values: 6000 ÷ (200-50) = 40 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 734: Volume and pump-down (medium)
+
+A 14-in sewer (1.167 ft diameter) runs 280 ft. Use volume = 0.785 x D squared x length x 7.48. How many gallons full?
+
+- **A.** 1,120 gal
+- **B.** 4,477 gal
+- **C.** 2,239 gal
+- **D.** 747 gal
+
+**Answer: C. 2,239 gal**
+
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 1.167 × 1.167 × 280 × 7.48 = 2,239 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 735: Volume and pump-down (easy)
+
+A tanker holds 2500 gal and offloads at 125 gpm. Use time = volume divided by rate. How many minutes to empty?
+
+- **A.** 20 min
+- **B.** 40 min
+- **C.** 312,500 min
+- **D.** 10 min
+
+**Answer: A. 20 min**
+
+Time = volume / rate. Substitute the stated values: 2500 ÷ 125 = 20 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 736: Slope and grade (medium)
+
+A line drops 4.5 ft over 750 ft. Use slope percent = drop divided by run times 100. What is the slope?
+
+- **A.** 0.06 percent
+- **B.** 6.00 percent
+- **C.** 1.67 percent
+- **D.** 0.60 percent
+
+**Answer: D. 0.60 percent**
+
+Slope percent = drop / run x 100. Substitute the stated values: 4.5 ÷ 750 × 100 = 0.60 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 737: Slope and grade (medium)
+
+A 0.30 percent grade runs 920 ft. Use drop = slope decimal times run. What is the invert drop in ft?
+
+- **A.** 0.28 ft
+- **B.** 2.76 ft
+- **C.** 9.20 ft
+- **D.** 27.60 ft
+
+**Answer: B. 2.76 ft**
+
+Drop = slope decimal x run. Substitute the stated values: 0.0030 × 920 = 2.76 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 738: Slope and grade (medium)
+
+Inverts read 95.8 ft and 93.2 ft across a 650 ft reach. Use slope = drop divided by run times 100. What is the slope percent?
+
+- **A.** 0.04 percent
+- **B.** 0.65 percent
+- **C.** 0.40 percent
+- **D.** 4.00 percent
+
+**Answer: C. 0.40 percent**
+
+Slope percent = drop / run x 100. Substitute the stated values: 2.6 ÷ 650 × 100 = 0.40 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 739: Slope and grade (easy)
+
+A manhole rim is 118.4 ft and the invert is 107.9 ft. How deep is it to the invert in ft?
+
+- **A.** 226.3 ft
+- **B.** 10.0 ft
+- **C.** 11.0 ft
+- **D.** 10.5 ft
+
+**Answer: D. 10.5 ft**
+
+Depth = rim minus invert. Substitute the stated values: 118.4-107.9 = 10.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 740: Slope and grade (medium)
+
+A reach needs 0.60 percent over 480 ft. Use drop = slope decimal times run. What invert drop in ft is required?
+
+- **A.** 2.88 ft
+- **B.** 0.29 ft
+- **C.** 4.80 ft
+- **D.** 28.80 ft
+
+**Answer: A. 2.88 ft**
+
+Drop = slope decimal x run. Substitute the stated values: 0.0060 × 480 = 2.88 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 741: Spill, flow and percent (medium)
+
+An overflow runs 35 gpm for 110 minutes. Use gallons = rate times minutes. How many gallons spilled?
+
+- **A.** 2,310 gal
+- **B.** 145 gal
+- **C.** 3,150 gal
+- **D.** 3,850 gal
+
+**Answer: D. 3,850 gal**
+
+Gallons = rate x minutes. Substitute the stated values: 35 × 110 = 3,850 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 742: Spill, flow and percent (hard)
+
+A spill is pegged at 20 gpm for 4 hours. Use gallons = rate x hours x 60. How many gallons released?
+
+- **A.** 288,000 gal
+- **B.** 4,800 gal
+- **C.** 80 gal
+- **D.** 480 gal
+
+**Answer: B. 4,800 gal**
+
+Gallons = rate x hours x 60. Substitute the stated values: 20 × 4 × 60 = 4,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 743: Spill, flow and percent (medium)
+
+A crew recovers 2250 gal in 45 minutes. Use rate = gallons divided by minutes. What is the recovery rate in gpm?
+
+- **A.** 50 gpm
+- **B.** 100 gpm
+- **C.** 2,250 gpm
+- **D.** 101,250 gpm
+
+**Answer: A. 50 gpm**
+
+Rate = gallons / minutes. Substitute the stated values: 2250 ÷ 45 = 50 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 744: Spill, flow and percent (easy)
+
+A district cleans 18 of 72 miles this year. Use percent = cleaned divided by total times 100. What percent is cleaned?
+
+- **A.** 250 percent
+- **B.** 4 percent
+- **C.** 25 percent
+- **D.** 50 percent
+
+**Answer: C. 25 percent**
+
+Percent = cleaned / total x 100. Substitute the stated values: 18 ÷ 72 × 100 = 25 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 745: Spill, flow and percent (medium)
+
+A basin averages 1.2 MGD. Use 1 MGD = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?
+
+- **A.** 833 gpm
+- **B.** 1,728,000 gpm
+- **C.** 1,200 gpm
+- **D.** 694 gpm
+
+**Answer: A. 833 gpm**
+
+Flow gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 1.2 × 1000000 ÷ 1440 = 833 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 746: Cleaning, dosing and labor (medium)
+
+A jetter uses 55 gpm for 35 minutes. Use gallons = rate times minutes. How much water is used?
+
+- **A.** 90 gal
+- **B.** 2 gal
+- **C.** 115,500 gal
+- **D.** 1,925 gal
+
+**Answer: D. 1,925 gal**
+
+Gallons = rate x minutes. Substitute the stated values: 55 × 35 = 1,925 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 747: Cleaning, dosing and labor (medium)
+
+Root foam is dosed 0.4 gal per foot over a 525 ft reach. Use gallons = dose per foot times length. How many gallons?
+
+- **A.** 21 gal
+- **B.** 210 gal
+- **C.** 1,312 gal
+- **D.** 210,000 gal
+
+**Answer: B. 210 gal**
+
+Gallons = dose per foot x length. Substitute the stated values: 0.4 × 525 = 210 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 748: Cleaning, dosing and labor (medium)
+
+A degreaser runs 3 gal per 100 ft on an 800 ft line. Use gallons = (length divided by 100) times dose. How many gallons?
+
+- **A.** 2.7 gal
+- **B.** 800.0 gal
+- **C.** 24.0 gal
+- **D.** 80.0 gal
+
+**Answer: C. 24.0 gal**
+
+Gallons = (length / 100) x dose. Substitute the stated values: (800 ÷ 100) × 3 = 24.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 749: Cleaning, dosing and labor (easy)
+
+A 5-person crew works 7 hours each on a lift-station job. Use labor-hours = crew times hours. How many labor-hours?
+
+- **A.** 2 hours
+- **B.** 12 hours
+- **C.** 35 hours
+- **D.** 2,100 hours
+
+**Answer: C. 35 hours**
+
+Labor-hours = crew x hours. Substitute the stated values: 5 × 7 = 35 hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 750: Cleaning, dosing and labor (medium)
+
+A tank holds 1800 gal and jetting draws 72 gpm. Use minutes = tank divided by rate. How many minutes of jetting before refill?
+
+- **A.** 36 min
+- **B.** 18 min
+- **C.** 129,600 min
+- **D.** 25 min
+
+**Answer: D. 25 min**
+
+Minutes = tank / rate. Substitute the stated values: 1800 ÷ 72 = 25 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
