@@ -13,6 +13,8 @@ const SITE_URL = "https://echeloninstitute.ca";
 const US_SITE_URL = "https://echelonpass.com";
 const US_INDEX_PATHS = ["/us", "/us/courses", "/us/states"] as const;
 const landing = readFileSync(resolve(process.cwd(), "client/src/pages/USLanding.tsx"), "utf8");
+const discovery = readFileSync(resolve(process.cwd(), "client/src/components/HomepageCourseDiscovery.tsx"), "utf8");
+const finder = readFileSync(resolve(process.cwd(), "client/src/components/CourseFinder.tsx"), "utf8");
 const layout = readFileSync(resolve(process.cwd(), "client/src/components/USPageLayout.tsx"), "utf8");
 const layoutCss = readFileSync(resolve(process.cwd(), "client/src/components/USPageLayout.css"), "utf8");
 const nav = readFileSync(resolve(process.cwd(), "client/src/components/SiteNav.tsx"), "utf8");
@@ -200,21 +202,32 @@ describe("US landing copy and shared presentation", () => {
 
   it("uses shared state identities rather than legacy coverage or exam-adoption flags", () => {
     expect(landing).toContain('import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames"');
-    expect(landing).toContain("US_STATE_NAMES.map");
+    // State options now belong to the same CourseFinder used by Canada.
+    expect(landing).toContain('<HomepageCourseDiscovery defaultCountry="us" />');
+    expect(discovery).toContain('<CourseFinder country="us" />');
+    expect(finder).toContain('import { US_STATE_NAMES } from "@shared/usStateNames"');
+    expect(finder).toContain("US_STATE_NAMES.map");
     expect(landing).toContain('usStateIdentity(query.get("state"))');
     expect(landing).toContain('`/us/states/${state.slug}`');
     expect(landing).toContain('href={stateDetailsHref}');
     expect(landing).not.toMatch(/US_STATE_CONFIGS|usesWPI|coverageLevel|FULL_COVERAGE|PARTIAL_COVERAGE/);
   });
 
-  it("keeps the state-first finder, honest study scope and source pricing instead of retired statistics", () => {
-    expect(landing).toContain("Start with your state");
+  it("keeps the shared finder, honest study scope and source pricing instead of retired statistics", () => {
+    // The landing is course-first: state caveats sit beside the finder rather than leading the hero.
+    expect(landing).toContain("Exam providers and local grades differ by state");
+    expect(landing).toContain("Start free: 15 practice questions per course, no account needed.");
     expect(landing).toContain("US customary units");
     expect(landing).toContain("Classes I–IV across the four streams");
     expect(landing).not.toMatch(/132400|10700|58,260|US Operators Employed|Annual Job Openings|Median Annual Salary/);
-    expect(landing).toMatch(/<form\b[^>]*action="\/us\/courses"[^>]*method="get"/);
-    expect(landing).toMatch(/<select\b[^>]*name="state"[^>]*required/);
-    expect(landing).toContain("if (state) navigate(catalogueHref(streamKey))");
+    expect(landing).toContain('<HomepageCourseDiscovery defaultCountry="us" />');
+    expect(landing).not.toMatch(/<form\b[^>]*action="\/us\/courses"/);
+    expect(finder).toContain('const regionLabel = isUS ? "State" : "Province"');
+    for (const field of ["region", "track", "course"]) {
+      expect(finder).toContain('id={`${id}-' + field + '`}');
+    }
+    expect(finder).toContain('usCourseHref(course, "practice", state?.code)');
+    expect(finder).toContain('href={quizHref}>Try this course');
     expect(landing).toContain('href={catalogueHref(item.key)}');
     expect(landing).toContain('href="/us/courses"');
     expect(landing).toContain('href="/us/teams"');

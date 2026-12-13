@@ -144,21 +144,6 @@
 .homepage-finder-intro { max-width: 650px; margin: 0 auto 20px; text-align: center; }
 .homepage-finder-intro .homepage-kicker { justify-content: center; margin-bottom: 6px; }
 .homepage-finder-intro p { margin: 0; color: var(--home-muted); font-size: 17px; }
-.homepage-finder-section .course-finder { padding: clamp(22px, 4vw, 36px); border: 1px solid var(--home-border); border-radius: 8px; background: var(--home-surface); box-shadow: none; color: var(--home-ink); }
-.homepage-finder-section .course-finder-heading { text-align: left; }
-.homepage-finder-section .course-finder-heading .workspace-eyebrow { color: var(--home-teal); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
-.homepage-finder-section .course-finder h2 { color: var(--home-navy); font-family: Manrope, sans-serif; font-size: clamp(28px, 3vw, 36px); letter-spacing: -.045em; }
-.homepage-finder-section .course-finder p { color: var(--home-muted); }
-.homepage-finder-section .course-finder-fields { gap: 12px; }
-.homepage-finder-section .course-finder-fields label { color: var(--home-copy); font-family: "Source Sans 3", sans-serif; font-size: 13px; font-weight: 700; }
-.homepage-finder-section .course-finder-fields label > span { color: var(--home-teal); font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
-.homepage-finder-section .course-finder select { min-height: 50px; border-color: #B9CAE0; border-radius: 5px; color: var(--home-navy); background: #fff; }
-.homepage-finder-section .course-finder select:focus { border-color: var(--home-teal); outline: 3px solid rgba(23,87,184,.17); }
-.homepage-finder-section .course-finder-result { border-color: #C7DAEF; border-radius: 6px; background: #fff; }
-.homepage-finder-section .course-finder-result strong { color: var(--home-navy); }
-.homepage-finder-section .workspace-primary { border-radius: 5px; background: var(--home-teal); font-family: "Source Sans 3", sans-serif; }
-.homepage-finder-section .workspace-primary:hover { background: #104894; }
-.homepage-finder-section .workspace-text-link { color: var(--home-teal); }
 .homepage-waitlist-link { display: inline-flex; align-items: center; gap: 6px; margin: 17px 0 0; padding: 0; border: 0; background: none; color: var(--home-copy); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .homepage-waitlist-link:hover { color: var(--home-teal); }
 
@@ -289,7 +274,6 @@
   .homepage-proof-strip span { font-size: 12px; }
   .homepage-finder-section, .homepage-section { padding: 58px 20px; }
   .homepage-finder-section { padding-bottom: 18px; }
-  .homepage-finder-section .course-finder { padding: 20px; }
   .homepage-finder-intro p { font-size: 16px; }
   .homepage-tool-grid, .homepage-blog-grid { grid-template-columns: 1fr; }
   .homepage-tool-card { min-height: 0; }
