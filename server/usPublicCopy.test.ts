@@ -190,7 +190,8 @@ describe("US landing copy and shared presentation", () => {
       expect(landing).toContain(feature);
     }
     expect(landing).toContain("Study tools vary by course");
-    expect(landing).toContain("With an active course pass");
+    expect(landing).toContain("10 free AI Tutor messages per course");
+    expect(landing).toContain("daily allowance for active course-pass holders");
     expect(landing).toContain("Independent practice banks are listed separately from confirmed exam matches");
     expect(pageFor("/us").bodyHtml).toContain("not a guarantee of an exam result");
     expect(pageFor("/us/courses").bodyHtml).toContain("No course replaces state-specific regulations or authority study material");
