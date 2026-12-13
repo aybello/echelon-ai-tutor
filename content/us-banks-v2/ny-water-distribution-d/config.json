@@ -1,0 +1,26 @@
+{
+  "id": "ny-water-distribution-d",
+  "bankKey": "ny-water-distribution-d",
+  "itemPrefix": "NY-D-DIST",
+  "version": "2026-12-13-nyd-v1-500",
+  "state": "NY",
+  "stream": "water-distribution",
+  "label": "New York Water Distribution Operator, Grade D (NYSDOH)",
+  "purpose": "Practice questions for the New York State Department of Health Grade D water distribution operator certification, the grade for larger and more complex distribution systems serving more than 1,000 people under 10 NYCRR Subpart 5-4. Original items in US customary units, grounded in the NYSDOH operator-certification framework and standard distribution operator practice, with added depth in storage, pumping, hydraulics, cross-connection control and water-quality management. Not an official NYSDOH exam or answer key, and not affiliated with or endorsed by the New York State Department of Health.",
+  "scope": "Larger-system (Grade D, serves more than 1,000 people) New York water distribution practice bank. NYSDOH publishes grade structures in Subpart 5-4 but not per-topic exam weights, so module sizes are chosen for larger/more-complex-system coverage. Not affiliated with or endorsed by the New York State Department of Health.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the New York Grade D (larger/more-complex systems, serves more than 1,000 people) water distribution operator, in US customary units. Rule items follow the NYSDOH 10 NYCRR Subpart 5-4 operator-certification framework; operations items follow standard AWWA/EPA/WEF distribution practice. This is the larger-system member of the NY C/D pair, weighted toward storage management, pumping and pressure zones, network hydraulics, cross-connection control programs and distribution water-quality management at higher difficulty. Grounding note: an automated fetch of the official NYSDOH hosts (regs.health.ny.gov and health.ny.gov) returned HTTP 403 on 2026-12-13, so the grade definition (Grade D serves more than 1,000 people) relies on the repository NY ladder brief and the existing ny-water-distribution baseline that was read from 10 NYCRR Subpart 5-4 on 2026-12-10; operations items are grounded in standard AWWA/EPA/WEF distribution practice. reviewStatus remains unreviewed. This is a local content package, not a production import.",
+  "sources": {
+    "NY54": [
+      "New York 10 NYCRR Subpart 5-4 (certification of public water system operators), grade structure and certification requirements; NYSDOH Water Operator Certification Program",
+      "https://www.health.ny.gov/environmental/water/drinking/operators/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141, and standard AWWA/EPA/WEF water distribution operator practice",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "New York 10 NYCRR Subpart 5-4 (Grade D larger-system distribution) + general AWWA/EPA distribution practice + federal SDWA; no published per-topic weights."
+}

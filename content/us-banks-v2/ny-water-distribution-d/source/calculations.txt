@@ -1,0 +1,158 @@
+# New York Water Distribution Operator, Grade D - calculations. US customary units.
+# Rows: question|formula|expression|unit|decimalPlaces|wrong1,wrong2,wrong3|level
+@Distribution system components and hydraulics|EPASDWA|Distribution hydraulics calculations
+A 12-in inside-diameter main carries 1,400 gpm. What is the average velocity? Use 0.785, 7.48 gal/cu ft, 60 sec/min, 12 in/ft.|Flow in cfs divided by pipe area|(1400/7.48/60)/(0.785*(12/12)*(12/12))|ft/sec|2|2.48,5.96,1.99|h
+An 8-in inside-diameter main carries 900 gpm during flushing. What is the average velocity? Use 0.785, 7.48 gal/cu ft, 60 sec/min.|Flow in cfs divided by pipe area|(900/7.48/60)/(0.785*(8/12)*(8/12))|ft/sec|2|3.83,2.87,8.62|h
+A 16-in inside-diameter main runs at 4 ft/sec. What flow is that in gpm? Use 0.785, 7.48 gal/cu ft, 60 sec/min, 12 in/ft.|Velocity times area times 7.48 times 60|4*(0.785*(16/12)*(16/12))*7.48*60|gpm|0|1252,3758,5010|h
+Convert 72 psi to feet of head. Use 2.31 ft per psi.|Pounds per square inch times 2.31|72*2.31|ft|1|31.2,83.2,249.5|e
+Convert 210 ft of head to pressure in psi. Use 2.31 ft per psi.|Feet of head divided by 2.31|210/2.31|psi|1|45.5,136.4,485.1|e
+An upstream gauge reads 95 psi. A downstream gauge is 60 ft higher with 22 ft of friction loss between them. What is the downstream pressure? Use 2.31 ft/psi.|Convert to head, subtract lift and friction, convert back|(95*2.31-60-22)/2.31|psi|1|72.5,35.5,95.0|h
+A capped 12-in main is under 100 psi. What axial force acts on the cap? Use area = 0.785 times diameter squared in inches.|Pressure times the capped area in square inches|100*(0.785*12*12)|lb|0|5652,22608,1413|h
+A capped 24-in transmission main is under 80 psi. What axial force acts on the cap? Use area = 0.785 times diameter squared in inches.|Pressure times the capped area in square inches|80*(0.785*24*24)|lb|0|18086,54259,4521|h
+How many gallons are in 2,000 ft of 16-in inside-diameter main? Use 0.785, 7.48 gal/cu ft, 12 in/ft.|Area times length times 7.48|0.785*(16/12)*(16/12)*2000*7.48|gal|0|10439,31316,2610|m
+A reach loses 18 ft of head over 3,000 ft. What is the head loss per 1,000 ft?|Head loss divided by length times 1,000|18/3000*1000|ft|1|3.0,9.0,12.0|m
+A zone needs 2,500 gpm of fire flow for 2 hours. What fire-storage volume is required? Use 60 min/hr.|Flow times duration in minutes|2500*2*60|gal|0|150000,30000,600000|m
+A zone needs 3,000 gpm of fire flow for 3 hours. What fire-storage volume is required? Use 60 min/hr.|Flow times duration in minutes|3000*3*60|gal|0|270000,54000,9000|m
+Maximum day demand is 2.4 MGD and average day demand is 1.2 MGD. What is the maximum-day peaking factor?|Maximum day divided by average day|2.4/1.2|ratio|1|1.0,3.6,0.5|m
+Average day demand is 1.5 MGD and the peak-hour factor is 1.8. What is the peak-hour demand?|Average day times the peak-hour factor|1.5*1.8|MGD|1|0.83,4.5,1.2|m
+A 20-in inside-diameter main carries 2,500 gpm. What is the average velocity? Use 0.785, 7.48 gal/cu ft, 60 sec/min.|Flow in cfs divided by pipe area|(2500/7.48/60)/(0.785*(20/12)*(20/12))|ft/sec|2|1.70,3.83,5.11|m
+Flow at 3 ft/sec in a 10-in main passes into a 6-in main. What is the velocity in the 6-in main? Use the area ratio.|Velocity times the diameter ratio squared|3*(10/6)*(10/6)|ft/sec|2|1.80,5.00,13.89|h
+A tank provides 150 ft of head. A tap is 40 ft higher with 25 ft of friction loss. What is the pressure at the tap? Use 2.31 ft/psi.|Remaining head divided by 2.31|(150-40-25)/2.31|psi|1|64.9,18.4,49.4|h
+A water surface is 120 ft above a service tap. What static pressure results? Use 2.31 ft per psi.|Elevation head divided by 2.31|120/2.31|psi|1|25.9,103.9,277.2|e
+How many gallons are in 5,000 ft of 36-in inside-diameter transmission main? Use 0.785, 7.48 gal/cu ft, 12 in/ft.|Area times length times 7.48|0.785*(36/12)*(36/12)*5000*7.48|gal|0|132116,792693,29359|m
+A 36-in, 90-degree bend is under 90 psi. What is the resultant thrust? Use 1.414 times pressure times area in square inches.|1.414 times pressure times area|1.414*90*(0.785*36*36)|lb|0|64735,91562,183000|h
+A 30-in inside-diameter main carries 5,000 gpm. What is the average velocity? Use 0.785, 7.48 gal/cu ft, 60 sec/min.|Flow in cfs divided by pipe area|(5000/7.48/60)/(0.785*(30/12)*(30/12))|ft/sec|2|1.51,3.41,4.54|m
+A 24-in main runs at 3.5 ft/sec. What flow is that in gpm? Use 0.785, 7.48 gal/cu ft, 60 sec/min.|Velocity times area times 7.48 times 60|3.5*(0.785*(24/12)*(24/12))*7.48*60|gpm|0|2466,7398,1233|h
+A transmission main holds 264,231 gal and carries 1,500 gpm. What is the detention time?|Volume divided by flow rate|264231/1500|min|1|88.1,352.3,264.2|m
+Convert a 45 psi pressure difference to feet of head. Use 2.31 ft per psi.|Pressure times 2.31|45*2.31|ft|1|19.5,51.9,207.9|e
+The hydraulic grade is 300 ft and the highest service is at 230 ft. What is the pressure at that service? Use 2.31 ft/psi.|Head above the service divided by 2.31|(300-230)/2.31|psi|1|15.2,60.6,161.7|h
+A system demand is 3.6 MGD. What is that flow in gpm? Use 1,440 min per day.|Daily volume divided by minutes per day|3.6*1000000/1440|gpm|0|1250,3750,150|m
+A main carries 1,800 gpm. What is that in MGD? Use 1,440 min per day.|Flow times minutes per day divided by a million|1800*1440/1000000|MGD|2|1.30,5.18,0.72|m
+A 10-in inside-diameter main carries 1,200 gpm. What is the average velocity? Use 0.785, 7.48 gal/cu ft, 60 sec/min.|Flow in cfs divided by pipe area|(1200/7.48/60)/(0.785*(10/12)*(10/12))|ft/sec|2|3.27,2.45,7.36|h
+A capped 18-in main is under 110 psi. What axial force acts on the cap? Use area = 0.785 times diameter squared in inches.|Pressure times the capped area|110*(0.785*18*18)|lb|0|13989,41966,3497|h
+A downstream gauge is 50 ft above an 85 psi upstream gauge with negligible friction. What is the downstream pressure? Use 2.31 ft/psi.|Convert to head, subtract lift, convert back|(85*2.31-50)/2.31|psi|1|78.4,41.6,95.0|h
+How many gallons are in 1,000 ft of 48-in inside-diameter main? Use 0.785, 7.48 gal/cu ft, 12 in/ft.|Area times length times 7.48|0.785*(48/12)*(48/12)*1000*7.48|gal|0|46974,281846,10439|m
+Equalization storage is set at 10 percent of the 3.0 MGD maximum day. What volume is that?|Fraction times the maximum-day volume|0.1*3.0*1000000|gal|0|30000,150000,3000000|m
+What flow gives 5 ft/sec flushing velocity in an 8-in main? Use 0.785, 7.48 gal/cu ft, 60 sec/min.|Velocity times area times 7.48 times 60|5*(0.785*(8/12)*(8/12))*7.48*60|gpm|0|392,1175,157|h
+A tank water surface is 180 ft above a service. What static pressure results? Use 2.31 ft per psi.|Elevation head divided by 2.31|180/2.31|psi|1|38.9,155.8,415.6|e
+A reach has a hydraulic gradient of 0.004 ft/ft over 2,500 ft. What is the head loss?|Gradient times length|0.004*2500|ft|0|5,20,25|m
+@Mains, pipe and installation|EPASDWA|Mains and installation calculations
+How many gallons are in 1,500 ft of 12-in inside-diameter main? Use 0.785, 7.48 gal/cu ft.|Area times length times 7.48|0.785*(12/12)*(12/12)*1500*7.48|gal|0|4404,13212,1101|m
+A trench is 600 ft long, 3 ft wide and 6 ft deep. What is the spoil volume in cubic feet?|Length times width times depth|600*3*6|ft3|0|5400,1800,21600|e
+A trench is 600 ft long, 3 ft wide and 6 ft deep. What is the spoil volume in cubic yards? Use 27 cu ft per cu yd.|Volume in cubic feet divided by 27|600*3*6/27|yd3|0|200,800,100|m
+A 600-ft trench with 3-ft width gets a 0.5-ft bedding layer. What bedding volume is needed?|Length times width times bedding depth|600*3*0.5|ft3|0|450,1800,300|e
+A capped 30-in main is under 90 psi. What axial force acts on the cap? Use area = 0.785 times diameter squared in inches.|Pressure times the capped area|90*(0.785*30*30)|lb|0|31793,127170,7065|h
+A main is flushed at 650 gpm for 20 minutes. How much water is used?|Flow rate times time|650*20|gal|0|6500,26000,1300|e
+How many gallons fill 2,500 ft of 20-in inside-diameter main? Use 0.785, 7.48 gal/cu ft, 12 in/ft.|Area times length times 7.48|0.785*(20/12)*(20/12)*2500*7.48|gal|0|20388,61164,5097|m
+A new main holding 0.04 MG is disinfected at 25 mg/L. How many pounds of chlorine are needed? Use 8.34 lb/gal.|Dose times volume in MG times 8.34|25*0.04*8.34|lb|2|4.17,16.68,0.83|h
+How many gallons of 12.5 percent hypochlorite supply 8.34 lb of chlorine? Use 8.34 lb/gal for water.|Pounds divided by 8.34 times the decimal strength|8.34/(8.34*0.125)|gal|2|1.04,16.00,66.72|h
+A main sits at 5.5 ft of cover and frost reaches 4 ft. What is the clearance below frost?|Cover depth minus frost depth|5.5-4|ft|1|9.5,2.0,0.5|e
+A 90-degree curve is built with joints deflected 5 degrees each. How many joints are needed?|Total angle divided by per-joint deflection|90/5|joints|0|9,36,45|m
+A bend thrust of 36,173 lb is restrained at 1,500 lb per ft of pipe. What restrained length is needed?|Thrust divided by resistance per foot|36173/1500|ft|1|12.1,48.2,54.3|h
+What is the weight of water in one foot of 36-in inside-diameter main? Use 0.785, 7.48 gal/cu ft, 8.34 lb/gal.|Volume per foot times 8.34|0.785*(36/12)*(36/12)*7.48*8.34|lb|1|220.3,881.0,52.8|h
+A 42-in tee is under 100 psi. What axial force acts on the outlet? Use area = 0.785 times diameter squared in inches.|Pressure times the outlet area|100*(0.785*42*42)|lb|0|69237,276948,13847|h
+A main holding 8,808 gal is flushed at 400 gpm. How long to pass one main volume?|Volume divided by flow rate|8808/400|min|1|11.0,44.0,2.2|m
+A repair excavation is 40 ft long, 4 ft wide and 7 ft deep. What spoil volume results?|Length times width times depth|40*4*7|ft3|0|560,2240,280|e
+How many 20-ft lengths of pipe are needed for 3,000 ft of main?|Total length divided by length per piece|3000/20|joints|0|75,300,60|e
+A main holding 20,877 gal is flushed at 500 gpm. How long to pass one main volume?|Volume divided by flow rate|20877/500|min|1|20.9,83.5,4.2|m
+A capped 16-in main is under 120 psi. What axial force acts on the cap? Use area = 0.785 times diameter squared in inches.|Pressure times the capped area|120*(0.785*16*16)|lb|0|12058,48230,3015|h
+A 36-in main has 5 ft of cover. What is the depth to the pipe invert? Use diameter in feet.|Cover plus pipe diameter|5+3|ft|0|2,15,11|e
+@Valves and hydrants|EPASDWA|Valve and hydrant calculations
+A 12-in gate valve takes 3 turns per inch of diameter to close. How many turns are needed?|Diameter times turns per inch|12*3|turns|0|18,72,9|e
+A 24-in valve needs 3 turns per inch and 2 seconds per turn. How long to close it?|Diameter times turns per inch times seconds per turn|24*3*2|sec|0|72,288,36|m
+Two hydrants each flow 500 gpm for 3 hours. What total volume is used? Use 60 min/hr.|Combined flow times duration in minutes|(500+500)*3*60|gal|0|90000,54000,360000|m
+A PRV reduces 120 psi to 60 psi. What pressure drop in feet of head is that? Use 2.31 ft/psi.|Pressure drop times 2.31|(120-60)*2.31|ft|1|27.7,277.2,60.0|m
+A relief valve is set 40 psi below the pipe rating. What is that margin in feet of head? Use 2.31 ft/psi.|Pressure margin times 2.31|40*2.31|ft|1|18.4,46.2,184.8|e
+How many gallons are in a 6-in, 40-ft hydrant lead? Use 0.785, 7.48 gal/cu ft, 12 in/ft.|Area times length times 7.48|0.785*(6/12)*(6/12)*40*7.48|gal|1|29.4,117.4,5.9|m
+A 36-in valve takes 3 turns per inch of diameter to close. How many turns are needed?|Diameter times turns per inch|36*3|turns|0|54,216,27|e
+The pressure drop across a throttled valve is 8 psi. What is that in feet of head? Use 2.31 ft/psi.|Pressure drop times 2.31|8*2.31|ft|1|3.5,37.0,16.0|e
+@Storage facilities|EPASDWA|Storage facilities calculations
+A cylindrical tank is 60 ft in diameter and holds water 25 ft deep. How many gallons? Use 0.785, 7.48 gal/cu ft.|Area times depth times 7.48|0.785*60*60*25*7.48|gal|0|264231,1056924,52846|m
+A tank averages 400,000 gal stored with 600,000 gal daily throughput. What is the detention time? Use 24 hr/day.|Stored volume divided by throughput times 24|400000/600000*24|hr|1|8.0,32.0,0.7|m
+A 1,000,000-gal tank serves 250,000 gal of use per day. What is the turnover time?|Tank volume divided by daily use|1000000/250000|days|1|2.0,8.0,0.3|m
+What flow turns over an 800,000-gal tank in 2 days? Use 24 hr/day and 60 min/hr.|Volume divided by minutes in the period|800000/(2*24*60)|gpm|1|138.9,555.6,19.3|h
+A cylindrical tank is 50 ft in diameter with 30 ft of water depth. What is the wetted wall area? Use 3.14.|3.14 times diameter times depth|3.14*50*30|ft2|0|2355,9420,1570|m
+A rectangular tank is 80 ft by 40 ft with 18 ft of water. How many gallons? Use 7.48 gal/cu ft.|Length times width times depth times 7.48|80*40*18*7.48|gal|0|215424,861696,57600|m
+A 70-ft-diameter tank drops 4 ft in level. What volume was drawn? Use 0.785, 7.48 gal/cu ft.|Area times level change times 7.48|0.785*70*70*4*7.48|gal|0|57544,230174,15386|m
+A tank needs 300,000 gal and fills at 500 gpm. How long will filling take?|Volume divided by fill rate|300000/500|min|0|300,1200,60|e
+Emergency reserve is 8 hours at an average 350 gpm. What volume is that? Use 60 min/hr.|Flow times duration in minutes|350*8*60|gal|0|84000,336000,21000|m
+Equalization storage is 15 percent of the 4 MGD maximum day. What volume is that?|Fraction times the maximum-day volume|0.15*4*1000000|gal|0|60000,300000,4000000|m
+Fire storage is 3,500 gpm for 4 hours. What volume is required? Use 60 min/hr.|Flow times duration in minutes|3500*4*60|gal|0|420000,84000,1680000|m
+Storage components are 600,000 gal equalization, 840,000 gal fire and 168,000 gal emergency. What is the total?|Sum of the three components|600000+840000+168000|gal|0|804000,1008000,2400000|m
+A 500,000-gal standpipe provides useful storage of 40 percent of its volume. What useful volume is that?|Total volume times the useful fraction|500000*0.4|gal|0|100000,300000,50000|m
+A tank at its inlet-outlet averages 250,000 gal stored with 500,000 gal throughput. What is the detention time? Use 24 hr/day.|Stored volume divided by throughput times 24|250000/500000*24|hr|1|6.0,24.0,0.5|m
+A tank overflow is 130 ft above a service. What static pressure results? Use 2.31 ft per psi.|Elevation head divided by 2.31|130/2.31|psi|1|28.1,112.6,300.3|e
+A tank is 45 ft in diameter with 22 ft of water. How many gallons? Use 0.785, 7.48 gal/cu ft.|Area times depth times 7.48|0.785*45*45*22*7.48|gal|0|130791,523165,52317|m
+A 1,000,000-gal volume turns over at 200,000 gal per day. What water age results in hours? Use 24 hr/day.|Volume divided by daily use times 24|1000000/200000*24|hr|0|60,240,12|m
+What flow exchanges 528,462 gal in 1.5 days? Use 24 hr/day and 60 min/hr.|Volume divided by minutes in the period|528462/(1.5*24*60)|gpm|1|122.3,489.3,36.7|h
+How many gallons does one foot of depth hold in a 60-ft-diameter tank? Use 0.785, 7.48 gal/cu ft.|Area times one foot times 7.48|0.785*60*60*1*7.48|gal|0|10569,42276,2826|m
+An 840,000-gal reserve is cycled at 100 gpm. How long to exchange one tank volume?|Volume divided by cycling flow|840000/100|min|0|4200,16800,840|m
+A 42-psi target pressure is set at a standpipe base. What head height supports it? Use 2.31 ft/psi.|Pressure times 2.31|42*2.31|ft|1|19.4,48.5,194.0|e
+A 55-ft-diameter tank uses a 6-ft level band. What volume does that band hold? Use 0.785, 7.48 gal/cu ft.|Area times band depth times 7.48|0.785*55*55*6*7.48|gal|0|53286,213144,14248|m
+A 2,000,000-gal reserve supplies 400,000 gal per day during an outage. How many days will it last?|Reserve volume divided by daily use|2000000/400000|days|1|2.5,10.0,0.4|m
+A full standpipe stands 100 ft tall. What pressure is at its base? Use 2.31 ft per psi.|Height divided by 2.31|100/2.31|psi|1|21.6,86.6,231.0|e
+A 500,000-gal reserve supports a 1,500 gpm peak. How many hours will it last? Use 60 min/hr.|Volume divided by flow divided by 60|500000/1500/60|hr|1|2.8,11.1,0.9|m
+@Pumping and pressure|EPASDWA|Pumping and pressure calculations
+A pump delivers 900 gpm against 160 ft of head. What is the water horsepower? Use 3,960.|Flow times head divided by 3,960|900*160/3960|hp|2|18.18,72.73,3.64|h
+A pump delivers 900 gpm at 160 ft and is 75 percent efficient. What is the brake horsepower? Use 3,960.|Water hp divided by pump efficiency|900*160/3960/0.75|hp|2|27.27,36.36,96.97|h
+A 900 gpm, 160 ft pump has 75 percent pump and 92 percent motor efficiency. What input kW is drawn? Use 3,960 and 0.746.|Water hp divided by efficiencies times 0.746|900*160/(3960*0.75*0.92)*0.746|kW|1|29.5,52.7,19.7|h
+A pump has 120 ft of static lift and 35 ft of friction loss. What is the total dynamic head?|Static lift plus friction loss|120+35|ft|0|85,195,310|e
+Two pumps in series develop 160 ft and 140 ft at the operating flow. What combined head results?|Sum of the two pump heads|160+140|ft|0|150,170,20|e
+Two identical 900 gpm pumps run in parallel at the same head. What combined flow results?|Sum of the two flows|900+900|gpm|0|900,450,2700|e
+A 1,000 gpm pump at 3,500 rpm is slowed to 1,750 rpm. What flow results? Use the speed ratio.|Flow times the speed ratio|1000*(1750/3500)|gpm|0|250,2000,750|m
+A pump at 150 ft and 3,500 rpm is slowed to 1,750 rpm. What head results? Use the speed ratio squared.|Head times the speed ratio squared|150*(1750/3500)*(1750/3500)|ft|1|75.0,18.8,150.0|h
+A 40 hp pump at 3,500 rpm is slowed to 1,750 rpm. What power results? Use the speed ratio cubed.|Power times the speed ratio cubed|40*(1750/3500)*(1750/3500)*(1750/3500)|hp|1|20.0,10.0,2.5|h
+A pump is 78 percent efficient and its motor is 92 percent efficient. What is the wire-to-water efficiency?|Pump efficiency times motor efficiency|0.78*0.92|ratio|2|0.85,0.36,0.14|m
+A station draws 39.3 kW and runs 18 hours. How many kWh are used that day?|Power times hours|39.3*18|kWh|1|353.7,1414.8,117.9|m
+A station delivers 864,000 gal while pumping 16 hours. What is the pumping rate? Use 60 min/hr.|Daily volume divided by run minutes|864000/(16*60)|gpm|0|450,600,1350|m
+A pump has 180 ft of discharge head and 15 ft of suction lift. What is the total dynamic head?|Discharge head plus suction lift|180+15|ft|0|165,360,98|e
+A pump delivers 2,500 gpm against 210 ft. What is the water horsepower? Use 3,960.|Flow times head divided by 3,960|2500*210/3960|hp|2|66.29,265.15,13.26|h
+A 2,500 gpm, 210 ft pump is 82 percent efficient. What is the brake horsepower? Use 3,960.|Water hp divided by pump efficiency|2500*210/3960/0.82|hp|2|80.84,132.58,323.36|h
+A 2,500 gpm, 210 ft pump has 82 percent pump and 94 percent motor efficiency. What input kW is drawn? Use 3,960 and 0.746.|Water hp divided by efficiencies times 0.746|2500*210/(3960*0.82*0.94)*0.746|kW|1|64.1,172.0,96.2|h
+A booster has 95 psi discharge and 20 psi suction pressure. What head is the pump adding? Use 2.31 ft/psi.|Pressure rise times 2.31|(95-20)*2.31|ft|1|86.6,346.5,75.0|h
+A pump raises pressure by 65 psi. What head is that in feet? Use 2.31 ft per psi.|Pressure rise times 2.31|65*2.31|ft|1|28.1,300.3,65.0|m
+Three lead-lag pumps each deliver 700 gpm and all run. What is the station flow?|Flow per pump times number of pumps|700*3|gpm|0|1400,700,4200|e
+A standby generator must supply a 150 hp motor. What generator size in kW is that? Use 0.746.|Horsepower times 0.746|150*0.746|kW|1|201.1,55.9,223.8|m
+A minimum-flow bypass is set at 10 percent of a 1,200 gpm pump. What bypass flow is that?|Pump flow times the fraction|1200*0.1|gpm|0|60,240,1200|e
+A 1,500 gpm pump is slowed to 80 percent speed. What flow results? Use the speed ratio.|Flow times the speed ratio|1500*0.8|gpm|0|600,1875,1920|m
+A pump at 200 ft is slowed to 80 percent speed. What head results? Use the speed ratio squared.|Head times speed ratio squared|200*0.8*0.8|ft|0|160,256,320|h
+A 50 hp pump is slowed to 80 percent speed. What power results? Use the speed ratio cubed.|Power times speed ratio cubed|50*0.8*0.8*0.8|hp|1|40.0,32.0,64.0|h
+A station uses 707 kWh at 0.12 dollars per kWh. What is the daily energy cost?|Energy times unit price|707*0.12|dollars|2|42.42,169.68,8.48|m
+A pump has 140 ft static head and friction of 0.004 ft/ft over 5,000 ft. What is the total dynamic head?|Static head plus friction loss|140+0.004*5000|ft|0|80,320,145|m
+Two pumps in series each add 90 ft at the operating flow. What combined head results?|Sum of the two heads|90+90|ft|0|90,45,270|e
+A pump is 75 percent efficient and its motor is 90 percent efficient. What is the wire-to-water efficiency?|Pump efficiency times motor efficiency|0.75*0.90|ratio|2|0.83,0.34,0.17|m
+A 2,500 gpm, 210 ft pump has a 67.5 percent wire-to-water efficiency. What input horsepower is drawn? Use 3,960.|Water hp divided by wire-to-water efficiency|2500*210/3960/0.675|hp|1|98.2,265.2,65.4|h
+A tank needs 500,000 gal filled in 10 hours. What pump rate is required? Use 60 min/hr.|Volume divided by run minutes|500000/(10*60)|gpm|1|416.7,1666.7,83.3|m
+A 1,200 gpm, 220 ft pump runs at 70 percent wire-to-water efficiency. What input kW is drawn? Use 3,960 and 0.746.|Water hp times 0.746 divided by efficiency|1200*220/3960*0.746/0.70|kW|1|35.5,142.1,49.7|h
+A booster drawing 71.05 kW runs 20 hours. How many kWh are used that day?|Power times hours|71.05*20|kWh|1|710.5,2842.0,142.1|m
+@Disinfection and water quality in distribution|EPASDWA|Disinfection and water-quality calculations
+A chlorine dose of 3.8 mg/L leaves a 1.1 mg/L residual. What is the chlorine demand?|Dose minus residual|3.8-1.1|mg/L|1|4.9,2.3,0.3|m
+How many pounds of chlorine dose 2.0 MGD at 2.5 mg/L? Use 8.34 lb/gal.|Dose times MGD times 8.34|2.5*2.0*8.34|lb|1|20.9,83.4,4.2|m
+A feed of 60 lb/day of chlorine treats 1.5 MGD. What dose results? Use 8.34 lb/gal.|Pounds divided by MGD times 8.34|60/(1.5*8.34)|mg/L|2|2.40,9.60,0.48|h
+How many gallons of 12.5 percent hypochlorite provide 40 lb of chlorine? Use 8.34 lb/gal.|Pounds divided by 8.34 times the decimal strength|40/(8.34*0.125)|gal|2|19.18,76.74,4.80|h
+How many pounds of 65 percent calcium hypochlorite dose 0.5 MG at 12 mg/L? Use 8.34 lb/gal.|Dose times MG times 8.34 divided by strength|12*0.5*8.34/0.65|lb|2|50.04,32.53,153.97|h
+A system feeds 4.5 mg/L chlorine at a 4-to-1 ratio. How much ammonia-nitrogen is needed?|Chlorine divided by the ratio|4.5/4|mg/L|2|18.00,0.56,2.25|m
+A system wants 0.9 mg/L ammonia-nitrogen at a 5-to-1 ratio. How much chlorine is needed?|Ammonia times the ratio|0.9*5|mg/L|1|0.2,9.0,2.3|m
+A residual of 1.2 mg/L is held for 45 minutes of contact. What is the CT value?|Concentration times contact time|1.2*45|mg/L-min|0|27,108,37|m
+A required CT is 60 mg/L-min at a 1.5 mg/L residual. What contact time is needed?|CT divided by concentration|60/1.5|min|0|20,90,10|m
+Chlorine demand is 1.8 mg/L and the target residual is 1.0 mg/L. What dose is needed?|Demand plus target residual|1.8+1.0|mg/L|1|0.8,4.6,1.8|m
+How many pounds of chlorine dose 6 MGD at 1.5 mg/L? Use 8.34 lb/gal.|Dose times MGD times 8.34|1.5*6*8.34|lb|2|37.53,150.12,12.51|m
+A 12.5 percent hypochlorite feed must supply 30 lb/day of chlorine. How many gallons per day? Use 8.34 lb/gal.|Pounds divided by 8.34 times strength|30/(8.34*0.125)|gal|2|14.39,57.55,3.60|h
+Total chlorine is 2.6 mg/L and free chlorine is 0.4 mg/L. What is the combined chlorine?|Total minus free chlorine|2.6-0.4|mg/L|1|3.0,1.3,0.2|e
+A chlorine dose of 4.5 mg/L leaves a 1.5 mg/L residual. What is the chlorine demand?|Dose minus residual|4.5-1.5|mg/L|1|6.0,2.3,0.3|e
+A new 0.08 MG main is disinfected at 25 mg/L. How many pounds of chlorine are needed? Use 8.34 lb/gal.|Dose times MG times 8.34|25*0.08*8.34|lb|2|8.34,33.36,1.67|h
+How many pounds of 65 percent calcium hypochlorite dose 0.3 MG at 50 mg/L? Use 8.34 lb/gal.|Dose times MG times 8.34 divided by strength|50*0.3*8.34/0.65|lb|2|125.10,96.23,384.92|h
+A chlorine dose of 3.5 mg/L meets a 2.2 mg/L demand. What residual remains?|Dose minus demand|3.5-2.2|mg/L|1|5.7,1.1,0.2|e
+A residual of 2.0 mg/L is held for 120 minutes. What CT value results?|Concentration times time|2.0*120|mg/L-min|0|120,480,60|m
+A system feeds 3.5 mg/L chlorine at a 5-to-1 ratio. How much ammonia-nitrogen is needed?|Chlorine divided by the ratio|3.5/5|mg/L|2|17.50,0.35,1.40|m
+A feed of 85 lb/day of chlorine treats 4 MGD. What dose results? Use 8.34 lb/gal.|Pounds divided by MGD times 8.34|85/(4*8.34)|mg/L|2|1.27,5.10,0.51|h
+How many gallons of 10 percent hypochlorite provide 25 lb of chlorine? Use 8.34 lb/gal.|Pounds divided by 8.34 times strength|25/(8.34*0.10)|gal|2|14.99,59.95,2.50|h
+How many pounds per day dose 3.5 MGD at 2.2 mg/L? Use 8.34 lb/gal.|Dose times MGD times 8.34|2.2*3.5*8.34|lb|2|32.11,128.44,12.84|m
+A dose of 6.0 mg/L is needed to reach a 0.5 mg/L residual at breakpoint. What is the demand?|Dose minus residual|6.0-0.5|mg/L|1|6.5,0.5,1.1|m
+A tank shows 0.08 mg/L nitrite against a 0.05 mg/L action level. By how much is it exceeded?|Measured minus the action level|0.08-0.05|mg/L|2|0.13,0.02,0.01|m
+A system feeds 4.0 mg/L chlorine and 1.2 mg/L ammonia at a 4-to-1 target. What free ammonia is in excess?|Ammonia minus chlorine divided by the ratio|1.2-4.0/4|mg/L|1|2.2,0.5,0.1|h
+How many gallons of 12.5 percent hypochlorite dose 0.5 MG at 2 mg/L? Use 8.34 lb/gal.|Dose times MG times 8.34 divided by 8.34 times strength|2*0.5*8.34/(8.34*0.125)|gal|2|4.00,16.00,1.00|h
+A residual of 0.8 mg/L is held for 50 minutes. What CT value results?|Concentration times time|0.8*50|mg/L-min|0|20,80,45|m
+How many pounds of chlorine dose a 0.25 MG main at 50 mg/L? Use 8.34 lb/gal.|Dose times MG times 8.34|50*0.25*8.34|lb|2|52.13,208.50,10.43|h
+A residual starts at 2.0 mg/L and decays 0.3 mg/L per day for 3 days. What residual remains?|Start minus decay times days|2.0-0.3*3|mg/L|1|0.9,1.7,2.9|m
+A 10-in, 2,000-ft main is superchlorinated at 50 mg/L. How many pounds of chlorine are needed? Use 0.785, 7.48 gal/cu ft, 8.34 lb/gal.|Dose times main volume in MG times 8.34|50*(0.785*(10/12)*(10/12)*2000*7.48/1000000)*8.34|lb|2|1.70,6.80,0.34|h

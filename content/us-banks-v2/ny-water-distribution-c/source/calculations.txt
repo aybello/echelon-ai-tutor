@@ -1,0 +1,158 @@
+# New York Water Distribution Operator, Grade C calculations (US customary units).
+# Rows: question|formula|expression|unit|decimalPlaces|wrong1,wrong2,wrong3|level
+@Distribution system components and hydraulics|EPASDWA|Distribution system components and hydraulics calculations
+A flow meter reads 350 gpm in an 8-in. inside-diameter main. What is the average velocity? Use 0.785, 12 in. per ft, 7.48 gal per cu ft, and 60 sec per min.|Convert flow to cubic feet per second and divide by the pipe inside area|(350/7.48/60)/(0.785*(8/12)*(8/12))|ft/sec|2|1.12,4.47,0.56|m
+A still-water gauge sits under 120 ft of head. What pressure does it read? Use 2.31 ft of head per psi.|Divide the head in feet by 2.31 ft per psi|120/2.31|psi|1|55.4,277.2,48.1|e
+A gauge reads 62 psi on a static main. What is the equivalent head in feet? Use 2.31 ft of head per psi.|Multiply the pressure by 2.31 ft per psi|62*2.31|ft|1|26.8,124,13.4|e
+An 850-ft main has a 12-in. inside diameter. How many gallons does it hold full? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Circular area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(12/12)*(12/12)*850*7.48|gal|0|667,1248,6358|m
+A 6-in. inside-diameter main runs 1,200 ft. What volume does it hold full? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(6/12)*(6/12)*1200*7.48|gal|0|2642,7047,14100|m
+A main carries 500 gpm through a 10-in. inside diameter. What is the velocity? Use 0.785, 12 in. per ft, 7.48 gal per cu ft, and 60 sec per min.|Convert flow to cubic feet per second and divide by the inside area|(500/7.48/60)/(0.785*(10/12)*(10/12))|ft/sec|2|1.02,4.09,0.51|m
+An upstream gauge reads 78 psi; the downstream gauge is 30 ft higher with 18 ft of friction loss. What is the downstream pressure? Use 2.31 ft per psi.|Convert pressure to head, subtract elevation and friction, then convert back to psi|(78*2.31-30-18)/2.31|psi|1|48,98.8,27.2|m
+Static pressure at a tap is 54 psi. The tank surface is how many feet above the tap? Use 2.31 ft per psi.|Multiply pressure by 2.31 ft per psi|54*2.31|ft|1|23.4,108,135.4|e
+A main delivers 4.0 cfs. What is that flow in gpm? Use 7.48 gal per cu ft and 60 sec per min.|Multiply cubic feet per second by gallons per cubic foot and seconds per minute|4.0*7.48*60|gpm|0|1346,449,2693|m
+A pump delivers 650,000 gal over a 24-hour day at a steady rate. What is the average flow in gpm? Use 1440 min per day.|Divide the daily volume by minutes per day|650000/1440|gpm|0|271,903,226|e
+A reservoir is 40 ft in diameter and holds water 18 ft deep. How many gallons? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times depth times gallons per cubic foot|0.785*40*40*18*7.48|gal|0|84568,169100,33827|m
+A rectangular tank is 50 ft by 25 ft with water 12 ft deep. How many gallons? Use 7.48 gal per cu ft.|Length times width times depth times gallons per cubic foot|50*25*12*7.48|gal|0|56100,14963,224400|m
+Flow is 300 gpm in a 6-in. main. What is the velocity? Use 0.785, 12 in. per ft, 7.48 gal per cu ft, and 60 sec per min.|Convert flow to cubic feet per second and divide by the inside area|(300/7.48/60)/(0.785*(6/12)*(6/12))|ft/sec|2|1.7,6.81,0.85|m
+A main loses 9 ft of head over 600 ft of length. What is the head loss per 100 ft?|Divide the total head loss by the length in hundreds of feet|9/(600/100)|ft|2|0.67,6,0.9|m
+A tank holds 280,000 gal and the system draws 420,000 gal per day through it. What is the detention time in hours? Use 24 hr per day.|Divide the stored volume by the daily throughput and multiply by hours per day|280000/420000*24|hr|1|36,40,0.7|m
+A 12-in. main and an 8-in. main carry the same 4.0 cfs. What is the velocity in the 8-in. main? Use 0.785 and 12 in. per ft.|Divide the flow by the inside area of the 8-in. pipe|4.0/(0.785*(8/12)*(8/12))|ft/sec|2|2.55,22.92,5.73|h
+A gauge reads 95 psi at the bottom of a standpipe. How tall is the water column? Use 2.31 ft per psi.|Multiply the pressure by 2.31 ft per psi|95*2.31|ft|1|41.1,190,240|e
+Average day demand is 360,000 gpd. If maximum day is 1.8 times average, what is the maximum day demand?|Multiply the average day demand by the peaking factor|360000*1.8|gpd|0|200000,324000,540000|e
+A main carries 220 gpm. How many gallons pass in 8 hours? Use 60 min per hr.|Multiply the flow by minutes of operation|220*8*60|gal|0|1760,26400,52800|e
+A zone uses 720,000 gal per day. Expressed per minute, what is the average demand? Use 1440 min per day.|Divide daily volume by minutes per day|720000/1440|gpm|0|300,1000,250|e
+A 16-in. main runs 400 ft. What volume does it hold full? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(16/12)*(16/12)*400*7.48|gal|0|2089,16716,33432|m
+A pressure drop of 22 psi occurs along a main. What head loss in feet does that represent? Use 2.31 ft per psi.|Multiply the pressure drop by 2.31 ft per psi|22*2.31|ft|1|9.5,101.6,25.4|e
+A main delivers 180 gpm for 45 minutes during flushing. How many gallons were used?|Multiply the flow by the number of minutes|180*45|gal|0|225,4050,135|e
+A 24-in. transmission main carries 6.0 cfs. What is the velocity? Use 0.785 and 12 in. per ft.|Divide the flow by the inside area of the pipe|6.0/(0.785*(24/12)*(24/12))|ft/sec|2|1.27,3.82,0.96|m
+A tank 30 ft in diameter is filled to a depth of 22 ft. How many gallons does it hold? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times depth times gallons per cubic foot|0.785*30*30*22*7.48|gal|0|116235,23247,58118|m
+Water rises 48 ft from a tap to the tank surface. What static pressure results at the tap? Use 2.31 ft per psi.|Divide the elevation head by 2.31 ft per psi|48/2.31|psi|1|110.9,23.1,15.6|e
+A main carries 900 gpm through a 12-in. inside diameter. What is the velocity? Use 0.785, 12 in. per ft, 7.48 gal per cu ft, and 60 sec per min.|Convert flow to cubic feet per second and divide by the inside area|(900/7.48/60)/(0.785*(12/12)*(12/12))|ft/sec|2|1.28,5.11,0.64|m
+A booster adds 90 ft of head to the water. What pressure increase in psi is that? Use 2.31 ft per psi.|Divide the added head by 2.31 ft per psi|90/2.31|psi|1|207.9,19.5,43.3|e
+A dead-end main of 8-in. diameter and 300 ft length is flushed. What volume clears one pipe volume? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(8/12)*(8/12)*300*7.48|gal|0|261,1566,3132|m
+A system serves 950 people at 80 gal per person per day. What is the average daily demand?|Multiply the population by the per-capita use|950*80|gpd|0|11875,7600,152000|e
+@Mains, pipe and installation|EPASDWA|Mains, pipe and installation calculations
+A new main is 20-ft per length and runs 860 ft. How many pipe lengths are needed?|Divide the total length by the length of one pipe|860/20|lengths|0|30,86,172|e
+A 10-in. main runs 500 ft. How many gallons fill it? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(10/12)*(10/12)*500*7.48|gal|0|1631,16319,979|m
+A trench is 300 ft long, 3 ft wide, and 5 ft deep. How many cubic yards of soil are removed? Use 27 cu ft per cu yd.|Length times width times depth divided by cubic feet per cubic yard|300*3*5/27|cu yd|1|500,83.3,45|m
+A 6-in. service line is 80 ft long. How many gallons does it hold? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(6/12)*(6/12)*80*7.48|gal|0|235,59,1175|m
+A 12-in. main must be disinfected at 50 mg/L. It holds 0.015 MG. How many lb of chlorine are needed? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|50*0.015*8.34|lb|2|12.51,2.5,62.55|m
+A thrust force acts on a 12-in. cap at 150 psi. What is the force? Use 0.785 and 12 in. diameter.|Pressure times the circular area in square inches|150*0.785*12*12|lb|0|1130,33912,8478|h
+A 8-in. main runs 1,000 ft. How many gallons does it hold full? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(8/12)*(8/12)*1000*7.48|gal|0|5220,1305,10440|m
+A pipe trench is 150 ft long, 2.5 ft wide, and 6 ft deep. How many cubic yards? Use 27 cu ft per cu yd.|Length times width times depth divided by cubic feet per cubic yard|150*2.5*6/27|cu yd|1|41.7,250,27.8|m
+A main holds 2,600 gal and is flushed at 260 gpm. How many minutes to pass one pipe volume?|Divide the pipe volume by the flushing rate|2600/260|min|0|26,100,5|e
+A crew installs 18-ft joints over 990 ft. How many joints are needed?|Divide the run length by the joint length|990/18|joints|0|45,28,110|e
+A 16-in. main at 200 psi acts on a blind cap. What thrust force results? Use 0.785 and 16 in. diameter.|Pressure times the circular area in square inches|200*0.785*16*16|lb|0|20096,80384,10048|h
+A 4-in. service line is 120 ft long. How many gallons does it hold? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(4/12)*(4/12)*120*7.48|gal|0|261,39,783|m
+A 0.03 MG main is disinfected at 25 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|25*0.03*8.34|lb|2|3.13,12.51,62.55|m
+A trench 420 ft long, 3 ft wide, 4 ft deep is dug. How many cubic yards? Use 27 cu ft per cu yd.|Length times width times depth divided by cubic feet per cubic yard|420*3*4/27|cu yd|1|93.3,560,62.2|m
+A 14-in. main runs 650 ft. How many gallons full? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(14/12)*(14/12)*650*7.48|gal|0|2604,20837,41674|m
+A 2-in. service runs 60 ft. How many gallons does it hold? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(2/12)*(2/12)*60*7.48|gal|0|49,5,20|m
+A main holds 4,700 gal and is flushed at 235 gpm. How long to clear one volume?|Divide the pipe volume by the flushing rate|4700/235|min|0|10,40,235|e
+A 10-in. cap holds against 175 psi. What is the thrust force? Use 0.785 and 10 in. diameter.|Pressure times the circular area in square inches|175*0.785*10*10|lb|0|6873,27492,1375|h
+A 20-ft joint pipe covers a 1,240-ft run. How many joints are installed?|Divide the run length by the joint length|1240/20|joints|0|50,124,248|e
+A 0.05 MG main is dosed at 40 mg/L for disinfection. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|40*0.05*8.34|lb|2|8.34,33.36,1.67|m
+A trench 250 ft long and 3 ft wide is 5.5 ft deep. How many cubic yards? Use 27 cu ft per cu yd.|Length times width times depth divided by cubic feet per cubic yard|250*3*5.5/27|cu yd|1|458.3,76.4,45.8|m
+A 12-in. main runs 1,500 ft. How many gallons does it hold? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(12/12)*(12/12)*1500*7.48|gal|0|2202,17616,35232|m
+A flushing operation discharges 300 gpm for 25 minutes. How many gallons are used?|Multiply the flow by the minutes of flushing|300*25|gal|0|1200,3750,12|e
+A pipe cover is 42 in. deep. How many feet of cover is that? Use 12 in. per ft.|Divide the cover in inches by inches per foot|42/12|ft|2|504,0.29,2.5|e
+A 0.1 MG main section is disinfected at 30 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|30*0.1*8.34|lb|2|2.5,250.2,12.51|m
+A 24-in. cap at 125 psi carries what thrust force? Use 0.785 and 24 in. diameter.|Pressure times the circular area in square inches|125*0.785*24*24|lb|0|11304,180864,5652|h
+A main run of 2,000 ft uses 40-ft joints of pipe. How many joints are needed?|Divide the run length by the joint length|2000/40|joints|0|80,25,75|e
+A trench 600 ft long, 2 ft wide, and 4.5 ft deep is dug. How many cubic yards? Use 27 cu ft per cu yd.|Length times width times depth divided by cubic feet per cubic yard|600*2*4.5/27|cu yd|1|120,600,80|m
+A 6-in. main runs 2,000 ft. How many gallons does it hold full? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(6/12)*(6/12)*2000*7.48|gal|0|5873,1468,23493|m
+A 0.008 MG repaired main is dosed at 50 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|50*0.008*8.34|lb|2|1.67,8.34,16.68|m
+A pressure test adds 3 gal of makeup over the allowed test. If the allowance is 5 gal, what percent of the allowance was used?|Divide the makeup used by the allowance and multiply by 100|3/5*100|percent|0|167,30,15|m
+A 300-ft, 8-in. main is filled for flushing. How many gallons fill it? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(8/12)*(8/12)*300*7.48|gal|0|261,3132,391|m
+A crew lays 1,760 ft of main using 22-ft joints. How many joints are used?|Divide the run length by the joint length|1760/22|joints|0|88,40,160|e
+A trench box protects a 5 ft deep, 3.5 ft wide, 200 ft trench. What is the excavation in cubic yards? Use 27 cu ft per cu yd.|Length times width times depth divided by cubic feet per cubic yard|200*3.5*5/27|cu yd|1|64.8,350,38.9|m
+A 0.02 MG main is disinfected at 60 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|60*0.02*8.34|lb|2|5,2,50.04|m
+@Valves and hydrants|EPASDWA|Valves and hydrants calculations
+A hydrant is flushed at 480 gpm for 12 minutes. How many gallons are discharged?|Multiply the flow by the minutes of flushing|480*12|gal|0|40,2880,2400|e
+A gate valve needs 3 turns per inch of a 12-in. valve to close. How many turns to fully close?|Multiply the turns per inch by the valve size|3*12|turns|0|4,15,9|e
+A hydrant outlet flows 650 gpm. How many gallons in a 20-minute flush?|Multiply the flow by the minutes of flushing|650*20|gal|0|33,6500,19500|e
+A flow test measures 900 gpm at a hydrant. Over 5 minutes, how many gallons flow?|Multiply the flow by the minutes measured|900*5|gal|0|180,2250,45|e
+A main must be isolated using valves spaced every 400 ft along 2,000 ft. How many valves bracket that run?|Divide the run length by the valve spacing|2000/400|valves|0|4,8,10|e
+A hydrant lead is 6-in. and 15 ft long. How many gallons does it hold? Use 0.785, 12 in. per ft, and 7.48 gal per cu ft.|Area factor times diameter in feet squared times length times gallons per cubic foot|0.785*(6/12)*(6/12)*15*7.48|gal|0|11,33,88|m
+A valve is exercised through 24 turns to open and 24 to close. How many total turns per full cycle?|Add the opening turns and the closing turns|24+24|turns|0|24,96,12|e
+Two hydrants each flow 500 gpm during a test. What is the combined flow?|Add the two hydrant flows|500+500|gpm|0|250,500,2000|e
+A hydrant discharges 350 gpm for 30 minutes to clear a dead end. How many gallons are used?|Multiply the flow by the minutes of discharge|350*30|gal|0|380,1050,21000|e
+A valve box is 54 in. deep. How many feet deep is the operating nut? Use 12 in. per ft.|Divide the depth in inches by inches per foot|54/12|ft|2|648,0.22,9|e
+@Storage facilities|EPASDWA|Storage facilities calculations
+A cylindrical tank is 35 ft in diameter and holds water 20 ft deep. How many gallons? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times depth times gallons per cubic foot|0.785*35*35*20*7.48|gal|0|143900,287800,72000|m
+A tank holds 500,000 gal and the daily throughput is 250,000 gal. What is the detention time in hours? Use 24 hr per day.|Divide stored volume by daily throughput and multiply by hours per day|500000/250000*24|hr|1|24,12,2|m
+A tank's usable level band is 18 ft over a 40-ft diameter. How many gallons are in that band? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times band height times gallons per cubic foot|0.785*40*40*18*7.48|gal|0|84568,33827,169100|m
+A 300,000-gal tank is filled at 500 gpm. How many hours to fill it from empty? Use 60 min per hr.|Divide the volume by the fill rate and by minutes per hour|300000/500/60|hr|1|6,20,100|m
+A rectangular tank 60 ft by 40 ft holds water 10 ft deep. How many gallons? Use 7.48 gal per cu ft.|Length times width times depth times gallons per cubic foot|60*40*10*7.48|gal|0|89760,24000,359040|m
+A tank supplies 2,000 gpm of fire flow for 2 hours. How many gallons of reserve are used? Use 60 min per hr.|Flow times minutes of supply|2000*2*60|gal|0|4000,120000,480000|m
+A tank drops 6 ft during peak use. For a 30-ft diameter, how many gallons were drawn? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times drop times gallons per cubic foot|0.785*30*30*6*7.48|gal|0|31704,63408,15852|m
+A standpipe 20 ft in diameter holds water 60 ft deep. How many gallons? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times depth times gallons per cubic foot|0.785*20*20*60*7.48|gal|0|140900,70448,281790|m
+A tank with 200,000 gal turns over fully 1.5 times per day. What daily volume moves through it?|Multiply the tank volume by the daily turnover count|200000*1.5|gal|0|133333,100000,400000|e
+A 150,000-gal tank must be disinfected at 25 mg/L. How many lb of chlorine? Use 1 MG equals 1,000,000 gal and 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|25*(150000/1000000)*8.34|lb|2|62.55,6.26,125.1|m
+A tank holds 420,000 gal; the system uses 600,000 gal per day. What is the detention time in hours? Use 24 hr per day.|Divide stored volume by throughput and multiply by hours per day|420000/600000*24|hr|1|8.4,33.6,1.4|m
+A fill line delivers 350 gpm into a 210,000-gal tank. How many hours to fill from empty? Use 60 min per hr.|Divide the volume by the rate and by minutes per hour|210000/350/60|hr|1|5,16.7,100|m
+A cylindrical reservoir 45 ft in diameter holds water 15 ft deep. How many gallons? Use 0.785 and 7.48 gal per cu ft.|Area factor times diameter squared times depth times gallons per cubic foot|0.785*45*45*15*7.48|gal|0|89180,35672,178360|m
+A tank provides 1,000 gpm for 3 hours of emergency supply. How many gallons is that? Use 60 min per hr.|Flow times minutes of supply|1000*3*60|gal|0|3000,18000,360000|m
+A 250,000-gal tank cycles between 30 and 70 percent full daily. What volume moves in that band?|Multiply the tank volume by the fraction of the band|250000*(0.70-0.30)|gal|0|250000,175000,25000|m
+@Pumping and pressure|EPASDWA|Pumping and pressure calculations
+A pump delivers 500,000 gal over a 24-hour day at a steady rate. What is the flow in gpm? Use 1440 min per day.|Divide daily volume by minutes per day|500000/1440|gpm|0|208,694,174|e
+A booster pump moves 700 gpm against 120 ft of total head. What is the water horsepower? Use 3,960 as the divisor.|Flow times head divided by 3,960|700*120/3960|whp|1|10.6,42.4,84.8|m
+A pump has 18 water horsepower and is 75 percent efficient. What is the brake horsepower? Use efficiency as a decimal.|Water horsepower divided by the efficiency as a decimal|18/0.75|bhp|1|13.5,36,9|m
+A pump motor produces 24 brake horsepower. What is that in kilowatts? Use 0.746 kW per hp.|Brake horsepower times kilowatts per horsepower|24*0.746|kW|1|32.2,9,48|m
+A pump runs 16 hours per day at 450 gpm. How many gallons does it deliver per day? Use 60 min per hr.|Flow times minutes of operation per day|450*16*60|gal|0|7200,27000,864000|m
+A well pump yields 120 gpm with 40 ft of drawdown. What is the specific capacity in gpm per ft?|Divide the yield by the drawdown|120/40|gpm/ft|2|0.33,4800,480|m
+A pump delivers 864,000 gal in 16 running hours. What is the pumping rate? Use 60 min per hr.|Divide the volume by the running minutes|864000/(16*60)|gpm|0|600,14400,54|m
+A pump works against 50 ft of static lift plus 22 ft of friction. What is the total dynamic head?|Add the static lift and the friction head|50+22|ft|0|28,100,36|e
+A pump delivers 900 gpm at 150 ft of head. What is the water horsepower? Use 3,960 as the divisor.|Flow times head divided by 3,960|900*150/3960|whp|1|17,68.2,51.1|m
+A 30-brake-horsepower motor runs at 0.746 kW per hp. What electrical power in kW is that?|Brake horsepower times kilowatts per horsepower|30*0.746|kW|1|40.2,11.2,60|m
+A pump fills a 180,000-gal tank in 5 hours. What is its average rate in gpm? Use 60 min per hr.|Divide the volume by the hours and by minutes per hour|180000/5/60|gpm|0|360,36,900|m
+A pump station pushes 1,200,000 gpd steadily. What is that in gpm? Use 1440 min per day.|Divide daily volume by minutes per day|1200000/1440|gpm|0|500,2500,1250|m
+A well produces 200 gpm with 25 ft of drawdown. What is its specific capacity in gpm per ft?|Divide the yield by the drawdown|200/25|gpm/ft|1|5,0.1,80|m
+A pump operates 20 water horsepower at 70 percent pump efficiency. What is the brake horsepower?|Water horsepower divided by efficiency as a decimal|20/0.70|bhp|1|14,40,7|m
+A booster runs 12 hours at 300 gpm. How many gallons move in a day? Use 60 min per hr.|Flow times minutes of operation per day|300*12*60|gal|0|3600,21600,43200|m
+A pump against 90 ft of head carries 600 gpm. What is the water horsepower? Use 3,960 as the divisor.|Flow times head divided by 3,960|600*90/3960|whp|1|6.8,27.3,20.5|m
+A system needs 350 gpm but one pump gives 200 gpm. What added rate must a second pump provide?|Subtract the one-pump flow from the required flow|350-200|gpm|0|550,75,300|e
+A pump delivers 720 gpm at 100 ft of head at 78 percent pump efficiency. What is the brake horsepower? Use 3,960 as the divisor.|Flow times head divided by 3,960 and by efficiency as a decimal|720*100/3960/0.78|bhp|1|18.2,14.2,36.5|h
+A motor draws 40 bhp at 0.746 kW per hp and 92 percent motor efficiency. What electrical input power in kW is drawn? Use efficiency as a decimal.|Brake horsepower times kilowatts per horsepower divided by motor efficiency|40*0.746/0.92|kW|1|29.8,36.2,64.9|h
+A pump cycles on for 4 minutes and off for 16 minutes repeatedly. What fraction of the time does it run?|Divide the on time by the total cycle time|4/(4+16)|fraction|2|0.25,0.8,0.05|m
+A pump raises water 65 ft and overcomes 30 ft of friction loss. What is the total dynamic head?|Add the lift and the friction loss|65+30|ft|0|35,120,48|e
+A pump delivers 1,000 gpm at 200 ft of head. What is the water horsepower? Use 3,960 as the divisor.|Flow times head divided by 3,960|1000*200/3960|whp|1|25.3,101,75.8|m
+A 25-bhp pump motor runs 0.746 kW per hp. What is the power draw in kW?|Brake horsepower times kilowatts per horsepower|25*0.746|kW|1|33.5,9.3,37.3|e
+A well pump gives 90 gpm with 60 ft of drawdown. What is the specific capacity in gpm per ft?|Divide the yield by the drawdown|90/60|gpm/ft|2|0.67,5400,54|m
+A pump delivers 300,000 gal in a 10-hour run. What is the rate in gpm? Use 60 min per hr.|Divide the volume by the hours and by minutes per hour|300000/10/60|gpm|0|250,50,3000|m
+@Disinfection and water quality in distribution|EPASDWA|Disinfection and water quality in distribution calculations
+A dose of 2.5 mg/L is applied to 0.4 MG of water. How many lb of chlorine are needed? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|2.5*0.4*8.34|lb|2|20.85,3.34,4.17|m
+A chlorine dose of 3.8 mg/L yields a 1.1 mg/L residual. What is the chlorine demand in mg/L?|Subtract the residual from the dose|3.8-1.1|mg/L|1|4.9,2.4,0.3|e
+A system adds 10 lb of chlorine to 0.15 MG of water. What is the dose in mg/L? Use 8.34 lb per gal.|Pounds divided by volume in million gallons times pounds per gallon|10/(0.15*8.34)|mg/L|2|12.51,8,66.72|m
+A 0.5 MGD flow is dosed at 2.0 mg/L. How many lb per day of chlorine are needed? Use 8.34 lb per gal.|Dose times flow in million gallons per day times pounds per gallon|2.0*0.5*8.34|lb/day|2|16.68,4.17,12.51|m
+A tank of 0.2 MG is dosed at 12 mg/L using 65 percent calcium hypochlorite. How many lb of product? Use 8.34 lb per gal.|Dose times volume times pounds per gallon divided by the strength as a decimal|12*0.2*8.34/0.65|lb|2|20.02,13.01,30.8|h
+A hypochlorite solution is 12.5 percent available chlorine and weighs 8.34 lb per gal. How many lb of chlorine per gallon of solution?|Strength as a decimal times pounds per gallon|0.125*8.34|lb|2|8.34,2.09,16.68|m
+A chlorine dose of 5.0 mg/L leaves a 1.6 mg/L residual. What is the demand in mg/L?|Subtract the residual from the dose|5.0-1.6|mg/L|1|6.6,2,0.3|e
+A system doses 0.8 MG at 3.0 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|3.0*0.8*8.34|lb|2|6.67,40.03,10.01|m
+A target 4-to-1 chlorine-to-ammonia ratio uses 4.0 mg/L chlorine. How much ammonia-nitrogen in mg/L is needed?|Divide the chlorine by the ratio|4.0/4|mg/L|2|16,0.8,2|m
+A chlorinator feeds 25 lb per day into a 1.2 MGD flow. What is the dose in mg/L? Use 8.34 lb per gal.|Pounds per day divided by flow in MGD times pounds per gallon|25/(1.2*8.34)|mg/L|2|1.25,20.84,0.42|m
+A dose of 1.5 mg/L is applied to 0.6 MG. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|1.5*0.6*8.34|lb|2|3.75,3,15.01|m
+A chlorine residual falls from 1.2 mg/L to 0.4 mg/L across the system. What is the loss in mg/L?|Subtract the far residual from the near residual|1.2-0.4|mg/L|1|1.6,0.3,0.1|e
+A 0.35 MG main is dosed at 50 mg/L for disinfection. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|50*0.35*8.34|lb|2|29.19,72.97,14.6|m
+A 10-mg/L dose on a 0.25 MG tank uses 12.5 percent hypochlorite at 8.34 lb per gal. How many gallons of solution?|Pounds of chlorine divided by strength as a decimal times pounds per gallon|10*0.25*8.34/(0.125*8.34)|gal|2|2,40.03,0.25|h
+A chlorinator adds 8 lb to 0.1 MG. What dose results in mg/L? Use 8.34 lb per gal.|Pounds divided by volume in million gallons times pounds per gallon|8/(0.1*8.34)|mg/L|2|4.8,0.83,96|m
+A system wants 0.9 mg/L ammonia-nitrogen at a 5-to-1 chlorine-to-ammonia ratio. How much chlorine in mg/L is needed?|Multiply the ammonia by the ratio|0.9*5|mg/L|1|0.2,2.7,18|m
+A dose of 4.0 mg/L is fed to 0.05 MG. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|4.0*0.05*8.34|lb|2|8.34,0.42,3.34|m
+A chlorine residual is 2.2 mg/L at the plant and 0.9 mg/L at a far tap. What is the decay in mg/L?|Subtract the far residual from the plant residual|2.2-0.9|mg/L|1|3.1,0.4,0.1|e
+A 1.5 MGD flow is dosed at 1.8 mg/L. How many lb per day of chlorine? Use 8.34 lb per gal.|Dose times flow in MGD times pounds per gallon|1.8*1.5*8.34|lb/day|2|11.26,3,45.04|m
+A 0.4 MG storage tank is disinfected at 30 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|30*0.4*8.34|lb|2|50.04,200.16,20.02|m
+A dose of 3.5 mg/L leaves a 0.5 mg/L residual. What is the chlorine demand in mg/L?|Subtract the residual from the dose|3.5-0.5|mg/L|1|4,1.5,0.2|e
+A plant feeds 60 lb per day of chlorine into 2.0 MGD. What is the dose in mg/L? Use 8.34 lb per gal.|Pounds per day divided by flow in MGD times pounds per gallon|60/(2.0*8.34)|mg/L|2|1.8,7.2,0.6|m
+A 12.5 percent hypochlorite solution is used to add 5 lb of chlorine. How many gallons are needed? Use 8.34 lb per gal.|Pounds of chlorine divided by strength as a decimal times pounds per gallon|5/(0.125*8.34)|gal|2|0.6,40.03,0.12|h
+A dose of 2.0 mg/L is applied to 1.0 MG of stored water. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|2.0*1.0*8.34|lb|2|4.17,33.36,8.34|e
+A chlorinator supplies 15 lb per day to 0.9 MGD. What dose in mg/L results? Use 8.34 lb per gal.|Pounds per day divided by flow in MGD times pounds per gallon|15/(0.9*8.34)|mg/L|2|1,0.5,18.01|m
+A dose of 6.0 mg/L leaves a 2.1 mg/L residual. What is the demand in mg/L?|Subtract the residual from the dose|6.0-2.1|mg/L|1|8.1,3,0.4|e
+A 0.6 MG main section is dosed at 40 mg/L. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|40*0.6*8.34|lb|2|100.08,400.32,40.03|m
+A 25-mg/L dose is needed on 0.08 MG using 65 percent calcium hypochlorite. How many lb of product? Use 8.34 lb per gal.|Dose times volume times pounds per gallon divided by the strength as a decimal|25*0.08*8.34/0.65|lb|2|10.84,16.68,51.33|h
+A chlorine dose of 1.0 mg/L is fed into 3.0 MG. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|1.0*3.0*8.34|lb|2|8.34,50.04,12.51|m
+A system blends to reach a 4-to-1 ratio and feeds 6.0 mg/L chlorine. How much ammonia-nitrogen in mg/L?|Divide the chlorine by the ratio|6.0/4|mg/L|2|24,1.2,3|m
+A chlorinator adds 20 lb per day to a 1.0 MGD flow. What is the dose in mg/L? Use 8.34 lb per gal.|Pounds per day divided by flow in MGD times pounds per gallon|20/(1.0*8.34)|mg/L|2|1.2,4.8,0.24|m
+A dose of 8.0 mg/L is applied to 0.03 MG of water in a well. How many lb of chlorine? Use 8.34 lb per gal.|Dose times volume in million gallons times pounds per gallon|8.0*0.03*8.34|lb|2|4,20.02,1|m
+A residual reads 0.6 mg/L free and 1.4 mg/L total. What is the combined chlorine in mg/L?|Subtract the free residual from the total residual|1.4-0.6|mg/L|1|2,0.4,0.1|m
+A 2.0 MGD plant doses at 2.5 mg/L. How many lb per day of chlorine? Use 8.34 lb per gal.|Dose times flow in MGD times pounds per gallon|2.5*2.0*8.34|lb/day|2|20.85,83.4,4.17|m
+A dose of 3.0 mg/L leaves a residual of 1.0 mg/L after contact. What is the chlorine demand in mg/L?|Subtract the residual from the dose|3.0-1.0|mg/L|1|4,2.5,0.2|e
