@@ -8,7 +8,7 @@ import type { PoolConnection } from "mysql2/promise";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 
 export const AI_TUTOR_DAILY_MESSAGE_LIMIT = 100;
-export const AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT = 3;
+export const AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT = 10;
 
 /**
  * Output budget for a tutor explanation.
@@ -254,7 +254,17 @@ export async function enforceAiTutorDailyQuota(identity: {
   userId: string | null;
   email: string | null;
   anonymousId?: string | null;
-}, options?: { limit?: number; limitMessage?: string; usage?: AiTutorUsageDetails }): Promise<AiTutorQuotaReservation> {
+}, options?: {
+  limit?: number;
+  limitMessage?: string;
+  usage?: AiTutorUsageDetails;
+  /** "day" (default) counts today's messages; "lifetime" counts all time, used
+   *  for the one-time free preview allowance per course. */
+  window?: "day" | "lifetime";
+  /** When set, the count is scoped to this course (examType), so a free preview
+   *  cap applies per course rather than across the whole catalogue. */
+  scopeExamType?: string;
+}): Promise<AiTutorQuotaReservation> {
   if (!identity.userId && !identity.email) {
     if (!identity.anonymousId) {
       throw new TRPCError({
@@ -320,14 +330,19 @@ export async function enforceAiTutorDailyQuota(identity: {
     // all pinned connections could wait on each other for one that never
     // frees: both independent reviewers flagged that as a pool deadlock.
     const pinned = drizzle(connection as unknown as PoolConnection);
+    const countConditions = [
+      eq(productAnalyticsEvents.eventName, "ai_tutor_message"),
+      identityFilter,
+    ];
+    // Default is a daily window; the free preview counts all time so its cap is
+    // one-time rather than renewing each day.
+    if (options?.window !== "lifetime") countConditions.push(gte(productAnalyticsEvents.occurredAt, since));
+    // Scope the count to one course when a per-course free preview cap applies.
+    if (options?.scopeExamType) countConditions.push(eq(productAnalyticsEvents.examType, options.scopeExamType));
     const [row] = await pinned
       .select({ total: count() })
       .from(productAnalyticsEvents)
-      .where(and(
-        eq(productAnalyticsEvents.eventName, "ai_tutor_message"),
-        gte(productAnalyticsEvents.occurredAt, since),
-        identityFilter,
-      ));
+      .where(and(...countConditions));
     if (Number(row?.total ?? 0) >= limit) {
       reservationError = new TRPCError({ code: "TOO_MANY_REQUESTS", message: limitMessage });
     } else {
