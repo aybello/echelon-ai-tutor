@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import { useParams } from "wouter";
+import { useParams, useSearch } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { statePracticeBank, PA_PRACTICE_MOCK, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
+import { withUSStudyContext } from "@shared/usStudyContext";
 import UsBankQuiz from "./UsBankQuiz";
 import MockExamShell from "@/components/MockExamShell";
 import FlashcardShell, { type FlashcardQuestion } from "@/components/FlashcardShell";
@@ -55,6 +56,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
 function UsBankGames({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
+  const search = useSearch();
   usePageMeta({
     title: `${course.displayName} Interactive Drills`,
     description: `Quick interactive drills built from the ${bank.stateName} practice bank. Independent preparation, not an official exam.`,
@@ -75,9 +77,9 @@ function UsBankGames({ courseKey }: { courseKey: StatePracticeCourseKey }) {
       <PurchaseGate examType={courseKey} productKey={course.productKey} backPath={course.quizPath}>
         <main className="us-bank-games" style={{ maxWidth: 920, margin: "0 auto", padding: "24px 16px" }}>
           <nav style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 16, fontSize: 14 }} aria-label="Study navigation">
-            <a href={course.quizPath} style={{ color: "#0369A1", fontWeight: 700 }}>← Practice questions</a>
-            <a href={course.flashcardPath ?? course.quizPath} style={{ color: "#0369A1" }}>Flashcards</a>
-            <a href={course.mockExamPath} style={{ color: "#0369A1" }}>Mock exam</a>
+            <a href={withUSStudyContext(course.quizPath, course.productKey, search)} style={{ color: "#0369A1", fontWeight: 700 }}>← Practice questions</a>
+            <a href={withUSStudyContext(course.flashcardPath ?? course.quizPath, course.productKey, search)} style={{ color: "#0369A1" }}>Flashcards</a>
+            <a href={withUSStudyContext(course.mockExamPath, course.productKey, search)} style={{ color: "#0369A1" }}>Mock exam</a>
           </nav>
           <header style={{ marginBottom: 20 }}>
             <p style={{ textTransform: "uppercase", letterSpacing: "0.08em", fontSize: 12, color: "#0369A1", fontWeight: 800, margin: 0 }}>Interactive drills</p>
