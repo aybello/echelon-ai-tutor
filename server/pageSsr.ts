@@ -751,7 +751,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi").map(course => `<li><a href="${SITE_URL}${course.quizPath}?country=US">${escapeHtml(course.displayName)}</a>: ${formatCad(course.priceCAD)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
 
       <h2>Review the Course Before Purchasing</h2>
-      <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support — a free preview on every course, with full access for course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
+      <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support, with a free preview on every course and full access for course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
       <h2 id="course-prices">Individual Access and Course Pricing</h2>
       <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. Course passes provide 12 months of access from successful payment. Review the selected course preview and current checkout availability before purchasing.</p>

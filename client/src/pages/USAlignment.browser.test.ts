@@ -76,25 +76,24 @@ for (const width of [320, 390, 768, 1440]) {
   }, 30000);
 }
 
-it("takes state and stream directly from the US finder to the filtered course catalogue", async () => {
-  await fixture("/us", 390, async page => {
-    await page.getByRole("combobox", { name: /^State\b/ }).selectOption("TX");
-    await page.getByRole("combobox", { name: /^Certification stream/ }).selectOption("water-distribution");
-    expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=water-distribution");
-    await page.getByRole("button", { name: "View courses", exact: false }).click();
-    await page.waitForURL("**/us/courses?state=TX&stream=water-distribution", { waitUntil: "commit" });
-    expect(await page.getByRole("combobox", { name: /^State\b/ }).inputValue()).toBe("TX");
-    expect(await page.getByRole("combobox", { name: /^Certification stream/ }).inputValue()).toBe("water-distribution");
-    expect(await page.locator('[data-course-key="us-texas-class-d-water"]').count()).toBe(1);
-    expect(await page.locator('[data-course-key^="pa-"]').count()).toBe(0);
-    for (const button of await page.getByRole("button", { name: /Buy course pass/ }).all()) expect(await button.isDisabled()).toBe(true);
+for (const width of [390, 1440]) it(`opens the selected quiz directly from the US homepage at ${width}px`, async () => {
+  await fixture("/us", width, async page => {
+    await page.getByLabel("1. State").selectOption("TX");
+    await page.getByLabel("2. System").selectOption("water-treatment");
+    await page.getByLabel("3. Level").selectOption("us-texas-class-d-water");
+    expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=water-treatment");
+    const start = page.getByRole("link", { name: "Try this course", exact: true });
+    expect(await start.getAttribute("href")).toBe("/us-texas-class-d-water?country=US&state=TX");
+    expect(await page.getByRole("button", { name: "View courses", exact: false }).count()).toBe(0);
+    await start.click();
+    await page.waitForURL("**/us-texas-class-d-water?country=US&state=TX", { waitUntil: "commit" });
   });
 }, 20000);
 
 it("keeps all contextual links aligned with visible finder selections", async () => {
   await fixture("/us?state=TX&stream=water-treatment", 1440, async page => {
-    await page.getByRole("combobox", { name: /^State\b/ }).selectOption("PA");
-    await page.getByRole("combobox", { name: /^Certification stream/ }).selectOption("water-distribution");
+    await page.getByLabel("1. State").selectOption("PA");
+    await page.getByLabel("2. System").selectOption("water-distribution");
     const catalogue = "/us/courses?state=PA&stream=water-distribution";
     expect(await page.locator(".echelon-pricing-link").getAttribute("href")).toBe(`${catalogue}#course-prices`);
     expect(await page.locator(".us-subnav a").nth(2).getAttribute("href")).toBe(catalogue);
@@ -103,17 +102,19 @@ it("keeps all contextual links aligned with visible finder selections", async ()
   });
 });
 
-it("restores the finder from a search-only browser history change", async () => {
+it("restores each preceding US finder selection through browser history", async () => {
   await fixture("/us?state=PA&stream=water-distribution", 390, async page => {
-    await page.getByRole("link", { name: "US overview", exact: true }).click();
-    await page.getByRole("combobox", { name: /^State\b/ }).selectOption("TX");
-    await page.getByRole("combobox", { name: /^Certification stream/ }).selectOption("wastewater-collection");
+    await page.getByLabel("1. State").selectOption("TX");
+    expect(await page.getByLabel("2. System").inputValue()).toBe("");
+    await page.getByLabel("2. System").selectOption("wastewater-collection");
     await page.goBack({ waitUntil: "commit" });
-    await page.waitForURL("**/us?state=PA&stream=water-distribution", { waitUntil: "commit" });
-    expect(await page.getByRole("combobox", { name: /^State\b/ }).inputValue()).toBe("PA");
-    expect(await page.getByRole("combobox", { name: /^Certification stream/ }).inputValue()).toBe("water-distribution");
-    await page.getByRole("button", { name: "View courses", exact: false }).click();
-    await page.waitForURL("**/us/courses?state=PA&stream=water-distribution", { waitUntil: "commit" });
+    expect(await page.getByLabel("1. State").inputValue()).toBe("TX");
+    expect(await page.getByLabel("2. System").inputValue()).toBe("");
+    await page.goBack({ waitUntil: "commit" });
+    expect(await page.getByLabel("1. State").inputValue()).toBe("PA");
+    expect(await page.getByLabel("2. System").inputValue()).toBe("water-distribution");
+    await page.getByLabel("3. Level").selectOption("pa-class-e-water-distribution");
+    expect(await page.getByRole("link", { name: "Try this course", exact: true }).getAttribute("href")).toBe("/us/practice/pa-class-e-water-distribution?country=US&state=PA");
   });
 });
 
@@ -178,7 +179,7 @@ for (const width of [320, 390, 1440]) {
   it(`keeps EchelonPass root and employer pages regional at ${width}px`, async () => {
     await fixture("/?state=TX", width, async page => {
       expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echelonpass.com/");
-      await page.getByRole("combobox", {name: /^State/}).selectOption("PA");
+      await page.getByLabel("1. State").selectOption("PA");
       expect(new URL(page.url()).pathname).toBe("/");
       expect(await page.locator('.echelon-brand').getAttribute('href')).toBe('/');
       expect(await page.locator('.us-footer a', {hasText: 'Canada'}).getAttribute('href')).toBe('https://echeloninstitute.ca/');

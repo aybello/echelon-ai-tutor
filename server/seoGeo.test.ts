@@ -190,7 +190,7 @@ describe("SEO and geographic landing-page contract", () => {
       expect(source).toContain("15");
       expect(source).toContain("50 flashcards");
       expect(source).toContain("30 mock");
-      expect(source).toMatch(/3 AI Tutor|three AI Tutor/);
+      expect(source).toMatch(/10 AI Tutor/);
     }
   });
 

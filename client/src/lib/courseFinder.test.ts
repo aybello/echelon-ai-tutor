@@ -24,3 +24,38 @@ describe("Nova Scotia course finder", () => {
     expect(getFinderCourses("unknown", "water-treatment")).toEqual([]);
   });
 });
+
+// Region and track matching must stay grounded in the existing routing policy.
+import { getUSFinderCourses } from "./courseFinder";
+import { US_STATE_NAMES } from "../../../shared/usStateNames";
+import { getStateByCode, matchedUSCourses, independentUSPracticeCourses, usCourseHref, US_STREAMS } from "../../../shared/usExamRouting";
+
+describe("US homepage course finder", () => {
+  it("uses exact active regional course identities for every state and system", () => {
+    for (const state of US_STATE_NAMES) {
+      const config = getStateByCode(state.code)!;
+      for (const stream of US_STREAMS) {
+        const expected = [...new Map([...matchedUSCourses(config, stream.key), ...independentUSPracticeCourses(config, stream.key)]
+          .filter(course => course.isActive && usCourseHref(course, "practice", state.code))
+          .map(course => [course.courseKey, course])).values()];
+        const actual = getUSFinderCourses(state.code, stream.key);
+        expect(actual.map(course => course.courseKey).sort(), `${state.code}/${stream.key}`).toEqual(expected.map(course => course.courseKey).sort());
+        expect(new Set(actual.map(course => course.courseKey)).size).toBe(actual.length);
+        for (const course of actual) {
+          const href = new URL(usCourseHref(course, "practice", state.code)!, "https://finder.echelon.test");
+          expect(href.pathname).toBe(course.quizPath);
+          expect(href.searchParams.get("country")).toBe("US");
+          expect(href.searchParams.get("state")).toBe(state.code);
+          expect(href.searchParams.has("province")).toBe(false);
+        }
+      }
+    }
+  });
+  it("does not fall back to a different region or unsupported system", () => {
+    for (const state of ["", "invalid", "ON"]) expect(getUSFinderCourses(state, "water-treatment")).toEqual([]);
+    for (const stream of ["", "unknown", "water-quality", "oit"]) expect(getUSFinderCourses("CA", stream)).toEqual([]);
+    expect(getUSFinderCourses("CA", "water-treatment").some(course => course.courseKey === "ca-water-treatment-t1")).toBe(true);
+    expect(getUSFinderCourses("PA", "water-distribution").some(course => course.courseKey === "pa-class-e-water-distribution")).toBe(true);
+    expect(getUSFinderCourses("TX", "water-treatment").some(course => course.courseKey === "us-texas-class-d-water")).toBe(true);
+  });
+});

@@ -4,8 +4,8 @@ import { resolveCourseKey } from "../shared/courseRegistry";
 import { resolveUSStudyContext } from "./usStudyContextServer";
 
 describe("AI Tutor server-owned policy", () => {
-  it("limits the free OIT taste to three model-backed messages", () => {
-    expect(AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT).toBe(3);
+  it("limits the free preview to ten model-backed messages per course", () => {
+    expect(AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT).toBe(10);
   });
   it("grounds the tutor in canonical question data and preserves safety rules", () => {
     const prompt = buildTutorSystemPrompt({
