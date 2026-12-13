@@ -20,7 +20,7 @@ La chaîne `@Module|SOURCE|Sujet` doit reprendre le nom de module **mot pour mot
 | 4 | `Réseau d'aqueduc - inspection et équipement` | 30 | 4 | 34 |
 | 5 | `Réseau d'aqueduc - travaux, entretien et réparation` | 25 | 8 | 33 |
 | 6 | `Réseau d'aqueduc - mise en service des conduites` | 10 | 4 | 14 |
-| 7 | `Systèmes de service` | 16 | 4 | 20 |
+| 7 | `Systemes de service de la station` | 16 | 4 | 20 |
 | 8 | `Gestion des stocks` | 8 | 0 | 8 |
 | 9 | `Traitement des plaintes` | 8 | 0 | 8 |
 | 10 | `Systèmes de désinfection et rechloration` | 14 | 28 | 42 |
@@ -51,10 +51,16 @@ Modules 3 à 6 = l'élément « Faire fonctionner un réseau d'aqueduc » (43 %)
 6. **Mise en service** : nettoyage et rinçage préalable; solution désinfectante et temps de contact;
    purge et déchloration; prélèvements bactériologiques avant remise en service; essais de pression
    et d'étanchéité; raccordement; conduite temporaire.
-7. **Systèmes de service** : entrées de service et boîtes de service; robinets d'arrêt; compteurs
-   d'eau et leur installation; dispositifs antirefoulement et protection contre les raccordements
-   croisés; gel des entrées de service; branchements en plomb et leur remplacement; interventions
-   chez l'usager et limite de responsabilité de la municipalité.
+7. **Systemes de service de la station** : c'est le 4e element de qualification du Guide ORD,
+   « Faire fonctionner les systemes de service », tache 4.1 - controler le fonctionnement des
+   systemes de service disponibles (electricite, chauffage, ventilation, air comprime). Sujets :
+   alimentation electrique principale d'Hydro-Quebec et ses indicateurs (phases, amperage,
+   voltage); alimentation d'appoint et d'urgence par generatrice, essais periodiques, carburant et
+   transfert de charge; chauffage et ventilation des batiments et des chambres; air comprime et son
+   utilisation pour les equipements; alarmes, telemetrie et consignation.
+   Attention : il ne s'agit PAS des entrees de service des clients. Le guide reserve ce terme aux
+   services publics de la station. Les branchements de service, compteurs et dispositifs
+   antirefoulement relevent de la tache 3.4 (module 5).
 8. **Gestion des stocks** : pièces et matériaux critiques; rotation et péremption des réactifs;
    entreposage et manutention de l'hypochlorite; fiches de données de sécurité; inventaire minimal;
    commandes et réception.
