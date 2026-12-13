@@ -34,7 +34,7 @@ async function mockStudy(page: Page, steps: unknown) {
 const cases: { name: string; steps: unknown; labels: string[]; bodies: string[]; omitted?: string }[] = [
   { name: "canonical", steps: [{ l: "Identify", c: identify }, { l: "Calculate", c: formula }], labels: ["Identify", "Calculate"], bodies: [identify, formula] },
   { name: "legacy beta q20 aliases", steps: [{ label: "Identify", content: identify }, { label: "Calculate", content: formula }], labels: ["Identify", "Calculate"], bodies: [identify, formula] },
-  { name: "malformed objects mixed with valid steps", steps: [null, 42, "invalid", {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["Calculate"], bodies: [formula] },
+  { name: "mixed plain-string and object steps with malformed entries", steps: [null, 42, identify, {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["Calculate"], bodies: [identify, formula] },
   { name: "missing fields", steps: [{ l: "Bodyless entry" }, { label: "Empty body", content: "" }, { content: formula }], labels: [], bodies: [formula], omitted: "Bodyless entry" },
   { name: "entirely unusable steps", steps: [null, {}, { label: "Bodyless entry" }, { l: 3, c: {} }], labels: [], bodies: [], omitted: "Bodyless entry" },
 ];
