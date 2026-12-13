@@ -1,6 +1,6 @@
 # California Wastewater Treatment Plant Operator, Grades II-III (practice bank): 750-question review
 
-750 original practice questions (525 conceptual, 225 calculations) for California wastewater treatment Grades II-III, in US customary units, organized by the SWRCB Grade II/III examination-information subject lists (read 2026-12-10) and federal Clean Water Act/40 CFR 133 secondary-treatment concepts. This is a local content package, not a production import.
+500 original practice questions (350 conceptual, 150 calculations) for California wastewater treatment Grades II-III, in US customary units, organized by the SWRCB Grade II/III examination-information subject lists (read 2026-12-10). This is a local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -4554,2280 +4554,2280 @@ A supervisor must decide whether a proposed change needs a permit modification. 
 
 The current permit’s terms determine whether a proposed change requires a modification before it is made.
 
-### 351: Activated sludge (medium)
+### 351: Secondary clarifier troubleshooting (hard)
 
-What is the main purpose of the aeration basin in activated sludge?
+A secondary clarifier shows a rising blanket and the SVI has climbed to 280 mL/g with slow-settling stringy floc. What is the most likely cause?
 
-- **A.** To store sludge
-- **B.** To let microorganisms consume dissolved and colloidal organics
-- **C.** To disinfect the final effluent
-- **D.** To settle out grit before treatment in that setting for the system
+- **A.** Cold primary effluent slowing the clarifier
+- **B.** Filamentous organisms dominating the mixed liquor
+- **C.** A chlorine residual carrying over from the contact tank
+- **D.** Grit from the chamber accumulating on the clarifier floor
 
-**Answer: B. To let microorganisms consume dissolved and colloidal organics**
+**Answer: B. Filamentous organisms dominating the mixed liquor**
 
-Aeration supplies oxygen and mixing so microbes oxidize organic matter, the core of secondary treatment.
+High SVI with slow stringy floc points to filamentous bulking, often from low DO, low F/M, or septic influent.
 
-### 352: Activated sludge (medium)
+### 352: Bulking control (medium)
 
-What does return activated sludge (RAS) maintain in the system?
+Mixed liquor is bulking from filamentous growth linked to low dissolved oxygen. Which operating change addresses the cause most directly?
 
-- **A.** A lower influent flow rate
-- **B.** A higher effluent chlorine residual in that setting for the system
-- **C.** A warmer basin
-- **D.** A target population of microorganisms in the aeration basin
+- **A.** Lower the mixed liquor suspended solids control target
+- **B.** Raise the return activated sludge pumping rate to the basin
+- **C.** Lower the secondary clarifier weir overflow
+- **D.** Raise the aeration basin dissolved oxygen level
 
-**Answer: D. A target population of microorganisms in the aeration basin**
+**Answer: D. Raise the aeration basin dissolved oxygen level**
 
-RAS returns settled organisms to the aeration basin to keep the needed biomass (MLSS) for treatment.
+Raising DO removes the low-oxygen condition that favors filamentous organisms, treating the underlying cause.
 
-### 353: Activated sludge (medium)
+### 353: Rising sludge (hard)
 
-Why is waste activated sludge (WAS) removed from the system?
+Clumps of dark sludge rise to a secondary clarifier surface hours after settling well, and nitrate is present in the mixed liquor. What is happening?
 
-- **A.** To cool the sludge
-- **B.** To control the amount of microorganisms and sludge age
-- **C.** To raise the effluent pressure in that setting for the system
-- **D.** To add oxygen to the basin
+- **A.** A polymer overdose is floating the settled clarifier solids
+- **B.** Denitrification is releasing nitrogen gas in the blanket
+- **C.** Grit is being scoured from the sloped clarifier floor
+- **D.** Primary scum is carrying over the center dividing baffle
 
-**Answer: B. To control the amount of microorganisms and sludge age**
+**Answer: B. Denitrification is releasing nitrogen gas in the blanket**
 
-Wasting removes excess biomass to control MLSS, F/M and sludge age for stable operation.
+Nitrogen gas from denitrification in the sludge blanket lifts clumps to the surface; shorten detention or raise return rate.
 
-### 354: Activated sludge (medium)
+### 354: F/M interpretation (medium)
 
-What does a rising sludge volume index (SVI) often indicate?
+An activated sludge basin runs at an F/M ratio well below the normal range for the process. Which outcome should the operator expect?
 
-- **A.** Excellent, rapid settling sludge in that setting
-- **B.** A warmer clarifier
-- **C.** A lower influent BOD
-- **D.** Poor settling, such as filamentous bulking
+- **A.** A young, high-rate sludge that will settle
+- **B.** A sharp overnight drop in the mixed liquor solids
+- **C.** A rapid rise in effluent BOD well above the limit
+- **D.** An extended-aeration, well-nitrified effluent
 
-**Answer: D. Poor settling, such as filamentous bulking**
+**Answer: D. An extended-aeration, well-nitrified effluent**
 
-A high SVI means the sludge settles slowly and occupies more volume, often from filamentous bulking.
+Low F/M means a long sludge age (extended aeration), which favors nitrification and generally good settling.
 
-### 355: Activated sludge (medium)
+### 355: Sludge age control (medium)
 
-What is the food-to-microorganism (F/M) ratio used to control?
+The mean cell residence time has drifted above target and old ashy floc is appearing. Which adjustment brings the sludge age back down?
 
-- **A.** The grit removal rate
-- **B.** The effluent chlorine residual in that setting for the system
-- **C.** The balance of applied organic load to biomass
-- **D.** The basin color
+- **A.** Increase the aeration basin air supply to the diffusers
+- **B.** Increase the return activated sludge rate to the basin
+- **C.** Increase the waste activated sludge rate
+- **D.** Increase the influent flow split
 
-**Answer: C. The balance of applied organic load to biomass**
+**Answer: C. Increase the waste activated sludge rate**
 
-F/M relates the BOD load applied to the mass of organisms, guiding wasting and process stability.
+Wasting more solids lowers the inventory and shortens MCRT; return and air do not remove solids from the system.
 
-### 356: Activated sludge (medium)
+### 356: DO profile (medium)
 
-What does dissolved oxygen monitoring in the aeration basin help ensure?
+Dissolved oxygen in an aeration basin reads 0.4 mg/L at the inlet end and 3.5 mg/L at the outlet end. How should the operator read this profile?
 
-- **A.** Enough oxygen for the microorganisms
-- **B.** A warmer basin
-- **C.** A higher effluent flow in that setting
-- **D.** A lower sludge age
+- **A.** Oxygen demand is concentrated at the basin inlet
+- **B.** Nitrification has finished well before the basin inlet
+- **C.** The blowers are oversized for the whole
+- **D.** The dissolved oxygen probe at the inlet has failed low
 
-**Answer: A. Enough oxygen for the microorganisms**
+**Answer: A. Oxygen demand is concentrated at the basin inlet**
 
-Maintaining adequate DO keeps aerobic organisms active and prevents septic, poorly settling conditions.
+A low inlet DO rising toward the outlet is normal tapering demand; incoming load exerts the greatest oxygen demand at the inlet.
 
-### 357: Activated sludge (medium)
+### 357: Nitrification and DO (hard)
 
-What is mixed liquor suspended solids (MLSS)?
+A nitrifying plant sees effluent ammonia climb while basin dissolved oxygen sits near 0.8 mg/L. What is the most likely link?
 
-- **A.** The grit removed at the headworks
-- **B.** The solids in the final effluent only in that setting for the system
-- **C.** The concentration of solids in the aeration basin mixed liquor
-- **D.** The chlorine dose
+- **A.** The influent is carrying less ammonia than before
+- **B.** Ammonia is being stripped from solution by excess aeration
+- **C.** Nitrifiers lack the oxygen to convert ammonia
+- **D.** A chlorine residual is suppressing the clarifier bacteria
 
-**Answer: C. The concentration of solids in the aeration basin mixed liquor**
+**Answer: C. Nitrifiers lack the oxygen to convert ammonia**
 
-MLSS is the suspended solids concentration in the aerated mixed liquor, a key process-control value.
+Nitrification needs roughly 2 mg/L DO; at 0.8 mg/L the nitrifiers are oxygen-limited and ammonia passes through.
 
-### 358: Activated sludge (hard)
+### 358: Sludge volume index (easy)
 
-What causes rising (floating) sludge in a secondary clarifier?
+Which property does the sludge volume index describe for a mixed liquor sample?
 
-- **A.** A cold clarifier
-- **B.** A drop in influent flow
-- **C.** Rapid, heavy settling of the solids in that setting for the system
-- **D.** Denitrification releasing gas that floats the solids
+- **A.** The nitrogen content of the wasted sludge stream
+- **B.** The soluble organic load applied to the basin
+- **C.** The oxygen uptake rate of the suspended biomass
+- **D.** The settling and compaction of the sludge
 
-**Answer: D. Denitrification releasing gas that floats the solids**
+**Answer: D. The settling and compaction of the sludge**
 
-Nitrogen gas from denitrification in the sludge blanket can buoy solids to the surface as rising sludge.
+SVI relates settled volume to solids concentration, indicating how well the sludge settles and compacts.
 
-### 359: Activated sludge (medium)
+### 359: Foam diagnosis (medium)
 
-What is a sign of an underloaded (old) sludge in activated sludge?
+A thick chocolate-brown foam blankets an aeration basin and resists water sprays. Which condition most often drives this foam?
 
-- **A.** Pin floc and a cloudy effluent with low F/M
-- **B.** A warmer basin
-- **C.** A high influent BOD load
-- **D.** Large, fast-settling healthy floc in that setting
+- **A.** Nocardia-type foaming organisms at long sludge age
+- **B.** Cold weather lowering the mixed liquor temperature
+- **C.** Over-wasting that stripped the basin of its solids
+- **D.** A sudden drop in the influent oxygen demand loading
 
-**Answer: A. Pin floc and a cloudy effluent with low F/M**
+**Answer: A. Nocardia-type foaming organisms at long sludge age**
 
-Very low F/M (old sludge) can produce dispersed pin floc and turbid effluent from over-oxidized biomass.
+Stable brown foam that resists sprays is classic Nocardia (actinomycete) foaming, often tied to long sludge age and grease.
 
-### 360: Activated sludge (medium)
+### 360: Foam control (medium)
 
-How does an operator usually lower the F/M ratio?
+To control a persistent Nocardia foam tied to a long sludge age, which change works toward the underlying cause?
 
-- **A.** Raise the influent BOD
-- **B.** Increase the MLSS by wasting less sludge
-- **C.** Increase wasting to drop the MLSS in that setting
-- **D.** Cool the basin
+- **A.** Add polymer just ahead of the aeration
+- **B.** Increase wasting to shorten the sludge age
+- **C.** Increase return sludge to thicken the clarifier blanket
+- **D.** Raise the aeration basin dissolved oxygen set point
 
-**Answer: B. Increase the MLSS by wasting less sludge**
+**Answer: B. Increase wasting to shorten the sludge age**
 
-Lowering F/M means more biomass per unit food, achieved by reducing wasting to build MLSS.
+Shortening sludge age by wasting more selectively discourages slow-growing foam-forming organisms.
 
-### 361: Activated sludge (medium)
+### 361: Wasting rationale (medium)
 
-What does the sludge blanket level in a clarifier tell the operator?
+Why does an operator waste activated sludge on a regular schedule rather than only when solids look high?
 
-- **A.** The grit removal efficiency
-- **B.** The basin paint
-- **C.** How deep settled solids have accumulated
-- **D.** The effluent chlorine residual in that setting
+- **A.** To raise the aeration basin temperature steadily
+- **B.** To dilute the raw influent ahead of the screens
+- **C.** To hold the sludge age at a steady target
+- **D.** To refill the clarifier with fresh active biomass
 
-**Answer: C. How deep settled solids have accumulated**
+**Answer: C. To hold the sludge age at a steady target**
 
-The blanket depth indicates solids inventory and settling; a rising blanket can precede solids washout.
+Routine wasting keeps MCRT and solids inventory stable, which keeps process performance predictable.
 
-### 362: Activated sludge (hard)
+### 362: Wet-weather surge (medium)
 
-What is a likely cause of activated sludge bulking?
+A wet-weather surge doubles plant flow and the secondary clarifier blanket rises toward the weirs. Which immediate action protects effluent quality?
 
-- **A.** Very high dissolved oxygen only in that setting
-- **B.** Overgrowth of filamentous organisms
-- **C.** A sudden drop in influent flow
-- **D.** A warmer basin
+- **A.** Increase the waste activated sludge
+- **B.** Increase the return activated sludge rate
+- **C.** Raise the aeration basin air supply to the diffusers
+- **D.** Add a coagulant at the chlorine contact tank inlet
 
-**Answer: B. Overgrowth of filamentous organisms**
+**Answer: B. Increase the return activated sludge rate**
 
-Filamentous bulking makes sludge settle poorly; it stems from low DO, low F/M, nutrient issues or septicity.
+Raising RAS during a hydraulic surge pulls solids off the clarifier floor and keeps the blanket below the weirs.
 
-### 363: Activated sludge (medium)
+### 363: Settleability reading (medium)
 
-Why keep good mixing in the aeration basin?
+A settleability test gives 850 mL/L of settled solids after 30 minutes with a defined interface. How should the operator interpret this?
 
-- **A.** To raise the effluent pressure in that setting for the system
-- **B.** To settle grit faster
-- **C.** To warm the water
-- **D.** To keep solids suspended and in contact with oxygen and food
+- **A.** The solids are very low for the process to run well
+- **B.** The sample must have been aerated before the test
+- **C.** The clarifier is drawing the blanket down too fast
+- **D.** Solids are high and the blanket must be watched
 
-**Answer: D. To keep solids suspended and in contact with oxygen and food**
+**Answer: D. Solids are high and the blanket must be watched**
 
-Adequate mixing keeps MLSS suspended and evenly exposed to oxygen and substrate for treatment.
+An 850 mL/L settled volume is high, warning of a heavy blanket; check MLSS and the wasting rate.
 
-### 364: Activated sludge (medium)
+### 364: Streams leaving (easy)
 
-What does a secondary clarifier do after aeration?
+In the activated sludge process, which stream is removed from the system for further handling?
 
-- **A.** Separate the activated sludge solids from the treated water
-- **B.** Remove grit
-- **C.** Add oxygen to the mixed liquor in that setting for the system
-- **D.** Disinfect the effluent
+- **A.** Waste activated sludge sent to solids handling
+- **B.** Scum skimmed and returned to the aeration
+- **C.** Return activated sludge pumped back to the basin inlet
+- **D.** Mixed liquor recycled forward to the anoxic zone
 
-**Answer: A. Separate the activated sludge solids from the treated water**
+**Answer: A. Waste activated sludge sent to solids handling**
 
-The secondary clarifier settles mixed-liquor solids, returning them as RAS and clarifying the effluent.
+Waste activated sludge is removed from the process for handling; the other streams stay within the treatment loop.
 
-### 365: Activated sludge (medium)
+### 365: Pin floc (hard)
 
-What happens if the RAS rate is far too low?
+Effluent turbidity rises and tiny dispersed pin-floc particles carry over the clarifier weirs. Which condition commonly produces pin floc?
 
-- **A.** The influent BOD falls
-- **B.** The aeration DO rises sharply in that setting for the system
-- **C.** The basin cools
-- **D.** Solids accumulate and the clarifier blanket rises
+- **A.** A sudden slug of cold, clear stormwater
+- **B.** A young sludge from heavy recent wasting activity
+- **C.** A chlorine residual entering the aeration basin
+- **D.** An over-oxidized sludge at a long sludge age
 
-**Answer: D. Solids accumulate and the clarifier blanket rises**
+**Answer: D. An over-oxidized sludge at a long sludge age**
 
-Too little return lets solids build in the clarifier, raising the blanket and risking washout over the weir.
+Pin floc is typical of old over-oxidized sludge; reducing the sludge age usually firms the floc.
 
-### 366: Activated sludge (medium)
+### 366: Dispersed growth (hard)
 
-What is the role of microorganisms in activated sludge?
+After days of heavy wasting the effluent turns cloudy with poorly formed floc that will not clump. Which sludge condition fits?
 
-- **A.** They metabolize organic pollutants into cells and gas
-- **B.** They color the water
-- **C.** They remove grit mechanically
-- **D.** They add chlorine to the water in that setting for the system
+- **A.** A young sludge with too little floc structure
+- **B.** A denitrifying blanket lifting up in the clarifier
+- **C.** A toxic shock that has killed much of the biomass
+- **D.** An aged sludge that is shedding ashy pin floc
 
-**Answer: A. They metabolize organic pollutants into cells and gas**
+**Answer: A. A young sludge with too little floc structure**
 
-Bacteria and other microbes consume organic matter, converting it to new cells, carbon dioxide and water.
+Over-wasting leaves a young dispersed sludge that flocculates poorly; easing back on wasting rebuilds floc.
 
-### 367: Activated sludge (medium)
+### 367: Return rate effect (medium)
 
-Why monitor the 30-minute settling test (settleability)?
+An operator wants a thicker, more concentrated return sludge from the clarifier. Which change moves toward that result?
 
-- **A.** It measures grit removal
-- **B.** It indicates how well the sludge will settle in the clarifier
-- **C.** It sets the basin color
-- **D.** It measures the chlorine residual in that setting for the system
+- **A.** Raise the aeration basin air supply to the basin
+- **B.** Lower the return activated sludge rate somewhat
+- **C.** Lower the mixed liquor recycle to the anoxic zone
+- **D.** Raise the return activated sludge rate quite sharply
 
-**Answer: B. It indicates how well the sludge will settle in the clarifier**
+**Answer: B. Lower the return activated sludge rate somewhat**
 
-The settleometer test shows settling behavior and, with MLSS, is used to compute SVI for process control.
+A lower RAS rate lets solids compact longer on the clarifier floor, giving a thicker, more concentrated return.
 
-### 368: Activated sludge (medium)
+### 368: Toxic shock (medium)
 
-What does extended aeration provide compared with conventional activated sludge?
+Dissolved oxygen in an aeration basin suddenly spikes while effluent BOD climbs, with no change in airflow. What does this pattern suggest?
 
-- **A.** A shorter detention time and higher F/M in that setting
-- **B.** A warmer effluent
-- **C.** Longer detention and sludge age with lower F/M
-- **D.** No need for a clarifier
+- **A.** The influent organic load has increased very sharply
+- **B.** Nitrification has consumed the basin alkalinity reserve
+- **C.** A toxic load has suppressed microbial activity
+- **D.** The blowers have begun to over-deliver air to the basin
 
-**Answer: C. Longer detention and sludge age with lower F/M**
+**Answer: C. A toxic load has suppressed microbial activity**
 
-Extended aeration runs at long sludge age and low F/M, producing a stable, well-mineralized sludge.
+A DO spike with worsening effluent and steady airflow means the biomass takes up less oxygen, a sign of toxic inhibition.
 
-### 369: Activated sludge (hard)
+### 369: Alkalinity use (medium)
 
-What can a sudden toxic load do to activated sludge?
+A strongly nitrifying plant sees mixed liquor pH drift downward over several days. Which process is consuming the alkalinity?
 
-- **A.** Cool the basin
-- **B.** Raise the influent flow
-- **C.** Improve settling immediately in that setting for the system
-- **D.** Inhibit or kill the microorganisms and upset treatment
+- **A.** Chlorination of the final plant effluent stream
+- **B.** Anaerobic digestion of the wasted plant
+- **C.** Denitrification releasing nitrogen gas to the air
+- **D.** Nitrification oxidizing ammonia to nitrate
 
-**Answer: D. Inhibit or kill the microorganisms and upset treatment**
+**Answer: D. Nitrification oxidizing ammonia to nitrate**
 
-Toxic shocks can inhibit or kill the biomass, degrading treatment until the population recovers.
+Nitrification consumes alkalinity (about 7.1 mg as CaCO3 per mg ammonia-N), lowering pH if alkalinity runs short.
 
-### 370: Activated sludge (medium)
+### 370: Alkalinity response (medium)
 
-Why can low aeration-basin pH harm activated sludge?
+Nitrification has pulled mixed liquor alkalinity low enough to threaten the pH. Which response restores buffering?
 
-- **A.** It raises the influent BOD
-- **B.** It can inhibit the microorganisms and nitrification
-- **C.** It warms the basin
-- **D.** It improves settling at once in that setting for the system
+- **A.** Increase wasting to remove the slow
+- **B.** Add an alkaline chemical such as soda ash
+- **C.** Lower the aeration basin dissolved oxygen set point
+- **D.** Add an acid to neutralize the excess base present
 
-**Answer: B. It can inhibit the microorganisms and nitrification**
+**Answer: B. Add an alkaline chemical such as soda ash**
 
-Microbial activity, especially nitrification, is pH sensitive; low pH can inhibit the process.
+Supplementing alkalinity such as soda ash or lime restores buffer so nitrification continues without a pH crash.
 
-### 371: Activated sludge (hard)
+### 371: Mixed liquor definition (easy)
 
-What is nitrification in activated sludge?
+What does the term mixed liquor describe in an activated sludge aeration basin?
 
-- **A.** Chlorination of the effluent
-- **B.** Settling of primary solids
-- **C.** Biological conversion of ammonia to nitrate
-- **D.** Removal of grit at the headworks in that setting
+- **A.** Final plant effluent held before the disinfection step
+- **B.** Digester supernatant that is returned
+- **C.** Wastewater blended with suspended biomass
+- **D.** Settled sludge pumped out from the secondary clarifier
 
-**Answer: C. Biological conversion of ammonia to nitrate**
+**Answer: C. Wastewater blended with suspended biomass**
 
-Nitrifying bacteria oxidize ammonia to nitrite then nitrate; it needs adequate DO, alkalinity and sludge age.
+Mixed liquor is the aeration basin mixture of incoming wastewater and the suspended microbial solids treating it.
 
-### 372: Activated sludge (hard)
+### 372: Cold-weather nitrification (hard)
 
-Why does nitrification consume alkalinity?
+Through a cold snap, effluent ammonia rises even though loading and airflow hold steady. Which factor best explains the change?
 
-- **A.** The reaction produces acidity that uses up buffering
-- **B.** It raises the influent flow
-- **C.** It cools the basin
-- **D.** It adds alkalinity to the water in that setting for the system
+- **A.** Lower temperature is slowing the nitrifiers
+- **B.** A drop in the influent ammonia
+- **C.** A rise in the clarifier return sludge pumping rate
+- **D.** Higher temperature is speeding up the nitrifiers
 
-**Answer: A. The reaction produces acidity that uses up buffering**
+**Answer: A. Lower temperature is slowing the nitrifiers**
 
-Nitrification releases hydrogen ions, consuming alkalinity and lowering pH if buffering is inadequate.
+Nitrifier growth slows sharply as temperature falls; cold water often needs a longer sludge age to hold nitrification.
 
-### 373: Sampling and wastewater analysis (medium)
+### 373: Composite vs grab (medium)
 
-What does a composite sample represent?
+An NPDES permit sets a monthly average BOD limit on a 24-hour composite. Why is a composite used instead of a single grab?
 
-- **A.** A single instant at one moment in that setting
-- **B.** The basin color
-- **C.** The grit mass removed
-- **D.** Flow or time weighted quality over a period
+- **A.** It captures only the single worst spike of the day
+- **B.** It reports a lower result on the discharge
+- **C.** It removes the need to preserve the samples at all
+- **D.** It averages out the load swings across the day
 
-**Answer: D. Flow or time weighted quality over a period**
+**Answer: D. It averages out the load swings across the day**
 
-A composite blends aliquots over time (often flow-weighted) to represent average conditions.
+A flow-weighted 24-hour composite represents the day's average load, matching how the average limit is written.
 
-### 374: Sampling and wastewater analysis (medium)
+### 374: Trend reading (medium)
 
-When is a grab sample most appropriate?
+Daily effluent TSS has trended upward for a week while influent load is steady. What should the operator check first?
 
-- **A.** For long-term flow totals
-- **B.** For parameters that change quickly, like chlorine residual or pH
-- **C.** For a daily average of BOD in that setting for the system at the site
-- **D.** For paint checks
+- **A.** The chlorine contact tank residual decay
+- **B.** The clarifier blanket depth and wasting rate
+- **C.** The influent bar screen cleaning schedule and rake
+- **D.** The digester volatile-solids loading rate and feed
 
-**Answer: B. For parameters that change quickly, like chlorine residual or pH**
+**Answer: B. The clarifier blanket depth and wasting rate**
 
-Grab samples capture instantaneous values for parameters that change fast or degrade, such as DO, pH and chlorine.
+Rising effluent TSS with steady load points to solids carrying over the clarifier; review the blanket depth and wasting.
 
-### 375: Sampling and wastewater analysis (medium)
+### 375: Control chart (medium)
 
-What does BOD measure in wastewater?
+An operator plots MLSS on a control chart and sees points drifting steadily in one direction. What does a sustained drift indicate?
 
-- **A.** The grit content
-- **B.** The chlorine residual in that setting for the system
-- **C.** Oxygen demand from biodegradable organic matter
-- **D.** The color
+- **A.** A normal day-to-day variation around the mean
+- **B.** A single bad laboratory result for one day only
+- **C.** A real process change, not random scatter
+- **D.** A failed dissolved oxygen probe in the basin
 
-**Answer: C. Oxygen demand from biodegradable organic matter**
+**Answer: C. A real process change, not random scatter**
 
-BOD is the oxygen microbes use to break down organics, a core measure of organic strength and treatment.
+A steady one-directional drift signals a real process shift; random scatter stays within the usual band.
 
-### 376: Sampling and wastewater analysis (medium)
+### 376: Sludge judge (easy)
 
-What does total suspended solids (TSS) measure?
+A core sampler (sludge judge) is lowered into a secondary clarifier. Which measurement does it give the operator?
 
-- **A.** Solids retained on a filter
-- **B.** The water color
-- **C.** Dissolved salts only
-- **D.** The chlorine residual in that setting
+- **A.** The depth of the settled sludge blanket
+- **B.** The volatile fraction of the raw primary sludge
+- **C.** The dissolved oxygen level in the mixed liquor
+- **D.** The free chlorine residual in the final effluent
 
-**Answer: A. Solids retained on a filter**
+**Answer: A. The depth of the settled sludge blanket**
 
-TSS is the mass of filterable suspended solids, used for loadings and effluent compliance.
+A sludge judge reads the blanket depth so the operator can manage return and wasting to keep the blanket low.
 
-### 377: Sampling and wastewater analysis (medium)
+### 377: DO control strategy (medium)
 
-Why are sample holding times and preservation important?
+To hold a steady dissolved oxygen in a basin as the influent load swings through the day, which control approach fits best?
 
-- **A.** Results change if samples are not analyzed or preserved in time
-- **B.** They color the bottle
-- **C.** They set the retail rate
-- **D.** They raise the effluent pressure in that setting for the system at the site
+- **A.** Automatic air modulation to a DO set point
+- **B.** Full air through the night and little air by day
+- **C.** A fixed blower speed set once in the early morning
+- **D.** Manual air adjustments made twice each week
 
-**Answer: A. Results change if samples are not analyzed or preserved in time**
+**Answer: A. Automatic air modulation to a DO set point**
 
-Analytes change over time, so required preservation and holding times keep results valid.
+Trimming air to a DO set point matches oxygen supply to the changing demand and holds DO steady.
 
-### 378: Sampling and wastewater analysis (medium)
+### 378: Return timing (medium)
 
-What is chain of custody used for?
+Mixed liquor suspended solids are lower than target and the clarifier blanket is thin. Which change rebuilds basin inventory?
 
-- **A.** Billing the discharger
-- **B.** Coloring the label
-- **C.** Documenting sample handling from collection to analysis
-- **D.** Raising effluent pressure in that setting for the system
+- **A.** Increase wasting to trim the solids inventory further
+- **B.** Add a conditioning polymer to the aeration basin
+- **C.** Reduce wasting to let the solids accumulate
+- **D.** Raise the mixed liquor recycle flow to the anoxic zone
 
-**Answer: C. Documenting sample handling from collection to analysis**
+**Answer: C. Reduce wasting to let the solids accumulate**
 
-Chain of custody records who handled a sample and when, supporting defensible, traceable results.
+Cutting back on wasting lets the biomass grow and rebuilds the mixed liquor solids toward target.
 
-### 379: Sampling and wastewater analysis (medium)
+### 379: Loading shift (medium)
 
-Why is representative sampling important?
+A cannery begins discharging a high-strength waste to the sewer each afternoon. How should the plant adjust activated sludge control?
 
-- **A.** So the bottle looks full
-- **B.** So high-strength points can be billed in that setting
-- **C.** So the basin runs warmer
-- **D.** So results reflect the actual stream being evaluated
+- **A.** Bypass the aeration basin during the daily peak
+- **B.** Lower aeration to save energy through the peak load
+- **C.** Stop all wasting until the high load has passed
+- **D.** Raise aeration to meet the higher oxygen demand
 
-**Answer: D. So results reflect the actual stream being evaluated**
+**Answer: D. Raise aeration to meet the higher oxygen demand**
 
-Samples must represent the stream (location, timing, mixing) or the data misleads process and compliance decisions.
+A stronger afternoon load raises oxygen demand; increasing aeration keeps DO adequate for treatment.
 
-### 380: Sampling and wastewater analysis (medium)
+### 380: Process stability (medium)
 
-What does the settleable solids (Imhoff cone) test show?
+Why does an operator aim to change only one activated sludge control variable at a time?
 
-- **A.** The chlorine residual
-- **B.** The volume of solids that settle in a set time
-- **C.** The dissolved oxygen level in that setting for the system
-- **D.** The color
+- **A.** To remove the need to keep any process records
+- **B.** To see which change caused the response
+- **C.** To reach the control target within a single day
+- **D.** To skip the daily laboratory testing
 
-**Answer: B. The volume of solids that settle in a set time**
+**Answer: B. To see which change caused the response**
 
-The Imhoff cone measures mL/L of settleable solids after a timed settling period.
+Changing one variable at a time lets the operator link cause and effect and keep the process stable.
 
-### 381: Sampling and wastewater analysis (medium)
+### 381: Respiration test (hard)
 
-Why calibrate a dissolved oxygen meter before use?
+An oxygen uptake rate test on fresh mixed liquor returns a very low value. What does this most likely indicate?
 
-- **A.** To raise the basin DO in that setting
-- **B.** To ensure accurate DO readings
-- **C.** To color the probe
-- **D.** To add chlorine
+- **A.** A healthy, vigorously respiring active biomass
+- **B.** Low biological activity, possibly from toxicity
+- **C.** A fresh, high-strength influent slug arriving
+- **D.** An overloaded basin that is short of oxygen
 
-**Answer: B. To ensure accurate DO readings**
+**Answer: B. Low biological activity, possibly from toxicity**
 
-Calibration (air or Winkler check) ensures the DO meter reads correctly for process control and reporting.
+A low oxygen uptake rate means the biomass is respiring slowly, which can signal inhibition or a lightly loaded sludge.
 
-### 382: Sampling and wastewater analysis (medium)
+### 382: Clarifier weir (hard)
 
-What does a high effluent TSS often indicate?
+Short-circuiting is suspected in a secondary clarifier. Which symptom best supports that suspicion?
 
-- **A.** Excellent clarifier performance in that setting
-- **B.** A warmer effluent
-- **C.** Carryover of solids from the clarifier
-- **D.** A low influent flow
+- **A.** An even, clear overflow around the full tank weir
+- **B.** A steady low turbidity reading across the launder
+- **C.** Solids carrying over at one section of weir
+- **D.** A deep but level sludge blanket at the center
 
-**Answer: C. Carryover of solids from the clarifier**
+**Answer: C. Solids carrying over at one section of weir**
 
-Elevated effluent TSS usually signals solids carryover from poor settling or a rising sludge blanket.
+Uneven carryover at part of the weir suggests flow is short-circuiting rather than spreading evenly across the tank.
 
-### 383: Sampling and wastewater analysis (medium)
+### 383: SRT target (hard)
 
-Why measure both BOD and TSS on the effluent?
+A plant must nitrify year-round. How does the required solids retention time change as water temperature drops?
 
-- **A.** They are common secondary-treatment permit parameters
-- **B.** They set the chlorine dose
-- **C.** They measure the same thing in that setting for the system
-- **D.** They color the sample
+- **A.** It must be longer to retain the nitrifiers
+- **B.** It stays fixed regardless of the water temperature
+- **C.** It should be shorter to speed up the nitrifiers
+- **D.** It falls toward zero in the cold winter
 
-**Answer: A. They are common secondary-treatment permit parameters**
+**Answer: A. It must be longer to retain the nitrifiers**
 
-BOD and TSS are the classic secondary-treatment effluent limits used to judge compliance and performance.
+Nitrifiers grow slowly in cold water, so a longer SRT is needed to retain enough of them to nitrify.
 
-### 384: Sampling and wastewater analysis (medium)
+### 384: Data QA (medium)
 
-What is the purpose of a flow-proportional composite sampler?
+A single MLSS result is far off the recent trend with no process change. What is the best first response?
 
-- **A.** To grab one sample at midnight in that setting for the system
-- **B.** To warm samples
-- **C.** To remove grit
-- **D.** To collect larger aliquots when flow is higher
+- **A.** Immediately change the basin wasting
+- **B.** Discard all of the plant data from that week
+- **C.** Report the value to the permit without review
+- **D.** Resample and rerun before acting on it
 
-**Answer: D. To collect larger aliquots when flow is higher**
+**Answer: D. Resample and rerun before acting on it**
 
-A flow-weighted composite takes aliquots proportional to flow so the blend reflects mass loading.
+One outlier with no process change is likely a lab or sampling error; confirm by resampling before adjusting the process.
 
-### 385: Sampling and wastewater analysis (medium)
+### 385: Target setting (medium)
 
-Why keep samples cool during transport?
+An operator sets a mixed liquor solids target to hold a chosen sludge age. Which measurement is needed alongside MLSS to track that sludge age?
 
-- **A.** To slow biological and chemical change
-- **B.** To color them
-- **C.** To add chlorine
-- **D.** To raise the pressure in that setting for the system
+- **A.** The solids wasted and lost each day
+- **B.** The raw influent pH at the plant headworks
+- **C.** The digester gas production for the day
+- **D.** The free chlorine residual in the effluent
 
-**Answer: A. To slow biological and chemical change**
+**Answer: A. The solids wasted and lost each day**
 
-Chilling preserves many analytes by slowing microbial and chemical activity until analysis.
+Sludge age compares the solids inventory to the solids leaving daily, so the wasted and lost solids must be known.
 
-### 386: Sampling and wastewater analysis (medium)
+### 386: Diurnal flow (medium)
 
-What does the COD test estimate compared with BOD?
+Plant flow and load peak in the morning and fall overnight. Why does an operator still track a running average rather than a single reading?
 
-- **A.** The chlorine residual
-- **B.** The water color
-- **C.** Only the settleable solids in that setting for the system
-- **D.** Oxygen demand by chemical oxidation, measured quickly
+- **A.** Averages hide a permit exceedance from review
+- **B.** Single readings remove the need for a lab test
+- **C.** Single readings tend to read a little
+- **D.** Averages reflect the true daily loading
 
-**Answer: D. Oxygen demand by chemical oxidation, measured quickly**
+**Answer: D. Averages reflect the true daily loading**
 
-COD chemically oxidizes organics for a fast oxygen-demand estimate that correlates with, but exceeds, BOD.
+A running average captures the real daily loading through the diurnal swing, guiding steadier process decisions.
 
-### 387: Sampling and wastewater analysis (medium)
+### 387: Anoxic selector (hard)
 
-Why record the time and location of each sample?
+A plant adds an anoxic zone ahead of aeration to improve settling. Which benefit does the anoxic selector mainly provide?
 
-- **A.** To raise the effluent pressure in that setting for the system
-- **B.** To bill the point source
-- **C.** To tie results to conditions and support traceability
-- **D.** To color logs
+- **A.** It replaces the need for a secondary clarifier
+- **B.** It raises the mixed liquor temperature steadily
+- **C.** It discourages filamentous bulking organisms
+- **D.** It strips grit out of the raw plant influent
 
-**Answer: C. To tie results to conditions and support traceability**
+**Answer: C. It discourages filamentous bulking organisms**
 
-Documenting time and location links data to operating conditions and supports valid interpretation.
+An anoxic selector gives floc-formers an edge over filaments, improving settling and lowering SVI.
 
-### 388: Sampling and wastewater analysis (medium)
+### 388: SCADA alarm (medium)
 
-What does measuring MLSS and MLVSS together tell an operator?
+A SCADA low-DO alarm sounds for one aeration basin while the other basins read normal. What should the operator check first?
 
-- **A.** The basin paint
-- **B.** The total and the volatile (organic) fraction of basin solids
-- **C.** The chlorine residual in that setting for the system at the site
-- **D.** The grit mass
+- **A.** The chlorine residual analyzer calibration buffer
+- **B.** That basin's air valve and its diffusers
+- **C.** The plant influent flow meter
+- **D.** The digester gas pressure reading at the holder
 
-**Answer: B. The total and the volatile (organic) fraction of basin solids**
+**Answer: B. That basin's air valve and its diffusers**
 
-MLVSS estimates the active biomass fraction of MLSS, useful for F/M and inventory calculations.
+A single basin low on DO points to its own air supply; inspect the air valve and diffusers for that basin.
 
-### 389: Sampling and wastewater analysis (medium)
+### 389: Load balancing (medium)
 
-Why analyze ammonia and nitrate on some plants?
+Two parallel aeration basins share the influent, but one carries most of the load. Why does an operator split flow evenly between them?
 
-- **A.** To color the data
-- **B.** To set the retail rate
-- **C.** To raise effluent pressure in that setting for the system
-- **D.** To track nitrification and nutrient-removal performance
+- **A.** To avoid wasting any solids from one of the basins
+- **B.** To shut one basin down for cleaning each night
+- **C.** To raise the applied strength to one of the basins
+- **D.** To use both basins' full treatment capacity
 
-**Answer: D. To track nitrification and nutrient-removal performance**
+**Answer: D. To use both basins' full treatment capacity**
 
-Ammonia and nitrate results show how well nitrification and nutrient removal are working and meeting limits.
+Balancing flow uses the full capacity of both basins and avoids overloading one while the other sits underused.
 
-### 390: Sampling and wastewater analysis (medium)
+### 390: Sampling location (medium)
 
-Why is laboratory quality control (duplicates, blanks) performed?
+Where should an operator collect the sample used to judge final effluent compliance with the NPDES permit?
 
-- **A.** To bill the lab
-- **B.** To color the report
-- **C.** To confirm the results are reliable
-- **D.** To raise the effluent pressure in that setting
+- **A.** At the primary clarifier effluent launder weir
+- **B.** At the return activated sludge pumping line
+- **C.** At the permitted outfall after all treatment
+- **D.** At the aeration basin mixed liquor sample port
 
-**Answer: C. To confirm the results are reliable**
+**Answer: C. At the permitted outfall after all treatment**
 
-QC checks (blanks, duplicates, spikes) verify accuracy and precision so reported data are trustworthy.
+Compliance is judged on fully treated effluent, so the sample is taken at the permitted outfall point.
 
-### 391: Safety and hazards (hard)
+### 391: Digester upset pH (hard)
 
-Why is hydrogen sulfide a serious hazard at a wastewater plant?
+An anaerobic digester's volatile acids are rising while alkalinity and pH fall, and gas production drops. What is happening?
 
-- **A.** It is toxic and can deaden the sense of smell at higher levels
-- **B.** It sweetens the air
-- **C.** It is harmless at any concentration in that setting for the system
-- **D.** It raises the effluent pressure
+- **A.** The digester is going sour from an overload
+- **B.** The digester gas collection line is simply plugged
+- **C.** The digester has overheated above the mesophilic range
+- **D.** The digester is being starved of raw
 
-**Answer: A. It is toxic and can deaden the sense of smell at higher levels**
+**Answer: A. The digester is going sour from an overload**
 
-H2S is toxic; at higher concentrations it paralyzes the sense of smell, so odor is not a reliable warning.
+Rising volatile acids with falling alkalinity and pH is a souring digester, usually from organic overload or a toxic input.
 
-### 392: Safety and hazards (hard)
+### 392: Souring response (hard)
 
-Why test the atmosphere before entering a wet well or digester?
+A mesophilic digester is souring from an organic overload. Which first response helps the methane formers recover?
 
-- **A.** To color the air
-- **B.** To check oxygen, flammable and toxic gas levels
-- **C.** To meter the flow
-- **D.** To raise the effluent pressure in that setting for the system
+- **A.** Vent the collected digester gas to the atmosphere
+- **B.** Reduce the raw sludge feed to the digester
+- **C.** Lower the digester operating temperature
+- **D.** Increase the raw sludge feed rate to the digester
 
-**Answer: B. To check oxygen, flammable and toxic gas levels**
+**Answer: B. Reduce the raw sludge feed to the digester**
 
-Confined spaces can have low oxygen, explosive or toxic gases, so testing before entry is required.
+Cutting the feed lets the slow methane formers catch up and rebuild alkalinity, easing the souring.
 
-### 393: Safety and hazards (medium)
+### 393: Mesophilic range (easy)
 
-What is the purpose of lockout/tagout?
+At what temperature range is a mesophilic anaerobic digester normally operated?
 
-- **A.** To meter energy use
-- **B.** To isolate energy so equipment will not start during service
-- **C.** To color the lock
-- **D.** To raise the equipment output in that setting for the system at the site
+- **A.** Around 120 to 130 degrees Fahrenheit internally
+- **B.** Around 95 to 98 degrees Fahrenheit
+- **C.** Around 55 to 60 degrees
+- **D.** Around 70 to 75 degrees Fahrenheit at the inlet
 
-**Answer: B. To isolate energy so equipment will not start during service**
+**Answer: B. Around 95 to 98 degrees Fahrenheit**
 
-LOTO secures hazardous energy so machines cannot start unexpectedly while being serviced.
+Mesophilic digestion runs near 95 to 98 F; holding a steady temperature keeps the methane formers active.
 
-### 394: Safety and hazards (medium)
+### 394: Digester gas (easy)
 
-Why are vaccinations and good hygiene emphasized for wastewater workers?
+Anaerobic digester gas is roughly 65 percent of which component, making it a usable fuel?
 
-- **A.** To color the water
-- **B.** To raise the effluent pressure in that setting for the system
-- **C.** To reduce the risk of infection from pathogens
-- **D.** To speed up sampling
+- **A.** Chlorine from treatment
+- **B.** Oxygen from the headspace
+- **C.** Methane
+- **D.** Nitrogen from the sludge
 
-**Answer: C. To reduce the risk of infection from pathogens**
+**Answer: C. Methane**
 
-Wastewater carries pathogens, so immunizations, handwashing and PPE reduce infection risk.
+Digester gas is mostly methane, about 65 percent, with carbon dioxide making up most of the rest.
 
-### 395: Safety and hazards (medium)
+### 395: Temperature swing (medium)
 
-What is a confined-space attendant responsible for?
+Methane production falls after a boiler problem lets digester temperature swing several degrees each day. Why does this hurt the process?
 
-- **A.** Monitoring the entrant and summoning rescue
-- **B.** Speeding up the entry paperwork in that setting
-- **C.** Reading meters
-- **D.** Raising the pressure
+- **A.** Methane formers are sensitive to temperature change
+- **B.** The raw feed sludge settles out in a cooler digester
+- **C.** Alkalinity rises far too high during the warm periods
+- **D.** Dissolved gas re-enters the warm sludge much faster
 
-**Answer: A. Monitoring the entrant and summoning rescue**
+**Answer: A. Methane formers are sensitive to temperature change**
 
-The attendant watches the entrant and conditions and can summon trained rescue during entry.
+Methane-forming organisms are slow and temperature-sensitive; swings stress them and cut gas and volatile-solids reduction.
 
-### 396: Safety and hazards (hard)
+### 396: VS reduction (medium)
 
-Why can methane in a digester area be dangerous?
+Which result tells an operator that an anaerobic digester is stabilizing the sludge well?
 
-- **A.** It is harmless
-- **B.** It is heavier than grit in that setting for the system
-- **C.** It sweetens the air
+- **A.** A dropping digester operating temperature
+- **B.** A steadily rising volatile-acids level
+- **C.** A falling digester alkalinity reading
+- **D.** A high volatile-solids reduction
+
+**Answer: D. A high volatile-solids reduction**
+
+Good stabilization shows up as a high volatile-solids reduction, meaning organic matter has been converted to gas.
+
+### 397: Gas safety (medium)
+
+Why is digester gas handled as a serious safety hazard around the digester and gas piping?
+
+- **A.** It is heavier than air and settles into low spots
+- **B.** It is an inert gas that is harmless to breathe
+- **C.** It is corrosive to copper and brass fittings only
 - **D.** It is flammable and can displace oxygen
 
 **Answer: D. It is flammable and can displace oxygen**
 
-Digester gas is largely methane, which is explosive and can displace oxygen in enclosed spaces.
+Digester gas is flammable and can form explosive mixtures, and in confined spaces it can displace breathable oxygen.
 
-### 397: Safety and hazards (medium)
+### 398: Seed importance (medium)
 
-Why are machine guards kept in place on equipment?
+A new anaerobic digester is being started. Why is it seeded with sludge from an active digester?
 
-- **A.** To raise the output in that setting for the system
-- **B.** To meter the flow
-- **C.** To color the guard
-- **D.** To protect workers from moving parts
+- **A.** To add alkalinity chemicals to the fresh tank
+- **B.** To supply a working methane-forming population
+- **C.** To thin the raw sludge for easier initial mixing
+- **D.** To raise the starting temperature of the tank quickly
 
-**Answer: D. To protect workers from moving parts**
+**Answer: B. To supply a working methane-forming population**
 
-Guards prevent contact with rotating and moving parts that can cause serious injury.
+Seed sludge brings an established methane-forming culture, shortening the slow buildup of those organisms at startup.
 
-### 398: Safety and hazards (medium)
+### 399: Mixing purpose (medium)
 
-What PPE is matched to handling sodium hypochlorite?
+Why does an operator keep an anaerobic digester mixed rather than letting it sit quiescent?
 
-- **A.** A paper dust mask
-- **B.** Chemical-resistant gloves and eye or face protection
-- **C.** A reflective vest by itself
-- **D.** Hearing protection by itself in that setting for the system
+- **A.** To spread the feed, heat, and organisms evenly
+- **B.** To cool the tank contents during the warm day
+- **C.** To separate the gas from the liquid more quickly
+- **D.** To settle grit to the sloped digester floor fast
 
-**Answer: B. Chemical-resistant gloves and eye or face protection**
+**Answer: A. To spread the feed, heat, and organisms evenly**
 
-Corrosive liquids like hypochlorite require splash protection: chemical gloves and goggles or face shield.
+Mixing distributes the raw feed, heat, and active organisms, avoiding dead zones and keeping digestion uniform.
 
-### 399: Safety and hazards (medium)
+### 400: Supernatant (medium)
 
-Why is good ventilation important in chemical and gas areas?
+Digester supernatant is returned to the head of the plant. What should the operator expect it to add to the plant load?
 
-- **A.** To limit buildup of hazardous or flammable gases
-- **B.** To meter the dose
-- **C.** To color the room
-- **D.** To raise the chemical feed pressure in that setting
+- **A.** Grit that drops out quickly at the screens
+- **B.** A disinfectant that lowers the coliform count
+- **C.** Extra ammonia and fine solids to treat
+- **D.** Clean water that dilutes the plant influent
 
-**Answer: A. To limit buildup of hazardous or flammable gases**
+**Answer: C. Extra ammonia and fine solids to treat**
 
-Ventilation prevents accumulation of toxic or explosive gases and reduces worker exposure.
+Supernatant carries ammonia and fine solids back into the plant, adding load that the operator must account for.
 
-### 400: Safety and hazards (medium)
+### 401: Detention time (medium)
 
-Why is electrical equipment near wet areas grounded with GFCI protection?
+Why does an anaerobic digester need a long solids detention time compared with most liquid treatment steps?
 
-- **A.** To color wires
-- **B.** To meter the energy
-- **C.** To reduce the risk of electric shock
-- **D.** To raise the output in that setting for the system
+- **A.** The grit needs extra time to settle out of the feed
+- **B.** The gas must build a high pressure in the headspace
+- **C.** The methane-forming organisms reproduce slowly
+- **D.** The raw sludge is much cooler than the wastewater
 
-**Answer: C. To reduce the risk of electric shock**
+**Answer: C. The methane-forming organisms reproduce slowly**
 
-Grounding and GFCIs reduce shock hazards where water and electricity are near each other.
+The slow-growing methane formers need a long detention time to stay in the digester and stabilize the solids.
 
-### 401: Safety and hazards (medium)
+### 402: Foaming digester (hard)
 
-What is a benefit of a written safety program and training?
+A digester begins foaming and pushes scum into the gas piping. Which condition commonly leads to digester foaming?
 
-- **A.** The reports are colorful
-- **B.** The plant bills more
-- **C.** Hazards are identified and workers know safe procedures
-- **D.** The effluent pressure rises in that setting for the system
+- **A.** Rapid feeding and overloading of the digester
+- **B.** A single cold feed slug entering the warm tank
+- **C.** A loss of the mixing pattern across the tank
+- **D.** A steady low feed rate held for several weeks
 
-**Answer: C. Hazards are identified and workers know safe procedures**
+**Answer: A. Rapid feeding and overloading of the digester**
 
-A documented program with training identifies hazards and teaches safe work, reducing incidents.
+Overloading and rapid feeding can trigger digester foaming; steadier feeding and mixing control it.
 
-### 402: Safety and hazards (medium)
+### 403: Two-stage role (medium)
 
-Why label chemical containers and keep safety data sheets available?
+In a two-stage anaerobic digester, what is the main role of the second-stage tank?
 
-- **A.** So workers know the hazards and safe handling
-- **B.** To bill the supplier
-- **C.** To color drums
-- **D.** To raise the feed pressure in that setting for the system
+- **A.** Grit removal just ahead of the first-stage tank
+- **B.** Solids and supernatant separation with storage
+- **C.** Chlorination of the digested sludge before hauling
+- **D.** Primary gas production from the freshest raw feed
 
-**Answer: A. So workers know the hazards and safe handling**
+**Answer: B. Solids and supernatant separation with storage**
 
-Labels and SDSs inform workers of hazards, PPE, first aid and emergency steps for each chemical.
+The second stage mainly separates digested solids from supernatant and stores sludge; the first stage does the active digestion.
 
-### 403: Safety and hazards (medium)
+### 404: Toxic inhibition (hard)
 
-Why can mixing certain cleaning chemicals be dangerous?
+Gas production in a healthy digester drops sharply the day after an unusual industrial discharge. What should the operator suspect?
 
-- **A.** They lower the pressure
-- **B.** They can react to release toxic gas
-- **C.** They add color
-- **D.** They improve cleaning speed in that setting
+- **A.** A rise in the digester temperature overnight
+- **B.** A normal seasonal change in the digestion rate
+- **C.** A simple reading error on the gas flow meter
+- **D.** A toxic or inhibitory substance in the feed
 
-**Answer: B. They can react to release toxic gas**
+**Answer: D. A toxic or inhibitory substance in the feed**
 
-Incompatible chemicals (for example bleach and acid) can react to release toxic gases, so they are kept separate.
+A sudden gas drop after an industrial discharge points to a toxic or inhibitory input stressing the methane formers.
 
-### 404: Safety and hazards (medium)
+### 405: Dechlorination requirement (hard)
 
-Why use fall protection around open tanks and elevated work?
+A California plant chlorinates its effluent for disinfection but discharges to a creek. Why is dechlorination added before the outfall?
 
-- **A.** To color railings
-- **B.** To raise the effluent pressure in that setting
-- **C.** To meter the flow
-- **D.** To prevent falls into tanks or from heights
+- **A.** A chlorine residual is toxic to aquatic life
+- **B.** Dechlorination removes the ammonia from the effluent
+- **C.** A chlorine residual raises the effluent pH too high
+- **D.** Dechlorination raises the effluent dissolved oxygen
 
-**Answer: D. To prevent falls into tanks or from heights**
+**Answer: A. A chlorine residual is toxic to aquatic life**
 
-Guardrails, covers and harnesses prevent falls into tanks and from elevated walkways and platforms.
+Residual chlorine is toxic to fish and aquatic life, so permits require dechlorination before discharge to receiving water.
 
-### 405: Safety and hazards (medium)
+### 406: Dechlorination chemical (medium)
 
-Why are slips, trips and falls a common plant hazard?
+Which chemical is commonly fed to remove a chlorine residual from effluent before it reaches a receiving stream?
 
-- **A.** Wet, greasy surfaces and hoses create footing hazards
-- **B.** They improve housekeeping
-- **C.** They raise the effluent pressure in that setting for the system
-- **D.** They color floors
+- **A.** Calcium hypochlorite powder
+- **B.** Sodium bisulfite
+- **C.** Aluminum sulfate solution
+- **D.** Ferric chloride coagulant
 
-**Answer: A. Wet, greasy surfaces and hoses create footing hazards**
+**Answer: B. Sodium bisulfite**
 
-Wet and greasy walking surfaces and clutter are leading causes of injuries, so housekeeping matters.
+Sulfur-based chemicals such as sodium bisulfite reduce and remove the chlorine residual before discharge.
 
-### 406: Safety and hazards (medium)
+### 407: CT concept (medium)
 
-Why is traffic control used for work near roadways at a plant site?
+Two chlorine contact tanks hold the same residual, but one gives better coliform kill. Which difference most likely explains it?
 
-- **A.** To meter the flow
-- **B.** To protect workers from vehicles
-- **C.** To color the road
-- **D.** To raise the effluent pressure in that setting
+- **A.** The better tank skips the inlet baffling step
+- **B.** The better tank is running at a much lower residual
+- **C.** The better tank water is colder at the inlet baffle
+- **D.** The better tank provides more effective contact time
 
-**Answer: B. To protect workers from vehicles**
+**Answer: D. The better tank provides more effective contact time**
 
-Signs, cones and barriers direct vehicles safely around workers near drives and roads.
+Disinfection depends on residual and contact time together; more effective contact time improves the kill at equal residual.
 
-### 407: Safety and hazards (medium)
+### 408: Baffling value (medium)
 
-Why respond quickly to a chlorine or chemical leak?
+Why are serpentine baffles installed in a chlorine contact tank?
 
-- **A.** To color the area
-- **B.** To raise the feed pressure in that setting for the system
-- **C.** To bill the supplier
-- **D.** To protect workers and the public from exposure
+- **A.** To cool the water before the contact period
+- **B.** To strip chlorine gas back out of the water
+- **C.** To push the flow toward true plug flow
+- **D.** To settle out grit ahead of the disinfection
 
-**Answer: D. To protect workers and the public from exposure**
+**Answer: C. To push the flow toward true plug flow**
 
-Prompt, planned response (evacuate, isolate, use proper PPE) limits exposure and harm from a release.
+Baffles lengthen the flow path and limit short-circuiting, so water sees closer to the full design contact time.
 
-### 408: Safety and hazards (medium)
+### 409: Short-circuiting (hard)
 
-What does an eyewash and safety shower provide at a chemical area?
+Dye testing shows water reaching a contact tank outlet far sooner than the design detention time. What does this reveal?
 
-- **A.** A meter for the dose
-- **B.** A color check
-- **C.** Immediate rinsing after a chemical splash
-- **D.** A higher feed pressure in that setting for the system
+- **A.** The residual analyzer is reading far too high
+- **B.** The dye has reacted with the chlorine feed
+- **C.** Short-circuiting is cutting the real contact time
+- **D.** The contact tank is oversized for the current flow
 
-**Answer: C. Immediate rinsing after a chemical splash**
+**Answer: C. Short-circuiting is cutting the real contact time**
 
-Emergency eyewash and showers let workers quickly flush chemicals from eyes and skin to limit injury.
+Early dye arrival means short-circuiting; some water leaves before getting full contact, weakening disinfection.
 
-### 409: Preliminary and primary treatment (medium)
+### 410: Coliform limit reuse (hard)
 
-What is the purpose of bar screens at the headworks?
+California Title 22 disinfected tertiary recycled water for unrestricted reuse must meet which total coliform standard?
 
-- **A.** To settle grit in that setting for the system
-- **B.** To disinfect
-- **C.** To remove large debris and rags
-- **D.** To add oxygen
+- **A.** A 7-day median of 2.2 MPN per 100 mL
+- **B.** A monthly geometric mean of 126 MPN per 100 mL
+- **C.** A single grab below 200 MPN per 100 mL
+- **D.** A daily maximum of about 500 MPN per 100 mL
 
-**Answer: C. To remove large debris and rags**
+**Answer: A. A 7-day median of 2.2 MPN per 100 mL**
 
-Bar screens catch rags, sticks and large solids that would clog or damage downstream equipment.
+Title 22 sets a 7-day median total coliform of 2.2 MPN/100 mL for disinfected tertiary water used in unrestricted reuse.
 
-### 410: Preliminary and primary treatment (medium)
+### 411: Tertiary train (medium)
 
-Why is grit removed early in the treatment train?
+Disinfected tertiary recycled water under Title 22 is produced by which treatment sequence?
 
-- **A.** To protect pumps and equipment from abrasion and wear
-- **B.** To raise the effluent pressure in that setting for the system
-- **C.** To add oxygen to the flow
-- **D.** To color the grit
+- **A.** Digested and dewatered, then applied to the land
+- **B.** Screened and settled, then chlorinated at the outfall
+- **C.** Aerated and clarified, then sent straight to discharge
+- **D.** Oxidized, coagulated, filtered, then disinfected
 
-**Answer: A. To protect pumps and equipment from abrasion and wear**
+**Answer: D. Oxidized, coagulated, filtered, then disinfected**
 
-Grit (sand, gravel) is abrasive and settles in channels, so it is removed early to protect equipment.
+Title 22 tertiary reuse requires oxidation, coagulation, filtration, and disinfection to meet the strict coliform standard.
 
-### 411: Preliminary and primary treatment (medium)
+### 412: UV disinfection (medium)
 
-What does a primary clarifier remove?
+A plant switches from chlorine to ultraviolet disinfection. Which advantage does UV offer for discharge to a creek?
 
-- **A.** The grit only
-- **B.** Dissolved salts and metals in that setting for the system
-- **C.** The chlorine residual
-- **D.** Settleable solids and some floating material
+- **A.** It adds dissolved oxygen to the discharged water
+- **B.** It leaves no toxic chlorine residual to remove
+- **C.** It raises the effluent temperature before discharge
+- **D.** It strips the ammonia out of the final effluent
 
-**Answer: D. Settleable solids and some floating material**
+**Answer: B. It leaves no toxic chlorine residual to remove**
 
-Primary clarifiers settle organic solids and skim floatables, reducing load on secondary treatment.
+UV inactivates organisms without adding a chemical residual, so there is no toxic chlorine to remove before discharge.
 
-### 412: Preliminary and primary treatment (medium)
+### 413: UV troubleshooting (medium)
 
-What is scum in a primary clarifier?
+UV disinfection performance drops although lamp hours are low. Which cause should the operator check first?
 
-- **A.** Dissolved oxygen
-- **B.** Floating grease and light material skimmed from the surface
-- **C.** Chlorine residual
-- **D.** Settled grit at the bottom in that setting for the system at the site
+- **A.** A sudden rise in the effluent chlorine residual
+- **B.** A drop in the digester gas flow to the engine
+- **C.** An increase in the aeration basin dissolved oxygen
+- **D.** Fouled or coated quartz lamp sleeves
 
-**Answer: B. Floating grease and light material skimmed from the surface**
+**Answer: D. Fouled or coated quartz lamp sleeves**
 
-Scum is the floating grease and light solids removed by surface skimmers in the clarifier.
+Coated or fouled quartz sleeves block UV light and cut dose; cleaning the sleeves restores disinfection.
 
-### 413: Preliminary and primary treatment (medium)
+### 414: Turbidity and UV (medium)
 
-Why is flow equalization sometimes used ahead of treatment?
+Why does high effluent turbidity reduce the effectiveness of UV disinfection?
 
-- **A.** To raise the effluent chlorine in that setting
-- **B.** To add grit
-- **C.** To warm the flow
-- **D.** To dampen peak flows and loads on the plant
+- **A.** Particles raise the effluent water temperature
+- **B.** Particles add a chlorine demand to the water
+- **C.** Particles shield organisms from the UV light
+- **D.** Particles increase the output of the UV lamps
 
-**Answer: D. To dampen peak flows and loads on the plant**
+**Answer: C. Particles shield organisms from the UV light**
 
-Equalization basins buffer peak hydraulic and organic loads, smoothing operation downstream.
+Suspended particles scatter and block UV and can shield organisms, lowering the delivered dose and the kill.
 
-### 414: Preliminary and primary treatment (medium)
+### 415: Chlorine gas safety (hard)
 
-What does a comminutor or grinder do at the headworks?
+A chlorine gas leak is suspected in the disinfection building. What is the operator's correct first action?
 
-- **A.** Settle grit
-- **B.** Disinfect the flow in that setting for the system
-- **C.** Shred solids so they pass without clogging
-- **D.** Color the water
+- **A.** Spray a water stream directly onto the gas cloud
+- **B.** Evacuate and approach with proper protection
+- **C.** Turn off the building ventilation fans quickly
+- **D.** Enter at once to close the leaking feed valve
 
-**Answer: C. Shred solids so they pass without clogging**
+**Answer: B. Evacuate and approach with proper protection**
 
-Comminutors grind coarse solids to protect downstream pumps and processes from clogging.
+Chlorine gas is highly toxic; evacuate, alert others, and enter only with proper respiratory protection and training.
 
-### 415: Preliminary and primary treatment (medium)
+### 416: Residual measurement (medium)
 
-What problem does excessive grit in primary sludge cause?
+An operator measures a free chlorine residual at the end of the contact tank. Why is this the control point for disinfection?
 
-- **A.** Lower influent flow in that setting for the system
-- **B.** Wear and deposits in pumps, pipes and digesters
-- **C.** A warmer digester
-- **D.** Better digestion
+- **A.** It shows chlorine left after demand and contact
+- **B.** It shows the dose that was fed at the tank inlet
+- **C.** It shows the turbidity carried by the final effluent
+- **D.** It shows the ammonia remaining in the final water
 
-**Answer: B. Wear and deposits in pumps, pipes and digesters**
+**Answer: A. It shows chlorine left after demand and contact**
 
-Grit carried forward abrades equipment and accumulates in digesters, reducing capacity.
+The end-of-contact residual reflects chlorine remaining after demand and contact time, the key measure of disinfection.
 
-### 416: Preliminary and primary treatment (medium)
+### 417: Breakpoint (hard)
 
-Why measure primary clarifier detention time?
+Effluent carries ammonia and the operator feeds chlorine to reach a free residual. Why must enough chlorine be fed to pass breakpoint?
 
-- **A.** It affects how well solids settle
-- **B.** It sets the chlorine dose in that setting
-- **C.** It bills the user
-- **D.** It measures grit color
+- **A.** Ammonia must be satisfied before free chlorine forms
+- **B.** Ammonia sharply lowers the water's chlorine demand
+- **C.** Ammonia removes the need for any contact time
+- **D.** Ammonia speeds up the formation of free chlorine
 
-**Answer: A. It affects how well solids settle**
+**Answer: A. Ammonia must be satisfied before free chlorine forms**
 
-Detention time influences settling; too short allows carryover, too long can cause septicity.
+Below breakpoint chlorine combines with ammonia; only past breakpoint does a free residual form for stronger disinfection.
 
-### 417: Preliminary and primary treatment (medium)
+### 418: Hypochlorite handling (medium)
 
-What is a sign a primary clarifier is going septic?
+A plant stores sodium hypochlorite solution for disinfection. Why does an operator rotate stock and store it cool and dark?
 
-- **A.** Odors and gas bubbles rising with the sludge
-- **B.** A drop in influent flow
-- **C.** A colder tank
-- **D.** Very clear, fresh effluent in that setting for the system
+- **A.** Hypochlorite freezes above normal room temperature
+- **B.** Hypochlorite gains strength under bright sunlight
+- **C.** Hypochlorite is safe to store mixed with acid
+- **D.** Hypochlorite loses strength as it ages
 
-**Answer: A. Odors and gas bubbles rising with the sludge**
+**Answer: D. Hypochlorite loses strength as it ages**
 
-Septic primary sludge produces odors and gas (floating solids) when solids sit too long without removal.
+Sodium hypochlorite decays over time, faster when warm or in light, so fresh stock and cool dark storage preserve strength.
 
-### 418: Preliminary and primary treatment (medium)
+### 419: Contact tank cleaning (medium)
 
-Why remove primary sludge on a regular schedule?
+Solids have accumulated on a chlorine contact tank floor. How does this buildup affect disinfection?
 
-- **A.** To raise the effluent pressure in that setting
-- **B.** To add oxygen
-- **C.** To color the sludge
-- **D.** To prevent septicity and solids buildup
+- **A.** It increases the available disinfection contact time
+- **B.** It cools the water ahead of the contact period
+- **C.** It exerts chlorine demand and shields organisms
+- **D.** It raises the free chlorine residual at the outlet
 
-**Answer: D. To prevent septicity and solids buildup**
+**Answer: C. It exerts chlorine demand and shields organisms**
 
-Regular sludge withdrawal prevents septic conditions, odor and loss of clarifier capacity.
+Settled solids exert chlorine demand and can shield organisms, so periodic cleaning keeps disinfection effective.
 
-### 419: Preliminary and primary treatment (medium)
+### 420: Monitoring continuous (medium)
 
-What does the surface overflow rate describe for a clarifier?
+Why do many California dischargers use a continuous chlorine residual analyzer at the outfall rather than only grab samples?
 
-- **A.** The chlorine dose in that setting
-- **B.** The tank color
-- **C.** Flow per unit of surface area
-- **D.** The grit mass
+- **A.** To lower the reported average residual value
+- **B.** To catch residual excursions as they happen
+- **C.** To eliminate the dechlorination step at the outfall
+- **D.** To remove the need for any laboratory analysis
 
-**Answer: C. Flow per unit of surface area**
+**Answer: B. To catch residual excursions as they happen**
 
-SOR (gpd/sq ft) relates flow to surface area and helps judge whether solids have time to settle.
+Continuous monitoring flags a residual excursion in real time so the operator can respond before a permit violation.
 
-### 420: Preliminary and primary treatment (medium)
+### 421: Grit purpose (easy)
 
-Why are screenings washed and dewatered before disposal?
+Why does a plant remove grit early, ahead of the primary clarifiers and pumps?
 
-- **A.** To raise the effluent pressure in that setting
-- **B.** To reduce odor, weight and organic content
-- **C.** To color them
-- **D.** To add oxygen
+- **A.** To add dissolved oxygen to the raw influent flow
+- **B.** To raise the organic load reaching the primaries
+- **C.** To protect pumps and tanks from wear
+- **D.** To disinfect the raw influent before treatment
 
-**Answer: B. To reduce odor, weight and organic content**
+**Answer: C. To protect pumps and tanks from wear**
 
-Washing and compacting screenings cuts volume, weight and putrescible material for disposal.
+Grit removal protects downstream pumps and tanks from abrasion and keeps grit from filling clarifiers and digesters.
 
-### 421: Preliminary and primary treatment (medium)
+### 422: Grit chamber velocity (medium)
 
-What is the main benefit of primary treatment before biological treatment?
+An aerated grit chamber is removing too much organic material along with the grit. Which adjustment improves the separation?
 
-- **A.** It adds nutrients
-- **B.** It disinfects the effluent in that setting for the system
-- **C.** It lowers the solids and BOD load downstream
-- **D.** It warms the water
+- **A.** Tune the air rate to drop grit but keep organics up
+- **B.** Add a settling polymer to the grit chamber inlet
+- **C.** Raise the channel flow to scour out the heavy grit
+- **D.** Shut off the chamber air to let everything settle
 
-**Answer: C. It lowers the solids and BOD load downstream**
+**Answer: A. Tune the air rate to drop grit but keep organics up**
 
-Removing settleable solids and some BOD in primaries reduces load and improves secondary performance.
+The air rate sets the roll; proper aeration drops dense grit while keeping lighter organics in suspension.
 
-### 422: Preliminary and primary treatment (medium)
+### 423: Bar screen (medium)
 
-Why keep clarifier weirs level and clean?
+Flow backs up at the headworks and the bar screen differential is high. What is the most likely cause?
 
-- **A.** Uneven or fouled weirs cause poor, short-circuiting flow
-- **B.** They color the water
-- **C.** They add grit
-- **D.** They set the chlorine dose in that setting for the system
+- **A.** The downstream primary clarifier is running empty
+- **B.** The screen is blinded with accumulated debris
+- **C.** The grit chamber air supply is set far too high
+- **D.** The influent pump has lost its suction prime
 
-**Answer: A. Uneven or fouled weirs cause poor, short-circuiting flow**
+**Answer: B. The screen is blinded with accumulated debris**
 
-Level, clean weirs distribute overflow evenly; uneven weirs short-circuit flow and carry solids over.
+A high differential across a bar screen means it is blinded with rags and debris and needs cleaning.
 
-### 423: Preliminary and primary treatment (medium)
+### 424: Primary purpose (easy)
 
-What does an aerated grit chamber use air for?
+What is the primary clarifier mainly designed to remove from raw wastewater?
 
-- **A.** To disinfect the grit
-- **B.** To control settling so grit drops but organics stay suspended
-- **C.** To raise the effluent pressure in that setting for the system at the site
-- **D.** To color the grit
+- **A.** Fine colloidal and dissolved organic matter
+- **B.** Dissolved ammonia and the nitrate nitrogen
+- **C.** Pathogens through a disinfection process
+- **D.** Settleable solids and floatable material
 
-**Answer: B. To control settling so grit drops but organics stay suspended**
+**Answer: D. Settleable solids and floatable material**
 
-Air rolls the flow so dense grit settles while lighter organics remain suspended and move on.
+Primary clarifiers remove settleable solids and skim floatables; dissolved and colloidal matter pass to secondary treatment.
 
-### 424: Preliminary and primary treatment (medium)
+### 425: Primary overload (medium)
 
-Why monitor headworks for rags and debris loading?
+A primary clarifier is pushing solids over the weir during the morning peak. Which action reduces the carryover?
 
-- **A.** It warms the flow
-- **B.** It sets the chlorine dose in that setting for the system
-- **C.** It colors the bars
-- **D.** Heavy loads can blind screens and clog pumps
+- **A.** Pump the primary sludge more often during the peak
+- **B.** Stop pumping the primary sludge until overnight
+- **C.** Raise the influent flow to the overloaded clarifier
+- **D.** Add a chlorine dose at the primary clarifier inlet
 
-**Answer: D. Heavy loads can blind screens and clog pumps**
+**Answer: A. Pump the primary sludge more often during the peak**
 
-High debris loads blind screens and clog pumps, so monitoring and cleaning keep the headworks working.
+Pumping sludge more frequently during the peak keeps the blanket low so solids do not wash over the weir.
 
-### 425: California classification and certification rules (easy)
+### 426: Septic influent (medium)
 
-How many grades are in California wastewater treatment plant operator certification?
+Raw influent arrives black and smelling of sulfide after a long flat sewer run. How does septic influent affect primary treatment?
 
-- **A.** Five grades, Grade I through Grade V
-- **B.** Four grades, Grade I through Grade IV
-- **C.** Six grades, Grade I through Grade VI
-- **D.** Three grades only
+- **A.** It adds dissolved oxygen to the raw influent flow
+- **B.** It raises odor and oxygen demand on the plant
+- **C.** It improves the settling in the primary clarifier
+- **D.** It lowers the load that reaches the aeration basin
 
-**Answer: A. Five grades, Grade I through Grade V**
+**Answer: B. It raises odor and oxygen demand on the plant**
 
-California's wastewater treatment plant operator certification has five grades, from Grade I through Grade V.
+Septic influent brings sulfide odors and a higher oxygen demand; pre-aeration or chemical addition can help manage it.
 
-### 426: California classification and certification rules (easy)
+### 427: Scum handling (medium)
 
-Which office issues California wastewater treatment plant operator certificates?
+Why does a primary clarifier skim and remove floating scum rather than let it stay on the surface?
 
-- **A.** The county environmental health office
-- **B.** The State Water Board Office of Operator Certification
-- **C.** The regional water board permitting office in that setting
-- **D.** The plant personnel office
+- **A.** Scum helps disinfect the clarifier water surface
+- **B.** Scum provides the alkalinity the plant needs
+- **C.** Scum would carry over and foul later units
+- **D.** Scum settles into a useful primary sludge stream
 
-**Answer: B. The State Water Board Office of Operator Certification**
+**Answer: C. Scum would carry over and foul later units**
 
-The State Water Resources Control Board issues these certificates through its Office of Operator Certification.
+Floating scum must be skimmed and handled, or it carries over and fouls downstream processes and weirs.
 
-### 427: California classification and certification rules (medium)
+### 428: Comminutor (easy)
 
-What does a plant classification apply to?
+What does a comminutor or grinder do with the solids it handles at the headworks?
 
-- **A.** The operator job title
-- **B.** The individual operator credential
-- **C.** The treatment facility
-- **D.** The discharge permit number
+- **A.** Disinfects the incoming raw influent
+- **B.** Settles grit down to the channel floor
+- **C.** Screens the rags out of the raw flow
+- **D.** Shreds large solids so they pass downstream
 
-**Answer: C. The treatment facility**
+**Answer: D. Shreds large solids so they pass downstream**
 
-Plant classification applies to the facility, while a certificate grade applies to an individual operator.
+A comminutor cuts large solids into smaller pieces that move downstream rather than screening them out for disposal.
 
-### 428: California classification and certification rules (medium)
+### 429: Flow equalization (medium)
 
-What does an operator certificate grade apply to?
+A plant adds a flow equalization basin ahead of treatment. Which benefit does it provide to the downstream processes?
 
-- **A.** The utility budget
-- **B.** The treatment facility in that setting
-- **C.** The discharge permit
-- **D.** The individual operator credential
+- **A.** A higher peak flow sent to the clarifiers
+- **B.** Steadier flow and load through the day
+- **C.** A colder influent delivered to the aeration basin
+- **D.** A lower solids load reaching the digester
 
-**Answer: D. The individual operator credential**
+**Answer: B. Steadier flow and load through the day**
 
-A certificate grade is the credential held by an operator; it is separate from the facility classification.
+Equalization dampens the diurnal swing, giving downstream units a steadier flow and load that is easier to treat.
 
-### 429: California classification and certification rules (easy)
+### 430: Primary sludge character (medium)
 
-Which pair are the working mid-level California grades?
+How does primary sludge typically differ from waste activated sludge?
 
-- **A.** Grade I and Grade II in that setting
-- **B.** Grade II and Grade III
-- **C.** Grade IV and Grade V
-- **D.** Grade I and Grade V
+- **A.** It is lighter and much harder to settle out
+- **B.** It holds far more dissolved oxygen in it
+- **C.** It is denser and settles more readily
+- **D.** It contains no organic material at all
 
-**Answer: B. Grade II and Grade III**
+**Answer: C. It is denser and settles more readily**
 
-Grades II and III are the working mid-level grades in the California program.
+Primary sludge is generally denser and settles well; waste activated sludge is lighter and more dilute.
 
-### 430: California classification and certification rules (medium)
+### 431: Detention time primary (medium)
 
-May qualifying operating experience be earned in a part-time position?
+Why does an operator avoid holding sewage too long in a primary clarifier during warm weather?
 
-- **A.** Only full-time experience may qualify in that setting for the system
-- **B.** Only volunteer experience may qualify
-- **C.** Yes, part-time or full-time operating experience may qualify
-- **D.** Experience is disregarded here
+- **A.** It removes the need for secondary treatment
+- **B.** It freezes the open surface of the clarifier
+- **C.** It raises the dissolved oxygen far too high
+- **D.** It can turn septic and release foul odors
 
-**Answer: C. Yes, part-time or full-time operating experience may qualify**
+**Answer: D. It can turn septic and release foul odors**
 
-Qualifying operating experience may be earned in a part-time or full-time position; duties and facility still matter.
+Long warm detention lets primaries go septic, creating odors and gas that lift solids; the operator manages detention and sludge pumping.
 
-### 431: California classification and certification rules (medium)
+### 432: Screenings disposal (easy)
 
-How is out-of-state municipal operating experience treated for California certification?
+How are bar-screen screenings typically handled at a California plant?
 
-- **A.** It must be repeated in California first
-- **B.** It counts only as training
-- **C.** It is rejected because it was out of state in that setting
-- **D.** It may be submitted for review as potentially qualifying
+- **A.** Washed, dewatered, and sent to a landfill
+- **B.** Returned to the aeration basin as feed
+- **C.** Digested together with the primary sludge
+- **D.** Discharged along with the final effluent
 
-**Answer: D. It may be submitted for review as potentially qualifying**
+**Answer: A. Washed, dewatered, and sent to a landfill**
 
-Qualifying operating experience may be earned outside California; location alone does not disqualify it.
+Screenings are washed and dewatered to cut odor and volume, then hauled to a permitted landfill.
 
-### 432: California classification and certification rules (medium)
+### 433: Pre-aeration (medium)
 
-Why may operating experience at a manufacturing facility not qualify?
+Why might a plant pre-aerate septic raw influent before the primary clarifiers?
 
-- **A.** Operations at manufacturing facilities are excluded
-- **B.** The process used was activated sludge in that setting
-- **C.** The work predated the exam
-- **D.** The plant was too small
+- **A.** To settle the grit faster in the channels
+- **B.** To raise the organic load on the primaries
+- **C.** To disinfect the raw influent before treatment
+- **D.** To freshen the flow and control sulfide odors
 
-**Answer: A. Operations at manufacturing facilities are excluded**
+**Answer: D. To freshen the flow and control sulfide odors**
 
-Manufacturing-facility operations are excluded from qualifying experience, regardless of the process used.
+Pre-aeration adds oxygen to freshen septic sewage, reducing sulfide odors and improving conditions downstream.
 
-### 433: California classification and certification rules (medium)
+### 434: Headworks safety (medium)
 
-How is the California operator certification examination scored?
+Why is hydrogen sulfide a special concern at the headworks and in influent wet wells?
 
-- **A.** On the math subscore alone
-- **B.** On a supervision subscore alone
-- **C.** On total points with math optional in that setting
-- **D.** On total points with a required math subscore
+- **A.** It is toxic and collects in low enclosed areas
+- **B.** It raises the dissolved oxygen in the raw flow
+- **C.** It is harmless but carries a very strong odor
+- **D.** It is lighter than air and vents off quickly
 
-**Answer: D. On total points with a required math subscore**
+**Answer: A. It is toxic and collects in low enclosed areas**
 
-The exam is scored on total points and also has a math-subscore requirement that must be met.
+Hydrogen sulfide is toxic and heavier than air, collecting in wells and channels, so atmospheric testing precedes entry.
 
-### 434: California classification and certification rules (medium)
+### 435: Thickening purpose (medium)
 
-Which topics are added at Grade III compared with Grade II?
+Why does a plant thicken waste activated sludge before anaerobic digestion?
 
-- **A.** Process control, activated sludge modifications and tertiary treatment
-- **B.** Grit removal topics
-- **C.** Basic supervision topics in that setting for the system at the site during the work
-- **D.** Safety topics
+- **A.** To lower the digester feed temperature
+- **B.** To cut the volume and raise the feed solids
+- **C.** To disinfect the sludge before digestion
+- **D.** To add oxygen into the raw sludge stream
 
-**Answer: A. Process control, activated sludge modifications and tertiary treatment**
+**Answer: B. To cut the volume and raise the feed solids**
 
-Grade III adds process control, activated sludge process modifications and tertiary treatment to the shared topics.
+Thickening removes water, shrinking volume and raising the feed solids so the digester works on a denser sludge.
 
-### 435: California classification and certification rules (medium)
+### 436: Polymer dewatering (medium)
 
-Who administers an NPDES discharge permit in California?
+A belt filter press produces a wet, poorly formed cake and solids escape in the filtrate. Which adjustment is the usual first fix?
 
-- **A.** The plant personnel office
-- **B.** The regional water board permitting office
-- **C.** The county health office
-- **D.** The State Water Board certification office
+- **A.** Raise the belt speed to shed off more water
+- **B.** Lower the feed solids concentration to the press
+- **C.** Adjust the polymer dose for better conditioning
+- **D.** Cool the sludge down before it is conditioned
 
-**Answer: B. The regional water board permitting office**
+**Answer: C. Adjust the polymer dose for better conditioning**
 
-California's delegated NPDES program is administered by the regional water boards, separate from operator certification.
+Dewatering depends on good polymer conditioning; tuning the dose usually firms the cake and clears the filtrate.
 
-### 436: California classification and certification rules (medium)
+### 437: Cake dryness (medium)
 
-Does a utility job title such as Operator III confirm a state certificate grade?
+A dewatering operator wants a drier cake to cut hauling cost. Which change tends to produce a drier cake on a belt press?
 
-- **A.** Yes, the job title is the certificate in that setting for the system
-- **B.** Only at Grade V
-- **C.** No, the state certification record identifies the credential
-- **D.** Only for part-time staff
+- **A.** Better conditioning and proper belt tension
+- **B.** A much higher hydraulic feed rate to the press
+- **C.** A lower polymer dose than the sludge needs
+- **D.** A colder sludge feed entering the belt press
 
-**Answer: C. No, the state certification record identifies the credential**
+**Answer: A. Better conditioning and proper belt tension**
 
-A utility job title is not the same as a state operator certificate; the state record identifies the credential.
+A drier cake comes from good conditioning and correct belt tension and speed, not from overloading the press.
 
-### 437: California classification and certification rules (medium)
+### 438: Centrifuge (medium)
 
-What is the relationship between a higher plant classification and operator staffing?
+A centrifuge is returning a cloudy centrate heavy with solids. What does this indicate about the dewatering?
 
-- **A.** Higher classified plants generally require higher-graded operators
-- **B.** Classification has no link to operator grades in that setting for the system
-- **C.** Lower plants require the highest grades
-- **D.** Classification sets the chlorine dose
+- **A.** The polymer dose has been set far too high
+- **B.** The feed is too thick for the spinning bowl
+- **C.** The cake is far too dry to handle properly
+- **D.** Solids capture is poor and needs adjustment
 
-**Answer: A. Higher classified plants generally require higher-graded operators**
+**Answer: D. Solids capture is poor and needs adjustment**
 
-Facility classification is tied to the operator grades a plant must employ, with higher plants needing higher grades.
+A solids-heavy centrate means poor capture; adjust polymer and bowl settings to keep solids in the cake.
 
-### 438: California classification and certification rules (medium)
+### 439: Biosolids classes (hard)
 
-Why must operators keep their certificate current?
+Under the federal biosolids rule, what mainly separates Class A biosolids from Class B for land application?
 
-- **A.** To color the certificate
-- **B.** To bill customers
-- **C.** To raise the effluent pressure in that setting for the system
-- **D.** Certification must be maintained to legally operate at grade
+- **A.** The nitrogen content of the finished material
+- **B.** The county where the material is produced
+- **C.** The level of pathogen reduction achieved
+- **D.** The percent solids reached in the final cake
 
-**Answer: D. Certification must be maintained to legally operate at grade**
+**Answer: C. The level of pathogen reduction achieved**
 
-Operators must keep certificates current (renewal/continuing education) to serve in certified roles.
+Class A biosolids meet stricter pathogen-reduction limits, allowing broader use; Class B carries site and use restrictions.
 
-### 439: California classification and certification rules (medium)
+### 440: Digestion stabilization (medium)
 
-What is the purpose of operator certification overall?
+Why must sludge be stabilized before land application rather than applied raw?
 
-- **A.** To raise effluent pressure
-- **B.** To design the plant
-- **C.** To ensure operators are competent to protect public health and the environment
-- **D.** To set the retail sewer rate in that setting for the system at the site during the work
+- **A.** To raise the water content of it for spreading
+- **B.** To cut pathogens, odors, and vector attraction
+- **C.** To increase the volatile-solids content of it
+- **D.** To add a chlorine residual to the treated soil
 
-**Answer: C. To ensure operators are competent to protect public health and the environment**
+**Answer: B. To cut pathogens, odors, and vector attraction**
 
-Certification confirms operators have the knowledge to run plants that protect health and water quality.
+Stabilization (digestion, lime, or composting) reduces pathogens, odors, and vector attraction so biosolids can be used safely.
 
-### 440: Plant performance and supervision (medium)
+### 441: Lime stabilization (medium)
 
-Why does an operator keep daily operating logs?
+How does lime stabilization reduce pathogens and odors in sludge?
 
-- **A.** To raise the effluent pressure in that setting for the system
-- **B.** To document conditions and support process decisions
-- **C.** To color the log
-- **D.** To bill the customers
+- **A.** It adds oxygen for an aerobic digestion step
+- **B.** It heats the sludge above its boiling point
+- **C.** It lowers the pH to a strongly acidic level
+- **D.** It raises pH high enough to halt microbes
 
-**Answer: B. To document conditions and support process decisions**
+**Answer: D. It raises pH high enough to halt microbes**
 
-Daily logs record flows, readings and actions for troubleshooting, trending and compliance.
+Lime raises pH well above neutral, creating conditions that suppress pathogens and odor-forming microbes.
 
-### 441: Plant performance and supervision (medium)
+### 442: Tertiary filtration (medium)
 
-What is a benefit of trending process data over time?
+A tertiary granular-media filter polishes secondary effluent. What is it mainly removing?
 
-- **A.** It colors charts
-- **B.** It bills the user
-- **C.** It raises the effluent pressure in that setting for the system
-- **D.** It reveals gradual changes before they become problems
+- **A.** Residual suspended solids and turbidity
+- **B.** A chlorine residual left from disinfection
+- **C.** Dissolved mineral salts and the hardness
+- **D.** Dissolved ammonia and the nitrate nitrogen
 
-**Answer: D. It reveals gradual changes before they become problems**
+**Answer: A. Residual suspended solids and turbidity**
 
-Trends expose slow drifts (MLSS, DO, SVI) that single readings miss, guiding timely adjustments.
+Tertiary filtration captures the fine residual solids that escape secondary clarifiers, lowering turbidity before reuse or discharge.
 
-### 442: Plant performance and supervision (medium)
+### 443: Filter backwash (medium)
 
-Why hold regular shift turnover communication?
+Head loss across a tertiary filter has climbed steadily through the run. What does the operator do?
 
-- **A.** So the next crew knows conditions and pending actions
-- **B.** To color notes
-- **C.** To bill the shift
-- **D.** To raise the effluent pressure in that setting for the system
+- **A.** Raise the feed flow to push the solids through
+- **B.** Backwash the filter to clear the solids
+- **C.** Lower the downstream disinfection contact time
+- **D.** Add a conditioning polymer to the filtered water
 
-**Answer: A. So the next crew knows conditions and pending actions**
+**Answer: B. Backwash the filter to clear the solids**
 
-Clear turnover passes along process status, alarms and pending work so operation stays consistent.
+Rising head loss means the media is loading with solids; a backwash clears it and restores the filter run.
 
-### 443: Plant performance and supervision (medium)
+### 444: Reuse turbidity (hard)
 
-What is the supervisor role in plant safety?
+Title 22 disinfected tertiary recycled water carries a turbidity standard on the filtered water. Why is turbidity watched so closely?
 
-- **A.** To raise the effluent pressure in that setting for the system at the site
-- **B.** To ensure training, procedures and hazard controls are followed
-- **C.** To color the plan
-- **D.** To set the sewer rate
+- **A.** It measures the dissolved salt level in the water
+- **B.** It shows the nitrogen content of the final water
+- **C.** It signals filter performance and pathogen risk
+- **D.** It sets the chlorine disinfection dose directly
 
-**Answer: B. To ensure training, procedures and hazard controls are followed**
+**Answer: C. It signals filter performance and pathogen risk**
 
-Supervisors ensure staff are trained and that safe procedures and hazard controls are used.
+Low filtered turbidity shows the filters are performing and particles that could shield pathogens are being removed.
 
-### 444: Plant performance and supervision (medium)
+### 445: Digester feed rate (medium)
 
-Why is a preventive maintenance program valuable?
+Why does an operator feed an anaerobic digester on a steady schedule rather than in large infrequent slugs?
 
-- **A.** It bills the vendor
-- **B.** It colors equipment
-- **C.** It reduces breakdowns by servicing equipment on schedule
-- **D.** It raises the effluent pressure in that setting for the system
+- **A.** Slug feeding thickens the digesting sludge better
+- **B.** Steady feeding raises the digester gas pressure
+- **C.** Steady feeding keeps the digester biology stable
+- **D.** Slug feeding warms the digester up much faster
 
-**Answer: C. It reduces breakdowns by servicing equipment on schedule**
+**Answer: C. Steady feeding keeps the digester biology stable**
 
-Scheduled maintenance prevents failures and extends equipment life, improving reliability.
+Uniform feeding avoids shocking the methane formers, keeping pH, gas, and digestion stable.
 
-### 445: Plant performance and supervision (medium)
+### 446: Aerobic digestion (medium)
 
-Why investigate the cause of a permit excursion?
+How does aerobic digestion of waste sludge differ from anaerobic digestion in its basic requirement?
 
-- **A.** To color the report
-- **B.** To bill the lab
-- **C.** To correct the problem and prevent recurrence
-- **D.** To raise the effluent pressure in that setting
+- **A.** It needs a sealed, oxygen-free closed tank
+- **B.** It needs a chlorine residual added to it
+- **C.** It needs a far higher operating temperature
+- **D.** It needs a continuous supply of air
 
-**Answer: C. To correct the problem and prevent recurrence**
+**Answer: D. It needs a continuous supply of air**
 
-Root-cause investigation of an excursion drives corrective action so the problem does not repeat.
+Aerobic digestion stabilizes solids with continuous aeration, unlike the sealed oxygen-free anaerobic process.
 
-### 446: Plant performance and supervision (medium)
+### 447: Odor control (medium)
 
-Why coordinate maintenance with process operation?
+Neighbors report odors from the solids-handling building. Which approach treats the foul air rather than just masking it?
 
-- **A.** To raise the effluent pressure in that setting for the system at the site
-- **B.** To color the schedule
-- **C.** To bill the crew
-- **D.** To avoid taking critical units out of service at the wrong time
+- **A.** Open the building roll-up doors through the day
+- **B.** Capture and treat the air through a scrubber
+- **C.** Run the exhaust fans at full speed to the roof
+- **D.** Spray a fragrance into the building air space
 
-**Answer: D. To avoid taking critical units out of service at the wrong time**
+**Answer: B. Capture and treat the air through a scrubber**
 
-Coordinating work keeps enough treatment capacity online and avoids upsets during maintenance.
+Capturing foul air and treating it with a scrubber or biofilter removes odor compounds rather than dispersing or masking them.
 
-### 447: Plant performance and supervision (medium)
+### 448: Land application rules (medium)
 
-What does good housekeeping contribute to a plant?
+Before biosolids are land-applied in California, which agency framework sets the use and site requirements?
 
-- **A.** A brighter color
-- **B.** Safer, more reliable operation and easier inspection
-- **C.** A higher effluent pressure in that setting for the system
-- **D.** A larger sewer bill
+- **A.** The federal Part 503 rules with state oversight
+- **B.** The air district nuisance-odor rule by itself
+- **C.** The county road department hauling permit
+- **D.** The local fire department open-burn permits
 
-**Answer: B. Safer, more reliable operation and easier inspection**
+**Answer: A. The federal Part 503 rules with state oversight**
 
-Clean, orderly facilities reduce hazards, reveal leaks and problems, and support reliable operation.
+Land application follows the federal Part 503 biosolids rule, administered with state and regional water board oversight.
 
-### 448: Plant performance and supervision (medium)
+### 449: Storage limits (medium)
 
-Why plan for wet-weather or peak flows at a plant?
+Why is on-site storage of dewatered biosolids managed and limited at a plant?
 
-- **A.** To keep treatment effective when flows surge
-- **B.** To warm the influent
-- **C.** To color the flow
-- **D.** To raise the sewer rate in that setting for the system
+- **A.** To drive the hauling cost down toward zero
+- **B.** To raise the cake solids content over time
+- **C.** To disinfect the cake through long storage
+- **D.** To control odors, vectors, and site runoff
 
-**Answer: A. To keep treatment effective when flows surge**
+**Answer: D. To control odors, vectors, and site runoff**
 
-Planning for peak and wet-weather flows (storage, operation) protects treatment and permit compliance.
+Managed storage limits odor generation, vector attraction, and runoff, keeping the site compliant and neighbors protected.
 
-### 449: NPDES permits and secondary treatment (medium)
+### 450: Permit exceedance response (hard)
 
-What does an NPDES permit establish for a plant?
+A daily composite shows effluent BOD above the NPDES daily maximum. What is the operator's correct immediate obligation?
 
-- **A.** The paint color
-- **B.** The retail sewer rate
-- **C.** The operator job titles in that setting for the system at the site
-- **D.** Effluent limits and monitoring the discharge must meet
+- **A.** Discard the sample and resample next week
+- **B.** Investigate the cause and follow permit reporting
+- **C.** Withhold the result until the monthly report
+- **D.** Adjust the laboratory result to meet the limit
 
-**Answer: D. Effluent limits and monitoring the discharge must meet**
+**Answer: B. Investigate the cause and follow permit reporting**
 
-An NPDES permit sets enforceable effluent limits, monitoring and reporting for the discharge.
+An exceedance must be investigated and reported as the permit requires; records cannot be altered or withheld.
 
-### 450: NPDES permits and secondary treatment (medium)
+### 451: Noncompliance reporting (medium)
 
-What is the goal of the Clean Water Act for discharges?
+An NPDES permit sets a 24-hour reporting requirement for certain violations. Why does the regulation set such a tight window?
 
-- **A.** To paint outfalls
-- **B.** To protect water quality by limiting pollutant discharge
-- **C.** To design treatment plants
-- **D.** To set retail water prices in that setting for the system
+- **A.** So the agency can respond to a release quickly
+- **B.** So the laboratory can rerun every held sample
+- **C.** So the operator has time to change the data
+- **D.** So the plant can avoid keeping event records
 
-**Answer: B. To protect water quality by limiting pollutant discharge**
+**Answer: A. So the agency can respond to a release quickly**
 
-The CWA regulates pollutant discharges to protect the chemical, physical and biological integrity of waters.
+Prompt reporting lets the regulator and responders act quickly to protect the receiving water and public.
 
-### 451: NPDES permits and secondary treatment (medium)
+### 452: DMR accuracy (hard)
 
-What are typical secondary treatment effluent parameters under federal rules?
+Why must a discharge monitoring report submitted to the water board reflect the actual sample results exactly?
 
-- **A.** BOD and TSS limits (with pH range)
-- **B.** Temperature value
-- **C.** Grit mass value
-- **D.** Chlorine residual value in that setting
+- **A.** Rounding the data just makes it easier to read
+- **B.** The laboratory keeps the sole official copy anyway
+- **C.** Falsifying monitoring data is a serious violation
+- **D.** The agency reviews only the monthly average value
 
-**Answer: A. BOD and TSS limits (with pH range)**
+**Answer: C. Falsifying monitoring data is a serious violation**
 
-Federal secondary treatment standards set BOD and TSS limits (and a pH range) for publicly owned treatment works.
+DMRs are legal documents; falsifying monitoring data carries serious penalties, so results are reported as measured.
 
-### 452: NPDES permits and secondary treatment (medium)
+### 453: Operator responsibility (medium)
 
-Why submit discharge monitoring reports?
+Who holds responsibility for the day-to-day operating decisions that keep a plant within its permit?
 
-- **A.** To raise the effluent pressure in that setting for the system
-- **B.** To color the report
-- **C.** To report results and demonstrate permit compliance
-- **D.** To bill the regulator
+- **A.** The certified operator in charge of the shift
+- **B.** The city council meeting on a monthly schedule
+- **C.** The equipment vendor who supplied the blowers
+- **D.** The contract laboratory located off the plant site
 
-**Answer: C. To report results and demonstrate permit compliance**
+**Answer: A. The certified operator in charge of the shift**
 
-DMRs report monitoring results to the permitting authority to show compliance with NPDES limits.
+The certified operator in responsible charge directs operations and is accountable for keeping the plant compliant.
 
-### 453: NPDES permits and secondary treatment (medium)
+### 454: Staffing certification (medium)
 
-What can happen if a plant violates its NPDES permit limits?
+Why does California require that a plant of a given classification be supervised by an operator holding at least a matching grade?
 
-- **A.** It may face enforcement and required corrective action
-- **B.** The outfall changes color
-- **C.** The effluent pressure rises in that setting for the system
-- **D.** The sewer rate falls
+- **A.** To lower the plant's required monitoring duties
+- **B.** To remove the need to keep process records
+- **C.** To ensure the skill needed to run that plant
+- **D.** To raise the plant's rated hydraulic capacity
 
-**Answer: A. It may face enforcement and required corrective action**
+**Answer: C. To ensure the skill needed to run that plant**
 
-Permit violations can lead to enforcement, penalties and mandatory corrective measures.
+Certification grades match operator competence to plant complexity, so the person in charge can run it safely and compliantly.
 
-### 454: Disinfection (medium)
+### 455: Record retention (medium)
 
-What is the purpose of effluent disinfection?
+Why does a plant keep operating and monitoring records for the period its permit specifies?
 
-- **A.** To add nutrients
-- **B.** To warm the water in that setting for the system at the site
-- **C.** To inactivate pathogens before discharge or reuse
-- **D.** To remove grit
+- **A.** To raise the plant's treatment capacity rating
+- **B.** To support compliance review and inspections
+- **C.** To replace the need for routine lab analysis
+- **D.** To lower the reported effluent values on paper
 
-**Answer: C. To inactivate pathogens before discharge or reuse**
+**Answer: B. To support compliance review and inspections**
 
-Disinfection inactivates pathogens so the discharge or recycled water meets health-based limits.
+Retained records let the operator and the agency verify compliance and trace performance during inspections.
 
-### 455: Disinfection (medium)
+### 456: Benchmarking trend (medium)
 
-Why is chlorine contact time important in disinfection?
+A supervisor reviews a year of effluent data to judge plant performance. Why look at the trend rather than a single month?
 
-- **A.** It sets the influent flow in that setting for the system
-- **B.** Pathogen inactivation depends on concentration and time
-- **C.** It removes grit
-- **D.** It colors water
+- **A.** A single month removes the need to collect data
+- **B.** A single month proves the long-term compliance
+- **C.** A trend can hide a short permit exceedance
+- **D.** A trend reveals gradual drift and seasonal change
 
-**Answer: B. Pathogen inactivation depends on concentration and time**
+**Answer: D. A trend reveals gradual drift and seasonal change**
 
-Effective disinfection needs adequate residual over sufficient contact time (CT) to inactivate organisms.
+A long trend exposes slow drift and seasonal effects that one month cannot show, guiding better decisions.
 
-### 456: Disinfection (medium)
+### 457: Energy management (medium)
 
-Why is chlorinated effluent often dechlorinated before discharge?
+Aeration is the largest power user at many activated sludge plants. How can an operator cut aeration energy without hurting treatment?
 
-- **A.** It warms water
-- **B.** It raises the effluent pressure in that setting
-- **C.** It adds nutrients
-- **D.** Chlorine residual is toxic to aquatic life
+- **A.** Raise the DO set point well above what is needed
+- **B.** Shut the blowers off during the daily peak load
+- **C.** Trim the air to hold the needed DO, no higher
+- **D.** Run all of the blowers at full speed at all hours
 
-**Answer: D. Chlorine residual is toxic to aquatic life**
+**Answer: C. Trim the air to hold the needed DO, no higher**
 
-Residual chlorine harms aquatic organisms, so effluent is commonly dechlorinated (for example with sulfur dioxide or bisulfite).
+Supplying only the air needed to hold the target DO saves energy while still meeting the oxygen demand.
 
-### 457: Disinfection (medium)
+### 458: Preventive maintenance (medium)
 
-What is an advantage of ultraviolet (UV) disinfection?
+Why does a supervisor schedule preventive maintenance on blowers and pumps rather than running them to failure?
 
-- **A.** It warms the water
-- **B.** It removes grit
-- **C.** It inactivates organisms without adding a chemical residual
-- **D.** It raises the effluent chlorine in that setting for the system
+- **A.** Planned work raises the plant's flow rating
+- **B.** Running to failure improves the effluent quality
+- **C.** Running to failure lowers the total repair cost
+- **D.** Planned work avoids unplanned outages and violations
 
-**Answer: C. It inactivates organisms without adding a chemical residual**
+**Answer: D. Planned work avoids unplanned outages and violations**
 
-UV inactivates pathogens with light and leaves no toxic residual, though it needs clear water and clean lamps.
+Preventive maintenance keeps critical equipment reliable, avoiding outages that could cause a permit violation.
 
-### 458: Disinfection (medium)
+### 459: Spill response plan (medium)
 
-Why does high effluent TSS reduce disinfection effectiveness?
+A process failure threatens a sanitary overflow at the plant. Why does the plant keep a written emergency response plan?
 
-- **A.** It raises the chlorine residual in that setting for the system
-- **B.** It warms the water
-- **C.** It lowers the influent flow
-- **D.** Particles shield organisms from the disinfectant
+- **A.** To guide a fast, organized response and notification
+- **B.** To raise the plant's permitted hydraulic flow
+- **C.** To meet a requirement to avoid reporting events
+- **D.** To take the place of the operator's daily log
 
-**Answer: D. Particles shield organisms from the disinfectant**
+**Answer: A. To guide a fast, organized response and notification**
 
-Suspended particles protect embedded organisms, so good upstream clarification improves disinfection.
+A written plan sets roles, steps, and notifications so staff respond quickly and meet reporting duties during an emergency.
 
-### 459: Disinfection (medium)
+### 460: Safety culture (medium)
 
-What does a chlorine residual at the end of the contact tank confirm?
+Why does a supervisor investigate near-miss incidents even when no one was hurt?
 
-- **A.** That enough chlorine remained through contact
-- **B.** That the influent rose in that setting for the system
-- **C.** That the tank is warm
-- **D.** That grit was removed
+- **A.** To assign the blame to a single worker
+- **B.** To find and fix hazards before an injury
+- **C.** To satisfy a lab data reporting requirement
+- **D.** To raise the plant's rated treatment capacity
 
-**Answer: A. That enough chlorine remained through contact**
+**Answer: B. To find and fix hazards before an injury**
 
-A measured residual after contact indicates demand was met and disinfection conditions were maintained.
+Near-misses reveal hazards; investigating them lets the plant correct conditions before someone is injured.
 
-### 460: Disinfection (medium)
+### 461: Process optimization (medium)
 
-Why monitor UV intensity and keep lamp sleeves clean?
+A supervisor wants lower energy and chemical use while staying compliant. Which first step supports that goal?
 
-- **A.** It raises the chlorine residual in that setting for the system
-- **B.** Fouling and low intensity reduce the UV dose delivered
-- **C.** It removes grit
-- **D.** It warms the water
+- **A.** Cut the chemical feed to zero and watch results
+- **B.** Review the data to set evidence-based targets
+- **C.** Raise all of the set points well above need
+- **D.** Stop the monitoring program to save labor time
 
-**Answer: B. Fouling and low intensity reduce the UV dose delivered**
+**Answer: B. Review the data to set evidence-based targets**
 
-Dirty sleeves and aging lamps cut the delivered UV dose, so intensity is monitored and sleeves cleaned.
+Using the plant's own data to set targets lets the operator optimize safely rather than guessing or cutting blindly.
 
-### 461: Disinfection (medium)
+### 462: Cross-training (medium)
 
-What is a safety concern with gaseous chlorine disinfection?
+Why does a plant cross-train operators on more than one process area?
 
-- **A.** It is harmless to breathe
-- **B.** It is a toxic gas needing leak detection and controls
-- **C.** It raises the effluent pressure in that setting for the system
-- **D.** It sweetens the air
+- **A.** To remove the need for any written procedures
+- **B.** To reduce the plant's overall monitoring duties
+- **C.** To cover shifts and respond to upsets reliably
+- **D.** To lower each operator's required certificate grade
 
-**Answer: B. It is a toxic gas needing leak detection and controls**
+**Answer: C. To cover shifts and respond to upsets reliably**
 
-Chlorine gas is toxic and corrosive, so storage, leak detection and emergency response are essential.
+Cross-trained staff can cover absences and respond to upsets anywhere in the plant, improving reliability.
 
-### 462: Disinfection (medium)
+### 463: Pretreatment program (medium)
 
-Why can varying flow challenge a chlorine contact tank?
+Why does a city run an industrial pretreatment program on dischargers to its sewer?
 
-- **A.** Flow has no effect on CT in that setting for the system
-- **B.** Flow sets the color
-- **C.** Higher flow shortens contact time and may lower CT
-- **D.** Higher flow raises CT
+- **A.** To keep harmful loads from upsetting the plant
+- **B.** To raise the plant's rated hydraulic capacity
+- **C.** To lower the effluent monitoring frequency
+- **D.** To remove the need for a final clarifier unit
 
-**Answer: C. Higher flow shortens contact time and may lower CT**
+**Answer: A. To keep harmful loads from upsetting the plant**
 
-As flow rises, detention time in the contact tank falls, so dose may need adjustment to keep CT.
+Pretreatment limits industrial pollutants at the source, protecting the plant's biology, workers, and receiving water.
 
-### 463: Disinfection (medium)
+### 464: SSO at plant (hard)
 
-What is the benefit of good mixing at the chlorine injection point?
+Raw wastewater overflows a plant structure and reaches a storm drain. Which duty follows under California rules?
 
-- **A.** Rapid, even chlorine distribution for effective contact
-- **B.** A higher effluent pressure in that setting for the system
-- **C.** Warmer water
-- **D.** Grit removal
+- **A.** Raise the plant flow to clear out the backup
+- **B.** Rinse the area down and make no written record
+- **C.** Hold the information until the annual summary
+- **D.** Report the spill and respond to protect waters
 
-**Answer: A. Rapid, even chlorine distribution for effective contact**
+**Answer: D. Report the spill and respond to protect waters**
 
-Good initial mixing spreads chlorine quickly so disinfection is uniform and efficient.
+A sanitary sewer overflow reaching waters of the state must be reported and contained to protect public health and the environment.
 
-### 464: Disinfection (medium)
+### 465: Budget vs compliance (medium)
 
-Why keep disinfection records?
+A tight budget tempts a supervisor to defer a failing final clarifier drive repair. Why is that risky?
 
-- **A.** To color logs
-- **B.** To bill the lab
-- **C.** To raise the effluent pressure in that setting
-- **D.** To document dose, residual and compliance
+- **A.** Clarifier drives rarely affect the effluent quality
+- **B.** A clarifier failure can cause a permit violation
+- **C.** Repairs can safely wait until the permit expires
+- **D.** A deferred repair raises the plant's capacity
 
-**Answer: D. To document dose, residual and compliance**
+**Answer: B. A clarifier failure can cause a permit violation**
 
-Records of dose, residual and contact support process control and demonstrate permit compliance.
+The final clarifier is critical to effluent quality; deferring its repair risks solids carryover and a violation.
 
-### 465: Disinfection (medium)
+### 466: Composite sampler (medium)
 
-What does overdosing chlorine without dechlorination risk?
+An automatic sampler draws flow-proportional aliquots through the day. Why is flow-proportional sampling used for a load-based limit?
 
-- **A.** Lower influent flow
-- **B.** Toxic residual reaching the receiving water
-- **C.** A warmer effluent
-- **D.** Better aquatic health in that setting for the system
+- **A.** It removes the need to refrigerate the samples
+- **B.** It reports a lower concentration on the report
+- **C.** Each aliquot is the same size regardless of flow
+- **D.** Aliquot size tracks flow, matching mass loading
 
-**Answer: B. Toxic residual reaching the receiving water**
+**Answer: D. Aliquot size tracks flow, matching mass loading**
 
-Excess chlorine residual discharged without dechlorination can be toxic to the receiving water.
+Flow-proportional aliquots weight the sample by flow, so the composite represents the true daily mass load.
 
-### 466: Effluent disinfection and limits (medium)
+### 467: Sample preservation (medium)
 
-Why might a permit set an effluent coliform or bacteria limit?
+Why are many wastewater samples chilled near 4 degrees Celsius and analyzed within a holding time?
 
-- **A.** To set the grit load
-- **B.** To color the water
-- **C.** To raise the retail rate in that setting for the system at the site
-- **D.** To protect downstream uses like recreation or shellfish
+- **A.** To raise the measured concentration value
+- **B.** To disinfect the sample before it is tested
+- **C.** To slow biological and chemical change
+- **D.** To settle the suspended solids out of it
 
-**Answer: D. To protect downstream uses like recreation or shellfish**
+**Answer: C. To slow biological and chemical change**
 
-Bacteria limits protect downstream beneficial uses such as recreation, shellfish harvesting and water supply.
+Chilling and holding-time limits slow changes in the sample so the result reflects conditions when it was collected.
 
-### 467: Effluent disinfection and limits (medium)
+### 468: Grab vs composite (medium)
 
-What does adequate disinfection help a plant meet?
+For which analysis is a grab sample, not a composite, the correct choice?
 
-- **A.** Its grit removal target in that setting for the system
-- **B.** Its sludge age goal
-- **C.** Bacteria limits in its discharge permit
-- **D.** Its paint schedule
+- **A.** Dissolved oxygen in the receiving water
+- **B.** The monthly average BOD for a load limit
+- **C.** The average daily TSS mass loading value
+- **D.** The flow-weighted nutrient loading value
 
-**Answer: C. Bacteria limits in its discharge permit**
+**Answer: A. Dissolved oxygen in the receiving water**
 
-Reliable disinfection lets the plant meet the bacteria (for example coliform) limits in its NPDES permit.
+Parameters that change quickly or on contact, like dissolved oxygen, are measured on a grab taken and read promptly.
 
-### 468: Anaerobic sludge digestion (medium)
+### 469: BOD seed (hard)
 
-What is produced by anaerobic digestion of sludge?
+Why is a seeded BOD test used when the sample has little natural microbial population, such as a disinfected effluent?
 
-- **A.** Methane-rich gas and a more stabilized biosolid
-- **B.** Free chlorine and grit in that setting for the system
-- **C.** Dissolved oxygen
-- **D.** Potable water
+- **A.** Seed supplies the microbes to exert the demand
+- **B.** Seed lowers the measured oxygen demand value
+- **C.** Seed removes the need to prepare dilution water
+- **D.** Seed adds extra oxygen into the test bottle
 
-**Answer: A. Methane-rich gas and a more stabilized biosolid**
+**Answer: A. Seed supplies the microbes to exert the demand**
 
-Anaerobic digestion yields biogas (mostly methane and carbon dioxide) and a stabilized, reduced-odor biosolid.
+Seed provides the microorganisms needed to exert the oxygen demand so a disinfected sample gives a valid BOD.
 
-### 469: Anaerobic sludge digestion (medium)
+### 470: Dilution water (medium)
 
-Why is digester temperature controlled (for example mesophilic)?
+A BOD test on a strong influent must be diluted. Why does the operator prepare several dilutions of the same sample?
 
-- **A.** The microorganisms work best in a stable temperature range
-- **B.** To color the sludge
-- **C.** To raise the effluent pressure in that setting for the system
-- **D.** To add oxygen
+- **A.** To avoid incubating the filled bottles
+- **B.** To land a result within the valid DO range
+- **C.** To raise the final reported BOD value
+- **D.** To skip the seed correction calculation
 
-**Answer: A. The microorganisms work best in a stable temperature range**
+**Answer: B. To land a result within the valid DO range**
 
-Digestion microbes are temperature sensitive; a stable mesophilic range supports steady gas production.
+Several dilutions raise the chance that one bottle ends within the valid residual-DO window, giving a usable result.
 
-### 470: Anaerobic sludge digestion (hard)
+### 471: QA/QC duplicates (medium)
 
-What does falling digester gas production often indicate?
+Why does a laboratory run duplicate samples and known standards alongside routine tests?
 
-- **A.** A warmer basin
-- **B.** An upset such as overloading, toxicity or pH drop
-- **C.** Excellent digestion
-- **D.** A higher influent flow in that setting for the system
+- **A.** To lower the reported effluent values on paper
+- **B.** To remove the need to keep analytical records
+- **C.** To raise the sample throughput for the day
+- **D.** To check the precision and accuracy of results
 
-**Answer: B. An upset such as overloading, toxicity or pH drop**
+**Answer: D. To check the precision and accuracy of results**
 
-Declining gas signals an upset: organic overload, toxic input, temperature swing or a pH/alkalinity problem.
+Duplicates check precision and standards check accuracy, confirming the lab's results are reliable.
 
-### 471: Anaerobic sludge digestion (hard)
+### 472: Chain of custody (medium)
 
-Why is digester pH and alkalinity monitored?
+Why does a plant keep a chain-of-custody record for samples sent to an outside laboratory?
 
-- **A.** It colors the sludge
-- **B.** It measures grit
-- **C.** It sets the chlorine dose in that setting for the system
-- **D.** Low pH from volatile acids can stall methane formation
+- **A.** To raise the plant's rated hydraulic capacity
+- **B.** To lower the outside laboratory's analysis fee
+- **C.** To document the handling for defensible data
+- **D.** To replace the sampler's routine calibration
 
-**Answer: D. Low pH from volatile acids can stall methane formation**
+**Answer: C. To document the handling for defensible data**
 
-A volatile-acid to alkalinity imbalance drops pH and inhibits methanogens, so both are tracked.
+Chain of custody documents who handled a sample and when, making the data defensible for compliance purposes.
 
-### 472: Anaerobic sludge digestion (medium)
+### 473: pH meter calibration (medium)
 
-Why is anaerobic digestion performed without oxygen?
+Why does an operator calibrate a pH meter with buffer solutions before a run of samples?
 
-- **A.** Oxygen speeds methane production in that setting
-- **B.** Oxygen removes grit
-- **C.** The methane-forming organisms are anaerobic
-- **D.** Oxygen colors gas
+- **A.** To settle the solids out of the samples first
+- **B.** To raise the pH of the samples before testing
+- **C.** To preserve the samples for a longer period
+- **D.** To keep readings accurate across the range
 
-**Answer: C. The methane-forming organisms are anaerobic**
+**Answer: D. To keep readings accurate across the range**
 
-Methanogens are strict anaerobes, so the digester is kept free of oxygen for them to function.
+Calibrating against known buffers keeps the meter accurate so sample pH readings can be trusted.
 
-### 473: Anaerobic sludge digestion (hard)
+### 474: TSS vs VSS (medium)
 
-What is a safety hazard of digester gas?
+What added information does a volatile suspended solids test give beyond total suspended solids?
 
-- **A.** It is harmless
-- **B.** It is heavier than water in that setting
-- **C.** It sweetens the air
-- **D.** It is flammable and can be explosive
+- **A.** The free chlorine residual in the sample
+- **B.** The organic fraction of the solids present
+- **C.** The dissolved salt content of the water
+- **D.** The temperature of the collected sample
 
-**Answer: D. It is flammable and can be explosive**
+**Answer: B. The organic fraction of the solids present**
 
-Digester gas is largely methane, which is flammable and explosive, so ignition sources are controlled.
+Igniting the solids drives off the organic (volatile) fraction, so VSS estimates the organic portion of the TSS.
 
-### 474: Anaerobic sludge digestion (medium)
+### 475: Settleable solids (easy)
 
-Why is digester mixing provided?
+An Imhoff cone measures settleable solids on a sample. What does this result tell the operator about a clarifier?
 
-- **A.** To add oxygen
-- **B.** To keep contents uniform and improve contact and gas release
-- **C.** To raise the effluent pressure in that setting for the system
-- **D.** To color the sludge
+- **A.** How much material will settle by gravity
+- **B.** How much dissolved oxygen remains in it
+- **C.** How much ammonia the sample is holding
+- **D.** How much chlorine the water will demand
 
-**Answer: B. To keep contents uniform and improve contact and gas release**
+**Answer: A. How much material will settle by gravity**
 
-Mixing keeps solids and organisms in contact, prevents stratification and aids gas release.
+The Imhoff cone shows the volume of solids that settle by gravity, indicating what a clarifier should capture.
 
-### 475: Anaerobic sludge digestion (medium)
+### 476: Representative sample (medium)
 
-What does volatile solids reduction measure in digestion?
+Why does an operator collect samples from a well-mixed, representative point rather than a quiet corner of a channel?
 
-- **A.** How much organic matter was converted to gas
-- **B.** The color
-- **C.** The grit removed
-- **D.** The chlorine residual in that setting for the system
+- **A.** So the sample needs no chilling or preservation
+- **B.** So the result reads lower than the true value
+- **C.** So results reflect the real stream, not a dead zone
+- **D.** So the sample is easier to carry back to the lab
 
-**Answer: A. How much organic matter was converted to gas**
+**Answer: C. So results reflect the real stream, not a dead zone**
 
-Volatile solids reduction indicates how much organic sludge was stabilized and converted to biogas.
+A representative, well-mixed point gives data that reflect the actual flow rather than a stagnant unrepresentative pocket.
 
-### 476: Anaerobic sludge digestion (medium)
+### 477: Ammonia monitoring (medium)
 
-Why is digested sludge easier to handle than raw sludge?
+Why do many California permits require effluent ammonia monitoring on nitrifying plants discharging to sensitive waters?
 
-- **A.** It is warmer
-- **B.** It raises the effluent pressure in that setting
-- **C.** It is more stable with less odor and pathogens
-- **D.** It weighs far more
+- **A.** Ammonia has no real effect on receiving waters
+- **B.** Ammonia is toxic to aquatic life at low levels
+- **C.** Ammonia removes the need for a disinfection step
+- **D.** Ammonia raises the effluent dissolved oxygen
 
-**Answer: C. It is more stable with less odor and pathogens**
+**Answer: B. Ammonia is toxic to aquatic life at low levels**
 
-Digestion reduces odor, pathogens and volatile content, making biosolids easier to dewater and manage.
+Ammonia is toxic to fish at low concentrations, so permits limit and monitor it where receiving waters are sensitive.
 
-### 477: Anaerobic sludge digestion (hard)
+### 478: Meter verification (medium)
 
-What can a sudden slug of toxic material do to a digester?
+An effluent flow meter reads lower than a check measurement across several days. Why does accurate flow matter for compliance?
 
-- **A.** Raise the influent flow
-- **B.** Inhibit the microorganisms and cut gas production
-- **C.** Cool the gas
-- **D.** Improve digestion at once in that setting for the system
+- **A.** Flow affects only the plant's monthly energy bill
+- **B.** A low flow reading raises the true effluent BOD
+- **C.** Flow has no bearing on the NPDES permit
+- **D.** Loads and limits depend on the flow value
 
-**Answer: B. Inhibit the microorganisms and cut gas production**
+**Answer: D. Loads and limits depend on the flow value**
 
-Toxic inputs inhibit digester organisms, dropping gas output until the population recovers.
+Mass loads combine flow and concentration, so an inaccurate flow meter distorts reported loads and compliance.
 
-### 478: Anaerobic sludge digestion (medium)
+### 479: Lab safety (medium)
 
-Why is foaming in a digester a concern?
+Why does an analyst add acid to water, and never water to acid, when preparing a reagent?
 
-- **A.** It colors sludge
-- **B.** It lowers influent flow in that setting for the system
-- **C.** It improves gas output
-- **D.** It can block gas piping and overflow the tank
+- **A.** To speed the reaction along at the start
+- **B.** To lower the overall cost of the reagent
+- **C.** To keep the heat of mixing from spattering
+- **D.** To raise the final strength of the reagent
 
-**Answer: D. It can block gas piping and overflow the tank**
+**Answer: C. To keep the heat of mixing from spattering**
 
-Digester foam can plug gas lines and overflow covers, so causes (filaments, overload) are addressed.
+Adding acid to water dissipates the heat of mixing safely; the reverse can boil and spatter concentrated acid.
 
-### 479: Anaerobic sludge digestion (hard)
+### 480: Confined space testing order (hard)
 
-What are the two broad stages of anaerobic digestion?
+Before entry into a permit-required confined space, in which order does an operator test the atmosphere?
 
-- **A.** Aeration then settling
-- **B.** Screening then skimming
-- **C.** Acid formation then methane formation
-- **D.** Chlorination then grit removal in that setting
+- **A.** Oxygen first, then flammables, then toxics
+- **B.** Flammables first, then toxics, then the oxygen
+- **C.** Temperature first, then oxygen, then the toxics
+- **D.** Toxics first, then oxygen, then the flammables
 
-**Answer: C. Acid formation then methane formation**
+**Answer: A. Oxygen first, then flammables, then toxics**
 
-Acid-forming bacteria break down organics to acids, then methanogens convert acids to methane.
+The instrument sequence is oxygen, then flammable gases, then toxic gases, since later readings depend on oxygen level.
 
-### 480: Anaerobic sludge digestion (medium)
+### 481: Oxygen range (hard)
 
-Why keep digester feeding steady rather than in large slugs?
+A confined-space meter reads 19.0 percent oxygen before entry. How should the operator treat this reading?
 
-- **A.** Steady loading avoids pH swings and upsets
-- **B.** It sets the chlorine dose
-- **C.** It colors the sludge
-- **D.** Slug feeding improves gas in that setting for the system
+- **A.** As oxygen-deficient and unsafe to enter
+- **B.** As a simple instrument error to be ignored
+- **C.** As a normal and safe atmosphere to work in
+- **D.** As oxygen-enriched and a serious fire risk
 
-**Answer: A. Steady loading avoids pH swings and upsets**
+**Answer: A. As oxygen-deficient and unsafe to enter**
 
-Uniform feeding keeps volatile acids and pH stable, avoiding upsets from sudden organic loads.
+Normal air is about 20.9 percent oxygen; below 19.5 percent is oxygen-deficient and entry is unsafe until corrected.
 
-### 481: Anaerobic sludge digestion (medium)
+### 482: H2S hazard (hard)
 
-What is a use for recovered digester gas?
+Why is hydrogen sulfide especially dangerous to an operator at high concentration in a wet well?
 
-- **A.** Fuel for heating or power at the plant
-- **B.** Coloring water
-- **C.** Disinfecting the effluent in that setting
-- **D.** Removing grit
+- **A.** It is lighter than air and clears out quickly
+- **B.** It smells much stronger as the level keeps rising
+- **C.** It can deaden the sense of smell and kill fast
+- **D.** It is harmless but corrodes the concrete walls
 
-**Answer: A. Fuel for heating or power at the plant**
+**Answer: C. It can deaden the sense of smell and kill fast**
 
-Biogas is commonly used to heat the digester and generate power, recovering energy at the plant.
+At high levels hydrogen sulfide quickly deadens smell and can cause rapid collapse and death, so detection relies on meters.
 
-### 482: Sludge handling and tertiary treatment (medium)
+### 483: Lockout tagout (medium)
 
-What is the goal of sludge thickening?
+An operator is about to service a large return sludge pump. Why is lockout/tagout applied before the work?
 
-- **A.** To add oxygen
-- **B.** To disinfect the sludge in that setting for the system
-- **C.** To increase solids concentration and reduce volume
-- **D.** To color the sludge
+- **A.** To lower the motor's running power draw
+- **B.** To speed the restart after the work is done
+- **C.** To raise the pump's discharge pressure head
+- **D.** To keep the pump from starting during service
 
-**Answer: C. To increase solids concentration and reduce volume**
+**Answer: D. To keep the pump from starting during service**
 
-Thickening (gravity, DAF) concentrates solids and cuts volume before digestion or dewatering.
+Lockout/tagout isolates and secures the energy source so the pump cannot start and injure the worker during service.
 
-### 483: Sludge handling and tertiary treatment (medium)
+### 484: Ventilation entry (medium)
 
-What does a belt filter press or centrifuge do?
+A confined-space atmosphere tests unsafe. What is the correct response before any entry?
 
-- **A.** Remove grit
-- **B.** Disinfect the effluent
-- **C.** Thicken by adding water in that setting
-- **D.** Dewater sludge to a handleable cake
+- **A.** Enter quickly to finish the task in less time
+- **B.** Ventilate and retest until the readings are safe
+- **C.** Hold your breath during the short entry task
+- **D.** Remove the gas meter to save its battery
 
-**Answer: D. Dewater sludge to a handleable cake**
+**Answer: B. Ventilate and retest until the readings are safe**
 
-Dewatering equipment removes water to produce a drier cake for disposal or beneficial use.
+Forced ventilation followed by retesting brings the atmosphere into a safe range before entry is allowed.
 
-### 484: Sludge handling and tertiary treatment (medium)
+### 485: Attendant role (medium)
 
-Why are polymers added before dewatering?
+What is the role of the attendant stationed outside a permit-required confined space?
 
-- **A.** To raise the effluent pressure in that setting
-- **B.** To condition sludge so solids release water
-- **C.** To add nutrients
-- **D.** To color the cake
+- **A.** Record the daily effluent flow readings
+- **B.** Enter to help the entrant whenever needed
+- **C.** Monitor the entrant and summon the rescue
+- **D.** Operate the plant processes from the hatch
 
-**Answer: B. To condition sludge so solids release water**
+**Answer: C. Monitor the entrant and summon the rescue**
 
-Conditioning polymers flocculate solids so they release water and dewater more effectively.
+The attendant stays outside, keeps contact with the entrant, and summons trained rescue, never entering to attempt it alone.
 
-### 485: Sludge handling and tertiary treatment (medium)
+### 486: Chlorine PPE (medium)
 
-What is a purpose of tertiary filtration?
+Why does a plant keep self-contained breathing apparatus near chlorine gas feed and storage?
 
-- **A.** To color the effluent in that setting for the system at the site
-- **B.** To add grit
-- **C.** To remove remaining suspended solids after secondary treatment
-- **D.** To warm the water
+- **A.** Operators need air to respond to a leak safely
+- **B.** The gas is harmless but has a very sharp odor
+- **C.** The apparatus removes the water's chlorine demand
+- **D.** The apparatus raises the chlorine feed pressure
 
-**Answer: C. To remove remaining suspended solids after secondary treatment**
+**Answer: A. Operators need air to respond to a leak safely**
 
-Tertiary (for example sand or cloth) filters polish secondary effluent, lowering TSS and turbidity.
+Chlorine gas is highly toxic; self-contained breathing apparatus lets trained staff respond to a leak without being exposed.
 
-### 486: Sludge handling and tertiary treatment (medium)
+### 487: Electrical safety water (medium)
 
-Why is tertiary treatment used for water reuse in California?
+Why is electrical equipment near wet process areas held to strict grounding and protection standards?
 
-- **A.** To meet strict quality requirements for recycled water
-- **B.** To raise the sewer rate in that setting for the system at the site
-- **C.** To warm the water
-- **D.** To add grit
+- **A.** Water lowers the voltage that the motor sees
+- **B.** Water raises the risk of shock and ground faults
+- **C.** Water improves the running equipment efficiency
+- **D.** Water removes the need for any machine guards
 
-**Answer: A. To meet strict quality requirements for recycled water**
+**Answer: B. Water raises the risk of shock and ground faults**
 
-Title 22 recycled-water uses require high-quality tertiary treatment and disinfection for public protection.
+Wet conditions raise shock and ground-fault risk, so grounding and ground-fault protection are essential around water.
 
-### 487: Sludge handling and tertiary treatment (medium)
+### 488: Trench shoring (hard)
 
-What does a drying bed rely on to dewater sludge?
+A crew will enter a 6-foot-deep trench to repair a plant yard pipe. What protection does the depth require?
 
-- **A.** Added chlorine in that setting for the system
-- **B.** Drainage and evaporation over time
-- **C.** High pressure
-- **D.** Added grit
+- **A.** A ladder placed in only after the work
+- **B.** A faster dig to limit the exposure time
+- **C.** A single warning sign at the trench edge
+- **D.** A protective system such as shoring or a box
 
-**Answer: B. Drainage and evaporation over time**
+**Answer: D. A protective system such as shoring or a box**
 
-Sand drying beds dewater sludge by draining free water and evaporating the rest over time.
+Trenches five feet or deeper generally require a protective system such as shoring, sloping, or a trench box before entry.
 
-### 488: Sludge handling and tertiary treatment (medium)
+### 489: Biological hazard (medium)
 
-Why test biosolids before land application?
+Why do operators wash hands and avoid touching the face when working around raw wastewater?
 
-- **A.** To color the cake
-- **B.** To bill the hauler
-- **C.** To raise the effluent pressure in that setting for the system
-- **D.** To confirm they meet pollutant and pathogen requirements
+- **A.** Raw wastewater is sterile after the bar screen
+- **B.** Hand washing raises the plant's rated capacity
+- **C.** The pathogens are removed fully at the bar screen
+- **D.** Raw wastewater carries illness-causing pathogens
 
-**Answer: D. To confirm they meet pollutant and pathogen requirements**
+**Answer: D. Raw wastewater carries illness-causing pathogens**
 
-Biosolids are tested for metals, pathogens and other limits to confirm they meet land-application rules.
+Raw wastewater contains pathogens; hygiene and protective equipment prevent exposure and illness.
 
-### 489: Sludge handling and tertiary treatment (medium)
+### 490: Hot work (hard)
 
-What does nutrient removal (nitrogen and phosphorus) protect against?
+Why is a hot-work permit and gas test required before welding near a digester or gas piping?
 
-- **A.** Grit in the effluent in that setting for the system at the site
-- **B.** Low influent flow
-- **C.** A warm outfall
-- **D.** Excess nutrients causing algae growth in receiving waters
+- **A.** Digester gas is flammable and can ignite
+- **B.** Welding cools the digester tank contents
+- **C.** The permit raises the digester gas output
+- **D.** Digester gas is inert when near an open flame
 
-**Answer: D. Excess nutrients causing algae growth in receiving waters**
+**Answer: A. Digester gas is flammable and can ignite**
 
-Removing N and P limits eutrophication (algal blooms and low oxygen) in receiving waters.
+Flammable digester gas can ignite or explode, so hot work near it requires atmospheric testing and a permit.
 
-### 490: Sludge handling and tertiary treatment (medium)
+### 491: Slip and fall (medium)
 
-Why monitor cake solids content after dewatering?
+Wet walkways around clarifiers are a common injury source. Which control best reduces slips there?
 
-- **A.** It indicates dewatering performance and disposal cost
-- **B.** It sets the chlorine dose in that setting for the system
-- **C.** It measures grit color
-- **D.** It bills the lab
+- **A.** Running the pumps faster to dry the deck
+- **B.** Slip-resistant surfaces and good housekeeping
+- **C.** Removing the handrails for easier deck access
+- **D.** Spraying extra water to rinse down the deck
 
-**Answer: A. It indicates dewatering performance and disposal cost**
+**Answer: B. Slip-resistant surfaces and good housekeeping**
 
-Higher cake solids mean less water hauled and better dewatering, affecting cost and handling.
+Slip-resistant surfaces, drainage, and housekeeping cut the slip hazard on wet process decks.
 
-### 491: Sludge handling and tertiary treatment (medium)
+### 492: Heat illness (medium)
 
-What is a benefit of beneficial reuse of biosolids?
+Cal/OSHA requires a heat-illness plan for outdoor work on hot days. What is a core element of that protection?
 
-- **A.** Adding chlorine to water
-- **B.** Recycling nutrients and organic matter to soils
-- **C.** Raising the effluent pressure in that setting for the system
-- **D.** Coloring soil
+- **A.** Longer shifts to finish the work before noon
+- **B.** Skipping breaks to limit the sun exposure
+- **C.** Shade, water, and rest breaks for the workers
+- **D.** Heavier clothing worn to block out the sun
 
-**Answer: B. Recycling nutrients and organic matter to soils**
+**Answer: C. Shade, water, and rest breaks for the workers**
 
-Properly treated biosolids return nutrients and organic matter to soils as a beneficial reuse.
+Heat-illness prevention centers on access to water, shade, and rest, plus training and acclimatization.
 
-### 492: Sludge handling and tertiary treatment (medium)
+### 493: Chemical compatibility (hard)
 
-What is membrane filtration used for in advanced treatment?
+Why are sodium hypochlorite and acids stored apart with separate containment?
 
-- **A.** Adding grit to water
-- **B.** Coloring effluent
-- **C.** Removing fine particles and some pathogens
-- **D.** Raising the sewer rate in that setting for the system
+- **A.** Mixing them can release toxic chlorine gas
+- **B.** They must be combined just before feeding
+- **C.** Mixing them lowers the chlorine feed strength
+- **D.** They react together to form harmless salt
 
-**Answer: C. Removing fine particles and some pathogens**
+**Answer: A. Mixing them can release toxic chlorine gas**
 
-Membranes (MF/UF/RO) remove fine solids, pathogens and, for RO, dissolved constituents in advanced treatment.
+Acids mixed with hypochlorite release toxic chlorine gas, so the chemicals are stored and contained separately.
 
-### 493: Sludge handling and tertiary treatment (medium)
+### 494: Fall protection (medium)
 
-Why control the feed rate to a dewatering unit?
+An operator must work at the open top of a tall digester. Which protection addresses the fall hazard?
 
-- **A.** Overloading reduces cake dryness and solids capture
-- **B.** It colors the cake
-- **C.** It sets the chlorine dose in that setting for the system
-- **D.** It adds grit
+- **A.** A warning sign posted at the tank base
+- **B.** Guardrails or a personal fall-arrest system
+- **C.** A spotter standing down on the ground
+- **D.** A faster task to limit the exposure time
 
-**Answer: A. Overloading reduces cake dryness and solids capture**
+**Answer: B. Guardrails or a personal fall-arrest system**
 
-Feeding beyond capacity lowers capture and cake dryness, so feed and polymer are balanced to the unit.
+Guardrails or a fall-arrest system protect a worker at an unprotected edge or height; signs alone do not.
 
-### 494: Process control (medium)
+### 495: Emergency eyewash (medium)
 
-What is the main idea of process control at a plant?
+Why is a plumbed eyewash and safety shower placed near chemical feed areas?
 
-- **A.** Raising the effluent pressure in that setting for the system at the site
-- **B.** Adjusting operation to keep treatment stable and in compliance
-- **C.** Coloring the water
-- **D.** Billing the customers
+- **A.** To mix the two chemicals before their use
+- **B.** To raise the chemical feed line pressure
+- **C.** To flush a chemical splash from eyes or skin
+- **D.** To cool the chemical storage tanks down
 
-**Answer: B. Adjusting operation to keep treatment stable and in compliance**
+**Answer: C. To flush a chemical splash from eyes or skin**
 
-Process control uses monitoring and adjustments (wasting, aeration, chemicals) to keep treatment stable.
+Immediate flushing with an eyewash or shower limits injury from a chemical splash to the eyes or skin.
 
-### 495: Process control (medium)
+### 496: Pond algae DO (medium)
 
-How does an operator typically respond to rising SVI from bulking?
+A facultative pond's dissolved oxygen is high by afternoon and low before dawn. What drives this daily swing?
 
-- **A.** Color the sludge
-- **B.** Immediately raise the effluent pressure in that setting for the system
-- **C.** Investigate causes and adjust aeration, wasting or nutrients
-- **D.** Stop all sampling
+- **A.** The influent flow being shut off at night
+- **B.** A changing chlorine feed rate through the day
+- **C.** Grit settling out faster in the darkness
+- **D.** Algal photosynthesis by day and respiration at night
 
-**Answer: C. Investigate causes and adjust aeration, wasting or nutrients**
+**Answer: D. Algal photosynthesis by day and respiration at night**
 
-Operators address bulking by checking DO, F/M, nutrients and septicity and adjusting the process.
+Algae add oxygen by photosynthesis in daylight and consume it at night, so pond DO rises by day and falls before dawn.
 
-### 496: Process control (hard)
+### 497: Pond odor (hard)
 
-Why control sludge age (MCRT/SRT)?
+A facultative pond turns gray and smells of sulfide after a heavy organic load. What has happened?
 
-- **A.** It measures grit
-- **B.** It sets the chlorine dose in that setting for the system
-- **C.** It colors sludge
-- **D.** It governs the type and performance of the biomass
+- **A.** The pond lost almost all of its influent flow
+- **B.** The pond received too much direct sunlight
+- **C.** The pond cooled below the algae growth range
+- **D.** The pond overloaded and has gone anaerobic
 
-**Answer: D. It governs the type and performance of the biomass**
+**Answer: D. The pond overloaded and has gone anaerobic**
 
-Sludge age controls which organisms dominate (for example nitrifiers) and overall process performance.
+An organic overload can drive a pond anaerobic, producing sulfide odors; reducing load or adding aeration helps recover.
 
-### 497: Process control (medium)
+### 498: Pond series (medium)
 
-What is a reason to increase aeration?
+Why are stabilization ponds often operated in series rather than all in parallel?
 
-- **A.** A warmer basin
-- **B.** Excellent, stable DO
-- **C.** A drop in influent BOD in that setting
-- **D.** Low dissolved oxygen in the basin
+- **A.** To raise the influent strength going downstream
+- **B.** To shorten the total system detention time
+- **C.** To stage the treatment and polish the flow
+- **D.** To skip the final disinfection step
 
-**Answer: D. Low dissolved oxygen in the basin**
+**Answer: C. To stage the treatment and polish the flow**
 
-When DO falls below target, aeration is increased so aerobic organisms stay active.
+Ponds in series treat the flow in stages, with later ponds polishing the water for better effluent quality.
 
-### 498: Process control (medium)
+### 499: Pond short-circuit (medium)
 
-Why make process changes gradually?
+Wind pushes pond flow straight from inlet to outlet along one path. How does this short-circuiting affect treatment?
 
-- **A.** Fast swings help the most in that setting for the system at the site
-- **B.** It sets the chlorine dose
-- **C.** Biological systems respond slowly and large swings cause upsets
-- **D.** It colors the data
+- **A.** It removes the need for an earthen liner
+- **B.** It cuts the effective detention and treatment
+- **C.** It improves the pond's algae growth rate
+- **D.** It raises the pond's effective detention time
 
-**Answer: C. Biological systems respond slowly and large swings cause upsets**
+**Answer: B. It cuts the effective detention and treatment**
 
-Microbial populations adjust over days, so gradual changes avoid upsetting the process.
+Short-circuiting lets water bypass much of the pond, cutting real detention time and lowering treatment.
 
-### 499: Process control (medium)
+### 500: Pond levees (medium)
 
-What does a mass balance help an operator do?
+Why does an operator inspect and maintain the earthen levees around a stabilization pond?
 
-- **A.** Color the chart
-- **B.** Track solids or flow entering and leaving a process
-- **C.** Bill the user
-- **D.** Raise the effluent pressure in that setting for the system
+- **A.** To prevent erosion, burrows, and a breach
+- **B.** To shorten the pond's overall detention time
+- **C.** To add dissolved oxygen into the pond water
+- **D.** To raise the pond's algae content for treatment
 
-**Answer: B. Track solids or flow entering and leaving a process**
+**Answer: A. To prevent erosion, burrows, and a breach**
 
-A mass balance accounts for inputs and outputs (solids, flow) to find losses and guide control.
+Levee inspection catches erosion, rodent burrows, and seepage before they threaten a breach or failure.
 
-### 500: Process control (medium)
+### 501: Pond loading (medium)
 
-Why monitor return and waste sludge rates together with MLSS?
+What does the organic loading rate on a stabilization pond describe to the operator?
 
-- **A.** They jointly control the basin biomass inventory
-- **B.** They measure grit
-- **C.** They color sludge
-- **D.** They set the chlorine dose in that setting for the system
+- **A.** The chlorine demand of the pond effluent
+- **B.** The depth of the water held in the pond
+- **C.** The number of ponds operated in the series
+- **D.** BOD applied per unit of pond surface area
 
-**Answer: A. They jointly control the basin biomass inventory**
+**Answer: D. BOD applied per unit of pond surface area**
 
-RAS, WAS and MLSS together determine the biomass kept in the system for stable treatment.
+Organic loading expresses BOD applied per unit area; staying within the design rate keeps the pond aerobic and effective.
 
-### 501: Process control (medium)
+### 502: Pond DO monitoring (medium)
 
-What is a common cause of solids washing over the clarifier weir?
+When should an operator sample a facultative pond to catch its lowest dissolved oxygen of the day?
 
-- **A.** Low influent flow in that setting for the system at the site during the work
-- **B.** Perfect settling
-- **C.** A warm tank
-- **D.** A rising sludge blanket from a hydraulic or settling problem
+- **A.** In the early morning before sunrise
+- **B.** During the warmest hour of afternoon
+- **C.** At midday under the full direct sun
+- **D.** Right after the daily influent peak
 
-**Answer: D. A rising sludge blanket from a hydraulic or settling problem**
+**Answer: A. In the early morning before sunrise**
 
-A rising blanket (from overload, bulking or low RAS) can carry solids over the weir into the effluent.
+Dissolved oxygen bottoms out before dawn after a night of respiration without photosynthesis, so early morning catches the low.
 
-### 502: Process control (hard)
+### 503: Filter ponding (medium)
 
-Why keep adequate alkalinity when nitrifying?
+A trickling filter develops ponding on the media surface with water standing in spots. What is the usual cause?
 
-- **A.** Nitrification consumes alkalinity and can drop pH
-- **B.** Alkalinity removes grit
-- **C.** Nitrification adds alkalinity in that setting for the system
-- **D.** Alkalinity sets the color
+- **A.** The influent has become far too dilute
+- **B.** The media is clogging with excess biomass
+- **C.** The recirculation pump has been shut off
+- **D.** The distributor arm is spinning far too fast
 
-**Answer: A. Nitrification consumes alkalinity and can drop pH**
+**Answer: B. The media is clogging with excess biomass**
 
-Because nitrification consumes alkalinity, operators maintain enough buffer to hold pH for the nitrifiers.
+Ponding means the media voids are clogging with heavy biological growth; flushing or increased flow can clear it.
 
-### 503: Process control (medium)
+### 504: Recirculation purpose (medium)
 
-What does controlling F/M and sludge age help prevent?
+Why does an operator recirculate effluent back over a trickling filter?
 
-- **A.** A colorful effluent
-- **B.** Bulking and poor effluent quality
-- **C.** A warmer basin
-- **D.** Grit in the influent in that setting
+- **A.** To raise the influent organic strength applied
+- **B.** To lower the media surface temperature sharply
+- **C.** To wet the media and dilute strong influent
+- **D.** To skip the downstream secondary clarifier
 
-**Answer: B. Bulking and poor effluent quality**
+**Answer: C. To wet the media and dilute strong influent**
 
-Keeping F/M and sludge age in range supports good floc, settling and effluent quality.
+Recirculation keeps the media wet, evens the hydraulic load, and dilutes strong influent, improving filter performance.
 
-### 504: Process control (medium)
+### 505: Distributor arm (medium)
 
-Why compare lab results against operating targets each day?
+A trickling filter's rotary distributor arm has stopped turning. How does this affect treatment?
 
-- **A.** To raise the effluent pressure in that setting for the system
-- **B.** To color data
-- **C.** To catch drift and adjust before limits are exceeded
-- **D.** To bill the lab
+- **A.** Flow no longer wets the media evenly
+- **B.** The clarifier blanket depth drops quickly
+- **C.** The media warms up and treats much faster
+- **D.** The recirculation rate increases on its own
 
-**Answer: C. To catch drift and adjust before limits are exceeded**
+**Answer: A. Flow no longer wets the media evenly**
 
-Daily comparison of results to targets catches trends early so adjustments prevent violations.
+A stalled distributor leaves part of the media dry and overloads the rest, cutting treatment until it is cleared.
 
-### 505: Process control (medium)
+### 506: Filter flies (medium)
 
-What is one goal of nutrient process control?
+A trickling filter produces swarms of filter flies in warm weather. Which operating change discourages them?
 
-- **A.** Meet nitrogen or phosphorus limits reliably
-- **B.** Color the water
-- **C.** Add grit to the effluent in that setting for the system
-- **D.** Raise the sewer rate
+- **A.** Lower the recirculation flow rate down to zero
+- **B.** Increase recirculation or flood the filter at times
+- **C.** Reduce the wetting of the media surface area
+- **D.** Shut off the distributor arm through the night
 
-**Answer: A. Meet nitrogen or phosphorus limits reliably**
+**Answer: B. Increase recirculation or flood the filter at times**
 
-Nutrient control (aeration zones, chemical addition, sludge age) keeps N and P within permit limits.
+Keeping the media continuously wet, or periodic flooding, breaks the fly breeding cycle on exposed media.
 
-### 506: Trickling filters (medium)
+### 507: Sloughing (medium)
 
-What grows on trickling filter media?
+Thick biomass periodically sloughs off a trickling filter and reaches the clarifier. How should an operator plan for sloughing?
 
-- **A.** Paint
-- **B.** A biological slime (biofilm) that treats the wastewater
-- **C.** A layer of grit
-- **D.** A chlorine residual in that setting for the system at the site
+- **A.** Treat it as a clear sign of filter failure
+- **B.** Stop the recirculation flow to prevent it
+- **C.** Expect it and manage the clarifier solids pulse
+- **D.** Chlorinate the filter media to stop it
 
-**Answer: B. A biological slime (biofilm) that treats the wastewater**
+**Answer: C. Expect it and manage the clarifier solids pulse**
 
-A fixed biofilm grows on the media and removes organics as wastewater trickles over it.
+Sloughing is a normal shedding of excess growth; the operator manages the solids pulse at the downstream clarifier.
 
-### 507: Trickling filters (medium)
+### 508: Media type (easy)
 
-What does the rotating distributor on a trickling filter do?
+What is the main purpose of the media in a trickling filter?
 
-- **A.** Remove grit
-- **B.** Disinfect the effluent in that setting for the system
-- **C.** Spread wastewater evenly over the media
-- **D.** Color the media
+- **A.** To filter the grit out of the applied flow
+- **B.** To store a chlorine dose for disinfection
+- **C.** To settle the solids out by gravity
+- **D.** To provide surface for a biological film
 
-**Answer: C. Spread wastewater evenly over the media**
+**Answer: D. To provide surface for a biological film**
 
-The distributor applies flow evenly across the media surface for uniform treatment.
+Trickling filter media provide a large surface where a biofilm grows and treats the wastewater passing over it.
 
-### 508: Trickling filters (medium)
+### 509: Cold weather filter (medium)
 
-What is sloughing in a trickling filter?
+Trickling filter performance falls in cold weather. Why does low temperature reduce the filter's treatment?
 
-- **A.** Grit settling at the base in that setting
-- **B.** Chlorine loss
-- **C.** Media coloring
-- **D.** Periodic shedding of excess biofilm
+- **A.** Cold slows the biofilm's microbial activity
+- **B.** Cold increases the applied recirculation rate
+- **C.** Cold adds oxygen the microbes are unable to use
+- **D.** Cold raises the media's effective surface area
 
-**Answer: D. Periodic shedding of excess biofilm**
+**Answer: A. Cold slows the biofilm's microbial activity**
 
-As biofilm thickens, pieces slough off and are carried to the clarifier for removal.
+Microbial activity in the biofilm slows as temperature drops, reducing the organic removal across the filter.
 
-### 509: Trickling filters (medium)
+### 510: Filter vs activated sludge (medium)
 
-Why is recirculation used on trickling filters?
+How does a trickling filter differ fundamentally from the activated sludge process?
 
-- **A.** To dilute strong influent and keep the media wet
-- **B.** To add grit
-- **C.** To color the flow
-- **D.** To raise the effluent chlorine in that setting for the system
+- **A.** Biomass stays suspended and is returned
+- **B.** Air is forced through diffusers at the base
+- **C.** Biomass grows attached on the fixed media
+- **D.** Solids are held in and are not removed
 
-**Answer: A. To dilute strong influent and keep the media wet**
+**Answer: C. Biomass grows attached on the fixed media**
 
-Recirculating effluent dilutes high-strength flow, improves wetting and can boost removal.
+A trickling filter is a fixed-film process with attached growth, unlike the suspended-growth activated sludge process.
 
-### 510: Trickling filters (medium)
+### 511: Hindered settling (medium)
 
-What causes ponding on a trickling filter?
+A clarifier core sample shows a thick blanket that compacts slowly and a cloudy zone above it. Which control change most directly thins the blanket?
 
-- **A.** Too little biofilm
-- **B.** A drop in influent flow in that setting for the system at the site
-- **C.** Clogging of the media surface by excess growth or debris
-- **D.** A warm filter
+- **A.** Add a coagulant at the clarifier center well
+- **B.** Increase wasting to lower the solids inventory
+- **C.** Increase return to thicken the blanket further
+- **D.** Raise the basin air to oxidize the stored solids
 
-**Answer: C. Clogging of the media surface by excess growth or debris**
+**Answer: B. Increase wasting to lower the solids inventory**
 
-Ponding is standing water from media clogging by heavy growth or solids, reducing performance.
+Lowering the solids inventory by wasting reduces the blanket depth when the clarifier is near its solids capacity.
 
-### 511: Trickling filters (medium)
+### 512: Nutrient balance (hard)
 
-Why provide ventilation through trickling filter media?
+An industrial-dominated activated sludge plant develops poor floc and filaments despite good DO. Which deficiency should the operator check?
 
-- **A.** To color media
-- **B.** To supply oxygen for the aerobic biofilm
-- **C.** To raise the effluent pressure in that setting
-- **D.** To add grit
+- **A.** An excess of nitrogen in the plant influent
+- **B.** A shortage of dissolved oxygen in the basin
+- **C.** An excess of return activated sludge flow
+- **D.** A shortage of nitrogen or phosphorus nutrients
 
-**Answer: B. To supply oxygen for the aerobic biofilm**
+**Answer: D. A shortage of nitrogen or phosphorus nutrients**
 
-Natural or forced airflow keeps the biofilm aerobic so it treats the wastewater effectively.
+Microbes need a balanced carbon, nitrogen, and phosphorus supply; a nutrient shortage can cause poor floc and filament growth.
 
-### 512: Trickling filters (medium)
+### 513: Startup seeding (medium)
 
-What follows a trickling filter in the treatment train?
+A new activated sludge basin is being started. Why does an operator seed it with sludge from a running plant?
 
-- **A.** A bar screen
-- **B.** A grit chamber in that setting for the system
-- **C.** A paint booth
-- **D.** A clarifier to settle sloughed solids
+- **A.** To supply an established microbial population
+- **B.** To add a chlorine dose for early control
+- **C.** To thicken up the first day's raw influent
+- **D.** To raise the starting temperature of the basin
 
-**Answer: D. A clarifier to settle sloughed solids**
+**Answer: A. To supply an established microbial population**
 
-A secondary clarifier settles the sloughed biofilm so the effluent is clarified before discharge.
+Seed sludge brings a working biomass, shortening the time to build an effective population at startup.
 
-### 513: Trickling filters (medium)
+### 514: Clarifier solids loading (hard)
 
-What is a filter fly (Psychoda) problem associated with?
+An operator must decide whether a clarifier can handle more mixed liquor solids. Which two factors set its solids-handling capacity?
 
-- **A.** Nuisance insects breeding in the media
-- **B.** A warm clarifier
-- **C.** Lower influent flow in that setting for the system
-- **D.** Better treatment
+- **A.** The digester gas rate and the current sludge age
+- **B.** The chlorine dose and the disinfection contact time
+- **C.** The influent pH and the raw water temperature
+- **D.** The surface area and the solids settling rate
 
-**Answer: A. Nuisance insects breeding in the media**
+**Answer: D. The surface area and the solids settling rate**
 
-Filter flies can breed in trickling filter media; flushing and controls manage the nuisance.
+A clarifier's solids capacity depends on its area and how well the solids settle and thicken, not on chemical dosing.
 
-### 514: Trickling filters (medium)
+### 515: Return ratio (medium)
 
-What does organic loading on a trickling filter describe?
+Why does an operator express return activated sludge as a percentage of the influent flow?
 
-- **A.** The media color
-- **B.** The grit mass
-- **C.** The chlorine dose in that setting
-- **D.** BOD applied per volume of media
+- **A.** To report the final effluent turbidity value
+- **B.** To size the anaerobic digester volume needed
+- **C.** To track the return relative to the plant flow
+- **D.** To set the chlorine feed rate at the outfall
 
-**Answer: D. BOD applied per volume of media**
+**Answer: C. To track the return relative to the plant flow**
 
-Organic loading (lb BOD per 1,000 cu ft per day) helps set expected performance and recirculation.
+Stating RAS as a percent of influent lets the operator match return pumping to the changing flow and solids load.
 
-### 515: Trickling filters (medium)
+### 516: Chlorine demand effluent (medium)
 
-Why keep the distributor arms and orifices clean?
+A well-treated effluent takes much less chlorine to reach a target residual than a poorly treated one. Why?
 
-- **A.** They color media
-- **B.** They add grit
-- **C.** Clogged orifices cause uneven distribution and poor treatment
-- **D.** They set the chlorine dose in that setting for the system at the site
+- **A.** A cleaner effluent needs a longer contact time
+- **B.** A cleaner effluent exerts a lower chlorine demand
+- **C.** A cleaner effluent raises the chlorine demand
+- **D.** A cleaner effluent carries far more ammonia
 
-**Answer: C. Clogged orifices cause uneven distribution and poor treatment**
+**Answer: B. A cleaner effluent exerts a lower chlorine demand**
 
-Clean orifices keep flow even across the media; clogging causes dry spots and poor removal.
+Organics and ammonia consume chlorine, so a cleaner effluent has a lower demand and reaches the residual with less chlorine.
 
-### 516: Stabilization ponds (medium)
+### 517: Coliform resample (medium)
 
-How do stabilization (oxidation) ponds treat wastewater?
+A single effluent coliform result exceeds the usual range while all process readings look normal. What is the best first step?
 
-- **A.** By adding grit
-- **B.** With bacteria and algae in a long detention basin
-- **C.** By high-pressure filtration in that setting for the system
-- **D.** By rapid chlorination only
+- **A.** Shut the whole plant down for the rest of the day
+- **B.** Report a permit violation at once without review
+- **C.** Double the chlorine disinfection dose right away
+- **D.** Resample and rerun before concluding a problem
 
-**Answer: B. With bacteria and algae in a long detention basin**
+**Answer: D. Resample and rerun before concluding a problem**
 
-Ponds rely on bacteria and algae over long detention to break down organics, driven by sunlight and oxygen.
+One off coliform result with normal process data is often a sampling or lab error; confirm by resampling before acting.
 
-### 517: Stabilization ponds (medium)
+### 518: Grit disposal (easy)
 
-What role does algae play in a facultative pond?
+How is grit removed from an aerated grit chamber typically handled?
 
-- **A.** It colors the pond
-- **B.** It removes grit
-- **C.** It disinfects the effluent in that setting
-- **D.** It produces oxygen used by bacteria
+- **A.** Washed, dewatered, and hauled to a landfill
+- **B.** Digested together with the raw primary sludge
+- **C.** Discharged along with the final plant effluent
+- **D.** Returned to the aeration basin as added feed
 
-**Answer: D. It produces oxygen used by bacteria**
+**Answer: A. Washed, dewatered, and hauled to a landfill**
 
-Algae photosynthesize and supply oxygen that aerobic bacteria use to degrade organic matter.
+Grit is washed to strip organics, dewatered, and hauled to a landfill, protecting downstream units from its abrasive load.
 
-### 518: Stabilization ponds (medium)
+### 519: Influent flow spike (medium)
 
-What is a facultative pond?
+A sudden flow spike hits the headworks at night with no rain. What should the operator suspect first?
 
-- **A.** A pond aerobic on top and anaerobic at the bottom
-- **B.** A grit chamber
-- **C.** A chlorine contact tank
-- **D.** A fully pressurized tank in that setting for the system
+- **A.** A rise in the digester gas holder pressure
+- **B.** A drop in the plant's influent pump speed
+- **C.** An inflow source such as a line flush or break
+- **D.** A loss of chlorine residual at the outfall
 
-**Answer: A. A pond aerobic on top and anaerobic at the bottom**
+**Answer: C. An inflow source such as a line flush or break**
 
-Facultative ponds have an aerobic upper layer and an anaerobic lower layer, with a facultative zone between.
+A dry-weather flow spike points to an inflow event such as a hydrant or main flush, a tank drain, or a line break.
 
-### 519: Stabilization ponds (medium)
+### 520: Thickener overflow (medium)
 
-Why is detention time in ponds relatively long?
+A gravity thickener's overflow turns cloudy with escaping solids. Which condition commonly causes this?
 
-- **A.** To raise the effluent pressure in that setting
-- **B.** Fast flow improves treatment
-- **C.** Natural biological treatment works slowly
-- **D.** To color the water
+- **A.** Adding excess polymer into the overflow weir
+- **B.** Overloading the thickener with too much solids
+- **C.** Feeding the thickener far too little solids
+- **D.** Running the gravity thickener much too cold
 
-**Answer: C. Natural biological treatment works slowly**
+**Answer: B. Overloading the thickener with too much solids**
 
-Ponds depend on slow natural processes, so they use long detention (days to weeks) for treatment.
+Overloading a gravity thickener lifts the blanket so solids escape in the overflow; reducing feed or wasting from it helps.
 
-### 520: Stabilization ponds (medium)
+### 521: Digested sludge quality (medium)
 
-What can cause odor from a stabilization pond?
+How can an operator tell at a glance that anaerobic digestion is producing a well-stabilized sludge?
 
-- **A.** A cold pond
-- **B.** Overloading or anaerobic conditions near the surface
-- **C.** Excellent aeration
-- **D.** A drop in influent flow in that setting for the system
+- **A.** It is bright and smells of fresh sewage
+- **B.** It is dark with an earthy, tarry odor
+- **C.** It is foamy and smells strongly of ammonia
+- **D.** It is light gray with a sharp, acid odor
 
-**Answer: B. Overloading or anaerobic conditions near the surface**
+**Answer: B. It is dark with an earthy, tarry odor**
 
-Organic overload or upset can turn ponds septic, producing odors from anaerobic activity.
+Well-digested sludge is dark with a mild tarry, earthy odor; a sharp acid odor suggests a souring, unstable digester.
 
-### 521: Stabilization ponds (medium)
+### 522: Removal efficiency reading (medium)
 
-Why control weeds and vegetation around ponds?
+A plant reports 95 percent BOD removal one month and 78 percent the next, with steady influent. What does the drop signal?
 
-- **A.** They raise the pressure in that setting for the system
-- **B.** They harbor pests and can impede flow and access
-- **C.** They color the water
-- **D.** They improve treatment
+- **A.** A decline in performance to investigate
+- **B.** An improvement in the plant's treatment
+- **C.** A change only in the influent strength
+- **D.** A normal expected month-to-month swing
 
-**Answer: B. They harbor pests and can impede flow and access**
+**Answer: A. A decline in performance to investigate**
 
-Vegetation can shelter mosquitoes and burrowing animals and block flow, so it is controlled.
+A large removal-efficiency drop with steady influent points to a real performance problem the operator should investigate.
 
-### 522: Stabilization ponds (medium)
+### 523: Operator decision authority (medium)
 
-What is a benefit of ponds for small communities?
+During a night upset, the shift operator sees a developing permit risk. What does being in responsible charge mean here?
 
-- **A.** Lower operating complexity and cost
-- **B.** Faster treatment than any process in that setting
-- **C.** No land needed
-- **D.** Higher chlorine residual
+- **A.** The operator must wait for a daytime plant manager
+- **B.** The operator records the event and takes no action
+- **C.** The operator defers the decision to the pump vendor
+- **D.** The operator can direct corrective action at once
 
-**Answer: A. Lower operating complexity and cost**
+**Answer: D. The operator can direct corrective action at once**
 
-Ponds are simple and low-cost to operate, suiting small systems with available land.
+An operator in responsible charge has the authority and duty to direct corrective action promptly to protect compliance.
 
-### 523: Stabilization ponds (medium)
+### 524: Hydraulic loading (medium)
 
-How can effluent algae affect pond discharge quality?
+What does the hydraulic loading rate on a trickling filter describe to the operator?
 
-- **A.** It removes grit
-- **B.** It lowers influent flow in that setting
-- **C.** It warms the water
-- **D.** It can raise effluent TSS and BOD
+- **A.** The chlorine demand of the filtered effluent
+- **B.** The organic strength of the applied influent
+- **C.** Flow applied per unit of filter surface
+- **D.** The depth of the packed media bed
 
-**Answer: D. It can raise effluent TSS and BOD**
+**Answer: C. Flow applied per unit of filter surface**
 
-Algae carried in the effluent can raise measured TSS and BOD, sometimes needing a polishing step.
+Hydraulic loading is the flow applied per unit of filter surface area, a key design and operating parameter.
 
-### 524: Stabilization ponds (medium)
+### 525: Two-stage filters (medium)
 
-What does freeboard on a pond berm provide?
+Why might a plant operate trickling filters in two stages in series?
 
-- **A.** Grit removal
-- **B.** A higher chlorine dose in that setting for the system at the site
-- **C.** Capacity to prevent overtopping during peak conditions
-- **D.** A pond color
+- **A.** To raise the influent strength going downstream
+- **B.** To skip the downstream secondary clarifier
+- **C.** To shorten the total treatment contact time
+- **D.** To get more organic removal than one stage
 
-**Answer: C. Capacity to prevent overtopping during peak conditions**
+**Answer: D. To get more organic removal than one stage**
 
-Freeboard is the margin between water surface and berm top, guarding against overtopping.
-
-### 525: Stabilization ponds (medium)
-
-Why monitor dissolved oxygen and pH in ponds?
-
-- **A.** They set the sewer rate in that setting for the system at the site
-- **B.** They color the water
-- **C.** They measure grit
-- **D.** They show how well the biological treatment is working
-
-**Answer: D. They show how well the biological treatment is working**
-
-DO and pH reflect photosynthesis and biological activity, indicating pond health and performance.
+Two filters in series remove more organic matter than a single stage, improving the overall effluent quality.
 
 ### 526: Sampling and wastewater analysis calculations (medium)
 
@@ -8779,977 +8779,977 @@ A channel carries 3.0 cubic feet per second through a flow area of 2.5 square fe
 
 Velocity (ft/sec) = flow (cfs) ÷ cross-sectional area (sq ft). Substitute the stated values: 3.0  ÷  2.5 = 1.2 ft/sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 676: Activated sludge calculations (medium)
+### 676: F/M ratio (medium)
 
-An aeration basin receives 2 MGD at BOD5 of 160 mg/L. It holds 0.8 MG at 2200 mg/L MLVSS. What is the F/M ratio?
+An aeration basin holds 0.6 MG with an MLVSS of 2,100 mg/L. Influent is 1.5 MGD carrying 160 mg/L BOD. What is the food-to-microorganism ratio, in lb BOD per lb MLVSS per day?
 
-- **A.** 0.273 lb BOD5/lb MLVSS/day
-- **B.** 0.145 lb BOD5/lb MLVSS/day
-- **C.** 0.182 lb BOD5/lb MLVSS/day
-- **D.** 0.218 lb BOD5/lb MLVSS/day
+- **A.** 0.24 lb/lb/day
+- **B.** 0.38 lb/lb/day
+- **C.** 0.19 lb/lb/day
+- **D.** 0.11 lb/lb/day
 
-**Answer: C. 0.182 lb BOD5/lb MLVSS/day**
+**Answer: C. 0.19 lb/lb/day**
 
-F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34). Substitute the stated values: (2 × 160 × 8.34) ÷ (2200 × 0.8 × 8.34) = 0.182 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+F/M = (flow x influent BOD) / (basin volume x MLVSS). Substitute the stated values: (1.5 × 160) ÷ (0.6 × 2100) = 0.19 lb/lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 677: Activated sludge calculations (medium)
+### 677: MCRT (hard)
 
-An aeration basin receives 3 MGD at BOD5 of 200 mg/L. It holds 1.1 MG at 2600 mg/L MLVSS. What is the F/M ratio?
+A system holds 2,800 mg/L MLSS in 1.2 MG. It wastes 0.03 MGD at 6,000 mg/L and loses 2.0 MGD of effluent at 15 mg/L TSS. What is the mean cell residence time, in days?
 
-- **A.** 0.252 lb BOD5/lb MLVSS/day
-- **B.** 0.315 lb BOD5/lb MLVSS/day
-- **C.** 0.168 lb BOD5/lb MLVSS/day
-- **D.** 0.210 lb BOD5/lb MLVSS/day
+- **A.** 11.2 days
+- **B.** 8.4 days
+- **C.** 20.0 days
+- **D.** 16.0 days
 
-**Answer: D. 0.210 lb BOD5/lb MLVSS/day**
+**Answer: D. 16.0 days**
 
-F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34). Substitute the stated values: (3 × 200 × 8.34) ÷ (2600 × 1.1 × 8.34) = 0.210 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+MCRT = solids under aeration / solids leaving per day. Substitute the stated values: (2800 × 1.2) ÷ (0.03 × 6000+2.0 × 15) = 16.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 678: Activated sludge calculations (medium)
+### 678: SVI (medium)
 
-An aeration basin receives 1.5 MGD at BOD5 of 140 mg/L. It holds 0.6 MG at 2000 mg/L MLVSS. What is the F/M ratio?
+A settleability test gives 240 mL/L after 30 minutes and the MLSS is 2,600 mg/L. What is the sludge volume index, in mL/g?
 
-- **A.** 0.140 lb BOD5/lb MLVSS/day
-- **B.** 0.175 lb BOD5/lb MLVSS/day
-- **C.** 0.262 lb BOD5/lb MLVSS/day
-- **D.** 0.210 lb BOD5/lb MLVSS/day
+- **A.** 62.4 mL/g
+- **B.** 92.3 mL/g
+- **C.** 240.0 mL/g
+- **D.** 108.3 mL/g
 
-**Answer: B. 0.175 lb BOD5/lb MLVSS/day**
+**Answer: B. 92.3 mL/g**
 
-F/M = (BOD5 x flow x 8.34) / (MLVSS x volume x 8.34). Substitute the stated values: (1.5 × 140 × 8.34) ÷ (2000 × 0.6 × 8.34) = 0.175 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+SVI = (settled volume x 1000) / MLSS. Substitute the stated values: (240 × 1000) ÷ 2600 = 92.3 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 679: Activated sludge calculations (medium)
+### 679: Gould sludge age (hard)
 
-A 1-L mixed liquor sample settles to 280 mL in 30 minutes at 2600 mg/L MLSS. What is the SVI?
+An aeration basin holds 2,500 mg/L MLSS in 1.0 MG. Influent is 1.4 MGD at 220 mg/L TSS. What is the Gould sludge age, in days?
 
-- **A.** 161.5 mL/g
-- **B.** 129.2 mL/g
-- **C.** 107.7 mL/g
-- **D.** 86.2 mL/g
+- **A.** 2.5 days
+- **B.** 12.5 days
+- **C.** 8.1 days
+- **D.** 6.5 days
 
-**Answer: C. 107.7 mL/g**
+**Answer: C. 8.1 days**
 
-SVI = settled volume x 1000 / MLSS. Substitute the stated values: 280 × 1000 ÷ 2600 = 107.7 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Sludge age = solids under aeration / influent solids per day. Substitute the stated values: (2500 × 1.0) ÷ (220 × 1.4) = 8.1 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 680: Activated sludge calculations (medium)
+### 680: WAS mass (medium)
 
-A 1-L mixed liquor sample settles to 340 mL in 30 minutes at 3000 mg/L MLSS. What is the SVI?
+A plant wastes 0.04 MGD of sludge at 6,500 mg/L. Using 8.34, how many pounds of dry solids are wasted per day?
 
-- **A.** 113.3 mL/g
-- **B.** 136.0 mL/g
-- **C.** 170.0 mL/g
-- **D.** 90.7 mL/g
+- **A.** 2,168 lb/day
+- **B.** 260 lb/day
+- **C.** 2,600 lb/day
+- **D.** 1,688 lb/day
 
-**Answer: A. 113.3 mL/g**
+**Answer: A. 2,168 lb/day**
 
-SVI = settled volume x 1000 / MLSS. Substitute the stated values: 340 × 1000 ÷ 3000 = 113.3 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Solids = flow x concentration x 8.34. Substitute the stated values: 0.04 × 6500 × 8.34 = 2,168 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 681: Activated sludge calculations (medium)
+### 681: Oxygen uptake rate (medium)
 
-A 1-L mixed liquor sample settles to 220 mL in 30 minutes at 2400 mg/L MLSS. What is the SVI?
+Mixed liquor dissolved oxygen falls from 8.2 to 5.0 mg/L over 3 minutes in an uptake test. What is the oxygen uptake rate, in mg/L per hour?
 
-- **A.** 91.7 mL/g
-- **B.** 73.3 mL/g
-- **C.** 137.5 mL/g
-- **D.** 110.0 mL/g
+- **A.** 64 mg/L/hr
+- **B.** 3 mg/L/hr
+- **C.** 192 mg/L/hr
+- **D.** 32 mg/L/hr
 
-**Answer: A. 91.7 mL/g**
+**Answer: A. 64 mg/L/hr**
 
-SVI = settled volume x 1000 / MLSS. Substitute the stated values: 220 × 1000 ÷ 2400 = 91.7 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+OUR = (DO drop / time in minutes) x 60. Substitute the stated values: (8.2-5.0) ÷ 3 × 60 = 64 mg/L/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 682: Activated sludge calculations (medium)
+### 682: Aeration detention (medium)
 
-An operator wastes 0.05 MGD at 8000 mg/L suspended solids. How many pounds of dry solids are wasted per day?
+An aeration basin of 0.5 MG receives 2.0 MGD. What is the hydraulic detention time, in hours?
 
-- **A.** 2,669 lb/day
-- **B.** 4,003 lb/day
-- **C.** 3,336 lb/day
-- **D.** 5,004 lb/day
+- **A.** 12.0 hr
+- **B.** 4.0 hr
+- **C.** 6.0 hr
+- **D.** 0.3 hr
 
-**Answer: C. 3,336 lb/day**
+**Answer: C. 6.0 hr**
 
-Pounds per day = flow x concentration x 8.34. Substitute the stated values: 0.05 × 8000 × 8.34 = 3,336 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Detention = (volume / flow) x 24. Substitute the stated values: (0.5 ÷ 2.0) × 24 = 6.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 683: Activated sludge calculations (medium)
+### 683: MLSS inventory (medium)
 
-An operator wastes 0.038 MGD at 7500 mg/L suspended solids. How many pounds of dry solids are wasted per day?
+An aeration basin of 1.5 MG is held at 2,900 mg/L MLSS. Using 8.34, how many pounds of mixed liquor solids are under aeration?
 
-- **A.** 3,565 lb/day
-- **B.** 2,377 lb/day
-- **C.** 1,902 lb/day
-- **D.** 2,852 lb/day
+- **A.** 36,270 lb
+- **B.** 36,279 lb
+- **C.** 24,186 lb
+- **D.** 4,350 lb
 
-**Answer: B. 2,377 lb/day**
+**Answer: B. 36,279 lb**
 
-Pounds per day = flow x concentration x 8.34. Substitute the stated values: 0.038 × 7500 × 8.34 = 2,377 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Solids = volume x concentration x 8.34. Substitute the stated values: 1.5 × 2900 × 8.34 = 36,279 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 684: Activated sludge calculations (medium)
+### 684: Return ratio (medium)
 
-A system holds 1 MG at 3000 mg/L MLSS, wastes 0.06 MGD at 8200 mg/L, and discharges 2.5 MGD at 14 mg/L TSS. What is the MCRT using basin solids?
+A plant returns 0.9 MGD of sludge against an influent of 2.5 MGD. What is the return activated sludge rate, as a percent of influent?
 
-- **A.** 8.54 days
-- **B.** 6.83 days
-- **C.** 4.55 days
-- **D.** 5.69 days
+- **A.** 278 %
+- **B.** 28 %
+- **C.** 64 %
+- **D.** 36 %
 
-**Answer: D. 5.69 days**
+**Answer: D. 36 %**
 
-MCRT = basin solids / (waste solids + effluent solids) per day. Substitute the stated values: (1 × 3000 × 8.34) ÷ (0.06 × 8200 × 8.34+2.5 × 14 × 8.34) = 5.69 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+RAS percent = (return flow / influent flow) x 100. Substitute the stated values: (0.9 ÷ 2.5) × 100 = 36 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 685: Activated sludge calculations (medium)
+### 685: WAS rate for target (hard)
 
-A system holds 1.2 MG at 3200 mg/L MLSS, wastes 0.055 MGD at 8600 mg/L, and discharges 3 MGD at 12 mg/L TSS. What is the MCRT using basin solids?
+A system carries 9,600 lb of solids and must waste 480 lb/day to hold its sludge age. The waste sludge is 7,000 mg/L. Using 8.34, what waste flow is needed, in MGD?
 
-- **A.** 7.54 days
-- **B.** 9.05 days
-- **C.** 6.04 days
-- **D.** 11.32 days
+- **A.** 0.008 MGD
+- **B.** 0.068 MGD
+- **C.** 0.822 MGD
+- **D.** 0.004 MGD
 
-**Answer: A. 7.54 days**
+**Answer: A. 0.008 MGD**
 
-MCRT = basin solids / (waste solids + effluent solids) per day. Substitute the stated values: (1.2 × 3200 × 8.34) ÷ (0.055 × 8600 × 8.34+3 × 12 × 8.34) = 7.54 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Waste flow = pounds to waste / (concentration x 8.34). Substitute the stated values: 480 ÷ (7000 × 8.34) = 0.008 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 686: Activated sludge calculations (medium)
+### 686: BOD load (medium)
 
-An aeration basin holds 1.0 MG and receives 2.0 MGD. What is the hydraulic detention time in hours? Use volume (MG) / flow (MGD) x 24.
+An aeration basin receives 1.8 MGD at 175 mg/L BOD. Using 8.34, what is the applied BOD load, in pounds per day?
 
-- **A.** 9.6 hr
-- **B.** 14.4 hr
-- **C.** 12.0 hr
-- **D.** 18.0 hr
+- **A.** 1,459 lb/day
+- **B.** 315 lb/day
+- **C.** 2,627 lb/day
+- **D.** 2,628 lb/day
 
-**Answer: C. 12.0 hr**
+**Answer: C. 2,627 lb/day**
 
-Detention time = volume / flow x 24. Substitute the stated values: 1.0 ÷ 2.0 × 24 = 12.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Load = flow x concentration x 8.34. Substitute the stated values: 1.8 × 175 × 8.34 = 2,627 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 687: Activated sludge calculations (medium)
+### 687: Sludge volume ratio (easy)
 
-Mixed liquor is 3,000 mg/L MLSS and 2,400 mg/L MLVSS. What percent of the MLSS is volatile?
+A 1-liter settleometer shows a settled volume of 310 mL after 30 minutes. What percent of the liter is settled sludge?
 
-- **A.** 64 percent
-- **B.** 120 percent
-- **C.** 96 percent
-- **D.** 80 percent
+- **A.** 69 %
+- **B.** 3,100 %
+- **C.** 3 %
+- **D.** 31 %
 
-**Answer: D. 80 percent**
+**Answer: D. 31 %**
 
-Percent volatile = MLVSS / MLSS x 100. Substitute the stated values: 2400 ÷ 3000 × 100 = 80 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Percent = (settled volume / 1000) x 100. Substitute the stated values: (310 ÷ 1000) × 100 = 31 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 688: Activated sludge calculations (medium)
+### 688: Air requirement (hard)
 
-Return sludge is 9,000 mg/L and MLSS is 3,000 mg/L with no wasting. What RAS flow balances a 3.0 MGD primary effluent clarifier? Use flow x MLSS / (RAS conc minus MLSS).
+A basin must transfer 1,450 lb of oxygen per day and the system delivers 1.8 lb oxygen per 1,000 cubic feet of air. How many thousand cubic feet of air are needed per day?
 
-- **A.** 2.25 MGD
-- **B.** 1.50 MGD
-- **C.** 1.80 MGD
-- **D.** 1.20 MGD
+- **A.** 1,448 1000 ft3/day
+- **B.** 806 1000 ft3/day
+- **C.** 805 1000 ft3/day
+- **D.** 2,610 1000 ft3/day
 
-**Answer: B. 1.50 MGD**
+**Answer: B. 806 1000 ft3/day**
 
-RAS = flow x MLSS / (RAS concentration - MLSS). Substitute the stated values: 3.0 × 3000 ÷ (9000-3000) = 1.50 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Air = oxygen required / transfer per unit air. Substitute the stated values: 1450 ÷ 1.8 = 806 1000 ft3/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 689: Activated sludge calculations (medium)
+### 689: MLVSS from MLSS (medium)
 
-An aeration basin is 1.1 MG at 3,100 mg/L MLSS. How many pounds of solids are under aeration? Use MG x mg/L x 8.34.
+An MLSS of 3,000 mg/L is 78 percent volatile. What is the MLVSS, in mg/L?
 
-- **A.** 42,659 lb
-- **B.** 34,127 lb
-- **C.** 28,439 lb
-- **D.** 22,752 lb
+- **A.** 234 mg/L
+- **B.** 2,220 mg/L
+- **C.** 2,340 mg/L
+- **D.** 3,846 mg/L
 
-**Answer: C. 28,439 lb**
+**Answer: C. 2,340 mg/L**
 
-Pounds = MG x mg/L x 8.34. Substitute the stated values: 1.1 × 3100 × 8.34 = 28,439 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+MLVSS = MLSS x volatile fraction. Substitute the stated values: 3000 × 0.78 = 2,340 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 690: Process control calculations (medium)
+### 690: Sludge age change (medium)
 
-Influent BOD is 180 mg/L and effluent BOD is 20 mg/L. What is the percent BOD removal?
+A plant holds 10,200 lb of solids and wastes 600 lb/day with 40 lb/day lost in the effluent. What is the sludge age, in days?
 
-- **A.** 106.7 percent
-- **B.** 133.3 percent
-- **C.** 71.1 percent
-- **D.** 88.9 percent
+- **A.** 17.0 days
+- **B.** 8.0 days
+- **C.** 25.5 days
+- **D.** 15.9 days
 
-**Answer: D. 88.9 percent**
+**Answer: D. 15.9 days**
 
-Percent removal = (in - out) / in x 100. Substitute the stated values: (180-20) ÷ 180 × 100 = 88.9 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Sludge age = solids in system / solids leaving per day. Substitute the stated values: 10200 ÷ (600+40) = 15.9 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 691: Process control calculations (medium)
+### 691: Clarifier surface loading (medium)
 
-Influent BOD is 220 mg/L and effluent BOD is 15 mg/L. What is the percent BOD removal?
+A secondary clarifier has 1,900 square feet of surface and receives 2.3 MGD. What is the surface overflow rate, in gallons per day per square foot?
 
-- **A.** 93.2 percent
-- **B.** 111.8 percent
-- **C.** 74.5 percent
-- **D.** 139.8 percent
+- **A.** 1,211 gpd/ft2
+- **B.** 826 gpd/ft2
+- **C.** 2,300 gpd/ft2
+- **D.** 605 gpd/ft2
 
-**Answer: A. 93.2 percent**
+**Answer: A. 1,211 gpd/ft2**
 
-Percent removal = (in - out) / in x 100. Substitute the stated values: (220-15) ÷ 220 × 100 = 93.2 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Overflow rate = flow in gallons per day / surface area. Substitute the stated values: 2300000 ÷ 1900 = 1,211 gpd/ft2. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 692: Process control calculations (medium)
+### 692: Primary removal percent (medium)
 
-Influent BOD is 160 mg/L and effluent BOD is 25 mg/L. What is the percent BOD removal?
+Raw influent BOD is 240 mg/L and the primary effluent BOD is 168 mg/L. What is the BOD removal across the primary, in percent?
 
-- **A.** 126.6 percent
-- **B.** 84.4 percent
-- **C.** 67.5 percent
-- **D.** 101.3 percent
+- **A.** 32 %
+- **B.** 30 %
+- **C.** 72 %
+- **D.** 70 %
 
-**Answer: B. 84.4 percent**
+**Answer: B. 30 %**
 
-Percent removal = (in - out) / in x 100. Substitute the stated values: (160-25) ÷ 160 × 100 = 84.4 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Removal = (in - out) / in x 100. Substitute the stated values: (240-168) ÷ 240 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 693: Process control calculations (medium)
+### 693: Detention time primary (medium)
 
-Influent TSS is 210 mg/L and effluent TSS is 18 mg/L. What is the percent TSS removal?
+A primary clarifier of 0.18 MG receives 1.9 MGD. What is the detention time, in hours?
 
-- **A.** 137.1 percent
-- **B.** 91.4 percent
-- **C.** 109.7 percent
-- **D.** 73.1 percent
+- **A.** 4.55 hr
+- **B.** 2.27 hr
+- **C.** 0.09 hr
+- **D.** 1.14 hr
 
-**Answer: B. 91.4 percent**
+**Answer: B. 2.27 hr**
 
-Percent removal = (in - out) / in x 100. Substitute the stated values: (210-18) ÷ 210 × 100 = 91.4 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Detention = (volume / flow) x 24. Substitute the stated values: (0.18 ÷ 1.9) × 24 = 2.27 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 694: Process control calculations (medium)
+### 694: Weir overflow rate (medium)
 
-Influent TSS is 240 mg/L and effluent TSS is 22 mg/L. What is the percent TSS removal?
+A primary clarifier has 220 feet of weir and passes 1.6 MGD. What is the weir overflow rate, in gallons per day per foot?
 
-- **A.** 90.8 percent
-- **B.** 72.7 percent
-- **C.** 109.0 percent
-- **D.** 136.3 percent
+- **A.** 7,273 gpd/ft
+- **B.** 1,600 gpd/ft
+- **C.** 5,000 gpd/ft
+- **D.** 3,636 gpd/ft
 
-**Answer: A. 90.8 percent**
+**Answer: A. 7,273 gpd/ft**
 
-Percent removal = (in - out) / in x 100. Substitute the stated values: (240-22) ÷ 240 × 100 = 90.8 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Weir rate = flow in gallons per day / weir length. Substitute the stated values: 1600000 ÷ 220 = 7,273 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 695: Process control calculations (medium)
+### 695: Grit channel velocity (medium)
 
-A plant treats 2.5 MGD with influent BOD of 150 mg/L. How many pounds of BOD per day enter? Use mg/L x MGD x 8.34.
+Wastewater flows through a grit channel cross-section of 2.5 square feet at 2.75 cubic feet per second. What is the velocity, in feet per second?
 
-- **A.** 2,502 lb/day
-- **B.** 3,753 lb/day
-- **C.** 4,691 lb/day
-- **D.** 3,128 lb/day
+- **A.** 0.91 ft/s
+- **B.** 6.88 ft/s
+- **C.** 1.38 ft/s
+- **D.** 1.10 ft/s
 
-**Answer: D. 3,128 lb/day**
+**Answer: D. 1.10 ft/s**
 
-Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 150 × 2.5 × 8.34 = 3,128 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Velocity = flow rate / cross-sectional area. Substitute the stated values: 2.75 ÷ 2.5 = 1.10 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 696: Process control calculations (medium)
+### 696: Surface overflow primary (medium)
 
-A plant treats 1.8 MGD with influent BOD of 180 mg/L. How many pounds of BOD per day enter? Use mg/L x MGD x 8.34.
+A primary clarifier surface is 1,250 square feet and passes 1.5 MGD. What is the surface overflow rate, in gallons per day per square foot?
 
-- **A.** 4,053 lb/day
-- **B.** 2,162 lb/day
-- **C.** 2,702 lb/day
-- **D.** 3,243 lb/day
+- **A.** 600 gpd/ft2
+- **B.** 1,500 gpd/ft2
+- **C.** 1,200 gpd/ft2
+- **D.** 833 gpd/ft2
 
-**Answer: C. 2,702 lb/day**
+**Answer: C. 1,200 gpd/ft2**
 
-Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 180 × 1.8 × 8.34 = 2,702 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Overflow rate = flow in gallons per day / surface area. Substitute the stated values: 1500000 ÷ 1250 = 1,200 gpd/ft2. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 697: Process control calculations (medium)
+### 697: Primary sludge pumping (hard)
 
-A basin solids inventory is 9,200 lb and total daily solids wasted plus lost is 1,500 lb. What is the sludge age in days? Use inventory / daily loss.
+Primary sludge at 4.5 percent solids is pumped at 0.015 MGD. Using 8.34, how many pounds of dry solids are removed per day?
 
-- **A.** 9.20 days
-- **B.** 4.91 days
-- **C.** 7.36 days
-- **D.** 6.13 days
+- **A.** 2,815 lb/day
+- **B.** 2,813 lb/day
+- **C.** 563 lb/day
+- **D.** 5,630 lb/day
 
-**Answer: D. 6.13 days**
+**Answer: D. 5,630 lb/day**
 
-Sludge age = inventory / daily solids loss. Substitute the stated values: 9200 ÷ 1500 = 6.13 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Solids = flow x (percent as mg/L) x 8.34. Substitute the stated values: 0.015 × 45000 × 8.34 = 5,630 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 698: Process control calculations (medium)
+### 698: Screenings rate (easy)
 
-Three MLSS results are 2,950, 3,050 and 3,000 mg/L. What is the average?
+A plant removes 3.2 cubic feet of screenings per million gallons and treats 4.5 MGD. How many cubic feet of screenings are produced per day?
 
-- **A.** 3,600 mg/L
-- **B.** 3,000 mg/L
-- **C.** 9,000 mg/L
-- **D.** 2,400 mg/L
+- **A.** 7.7 ft3/day
+- **B.** 14.4 ft3/day
+- **C.** 1.4 ft3/day
+- **D.** 32.0 ft3/day
 
-**Answer: B. 3,000 mg/L**
+**Answer: B. 14.4 ft3/day**
 
-Average = sum / count. Substitute the stated values: (2950+3050+3000) ÷ 3 = 3,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Screenings = rate per MG x flow in MG. Substitute the stated values: 3.2 × 4.5 = 14.4 ft3/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 699: Process control calculations (medium)
+### 699: TSS removal primary (medium)
 
-An aerator must supply 1,200 lb/day of oxygen at a transfer rate of 2.0 lb O2 per hp-hour. How many hp-hours per day are needed? Use pounds / rate.
+Raw TSS is 260 mg/L and primary effluent TSS is 104 mg/L. What is the TSS removal across the primary, in percent?
 
-- **A.** 600 hp-hr/day
-- **B.** 720 hp-hr/day
-- **C.** 900 hp-hr/day
-- **D.** 480 hp-hr/day
+- **A.** 60 %
+- **B.** 40 %
+- **C.** 30 %
+- **D.** 156 %
 
-**Answer: A. 600 hp-hr/day**
+**Answer: A. 60 %**
 
-hp-hours = oxygen required / transfer rate. Substitute the stated values: 1200 ÷ 2.0 = 600 hp-hr/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Removal = (in - out) / in x 100. Substitute the stated values: (260-104) ÷ 260 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 700: Process control calculations (medium)
+### 700: Secondary removal percent (medium)
 
-A clarifier is 60 ft in diameter and receives 2.0 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).
+Primary effluent BOD is 150 mg/L and final effluent BOD is 12 mg/L. What is the secondary BOD removal, in percent?
 
-- **A.** 849 gpd/sq ft
-- **B.** 566 gpd/sq ft
-- **C.** 708 gpd/sq ft
-- **D.** 1,062 gpd/sq ft
+- **A.** 88 %
+- **B.** 8 %
+- **C.** 92 %
+- **D.** 46 %
 
-**Answer: C. 708 gpd/sq ft**
+**Answer: C. 92 %**
 
-SOR = flow / (0.785 x d^2). Substitute the stated values: 2000000 ÷ (0.785 × 60 × 60) = 708 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Removal = (in - out) / in x 100. Substitute the stated values: (150-12) ÷ 150 × 100 = 92 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 701: Process control calculations (medium)
+### 701: Overall removal (medium)
 
-A pump runs 14 hours in a day. What percent of the day does it run? Use hours / 24 x 100.
+Raw influent BOD is 250 mg/L and final effluent BOD is 15 mg/L. What is the overall BOD removal, in percent?
 
-- **A.** 87.5 percent
-- **B.** 46.7 percent
-- **C.** 58.3 percent
-- **D.** 70.0 percent
+- **A.** 47 %
+- **B.** 6 %
+- **C.** 94 %
+- **D.** 85 %
 
-**Answer: C. 58.3 percent**
+**Answer: C. 94 %**
 
-Percent runtime = hours / 24 x 100. Substitute the stated values: 14 ÷ 24 × 100 = 58.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Removal = (in - out) / in x 100. Substitute the stated values: (250-15) ÷ 250 × 100 = 94 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 702: Wastewater math calculations (medium)
+### 702: Exceedance margin (medium)
 
-Convert 3.5 MGD to gallons per minute. Use 1,000,000 gal/MG and 1,440 min/day.
+A monthly average effluent BOD is 34 mg/L against a 30 mg/L limit. By how many mg/L does it exceed the limit?
 
-- **A.** 3,646 gpm
-- **B.** 2,431 gpm
-- **C.** 1,944 gpm
-- **D.** 2,917 gpm
+- **A.** 0 mg/L
+- **B.** 4 mg/L
+- **C.** 5 mg/L
+- **D.** 64 mg/L
 
-**Answer: B. 2,431 gpm**
+**Answer: B. 4 mg/L**
 
-gpm = MGD x 1,000,000 / 1,440. Substitute the stated values: 3.5 × 1000000 ÷ 1440 = 2,431 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Exceedance = measured - limit. Substitute the stated values: 34-30 = 4 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 703: Wastewater math calculations (medium)
+### 703: Percent of limit (medium)
 
-How many gallons are in a tank of 1,500 cubic feet? Use 7.48 gallons per cubic foot.
+An effluent TSS averages 21 mg/L against a 30 mg/L monthly limit. What percent of the limit is the result?
 
-- **A.** 8,976 gal
-- **B.** 13,464 gal
-- **C.** 16,830 gal
-- **D.** 11,220 gal
+- **A.** 9 %
+- **B.** 143 %
+- **C.** 51 %
+- **D.** 70 %
 
-**Answer: D. 11,220 gal**
+**Answer: D. 70 %**
 
-Gallons = cubic feet x 7.48. Substitute the stated values: 1500 × 7.48 = 11,220 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Percent = measured / limit x 100. Substitute the stated values: 21 ÷ 30 × 100 = 70 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 704: Wastewater math calculations (medium)
+### 704: Mass load effluent (medium)
 
-A basin is 40 ft long, 20 ft wide and 12 ft deep. What is its volume in cubic feet?
+A plant discharges 3.0 MGD at 18 mg/L BOD. Using 8.34, what is the effluent BOD load, in pounds per day?
 
-- **A.** 9,600 cu ft
-- **B.** 7,680 cu ft
-- **C.** 11,520 cu ft
-- **D.** 14,400 cu ft
+- **A.** 450 lb/day
+- **B.** 901 lb/day
+- **C.** 54 lb/day
+- **D.** 225 lb/day
 
-**Answer: A. 9,600 cu ft**
+**Answer: A. 450 lb/day**
 
-Volume = L x W x D. Substitute the stated values: 40 × 20 × 12 = 9,600 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Load = flow x concentration x 8.34. Substitute the stated values: 3.0 × 18 × 8.34 = 450 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 705: Wastewater math calculations (medium)
+### 705: 85 percent check (hard)
 
-What pressure does 48 ft of water head produce? Use 0.433 psi per foot.
+Raw BOD is 220 mg/L. To meet the 85 percent removal standard, what is the highest effluent BOD allowed, in mg/L?
 
-- **A.** 24.94 psi
-- **B.** 16.63 psi
-- **C.** 31.18 psi
-- **D.** 20.78 psi
+- **A.** 187 mg/L
+- **B.** 85 mg/L
+- **C.** 17 mg/L
+- **D.** 33 mg/L
 
-**Answer: D. 20.78 psi**
+**Answer: D. 33 mg/L**
 
-Pressure = head x 0.433. Substitute the stated values: 48 × 0.433 = 20.78 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Allowed effluent = raw x (1 - 0.85). Substitute the stated values: 220 × (1-0.85) = 33 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 706: Wastewater math calculations (medium)
+### 706: Flow split (easy)
 
-A channel carries 1.8 cfs. What is this in gallons per minute? Use 448.8 gpm per cfs.
+A plant sends 60 percent of its 4.0 MGD influent to basin A. What flow reaches basin A, in MGD?
 
-- **A.** 646 gpm
-- **B.** 808 gpm
-- **C.** 1,212 gpm
-- **D.** 969 gpm
+- **A.** 6.7 MGD
+- **B.** 2.4 MGD
+- **C.** 1.2 MGD
+- **D.** 1.6 MGD
 
-**Answer: B. 808 gpm**
+**Answer: B. 2.4 MGD**
 
-gpm = cfs x 448.8. Substitute the stated values: 1.8 × 448.8 = 808 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Flow to A = total flow x fraction. Substitute the stated values: 4.0 × 0.60 = 2.4 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 707: Wastewater math calculations (medium)
+### 707: Loading rate change (medium)
 
-A flow is 900 gpm. What is this in MGD? Use gpm x 1,440 / 1,000,000.
+Influent load rises from 2,400 to 3,000 lb BOD per day. What is the percent increase in load?
 
-- **A.** 1.296 MGD
-- **B.** 1.555 MGD
-- **C.** 1.037 MGD
-- **D.** 1.944 MGD
+- **A.** 25 %
+- **B.** 20 %
+- **C.** 80 %
+- **D.** 125 %
 
-**Answer: A. 1.296 MGD**
+**Answer: A. 25 %**
 
-MGD = gpm x 1,440 / 1,000,000. Substitute the stated values: 900 × 1440 ÷ 1000000 = 1.296 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Percent increase = (new - old) / old x 100. Substitute the stated values: (3000-2400) ÷ 2400 × 100 = 25 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 708: Wastewater math calculations (medium)
+### 708: Running average (easy)
 
-How many pounds are in 3.0 MG of water dosed at 10 mg/L? Use mg/L x MG x 8.34.
+Four daily effluent TSS results are 16, 22, 19, and 23 mg/L. What is the four-day average, in mg/L?
 
-- **A.** 300.2 lb
-- **B.** 375.3 lb
-- **C.** 250.2 lb
-- **D.** 200.2 lb
+- **A.** 80.0 mg/L
+- **B.** 10.0 mg/L
+- **C.** 20.0 mg/L
+- **D.** 23.0 mg/L
 
-**Answer: C. 250.2 lb**
+**Answer: C. 20.0 mg/L**
 
-Pounds = mg/L x MG x 8.34. Substitute the stated values: 10 × 3.0 × 8.34 = 250.2 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Average = sum of results / number of results. Substitute the stated values: (16+22+19+23) ÷ 4 = 20.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 709: Wastewater math calculations (medium)
+### 709: Chlorine demand (medium)
 
-A round tank is 30 ft across with 10 ft of water. How many gallons? Use 0.785 x diameter squared x depth x 7.48.
+A chlorine dose of 9.0 mg/L is applied and the residual after contact is 1.5 mg/L. What is the chlorine demand, in mg/L?
 
-- **A.** 79,269 gal
-- **B.** 42,277 gal
-- **C.** 63,415 gal
-- **D.** 52,846 gal
+- **A.** 1.5 mg/L
+- **B.** 6.0 mg/L
+- **C.** 10.5 mg/L
+- **D.** 7.5 mg/L
 
-**Answer: D. 52,846 gal**
+**Answer: D. 7.5 mg/L**
 
-Gallons = 0.785 x d^2 x depth x 7.48. Substitute the stated values: 0.785 × 30 × 30 × 10 × 7.48 = 52,846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Demand = dose - residual. Substitute the stated values: 9.0-1.5 = 7.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 710: Sampling and wastewater analysis calculations (medium)
+### 710: Chlorine dose mass (medium)
 
-Three BOD results are 198, 202, 200 mg/L. What is the average?
+An effluent of 2.6 MGD is dosed at 8 mg/L chlorine. Using 8.34, how many pounds of chlorine are fed per day?
 
-- **A.** 240.0 mg/L
-- **B.** 300.0 mg/L
-- **C.** 200.0 mg/L
-- **D.** 160.0 mg/L
+- **A.** 1,735 lb/day
+- **B.** 87 lb/day
+- **C.** 173 lb/day
+- **D.** 434 lb/day
 
-**Answer: C. 200.0 mg/L**
+**Answer: C. 173 lb/day**
 
-Average = sum / count. Substitute the stated values: (198+202+200) ÷ 3 = 200.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Pounds = concentration x flow in MG x 8.34. Substitute the stated values: 8 × 2.6 × 8.34 = 173 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 711: Sampling and wastewater analysis calculations (medium)
+### 711: Contact time (medium)
 
-Three BOD results are 185, 190, 187 mg/L. What is the average?
+A chlorine contact tank of 0.05 MG passes 1.2 MGD. What is the contact time, in minutes?
 
-- **A.** 187.3 mg/L
-- **B.** 281.0 mg/L
-- **C.** 224.8 mg/L
-- **D.** 149.9 mg/L
+- **A.** 60 min
+- **B.** 30 min
+- **C.** 24 min
+- **D.** 6 min
 
-**Answer: A. 187.3 mg/L**
+**Answer: A. 60 min**
 
-Average = sum / count. Substitute the stated values: (185+190+187) ÷ 3 = 187.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Contact time = (volume / flow) x 1440. Substitute the stated values: (0.05 ÷ 1.2) × 1440 = 60 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 712: Sampling and wastewater analysis calculations (medium)
+### 712: Dechlor dose mass (medium)
 
-Three BOD results are 305, 295, 300 mg/L. What is the average?
+An effluent of 2.0 MGD carries a 1.2 mg/L chlorine residual to be removed. Using 8.34, how many pounds of chlorine must be neutralized per day?
 
-- **A.** 240.0 mg/L
-- **B.** 300.0 mg/L
-- **C.** 450.0 mg/L
-- **D.** 360.0 mg/L
+- **A.** 50.0 lb/day
+- **B.** 20.0 lb/day
+- **C.** 40.0 lb/day
+- **D.** 10.0 lb/day
 
-**Answer: B. 300.0 mg/L**
+**Answer: B. 20.0 lb/day**
 
-Average = sum / count. Substitute the stated values: (305+295+300) ÷ 3 = 300.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Pounds = residual x flow in MG x 8.34. Substitute the stated values: 1.2 × 2.0 × 8.34 = 20.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 713: Sampling and wastewater analysis calculations (medium)
+### 713: Hypochlorite volume (hard)
 
-A composite uses 50 mL aliquots taken 24 times. What total volume is collected? Use aliquot x count.
+A plant needs 50 lb of available chlorine using a 12.5 percent hypochlorite solution weighing 8.34 lb/gal. How many gallons of solution are needed?
 
-- **A.** 74 mL
-- **B.** 1,440 mL
-- **C.** 960 mL
-- **D.** 1,200 mL
+- **A.** 6.0 gal
+- **B.** 47.9 gal
+- **C.** 400.0 gal
+- **D.** 48.0 gal
 
-**Answer: D. 1,200 mL**
+**Answer: D. 48.0 gal**
 
-Total = aliquot x number of aliquots. Substitute the stated values: 50 × 24 = 1,200 mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = pounds needed / (8.34 x percent as decimal). Substitute the stated values: 50 ÷ (8.34 × 0.125) = 48.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 714: Sampling and wastewater analysis calculations (medium)
+### 714: CT value (medium)
 
-A DO result is 6.4 mg/L at the start and 2.1 mg/L after 5 days (undiluted). What is the BOD? Use initial minus final DO.
+A contact tank gives 30 minutes of contact at a 1.4 mg/L residual. What is the CT value, in mg-min per liter?
 
-- **A.** 5.2 mg/L
-- **B.** 8.5 mg/L
-- **C.** 4.3 mg/L
-- **D.** 3.4 mg/L
+- **A.** 43 mg-min/L
+- **B.** 21 mg-min/L
+- **C.** 42 mg-min/L
+- **D.** 30 mg-min/L
 
-**Answer: C. 4.3 mg/L**
+**Answer: C. 42 mg-min/L**
 
-BOD = initial DO - final DO. Substitute the stated values: 6.4-2.1 = 4.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+CT = residual x contact time. Substitute the stated values: 1.4 × 30 = 42 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 715: Sampling and wastewater analysis calculations (medium)
+### 715: Coliform log check (hard)
 
-A 300 mL BOD bottle uses 15 mL of sample. What is the dilution factor? Use bottle volume / sample volume.
+Influent coliform is 1,000,000 per 100 mL and effluent is 100 per 100 mL. What is the log reduction achieved?
 
-- **A.** 20 times
-- **B.** 16 times
-- **C.** 30 times
-- **D.** 24 times
+- **A.** 4 log
+- **B.** 5 log
+- **C.** 8 log
+- **D.** 3 log
 
-**Answer: A. 20 times**
+**Answer: A. 4 log**
 
-Dilution factor = bottle / sample. Substitute the stated values: 300 ÷ 15 = 20 times. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Log reduction = log10(influent / effluent). Substitute the stated values: 6-2 = 4 log. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 716: Sampling and wastewater analysis calculations (medium)
+### 716: Residual after demand (medium)
 
-A sample weighs 0.0250 g of solids from 50 mL. What is the TSS in mg/L? Use grams x 1,000,000 / mL.
+A dose of 7.5 mg/L meets a 5.8 mg/L chlorine demand. What free residual remains, in mg/L?
 
-- **A.** 400 mg/L
-- **B.** 500 mg/L
-- **C.** 600 mg/L
-- **D.** 750 mg/L
+- **A.** 1.3 mg/L
+- **B.** 1.7 mg/L
+- **C.** 13.3 mg/L
+- **D.** 5.8 mg/L
 
-**Answer: B. 500 mg/L**
+**Answer: B. 1.7 mg/L**
 
-TSS = grams x 1,000,000 / mL. Substitute the stated values: 0.0250 × 1000000 ÷ 50 = 500 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Residual = dose - demand. Substitute the stated values: 7.5-5.8 = 1.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 717: Sampling and wastewater analysis calculations (medium)
+### 717: VS reduction (hard)
 
-An Imhoff cone shows 12 mL/L settleable solids in a 1-L sample. Over 2.0 MGD, how many gallons of settleable volume is that per day? Use mL/L as a fraction: (12/1000) x 2,000,000.
+Raw sludge is 72 percent volatile and digested sludge is 52 percent volatile. Using the Van Kleeck relation, what is the volatile-solids reduction, in percent?
 
-- **A.** 36,000 gal/day
-- **B.** 28,800 gal/day
-- **C.** 19,200 gal/day
-- **D.** 24,000 gal/day
+- **A.** 29 %
+- **B.** 20 %
+- **C.** 28 %
+- **D.** 58 %
 
-**Answer: D. 24,000 gal/day**
+**Answer: D. 58 %**
 
-Volume = (mL/L / 1000) x daily gallons. Substitute the stated values: (12 ÷ 1000) × 2000000 = 24,000 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Reduction = (VSin - VSout) / (VSin - VSin x VSout) x 100. Substitute the stated values: (0.72-0.52) ÷ (0.72-0.72 × 0.52) × 100 = 58 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 718: Disinfection calculations (medium)
+### 718: Digester loading (hard)
 
-A plant treats 2 MGD and doses chlorine at 8 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+A digester of 0.20 MG receives 900 lb of volatile solids per day. What is the volatile-solids loading, in pounds per day per 1,000 cubic feet? Use 7.48 gal/ft3.
 
-- **A.** 200.2 lb/day
-- **B.** 133.4 lb/day
-- **C.** 160.1 lb/day
-- **D.** 106.8 lb/day
+- **A.** 16.8 lb/day/1000ft3
+- **B.** 33.7 lb/day/1000ft3
+- **C.** 4.5 lb/day/1000ft3
+- **D.** 0.3 lb/day/1000ft3
 
-**Answer: B. 133.4 lb/day**
+**Answer: B. 33.7 lb/day/1000ft3**
 
-Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 8 × 2 × 8.34 = 133.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Loading = VS per day / (volume in gallons / 7.48 / 1000). Substitute the stated values: 900 ÷ (200000 ÷ 7.48 ÷ 1000) = 33.7 lb/day/1000ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 719: Disinfection calculations (medium)
+### 719: Digester detention (medium)
 
-A plant treats 3 MGD and doses chlorine at 6 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+A digester of 0.25 MG receives 0.012 MGD of sludge feed. What is the solids detention time, in days?
 
-- **A.** 120.1 lb/day
-- **B.** 225.2 lb/day
-- **C.** 150.1 lb/day
-- **D.** 180.1 lb/day
+- **A.** 3.0 days
+- **B.** 10.4 days
+- **C.** 20.8 days
+- **D.** 0.0 days
 
-**Answer: C. 150.1 lb/day**
+**Answer: C. 20.8 days**
 
-Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 6 × 3 × 8.34 = 150.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Detention = volume / feed flow. Substitute the stated values: 0.25 ÷ 0.012 = 20.8 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 720: Disinfection calculations (medium)
+### 720: Gas production (medium)
 
-A plant treats 1.5 MGD and doses chlorine at 10 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+A digester destroys 850 lb of volatile solids per day and yields 15 cubic feet of gas per pound destroyed. How much gas is produced per day, in cubic feet?
 
-- **A.** 125.1 lb/day
-- **B.** 150.1 lb/day
-- **C.** 100.1 lb/day
-- **D.** 187.6 lb/day
+- **A.** 12,750 ft3/day
+- **B.** 57 ft3/day
+- **C.** 865 ft3/day
+- **D.** 6,375 ft3/day
 
-**Answer: A. 125.1 lb/day**
+**Answer: A. 12,750 ft3/day**
 
-Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 10 × 1.5 × 8.34 = 125.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gas = VS destroyed x gas yield. Substitute the stated values: 850 × 15 = 12,750 ft3/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 721: Disinfection calculations (medium)
+### 721: Volatile solids fed (hard)
 
-A plant treats 4 MGD and doses chlorine at 5 mg/L. How many pounds per day are needed? Use mg/L x MGD x 8.34.
+Sludge is fed at 0.015 MGD and 5.0 percent solids, 70 percent volatile. Using 8.34, how many pounds of volatile solids are fed per day?
 
-- **A.** 250.2 lb/day
-- **B.** 166.8 lb/day
-- **C.** 200.2 lb/day
-- **D.** 133.4 lb/day
+- **A.** 3,066 lb/day
+- **B.** 4,379 lb/day
+- **C.** 4,380 lb/day
+- **D.** 6,257 lb/day
 
-**Answer: B. 166.8 lb/day**
+**Answer: B. 4,379 lb/day**
 
-Pounds per day = mg/L x MGD x 8.34. Substitute the stated values: 5 × 4 × 8.34 = 166.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+VS = flow x (percent solids as mg/L) x volatile fraction x 8.34. Substitute the stated values: 0.015 × 50000 × 0.70 × 8.34 = 4,379 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 722: Disinfection calculations (medium)
+### 722: Sludge mass (medium)
 
-A chlorine dose of 9 mg/L leaves a 2.5 mg/L residual. What is the chlorine demand?
+A digester receives 0.018 MGD of sludge at 4.2 percent solids. Using 8.34, how many pounds of total solids are fed per day?
 
-- **A.** 11.5 mg/L
-- **B.** 5.2 mg/L
-- **C.** 6.5 mg/L
-- **D.** 7.8 mg/L
+- **A.** 3,153 lb/day
+- **B.** 9,458 lb/day
+- **C.** 6,305 lb/day
+- **D.** 12,610 lb/day
 
-**Answer: C. 6.5 mg/L**
+**Answer: C. 6,305 lb/day**
 
-Demand = dose minus residual. Substitute the stated values: 9-2.5 = 6.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Solids = flow x (percent as mg/L) x 8.34. Substitute the stated values: 0.018 × 42000 × 8.34 = 6,305 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 723: Disinfection calculations (medium)
+### 723: Temperature correction (easy)
 
-A chlorine dose of 12 mg/L leaves a 3 mg/L residual. What is the chlorine demand?
+A digester must be raised from 90 to 96 degrees Fahrenheit. What is the temperature rise required, in degrees Fahrenheit?
 
-- **A.** 7.2 mg/L
-- **B.** 15.0 mg/L
-- **C.** 10.8 mg/L
-- **D.** 9.0 mg/L
+- **A.** 90 degF
+- **B.** 186 degF
+- **C.** 16 degF
+- **D.** 6 degF
 
-**Answer: D. 9.0 mg/L**
+**Answer: D. 6 degF**
 
-Demand = dose minus residual. Substitute the stated values: 12-3 = 9.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Rise = target - current. Substitute the stated values: 96-90 = 6 degF. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 724: Disinfection calculations (medium)
+### 724: Methane volume (medium)
 
-A chlorine contact tank holds 0.05 MG and flow is 2.0 MGD. What is the contact time in minutes? Use volume / flow x 1,440.
+A digester produces 9,000 cubic feet of gas per day that is 64 percent methane. How much methane is produced per day, in cubic feet?
 
-- **A.** 36.0 min
-- **B.** 54.0 min
-- **C.** 43.2 min
-- **D.** 28.8 min
+- **A.** 5,760 ft3/day
+- **B.** 2,880 ft3/day
+- **C.** 14,063 ft3/day
+- **D.** 3,240 ft3/day
 
-**Answer: A. 36.0 min**
+**Answer: A. 5,760 ft3/day**
 
-Contact time = volume / flow x 1,440. Substitute the stated values: 0.05 ÷ 2.0 × 1440 = 36.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Methane = total gas x methane fraction. Substitute the stated values: 9000 × 0.64 = 5,760 ft3/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 725: Disinfection calculations (medium)
+### 725: Pond detention (medium)
 
-A plant doses 7 mg/L chlorine over 2.5 MGD using 12.5% hypochlorite (8.34 lb/gal). How many gallons of product per day? Use (mg/L x MGD x 8.34) / (8.34 x 0.125).
+A stabilization pond holds 12 MG and receives 0.4 MGD. What is the detention time, in days?
 
-- **A.** 210.00 gal/day
-- **B.** 112.00 gal/day
-- **C.** 140.00 gal/day
-- **D.** 168.00 gal/day
+- **A.** 15 days
+- **B.** 48 days
+- **C.** 30 days
+- **D.** 3 days
 
-**Answer: C. 140.00 gal/day**
+**Answer: C. 30 days**
 
-Gallons/day = pounds/day / (8.34 x strength). Substitute the stated values: 7 × 2.5 × 8.34 ÷ (8.34 × 0.125) = 140.00 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Detention = volume / flow. Substitute the stated values: 12 ÷ 0.4 = 30 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 726: Anaerobic sludge digestion calculations (medium)
+### 726: Pond organic loading (medium)
 
-Raw sludge is 70% volatile solids and digested sludge is 30% volatile solids. Using the Van Kleeck relationship with these as decimals, what is the volatile solids reduction? Use (vin - vout) / (vin - vin*vout) with decimals.
+A 5-acre pond receives 110 lb of BOD per day. What is the organic loading, in pounds of BOD per acre per day?
 
-- **A.** 122.4 percent
-- **B.** 81.6 percent
-- **C.** 98.0 percent
-- **D.** 65.3 percent
+- **A.** 11 lb/acre/day
+- **B.** 22 lb/acre/day
+- **C.** 550 lb/acre/day
+- **D.** 115 lb/acre/day
 
-**Answer: B. 81.6 percent**
+**Answer: B. 22 lb/acre/day**
 
-VS reduction = (in - out) / (in - in x out). Substitute the stated values: (0.7-0.3) ÷ (0.7-0.7 × 0.3) × 100 = 81.6 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Loading = BOD per day / pond area. Substitute the stated values: 110 ÷ 5 = 22 lb/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 727: Anaerobic sludge digestion calculations (medium)
+### 727: Pond area (medium)
 
-Raw sludge is 68% volatile solids and digested sludge is 34% volatile solids. Using the Van Kleeck relationship with these as decimals, what is the volatile solids reduction? Use (vin - vout) / (vin - vin*vout) with decimals.
+A pond must be loaded at 25 lb BOD per acre per day and receives 150 lb BOD per day. How many acres of pond are needed?
 
-- **A.** 75.8 percent
-- **B.** 60.6 percent
-- **C.** 113.6 percent
-- **D.** 90.9 percent
+- **A.** 6 acres
+- **B.** 175 acres
+- **C.** 3 acres
+- **D.** 3,750 acres
 
-**Answer: A. 75.8 percent**
+**Answer: A. 6 acres**
 
-VS reduction = (in - out) / (in - in x out). Substitute the stated values: (0.68-0.34) ÷ (0.68-0.68 × 0.34) × 100 = 75.8 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Area = BOD per day / loading rate. Substitute the stated values: 150 ÷ 25 = 6 acres. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 728: Anaerobic sludge digestion calculations (medium)
+### 728: Pond volume gallons (hard)
 
-A digester receives 0.03 MGD of sludge at 5% total solids, 70% of which is volatile. How many pounds of volatile solids per day? Use MGD x (%TS/100) x 1,000,000 x 8.34 x VS fraction / 1,000,000... use flow x (ts/100 x 8.34 x 1,000,000) x vsfrac.
+A pond surface is 4 acres with an average depth of 5 feet. Using 43,560 ft2/acre and 7.48 gal/ft3, how many gallons does it hold?
 
-- **A.** 7,006 lb/day
-- **B.** 13,136 lb/day
-- **C.** 10,508 lb/day
-- **D.** 8,757 lb/day
+- **A.** 1,631,216 gal
+- **B.** 871,200 gal
+- **C.** 6,516,864 gal
+- **D.** 6,516,576 gal
 
-**Answer: D. 8,757 lb/day**
+**Answer: D. 6,516,576 gal**
 
-VS lb/day = MGD x %TS as decimal x 8.34 x 1,000,000 x VS fraction. Substitute the stated values: 0.03 × 0.05 × 8.34 × 1000000 × 0.7 = 8,757 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Volume = area x depth x 43560 x 7.48. Substitute the stated values: 4 × 5 × 43560 × 7.48 = 6,516,576 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 729: Anaerobic sludge digestion calculations (medium)
+### 729: Filter hydraulic loading (hard)
 
-A digester receives 0.045 MGD of sludge at 4% total solids, 72% of which is volatile. How many pounds of volatile solids per day? Use MGD x (%TS/100) x 1,000,000 x 8.34 x VS fraction / 1,000,000... use flow x (ts/100 x 8.34 x 1,000,000) x vsfrac.
+A trickling filter is 60 feet across and receives 2.1 MGD including recirculation. Using area = 0.785 x diameter squared, what is the hydraulic loading, in gallons per day per square foot?
 
-- **A.** 8,647 lb/day
-- **B.** 16,213 lb/day
-- **C.** 12,970 lb/day
-- **D.** 10,809 lb/day
+- **A.** 2,100 gpd/ft2
+- **B.** 372 gpd/ft2
+- **C.** 594 gpd/ft2
+- **D.** 743 gpd/ft2
 
-**Answer: D. 10,809 lb/day**
+**Answer: D. 743 gpd/ft2**
 
-VS lb/day = MGD x %TS as decimal x 8.34 x 1,000,000 x VS fraction. Substitute the stated values: 0.045 × 0.04 × 8.34 × 1000000 × 0.72 = 10,809 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Loading = flow in gallons per day / (0.785 x diameter squared). Substitute the stated values: 2100000 ÷ (0.785 × 60 × 60) = 743 gpd/ft2. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 730: Anaerobic sludge digestion calculations (medium)
+### 730: Recirculation ratio (medium)
 
-A digester is 50 ft in diameter and 25 ft deep. What is its volume in cubic feet? Use 0.785 x diameter squared x depth.
+A trickling filter recirculates 1.8 MGD against a forward flow of 1.2 MGD. What is the recirculation ratio?
 
-- **A.** 49,063 cu ft
-- **B.** 58,875 cu ft
-- **C.** 39,250 cu ft
-- **D.** 73,594 cu ft
+- **A.** 1.5 ratio
+- **B.** 0.7 ratio
+- **C.** 3.0 ratio
+- **D.** 1.2 ratio
 
-**Answer: A. 49,063 cu ft**
+**Answer: A. 1.5 ratio**
 
-Volume = 0.785 x d^2 x depth. Substitute the stated values: 0.785 × 50 × 50 × 25 = 49,063 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Ratio = recirculated flow / forward flow. Substitute the stated values: 1.8 ÷ 1.2 = 1.5 ratio. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 731: Anaerobic sludge digestion calculations (medium)
+### 731: Filter organic loading (medium)
 
-A digester holds 150,000 gal and is fed 7,500 gal/day of sludge. What is the detention time in days? Use volume / daily feed.
+A trickling filter media volume is 15,000 cubic feet and receives 450 lb BOD per day. What is the organic loading, in pounds of BOD per day per 1,000 cubic feet?
 
-- **A.** 24 days
-- **B.** 16 days
-- **C.** 20 days
-- **D.** 30 days
+- **A.** 33 lb/day/1000ft3
+- **B.** 15 lb/day/1000ft3
+- **C.** 30 lb/day/1000ft3
+- **D.** 60 lb/day/1000ft3
 
-**Answer: C. 20 days**
+**Answer: C. 30 lb/day/1000ft3**
 
-Detention time = volume / feed. Substitute the stated values: 150000 ÷ 7500 = 20 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Loading = BOD per day / (media volume / 1000). Substitute the stated values: 450 ÷ (15000 ÷ 1000) = 30 lb/day/1000ft3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 732: Anaerobic sludge digestion calculations (medium)
+### 732: Filter area (medium)
 
-Digester gas is produced at 12,000 cu ft/day from 800 lb of volatile solids destroyed. What is the gas yield? Use gas / VS destroyed.
+A trickling filter is 80 feet in diameter. Using area = 0.785 x diameter squared, what is its surface area, in square feet?
 
-- **A.** 18.0 cu ft/lb
-- **B.** 15.0 cu ft/lb
-- **C.** 22.5 cu ft/lb
-- **D.** 12.0 cu ft/lb
+- **A.** 251 ft2
+- **B.** 5,024 ft2
+- **C.** 2,512 ft2
+- **D.** 6,400 ft2
 
-**Answer: B. 15.0 cu ft/lb**
+**Answer: B. 5,024 ft2**
 
-Gas yield = gas / VS destroyed. Substitute the stated values: 12000 ÷ 800 = 15.0 cu ft/lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Area = 0.785 x diameter squared. Substitute the stated values: 0.785 × 80 × 80 = 5,024 ft2. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 733: Anaerobic sludge digestion calculations (medium)
+### 733: Composite concentration (medium)
 
-A digester volatile solids loading is 9,000 lb/day in 15,000 cu ft. What is the loading rate? Use pounds / (volume / 1000).
+Three periods contribute 1.0, 2.0, and 2.0 MG at 90, 150, and 210 mg/L TSS. What flow-weighted composite TSS results, in mg/L?
 
-- **A.** 900 lb VS/1000 cu ft/day
-- **B.** 600 lb VS/1000 cu ft/day
-- **C.** 480 lb VS/1000 cu ft/day
-- **D.** 720 lb VS/1000 cu ft/day
+- **A.** 81 mg/L
+- **B.** 162 mg/L
+- **C.** 810 mg/L
+- **D.** 150 mg/L
 
-**Answer: B. 600 lb VS/1000 cu ft/day**
+**Answer: B. 162 mg/L**
 
-Loading = pounds / (1000 cu ft). Substitute the stated values: 9000 ÷ (15000 ÷ 1000) = 600 lb VS/1000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Composite = sum(volume x concentration) / total volume. Substitute the stated values: (1.0 × 90+2.0 × 150+2.0 × 210) ÷ (1.0+2.0+2.0) = 162 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 734: Preliminary and primary treatment calculations (medium)
+### 734: BOD dilution (medium)
 
-A primary clarifier 50 ft in diameter receives 2 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).
+A BOD bottle holds 10 mL of sample in a 300 mL bottle. Dissolved oxygen falls from 8.6 to 3.1 mg/L. What is the BOD, in mg/L?
 
-- **A.** 1,529 gpd/sq ft
-- **B.** 815 gpd/sq ft
-- **C.** 1,223 gpd/sq ft
-- **D.** 1,019 gpd/sq ft
+- **A.** 82 mg/L
+- **B.** 17 mg/L
+- **C.** 55 mg/L
+- **D.** 165 mg/L
 
-**Answer: D. 1,019 gpd/sq ft**
+**Answer: D. 165 mg/L**
 
-SOR = flow / (0.785 x d^2). Substitute the stated values: 2000000 ÷ (0.785 × 50 × 50) = 1,019 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+BOD = DO depletion / (sample volume / bottle volume). Substitute the stated values: (8.6-3.1) ÷ (10 ÷ 300) = 165 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 735: Preliminary and primary treatment calculations (medium)
+### 735: TSS gravimetric (medium)
 
-A primary clarifier 70 ft in diameter receives 3.5 MGD. What is the surface overflow rate? Use flow (gpd) / (0.785 x diameter squared).
+A 50 mL sample leaves 0.0062 g of dry solids on a filter. Using 1000 mg/g and 1000 mL/L, what is the TSS, in mg/L?
 
-- **A.** 910 gpd/sq ft
-- **B.** 728 gpd/sq ft
-- **C.** 1,365 gpd/sq ft
-- **D.** 1,092 gpd/sq ft
+- **A.** 124 mg/L
+- **B.** 310 mg/L
+- **C.** 248 mg/L
+- **D.** 62 mg/L
 
-**Answer: A. 910 gpd/sq ft**
+**Answer: A. 124 mg/L**
 
-SOR = flow / (0.785 x d^2). Substitute the stated values: 3500000 ÷ (0.785 × 70 × 70) = 910 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+TSS = (mass in mg) / (sample volume in L). Substitute the stated values: 0.0062 × 1000 ÷ (50 ÷ 1000) = 124 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 736: Preliminary and primary treatment calculations (medium)
+### 736: VSS fraction (medium)
 
-A primary clarifier is 60 ft across with 10 ft side water depth. What is the detention time at 2.5 MGD? Use volume (gal) / flow (gpd) x 24. Volume = 0.785 x d^2 x depth x 7.48.
+A TSS of 2,400 mg/L leaves 540 mg/L of fixed (ash) solids after ignition. What is the volatile suspended solids, in mg/L?
 
-- **A.** 2.44 hr
-- **B.** 1.62 hr
-- **C.** 2.03 hr
-- **D.** 3.04 hr
+- **A.** 2,940 mg/L
+- **B.** 540 mg/L
+- **C.** 1,860 mg/L
+- **D.** 930 mg/L
 
-**Answer: C. 2.03 hr**
+**Answer: C. 1,860 mg/L**
 
-Detention time = volume / flow x 24. Substitute the stated values: (0.785 × 60 × 60 × 10 × 7.48) ÷ 2500000 × 24 = 2.03 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+VSS = TSS - fixed solids. Substitute the stated values: 2400-540 = 1,860 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 737: Preliminary and primary treatment calculations (medium)
+### 737: Mass loading (medium)
 
-A weir is 180 ft long and the clarifier passes 2.0 MGD. What is the weir overflow rate? Use flow (gpd) / weir length.
+A sample point carries 2.2 MGD at 46 mg/L ammonia. Using 8.34, what ammonia mass passes per day, in pounds?
 
-- **A.** 8,889 gpd/ft
-- **B.** 16,667 gpd/ft
-- **C.** 11,111 gpd/ft
-- **D.** 13,333 gpd/ft
+- **A.** 1,688 lb/day
+- **B.** 422 lb/day
+- **C.** 844 lb/day
+- **D.** 101 lb/day
 
-**Answer: C. 11,111 gpd/ft**
+**Answer: C. 844 lb/day**
 
-Weir overflow rate = flow / weir length. Substitute the stated values: 2000000 ÷ 180 = 11,111 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Mass = flow x concentration x 8.34. Substitute the stated values: 2.2 × 46 × 8.34 = 844 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 738: Preliminary and primary treatment calculations (medium)
+### 738: Settleable solids rate (hard)
 
-A grit channel removes 4.5 cu ft of grit per million gallons at 3.0 MGD. How many cubic feet of grit per day? Use rate x MGD.
+An Imhoff cone shows 6.0 mL/L of settleable solids on a 1.9 MGD flow. What volume of settleable solids arrives per day, in gallons? Use 1 mL/L = 1 gal per 1,000 gal approximately, so gallons = mL/L x flow in gal / 1000.
 
-- **A.** 7.5 cu ft/day
-- **B.** 13.5 cu ft/day
-- **C.** 16.2 cu ft/day
-- **D.** 10.8 cu ft/day
+- **A.** 316,667 gal/day
+- **B.** 11,400 gal/day
+- **C.** 1,900 gal/day
+- **D.** 5,700 gal/day
 
-**Answer: B. 13.5 cu ft/day**
+**Answer: B. 11,400 gal/day**
 
-Grit per day = rate x MGD. Substitute the stated values: 4.5 × 3.0 = 13.5 cu ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = settleable (mL/L) x flow in gallons / 1000. Substitute the stated values: 6.0 × 1900000 ÷ 1000 = 11,400 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 739: Preliminary and primary treatment calculations (medium)
+### 739: Percent difference (medium)
 
-Primary influent BOD is 200 mg/L and primary effluent is 130 mg/L. What is the percent BOD removal across the primary?
+Duplicate TSS results are 88 and 96 mg/L. What is the percent difference relative to their average?
 
-- **A.** 53 percent
-- **B.** 28 percent
-- **C.** 42 percent
-- **D.** 35 percent
+- **A.** 17.4 %
+- **B.** 4.3 %
+- **C.** 9.1 %
+- **D.** 8.7 %
 
-**Answer: D. 35 percent**
+**Answer: D. 8.7 %**
 
-Percent removal = (in - out) / in x 100. Substitute the stated values: (200-130) ÷ 200 × 100 = 35 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Percent = (difference / average) x 100. Substitute the stated values: (96-88) ÷ ((96+88) ÷ 2) × 100 = 8.7 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 740: Trickling filters calculations (medium)
+### 740: Flow conversion (medium)
 
-A trickling filter receives 1,000 lb BOD/day in 20,000 cu ft of media. What is the organic loading? Use pounds / (volume / 1000).
+A plant flow is 1,250 gallons per minute. What is this flow in MGD? Use 1,440 minutes per day.
 
-- **A.** 50 lb BOD/1000 cu ft/day
-- **B.** 75 lb BOD/1000 cu ft/day
-- **C.** 40 lb BOD/1000 cu ft/day
-- **D.** 60 lb BOD/1000 cu ft/day
+- **A.** 1.80 MGD
+- **B.** 18.00 MGD
+- **C.** 0.87 MGD
+- **D.** 1.25 MGD
 
-**Answer: A. 50 lb BOD/1000 cu ft/day**
+**Answer: A. 1.80 MGD**
 
-Loading = pounds / (1000 cu ft). Substitute the stated values: 1000 ÷ (20000 ÷ 1000) = 50 lb BOD/1000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+MGD = gpm x 1440 / 1,000,000. Substitute the stated values: 1250 × 1440 ÷ 1000000 = 1.80 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 741: Trickling filters calculations (medium)
+### 741: Average day flow (easy)
 
-A trickling filter 80 ft in diameter receives 1.5 MGD (no recirculation). What is the hydraulic loading? Use flow (gpd) / (0.785 x d^2).
+Weekly flows total 15.4 million gallons over 7 days. What is the average daily flow, in MGD?
 
-- **A.** 239 gpd/sq ft
-- **B.** 358 gpd/sq ft
-- **C.** 448 gpd/sq ft
-- **D.** 299 gpd/sq ft
+- **A.** 15.4 MGD
+- **B.** 107.8 MGD
+- **C.** 1.1 MGD
+- **D.** 2.2 MGD
 
-**Answer: D. 299 gpd/sq ft**
+**Answer: D. 2.2 MGD**
 
-Hydraulic loading = flow / area. Substitute the stated values: 1500000 ÷ (0.785 × 80 × 80) = 299 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Average = total volume / number of days. Substitute the stated values: 15.4 ÷ 7 = 2.2 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 742: Trickling filters calculations (medium)
+### 742: Tank volume (medium)
 
-A filter gets 2.0 MGD forward flow and 2.0 MGD recirculation. What is the recirculation ratio? Use recirculated / forward.
+A rectangular tank is 40 feet long, 12 feet wide, and 10 feet deep. Using 7.48 gal/ft3, how many gallons does it hold?
 
-- **A.** 1.2 ratio
-- **B.** 1.0 ratio
-- **C.** 0.8 ratio
-- **D.** 4.0 ratio
+- **A.** 640 gal
+- **B.** 35,904 gal
+- **C.** 17,952 gal
+- **D.** 4,800 gal
 
-**Answer: B. 1.0 ratio**
+**Answer: B. 35,904 gal**
 
-Recirculation ratio = recirculated flow / forward flow. Substitute the stated values: 2.0 ÷ 2.0 = 1.0 ratio. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = length x width x depth x 7.48. Substitute the stated values: 40 × 12 × 10 × 7.48 = 35,904 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 743: Trickling filters calculations (medium)
+### 743: Pump capacity (easy)
 
-A filter is 90 ft across and 6 ft of media deep. What is the media volume in cubic feet? Use 0.785 x d^2 x depth.
+A pump moves 350 gallons per minute. How many gallons does it move in one hour?
 
-- **A.** 45,781 cu ft
-- **B.** 30,521 cu ft
-- **C.** 38,151 cu ft
-- **D.** 57,227 cu ft
+- **A.** 5,833 gal
+- **B.** 350 gal
+- **C.** 21,000 gal
+- **D.** 10,500 gal
 
-**Answer: C. 38,151 cu ft**
+**Answer: C. 21,000 gal**
 
-Volume = 0.785 x d^2 x depth. Substitute the stated values: 0.785 × 90 × 90 × 6 = 38,151 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = gpm x 60. Substitute the stated values: 350 × 60 = 21,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 744: Stabilization ponds calculations (medium)
+### 744: Detention generic (medium)
 
-A pond is 400 ft by 300 ft. What is its surface area in acres? Use length x width / 43,560.
+A tank of 90,000 gallons receives 450 gallons per minute. What is the detention time, in minutes?
 
-- **A.** 2.75 acres
-- **B.** 2.20 acres
-- **C.** 4.13 acres
-- **D.** 3.31 acres
+- **A.** 200 min
+- **B.** 450 min
+- **C.** 100 min
+- **D.** 40,500 min
 
-**Answer: A. 2.75 acres**
+**Answer: A. 200 min**
 
-Acres = (L x W) / 43,560. Substitute the stated values: 400 × 300 ÷ 43560 = 2.75 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Detention = volume / flow rate. Substitute the stated values: 90000 ÷ 450 = 200 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 745: Stabilization ponds calculations (medium)
+### 745: Percent solids (medium)
 
-A 10-acre pond receives 300 lb BOD/day. What is the organic loading in lb BOD per acre per day? Use pounds / acres.
+A sludge sample weighs 50 grams wet and 2.0 grams after drying. What is the percent solids?
 
-- **A.** 36 lb BOD/acre/day
-- **B.** 24 lb BOD/acre/day
-- **C.** 45 lb BOD/acre/day
-- **D.** 30 lb BOD/acre/day
+- **A.** 25.0 %
+- **B.** 4.2 %
+- **C.** 48.0 %
+- **D.** 4.0 %
 
-**Answer: D. 30 lb BOD/acre/day**
+**Answer: D. 4.0 %**
 
-Loading = pounds / acres. Substitute the stated values: 300 ÷ 10 = 30 lb BOD/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Percent solids = dry mass / wet mass x 100. Substitute the stated values: 2.0 ÷ 50 × 100 = 4.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 746: Stabilization ponds calculations (medium)
+### 746: Circular area (medium)
 
-A pond holds 15 MG and receives 0.5 MGD. What is the detention time in days? Use volume / flow.
+A circular clarifier is 50 feet in diameter. Using area = 0.785 x diameter squared, what is its surface area, in square feet?
 
-- **A.** 30 days
-- **B.** 36 days
-- **C.** 45 days
-- **D.** 24 days
+- **A.** 1,963 ft2
+- **B.** 157 ft2
+- **C.** 3,925 ft2
+- **D.** 2,500 ft2
 
-**Answer: A. 30 days**
+**Answer: A. 1,963 ft2**
 
-Detention time = volume / flow. Substitute the stated values: 15 ÷ 0.5 = 30 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Area = 0.785 x diameter squared. Substitute the stated values: 0.785 × 50 × 50 = 1,963 ft2. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 747: Stabilization ponds calculations (medium)
+### 747: Flow velocity pipe (medium)
 
-A pond is 350 ft by 250 ft with 5 ft depth. What is its volume in gallons? Use L x W x depth x 7.48.
+Flow in a pipe is 1.5 cubic feet per second through a 0.6 square foot area. What is the velocity, in feet per second?
 
-- **A.** 2,618,000 gal
-- **B.** 3,927,000 gal
-- **C.** 3,272,500 gal
-- **D.** 4,908,750 gal
+- **A.** 2.1 ft/s
+- **B.** 0.9 ft/s
+- **C.** 2.5 ft/s
+- **D.** 0.4 ft/s
 
-**Answer: C. 3,272,500 gal**
+**Answer: C. 2.5 ft/s**
 
-Volume = L x W x depth x 7.48. Substitute the stated values: 350 × 250 × 5 × 7.48 = 3,272,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Velocity = flow rate / area. Substitute the stated values: 1.5 ÷ 0.6 = 2.5 ft/s. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 748: Sludge handling and tertiary treatment calculations (medium)
+### 748: Chemical feed (medium)
 
-A sludge is thickened from 1.0% to 4.0% solids. By what factor is the volume reduced? Use final percent / initial percent.
+A plant doses 6 mg/L of a chemical into 1.8 MGD. Using 8.34, how many pounds per day are fed?
 
-- **A.** 5 times
-- **B.** 4 times
-- **C.** 3 times
-- **D.** 6 times
+- **A.** 15.0 lb/day
+- **B.** 90.1 lb/day
+- **C.** 450.4 lb/day
+- **D.** 45.0 lb/day
 
-**Answer: B. 4 times**
+**Answer: B. 90.1 lb/day**
 
-Volume reduction factor = final % / initial %. Substitute the stated values: 4.0 ÷ 1.0 = 4 times. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Pounds = concentration x flow in MG x 8.34. Substitute the stated values: 6 × 1.8 × 8.34 = 90.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 749: Sludge handling and tertiary treatment calculations (medium)
+### 749: Loading per capita (medium)
 
-A dewatering unit feeds 40 gpm of 3% sludge. How many pounds of dry solids per hour? Use gpm x 60 x 8.34 x (%/100).
+A community of 8,000 people contributes 1,360 lb of BOD per day. What is the per-capita BOD, in pounds per person per day?
 
-- **A.** 721 lb/hr
-- **B.** 480 lb/hr
-- **C.** 600 lb/hr
-- **D.** 901 lb/hr
+- **A.** 0.59 lb/person/day
+- **B.** 5.88 lb/person/day
+- **C.** 0.17 lb/person/day
+- **D.** 0.09 lb/person/day
 
-**Answer: C. 600 lb/hr**
+**Answer: C. 0.17 lb/person/day**
 
-Dry solids = gpm x 60 x 8.34 x fraction. Substitute the stated values: 40 × 60 × 8.34 × 0.03 = 600 lb/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Per capita = total BOD / population. Substitute the stated values: 1360 ÷ 8000 = 0.17 lb/person/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 750: Sludge handling and tertiary treatment calculations (medium)
+### 750: Volume to detention (medium)
 
-A tertiary filter 400 sq ft treats 1.0 MGD. What is the filtration rate in gpm per sq ft? Use (MGD x 1,000,000 / 1,440) / area.
+A clarifier holds 110,000 gallons and the flow is 2.0 MGD. What is the detention time, in hours? Use 1,000,000 gal per MG and 24 hours per day.
 
-- **A.** 2.60 gpm/sq ft
-- **B.** 1.39 gpm/sq ft
-- **C.** 2.08 gpm/sq ft
-- **D.** 1.74 gpm/sq ft
+- **A.** 0.66 hr
+- **B.** 2.64 hr
+- **C.** 0.06 hr
+- **D.** 1.32 hr
 
-**Answer: D. 1.74 gpm/sq ft**
+**Answer: D. 1.32 hr**
 
-Rate = flow (gpm) / area. Substitute the stated values: (1000000 ÷ 1440) ÷ 400 = 1.74 gpm/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Detention = (volume in MG / flow) x 24. Substitute the stated values: (0.110 ÷ 2.0) × 24 = 1.32 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
