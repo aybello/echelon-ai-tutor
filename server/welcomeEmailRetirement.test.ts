@@ -23,7 +23,7 @@ describe("retired purchase welcome-email system", () => {
     expect(schema).toContain('welcomeEmailSentAt: timestamp("welcomeEmailSentAt")');
     expect(schema).toContain("export const purchaseReadColumns");
     expect(serverSource).not.toMatch(/\.select\(\)\s*\.from\(purchases\)/s);
-    expect(serverSource.match(/\.select\(purchaseReadColumns\)/g)).toHaveLength(3);
+    expect(serverSource.match(/\.select\(\{\s*\.\.\.purchaseReadColumns,\s*paymentCurrency:\s*purchaseReadCurrency\s*\}\)/g)).toHaveLength(3);
   });
 
   it("does not remove the archived historical migration", () => {
