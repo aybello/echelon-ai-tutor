@@ -69,6 +69,9 @@
 
 .us-page .us-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr)); gap: 16px; }
 .us-page .us-card, .us-page .us-notice, .us-page .us-team { min-width: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--us-line); border-radius: 16px; background: #fff; }
+.us-page .us-section-actions { margin-top: 24px; }
+.us-page .us-main p.us-section-note { max-width: none; margin-top: 24px; color: var(--us-muted); font-size: .94rem; }
+.us-page .us-section-note .us-text-link { min-height: 0; margin-left: 4px; }
 .us-page .us-finder { padding: clamp(20px, 2.5vw, 32px); box-shadow: 0 12px 36px rgba(16, 37, 63, .07); }
 .us-page .us-finder .us-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }
 .us-page .us-finder label { max-width: none; }

@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -15,7 +16,7 @@ const questions = [
 
 export default function FAQ() {
   usePageMeta({ title: "Frequently Asked Questions | Echelon Institute", description: "Clear answers about Echelon courses, certification coverage, access terms, pricing, refunds, and institutional plans.", keywords: "Echelon Institute FAQ, operator certification exam prep" });
-  return <main className="public-redesign public-redesign-faq min-h-screen bg-slate-50 text-slate-900">
+  return <><main className="public-redesign public-redesign-faq min-h-screen bg-slate-50 text-slate-900">
     <SiteNav currentPath="/faq" />
     <section className="mx-auto max-w-3xl px-6 py-16">
       <p className="text-sm font-semibold uppercase tracking-wider text-blue-700">Support</p>
@@ -29,5 +30,5 @@ export default function FAQ() {
       </div>
       <p className="mt-8 text-slate-600">Still need help? <a className="font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Email Echelon</a> or review our <Link className="font-semibold text-blue-700 underline" href="/terms">Terms</Link>.</p>
     </section>
-  </main>;
+  </main><SiteFooter /></>;
 }

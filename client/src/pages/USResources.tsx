@@ -19,7 +19,7 @@ export default function USResources() {
         <section className="us-card"><h2>Verify your exam</h2><p>State authorities control eligibility, exam versions, local grades and allowed references.</p><Link className="us-text-link" href="/us/states">Find your state</Link></section>
         <section className="us-card"><h2>Keep learning</h2><p>Our continuing-education lessons are noncredit learning. Completion certificates do not mean state CEU approval or an award of contact hours.</p><Link className="us-text-link" href="/continuing-education">Explore noncredit lessons</Link></section>
       </div>
-    </section>
-    <p className="us-main">These walkthroughs use Canadian facilities as learning examples, not US plant operating guidance.</p><div id="contact" className="us-main"><a className="us-text-link" href="mailto:abello@echeloninstitute.ca?subject=US%20training%20enquiry">Discuss training resources</a></div><TrainingShowcase />
+      <p className="us-section-note">These walkthroughs use Canadian facilities as learning examples, not US plant operating guidance. <a id="contact" className="us-text-link" href="mailto:abello@echeloninstitute.ca?subject=US%20training%20enquiry">Discuss training resources</a></p>
+    </section><TrainingShowcase />
   </main></USPageLayout>;
 }

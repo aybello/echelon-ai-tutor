@@ -282,14 +282,14 @@
   border-color: #2C4A63 !important;
 }
 .public-redesign-about > section:nth-of-type(6) { background: var(--public-deep-navy) !important; }
-.public-redesign-about footer,
-.public-redesign-partnerships footer { background: #fff !important; border-top-color: var(--public-border) !important; }
+.public-redesign-about footer:not(.site-footer),
+.public-redesign-partnerships footer:not(.site-footer) { background: #fff !important; border-top-color: var(--public-border) !important; }
 /* These captions and footer text sit on light surfaces, not their original dark backgrounds. */
 .public-redesign-about .about-changelog-updated,
-.public-redesign-about > footer > p,
+.public-redesign-about > footer:not(.site-footer) > p,
 .public-redesign-partnerships .partnerships-contact-caption,
-.public-redesign-partnerships > footer > p { color: #475569 !important; }
-.public-redesign-partnerships > footer a { color: #1757B8 !important; }
+.public-redesign-partnerships > footer:not(.site-footer) > p { color: #475569 !important; }
+.public-redesign-partnerships > footer:not(.site-footer) a { color: #1757B8 !important; }
 .public-redesign-partnerships > section:nth-of-type(2) { border-bottom-color: var(--public-border) !important; }
 .public-redesign-partnerships > section:nth-of-type(2) > div > div > div { color: var(--public-teal) !important; font-family: Manrope, sans-serif; }
 .public-redesign-partnerships > section:nth-of-type(5) { max-width: 720px !important; }
