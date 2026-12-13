@@ -45,7 +45,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const choose = (nextRegion: string, nextTrack = "", nextCourse = "") => {
     const next = new URLSearchParams();
     // Each country owns its own keys. Changing one never erases the other path.
-    for (const key of isUS ? ["province", "track", "product"] : ["state", "stream", "usProduct"]) {
+    for (const key of ["finderCountry", ...(isUS ? ["province", "track", "product"] : ["state", "stream", "usProduct"])]) {
       const value = params.get(key);
       if (value) next.set(key, value);
     }

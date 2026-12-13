@@ -3,10 +3,11 @@ import { getCourseByKey } from "../shared/courseRegistry";
 
 for (const width of [390, 1440]) {
   for (const selection of [
-    { country: "Canada", region: "on", track: "water-treatment", courseKey: "class1-water", search: "?province=ON" },
-    { country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
+    { entry: "/", country: "Canada", region: "on", track: "water-treatment", courseKey: "class1-water", search: "?province=ON" },
+    { entry: "/", country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
+    { entry: "/us", country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
   ]) {
-    test(`${selection.country} uses the same homepage-to-quiz flow at ${width}px`, async ({ page }) => {
+    test(`${selection.country} from ${selection.entry} uses the same homepage-to-quiz flow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       const course = getCourseByKey(selection.courseKey)!;
       const banks: string[] = [];
@@ -40,7 +41,7 @@ for (const width of [390, 1440]) {
         });
         return route.fulfill({ json: url.searchParams.has("batch") ? values : values[0] });
       });
-      await page.goto("/");
+      await page.goto(selection.entry);
       const finder = page.locator(".homepage-course-discovery");
       await finder.getByRole("tab", { name: selection.country, exact: true }).click();
       await finder.getByLabel(selection.country === "Canada" ? "1. Province" : "1. State").selectOption(selection.region);
@@ -49,6 +50,7 @@ for (const width of [390, 1440]) {
       await expect(finder.getByRole("combobox")).toHaveCount(3);
       const start = finder.getByRole("link", { name: "Try this course", exact: true });
       await expect(start).toHaveAttribute("href", course.quizPath + selection.search);
+      await finder.screenshot({ path: `${test.info().outputDir}/selected-finder.png` });
       await start.click();
       await page.waitForURL(url => url.pathname === course.quizPath && url.search === selection.search);
       await expect(page.getByTestId("practice-question")).toBeVisible();
@@ -56,6 +58,12 @@ for (const width of [390, 1440]) {
       expect(banks).toContain(course.questionBankKey);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       expect(errors).toEqual([]);
+      await page.goBack();
+      await expect(finder.getByRole("tab", { name: selection.country, exact: true })).toHaveAttribute("aria-selected", "true");
+      await expect(finder.getByLabel("3. Level")).toHaveValue(selection.courseKey);
+      await page.reload();
+      await expect(finder.getByRole("tab", { name: selection.country, exact: true })).toHaveAttribute("aria-selected", "true");
+      await expect(finder.getByLabel("3. Level")).toHaveValue(selection.courseKey);
     });
   }
 }

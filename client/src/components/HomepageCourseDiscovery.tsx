@@ -1,4 +1,5 @@
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, type KeyboardEvent } from "react";
+import { useLocation, useSearch } from "wouter";
 import type { ExamFamily } from "@shared/courseRegistry";
 import CourseFinder from "./CourseFinder";
 import "./HomepageCourseDiscovery.css";
@@ -24,7 +25,16 @@ export default function HomepageCourseDiscovery({
   onCourseSelected,
 }: HomepageCourseDiscoveryProps) {
   const id = useId();
-  const [country, setCountry] = useState<Country>(defaultCountry);
+  const [location, navigate] = useLocation();
+  const search = useSearch();
+  const requestedCountry = new URLSearchParams(search).get("finderCountry");
+  const country: Country = requestedCountry === "canada" || requestedCountry === "us" ? requestedCountry : defaultCountry;
+  const setCountry = (nextCountry: Country) => {
+    if (nextCountry === country) return;
+    const next = new URLSearchParams(search);
+    next.set("finderCountry", nextCountry);
+    navigate(`${location.split("?")[0]}?${next}`);
+  };
 
   const handleCountryKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = COUNTRIES.findIndex(item => item.id === country);

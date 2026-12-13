@@ -132,7 +132,10 @@ describe("HomepageCourseDiscovery actual render", () => {
       expect(await us.getByLabel("1. State").isEnabled()).toBe(true);
       expect(await us.getByLabel("2. System").isDisabled()).toBe(true);
       expect(await us.getByLabel("3. Level").isDisabled()).toBe(true);
-      expect(page.url()).toBe(originalUrl);
+      const switched = new URL(page.url());
+      expect(switched.searchParams.get("finderCountry")).toBe("us");
+      switched.searchParams.delete("finderCountry");
+      expect(switched.href).toBe(originalUrl);
       expect(await selections(page)).toEqual([]);
       await page.keyboard.press("ArrowRight");
       expect(await page.getByRole("tab", { name: "Canada", selected: true }).count()).toBe(1);
@@ -199,7 +202,10 @@ describe("HomepageCourseDiscovery actual render", () => {
         if (!baseline) {
           await page.getByRole("tab", { name: "United States" }).click();
           await page.getByRole("tab", { name: "Canada" }).click();
-          expect(page.url()).toBe(url);
+          const restored = new URL(page.url());
+          expect(restored.searchParams.get("finderCountry")).toBe("canada");
+          restored.searchParams.delete("finderCountry");
+          expect(restored.href).toBe(url);
           expect(await page.getByLabel("3. Level").inputValue()).toBe("wpi-class1-water");
         }
         observed.push({ url, href, pricing, selections: await selections(page) });
