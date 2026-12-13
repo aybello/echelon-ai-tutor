@@ -1,26 +1,23 @@
 import { US_DOCUMENTS } from "@shared/sitePolicy";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Droplets, MessageSquareText, Network, PencilLine, Recycle, Star, Waves } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import HomepageCourseDiscovery from "@/components/HomepageCourseDiscovery";
+import TrainingShowcase from "@/components/TrainingShowcase";
 import USPageLayout from "@/components/USPageLayout";
+import USProductDemo from "@/components/USProductDemo";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { US_STREAMS } from "@/lib/stateConfig";
+import { US_STREAMS, sharedUSCourses, usCourseHref } from "@/lib/stateConfig";
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
+import "./USLanding.css";
 
-const STUDY_GROUPS = [
-  { title: "Learn a topic", tools: [
-    ["Topic practice", "Work through practice questions and review the explanations."],
-    ["AI Tutor", "With an active course pass, ask for help with a concept or calculation."],
-  ] },
-  { title: "Review the details", tools: [
-    ["Flashcards", "Revisit key terms and processes by topic."],
-    ["Formula references", "Review calculations and check which references your exam allows."],
-  ] },
-  { title: "Check your progress", tools: [
-    ["Timed mock exams", "Practice pacing and revisit topics you missed."],
-    ["Progress dashboard", "Use practice results and topic accuracy to plan your next session."],
-  ] },
-] as const;
+const ROMAN = ["", "I", "II", "III", "IV"] as const;
+const STREAM_DETAILS: Record<string, { icon: ReactNode; description: string }> = {
+  "water-treatment": { icon: <Droplets size={22} aria-hidden="true" />, description: "Coagulation, filtration, disinfection and chemical feed." },
+  "wastewater-treatment": { icon: <Recycle size={22} aria-hidden="true" />, description: "Activated sludge, nutrient removal, solids and lab work." },
+  "water-distribution": { icon: <Network size={22} aria-hidden="true" />, description: "Mains, storage, pressure zones and cross-connection control." },
+  "wastewater-collection": { icon: <Waves size={22} aria-hidden="true" />, description: "Gravity sewers, lift stations and inflow and infiltration." },
+};
 
 export default function USLanding() {
   usePageMeta({
@@ -39,59 +36,157 @@ export default function USLanding() {
     return `/us/courses${next.size ? `?${next}` : ""}`;
   };
   const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}`;
+  const dedicatedCourses = sharedUSCourses().filter(course => course.examFamily === "us-wpi");
+  const firstCourse = dedicatedCourses[0];
+  const streamSummary = (stream: string) => {
+    const courses = sharedUSCourses(stream);
+    const levels = courses.map(course => course.classLevel).filter(level => level > 0);
+    const low = Math.min(...levels), high = Math.max(...levels);
+    const range = levels.length === 0 ? "" : low === high ? `Class ${ROMAN[low]}` : `Classes ${ROMAN[low]}–${ROMAN[high]}`;
+    return { count: courses.length, range };
+  };
 
   return (
     <USPageLayout>
-      <main>
+      <main className="usl">
         <section className="us-hero" aria-labelledby="us-intro-title">
-          <div className="us-main">
+          <div className="us-main us-landing-hero">
             <div>
               <span className="us-kicker">United States · Water and wastewater</span>
               <h1 id="us-intro-title">Prepare for your operator exam.</h1>
-              <p className="us-lead">Start with your state. Exam providers and local grades differ, so check which courses match your certification stream. Independent practice banks are listed separately from confirmed exam matches.</p>
-              <Link href="/us/courses" className="us-text-link">Browse all US courses <ArrowRight size={16} aria-hidden="true" /></Link>
+              <p className="us-lead">Practice questions with explanations, worked calculations in US customary units, timed mock exams and flashcards, in one study workspace.</p>
+              <div className="us-actions">
+                <a className="us-action" href="#find-course">Find your course <ArrowRight size={16} aria-hidden="true" /></a>
+                <Link href="/us/courses" className="us-action us-action-secondary">Browse all US courses <ArrowRight size={16} aria-hidden="true" /></Link>
+              </div>
+              <p className="usl-free"><Check size={17} aria-hidden="true" /> Start free: 15 practice questions per course, no account needed.</p>
             </div>
-
+            <USProductDemo />
           </div>
         </section>
 
         <section className="us-main" id="find-course" aria-label="Find your certification course">
           <HomepageCourseDiscovery defaultCountry="us" />
-          <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link>
+          <p className="usl-note">Exam providers and local grades differ by state. Independent practice banks are listed separately from confirmed exam matches. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link></p>
         </section>
 
-        <section className="us-stream-band" aria-labelledby="us-stream-title">
-          <div className="us-main">
+        {dedicatedCourses.length > 0 && (
+          <section className="usl-band" aria-labelledby="us-start-title">
+            <div className="us-main">
+              <div className="usl-heading">
+                <span className="us-kicker">No state needed</span>
+                <h2 id="us-start-title">Or start a course right now</h2>
+                <p>Dedicated US Class I courses, written in US customary units with worked calculation steps.</p>
+              </div>
+              <div className="usl-course-grid">
+                {dedicatedCourses.map(course => (
+                  <article className="us-card usl-course" key={course.courseKey} data-course-key={course.courseKey}>
+                    <span className="us-badge">Dedicated US Class I course</span>
+                    <h3>{course.displayName}</h3>
+                    <p>15 free practice questions, then 12 months of access with a course pass.</p>
+                    <div className="us-actions">
+                      <Link href={usCourseHref(course, "practice")!} className="us-action">Practice <ArrowRight size={16} aria-hidden="true" /></Link>
+                      <Link href={usCourseHref(course, "mock")!} className="us-action us-action-secondary">Mock exam</Link>
+                      {course.flashcardPath && <Link href={usCourseHref(course, "flashcards")!} className="us-action us-action-secondary">Flashcards</Link>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="us-main" aria-labelledby="us-stream-title">
+          <div className="usl-heading">
+            <span className="us-kicker">Four streams</span>
             <h2 id="us-stream-title">Browse by stream</h2>
-            <p>Dedicated US Class I courses cover water treatment and water distribution in US customary units. Shared WPI preparation spans Classes I–IV across the four streams. Confirm the exam and class with your state authority.</p>
-            <div className="us-card-grid us-stream-grid">
-              {US_STREAMS.map(item => (
+            <p>Dedicated US Class I courses cover water treatment and water distribution in US customary units. Shared WPI preparation spans Classes I–IV across the four streams.</p>
+          </div>
+          <div className="usl-stream-grid">
+            {US_STREAMS.map(item => {
+              const summary = streamSummary(item.key);
+              return (
                 <Link className="us-card us-stream-tile" key={item.key} href={catalogueHref(item.key)}>
+                  <span className="usl-stream-icon">{STREAM_DETAILS[item.key]?.icon}</span>
                   <h3>{item.label}</h3>
-                  <span>{state ? `View courses for ${state.name}` : "View courses"} <ArrowRight size={16} aria-hidden="true" /></span>
+                  <p>{STREAM_DETAILS[item.key]?.description}</p>
+                  <span className="usl-stream-meta">{summary.count} courses{summary.range ? ` · ${summary.range}` : ""}</span>
+                  <span className="usl-stream-link">{state ? `View courses for ${state.name}` : "View courses"} <ArrowRight size={16} aria-hidden="true" /></span>
                 </Link>
-              ))}
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="usl-band" aria-labelledby="us-tools-title">
+          <div className="us-main">
+            <div className="usl-heading">
+              <span className="us-kicker">More than a question bank</span>
+              <h2 id="us-tools-title">Learn it. Practice it. Put it to the test.</h2>
+              <p>Study tools vary by course. Each one opens in the same workspace, so you can try it before you decide.</p>
+            </div>
+            <div className="usl-stages">
+              <article className="usl-stage">
+                <div className="usl-stage-top"><MessageSquareText size={24} aria-hidden="true" /><span>01 / Understand</span></div>
+                <h3>Get past the part that stops you.</h3>
+                <p>Break down calculations with worked solutions, then review the formulas and flashcards. With an active course pass, ask the AI Tutor follow-up questions.</p>
+                <ul><li>Step-by-step calculation support</li><li>Formula references in US units</li><li>Flashcards by topic</li></ul>
+                {firstCourse && <Link href={usCourseHref(firstCourse, "formula")!} className="us-text-link">Open the US formula sheets <ArrowRight size={16} aria-hidden="true" /></Link>}
+              </article>
+              <article className="usl-stage usl-stage-featured">
+                <div className="usl-stage-top"><PencilLine size={24} aria-hidden="true" /><span>02 / Practice</span></div>
+                <h3>Work the questions yourself.</h3>
+                <p>Practice by topic and read the explanation for every answer, right or wrong, so you know why before you move on.</p>
+                <ul><li>Topic practice, course by course</li><li>Explanations for every answer</li><li>15 free questions per course</li></ul>
+                {firstCourse && <Link href={usCourseHref(firstCourse, "practice")!} className="us-text-link">Try a practice question <ArrowRight size={16} aria-hidden="true" /></Link>}
+              </article>
+              <article className="usl-stage">
+                <div className="usl-stage-top"><ClipboardCheck size={24} aria-hidden="true" /><span>03 / Rehearse the exam</span></div>
+                <h3>Find the gaps before exam day.</h3>
+                <p>Work against the clock in timed mock exams, then use your results and topic accuracy to plan the next session.</p>
+                <ul><li>Timed mock exams and review</li><li>Results by topic</li><li>Progress dashboard</li></ul>
+                {firstCourse && <Link href={usCourseHref(firstCourse, "mock")!} className="us-text-link">Open a timed mock exam <ArrowRight size={16} aria-hidden="true" /></Link>}
+              </article>
             </div>
           </div>
         </section>
 
-        <section className="us-main" aria-labelledby="us-tools-title">
-          <h2 id="us-tools-title">Tools for your study plan</h2>
-          <p>Study tools vary by course. Open your selected course to see what’s available.</p>
-          <div className="us-card-grid us-tools">
-            {STUDY_GROUPS.map(group => (
-              <section className="us-card" key={group.title}>
-                <h3>{group.title}</h3>
-                <dl>{group.tools.map(([name, description]) => (
-                  <div key={name}><dt>{name}</dt><dd>{description}</dd></div>
-                ))}</dl>
-              </section>
-            ))}
+        <TrainingShowcase compact />
+
+        <section className="usl-band" aria-labelledby="us-review-title">
+          <div className="us-main usl-review-layout">
+            <div className="usl-heading">
+              <span className="us-kicker">From Echelon learners</span>
+              <h2 id="us-review-title">Learning that fits around the job.</h2>
+              <p>Real experiences from learners using Echelon to prepare.</p>
+              <a href="https://www.google.com/maps/place/?q=place_id:ChIJ_eBKhGWFK4gRayMFuRSVLys&hl=en" target="_blank" rel="noopener noreferrer" className="us-text-link">Read reviews on Google <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+            <figure className="us-card usl-review">
+              <div className="usl-stars" role="img" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={20} fill="currentColor" aria-hidden="true" />)}</div>
+              <blockquote><p>“I have to retake my OIT certificate because it expired a long time ago. These mok questions are great, they explain if you got a question wrong along with what the correct answer is. I will be studying with this for sure.”</p></blockquote>
+              <figcaption><strong>Canadian Veggie</strong><span>Google reviewer · 5 stars</span><small>Public Google review, checked November 20, 2026. Original wording.</small></figcaption>
+            </figure>
           </div>
-          <aside className="us-team" aria-labelledby="us-team-title">
-            <div><h2 id="us-team-title">Training a team?</h2><p>Talk to Echelon about your operators’ training needs.</p></div>
-            <Link className="us-action us-action-secondary" href="/us/teams">Explore team training <ArrowRight size={16} aria-hidden="true" /></Link>
+        </section>
+
+        <section className="us-main" aria-labelledby="us-team-title">
+          <aside className="us-team usl-team">
+            <div><span className="us-kicker">For utilities and employers</span><h2 id="us-team-title">Training a team?</h2><p>Give each operator a structured path to their next exam, and see where they need support.</p></div>
+            <Link className="us-action" href="/us/teams">Explore team training <ArrowRight size={16} aria-hidden="true" /></Link>
           </aside>
+        </section>
+
+        <section className="usl-band" aria-labelledby="us-faq-title">
+          <div className="us-main usl-faq">
+            <div className="usl-heading usl-heading-center">
+              <span className="us-kicker">Before you start</span>
+              <h2 id="us-faq-title">A few useful answers.</h2>
+            </div>
+            <details><summary>Can I try a course before I buy?</summary><p>Yes. Each paid operator course includes 15 free practice questions, with no account or credit card.</p></details>
+            <details><summary>Does a course cover my state’s exam?</summary><p>Courses teach standardized exam content in US customary units. They do not cover a state’s own rules. Use the course finder or your state’s page to see confirmed routes, and confirm the exam and class with your state authority.</p></details>
+            <details><summary>How does course access work?</summary><p>An Individual Exam Pass gives 12 months of access to one selected course from successful payment. Employers can assign access through a team licence.</p></details>
+            <details><summary>What is included in a course?</summary><p>Practice questions with explanations, timed mock exams, flashcards, formula references and progress tracking, plus AI Tutor support with an active course pass. Tools vary by course; open a course to see what it includes.</p></details>
+          </div>
         </section>
       </main>
     </USPageLayout>

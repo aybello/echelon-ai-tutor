@@ -213,8 +213,10 @@ describe("US landing copy and shared presentation", () => {
     expect(landing).not.toMatch(/US_STATE_CONFIGS|usesWPI|coverageLevel|FULL_COVERAGE|PARTIAL_COVERAGE/);
   });
 
-  it("keeps the state-first finder, honest study scope and source pricing instead of retired statistics", () => {
-    expect(landing).toContain("Start with your state");
+  it("keeps the shared finder, honest study scope and source pricing instead of retired statistics", () => {
+    // The landing is course-first: state caveats sit beside the finder rather than leading the hero.
+    expect(landing).toContain("Exam providers and local grades differ by state");
+    expect(landing).toContain("Start free: 15 practice questions per course, no account needed.");
     expect(landing).toContain("US customary units");
     expect(landing).toContain("Classes I–IV across the four streams");
     expect(landing).not.toMatch(/132400|10700|58,260|US Operators Employed|Annual Job Openings|Median Annual Salary/);

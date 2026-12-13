@@ -1,0 +1,75 @@
+/* US landing: sections that mirror the home page, built on the US layout tokens. */
+.us-page .usl .us-landing-hero { align-items: center; }
+.us-page .usl .us-landing-hero .us-actions { margin-top: 24px; }
+.us-page .usl-free { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: #152332; font-size: 1rem; font-weight: 650; }
+.us-page .usl-free svg { flex: none; color: var(--us-blue); }
+.us-page .usl-note { max-width: none; margin-top: 16px; color: var(--us-muted); font-size: .94rem; }
+.us-page .usl-note .us-text-link { min-height: 0; margin-left: 4px; }
+
+.us-page .usl-band { border-block: 1px solid var(--us-line); background: #fff; }
+.us-page .usl-heading { max-width: 720px; margin-bottom: 28px; }
+.us-page .usl-heading .us-kicker { margin-bottom: 10px; }
+.us-page .usl-heading h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.045em; line-height: 1.12; }
+.us-page .usl-heading p { color: var(--us-muted); font-size: 1.06rem; }
+.us-page .usl-heading-center { margin-inline: auto; text-align: center; }
+
+/* Direct course cards */
+.us-page .usl-course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.us-page .usl-course { display: flex; flex-direction: column; align-items: start; box-shadow: 0 12px 30px rgba(16, 37, 63, .06); }
+.us-page .usl-course h3 { font-size: 1.35rem; }
+.us-page .usl-course p { color: var(--us-muted); }
+.us-page .usl-course .us-actions { margin-top: auto; padding-top: 8px; }
+
+/* Stream cards (base tile styles live in USPageLayout.css) */
+.us-page .usl-stream-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr)); gap: 16px; }
+.us-page .usl-stream-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 10px; border-radius: 12px; background: var(--us-pale); color: var(--us-blue); }
+.us-page .us-stream-tile h3 { margin-bottom: 2px; }
+.us-page .us-stream-tile p { margin: 0; color: var(--us-muted); font-size: .97rem; }
+.us-page .usl-stream-meta { margin-top: 8px; padding: 3px 10px; border: 1px solid #C2D6F0; border-radius: 999px; background: #EDF4FF; color: #194D93; font-size: .81rem; font-weight: 700; }
+.us-page .usl-stream-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; color: var(--us-blue); font-weight: 700; }
+
+/* Three learning stages */
+.us-page .usl-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.us-page .usl-stage { display: flex; flex-direction: column; align-items: start; min-width: 0; padding: 26px; border: 1px solid var(--us-line); border-radius: 12px; background: #fff; }
+.us-page .usl-stage-featured { border-color: #BED6F4; background: #EDF6FD; }
+.us-page .usl-stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; color: var(--us-blue); }
+.us-page .usl-stage-top span { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.us-page .usl-stage h3 { margin: 22px 0 12px; font-size: 1.45rem; letter-spacing: -.035em; line-height: 1.22; }
+.us-page .usl-stage p { margin: 0; }
+.us-page .usl-stage ul { margin: 18px 0 22px; padding-left: 18px; list-style: disc; font-size: .94rem; line-height: 1.6; }
+.us-page .usl-stage li + li { margin-top: 6px; }
+.us-page .usl-stage .us-text-link { margin-top: auto; text-decoration: none; }
+.us-page .usl-stage .us-text-link:hover { text-decoration: underline; }
+
+/* Walkthrough band sits on the page canvas */
+.us-page .training-showcase { font-family: inherit; }
+
+/* Review */
+.us-page .usl-review-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.us-page .usl-review-layout .usl-heading { margin-bottom: 0; }
+.us-page .usl-review { margin: 0; padding: clamp(22px, 3vw, 36px); box-shadow: 0 16px 38px rgba(16, 37, 63, .08); }
+.us-page .usl-stars { display: flex; gap: 4px; color: #F59E0B; }
+.us-page .usl-review blockquote { margin: 14px 0 22px; }
+.us-page .usl-review blockquote p { max-width: none; color: #111C2B; font-size: 1.12rem; line-height: 1.6; }
+.us-page .usl-review figcaption { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--us-line); }
+.us-page .usl-review figcaption span { font-size: .9rem; }
+.us-page .usl-review figcaption small { color: #42556C; font-size: .78rem; }
+
+/* Team band */
+.us-page .usl-team { margin-top: 0; padding: clamp(24px, 3vw, 40px); }
+.us-page .usl-team h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+
+/* FAQ */
+.us-page .usl-faq { max-width: 850px; }
+.us-page .usl-faq details { border-top: 1px solid var(--us-line); }
+.us-page .usl-faq details:last-of-type { border-bottom: 1px solid var(--us-line); }
+.us-page .usl-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; color: #000; font-weight: 700; cursor: pointer; list-style: none; }
+.us-page .usl-faq summary::-webkit-details-marker { display: none; }
+.us-page .usl-faq summary::after { content: "+"; color: var(--us-blue); font-size: 1.4rem; font-weight: 400; transition: transform 160ms ease; }
+.us-page .usl-faq details[open] summary::after { transform: rotate(45deg); }
+.us-page .usl-faq details p { max-width: 720px; margin: -4px 0 20px; color: #253548; }
+
+@media (max-width: 60rem) {
+  .us-page .usl-stages { grid-template-columns: minmax(0, 1fr); }
+  .us-page .usl-review-layout { grid-template-columns: minmax(0, 1fr); }
+}
