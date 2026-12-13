@@ -37,6 +37,7 @@ export default function HomepageCourseDiscovery({
   };
 
   const handleCountryKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const index = COUNTRIES.findIndex(item => item.id === country);
     let nextIndex: number;
     switch (event.key) {

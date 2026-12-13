@@ -187,6 +187,24 @@ describe("HomepageCourseDiscovery actual render", () => {
     });
   }
 
+  it("does not consume modified keyboard shortcuts in the country tabs", async () => {
+    const page = await render();
+    try {
+      await page.getByRole("tab", { name: "United States" }).click();
+      const before = page.url();
+      for (const modifier of ["altKey", "ctrlKey", "metaKey", "shiftKey"]) {
+        const prevented = await page.getByRole("tab", { name: "United States" }).evaluate((tab, key) => {
+          const event = new KeyboardEvent("keydown", { key: "ArrowLeft", [key]: true, bubbles: true, cancelable: true });
+          tab.dispatchEvent(event);
+          return event.defaultPrevented;
+        }, modifier);
+        expect(prevented, modifier).toBe(false);
+        expect(page.url()).toBe(before);
+        expect(await page.getByRole("tab", { name: "United States", selected: true }).count()).toBe(1);
+      }
+    } finally { await page.close(); }
+  });
+
   it("preserves the existing Canadian URL, course links and exactly-once selection callbacks", async () => {
     const observed = [];
     for (const baseline of [true, false]) {
