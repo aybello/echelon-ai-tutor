@@ -1,0 +1,140 @@
+/* US landing — additions layered on top of Landing.css homepage styles.
+   Scoped under .echelon-homepage so they only affect this page family and
+   inherit the same design tokens (--home-teal, --home-border, etc.). */
+
+.echelon-homepage .homepage-hero-lede {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--home-copy);
+  margin: 14px 0 0;
+  max-width: 48ch;
+}
+
+/* Course cards ---------------------------------------------------------- */
+.echelon-homepage .homepage-us-course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.echelon-homepage .homepage-us-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--home-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--home-shadow);
+}
+.echelon-homepage .homepage-us-course-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--home-ink);
+  margin: 0;
+}
+.echelon-homepage .homepage-us-course-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--home-muted);
+  margin: 0;
+  flex: 1;
+}
+.echelon-homepage .homepage-us-course-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--home-teal);
+  background: var(--home-teal-soft);
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+.echelon-homepage .homepage-us-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.echelon-homepage .homepage-us-course-actions .homepage-primary-button,
+.echelon-homepage .homepage-us-course-actions .homepage-secondary-button {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+/* Stream chips ---------------------------------------------------------- */
+.echelon-homepage .homepage-us-stream-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.echelon-homepage .homepage-us-stream-chip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--home-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--home-ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.echelon-homepage .homepage-us-stream-chip:hover {
+  border-color: #83AEE0;
+  box-shadow: 0 12px 26px rgba(16, 37, 63, .06);
+  transform: translateY(-1px);
+}
+.echelon-homepage .homepage-us-stream-chip strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+.echelon-homepage .homepage-us-stream-chip small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--home-muted);
+  margin-top: 2px;
+}
+.echelon-homepage .homepage-us-stream-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.echelon-homepage .homepage-us-courses-cta {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* State refinement card ------------------------------------------------- */
+.echelon-homepage .homepage-us-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 32px;
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+  background: var(--home-teal-soft);
+}
+.echelon-homepage .homepage-us-state-card h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--home-ink);
+}
+.echelon-homepage .homepage-us-state-card p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--home-copy);
+}
+.echelon-homepage .homepage-us-state-card .homepage-secondary-button {
+  margin-top: 8px;
+}
