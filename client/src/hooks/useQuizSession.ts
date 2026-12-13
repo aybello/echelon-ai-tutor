@@ -83,7 +83,9 @@ export interface UseQuizSessionConfig {
   allQuestions: DBQuestion[];
   /** Deliberately free courses use the standard workspace without a trial gate. */
   freeCourse?: boolean;
-  /** Let this course expose the AI Tutor during its free preview. */
+  /** Let this course expose the AI Tutor during its free preview. Defaults to
+   *  true: every course offers a free AI Tutor preview, and the server enforces
+   *  the per-course free-message cap. Pass false to hide the tutor entirely. */
   freeTutorPreview?: boolean;
 }
 
@@ -269,7 +271,7 @@ export function useQuizSession({
   examType,
   allQuestions,
   freeCourse = false,
-  freeTutorPreview = false,
+  freeTutorPreview = true,
 }: UseQuizSessionConfig): UseQuizSessionReturn {
   // ── URL params ─────────────────────────────────────────────────────────────
   const searchString = useSearch();

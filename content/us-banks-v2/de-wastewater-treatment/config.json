@@ -1,0 +1,30 @@
+{
+  "id": "de-wastewater-treatment",
+  "bankKey": "de-wastewater-treatment",
+  "itemPrefix": "DE-WW",
+  "version": "2026-12-11-v2",
+  "state": "DE",
+  "stream": "wastewater-treatment",
+  "label": "Delaware Licensed Wastewater Operator, Levels I and II (practice bank)",
+  "purpose": "Practice questions for the Delaware Licensed Wastewater Operator written exams at Levels I and II: the 7 DE Admin. Code 7204 licensing framework plus general wastewater treatment operation at entry-level depth. Not an official DNREC or Board exam, outline or answer key. DNREC publishes no exam outline or weights, so topic coverage is general wastewater operation, not a verified blueprint.",
+  "scope": "Narrow practice bank: 7204 licensing rules and general wastewater treatment operation at Level I and II depth. No exam weights or counts are claimed. Not affiliated with or endorsed by DNREC or the Board of Certification.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Delaware wastewater operator Levels I and II, in US customary units. Licensing-rule items come from 7 DE Admin. Code 7204 and DNREC pages read 2026-12-10; operations items are general wastewater practice because no Delaware exam outline is published. This is a local content package, not a production import.",
+  "sources": {
+    "DE7204": [
+      "7 DE Admin. Code 7204, Regulations for Licensing Operators of Wastewater Facilities (amended 21 DE Reg. 900, 5/1/2018), read 2026-12-10 from the State of Delaware regulations archive",
+      "https://archive.regulations.delaware.gov/AdminCode/title7/7000/7200/7204.shtml"
+    ],
+    "DEDNREC": [
+      "DNREC Wastewater Operator Certification page and Wastewater Operator Licensing Overview brochure (revised September 2024), read 2026-12-10",
+      "https://dnrec.delaware.gov/water/commercial-government/wastewater-facilities/operators/"
+    ],
+    "EPACWA": [
+      "US EPA, Clean Water Act NPDES program and secondary treatment regulation (40 CFR Part 133); general wastewater operation concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "7 DE Admin. Code 7204 + DNREC operator page and 2024 brochure + general wastewater operation (40 CFR 133, NPDES); DNREC publishes no exam outline or weights."
+}

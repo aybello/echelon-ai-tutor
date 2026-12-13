@@ -74,11 +74,11 @@ const EXPECTED_PRICES: Record<string, number> = {
   "class2-wastewater-coll": 14900,
   "class3-wastewater-coll": 24900,
   "class4-wastewater-coll": 29900,
-  // United States — Class I (WPI need-to-know aligned)
-  "us-class1-water":        14900,
-  "us-class1-water-dist":   14900,
-  // United States — Texas Class D
-  "us-texas-class-d-water": 14900,
+  // United States — now sold natively in USD at $129 (priceCAD mirrors the USD
+  // amount; the sale currency is USD via the product's `currency` field).
+  "us-class1-water":        12900,
+  "us-class1-water-dist":   12900,
+  "us-texas-class-d-water": 12900,
 };
 
 describe("shared/products.ts — price-change audit", () => {

@@ -1,0 +1,67 @@
+{
+  "version": "2026-12-06-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-c",
+  "state": "TX",
+  "stream": "water-treatment-and-distribution",
+  "label": "Texas Public Water System Operator, Class C (practice bank; TCEQ blueprint verification pending)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class C public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class C depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class C need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "85794f8829837aed96b995ed0e654fa612c330f0f6b6c458fdb9ab983729ee07",
+  "modules": {
+    "Rules, licensing and records": 50,
+    "Safety and operator responsibilities": 50,
+    "Source water and general water quality": 50,
+    "Groundwater systems": 60,
+    "Surface water treatment": 70,
+    "Storage and distribution": 66,
+    "Disinfection": 74,
+    "Water utility math": 80
+  },
+  "difficulty": {
+    "easy": 82,
+    "medium": 338,
+    "hard": 80
+  },
+  "topics": {
+    "Rules, licensing and records (Class C depth)": 50,
+    "Safety and operator responsibilities (Class C depth)": 50,
+    "Source water and general water quality (Class C depth)": 50,
+    "Groundwater systems (Class C depth)": 50,
+    "Surface water treatment (Class C depth)": 50,
+    "Storage and distribution (Class C depth)": 50,
+    "Disinfection (Class C depth)": 50,
+    "Groundwater systems calculations (Class C)": 10,
+    "Surface water treatment calculations (Class C)": 20,
+    "Storage and distribution calculations (Class C)": 16,
+    "Disinfection calculations (Class C)": 24,
+    "Water utility math (Class C)": 80
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.08285714285714285,
+      "shortestRate": 0.1457142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

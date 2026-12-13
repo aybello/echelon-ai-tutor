@@ -1,0 +1,26 @@
+{
+  "id": "ny-water-treatment-iib",
+  "bankKey": "ny-water-treatment-iib",
+  "itemPrefix": "NY-WT-IIB",
+  "version": "2026-12-13-iib-v2-500",
+  "state": "NY",
+  "stream": "water-treatment",
+  "label": "New York Water Treatment Operator, Grade IIB (groundwater / filtration-avoidance, <=2.5 MGD)",
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "purpose": "Practice questions for the New York State Department of Health Grade IIB water treatment operator certification: groundwater systems, or surface water under a filtration-avoidance determination without clarification, designed for 2.5 MGD or less (10 NYCRR Subpart 5-4). Not an official NYSDOH exam or answer key.",
+  "scope": "Grade IIB practice bank for New York groundwater and filtration-avoidance treatment operators at small plants (<=2.5 MGD). NYSDOH publishes grade structures but not per-topic exam weights, so emphasis and difficulty are chosen from the grade definition. Not affiliated with or endorsed by the New York State Department of Health.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the NYSDOH Grade IIB water treatment operator certification, in US customary units. Grade IIB covers groundwater systems (and surface water under a filtration-avoidance determination, without clarification) at plants of 2.5 MGD or less (10 NYCRR Table 5-4.2). Emphasis follows the groundwater (B) track: source and wellhead protection, iron/manganese and specialized treatment, Ground Water Rule 4-log virus inactivation, aeration, ion exchange and corrosion control, with less clarification content. The difficulty spread is weighted toward an entry grade (about 35% easy, 50% medium, 15% hard). NYSDOH does not publish per-grade exam topic weights; emphasis and difficulty are tuned from the grade definition (noted in REVIEW). This is a local content package, not a production import.",
+  "sources": {
+    "NY54": [
+      "New York State Sanitary Code, 10 NYCRR Subpart 5-4 (public water system operator certification), Tables 5-4.2/5-4.3/5-4.8, read 2026-12-13",
+      "https://regs.health.ny.gov/content/section-5-43-qualifications-required"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Parts 141/142 (Surface Water Treatment Rules, Ground Water Rule) and general AWWA/WEF water treatment operator practice",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "blueprintBasis": "New York 10 NYCRR Subpart 5-4 grade definitions (Table 5-4.2 system assignment, Table 5-4.3 qualifications) plus federal SDWA and general drinking water treatment practice; NYSDOH does not publish per-grade exam topic weights, so module emphasis and difficulty are tuned from the grade definitions."
+}

@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-13-ia-v2-500",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ny-water-treatment-ia",
+  "state": "NY",
+  "stream": "water-treatment",
+  "label": "New York Water Treatment Operator, Grade IA (surface water, >2.5 MGD)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New York State Department of Health Grade IA water treatment operator certification: surface water or GWUDI systems treated by clarification and filtration, designed for more than 2.5 MGD, operated under responsible charge (10 NYCRR Subpart 5-4). Not an official NYSDOH exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "d3741dbe93cef04bb20b66d18c86db5bdd8a07637d39e2d2d60b2e35b93e9a1f",
+  "modules": {
+    "New York water operator certification rules": 36,
+    "Source water and water quality": 32,
+    "Coagulation, flocculation and sedimentation": 76,
+    "Filtration": 74,
+    "Disinfection and CT": 74,
+    "Corrosion control, fluoridation and softening": 40,
+    "Iron, manganese and specialized treatment": 32,
+    "Chemical feed and process control": 52,
+    "Monitoring, regulations and reporting": 34,
+    "Laboratory": 22,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 62,
+    "medium": 274,
+    "hard": 164
+  },
+  "topics": {
+    "New York water operator certification rules": 36,
+    "Source water and water quality": 26,
+    "Coagulation, flocculation and sedimentation": 44,
+    "Filtration": 40,
+    "Disinfection and CT": 42,
+    "Corrosion control, fluoridation and softening": 24,
+    "Iron, manganese and specialized treatment": 24,
+    "Chemical feed and process control": 34,
+    "Monitoring, regulations and reporting": 34,
+    "Laboratory": 18,
+    "Safety": 28,
+    "Source water and water quality calculations": 6,
+    "Coagulation, flocculation and sedimentation calculations": 32,
+    "Filtration calculations": 34,
+    "Disinfection and CT calculations": 32,
+    "Corrosion control, fluoridation and softening calculations": 16,
+    "Iron, manganese and specialized treatment calculations": 8,
+    "Chemical feed and process control calculations": 18,
+    "Laboratory calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.25142857142857145,
+      "shortestRate": 0.017142857142857144,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

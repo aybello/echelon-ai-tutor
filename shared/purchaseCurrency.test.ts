@@ -15,3 +15,11 @@ describe("native USD state purchase display", () => {
     expect(new Set(USD_NATIVE_PURCHASE_KEYS).size).toBe(USD_NATIVE_PURCHASE_KEYS.length);
   });
 });
+
+describe("transitioned US receipt display", () => {
+  it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("uses recorded currency rather than current sale currency for %s", key => {
+    expect(formatPurchaseAmount(key, 12900, "usd")).toBe("US$129.00");
+    expect(formatPurchaseAmount(key, 14900, "cad")).toBe("CA$149.00");
+    expect(formatPurchaseAmount(key, 14900)).toBe("CA$149.00");
+  });
+});

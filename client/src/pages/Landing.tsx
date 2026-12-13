@@ -252,7 +252,7 @@ export default function Landing() {
             </button>
             {showOitPreviewChoice && <>
               <PreviewChoice onClose={closePreviewChoice} />
-              <p className="homepage-preview-inclusions">For new learners, the free OIT preview includes 15 practice questions, 50 flashcards, 30 mock questions and 3 AI Tutor messages. No account required to start.</p>
+              <p className="homepage-preview-inclusions">For new learners, every course's free preview includes 15 practice questions and 10 AI Tutor messages; the OIT preview adds 50 flashcards and 30 mock questions. No account required to start.</p>
             </>}
           </div>
           <button type="button" className="homepage-waitlist-link" onClick={() => setNationalWaitlistOpen(true)}>Need a course path that is not listed? Join the update list <ArrowRight size={15} aria-hidden="true" /></button>

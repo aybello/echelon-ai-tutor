@@ -48,6 +48,15 @@ import {
   TEAMS_ALL_ACCESS_PRICE_CENTS,
 } from "../shared/pricingCatalogue";
 import { INDIVIDUAL_REFUND_SUMMARY, REFUND_CONTACT_EMAIL, TEAM_REFUND_SUMMARY } from "../shared/refundPolicy";
+
+/** Currency-aware price label for a course SEO page (US products sell in USD). */
+function formatCoursePrice(course: { priceCAD: number; currency: "cad" | "usd" }): string {
+  return course.currency === "usd" ? `US$${(course.priceCAD / 100).toFixed(0)}` : formatCad(course.priceCAD);
+}
+/** ISO currency code for structured data. */
+function courseCurrencyCode(course: { currency: "cad" | "usd" }): string {
+  return course.currency === "usd" ? "USD" : "CAD";
+}
 import {
   EQUIPMENT_REGISTRY,
   type EquipmentDefinition,
@@ -131,7 +140,7 @@ function buildFaqJsonLd(): string {
         name: "Is there a free trial?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Paid operator courses include 15 free practice questions. The OIT preview also includes 50 flashcards, 30 mock-exam questions, and three AI Tutor messages — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free.",
+          text: "Paid operator courses include 15 free practice questions and 10 AI Tutor messages. The OIT preview also includes 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free.",
         },
       },
       {
@@ -258,7 +267,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon covers Ontario OIT and Class 1–4 Water Treatment, Water Distribution and Supply, Wastewater Treatment, and Wastewater Collection. WPI-aligned Class I–IV preparation is also available for Western Canadian candidates and supported US jurisdictions. Ontario <a href="${SITE_URL}/electrician-309a">309A Construction Electrician preparation</a> is also available. Certifying authorities control eligibility, exam content, and certification requirements.</p>
 
       <h2>Free to Start</h2>
-      <p>Paid operator courses include 15 free practice questions. OIT learners can also try 50 flashcards, 30 mock-exam questions, and three AI Tutor messages — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass for 12 months from successful payment or an assigned team licence. Ontario 309A practice and mock exams are free.</p>
+      <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT learners can also try 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass for 12 months from successful payment or an assigned team licence. Ontario 309A practice and mock exams are free.</p>
 
       <h2>Team Plans for Utilities</h2>
       <p>Echelon offers bulk seat pricing for utilities, municipalities, and training organizations. Team plans include a shared admin dashboard and volume discounts. Contact us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit <a href="${SITE_URL}/pricing">our pricing page</a> to learn more.</p>
@@ -403,7 +412,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Seats 1–9 are list price; seats 10–24 receive 10% off; seats 25–49 receive 15% off; and seats 50 or more receive 20% off. Discounts apply by seat band rather than retroactively to every seat.</p>
 
       <h2>Free Access</h2>
-      <p>Every course includes 15 free practice questions. The OIT preview also includes 50 flashcards, 30 mock-exam questions, and three AI Tutor messages — no account or credit card required. Visit the <a href="${SITE_URL}/oit">Ontario OIT hub</a> to begin immediately.</p>
+      <p>Every course includes 15 free practice questions and 10 AI Tutor messages. The OIT preview also includes 50 flashcards and 30 mock-exam questions — no account or credit card required. Visit the <a href="${SITE_URL}/oit">Ontario OIT hub</a> to begin immediately.</p>
 
       <h2>Refund Policy</h2>
       <p>${INDIVIDUAL_REFUND_SUMMARY} ${TEAM_REFUND_SUMMARY} Read the full <a href="${SITE_URL}/refund">refund policy</a> for all eligibility terms.</p>
@@ -604,7 +613,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon provides Ontario-specific OIT and Class 1–4 operator preparation, WPI-aligned Class I–IV courses for treatment, distribution, and collection candidates in Canada and supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Availability varies by course and jurisdiction; confirm current requirements with your certifying authority.</p>
 
       <h2>Is There a Free Trial?</h2>
-      <p>Paid operator courses include 15 free practice questions. The OIT preview also includes 50 flashcards, 30 mock-exam questions, and three AI Tutor messages — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free. <a href="${SITE_URL}/">Start practising now</a>.</p>
+      <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. The OIT preview also includes 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free. <a href="${SITE_URL}/">Start practising now</a>.</p>
 
       <h2>How Many Practice Questions Are There?</h2>
       <p>Course inclusions and question totals vary by course. Check the matching course page for its current practice questions and study tools, and the pricing page for paid course access terms.</p>
@@ -741,7 +750,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCad(course.priceCAD)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
+      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
 
       <h2>Texas Class D Water</h2>
       <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> before purchasing.</p>
@@ -751,7 +760,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi").map(course => `<li><a href="${SITE_URL}${course.quizPath}?country=US">${escapeHtml(course.displayName)}</a>: ${formatCad(course.priceCAD)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
 
       <h2>Review the Course Before Purchasing</h2>
-      <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support for active course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
+      <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support, with a free preview on every course and full access for course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
       <h2 id="course-prices">Individual Access and Course Pricing</h2>
       <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. Course passes provide 12 months of access from successful payment. Review the selected course preview and current checkout availability before purchasing.</p>
@@ -838,7 +847,7 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
       <h2>Confirm the Current Certification Requirements</h2>
       <p>${escapeHtml(page.frameworkNote)} <a href="${page.authorityUrl}">Visit ${escapeHtml(page.authorityName)}</a>.</p>
       <h2>${escapeHtml(page.name)} Operator Exam-Prep Courses</h2>
-      <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCad(course.priceCAD)} with 12 months of access from successful payment</li>`).join("")}</ul>
+      <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCoursePrice(course)} with 12 months of access from successful payment</li>`).join("")}</ul>
       <h2>Independent Preparation Provider</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or any provincial certifying authority. The authority's current documents control.</p>
     `,
@@ -869,7 +878,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       offers: {
         "@type": "Offer",
         price: (course.priceCAD / 100).toFixed(0),
-        priceCurrency: "CAD",
+        priceCurrency: courseCurrencyCode(course),
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/pricing`,
       },
@@ -879,7 +888,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
-      <p>${formatCad(course.priceCAD)} CAD for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
+      <p>${formatCoursePrice(course)} ${courseCurrencyCode(course)} for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
       <p><a href="${SITE_URL}${course.quizPath}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
@@ -1196,7 +1205,7 @@ export function buildLlmsTxt(): string {
   return `# Echelon Institute
 > Independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater, with Canadian courses and supported US preparation.
 
-Echelon Institute provides course-specific study tools; inclusions and question totals vary by course. Paid operator courses include 15 free practice questions. OIT also includes 50 flashcards, 30 mock-exam questions, and three AI Tutor messages without an account or credit card. For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.
+Echelon Institute provides course-specific study tools; inclusions and question totals vary by course. Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock-exam questions without an account or credit card. For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.
 
 Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or a provincial or US state certifying authority. Official authority documents control eligibility, exam content, permitted references, and certification decisions.
 

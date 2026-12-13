@@ -55,10 +55,12 @@ describe("pinned Class 3–4 Claude publication", () => {
     // Commit 8c099ae1 aligns US discovery with the approved Echelon presentation.
     // PR #339 moves Canada-only finder overrides into shared discovery styles
     // so both country selectors match. No protected course content changes.
+    // PR #340 restyles the US stream tiles and footer to match the home page;
+    // presentation only, no protected course content changes.
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
-      "client/src/components/USPageLayout.css": "103ed294fa5d4d11e8387196ad83957d354ad2da460cb397c53ebb0d17533c8f",
+      "client/src/components/USPageLayout.css": "213a0b1b78abd48e2cd7b271e36a64437a059a7dcb63b7308ffd2e877c43f06c",
       "client/src/pages/admin.css": "61d236275966e570611aa7b2f2ea16a075d041ff2656b7a99a23c6008d5337da",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
       "client/src/pages/Landing.css": "23537714718f892d1f006dfa7a27658f5a568b6b207ca33f0db1efa1e0f86a87",

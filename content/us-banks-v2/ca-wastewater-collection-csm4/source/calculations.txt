@@ -1,0 +1,173 @@
+# CWEA CSM Grade 4 — calculation items (75). Grade 4 has no separate math domain, so calcs are embedded
+# in the three domains: capacity/hydraulics/spill (O&M), budget/cost/resource (Management), spill/gas/air (Safety).
+# US customary units; compound and management-level problems; difficulty skews hard.
+
+@Operations and maintenance|CWEAHB|Capacity, hydraulics and spill calculations
+A trunk carries a peak flow of 2.1 MGD against a rated capacity of 3.0 MGD. What percent of capacity is used at peak?|Percent = peak flow divided by capacity, times 100|2.1/3.0*100|%|0|143,1,30|m
+A basin's peak flow is 3.6 MGD and its capacity is 4.5 MGD. What percent of capacity is in use at peak?|Percent = peak flow divided by capacity, times 100|3.6/4.5*100|%|0|125,1,20|m
+A 24-in channel has a flow area of 0.785 × 2.0² ft² and carries 5.0 cfs. What is the velocity?|Velocity = flow divided by flow area|5.0/(0.785*2*2)|ft/s|2|3.14,15.70,0.63|h
+A 24-in sewer (2.0 ft diameter) flows full at 2.5 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*2*2*2.5*448.8|gpm|0|5,1570,7850|h
+A channel has a flow area of 1.2 ft² and a velocity of 3.0 ft/s. What is the flow in cfs?|Flow = area times velocity|1.2*3.0|cfs|1|0.4,4.2,1.2|m
+An overflow runs at 40 gpm for 120 minutes, and 400 gallons are recovered. What volume is counted as reaching the environment?|Net volume = rate times time, minus the recovered amount|40*120-400|gal|0|4800,5200,400|h
+A spill pools in a rectangle 40 ft by 20 ft at an average depth of 0.4 ft. Use 1 ft³ = 7.48 gal. What is the estimated spill volume?|Volume = length times width times depth times 7.48|40*20*0.4*7.48|gal|0|320,107,5984|h
+A basin carries 120,000 gpd dry and 450,000 gpd in a storm. How much of the wet-weather flow is I/I?|I/I = wet-weather flow minus dry-weather flow|450000-120000|gpd|0|570000,165000,330|m
+With pumps off, a 10-ft diameter wet well rises 1.5 ft in 10 minutes. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?|Inflow = volume gained divided by time|0.785*10*10*1.5*7.48/10|gpm|0|881,9,44|h
+A round manhole 6 ft in diameter holds 20 ft of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*6*6*20*7.48|gal|0|565,849,31640|m
+A 12-in force main (1.0 ft diameter) runs 5,000 ft. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*1*1*5000*7.48|gal|0|3925,5869,219714|h
+Flow moves through 6,000 ft of sewer at 2.5 ft/s. How many minutes does it take to travel that distance?|Minutes = length divided by velocity, divided by 60|6000/2.5/60|min|0|2400,150,1|m
+A basin averages 720,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?|gpm = gallons per day divided by 1,440|720000/1440|gpm|0|50,1000,30000|m
+A gravity main drops 6.0 ft over a 1,500-ft run. What is the slope as a percent?|Slope percent = fall divided by length, times 100|6.0/1500*100|%|2|0.04,4.00,0.25|m
+Upstream invert is 105.60 ft and downstream invert is 102.30 ft. What is the drop between them?|Drop = upstream invert minus downstream invert|105.60-102.30|ft|2|207.90,1.65,6.60|e
+A flow is 900 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?|MGD = gpm divided by 694.4|900/694.4|MGD|3|625000,0.772,12.960|m
+A flow is reported as 2.5 MGD. Use 1 MGD = 694.4 gpm. What is the flow in gpm?|gpm = MGD times 694.4|2.5*694.4|gpm|0|278,174,1739|m
+A channel carries 5.0 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?|gpm = cfs times 448.8|5.0*448.8|gpm|0|89,11,22440|m
+A pump moves 3,000 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?|cfs = gpm divided by 448.8|3000/448.8|cfs|2|1346400,598,0.67|m
+A sulfide-control dose of 8 mg/L is applied to 2.0 MGD. Use lb = MGD × 8.34 × mg/L. What is the dose in lb per day?|Pounds per day = MGD times 8.34 times the dose in mg/L|2.0*8.34*8|lb/day|1|16.7,1067.5,16.0|h
+A column of water stands 60 ft high. Use 1 ft of head = 0.433 psi. What pressure is at the bottom?|Pressure = head in feet times 0.433|60*0.433|psi|2|138.57,2.60,30.00|h
+A gauge reads 45 psi at a low point. Use 1 ft of head = 0.433 psi. What head in feet does that represent?|Head = pressure divided by 0.433|45/0.433|ft|1|19.5,10.4,0.1|h
+A wet well holds 3,000 gallons of usable storage and is emptied at 75 gpm. How many minutes to empty it?|Minutes = volume divided by pumping rate|3000/75|min|0|225000,20,8|m
+A 10-in sewer (0.833 ft diameter) is 600 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*0.833*0.833*600*7.48|gal|0|327,764,18283|h
+Current average flow is 1.5 MGD and the design capacity is 2.5 MGD. What percent of design capacity is in use?|Percent = current flow divided by design, times 100|1.5/2.5*100|%|0|167,1,40|m
+A wet well has 2,400 gallons of usable storage and a net drawdown rate of 200 gpm. How many minutes to draw it down?|Minutes = usable volume divided by net drawdown rate|2400/200|min|0|480000,6,4|m
+A lift station pumps a steady 350 gpm. Use 1,440 min/day. How many gallons does it move in a day?|Gallons per day = gpm times 1,440|350*1440|gpd|0|21000,5040,2100|m
+A basin's peak flow is 3.0 MGD and its average flow is 1.2 MGD. What is the peaking factor?|Peaking factor = peak flow divided by average flow|3.0/1.2|factor|2|3.60,0.40,25.00|h
+A main's flow rose from 400 gpm to 520 gpm. What is the percent increase?|Percent increase = change divided by original, times 100|(520-400)/400*100|%|0|130,23,460|m
+Stored flow is needed for an inflow of 150 gpm held for 30 minutes during a bypass. How many gallons must be stored?|Gallons = inflow rate times the holding time|150*30|gal|0|5,180,750|m
+
+@Collection system management|CWEACSM|Budget, cost and resource calculations
+A budget has three lines of $45,000, $28,000, and $17,000. What is the total budget?|Total = the sum of the three line amounts|45000+28000+17000|dollars|0|45000,30000,900000|e
+A program has a $250,000 budget and has spent $187,600. How much remains?|Remaining = total budget minus amount spent|250000-187600|dollars|0|437600,31200,62000|e
+A program has spent $187,600 of a $250,000 budget. What percent has been spent?|Percent = spent divided by budget, times 100|187600/250000*100|%|1|133.3,1.3,25.0|m
+A crew of 6 works 8 hours each at a loaded rate of $48 per hour per person. What is the labor cost?|Cost = workers times hours times rate|6*8*48|dollars|0|384,288,4608|m
+A rehabilitation uses 500 ft of pipe priced at $16.20 per foot. What is the material cost?|Cost = feet of pipe times price per foot|500*16.20|dollars|2|30.86,516.20,4050.00|m
+A piece of equipment costs $120,000 and lasts 12 years. What is its annualized cost?|Annualized cost = purchase price divided by service life|120000/12|dollars/yr|0|1440000,132,5000|m
+A combination truck weighs 22,000 lb empty and carries a 13,500 lb load. What is the gross vehicle weight?|Gross weight = empty weight plus the load|22000+13500|lb|0|8500,297000,35000|e
+A truck has a GVWR of 40,000 lb and grosses 35,500 lb. How much payload capacity remains?|Remaining payload = GVWR minus current gross weight|40000-35500|lb|0|75500,450,6750|m
+A piece of equipment runs 7 hours per day for 6 days. How many equipment-hours are logged?|Equipment-hours = hours per day times number of days|7*6|equipment-hours|0|1,13,420|e
+A crew of 5 is scheduled for a 40-hour week. How many crew labor-hours does that represent?|Labor-hours = number of workers times scheduled hours|5*40|labor-hours|0|8,45,2000|e
+A crew cleans 7,200 ft of sewer in 12 hours. What is the cleaning rate in feet per hour?|Rate = feet cleaned divided by hours worked|7200/12|ft/hr|0|86400,60,300|m
+A preventive-maintenance program completed 46 of 50 scheduled tasks. What percent is complete?|Percent = tasks done divided by scheduled, times 100|46/50*100|%|0|109,1,54|e
+A $45,000 repair covers 3,000 ft of pipe. What is the cost per foot?|Cost per foot = total cost divided by feet of pipe|45000/3000|dollars/ft|2|135000000,200.00,7.50|m
+A stockroom starts with 1,000 parts and uses 35 per week for 12 weeks. How many remain?|Remaining = starting count minus weekly use times weeks|1000-35*12|parts|0|1420,420,290|m
+A truck odometer reads 85,320 mi at the start and 85,470 mi at the end. At 7 mi per gallon, how many gallons were used?|Gallons = miles driven divided by miles per gallon|(85470-85320)/7|gal|2|1050,0.05,10.71|m
+A crew logs 320 overtime hours in a year at $72 per hour. What is the total overtime cost?|Cost = overtime hours times the hourly rate|320*72|dollars|0|4,392,11520|m
+A crew logs 1,500 productive hours out of 1,800 paid hours. What is the utilization percent?|Utilization = productive hours divided by paid hours, times 100|1500/1800*100|%|1|120.0,1.2,8.3|h
+A $96,000 rehabilitation program covers 48 segments. What is the average cost per segment?|Cost per segment = total cost divided by segments|96000/48|dollars|0|4608000,144,1000|m
+A line item was budgeted at $120,000 and $132,000 was spent. By what percent is it over budget?|Percent over = overage divided by budget, times 100|(132000-120000)/120000*100|%|0|110,12,9|h
+Reducing overtime by 400 hours at $72 per hour saves how much per year?|Savings = hours reduced times the hourly rate|400*72|dollars|0|6,472,14400|m
+Four project response times are 3, 5, 4, and 8 days. What is the average response time?|Average = sum of the times divided by four|(3+5+4+8)/4|days|1|20.0,4.0,1.3|m
+A job needs 3 adjustment rings for each of 8 manholes. How many rings are needed?|Rings = rings per manhole times the number of manholes|8*3|rings|0|5,11,2|e
+A budget grew from $90,000 to $108,000. What is the percent increase?|Percent increase = change divided by original, times 100|(108000-90000)/90000*100|%|0|120,17,83|m
+Three crews each work 8 hours a day for 5 days on a project. How many labor-hours is that?|Labor-hours = crews times hours per day times days|3*8*5|labor-hours|0|16,13,1200|m
+A project base cost is $80,000 with a 10 percent contingency added. What is the total with contingency?|Total = base cost times one plus the contingency fraction|80000*1.10|dollars|0|8000,80010,72000|m
+A base wage is $38 per hour with a 1.4 burden multiplier. What is the loaded hourly rate?|Loaded rate = base wage times the burden multiplier|38*1.4|dollars/hr|2|27.14,39.40,106.40|m
+A fleet replacement reserve of $600,000 is set aside over 15 years. What is the annual set-aside?|Annual set-aside = reserve divided by the number of years|600000/15|dollars/yr|0|9000000,585,20000|m
+One line item is $36,000 within a $240,000 budget. What percent of the budget is that item?|Percent = item divided by budget, times 100|36000/240000*100|%|0|667,7,85|m
+A job needs 2,400 ft of pipe supplied in 20-ft sections. How many sections are required?|Sections = total length divided by section length|2400/20|sections|0|48000,60,8|e
+Reducing pumping energy by 50,000 kWh at $0.12 per kWh saves how much per year?|Savings = energy reduced times the cost per kWh|50000*0.12|dollars|0|416667,50012,3000|m
+A customer-service line handles 240 calls at a program cost of $18,000. What is the cost per call?|Cost per call = program cost divided by calls|18000/240|dollars|2|4320000,13.33,37.50|m
+An annual budget of $240,000 is spread evenly over 12 months. What is the monthly budget?|Monthly budget = annual budget divided by twelve|240000/12|dollars|0|2880000,20012,10000|e
+A capital program has completed 7 of 20 planned projects. What percent is complete?|Percent = completed divided by planned, times 100|7/20*100|%|0|286,3,65|e
+Avoiding 12 overflows at an estimated $5,000 each avoids how much in cost?|Avoided cost = number of overflows times cost each|12*5000|dollars|0|2,417,30000|m
+
+A manager compares two bids of $82,000 and $95,000 for the same scope. How much is saved by choosing the lower bid?|Savings = higher bid minus the lower bid|95000-82000|dollars|0|177000,1.2,6500|m
+
+@Safety and regulations|CWEAHB|Spill volume, gas and ventilation calculations
+An overflow runs at 35 gpm for 60 minutes before it is stopped. What is the estimated spill volume?|Volume = flow rate times the time it ran|35*60|gal|0|1,95,4200|m
+A gas is measured at 2.5 percent by volume and its lower explosive limit is 5 percent by volume. What percent of the LEL is that?|Percent of LEL = measured percent divided by the LEL, times 100|2.5/5*100|%|0|2,200,13|h
+A manhole is 4 ft in diameter and 18 ft deep. Use volume = 0.785 × D² × depth. What is its volume in cubic feet?|Volume = 0.785 times diameter squared times depth|0.785*4*4*18|ft³|1|56.5,14.1,2260.8|m
+A 226-ft³ space is ventilated at 300 cfm for 5 minutes. How many air changes does that provide? Use changes = cfm × minutes ÷ volume.|Air changes = airflow times minutes, divided by the space volume|300*5/226|changes|1|45.2,0.2,13.3|h
+A 240-ft³ space must be cleared at a blower rate of 120 cfm. How many minutes for one air change?|Minutes = space volume divided by the blower rate|240/120|min|1|28800.0,0.5,1.0|m
+A spill is estimated at 1,800 gallons, and 1,680 gallons are recovered before reaching a channel. How much reaches the environment?|Reaching = total spill minus the recovered amount|1800-1680|gal|0|3480,60,1740|h
+An odor-control dose of 10 mg/L is applied to 1.5 MGD. Use lb = MGD × 8.34 × mg/L. What is the dose in lb per day?|Pounds per day = MGD times 8.34 times the dose in mg/L|1.5*8.34*10|lb/day|1|12.5,1251.0,15.0|h
+A spill of 3,600 gallons occurred over 120 minutes. What was the average overflow rate?|Rate = spill volume divided by the time it ran|3600/120|gpm|0|432000,15,60|m
+Normal air is 20.9 percent oxygen and a meter reads 19.0 percent in a manhole. What is the drop in oxygen?|Drop = normal percent minus the measured percent|20.9-19.0|percent|1|39.9,0.9,3.8|m
+A confined space of 320 ft³ needs 7 air changes to clear. How many cubic feet of air is that?|Total air = space volume times the number of air changes|320*7|ft³|0|45,1120,2|m
+
+# ==== +75 calculation items (bank-500 expansion). Grade 4: capacity/hydraulics/spill, budget/cost/resource, gas/ventilation. Distractors regenerated. ====
+@Operations and maintenance|CWEAHB|Capacity, hydraulics and spill calculations
+A trunk carries a peak flow of 4.2 MGD against a rated capacity of 6.0 MGD. What percent of capacity is used at peak?|Percent = peak flow divided by capacity, times 100|4.2/6.0*100|%|0|140,35,700|m
+A 24-in main (2.0 ft diameter) flows full at 3.0 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*2.0*2.0*3.0*448.8|gpm|0|8455,2114,42277|h
+A basin's dry-weather flow is 1.2 MGD and the wet-weather peak is 4.8 MGD. What is the peaking factor?|Peaking factor = wet-weather peak divided by dry-weather flow|4.8/1.2|ratio|1|8,2,40|m
+A flow of 0.90 cfs enters a 24-in mainline (area 3.14 ft squared). What is the velocity?|Velocity = flow divided by area|0.90/3.14|ft/s|2|0.57,0.14,2.87|m
+A model shows 5.5 MGD reaching a trunk rated 5.0 MGD. By what percent does flow exceed capacity?|Percent over = (flow minus capacity) divided by capacity, times 100|(5.5-5.0)/5.0*100|%|0|20,5,100|h
+A spill is estimated at an average 45 gpm for 2 hours before control. What is the estimated volume?|Volume = flow rate times the total minutes it ran|45*120|gal|0|10800,2700,54000|m
+A spill pools in a rectangle 40 ft by 25 ft at an average depth of 0.3 ft. Use 1 cubic ft = 7.48 gal. What is the estimated volume?|Volume = length times width times depth times 7.48|40*25*0.3*7.48|gal|0|4488,1122,22440|h
+A wet well 10 ft in diameter rises 2.0 ft in 4 minutes with pumps off. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. What is the inflow in gpm?|Inflow = volume gained divided by time|0.785*10*10*2.0*7.48/4|gpm|0|587,147,2936|h
+A projected flow is 3.5 MGD and current capacity is 2.8 MGD. How much additional capacity is needed, in MGD?|Additional capacity = projected flow minus current capacity|3.5-2.8|MGD|1|1.4,0.4,7|m
+Convert a peak flow of 7.0 cfs to million gallons per day. Use 1 cfs = 0.646 MGD.|MGD = cfs times 0.646|7.0*0.646|MGD|2|9.04,2.26,45.22|m
+A 42-in interceptor (3.5 ft diameter) flows full at 2.6 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*3.5*3.5*2.6*448.8|gpm|0|22442,5611,112210|h
+A 20,000-gallon storage facility fills at a net 500 gpm during a surcharge. How many minutes until it is full from empty?|Minutes = volume divided by the net fill rate|20000/500|min|0|80,20,400|m
+A spill of 8,500 gallons is recovered at 85 gpm by vacuum trucks. How many minutes does recovery take?|Minutes = volume divided by the recovery rate|8500/85|min|0|200,50,1000|m
+Storm inflow is 3,000 gpm while firm pumping capacity is 2,200 gpm. At what net rate does the wet well fill?|Net fill rate = inflow minus the pumping capacity|3000-2200|gpm|0|1600,400,8000|m
+A 48-in trunk (4.0 ft diameter) runs 1,500 ft. Use volume = 0.785 x D squared x length and 1 cubic ft = 7.48 gal. How many gallons when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*4.0*4.0*1500*7.48|gal|0|281846,70462,1409232|h
+A model predicts 2.1 MGD in a basin with 1.5 MGD of firm capacity. What is the ratio of demand to capacity?|Ratio = projected demand divided by firm capacity|2.1/1.5|ratio|2|2.8,0.7,14|m
+A pump station must move 1.8 MGD. Convert that to gpm using 1 MGD = 694.4 gpm.|gpm = MGD times 694.4|1.8*694.4|gpm|0|2500,625,12499|m
+An overflow is estimated at 3,600 gallons and the log shows it ran 48 minutes. What was the average overflow rate?|Average rate = volume divided by the minutes it ran|3600/48|gpm|0|150,38,750|m
+A 60-in outfall (5.0 ft diameter, area 19.63 ft squared) carries 40 cfs. What is the velocity?|Velocity = flow divided by area|40/19.63|ft/s|2|4.08,1.02,20.38|m
+Three basins contribute 1.1, 0.8, and 1.6 MGD to a trunk. What is the combined flow?|Combined flow = the three basin flows added together|1.1+0.8+1.6|MGD|1|7,1.8,35|e
+A wet well 12 ft in diameter holds 15 ft of water. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. How many gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*12*12*15*7.48|gal|0|25366,6342,126831|m
+A storm adds 1.5 MGD of I/I to a basin with 2.0 MGD of dry-weather flow. What is the total wet-weather flow?|Total wet-weather flow = dry-weather flow plus the added I/I|2.0+1.5|MGD|1|7,1.8,35|m
+Flow travels 8,000 ft at an average velocity of 2.0 ft/s. How many minutes does it take?|Minutes = length divided by velocity, divided by 60|8000/2.0/60|min|1|133.3,33.3,666.7|m
+A trunk is rated 9.0 MGD and current peak flow is 6.3 MGD. What percent of capacity remains unused at peak?|Percent unused = (capacity minus peak) divided by capacity, times 100|(9.0-6.3)/9.0*100|%|0|60,15,300|h
+A spill runs an average 120 gpm for 3 hours 15 minutes. What is the estimated volume?|Volume = average flow rate times the total minutes|120*195|gal|0|46800,11700,234000|m
+
+@Collection system management|CWEACSM|Budget, cost and resource calculations
+A capital project costs 1,200,000 dollars and extends asset life by 50 years. What is the annualized cost?|Annualized cost = project cost divided by the years of life added|1200000/50|dollars/yr|0|48000,12000,240000|m
+A program budget is 1,500,000 dollars and labor is 55 percent of it. How many dollars are budgeted for labor?|Labor budget = total budget times 0.55|1500000*0.55|dollars|0|1650000,412500,8250000|m
+A crew of 5 works 8 hours at a fully burdened rate of 72 dollars per hour. What is the total labor cost?|Cost = crew size times hours times the burdened rate|5*8*72|dollars|0|5760,1440,28800|m
+A rehabilitation contract is 890,000 dollars with a 10 percent contingency. What is the total including contingency?|Total = contract amount times 1.10|890000*1.10|dollars|0|1958000,489500,9790000|m
+A budget line of 200,000 dollars has 145,000 dollars committed. What percent of the line remains uncommitted?|Percent remaining = (budget minus committed) divided by budget, times 100|(200000-145000)/200000*100|%|0|55,14,275|m
+A CCTV program must inspect 250,000 ft with crews averaging 2,000 ft per day. How many crew-days are needed?|Crew-days = total footage divided by daily footage|250000/2000|crew-days|0|250,63,1250|m
+A fleet of 10 vehicles each costs 22,000 dollars per year to operate. What is the annual fleet operating cost?|Cost = cost per vehicle times the number of vehicles|10*22000|dollars|0|440000,110000,2200000|e
+A project is bid at 95 dollars per foot for 3,200 ft of lining. What is the total lining cost?|Cost = cost per foot times the feet lined|95*3200|dollars|0|608000,152000,3040000|m
+A 5-year plan totals 6,000,000 dollars of renewal. What is the average annual renewal spending?|Average annual spending = total divided by the number of years|6000000/5|dollars/yr|0|2400000,600000,12000000|e
+Overtime this year was 1,200 hours against 24,000 regular hours. What percent of regular hours was overtime?|Percent = overtime hours divided by regular hours, times 100|1200/24000*100|%|0|10,3,50|m
+A grant covers 40 percent of a 750,000-dollar project. How many dollars must the agency fund as its match?|Agency match = project cost times (1 minus 0.40)|750000*(1-0.40)|dollars|0|900000,225000,4500000|m
+A staffing analysis shows 36,000 labor-hours of work and each FTE provides 1,800 productive hours per year. How many FTEs are needed?|FTEs needed = total labor-hours divided by hours per FTE|36000/1800|FTE|0|40,10,200|h
+A preventive program costs 300,000 dollars per year and is credited with avoiding 450,000 dollars in overflow costs. What is the net annual benefit?|Net benefit = avoided cost minus the program cost|450000-300000|dollars|0|300000,75000,1500000|m
+A budget request totals 2,400,000 dollars and the board approves 90 percent. How many dollars are approved?|Approved amount = request times 0.90|2400000*0.90|dollars|0|4320000,1080000,21600000|m
+A contractor bills 18,500 dollars and retention is 5 percent. How many dollars are withheld as retention?|Retention = bill amount times 0.05|18500*0.05|dollars|0|1850,463,9250|m
+A project's labor is 260,000 dollars and materials are 140,000 dollars. What percent of the total is labor?|Percent labor = labor divided by (labor plus materials), times 100|260000/(260000+140000)*100|%|0|130,33,650|m
+A manager must equip 4 crews with tool kits at 3,250 dollars each. What is the total equipment cost?|Cost = cost per kit times the number of crews|4*3250|dollars|0|26000,6500,130000|e
+Annual maintenance is budgeted at 840,000 dollars across 12 months. What is the average monthly budget?|Monthly budget = annual budget divided by 12|840000/12|dollars/mo|0|140000,35000,700000|m
+A capacity project will serve 1,500 new connections at a cost of 4,500,000 dollars. What is the cost per connection?|Cost per connection = total cost divided by the number of connections|4500000/1500|dollars|0|6000,1500,30000|m
+A program cleared 18,000 ft of backlog in a quarter and the total backlog was 60,000 ft. What percent of the backlog was cleared?|Percent cleared = footage cleared divided by total backlog, times 100|18000/60000*100|%|0|60,15,300|m
+
+@Safety and regulations|CWEAHB|Spill volume, gas and ventilation calculations
+A manhole barrel 4 ft in diameter holds 20 ft of air space. Use volume = 0.785 x D squared x depth. What is the air volume in cubic feet?|Volume = 0.785 times diameter squared times depth|0.785*4*4*20|cu ft|0|502,126,2512|m
+A blower delivers 1,500 cubic feet per minute into a 250-cubic-foot space. How many air changes per minute does that provide?|Air changes per minute = blower rate divided by the space volume|1500/250|changes/min|0|12,3,60|m
+A confined space holds 600 cubic feet and must receive 10 air changes before entry. How many cubic feet of air must be moved?|Air required = space volume times the number of air changes|600*10|cu ft|0|12000,3000,60000|m
+A blower moves 800 cubic feet per minute and the space needs 8,000 cubic feet of fresh air before entry. How many minutes of ventilation are required?|Minutes = air required divided by the blower rate|8000/800|min|0|20,5,100|m
+A hydrogen sulfide reading is 25 ppm. The alarm set point is 10 ppm. By how many ppm does the reading exceed the set point?|Excess = reading minus the alarm set point|25-10|ppm|0|30,8,150|m
+A spill footprint is a circle 30 ft in diameter at 0.4 ft deep. Use area = 0.785 x D squared and 1 cubic ft = 7.48 gal. What is the volume?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*30*30*0.4*7.48|gal|0|4228,1057,21138|h
+An oxygen meter reads 19.0 percent against a safe minimum of 19.5 percent. By how many percentage points is it below the minimum?|Shortfall = safe minimum minus the reading|19.5-19.0|percent|1|1,0.3,5|m
+A wet well 6 ft in diameter has 4 ft of air space above the water. Use volume = 0.785 x D squared x depth. What is the air space in cubic feet?|Volume = 0.785 times diameter squared times depth|0.785*6*6*4|cu ft|0|226,57,1130|m
+A spill is estimated at 1,000 gpm for 12 minutes before isolation. What is the estimated volume?|Volume = flow rate times the minutes it ran|1000*12|gal|0|24000,6000,120000|m
+A blower provides 1,200 cfm to a 300-cubic-foot vault. How many complete air changes occur in 5 minutes?|Air changes = blower rate times minutes divided by the space volume|1200*5/300|changes|0|40,10,200|m
+A manhole 5 ft in diameter is ventilated through 25 ft of depth. Use volume = 0.785 x D squared x depth. What is the volume in cubic feet?|Volume = 0.785 times diameter squared times depth|0.785*5*5*25|cu ft|0|981,245,4906|m
+A gas reading of 35 ppm must be diluted to below 10 ppm. By what factor must the air be diluted?|Dilution factor = the reading divided by the target level|35/10|factor|1|7,1.8,35|m
+A spill pools in a rectangle 50 ft by 30 ft at 0.25 ft deep. Use 1 cubic ft = 7.48 gal. What is the estimated volume?|Volume = length times width times depth times 7.48|50*30*0.25*7.48|gal|0|5610,1403,28050|h
+A blower must deliver 6,000 cubic feet of air and runs at 750 cfm. How many minutes does it run?|Minutes = air required divided by the blower rate|6000/750|min|0|16,4,80|m
+A lower explosive limit meter reads 8 percent LEL. The action level is 10 percent LEL. By how many percentage points is the reading below the action level?|Margin = action level minus the reading|10-8|percent LEL|0|4,1,20|m
+A spill of 15,000 gallons reached a creek and 9,000 gallons were recovered. How many gallons were not recovered?|Unrecovered = total spill minus the gallons recovered|15000-9000|gal|0|12000,3000,60000|m
+A vault is 8 ft by 8 ft by 10 ft. How many cubic feet of air does it contain?|Volume = length times width times height|8*8*10|cu ft|0|1280,320,6400|m
+A blower delivers 900 cfm and a 450-cubic-foot space needs 20 air changes. How many minutes of ventilation are required?|Minutes = space volume times air changes divided by the blower rate|450*20/900|min|0|20,5,100|h
+An estimated spill rate of 200 gpm runs for 1 hour 30 minutes. What is the estimated volume?|Volume = flow rate times the total minutes|200*90|gal|0|36000,9000,180000|m
+A confined space of 1,000 cubic feet is ventilated at 2,000 cfm. How many air changes occur per minute?|Air changes per minute = blower rate divided by the space volume|2000/1000|changes/min|0|4,1,20|m
+
+@Operations and maintenance|CWEAHB|Capacity, hydraulics and spill calculations
+A trunk rated 8.0 MGD carries 5.2 MGD at peak. What percent of capacity is used at peak?|Percent = peak flow divided by capacity, times 100|5.2/8.0*100|%|0|130,33,650|m
+A 30-in main (2.5 ft diameter) flows full at 2.4 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*2.5*2.5*2.4*448.8|gpm|0|10569,2642,52846|h
+A spill runs an average 75 gpm for 50 minutes before control. What is the estimated volume?|Volume = flow rate times the minutes it ran|75*50|gal|0|7500,1875,37500|m
+A wet well 9 ft in diameter holds 11 ft of water. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. How many gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*9*9*11*7.48|gal|0|10464,2616,52318|m
+
+@Collection system management|CWEACSM|Budget, cost and resource calculations
+A capital program is 3,600,000 dollars over 6 years. What is the average annual spending?|Average annual spending = total divided by the number of years|3600000/6|dollars/yr|0|1200000,300000,6000000|e
+A project costs 525,000 dollars and a grant covers 35 percent. How many dollars does the grant provide?|Grant amount = project cost times 0.35|525000*0.35|dollars|0|367500,91875,1837500|m
+A staffing plan needs 45,000 labor-hours and each FTE gives 1,500 productive hours yearly. How many FTEs are required?|FTEs = total labor-hours divided by hours per FTE|45000/1500|FTE|0|60,15,300|m
+
+@Safety and regulations|CWEAHB|Spill volume, gas and ventilation calculations
+A blower delivers 1,000 cfm to a 200-cubic-foot vault. How many air changes per minute does it provide?|Air changes per minute = blower rate divided by the space volume|1000/200|changes/min|0|10,3,50|m
+A manhole 6 ft in diameter is ventilated through 22 ft of depth. Use volume = 0.785 x D squared x depth. What is the volume in cubic feet?|Volume = 0.785 times diameter squared times depth|0.785*6*6*22|cu ft|0|1243,311,6217|m
+A spill of 20,000 gallons reached a channel and 12,500 gallons were recovered. How many gallons were not recovered?|Unrecovered = total spill minus the gallons recovered|20000-12500|gal|0|15000,3750,75000|m

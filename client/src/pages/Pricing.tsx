@@ -3,6 +3,8 @@
 // Stripe Checkout integration via tRPC
 
 import { useState, useEffect, useMemo } from "react";
+import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine, Repeat, Ruler, Smartphone, Target, User } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { Link, useSearch, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -15,7 +17,7 @@ import CheckoutContactModal from "@/components/CheckoutContactModal";
 import NotifyModal from "@/components/NotifyModal";
 import LandingNav from "@/components/LandingNav";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
-import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
+import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice } from "@shared/products";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
@@ -32,6 +34,16 @@ import {
 /** Helper: get the canonical CAD price from shared/products.ts by product key */
 function sharedPrice(key: string): number {
   return SHARED_PRODUCTS.find(p => p.key === key)?.priceCAD ?? 0;
+}
+
+/**
+ * Currency-aware price label from the shared catalogue (e.g. "US$129" for the
+ * US products, "CA$149" otherwise). Falls back to CAD formatting of the card's
+ * own price if the key is not in the shared catalogue.
+ */
+function priceLabel(key: string, fallbackCents: number): string {
+  const shared = SHARED_PRODUCTS.find(p => p.key === key);
+  return shared ? formatProductPrice(shared) : `CA$${(fallbackCents / 100).toFixed(0)}`;
 }
 
 type SubscriptionTier = "class1" | "class2" | "class3" | "class4" | "all-access";
@@ -1310,8 +1322,8 @@ export default function Pricing() {
           background: "rgba(240,253,244,0.15)", border: "1.5px solid rgba(134,239,172,0.5)",
           borderRadius: 10, padding: "10px 18px", marginTop: 12, marginBottom: 4,
         }}>
-          <span style={{ fontSize: 16 }}>🎁</span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? "Try 15 free practice questions before you choose a course." : "Every course includes 15 free practice questions. OIT also includes 50 flashcards, 30 mock questions, and 3 AI Tutor messages."}</span>
+          <span style={{ fontSize: 16 }}><Gift size={28} color="#1757B8" aria-hidden="true" /></span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? "Try 15 free practice questions before you choose a course." : "Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions."}</span>
         </div>
 
         {isUSPreparation ? (
@@ -1385,7 +1397,7 @@ export default function Pricing() {
               }}
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "individual" ? "linear-gradient(135deg, #EFF6FF, #ECFEFF)" : "#fff", border: buyerType === "individual" ? "2px solid #2563EB" : "1.5px solid #E2E8F0", boxShadow: buyerType === "individual" ? "0 10px 24px rgba(37,99,235,0.12)" : "none" }}
             >
-              <div style={{ fontSize: 25, marginBottom: 10 }}>👤</div>
+              <div style={{ fontSize: 25, marginBottom: 10 }}><User size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>For myself</div>
               <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>Choose one certification course with 12 months of individual access.</p>
               <div style={{ marginTop: 12, color: "#2563EB", fontSize: 13, fontWeight: 800 }}>Choose an Exam Pass →</div>
@@ -1398,7 +1410,7 @@ export default function Pricing() {
               }}
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "team" ? "linear-gradient(135deg, #F0FDFA, #ECFEFF)" : "#fff", border: buyerType === "team" ? "2px solid #0D9488" : "1.5px solid #E2E8F0", boxShadow: buyerType === "team" ? "0 10px 24px rgba(13,148,136,0.12)" : "none" }}
             >
-              <div style={{ fontSize: 25, marginBottom: 10 }}>🏢</div>
+              <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>For my team</div>
               <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>Build an annual stream plan or combine 3- and 6-month course-specific licences in one order.</p>
               <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>Build a team plan →</div>
@@ -1622,7 +1634,7 @@ export default function Pricing() {
                 >
                   <option value="">Choose your Course Pass…</option>
                   {relevantIndividualProducts.map(product => (
-                    <option key={product.key} value={product.key}>{product.shortName} — CA${(product.priceCAD / 100).toFixed(0)}</option>
+                    <option key={product.key} value={product.key}>{product.shortName} — {priceLabel(product.key, product.priceCAD)}</option>
                   ))}
                 </select>
                 <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.</p>
@@ -1822,17 +1834,17 @@ export default function Pricing() {
           </p>
           <div className="trust-grid">
             {[
-              { icon: "📚", label: liveQuestionTotal > 0 ? `${liveQuestionTotal.toLocaleString("en-CA")} Verified Questions` : "Verified Question Banks" },
+              { icon: <LibraryBig size={28} color="#1757B8" aria-hidden="true" />, label: liveQuestionTotal > 0 ? `${liveQuestionTotal.toLocaleString("en-CA")} Verified Questions` : "Verified Question Banks" },
               { icon: <TutorGuideMark size={24} color="#087F78" />, label: "AI Tutor Chat" },
-              { icon: "📝", label: "Mock Practice" },
+              { icon: <PencilLine size={28} color="#1757B8" aria-hidden="true" />, label: "Mock Practice" },
               { icon: "🃏", label: "Course Flashcards" },
-              { icon: "📖", label: "Study Resources" },
-              { icon: "💡", label: "AI Step-by-Step Explanations" },
-              { icon: "📊", label: "Score History" },
-              { icon: "🎯", label: "Adaptive Difficulty" },
-              { icon: "🔁", label: "Unlimited Attempts" },
-              { icon: "📐", label: "Formula Sheets" },
-              { icon: "📱", label: "Mobile Friendly" },
+              { icon: <BookOpen size={28} color="#1757B8" aria-hidden="true" />, label: "Study Resources" },
+              { icon: <Lightbulb size={28} color="#1757B8" aria-hidden="true" />, label: "AI Step-by-Step Explanations" },
+              { icon: <BarChart3 size={28} color="#1757B8" aria-hidden="true" />, label: "Score History" },
+              { icon: <Target size={28} color="#1757B8" aria-hidden="true" />, label: "Adaptive Difficulty" },
+              { icon: <Repeat size={28} color="#1757B8" aria-hidden="true" />, label: "Unlimited Attempts" },
+              { icon: <Ruler size={28} color="#1757B8" aria-hidden="true" />, label: "Formula Sheets" },
+              { icon: <Smartphone size={28} color="#1757B8" aria-hidden="true" />, label: "Mobile Friendly" },
             ].map(f => (
               <div
                 key={f.label}
@@ -1867,7 +1879,7 @@ export default function Pricing() {
           border: "1px solid rgba(99,179,237,0.2)",
         }}
       >
-        <div style={{ fontSize: 36 }}>🏢</div>
+        <div style={{ fontSize: 36 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
         <h3 style={{ fontSize: 22, fontWeight: 900, color: "#fff", margin: 0, lineHeight: 1.2 }}>
           Planning team access?
         </h3>
@@ -1945,18 +1957,7 @@ export default function Pricing() {
       </div>
 
       {/* Footer */}
-      <div
-        style={{
-          background: "#0F172A",
-          padding: "24px 20px",
-          textAlign: "center",
-          color: "#CBD5E1",
-          fontSize: 12,
-          marginTop: 48,
-        }}
-      >
-        © 2026 Echelon Institute. All rights reserved. · Payments secured by Stripe. · <a href="/account" style={{ color: "#94A3B8" }}>My Account</a> · <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#94A3B8" }}>Support</a>
-      </div>
+      <SiteFooter note={<>Payments secured by Stripe. · <a href="/account">My Account</a> · <a href="mailto:abello@echeloninstitute.ca">Support</a></>} />
       {showCourseLaunchNotify && (
         <NotifyModal
           courseCode="ECHELON-COURSE-RELAUNCH"
@@ -2086,7 +2087,7 @@ function ProductCard({
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
             <span style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", lineHeight: 1 }}>
-              {`CA$${(product.priceCAD / 100).toFixed(0)}`}
+              {priceLabel(product.key, product.priceCAD)}
             </span>
             {product.available && (
               <span style={{

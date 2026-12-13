@@ -12,7 +12,7 @@ import {
 // server/routers.ts and server/_core/aiTutorPolicy.ts so the detector cannot
 // drift away from the real wording without this test failing.
 const FREE_PREVIEW_CAP =
-  "You have used your 3 free AI Tutor messages. Unlock the OIT Exam Pass to keep asking questions.";
+  "You have used your 10 free AI Tutor messages for this course. Unlock this course's Exam Pass to keep asking questions.";
 const PAID_DAILY_CAP =
   "You have reached today's AI Tutor message limit. Please continue tomorrow or use the course explanations and study guides.";
 const PROVIDER_FAILURE =

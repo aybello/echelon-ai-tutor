@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ks-wastewater-treatment",
+  "state": "KS",
+  "stream": "wastewater-treatment",
+  "label": "Kansas Wastewater Operator (Small, Class 1-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kansas Kansas Wastewater Operator (Small, Class 1-4) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "25ccda3c44c86dc3a8eb660cde71863eff0ed49d4f6ddba677abf68dd5a421e5",
+  "modules": {
+    "Kansas operator certification rules": 33,
+    "Preliminary and primary treatment": 57,
+    "Activated sludge": 79,
+    "Fixed-film: trickling filters and RBCs": 43,
+    "Lagoons and ponds": 39,
+    "Disinfection and dechlorination": 50,
+    "Nutrient removal": 34,
+    "Solids thickening, digestion and dewatering": 55,
+    "Monitoring, process control and NPDES": 42,
+    "Laboratory": 40,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 111,
+    "medium": 324,
+    "hard": 65
+  },
+  "topics": {
+    "Kansas operator certification rules": 33,
+    "Preliminary and primary treatment": 37,
+    "Activated sludge": 47,
+    "Fixed-film: trickling filters and RBCs": 29,
+    "Lagoons and ponds": 25,
+    "Disinfection and dechlorination": 32,
+    "Nutrient removal": 24,
+    "Solids thickening, digestion and dewatering": 35,
+    "Monitoring, process control and NPDES": 32,
+    "Laboratory": 28,
+    "Safety": 28,
+    "Preliminary and primary treatment calculations": 20,
+    "Activated sludge calculations": 32,
+    "Fixed-film: trickling filters and RBCs calculations": 14,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 18,
+    "Nutrient removal calculations": 10,
+    "Solids thickening, digestion and dewatering calculations": 20,
+    "Monitoring, process control and NPDES calculations": 10,
+    "Laboratory calculations": 12
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.27714285714285714,
+      "shortestRate": 0.18571428571428572,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

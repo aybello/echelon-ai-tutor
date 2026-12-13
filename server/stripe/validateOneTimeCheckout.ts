@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { TRPCError } from "@trpc/server";
 import { ALL_PRODUCTS } from "./products";
 import { normalizeEmail } from "../_core/access";
-import { legacyUsdSubtotalForProduct } from "./legacyUsdCheckout";
+import { LEGACY_CAD_TRANSITION_PRICES, legacyUsdSubtotalForProduct } from "./legacyUsdCheckout";
 
 export type ValidatedOneTimeCheckout = {
   sessionId: string;
@@ -61,7 +61,8 @@ export function validateOneTimeCheckout(
   // A product sold natively in USD must be paid in USD; a native-CAD product in
   // CAD (a historical USD session for one is handled by the legacy allowlist).
   const nativeCurrency = product.currency ?? "cad";
-  if (nativeCurrency === "usd" && currency !== "usd") {
+  const historicalCadSubtotal = currency === "cad" ? LEGACY_CAD_TRANSITION_PRICES[productKey] : undefined;
+  if (nativeCurrency === "usd" && currency !== "usd" && historicalCadSubtotal == null) {
     throw new TRPCError({
       code: "BAD_REQUEST",
       message: "Checkout currency does not match the product.",
@@ -71,7 +72,7 @@ export function validateOneTimeCheckout(
   // amount_subtotal is the catalogue amount before promotion codes.
   // amount_total may be lower when a valid Stripe promotion is applied.
   const expectedSubtotal = currency === "cad"
-    ? product.priceCAD
+    ? (nativeCurrency === "usd" ? historicalCadSubtotal : product.priceCAD)
     : nativeCurrency === "usd"
       ? product.priceUSD
       : legacyUsdSubtotalForProduct(productKey);

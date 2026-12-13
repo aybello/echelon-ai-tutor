@@ -28,6 +28,8 @@ export async function createIsolatedAuditDatabase() {
 export function createAuditSqlDatabase() {
   const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
   const sqlite = new DatabaseSync(":memory:");
+  // SQLite JSON_EXTRACT already returns unquoted SQL scalars.
+  sqlite.function("JSON_UNQUOTE", value => value);
   const defaults = new Map<string, Map<string, string>>();
   for (const table of Object.values(schema)) {
     if (!is(table, Table)) continue;

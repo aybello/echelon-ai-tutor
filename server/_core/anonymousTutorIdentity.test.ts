@@ -68,7 +68,7 @@ describe("server-issued anonymous tutor identity", () => {
     expect(JSON.stringify(payload)).not.toContain("192.0.2.10");
     expect(JSON.stringify(payload)).not.toContain("test-agent");
     expect(mocks.quota.mock.calls[0][0]).toEqual({ userId: null, email: null, anonymousId: payload.sub });
-    expect(mocks.quota.mock.calls[0][1]).toMatchObject({ limit: 3 });
+    expect(mocks.quota.mock.calls[0][1]).toMatchObject({ limit: 10, window: "lifetime", scopeExamType: "oit" });
     // The reservation is the persisted usage record, keyed by the same server-issued identity.
     expect(mocks.record).toHaveBeenCalledWith({ eventId: 1 }, expect.objectContaining({ examType: "oit" }));
     const res2 = response();
@@ -80,7 +80,7 @@ describe("server-issued anonymous tutor identity", () => {
     expect(res2.cookie).not.toHaveBeenCalled();
   });
 
-  it("counts the initial message and blocks the fourth rotated request with the existing limit", async () => {
+  it("counts the initial message and blocks the eleventh rotated request with the existing limit", async () => {
     const { TRPCError } = await import("@trpc/server");
     const counts = new Map<string, number>();
     // The quota call now reserves the slot itself, so counting happens there.
@@ -93,15 +93,15 @@ describe("server-issued anonymous tutor identity", () => {
     const input = { examType: "oit", messages: [{ role: "user" as const, content: "Explain dosage" }] };
     await appRouter.createCaller({ user: null, studentEmail: null, req: request(), res } as TrpcContext).tutor.chat(input);
     const token = vi.mocked(res.cookie).mock.calls[0][1];
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 9; i++) {
       await appRouter.createCaller({ user: null, studentEmail: null,
         req: request(`198.51.100.${i}`, `agent-${i}`, token), res: response() } as TrpcContext).tutor.chat(input);
     }
     await expect(appRouter.createCaller({ user: null, studentEmail: null,
       req: request("203.0.113.20", "another-agent", token), res: response() } as TrpcContext).tutor.chat(input))
       .rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
-    expect([...counts.values()]).toEqual([3]);
-    expect(mocks.invokeLLM).toHaveBeenCalledTimes(3);
+    expect([...counts.values()]).toEqual([10]);
+    expect(mocks.invokeLLM).toHaveBeenCalledTimes(10);
   });
 
   it("retains a deterministic fallback when cookies are absent or blocked, and distinguishes visitors", async () => {

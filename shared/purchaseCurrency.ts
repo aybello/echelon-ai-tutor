@@ -104,6 +104,6 @@ const usdKeys = new Set(USD_NATIVE_PURCHASE_KEYS);
 export function purchaseCurrency(productKey: string): "cad" | "usd" {
   return usdKeys.has(productKey) ? "usd" : "cad";
 }
-export function formatPurchaseAmount(productKey: string, cents: number): string {
-  return `${purchaseCurrency(productKey) === "usd" ? "US$" : "CA$"}${(cents / 100).toFixed(2)}`;
+export function formatPurchaseAmount(productKey: string, cents: number, receiptCurrency?: "cad" | "usd"): string {
+  return `${(receiptCurrency ?? purchaseCurrency(productKey)) === "usd" ? "US$" : "CA$"}${(cents / 100).toFixed(2)}`;
 }

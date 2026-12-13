@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import SiteFooter from "@/components/SiteFooter";
 import { useLocation } from "wouter";
 import { Building2, CheckCircle2, Users, FileText, FlaskConical, CalendarClock, ArrowRight } from "lucide-react";
 import {
@@ -270,6 +271,7 @@ export default function Teams() {
           <Button className="mt-3" type="button" variant="ghost" onClick={()=>setInquiryOpen(null)}>Close</Button>
         </DialogContent>
       </Dialog>}
+      <SiteFooter />
     </div>
   );
 }

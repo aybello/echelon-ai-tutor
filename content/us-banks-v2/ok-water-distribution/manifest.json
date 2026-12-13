@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ok-water-distribution",
+  "state": "OK",
+  "stream": "water-distribution",
+  "label": "Oklahoma Water Distribution Technician",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Oklahoma Oklahoma Water Distribution Technician certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "2841d297371a51f333f6ed196fc18106bed5d9a81743631164c69329eba6e1d4",
+  "modules": {
+    "Oklahoma operator certification rules": 38,
+    "Distribution system components and hydraulics": 60,
+    "Mains, pipe and installation": 69,
+    "Valves and hydrants": 41,
+    "Storage facilities": 62,
+    "Pumping and pressure": 73,
+    "Disinfection and water quality in distribution": 60,
+    "Backflow and cross-connection control": 35,
+    "Sampling, corrosion and regulations": 34,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 97,
+    "medium": 325,
+    "hard": 78
+  },
+  "topics": {
+    "Oklahoma operator certification rules": 38,
+    "Distribution system components and hydraulics": 41,
+    "Mains, pipe and installation": 38,
+    "Valves and hydrants": 35,
+    "Storage facilities": 31,
+    "Pumping and pressure": 35,
+    "Disinfection and water quality in distribution": 35,
+    "Backflow and cross-connection control": 35,
+    "Sampling, corrosion and regulations": 34,
+    "Safety": 28,
+    "Distribution system components and hydraulics calculations": 19,
+    "Mains, pipe and installation calculations": 31,
+    "Valves and hydrants calculations": 6,
+    "Storage facilities calculations": 31,
+    "Pumping and pressure calculations": 38,
+    "Disinfection and water quality in distribution calculations": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.26571428571428574,
+      "shortestRate": 0.15714285714285714,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

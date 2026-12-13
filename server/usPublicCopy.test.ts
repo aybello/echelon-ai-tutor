@@ -125,7 +125,9 @@ describe("US public index copy", () => {
     expect(usCourses).toHaveLength(2);
     for (const course of usCourses) {
       expect(body).toContain(`href="${SITE_URL}${course.quizPath}">${course.displayName}</a>`);
-      expect(body).toContain(formatCad(course.priceCAD));
+      // Dedicated US courses are priced natively in USD.
+      const label = course.currency === "usd" ? `US$${(course.priceCAD / 100).toFixed(0)}` : formatCad(course.priceCAD);
+      expect(body).toContain(label);
     }
     expect(body).toContain("WPI Class 1 Need-to-Know Criteria in US customary units");
     const classOneSection = body.slice(0, body.indexOf("<h2>Texas Class D Water</h2>"));
@@ -190,7 +192,8 @@ describe("US landing copy and shared presentation", () => {
       expect(landing).toContain(feature);
     }
     expect(landing).toContain("Study tools vary by course");
-    expect(landing).toContain("With an active course pass");
+    expect(landing).toContain("10 free AI Tutor messages per course");
+    expect(landing).toContain("daily allowance for active course-pass holders");
     expect(landing).toContain("Independent practice banks are listed separately from confirmed exam matches");
     expect(pageFor("/us").bodyHtml).toContain("not a guarantee of an exam result");
     expect(pageFor("/us/courses").bodyHtml).toContain("No course replaces state-specific regulations or authority study material");
@@ -213,8 +216,10 @@ describe("US landing copy and shared presentation", () => {
     expect(landing).not.toMatch(/US_STATE_CONFIGS|usesWPI|coverageLevel|FULL_COVERAGE|PARTIAL_COVERAGE/);
   });
 
-  it("keeps the state-first finder, honest study scope and source pricing instead of retired statistics", () => {
-    expect(landing).toContain("Start with your state");
+  it("keeps the shared finder, honest study scope and source pricing instead of retired statistics", () => {
+    // The landing is course-first: state caveats sit beside the finder rather than leading the hero.
+    expect(landing).toContain("Exam providers and local grades differ by state");
+    expect(landing).toContain("Start free: 15 practice questions per course, no account needed.");
     expect(landing).toContain("US customary units");
     expect(landing).toContain("Classes I–IV across the four streams");
     expect(landing).not.toMatch(/132400|10700|58,260|US Operators Employed|Annual Job Openings|Median Annual Salary/);

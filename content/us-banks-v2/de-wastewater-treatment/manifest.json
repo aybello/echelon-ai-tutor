@@ -1,0 +1,84 @@
+{
+  "version": "2026-12-11-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "de-wastewater-treatment",
+  "state": "DE",
+  "stream": "wastewater-treatment",
+  "label": "Delaware Licensed Wastewater Operator, Levels I and II (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Delaware Licensed Wastewater Operator written exams at Levels I and II: the 7 DE Admin. Code 7204 licensing framework plus general wastewater treatment operation at entry-level depth. Not an official DNREC or Board exam, outline or answer key. DNREC publishes no exam outline or weights, so topic coverage is general wastewater operation, not a verified blueprint.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "68ea821a698e62b99aee055c92074db2c030ba48f8ba927506f9b93cee05cefe",
+  "modules": {
+    "Delaware licensing rules": 54,
+    "Safety": 28,
+    "Laboratory and sampling": 40,
+    "NPDES permits and reporting": 24,
+    "Collection and pumping": 34,
+    "Preliminary treatment": 32,
+    "Primary treatment": 32,
+    "Activated sludge": 68,
+    "Fixed-film processes": 16,
+    "Ponds and lagoons": 12,
+    "Disinfection": 48,
+    "Solids handling and digestion": 44,
+    "Nutrient removal basics": 12,
+    "Maintenance": 16,
+    "Wastewater math": 40
+  },
+  "difficulty": {
+    "easy": 111,
+    "medium": 339,
+    "hard": 50
+  },
+  "topics": {
+    "Delaware licensing rules (Delaware Level I-II depth)": 54,
+    "Safety (Delaware Level I-II depth)": 28,
+    "Laboratory and sampling (Delaware Level I-II depth)": 28,
+    "NPDES permits and reporting (Delaware Level I-II depth)": 24,
+    "Collection and pumping (Delaware Level I-II depth)": 20,
+    "Preliminary treatment (Delaware Level I-II depth)": 24,
+    "Primary treatment (Delaware Level I-II depth)": 20,
+    "Activated sludge (Delaware Level I-II depth)": 40,
+    "Fixed-film processes (Delaware Level I-II depth)": 16,
+    "Ponds and lagoons (Delaware Level I-II depth)": 12,
+    "Disinfection (Delaware Level I-II depth)": 28,
+    "Solids handling and digestion (Delaware Level I-II depth)": 28,
+    "Nutrient removal basics (Delaware Level I-II depth)": 12,
+    "Maintenance (Delaware Level I-II depth)": 16,
+    "Laboratory and sampling calculations": 12,
+    "Collection and pumping calculations": 14,
+    "Preliminary treatment calculations": 8,
+    "Primary treatment calculations": 12,
+    "Activated sludge calculations": 28,
+    "Disinfection calculations": 20,
+    "Solids handling and digestion calculations": 16,
+    "Wastewater math calculations": 40
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.34285714285714286,
+      "shortestRate": 0.14857142857142858,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

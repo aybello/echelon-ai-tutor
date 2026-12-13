@@ -9,6 +9,7 @@ import {
   Eye,
   Wrench,
 } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
 import { Link } from "wouter";
 import GuideIcon from "@/components/GuideIcon";
 import LandingNav from "@/components/LandingNav";
@@ -215,12 +216,7 @@ export default function Guides() {
         </section>
       </main>
 
-      <footer style={{ background: "#071A33", color: "#95A7BD", padding: "26px 24px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", justifyContent: "space-between", gap: 18, flexWrap: "wrap", fontSize: 10 }}>
-          <span>Echelon Institute - built for water and wastewater operators.</span>
-          <span>Educational guidance must be checked against current legislation and site procedures.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

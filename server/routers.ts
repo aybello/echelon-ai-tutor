@@ -1004,13 +1004,10 @@ export const appRouter = router({
         const hasPaidAccess = await resolveAccessForRequest(ctx, course.courseKey, {
           accessToken: input.accessToken,
         });
-        const isFreeOitPreview = course.track === "oit" && !hasPaidAccess;
-        if (!hasPaidAccess && !isFreeOitPreview) {
-          throw new TRPCError({
-            code: "FORBIDDEN",
-            message: "An active Echelon course pass is required to use the AI Tutor.",
-          });
-        }
+        // Every course offers a free AI Tutor preview. The server caps the free
+        // preview per course (one-time), and an active pass lifts it to the
+        // daily allowance.
+        const isFreePreview = !hasPaidAccess;
 
         const verifiedIdentity = resolveVerifiedIdentity(ctx);
         let resolvedEmail = identityEmail(verifiedIdentity);
@@ -1203,11 +1200,13 @@ export const appRouter = router({
         // building context used to burn a message the learner never received.
         const quotaReservation = await enforceAiTutorDailyQuota(
           { userId: resolvedUserId, email: resolvedEmail, anonymousId: anonymousTutorId },
-          isFreeOitPreview
+          isFreePreview
             ? {
                 limit: AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT,
-                limitMessage: "You have used your 3 free AI Tutor messages. Unlock the OIT Exam Pass to keep asking questions.",
+                limitMessage: `You have used your ${AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT} free AI Tutor messages for this course. Unlock this course's Exam Pass to keep asking questions.`,
                 usage: tutorUsage,
+                window: "lifetime",
+                scopeExamType: course.courseKey,
               }
             : { usage: tutorUsage },
         );

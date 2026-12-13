@@ -34,8 +34,10 @@ describe("admin native currency totals", () => {
     const usd = dialect.sqlToQuery(query.fields.totalUSD);
     expect(cad.sql).toContain("THEN 0 ELSE `purchases`.`amountCAD` END");
     expect(usd.sql).toContain("THEN `purchases`.`amountCAD` ELSE 0 END");
-    expect(cad.params).toEqual(USD_NATIVE_PURCHASE_KEYS);
-    expect(usd.params).toEqual(USD_NATIVE_PURCHASE_KEYS);
+    expect(cad.params).toEqual(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", ...USD_NATIVE_PURCHASE_KEYS]);
+    expect(usd.params).toEqual(cad.params);
+    expect(usd.sql).toContain("JSON_EXTRACT");
+    expect(usd.sql).toContain("purchase_email_outbox");
     const filter = dialect.sqlToQuery(query.where);
     expect(filter.sql).toContain("`purchases`.`refundedAt` IS NULL");
     expect(filter.sql).toContain("NOT LIKE");

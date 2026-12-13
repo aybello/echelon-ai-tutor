@@ -1,0 +1,75 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ne-water-treatment",
+  "state": "NE",
+  "stream": "water-treatment",
+  "label": "Nebraska Water Treatment Operator (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Nebraska water treatment operator exams, built on the Title 179 licensing framework plus general drinking water treatment operation (Nebraska publishes no treatment exam content outline). Not an official DWEE exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "fc24e7ed8b05c89e9ff1d60bfa8e3f3fcbd1023528098100aed873b7fc626ff0",
+  "modules": {
+    "Nebraska licensing rules": 48,
+    "Source water and water quality": 44,
+    "Coagulation and flocculation": 50,
+    "Sedimentation and clarification": 42,
+    "Filtration": 62,
+    "Groundwater and specialized treatment": 54,
+    "Disinfection and CT": 58,
+    "Chemical feed and process control": 50,
+    "Monitoring and regulations": 32,
+    "Safety": 22,
+    "Water treatment math": 38
+  },
+  "difficulty": {
+    "easy": 110,
+    "medium": 323,
+    "hard": 67
+  },
+  "topics": {
+    "Nebraska licensing rules": 48,
+    "Source water and water quality": 44,
+    "Coagulation and flocculation": 34,
+    "Sedimentation and clarification": 26,
+    "Filtration": 42,
+    "Groundwater and specialized treatment": 42,
+    "Disinfection and CT": 34,
+    "Chemical feed and process control": 26,
+    "Monitoring and regulations": 32,
+    "Safety": 22,
+    "Coagulation and flocculation calculations": 16,
+    "Sedimentation and clarification calculations": 16,
+    "Filtration calculations": 20,
+    "Groundwater and specialized treatment calculations": 12,
+    "Disinfection and CT calculations": 24,
+    "Chemical feed and process control calculations": 24,
+    "Water treatment math calculations": 38
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.16,
+      "shortestRate": 0.21142857142857144,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

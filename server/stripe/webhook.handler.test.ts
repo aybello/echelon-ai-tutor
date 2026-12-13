@@ -954,6 +954,32 @@ describe("Individual Exam Pass fulfillment", () => {
     }
   });
 
+
+  it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"].flatMap(key => [
+    { key, currency: "usd", subtotal: 12900, accepted: true },
+    { key, currency: "cad", subtotal: 14900, accepted: true },
+    { key, currency: "cad", subtotal: 12900, accepted: false },
+    { key, currency: "usd", subtotal: 14900, accepted: false },
+  ]))("validates transitioned $key $currency $subtotal before writes", async ({ key, currency, subtotal, accepted }) => {
+    mockConstructEvent.mockReturnValue({ id: "evt_transition", type: "checkout.session.completed", data: { object: {
+      id: "cs_transition", mode: "payment", payment_status: "paid", currency,
+      amount_subtotal: subtotal, amount_total: subtotal, payment_intent: "pi_test_transition",
+      metadata: { product_key: key, entitlement_type: INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
+        individual_access_policy: INDIVIDUAL_EXAM_PASS_POLICY_VERSION },
+      customer_details: { email: "buyer@echelon.test", phone: null, name: null },
+    } } });
+    mockGetDb.mockResolvedValue(dbWithNoOrganization());
+    const res = makeResponse(); await captureWebhookHandler()(makeRequest(), res);
+    if (accepted) {
+      expect(mockRecordPurchase).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ productKey: key, amountCAD: subtotal, paymentCurrency: currency }));
+      expect(res.statusCode).toBe(200);
+    } else {
+      expect(mockRecordPurchase).not.toHaveBeenCalled();
+      expect(mockRetrievePaymentIntent).not.toHaveBeenCalled();
+      expect(res.statusCode).toBe(503);
+    }
+  });
+
   it("records a paid completed checkout from the successful charge timestamp", async () => {
     const handler = captureWebhookHandler();
     const response = makeResponse();

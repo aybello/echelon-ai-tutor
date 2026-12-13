@@ -1,4 +1,4 @@
-import { USD_NATIVE_PURCHASE_KEYS } from "../../shared/purchaseCurrency";
+import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
 import { adminAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
 import { readGameActivity } from "../gameAnalytics";
@@ -660,8 +660,8 @@ export const adminRouter = router({
       // Counting those overstated reported revenue by roughly 77 percent.
       db
         .select({
-          total: sql<number>`COALESCE(SUM(CASE WHEN ${inArray(purchases.productKey, USD_NATIVE_PURCHASE_KEYS)} THEN 0 ELSE ${purchases.amountCAD} END), 0)`,
-          totalUSD: sql<number>`COALESCE(SUM(CASE WHEN ${inArray(purchases.productKey, USD_NATIVE_PURCHASE_KEYS)} THEN ${purchases.amountCAD} ELSE 0 END), 0)`,
+          total: sql<number>`COALESCE(SUM(CASE WHEN ${purchaseReadCurrency} = 'usd' THEN 0 ELSE ${purchases.amountCAD} END), 0)`,
+          totalUSD: sql<number>`COALESCE(SUM(CASE WHEN ${purchaseReadCurrency} = 'usd' THEN ${purchases.amountCAD} ELSE 0 END), 0)`,
         })
         .from(purchases)
         .where(
@@ -1202,7 +1202,7 @@ export const adminRouter = router({
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
       return db
-        .select(purchaseReadColumns)
+        .select({ ...purchaseReadColumns, paymentCurrency: purchaseReadCurrency })
         .from(purchases)
         .where(ne(purchases.email, OWNER_EMAIL))
         .orderBy(desc(purchases.createdAt))
@@ -1421,7 +1421,7 @@ export const adminRouter = router({
 
       // ── Purchases ────────────────────────────────────────────────────────────
       const missingPurchases = await db
-        .select(purchaseReadColumns)
+        .select({ ...purchaseReadColumns, paymentCurrency: purchaseReadCurrency })
         .from(purchases)
         .where(
           sql`(${purchases.phone} IS NULL OR ${purchases.customerName} IS NULL) AND ${purchases.stripeSessionId} IS NOT NULL AND ${purchases.stripeSessionId} NOT LIKE 'manual_%'`
@@ -1547,14 +1547,14 @@ export const adminRouter = router({
     });
 
     // 5. Recent purchases + subscriptions (last 24h) — excludes owner test email
-    let recentPurchases: { email: string; productKey: string; amountCAD: number; createdAt: Date | string; type: string }[] = [];
+    let recentPurchases: { email: string; productKey: string; amountCAD: number; createdAt: Date | string; type: string; paymentCurrency?: "cad" | "usd" }[] = [];
     try {
       const db = await getDb();
       if (db) {
         const cutoff = new Date(now - 24 * 60 * 60 * 1000);
         const [purchaseRows, subscriptionRows] = await Promise.all([
           db
-            .select({ email: purchases.email, productKey: purchases.productKey, amountCAD: purchases.amountCAD, createdAt: purchases.createdAt })
+            .select({ email: purchases.email, productKey: purchases.productKey, amountCAD: purchases.amountCAD, createdAt: purchases.createdAt, paymentCurrency: purchaseReadCurrency })
             .from(purchases)
             .where(ne(purchases.email, OWNER_EMAIL))
             .orderBy(desc(purchases.createdAt))

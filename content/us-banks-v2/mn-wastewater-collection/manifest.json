@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mn-wastewater-collection",
+  "state": "MN",
+  "stream": "wastewater-collection",
+  "label": "Minnesota Collection System Operator (Type S, S-A to S-D)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Minnesota collection system operator certification (Type S, S-A to S-D, Minn. R. ch. 9400) plus general practice. Not an official MPCA exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "403ceb3d131b08dd6259023ec82169ebbcd0e531f5171cba09a6c97e8524fad7",
+  "modules": {
+    "Minnesota collection operator certification rules": 31,
+    "Collection system components and pipe materials": 51,
+    "Gravity sewers, slope and flow": 65,
+    "Manholes and appurtenances": 31,
+    "Lift stations and pumps": 77,
+    "Force mains": 40,
+    "Cleaning and maintenance": 42,
+    "Inspection, CCTV and condition assessment": 34,
+    "Infiltration and inflow": 37,
+    "Odor, corrosion and hydrogen sulfide control": 34,
+    "Safety and confined space": 36,
+    "Administration, records and regulations": 22
+  },
+  "difficulty": {
+    "easy": 124,
+    "medium": 332,
+    "hard": 44
+  },
+  "topics": {
+    "Minnesota collection operator certification rules": 31,
+    "Collection system components and pipe materials": 37,
+    "Gravity sewers, slope and flow": 31,
+    "Manholes and appurtenances": 24,
+    "Lift stations and pumps": 37,
+    "Force mains": 20,
+    "Cleaning and maintenance": 34,
+    "Inspection, CCTV and condition assessment": 27,
+    "Infiltration and inflow": 24,
+    "Odor, corrosion and hydrogen sulfide control": 27,
+    "Safety and confined space": 36,
+    "Administration, records and regulations": 22,
+    "Collection system components and pipe materials calculations": 14,
+    "Gravity sewers, slope and flow calculations": 34,
+    "Manholes and appurtenances calculations": 7,
+    "Lift stations and pumps calculations": 40,
+    "Force mains calculations": 20,
+    "Cleaning and maintenance calculations": 8,
+    "Inspection, CCTV and condition assessment calculations": 7,
+    "Infiltration and inflow calculations": 13,
+    "Odor, corrosion and hydrogen sulfide control calculations": 7
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2571428571428571,
+      "shortestRate": 0.14857142857142858,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

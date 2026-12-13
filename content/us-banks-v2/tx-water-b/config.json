@@ -1,0 +1,31 @@
+{
+  "id": "tx-water-b",
+  "bankKey": "tx-water-b",
+  "itemPrefix": "TX-B-W",
+  "version": "2026-12-06-v2",
+  "state": "TX",
+  "stream": "water-treatment-and-distribution",
+  "label": "Texas Public Water System Operator, Class B (practice bank; TCEQ blueprint verification pending)",
+  "purpose": "Practice questions for the Texas Class B public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class B depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class B need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
+  "scope": "Narrow practice bank. No TCEQ weights or counts are claimed. Not affiliated with or endorsed by TCEQ.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Texas public water system Class B, in US customary units. Module frame from the Texas Class D water package; TCEQ Class B need-to-know pages not yet verified. This is a local content package, not a production import.",
+  "sources": {
+    "TX30TAC": [
+      "30 Tex. Admin. Code Chapter 30, §30.340 (wastewater) and §30.390 (public water system) qualifications for initial license, amended effective 3/23/2025, read 2026-12-06 from the Cornell LII copy (per-class tables not read)",
+      "https://www.law.cornell.edu/regulations/texas/title-30/part-1/chapter-30"
+    ],
+    "TXWCAT": [
+      "Echelon Texas Class D water reviewed package, module structure (eight modules), used as the category frame for Classes C, B and A",
+      "https://www.tceq.texas.gov/licensing/licenses/waterntk.html"
+    ],
+    "EPASDWA": [
+      "US EPA, Safe Drinking Water Act and National Primary Drinking Water Regulations; Surface Water Treatment Rules; general concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "needs_tceq_blueprint_verification": true,
+  "blueprintBasis": "Texas Class D water package module frame + 30 TAC §30.390 + federal SDWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06)."
+}

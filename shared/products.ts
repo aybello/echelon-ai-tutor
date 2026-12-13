@@ -149,7 +149,9 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
     shortName: "US Class I Water",
     name: "US Class I Water Treatment Practice Pass",
     description: "US Class I Water Treatment — 200 original questions across 5 modules, written against the WPI Class 1 Water Treatment Need-to-Know Criteria with cited public sources and worked solutions. Echelon is an independent preparation provider and is not endorsed by WPI or any state agency. Confirm your state's current requirements. Adaptive difficulty, AI Tutor, score history. Unlimited attempts.",
-    priceCAD: 14900,
+    currency: "usd",
+    priceUSD: 12900,
+    priceCAD: 12900, // defensive mirror; sale currency is USD
     examTypes: ["us-class1-water"],
   },
   {
@@ -157,7 +159,9 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
     shortName: "US Class I Distribution",
     name: "US Class I Water Distribution Practice Pass",
     description: "US Class I Water Distribution — 198 original questions across 4 modules, written against the WPI Class 1 Water Distribution Need-to-Know Criteria with cited public sources and worked solutions. Echelon is an independent preparation provider and is not endorsed by WPI or any state agency. Confirm your state's current requirements. Adaptive difficulty, AI Tutor, score history. Unlimited attempts.",
-    priceCAD: 14900,
+    currency: "usd",
+    priceUSD: 12900,
+    priceCAD: 12900, // defensive mirror; sale currency is USD
     examTypes: ["us-class1-water-dist"],
   },
   {
@@ -165,7 +169,9 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
     shortName: "Texas Class D Water",
     name: "Texas Class D Water Practice Pass",
     description: "Texas Class D Water — 120 original questions across 8 modules, based on the public TCEQ Class D topic scope, with worked calculation steps, AI Tutor explanations and a timed mock exam. Echelon is an independent preparation provider and is not endorsed by TCEQ. Confirm your eligibility and current requirements with TCEQ.",
-    priceCAD: 14900,
+    currency: "usd",
+    priceUSD: 12900,
+    priceCAD: 12900, // defensive mirror; sale currency is USD
     examTypes: ["us-texas-class-d-water"],
   },
   {

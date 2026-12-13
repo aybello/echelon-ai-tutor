@@ -1,0 +1,71 @@
+{
+  "version": "2026-12-12-ca-csm3-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-collection-csm3",
+  "state": "CA",
+  "stream": "wastewater-collection",
+  "label": "California Collection System Maintenance, Grade 3 (CWEA)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California Water Environment Association (CWEA) Collection System Maintenance Grade 3 certification, written from the objectives the CWEA CSM Grade 3 examination content outline marks for that grade. Original items in US customary units. Not an official exam blueprint and not affiliated with or endorsed by CWEA.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "60f15d88aaac60505cc6c79661b5adb143607b6f7735948cec88ad554187b7f1",
+  "modules": {
+    "Operations and maintenance": 124,
+    "Tools and equipment": 83,
+    "Plans, maps and as-builts": 59,
+    "Safety and regulations": 95,
+    "Administration": 91,
+    "Math": 48
+  },
+  "difficulty": {
+    "hard": 152,
+    "medium": 314,
+    "easy": 34
+  },
+  "topics": {
+    "Supervising cleaning, preventive maintenance and root/FOG control": 25,
+    "Spills, CIWQS reporting and emergency response": 22,
+    "Repair/replacement decisions and computerized systems": 29,
+    "CCTV program, condition assessment and inspection": 30,
+    "Equipment acquisition, supervision and plugs": 28,
+    "GIS oversight, routing and data-driven decisions": 23,
+    "Construction plans, specifications and CIP input": 36,
+    "Safety programs, incident investigation and lockout/tagout": 28,
+    "Confined space oversight": 28,
+    "Regulations, WDR, SSMP and hazard communication": 39,
+    "Records, reports and asset condition": 16,
+    "Customer service, complaints and coordination": 15,
+    "Training, supervision and leadership": 17,
+    "Planning, budgeting, KPIs and process improvement": 14,
+    "Slope, flow, capacity and complex spill calculations": 48,
+    "Equipment, trucks and GVWR calculations": 25,
+    "Labor, cost, budget and performance calculations": 29,
+    "Conversions, geometry and process calculations": 48
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.08,
+      "shortestRate": 0,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

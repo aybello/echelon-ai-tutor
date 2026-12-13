@@ -133,3 +133,13 @@ it("accepts configured development loopback authority before Flex business valid
     expect(mocks.create).not.toHaveBeenCalled();
   } finally { ENV.appBaseUrl = previous; }
 });
+
+// Amount and currency are explicit expectations, not copied from the catalogue.
+it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("creates %s only at US$129 even when the legacy client sends CAD", async productKey => {
+  await caller().createCheckoutSession({ productKey, currency: "cad" });
+  expect(mocks.create).toHaveBeenCalledOnce();
+  expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({
+    line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency: "usd", unit_amount: 12900 }) })],
+    metadata: expect.objectContaining({ product_key: productKey, currency: "usd" }),
+  }));
+});

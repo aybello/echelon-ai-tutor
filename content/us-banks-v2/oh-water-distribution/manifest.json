@@ -1,0 +1,74 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "oh-water-distribution",
+  "state": "OH",
+  "stream": "water-distribution",
+  "label": "Water Distribution Operator (Class I-II)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Ohio Water Distribution Operator (Class I-II) certification, aligned to the WPI/ABC Need-to-Know Criteria and the OAC 3745-7 framework. Not an official WPI/ABC or Ohio EPA exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "389e6e40d73d5880ac24113873e3d91d66645fc213fcd35d64774ccb638166ae",
+  "modules": {
+    "Ohio operator certification rules": 39,
+    "Distribution system components": 48,
+    "Mains, pipe and installation": 69,
+    "Valves and hydrants": 41,
+    "Storage": 61,
+    "Pumps and pressure": 77,
+    "Disinfection and water quality in distribution": 67,
+    "Cross-connection control": 39,
+    "Sampling, corrosion and regulations": 33,
+    "Safety": 26
+  },
+  "difficulty": {
+    "easy": 111,
+    "medium": 321,
+    "hard": 68
+  },
+  "topics": {
+    "Ohio operator certification rules": 39,
+    "Distribution system components": 42,
+    "Mains, pipe and installation": 39,
+    "Valves and hydrants": 35,
+    "Storage": 31,
+    "Pumps and pressure": 35,
+    "Disinfection and water quality in distribution": 37,
+    "Cross-connection control": 33,
+    "Sampling, corrosion and regulations": 33,
+    "Safety": 26,
+    "Distribution system components calculations": 6,
+    "Mains, pipe and installation calculations": 30,
+    "Valves and hydrants calculations": 6,
+    "Storage calculations": 30,
+    "Pumps and pressure calculations": 42,
+    "Disinfection and water quality in distribution calculations": 30,
+    "Cross-connection control calculations": 6
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.29714285714285715,
+      "shortestRate": 0.10857142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

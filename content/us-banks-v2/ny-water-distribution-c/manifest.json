@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-13-nyc-v1-500",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ny-water-distribution-c",
+  "state": "NY",
+  "stream": "water-distribution",
+  "label": "New York Water Distribution Operator, Grade C (NYSDOH)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New York State Department of Health Grade C water distribution operator certification, the small-system grade for community and purchased-water distribution systems serving 1,000 people or fewer under 10 NYCRR Subpart 5-4. Original items in US customary units, grounded in the NYSDOH operator-certification framework and standard distribution operator practice. Not an official NYSDOH exam or answer key, and not affiliated with or endorsed by the New York State Department of Health.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "83384d5af16be313d8fd6a5643942a6232d9a68a0af0bed6c2ec648ca67787a8",
+  "modules": {
+    "New York water operator certification rules": 42,
+    "Distribution system components and hydraulics": 61,
+    "Mains, pipe and installation": 79,
+    "Valves and hydrants": 47,
+    "Storage facilities": 43,
+    "Pumping and pressure": 54,
+    "Disinfection and water quality in distribution": 70,
+    "Backflow and cross-connection control": 30,
+    "Sampling, corrosion and regulations": 37,
+    "Safety": 37
+  },
+  "difficulty": {
+    "easy": 122,
+    "medium": 318,
+    "hard": 60
+  },
+  "topics": {
+    "New York water operator certification rules": 42,
+    "Distribution system components and hydraulics": 31,
+    "Mains, pipe and installation": 44,
+    "Valves and hydrants": 37,
+    "Storage facilities": 28,
+    "Pumping and pressure": 29,
+    "Disinfection and water quality in distribution": 35,
+    "Backflow and cross-connection control": 30,
+    "Sampling, corrosion and regulations": 37,
+    "Safety": 37,
+    "Distribution system components and hydraulics calculations": 30,
+    "Mains, pipe and installation calculations": 35,
+    "Valves and hydrants calculations": 10,
+    "Storage facilities calculations": 15,
+    "Pumping and pressure calculations": 25,
+    "Disinfection and water quality in distribution calculations": 35
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.07428571428571429,
+      "shortestRate": 0.008571428571428572,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ok-wastewater-treatment",
+  "state": "OK",
+  "stream": "wastewater-treatment",
+  "label": "Oklahoma Wastewater Works (Treatment) Operator (A-D)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Oklahoma Oklahoma Wastewater Works (Treatment) Operator (A-D) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "733622c65d64b05ba32a253d89146fdb06a30b8b148aaf388373f8f27898b58a",
+  "modules": {
+    "Oklahoma operator certification rules": 37,
+    "Preliminary and primary treatment": 54,
+    "Activated sludge": 81,
+    "Fixed-film: trickling filters and RBCs": 43,
+    "Lagoons and ponds": 38,
+    "Disinfection and dechlorination": 51,
+    "Nutrient removal": 34,
+    "Solids thickening, digestion and dewatering": 54,
+    "Monitoring, process control and NPDES": 42,
+    "Laboratory": 38,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 136,
+    "medium": 307,
+    "hard": 57
+  },
+  "topics": {
+    "Oklahoma operator certification rules": 37,
+    "Preliminary and primary treatment": 35,
+    "Activated sludge": 47,
+    "Fixed-film: trickling filters and RBCs": 28,
+    "Lagoons and ponds": 24,
+    "Disinfection and dechlorination": 32,
+    "Nutrient removal": 24,
+    "Solids thickening, digestion and dewatering": 35,
+    "Monitoring, process control and NPDES": 32,
+    "Laboratory": 28,
+    "Safety": 28,
+    "Preliminary and primary treatment calculations": 19,
+    "Activated sludge calculations": 34,
+    "Fixed-film: trickling filters and RBCs calculations": 15,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 19,
+    "Nutrient removal calculations": 10,
+    "Solids thickening, digestion and dewatering calculations": 19,
+    "Monitoring, process control and NPDES calculations": 10,
+    "Laboratory calculations": 10
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.16857142857142857,
+      "shortestRate": 0.18285714285714286,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

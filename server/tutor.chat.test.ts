@@ -330,9 +330,11 @@ describe("tutor.chat", () => {
         anonymousId: "192.0.2.10:test-agent",
       },
       {
-        limit: 3,
-        limitMessage: "You have used your 3 free AI Tutor messages. Unlock the OIT Exam Pass to keep asking questions.",
+        limit: 10,
+        limitMessage: "You have used your 10 free AI Tutor messages for this course. Unlock this course's Exam Pass to keep asking questions.",
         usage: expect.objectContaining({ examType: "oit" }),
+        window: "lifetime",
+        scopeExamType: "oit",
       },
     );
   });
@@ -348,16 +350,25 @@ describe("tutor.chat", () => {
     expect(mocks.invokeLLM).not.toHaveBeenCalled();
   });
 
-  it("rejects a learner without active paid course access", async () => {
+  it("offers a free AI Tutor preview on any course without a paid pass", async () => {
     mocks.resolveAccessForRequest.mockResolvedValueOnce(false);
     const caller = appRouter.createCaller(createPaidContext());
-    await expect(caller.tutor.chat({
+    await caller.tutor.chat({
       examType: "class1-water",
       messages: [{ role: "user", content: "What is chlorine residual?" }],
       patternMode: false,
       recentPerformance: [],
-    })).rejects.toMatchObject({ code: "FORBIDDEN" });
-    expect(mocks.invokeLLM).not.toHaveBeenCalled();
+    });
+    expect(mocks.invokeLLM).toHaveBeenCalled();
+    expect(mocks.enforceAiTutorDailyQuota).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        limit: 10,
+        window: "lifetime",
+        scopeExamType: "class1-water",
+        usage: expect.objectContaining({ examType: "class1-water" }),
+      }),
+    );
   });
 
   it("returns a retryable error rather than a fake successful explanation when the provider fails", async () => {

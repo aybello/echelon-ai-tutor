@@ -1,0 +1,30 @@
+{
+  "id": "ok-wastewater-treatment",
+  "bankKey": "ok-wastewater-treatment",
+  "itemPrefix": "OK-WASTEWATER-TREATMENT",
+  "version": "2026-12-10-v2",
+  "state": "OK",
+  "stream": "wastewater-treatment",
+  "label": "Oklahoma Wastewater Works (Treatment) Operator (A-D)",
+  "purpose": "Practice questions for the Oklahoma Oklahoma Wastewater Works (Treatment) Operator (A-D) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Oklahoma wastewater treatment operators. Follows the OAC 252:710 framework (levels A-D). Module sizes are chosen for coverage (no published per-topic weights). Not affiliated with or endorsed by the state agency.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the Oklahoma Oklahoma Wastewater Works (Treatment) Operator (A-D), in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.",
+  "sources": {
+    "OK710": [
+      "Oklahoma OAC Title 252 Chapter 710 (operator certification) and OK DEQ pages, read 2026-12-10",
+      "https://deq.ok.gov/water-quality-division/operator-certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Oklahoma OAC Title 252 Chapter 710 + general practice + federal CWA; no published per-topic weights."
+}

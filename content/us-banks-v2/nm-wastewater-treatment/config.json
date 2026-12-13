@@ -1,0 +1,30 @@
+{
+  "id": "nm-wastewater-treatment",
+  "bankKey": "nm-wastewater-treatment",
+  "itemPrefix": "NM-WW",
+  "version": "2026-12-10-v2",
+  "state": "NM",
+  "stream": "wastewater-treatment",
+  "label": "New Mexico Public Wastewater Facility Operator (practice bank)",
+  "purpose": "Practice questions for the New Mexico Public Wastewater Facility operator certification (WW levels), organized by the NMED WW2 Need-to-Know content areas (pretreatment, primary sedimentation, trickling filters, ponds, disinfection and dechlorination, effluent polishing, solids digestion, mechanical systems, collection systems, laboratory, sampling and regulations). Not an official NMED exam or answer key.",
+  "scope": "Practice bank following the New Mexico 20.7.4 NMAC Public Wastewater Facility Need-to-Know criteria (WW2 content areas). Not affiliated with or endorsed by the New Mexico Environment Department.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for New Mexico Public Wastewater Facility (wastewater treatment) operators, in US customary units, organized by the WW2 Need-to-Know content areas (read 2026-12-10). This is a local content package, not a production import.",
+  "sources": {
+    "NM204NMAC": [
+      "New Mexico 20.7.4 NMAC (Utility Operator Certification) and NMED Operator Guidebooks with Need-to-Know Criteria, read 2026-12-10",
+      "https://www.env.nm.gov/surface-water-quality/operator-certification/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water treatment concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "New Mexico 20.7.4 NMAC Public Wastewater Facility Need-to-Know criteria (WW2 guidebook, 16 content areas) + general wastewater treatment practice + federal CWA secondary treatment."
+}

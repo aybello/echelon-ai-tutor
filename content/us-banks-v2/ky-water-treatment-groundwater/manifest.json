@@ -1,0 +1,84 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ky-water-treatment-groundwater",
+  "state": "KY",
+  "stream": "water-treatment",
+  "label": "Kentucky Groundwater Treatment Operator, Classes I to III (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kentucky drinking water treatment operator exams, Subclass B (groundwater) Classes IB-D, IIB-D and IIIB, built chapter by chapter on the Kentucky Division of Compliance Assistance Groundwater Treatment Operator Certification Manual and formula sheet, with the 401 KAR 11:040 and 11:050 certification rules. Not an official cabinet exam, outline or answer key; Kentucky publishes no exam weights.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "e015b1d4f397a3e7e02d10b89bf7658163efaf95e97e384fd6537c82afdec8da",
+  "modules": {
+    "The groundwater operator": 20,
+    "Groundwater sources and characteristics": 24,
+    "Well systems and appurtenances": 44,
+    "Disinfection": 68,
+    "Bacteriological sampling": 14,
+    "Specialized treatment": 24,
+    "Storage": 36,
+    "Pipes and services": 24,
+    "Valves": 14,
+    "Hydrants": 14,
+    "Meters": 14,
+    "Basic hydraulics": 50,
+    "Pumps": 42,
+    "Cross-connection control": 32,
+    "Kentucky certification rules": 40,
+    "Water treatment math": 40
+  },
+  "difficulty": {
+    "easy": 112,
+    "medium": 300,
+    "hard": 88
+  },
+  "topics": {
+    "The groundwater operator (manual chapter 1)": 20,
+    "Groundwater sources and characteristics (manual chapter 2)": 24,
+    "Well systems and appurtenances (manual chapter 3)": 28,
+    "Disinfection (manual chapter 4)": 36,
+    "Bacteriological sampling (manual chapter 5)": 14,
+    "Specialized treatment (manual chapter 6)": 24,
+    "Storage (manual chapter 7)": 20,
+    "Pipes and services (manual chapter 8)": 24,
+    "Valves (manual chapter 9)": 14,
+    "Hydrants (manual chapter 10)": 14,
+    "Meters (manual chapter 11)": 14,
+    "Basic hydraulics (manual chapter 12)": 24,
+    "Pumps (manual chapter 13)": 22,
+    "Cross-connection control (manual chapter 14)": 32,
+    "Kentucky operator certification rules (401 KAR 11:040 and 11:050)": 40,
+    "Well systems and appurtenances calculations": 16,
+    "Disinfection calculations": 32,
+    "Storage calculations": 16,
+    "Basic hydraulics calculations": 26,
+    "Pumps calculations": 20,
+    "Applied water treatment math (Kentucky formula sheet)": 40
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.24857142857142858,
+      "shortestRate": 0.12285714285714286,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
