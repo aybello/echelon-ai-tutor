@@ -12,6 +12,7 @@ import {
   MapPin,
 } from "lucide-react";
 import LandingNav from "@/components/LandingNav";
+import USCourseFinder from "@/components/USCourseFinder";
 import { ECHELON_LOGO_URL } from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { US_STREAMS, sharedUSCourses, usCourseHref } from "@/lib/stateConfig";
@@ -127,6 +128,8 @@ export default function USLanding() {
             <h2 id="us-courses-title">Start a course now.</h2>
             <p>Dedicated US Class I courses in water treatment and distribution, plus shared WPI preparation across four streams at Class I–IV.</p>
           </div>
+
+          <USCourseFinder />
 
           {featured.length > 0 && (
             <div className="homepage-us-course-grid">
