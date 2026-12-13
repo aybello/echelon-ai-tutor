@@ -1,6 +1,8 @@
 // Echelon Institute — About Page (accurate content only)
 
 import { Link } from "wouter";
+import { Brain, Target, TrendingUp } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
 import LandingNav from "@/components/LandingNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -28,17 +30,17 @@ const TIMELINE = [
 
 const VALUES = [
   {
-    icon: "🎯",
+    icon: Target,
     title: "Operator-First",
     body: "Courses are organized around Ontario-specific or WPI-aligned operator topics. Echelon is an independent preparation provider, and candidates should always confirm current requirements with OWWCO, EOCP, or their applicable certifying authority.",
   },
   {
-    icon: "🧠",
+    icon: Brain,
     title: "Understand, Don't Memorize",
     body: "The AI Tutor doesn't just tell you the answer — it explains why a CT value matters, how to calculate a chlorine dose for a specific flow rate, and what O. Reg. 170/03 requires for turbidity monitoring. Understanding beats memorization every time.",
   },
   {
-    icon: "📈",
+    icon: TrendingUp,
     title: "Career-Long Learning",
     body: "Certification is not a destination — it's a career ladder. Echelon Institute is designed to support operators from their first OIT exam through Class 4, with content that grows with your career.",
   },
@@ -291,7 +293,7 @@ export default function About() {
                 borderRadius: 16,
                 padding: "28px 24px",
               }}>
-                <div style={{ fontSize: 32, marginBottom: 14 }}>{v.icon}</div>
+                <div style={{ fontSize: 32, marginBottom: 14 }}><v.icon size={28} color="#8DB8F2" aria-hidden="true" /></div>
                 <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 10 }}>{v.title}</div>
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.75, margin: 0 }}>{v.body}</p>
               </div>
@@ -386,16 +388,7 @@ export default function About() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{
-        borderTop: "1px solid #E2E8F0",
-        padding: "28px 24px",
-        textAlign: "center",
-        background: "#fff",
-      }}>
-        <p style={{ fontSize: 13, color: "#94A3B8", margin: 0 }}>
-          © 2026 Echelon Institute · AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater
-        </p>
-      </footer>
+      <SiteFooter />
 
     </div>
   );

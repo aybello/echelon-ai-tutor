@@ -1,0 +1,29 @@
+import type { ReactNode } from "react";
+import { Link } from "wouter";
+import "./SiteFooter.css";
+
+// Same mark as the header. Kept local so pages that stub the navigation in tests still render a footer.
+const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
+
+/** The home page's footer, shared by the other public pages so every page ends the same way. */
+export default function SiteFooter({ note }: { note?: ReactNode }) {
+  return (
+    <footer className="site-footer">
+      <div className="site-footer-main">
+        <div className="site-footer-brand">
+          <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
+          <div><strong>Echelon Institute</strong><p>AI-powered exam preparation, interactive learning and continuing education for the skilled-trades workforce, starting with water and wastewater.</p></div>
+        </div>
+        <nav className="site-footer-links" aria-label="Footer navigation">
+          <div><strong>Explore</strong><Link href="/#find-course">Find your course</Link><Link href="/continuing-education">Continuing education</Link><Link href="/guides">Study guides</Link><Link href="/formulas">Formula library</Link></div>
+          <div><strong>Teams</strong><Link href="/teams">Team training</Link><Link href="/partnerships">Partnerships</Link><Link href="/jobs">Jobs</Link></div>
+          <div><strong>Support</strong><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+        </nav>
+      </div>
+      <div className="site-footer-bottom">
+        <span>© {new Date().getFullYear()} Echelon Institute. All rights reserved.</span>
+        {note && <span>{note}</span>}
+      </div>
+    </footer>
+  );
+}

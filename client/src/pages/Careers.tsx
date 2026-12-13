@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import SiteFooter from "@/components/SiteFooter";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogClose, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
@@ -544,38 +545,7 @@ export default function Careers() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-400 mt-16">
-        <div className="max-w-6xl mx-auto px-4 py-10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <p className="text-white font-bold text-sm">Echelon Institute</p>
-              <p className="text-xs mt-0.5">
-                Canadian Water &amp; Wastewater Operator Certification
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4 text-xs">
-              <a href="/" className="hover:text-white transition-colors">
-                Home
-              </a>
-              <a href="/quiz" className="hover:text-white transition-colors">
-                Practice
-              </a>
-              <a href="/blog" className="hover:text-white transition-colors">
-                Blog
-              </a>
-              <a href="/jobs" className="hover:text-white transition-colors">
-                Jobs
-              </a>
-              <a href="/pricing" className="hover:text-white transition-colors">
-                Pricing
-              </a>
-            </div>
-          </div>
-          <div className="border-t border-slate-800 mt-6 pt-6 text-xs text-center">
-            © {new Date().getFullYear()} Echelon Institute. All rights reserved.
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

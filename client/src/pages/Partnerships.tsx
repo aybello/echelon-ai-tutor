@@ -2,6 +2,8 @@
 // For utility managers, training coordinators, and institutional partners
 
 import { useRef, useState } from "react";
+import { BarChart3, CircleCheck, CircleDollarSign, ClipboardList, Factory, GraduationCap, Handshake, Landmark, Target, Wrench } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
 import { trpc } from "@/lib/trpc";
 import type { PartnershipInquiryInput } from "@shared/partnershipInquiry";
 import LandingNav from "@/components/LandingNav";
@@ -11,22 +13,22 @@ import { useAuth } from "@/_core/hooks/useAuth";
 
 const PARTNER_TYPES = [
   {
-    icon: "🏭",
+    icon: Factory,
     title: "Municipal Utilities",
     body: "Assign courses to your operators, track certification progress, and ensure your team meets regulatory requirements. Bulk seat pricing available for teams of 5 or more.",
   },
   {
-    icon: "🎓",
+    icon: GraduationCap,
     title: "Training Providers",
     body: "Supplement your in-person or online training programs with Echelon's question banks and AI tutor. White-label and co-branded options available for established training organizations.",
   },
   {
-    icon: "🏛️",
+    icon: Landmark,
     title: "Colleges & Universities",
     body: "Integrate Echelon into environmental technology, civil engineering, or water resources programs. Student group pricing and curriculum alignment support available.",
   },
   {
-    icon: "🤝",
+    icon: Handshake,
     title: "Industry Associations",
     body: "Partner with Echelon to offer discounted access to your members. Our content is independently developed and aligned to published certification outlines across Ontario, BC, Alberta, Saskatchewan, and Manitoba.",
   },
@@ -195,7 +197,7 @@ export default function Partnerships() {
               padding: "28px 24px",
               boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
             }}>
-              <div style={{ fontSize: 32, marginBottom: 14 }}>{p.icon}</div>
+              <div style={{ fontSize: 32, marginBottom: 14 }}><p.icon size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", marginBottom: 10 }}>{p.title}</div>
               <p style={{ fontSize: 13, color: "#475569", lineHeight: 1.75, margin: 0 }}>{p.body}</p>
             </div>
@@ -214,12 +216,12 @@ export default function Partnerships() {
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
             {[
-              { icon: "📊", title: "Team Dashboard", body: "Assign courses, track completion rates, and monitor certification readiness across your entire team." },
-              { icon: "💰", title: "Bulk Seat Pricing", body: "Significant discounts for teams of 5 or more. Custom pricing for large utilities and training organizations." },
-              { icon: "🎯", title: "Content Alignment", body: "We align course content to your provincial regulatory framework and exam body requirements." },
-              { icon: "🤝", title: "Dedicated Support", body: "A dedicated account manager for onboarding, training, and ongoing support throughout your partnership." },
-              { icon: "📋", title: "Compliance Reporting", body: "Export operator progress reports for regulatory audits and internal compliance documentation." },
-              { icon: "🔧", title: "Custom Integration", body: "API access and LMS integration available for established training providers and educational institutions." },
+              { icon: BarChart3, title: "Team Dashboard", body: "Assign courses, track completion rates, and monitor certification readiness across your entire team." },
+              { icon: CircleDollarSign, title: "Bulk Seat Pricing", body: "Significant discounts for teams of 5 or more. Custom pricing for large utilities and training organizations." },
+              { icon: Target, title: "Content Alignment", body: "We align course content to your provincial regulatory framework and exam body requirements." },
+              { icon: Handshake, title: "Dedicated Support", body: "A dedicated account manager for onboarding, training, and ongoing support throughout your partnership." },
+              { icon: ClipboardList, title: "Compliance Reporting", body: "Export operator progress reports for regulatory audits and internal compliance documentation." },
+              { icon: Wrench, title: "Custom Integration", body: "API access and LMS integration available for established training providers and educational institutions." },
             ].map((item) => (
               <div key={item.title} style={{
                 background: "rgba(255,255,255,0.05)",
@@ -227,7 +229,7 @@ export default function Partnerships() {
                 borderRadius: 14,
                 padding: "22px 20px",
               }}>
-                <div style={{ fontSize: 24, marginBottom: 10 }}>{item.icon}</div>
+                <div style={{ fontSize: 24, marginBottom: 10 }}><item.icon size={28} color="#1757B8" aria-hidden="true" /></div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 8 }}>{item.title}</div>
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{item.body}</p>
               </div>
@@ -253,7 +255,7 @@ export default function Partnerships() {
             padding: "32px 28px",
             textAlign: "center",
           }}>
-            <div style={{ fontSize: 40, marginBottom: 16 }}>✅</div>
+            <div style={{ fontSize: 40, marginBottom: 16 }}><CircleCheck size={28} color="#1757B8" aria-hidden="true" /></div>
             <div style={{ fontSize: 18, fontWeight: 700, color: "#15803D", marginBottom: 8 }}>Inquiry received</div>
             <p style={{ fontSize: 14, color: "#166534", margin: 0 }}>
               Your inquiry has been saved for follow-up. No email application is required. Our team will review your organization and partnership request.
@@ -392,16 +394,7 @@ export default function Partnerships() {
       </section>
 
       {/* Footer */}
-      <footer style={{ background: "#0F172A", padding: "32px 24px", textAlign: "center" }}>
-        <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13, margin: 0 }}>
-          © 2026 Echelon Institute ·{" "}
-          <a href="/privacy" style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>Privacy</a>
-          {" · "}
-          <a href="/terms" style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>Terms</a>
-          {" · "}
-          <a href="/about" style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>About</a>
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

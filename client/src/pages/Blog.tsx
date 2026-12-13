@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import SiteFooter from "@/components/SiteFooter";
 import { trpc } from "@/lib/trpc";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -192,26 +193,7 @@ export default function Blog() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white mt-8">
-        <div className="max-w-4xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-          <span>© {new Date().getFullYear()} Echelon Institute</span>
-          <div className="flex gap-4">
-            <Link href="/pricing">
-              <span className="hover:text-slate-700 cursor-pointer">
-                Pricing
-              </span>
-            </Link>
-            <Link href="/about">
-              <span className="hover:text-slate-700 cursor-pointer">About</span>
-            </Link>
-            <Link href="/quiz">
-              <span className="hover:text-slate-700 cursor-pointer">
-                Practice
-              </span>
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
