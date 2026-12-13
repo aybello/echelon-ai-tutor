@@ -104,7 +104,7 @@ describe("Echelon technical visual identity", () => {
     }
     // The shared-layout landing lists tools as text rather than rendering a tutor control.
     const usLanding = read("client/src/pages/USLanding.tsx");
-    expect(usLanding).toContain("With an active course pass, ask the AI Tutor follow-up questions.");
+    expect(usLanding).toContain("Try 10 free AI Tutor messages per course, with a daily allowance for active course-pass holders.");
     expect(usLanding).not.toContain("🤖");
   });
 });

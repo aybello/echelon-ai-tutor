@@ -129,7 +129,7 @@ export default function USLanding() {
               <article className="usl-stage">
                 <div className="usl-stage-top"><MessageSquareText size={24} aria-hidden="true" /><span>01 / Understand</span></div>
                 <h3>Get past the part that stops you.</h3>
-                <p>Break down calculations with worked solutions, then review the formulas and flashcards. With an active course pass, ask the AI Tutor follow-up questions.</p>
+                <p>Break down calculations with worked solutions, then review the formulas and flashcards. Try 10 free AI Tutor messages per course, with a daily allowance for active course-pass holders.</p>
                 <ul><li>Step-by-step calculation support</li><li>Formula references in US units</li><li>Flashcards by topic</li></ul>
                 {firstCourse && <Link href={usCourseHref(firstCourse, "formula")!} className="us-text-link">Open the US formula sheets <ArrowRight size={16} aria-hidden="true" /></Link>}
               </article>
@@ -183,9 +183,9 @@ export default function USLanding() {
               <h2 id="us-faq-title">A few useful answers.</h2>
             </div>
             <details><summary>Can I try a course before I buy?</summary><p>Yes. Each paid operator course includes 15 free practice questions, with no account or credit card.</p></details>
-            <details><summary>Does a course cover my state’s exam?</summary><p>Courses teach standardized exam content in US customary units. They do not cover a state’s own rules. Use the course finder or your state’s page to see confirmed routes, and confirm the exam and class with your state authority.</p></details>
+            <details><summary>Does a course cover my state’s exam?</summary><p>Courses use US customary units. Coverage of state-specific rules varies by course. Use the course finder or your state’s page to see confirmed routes, and confirm the exam and class with your state authority.</p></details>
             <details><summary>How does course access work?</summary><p>An Individual Exam Pass gives 12 months of access to one selected course from successful payment. Employers can assign access through a team licence.</p></details>
-            <details><summary>What is included in a course?</summary><p>Practice questions with explanations, timed mock exams, flashcards, formula references and progress tracking, plus AI Tutor support with an active course pass. Tools vary by course; open a course to see what it includes.</p></details>
+            <details><summary>What is included in a course?</summary><p>Practice questions with explanations, timed mock exams, flashcards, formula references and progress tracking, plus 10 free AI Tutor messages per course and a daily allowance with an active course pass. Tools vary by course; open a course to see what it includes.</p></details>
           </div>
         </section>
       </main>
