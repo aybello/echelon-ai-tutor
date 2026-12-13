@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { EventEmitter } from 'node:events';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, statSync, rmSync, chmodSync, existsSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,8 +11,8 @@ const {preflight,privateDirectory,privateWrite}=production;
 // private primitive. Production has no injected loader, environment test flag,
 // fixture callback, or exported transaction entry point.
 const original=readFileSync(new URL('./all-banks-activation-release.mjs',import.meta.url),'utf8');
-const instrumented=original.replace(/^#!.*\n/,'').replace("'./lib/allBanksActivation.mjs'",JSON.stringify(new URL('./lib/allBanksActivation.mjs',import.meta.url).href)).replace(/^if\(process\.argv\[1\].*$/m,'')+'\nexport {transact as fixtureTransact,commitIntentPath,acquireGrantStability};\n';
-const {fixtureTransact,commitIntentPath,acquireGrantStability}=await import('data:text/javascript;base64,'+Buffer.from(instrumented).toString('base64'));
+const instrumented=original.replace(/^#!.*\n/,'').replace("'./lib/allBanksActivation.mjs'",JSON.stringify(new URL('./lib/allBanksActivation.mjs',import.meta.url).href)).replace(/^if\(process\.argv\[1\].*$/m,'')+'\nexport {transact as fixtureTransact,commitIntentPath,acquireGrantStability,publicationKeys};\n';
+const {fixtureTransact,commitIntentPath,acquireGrantStability,publicationKeys}=await import('data:text/javascript;base64,'+Buffer.from(instrumented).toString('base64'));
 const targetSha256=digest({host:'offline-only.invalid',port:3306,database:'fixture'});
 function sample() {
   const rows=[1,2].map(questionNum=>Object.fromEntries(COLUMNS.map(k=>[k,k==='bankKey'?'test-bank':k==='questionNum'?questionNum:k==='correctIndex'?0:k==='options'?'["A","B","C","D"]':k==='steps'?null:`value-${k}-${questionNum}`])));
@@ -20,7 +21,7 @@ function sample() {
 }
 async function transact(db,pkg=sample(),{beforeCommit=()=>{},intentFile,...rest}={}) {
   const dir=intentFile?null:mkdtempSync(join(tmpdir(),'activation-intent-'));
-  try{return await fixtureTransact(db,pkg,{intentFile:intentFile??join(dir,'intent.json'),targetSha256,beforeCommit,beforeInsert:async()=>{},...rest});}
+  try{return await fixtureTransact(db,pkg,{intentFile:intentFile??join(dir,'intent.json'),targetSha256,keys:publicationKeys(pkg),beforeCommit,releaseGuard:async()=>{},discardGuard:()=>{},...rest});}
   finally{if(dir)rmSync(dir,{recursive:true});}
 }
 class FakeDb {
@@ -36,7 +37,7 @@ class FakeDb {
   async commit(){this.sql.push('COMMIT');this.committed=true;if(this.failCommit)throw new Error('commit reply lost');}
   async rollback(){this.sql.push('ROLLBACK');if(this.failRollback)throw new Error('rollback failed');Object.assign(this,structuredClone(this.initial));this.rolledBack=true;}
   destroy(){this.destroyed=true;}
-  async query(sql){this.sql.push(sql);if(sql==='SHOW GRANTS')return [this.grants.map(grant=>({'Grants for operator':grant}))];throw new Error('Unexpected query '+sql);}
+  async query(sql){this.sql.push(sql);if(/^SELECT id FROM (questions|question_bank_meta|question_content_snapshots) LIMIT 0$/.test(sql))return [[]];if(sql==='SHOW GRANTS')return [this.grants.map(grant=>({'Grants for operator':grant}))];throw new Error('Unexpected query '+sql);}
   async execute(sql,args=[]){
     this.sql.push(sql);
     if(sql.includes('GET_LOCK'))return [[{acquired:this.locked?1:0}]];
@@ -95,7 +96,7 @@ test('additive commit verifies source IDs, snapshots, attribution, counts and du
     assert.equal(result.rows,2);assert.equal(db.committed,true);assert.deepEqual(phases,['empty-target-baseline','verified-before-commit']);assert(db.rows.filter(r=>r.bankKey==='test-bank').every(r=>r.reviewStatus==='approved'&&r.reviewedBy===ACTOR));assert.equal(JSON.parse(db.snapshots.find(r=>r.releaseKey===RELEASE_KEY).payload).sourceItemId,'SOURCE-1');
     assert(db.sql.every(s=>!/^\s*(UPDATE|DELETE|REPLACE|ALTER|DROP)/i.test(s)));assert(db.sql.at(-1).includes('RELEASE_LOCK'));
     const engine=db.sql.findIndex(s=>s.includes('information_schema.TABLES')),firstInsert=db.sql.findIndex(s=>s.startsWith('INSERT'));
-    assert(engine<firstInsert);for(const table of ['questions','question_bank_meta','question_content_snapshots'])assert(db.sql.slice(db.sql.indexOf('BEGIN'),engine).some(s=>s.includes(`FROM ${table} `)&&s.includes('FOR UPDATE')));
+    assert(engine<firstInsert);for(const table of ['questions','question_bank_meta','question_content_snapshots'])assert(db.sql.slice(db.sql.indexOf('BEGIN'),engine).some(s=>s===`SELECT id FROM ${table} LIMIT 0`));
     assert(db.sql.slice(db.sql.findLastIndex(s=>s.startsWith('INSERT'))+1).some(s=>s.startsWith('SELECT id,')&&s.includes('FOR UPDATE')));
   }finally{rmSync(dir,{recursive:true});}
 });
@@ -104,7 +105,7 @@ test('unknown commit blocks retry under lock even with a different evidence call
   try{
     await assert.rejects(transact(db,sample(),{intentFile}),e=>e.commitOutcome==='unknown');assert(existsSync(intentFile));
     const retry=new FakeDb();await assert.rejects(transact(retry,sample(),{intentFile,beforeCommit:()=>{throw Error('different output must not help');}}),/Commit-intent receipt exists/);
-    assert(retry.sql[0].includes('GET_LOCK'));assert.equal(retry.sql.length,2);assert(retry.sql[1].includes('RELEASE_LOCK'));assert(!retry.sql.includes('BEGIN'));
+    assert(retry.sql[0].includes('GET_LOCK'));assert(retry.sql.at(-1).includes('RELEASE_LOCK'));assert(retry.rolledBack);assert(!retry.sql.some(s=>s.startsWith('INSERT')));
   }finally{rmSync(dir,{recursive:true});}
 });
 for(const defect of ['MyISAM','VIEW','missing','duplicate'])test(`destination ${defect} refuses before any INSERT`,async()=>{
@@ -115,7 +116,7 @@ for(const defect of ['MyISAM','VIEW','missing','duplicate'])test(`destination ${
 for(const tableName of ['questions','question_bank_meta','question_content_snapshots'])for(const eventName of ['INSERT','UPDATE','DELETE'])test(`${tableName} ${eventName} trigger refuses before INSERT and preserves existing state`,async()=>{
   const db=new FakeDb(),initial=db.state();db.triggers=[{triggerName:'unsafe_hidden_write',tableName,eventName,actionTiming:'AFTER'}];
   await assert.rejects(transact(db),/must have no triggers/);assert(!db.sql.some(s=>s.startsWith('INSERT')));assert.deepEqual(db.state(),initial);assert(db.rolledBack);
-  const check=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS'));assert(check>db.sql.indexOf('BEGIN'));assert(db.sql.slice(0,check).filter(s=>s.includes('FOR UPDATE')).length>=3);
+  const check=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS'));assert(check>db.sql.indexOf('BEGIN'));assert(db.sql.slice(0,check).filter(s=>s.includes('LIMIT 0')).length===3);
 });
 for(const [name,grants]of Object.entries({
   missing:['GRANT SELECT, INSERT ON *.* TO `operator`@`%`'],
@@ -130,105 +131,123 @@ for(const [name,grants]of Object.entries({
 });
 test('direct global trigger visibility accepts explicit unrelated-schema partial revokes under destination locks',async()=>{
   const db=new FakeDb();db.grants=['GRANT SELECT, INSERT, TRIGGER ON *.* TO `operator`@`%`','REVOKE INSERT, TRIGGER ON "mysql".* FROM "operator"@"%"'];await transact(db);assert(db.committed);
-  const grant=db.sql.indexOf('SHOW GRANTS'),trigger=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS')),insert=db.sql.findIndex(s=>s.startsWith('INSERT'));assert(grant>db.sql.indexOf('BEGIN')&&grant<trigger&&trigger<insert);assert(db.sql.slice(0,grant).filter(s=>s.includes('FOR UPDATE')).length>=3);
+  const grant=db.sql.indexOf('SHOW GRANTS'),trigger=db.sql.findIndex(s=>s.includes('information_schema.TRIGGERS')),insert=db.sql.findIndex(s=>s.startsWith('INSERT'));assert(grant>db.sql.indexOf('BEGIN')&&grant<trigger&&trigger<insert);assert(db.sql.slice(0,grant).filter(s=>s.includes('LIMIT 0')).length===3);
 });
-function grantFixture(rows=[{account:'operator@localhost',serverUuid:'fixture-server',connectionId:123,triggerPrivilege:'Y'}]) {
-  const events=[];
+function grantFixture(rows=[{account:'operator@localhost',serverUuid:'fixture-server',connectionId:123,triggerPrivilege:'Y',activeRoles:'NONE'}],events=[]) {
+  const raw=new EventEmitter();let checks=0;
   const connection={
-    async execute(sql){events.push(sql);return [sql.includes('FROM mysql.user')?rows:[]];},
+    async execute(sql){events.push(sql);if(sql.includes('FROM mysql.user'))return [rows];if(sql.includes('CONNECTION_ID')){checks++;return [[{connectionId:123}]];}return [[]];},
     async query(sql){events.push(sql);return [[]];},
-    async end(){events.push('END');},
   };
-  return {events,connection,mysql:{async createConnection(options){assert.equal(options.multipleStatements,false);events.push('AUTH');return connection;}}};
+  raw.promise=()=>connection;raw.destroy=()=>{events.push('GUARD DESTROY');raw.emit('end');};
+  return {events,connection,raw,get checks(){return checks;},driver:{createConnection(options){assert.equal(options.multipleStatements,false);events.push('GUARD AUTH');return raw;}}};
 }
-test('global privilege assignment is table READ locked before publisher authentication',async()=>{
-  const fixture=grantFixture(),guard=await acquireGrantStability(fixture.mysql,{});
-  assert.equal(guard.connection,fixture.connection);assert.equal(guard.account,'operator@localhost');assert.equal(guard.serverUuid,'fixture-server');
-  assert.equal(guard.connectionId,123);assert(fixture.events.includes('SET SESSION lock_wait_timeout = 30'));
-  assert(fixture.events.at(-1).includes('FROM mysql.user'));assert(!fixture.events.at(-1).includes('LOCK IN SHARE MODE'));
-  assert(fixture.events.indexOf('LOCK TABLES mysql.user READ')<fixture.events.length-1);assert(!fixture.events.includes('UNLOCK TABLES'));
-  const operation=original.slice(original.indexOf('async function databaseOperation('));
-  assert(operation.indexOf('await acquireGrantStability(mysql,target.options)')<operation.indexOf('connection=await mysql.createConnection('));
-  assert(operation.includes('session[0]?.account===stability.account&&session[0]?.serverUuid===stability.serverUuid'));
-  assert(operation.includes('guardSession[0]?.connectionId===stability.connectionId'));
+test('supported guard is acquired before writer login and retired only after acknowledged unlock',async()=>{
+  const f=grantFixture(),g=await acquireGrantStability(f.driver,{});
+  assert.equal(g.account,'operator@localhost');assert.equal(g.serverUuid,'fixture-server');
+  assert(f.events.indexOf('SET SESSION wait_timeout = 10')<f.events.indexOf('FLUSH TABLES WITH READ LOCK'));
+  assert(f.events.indexOf('SET SESSION lock_wait_timeout = 3')<f.events.indexOf('FLUSH TABLES WITH READ LOCK'));
+  assert(!f.events.some(s=>s.startsWith('LOCK TABLES')));await g.verify();await g.release();
+  assert.equal(f.events.filter(s=>s==='UNLOCK TABLES').length,1);assert.equal(f.events.at(-1),'GUARD DESTROY');assert.throws(g.check,/closed/);
 });
-test('guard loss after an apparently valid empty trigger scan aborts before any INSERT',async()=>{
-  const db=new FakeDb(),initial=db.state();let checked=false;
-  await assert.rejects(transact(db,sample(),{beforeInsert:async()=>{
-    checked=true;assert(db.sql.at(-1).includes('information_schema.TRIGGERS'));
-    throw Error('guard connection lost after login');
-  }}),/guard connection lost/);
-  assert(checked);assert(db.rolledBack);assert(!db.sql.some(sql=>sql.startsWith('INSERT')));assert.deepEqual(db.state(),initial);
+for(const [name,rows]of Object.entries({missing:[],noDirect:[{account:'x',serverUuid:'y',connectionId:1,triggerPrivilege:'N',activeRoles:'NONE'}],activeRole:[{account:'x',serverUuid:'y',connectionId:1,triggerPrivilege:'Y',activeRoles:'`role`@`%`'}],ambiguous:[{},{}]}))test(`guard rejects ${name} before writer login`,async()=>{
+  const f=grantFixture(rows);await assert.rejects(acquireGrantStability(f.driver,{}),/before publisher login/);assert.equal(f.events.at(-1),'GUARD DESTROY');assert(!f.events.includes('UNLOCK TABLES'));
 });
-for(const [name,rows] of Object.entries({missing:[],noDirectTrigger:[{account:'operator@localhost',serverUuid:'fixture-server',triggerPrivilege:'N'}],ambiguous:[{triggerPrivilege:'Y'},{triggerPrivilege:'Y'}]}))test(`pre-login grant guard rejects ${name} before a stale SHOW GRANTS or filtered trigger zero can authorize writes`,async()=>{
-  const fixture=grantFixture(rows);await assert.rejects(acquireGrantStability(fixture.mysql,{}),/before publisher login/);
-  assert.deepEqual(fixture.events.slice(-2),['UNLOCK TABLES','END']);assert(!fixture.events.some(sql=>sql==='SHOW GRANTS'||sql.startsWith('INSERT')));
+test('global read lock denial aborts without retry or fallback',async()=>{
+  const f=grantFixture();f.connection.query=async sql=>{f.events.push(sql);throw Error('global read lock denied');};
+  await assert.rejects(acquireGrantStability(f.driver,{}),/denied/);assert.equal(f.events.filter(s=>s==='FLUSH TABLES WITH READ LOCK').length,1);assert.equal(f.events.at(-1),'GUARD DESTROY');
 });
-test('privilege table-lock failure aborts and closes the guard rather than falling back to SHOW GRANTS',async()=>{
-  const fixture=grantFixture();fixture.connection.query=async sql=>{fixture.events.push(sql);if(sql==='LOCK TABLES mysql.user READ')throw Error('privilege lock unavailable');return [[]];};
-  await assert.rejects(acquireGrantStability(fixture.mysql,{}),/privilege lock unavailable/);assert.deepEqual(fixture.events.slice(-2),['UNLOCK TABLES','END']);
+test('guard asynchronous disconnect rejects continuity without a fallback query',async()=>{
+  const f=grantFixture(),g=await acquireGrantStability(f.driver,{});f.raw.emit('error',Error('synthetic socket loss'));
+  await assert.rejects(g.verify(),/synthetic socket loss/);assert.equal(f.events.at(-1),'GUARD DESTROY');assert(!f.events.includes('UNLOCK TABLES'));
 });
-// Execute the actual outer production path with only external dependencies and
-// fixed private filesystem paths replaced in an isolated test-owned module copy.
-async function outerPublication(db,{guardUnlock=false,guardClose=false,writerClose=false,guardLoss=false}={}) {
-  const dir=mkdtempSync(join(tmpdir(),'activation-outer-')),pkg=sample(),guard=grantFixture(),events=[];
-  const token=`__outer_${Math.random().toString(36).slice(2)}`;
-  let guardChecks=0;
+test('guard acquisition retains denial when disposing the socket also fails',async()=>{
+  const f=grantFixture(),cleanup=[];f.connection.query=async()=>{throw Error('original FTWRL denial');};f.raw.destroy=()=>{throw Error('synthetic destroy failure');};
+  await assert.rejects(acquireGrantStability(f.driver,{},cleanup),/original FTWRL denial/);assert.deepEqual(cleanup,['guard destroy: synthetic destroy failure']);
+});
+test('guard loss after zero scan rolls back before baseline and INSERT',async()=>{
+  const db=new FakeDb();await assert.rejects(transact(db,sample(),{releaseGuard:async()=>{assert(db.sql.at(-1).includes('TRIGGERS'));throw Error('guard lost');}}),/guard lost/);
+  assert(db.rolledBack);assert(!db.sql.some(s=>s.startsWith('INSERT')||s.includes('NOT IN')||s.includes('FOR UPDATE')));
+});
+// Execute the real outer writer. Only external services and private paths differ.
+async function outerPublication(db,{guardUnlock=false,writerClose=false,guardLoss=false,identityMismatch=false,writerRole=false,permission,mode='publish',existingIntent=false}={}) {
+  const dir=mkdtempSync(join(tmpdir(),'activation-outer-')),pkg=sample(),events=[],guard=grantFixture(undefined,events);
+  const token=`__outer_${Math.random().toString(36).slice(2)}`;let guardChecks=0;
   guard.connection.execute=async sql=>{
     events.push(sql);
-    if(sql.includes('FROM mysql.user'))return [[{account:'operator@localhost',serverUuid:'fixture-server',connectionId:123,triggerPrivilege:'Y'}]];
+    if(sql.includes('FROM mysql.user'))return [[{account:'operator@localhost',serverUuid:'fixture-server',connectionId:123,triggerPrivilege:'Y',activeRoles:'NONE'}]];
     if(sql.includes('CONNECTION_ID')){guardChecks++;if(guardLoss&&guardChecks===2)throw Error('guard lost after scan');return [[{connectionId:123}]];}
     return [[]];
   };
   guard.connection.query=async sql=>{events.push(sql);if(sql==='UNLOCK TABLES'&&guardUnlock)throw Error('guard unlock failed');return [[]];};
-  guard.connection.end=async()=>{events.push('GUARD END');if(guardClose)throw Error('guard end failed');};
-  guard.connection.destroy=()=>events.push('GUARD DESTROY');
-  const execute=db.execute.bind(db);db.execute=async(sql,args)=>sql==='SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid'?[[{account:'operator@localhost',serverUuid:'fixture-server'}]]:execute(sql,args);
+  const execute=db.execute.bind(db),query=db.query.bind(db);db.execute=async(sql,args)=>{
+    events.push('WRITER '+sql);
+    if(sql.startsWith('SELECT CURRENT_USER()'))return [[{account:identityMismatch?'wrong':'operator@localhost',serverUuid:'fixture-server',activeRoles:writerRole?'`role`@`%`':'NONE'}]];
+    return execute(sql,args);
+  };db.query=async(sql,args)=>{events.push('WRITER '+sql);return query(sql,args);};
+  const begin=db.beginTransaction.bind(db);db.beginTransaction=async()=>{events.push('WRITER BEGIN');return begin();};
   db.end=async()=>{events.push('WRITER END');if(writerClose)throw Error('writer end failed');};
-  let auth=0;
-  globalThis[token]={pkg,mysql:{async createConnection(){return auth++===0?guard.connection:db;}},activeScriptConnection:()=>({external:true,options:{host:'offline-only.invalid',port:3306,database:'fixture',ssl:{rejectUnauthorized:true,verifyIdentity:true}}})};
+  globalThis[token]={pkg,driver:guard.driver,mysql:{async createConnection(){events.push('WRITER AUTH');return db;}},activeScriptConnection:()=>({external:true,options:{host:'offline-only.invalid',port:3306,database:'fixture',ssl:{rejectUnauthorized:true,verifyIdentity:true}}})};
   const source=original.replace(/^#!.*\n/,'')
     .replace("'./lib/allBanksActivation.mjs'",JSON.stringify(new URL('./lib/allBanksActivation.mjs',import.meta.url).href))
     .replace(/const INTENT_DIRECTORY='[^']*';/,`const INTENT_DIRECTORY=${JSON.stringify(dir)};`)
     .replace('const pkg=loadPackage();out=checkedOutput(out)',`const pkg=globalThis[${JSON.stringify(token)}].pkg;out=checkedOutput(out)`)
     .replace("await import('./lib/activeScriptConnection.mjs')",`globalThis[${JSON.stringify(token)}]`)
     .replace("const {default:mysql}=await import('mysql2/promise');",`const {mysql}=globalThis[${JSON.stringify(token)}];`)
+    .replace("const {default:driver}=await import('mysql2');",`const {driver}=globalThis[${JSON.stringify(token)}];`)
     .replace(/^if\(process\.argv\[1\].*$/m,'');
   try{
     const module=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
     const actualTarget=digest({host:'offline-only.invalid',port:3306,database:'fixture'});
-    try{return {result:await module.publish({out:dir,confirm:pkg.packageSha256,targetSha256:actualTarget}),events,guardChecks};}
+    if(existingIntent)privateWrite(join(dir,`${actualTarget}-commit-intent.json`),{preserved:true});
+    const options={out:dir,confirm:pkg.packageSha256,targetSha256:actualTarget,allowGlobalReadPause:permission===undefined?'10':permission};
+    try{return {result:await(mode==='publish'?module.publish(options):module.main(['--mode=preflight',`--out=${dir}`])),events,guardChecks};}
     catch(error){return {error,events,guardChecks};}
   }finally{delete globalThis[token];rmSync(dir,{recursive:true});}
 }
-test('outer acknowledged publication preserves result across writer and guard cleanup failures',async()=>{
-  const db=new FakeDb();const {result,error,events,guardChecks}=await outerPublication(db,{guardUnlock:true,guardClose:true,writerClose:true});
-  assert.equal(error,undefined);assert.equal(result.commitOutcome,'acknowledged');assert.equal(guardChecks,2);
-  assert.deepEqual(result.cleanupErrors,['writer close: writer end failed','guard unlock: guard unlock failed','guard close: guard end failed']);
-  assert(events.includes('GUARD END'));assert(events.includes('GUARD DESTROY'));assert(db.destroyed);
+test('outer publication unlocks before every baseline, locking read and INSERT and retains acknowledged result on close failure',async()=>{
+  const db=new FakeDb(),{result,error,events,guardChecks}=await outerPublication(db,{writerClose:true});
+  assert.equal(error,undefined);assert.equal(result.commitOutcome,'acknowledged');assert.equal(guardChecks,2);assert.deepEqual(result.cleanupErrors,['writer close: writer end failed']);
+  const lock=events.indexOf('FLUSH TABLES WITH READ LOCK'),auth=events.indexOf('WRITER AUTH'),unlock=events.indexOf('UNLOCK TABLES'),begin=events.indexOf('WRITER BEGIN');
+  assert(lock<auth&&auth<begin&&begin<unlock);
+  for(const table of ['questions','question_bank_meta','question_content_snapshots'])assert(events.findIndex(s=>s===`WRITER SELECT id FROM ${table} LIMIT 0`)<unlock);
+  assert(events.findIndex(s=>s.includes('WRITER SELECT TRIGGER_NAME'))<unlock);
+  for(const [i,event]of events.entries())if(event.includes('WRITER ')&&(event.includes('NOT IN')||event.includes('FOR UPDATE')||event.includes('INSERT INTO')))assert(i>unlock);
+  assert.equal(events.filter(s=>s==='UNLOCK TABLES').length,1);assert(db.destroyed);
 });
-for(const kind of ['commit','rollback'])test(`outer uncertain ${kind} preserves primary outcome despite guard cleanup errors`,async()=>{
+for(const permission of ['',null,'9','010',10])test(`pause interlock rejects ${JSON.stringify(permission)} before any connection`,async()=>{
+  const {error,events}=await outerPublication(new FakeDb(),{permission});assert.match(error.message,/explicit/);assert.equal(events.length,0);
+});
+test('direct publish and CLI publish require explicit pause flag before package or target work',async()=>{
+  await assert.rejects(production.publish(),/explicit/);await assert.rejects(production.main(['--mode=publish']),/explicit/);
+  for(const mode of ['dry-run','preflight'])await assert.rejects(production.main([`--mode=${mode}`,'--allow-global-read-pause=10']),/publish-only/);
+});
+test('existing durable intent prevents even guard acquisition',async()=>{const {error,events}=await outerPublication(new FakeDb(),{existingIntent:true});assert.match(error.message,/Commit-intent/);assert.equal(events.length,0);});
+test('preflight opens no global guard and remains SELECT-only',async()=>{const db=new FakeDb(),{error,result,events}=await outerPublication(db,{mode:'preflight'});assert.equal(error,undefined);assert(result.empty);assert(!events.includes('GUARD AUTH'));assert(db.sql.every(s=>s.startsWith('SELECT')&&!s.includes('FOR UPDATE')));});
+for(const fault of ['guardUnlock','guardLoss','identityMismatch','writerRole'])test(`outer ${fault} aborts before any INSERT and retires guard`,async()=>{
+  const db=new FakeDb(),initial=db.state(),{error,events}=await outerPublication(db,{[fault]:true});assert(error);assert(!db.sql.some(s=>s.startsWith('INSERT')));assert.deepEqual(db.state(),initial);assert(events.includes('GUARD DESTROY'));if(['guardUnlock','guardLoss'].includes(fault))assert(db.rolledBack);
+});
+for(const kind of ['commit','rollback'])test(`outer unknown ${kind} retains original error and sends no further writer SQL`,async()=>{
   const db=new FakeDb();if(kind==='commit')db.failCommit=true;else{db.failSnapshot=true;db.failRollback=true;}
-  const {error,events}=await outerPublication(db,{guardUnlock:true,guardClose:true});
-  assert.equal(error.message,kind==='commit'?'commit reply lost':'snapshot failure');
-  assert.equal(error.commitOutcome,kind==='commit'?'unknown':'not-attempted');
-  if(kind==='rollback')assert.equal(error.rollbackOutcome,'unconfirmed');
-  assert(error.cleanupErrors.includes('guard unlock: guard unlock failed'));assert(error.cleanupErrors.includes('guard close: guard end failed'));
-  assert(db.destroyed);assert(!events.includes('WRITER END'));assert(events.includes('GUARD END'));
-  assert.equal(db.sql.at(-1),kind==='commit'?'COMMIT':'ROLLBACK');
+  const {error,events}=await outerPublication(db);assert.equal(error.message,kind==='commit'?'commit reply lost':'snapshot failure');assert.equal(error.commitOutcome,kind==='commit'?'unknown':'not-attempted');assert(db.destroyed);assert(!events.includes('WRITER END'));assert.equal(db.sql.at(-1),kind==='commit'?'COMMIT':'ROLLBACK');
 });
-test('outer post-scan guard loss rolls back before INSERT',async()=>{
-  const db=new FakeDb(),initial=db.state();const {error,guardChecks}=await outerPublication(db,{guardLoss:true});
-  assert.equal(error.message,'guard lost after scan');assert.equal(guardChecks,2);assert(db.rolledBack);
-  assert(db.sql.some(sql=>sql.includes('information_schema.TRIGGERS')));assert(!db.sql.some(sql=>sql.startsWith('INSERT')));assert.deepEqual(db.state(),initial);
+async function clockGuard(){
+  const token=`__clock_${Math.random().toString(36).slice(2)}`,f=grantFixture();let now=0,fire,cleared=false;
+  globalThis[token]={performance:{now:()=>now},setTimeout:fn=>{fire=fn;return {unref(){}};},clearTimeout:()=>{cleared=true;}};
+  const source=instrumented.replace("import { performance } from 'node:perf_hooks';",`const {performance,setTimeout,clearTimeout}=globalThis[${JSON.stringify(token)}];`);
+  try{const mod=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));return {f,acquire:()=>mod.acquireGrantStability(f.driver,{}),advance(ms){now+=ms;},fire:()=>fire(),get cleared(){return cleared;}};}finally{delete globalThis[token];}
+}
+for(const stage of ['SET SESSION lock_wait_timeout = 3','FLUSH TABLES WITH READ LOCK','SELECT CONNECTION_ID() AS connectionId','UNLOCK TABLES'])test(`watchdog interrupts unresolved ${stage} without issuing concurrent SQL`,async()=>{
+  const c=await clockGuard(),method=stage.startsWith('SET')||stage.startsWith('SELECT')?'execute':'query',base=c.f.connection[method];let entered;
+  const ready=new Promise(r=>entered=r);c.f.connection[method]=async sql=>{if(sql===stage){c.f.events.push(sql);entered();return new Promise(()=>{});}return base(sql);};
+  let pending;if(stage.startsWith('SELECT')||stage==='UNLOCK TABLES'){const g=await c.acquire();pending=g.release();}else pending=c.acquire();
+  await ready;c.advance(10000);c.fire();await assert.rejects(pending,/deadline/);assert.equal(c.f.events.at(-1),'GUARD DESTROY');assert.equal(c.f.events.filter(s=>s==='UNLOCK TABLES').length,stage==='UNLOCK TABLES'?1:0);
 });
-test('guard acquisition cleanup preserves initial failure even when unlock and close fail',async()=>{
-  const fixture=grantFixture();let ended=false,destroyed=false;
-  fixture.connection.query=async()=>{throw Error('original lock denial');};
-  fixture.connection.end=async()=>{ended=true;throw Error('close failure');};fixture.connection.destroy=()=>{destroyed=true;};
-  await assert.rejects(acquireGrantStability(fixture.mysql,{}),error=>error.message==='original lock denial'&&error.cleanupErrors.length===2);
-  assert(ended);assert(destroyed);
+test('late successful unlock past monotonic deadline fails closed even before timer callback',async()=>{
+  const c=await clockGuard(),base=c.f.connection.query;c.f.connection.query=async sql=>{const v=await base(sql);if(sql==='UNLOCK TABLES')c.advance(10001);return v;};const g=await c.acquire();await assert.rejects(g.release(),/deadline/);assert(c.cleared);
 });
+test('successful handoff clears watchdog so later writer work cannot be interrupted',async()=>{const c=await clockGuard(),g=await c.acquire();await g.release();assert(c.cleared);const n=c.f.events.length;c.advance(20000);c.fire();assert.equal(c.f.events.length,n);});
+
 test('verified durable receipt binds exact UTC epoch before any COMMIT attempt',async()=>{
   const db=new FakeDb();db.failCommit=true;let verified;
   await assert.rejects(transact(db,sample(),{beforeCommit:receipt=>{
