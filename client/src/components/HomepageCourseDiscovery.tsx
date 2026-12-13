@@ -4,6 +4,7 @@ import CourseFinder from "./CourseFinder";
 import "./HomepageCourseDiscovery.css";
 
 export type HomepageCourseDiscoveryProps = {
+  defaultCountry?: Country;
   initialProvince?: string | null;
   onProvinceSelected?: (province: string) => void;
   onCourseSelected?: (selection: { courseKey: string; examFamily: ExamFamily }) => void;
@@ -17,12 +18,13 @@ const COUNTRIES = [
 type Country = (typeof COUNTRIES)[number]["id"];
 
 export default function HomepageCourseDiscovery({
+  defaultCountry = "canada",
   initialProvince,
   onProvinceSelected,
   onCourseSelected,
 }: HomepageCourseDiscoveryProps) {
   const id = useId();
-  const [country, setCountry] = useState<Country>("canada");
+  const [country, setCountry] = useState<Country>(defaultCountry);
 
   const handleCountryKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = COUNTRIES.findIndex(item => item.id === country);
@@ -51,7 +53,7 @@ export default function HomepageCourseDiscovery({
   return (
     <div className="homepage-course-discovery">
       <h2 className="homepage-course-discovery__title">Find your course</h2>
-      <p className="homepage-course-discovery__intro">Choose where you write your exam. Our 35 standard Ontario and WPI course banks each include 1,000+ practice questions. Other course totals vary.</p>
+      <p className="homepage-course-discovery__intro">{country === "canada" ? "Choose where you write your exam. Our 35 standard Ontario and WPI course banks each include 1,000+ practice questions. Other course totals vary." : "Choose where you write your exam, your system and your level."}</p>
       <div
         className="homepage-course-discovery__countries"
         role="tablist"
@@ -74,7 +76,7 @@ export default function HomepageCourseDiscovery({
         ))}
       </div>
 
-      {/* Keep the original finder mounted: country tabs never rewrite its URL or callbacks. */}
+      {/* Selections live in separate URL keys, so switching never discards either path. */}
       <div
         className="homepage-course-discovery__panel"
         role="tabpanel"
@@ -83,7 +85,7 @@ export default function HomepageCourseDiscovery({
         hidden={country !== "canada"}
         tabIndex={0}
       >
-        <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />
+        {country === "canada" && <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />}
         <div className="homepage-course-discovery__trade">
           <div><strong>Ontario 429A / Red Seal Machinist</strong><p>Eight lessons, 115 practice questions and a separate 135-question, four-hour mock.</p></div>
           <a href="/machinist-429a">Free machinist course <span aria-hidden="true">→</span></a>
@@ -105,15 +107,11 @@ export default function HomepageCourseDiscovery({
         hidden={country !== "us"}
         tabIndex={0}
       >
-        <h3>Preparing for a U.S. operator exam?</h3>
-        <p>Find supported water and wastewater exam preparation by state.</p>
-        <a className="homepage-course-discovery__us-link" href="/us">
-          Find U.S. exam prep <span aria-hidden="true">→</span>
-        </a>
+        {country === "us" && <CourseFinder country="us" />}
       </div>
 
       <div className="homepage-course-discovery__team">
-        <a href="/teams">Training a team?</a>
+        <a href={country === "us" ? "/us/teams" : "/teams"}>Training a team?</a>
       </div>
     </div>
   );

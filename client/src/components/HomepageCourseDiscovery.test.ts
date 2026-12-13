@@ -41,7 +41,7 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   css = result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 
 afterAll(async () => {
@@ -117,7 +117,7 @@ describe("HomepageCourseDiscovery actual render", () => {
     });
   }
 
-  it("supports keyboard country tabs and a real U.S. destination, not an unfinished selector", async () => {
+  it("supports keyboard country tabs with the same three-step selector", async () => {
     const page = await render({ search: "?province=BC&track=water-treatment&product=wpi-class1-water&utm_source=fixture" });
     try {
       const originalUrl = page.url();
@@ -128,7 +128,10 @@ describe("HomepageCourseDiscovery actual render", () => {
       const us = page.getByRole("tabpanel", { name: "United States", exact: true });
       expect(await us.isVisible()).toBe(true);
       expect(await us.getAttribute("id")).toBe(await usTab.getAttribute("aria-controls"));
-      expect(await page.getByRole("combobox").count()).toBe(0);
+      expect(await us.getByRole("combobox").count()).toBe(3);
+      expect(await us.getByLabel("1. State").isEnabled()).toBe(true);
+      expect(await us.getByLabel("2. System").isDisabled()).toBe(true);
+      expect(await us.getByLabel("3. Level").isDisabled()).toBe(true);
       expect(page.url()).toBe(originalUrl);
       expect(await selections(page)).toEqual([]);
       await page.keyboard.press("ArrowRight");
@@ -137,15 +140,49 @@ describe("HomepageCourseDiscovery actual render", () => {
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("Home");
       expect(await page.getByRole("tab", { name: "Canada", selected: true }).count()).toBe(1);
-      await page.getByRole("tab", { name: "United States" }).click();
-      const link = us.getByRole("link", { name: "Find U.S. exam prep" });
-      expect(await link.getAttribute("href")).toBe("/us");
-      await link.click();
-      expect(new URL(page.url()).pathname).toBe("/us");
-    } finally {
-      await page.close();
-    }
+    } finally { await page.close(); }
   });
+
+  for (const width of [390, 1440]) {
+    it(`uses identical controls and a direct quiz CTA for both countries at ${width}px`, async () => {
+      const page = await render({ width, initialProvince: "on" });
+      try {
+        await page.getByLabel("2. System").selectOption("water-treatment");
+        await page.getByLabel("3. Level").selectOption("class1-water");
+        const caControls = await page.getByRole("combobox").evaluateAll(elements => elements.map(el => {
+          const style = getComputedStyle(el);
+          return [style.height, style.borderRadius, style.fontSize, style.backgroundColor];
+        }));
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/class1-water?province=ON");
+        await page.getByRole("tab", { name: "United States" }).click();
+        await page.getByLabel("1. State").selectOption("CA");
+        await page.getByLabel("2. System").selectOption("water-treatment");
+        await page.getByLabel("3. Level").selectOption("ca-water-treatment-t1");
+        const usControls = await page.getByRole("combobox").evaluateAll(elements => elements.map(el => {
+          const style = getComputedStyle(el);
+          return [style.height, style.borderRadius, style.fontSize, style.backgroundColor];
+        }));
+        expect(usControls).toEqual(caControls);
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/ca-water-treatment-t1?country=US&state=CA");
+        expect(await selections(page)).toEqual([{ courseKey: "class1-water", examFamily: "ontario" }]);
+        expect(await page.evaluate(() => (window as unknown as { provinceSelections: string[] }).provinceSelections)).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        await page.getByRole("tab", { name: "Canada", exact: true }).click();
+        expect(await page.getByLabel("3. Level").inputValue()).toBe("class1-water");
+        await page.getByLabel("1. Province").selectOption("bc");
+        await page.getByRole("tab", { name: "United States" }).click();
+        expect(await page.getByLabel("1. State").inputValue()).toBe("CA");
+        expect(await page.getByLabel("3. Level").inputValue()).toBe("ca-water-treatment-t1");
+        await page.getByLabel("1. State").selectOption("PA");
+        expect(await page.getByLabel("2. System").inputValue()).toBe("");
+        expect(await page.getByLabel("3. Level").isDisabled()).toBe(true);
+        expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
+        await page.goBack();
+        expect(await page.getByLabel("1. State").inputValue()).toBe("CA");
+        expect(await page.getByLabel("3. Level").inputValue()).toBe("ca-water-treatment-t1");
+      } finally { await page.close(); }
+    });
+  }
 
   it("preserves the existing Canadian URL, course links and exactly-once selection callbacks", async () => {
     const observed = [];

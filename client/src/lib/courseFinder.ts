@@ -1,5 +1,6 @@
 import { isNovaScotiaCourseSupported } from "@shared/novaScotiaPreparation";
 import { getAllCourses, type CourseEntry } from "@shared/courseRegistry";
+import { getStateByCode, independentUSPracticeCourses, matchedUSCourses, US_STREAMS, usCourseHref } from "@shared/usExamRouting";
 
 export const FINDER_PROVINCES = [
   { id: "on", label: "Ontario" }, { id: "bc", label: "British Columbia" },
@@ -39,4 +40,13 @@ export function getFinderLevelLabel(course: CourseEntry): string {
   if (course.track === "water-quality") return "Water Quality Analyst";
   if (course.classLevel === 0) return "Operator-in-Training (OIT)";
   return `Class ${course.classLevel}`;
+}
+
+/** Use exactly the same region and course eligibility as the existing US catalogue. */
+export function getUSFinderCourses(stateCode: string, track: string): CourseEntry[] {
+  const state = getStateByCode(stateCode);
+  if (!state || !US_STREAMS.some(item => item.key === track)) return [];
+  return [...new Map([...matchedUSCourses(state, track), ...independentUSPracticeCourses(state, track)]
+    .filter(course => course.isActive && usCourseHref(course, "practice", state.code))
+    .map(course => [course.courseKey, course])).values()];
 }
