@@ -39,3 +39,9 @@ Integrate the same pure policy into public SSR metadata, client page metadata, f
 ## Per-course tutor preview
 
 The standard quiz hook exposes the tutor during free previews by default. The server resolves the canonical active course and reserves up to ten lifetime messages scoped by course key and existing learner identity. Paid access keeps the existing daily quota. Quota writes remain on the pinned MySQL connection under identity locks; failed generation releases its reservation. Publication never imports staged us-banks-v2 content.
+
+## Three-pass native USD transition
+
+The three dedicated US introductory passes use the existing native-USD catalogue, checkout and receipt paths at 12900 cents. Preserve previously issued CA$149 sessions only for those exact keys and their exact historical CA$149 subtotal, using trusted Stripe session data. New sessions remain server-priced USD. No database migration or question import is part of this release.
+
+Read actual currency for the three transitioned keys from the existing atomic receipt outbox payload. Fall back to CAD for older records lacking a receipt. Other product identities keep their frozen historical currency. The same SQL projection drives account/admin purchase labels and separate CAD/USD revenue sums. No historical backfill or product-key relabelling.

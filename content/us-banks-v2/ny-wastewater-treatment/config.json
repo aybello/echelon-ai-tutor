@@ -1,0 +1,30 @@
+{
+  "id": "ny-wastewater-treatment",
+  "bankKey": "ny-wastewater-treatment",
+  "itemPrefix": "NY-WASTEWATER-TREATMENT",
+  "version": "2026-12-13-v2",
+  "state": "NY",
+  "stream": "wastewater-treatment",
+  "label": "New York Wastewater Treatment Plant Operator (NYSDEC Part 650, ABC exam)",
+  "purpose": "Practice questions for the New York State wastewater treatment plant operator certification, which uses the Association of Boards of Certification (ABC/WPI) standardized exam delivered by PSI. Technical content follows the WPI/ABC Need-to-Know task domains and general operator practice across the NY Grade 1/1A through 4/4A tiers; a dedicated module covers the New York 6 NYCRR Part 650 classification and regulatory overlay (plant-score grade tiers, the activated-sludge 'A' rule, SPDES permits, laboratory proficiency and renewal). Not an official ABC/WPI exam or answer key and not issued by NYSDEC or NYWEA.",
+  "scope": "New York wastewater treatment operator practice bank. Technical items are aligned to the WPI/ABC Need-to-Know task domains and standard WEF/EPA operator practice; the regulatory overlay is grounded in 6 NYCRR Part 650 and the NYWEA Wastewater Treatment Plant Operator Certification Manual (revised December 17, 2024). State licensing details should always be confirmed against the current NYSDEC/NYWEA sources. Not affiliated with or endorsed by Water Professionals International, NYSDEC, or NYWEA.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the New York wastewater treatment plant operator certification, in US customary units. The exam is the WPI/ABC standardized exam (PSI-delivered); technical items span the NY Grade 1/1A-4/4A difficulty range and a dedicated NYSDEC Part 650 regulatory overlay module covers New York's classification and licensing rules (NYWEA manual read 2026-12-13). Pre-review staging; every item reviewStatus unreviewed.",
+  "sources": {
+    "ABCNTK": [
+      "Water Professionals International (WPI/ABC) Need-to-Know Criteria for the Wastewater Treatment program; general operator concepts",
+      "https://www.wpi-abc.org/"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment and NPDES/SPDES general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ],
+    "NYSDEC": [
+      "New York 6 NYCRR Part 650 Qualifications of Operators of Wastewater Treatment Plants; NYWEA Wastewater Treatment Plant Operator Certification Manual (revised December 17, 2024)",
+      "https://dec.ny.gov/"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "WPI/ABC Wastewater Treatment Need-to-Know Criteria + general WEF/EPA wastewater practice + New York 6 NYCRR Part 650 / NYWEA Dec-2024 certification manual."
+}

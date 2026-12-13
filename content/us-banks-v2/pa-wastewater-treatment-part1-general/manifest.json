@@ -1,0 +1,67 @@
+{
+  "version": "2026-11-27-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "pa-wastewater-treatment-part1-general",
+  "state": "PA",
+  "stream": "wastewater-treatment",
+  "label": "Pennsylvania Wastewater Treatment: Part I General Examination component only",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the common Part I General Examination of the Pennsylvania wastewater treatment certification route only. Not a complete preparation for any Part II treatment-technology examination (activated sludge, fixed film, treatment ponds and lagoons), the wastewater master examination, the Class E / Subclass 4 collection examination, or the laboratory supervisor examination. Not a certificate. Original items in US units. Not an official exam blueprint.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "aa4a47709c7542b44994792ca1c123d5b08638aa6925c5f15ce0ffd8e4fe99f2",
+  "modules": {
+    "Treatment fundamentals": 90,
+    "Disinfection and chlorination": 68,
+    "Solids handling and disposal": 57,
+    "Chemical feed systems": 26,
+    "Pumps, hydraulics and maintenance": 38,
+    "Flow measurement": 22,
+    "Laboratory and administration": 30,
+    "General chemistry for wastewater": 19,
+    "Basic math": 150
+  },
+  "difficulty": {
+    "easy": 209,
+    "medium": 236,
+    "hard": 55
+  },
+  "topics": {
+    "Purpose and stages of wastewater treatment": 60,
+    "Disinfection and chlorination": 68,
+    "Solids handling and disposal": 57,
+    "Biological treatment concepts": 30,
+    "Chemical feed systems": 26,
+    "Pumps and hydraulics": 38,
+    "Flow measurement": 22,
+    "Laboratory overview": 15,
+    "Plant administration": 15,
+    "General chemistry for wastewater": 19,
+    "Basic math for plant operations": 150
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2342857142857143,
+      "shortestRate": 0.14285714285714285,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "abc-wastewater-collection",
+  "state": "US",
+  "stream": "wastewater-collection",
+  "label": "WPI/ABC Wastewater Collection Operator (multi-state reference)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the WPI/ABC Wastewater Collection Operator (multi-state reference), aligned to the WPI/ABC Need-to-Know task domains and general operator practice. A multi-state reference bank for the states that administer the standardized WPI/ABC exam; it does not contain any specific state rules. Not an official WPI/ABC exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "cbdfc8b7fbf85bcdb438251b450ef3f4baa9409bee408695383cbeaf197d7bde",
+  "modules": {
+    "WPI/ABC program overview": 25,
+    "Collection system components and pipe materials": 54,
+    "Gravity sewers, slope and flow": 65,
+    "Manholes and appurtenances": 31,
+    "Lift stations and pumps": 77,
+    "Force mains": 40,
+    "Cleaning and maintenance": 42,
+    "Inspection, CCTV and condition assessment": 34,
+    "Infiltration and inflow": 37,
+    "Odor, corrosion and hydrogen sulfide control": 34,
+    "Safety and confined space": 37,
+    "Administration and records": 24
+  },
+  "difficulty": {
+    "easy": 124,
+    "medium": 331,
+    "hard": 45
+  },
+  "topics": {
+    "WPI/ABC program overview": 25,
+    "Collection system components and pipe materials": 40,
+    "Gravity sewers, slope and flow": 31,
+    "Manholes and appurtenances": 24,
+    "Lift stations and pumps": 37,
+    "Force mains": 20,
+    "Cleaning and maintenance": 34,
+    "Inspection, CCTV and condition assessment": 27,
+    "Infiltration and inflow": 24,
+    "Odor, corrosion and hydrogen sulfide control": 27,
+    "Safety and confined space": 37,
+    "Administration and records": 24,
+    "Collection system components and pipe materials calculations": 14,
+    "Gravity sewers, slope and flow calculations": 34,
+    "Manholes and appurtenances calculations": 7,
+    "Lift stations and pumps calculations": 40,
+    "Force mains calculations": 20,
+    "Cleaning and maintenance calculations": 8,
+    "Inspection, CCTV and condition assessment calculations": 7,
+    "Infiltration and inflow calculations": 13,
+    "Odor, corrosion and hydrogen sulfide control calculations": 7
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.32571428571428573,
+      "shortestRate": 0.14285714285714285,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

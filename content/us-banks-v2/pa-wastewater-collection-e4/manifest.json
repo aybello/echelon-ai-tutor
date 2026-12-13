@@ -1,0 +1,93 @@
+{
+  "version": "2026-11-16-v1-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "pa-wastewater-collection-e4",
+  "state": "PA",
+  "stream": "wastewater-collection",
+  "label": "Pennsylvania Wastewater Collection (Class E, Subclass 4)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Pennsylvania wastewater Class E, Subclassification 4 (WWE4) stand-alone collection systems examination. Original items in US units. Not an official exam blueprint.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "e720173acd5ad9dd605567cc9e693b77e21a6b4755aa9ce76207fa61e32daf03",
+  "modules": {
+    "Collection systems": 148,
+    "Pumping stations": 75,
+    "Industrial pretreatment": 36,
+    "Work hazards": 86,
+    "Flow, hydraulics and math": 155
+  },
+  "difficulty": {
+    "easy": 88,
+    "medium": 311,
+    "hard": 101
+  },
+  "topics": {
+    "Types of systems: sanitary, storm, combined; gravity, force main, vacuum, low-pressure": 14,
+    "Components and appurtenances: laterals, mains, interceptors, manholes, cleanouts, siphons, junction structures": 14,
+    "Pipe materials and joints used in sewers: traits, uses, common failure modes": 14,
+    "Combined systems: regulators, diversion structures, overflows and why they matter": 14,
+    "Infiltration and inflow: definitions, sources, effects, and methods of finding them": 14,
+    "Inspection: CCTV, manhole inspection, lamping, smoke and dye testing, defect coding": 15,
+    "Cleaning: hydraulic, mechanical and chemical methods, risk-based frequency, signs of a blockage": 15,
+    "Rehabilitation: CIPP lining, sliplining, pipe bursting, grouting, manhole rehabilitation, open-cut replacement": 14,
+    "Records and maps: as-built records, mapping, and how they support operation": 14,
+    "Station types: wet well/dry well, submersible, suction lift, packaged, vacuum": 10,
+    "Pumps and the wet well: centrifugal and positive-displacement pumps, wet well purpose": 10,
+    "Valves, force mains and level controls": 10,
+    "Controls, alarms, standby power and ventilation": 10,
+    "Routine operation and maintenance: alternation, starts, lubrication, inspection routines": 10,
+    "Recordkeeping and signs of trouble: run-time meters, logs, work orders, cavitation, rags, grease": 10,
+    "Why pretreatment exists: protecting the sewer, workers, treatment plant and stream": 14,
+    "How a program works: authorizations, monitoring, local limits, inspections, enforcement, grease control": 16,
+    "Traffic control and work zones: warning, buffer, guidance and visibility": 21,
+    "Confined spaces and atmospheric hazards: oxygen, hydrogen sulfide, flammable gas, testing, ventilation, attendant": 21,
+    "Excavation and trenching: cave-in causes, soil and water, sloping, shoring, shielding, spoil piles, access": 21,
+    "Electrical hazards in pump stations and wet locations: lockout and tagout, grounding, GFCI, arc and shock, stored energy": 19,
+    "Flowmeters and flow measurement: magnetic, ultrasonic, area-velocity, flumes and weirs": 10,
+    "Pump and system hydraulics: head, curves, efficiency, cavitation, restricted force mains": 10,
+    "Maintenance concepts: preventive, corrective and predictive, work orders, spares, records": 10,
+    "Math and units: conversion habits, rounding, reasonableness, averages and peaking factors": 10,
+    "Gravity flow: slope, velocity, self-cleansing, depth versus full-pipe flow": 10,
+    "Types of systems: gravity slope and full-pipe flow": 4,
+    "Components and appurtenances: invert elevations, pipe and manhole volumes": 8,
+    "Infiltration and inflow: percent I/I, wet to dry flow, inch-diameter-mile": 4,
+    "Inspection and cleaning: travel time and jetting water use": 4,
+    "Run time, starts, cycle time and pump output from logs": 15,
+    "Pollutant load, share of load and grease trap pump-out arithmetic": 6,
+    "Trench sloping and ventilation arithmetic": 4,
+    "Flow unit conversions: gpm, cfs, MGD, gpd": 15,
+    "Flow equals area times velocity": 13,
+    "Flow records: average, minimum, maximum and peaking factor": 16,
+    "Percent calculations in collection work": 13,
+    "Pump arithmetic: head, horsepower, efficiency, energy and cost": 15,
+    "Flowmeter arithmetic: totalizers, weirs, flumes and area-velocity": 13,
+    "Travel time, detention time and pounds per day": 10,
+    "Pounds per day, force mains and capacity comparisons": 10
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.1657142857142857,
+      "shortestRate": 0.12857142857142856,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

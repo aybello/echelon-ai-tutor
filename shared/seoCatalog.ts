@@ -133,6 +133,8 @@ export interface CourseSeoPage {
   trackLabel: string;
   levelLabel: string;
   priceCAD: number;
+  /** Native sale currency; "usd" for the US-authored products, else "cad". */
+  currency: "cad" | "usd";
   quizPath: string;
   mockExamPath: string;
   flashcardPath: string | null;
@@ -175,6 +177,7 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       trackLabel,
       levelLabel: level,
       priceCAD: product.priceCAD,
+      currency: product.currency ?? "cad",
       quizPath: course.quizPath,
       mockExamPath: course.mockExamPath,
       flashcardPath: course.flashcardPath,

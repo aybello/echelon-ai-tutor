@@ -195,4 +195,14 @@ describe("validateOneTimeCheckout", () => {
     const result = validateOneTimeCheckout(session);
     expect(result.email).toBe("real@example.com");
   });
+  it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("preserves %s USD sales and previously issued CAD sessions", key => {
+    const metadata = { product_key: key };
+    const usd = makeSession({ metadata, currency: "usd", amount_subtotal: 12900, amount_total: 9900 });
+    expect(validateOneTimeCheckout(usd)).toMatchObject({ currency: "usd", amountPaidCents: 9900, productKey: key });
+    expect(() => validateOneTimeCheckout({ ...usd, amount_subtotal: 14900 })).toThrow(/amount does not match/);
+    const cad = { ...usd, currency: "cad", amount_subtotal: 14900, amount_total: 14900 };
+    expect(validateOneTimeCheckout(cad)).toMatchObject({ currency: "cad", amountPaidCents: 14900 });
+    expect(() => validateOneTimeCheckout({ ...cad, amount_subtotal: 12900 })).toThrow(/amount does not match/);
+  });
+
 });

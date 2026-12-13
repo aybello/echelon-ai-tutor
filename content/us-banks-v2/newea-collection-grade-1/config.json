@@ -1,0 +1,22 @@
+{
+  "id": "newea-collection-grade-1",
+  "bankKey": "newea-collection-grade-1",
+  "itemPrefix": "NEWEA-CS1",
+  "version": "2026-12-10-v2",
+  "state": "NH",
+  "stream": "wastewater-collection",
+  "label": "NEWEA Collection Systems Grade I, New Hampshire and New England (practice bank)",
+  "purpose": "Practice questions for the NEWEA Collection Systems Certification Grade I exam (voluntary New England program; the New Hampshire collection route), weighted to the official Rev 06/2026 Grade I outline percentages. Not an official NEWEA exam or answer key.",
+  "scope": "Practice bank weighted to the NEWEA Grade I outline (scaled to 250 items). Not affiliated with or endorsed by NEWEA or NHDES.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the NEWEA Collection Systems Grade I exam, in US customary units, weighted to the Rev 06/2026 Grade I outline. This is a local content package, not a production import.",
+  "sources": {
+    "NEWEA": [
+      "NEWEA Collection Systems Certification Program brochure, Rev 06/2026 (Grade I outline and weights), read 2026-12-10",
+      "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "NEWEA Collection Systems Certification Program Rev 06/2026: Grade I outline percentages (28/20/14/19/19), scaled to 250."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "nd-water-distribution",
+  "bankKey": "nd-water-distribution",
+  "itemPrefix": "ND-WD",
+  "version": "2026-12-10-v1-v2",
+  "state": "ND",
+  "stream": "water-distribution",
+  "label": "North Dakota Water Distribution Operator, Grades IA, I and II (practice bank)",
+  "purpose": "Practice questions for the North Dakota water distribution and storage system operator exams at Grades IA, I and II, built on the NDDEQ primary-level study guide outline and NDAC chapter 33.1-19-01. Not an official NDDEQ exam or answer key; the guide gives subjects but no weights.",
+  "scope": "Practice bank for the primary-level (IA to II) distribution exams, following the NDDEQ study guide subjects; no exam weights or counts are claimed. Grades III and IV (advanced guide) are not covered. Not affiliated with or endorsed by NDDEQ.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for North Dakota distribution Grades IA, I and II, in US customary units, following the NDDEQ primary-level study guide (12/15/2020) and NDAC 33.1-19-01 (amended 4/1/2026). This is a local content package, not a production import.",
+  "sources": {
+    "NDGUIDE": [
+      "NDDEQ Study Guide for Class IA, I and II Water Distribution System Operators (12/15/2020), read 2026-12-10",
+      "https://deq.nd.gov/Publications/MF/OperatorTrainingGuides/SG-WD-1A-1-and-2.pdf"
+    ],
+    "NDAC": [
+      "NDAC chapter 33.1-19-01, Certification of Water and Wastewater Systems Operators, amended effective April 1, 2026, read 2026-12-10",
+      "https://ndlegis.gov/information/acdata/pdf/33.1-19-01.pdf"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "NDDEQ Study Guide for Class IA, I and II Water Distribution System Operators (subject outline, no weights) + NDAC 33.1-19-01 (amended 4/1/2026)."
+}

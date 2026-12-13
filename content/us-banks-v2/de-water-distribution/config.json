@@ -1,0 +1,26 @@
+{
+  "id": "de-water-distribution",
+  "bankKey": "de-water-distribution",
+  "itemPrefix": "DE-WD",
+  "version": "2026-12-10-v1-v2",
+  "state": "DE",
+  "stream": "water-distribution",
+  "label": "Delaware Water Distribution Operator (base license + distribution endorsement) (practice bank)",
+  "purpose": "Practice questions for the Delaware water distribution operator license (base license plus distribution endorsement), organized by the 16 DE Admin. Code 4463 framework plus general distribution operation. Not an official DHSS exam or answer key.",
+  "scope": "Practice bank for the Delaware base license and distribution endorsement, following the 4463 framework. No per-topic weights published. Not affiliated with or endorsed by the Delaware Division of Public Health.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Delaware water distribution (base + distribution endorsement), in US customary units, organized by the 4463 framework plus general distribution practice. This is a local content package, not a production import.",
+  "sources": {
+    "DE4463": [
+      "16 DE Admin. Code 4463, Licensing and Registration of Operators of Public Water Supply Systems (amended 23 DE Reg. 928, 05/01/20), read 2026-12-10",
+      "https://regulations.delaware.gov/AdminCode/title16/4463"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141, Surface Water Treatment Rules; general concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "16 DE Admin. Code 4463 base license + distribution endorsement + general distribution operation + federal SDWA; no published weights."
+}

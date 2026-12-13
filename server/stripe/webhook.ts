@@ -1,5 +1,5 @@
 import { validateOneTimeCheckout } from "./validateOneTimeCheckout";
-import { purchaseCurrency } from "../../shared/purchaseCurrency";
+import { getProductByKey, productCurrency } from "../../shared/products";
 import { isTeamRegion } from "../../shared/teamPricing";
 import { provisionIndividualSubscription } from "./provisionIndividualSubscription";
 import { fulfilIndividualPurchase } from "./fulfilIndividualPurchase";
@@ -189,7 +189,8 @@ export function registerStripeWebhook(app: Express) {
 
           // New USD-native state identities have no historical CAD sale policy.
           // Validate canonical amount/currency before the first fulfilment write.
-          if (purchaseCurrency(session.metadata?.product_key ?? "") === "usd") {
+          const checkoutProduct = getProductByKey(session.metadata?.product_key ?? "");
+          if (checkoutProduct && productCurrency(checkoutProduct) === "usd") {
             validateOneTimeCheckout(session);
           }
           const productKey = session.metadata?.product_key;

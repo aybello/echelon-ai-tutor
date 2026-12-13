@@ -1,0 +1,66 @@
+{
+  "version": "2026-12-12-ca-csm4-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-collection-csm4",
+  "state": "CA",
+  "stream": "wastewater-collection",
+  "label": "California Collection System Maintenance, Grade 4 (CWEA)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the California Water Environment Association (CWEA) Collection System Maintenance Grade 4 certification, written from the objectives the CWEA CSM Grade 4 examination content outline marks for that grade. Original items in US customary units. Not an official exam blueprint and not affiliated with or endorsed by CWEA.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "234aca18c1645e3529c6131d83840fac16e4101094db4148b03cee1ba0e69f76",
+  "modules": {
+    "Operations and maintenance": 148,
+    "Collection system management": 189,
+    "Safety and regulations": 163
+  },
+  "difficulty": {
+    "hard": 181,
+    "medium": 303,
+    "easy": 16
+  },
+  "topics": {
+    "Directing maintenance programs and performance indicators": 23,
+    "Hydraulic modeling and capacity assurance": 20,
+    "Condition assessment programs": 20,
+    "Equipment programs": 13,
+    "Spill certification, annual reporting and contingency plans": 13,
+    "Budgeting and procurement": 35,
+    "Management, planning and systems": 43,
+    "Supervision, training and labor relations": 29,
+    "Public and media relations": 24,
+    "Developing and overseeing safety programs": 38,
+    "Accident investigation, training and traffic safety": 32,
+    "SSMP, WDR general order and regulatory interpretation": 32,
+    "Spill reporting principles and oversight": 28,
+    "Capacity, hydraulics and spill calculations": 59,
+    "Budget, cost and resource calculations": 58,
+    "Spill volume, gas and ventilation calculations": 33
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.1,
+      "shortestRate": 0.002857142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

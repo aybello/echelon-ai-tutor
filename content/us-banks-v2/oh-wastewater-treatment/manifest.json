@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "oh-wastewater-treatment",
+  "state": "OH",
+  "stream": "wastewater-treatment",
+  "label": "Water Reclamation (Wastewater Treatment) Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Ohio Water Reclamation (Wastewater Treatment) Operator certification, aligned to the WPI/ABC Need-to-Know Criteria and the OAC 3745-7 framework. Not an official WPI/ABC or Ohio EPA exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "2c034f688c450280097d5945f6bcbbe2eb50c3c6ef0c184b010666b9311bf59a",
+  "modules": {
+    "Ohio operator certification rules": 37,
+    "Preliminary and primary treatment": 54,
+    "Activated sludge": 81,
+    "Fixed-film: trickling filters and RBCs": 43,
+    "Lagoons and ponds": 38,
+    "Disinfection and dechlorination": 51,
+    "Nutrient removal": 34,
+    "Solids thickening, digestion and dewatering": 54,
+    "Monitoring, process control and NPDES": 42,
+    "Laboratory": 38,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 137,
+    "medium": 316,
+    "hard": 47
+  },
+  "topics": {
+    "Ohio operator certification rules": 37,
+    "Preliminary and primary treatment": 35,
+    "Activated sludge": 47,
+    "Fixed-film: trickling filters and RBCs": 28,
+    "Lagoons and ponds": 24,
+    "Disinfection and dechlorination": 32,
+    "Nutrient removal": 24,
+    "Solids thickening, digestion and dewatering": 35,
+    "Monitoring, process control and NPDES": 32,
+    "Laboratory": 28,
+    "Safety": 28,
+    "Preliminary and primary treatment calculations": 19,
+    "Activated sludge calculations": 34,
+    "Fixed-film: trickling filters and RBCs calculations": 15,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 19,
+    "Nutrient removal calculations": 10,
+    "Solids thickening, digestion and dewatering calculations": 19,
+    "Monitoring, process control and NPDES calculations": 10,
+    "Laboratory calculations": 10
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.1457142857142857,
+      "shortestRate": 0.1457142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-12-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "wi-wastewater-general",
+  "state": "WI",
+  "stream": "wastewater-treatment",
+  "label": "Wisconsin Wastewater-General Exam (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Wisconsin DNR Wastewater-General exam, the common general exam in the operator-in-training and basic wastewater certification path. Each module follows sections of the DNR Basic General Wastewater Study Guide, whose key knowledges DNR says are the source of every exam question. Not an official DNR exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "609b45fbd84664743dda71825806e15ff4160254a5d6bb587b374d805ad34295",
+  "modules": {
+    "Terminology": 30,
+    "Influent sources and conveyance": 23,
+    "Wastewater characteristics, flow monitoring and sampling": 49,
+    "Preliminary and primary treatment": 35,
+    "Secondary biological treatment": 34,
+    "Final clarification and tertiary treatment": 19,
+    "Disinfection": 24,
+    "Ponds and lagoons": 11,
+    "Equipment": 60,
+    "Treatment plant and equipment maintenance": 19,
+    "Biosolids processing and land application": 47,
+    "Effluent discharge, permitting and reporting": 37,
+    "Safety and plant management": 26,
+    "Calculations": 86
+  },
+  "difficulty": {
+    "easy": 104,
+    "medium": 327,
+    "hard": 69
+  },
+  "topics": {
+    "Terminology (Wisconsin general exam depth)": 30,
+    "Influent sources and conveyance (Wisconsin general exam depth)": 23,
+    "Wastewater characteristics, flow monitoring and sampling (Wisconsin general exam depth)": 35,
+    "Preliminary and primary treatment (Wisconsin general exam depth)": 26,
+    "Secondary biological treatment (Wisconsin general exam depth)": 34,
+    "Final clarification and tertiary treatment (Wisconsin general exam depth)": 19,
+    "Disinfection (Wisconsin general exam depth)": 15,
+    "Ponds and lagoons (Wisconsin general exam depth)": 11,
+    "Equipment (Wisconsin general exam depth)": 46,
+    "Treatment plant and equipment maintenance (Wisconsin general exam depth)": 19,
+    "Biosolids processing and land application (Wisconsin general exam depth)": 38,
+    "Effluent discharge, permitting and reporting (Wisconsin general exam depth)": 28,
+    "Safety and plant management (Wisconsin general exam depth)": 26,
+    "Wastewater characteristics, flow monitoring and sampling calculations": 14,
+    "Preliminary and primary treatment calculations": 9,
+    "Disinfection calculations": 9,
+    "Equipment calculations": 14,
+    "Biosolids processing and land application calculations": 9,
+    "Effluent discharge, permitting and reporting calculations": 9,
+    "Calculations calculations": 86
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.3,
+      "shortestRate": 0.14,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

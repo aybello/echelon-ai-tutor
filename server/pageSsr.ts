@@ -48,6 +48,15 @@ import {
   TEAMS_ALL_ACCESS_PRICE_CENTS,
 } from "../shared/pricingCatalogue";
 import { INDIVIDUAL_REFUND_SUMMARY, REFUND_CONTACT_EMAIL, TEAM_REFUND_SUMMARY } from "../shared/refundPolicy";
+
+/** Currency-aware price label for a course SEO page (US products sell in USD). */
+function formatCoursePrice(course: { priceCAD: number; currency: "cad" | "usd" }): string {
+  return course.currency === "usd" ? `US$${(course.priceCAD / 100).toFixed(0)}` : formatCad(course.priceCAD);
+}
+/** ISO currency code for structured data. */
+function courseCurrencyCode(course: { currency: "cad" | "usd" }): string {
+  return course.currency === "usd" ? "USD" : "CAD";
+}
 import {
   EQUIPMENT_REGISTRY,
   type EquipmentDefinition,
@@ -741,7 +750,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCad(course.priceCAD)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
+      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
 
       <h2>Texas Class D Water</h2>
       <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> before purchasing.</p>
@@ -838,7 +847,7 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
       <h2>Confirm the Current Certification Requirements</h2>
       <p>${escapeHtml(page.frameworkNote)} <a href="${page.authorityUrl}">Visit ${escapeHtml(page.authorityName)}</a>.</p>
       <h2>${escapeHtml(page.name)} Operator Exam-Prep Courses</h2>
-      <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCad(course.priceCAD)} with 12 months of access from successful payment</li>`).join("")}</ul>
+      <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCoursePrice(course)} with 12 months of access from successful payment</li>`).join("")}</ul>
       <h2>Independent Preparation Provider</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or any provincial certifying authority. The authority's current documents control.</p>
     `,
@@ -869,7 +878,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       offers: {
         "@type": "Offer",
         price: (course.priceCAD / 100).toFixed(0),
-        priceCurrency: "CAD",
+        priceCurrency: courseCurrencyCode(course),
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/pricing`,
       },
@@ -879,7 +888,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
-      <p>${formatCad(course.priceCAD)} CAD for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
+      <p>${formatCoursePrice(course)} ${courseCurrencyCode(course)} for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
       <p><a href="${SITE_URL}${course.quizPath}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>

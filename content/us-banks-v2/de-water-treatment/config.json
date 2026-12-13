@@ -1,0 +1,26 @@
+{
+  "id": "de-water-treatment",
+  "bankKey": "de-water-treatment",
+  "itemPrefix": "DE-WT",
+  "version": "2026-12-10-v2",
+  "state": "DE",
+  "stream": "water-treatment",
+  "label": "Delaware Water Treatment Operator (base license + treatment endorsements) (practice bank)",
+  "purpose": "Practice questions for the Delaware water treatment operator license (base license plus treatment endorsements), organized by the 16 DE Admin. Code 4463 endorsement topic outline (disinfection, chemical feed, filtration, surface water operations, other specified treatment) plus general treatment practice. Not an official DHSS exam or answer key.",
+  "scope": "Practice bank for the Delaware base license and treatment endorsements, following the 4463 endorsement outline. DHSS publishes no per-topic weights, so module sizes are chosen for coverage. Not affiliated with or endorsed by the Delaware Division of Public Health.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Delaware water treatment (base + treatment endorsements), in US customary units, organized by the 4463 endorsement outline (read 2026-12-10) plus general treatment practice. This is a local content package, not a production import.",
+  "sources": {
+    "DE4463": [
+      "16 DE Admin. Code 4463, Licensing and Registration of Operators of Public Water Supply Systems (amended 23 DE Reg. 928, 05/01/20), read 2026-12-10",
+      "https://regulations.delaware.gov/AdminCode/title16/4463"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141, Surface Water Treatment Rules; general concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "16 DE Admin. Code 4463 base license + treatment endorsement outline + general drinking water treatment practice + federal SDWA; no published weights."
+}

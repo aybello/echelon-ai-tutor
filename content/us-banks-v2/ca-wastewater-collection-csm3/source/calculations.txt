@@ -1,0 +1,169 @@
+# CWEA CSM Grade 3 — calculation items (75). Calcs in Operations/Tools/Administration/Math per the outline.
+# Grade 3 math includes complex, compound, and spill-related calculations; US customary units.
+
+@Operations and maintenance|CWEAHB|Slope, flow, capacity and complex spill calculations
+A gravity sewer drops 4.8 ft over a 1,200-ft run. What is the slope as a percent?|Slope percent = fall divided by length, times 100|4.8/1200*100|%|2|0.04,4.00,2.50|m
+A 15-in channel has a flow area of 0.785 × 1.25² ft² and carries 3.5 cfs. What is the velocity?|Velocity = flow divided by flow area|3.5/(0.785*1.25*1.25)|ft/s|2|1.23,4.29,0.29|h
+An 18-in sewer (1.5 ft diameter) flows full at 3.0 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*1.5*1.5*3*448.8|gpm|0|5,793,1766|h
+A round manhole 5 ft in diameter holds 15 ft of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*5*5*15*7.48|gal|0|294,589,16480|m
+Flow moves through 4,200 ft of sewer at 3.5 ft/s. How many minutes does it take to travel that distance?|Minutes = length divided by velocity, divided by 60|4200/3.5/60|min|1|1200.0,70.0,0.3|m
+A basin carries 80,000 gpd in dry weather and 300,000 gpd in a storm. How much of the wet-weather flow is I/I?|I/I = wet-weather flow minus dry-weather flow|300000-80000|gpd|0|380000,110000,230000|m
+With pumps off, an 8-ft diameter wet well rises 2.0 ft in 12 minutes. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?|Inflow = volume gained divided by time|0.785*8*8*2*7.48/12|gpm|0|752,6,31|h
+An overflow runs at 25 gpm for 90 minutes, and 150 gallons are recovered. What volume is counted as reaching the environment?|Net volume = rate times time, minus the recovered amount|25*90-150|gal|0|2250,2275,150|h
+A spill pools in a rectangle 30 ft by 15 ft at an average depth of 0.3 ft. Use 1 ft³ = 7.48 gal. What is the estimated spill volume?|Volume = length times width times depth times 7.48|30*15*0.3*7.48|gal|0|135,45,3366|h
+A sewer segment carries a peak flow of 1.8 MGD against a rated capacity of 2.4 MGD. What percent of capacity is used at peak?|Percent = peak flow divided by capacity, times 100|1.8/2.4*100|%|0|133,1,43|m
+A pump moves 400 gpm while 100 gpm flows into the wet well. What is the net rate at which the well is drawn down?|Net drawdown rate = pumping rate minus the inflow rate|400-100|gpm|0|500,4,150|m
+During a drawdown test a pump moves 7,500 gallons in 25 minutes. What is the pumping rate in gpm?|gpm = gallons pumped divided by minutes|7500/25|gpm|0|187500,150,600|m
+Upstream invert is 100.50 ft and downstream invert is 98.90 ft over a 400-ft run. What is the slope as a percent?|Slope percent = invert drop divided by length, times 100|(100.50-98.90)/400*100|%|2|0.04,4.00,0.20|h
+An 8-in force main (0.667 ft diameter) runs 3,000 ft. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*0.667*0.667*3000*7.48|gal|0|1048,2448,58648|h
+A basin averages 540,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?|gpm = gallons per day divided by 1,440|540000/1440|gpm|0|37,750,22500|m
+A wet well has 1,800 gallons of usable storage and takes 60 gpm of inflow with the pumps off. How many minutes until it fills?|Minutes = usable volume divided by inflow rate|1800/60|min|0|108000,15,45|m
+A line is cleaned 4 times per year on a preventive schedule. About how many days are between cleanings? Use 365 days.|Days between = days per year divided by cleanings per year|365/4|days|0|1460,4,46|m
+A 2,000-gallon spill is estimated, and 1,850 gallons are recovered before reaching a channel. How much is counted as reaching the environment?|Reaching = total spill minus the recovered amount|2000-1850|gal|0|3850,75,1925|h
+
+@Tools and equipment|CWEAHB|Equipment, trucks and GVWR calculations
+A jetter uses 70 gpm and runs for 35 minutes on a job. How many gallons of water are used?|Gallons = flow rate times run time|70*35|gal|0|2,105,2380|m
+A jetting truck carries a 1,500-gal tank and keeps 20 percent in reserve, and the jetter uses 60 gpm. How many minutes can it run before the reserve?|Minutes = usable tank volume divided by gpm|1500*0.80/60|min|1|25.0,2.0,1200.0|h
+A pump fills a 90-gal container in 30 seconds. What is the pump flow in gpm?|gpm = gallons divided by seconds, times 60|90/30*60|gpm|0|3,5400,45|m
+A 4-in discharge hose (0.333 ft diameter) is 200 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*0.333*0.333*200*7.48|gal|1|17.4,40.7,975.9|h
+A combination truck weighs 20,000 lb empty and is loaded with 11,500 lb of water and gear. What is the gross vehicle weight?|Gross weight = empty weight plus the load|20000+11500|lb|0|8500,230000,31000|m
+A truck has a GVWR of 36,000 lb and currently grosses 31,500 lb. How much payload capacity remains?|Remaining payload = GVWR minus current gross weight|36000-31500|lb|0|67500,450,6750|m
+A pump is rated at 1,350 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?|cfs = gpm divided by 448.8|1350/448.8|cfs|2|605880,332,0.33|m
+A combination truck has a 2,000-gal debris tank filled to 70 percent. How many gallons of debris are in it?|Gallons = tank capacity times the fill fraction|2000*0.70|gal|0|2857,140,1960|e
+A piece of equipment runs 6.5 hours per day for 4 days on a project. How many equipment-hours are logged?|Equipment-hours = hours per day times number of days|6.5*4|equipment-hours|1|10.5,1.6,260.0|e
+A jetter runs until it has used 3,150 gallons at 70 gpm. For how many minutes did it run?|Minutes = gallons used divided by gpm|3150/70|min|0|220500,90,22|m
+A generator burns 9 gallons of fuel per hour and runs 8 hours during a bypass. How many gallons are used?|Gallons = burn rate times hours run|9*8|gal|0|1.1,36,17|e
+A cleaning setup runs three nozzles that each pass 45 gpm. What is the combined flow?|Combined flow = per-nozzle flow times the number of nozzles|3*45|gpm|0|15,48,405|e
+A CCTV reel holds 1,200 ft of cable and 835 ft is paid out into a line. How many feet remain on the reel?|Remaining = reel capacity minus cable paid out|1200-835|ft|0|2035,730,1365|e
+
+@Administration|CWEACSM|Labor, cost, budget and performance calculations
+A crew of 5 works 8 hours each on a repair. How many labor-hours are recorded?|Labor-hours = number of workers times hours worked|5*8|labor-hours|0|13,2,80|e
+A 4-person crew works 7 hours at a labor rate of $46 per hour per person. What is the labor cost?|Cost = workers times hours times hourly rate|4*7*46|dollars|0|322,184,2576|m
+A program has a $120,000 annual budget and has spent $87,350. How much remains?|Remaining = total budget minus amount spent|120000-87350|dollars|0|207350,16325,32000|e
+A crew cleans 5,400 ft of sewer in 9 hours. What is the cleaning rate in feet per hour?|Rate = feet cleaned divided by hours worked|5400/9|ft/hr|0|48600,66,300|m
+A maintenance plan has 40 segments and 34 are complete. What percent is complete?|Percent = segments done divided by total, times 100|34/40*100|%|0|118,1,43|e
+A truck odometer reads 72,480 mi at the start and 72,603 mi at the end. At 8.5 mi per gallon, how many gallons were used?|Gallons = miles driven divided by miles per gallon|(72603-72480)/8.5|gal|2|1045,0.07,7.24|m
+A repair uses 300 ft of pipe priced at $14.75 per foot. What is the material cost?|Cost = feet of pipe times price per foot|300*14.75|dollars|2|20.33,314.75,2212.50|m
+A worker logs 6 overtime hours at an overtime rate of $69 per hour. What is the overtime pay?|Overtime pay = overtime hours times the overtime rate|6*69|dollars|0|75,828,460|m
+A stockroom starts with 800 couplings and uses 22 per week for 10 weeks. How many remain?|Remaining = starting count minus weekly use times weeks|800-22*10|couplings|0|1020,220,290|m
+A crew inspects 15 manholes in 6 hours. What is the average time per manhole?|Time per manhole = hours worked divided by manholes inspected|6/15|hr|2|2.50,90,0.04|m
+A service line handles 63 customer calls over 7 days. What is the average number per day?|Average = total calls divided by number of days|63/7|calls/day|0|441,18,7|e
+Four response times are 12, 18, 9, and 21 minutes. What is the average response time?|Average = sum of the times divided by four|(12+18+9+21)/4|min|1|60.0,13.0,3.8|m
+A crew logs 240 overtime hours in a year at $69 per hour. What is the total overtime cost?|Cost = overtime hours times the hourly overtime rate|240*69|dollars|0|3,309,8280|m
+A crew logs 1,400 productive hours out of 1,600 paid hours. What is the utilization percent?|Utilization = productive hours divided by paid hours, times 100|1400/1600*100|%|1|114.3,1.1,8.8|h
+
+@Math|CWEAHB|Conversions, geometry and process calculations
+A flow is 560 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?|MGD = gpm divided by 694.4|560/694.4|MGD|3|1.24,8.065,0.081|m
+A flow is reported as 1.2 MGD. Use 1 MGD = 694.4 gpm. What is the flow in gpm?|gpm = MGD times 694.4|1.2*694.4|gpm|1|578.7,0.002,83.3|m
+A channel carries 3.2 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?|gpm = cfs times 448.8|3.2*448.8|gpm|0|143,7,14362|m
+A pump moves 2,100 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?|cfs = gpm divided by 448.8|2100/448.8|cfs|2|942480,418,0.47|m
+A tank holds 120 cubic feet of water. Use 1 ft³ = 7.48 gal. How many gallons is that?|Gallons = cubic feet times 7.48|120*7.48|gal|1|16.0,8976.0,120.0|e
+A structure holds 1,500 gallons. Use 1 ft³ = 7.48 gal. What is the volume in cubic feet?|Cubic feet = gallons divided by 7.48|1500/7.48|ft³|2|11220,20.05,2005.35|m
+What is the area of a circle 4 ft in diameter? Use area = 0.785 × D².|Area = 0.785 times diameter squared|0.785*4*4|ft²|2|3.14,6.28,125.60|e
+What is the area of a rectangular basin that measures 24 ft by 10 ft?|Area = length times width|24*10|ft²|0|68,34,2400|e
+A rectangular tank is 12 ft long, 5 ft wide, and 4 ft deep. What is its volume?|Volume = length times width times depth|12*5*4|ft³|0|21,60,2400|e
+A rectangular tank is 12 ft long, 5 ft wide, and 4 ft deep. Use 1 ft³ = 7.48 gal. How many gallons?|Gallons = length times width times depth times 7.48|12*5*4*7.48|gal|0|240,21,17952|m
+Flow covers 720 ft in 240 seconds. What is the velocity in ft/s?|Velocity = distance divided by time|720/240|ft/s|1|0.3,172800,1.5|e
+A channel has a flow area of 0.6 ft² and a velocity of 3.5 ft/s. What is the flow in cfs?|Flow = area times velocity|0.6*3.5|cfs|1|0.17,5.83,0.6|e
+A pipe drops 3.0 ft over 600 ft. What is the slope as a percent?|Slope percent = drop divided by length, times 100|3.0/600*100|%|2|0.05,5.00,0.25|m
+Invert A is 102.40 ft and invert B is 100.75 ft. What is the drop between them?|Drop = upstream invert minus downstream invert|102.40-100.75|ft|2|203.15,0.83,3.30|e
+Of 160 manholes, 48 were inspected this quarter. What percent were inspected?|Percent = inspected divided by total, times 100|48/160*100|%|0|333,3,70|e
+Four daily counts are 20, 30, 25, and 25 service calls. What is the average per day?|Average = sum of the counts divided by four|(20+30+25+25)/4|calls/day|0|100,24,6|e
+A plant receives 216,000 gpd. Use 1,440 min/day. What is the flow in gpm?|gpm = gallons per day divided by 1,440|216000/1440|gpm|0|15,2880,1|e
+A job takes 210 minutes. How many hours is that?|Hours = minutes divided by 60|210/60|hr|2|12600,0.29,2.10|e
+A trench is 8.25 ft deep. How many inches is that? Use 12 in per foot.|Inches = feet times 12|8.25*12|in|0|0.69,20,99000|e
+A structure holds 2,000 gallons of water. Use 8.34 lb per gallon. What is the weight of the water?|Weight = gallons times 8.34 lb per gallon|2000*8.34|lb|0|240,2008,167000|m
+A dose of 12 mg/L is applied to 1.2 MGD. Use lb = MGD × 8.34 × mg/L. What is the dose in lb per day?|Pounds per day = MGD times 8.34 times the dose in mg/L|1.2*8.34*12|lb/day|1|10.0,1441.2,14.4|h
+A truck grosses 31,500 lb against a GVWR of 36,000 lb. What percent of the rating is in use?|Percent = gross weight divided by GVWR, times 100|31500/36000*100|%|1|114.3,1.1,8.8|m
+A cylindrical structure is 3 ft in diameter and 12 ft deep. Use volume = 0.785 × D² × H. What is the volume in cubic feet?|Volume = 0.785 times diameter squared times depth|0.785*3*3*12|ft³|1|9.4,28.3,847.8|m
+A cylindrical structure 3 ft in diameter and 12 ft deep is full. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. How many gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*3*3*12*7.48|gal|0|85,254,4752|m
+A main's flow rose from 300 gpm to 390 gpm. What is the percent increase?|Percent increase = change divided by original, times 100|(390-300)/300*100|%|0|130,23,460|m
+A column of water stands 50 ft high. Use 1 ft of head = 0.433 psi. What is the pressure at the bottom?|Pressure = head in feet times 0.433|50*0.433|psi|2|115.47,2.17,25.00|h
+A gauge reads 30 psi at a low point. Use 1 ft of head = 0.433 psi. What head in feet does that represent?|Head = pressure divided by 0.433|30/0.433|ft|1|13.0,6.9,0.1|h
+A tank holds 1,200 gallons and is emptied at 50 gpm. How many minutes to empty it?|Minutes = volume divided by the pumping rate|1200/50|min|0|60000,12,2|e
+A lift station pumps a steady 220 gpm. Use 1,440 min/day. How many gallons does it move in a day?|Gallons per day = gpm times 1,440|220*1440|gpd|0|13200,3520,660|m
+A segment is 2,640 ft long and manholes sit about 330 ft apart. About how many pipe sections lie between the end manholes?|Sections = segment length divided by spacing|2640/330|sections|0|8712000,1,4|m
+
+# ==== +75 calculation items (bank-500 expansion). Grade 3: capacity, complex spill, cost/budget, conversions. Distractors regenerated. ====
+@Operations and maintenance|CWEAHB|Slope, flow, capacity and complex spill calculations
+A main carries a peak flow of 1.8 MGD against a rated capacity of 2.4 MGD. What percent of capacity is used at peak?|Percent = peak flow divided by capacity, times 100|1.8/2.4*100|%|0|150,38,750|m
+A 15-in sewer (1.25 ft diameter) flows full at 2.8 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*1.25*1.25*2.8*448.8|gpm|0|3083,771,15413|h
+A 21-in sewer (1.75 ft diameter) flows full at 3.2 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*1.75*1.75*3.2*448.8|gpm|0|6905,1726,34526|h
+Upstream invert is 318.40 ft and downstream invert is 315.70 ft over a 540-ft run. What is the slope as a percent?|Slope percent = invert drop divided by length, times 100|(318.40-315.70)/540*100|%|2|1,0.25,5|h
+A sewer must be laid at a 0.40 percent slope over 820 ft. What is the required drop in elevation?|Drop = slope as a decimal times length|0.0040*820|ft|2|6.56,1.64,32.8|m
+A spill is estimated from a manhole overflowing at about 35 gpm for 1 hour 20 minutes before control. What is the estimated volume?|Volume = flow rate times the total minutes it ran|35*80|gal|0|5600,1400,28000|m
+A spill pools in two connected rectangles: 30 ft by 15 ft and 20 ft by 10 ft, both 0.2 ft deep. Use 1 cubic ft = 7.48 gal. What is the total volume?|Volume = combined footprint area times depth times 7.48|(30*15+20*10)*0.2*7.48|gal|0|1945,486,9724|h
+A basin's dry-weather flow is 0.9 MGD and wet-weather peak is 2.7 MGD. What is the peaking factor?|Peaking factor = wet-weather peak divided by dry-weather flow|2.7/0.9|ratio|1|6,1.5,30|m
+A wet well 8 ft in diameter rises 1.5 ft in 5 minutes with pumps off. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. What is the inflow in gpm?|Inflow = volume gained divided by time|0.785*8*8*1.5*7.48/5|gpm|0|225,56,1127|h
+A pump must empty 9,000 gallons of stored volume at 300 gpm. How many minutes does the drawdown take?|Minutes = volume divided by the pump rate|9000/300|min|0|60,15,300|m
+Flow of 2.0 cfs enters a 24-in mainline (area 3.14 ft squared). What is the velocity?|Velocity = flow divided by area|2.0/3.14|ft/s|2|1.27,0.32,6.37|m
+A 12-in sewer at 0.5 percent slope is estimated to carry 1.3 cfs. Convert that flow to gpm using 1 cfs = 448.8 gpm.|gpm = cfs times 448.8|1.3*448.8|gpm|0|1167,292,5834|m
+A segment is surcharged for 90 minutes, overflowing at an average 18 gpm. What is the spill volume?|Volume = average flow rate times the minutes|18*90|gal|0|3240,810,16200|m
+A 36-in interceptor (3.0 ft diameter) flows full at 2.5 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in cfs = area times velocity, then convert to gpm|0.785*3.0*3.0*2.5*448.8|gpm|0|15854,3963,79269|h
+A station pumps 450 gpm. Convert that to million gallons per day using 1,440 min/day and 1,000,000 gal/MG.|MGD = gpm times 1,440 divided by 1,000,000|450*1440/1000000|MGD|3|1.296,0.324,6.48|m
+Inflow during a storm is 1,250 gpm and the pumps move 900 gpm. At what net rate does the wet well fill?|Net fill rate = inflow minus pumping rate|1250-900|gpm|0|700,175,3500|m
+A 10,000-gallon wet well fills at a net 350 gpm during a power outage. How many minutes until it is full from empty?|Minutes = volume divided by the net fill rate|10000/350|min|1|57.1,14.3,285.7|h
+A sewer reach is 2,900 ft long on a 0.003 ft/ft slope. What is the total fall over the reach?|Fall = slope times length|2900*0.003|ft|1|17.4,4.4,87|m
+Peak flow is 3,200 gpm and the firm pumping capacity is 2,800 gpm. By what percent does peak exceed firm capacity?|Percent over = (peak minus capacity) divided by capacity, times 100|(3200-2800)/2800*100|%|1|28.6,7.1,142.9|h
+A spill of 2,400 gallons is recovered at 60 gpm by a vacuum truck. How many minutes does recovery take?|Minutes = volume divided by the recovery rate|2400/60|min|0|80,20,400|m
+A 48-in trunk (4.0 ft diameter) runs 1,000 ft. Use volume = 0.785 x D squared x length and 1 cubic ft = 7.48 gal. How many gallons when full?|Gallons = 0.785 times diameter squared times length times 7.48|0.785*4.0*4.0*1000*7.48|gal|0|187898,46974,939488|h
+Flow travels 6,000 ft at an average velocity of 2.4 ft/s. How many minutes does the travel take?|Minutes = length divided by velocity, divided by 60|6000/2.4/60|min|1|83.3,20.8,416.7|m
+A basin averages 1,080,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?|gpm = gallons per day divided by 1,440|1080000/1440|gpm|0|1500,375,7500|m
+Three storm events spill an estimated 1,500, 2,200, and 800 gallons. What is the total estimated spill volume?|Total = the three spill volumes added together|1500+2200+800|gal|0|9000,2250,45000|e
+A main's capacity is 1.6 MGD and projected flow in ten years is 2.0 MGD. By how much must capacity grow, in MGD?|Capacity increase = projected flow minus current capacity|2.0-1.6|MGD|1|0.8,0.2,4|m
+A wet well holds 12 ft of water in a 6-ft diameter structure. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. How many gallons?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*6*6*12*7.48|gal|0|5073,1268,25366|m
+A pump runs 14 hours in a day at 280 gpm. How many gallons does it move that day?|Gallons = flow rate times minutes run|280*14*60|gal|0|470400,117600,2352000|m
+An overflow is estimated at 650 gallons and the response log shows it ran 26 minutes. What was the average overflow rate?|Average rate = volume divided by the minutes it ran|650/26|gpm|0|50,13,250|m
+A sewer drops 7.5 ft over 2,500 ft. What is the slope as a percent?|Slope percent = fall divided by length, times 100|7.5/2500*100|%|2|0.6,0.15,3|m
+A 30-in interceptor (2.5 ft diameter, area 4.91 ft squared) carries 10.0 cfs. What is the velocity?|Velocity = flow divided by area|10.0/4.91|ft/s|2|4.07,1.02,20.37|m
+
+@Tools and equipment|CWEAHB|Equipment, trucks and GVWR calculations
+A truck has a tare weight of 12,400 lb and a GVWR of 19,500 lb. What payload can it carry before overload?|Payload = gross rating minus the tare weight|19500-12400|lb|0|14200,3550,71000|m
+A combination truck tank holds 1,200 gallons and the jetter draws 80 gpm. How many minutes of jetting does a full tank allow?|Minutes = tank volume divided by the draw rate|1200/80|min|0|30,8,150|m
+A vacuum truck's debris body holds 12 cubic yards and fills at 3 cubic yards per hour. How many hours to fill it?|Hours = capacity divided by the fill rate|12/3|hr|0|8,2,40|m
+A tandem axle is rated 34,000 lb and now carries 28,500 lb. How much more load can it take?|Remaining capacity = axle rating minus the current load|34000-28500|lb|0|11000,2750,55000|m
+A pump fills a 55-gallon drum in 15 seconds. What is the flow in gpm?|gpm = gallons divided by seconds, times 60|55/15*60|gpm|0|440,110,2200|m
+A generator uses 2.4 gallons per hour and runs 10 hours on a bypass job. How many gallons are used?|Gallons = burn rate times the hours run|2.4*10|gal|1|48,12,240|m
+A jetter runs 85 gpm for 18 minutes. How many gallons of water does it use?|Gallons = flow rate times the run time|85*18|gal|0|3060,765,15300|m
+A trailer weighs 4,200 lb empty and carries 3,600 lb of equipment. What is its loaded weight?|Loaded weight = empty weight plus equipment weight|4200+3600|lb|0|15600,3900,78000|e
+A crew loads 4 pumps weighing 520 lb each. What total weight do they add?|Total = weight per pump times the number of pumps|4*520|lb|0|4160,1040,20800|e
+A truck's GVWR is 26,000 lb and the loaded weight is 23,400 lb. How much reserve capacity remains?|Reserve = gross rating minus the loaded weight|26000-23400|lb|0|5200,1300,26000|m
+A CCTV crawler battery lasts 6 hours and a survey averages 1.5 hours per segment. How many segments can it cover per charge?|Segments = battery hours divided by hours per segment|6/1.5|segments|0|8,2,40|m
+A vacuum truck offloads 8 cubic yards in 20 minutes. What is the offload rate in cubic yards per minute?|Rate = cubic yards divided by minutes|8/20|cu yd/min|2|0.8,0.2,4|m
+
+@Administration|CWEACSM|Labor, cost, budget and performance calculations
+A crew of 4 works 7 hours at a labor rate of 46 dollars per hour. What is the total labor cost?|Cost = crew size times hours times the hourly rate|4*7*46|dollars|0|2576,644,12880|m
+A repair uses 1,900 dollars in materials and 2,600 dollars in labor. What is the total job cost?|Total cost = material cost plus labor cost|1900+2600|dollars|0|9000,2250,45000|e
+A crew jets 5,400 ft in 6 hours. What is the production rate in feet per hour?|Rate = feet cleaned divided by hours worked|5400/6|ft/hr|0|1800,450,9000|m
+A contractor bids 110 dollars per foot to line 240 ft of sewer. What is the total lining cost?|Cost = cost per foot times the feet lined|110*240|dollars|0|52800,13200,264000|m
+A program budget is 480,000 dollars and labor is 60 percent of it. How many dollars are budgeted for labor?|Labor budget = total budget times 0.60|480000*0.60|dollars|0|576000,144000,2880000|m
+A crew works 12 hours including 4 hours of overtime at 1.5 times a base rate of 44 dollars. What is the total pay?|Pay = base hours times rate plus overtime hours times 1.5 times rate|8*44+4*1.5*44|dollars|0|1232,308,6160|h
+A month logs 960 labor-hours and clears 240 blockages. What is the average labor-hours per blockage?|Labor-hours per blockage = total labor-hours divided by blockages|960/240|labor-hours|1|8,2,40|m
+A crew's target is 2,500 ft per shift and they clean 2,150 ft. What percent of target did they reach?|Percent of target = feet cleaned divided by target, times 100|2150/2500*100|%|0|172,43,860|m
+The program handled 420 service calls and 63 were after-hours. What percent were after-hours calls?|Percent = after-hours calls divided by total calls, times 100|63/420*100|%|0|30,8,150|m
+A CCTV program must inspect 90,000 ft in a year with crews that average 1,500 ft per day. How many crew-days are needed?|Crew-days = total footage divided by daily footage|90000/1500|crew-days|0|120,30,600|m
+A budget line of 75,000 dollars has 48,000 dollars spent. What percent of the line remains?|Percent remaining = (budget minus spent) divided by budget, times 100|(75000-48000)/75000*100|%|0|72,18,360|h
+A rehabilitation project costs 320,000 dollars and extends asset life by 40 years. What is the annualized cost?|Annualized cost = project cost divided by the years of life added|320000/40|dollars/yr|0|16000,4000,80000|m
+A crew completes 18 work orders in a 40-hour week. What is the average hours per work order?|Hours per work order = weekly hours divided by work orders|40/18|hr|1|4.4,1.1,22.2|m
+Overtime this quarter was 360 hours against 4,800 regular hours. What percent of regular hours was overtime?|Percent = overtime hours divided by regular hours, times 100|360/4800*100|%|1|15,3.8,75|m
+A fleet of 6 trucks each costs 18,000 dollars per year to operate. What is the annual fleet operating cost?|Cost = cost per truck times the number of trucks|6*18000|dollars|0|216000,54000,1080000|e
+
+@Math|CWEAHB|Conversions, geometry and process calculations
+Convert 1.2 cubic feet per second to million gallons per day. Use 1 cfs = 0.646 MGD.|MGD = cfs times 0.646|1.2*0.646|MGD|2|1.55,0.39,7.75|m
+Convert 3.5 MGD to gallons per minute. Use 1 MGD = 694.4 gpm.|gpm = MGD times 694.4|3.5*694.4|gpm|0|4861,1215,24304|m
+A circular pipe is 2.0 ft in diameter. What is its cross-sectional area? Use area = 0.785 x D squared.|Area = 0.785 times diameter squared|0.785*2.0*2.0|sq ft|2|6.28,1.57,31.4|m
+A trench is 4 ft wide, 120 ft long, and 6 ft deep. What is its volume in cubic feet?|Volume = width times length times depth|4*120*6|cu ft|0|5760,1440,28800|m
+Convert 2,800 cubic feet to gallons. Use 1 cubic ft = 7.48 gal.|Gallons = cubic feet times 7.48|2800*7.48|gal|0|41888,10472,209440|m
+Convert 15,000 gallons to cubic feet. Use 1 cubic ft = 7.48 gal.|Cubic feet = gallons divided by 7.48|15000/7.48|cu ft|0|4011,1003,20053|m
+Convert 5,280 feet to miles. Use 5,280 feet per mile.|Miles = feet divided by 5,280|5280/5280|mi|0|2,10,0|e
+A circular wet well is 7 ft in diameter. What is its floor area? Use area = 0.785 x D squared.|Area = 0.785 times diameter squared|0.785*7*7|sq ft|2|76.93,19.23,384.65|m
+Convert 54 inches to feet. Use 12 inches per foot.|Feet = inches divided by 12|54/12|ft|1|9,2.3,45|e
+A rectangular tank is 10 ft by 8 ft by 6 ft. What is its volume in cubic feet?|Volume = length times width times height|10*8*6|cu ft|0|960,240,4800|m
+Convert 900 gpm to million gallons per day. Use 1,440 min/day and 1,000,000 gal/MG.|MGD = gpm times 1,440 divided by 1,000,000|900*1440/1000000|MGD|3|2.592,0.648,12.96|m
+A pipe 1.25 ft in diameter has what cross-sectional area? Use area = 0.785 x D squared.|Area = 0.785 times diameter squared|0.785*1.25*1.25|sq ft|3|2.453,0.613,12.266|m
+Convert 7 ft 3 in to decimal feet. Use 12 inches per foot.|Decimal feet = feet plus inches divided by 12|7+3/12|ft|2|14.5,3.63,72.5|e
+A chemical dose of 0.5 mg/L is applied to 2.0 MGD. Use 8.34 to find pounds per day.|Pounds per day = dose times flow in MGD times 8.34|0.5*2.0*8.34|lb/day|2|16.68,4.17,83.4|h
+A spill footprint is a circle 20 ft in diameter at 0.3 ft deep. Use area = 0.785 x D squared and 1 cubic ft = 7.48 gal. What is the volume?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*20*20*0.3*7.48|gal|0|1409,352,7046|h
+Convert 0.75 MGD to cubic feet per second. Use 1 cfs = 0.646 MGD.|cfs = MGD divided by 0.646|0.75/0.646|cfs|2|2.32,0.58,11.61|m
+A manhole barrel 4 ft in diameter is 18 ft deep. Use volume = 0.785 x D squared x depth and 1 cubic ft = 7.48 gal. How many gallons to fill it?|Gallons = 0.785 times diameter squared times depth times 7.48|0.785*4*4*18*7.48|gal|0|3382,846,16911|m
+Convert 3 cubic yards to cubic feet. Use 27 cubic feet per cubic yard.|Cubic feet = cubic yards times 27|3*27|cu ft|0|162,41,810|e

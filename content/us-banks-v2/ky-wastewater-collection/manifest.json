@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ky-wastewater-collection",
+  "state": "KY",
+  "stream": "wastewater-collection",
+  "label": "Kentucky Wastewater Collection System Operator, Classes I-IV (practice bank)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Kentucky wastewater collection system operator exams (Classes I-IV), built on the 401 KAR Chapter 11 framework plus general collection-system operation and maintenance. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "4c957d5ef1e6827b8e0588850caf86fcb64fc595a3ac74b6fb4aa9842b429183",
+  "modules": {
+    "Kentucky collection operator certification rules": 33,
+    "Collection system components and pipe materials": 51,
+    "Gravity sewers, slope and flow": 65,
+    "Manholes and appurtenances": 31,
+    "Lift stations and pumps": 77,
+    "Force mains": 40,
+    "Cleaning and maintenance": 42,
+    "Inspection, CCTV and condition assessment": 34,
+    "Infiltration and inflow": 36,
+    "Odor, corrosion and hydrogen sulfide control": 33,
+    "Safety and confined space": 36,
+    "Regulations and records": 22
+  },
+  "difficulty": {
+    "easy": 121,
+    "medium": 334,
+    "hard": 45
+  },
+  "topics": {
+    "Kentucky collection operator certification rules": 33,
+    "Collection system components and pipe materials": 37,
+    "Gravity sewers, slope and flow": 31,
+    "Manholes and appurtenances": 24,
+    "Lift stations and pumps": 37,
+    "Force mains": 20,
+    "Cleaning and maintenance": 34,
+    "Inspection, CCTV and condition assessment": 27,
+    "Infiltration and inflow": 23,
+    "Odor, corrosion and hydrogen sulfide control": 26,
+    "Safety and confined space": 36,
+    "Regulations and records": 22,
+    "Collection system components and pipe materials calculations": 14,
+    "Gravity sewers, slope and flow calculations": 34,
+    "Manholes and appurtenances calculations": 7,
+    "Lift stations and pumps calculations": 40,
+    "Force mains calculations": 20,
+    "Cleaning and maintenance calculations": 8,
+    "Inspection, CCTV and condition assessment calculations": 7,
+    "Infiltration and inflow calculations": 13,
+    "Odor, corrosion and hydrogen sulfide control calculations": 7
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.3314285714285714,
+      "shortestRate": 0.11714285714285715,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

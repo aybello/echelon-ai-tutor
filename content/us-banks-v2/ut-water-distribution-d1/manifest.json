@@ -1,0 +1,84 @@
+{
+  "version": "2026-11-27-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ut-water-distribution-d1",
+  "state": "UT",
+  "stream": "water-distribution",
+  "label": "Utah Drinking Water Operator Certification: Water Distribution Grade I (D1)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Utah Drinking Water Operator Certification examination, Water Distribution Grade I (D1), in the six categories the Division of Drinking Water publishes. Original items in US units. Not an official DDW examination, study guide or blueprint. Contains no Utah rule-number, state-law, monitoring, reporting or compliance claims, and no site-specific, system-classification or emergency-response content.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "8fcb29454e3128a63e6257d92581575d31cdb9b37f6a89ed2cc2da22c4544186",
+  "modules": {
+    "Math": 74,
+    "Operation and maintenance": 110,
+    "Pumps": 66,
+    "Chemical feed": 74,
+    "Safety and security": 80,
+    "Rules": 96
+  },
+  "difficulty": {
+    "medium": 301,
+    "easy": 104,
+    "hard": 95
+  },
+  "topics": {
+    "Units and conversions": 20,
+    "Pipe area, velocity and flow": 20,
+    "Pressure and head": 19,
+    "Layout and components": 12,
+    "Main breaks, repairs and flushing": 18,
+    "Valves and isolation": 20,
+    "Hydrants and flushing": 24,
+    "Water quality in the distribution system": 20,
+    "Meters and water loss": 16,
+    "Centrifugal pumps and curves": 16,
+    "Motors and power": 16,
+    "Booster stations and pressure zones": 18,
+    "Pump maintenance and troubleshooting": 16,
+    "Disinfectants and residuals": 8,
+    "Feed rate and dose math": 16,
+    "Feeders and calibration": 18,
+    "Corrosion control": 16,
+    "pH and alkalinity": 16,
+    "Chemical hazards": 8,
+    "Confined spaces and trenches": 12,
+    "Cross-connections and backflow": 20,
+    "Physical and water security": 20,
+    "Pathogen exposure and hygiene": 20,
+    "Certification framework": 25,
+    "Distribution records": 25,
+    "R309-300 definitions and certificate types": 12,
+    "Grades, classification and qualifications": 10,
+    "CEUs and certificate renewal": 10,
+    "Suspension, revocation and exam conduct": 6,
+    "Federal Safe Drinking Water Act duties": 8,
+    "Tank volume and storage": 15
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.13428571428571429,
+      "shortestRate": 0.06,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

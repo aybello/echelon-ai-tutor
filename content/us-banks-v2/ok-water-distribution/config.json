@@ -1,0 +1,30 @@
+{
+  "id": "ok-water-distribution",
+  "bankKey": "ok-water-distribution",
+  "itemPrefix": "OK-WATER-DISTRIBUTION",
+  "version": "2026-12-10-v2",
+  "state": "OK",
+  "stream": "water-distribution",
+  "label": "Oklahoma Water Distribution Technician",
+  "purpose": "Practice questions for the Oklahoma Oklahoma Water Distribution Technician certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Oklahoma water distribution operators. Follows the OAC 252:710 framework (levels A-D). Module sizes are chosen for coverage (no published per-topic weights). Not affiliated with or endorsed by the state agency.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the Oklahoma Oklahoma Water Distribution Technician, in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.",
+  "sources": {
+    "OK710": [
+      "Oklahoma OAC Title 252 Chapter 710 (operator certification) and OK DEQ pages, read 2026-12-10",
+      "https://deq.ok.gov/water-quality-division/operator-certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Oklahoma OAC Title 252 Chapter 710 + general practice + federal SDWA; no published per-topic weights."
+}

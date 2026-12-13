@@ -1508,7 +1508,7 @@ export default function Admin() {
                         <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{row.email}</td>
                         <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{(row as any).phone ?? <span style={{ color: "#334155" }}>—</span>}</td>
                         <td style={{ padding: "12px 16px" }}>
-                          <span style={{ fontSize: 14, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD)}</span>
+                          <span style={{ fontSize: 14, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD, row.paymentCurrency)}</span>
                         </td>
                         <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
                       </tr>
@@ -1659,7 +1659,7 @@ export default function Admin() {
                             <td style={{ padding: "12px 16px" }}>
                               {row.type === "subscription"
                                 ? <span style={{ fontSize: 12, color: "#94A3B8" }}>Monthly</span>
-                                : <span style={{ fontSize: 13, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD)}</span>
+                                : <span style={{ fontSize: 13, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD, row.paymentCurrency)}</span>
                               }
                             </td>
                             <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>

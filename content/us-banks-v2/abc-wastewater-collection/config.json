@@ -1,0 +1,30 @@
+{
+  "id": "abc-wastewater-collection",
+  "bankKey": "abc-wastewater-collection",
+  "itemPrefix": "ABC-WASTEWATER-COLLECTION",
+  "version": "2026-12-10-v2",
+  "state": "US",
+  "stream": "wastewater-collection",
+  "label": "WPI/ABC Wastewater Collection Operator (multi-state reference)",
+  "purpose": "Practice questions for the WPI/ABC Wastewater Collection Operator (multi-state reference), aligned to the WPI/ABC Need-to-Know task domains and general operator practice. A multi-state reference bank for the states that administer the standardized WPI/ABC exam; it does not contain any specific state rules. Not an official WPI/ABC exam or answer key.",
+  "scope": "Multi-state reference practice bank aligned to WPI/ABC Need-to-Know task domains. State licensing rules are not included and must be confirmed per state. Not affiliated with or endorsed by Water Professionals International.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for the WPI/ABC Wastewater Collection Operator (multi-state reference), in US customary units, aligned to the WPI/ABC Need-to-Know task domains (read 2026-12-10). Multi-state reference content, not a production import and not state-specific.",
+  "sources": {
+    "ABCNTK": [
+      "Water Professionals International (WPI/ABC) Need-to-Know Criteria for the relevant program; general concepts",
+      "https://www.wpi-abc.org/"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "WPI/ABC Wastewater Collection Need-to-Know Criteria + general collection practice + federal CWA."
+}

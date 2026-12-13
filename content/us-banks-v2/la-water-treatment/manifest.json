@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "la-water-treatment",
+  "state": "LA",
+  "stream": "water-treatment",
+  "label": "Louisiana Water Treatment Operator (Class 1-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Louisiana Louisiana Water Treatment Operator (Class 1-4) certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "7dc05df350a7390e4eccd317732d802988b6182a6199b41d56e2505e23b9f069",
+  "modules": {
+    "Louisiana operator certification rules": 36,
+    "Source water and water quality": 41,
+    "Coagulation, flocculation and sedimentation": 61,
+    "Filtration": 63,
+    "Disinfection and CT": 69,
+    "Corrosion control, fluoridation and softening": 51,
+    "Iron, manganese and specialized treatment": 44,
+    "Chemical feed and process control": 54,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 24,
+    "Safety": 26
+  },
+  "difficulty": {
+    "easy": 118,
+    "medium": 318,
+    "hard": 64
+  },
+  "topics": {
+    "Louisiana operator certification rules": 36,
+    "Source water and water quality": 36,
+    "Coagulation, flocculation and sedimentation": 36,
+    "Filtration": 38,
+    "Disinfection and CT": 39,
+    "Corrosion control, fluoridation and softening": 31,
+    "Iron, manganese and specialized treatment": 29,
+    "Chemical feed and process control": 29,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 19,
+    "Safety": 26,
+    "Source water and water quality calculations": 5,
+    "Coagulation, flocculation and sedimentation calculations": 25,
+    "Filtration calculations": 25,
+    "Disinfection and CT calculations": 30,
+    "Corrosion control, fluoridation and softening calculations": 20,
+    "Iron, manganese and specialized treatment calculations": 15,
+    "Chemical feed and process control calculations": 25,
+    "Laboratory calculations": 5
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.27714285714285714,
+      "shortestRate": 0.16285714285714287,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

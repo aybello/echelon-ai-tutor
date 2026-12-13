@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-12-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ri-wastewater-treatment",
+  "state": "RI",
+  "stream": "wastewater-treatment",
+  "label": "Wastewater Treatment Facility Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Rhode Island Wastewater Treatment Facility Operator certification, organized by the state framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "7c54f5a0ff6da661d9b5624393b51b27e2da244dce8529219da24c7a659ae262",
+  "modules": {
+    "Rhode Island operator certification rules": 37,
+    "Preliminary and primary treatment": 54,
+    "Activated sludge": 81,
+    "Fixed-film: trickling filters and RBCs": 43,
+    "Lagoons and ponds": 38,
+    "Disinfection and dechlorination": 51,
+    "Nutrient removal": 34,
+    "Solids thickening, digestion and dewatering": 54,
+    "Monitoring, process control and NPDES": 42,
+    "Laboratory": 38,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 119,
+    "medium": 315,
+    "hard": 66
+  },
+  "topics": {
+    "Rhode Island operator certification rules": 37,
+    "Preliminary and primary treatment": 35,
+    "Activated sludge": 47,
+    "Fixed-film: trickling filters and RBCs": 28,
+    "Lagoons and ponds": 24,
+    "Disinfection and dechlorination": 32,
+    "Nutrient removal": 24,
+    "Solids thickening, digestion and dewatering": 35,
+    "Monitoring, process control and NPDES": 32,
+    "Laboratory": 28,
+    "Safety": 28,
+    "Preliminary and primary treatment calculations": 19,
+    "Activated sludge calculations": 34,
+    "Fixed-film: trickling filters and RBCs calculations": 15,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 19,
+    "Nutrient removal calculations": 10,
+    "Solids thickening, digestion and dewatering calculations": 19,
+    "Monitoring, process control and NPDES calculations": 10,
+    "Laboratory calculations": 10
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.3,
+      "shortestRate": 0.16285714285714287,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

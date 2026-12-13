@@ -1,3 +1,4 @@
+import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { checkoutOrigin, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
@@ -303,7 +304,7 @@ export const stripeRouter = router({
       if (!db) return { purchases: [], unlockedExamTypes: [] };
 
       const rows = await db
-        .select(purchaseReadColumns)
+        .select({ ...purchaseReadColumns, paymentCurrency: purchaseReadCurrency })
         .from(purchases)
         .where(eq(purchases.email, email));
 

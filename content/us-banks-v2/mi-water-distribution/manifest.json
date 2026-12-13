@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-10-v1-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mi-water-distribution",
+  "state": "MI",
+  "stream": "water-distribution",
+  "label": "Water Distribution Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Michigan Water Distribution Operator certification, organized by the EGLE framework plus general operator practice. Not an official EGLE exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "d86995753d9ed867e088f43f69bf90df8246715425aa982960e6337edb4f265b",
+  "modules": {
+    "Michigan drinking water operator certification rules": 38,
+    "Distribution system components and hydraulics": 61,
+    "Mains, pipe and installation": 69,
+    "Valves and hydrants": 40,
+    "Storage facilities": 62,
+    "Pumping and pressure": 72,
+    "Disinfection and water quality in distribution": 60,
+    "Backflow and cross-connection control": 35,
+    "Sampling, corrosion and regulations": 35,
+    "Safety": 28
+  },
+  "difficulty": {
+    "easy": 93,
+    "medium": 348,
+    "hard": 59
+  },
+  "topics": {
+    "Michigan drinking water operator certification rules": 38,
+    "Distribution system components and hydraulics": 42,
+    "Mains, pipe and installation": 38,
+    "Valves and hydrants": 34,
+    "Storage facilities": 31,
+    "Pumping and pressure": 34,
+    "Disinfection and water quality in distribution": 35,
+    "Backflow and cross-connection control": 35,
+    "Sampling, corrosion and regulations": 35,
+    "Safety": 28,
+    "Distribution system components and hydraulics calculations": 19,
+    "Mains, pipe and installation calculations": 31,
+    "Valves and hydrants calculations": 6,
+    "Storage facilities calculations": 31,
+    "Pumping and pressure calculations": 38,
+    "Disinfection and water quality in distribution calculations": 25
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.09428571428571429,
+      "shortestRate": 0.15714285714285714,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

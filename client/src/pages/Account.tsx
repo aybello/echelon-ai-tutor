@@ -745,7 +745,7 @@ export default function Account() {
                               <span style={{ fontSize: 12, color: "#334155", fontWeight: 600 }}>{meta?.label ?? p.productKey}</span>
                             </div>
                             <span style={{ fontSize: 11, color: "#94A3B8", whiteSpace: "nowrap" }}>{formatDate(p.createdAt)}</span>
-                            <span style={{ fontSize: 12, color: "#15803D", fontWeight: 700, whiteSpace: "nowrap" }}>{formatPurchaseAmount(p.productKey, p.amountCAD)}</span>
+                            <span style={{ fontSize: 12, color: "#15803D", fontWeight: 700, whiteSpace: "nowrap" }}>{formatPurchaseAmount(p.productKey, p.amountCAD, p.paymentCurrency)}</span>
                           </div>
                         );
                       })}

@@ -1,0 +1,67 @@
+{
+  "version": "2026-12-06-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-a",
+  "state": "TX",
+  "stream": "water-treatment-and-distribution",
+  "label": "Texas Public Water System Operator, Class A (practice bank; TCEQ blueprint verification pending)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Texas Class A public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class A depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class A need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "ab01775e002d3a007a843964b81fc0df63207ba67e6c069a5d7c54d1ee8e1990",
+  "modules": {
+    "Rules, licensing and records": 46,
+    "Safety and operator responsibilities": 58,
+    "Source water and general water quality": 52,
+    "Groundwater systems": 55,
+    "Surface water treatment": 72,
+    "Storage and distribution": 61,
+    "Disinfection": 76,
+    "Water utility math": 80
+  },
+  "difficulty": {
+    "easy": 60,
+    "medium": 330,
+    "hard": 110
+  },
+  "topics": {
+    "Rules, licensing and records (Class A depth)": 46,
+    "Safety and operator responsibilities (Class A depth)": 58,
+    "Source water and general water quality (Class A depth)": 52,
+    "Groundwater systems (Class A depth)": 45,
+    "Surface water treatment (Class A depth)": 52,
+    "Storage and distribution (Class A depth)": 45,
+    "Disinfection (Class A depth)": 52,
+    "Groundwater systems calculations (Class A)": 10,
+    "Surface water treatment calculations (Class A)": 20,
+    "Storage and distribution calculations (Class A)": 16,
+    "Disinfection calculations (Class A)": 24,
+    "Water utility math (Class A)": 80
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.17714285714285713,
+      "shortestRate": 0.12,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-10-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "nc-water-treatment",
+  "state": "NC",
+  "stream": "water-treatment",
+  "label": "Water Treatment Facility Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the North Carolina Water Treatment Facility Operator certification, organized by the NC certification framework (15A NCAC 18D) plus general operator practice. Not an official NC exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "bee2861715925b16c8d52bd666e4575d0c6947c172acc798d61746875e314922",
+  "modules": {
+    "North Carolina operator certification rules": 37,
+    "Source water and water quality": 42,
+    "Coagulation, flocculation and sedimentation": 62,
+    "Filtration": 63,
+    "Disinfection and CT": 69,
+    "Corrosion control, fluoridation and softening": 51,
+    "Iron, manganese and specialized treatment": 43,
+    "Chemical feed and process control": 53,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 25,
+    "Safety": 24
+  },
+  "difficulty": {
+    "easy": 117,
+    "medium": 320,
+    "hard": 63
+  },
+  "topics": {
+    "North Carolina operator certification rules": 37,
+    "Source water and water quality": 37,
+    "Coagulation, flocculation and sedimentation": 37,
+    "Filtration": 38,
+    "Disinfection and CT": 39,
+    "Corrosion control, fluoridation and softening": 31,
+    "Iron, manganese and specialized treatment": 28,
+    "Chemical feed and process control": 28,
+    "Monitoring, regulations and reporting": 31,
+    "Laboratory": 20,
+    "Safety": 24,
+    "Source water and water quality calculations": 5,
+    "Coagulation, flocculation and sedimentation calculations": 25,
+    "Filtration calculations": 25,
+    "Disinfection and CT calculations": 30,
+    "Corrosion control, fluoridation and softening calculations": 20,
+    "Iron, manganese and specialized treatment calculations": 15,
+    "Chemical feed and process control calculations": 25,
+    "Laboratory calculations": 5
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.14857142857142858,
+      "shortestRate": 0.2,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
