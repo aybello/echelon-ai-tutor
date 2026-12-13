@@ -1,4 +1,4 @@
-# California Wastewater Treatment Plant Operator, Grade IV (practice bank): 250-question review
+# California Wastewater Treatment Plant Operator, Grade IV (practice bank): 500-question review
 
 250 original practice questions (175 conceptual, 75 calculations) for the California wastewater treatment Grade IV operator exam, in US customary units, written from the SWRCB Grade IV examination-information sheet (read 2026-12-12) and federal Clean Water Act/40 CFR 133 secondary-treatment and water-reuse concepts. Difficulty is skewed toward advanced process-control, tertiary, and supervisory topics. This is a local content package, not a production import.
 
@@ -2279,202 +2279,2477 @@ As ORC you set performance goals for the operations team. Which goal is most mea
 
 Tying goals to compliance and stable process performance focuses the team on the plant's core mission.
 
-### 176: Activated sludge and process control calculations (medium)
+### 176: Safety practices and safety-program development (hard)
+
+As ORC you must prioritize hazards for a new safety program. Which method best ranks them objectively?
+
+- **A.** The order hazards happen to appear in a vendor catalog
+- **B.** A documented job hazard analysis of plant tasks
+- **C.** A copy of a nearby plant's unrelated hazard list
+- **D.** The personal opinion of the longest-tenured operator
+
+**Answer: B. A documented job hazard analysis of plant tasks**
+
+A job hazard analysis systematically identifies and ranks task hazards, giving an objective basis for controls.
+
+### 177: Safety practices and safety-program development (medium)
+
+A supervisor finds the plant relies on respirator cartridges past their change schedule. Why correct this?
+
+- **A.** Fresh cartridges reduce the breathing airflow too much
+- **B.** A longer schedule saves on the cartridge cost
+- **C.** Spent cartridges let contaminants break through
+- **D.** Cartridge life has no effect on protection here
+
+**Answer: C. Spent cartridges let contaminants break through**
+
+Cartridges have a limited service life; using them past change-out lets contaminants pass, so a schedule is enforced.
+
+### 178: Safety practices and safety-program development (medium)
+
+An operator questions why the plant drills chlorine emergencies when a leak is rare. What is the best response?
+
+- **A.** Drilling wastes time better spent on sampling tasks at the plant
+- **B.** Rare, high-consequence events need practiced response
+- **C.** A written plan alone handles any real release
+- **D.** Drills matter only for events that happen often
+
+**Answer: B. Rare, high-consequence events need practiced response**
+
+Low-frequency, high-severity events still demand practiced response, which drills provide for a chlorine release.
+
+### 179: Safety practices and safety-program development (hard)
+
+As ORC you evaluate contractor work in a plant confined space. What is your program responsibility?
+
+- **A.** Coordinate entry procedures and share hazard information
+- **B.** Assume the contractor handles all safety alone
+- **C.** Let the contractor skip the host's entry program at the plant
+- **D.** Provide no hazard information to outside crews
+
+**Answer: A. Coordinate entry procedures and share hazard information**
+
+The host must coordinate entry and exchange hazard information with contractors working in its confined spaces.
+
+### 180: Safety practices and safety-program development (hard)
+
+A plant's incident investigations keep blaming operator error without deeper review. Why change this?
+
+- **A.** Operator error is the single true cause here
+- **B.** Deeper review slows reporting with no benefit
+- **C.** Blaming the operator prevents every recurrence at the plant
+- **D.** Root causes often lie in systems, not just people
+
+**Answer: D. Root causes often lie in systems, not just people**
+
+Stopping at operator error misses system causes; root-cause analysis finds fixable underlying conditions.
+
+### 181: Safety practices and safety-program development (medium)
+
+An operator notes the SCBA units are never flow-tested. Why does a supervisor add scheduled testing?
+
+- **A.** To confirm the units will perform in an emergency
+- **B.** To raise the plant's monthly air usage
+- **C.** To shorten the operators' required training
+- **D.** Testing has no effect on emergency readiness at the plant
+
+**Answer: A. To confirm the units will perform in an emergency**
+
+Scheduled testing and maintenance confirm breathing apparatus will work when an emergency actually occurs.
+
+### 182: Safety practices and safety-program development (medium)
+
+As ORC, how should you treat a repeated unsafe shortcut that has not yet caused injury?
+
+- **A.** Reward the speed it adds to the task
+- **B.** Wait until it causes a recordable injury at the plant
+- **C.** Correct it promptly before an injury results
+- **D.** Accept it since no one has been hurt yet
+
+**Answer: C. Correct it promptly before an injury results**
+
+An unsafe practice is corrected before harm occurs; the absence of injury so far does not make it acceptable.
+
+### 183: Safety practices and safety-program development (medium)
+
+A supervisor builds a hazard-communication program. Which element is essential for operators?
+
+- **A.** A list of only the vendors' phone numbers
+- **B.** A single sign posted at the plant entrance
+- **C.** The purchasing records for past chemical orders at the plant
+- **D.** Access to safety data sheets and chemical labels
+
+**Answer: D. Access to safety data sheets and chemical labels**
+
+Hazard communication requires labeled containers and accessible safety data sheets so operators know the hazards.
+
+### 184: Safety practices and safety-program development (hard)
+
+An operator must enter a digester for cleaning. Beyond atmospheric testing, what control is essential?
+
+- **A.** Entry alone to finish the job faster
+- **B.** Continuous ventilation and monitoring during entry
+- **C.** Reliance on the odor to detect any gas
+- **D.** A one-time test taken hours before entry at the plant
+
+**Answer: B. Continuous ventilation and monitoring during entry**
+
+Prolonged entries require continuous ventilation and monitoring, since conditions can change during the work.
+
+### 185: Safety practices and safety-program development (medium)
+
+A safety committee wants to cut slip-and-fall injuries on wet process decks. What control is most effective?
+
+- **A.** Post additional be-careful reminder signs only at the plant
+- **B.** Ask operators to simply walk more slowly
+- **C.** Improve drainage and add slip-resistant surfaces
+- **D.** Schedule deck work for after dark each day
+
+**Answer: C. Improve drainage and add slip-resistant surfaces**
+
+Engineering out the hazard with drainage and slip-resistant surfaces beats relying on warnings or behavior alone.
+
+### 186: Safety practices and safety-program development (hard)
+
+As ORC you review a lockout for a chemical feed system with pressurized lines. What must the procedure include?
+
+- **A.** Relieving and verifying zero pressure before work
+- **B.** Trusting the pump is off without verifying at the plant
+- **C.** Leaving the lines pressurized to save time
+- **D.** Only switching off the feed pump motor
+
+**Answer: A. Relieving and verifying zero pressure before work**
+
+Isolating electrical energy is not enough; stored pressure must be relieved and verified before opening the system.
+
+### 187: Safety practices and safety-program development (medium)
+
+A new chemical is added to the plant. What should the supervisor update first for safety?
+
+- **A.** The effluent discharge monitoring schedule
+- **B.** The hazard-communication and storage compatibility plan
+- **C.** The office computer maintenance records
+- **D.** The plant's annual operating budget totals at the plant
+
+**Answer: B. The hazard-communication and storage compatibility plan**
+
+A new chemical requires updating hazard communication and checking storage compatibility before it is used.
+
+### 188: Safety practices and safety-program development (medium)
+
+An operator reports eye irritation from a chemical mist during transfers. What control fits the hierarchy best?
+
+- **A.** Rotating more operators through the task
+- **B.** Telling the operator to hold their breath
+- **C.** Issuing only safety glasses and continuing at the plant
+- **D.** Engineering controls to contain the mist at the source
+
+**Answer: D. Engineering controls to contain the mist at the source**
+
+Containing the mist at the source ranks above personal protection, which only limits exposure after release.
+
+### 189: Safety practices and safety-program development (medium)
+
+As ORC you set a policy for working alone. Which task should never be done solo?
+
+- **A.** Reading a gauge on a ground-level panel
+- **B.** Recording a routine daily flow value
+- **C.** Permit-required confined-space entry
+- **D.** Filing the monthly compliance paperwork
+
+**Answer: C. Permit-required confined-space entry**
+
+Confined-space entry requires an attendant and cannot be performed alone under a sound safety program.
+
+### 190: Safety practices and safety-program development (hard)
+
+A supervisor must verify safety training is effective, not just attended. What approach helps?
+
+- **A.** Counting only the hours each operator sat in class
+- **B.** Competency checks and observed field performance
+- **C.** Collecting sign-in sheets with no follow-up
+- **D.** Assuming attendance equals full competence
+
+**Answer: B. Competency checks and observed field performance**
+
+Verifying competency through checks and field observation confirms training actually produced the needed skills.
+
+### 191: Safety practices and safety-program development (medium)
+
+An operator finds a guard removed from a belt filter press and left off. As ORC, what is the best response?
+
+- **A.** Accept it since the operator is careful at the plant
+- **B.** Note it for the next quarterly review
+- **C.** Run it guard-off until the shift ends
+- **D.** Stop the equipment, restore the guard, and retrain
+
+**Answer: D. Stop the equipment, restore the guard, and retrain**
+
+An exposed moving-parts hazard is corrected immediately by restoring the guard and reinforcing the requirement.
+
+### 192: Sampling and wastewater analysis (hard)
+
+As ORC you design QA for a new metals limit. Which control confirms the method recovers the analyte?
+
+- **A.** Matrix spike recovery within acceptance limits
+- **B.** Reporting results without any blanks
+- **C.** Using the oldest reagents on hand first
+- **D.** Counting only the number of samples run at the plant
+
+**Answer: A. Matrix spike recovery within acceptance limits**
+
+Matrix spikes check analyte recovery in the sample matrix, confirming the method performs on real samples.
+
+### 193: Sampling and wastewater analysis (hard)
+
+A lab's BOD seed blank uses too little oxygen over five days. How does this bias seeded BOD results?
+
+- **A.** It has no effect on the reported BOD
+- **B.** It can distort the seed correction applied
+- **C.** It raises the dissolved oxygen of the dilution
+- **D.** It changes only the sample pH reading
+
+**Answer: B. It can distort the seed correction applied**
+
+The seed correction depends on the blank's uptake; an abnormal blank distorts the seeded BOD that is reported.
+
+### 194: Sampling and wastewater analysis (medium)
+
+An operator must verify a secondary clarifier's true removal. Why sample both the clarifier inlet and outlet?
+
+- **A.** Only the outlet value defines the removal
+- **B.** The inlet and outlet read one shared value
+- **C.** A single grab anywhere represents the unit
+- **D.** Removal is the difference across that unit
+
+**Answer: D. Removal is the difference across that unit**
+
+True removal across a unit requires representative inlet and outlet data to compute the concentration difference.
+
+### 195: Sampling and wastewater analysis (medium)
+
+A continuous turbidity meter on the effluent drifts upward over a week with stable process. What should the operator suspect first?
+
+- **A.** Fouling or calibration drift on the sensor
+- **B.** A drop in the influent flow overnight
+- **C.** An error in the digester gas meter
+- **D.** A real sudden failure of the whole process
+
+**Answer: A. Fouling or calibration drift on the sensor**
+
+Gradual drift with a stable process usually means sensor fouling or calibration, which is checked and corrected.
+
+### 196: Sampling and wastewater analysis (medium)
+
+Why does an ORC require duplicate analyses on key compliance parameters?
+
+- **A.** To cut the total number of samples taken
+- **B.** To replace the instrument calibration step
+- **C.** To quantify the precision of the result
+- **D.** To raise the reported effluent quality
+
+**Answer: C. To quantify the precision of the result**
+
+Running duplicates measures analytical precision, supporting confidence in reported compliance values.
+
+### 197: Sampling and wastewater analysis (medium)
+
+An operator collects grab samples for a parameter that varies sharply through the day. Why may this misrepresent the discharge?
+
+- **A.** A grab needs a much larger sample volume
+- **B.** A grab overstates the daily true load
+- **C.** A grab misses the time-varying concentration
+- **D.** A grab is harder to collect than a composite
+
+**Answer: C. A grab misses the time-varying concentration**
+
+For time-varying parameters, a single grab can miss peaks and troughs that a composite would capture.
+
+### 198: Sampling and wastewater analysis (medium)
+
+A plant adds a chlorine residual analyzer for control. Why still run periodic bench checks?
+
+- **A.** To replace the need for any contact time
+- **B.** To raise the measured residual value
+- **C.** To shorten the laboratory's workload only at the plant
+- **D.** To verify the online analyzer against a reference
+
+**Answer: D. To verify the online analyzer against a reference**
+
+Periodic reference checks confirm the online analyzer stays accurate, catching drift before it affects control.
+
+### 199: Sampling and wastewater analysis (hard)
+
+An operator sees nitrite climbing in a profile while nitrate lags. What analytical conclusion fits?
+
+- **A.** Nitrification is fully complete and healthy
+- **B.** Nitrification is incomplete at the second step
+- **C.** The ammonia test must be misreading badly
+- **D.** Denitrification is dominating the process now at the plant
+
+**Answer: B. Nitrification is incomplete at the second step**
+
+Nitrite accumulation with low nitrate indicates the nitrite-to-nitrate step is lagging or inhibited.
+
+### 200: Sampling and wastewater analysis (medium)
+
+Why does an ORC document sampling conditions like flow and weather with the data?
+
+- **A.** They help interpret anomalies during review
+- **B.** They can replace the chain-of-custody form
+- **C.** They determine the laboratory's test order
+- **D.** They set the required chlorine dose that day
+
+**Answer: A. They help interpret anomalies during review**
+
+Field condition notes help explain unusual results when the data are later reviewed for compliance.
+
+### 201: Sampling and wastewater analysis (hard)
+
+A composite sampler's intake clogs intermittently at high solids. How does an operator confirm the bias?
+
+- **A.** Assume the composite reads correctly here
+- **B.** Compare composite results with careful grabs
+- **C.** Stop sampling solids for the rest of the month
+- **D.** Report the permit limit in place of data
+
+**Answer: B. Compare composite results with careful grabs**
+
+Paired grabs under known conditions reveal whether the composite intake is under-representing solids.
+
+### 202: Sampling and wastewater analysis (hard)
+
+An operator measures OUR to gauge biomass activity. A very low OUR with poor removal suggests what?
+
+- **A.** A chlorine contact tank that is too long
+- **B.** Too much grit entering the aeration basin
+- **C.** A healthy, vigorously respiring biomass
+- **D.** Possible toxicity or an inactive biomass
+
+**Answer: D. Possible toxicity or an inactive biomass**
+
+A low oxygen uptake rate with poor treatment can indicate toxic inhibition or a stressed, inactive biomass.
+
+### 203: Sampling and wastewater analysis (medium)
+
+Why does an ORC set holding-time controls for nutrient samples?
+
+- **A.** Analytes change if analysis is delayed too long
+- **B.** It raises the sample's dissolved oxygen
+- **C.** It determines the sampling location to use
+- **D.** Holding time sets the required sample volume at the plant
+
+**Answer: A. Analytes change if analysis is delayed too long**
+
+Nutrient species can transform over time, so samples must be analyzed within holding time for valid results.
+
+### 204: Sampling and wastewater analysis (medium)
+
+A settleability test shows slow settling with a bulking, voluminous sludge. What analytical index captures this?
+
+- **A.** A low mean cell residence time
+- **B.** A high dissolved oxygen value
+- **C.** A high sludge volume index
+- **D.** A low influent BOD load
+
+**Answer: C. A high sludge volume index**
+
+Slow-settling, voluminous sludge yields a high SVI, flagging settling problems often tied to filaments.
+
+### 205: Sampling and wastewater analysis (medium)
+
+An operator finds the DO probe reads high against a fresh calibration standard. How should readings be treated until fixed?
+
+- **A.** As reading below the actual true value
+- **B.** As valid because the probe still responds at the plant
+- **C.** As suspect until the probe is recalibrated
+- **D.** As a substitute for the BOD analysis
+
+**Answer: C. As suspect until the probe is recalibrated**
+
+A probe failing a calibration check gives suspect data until it is recalibrated and verified.
+
+### 206: Sampling and wastewater analysis (hard)
+
+Why does a plant analyze both total and soluble BOD on a troubled secondary effluent?
+
+- **A.** To separate particulate carryover from dissolved BOD
+- **B.** To raise the reported effluent BOD value at the plant
+- **C.** To measure the grit chamber velocity
+- **D.** To set the digester feed schedule
+
+**Answer: A. To separate particulate carryover from dissolved BOD**
+
+Comparing total and soluble BOD shows whether high effluent BOD is from solids carryover or dissolved material.
+
+### 207: Sampling and wastewater analysis (medium)
+
+An operator reviews a month of data and finds one impossible negative result. What is the best action?
+
+- **A.** Average it with the valid results anyway
+- **B.** Investigate it as a likely error and document it
+- **C.** Replace it with zero and move on quietly
+- **D.** Report the negative value without any review at the plant
+
+**Answer: B. Investigate it as a likely error and document it**
+
+An impossible value signals an error to investigate and document, not to report or silently adjust.
+
+### 208: Preliminary primary and secondary treatment (hard)
+
+A secondary clarifier shows a thickening failure with solids overrunning the weir at peak flow. What state does this describe?
+
+- **A.** The clarifier is hydraulically underloaded
+- **B.** The return sludge rate is far too high only at the plant
+- **C.** The grit chamber velocity is far too low
+- **D.** The clarifier solids loading exceeds its capacity
+
+**Answer: D. The clarifier solids loading exceeds its capacity**
+
+When solids loading exceeds the clarifier's thickening capacity, the blanket rises and solids escape over the weir.
+
+### 209: Preliminary primary and secondary treatment (hard)
+
+An operator must keep secondary treatment stable while taking an aeration train offline. What is the best approach?
+
+- **A.** Bypass the secondary process during the work
+- **B.** Shut the plant inlet until the train returns at the plant
+- **C.** Rebalance flow and loading to the remaining trains
+- **D.** Stop wasting to hold all solids in service
+
+**Answer: C. Rebalance flow and loading to the remaining trains**
+
+Redistributing flow and load to in-service trains keeps treatment stable while one aeration train is down.
+
+### 210: Preliminary primary and secondary treatment (medium)
+
+A rectangular secondary clarifier shows a density current short-circuiting to the weir. What design-related fix helps?
+
+- **A.** Raise the influent flow to flush the current at the plant
+- **B.** Take the effluent weir fully out of service
+- **C.** Shorten the chlorine contact tank length
+- **D.** Improve inlet energy dissipation and baffling
+
+**Answer: D. Improve inlet energy dissipation and baffling**
+
+Better inlet baffling dissipates the incoming energy and density current, reducing short-circuiting to the weir.
+
+### 211: Preliminary primary and secondary treatment (medium)
+
+Why does an operator watch the sludge blanket and RAS rate together in a secondary clarifier?
+
+- **A.** They show whether solids return matches the load
+- **B.** Neither affects the clarifier performance
+- **C.** Only the blanket matters for clarifier control at the plant
+- **D.** Only the RAS rate matters for the effluent
+
+**Answer: A. They show whether solids return matches the load**
+
+Balancing RAS withdrawal against the settling load keeps the blanket controlled and prevents carryover.
+
+### 212: Preliminary primary and secondary treatment (medium)
+
+A trickling filter develops ponding and a sour odor in warm weather. What is the likely cause?
+
+- **A.** A sudden drop in the influent organic load at the plant
+- **B.** Excess biofilm sloughing and media clogging
+- **C.** An oversized final clarifier downstream
+- **D.** A cold-weather slowdown of the biofilm
+
+**Answer: B. Excess biofilm sloughing and media clogging**
+
+Heavy biofilm growth and sloughing can clog media, causing ponding and anaerobic odors that need flushing or raking.
+
+### 213: Preliminary primary and secondary treatment (medium)
+
+An operator sees a rotating biological contactor shaft loaded unevenly with heavy biofilm. Why act?
+
+- **A.** Heavy biofilm tends to improve treatment
+- **B.** Overgrowth can overload and damage the shaft
+- **C.** A thicker film lowers the plant energy cost at the plant
+- **D.** Biofilm mass has no effect on the shaft
+
+**Answer: B. Overgrowth can overload and damage the shaft**
+
+Excessive, uneven biofilm adds weight and torque that can damage RBC shafts and media, so growth is managed.
+
+### 214: Preliminary primary and secondary treatment (hard)
+
+Why is step-feed useful during wet-weather peaks in a conventional activated sludge plant?
+
+- **A.** It shifts solids loading off the clarifiers
+- **B.** It disinfects the secondary effluent stream
+- **C.** It eliminates the need for return sludge
+- **D.** It removes grit from the mixed liquor
+
+**Answer: A. It shifts solids loading off the clarifiers**
+
+Step-feed moves influent entry downstream, lowering clarifier solids loading during peaks to prevent washout.
+
+### 215: Preliminary primary and secondary treatment (medium)
+
+A primary clarifier's scum system fails during high grease loading. Why is prompt action needed?
+
+- **A.** Scum has no effect on later processes
+- **B.** Scum usefully raises the chlorine demand at the plant
+- **C.** Scum carryover fouls downstream units and effluent
+- **D.** Scum improves the downstream settling
+
+**Answer: C. Scum carryover fouls downstream units and effluent**
+
+Uncontrolled scum carries grease into secondary treatment and the effluent, so the skimming system is restored quickly.
+
+### 216: Preliminary primary and secondary treatment (medium)
+
+An operator brings a cleaned secondary clarifier back online. Why raise flow gradually?
+
+- **A.** To shorten the aeration basin detention at the plant
+- **B.** To skip the need for any return sludge
+- **C.** To raise the effluent chlorine demand
+- **D.** To avoid washing out the re-forming blanket
+
+**Answer: D. To avoid washing out the re-forming blanket**
+
+Gradual flow increase lets the clarifier re-establish a stable blanket without hydraulic washout of solids.
+
+### 217: Preliminary primary and secondary treatment (medium)
+
+A plant's primary removal efficiency drops as influent flow rises seasonally. What is the operational link?
+
+- **A.** Higher flow improves the settling time
+- **B.** Higher flow raises the overflow rate and cuts settling
+- **C.** Flow has no effect on the primary removal
+- **D.** Higher flow lowers the solids loading only at the plant
+
+**Answer: B. Higher flow raises the overflow rate and cuts settling**
+
+As flow rises, the surface overflow rate climbs and detention falls, reducing primary settling efficiency.
+
+### 218: Preliminary primary and secondary treatment (medium)
+
+Why does an operator balance flow evenly between parallel primary clarifiers?
+
+- **A.** To remove the need for grit removal
+- **B.** To let one unit carry the entire plant flow at the plant
+- **C.** To eliminate the secondary clarifiers
+- **D.** To keep each unit within its design overflow rate
+
+**Answer: D. To keep each unit within its design overflow rate**
+
+Even splitting keeps each clarifier within its design overflow rate, so each settles solids effectively.
+
+### 219: Preliminary primary and secondary treatment (medium)
+
+An operator notices aeration basin DO is high at the inlet but sags near the outlet at peak load. What does this indicate?
+
+- **A.** Oxygen demand exceeds supply along the tank
+- **B.** The basin is uniformly over-aerated
+- **C.** The clarifier is short-circuiting badly at the plant
+- **D.** The blowers are oversized for the load
+
+**Answer: A. Oxygen demand exceeds supply along the tank**
+
+A DO sag toward the outlet at peak load shows demand outpacing supply, so aeration is adjusted along the tank.
+
+### 220: Preliminary primary and secondary treatment (medium)
+
+A fine-bubble diffuser grid shows uneven bubbling across the floor. Why address it?
+
+- **A.** Uneven bubbling lowers the plant energy cost at the plant
+- **B.** Uneven bubbling tends to raise the transfer
+- **C.** Uneven aeration reduces oxygen transfer and mixing
+- **D.** Diffuser pattern has no effect on treatment
+
+**Answer: C. Uneven aeration reduces oxygen transfer and mixing**
+
+Fouled or broken diffusers create uneven aeration, cutting oxygen transfer efficiency and basin mixing.
+
+### 221: Preliminary primary and secondary treatment (medium)
+
+Why does an operator keep primary sludge moving to digestion rather than storing it long?
+
+- **A.** Septic sludge digests much faster and better at the plant
+- **B.** Stored primary sludge goes septic and causes odors
+- **C.** Long storage improves the sludge quality
+- **D.** Storage time has no effect on the sludge
+
+**Answer: B. Stored primary sludge goes septic and causes odors**
+
+Primary sludge held too long turns septic, generating odors and gas, so it is moved to digestion promptly.
+
+### 222: Preliminary primary and secondary treatment (hard)
+
+An operator sees an aeration basin with a grayish, thin mixed liquor and low MLSS after over-wasting. What is the best recovery?
+
+- **A.** Stop aeration until the MLSS recovers
+- **B.** Bypass the basin for a full week
+- **C.** Reduce wasting and rebuild biomass over sludge ages
+- **D.** Increase wasting to reset the system fully at the plant
+
+**Answer: C. Reduce wasting and rebuild biomass over sludge ages**
+
+After over-wasting, cutting back wasting lets the biomass rebuild gradually over several sludge ages.
+
+### 223: Preliminary primary and secondary treatment (medium)
+
+Why does an operator profile DO along an aeration basin instead of trusting one reading?
+
+- **A.** DO is only needed at the basin outlet
+- **B.** DO stays uniform throughout the basin
+- **C.** One point equals the whole basin value at the plant
+- **D.** DO varies with load and mixing along the tank
+
+**Answer: D. DO varies with load and mixing along the tank**
+
+DO changes along the basin with demand and mixing, so profiling guides proper aeration control.
+
+### 224: Preliminary primary and secondary treatment (medium)
+
+A plant with primary clarifiers sees rising secondary load after a primary bypass. What is the cause?
+
+- **A.** More BOD and solids reach secondary untreated
+- **B.** The grit chamber now overloads the secondary
+- **C.** Secondary load drops when primary is bypassed
+- **D.** Bypassing primary has no downstream effect
+
+**Answer: A. More BOD and solids reach secondary untreated**
+
+Bypassing primary sends more BOD and solids to secondary treatment, raising its load until primary returns.
+
+### 225: Activated sludge and process modifications (hard)
+
+An operator sees straggler floc and a slightly turbid effluent with otherwise good settling. What does this usually indicate?
+
+- **A.** A severe toxic shock to the biomass
+- **B.** An old, over-oxidized sludge condition at the plant
+- **C.** A young sludge with low solids retention time
+- **D.** A failed settleability test method
+
+**Answer: C. A young sludge with low solids retention time**
+
+Straggler floc with mild turbidity often reflects a young, low-SRT sludge; increasing SRT improves floc capture.
+
+### 226: Activated sludge and process modifications (hard)
+
+A plant's mixed liquor shows pin floc with a turbid supernatant and very low F/M. What is the likely state?
+
+- **A.** An old, over-oxidized sludge
+- **B.** A young, rapidly growing sludge
+- **C.** A grit-handling system failure
+- **D.** A sudden nutrient overload
+
+**Answer: A. An old, over-oxidized sludge**
+
+Pin floc with low F/M points to an old, over-oxidized sludge; reducing SRT by wasting more restores floc.
+
+### 227: Activated sludge and process modifications (hard)
+
+An operator suspects nutrient-deficiency bulking in an industrial-influent plant. Which check fits?
+
+- **A.** Measure only the effluent chlorine residual at the plant
+- **B.** Review the digester gas methane content
+- **C.** Check the grit chamber approach velocity
+- **D.** Verify the BOD-to-nitrogen-to-phosphorus balance
+
+**Answer: D. Verify the BOD-to-nitrogen-to-phosphorus balance**
+
+Nutrient-deficient bulking is diagnosed by checking the carbon-to-nitrogen-to-phosphorus ratio against microbial needs.
+
+### 228: Activated sludge and process modifications (hard)
+
+A plant must meet a new ammonia limit year-round. Why increase solids retention time entering winter?
+
+- **A.** SRT has no link to nitrifier survival
+- **B.** Cold slows nitrifiers, so a longer SRT retains them
+- **C.** A shorter SRT improves cold-weather nitrification at the plant
+- **D.** Warm winters speed nitrification at the plant
+
+**Answer: B. Cold slows nitrifiers, so a longer SRT retains them**
+
+Nitrifier growth slows in the cold, so a longer SRT keeps enough nitrifiers to sustain nitrification in winter.
+
+### 229: Activated sludge and process modifications (hard)
+
+An operator runs enhanced biological phosphorus removal and sees phosphorus release fail. What zone condition is essential?
+
+- **A.** A fully aerobic zone used throughout
+- **B.** A truly anaerobic zone ahead of aeration
+- **C.** An anoxic zone placed after disinfection
+- **D.** A grit chamber replacing the selector
+
+**Answer: B. A truly anaerobic zone ahead of aeration**
+
+EBPR requires a genuinely anaerobic zone upstream so phosphorus-accumulating organisms release and then take up phosphorus.
+
+### 230: Activated sludge and process modifications (hard)
+
+A plant adds an internal mixed-liquor recycle for denitrification. What does this recycle deliver to the anoxic zone?
+
+- **A.** Oxygen to speed the aerobic reactions at the plant
+- **B.** Chlorine residual for the anoxic zone
+- **C.** Grit removed from the aeration basin
+- **D.** Nitrate for bacteria to reduce to nitrogen gas
+
+**Answer: D. Nitrate for bacteria to reduce to nitrogen gas**
+
+The internal recycle brings nitrate-rich mixed liquor to the anoxic zone, where bacteria reduce it to nitrogen gas.
+
+### 231: Activated sludge and process modifications (hard)
+
+An operator notices viscous, slimy bulking that dewaters poorly. What condition commonly drives this?
+
+- **A.** A cold influent wastewater temperature
+- **B.** An overly long chlorine contact time
+- **C.** Nutrient deficiency producing excess exopolymer
+- **D.** Excess grit loading the aeration basin at the plant
+
+**Answer: C. Nutrient deficiency producing excess exopolymer**
+
+Nutrient-deficient conditions can trigger viscous (zoogleal) bulking with excess slime that settles and dewaters poorly.
+
+### 232: Activated sludge and process modifications (medium)
+
+A conventional plant converts to step-feed. What operational advantage does this add?
+
+- **A.** Better clarifier protection under variable load
+- **B.** No further need for return sludge
+- **C.** Chlorine-free disinfection of the effluent at the plant
+- **D.** Elimination of the secondary clarifier
+
+**Answer: A. Better clarifier protection under variable load**
+
+Step-feed distributes influent and solids loading, protecting clarifiers when load and flow vary.
+
+### 233: Activated sludge and process modifications (medium)
+
+An operator selects a selector zone to fight filamentous bulking. How does the selector help?
+
+- **A.** It disinfects the return sludge stream
+- **B.** It cools the mixed liquor entering
+- **C.** It favors floc-formers over filaments
+- **D.** It settles grit ahead of aeration
+
+**Answer: C. It favors floc-formers over filaments**
+
+A selector creates conditions that favor floc-forming organisms, suppressing the filaments that cause bulking.
+
+### 234: Activated sludge and process modifications (medium)
+
+A membrane bioreactor plant sees rising transmembrane pressure. What does this indicate operationally?
+
+- **A.** Membrane fouling that needs cleaning or relaxation
+- **B.** Improved flux through the membranes during the shift
+- **C.** A cold-weather slowdown only
+- **D.** A drop in the mixed liquor solids
+
+**Answer: A. Membrane fouling that needs cleaning or relaxation**
+
+Rising transmembrane pressure signals fouling, cueing relaxation, backpulse, or cleaning to restore flux.
+
+### 235: Activated sludge and process modifications (hard)
+
+Why can an MBR run at higher MLSS than a conventional plant?
+
+- **A.** Membranes add oxygen to the mixed liquor
+- **B.** Higher MLSS tends to settle faster in a clarifier
+- **C.** Higher MLSS lowers the oxygen demand
+- **D.** Membranes separate solids instead of settling
+
+**Answer: D. Membranes separate solids instead of settling**
+
+MBRs separate solids by membrane rather than gravity settling, allowing much higher MLSS than clarifier-based systems.
+
+### 236: Activated sludge and process modifications (hard)
+
+An operator runs a sequencing batch reactor. What distinguishes SBR operation?
+
+- **A.** No settling step occurs at any time
+- **B.** Treatment and settling occur in timed phases in one tank
+- **C.** Flow runs continuously through separate tanks at the plant
+- **D.** Primary settling happens inside the reactor
+
+**Answer: B. Treatment and settling occur in timed phases in one tank**
+
+An SBR cycles fill, react, settle, and decant phases in a single tank rather than using separate continuous units.
+
+### 237: Activated sludge and process modifications (hard)
+
+A plant uses an IFAS system adding media to the aeration basin. What benefit does the media provide?
+
+- **A.** Primary settling within the basin
+- **B.** Extra attached-growth biomass for nitrification
+- **C.** Removal of grit from the mixed liquor
+- **D.** Chlorine-free disinfection of the flow at the plant
+
+**Answer: B. Extra attached-growth biomass for nitrification**
+
+IFAS media add fixed-film biomass that boosts nitrification capacity without needing larger clarifiers.
+
+### 238: Activated sludge and process modifications (medium)
+
+An operator sees ashing, with small clumps rising to the clarifier surface. What is the most likely cause?
+
+- **A.** Denitrification releasing gas in the blanket
+- **B.** A short chlorine contact tank runtime
+- **C.** A sudden influx of grit at the headworks at the plant
+- **D.** A cold-morning air temperature change
+
+**Answer: A. Denitrification releasing gas in the blanket**
+
+Rising clumps and ashing usually come from denitrification producing nitrogen gas that floats solids in the clarifier.
+
+### 239: Activated sludge and process modifications (medium)
+
+A plant adds alum for chemical phosphorus removal. Why monitor and control the dose carefully?
+
+- **A.** Underdosing raises the dissolved oxygen
+- **B.** Dose has no effect on the sludge produced at the plant
+- **C.** Overdosing wastes chemical and adds sludge
+- **D.** A higher dose tends to improve the settling
+
+**Answer: C. Overdosing wastes chemical and adds sludge**
+
+Excess metal-salt dosing wastes chemical and generates extra chemical sludge, so dose is tuned to the phosphorus load.
+
+### 240: Activated sludge and process modifications (hard)
+
+An operator must sustain nitrification during a toxic industrial slug. What protective step helps most?
+
+- **A.** Increase wasting sharply during the slug at the plant
+- **B.** Raise the chlorine dose in the basin
+- **C.** Stop aeration to protect the nitrifiers
+- **D.** Equalize or divert the slug to limit exposure
+
+**Answer: D. Equalize or divert the slug to limit exposure**
+
+Buffering or diverting a toxic slug limits biomass exposure, protecting slow-recovering nitrifiers.
+
+### 241: Activated sludge and process modifications (hard)
+
+Why does a high sludge age favor nitrification but risk pin floc?
+
+- **A.** Short retention keeps nitrifiers and floc together at the plant
+- **B.** Long retention keeps nitrifiers but over-oxidizes floc
+- **C.** Sludge age has no link to nitrification
+- **D.** High age tends to improve effluent clarity
+
+**Answer: B. Long retention keeps nitrifiers but over-oxidizes floc**
+
+A long sludge age retains slow nitrifiers but can over-oxidize the floc into pin floc, so operators balance SRT.
+
+### 242: Activated sludge and process modifications (medium)
+
+An operator sees the RAS line running septic with low DO and rising clarifier solids. What corrective step fits?
+
+- **A.** Stop the RAS flow to hold the blanket
+- **B.** Add chlorine directly to the aeration basin at the plant
+- **C.** Reduce aeration to save blower energy
+- **D.** Increase RAS rate and aeration to keep solids fresh
+
+**Answer: D. Increase RAS rate and aeration to keep solids fresh**
+
+Septic RAS from slow return is addressed by increasing RAS and aeration to keep returned solids aerobic and fresh.
+
+### 243: Activated sludge and process modifications (hard)
+
+A plant practices simultaneous nitrification-denitrification in an oxidation ditch. What makes this possible?
+
+- **A.** Continuous maximum aeration throughout
+- **B.** Primary settling inside the ditch loop
+- **C.** DO gradients create aerobic and anoxic regions
+- **D.** No aeration is ever applied in the ditch at the plant
+
+**Answer: C. DO gradients create aerobic and anoxic regions**
+
+Low, graded DO across the ditch creates adjacent aerobic and anoxic zones that support combined nitrogen removal.
+
+### 244: Activated sludge and process modifications (medium)
+
+An operator observes thick, stable brown foam on the aeration surface. What is a common cause?
+
+- **A.** Nocardioform filaments linked to high sludge age
+- **B.** A cold influent wastewater temperature
+- **C.** Excess grit entering the aeration basin at the plant
+- **D.** A short chlorine contact tank time
+
+**Answer: A. Nocardioform filaments linked to high sludge age**
+
+Thick, stable brown foam is often associated with Nocardioform filaments, frequently at high sludge age.
+
+### 245: Activated sludge and process modifications (medium)
+
+Why does an operator avoid large single-step changes to the wasting rate?
+
+- **A.** Large steps tend to speed the recovery
+- **B.** Wasting has no real effect on the biomass at the plant
+- **C.** Biomass needs time to adjust across sludge ages
+- **D.** Single steps barely change the basin MLSS
+
+**Answer: C. Biomass needs time to adjust across sludge ages**
+
+Abrupt wasting changes shock the biomass; gradual changes let MLSS and sludge age settle without upset.
+
+### 246: Activated sludge and process modifications (medium)
+
+An operator weighs wasting from the RAS line versus the aeration basin. Why is RAS wasting efficient?
+
+- **A.** RAS wasting raises the effluent BOD
+- **B.** RAS is thicker, so less volume carries the solids
+- **C.** RAS wasting adds biomass back to the basin at the plant
+- **D.** Aeration wasting removes little solids mass
+
+**Answer: B. RAS is thicker, so less volume carries the solids**
+
+RAS carries concentrated solids, so wasting from it removes the target mass in a smaller volume.
+
+### 247: Activated sludge and process modifications (hard)
+
+A plant's effluent ammonia rises after a sustained cold spell despite stable MLSS. What is the best interpretation?
+
+- **A.** The clarifier failed hydraulically only at the plant
+- **B.** The biomass was suddenly poisoned
+- **C.** The influent ammonia dropped to zero
+- **D.** Nitrifier kinetics slowed, needing more sludge age
+
+**Answer: D. Nitrifier kinetics slowed, needing more sludge age**
+
+Cold slows nitrifier kinetics, so effluent ammonia can rise unless sludge age is increased to compensate.
+
+### 248: Activated sludge and process modifications (hard)
+
+An operator must decide whether to add a selector or chlorinate RAS for a bulking episode. What favors the selector long-term?
+
+- **A.** It addresses the cause rather than suppressing symptoms
+- **B.** Selectors only work for grit removal
+- **C.** RAS chlorination fixes the root cause permanently at the plant
+- **D.** Chlorination has no effect on filaments
+
+**Answer: A. It addresses the cause rather than suppressing symptoms**
+
+A selector changes the growth environment to prevent filaments, a durable fix versus short-term RAS chlorination.
+
+### 249: Activated sludge and process modifications (medium)
+
+A plant sees mixed liquor DO rising with no aeration change as load drops overnight. Why lower the blower output?
+
+- **A.** Match aeration to demand and save energy
+- **B.** A higher DO tends to improve settling here
+- **C.** DO has no link to the blower output
+- **D.** Lower DO would damage the clarifier
+
+**Answer: A. Match aeration to demand and save energy**
+
+When demand falls, DO climbs; turning blowers down matches oxygen supply to demand and saves energy.
+
+### 250: Activated sludge and process modifications (medium)
+
+An operator targets a specific MLSS range rather than a fixed point. Why is a range appropriate?
+
+- **A.** A single value fits every operating condition at the plant
+- **B.** MLSS has no effect on the treatment
+- **C.** Load and temperature vary, so biomass is adjusted
+- **D.** The clarifier sets MLSS without the operator
+
+**Answer: C. Load and temperature vary, so biomass is adjusted**
+
+A target range lets the operator tune biomass to changing load and temperature while keeping stable control.
+
+### 251: Process control (hard)
+
+An operator controls to a target MCRT and influent solids rise sharply. Why recompute the wasting rate?
+
+- **A.** Rising solids call for reduced wasting instead
+- **B.** MCRT is independent of the solids inventory at the plant
+- **C.** Flow changes do not affect the MCRT target
+- **D.** Holding MCRT with more inventory needs more wasting
+
+**Answer: D. Holding MCRT with more inventory needs more wasting**
+
+If inventory rises, keeping MCRT constant requires wasting more solids per day, so the rate is recomputed.
+
+### 252: Process control (hard)
+
+A plant uses ammonia-based aeration control. What does the controller adjust to meet the ammonia target?
+
+- **A.** The primary clarifier weir height
+- **B.** Airflow and DO setpoint to match nitrification demand
+- **C.** The grit chamber approach velocity
+- **D.** The chlorine dose at the contact tank during the shift
+
+**Answer: B. Airflow and DO setpoint to match nitrification demand**
+
+Ammonia-based control modulates airflow and DO to supply just enough oxygen to meet the nitrification demand.
+
+### 253: Process control (medium)
+
+Why do operators trend process data rather than react to a single reading?
+
+- **A.** Single readings are the most reliable data source
+- **B.** Trending removes the need for lab testing
+- **C.** Single points best set the wasting rate
+- **D.** Trends show direction and filter out daily noise
+
+**Answer: D. Trends show direction and filter out daily noise**
+
+Trending reveals where the process is heading and dampens the day-to-day scatter that single values carry.
+
+### 254: Process control (hard)
+
+An operator sets wasting by the MCRT method. Which inputs are required to compute it?
+
+- **A.** Just the chlorine dose and residual
+- **B.** The solids inventory and the solids leaving daily
+- **C.** Only the influent flow for the day
+- **D.** The grit removed and the air temperature at the plant
+
+**Answer: B. The solids inventory and the solids leaving daily**
+
+MCRT control compares the system solids inventory to the solids leaving in waste and effluent, so both are needed.
+
+### 255: Process control (medium)
+
+A DO control loop holds setpoint but blower energy is high. Why reconsider the setpoint?
+
+- **A.** A higher DO tends to improve nitrification
+- **B.** DO has no effect on blower energy use
+- **C.** An excessive DO wastes energy without added benefit
+- **D.** Lower DO would stop the clarifier settling at the plant
+
+**Answer: C. An excessive DO wastes energy without added benefit**
+
+Carrying DO above process need wastes blower energy and can harm floc, so the setpoint is tuned to demand.
+
+### 256: Process control (medium)
+
+An operator sees a rising clarifier blanket at a fixed RAS rate. What control move fits?
+
+- **A.** Increase RAS to return more settled solids
+- **B.** Stop wasting to let the blanket rise
+- **C.** Decrease RAS to hold solids in the clarifier
+- **D.** Add chlorine to lower the blanket depth
+
+**Answer: A. Increase RAS to return more settled solids**
+
+Raising RAS returns settling solids to aeration, lowering a rising blanket before carryover occurs.
+
+### 257: Process control (hard)
+
+A plant controls to a target SVI that climbs over a week. What should the operator evaluate?
+
+- **A.** DO, F/M, and nutrients for filamentous causes
+- **B.** Only the office recordkeeping setup
+- **C.** The color of the aeration basin paint at the plant
+- **D.** The plant's annual budget schedule
+
+**Answer: A. DO, F/M, and nutrients for filamentous causes**
+
+A rising SVI signals settling problems, so DO, loading, and nutrient balance are checked for filament causes.
+
+### 258: Process control (medium)
+
+Why does an operator compute solids in pounds rather than concentration alone for control?
+
+- **A.** Pounds are used only for billing
+- **B.** Mass leaves out the plant flow value
+- **C.** Mass combines flow and concentration for true inventory
+- **D.** Concentration alone best sets the wasting rate at the plant
+
+**Answer: C. Mass combines flow and concentration for true inventory**
+
+Solids mass accounts for both flow and concentration, giving the real inventory needed for wasting decisions.
+
+### 259: Process control (medium)
+
+An operator changes one variable at a time during a process upset. Why is this preferred?
+
+- **A.** Single changes barely affect the whole process
+- **B.** It lets the operator see what each change does
+- **C.** Changes have no measurable effect
+- **D.** Several changes at once speed recovery
+
+**Answer: B. It lets the operator see what each change does**
+
+Changing one variable at a time lets the operator attribute the response and keep the process under control.
+
+### 260: Process control (hard)
+
+A plant's SRT target rises entering winter. What drives that seasonal change?
+
+- **A.** SRT has no link to water temperature
+- **B.** A longer SRT only lowers energy cost
+- **C.** Warm winters require a shorter retention at the plant
+- **D.** Cold slows nitrifier kinetics, needing more retention
+
+**Answer: D. Cold slows nitrifier kinetics, needing more retention**
+
+A longer winter SRT compensates for slower nitrifier kinetics at low temperature to keep nitrification reliable.
+
+### 261: Process control (medium)
+
+Why does an operator pair RAS suspended solids with clarifier blanket depth?
+
+- **A.** They set the plant's chlorine dose together during the shift
+- **B.** Only one of the two affects the process
+- **C.** They measure the grit chamber loading
+- **D.** Together they show solids distribution and return adequacy
+
+**Answer: D. Together they show solids distribution and return adequacy**
+
+Viewing RAS concentration with blanket depth shows whether return is keeping pace with the settling solids load.
+
+### 262: Process control (hard)
+
+A respirometry program shows a sudden OUR drop with worsening effluent. What does this suggest?
+
+- **A.** A healthy, fully active biomass
+- **B.** Possible toxic inhibition of the biomass
+- **C.** A chlorine contact tank too long at the plant
+- **D.** Excess grit entering the basin
+
+**Answer: B. Possible toxic inhibition of the biomass**
+
+A sharp OUR decline with poorer treatment can indicate a toxic load inhibiting microbial respiration.
+
+### 263: Process control (hard)
+
+An operator uses the state-point concept qualitatively for a clarifier. What does it help assess?
+
+- **A.** The grit chamber approach velocity
+- **B.** The digester gas production rate
+- **C.** Whether solids and hydraulic loading stay within capacity
+- **D.** The exact chlorine residual needed under normal conditions
+
+**Answer: C. Whether solids and hydraulic loading stay within capacity**
+
+State-point analysis relates solids and hydraulic loading to clarifier capacity, guiding RAS and flow decisions.
+
+### 264: Process control (medium)
+
+Why verify the influent flow meter before trusting load-based control?
+
+- **A.** Load is flow times concentration, so flow must be right
+- **B.** Flow has no effect on load calculations
+- **C.** Flow only matters for the grit chamber
+- **D.** The meter sets the chlorine residual directly at the plant
+
+**Answer: A. Load is flow times concentration, so flow must be right**
+
+Loadings depend on accurate flow, so a faulty flow meter skews every load-based control decision.
+
+### 265: Process control (medium)
+
+An operator sees DO sag only during the morning peak. What control action fits?
+
+- **A.** Stop wasting during the morning hours
+- **B.** Add chlorine to the aeration basin
+- **C.** Decrease aeration during the morning peak at the plant
+- **D.** Increase aeration during the peak-load window
+
+**Answer: D. Increase aeration during the peak-load window**
+
+Matching aeration to the diurnal load keeps DO at setpoint during the morning demand peak.
+
+### 266: Process control (hard)
+
+A plant recovers from a storm washout of solids. What control approach rebuilds the system?
+
+- **A.** Raise the chlorine dose to compensate
+- **B.** Increase wasting to clear remaining solids at the plant
+- **C.** Reduce flow and wasting to rebuild the inventory
+- **D.** Stop return sludge to hold the blanket
+
+**Answer: C. Reduce flow and wasting to rebuild the inventory**
+
+After a washout, lowering hydraulic load and wasting lets the system rebuild its solids inventory over sludge ages.
+
+### 267: Process control (medium)
+
+Why does an operator keep a control log of wasting, MLSS, and SVI?
+
+- **A.** It links each action to its result over time
+- **B.** It replaces the need for lab analysis
+- **C.** It sets the plant influent flow
+- **D.** It is needed only for the annual audit at the plant
+
+**Answer: A. It links each action to its result over time**
+
+A control log ties wasting actions to MLSS and settling trends, improving decisions and accountability over time.
+
+### 268: Process control (hard)
+
+A plant must lower effluent total nitrogen. Which control combination fits?
+
+- **A.** Shorten SRT and drop the anoxic zone at the plant
+- **B.** Nitrify fully, then denitrify in an anoxic zone
+- **C.** Waste more to remove the nitrifiers
+- **D.** Raise DO everywhere to maximum
+
+**Answer: B. Nitrify fully, then denitrify in an anoxic zone**
+
+Full nitrification followed by denitrification converts nitrogen to gas, lowering effluent total nitrogen.
+
+### 269: Process control (hard)
+
+An operator adjusts internal recycle to tune denitrification. What does more recycle do, within limits?
+
+- **A.** It delivers more nitrate to the anoxic zone
+- **B.** It removes grit from the anoxic zone
+- **C.** It raises the effluent chlorine residual
+- **D.** It adds oxygen that stops denitrification at the plant
+
+**Answer: A. It delivers more nitrate to the anoxic zone**
+
+Increasing internal recycle sends more nitrate to the anoxic zone for denitrification, up to the point DO carryover limits it.
+
+### 270: Process control (hard)
+
+Why does over-aeration sometimes raise effluent nitrate at a nitrogen-removal plant?
+
+- **A.** Over-aeration tends to improve nitrogen removal at the plant
+- **B.** High DO removes grit from the basin
+- **C.** High DO carried to the anoxic zone stalls denitrification
+- **D.** DO has no effect on denitrification
+
+**Answer: C. High DO carried to the anoxic zone stalls denitrification**
+
+Excess DO carried into the anoxic zone suppresses denitrification, so aeration is limited to protect that step.
+
+### 271: Process control (medium)
+
+An operator interprets a 30-minute settled volume with MLSS to compute SVI. Why is SVI a key control tool?
+
+- **A.** It sets the grit removal rate
+- **B.** It indicates settling and compaction behavior
+- **C.** It measures the final effluent chlorine demand
+- **D.** It equals the basin hydraulic detention
+
+**Answer: B. It indicates settling and compaction behavior**
+
+SVI relates settled volume to solids, indicating how well sludge settles and compacts for RAS and wasting control.
+
+### 272: Process control (medium)
+
+A plant adds a second clarifier and splits flow. Why recompute per-unit loading afterward?
+
+- **A.** Loading does not depend on the flow split at the plant
+- **B.** Splitting flow has no effect on loading
+- **C.** One unit still carries the whole load
+- **D.** Each unit now carries a share within its capacity
+
+**Answer: D. Each unit now carries a share within its capacity**
+
+Splitting flow changes each clarifier's solids and hydraulic loading, so per-unit capacity is re-evaluated.
+
+### 273: Anaerobic sludge digestion (hard)
+
+An operator sees a digester's volatile-acids-to-alkalinity ratio climbing toward 0.5. What does this warn of?
+
+- **A.** A failure limited to the gas meter
+- **B.** A perfectly balanced, healthy digester
+- **C.** A souring digester trending toward upset
+- **D.** Excess alkalinity overwhelming the acids
+
+**Answer: C. A souring digester trending toward upset**
+
+A rising VA-to-alkalinity ratio shows acids outpacing buffering, an early warning of digester souring.
+
+### 274: Anaerobic sludge digestion (medium)
+
+Why does an operator add alkalinity when digester pH starts to drop?
+
+- **A.** To thicken the digested sludge faster
+- **B.** To buffer acids and protect the methane formers
+- **C.** To raise the carbon dioxide in the gas at the plant
+- **D.** To cool the digester contents quickly
+
+**Answer: B. To buffer acids and protect the methane formers**
+
+Adding alkalinity restores buffering so pH stays in range and the sensitive methane formers keep working.
+
+### 275: Anaerobic sludge digestion (hard)
+
+A digester loses gas and gains volatile acids after a large feed slug. What is the cause?
+
+- **A.** Organic overload outpaced the methane formers
+- **B.** The gas meter simply failed to record
+- **C.** The digester was badly underfed for weeks at the plant
+- **D.** The heating is running far too strong
+
+**Answer: A. Organic overload outpaced the methane formers**
+
+A slug overload lets acid formers outrun methane formers, dropping gas and raising acids until recovery.
+
+### 276: Anaerobic sludge digestion (medium)
+
+Why is consistent feeding preferred over intermittent large doses?
+
+- **A.** Large doses tend to raise the gas quality
+- **B.** Feeding pattern has no process effect
+- **C.** It allows feeding only once per month at the plant
+- **D.** It keeps loading and the microbes balanced
+
+**Answer: D. It keeps loading and the microbes balanced**
+
+Steady feeding avoids shock loads, keeping acid and methane formers balanced for stable gas production.
+
+### 277: Anaerobic sludge digestion (medium)
+
+An operator finds falling volatile-solids reduction over weeks. What does this indicate?
+
+- **A.** The biogas is becoming much purer
+- **B.** Digestion is slowing or becoming upset
+- **C.** The sludge feed is now fully raw
+- **D.** The digester is performing much better
+
+**Answer: B. Digestion is slowing or becoming upset**
+
+Declining volatile-solids destruction signals a digester losing performance that should be investigated.
+
+### 278: Anaerobic sludge digestion (hard)
+
+A plant wants more biogas for cogeneration. Which change can raise gas, within limits?
+
+- **A.** Cool the digester below its setpoint at the plant
+- **B.** Stop mixing the digester fully
+- **C.** Optimize loading and temperature for the microbes
+- **D.** Feed one large slug each week
+
+**Answer: C. Optimize loading and temperature for the microbes**
+
+Keeping loading and temperature optimal maximizes volatile-solids destruction and the gas available for cogeneration.
+
+### 279: Anaerobic sludge digestion (medium)
+
+Why does an operator monitor digester gas composition over time?
+
+- **A.** It directly sets the plant chlorine dose during the shift
+- **B.** It controls the grit chamber velocity
+- **C.** It measures the plant influent flow
+- **D.** Methane and carbon dioxide trends show digestion health
+
+**Answer: D. Methane and carbon dioxide trends show digestion health**
+
+Gas with expected methane and carbon dioxide reflects healthy digestion; shifts flag loading or toxicity problems.
+
+### 280: Anaerobic sludge digestion (medium)
+
+An operator finds scum and foam cutting a digester's active volume. Why act promptly?
+
+- **A.** Lost volume reduces detention and performance
+- **B.** Foam improves the gas combustion quality at the plant
+- **C.** Scum raises the digestion temperature
+- **D.** Foam has no effect on the digestion
+
+**Answer: A. Lost volume reduces detention and performance**
+
+Scum and foam reduce effective volume and detention, impairing digestion, so mixing and feed are adjusted.
+
+### 281: Anaerobic sludge digestion (hard)
+
+A digester's mixing system fails. Why is this a process concern, not just housekeeping?
+
+- **A.** Mixing only affects the tank appearance
+- **B.** Mixing has no link to the digestion rate at the plant
+- **C.** Unmixed digesters often perform better
+- **D.** Poor mixing causes stratification and dead zones
+
+**Answer: D. Poor mixing causes stratification and dead zones**
+
+Without mixing, contents stratify and dead zones form, cutting contact and reducing digestion performance.
+
+### 282: Anaerobic sludge digestion (medium)
+
+An operator schedules digester supernatant return to the plant head. Why meter it?
+
+- **A.** It instantly disinfects the final effluent during the shift
+- **B.** It adds BOD, solids, and ammonia that can upset the plant
+- **C.** It removes grit from the raw influent
+- **D.** It has no effect on the main processes
+
+**Answer: B. It adds BOD, solids, and ammonia that can upset the plant**
+
+Strong supernatant adds load back to the plant, so it is metered and scheduled to avoid upstream upsets.
+
+### 283: Anaerobic sludge digestion (hard)
+
+A two-stage digestion system separates digestion and storage. What is the control benefit?
+
+- **A.** It eliminates gas production from the sludge at the plant
+- **B.** It removes the need for digester heating
+- **C.** Active digestion and thickening or storage are separated
+- **D.** It replaces the secondary clarifier
+
+**Answer: C. Active digestion and thickening or storage are separated**
+
+Two-stage systems keep active digestion in the first tank and allow thickening and storage in the second.
+
+### 284: Anaerobic sludge digestion (medium)
+
+Why track digester detention time when feed rates change?
+
+- **A.** Short detention can leave sludge under-digested
+- **B.** Detention has no effect on stabilization at the plant
+- **C.** Detention only affects the gas color
+- **D.** Longer feeding tends to shorten detention
+
+**Answer: A. Short detention can leave sludge under-digested**
+
+If feeding raises throughput, detention drops and sludge may be incompletely stabilized, so it is monitored.
+
+### 285: Anaerobic sludge digestion (hard)
+
+A thermophilic digester is proposed to boost pathogen reduction. What trade-off should the operator expect?
+
+- **A.** A complete end to gas production
+- **B.** No change in process stability at all
+- **C.** Greater sensitivity to temperature and feed swings
+- **D.** Lower pathogen reduction than mesophilic at the plant
+
+**Answer: C. Greater sensitivity to temperature and feed swings**
+
+Thermophilic digestion improves pathogen kill but is more sensitive to temperature and loading upsets.
+
+### 286: Anaerobic sludge digestion (hard)
+
+An operator sees digester gas pressure drop and suspects a leak. Why respond at once?
+
+- **A.** Leaking methane is a fire and explosion hazard
+- **B.** A leak cleans the gas piping safely
+- **C.** A leak improves the gas combustion
+- **D.** A leak raises the digester temperature at the plant
+
+**Answer: A. Leaking methane is a fire and explosion hazard**
+
+A digester gas leak releases flammable methane, a serious fire and explosion hazard requiring prompt response.
+
+### 287: Disinfection (medium)
+
+An ORC must hit a strict bacteria limit with chlorine. Why manage both residual and contact time?
+
+- **A.** Only the contact time matters at all
+- **B.** Inactivation depends on the product of the two
+- **C.** Neither residual nor time affects it
+- **D.** Only the dose matters for inactivation at the plant
+
+**Answer: B. Inactivation depends on the product of the two**
+
+Disinfection efficacy depends on CT, the product of residual concentration and contact time, so both are controlled.
+
+### 288: Disinfection (hard)
+
+A plant converts from chlorine to UV. Which effluent factor becomes most critical?
+
+- **A.** The grit chamber approach velocity
+- **B.** The chlorine contact tank channel length at the plant
+- **C.** The digester gas methane content
+- **D.** UV transmittance and low suspended solids
+
+**Answer: D. UV transmittance and low suspended solids**
+
+UV depends on light reaching organisms, so transmittance and solids control become the critical factors.
+
+### 289: Disinfection (medium)
+
+An operator sees disinfection fail whenever effluent TSS spikes. Why do solids impair chlorination?
+
+- **A.** Particles add helpful dissolved oxygen
+- **B.** Particles usefully lengthen contact time at the plant
+- **C.** Particles raise the measured residual
+- **D.** Particles shield organisms from the disinfectant
+
+**Answer: D. Particles shield organisms from the disinfectant**
+
+Suspended particles can shelter organisms from the disinfectant, so solids control supports reliable disinfection.
+
+### 290: Disinfection (hard)
+
+An operator designs a UV strategy for peak flow at fixed lamp output. What happens to delivered dose as flow rises?
+
+- **A.** Dose per volume falls as flow increases
+- **B.** Dose is independent of the flow
+- **C.** Dose depends only on the water color
+- **D.** Dose per volume rises with more flow at the plant
+
+**Answer: A. Dose per volume falls as flow increases**
+
+At fixed lamp output, higher flow shortens exposure per volume, lowering the delivered UV dose.
+
+### 291: Disinfection (hard)
+
+An operator must size a chlorine dose for a seasonal ammonia rise. Why does ammonia raise the needed dose?
+
+- **A.** Ammonia has no effect on the chlorine demand at the plant
+- **B.** Ammonia reacts with chlorine, increasing demand
+- **C.** Ammonia lowers the chlorine demand sharply
+- **D.** Ammonia disinfects the effluent on its own
+
+**Answer: B. Ammonia reacts with chlorine, increasing demand**
+
+Ammonia reacts with chlorine to form chloramines, raising the demand needed to reach a free residual.
+
+### 292: Disinfection (medium)
+
+A tracer test reveals short-circuiting in a contact tank. What is the control implication?
+
+- **A.** All of the flow gets extra contact at the plant
+- **B.** The effluent pH rises very sharply
+- **C.** Part of the flow gets too little contact
+- **D.** The residual demand drops to zero
+
+**Answer: C. Part of the flow gets too little contact**
+
+Short-circuiting lets some flow exit early with insufficient contact, so baffling or flow routing is addressed.
+
+### 293: Disinfection (hard)
+
+A plant must meet a tight bacteria limit and a low chlorine-residual limit together. What approach fits?
+
+- **A.** Stop disinfection to meet the chlorine limit
+- **B.** Disinfect adequately, then dechlorinate the excess
+- **C.** Dose heavily and skip dechlorination
+- **D.** Dose minimally to protect the residual limit at the plant
+
+**Answer: B. Disinfect adequately, then dechlorinate the excess**
+
+Operators dose enough to disinfect and then dechlorinate so residual stays under the toxicity limit.
+
+### 294: Disinfection (medium)
+
+An operator notices rising chlorine use at steady flow. What is a plausible cause?
+
+- **A.** The effluent simply became too clean
+- **B.** The UV lamps are shining too bright
+- **C.** The contact tank somehow grew longer at the plant
+- **D.** Higher demand from ammonia or organics
+
+**Answer: D. Higher demand from ammonia or organics**
+
+Increased ammonia, organics, or solids raise chlorine demand, so more chlorine is needed to hold residual.
+
+### 295: Disinfection (medium)
+
+An operator finds the UV dose dropping though the lamps are new. What should be checked next?
+
+- **A.** The primary clarifier effluent weir height at the plant
+- **B.** The grit chamber approach velocity rate
+- **C.** Sleeve fouling and the effluent UV transmittance
+- **D.** The digester gas methane content value
+
+**Answer: C. Sleeve fouling and the effluent UV transmittance**
+
+With new lamps, a falling UV dose points to fouled sleeves or poor transmittance, which are checked next.
+
+### 296: Disinfection (hard)
+
+A plant's dechlorination feed fails and effluent residual chlorine rises. Why is this urgent?
+
+- **A.** Residual chlorine can harm the receiving water
+- **B.** It lowers the plant chemical cost
+- **C.** It raises the effluent dissolved oxygen at the plant
+- **D.** It improves the effluent clarity
+
+**Answer: A. Residual chlorine can harm the receiving water**
+
+A dechlorination failure lets toxic residual chlorine reach the receiving water, risking a permit violation.
+
+### 297: Disinfection (medium)
+
+An operator must verify disinfection during a high-flow event. Which factor is most at risk?
+
+- **A.** Contact time shortens as flow rises in the tank
+- **B.** The grit chamber approach velocity at the plant
+- **C.** The digester gas pressure reading
+- **D.** The raw influent screening rate
+
+**Answer: A. Contact time shortens as flow rises in the tank**
+
+Higher flow shortens contact time in a fixed tank, putting disinfection most at risk during high-flow events.
+
+### 298: Disinfection (hard)
+
+Why does an operator pair CT tracking with effluent turbidity for reuse-grade disinfection?
+
+- **A.** Only turbidity matters for inactivation
+- **B.** Only CT matters, regardless of solids
+- **C.** Neither affects the pathogen inactivation at the plant
+- **D.** Both residual-time and clarity drive inactivation
+
+**Answer: D. Both residual-time and clarity drive inactivation**
+
+Reliable inactivation needs both adequate CT and low turbidity, so operators track them together for reuse quality.
+
+### 299: Effluent disinfection and discharge limits (hard)
+
+Under federal rules a plant must meet secondary limits and disinfection limits together. How does the operator treat them?
+
+- **A.** As one requirement where either suffices during the shift
+- **B.** As separate requirements the effluent must meet at once
+- **C.** As guidelines that are not enforceable
+- **D.** As limits that replace one another
+
+**Answer: B. As separate requirements the effluent must meet at once**
+
+Secondary-treatment and disinfection limits are distinct permit requirements the effluent must satisfy simultaneously.
+
+### 300: Effluent disinfection and discharge limits (medium)
+
+Why does an NPDES permit set a daily maximum for total residual chlorine?
+
+- **A.** Chlorine lowers the oxygen demand usefully at the plant
+- **B.** Chlorine raises the plant influent flow
+- **C.** Residual chlorine is toxic to receiving-water life
+- **D.** Chlorine adds BOD to the receiving water
+
+**Answer: C. Residual chlorine is toxic to receiving-water life**
+
+NPDES residual-chlorine limits protect aquatic organisms in the water receiving the discharge.
+
+### 301: Effluent disinfection and discharge limits (hard)
+
+A plant faces a whole-effluent toxicity requirement. What does a WET test evaluate?
+
+- **A.** Only the effluent BOD concentration during the shift
+- **B.** Only the chlorine contact tank time
+- **C.** The effluent's aggregate toxicity to test organisms
+- **D.** The digester gas methane content
+
+**Answer: C. The effluent's aggregate toxicity to test organisms**
+
+Whole-effluent toxicity testing evaluates the combined toxic effect of the discharge on sensitive test organisms.
+
+### 302: Tertiary treatment and water reclamation and reuse (hard)
+
+A reuse plant's filtered turbidity rises during a solids carryover event. What is the operator's best response?
+
+- **A.** Ignore it since turbidity does not matter
+- **B.** Lower the disinfection dose to compensate for it at the plant
+- **C.** Raise the filter loading to push flow through
+- **D.** Correct the upstream carryover and backwash as needed
+
+**Answer: D. Correct the upstream carryover and backwash as needed**
+
+Restoring upstream solids control and backwashing addresses the carryover driving the turbidity rise for reuse.
+
+### 303: Tertiary treatment and water reclamation and reuse (medium)
+
+An operator runs a tertiary cloth-media filter. Why backwash by headloss or turbidity breakthrough?
+
+- **A.** Backwashing raises the effluent turbidity at the plant
+- **B.** Captured solids must be cleared to restore capture
+- **C.** Backwashing adds solids to the effluent
+- **D.** Filters rarely need any backwashing
+
+**Answer: B. Captured solids must be cleared to restore capture**
+
+Backwashing on headloss or breakthrough removes accumulated solids so the filter keeps capturing particles.
+
+### 304: Tertiary treatment and water reclamation and reuse (hard)
+
+California unrestricted-reuse rules set stringent treatment. What level is characteristic?
+
+- **A.** Filtered and well-disinfected tertiary effluent
+- **B.** Raw screened wastewater used directly
+- **C.** Primary effluent with no disinfection at the plant
+- **D.** Secondary effluent with no filtration
+
+**Answer: A. Filtered and well-disinfected tertiary effluent**
+
+High-level unrestricted reuse typically requires filtered, well-disinfected tertiary effluent meeting strict limits.
+
+### 305: Tertiary treatment and water reclamation and reuse (medium)
+
+A reuse plant's turbidity briefly exceeds the reuse limit. Why does this matter for the disinfection credit?
+
+- **A.** Turbidity has no link to the disinfection credit at the plant
+- **B.** Turbidity only changes the effluent color here
+- **C.** A turbidity spike improves the UV dose delivered
+- **D.** High turbidity can shelter pathogens from the disinfectant
+
+**Answer: D. High turbidity can shelter pathogens from the disinfectant**
+
+A turbidity excursion can shield organisms, so disinfection credit depends on holding turbidity within the reuse limit.
+
+### 306: Tertiary treatment and water reclamation and reuse (medium)
+
+An operator oversees a reuse membrane unit. Why watch transmembrane pressure trends?
+
+- **A.** Rising pressure signals fouling needing cleaning
+- **B.** Pressure only matters for the feed pump at the plant
+- **C.** Pressure has no link to fouling
+- **D.** Higher pressure tends to raise the flux
+
+**Answer: A. Rising pressure signals fouling needing cleaning**
+
+Transmembrane pressure climbs as membranes foul, cueing cleaning to restore flux and protect the membranes.
+
+### 307: Tertiary treatment and water reclamation and reuse (hard)
+
+A recycled-water operator guards against cross-connections with potable lines. Why is this a top priority?
+
+- **A.** It raises the recycled-water flow rate at the plant
+- **B.** It lowers the plant chemical cost
+- **C.** It protects public health from contamination
+- **D.** It improves the effluent turbidity
+
+**Answer: C. It protects public health from contamination**
+
+Preventing cross-connections keeps non-potable recycled water out of drinking-water lines, protecting public health.
+
+### 308: Tertiary treatment and water reclamation and reuse (medium)
+
+Why is purple pipe used for recycled-water distribution?
+
+- **A.** It raises the recycled-water pressure at the plant
+- **B.** It marks non-potable recycled water lines
+- **C.** It filters solids from the water
+- **D.** It disinfects the water in the pipe
+
+**Answer: B. It marks non-potable recycled water lines**
+
+Purple piping identifies recycled, non-potable water to prevent confusion with potable supply lines.
+
+### 309: Tertiary treatment and water reclamation and reuse (medium)
+
+An operator doses coagulant ahead of a tertiary filter. What is the purpose?
+
+- **A.** To dissolve solids into the water at the plant
+- **B.** To raise the effluent BOD load
+- **C.** To aggregate fine particles for better capture
+- **D.** To remove grit from the influent
+
+**Answer: C. To aggregate fine particles for better capture**
+
+Coagulant destabilizes fine particles so they aggregate and the filter captures them, improving removal.
+
+### 310: Tertiary treatment and water reclamation and reuse (hard)
+
+A reuse plant must cut nitrogen for a groundwater-recharge project. Which process fits?
+
+- **A.** Biological nitrogen removal plus tertiary polishing
+- **B.** Primary settling only, with no biology at the plant
+- **C.** Grit removal followed by chlorination
+- **D.** Thickening the sludge before discharge
+
+**Answer: A. Biological nitrogen removal plus tertiary polishing**
+
+Recharge projects require low nitrogen, achieved with biological nitrogen removal and tertiary polishing.
+
+### 311: Tertiary treatment and water reclamation and reuse (medium)
+
+Why does a tertiary plant control the filter hydraulic loading rate?
+
+- **A.** Loading rate has no effect on quality
+- **B.** Higher loading tends to improve the removal
+- **C.** Loading only affects the grit chamber
+- **D.** Overloading pushes solids through the media
+
+**Answer: D. Overloading pushes solids through the media**
+
+Excess hydraulic loading reduces capture and lets solids break through, so filters run within design rates.
+
+### 312: Tertiary treatment and water reclamation and reuse (medium)
+
+An operator sees filtered turbidity creep up between backwashes. What does this indicate?
+
+- **A.** The influent turbidity dropped sharply
+- **B.** The filter is loading and nearing backwash
+- **C.** The chlorine residual rose too high
+- **D.** The filter was just backwashed cleanly at the plant
+
+**Answer: B. The filter is loading and nearing backwash**
+
+Rising filtered turbidity shows solids accumulating; backwashing by headloss or turbidity restores performance.
+
+### 313: Tertiary treatment and water reclamation and reuse (hard)
+
+A reclamation system sequences filtration before UV. Why is that order important?
+
+- **A.** Filtration after UV raises the dose
+- **B.** Filtering first improves UV transmittance and dose
+- **C.** The order of the processes does not matter at the plant
+- **D.** UV first removes the need to filter
+
+**Answer: B. Filtering first improves UV transmittance and dose**
+
+Filtering before UV lowers turbidity and solids, improving transmittance and the effective UV dose delivered.
+
+### 314: Tertiary treatment and water reclamation and reuse (medium)
+
+Why does a reuse operator track chlorine CT for a pathogen credit?
+
+- **A.** CT sets the digester temperature
+- **B.** CT equals the plant influent flow at the plant
+- **C.** CT documents the required inactivation
+- **D.** CT measures the filter headloss
+
+**Answer: C. CT documents the required inactivation**
+
+Meeting a target CT documents the pathogen inactivation needed to earn the reuse disinfection credit.
+
+### 315: Tertiary treatment and water reclamation and reuse (medium)
+
+An operator stores recycled water in an open reservoir. Why monitor for quality decay?
+
+- **A.** Open storage removes all pathogens
+- **B.** Storage raises the chlorine residual
+- **C.** Storage tends to improve the water quality during the shift
+- **D.** Open storage grows algae and loses disinfectant residual
+
+**Answer: D. Open storage grows algae and loses disinfectant residual**
+
+Open storage can grow algae and lose residual, so quality is monitored before the water is distributed for reuse.
+
+### 316: Tertiary treatment and water reclamation and reuse (hard)
+
+A reuse program expands to irrigation of public areas. Why does this raise the treatment bar?
+
+- **A.** Higher human contact demands stricter quality
+- **B.** Irrigation reuse needs no disinfection
+- **C.** Contact level has no effect on treatment
+- **D.** More contact lowers the required quality at the plant
+
+**Answer: A. Higher human contact demands stricter quality**
+
+Greater potential human contact requires more stringent treatment and disinfection to protect public health.
+
+### 317: Federal reuse and water quality concepts (hard)
+
+A federal reuse guideline ties monitoring frequency to the reuse risk. Why monitor higher-contact uses more?
+
+- **A.** Lower-contact uses require the most monitoring
+- **B.** Higher contact somehow needs less verification
+- **C.** Monitoring frequency is unrelated to the risk
+- **D.** Greater exposure demands tighter verification
+
+**Answer: D. Greater exposure demands tighter verification**
+
+Higher-contact reuse carries more risk, so monitoring is intensified to verify the water meets strict limits.
+
+### 318: Federal reuse and water quality concepts (hard)
+
+The EPA encourages water reuse to extend supplies. What operator duty most supports safe reuse?
+
+- **A.** Reducing monitoring to simplify work
+- **B.** Lowering treatment levels to cut costs
+- **C.** Reliable treatment and monitoring to meet reuse limits
+- **D.** Skipping disinfection for non-potable uses at the plant
+
+**Answer: C. Reliable treatment and monitoring to meet reuse limits**
+
+Safe reuse depends on operators reliably meeting the treatment and monitoring requirements for the intended use.
+
+### 319: Federal reuse and water quality concepts (hard)
+
+Why does a federal reuse framework tie treatment level to intended use?
+
+- **A.** Lower-contact uses need the most treatment at the plant
+- **B.** Higher-contact uses require higher treatment
+- **C.** All uses need the same treatment level
+- **D.** Intended use has no effect on treatment
+
+**Answer: B. Higher-contact uses require higher treatment**
+
+Reuse frameworks scale required treatment to the exposure of the use, with higher-contact uses needing more treatment.
+
+### 320: Sludge handling and process evaluation (medium)
+
+An operator thickens waste activated sludge before digestion. Why thicken first?
+
+- **A.** To cut volume and strengthen the digester feed
+- **B.** To raise the plant effluent BOD
+- **C.** To add water to the digester feed at the plant
+- **D.** To remove grit from the sludge
+
+**Answer: A. To cut volume and strengthen the digester feed**
+
+Thickening reduces sludge volume and concentrates solids, giving the digester a stronger, smaller feed.
+
+### 321: Sludge handling and process evaluation (hard)
+
+A dewatering centrifuge yields a wet cake and cloudy centrate. What is the likely cause?
+
+- **A.** Polymer dose or feed rate is not optimized
+- **B.** Dewatering needs no polymer at all at the plant
+- **C.** The centrate is naturally cloudy
+- **D.** The cake is already much too dry
+
+**Answer: A. Polymer dose or feed rate is not optimized**
+
+Wet cake with cloudy centrate usually means polymer dose, feed, or machine settings need adjustment.
+
+### 322: Sludge handling and process evaluation (hard)
+
+An operator sees dewatering polymer demand jump after a digester upset. What link explains this?
+
+- **A.** Polymer demand is unrelated to the digestion
+- **B.** Better digestion tends to raise the polymer demand at the plant
+- **C.** Poorly digested sludge conditions harder, needing more polymer
+- **D.** A digester upset lowers the polymer demand
+
+**Answer: C. Poorly digested sludge conditions harder, needing more polymer**
+
+Incompletely digested sludge is harder to condition, so dewatering polymer demand rises after a digester upset.
+
+### 323: Sludge handling and process evaluation (medium)
+
+A gravity thickener shows a rising blanket and thin underflow. What is a common cause?
+
+- **A.** The polymer is being overdosed
+- **B.** The thickener is working perfectly at the plant
+- **C.** The feed solids dropped to zero
+- **D.** Underflow pumping lags the incoming solids load
+
+**Answer: D. Underflow pumping lags the incoming solids load**
+
+If underflow withdrawal lags the solids load, the blanket rises and underflow thins, so pumping is increased.
+
+### 324: Sludge handling and process evaluation (hard)
+
+A plant must cut biosolids hauling cost. Which focus helps most directly?
+
+- **A.** Shortening the aeration detention
+- **B.** Higher cake solids through better dewatering
+- **C.** Lowering the digester temperature at the plant
+- **D.** Adding water back into the cake
+
+**Answer: B. Higher cake solids through better dewatering**
+
+Drier cake means less mass and volume to haul, so improving dewatering dryness lowers hauling cost.
+
+### 325: Sludge handling and process evaluation (medium)
+
+Why track percent solids capture in dewatering?
+
+- **A.** It equals the digester detention
+- **B.** It measures the plant influent flow at the plant
+- **C.** It sets the chlorine contact time
+- **D.** It shows how much solids escape to the centrate
+
+**Answer: D. It shows how much solids escape to the centrate**
+
+Solids capture reveals how much solids are recovered versus lost to the recycle stream, guiding optimization.
+
+### 326: Sludge handling and process evaluation (medium)
+
+An operator returns dewatering filtrate to the plant head. Why manage this stream?
+
+- **A.** It instantly disinfects the effluent
+- **B.** It carries solids and nutrients that load the plant
+- **C.** It removes grit from the raw influent during the shift
+- **D.** It has no effect on the processes
+
+**Answer: B. It carries solids and nutrients that load the plant**
+
+Dewatering recycle adds solids and nutrients back, so it is managed to avoid loading the upstream processes.
+
+### 327: Sludge handling and process evaluation (hard)
+
+A plant evaluates class A versus class B biosolids. What distinguishes class A?
+
+- **A.** Greater pathogen reduction allowing broader use
+- **B.** A shorter digester detention only
+- **C.** A higher water content in the cake at the plant
+- **D.** No treatment of the biosolids
+
+**Answer: A. Greater pathogen reduction allowing broader use**
+
+Class A biosolids meet stricter pathogen-reduction requirements, allowing broader beneficial use than class B.
+
+### 328: Sludge handling and process evaluation (medium)
+
+Why does an operator compute the daily mass of solids wasted?
+
+- **A.** To measure the grit chamber loading
+- **B.** To calibrate the plant DO probe
+- **C.** To control sludge age and plan handling
+- **D.** To set the effluent chlorine residual at the plant
+
+**Answer: C. To control sludge age and plan handling**
+
+Daily solids wasted supports sludge-age control and planning for thickening, digestion, and hauling.
+
+### 329: Sludge handling and process evaluation (medium)
+
+An operator finds dewatered biosolids with persistent odor. What should be evaluated?
+
+- **A.** The chlorine contact tank length
+- **B.** The grit chamber approach velocity at the plant
+- **C.** Digestion completeness and stabilization
+- **D.** The influent flow meter accuracy
+
+**Answer: C. Digestion completeness and stabilization**
+
+Odorous dewatered biosolids can indicate incomplete digestion, so stabilization and detention are reviewed.
+
+### 330: Sludge handling and process evaluation (hard)
+
+Why is a plant-wide solids mass balance useful to an ORC?
+
+- **A.** It shows where solids are generated and removed
+- **B.** It measures only the plant flow rate at the plant
+- **C.** It replaces all process sampling
+- **D.** It directly sets the chlorine dose
+
+**Answer: A. It shows where solids are generated and removed**
+
+A solids mass balance reveals generation, removal, and losses across units, guiding control and troubleshooting.
+
+### 331: Sludge handling and process evaluation (medium)
+
+An operator conditions sludge before a belt filter press. Why condition first?
+
+- **A.** It raises the digester temperature during the shift
+- **B.** Conditioning releases bound water for dewatering
+- **C.** It adds water back into the feed
+- **D.** It removes grit from the feed
+
+**Answer: B. Conditioning releases bound water for dewatering**
+
+Chemical conditioning aggregates solids and releases bound water, improving belt-press dewatering performance.
+
+### 332: Sludge handling and process evaluation (hard)
+
+A plant's recycle streams raise aeration loading unexpectedly. Why audit the sidestreams?
+
+- **A.** Sidestreams remove load from the plant
+- **B.** Sidestreams have no effect on loading
+- **C.** Only the influent affects the aeration load at the plant
+- **D.** Sidestreams add solids and nutrients back to the plant
+
+**Answer: D. Sidestreams add solids and nutrients back to the plant**
+
+Thickening and dewatering sidestreams return solids and nutrients, which can significantly load aeration if unmanaged.
+
+### 333: Supervision and management (medium)
+
+A new ORC inherits a plant with no written process-control strategy. What is the best first management step?
+
+- **A.** Document a control strategy with targets and procedures
+- **B.** Rely on verbal direction during each shift
+- **C.** Let each shift set its own targets freely
+- **D.** Change the targets informally whenever convenient at the plant
+
+**Answer: A. Document a control strategy with targets and procedures**
+
+A documented control strategy with clear targets gives staff a consistent, accountable basis across shifts.
+
+### 334: Supervision and management (hard)
+
+You must justify a blower-efficiency upgrade to management. Which metric supports it best?
+
+- **A.** The plant's chosen paint colors
+- **B.** Aeration energy per volume treated
+- **C.** The age of the administration building
+- **D.** The number of office staff on site
+
+**Answer: B. Aeration energy per volume treated**
+
+Energy per unit treated quantifies the aeration savings that justify a blower-efficiency capital project.
+
+### 335: Supervision and management (medium)
+
+A supervisor builds an operator training plan. What should drive its content?
+
+- **A.** The lowest-cost vendor course offered
+- **B.** Only topics the supervisor enjoys
+- **C.** Required competencies and plant-specific tasks
+- **D.** Whatever a nearby plant happened to use at the plant
+
+**Answer: C. Required competencies and plant-specific tasks**
+
+Training targets the competencies and tasks operators need for this plant's processes and compliance.
+
+### 336: Supervision and management (hard)
+
+A manager must prioritize a limited maintenance budget across many assets. What basis is soundest?
+
+- **A.** The age of each asset regardless of its role
+- **B.** Whichever vendor happens to call the office first
+- **C.** The alphabetical order of the equipment names
+- **D.** Criticality and failure consequence of each asset
+
+**Answer: D. Criticality and failure consequence of each asset**
+
+Prioritizing by how critical an asset is and the consequence of failure directs limited maintenance funds best.
+
+### 337: Supervision and management (hard)
+
+As ORC you prepare an operating budget. What best supports realistic figures?
+
+- **A.** Copy last year's budget with no review
+- **B.** Guess amounts without supporting data
+- **C.** Base lines on historical use and known needs
+- **D.** Set every line to zero to appear frugal at the plant
+
+**Answer: C. Base lines on historical use and known needs**
+
+Budgets built on historical consumption and known upcoming needs produce defensible, realistic figures.
+
+### 338: Supervision and management (medium)
+
+A supervisor documents a safety-program element for regulators. Why keep training records?
+
+- **A.** They measure the influent flow rate
+- **B.** They prove required training was completed
+- **C.** They replace the operators' certificates at the plant
+- **D.** They set the plant discharge limits
+
+**Answer: B. They prove required training was completed**
+
+Training records provide evidence that required training occurred, supporting regulatory compliance.
+
+### 339: Supervision and management (medium)
+
+Why does an ORC review monitoring data before certifying a discharge report?
+
+- **A.** To verify accuracy and accept responsibility
+- **B.** To shorten the laboratory's time
+- **C.** To raise the reported effluent quality at the plant
+- **D.** To set the aeration DO setpoint
+
+**Answer: A. To verify accuracy and accept responsibility**
+
+The ORC's review confirms the data are accurate and complete, since certification accepts responsibility for them.
+
+### 340: Supervision and management (hard)
+
+A manager weighs in-house versus contract maintenance for a specialty repair. What is a sound basis?
+
+- **A.** Whatever a single vendor recommends
+- **B.** Choosing the cheapest option by default at the plant
+- **C.** The newest operator's preference
+- **D.** Cost, expertise, and downtime risk compared
+
+**Answer: D. Cost, expertise, and downtime risk compared**
+
+Comparing cost, required expertise, and downtime risk gives a sound basis for make-versus-buy decisions.
+
+### 341: Supervision and management (medium)
+
+Why does a supervisor pursue root-cause analysis after a permit excursion?
+
+- **A.** To assign blame to one operator
+- **B.** To close the issue without changes
+- **C.** To raise the plant discharge limits at the plant
+- **D.** To prevent recurrence by fixing the cause
+
+**Answer: D. To prevent recurrence by fixing the cause**
+
+Root-cause analysis finds and corrects the underlying problem so the excursion does not happen again.
+
+### 342: Supervision and management (medium)
+
+An ORC sets minimum staffing coverage for the plant. What governs the requirement?
+
+- **A.** The regulatory staffing rule for the plant class
+- **B.** The vendor's maintenance calendar
+- **C.** The building paint maintenance plan
+- **D.** The operators' personal schedules only at the plant
+
+**Answer: A. The regulatory staffing rule for the plant class**
+
+Minimum operator coverage follows the staffing requirements tied to the facility's classification.
+
+### 343: Supervision and management (hard)
+
+A supervisor must cut chemical cost without risking compliance. What approach fits?
+
+- **A.** Cut all doses sharply and stop monitoring
+- **B.** Optimize dosing to process need with monitoring
+- **C.** Buy the cheapest chemical regardless of fit at the plant
+- **D.** Stop all chemical use to save money
+
+**Answer: B. Optimize dosing to process need with monitoring**
+
+Optimizing dose to actual process demand, with monitoring, lowers cost while protecting compliance.
+
+### 344: Supervision and management (medium)
+
+Why does a plant run safety drills for chlorine or confined-space emergencies?
+
+- **A.** To raise the plant energy usage
+- **B.** To replace the written procedures
+- **C.** To build a fast, coordinated real response
+- **D.** To satisfy curiosity about the gear at the plant
+
+**Answer: C. To build a fast, coordinated real response**
+
+Drills develop the coordinated, practiced response needed to act quickly and safely in a real emergency.
+
+### 345: Supervision and management (medium)
+
+An ORC delegates a task to a developing operator. What supports a good outcome?
+
+- **A.** Withholding the written procedures
+- **B.** Clear instructions, training, and follow-up
+- **C.** Assigning it with no guidance
+- **D.** Assuming the operator will figure it out at the plant
+
+**Answer: B. Clear instructions, training, and follow-up**
+
+Clear direction, needed training, and follow-up help a developing operator complete delegated work correctly.
+
+### 346: Supervision and management (hard)
+
+A manager evaluates redundancy for a critical return-sludge pump. What is the strongest justification?
+
+- **A.** Spending the remaining budget this year at the plant
+- **B.** Matching a neighboring plant's gear
+- **C.** Avoiding a compliance failure during an outage
+- **D.** Preferring the newest pump model
+
+**Answer: C. Avoiding a compliance failure during an outage**
+
+Redundancy on a critical unit prevents a treatment or compliance failure if the primary pump goes down.
+
+### 347: Supervision and management (medium)
+
+Why does an ORC keep a current process-control and compliance recordkeeping system?
+
+- **A.** It supports decisions and demonstrates compliance
+- **B.** It directly sets the plant chlorine dose at the plant
+- **C.** It only matters during the annual audit
+- **D.** It replaces the need for any lab work
+
+**Answer: A. It supports decisions and demonstrates compliance**
+
+Good records support daily decisions and provide the documentation regulators expect for compliance.
+
+### 348: Supervision and management (medium)
+
+A supervisor develops a cross-training plan for the operations team. What is its main benefit?
+
+- **A.** Fewer operators needed each shift
+- **B.** Raising the plant discharge limits
+- **C.** Eliminating the need for procedures at the plant
+- **D.** Coverage continuity when staff are absent
+
+**Answer: D. Coverage continuity when staff are absent**
+
+Cross-training keeps critical tasks covered when individuals are absent, maintaining reliable operation.
+
+### 349: Process control (medium)
+
+An operator resumes control after a low-flow holiday weekend. Why re-evaluate targets first?
+
+- **A.** Weekend flow has no effect on the targets
+- **B.** Load and solids inventory shifted over the break
+- **C.** A low-flow weekend calls for much heavier wasting
+- **D.** The targets stay fixed regardless of flow
+
+**Answer: B. Load and solids inventory shifted over the break**
+
+A low-flow period shifts load and inventory, so control targets are rechecked before resuming normal wasting.
+
+### 350: Activated sludge and process modifications (medium)
+
+An operator sees a sudden basin-wide DO rise at steady aeration. What most likely changed?
+
+- **A.** Influent load surged, raising the oxygen demand at the plant
+- **B.** Aeration failed across the whole basin
+- **C.** Influent load dropped, lowering the oxygen demand
+- **D.** The clarifier blanket collapsed suddenly
+
+**Answer: C. Influent load dropped, lowering the oxygen demand**
+
+A sudden DO rise at steady aeration usually means influent load and oxygen demand fell, so blowers are turned down.
+
+### 351: Activated sludge and process control calculations (medium)
 
 An aeration basin receives 3.0 MGD at 180 mg/L BOD5. It holds 1.2 MG at 2,500 mg/L MLVSS. What is the F/M ratio on MLVSS?
 
-- **A.** 0.450 lb BOD5/lb MLVSS/day
-- **B.** 0.180 lb BOD5/lb MLVSS/day
-- **C.** 0.060 lb BOD5/lb MLVSS/day
-- **D.** 0.216 lb BOD5/lb MLVSS/day
+- **A.** 0.216 lb BOD5/lb MLVSS/day
+- **B.** 0.060 lb BOD5/lb MLVSS/day
+- **C.** 0.450 lb BOD5/lb MLVSS/day
+- **D.** 0.180 lb BOD5/lb MLVSS/day
 
-**Answer: B. 0.180 lb BOD5/lb MLVSS/day**
+**Answer: D. 0.180 lb BOD5/lb MLVSS/day**
 
 Divide the applied BOD5 load by the MLVSS inventory; the 8.34 factor cancels.. Substitute the stated values: (3.0 × 180) ÷ (1.2 × 2500) = 0.180 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 177: Activated sludge and process control calculations (medium)
+### 352: Activated sludge and process control calculations (medium)
 
 A 1-L mixed liquor sample settles to 280 mL in 30 minutes at 2,800 mg/L MLSS. What is the SVI?
 
-- **A.** 200.0 mL/g
+- **A.** 100.0 mL/g
 - **B.** 10.0 mL/g
-- **C.** 100.0 mL/g
+- **C.** 200.0 mL/g
 - **D.** 0.1 mL/g
 
-**Answer: C. 100.0 mL/g**
+**Answer: A. 100.0 mL/g**
 
 Multiply the settled volume by 1,000 and divide by MLSS.. Substitute the stated values: 280 × 1000 ÷ 2800 = 100.0 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 178: Activated sludge and process control calculations (hard)
+### 353: Activated sludge and process control calculations (hard)
 
 An activated sludge system holds 1.5 MG at 3,000 mg/L MLSS. It wastes 0.08 MGD at 8,000 mg/L and loses 3.0 MGD effluent at 12 mg/L TSS. What is the MCRT?
 
-- **A.** 6.98 days
-- **B.** 6.66 days
-- **C.** 11.95 days
-- **D.** 4.50 days
+- **A.** 11.95 days
+- **B.** 4.50 days
+- **C.** 6.98 days
+- **D.** 6.66 days
 
-**Answer: B. 6.66 days**
+**Answer: D. 6.66 days**
 
 Divide the aeration solids inventory by the daily solids leaving in waste and effluent.. Substitute the stated values: (1.5 × 3000) ÷ (0.08 × 8000+3.0 × 12) = 6.66 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 179: Activated sludge and process control calculations (hard)
+### 354: Activated sludge and process control calculations (hard)
 
 At steady state, 3.0 MGD primary effluent mixes with RAS. Mixed liquor is 3,000 mg/L MLSS and RAS is 9,000 mg/L. What RAS flow balances clarifier solids with no wasting and negligible effluent solids?
 
-- **A.** 1.50 MGD
-- **B.** 1.00 MGD
-- **C.** 3.00 MGD
-- **D.** 0.33 MGD
+- **A.** 3.00 MGD
+- **B.** 1.50 MGD
+- **C.** 0.33 MGD
+- **D.** 1.00 MGD
 
-**Answer: A. 1.50 MGD**
+**Answer: B. 1.50 MGD**
 
 Multiply the influent flow by MLSS and divide by the difference between RAS and MLSS.. Substitute the stated values: 3.0 × 3000 ÷ (9000-3000) = 1.50 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 180: Activated sludge and process control calculations (medium)
+### 355: Activated sludge and process control calculations (medium)
 
 An operator wastes 0.05 MGD from the RAS line at 8,500 mg/L. Using 8.34, how many pounds of dry solids are wasted per day?
 
-- **A.** 354 lb/day
-- **B.** 1,772 lb/day
-- **C.** 7,089 lb/day
-- **D.** 3,545 lb/day
+- **A.** 1,772 lb/day
+- **B.** 7,089 lb/day
+- **C.** 3,545 lb/day
+- **D.** 354 lb/day
 
-**Answer: D. 3,545 lb/day**
+**Answer: C. 3,545 lb/day**
 
 Multiply the waste flow by the solids concentration and 8.34.. Substitute the stated values: 0.05 × 8500 × 8.34 = 3,545 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 181: Activated sludge and process control calculations (hard)
+### 356: Activated sludge and process control calculations (hard)
 
 Two aeration basins each 100 ft long, 30 ft wide, and 15 ft deep hold 3,000 mg/L MLSS. Using 7.48 and 8.34, what is the combined MLSS inventory?
 
 - **A.** 16,843 lb
-- **B.** 8,422 lb
+- **B.** 33,687 lb
 - **C.** 84,217 lb
-- **D.** 33,687 lb
+- **D.** 8,422 lb
 
 **Answer: A. 16,843 lb**
 
 Find the combined volume, convert to million gallons, and multiply by MLSS and 8.34.. Substitute the stated values: 2 × 100 × 30 × 15 × 7.48 ÷ 1000000 × 3000 × 8.34 = 16,843 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 182: Activated sludge and process control calculations (medium)
+### 357: Activated sludge and process control calculations (medium)
 
 An aeration basin treats 2.5 MGD at 200 mg/L BOD5 with 1.0 MG at 2,200 mg/L MLVSS. What is the F/M?
 
-- **A.** 0.320 lb BOD5/lb MLVSS/day
+- **A.** 0.100 lb BOD5/lb MLVSS/day
 - **B.** 0.455 lb BOD5/lb MLVSS/day
 - **C.** 0.227 lb BOD5/lb MLVSS/day
-- **D.** 0.100 lb BOD5/lb MLVSS/day
+- **D.** 0.320 lb BOD5/lb MLVSS/day
 
 **Answer: C. 0.227 lb BOD5/lb MLVSS/day**
 
 Divide the daily BOD5 load by the MLVSS mass; the 8.34 cancels.. Substitute the stated values: (2.5 × 200) ÷ (1.0 × 2200) = 0.227 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 183: Activated sludge and process control calculations (medium)
+### 358: Activated sludge and process control calculations (medium)
 
 A mixed liquor settles to 350 mL/L at 3,500 mg/L MLSS. What is the SVI?
 
-- **A.** 10 mL/g
+- **A.** 1,000 mL/g
 - **B.** 350 mL/g
-- **C.** 1,000 mL/g
+- **C.** 10 mL/g
 - **D.** 100 mL/g
 
 **Answer: D. 100 mL/g**
 
 Multiply the settled volume by 1,000 and divide by MLSS.. Substitute the stated values: 350 × 1000 ÷ 3500 = 100 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 184: Activated sludge and process control calculations (medium)
+### 359: Activated sludge and process control calculations (medium)
 
 An aeration basin holds 0.9 MG and receives 2.7 MGD primary effluent plus 1.35 MGD RAS. What is the detention time counting both flows?
 
-- **A.** 13.33 hours
-- **B.** 5.33 hours
+- **A.** 5.33 hours
+- **B.** 8.00 hours
 - **C.** 0.22 hours
-- **D.** 8.00 hours
+- **D.** 13.33 hours
 
-**Answer: B. 5.33 hours**
+**Answer: A. 5.33 hours**
 
 Divide the volume by the combined flow and convert days to hours.. Substitute the stated values: 0.9 ÷ (2.7+1.35) × 24 = 5.33 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 185: Activated sludge and process control calculations (hard)
+### 360: Activated sludge and process control calculations (hard)
 
 Two secondary clarifiers each 60 ft in diameter handle 4.0 MGD of effluent flow. Using 0.785, what is the surface overflow rate?
 
 - **A.** 884 gpd/sq ft
-- **B.** 442 gpd/sq ft
-- **C.** 708 gpd/sq ft
-- **D.** 1,768 gpd/sq ft
+- **B.** 708 gpd/sq ft
+- **C.** 1,768 gpd/sq ft
+- **D.** 442 gpd/sq ft
 
-**Answer: C. 708 gpd/sq ft**
+**Answer: B. 708 gpd/sq ft**
 
 Divide the effluent flow in gpd by the combined surface area.. Substitute the stated values: 4000000 ÷ (2 × 0.785 × 60 × 60) = 708 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 186: Activated sludge and process control calculations (medium)
+### 361: Activated sludge and process control calculations (medium)
 
 An aeration basin receives 2.0 MGD at 190 mg/L BOD5. The basin is 0.75 MG at 2,600 mg/L MLSS. Using MLSS, what is the F/M?
 
-- **A.** 0.195 lb BOD5/lb MLSS/day
-- **B.** 0.097 lb BOD5/lb MLSS/day
-- **C.** 0.390 lb BOD5/lb MLSS/day
-- **D.** 0.292 lb BOD5/lb MLSS/day
+- **A.** 0.292 lb BOD5/lb MLSS/day
+- **B.** 0.390 lb BOD5/lb MLSS/day
+- **C.** 0.195 lb BOD5/lb MLSS/day
+- **D.** 0.097 lb BOD5/lb MLSS/day
 
-**Answer: A. 0.195 lb BOD5/lb MLSS/day**
+**Answer: C. 0.195 lb BOD5/lb MLSS/day**
 
 Divide the daily BOD5 load by the MLSS mass; the 8.34 cancels.. Substitute the stated values: (2.0 × 190) ÷ (0.75 × 2600) = 0.195 lb BOD5/lb MLSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 187: Activated sludge and process control calculations (hard)
+### 362: Activated sludge and process control calculations (hard)
 
 A plant wastes 0.06 MGD at 7,500 mg/L and the effluent is 3.2 MGD at 15 mg/L. Using 8.34, how many pounds of solids leave per day?
 
-- **A.** 450 lb/day
-- **B.** 4,153 lb/day
-- **C.** 4,203 lb/day
-- **D.** 3,753 lb/day
+- **A.** 3,753 lb/day
+- **B.** 4,203 lb/day
+- **C.** 450 lb/day
+- **D.** 4,153 lb/day
 
-**Answer: B. 4,153 lb/day**
+**Answer: D. 4,153 lb/day**
 
 Add the waste and effluent solids loads, each flow times concentration times 8.34.. Substitute the stated values: (0.06 × 7500+3.2 × 15) × 8.34 = 4,153 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 188: Activated sludge and process control calculations (medium)
+### 363: Activated sludge and process control calculations (medium)
 
 Mixed liquor BOD removal runs from 210 mg/L primary effluent to 15 mg/L secondary effluent. What is the concentration-based removal?
 
-- **A.** 78.0 %
+- **A.** 92.9 %
 - **B.** 85.0 %
-- **C.** 7.1 %
-- **D.** 92.9 %
+- **C.** 78.0 %
+- **D.** 7.1 %
 
-**Answer: D. 92.9 %**
+**Answer: A. 92.9 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (210-15) ÷ 210 × 100 = 92.9 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 189: Activated sludge and process control calculations (medium)
+### 364: Activated sludge and process control calculations (medium)
 
 A return sludge pump moves 650 gpm against 22 ft TDH at 72 percent efficiency. Using 3,960, what brake horsepower is needed?
 
-- **A.** 3.6 hp
-- **B.** 7.9 hp
-- **C.** 5.0 hp
-- **D.** 10.0 hp
+- **A.** 10.0 hp
+- **B.** 5.0 hp
+- **C.** 3.6 hp
+- **D.** 7.9 hp
 
-**Answer: C. 5.0 hp**
+**Answer: B. 5.0 hp**
 
 Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 650 × 22 ÷ (3960 × 0.72) = 5.0 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 190: Activated sludge and process control calculations (medium)
+### 365: Activated sludge and process control calculations (medium)
 
 An operator measures OUR by watching DO fall from 7.0 to 4.0 mg/L in 5 minutes. What is the oxygen uptake rate per hour? Use 60 min/hour.
 
 - **A.** 3 mg/L/hr
 - **B.** 36 mg/L/hr
-- **C.** 72 mg/L/hr
-- **D.** 15 mg/L/hr
+- **C.** 15 mg/L/hr
+- **D.** 72 mg/L/hr
 
 **Answer: B. 36 mg/L/hr**
 
 Divide the DO drop by the time in minutes and multiply by 60.. Substitute the stated values: (7.0-4.0) ÷ 5 × 60 = 36 mg/L/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 191: Activated sludge and process control calculations (hard)
+### 366: Activated sludge and process control calculations (hard)
 
 A clarifier receives 4.0 MGD plus 2.0 MGD RAS at 3,000 mg/L MLSS over 2,826 sq ft. Using 8.34, what is the solids loading rate?
 
@@ -2487,142 +4762,142 @@ A clarifier receives 4.0 MGD plus 2.0 MGD RAS at 3,000 mg/L MLSS over 2,826 sq f
 
 Multiply the combined flow by MLSS and 8.34, then divide by the surface area.. Substitute the stated values: (4.0+2.0) × 3000 × 8.34 ÷ 2826 = 53.1 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 192: Activated sludge and process control calculations (hard)
+### 367: Activated sludge and process control calculations (hard)
 
 An aeration system holds 1.1 MG at 2,900 mg/L MLSS. Daily solids leaving total 2,700 lb per day. What is the MCRT?
 
 - **A.** 9.85 days
-- **B.** 19.70 days
-- **C.** 26.60 days
-- **D.** 3.30 days
+- **B.** 26.60 days
+- **C.** 3.30 days
+- **D.** 19.70 days
 
 **Answer: A. 9.85 days**
 
 Divide the aeration solids inventory in pounds by the daily solids leaving in pounds.. Substitute the stated values: 1.1 × 2900 × 8.34 ÷ 2700 = 9.85 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 193: Activated sludge and process control calculations (medium)
+### 368: Activated sludge and process control calculations (medium)
 
 An operator targets an MCRT of 8 days with an aeration inventory of 24,000 lb of solids. How many pounds must leave per day to hold that MCRT?
 
-- **A.** 6,000 lb/day
-- **B.** 3,000 lb/day
-- **C.** 4,800 lb/day
-- **D.** 1,500 lb/day
+- **A.** 1,500 lb/day
+- **B.** 4,800 lb/day
+- **C.** 3,000 lb/day
+- **D.** 6,000 lb/day
 
-**Answer: B. 3,000 lb/day**
+**Answer: C. 3,000 lb/day**
 
 Divide the solids inventory by the target MCRT.. Substitute the stated values: 24000 ÷ 8 = 3,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 194: Activated sludge and process control calculations (hard)
+### 369: Activated sludge and process control calculations (hard)
 
 A basin's volumetric loading is 2.2 MGD at 185 mg/L BOD5 over 40,000 cu ft. Using 8.34, what is the loading per 1,000 cu ft?
 
-- **A.** 8.5 lb BOD5/day per 1,000 cu ft
-- **B.** 169.8 lb BOD5/day per 1,000 cu ft
+- **A.** 84.9 lb BOD5/day per 1,000 cu ft
+- **B.** 8.5 lb BOD5/day per 1,000 cu ft
 - **C.** 42.4 lb BOD5/day per 1,000 cu ft
-- **D.** 84.9 lb BOD5/day per 1,000 cu ft
+- **D.** 169.8 lb BOD5/day per 1,000 cu ft
 
-**Answer: D. 84.9 lb BOD5/day per 1,000 cu ft**
+**Answer: A. 84.9 lb BOD5/day per 1,000 cu ft**
 
 Convert flow and BOD5 to pounds per day, then divide by the volume in thousands of cubic feet.. Substitute the stated values: 2.2 × 185 × 8.34 ÷ (40000 ÷ 1000) = 84.9 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 195: Activated sludge and process control calculations (medium)
+### 370: Activated sludge and process control calculations (medium)
 
 A plant wastes to lower MLSS from 3,200 to 2,800 mg/L in a 1.4 MG basin. Using 8.34, how many pounds must be removed?
 
-- **A.** 4,670 lb
-- **B.** 2,336 lb
-- **C.** 9,341 lb
-- **D.** 400 lb
+- **A.** 9,341 lb
+- **B.** 4,670 lb
+- **C.** 400 lb
+- **D.** 2,336 lb
 
-**Answer: A. 4,670 lb**
+**Answer: B. 4,670 lb**
 
 Multiply the MLSS change by the basin volume and 8.34.. Substitute the stated values: (3200-2800) × 1.4 × 8.34 = 4,670 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 196: Activated sludge and process control calculations (medium)
+### 371: Activated sludge and process control calculations (medium)
 
 A secondary clarifier is 70 ft in diameter at 3.5 MGD. Using 0.785, what is the surface overflow rate?
 
-- **A.** 1,820 gpd/sq ft
+- **A.** 455 gpd/sq ft
 - **B.** 606 gpd/sq ft
-- **C.** 910 gpd/sq ft
-- **D.** 455 gpd/sq ft
+- **C.** 1,820 gpd/sq ft
+- **D.** 910 gpd/sq ft
 
-**Answer: C. 910 gpd/sq ft**
+**Answer: D. 910 gpd/sq ft**
 
 Divide the flow in gpd by the clarifier surface area.. Substitute the stated values: 3500000 ÷ (0.785 × 70 × 70) = 910 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 197: Activated sludge and process control calculations (medium)
+### 372: Activated sludge and process control calculations (medium)
 
 An aeration basin F/M is 0.20 and the MLVSS inventory is 15,000 lb. What applied BOD5 load matches that F/M?
 
-- **A.** 6,000 lb BOD5/day
+- **A.** 1,500 lb BOD5/day
 - **B.** 750 lb BOD5/day
 - **C.** 3,000 lb BOD5/day
-- **D.** 1,500 lb BOD5/day
+- **D.** 6,000 lb BOD5/day
 
 **Answer: C. 3,000 lb BOD5/day**
 
 Multiply the F/M ratio by the MLVSS inventory.. Substitute the stated values: 0.20 × 15000 = 3,000 lb BOD5/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 198: Anaerobic sludge digestion calculations (medium)
+### 373: Anaerobic sludge digestion calculations (medium)
 
 A digester destroys 1,200 lb/day of volatile solids and yields 15 cu ft of gas per pound destroyed. What is the daily gas production?
 
-- **A.** 80 cu ft/day
-- **B.** 1,800 cu ft/day
-- **C.** 180,000 cu ft/day
-- **D.** 18,000 cu ft/day
+- **A.** 18,000 cu ft/day
+- **B.** 180,000 cu ft/day
+- **C.** 1,800 cu ft/day
+- **D.** 80 cu ft/day
 
-**Answer: D. 18,000 cu ft/day**
+**Answer: A. 18,000 cu ft/day**
 
 Multiply the volatile solids destroyed by the gas yield per pound.. Substitute the stated values: 1200 × 15 = 18,000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 199: Anaerobic sludge digestion calculations (medium)
+### 374: Anaerobic sludge digestion calculations (medium)
 
 Volatile solids entering a digester are 8,000 lb/day and 3,200 lb/day remain. What is the volatile-solids reduction?
 
-- **A.** 40 %
-- **B.** 60 %
-- **C.** 160 %
-- **D.** 32 %
+- **A.** 32 %
+- **B.** 40 %
+- **C.** 60 %
+- **D.** 160 %
 
-**Answer: B. 60 %**
+**Answer: C. 60 %**
 
 Subtract the out value from the in value, divide by the in value, and multiply by 100.. Substitute the stated values: (8000-3200) ÷ 8000 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 200: Anaerobic sludge digestion calculations (medium)
+### 375: Anaerobic sludge digestion calculations (medium)
 
 A digester holds 250,000 gal and is fed 12,000 gal/day. What is the detention time?
 
-- **A.** 20.8 days
-- **B.** 2.1 days
+- **A.** 12.0 days
+- **B.** 20.8 days
 - **C.** 30.0 days
-- **D.** 12.0 days
+- **D.** 2.1 days
 
-**Answer: A. 20.8 days**
+**Answer: B. 20.8 days**
 
 Divide the digester volume by the daily feed.. Substitute the stated values: 250000 ÷ 12000 = 20.8 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 201: Anaerobic sludge digestion calculations (medium)
+### 376: Anaerobic sludge digestion calculations (medium)
 
 Digester gas is produced at 18,000 cu ft/day with a heat value of 600 BTU/cu ft. What is the daily heat value?
 
-- **A.** 30 BTU/day
-- **B.** 10,800,000 BTU/day
-- **C.** 600 BTU/day
-- **D.** 108,000 BTU/day
+- **A.** 600 BTU/day
+- **B.** 30 BTU/day
+- **C.** 108,000 BTU/day
+- **D.** 10,800,000 BTU/day
 
-**Answer: B. 10,800,000 BTU/day**
+**Answer: D. 10,800,000 BTU/day**
 
 Multiply the gas volume by the heat value per cubic foot.. Substitute the stated values: 18000 × 600 = 10,800,000 BTU/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 202: Anaerobic sludge digestion calculations (medium)
+### 377: Anaerobic sludge digestion calculations (medium)
 
 A digester is loaded at 0.12 lb VS/cu ft/day and holds 30,000 cu ft. How many pounds of volatile solids are fed per day?
 
-- **A.** 250,000 lb VS/day
-- **B.** 36,000 lb VS/day
+- **A.** 36,000 lb VS/day
+- **B.** 250,000 lb VS/day
 - **C.** 360 lb VS/day
 - **D.** 3,600 lb VS/day
 
@@ -2630,566 +4905,566 @@ A digester is loaded at 0.12 lb VS/cu ft/day and holds 30,000 cu ft. How many po
 
 Multiply the loading rate by the digester volume.. Substitute the stated values: 0.12 × 30000 = 3,600 lb VS/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 203: Anaerobic sludge digestion calculations (medium)
+### 378: Anaerobic sludge digestion calculations (medium)
 
 Raw sludge is 5.0 percent solids and feeds a digester at 10,000 gal/day. Using 8.34 lb/gal, how many pounds of solids are fed per day?
 
-- **A.** 4,170 lb/day
-- **B.** 167,000 lb/day
-- **C.** 41,700 lb/day
-- **D.** 834 lb/day
+- **A.** 167,000 lb/day
+- **B.** 834 lb/day
+- **C.** 4,170 lb/day
+- **D.** 41,700 lb/day
 
-**Answer: A. 4,170 lb/day**
+**Answer: C. 4,170 lb/day**
 
 Multiply the flow by 8.34, then by the percent solids as a decimal.. Substitute the stated values: 10000 × 8.34 × (5.0 ÷ 100) = 4,170 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 204: Anaerobic sludge digestion calculations (medium)
+### 379: Anaerobic sludge digestion calculations (medium)
 
 A digester's volatile acids are 250 mg/L and alkalinity is 2,500 mg/L. What is the volatile-acids-to-alkalinity ratio?
 
-- **A.** 1.00 ratio
-- **B.** 0.01 ratio
-- **C.** 0.10 ratio
-- **D.** 0.25 ratio
+- **A.** 0.10 ratio
+- **B.** 1.00 ratio
+- **C.** 0.25 ratio
+- **D.** 0.01 ratio
 
-**Answer: C. 0.10 ratio**
+**Answer: A. 0.10 ratio**
 
 Divide the volatile acids by the alkalinity.. Substitute the stated values: 250 ÷ 2500 = 0.10 ratio. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 205: Anaerobic sludge digestion calculations (medium)
+### 380: Anaerobic sludge digestion calculations (medium)
 
 A digester produces 20,000 cu ft/day of gas that is 65 percent methane. How many cubic feet of methane is that?
 
-- **A.** 30,769 cu ft/day
-- **B.** 7,000 cu ft/day
-- **C.** 13,000 cu ft/day
-- **D.** 3,077 cu ft/day
+- **A.** 7,000 cu ft/day
+- **B.** 13,000 cu ft/day
+- **C.** 3,077 cu ft/day
+- **D.** 30,769 cu ft/day
 
-**Answer: C. 13,000 cu ft/day**
+**Answer: B. 13,000 cu ft/day**
 
 Multiply the total gas by the methane fraction as a decimal.. Substitute the stated values: 20000 × (65 ÷ 100) = 13,000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 206: Anaerobic sludge digestion calculations (medium)
+### 381: Anaerobic sludge digestion calculations (medium)
 
 Two digesters each hold 120,000 gal and share a feed of 16,000 gal/day. What is the combined detention time?
 
 - **A.** 15.0 days
 - **B.** 7.5 days
-- **C.** 3.8 days
-- **D.** 30.0 days
+- **C.** 30.0 days
+- **D.** 3.8 days
 
 **Answer: A. 15.0 days**
 
 Divide the combined volume by the daily feed.. Substitute the stated values: (2 × 120000) ÷ 16000 = 15.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 207: Anaerobic sludge digestion calculations (medium)
+### 382: Anaerobic sludge digestion calculations (medium)
 
 A digester receives 4,000 lb/day of volatile solids and operates at 55 percent VS reduction. How many pounds of VS are destroyed per day?
 
-- **A.** 7,273 lb/day
-- **B.** 2,200 lb/day
-- **C.** 2,000 lb/day
-- **D.** 220 lb/day
+- **A.** 2,000 lb/day
+- **B.** 220 lb/day
+- **C.** 2,200 lb/day
+- **D.** 7,273 lb/day
 
-**Answer: B. 2,200 lb/day**
+**Answer: C. 2,200 lb/day**
 
 Multiply the volatile solids fed by the reduction fraction.. Substitute the stated values: 4000 × (55 ÷ 100) = 2,200 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 208: Disinfection calculations (medium)
+### 383: Disinfection calculations (medium)
 
 A plant doses 5.0 mg/L chlorine into 4.0 MGD. Using 8.34, how many pounds per day are used?
 
-- **A.** 42 lb/day
+- **A.** 334 lb/day
 - **B.** 84 lb/day
-- **C.** 334 lb/day
+- **C.** 42 lb/day
 - **D.** 167 lb/day
 
 **Answer: D. 167 lb/day**
 
 Multiply flow by dose and 8.34.. Substitute the stated values: 4.0 × 5.0 × 8.34 = 167 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 209: Disinfection calculations (medium)
+### 384: Disinfection calculations (medium)
 
 Chlorine costs 0.40 dollars per pound and the plant uses 167 lb/day. What is the daily chlorine cost?
 
-- **A.** 133.60 dollars/day
-- **B.** 41.75 dollars/day
-- **C.** 66.80 dollars/day
-- **D.** 668.00 dollars/day
+- **A.** 668.00 dollars/day
+- **B.** 66.80 dollars/day
+- **C.** 133.60 dollars/day
+- **D.** 41.75 dollars/day
 
-**Answer: C. 66.80 dollars/day**
+**Answer: B. 66.80 dollars/day**
 
 Multiply the pounds used per day by the unit cost.. Substitute the stated values: 167 × 0.40 = 66.80 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 210: Disinfection calculations (medium)
+### 385: Disinfection calculations (medium)
 
 A CT target is 450 mg-min/L. If the residual is 3.0 mg/L, what contact time in minutes is required?
 
 - **A.** 15 minutes
-- **B.** 1,350 minutes
-- **C.** 75 minutes
-- **D.** 150 minutes
+- **B.** 75 minutes
+- **C.** 150 minutes
+- **D.** 1,350 minutes
 
-**Answer: D. 150 minutes**
+**Answer: C. 150 minutes**
 
 Divide the target CT by the residual concentration.. Substitute the stated values: 450 ÷ 3.0 = 150 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 211: Disinfection calculations (medium)
+### 386: Disinfection calculations (medium)
 
 A contact tank holds 60,000 gal at a flow of 2.88 MGD. What is the contact time? Use 1,440 min/day.
 
-- **A.** 30 minutes
-- **B.** 60 minutes
-- **C.** 15 minutes
-- **D.** 45 minutes
+- **A.** 45 minutes
+- **B.** 30 minutes
+- **C.** 60 minutes
+- **D.** 15 minutes
 
-**Answer: A. 30 minutes**
+**Answer: B. 30 minutes**
 
 Divide the tank volume by the flow converted to gallons per minute.. Substitute the stated values: 60000 ÷ (2880000 ÷ 1440) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 212: Disinfection calculations (medium)
+### 387: Disinfection calculations (medium)
 
 An operator applies 9.0 mg/L chlorine and measures a 2.0 mg/L residual. What is the chlorine demand?
 
-- **A.** 11.0 mg/L
-- **B.** 7.0 mg/L
-- **C.** 2.0 mg/L
-- **D.** 9.0 mg/L
+- **A.** 2.0 mg/L
+- **B.** 9.0 mg/L
+- **C.** 11.0 mg/L
+- **D.** 7.0 mg/L
 
-**Answer: B. 7.0 mg/L**
+**Answer: D. 7.0 mg/L**
 
 Subtract the residual from the applied dose.. Substitute the stated values: 9.0-2.0 = 7.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 213: Disinfection calculations (medium)
+### 388: Disinfection calculations (medium)
 
 A UV system treats 5.0 MGD and draws 40 kW. What energy per million gallons does it use? Use 24 hr/day.
 
-- **A.** 96 kWh/MG
-- **B.** 192 kWh/MG
-- **C.** 384 kWh/MG
-- **D.** 240 kWh/MG
+- **A.** 192 kWh/MG
+- **B.** 384 kWh/MG
+- **C.** 240 kWh/MG
+- **D.** 96 kWh/MG
 
-**Answer: B. 192 kWh/MG**
+**Answer: A. 192 kWh/MG**
 
 Multiply the power by hours per day, then divide by the daily flow in million gallons.. Substitute the stated values: 40 × 24 ÷ 5.0 = 192 kWh/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 214: Disinfection calculations (medium)
+### 389: Disinfection calculations (medium)
 
 A plant must dose 6.0 mg/L into 3.5 MGD. Using 8.34, how many pounds per day of chlorine are required?
 
-- **A.** 175 lb/day
-- **B.** 50 lb/day
-- **C.** 350 lb/day
-- **D.** 146 lb/day
+- **A.** 350 lb/day
+- **B.** 175 lb/day
+- **C.** 146 lb/day
+- **D.** 50 lb/day
 
-**Answer: A. 175 lb/day**
+**Answer: B. 175 lb/day**
 
 Multiply flow by dose and 8.34.. Substitute the stated values: 3.5 × 6.0 × 8.34 = 175 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 215: Disinfection calculations (medium)
+### 390: Disinfection calculations (medium)
 
 Sodium bisulfite neutralizes chlorine. To remove 1.5 mg/L residual from 4.0 MGD, how many pounds per day are neutralized? Use 8.34.
 
 - **A.** 100 lb/day
 - **B.** 200 lb/day
-- **C.** 50 lb/day
-- **D.** 25 lb/day
+- **C.** 25 lb/day
+- **D.** 50 lb/day
 
-**Answer: C. 50 lb/day**
+**Answer: D. 50 lb/day**
 
 Multiply flow by the residual and 8.34.. Substitute the stated values: 4.0 × 1.5 × 8.34 = 50 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 216: Sludge thickening and dewatering calculations (medium)
+### 391: Sludge thickening and dewatering calculations (medium)
 
 A gravity thickener is 40 ft in diameter and loaded with 12,000 lb/day of solids. Using 0.785, what is the solids loading rate per square foot?
 
 - **A.** 15.3 lb/sq ft/day
 - **B.** 6.0 lb/sq ft/day
-- **C.** 19.1 lb/sq ft/day
-- **D.** 9.6 lb/sq ft/day
+- **C.** 9.6 lb/sq ft/day
+- **D.** 19.1 lb/sq ft/day
 
-**Answer: D. 9.6 lb/sq ft/day**
+**Answer: C. 9.6 lb/sq ft/day**
 
 Divide the daily solids by the thickener surface area.. Substitute the stated values: 12000 ÷ (0.785 × 40 × 40) = 9.6 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 217: Sludge thickening and dewatering calculations (medium)
+### 392: Sludge thickening and dewatering calculations (medium)
 
 Dewatering feed is 2,000 lb/day of solids and the cake holds 1,800 lb/day. What is the percent solids capture?
 
-- **A.** 80 %
-- **B.** 90 %
-- **C.** 120 %
-- **D.** 180 %
+- **A.** 90 %
+- **B.** 80 %
+- **C.** 180 %
+- **D.** 120 %
 
-**Answer: B. 90 %**
+**Answer: A. 90 %**
 
 Divide the cake solids by the feed solids and multiply by 100.. Substitute the stated values: 1800 ÷ 2000 × 100 = 90 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 218: Sludge thickening and dewatering calculations (medium)
+### 393: Sludge thickening and dewatering calculations (medium)
 
 A polymer is dosed at 8 lb per dry ton of solids and the plant dewaters 6 dry tons/day. How many pounds of polymer per day are used?
 
-- **A.** 24 lb/day
-- **B.** 14 lb/day
-- **C.** 96 lb/day
-- **D.** 48 lb/day
+- **A.** 14 lb/day
+- **B.** 24 lb/day
+- **C.** 48 lb/day
+- **D.** 96 lb/day
 
-**Answer: D. 48 lb/day**
+**Answer: C. 48 lb/day**
 
 Multiply the dose per dry ton by the dry tons per day.. Substitute the stated values: 8 × 6 = 48 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 219: Sludge thickening and dewatering calculations (hard)
+### 394: Sludge thickening and dewatering calculations (hard)
 
 A centrifuge feed is 3.0 percent solids at 50 gpm. Using 8.34 and 1,440 min/day, how many pounds of solids are fed per day?
 
 - **A.** 18,014 lb/day
-- **B.** 6,005 lb/day
-- **C.** 9,007 lb/day
+- **B.** 9,007 lb/day
+- **C.** 6,005 lb/day
 - **D.** 600,480 lb/day
 
 **Answer: A. 18,014 lb/day**
 
 Multiply flow per day by 8.34 and the percent solids as a decimal.. Substitute the stated values: 50 × 1440 × 8.34 × (3.0 ÷ 100) = 18,014 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 220: Sludge thickening and dewatering calculations (hard)
+### 395: Sludge thickening and dewatering calculations (hard)
 
 A thickener underflow is 5.0 percent solids at 20 gpm. Using 8.34 and 1,440 min/day, how many pounds of solids are in the underflow per day?
 
-- **A.** 24,019 lb/day
-- **B.** 2,401 lb/day
-- **C.** 12,010 lb/day
-- **D.** 240,192 lb/day
+- **A.** 2,401 lb/day
+- **B.** 12,010 lb/day
+- **C.** 240,192 lb/day
+- **D.** 24,019 lb/day
 
-**Answer: C. 12,010 lb/day**
+**Answer: B. 12,010 lb/day**
 
 Multiply flow per day by 8.34 and the percent solids as a decimal.. Substitute the stated values: 20 × 1440 × 8.34 × (5.0 ÷ 100) = 12,010 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 221: Sludge thickening and dewatering calculations (medium)
+### 396: Sludge thickening and dewatering calculations (medium)
 
 A belt press captures 95 percent of 4,000 lb/day of feed solids. How many pounds per day are lost to the filtrate?
 
-- **A.** 100 lb/day
-- **B.** 200 lb/day
+- **A.** 3,800 lb/day
+- **B.** 100 lb/day
 - **C.** 380 lb/day
-- **D.** 3,800 lb/day
+- **D.** 200 lb/day
 
-**Answer: B. 200 lb/day**
+**Answer: D. 200 lb/day**
 
 Subtract the captured solids from the feed; captured is the feed times the capture fraction.. Substitute the stated values: 4000-4000 × (95 ÷ 100) = 200 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 222: Sludge thickening and dewatering calculations (medium)
+### 397: Sludge thickening and dewatering calculations (medium)
 
 Dewatered cake is 22 percent solids weighing 5,000 lb/day wet. How many pounds of dry solids is that per day?
 
-- **A.** 2,200 lb/day
-- **B.** 550 lb/day
-- **C.** 1,100 lb/day
-- **D.** 220 lb/day
+- **A.** 220 lb/day
+- **B.** 2,200 lb/day
+- **C.** 550 lb/day
+- **D.** 1,100 lb/day
 
-**Answer: C. 1,100 lb/day**
+**Answer: D. 1,100 lb/day**
 
 Multiply the wet cake weight by the percent solids as a decimal.. Substitute the stated values: 5000 × (22 ÷ 100) = 1,100 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 223: Sludge thickening and dewatering calculations (medium)
+### 398: Sludge thickening and dewatering calculations (medium)
 
 A thickener receives 10,000 lb/day of solids and produces underflow carrying 9,200 lb/day. What is the percent solids capture?
 
-- **A.** 108 %
-- **B.** 920 %
-- **C.** 80 %
-- **D.** 92 %
+- **A.** 920 %
+- **B.** 92 %
+- **C.** 108 %
+- **D.** 80 %
 
-**Answer: D. 92 %**
+**Answer: B. 92 %**
 
 Divide the underflow solids by the feed solids and multiply by 100.. Substitute the stated values: 9200 ÷ 10000 × 100 = 92 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 224: Sludge thickening and dewatering calculations (medium)
+### 399: Sludge thickening and dewatering calculations (medium)
 
 A polymer solution is 0.5 percent active. To deliver 50 lb/day of active polymer, how many pounds per day of solution are needed?
 
-- **A.** 10,000 lb/day
+- **A.** 2,500 lb/day
 - **B.** 25,000 lb/day
-- **C.** 2,500 lb/day
+- **C.** 10,000 lb/day
 - **D.** 250 lb/day
 
-**Answer: A. 10,000 lb/day**
+**Answer: C. 10,000 lb/day**
 
 Divide the active polymer needed by the percent active as a decimal.. Substitute the stated values: 50 ÷ (0.5 ÷ 100) = 10,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 225: Sludge thickening and dewatering calculations (hard)
+### 400: Sludge thickening and dewatering calculations (hard)
 
 A gravity belt thickener handles 150 gpm of 1.0 percent solids. Using 8.34 and 1,440 min/day, how many pounds of solids per day?
 
-- **A.** 180,144 lb/day
-- **B.** 1,802 lb/day
-- **C.** 18,014 lb/day
-- **D.** 36,029 lb/day
+- **A.** 18,014 lb/day
+- **B.** 36,029 lb/day
+- **C.** 180,144 lb/day
+- **D.** 1,802 lb/day
 
-**Answer: C. 18,014 lb/day**
+**Answer: A. 18,014 lb/day**
 
 Multiply flow per day by 8.34 and the percent as a decimal.. Substitute the stated values: 150 × 1440 × 8.34 × (1.0 ÷ 100) = 18,014 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 226: Nitrification and BOD calculations (hard)
+### 401: Nitrification and BOD calculations (hard)
 
 A nitrifying stage treats 2.5 MGD and ammonia drops from 25 to 3 mg/L as N. Nitrification uses 7.14 lb alkalinity per lb N. Using 8.34, how much alkalinity is consumed per day?
 
-- **A.** 3,275 lb/day as CaCO3
+- **A.** 1,638 lb/day as CaCO3
 - **B.** 459 lb/day as CaCO3
-- **C.** 1,638 lb/day as CaCO3
-- **D.** 650 lb/day as CaCO3
+- **C.** 650 lb/day as CaCO3
+- **D.** 3,275 lb/day as CaCO3
 
-**Answer: A. 3,275 lb/day as CaCO3**
+**Answer: D. 3,275 lb/day as CaCO3**
 
 Convert the ammonia removed to pounds per day and multiply by 7.14.. Substitute the stated values: 2.5 × (25-3) × 8.34 × 7.14 = 3,275 lb/day as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 227: Nitrification and BOD calculations (medium)
+### 402: Nitrification and BOD calculations (medium)
 
 Nitrification uses 4.57 lb oxygen per lb ammonia nitrogen. A plant oxidizes 300 lb/day of ammonia N. How much oxygen does nitrification demand per day?
 
-- **A.** 66 lb/day
-- **B.** 2,742 lb/day
-- **C.** 457 lb/day
-- **D.** 1,371 lb/day
+- **A.** 2,742 lb/day
+- **B.** 457 lb/day
+- **C.** 1,371 lb/day
+- **D.** 66 lb/day
 
-**Answer: D. 1,371 lb/day**
+**Answer: C. 1,371 lb/day**
 
 Multiply the ammonia nitrogen oxidized by 4.57.. Substitute the stated values: 300 × 4.57 = 1,371 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 228: Nitrification and BOD calculations (medium)
+### 403: Nitrification and BOD calculations (medium)
 
 A plant's influent ammonia is 30 mg/L at 3.0 MGD. Using 8.34, what is the ammonia load?
 
-- **A.** 250 lb/day
-- **B.** 751 lb/day
-- **C.** 1,502 lb/day
-- **D.** 90 lb/day
+- **A.** 751 lb/day
+- **B.** 250 lb/day
+- **C.** 90 lb/day
+- **D.** 1,502 lb/day
 
-**Answer: B. 751 lb/day**
+**Answer: A. 751 lb/day**
 
 Multiply flow by concentration and 8.34.. Substitute the stated values: 3.0 × 30 × 8.34 = 751 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 229: Nitrification and BOD calculations (medium)
+### 404: Nitrification and BOD calculations (medium)
 
 Ammonia removal across a plant runs from 28 mg/L to 2 mg/L. What is the percent ammonia removal?
 
 - **A.** 7 %
 - **B.** 93 %
-- **C.** 74 %
-- **D.** 50 %
+- **C.** 50 %
+- **D.** 74 %
 
 **Answer: B. 93 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (28-2) ÷ 28 × 100 = 93 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 230: Nitrification and BOD calculations (medium)
+### 405: Nitrification and BOD calculations (medium)
 
 A BOD5 is 180 mg/L and the ultimate BOD is estimated at BOD5 times 1.5. What is the ultimate BOD?
 
-- **A.** 120 mg/L
-- **B.** 90 mg/L
-- **C.** 360 mg/L
-- **D.** 270 mg/L
+- **A.** 270 mg/L
+- **B.** 360 mg/L
+- **C.** 120 mg/L
+- **D.** 90 mg/L
 
-**Answer: D. 270 mg/L**
+**Answer: A. 270 mg/L**
 
 Multiply the BOD5 by the given factor.. Substitute the stated values: 180 × 1.5 = 270 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 231: Nitrification and BOD calculations (medium)
+### 406: Nitrification and BOD calculations (medium)
 
 Carbonaceous BOD is 150 mg/L and nitrogenous oxygen demand adds 60 mg/L. What is the total oxygen demand?
 
-- **A.** 300 mg/L
-- **B.** 120 mg/L
-- **C.** 210 mg/L
-- **D.** 90 mg/L
+- **A.** 90 mg/L
+- **B.** 210 mg/L
+- **C.** 120 mg/L
+- **D.** 300 mg/L
 
-**Answer: C. 210 mg/L**
+**Answer: B. 210 mg/L**
 
 Add the carbonaceous and nitrogenous oxygen demands.. Substitute the stated values: 150+60 = 210 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 232: Nitrification and BOD calculations (medium)
+### 407: Nitrification and BOD calculations (medium)
 
 An anoxic zone denitrifies 200 lb/day of nitrate N, recovering 2.86 lb oxygen equivalent per lb N. How much oxygen equivalent is recovered per day?
 
-- **A.** 572 lb/day
-- **B.** 286 lb/day
-- **C.** 1,144 lb/day
-- **D.** 70 lb/day
+- **A.** 1,144 lb/day
+- **B.** 70 lb/day
+- **C.** 286 lb/day
+- **D.** 572 lb/day
 
-**Answer: A. 572 lb/day**
+**Answer: D. 572 lb/day**
 
 Multiply the nitrate nitrogen denitrified by 2.86.. Substitute the stated values: 200 × 2.86 = 572 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 233: Nitrification and BOD calculations (hard)
+### 408: Nitrification and BOD calculations (hard)
 
 A plant oxidizes 250 lb/day of ammonia N needing 4.57 lb oxygen per lb, and blowers deliver 2.0 lb oxygen per kWh. How many kWh per day are needed for that oxygen?
 
-- **A.** 1,143 kWh/day
-- **B.** 2,285 kWh/day
+- **A.** 286 kWh/day
+- **B.** 1,143 kWh/day
 - **C.** 571 kWh/day
-- **D.** 286 kWh/day
+- **D.** 2,285 kWh/day
 
 **Answer: C. 571 kWh/day**
 
 Multiply the ammonia oxidized by 4.57, then divide by the oxygen delivered per kWh.. Substitute the stated values: 250 × 4.57 ÷ 2.0 = 571 kWh/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 234: Loading rates and tertiary calculations (medium)
+### 409: Loading rates and tertiary calculations (medium)
 
 A tertiary sand filter is 400 sq ft and treats 1,200 gpm. What is the filtration rate?
 
-- **A.** 3.0 gpm/sq ft
-- **B.** 0.3 gpm/sq ft
-- **C.** 4.8 gpm/sq ft
-- **D.** 12.0 gpm/sq ft
+- **A.** 4.8 gpm/sq ft
+- **B.** 12.0 gpm/sq ft
+- **C.** 3.0 gpm/sq ft
+- **D.** 0.3 gpm/sq ft
 
-**Answer: A. 3.0 gpm/sq ft**
+**Answer: C. 3.0 gpm/sq ft**
 
 Divide the flow in gpm by the filter area.. Substitute the stated values: 1200 ÷ 400 = 3.0 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 235: Loading rates and tertiary calculations (medium)
+### 410: Loading rates and tertiary calculations (medium)
 
 A trickling filter is 90 ft in diameter and receives 2.5 MGD including recirculation. Using 0.785, what is the hydraulic loading?
 
-- **A.** 786 gpd/sq ft
+- **A.** 393 gpd/sq ft
 - **B.** 197 gpd/sq ft
-- **C.** 590 gpd/sq ft
-- **D.** 393 gpd/sq ft
+- **C.** 786 gpd/sq ft
+- **D.** 590 gpd/sq ft
 
-**Answer: D. 393 gpd/sq ft**
+**Answer: A. 393 gpd/sq ft**
 
 Divide the daily flow in gpd by the filter surface area.. Substitute the stated values: 2500000 ÷ (0.785 × 90 × 90) = 393 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 236: Loading rates and tertiary calculations (medium)
+### 411: Loading rates and tertiary calculations (medium)
 
 A disk filter treats 3.0 MGD over 500 sq ft of media. Using 1,440 min/day, what is the hydraulic loading in gpm/sq ft?
 
-- **A.** 8.3 gpm/sq ft
-- **B.** 4.2 gpm/sq ft
-- **C.** 2.1 gpm/sq ft
-- **D.** 20.8 gpm/sq ft
+- **A.** 2.1 gpm/sq ft
+- **B.** 20.8 gpm/sq ft
+- **C.** 8.3 gpm/sq ft
+- **D.** 4.2 gpm/sq ft
 
-**Answer: B. 4.2 gpm/sq ft**
+**Answer: D. 4.2 gpm/sq ft**
 
 Convert the daily flow to gpm and divide by the media area.. Substitute the stated values: 3000000 ÷ 1440 ÷ 500 = 4.2 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 237: Loading rates and tertiary calculations (medium)
+### 412: Loading rates and tertiary calculations (medium)
 
 A filter backwash uses 15 gpm/sq ft over 300 sq ft for 10 minutes. How many gallons does one backwash use?
 
 - **A.** 90,000 gal
 - **B.** 45,000 gal
-- **C.** 4,500 gal
-- **D.** 9,000 gal
+- **C.** 9,000 gal
+- **D.** 4,500 gal
 
 **Answer: B. 45,000 gal**
 
 Multiply the rate by the area and the duration.. Substitute the stated values: 15 × 300 × 10 = 45,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 238: Loading rates and tertiary calculations (medium)
+### 413: Loading rates and tertiary calculations (medium)
 
 A trickling filter receives 0.8 MGD at 150 mg/L BOD5 over 6,000 cu ft of media. Using 8.34, what is the organic loading per 1,000 cu ft?
 
-- **A.** 166.8 lb BOD5/day per 1,000 cu ft
-- **B.** 33.4 lb BOD5/day per 1,000 cu ft
-- **C.** 16.7 lb BOD5/day per 1,000 cu ft
-- **D.** 8.3 lb BOD5/day per 1,000 cu ft
+- **A.** 16.7 lb BOD5/day per 1,000 cu ft
+- **B.** 8.3 lb BOD5/day per 1,000 cu ft
+- **C.** 166.8 lb BOD5/day per 1,000 cu ft
+- **D.** 33.4 lb BOD5/day per 1,000 cu ft
 
-**Answer: A. 166.8 lb BOD5/day per 1,000 cu ft**
+**Answer: C. 166.8 lb BOD5/day per 1,000 cu ft**
 
 Convert flow and BOD5 to pounds per day, then divide by the media volume in thousands of cubic feet.. Substitute the stated values: 0.8 × 150 × 8.34 ÷ (6000 ÷ 1000) = 166.8 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 239: Loading rates and tertiary calculations (hard)
+### 414: Loading rates and tertiary calculations (hard)
 
 A membrane unit produces 0.5 MGD through 2,000 sq ft of membrane. Using 1,440 min/day, what is the flux in gpm/sq ft?
 
-- **A.** 1.736 gpm/sq ft
-- **B.** 0.694 gpm/sq ft
-- **C.** 0.174 gpm/sq ft
-- **D.** 0.087 gpm/sq ft
+- **A.** 0.087 gpm/sq ft
+- **B.** 0.174 gpm/sq ft
+- **C.** 1.736 gpm/sq ft
+- **D.** 0.694 gpm/sq ft
 
-**Answer: C. 0.174 gpm/sq ft**
+**Answer: B. 0.174 gpm/sq ft**
 
 Convert the permeate flow to gpm and divide by the membrane area.. Substitute the stated values: 500000 ÷ 1440 ÷ 2000 = 0.174 gpm/sq ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 240: Loading rates and tertiary calculations (medium)
+### 415: Loading rates and tertiary calculations (medium)
 
 A tertiary filter influent turbidity is 8 NTU and effluent is 2 NTU. What is the percent turbidity reduction?
 
-- **A.** 25 %
-- **B.** 60 %
-- **C.** 133 %
-- **D.** 75 %
+- **A.** 75 %
+- **B.** 133 %
+- **C.** 60 %
+- **D.** 25 %
 
-**Answer: D. 75 %**
+**Answer: A. 75 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (8-2) ÷ 8 × 100 = 75 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 241: Loading rates and tertiary calculations (medium)
+### 416: Loading rates and tertiary calculations (medium)
 
 A reclamation filter runs at 5 gpm/sq ft over 250 sq ft. What flow does it treat in gpm?
 
-- **A.** 50 gpm
-- **B.** 1,250 gpm
-- **C.** 500 gpm
-- **D.** 2,500 gpm
+- **A.** 500 gpm
+- **B.** 2,500 gpm
+- **C.** 50 gpm
+- **D.** 1,250 gpm
 
-**Answer: B. 1,250 gpm**
+**Answer: D. 1,250 gpm**
 
 Multiply the filtration rate by the filter area.. Substitute the stated values: 5 × 250 = 1,250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 242: Pumping efficiency and infiltration calculations (medium)
+### 417: Pumping efficiency and infiltration calculations (medium)
 
 A pump moves 800 gpm against 30 ft TDH. Using 3,960, what is the water horsepower?
 
-- **A.** 3.0 hp
-- **B.** 12.1 hp
-- **C.** 24.2 hp
-- **D.** 6.1 hp
+- **A.** 12.1 hp
+- **B.** 6.1 hp
+- **C.** 3.0 hp
+- **D.** 24.2 hp
 
-**Answer: D. 6.1 hp**
+**Answer: B. 6.1 hp**
 
 Multiply flow by head and divide by 3,960.. Substitute the stated values: 800 × 30 ÷ 3960 = 6.1 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 243: Pumping efficiency and infiltration calculations (medium)
+### 418: Pumping efficiency and infiltration calculations (medium)
 
 The same pump is 65 percent efficient. Using 3,960, what brake horsepower is required at 800 gpm and 30 ft?
 
-- **A.** 6.1 hp
+- **A.** 18.7 hp
 - **B.** 3.9 hp
 - **C.** 9.3 hp
-- **D.** 18.7 hp
+- **D.** 6.1 hp
 
 **Answer: C. 9.3 hp**
 
 Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 800 × 30 ÷ (3960 × 0.65) = 9.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 244: Pumping efficiency and infiltration calculations (medium)
+### 419: Pumping efficiency and infiltration calculations (medium)
 
 A 9.3 hp motor runs 24 hours. Using 0.746 kW/hp, how many kWh per day does it draw?
 
 - **A.** 166.5 kWh/day
-- **B.** 416.3 kWh/day
-- **C.** 6.9 kWh/day
+- **B.** 6.9 kWh/day
+- **C.** 416.3 kWh/day
 - **D.** 83.3 kWh/day
 
 **Answer: A. 166.5 kWh/day**
 
 Multiply horsepower by 0.746 and by hours per day.. Substitute the stated values: 9.3 × 0.746 × 24 = 166.5 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 245: Pumping efficiency and infiltration calculations (medium)
+### 420: Pumping efficiency and infiltration calculations (medium)
 
 At 0.12 dollars per kWh, a pump drawing 167 kWh/day costs how much per day to run?
 
-- **A.** 16.70 dollars/day
-- **B.** 1.39 dollars/day
-- **C.** 20.04 dollars/day
-- **D.** 40.08 dollars/day
+- **A.** 1.39 dollars/day
+- **B.** 40.08 dollars/day
+- **C.** 16.70 dollars/day
+- **D.** 20.04 dollars/day
 
-**Answer: C. 20.04 dollars/day**
+**Answer: D. 20.04 dollars/day**
 
 Multiply the daily energy by the unit cost.. Substitute the stated values: 167 × 0.12 = 20.04 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 246: Pumping efficiency and infiltration calculations (medium)
+### 421: Pumping efficiency and infiltration calculations (medium)
 
 A plant's average dry-weather flow is 2.0 MGD and wet weather peaks at 5.0 MGD. What is the estimated infiltration and inflow?
 
@@ -3202,54 +5477,1029 @@ A plant's average dry-weather flow is 2.0 MGD and wet weather peaks at 5.0 MGD. 
 
 Subtract the dry-weather flow from the wet-weather peak flow.. Substitute the stated values: 5.0-2.0 = 3.0 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 247: Pumping efficiency and infiltration calculations (medium)
+### 422: Pumping efficiency and infiltration calculations (medium)
 
 A lift station pumps 1,200 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what daily flow is that?
 
-- **A.** 3.46 MGD
-- **B.** 0.83 MGD
+- **A.** 1.73 MGD
+- **B.** 3.46 MGD
 - **C.** 1.44 MGD
-- **D.** 1.73 MGD
+- **D.** 0.83 MGD
 
-**Answer: D. 1.73 MGD**
+**Answer: A. 1.73 MGD**
 
 Multiply the rate by minutes per day and divide by one million.. Substitute the stated values: 1200 × 1440 ÷ 1000000 = 1.73 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 248: Pumping efficiency and infiltration calculations (medium)
+### 423: Pumping efficiency and infiltration calculations (medium)
 
 Two pumps each draw 8.0 hp and run 20 hours per day. Using 0.746, what is the combined daily energy use?
 
-- **A.** 238.7 kWh/day
-- **B.** 477.4 kWh/day
-- **C.** 119.4 kWh/day
-- **D.** 59.7 kWh/day
+- **A.** 119.4 kWh/day
+- **B.** 59.7 kWh/day
+- **C.** 238.7 kWh/day
+- **D.** 477.4 kWh/day
 
-**Answer: A. 238.7 kWh/day**
+**Answer: C. 238.7 kWh/day**
 
 Multiply the combined horsepower by 0.746 and the hours per day.. Substitute the stated values: 2 × 8.0 × 0.746 × 20 = 238.7 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 249: Pumping efficiency and infiltration calculations (medium)
+### 424: Pumping efficiency and infiltration calculations (medium)
 
 A sewershed's base flow is 1.5 MGD and rain triples the flow. What is the peak flow during that rain?
 
-- **A.** 4.5 MGD
+- **A.** 6.0 MGD
 - **B.** 1.5 MGD
-- **C.** 6.0 MGD
-- **D.** 0.5 MGD
+- **C.** 0.5 MGD
+- **D.** 4.5 MGD
 
-**Answer: A. 4.5 MGD**
+**Answer: D. 4.5 MGD**
 
 Multiply the base flow by the given factor.. Substitute the stated values: 1.5 × 3 = 4.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 250: Pumping efficiency and infiltration calculations (medium)
+### 425: Pumping efficiency and infiltration calculations (medium)
 
 An I&I study finds 0.8 MGD of infiltration in a system treating 3.2 MGD. What percent of the flow is infiltration?
 
-- **A.** 8 %
-- **B.** 40 %
-- **C.** 25 %
-- **D.** 13 %
+- **A.** 40 %
+- **B.** 25 %
+- **C.** 13 %
+- **D.** 8 %
 
-**Answer: C. 25 %**
+**Answer: B. 25 %**
 
 Divide the infiltration by the total flow and multiply by 100.. Substitute the stated values: 0.8 ÷ 3.2 × 100 = 25 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Activated sludge and process control calculations (medium)
+
+An aeration basin receives 2.0 MGD at 220 mg/L BOD5 and holds 1.0 MG at 2,400 mg/L MLVSS. What is the F/M on MLVSS?
+
+- **A.** 0.110 lb BOD5/lb MLVSS/day
+- **B.** 0.092 lb BOD5/lb MLVSS/day
+- **C.** 0.183 lb BOD5/lb MLVSS/day
+- **D.** 0.550 lb BOD5/lb MLVSS/day
+
+**Answer: C. 0.183 lb BOD5/lb MLVSS/day**
+
+Divide the applied BOD5 load by the MLVSS inventory; the 8.34 factor cancels.. Substitute the stated values: (2.0 × 220) ÷ (1.0 × 2400) = 0.183 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 427: Activated sludge and process control calculations (medium)
+
+A 1-L mixed liquor sample settles to 300 mL in 30 minutes at 2,500 mg/L MLSS. What is the SVI?
+
+- **A.** 120 mL/g
+- **B.** 250 mL/g
+- **C.** 12 mL/g
+- **D.** 1,000 mL/g
+
+**Answer: A. 120 mL/g**
+
+Multiply the settled volume by 1,000 and divide by MLSS.. Substitute the stated values: 300 × 1000 ÷ 2500 = 120 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Activated sludge and process control calculations (hard)
+
+An activated sludge system holds 1.2 MG at 2,800 mg/L MLSS, wastes 0.07 MGD at 8,000 mg/L, and loses 2.5 MGD effluent at 14 mg/L. What is the MCRT?
+
+- **A.** 3.40 days
+- **B.** 10.20 days
+- **C.** 8.00 days
+- **D.** 5.65 days
+
+**Answer: D. 5.65 days**
+
+Divide the aeration solids inventory by the daily solids leaving in waste and effluent.. Substitute the stated values: (1.2 × 2800) ÷ (0.07 × 8000+2.5 × 14) = 5.65 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Activated sludge and process control calculations (hard)
+
+At steady state, 2.5 MGD primary effluent mixes with RAS. Mixed liquor is 3,000 mg/L and RAS is 9,000 mg/L. What RAS flow balances clarifier solids with no wasting and negligible effluent solids?
+
+- **A.** 2.50 MGD
+- **B.** 0.83 MGD
+- **C.** 0.42 MGD
+- **D.** 1.25 MGD
+
+**Answer: D. 1.25 MGD**
+
+Multiply the influent flow by MLSS and divide by the difference between RAS and MLSS.. Substitute the stated values: 2.5 × 3000 ÷ (9000-3000) = 1.25 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Activated sludge and process control calculations (medium)
+
+An operator wastes 0.06 MGD from the RAS line at 8,000 mg/L. Using 8.34, how many pounds of dry solids are wasted per day?
+
+- **A.** 2,000 lb/day
+- **B.** 8,006 lb/day
+- **C.** 4,003 lb/day
+- **D.** 480 lb/day
+
+**Answer: C. 4,003 lb/day**
+
+Multiply the waste flow by the solids concentration and 8.34.. Substitute the stated values: 0.06 × 8000 × 8.34 = 4,003 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 431: Activated sludge and process control calculations (hard)
+
+Two aeration basins each 100 ft long, 30 ft wide, and 12 ft deep hold 3,000 mg/L MLSS. Using 7.48 and 8.34, what is the combined MLSS inventory?
+
+- **A.** 13,475 lb
+- **B.** 26,950 lb
+- **C.** 6,737 lb
+- **D.** 1,617 lb
+
+**Answer: A. 13,475 lb**
+
+Find the combined volume, convert to million gallons, and multiply by MLSS and 8.34.. Substitute the stated values: 2 × 100 × 30 × 12 × 7.48 ÷ 1000000 × 3000 × 8.34 = 13,475 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 432: Activated sludge and process control calculations (medium)
+
+An aeration basin treats 2.2 MGD at 180 mg/L BOD5 with 0.8 MG at 2,500 mg/L MLSS. Using MLSS, what is the F/M?
+
+- **A.** 0.099 lb BOD5/lb MLSS/day
+- **B.** 0.198 lb BOD5/lb MLSS/day
+- **C.** 0.400 lb BOD5/lb MLSS/day
+- **D.** 0.320 lb BOD5/lb MLSS/day
+
+**Answer: B. 0.198 lb BOD5/lb MLSS/day**
+
+Divide the daily BOD5 load by the MLSS mass; the 8.34 cancels.. Substitute the stated values: (2.2 × 180) ÷ (0.8 × 2500) = 0.198 lb BOD5/lb MLSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Activated sludge and process control calculations (hard)
+
+A plant wastes 0.05 MGD at 7,000 mg/L and the effluent is 3.0 MGD at 12 mg/L. Using 8.34, how many pounds of solids leave per day?
+
+- **A.** 2,919 lb/day
+- **B.** 450 lb/day
+- **C.** 3,600 lb/day
+- **D.** 3,219 lb/day
+
+**Answer: D. 3,219 lb/day**
+
+Add the waste and effluent solids loads, each flow times concentration times 8.34.. Substitute the stated values: (0.05 × 7000+3.0 × 12) × 8.34 = 3,219 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Activated sludge and process control calculations (medium)
+
+Primary effluent BOD5 is 200 mg/L and secondary effluent is 12 mg/L. What is the concentration-based removal?
+
+- **A.** 80 %
+- **B.** 94 %
+- **C.** 6 %
+- **D.** 88 %
+
+**Answer: B. 94 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (200-12) ÷ 200 × 100 = 94 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Activated sludge and process control calculations (medium)
+
+A return sludge pump moves 700 gpm against 25 ft TDH at 70 percent efficiency. Using 3,960, what brake horsepower is needed?
+
+- **A.** 6.3 hp
+- **B.** 4.4 hp
+- **C.** 12.6 hp
+- **D.** 9.0 hp
+
+**Answer: A. 6.3 hp**
+
+Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 700 × 25 ÷ (3960 × 0.70) = 6.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Activated sludge and process control calculations (medium)
+
+An operator measures OUR as DO falls from 8.0 to 3.5 mg/L in 4 minutes. What is the oxygen uptake rate per hour? Use 60 min/hour.
+
+- **A.** 34 mg/L/hr
+- **B.** 5 mg/L/hr
+- **C.** 68 mg/L/hr
+- **D.** 27 mg/L/hr
+
+**Answer: C. 68 mg/L/hr**
+
+Divide the DO drop by the time in minutes and multiply by 60.. Substitute the stated values: (8.0-3.5) ÷ 4 × 60 = 68 mg/L/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Activated sludge and process control calculations (hard)
+
+A clarifier receives 3.0 MGD plus 1.5 MGD RAS at 3,000 mg/L MLSS over 2,826 sq ft. Using 8.34, what is the solids loading rate?
+
+- **A.** 26.6 lb/sq ft/day
+- **B.** 39.8 lb/sq ft/day
+- **C.** 79.7 lb/sq ft/day
+- **D.** 13.3 lb/sq ft/day
+
+**Answer: B. 39.8 lb/sq ft/day**
+
+Multiply the combined flow by MLSS and 8.34, then divide by the surface area.. Substitute the stated values: (3.0+1.5) × 3000 × 8.34 ÷ 2826 = 39.8 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Activated sludge and process control calculations (hard)
+
+An aeration system holds 1.0 MG at 3,000 mg/L MLSS. Daily solids leaving total 2,500 lb per day. What is the MCRT?
+
+- **A.** 10.01 days
+- **B.** 3.00 days
+- **C.** 25.02 days
+- **D.** 20.00 days
+
+**Answer: A. 10.01 days**
+
+Divide the aeration solids inventory in pounds by the daily solids leaving in pounds.. Substitute the stated values: 1.0 × 3000 × 8.34 ÷ 2500 = 10.01 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Activated sludge and process control calculations (medium)
+
+An operator targets an MCRT of 10 days with an aeration inventory of 30,000 lb of solids. How many pounds must leave per day?
+
+- **A.** 1,500 lb/day
+- **B.** 300 lb/day
+- **C.** 3,000 lb/day
+- **D.** 6,000 lb/day
+
+**Answer: C. 3,000 lb/day**
+
+Divide the solids inventory by the target MCRT.. Substitute the stated values: 30000 ÷ 10 = 3,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Activated sludge and process control calculations (hard)
+
+A basin's volumetric loading is 2.0 MGD at 190 mg/L BOD5 over 45,000 cu ft. Using 8.34, what is the loading per 1,000 cu ft?
+
+- **A.** 35.2 lb BOD5/day per 1,000 cu ft
+- **B.** 7.0 lb BOD5/day per 1,000 cu ft
+- **C.** 140.8 lb BOD5/day per 1,000 cu ft
+- **D.** 70.4 lb BOD5/day per 1,000 cu ft
+
+**Answer: D. 70.4 lb BOD5/day per 1,000 cu ft**
+
+Convert flow and BOD5 to pounds per day, then divide by the volume in thousands of cubic feet.. Substitute the stated values: 2.0 × 190 × 8.34 ÷ (45000 ÷ 1000) = 70.4 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Activated sludge and process control calculations (medium)
+
+A plant wastes to lower MLSS from 3,000 to 2,700 mg/L in a 1.2 MG basin. Using 8.34, how many pounds must be removed?
+
+- **A.** 9,000 lb
+- **B.** 2,502 lb
+- **C.** 3,002 lb
+- **D.** 300 lb
+
+**Answer: C. 3,002 lb**
+
+Multiply the MLSS change by the basin volume and 8.34.. Substitute the stated values: (3000-2700) × 1.2 × 8.34 = 3,002 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Anaerobic sludge digestion calculations (medium)
+
+A digester destroys 1,500 lb/day of volatile solids at 15 cu ft of gas per pound destroyed. What is the daily gas production?
+
+- **A.** 22,500 cu ft/day
+- **B.** 100 cu ft/day
+- **C.** 225,000 cu ft/day
+- **D.** 2,250 cu ft/day
+
+**Answer: A. 22,500 cu ft/day**
+
+Multiply the volatile solids destroyed by the gas yield per pound.. Substitute the stated values: 1500 × 15 = 22,500 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Anaerobic sludge digestion calculations (medium)
+
+Volatile solids entering a digester are 7,000 lb/day and 2,800 lb/day remain. What is the volatile-solids reduction?
+
+- **A.** 40 %
+- **B.** 60 %
+- **C.** 28 %
+- **D.** 168 %
+
+**Answer: B. 60 %**
+
+Subtract the out value from the in value, divide by the in value, and multiply by 100.. Substitute the stated values: (7000-2800) ÷ 7000 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Anaerobic sludge digestion calculations (medium)
+
+A digester holds 300,000 gal and is fed 15,000 gal/day. What is the detention time?
+
+- **A.** 2.0 days
+- **B.** 45.0 days
+- **C.** 10.0 days
+- **D.** 20.0 days
+
+**Answer: D. 20.0 days**
+
+Divide the digester volume by the daily feed.. Substitute the stated values: 300000 ÷ 15000 = 20.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Anaerobic sludge digestion calculations (medium)
+
+Digester gas is produced at 20,000 cu ft/day with a heat value of 600 BTU/cu ft. What is the daily heat value?
+
+- **A.** 1,200,000 BTU/day
+- **B.** 600 BTU/day
+- **C.** 12,000,000 BTU/day
+- **D.** 33 BTU/day
+
+**Answer: C. 12,000,000 BTU/day**
+
+Multiply the gas volume by the heat value per cubic foot.. Substitute the stated values: 20000 × 600 = 12,000,000 BTU/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Anaerobic sludge digestion calculations (medium)
+
+A digester is loaded at 0.10 lb VS/cu ft/day and holds 40,000 cu ft. How many pounds of volatile solids are fed per day?
+
+- **A.** 4,000 lb VS/day
+- **B.** 250,000 lb VS/day
+- **C.** 400 lb VS/day
+- **D.** 40,000 lb VS/day
+
+**Answer: A. 4,000 lb VS/day**
+
+Multiply the loading rate by the digester volume.. Substitute the stated values: 0.10 × 40000 = 4,000 lb VS/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Anaerobic sludge digestion calculations (medium)
+
+Raw sludge is 5.0 percent solids and feeds a digester at 12,000 gal/day. Using 8.34, how many pounds of solids are fed per day?
+
+- **A.** 50,040 lb/day
+- **B.** 1,000 lb/day
+- **C.** 100,080 lb/day
+- **D.** 5,004 lb/day
+
+**Answer: D. 5,004 lb/day**
+
+Multiply the flow by 8.34, then by the percent solids as a decimal.. Substitute the stated values: 12000 × 8.34 × (5.0 ÷ 100) = 5,004 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 448: Anaerobic sludge digestion calculations (medium)
+
+A digester's volatile acids are 300 mg/L and alkalinity is 2,000 mg/L. What is the volatile-acids-to-alkalinity ratio?
+
+- **A.** 0.01 ratio
+- **B.** 0.15 ratio
+- **C.** 0.30 ratio
+- **D.** 1.00 ratio
+
+**Answer: B. 0.15 ratio**
+
+Divide the volatile acids by the alkalinity.. Substitute the stated values: 300 ÷ 2000 = 0.15 ratio. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 449: Anaerobic sludge digestion calculations (medium)
+
+A digester produces 22,000 cu ft/day of gas that is 62 percent methane. How many cubic feet of methane is that?
+
+- **A.** 7,000 cu ft/day
+- **B.** 3,548 cu ft/day
+- **C.** 13,640 cu ft/day
+- **D.** 35,484 cu ft/day
+
+**Answer: C. 13,640 cu ft/day**
+
+Multiply the total gas by the methane fraction as a decimal.. Substitute the stated values: 22000 × (62 ÷ 100) = 13,640 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 450: Anaerobic sludge digestion calculations (medium)
+
+Two digesters each hold 110,000 gal and share a feed of 14,000 gal/day. What is the combined detention time?
+
+- **A.** 7.9 days
+- **B.** 3.9 days
+- **C.** 31.4 days
+- **D.** 15.7 days
+
+**Answer: D. 15.7 days**
+
+Divide the combined volume by the daily feed.. Substitute the stated values: (2 × 110000) ÷ 14000 = 15.7 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Anaerobic sludge digestion calculations (medium)
+
+A digester receives 4,500 lb/day of volatile solids at 58 percent VS reduction. How many pounds of VS are destroyed per day?
+
+- **A.** 7,759 lb/day
+- **B.** 2,610 lb/day
+- **C.** 250 lb/day
+- **D.** 2,000 lb/day
+
+**Answer: B. 2,610 lb/day**
+
+Multiply the volatile solids fed by the reduction fraction.. Substitute the stated values: 4500 × (58 ÷ 100) = 2,610 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Disinfection calculations (medium)
+
+A plant doses 6.0 mg/L chlorine into 3.0 MGD. Using 8.34, how many pounds per day are used?
+
+- **A.** 150 lb/day
+- **B.** 300 lb/day
+- **C.** 50 lb/day
+- **D.** 75 lb/day
+
+**Answer: A. 150 lb/day**
+
+Multiply flow by dose and 8.34.. Substitute the stated values: 3.0 × 6.0 × 8.34 = 150 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Disinfection calculations (medium)
+
+Chlorine costs 0.45 dollars per pound and the plant uses 200 lb/day. What is the daily chlorine cost?
+
+- **A.** 444.00 dollars/day
+- **B.** 180.00 dollars/day
+- **C.** 90.00 dollars/day
+- **D.** 44.44 dollars/day
+
+**Answer: C. 90.00 dollars/day**
+
+Multiply the pounds used per day by the unit cost.. Substitute the stated values: 200 × 0.45 = 90.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Disinfection calculations (medium)
+
+A CT target is 600 mg-min/L. If the residual is 4.0 mg/L, what contact time in minutes is required?
+
+- **A.** 2,400 minutes
+- **B.** 150 minutes
+- **C.** 75 minutes
+- **D.** 15 minutes
+
+**Answer: B. 150 minutes**
+
+Divide the target CT by the residual concentration.. Substitute the stated values: 600 ÷ 4.0 = 150 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Disinfection calculations (medium)
+
+A contact tank holds 50,000 gal at a flow of 2.4 MGD. What is the contact time? Use 1,440 min/day.
+
+- **A.** 30 minutes
+- **B.** 60 minutes
+- **C.** 15 minutes
+- **D.** 45 minutes
+
+**Answer: A. 30 minutes**
+
+Divide the tank volume by the flow converted to gallons per minute.. Substitute the stated values: 50000 ÷ (2400000 ÷ 1440) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Disinfection calculations (medium)
+
+An operator applies 10.0 mg/L chlorine and measures a 2.5 mg/L residual. What is the chlorine demand?
+
+- **A.** 2.5 mg/L
+- **B.** 12.5 mg/L
+- **C.** 10.0 mg/L
+- **D.** 7.5 mg/L
+
+**Answer: D. 7.5 mg/L**
+
+Subtract the residual from the applied dose.. Substitute the stated values: 10.0-2.5 = 7.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: Disinfection calculations (medium)
+
+A UV system treats 6.0 MGD and draws 50 kW. What energy per million gallons does it use? Use 24 hr/day.
+
+- **A.** 300 kWh/MG
+- **B.** 1,200 kWh/MG
+- **C.** 200 kWh/MG
+- **D.** 96 kWh/MG
+
+**Answer: C. 200 kWh/MG**
+
+Multiply the power by hours per day, then divide by the daily flow in million gallons.. Substitute the stated values: 50 × 24 ÷ 6.0 = 200 kWh/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 458: Disinfection calculations (medium)
+
+A plant must dose 7.0 mg/L into 3.0 MGD. Using 8.34, how many pounds per day of chlorine are required?
+
+- **A.** 50 lb/day
+- **B.** 146 lb/day
+- **C.** 350 lb/day
+- **D.** 175 lb/day
+
+**Answer: D. 175 lb/day**
+
+Multiply flow by dose and 8.34.. Substitute the stated values: 3.0 × 7.0 × 8.34 = 175 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 459: Disinfection calculations (medium)
+
+Sodium bisulfite neutralizes chlorine. To remove 2.0 mg/L residual from 5.0 MGD, how many pounds per day are neutralized? Use 8.34.
+
+- **A.** 83 lb/day
+- **B.** 42 lb/day
+- **C.** 25 lb/day
+- **D.** 167 lb/day
+
+**Answer: A. 83 lb/day**
+
+Multiply flow by the residual and 8.34.. Substitute the stated values: 5.0 × 2.0 × 8.34 = 83 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 460: Disinfection calculations (medium)
+
+Chlorine applied is 11.0 mg/L and the residual after contact is 2.0 mg/L. What percent of the dose was demand?
+
+- **A.** 100.0 %
+- **B.** 81.8 %
+- **C.** 18.2 %
+- **D.** 9.0 %
+
+**Answer: B. 81.8 %**
+
+Divide the demand by the applied dose and multiply by 100.. Substitute the stated values: (11.0-2.0) ÷ 11.0 × 100 = 81.8 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 461: Sludge thickening and dewatering calculations (medium)
+
+A gravity thickener is 45 ft in diameter and loaded with 14,000 lb/day of solids. Using 0.785, what is the solids loading rate per square foot?
+
+- **A.** 22.0 lb/sq ft/day
+- **B.** 17.6 lb/sq ft/day
+- **C.** 8.8 lb/sq ft/day
+- **D.** 4.4 lb/sq ft/day
+
+**Answer: C. 8.8 lb/sq ft/day**
+
+Divide the daily solids by the thickener surface area.. Substitute the stated values: 14000 ÷ (0.785 × 45 × 45) = 8.8 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 462: Sludge thickening and dewatering calculations (medium)
+
+Dewatering feed is 2,500 lb/day of solids and the cake holds 2,300 lb/day. What is the percent solids capture?
+
+- **A.** 110 %
+- **B.** 108 %
+- **C.** 80 %
+- **D.** 92 %
+
+**Answer: D. 92 %**
+
+Divide the cake solids by the feed solids and multiply by 100.. Substitute the stated values: 2300 ÷ 2500 × 100 = 92 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 463: Sludge thickening and dewatering calculations (medium)
+
+A polymer is dosed at 10 lb per dry ton of solids and the plant dewaters 8 dry tons/day. How many pounds of polymer per day are used?
+
+- **A.** 80 lb/day
+- **B.** 18 lb/day
+- **C.** 2 lb/day
+- **D.** 800 lb/day
+
+**Answer: A. 80 lb/day**
+
+Multiply the dose per dry ton by the dry tons per day.. Substitute the stated values: 10 × 8 = 80 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 464: Sludge thickening and dewatering calculations (hard)
+
+A centrifuge feed is 3.5 percent solids at 60 gpm. Using 8.34 and 1,440 min/day, how many pounds of solids are fed per day?
+
+- **A.** 252,202 lb/day
+- **B.** 25,220 lb/day
+- **C.** 721 lb/day
+- **D.** 7,206 lb/day
+
+**Answer: B. 25,220 lb/day**
+
+Multiply flow per day by 8.34 and the percent solids as a decimal.. Substitute the stated values: 60 × 1440 × 8.34 × (3.5 ÷ 100) = 25,220 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 465: Sludge thickening and dewatering calculations (medium)
+
+A belt press captures 94 percent of 5,000 lb/day of feed solids. How many pounds per day are lost to the filtrate?
+
+- **A.** 300 lb/day
+- **B.** 4,700 lb/day
+- **C.** 470 lb/day
+- **D.** 100 lb/day
+
+**Answer: A. 300 lb/day**
+
+Subtract the captured solids from the feed; captured is the feed times the capture fraction.. Substitute the stated values: 5000-5000 × (94 ÷ 100) = 300 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 466: Sludge thickening and dewatering calculations (medium)
+
+Dewatered cake is 25 percent solids weighing 6,000 lb/day wet. How many pounds of dry solids is that per day?
+
+- **A.** 150 lb/day
+- **B.** 667 lb/day
+- **C.** 1,500 lb/day
+- **D.** 2,400 lb/day
+
+**Answer: C. 1,500 lb/day**
+
+Multiply the wet cake weight by the percent solids as a decimal.. Substitute the stated values: 6000 × (25 ÷ 100) = 1,500 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Sludge thickening and dewatering calculations (medium)
+
+A thickener receives 12,000 lb/day of solids and the underflow carries 11,000 lb/day. What is the percent solids capture?
+
+- **A.** 109 %
+- **B.** 920 %
+- **C.** 80 %
+- **D.** 92 %
+
+**Answer: D. 92 %**
+
+Divide the underflow solids by the feed solids and multiply by 100.. Substitute the stated values: 11000 ÷ 12000 × 100 = 92 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Sludge thickening and dewatering calculations (medium)
+
+A polymer solution is 0.4 percent active. To deliver 40 lb/day of active polymer, how many pounds per day of solution are needed?
+
+- **A.** 16,000 lb/day
+- **B.** 10,000 lb/day
+- **C.** 100 lb/day
+- **D.** 1,000 lb/day
+
+**Answer: B. 10,000 lb/day**
+
+Divide the active polymer needed by the percent active as a decimal.. Substitute the stated values: 40 ÷ (0.4 ÷ 100) = 10,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Sludge thickening and dewatering calculations (hard)
+
+A gravity belt thickener handles 120 gpm of 1.0 percent solids. Using 8.34 and 1,440 min/day, how many pounds of solids per day?
+
+- **A.** 14,412 lb/day
+- **B.** 1,441 lb/day
+- **C.** 28,823 lb/day
+- **D.** 144,115 lb/day
+
+**Answer: A. 14,412 lb/day**
+
+Multiply flow per day by 8.34 and the percent as a decimal.. Substitute the stated values: 120 × 1440 × 8.34 × (1.0 ÷ 100) = 14,412 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Sludge thickening and dewatering calculations (medium)
+
+A gravity thickener surface is 1,500 sq ft and receives 12,000 lb/day of solids. What is the solids loading rate?
+
+- **A.** 4.0 lb/sq ft/day
+- **B.** 16.0 lb/sq ft/day
+- **C.** 20.0 lb/sq ft/day
+- **D.** 8.0 lb/sq ft/day
+
+**Answer: D. 8.0 lb/sq ft/day**
+
+Divide the daily solids by the thickener surface area.. Substitute the stated values: 12000 ÷ 1500 = 8.0 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Nitrification and BOD calculations (hard)
+
+A nitrifying stage treats 3.0 MGD and ammonia drops from 24 to 4 mg/L as N. Nitrification uses 7.14 lb alkalinity per lb N. Using 8.34, how much alkalinity is consumed per day?
+
+- **A.** 500 lb/day as CaCO3
+- **B.** 650 lb/day as CaCO3
+- **C.** 3,573 lb/day as CaCO3
+- **D.** 1,786 lb/day as CaCO3
+
+**Answer: C. 3,573 lb/day as CaCO3**
+
+Convert the ammonia removed to pounds per day and multiply by 7.14.. Substitute the stated values: 3.0 × (24-4) × 8.34 × 7.14 = 3,573 lb/day as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Nitrification and BOD calculations (medium)
+
+Nitrification uses 4.57 lb oxygen per lb ammonia nitrogen. A plant oxidizes 350 lb/day of ammonia N. How much oxygen does nitrification demand per day?
+
+- **A.** 3,199 lb/day
+- **B.** 1,600 lb/day
+- **C.** 457 lb/day
+- **D.** 77 lb/day
+
+**Answer: B. 1,600 lb/day**
+
+Multiply the ammonia nitrogen oxidized by 4.57.. Substitute the stated values: 350 × 4.57 = 1,600 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Nitrification and BOD calculations (medium)
+
+A plant's influent ammonia is 28 mg/L at 3.5 MGD. Using 8.34, what is the ammonia load?
+
+- **A.** 817 lb/day
+- **B.** 98 lb/day
+- **C.** 1,634 lb/day
+- **D.** 280 lb/day
+
+**Answer: A. 817 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 3.5 × 28 × 8.34 = 817 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Nitrification and BOD calculations (medium)
+
+Ammonia removal across a plant runs from 30 mg/L to 3 mg/L. What is the percent ammonia removal?
+
+- **A.** 27 %
+- **B.** 90 %
+- **C.** 10 %
+- **D.** 81 %
+
+**Answer: B. 90 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (30-3) ÷ 30 × 100 = 90 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Nitrification and BOD calculations (medium)
+
+A BOD5 is 200 mg/L and the ultimate BOD is estimated at BOD5 times 1.5. What is the ultimate BOD?
+
+- **A.** 133 mg/L
+- **B.** 600 mg/L
+- **C.** 300 mg/L
+- **D.** 100 mg/L
+
+**Answer: C. 300 mg/L**
+
+Multiply the BOD5 by the given factor.. Substitute the stated values: 200 × 1.5 = 300 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Nitrification and BOD calculations (medium)
+
+Carbonaceous BOD is 160 mg/L and nitrogenous oxygen demand adds 70 mg/L. What is the total oxygen demand?
+
+- **A.** 320 mg/L
+- **B.** 110 mg/L
+- **C.** 90 mg/L
+- **D.** 230 mg/L
+
+**Answer: D. 230 mg/L**
+
+Add the carbonaceous and nitrogenous oxygen demands.. Substitute the stated values: 160+70 = 230 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Nitrification and BOD calculations (medium)
+
+An anoxic zone denitrifies 250 lb/day of nitrate N, recovering 2.86 lb oxygen equivalent per lb N. How much oxygen equivalent is recovered per day?
+
+- **A.** 715 lb/day
+- **B.** 1,430 lb/day
+- **C.** 87 lb/day
+- **D.** 286 lb/day
+
+**Answer: A. 715 lb/day**
+
+Multiply the nitrate nitrogen denitrified by 2.86.. Substitute the stated values: 250 × 2.86 = 715 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Nitrification and BOD calculations (hard)
+
+A plant oxidizes 300 lb/day of ammonia N needing 4.57 lb oxygen per lb, and blowers deliver 2.0 lb oxygen per kWh. How many kWh per day are needed for that oxygen?
+
+- **A.** 343 kWh/day
+- **B.** 1,371 kWh/day
+- **C.** 686 kWh/day
+- **D.** 2,742 kWh/day
+
+**Answer: C. 686 kWh/day**
+
+Multiply the ammonia oxidized by 4.57, then divide by the oxygen delivered per kWh.. Substitute the stated values: 300 × 4.57 ÷ 2.0 = 686 kWh/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Nitrification and BOD calculations (medium)
+
+A sample's total Kjeldahl nitrogen is 40 mg/L. Using 4.57 lb oxygen per lb N, what nitrogenous oxygen demand does this represent?
+
+- **A.** 457 mg/L
+- **B.** 40 mg/L
+- **C.** 91 mg/L
+- **D.** 183 mg/L
+
+**Answer: D. 183 mg/L**
+
+Multiply the nitrogen concentration by 4.57.. Substitute the stated values: 40 × 4.57 = 183 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Nitrification and BOD calculations (medium)
+
+A plant receives 2.8 MGD at 170 mg/L BOD5. Using 8.34, what is the BOD5 load?
+
+- **A.** 4,760 lb/day
+- **B.** 3,970 lb/day
+- **C.** 1,700 lb/day
+- **D.** 476 lb/day
+
+**Answer: B. 3,970 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 2.8 × 170 × 8.34 = 3,970 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Loading rates and tertiary calculations (medium)
+
+A tertiary sand filter is 500 sq ft and treats 1,500 gpm. What is the filtration rate?
+
+- **A.** 15.0 gpm/sq ft
+- **B.** 6.0 gpm/sq ft
+- **C.** 0.3 gpm/sq ft
+- **D.** 3.0 gpm/sq ft
+
+**Answer: D. 3.0 gpm/sq ft**
+
+Divide the flow in gpm by the filter area.. Substitute the stated values: 1500 ÷ 500 = 3.0 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Loading rates and tertiary calculations (medium)
+
+A trickling filter is 80 ft in diameter and receives 2.0 MGD including recirculation. Using 0.785, what is the hydraulic loading?
+
+- **A.** 398 gpd/sq ft
+- **B.** 199 gpd/sq ft
+- **C.** 500 gpd/sq ft
+- **D.** 796 gpd/sq ft
+
+**Answer: A. 398 gpd/sq ft**
+
+Divide the daily flow in gpd by the filter surface area.. Substitute the stated values: 2000000 ÷ (0.785 × 80 × 80) = 398 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Loading rates and tertiary calculations (medium)
+
+A disk filter treats 2.5 MGD over 600 sq ft of media. Using 1,440 min/day, what is the hydraulic loading in gpm/sq ft?
+
+- **A.** 5.8 gpm/sq ft
+- **B.** 2.9 gpm/sq ft
+- **C.** 1.7 gpm/sq ft
+- **D.** 29.0 gpm/sq ft
+
+**Answer: B. 2.9 gpm/sq ft**
+
+Convert the daily flow to gpm and divide by the media area.. Substitute the stated values: 2500000 ÷ 1440 ÷ 600 = 2.9 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Loading rates and tertiary calculations (medium)
+
+A filter backwash uses 16 gpm/sq ft over 350 sq ft for 8 minutes. How many gallons does one backwash use?
+
+- **A.** 4,480 gal
+- **B.** 89,600 gal
+- **C.** 44,800 gal
+- **D.** 5,600 gal
+
+**Answer: C. 44,800 gal**
+
+Multiply the rate by the area and the duration.. Substitute the stated values: 16 × 350 × 8 = 44,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Loading rates and tertiary calculations (medium)
+
+A trickling filter receives 1.0 MGD at 140 mg/L BOD5 over 8,000 cu ft of media. Using 8.34, what is the organic loading per 1,000 cu ft?
+
+- **A.** 18.2 lb BOD5/day per 1,000 cu ft
+- **B.** 146.0 lb BOD5/day per 1,000 cu ft
+- **C.** 8.3 lb BOD5/day per 1,000 cu ft
+- **D.** 291.9 lb BOD5/day per 1,000 cu ft
+
+**Answer: B. 146.0 lb BOD5/day per 1,000 cu ft**
+
+Convert flow and BOD5 to pounds per day, then divide by the media volume in thousands of cubic feet.. Substitute the stated values: 1.0 × 140 × 8.34 ÷ (8000 ÷ 1000) = 146.0 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Loading rates and tertiary calculations (hard)
+
+A membrane unit produces 0.6 MGD through 2,500 sq ft of membrane. Using 1,440 min/day, what is the flux in gpm/sq ft?
+
+- **A.** 0.083 gpm/sq ft
+- **B.** 0.417 gpm/sq ft
+- **C.** 0.167 gpm/sq ft
+- **D.** 1.667 gpm/sq ft
+
+**Answer: C. 0.167 gpm/sq ft**
+
+Convert the permeate flow to gpm and divide by the membrane area.. Substitute the stated values: 600000 ÷ 1440 ÷ 2500 = 0.167 gpm/sq ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Loading rates and tertiary calculations (medium)
+
+A tertiary filter influent turbidity is 10 NTU and effluent is 2 NTU. What is the percent turbidity reduction?
+
+- **A.** 80 %
+- **B.** 60 %
+- **C.** 125 %
+- **D.** 20 %
+
+**Answer: A. 80 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (10-2) ÷ 10 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Loading rates and tertiary calculations (medium)
+
+A reclamation filter runs at 6 gpm/sq ft over 300 sq ft. What flow does it treat in gpm?
+
+- **A.** 900 gpm
+- **B.** 3,600 gpm
+- **C.** 50 gpm
+- **D.** 1,800 gpm
+
+**Answer: D. 1,800 gpm**
+
+Multiply the filtration rate by the filter area.. Substitute the stated values: 6 × 300 = 1,800 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Loading rates and tertiary calculations (medium)
+
+A secondary clarifier is 65 ft in diameter at 3.0 MGD. Using 0.785, what is the surface overflow rate?
+
+- **A.** 905 gpd/sq ft
+- **B.** 600 gpd/sq ft
+- **C.** 452 gpd/sq ft
+- **D.** 1,808 gpd/sq ft
+
+**Answer: A. 905 gpd/sq ft**
+
+Divide the flow in gpd by the clarifier surface area.. Substitute the stated values: 3000000 ÷ (0.785 × 65 × 65) = 905 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Loading rates and tertiary calculations (medium)
+
+A tertiary filter treats 2,000 lb/day of solids over 400 sq ft of media. What is the solids loading rate?
+
+- **A.** 2.5 lb/sq ft/day
+- **B.** 10.0 lb/sq ft/day
+- **C.** 5.0 lb/sq ft/day
+- **D.** 20.0 lb/sq ft/day
+
+**Answer: C. 5.0 lb/sq ft/day**
+
+Divide the daily solids by the filter area.. Substitute the stated values: 2000 ÷ 400 = 5.0 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Pumping efficiency and infiltration calculations (medium)
+
+A pump moves 900 gpm against 35 ft TDH. Using 3,960, what is the water horsepower?
+
+- **A.** 31.5 hp
+- **B.** 3.2 hp
+- **C.** 16.0 hp
+- **D.** 8.0 hp
+
+**Answer: D. 8.0 hp**
+
+Multiply flow by head and divide by 3,960.. Substitute the stated values: 900 × 35 ÷ 3960 = 8.0 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Pumping efficiency and infiltration calculations (medium)
+
+The same pump is 68 percent efficient. Using 3,960, what brake horsepower is required at 900 gpm and 35 ft?
+
+- **A.** 5.4 hp
+- **B.** 11.7 hp
+- **C.** 23.4 hp
+- **D.** 8.0 hp
+
+**Answer: B. 11.7 hp**
+
+Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 900 × 35 ÷ (3960 × 0.68) = 11.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Pumping efficiency and infiltration calculations (medium)
+
+A 12 hp motor runs 24 hours. Using 0.746 kW/hp, how many kWh per day does it draw?
+
+- **A.** 8.9 kWh/day
+- **B.** 537.1 kWh/day
+- **C.** 214.8 kWh/day
+- **D.** 107.4 kWh/day
+
+**Answer: C. 214.8 kWh/day**
+
+Multiply horsepower by 0.746 and by hours per day.. Substitute the stated values: 12 × 0.746 × 24 = 214.8 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Pumping efficiency and infiltration calculations (medium)
+
+At 0.13 dollars per kWh, a pump drawing 215 kWh/day costs how much per day to run?
+
+- **A.** 16.54 dollars/day
+- **B.** 55.90 dollars/day
+- **C.** 2.80 dollars/day
+- **D.** 27.95 dollars/day
+
+**Answer: D. 27.95 dollars/day**
+
+Multiply the daily energy by the unit cost.. Substitute the stated values: 215 × 0.13 = 27.95 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Pumping efficiency and infiltration calculations (medium)
+
+A plant's average dry-weather flow is 2.5 MGD and wet weather peaks at 6.0 MGD. What is the estimated infiltration and inflow?
+
+- **A.** 3.5 MGD
+- **B.** 3.0 MGD
+- **C.** 1.5 MGD
+- **D.** 8.5 MGD
+
+**Answer: A. 3.5 MGD**
+
+Subtract the dry-weather flow from the wet-weather peak flow.. Substitute the stated values: 6.0-2.5 = 3.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Pumping efficiency and infiltration calculations (medium)
+
+A lift station pumps 1,500 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what daily flow is that?
+
+- **A.** 1.04 MGD
+- **B.** 2.16 MGD
+- **C.** 1.44 MGD
+- **D.** 4.32 MGD
+
+**Answer: B. 2.16 MGD**
+
+Multiply the rate by minutes per day and divide by one million.. Substitute the stated values: 1500 × 1440 ÷ 1000000 = 2.16 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Pumping efficiency and infiltration calculations (medium)
+
+Two pumps each draw 10.0 hp and run 18 hours per day. Using 0.746, what is the combined daily energy use?
+
+- **A.** 74.6 kWh/day
+- **B.** 268.6 kWh/day
+- **C.** 537.1 kWh/day
+- **D.** 134.3 kWh/day
+
+**Answer: B. 268.6 kWh/day**
+
+Multiply the combined horsepower by 0.746 and the hours per day.. Substitute the stated values: 2 × 10.0 × 0.746 × 18 = 268.6 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 498: Pumping efficiency and infiltration calculations (medium)
+
+A sewershed's base flow is 2.0 MGD and rain raises the flow to 2.5 times base. What is the peak flow during the rain?
+
+- **A.** 5.0 MGD
+- **B.** 0.8 MGD
+- **C.** 8.0 MGD
+- **D.** 2.0 MGD
+
+**Answer: A. 5.0 MGD**
+
+Multiply the base flow by the given factor.. Substitute the stated values: 2.0 × 2.5 = 5.0 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: Pumping efficiency and infiltration calculations (medium)
+
+An I&I study finds 1.0 MGD of infiltration in a system treating 4.0 MGD. What percent of the flow is infiltration?
+
+- **A.** 10 %
+- **B.** 40 %
+- **C.** 4 %
+- **D.** 25 %
+
+**Answer: D. 25 %**
+
+Divide the infiltration by the total flow and multiply by 100.. Substitute the stated values: 1.0 ÷ 4.0 × 100 = 25 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Pumping efficiency and infiltration calculations (medium)
+
+A pump moves 1,200 gpm against 40 ft TDH. Using 3,960, what is the water horsepower?
+
+- **A.** 24.2 hp
+- **B.** 30.3 hp
+- **C.** 12.1 hp
+- **D.** 6.1 hp
+
+**Answer: C. 12.1 hp**
+
+Multiply flow by head and divide by 3,960.. Substitute the stated values: 1200 × 40 ÷ 3960 = 12.1 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
