@@ -963,7 +963,7 @@ describe("Individual Exam Pass fulfillment", () => {
   ]))("validates transitioned $key $currency $subtotal before writes", async ({ key, currency, subtotal, accepted }) => {
     mockConstructEvent.mockReturnValue({ id: "evt_transition", type: "checkout.session.completed", data: { object: {
       id: "cs_transition", mode: "payment", payment_status: "paid", currency,
-      amount_subtotal: subtotal, amount_total: subtotal, payment_intent: "pi_transition",
+      amount_subtotal: subtotal, amount_total: subtotal, payment_intent: "pi_test_transition",
       metadata: { product_key: key, entitlement_type: INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
         individual_access_policy: INDIVIDUAL_EXAM_PASS_POLICY_VERSION },
       customer_details: { email: "buyer@echelon.test", phone: null, name: null },
