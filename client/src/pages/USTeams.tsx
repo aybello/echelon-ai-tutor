@@ -13,7 +13,7 @@ export default function USTeams() {
       <section className="us-card"><h2>Bring the process to life</h2><p>Use equipment explanations and narrated process walkthroughs to support training conversations.</p></section>
       <section className="us-card"><h2>Speak with Echelon</h2><p>US team training is arranged by enquiry. Online US team checkout is not available.</p><Link className="us-text-link" href="/team/login">Existing manager sign-in</Link></section>
     </div>
-      <div id="contact" className="us-actions us-section-actions"><a className="us-action" href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Contact Echelon about your team</a></div>
+      <div id="contact" className="us-actions" style={{ marginTop: 24 }}><a className="us-action" href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Contact Echelon about your team</a></div>
     </section><TrainingShowcase />
   </main></USPageLayout>;
 }
