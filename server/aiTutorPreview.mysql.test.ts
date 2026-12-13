@@ -75,4 +75,38 @@ suite("free tutor preview uses real committed MySQL reservations", () => {
     expect(rows).toHaveLength(0);
     await expect(enforceAiTutorDailyQuota(identity, options)).resolves.toHaveProperty("eventId");
   });
+
+  it("never charges paid messages to the lifetime free allowance, and preserves the free marker at completion", async () => {
+    const identity = learner("paid-then-free");
+    const usage = { examType: "us-class1-water", productKey: "us-class1-water" };
+    for (let i = 0; i < 10; i++) {
+      const paid = await enforceAiTutorDailyQuota(identity, { usage });
+      await recordAiTutorUsage(paid, usage);
+    }
+    for (let i = 0; i < 10; i++) {
+      const free = await enforceAiTutorDailyQuota(identity, preview(usage.examType));
+      await recordAiTutorUsage(free, { ...usage, extra: { freePreview: false } });
+    }
+    await expect(enforceAiTutorDailyQuota(identity, preview(usage.examType))).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    const [rows] = await pool.query<mysql.RowDataPacket[]>("SELECT metadata FROM product_analytics_events WHERE emailHash=?", [hashAnalyticsEmail(identity.email)]);
+    expect(rows.filter(row => JSON.parse(row.metadata).freePreview === true)).toHaveLength(10);
+  });
+
+  it("retries one failed reservation deletion so a provider error does not permanently consume message ten", async () => {
+    const identity = learner("transient-delete");
+    const options = preview("class1-water");
+    for (let i = 0; i < 9; i++) {
+      const reply = await enforceAiTutorDailyQuota(identity, options);
+      await recordAiTutorUsage(reply, options.usage);
+    }
+    const failed = await enforceAiTutorDailyQuota(identity, options);
+    const where = vi.fn().mockRejectedValue(new Error("synthetic transient DELETE failure"));
+    mocks.getDb.mockResolvedValueOnce({ delete: () => ({ where }) });
+    await releaseAiTutorReservation(failed);
+    expect(where).toHaveBeenCalledOnce();
+    // Crossing midnight must not be needed to recover a failed message.
+    await pool.query("UPDATE product_analytics_events SET occurredAt=DATE_SUB(UTC_TIMESTAMP(), INTERVAL 2 DAY) WHERE emailHash=?", [hashAnalyticsEmail(identity.email)]);
+    await expect(enforceAiTutorDailyQuota(identity, options)).resolves.toHaveProperty("eventId");
+    await expect(enforceAiTutorDailyQuota(identity, options)).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+  });
 });

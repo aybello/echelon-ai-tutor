@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import mysql from "mysql2/promise";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { sql } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/mysql2";
 import { purchases } from "../drizzle/schema";
 import { purchaseReadCurrency } from "./purchaseCurrencySql";
 import { LEGACY_CAD_TRANSITION_PRICES } from "./stripe/legacyUsdCheckout";
@@ -40,6 +41,10 @@ describe.skipIf(!enabled)("real MySQL receipt currency projection", () => {
     const query = dialect.sqlToQuery(sql`SELECT ${purchases.stripeSessionId} AS session, ${purchaseReadCurrency} AS currency FROM ${purchases}`);
     const [rows] = await connection!.execute<mysql.RowDataPacket[]>(query.sql, query.params as string[]);
     for (const fixture of fixtures) expect(rows.find(row => row.session === fixture.session)?.currency).toBe(fixture.currency);
+    // Account/admin select the expression directly. Drizzle renders that shape
+    // differently from raw SQL and nested revenue aggregates.
+    const direct = await drizzle(connection!).select({ session: purchases.stripeSessionId, currency: purchaseReadCurrency }).from(purchases);
+    for (const fixture of fixtures) expect(direct.find(row => row.session === fixture.session)?.currency, fixture.session).toBe(fixture.currency);
     // MySQL temporary tables cannot be referenced twice in one statement.
     // Each aggregate executes the same production projection once.
     for (const currency of ["cad", "usd"] as const) {

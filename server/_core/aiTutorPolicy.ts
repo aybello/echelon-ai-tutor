@@ -222,7 +222,7 @@ ${input.studentMemory?.trim() || "No verified student memory is available yet."}
  * both pass the count check, and it is deleted again if the provider fails
  * so a learner is never charged for an answer they did not receive.
  */
-export type AiTutorQuotaReservation = { eventId: number };
+export type AiTutorQuotaReservation = { eventId: number; freePreview?: boolean };
 /** The subset of a mysql2 pool connection the quota mutex needs. */
 type PinnedConnection = {
   query: (sql: string, values?: unknown[]) => Promise<[unknown, unknown]>;
@@ -337,6 +337,8 @@ export async function enforceAiTutorDailyQuota(identity: {
     // Default is a daily window; the free preview counts all time so its cap is
     // one-time rather than renewing each day.
     if (options?.window !== "lifetime") countConditions.push(gte(productAnalyticsEvents.occurredAt, since));
+    else countConditions.push(sql`CASE WHEN JSON_VALID(${productAnalyticsEvents.metadata})
+      THEN JSON_EXTRACT(${productAnalyticsEvents.metadata}, '$.freePreview') = TRUE ELSE FALSE END`);
     // Scope the count to one course when a per-course free preview cap applies.
     if (options?.scopeExamType) countConditions.push(eq(productAnalyticsEvents.examType, options.scopeExamType));
     const [row] = await pinned
@@ -355,7 +357,7 @@ export async function enforceAiTutorDailyQuota(identity: {
         anonymousHash,
         examType: options?.usage?.examType ?? null,
         productKey: options?.usage?.productKey ?? null,
-        metadata: JSON.stringify({ ...(options?.usage?.extra ?? {}), reserved: true }),
+        metadata: JSON.stringify({ ...(options?.usage?.extra ?? {}), freePreview: options?.window === "lifetime", reserved: true }),
       }).$returningId();
       eventId = inserted?.id ?? null;
     }
@@ -387,7 +389,7 @@ export async function enforceAiTutorDailyQuota(identity: {
       message: "AI Tutor usage verification is temporarily unavailable.",
     });
   }
-  return { eventId };
+  return options?.window === "lifetime" ? { eventId, freePreview: true } : { eventId };
 }
 
 /**
@@ -404,7 +406,7 @@ export async function recordAiTutorUsage(
     const db = await getDb();
     if (!db) return;
     await db.update(productAnalyticsEvents)
-      .set({ examType: usage.examType, productKey: usage.productKey, metadata: JSON.stringify({ ...(usage.extra ?? {}), reserved: false }) })
+      .set({ examType: usage.examType, productKey: usage.productKey, metadata: JSON.stringify({ ...(usage.extra ?? {}), freePreview: reservation.freePreview === true, reserved: false }) })
       .where(eq(productAnalyticsEvents.id, reservation.eventId));
     console.log(`[analytics] ${JSON.stringify({ event: "ai_tutor_message", ts: new Date().toISOString(), examType: usage.examType, productKey: usage.productKey, extra: usage.extra ?? null })}`);
   } catch {
@@ -413,18 +415,23 @@ export async function recordAiTutorUsage(
 }
 
 /**
- * Give the slot back after a provider failure. Best effort: if the delete
- * fails the learner loses one message for the day, which is the safe side.
+ * Give the slot back after a provider failure. Retry transient database errors
+ * before returning. A persistent outage remains fail-closed and logged; no
+ * successful or in-flight reservation is automatically expired.
  */
 export async function releaseAiTutorReservation(
   reservation: AiTutorQuotaReservation | null | undefined,
 ): Promise<void> {
   if (!reservation) return;
-  try {
-    const db = await getDb();
-    if (!db) return;
-    await db.delete(productAnalyticsEvents).where(eq(productAnalyticsEvents.id, reservation.eventId));
-  } catch {
-    console.error("[AI Tutor] Could not release an unused usage reservation");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const db = await getDb();
+      if (!db) throw new Error("Tutor usage database unavailable");
+      await db.delete(productAnalyticsEvents).where(eq(productAnalyticsEvents.id, reservation.eventId));
+      return;
+    } catch {
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 100 * (attempt + 1)));
+    }
   }
+  console.error(`[AI Tutor] Could not release unused usage reservation ${reservation.eventId} after 3 attempts`);
 }

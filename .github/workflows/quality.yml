@@ -344,6 +344,16 @@ jobs:
           ECHELON_RUN_ISOLATED_INTEGRATION_TESTS: "true"
           STRIPE_SECRET_KEY: sk_test_ci_placeholder
           STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+      - name: Database-backed free tutor quota and purchase receipt currency
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
+          JWT_SECRET=test-only-not-for-production
+          ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
+          DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
+          TUTOR_PREVIEW_MYSQL_TEST=1 PURCHASE_CURRENCY_MYSQL_TEST=1
+          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run
+          --maxWorkers 1 --minWorkers 1 --no-file-parallelism
+          server/aiTutorPreview.mysql.test.ts server/purchaseCurrency.mysql.test.ts
       - name: Database-backed CEU self-paced completion
         run: node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1 server/ceuLearning.integration.test.ts
         env:
