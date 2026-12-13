@@ -106,6 +106,11 @@ jobs:
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
           node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs scripts/us-state-activation-release.test.mjs scripts/all-banks-activation-release.test.mjs
+      - name: Validate the French Quebec practice banks and their builder
+        run: |
+          node --test scripts/qc-bank.test.mjs
+          node scripts/qc-bank.mjs check opa
+          node scripts/qc-bank.mjs check ord
       - name: Validate blog binding recovery guards
         run: node --test scripts/blogBindingRecovery.test.mjs
       - name: Verify database TLS hostname, trust and resumed-session behavior

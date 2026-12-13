@@ -1,0 +1,34 @@
+{
+  "id": "opa",
+  "bankKey": "qc-opa-aqueduc",
+  "itemPrefix": "QC-OPA",
+  "version": "2026-12-13-opa-v1-250",
+  "province": "QC",
+  "certificate": "OPA",
+  "stream": "water-distribution",
+  "locale": "fr-CA",
+  "label": "Préposé à l'aqueduc (OPA) — Qualification obligatoire du Québec",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat de préposé à l'aqueduc (OPA) délivré par le ministère du Travail, de l'Emploi et de la Solidarité sociale. Les items originaux suivent les quatre éléments de qualification du Guide d'apprentissage OPA et la répartition approximative des questions publiée par le Ministère. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
+  "reviewIntro": "250 questions de pratique originales : 175 questions conceptuelles et 75 calculs, en unités métriques. La répartition suit les pourcentages publiés par le Ministère pour l'examen OPA (échantillonnage de l'eau 10 %, opération d'un réseau d'aqueduc 80 %, gestion des stocks 3 %, traitement des plaintes 7 %), et les modules à l'intérieur de l'opération du réseau reprennent les tâches 2.1 à 2.5 du Guide d'apprentissage ainsi que les notions d'hydraulique de la formation obligatoire. L'examen réel compte de 25 à 35 questions à choix multiple en 3 heures, avec une note de passage de 60 %; cette banque est un volume d'entraînement, pas une reproduction de l'examen. Il s'agit d'un ensemble de contenu local, non d'une preuve d'importation en production.",
+  "sources": {
+    "GUIDEOPA": [
+      "Emploi-Québec, Guide d'apprentissage — Préposé à l'aqueduc (OPA), 01-1131",
+      "https://cdn-contenu.quebec.ca/cdn-contenu/emploi/Qualification_professionnelle/GUIAPP_prepose-aqueduc.pdf"
+    ],
+    "FICHEOPA": [
+      "Québec.ca, Certificat de préposé à l'aqueduc (OPA) — conditions, formation obligatoire et examen de qualification",
+      "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/prepose-aqueduc"
+    ],
+    "RQEP": [
+      "Ministère de l'Environnement du Québec, Règlement sur la qualité de l'eau potable — obligations de contrôle et d'échantillonnage",
+      "https://www.environnement.gouv.qc.ca/eau/potable/reglement/index.htm"
+    ],
+    "COMPOP": [
+      "Québec.ca, Compétence des opérateurs d'installations de production et de distribution d'eau potable",
+      "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/eau/potable-usees-pluviales/eau-potable/installations-municipales/production-distribution/competence-operateurs-installations/a-propos"
+    ]
+  }
+}
