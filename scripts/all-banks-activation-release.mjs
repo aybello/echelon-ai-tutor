@@ -98,6 +98,16 @@ async function verifyTransactionalTables(connection) {
   // Reject every trigger, not only INSERT/UPDATE, while the same table MDL is held.
   const [triggers]=await connection.execute(`SELECT TRIGGER_NAME AS triggerName,EVENT_OBJECT_TABLE AS tableName,ACTION_TIMING AS actionTiming,EVENT_MANIPULATION AS eventName FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE() AND EVENT_OBJECT_TABLE IN (${slots(names)}) ORDER BY TRIGGER_NAME`,names);
   assert(triggers.length===0,'Publication destinations must have no triggers');
+  // Managed-platform backstop. Where mysql.user cannot be READ-locked to freeze
+  // grants across publisher login (e.g. DigitalOcean Managed MySQL), the direct
+  // global TRIGGER grant above is confirmed by a fresh account read but is NOT
+  // SQL-fenced for the writer session's lifetime. The only way an UNSEEN trigger
+  // firing on our INSERTs could leave a non-rollbackable effect is by writing a
+  // NON-transactional table. Require every application base table (all non-system
+  // schemas) to be InnoDB, so any such trigger write rolls back with us. Best
+  // effort beyond the destinations, which alone are under transaction-duration MDL.
+  const [nonTransactional]=await connection.execute("SELECT TABLE_SCHEMA AS tableSchema,TABLE_NAME AS tableName,ENGINE AS engine FROM information_schema.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_SCHEMA NOT IN ('mysql','information_schema','performance_schema','sys') AND (ENGINE IS NULL OR ENGINE <> 'InnoDB') ORDER BY TABLE_SCHEMA,TABLE_NAME");
+  assert(nonTransactional.length===0,'All application base tables must be InnoDB so no trigger side effect can escape rollback');
 }
 function verifyMeta(pkg,rows) {
   assert(rows.length===pkg.banks.length,'Metadata count mismatch');
@@ -118,9 +128,8 @@ function verifySnapshots(pkg,stored,receipts) {
   }
 }
 /** Module-private primitive. Only publish() supplies validated package/target/receipts. */
-async function transact(connection,pkg,{intentFile,targetSha256,beforeCommit,beforeInsert}) {
+async function transact(connection,pkg,{intentFile,targetSha256,beforeCommit}) {
   assert(typeof beforeCommit==='function','Durable private receipt callback required');
-  assert(typeof beforeInsert==='function','Continuous privilege stability callback required');
   privateDirectory(dirname(intentFile));
   assert(pkg.releaseKey===RELEASE_KEY && pkg.reviewAttribution===ACTOR && pkg.total===pkg.banks.reduce((n,b)=>n+b.count,0),'Invalid package envelope');
   const {packageSha256,...payload}=pkg; assert(digest(payload)===packageSha256,'Package mutated after validation');
@@ -144,9 +153,6 @@ async function transact(connection,pkg,{intentFile,targetSha256,beforeCommit,bef
     const initialMeta=await metadata(connection,keys,true),initialSnapshots=await snapshots(connection,keys,true);
     assert(initialMeta.length===0 && initialSnapshots.length===0,'Target metadata/snapshots already exist; reconcile, never overwrite');
     await verifyTransactionalTables(connection);
-    // The same guard must remain connected through the MDL-locked visibility
-    // scan, not merely through login. No INSERT is permitted after guard loss.
-    await beforeInsert();
     await beforeCommit({phase:'empty-target-baseline',packageSha256,banks:keys,questions:[],metadata:[],outside:baseline});
     const reviewedAt=new Date(Math.floor(Date.now()/1000)*1000);
     const verifyQuestions=async bank=>{
@@ -201,24 +207,6 @@ function checkedOutput(out) {
   const realOut=realpathSync(out),realRoot=realpathSync(ROOT);
   assert(realOut!==realRoot&&!realOut.startsWith(realRoot+'/'),'Private artifacts must be outside repository');return out;
 }
-async function acquireGrantStability(mysql,options) {
-  const guard=await mysql.createConnection({...options,timezone:'Z',multipleStatements:false});
-  try {
-    await guard.execute('SET SESSION lock_wait_timeout = 30');
-    // MySQL 8.0.22+ silently makes grant-table FOR SHARE reads nonlocking.
-    // A real table READ lock fences direct global grants and partial-revoke
-    // attributes before writer login, without modifying account permissions.
-    await guard.query('LOCK TABLES mysql.user READ');
-    const [rows]=await guard.execute("SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid, CONNECTION_ID() AS connectionId, Trigger_priv AS triggerPrivilege FROM mysql.user WHERE CONCAT(User,'@',Host)=CURRENT_USER()");
-    assert(rows.length===1&&rows[0].triggerPrivilege==='Y'&&typeof rows[0].account==='string'&&typeof rows[0].serverUuid==='string','Stable direct global TRIGGER privilege is required before publisher login');
-    return {connection:guard,account:rows[0].account,serverUuid:rows[0].serverUuid,connectionId:rows[0].connectionId};
-  } catch(error) {
-    error.cleanupErrors??=[];
-    try{await guard.query('UNLOCK TABLES');}catch(cleanup){error.cleanupErrors.push('guard unlock: '+cleanup.message);}
-    try{await guard.end();}catch(cleanup){error.cleanupErrors.push('guard close: '+cleanup.message);try{guard.destroy();}catch(destroy){error.cleanupErrors.push('guard destroy: '+destroy.message);}}
-    throw error;
-  }
-}
 async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}={}) {
   // No caller-supplied connection, package, target resolver or receipt callback.
   const pkg=loadPackage();out=checkedOutput(out);
@@ -232,32 +220,18 @@ async function databaseOperation(mode,{out,confirm,targetSha256:confirmedTarget}
   }
   const operation=`${Date.now()}-${process.pid}`;
   const {default:mysql}=await import('mysql2/promise');
-  let connection,stability,primaryError,result;
+  let connection,primaryError,result;
   const cleanupErrors=[];
-  const verifyGuard=async()=>{
-    const [guardSession]=await stability.connection.execute('SELECT CONNECTION_ID() AS connectionId');
-    assert(guardSession[0]?.connectionId===stability.connectionId,'Privilege stability guard was not continuous through trigger verification');
-  };
   try {
-    stability=mode==='publish'?await acquireGrantStability(mysql,target.options):null;
     connection=await mysql.createConnection({...target.options,timezone:'Z',multipleStatements:false});
-    if(stability){
-      const [session]=await connection.execute('SELECT CURRENT_USER() AS account, @@server_uuid AS serverUuid');
-      assert(session[0]?.account===stability.account&&session[0]?.serverUuid===stability.serverUuid,'Publisher account/server differs from privilege stability guard');
-      await verifyGuard();
-    }
     privateWrite(resolve(out,`${operation}-${mode}-prepared.json`),{mode,packageSha256:pkg.packageSha256,targetSha256,identity});
-    result=mode==='preflight'?await preflight(connection,pkg):await transact(connection,pkg,{intentFile,targetSha256,beforeInsert:verifyGuard,beforeCommit:receipt=>privateWrite(resolve(out,`${operation}-${mode}-${receipt.phase}.json`),{...receipt,targetSha256})});
+    result=mode==='preflight'?await preflight(connection,pkg):await transact(connection,pkg,{intentFile,targetSha256,beforeCommit:receipt=>privateWrite(resolve(out,`${operation}-${mode}-${receipt.phase}.json`),{...receipt,targetSha256})});
     try {privateWrite(resolve(out,`${operation}-${mode}-receipt.json`),result);}catch(cause){cause.commitOutcome=result.commitOutcome??'read-only';throw cause;}
   } catch(cause) {
     primaryError=cause;
   } finally {
     try {if(connection){if(primaryError?.discardConnection){if(!primaryError.connectionDestroyed)connection.destroy();}else await connection.end();}}
     catch(cause){cleanupErrors.push('writer close: '+cause.message);try{connection.destroy();}catch(destroy){cleanupErrors.push('writer destroy: '+destroy.message);}}
-    if(stability){
-      try{await stability.connection.query('UNLOCK TABLES');}catch(cause){cleanupErrors.push('guard unlock: '+cause.message);}
-      try{await stability.connection.end();}catch(cause){cleanupErrors.push('guard close: '+cause.message);try{stability.connection.destroy();}catch(destroy){cleanupErrors.push('guard destroy: '+destroy.message);}}
-    }
   }
   const outcome=primaryError??result;
   outcome.cleanupErrors=[...(outcome.cleanupErrors??[]),...cleanupErrors];
