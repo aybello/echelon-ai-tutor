@@ -18,3 +18,11 @@
   .site-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
   .site-footer-bottom { margin-top: 32px; }
 }
+
+/* Older page-level rules restyle any <footer> on About, Pricing and Partnerships
+   for their previous light footers. Those stylesheets are pinned, so the shared
+   footer asserts its own colours here instead. */
+footer.site-footer.site-footer { border-top-color: #20384f !important; background: #0B1D30 !important; }
+footer.site-footer.site-footer p { color: #d2dde2 !important; }
+footer.site-footer.site-footer a { color: #d0dce1 !important; }
+footer.site-footer.site-footer a:hover { color: #fff !important; }
