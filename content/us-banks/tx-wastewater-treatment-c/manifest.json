@@ -4,17 +4,17 @@
   "bankKey": "tx-wastewater-treatment-c",
   "state": "TX",
   "stream": "wastewater-treatment",
-  "label": "Texas Wastewater Treatment Plant Operator, Class C (TCEQ), need-to-know practice bank (Narrow)",
+  "label": "Texas Wastewater Treatment Plant Operator, Class C — Original Independent Practice",
   "numberRange": {
     "start": 1,
     "end": 402,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions aligned to the TCEQ need-to-know categories for the Class C wastewater treatment plant operator. Scope is Narrow: the 20 TCEQ wastewater treatment categories only, with Class C depth (more calculations, process-control reasoning and troubleshooting per category). Practice questions aligned to the TCEQ need-to-know categories; not the official exam blueprint. TCEQ publishes no exam weights and no question counts. This bank claims no weights and no counts, and its per-category numbers are authoring choices, not exam proportions. It contains no state rule citations, no permit limits, no set points and no numerical design criteria.",
+  "purpose": "Original independent practice on selected Texas Class C wastewater treatment topics. The public TCEQ references identify the licensing context. This is not an official or TCEQ-endorsed exam, an exam blueprint, a claim of complete coverage or exam proportions, a certification of competence, or an operating manual. Safety content is recognition only: identify hazards, follow site procedures, and leave entry, rescue, electrical, gas and chemical work to trained, authorized personnel.",
   "file": "questions/bank-402.json",
   "count": 402,
   "calculations": 118,
-  "sha256": "81747ee5cb5c59ae199038e5471ebddbd244010082a6394b3a778ad6d27d267e",
+  "sha256": "36de504bafc2f85294a29ee169c935cb3409bc0b984251bb7c4ab61a2ec61313",
   "modules": {
     "Statutes and Rules": 20,
     "Permits": 21,
@@ -97,8 +97,8 @@
     ],
     "answerCues": {
       "conceptualCount": 284,
-      "longestRate": 0.0880281690140845,
-      "shortestRate": 0.3028169014084507,
+      "longestRate": 0.11267605633802817,
+      "shortestRate": 0.29225352112676056,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

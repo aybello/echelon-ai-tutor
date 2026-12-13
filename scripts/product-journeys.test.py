@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline detector regression tests. No browser or production request is made."""
+"""Offline regressions; explicit Chromium opt-in also exercises a no-network launch fixture."""
 import asyncio
 import copy
 import importlib.util
@@ -21,6 +21,22 @@ spec.loader.exec_module(module)
 
 
 class DetectorTests(unittest.TestCase):
+    def test_browser_cache_default_is_preserved_without_explicit_executable(self):
+        with patch.object(module.os, "environ", {}):
+            self.assertNotIn("executable_path", module.chromium_launch_options())
+
+    def test_explicit_browser_executable_is_used_without_shell_or_fallback(self):
+        with patch.object(module.os, "environ", {"PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH": "/installed browser/chromium"}):
+            options = module.chromium_launch_options()
+            self.assertEqual(options["executable_path"], "/installed browser/chromium")
+            self.assertTrue(options["headless"])
+
+    def test_invalid_explicit_executable_fails_closed(self):
+        for value in ("", "chromium", "https://invalid/chromium", "/bin/chromium\n", "/bin/chromium\x00", "/bin/chromium\x7f"):
+            with self.subTest(value=value), patch.object(module.os, "environ", {"PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH": value}):
+                with self.assertRaisesRegex(ValueError, "executable.*absolute"):
+                    module.chromium_launch_options()
+
     def test_serializer_fixture_subprocess_never_inherits_production_credentials(self):
         import product_journeys_test_support as support
         with patch.dict(support.os.environ, {"DATABASE_URL": "synthetic-production", "SERVICE_API_KEY": "synthetic-only",
@@ -69,6 +85,36 @@ class DetectorTests(unittest.TestCase):
         value = module.clean("https://example.test/path?token=private audit@echelon.test")
         self.assertNotIn("private", value)
         self.assertNotIn("audit@", value)
+
+
+class LauncherTests(unittest.IsolatedAsyncioTestCase):
+    @unittest.skipUnless(module.os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"),
+                         "Real launch requires explicit installed Chromium; never installs a browser")
+    async def test_actual_audit_launcher_renders_local_fixture_with_missing_cache(self):
+        with tempfile.TemporaryDirectory() as output:
+            manifest = Path(output) / "courses.json"
+            manifest.write_text("[]")
+            audit = module.Audit(SimpleNamespace(base_url="http://offline.test", output_dir=output,
+                courses=str(manifest), timeout_ms=2000, concurrency=1, max_seconds=10,
+                route_timeout_seconds=5, journey_timeout_seconds=5))
+
+            async def fixture(page):
+                # No server, production request, package install or application/DB write.
+                await page.set_content("<h1>Installed Chromium fixture</h1>")
+                self.assertEqual(await page.locator("h1").inner_text(), "Installed Chromium fixture")
+                return {"detail": "Actual audit launcher rendered an offline fixture"}
+
+            def plan(_manifest):
+                audit.coverage = {"scope": "fixture", "selectedCourseCount": 0, "activeCoursesInManifest": 0,
+                    "uniqueRoutesPlanned": 0, "plannedChecks": 1, "plannedCheckNames": ["launcher/fixture"]}
+                return [module.Task("launcher/fixture", "/", fixture)]
+
+            with patch.object(audit, "plan", side_effect=plan), patch.dict(module.os.environ,
+                    {"PLAYWRIGHT_BROWSERS_PATH": str(Path(output) / "missing-cache")}):
+                self.assertEqual(await audit.run(), 0)
+            report = json.loads((Path(output) / "product-journeys.json").read_text())
+            self.assertEqual(report["summary"]["pass"], 1)
+            self.assertTrue(report["coverage"]["completedAllPlannedChecks"])
 
 
 class CoverageTests(unittest.IsolatedAsyncioTestCase):

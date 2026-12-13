@@ -1,6 +1,6 @@
-# Florida Drinking Water Treatment Plant Operator, Class C (DEP): 150-question review
+# Florida Class C Drinking Water Treatment — Independent Practice: 150-question review
 
-150 original practice questions: 114 conceptual and 36 calculations, in US customary units. DEP's June 2026 handbook lists the Class C drinking-water-treatment subject areas (aeration; source-water characteristics; clarification and sedimentation; coagulation and flocculation; corrosion control; disinfection and disinfectant byproducts; distribution; filtration; facility operation and maintenance; equipment evaluation and operation; iron and manganese control; laboratory sampling, analysis and interpretation; mathematics; safety and security; regulations; reservoir and well-field management; softening; taste and odor control; waste handling and disposal; water process) with no weights and no objectives, so the questions are spread across those areas by judgement and kept at general entry-level practice. No Florida rule numbers, limits or deadlines are tested. Class A, B and D, wastewater and distribution content are excluded. This is the first release size; more questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
+150 original independent practice questions: 114 conceptual and 36 calculations. Uses US customary units and common mg/L quantities, including one stated Fahrenheit-to-Celsius conversion. Topics cover general drinking-water treatment and related distribution water quality; coverage and weighting are editorial choices, not a verified exam blueprint. No Florida-specific legal limits, rule numbers or deadlines are tested. Safety content is recognition-only, not instructions for hazardous work, confined-space entry or rescue, chlorine leak response, chemical handling or equipment maintenance. Actual work requires qualified authorization and site-specific procedures. This bank is not official, DEP-endorsed or a complete exam-aligned course. The cited handbook is a supporting topic reference whose current contents were not reverified in this review.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -448,7 +448,7 @@ Membrane filtration works like a physical sieve, and the pore size sets what is 
 
 ### 35: Rapid sand, backwash, slow sand and membranes (hard)
 
-A filter shows rising effluent turbidity soon after it returns to service, yet its head loss is still low. Which cause fits best?
+A filter shows rising effluent turbidity soon after it returns to service, yet its head loss is still low. Bed expansion during its backwash was normal, and filters not recently washed show the same turbidity rise after a raw-water change. Which cause fits best?
 
 - **A.** Mudballs have formed and blocked the bed
 - **B.** Weak floc from poor coagulation slips through
@@ -457,7 +457,7 @@ A filter shows rising effluent turbidity soon after it returns to service, yet i
 
 **Answer: B. Weak floc from poor coagulation slips through**
 
-Particles slipping through while head loss stays low point to poor pretreatment that makes weak floc. Blocked media or a spent run would show high head loss.
+The shared change across filters points to pretreatment rather than the wash on one filter. Weak floc can pass through without much increase in head loss.
 
 ### 36: Chlorine, contact time, residual and byproducts (easy)
 
@@ -645,14 +645,14 @@ Calcium carbonate precipitates at a moderately high pH, while magnesium hydroxid
 
 Which water is most likely to attack metal pipes?
 
-- **A.** Water carrying a protective phosphate film
+- **A.** Water in contact with a protective phosphate film on the pipe
 - **B.** Soft water with low pH and little alkalinity
 - **C.** Water that already tends to deposit calcium carbonate scale
 - **D.** Hard water with a pH above neutral and ample alkalinity
 
 **Answer: B. Soft water with low pH and little alkalinity**
 
-Soft, acidic water with little buffering tends to dissolve metal and protective scale. The other waters protect the pipe surface.
+Soft, acidic water with little buffering can favor metal release. Neither hardness nor a tendency to deposit calcium carbonate establishes that a metal pipe is protected.
 
 ### 51: pH, alkalinity, inhibitors and lead and copper (easy)
 
@@ -697,14 +697,14 @@ Moving pH upward generally helps protective scale form and lowers metal solubili
 
 A water has a negative Langelier saturation index. How is it described?
 
-- **A.** Undersaturated with calcium carbonate and corrosive
+- **A.** Undersaturated with calcium carbonate
 - **B.** Neutral in pH, so it has no effect on pipes
 - **C.** Oversaturated with calcium carbonate, so it tends to form scale
 - **D.** Saturated with calcium carbonate, so it is stable
 
-**Answer: A. Undersaturated with calcium carbonate and corrosive**
+**Answer: A. Undersaturated with calcium carbonate**
 
-A negative index means the water would dissolve calcium carbonate rather than deposit it, so it is unlikely to build protective scale and may attack pipe.
+A negative Langelier saturation index means water is undersaturated with calcium carbonate and tends to dissolve it. The index describes calcium carbonate saturation, not a direct measure of metal corrosion or lead and copper release.
 
 ### 55: pH, alkalinity, inhibitors and lead and copper (medium)
 
@@ -838,20 +838,20 @@ A drive changes motor speed so the pump follows changing demand and uses less en
 
 ### 65: Pump and equipment performance (hard)
 
-A unit still runs at its normal speed and discharge pressure, but its flow has fallen over several weeks. What check is most useful first?
+A centrifugal pump still runs at its normal speed and discharge pressure, but its flow has fallen over several weeks. What check is most useful first?
 
 - **A.** Replace the motor bearings and the impeller before any other check
-- **B.** Compare readings with the pump curve, then check suction and impeller
+- **B.** Verify readings and compare flow and total head with the pump curve
 - **C.** Assume the flow meter is wrong and wait for the next reading to confirm
 - **D.** Raise the motor speed until the old flow returns, whatever the cause
 
-**Answer: B. Compare readings with the pump curve, then check suction and impeller**
+**Answer: B. Verify readings and compare flow and total head with the pump curve**
 
-A fall in flow at a fixed speed and pressure usually points to a suction restriction or impeller wear. Comparing with the curve identifies the likely cause before any part is replaced or the speed is changed.
+The curve relates flow to total pump head, which depends on suction as well as discharge conditions. Operating readings can narrow the cause without opening the pump. Any internal inspection requires authorized isolation under site procedures.
 
 ### 66: Pump and equipment performance (medium)
 
-Two identical pumps run in parallel against the same system head. Compared with one pump running alone, what does the pair do to total flow?
+Two identical fixed-speed centrifugal pumps with downward-sloping head-versus-flow curves operate in parallel on a system whose head rises with flow because of pipe friction. Compared with one pump alone on this system, what happens to total flow?
 
 - **A.** Total flow stays the same while the head doubles
 - **B.** Total flow doubles exactly at any head
@@ -903,16 +903,16 @@ A spare keeps treatment going while a failed unit is repaired, which protects wa
 
 ### 70: Preventive maintenance and chemical feed reliability (hard)
 
-An intake screen clogs during a storm and the pumps lose suction. What is the most appropriate first response?
+An intake screen clogs during a storm and pump suction drops. What operating risk does this condition indicate?
 
-- **A.** Raise the chemical feed rate to dissolve the debris
-- **B.** Shut the intake and wait for the storm to pass
-- **C.** Take the pumps out of service until the screen is replaced
-- **D.** Clean the screen while another intake keeps water flowing
+- **A.** The debris increases the dissolved oxygen enough to protect the pump
+- **B.** Higher suction pressure makes the pump deliver more water
+- **C.** The reduced flow proves the pump has no need for attention
+- **D.** Restricted inflow can cause cavitation and equipment damage
 
-**Answer: D. Clean the screen while another intake keeps water flowing**
+**Answer: D. Restricted inflow can cause cavitation and equipment damage**
 
-A clogged screen starves the pumps, so cleaning it while flow is kept available is usually the best first step. Stopping the intake or adding chemical does not remove debris.
+A blocked screen restricts incoming water and can reduce suction pressure enough to promote cavitation. This item recognizes an operating hazard; equipment work requires authorized site-specific safety procedures.
 
 ### 71: Preventive maintenance and chemical feed reliability (easy)
 
@@ -929,16 +929,16 @@ Trends in readings reveal wear, drift or rising load before a failure. A log doe
 
 ### 72: Oxidation, filtration and sequestering of metals (easy)
 
-Why is ferrous iron harder to remove than ferric iron?
+Why is dissolved ferrous iron harder for a particle filter to remove than ferric hydroxide floc?
 
 - **A.** It dissolves best in water above pH 10
-- **B.** It stays dissolved until it is oxidized into particles
+- **B.** It passes through the media as dissolved ions
 - **C.** It is heavier, so it sinks through the bed and passes the filters
 - **D.** It carries a stronger charge that repels filter media
 
-**Answer: B. It stays dissolved until it is oxidized into particles**
+**Answer: B. It passes through the media as dissolved ions**
 
-Ferrous iron is soluble, so it passes filters until oxidation turns it into particles. Ferric iron is already in a particulate form that filters can capture.
+At a suitable pH, oxidation of ferrous iron commonly leads to ferric hydroxide particles that can be filtered. The ferric oxidation state alone does not establish that particles have formed.
 
 ### 73: Oxidation, filtration and sequestering of metals (medium)
 
@@ -990,7 +990,7 @@ A well has 1.2 mg/L of iron and 0.2 mg/L of manganese. Aeration and a filter rem
 
 **Answer: B. Add a stronger oxidant or raise pH before the filter**
 
-Manganese oxidizes more slowly than iron, so it often needs a stronger oxidant or a higher pH, plus enough contact time before filtration. Lower pH and more air do not oxidize it.
+Manganese oxidizes more slowly than iron, so it often needs a stronger oxidant or a higher pH, plus enough contact time before filtration. Oxygen can oxidize manganese, but increasing airflow does not strip the dissolved metal from water as a gas.
 
 ### 77: Sampling, quality control and data review (easy)
 
@@ -1046,16 +1046,16 @@ A known standard checks the method and instrument performance for that run, whic
 
 ### 81: Sampling, quality control and data review (hard)
 
-Routine samples show one high result, and the next two are normal. What is the best interpretation before reporting?
+Routine samples show one high result and two normal results. How should the high result be handled?
 
 - **A.** Report the highest value as the official result for the month
 - **B.** Drop the first two normal results because they seem less reliable
-- **C.** Check the sampling and analysis records, then resample to confirm
+- **C.** Preserve results, review records and meet reporting requirements
 - **D.** Average the three results and treat the mean as the result
 
-**Answer: C. Check the sampling and analysis records, then resample to confirm**
+**Answer: C. Preserve results, review records and meet reporting requirements**
 
-A single outlier can come from sampling or analysis error. Reviewing records and confirming with a new sample is sound; averaging or discarding results hides the problem.
+Keep the original results and review the sampling and analysis records. Follow applicable reporting requirements for valid results; confirmation sampling does not justify delaying required reporting or discarding an inconvenient result.
 
 ### 82: Units, flow, dose and ratios (easy)
 
@@ -1257,13 +1257,13 @@ Safety addresses accidental hazards to people and property, while security addre
 What is the purpose of a primary drinking water standard?
 
 - **A.** To define the design flow and storage volume for a new treatment plant
-- **B.** To set the maximum level of a contaminant that protects health
+- **B.** To protect health through contaminant limits or treatment techniques
 - **C.** To list the chemicals a plant must buy each year
 - **D.** To set the price a utility may charge its customers
 
-**Answer: B. To set the maximum level of a contaminant that protects health**
+**Answer: B. To protect health through contaminant limits or treatment techniques**
 
-Primary standards set maximum contaminant levels to protect public health. They do not set prices, purchasing lists or design flows.
+Primary standards protect public health. A standard may set a maximum contaminant level or require a treatment technique rather than a numerical contaminant limit.
 
 ### 98: Standards, licensing and operator records (medium)
 
@@ -1348,13 +1348,13 @@ Algae produce the odor compounds, so controlling the bloom and removing those co
 What does the threshold odor number describe?
 
 - **A.** The number of days that an odor persists in the reservoir water
-- **B.** How many times a sample must be diluted before its odor is just detectable
+- **B.** The greatest dilution factor at which the sample's odor is still detectable
 - **C.** The pH at which the odor is strongest in the reservoir water
 - **D.** The count of odor-causing algae cells found in one liter of raw sample water
 
-**Answer: B. How many times a sample must be diluted before its odor is just detectable**
+**Answer: B. The greatest dilution factor at which the sample's odor is still detectable**
 
-Threshold odor number is a dilution-based measure of odor strength: the dilution at which the odor just disappears. It is not a time, a cell count or a pH value.
+At the greatest dilution that still has a detectable odor, the threshold odor number is the total diluted volume divided by the volume of original sample. The first dilution with no detectable odor is beyond that endpoint.
 
 ### 105: Backwash, sludge and residuals management (easy)
 
@@ -1813,7 +1813,7 @@ Days = usable chlorine (90% of 150 lb) divided by daily draw. Substitute the sta
 
 ### 140: Oxidation, filtration and sequestering of metals (medium)
 
-A well has 1.2 mg/L of iron, and the plant flow is 0.8 MGD. Use 8.34 lb/gal. How many pounds of iron per day must be removed?
+A well has 1.2 mg/L of iron, and the plant treats 0.8 MGD from this well. Use 8.34 lb/gal. How many pounds of iron enter the plant per day from the well?
 
 - **A.** 1.0 lb/day
 - **B.** 8.0 lb/day
@@ -1904,7 +1904,7 @@ Pounds per day = solids in mg/L times flow in MGD times 8.34. Substitute the sta
 
 ### 147: Process selection and treatment sequence (medium)
 
-A liquid feed product is 25% active ingredient. The plant needs 40 lb/day of active ingredient. How many pounds per day of product must be fed?
+A liquid feed product is 25% active ingredient by weight. The plant needs 40 lb/day of active ingredient. How many pounds per day of product must be fed?
 
 - **A.** 400 lb/day
 - **B.** 160 lb/day

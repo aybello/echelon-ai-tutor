@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { getAllCourses } from "../shared/courseRegistry";
 import { INDIVIDUAL_PRODUCTS } from "../shared/products";
 import { COURSE_SEO_PAGES, REGION_SEO_PAGES } from "../shared/seoCatalog";
+import { canonicalPage } from "../shared/sitePolicy";
 import { buildDynamicSitemap } from "./blogSsr";
 import { buildLlmsTxt, PUBLIC_SSR_CACHE_CONTROL, STATIC_PAGE_META } from "./pageSsr";
 
@@ -152,8 +153,14 @@ describe("SEO and geographic landing-page contract", () => {
     );
 
     expect(new Set(locations).size).toBe(locations.length);
+    const usSitemap = await buildDynamicSitemap("echelonpass.com");
     for (const page of [...REGION_SEO_PAGES, ...COURSE_SEO_PAGES]) {
-      expect(locations).toContain(`https://echeloninstitute.ca${page.path}`);
+      const canonical = canonicalPage(undefined, { indexable: true, path: page.path })!;
+      if (canonical.region === "CA") expect(locations).toContain(canonical.href);
+      else {
+        expect(locations).not.toContain(canonical.href);
+        expect(usSitemap).toContain(`<loc>${canonical.href}</loc>`);
+      }
     }
   });
 

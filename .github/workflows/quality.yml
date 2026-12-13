@@ -40,6 +40,8 @@ jobs:
           - 8025:8025
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -103,7 +105,7 @@ jobs:
       - name: Validate guarded Pennsylvania bank importer transactions
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
-          node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs scripts/us-state-activation-release.test.mjs
+          node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs scripts/us-state-activation-release.test.mjs scripts/all-banks-activation-release.test.mjs
       - name: Validate blog binding recovery guards
         run: node --test scripts/blogBindingRecovery.test.mjs
       - name: Verify database TLS hostname, trust and resumed-session behavior

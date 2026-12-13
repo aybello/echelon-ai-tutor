@@ -72,11 +72,21 @@ describe("homepage-only reduced navigation", () => {
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(links).not.toContain(`href="${href}"`);
   });
 
-  it("keeps the full existing header on other public and employer pages", () => {
-    for (const path of ["/about", "/teams", "/jobs", "/partnerships", "/blog", "/us", "/continuing-education"]) {
+  it("keeps full Canadian public navigation and regional or employer-specific headers", () => {
+    for (const path of ["/about", "/jobs", "/blog", "/continuing-education"]) {
       labelsInOrder(desktop(render(path)), otherLabels);
     }
-    expect(render("/teams")).not.toContain('href="/pricing"');
+    for (const path of ["/teams", "/partnerships", "/us/teams"]) {
+      const html = render(path);
+      labelsInOrder(desktop(html), ["Team training", "Partnerships", "Blog"]);
+      expect(html).not.toContain('href="/pricing"');
+      expect(html).not.toContain('aria-controls="echelon-courses-menu"');
+      expect(html).toContain('href="/team"');
+    }
+    const us = desktop(render("/us"));
+    labelsInOrder(us, ["Courses", "Teams", "Partnerships", "Blog", "US", "Resources"]);
+    expect(us).not.toContain('href="/jobs"');
+    expect(us).toContain('href="https://echelonpass.com/"');
   });
 
   it("does not reduce an explicitly requested learning header even at the root", () => {

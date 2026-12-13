@@ -4,17 +4,17 @@
   "bankKey": "ca-water-treatment-t1",
   "state": "CA",
   "stream": "water-treatment",
-  "label": "California Water Treatment Operator, Grade T1 (State Water Board)",
+  "label": "California Water Treatment Operator, Grade T1 — Independent Practice",
   "numberRange": {
     "start": 1,
     "end": 280,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the California State Water Resources Control Board Grade T1 Water Treatment Operator Examination. Original items in US units, written only from objectives the State Water Board marks as T1 in its Expected Range of Knowledge. Not an official exam blueprint.",
+  "purpose": "Original, independent introductory practice for learners studying California Grade T1 water treatment. Not issued or endorsed by the State Water Board, not a certification of exam coverage, and not current legal compliance training. Safety content is recognition-only and does not authorize work or replace employer-approved procedures and training.",
   "file": "questions/bank-280.json",
   "count": 280,
   "calculations": 72,
-  "sha256": "00e08ecd9418f1cac583a250284d0147698f04306eb379f59cbfbae3e295a56d",
+  "sha256": "58d3d95fe1dc6607271b6ed7e46d3a155dcedd203d0ca636339f981d9938dbaf",
   "modules": {
     "Source water": 71,
     "Water treatment processes": 62,
@@ -121,7 +121,7 @@
     ],
     "answerCues": {
       "conceptualCount": 208,
-      "longestRate": 0.3269230769230769,
+      "longestRate": 0.32211538461538464,
       "shortestRate": 0.21634615384615385,
       "longTells": [],
       "shortTells": [],

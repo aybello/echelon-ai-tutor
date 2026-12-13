@@ -178,11 +178,9 @@ describe("admin navigation visibility", () => {
 
 describe("primary navigation active state", () => {
   for (const { label, href } of [
-    { label: "Teams", href: "/teams" },
     { label: "Partnerships", href: "/partnerships" },
     { label: "Jobs", href: "/jobs" },
     { label: "Blog", href: "/blog" },
-    { label: "US", href: "/us" },
   ]) {
     it(`marks ${label} as current only on its own route family`, () => {
       for (const route of [href, `${href}/sample`, `${href}?page=2`]) {
@@ -197,4 +195,19 @@ describe("primary navigation active state", () => {
       }
     });
   }
+
+  it.each(["/teams", "/teams/sample", "/teams?page=2", "/us/teams"])("uses employer navigation rather than a learner Teams tab on %s", route => {
+    const html = renderNavigation(route);
+    expect(desktopLinks(route, "marketing")).toContain(`href="${route.startsWith("/us/") ? "/us/teams" : "/teams"}" class="echelon-nav-link">Team training</a>`);
+    expect(html).toContain('href="/team"');
+    expect(html).not.toContain('class="echelon-pricing-link');
+    expect(html).not.toContain('class="echelon-nav-link is-active" aria-current="page">Teams');
+  });
+
+  it.each(["/", "/about", "/us", "/us/states"])("uses US as a clean cross-domain country switch on %s, not a local active tab", route => {
+    const links = desktopLinks(route, "marketing");
+    expect(links).toContain('href="https://echelonpass.com/" referrerPolicy="no-referrer" class="echelon-nav-link">US</a>');
+    expect(links).not.toContain('href="/us"');
+    expect(links).not.toMatch(/aria-current="page">US<\/a>/);
+  });
 });

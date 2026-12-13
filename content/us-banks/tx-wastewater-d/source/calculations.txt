@@ -121,4 +121,4 @@ A plant treats 1.5 MGD with a chemical dose of 3.5 mg/L. Use 8.34 lb/gal. What i
 A chemical feed requires 35 lb/day of active chemical, supplied as a product that is 40 percent strength. How many pounds per day of product are needed?|Product = active chemical ÷ strength|35/0.4|lb/day|1|14.0,0.9,35.4|m
 A plant flow is 0.75 MGD with a BOD of 210 mg/L. Use 8.34 lb/gal. What is the BOD load in lb/day?|Load = MGD × mg/L × 8.34|0.75*210*8.34|lb/day|0|158,6,1751|h
 A pump delivers 500 gpm for 8 hours per day. How many million gallons are pumped per day?|MG per day = gpm × 60 × hours ÷ 1,000,000|500*60*8/1000000|MG|2|0.00,240.00,0.03|m
-A plant with 3.0 MGD adds a chemical at 4.2 mg/L. The product is 12 percent strength. Use 8.34 lb/gal. How many pounds per day of product are needed?|Product = (MGD × mg/L × 8.34) ÷ strength|3.0*4.2*8.34/0.12|lb/day|0|13,105,9|h
+A plant with a flow of 3.0 MGD requires an active-ingredient dose of 4.2 mg/L. The product is 12 percent active ingredient by weight. Use 8.34 lb/gal. How many pounds per day of product are needed?|Product lb/day = (MGD × active dose in mg/L × 8.34) ÷ active mass fraction|3.0*4.2*8.34/0.12|lb/day|0|13,105,9|h

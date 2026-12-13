@@ -5,17 +5,17 @@
   "version": "2026-12-06-v1",
   "state": "TX",
   "stream": "water-treatment-and-distribution",
-  "label": "Texas Public Water System Operator, Class B (practice bank; TCEQ blueprint verification pending)",
-  "purpose": "Practice questions for the Texas Class B public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class B depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class B need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
-  "scope": "Narrow practice bank. No TCEQ weights or counts are claimed. Not affiliated with or endorsed by TCEQ.",
-  "reviewIntro": "250 original practice questions (175 conceptual, 75 calculations) for Texas public water system Class B, in US customary units. Module frame from the Texas Class D water package; TCEQ Class B need-to-know pages not yet verified. This is a local content package, not a production import.",
+  "label": "Texas Water Operations — General Practice (Class B-level)",
+  "purpose": "Original independent practice covering water treatment, groundwater, surface water, distribution, disinfection, utility mathematics and operator responsibilities, with Class B-level authoring depth. This general-practice supplement is not an official TCEQ license category, exam, blueprint or answer key, and does not claim complete alignment with any Texas license exam.",
+  "scope": "General cross-stream practice, not a separate Texas license or complete exam preparation. Not affiliated with or endorsed by TCEQ. Safety items test hazard recognition and escalation to approved site programs; they are not operating, entry, rescue or chemical-handling instructions. Numerical examples are hypothetical, use the stated assumptions and do not authorize operating changes.",
+  "reviewIntro": "250 original independent practice questions (175 conceptual, 75 calculations) using US customary and metric units, covering general Texas water operations at Class B-level authoring depth. Use the separate stream-specific banks for their stated license focus; no official or complete exam alignment is claimed.",
   "sources": {
     "TX30TAC": [
-      "30 Tex. Admin. Code Chapter 30, §30.340 (wastewater) and §30.390 (public water system) qualifications for initial license, amended effective 3/23/2025, read 2026-12-06 from the Cornell LII copy (per-class tables not read)",
+      "30 Tex. Admin. Code Chapter 30, §30.390 (public water system initial license qualifications); §30.340 is mentioned only to distinguish wastewater licensing. §30.390 text rechecked 2026-12-12 via Cornell LII; class tables not used for coverage claims.",
       "https://www.law.cornell.edu/regulations/texas/title-30/part-1/chapter-30"
     ],
     "TXWCAT": [
-      "Echelon Texas Class D water reviewed package, module structure (eight modules), used as the category frame for Classes C, B and A",
+      "Echelon Texas Class D water practice package, eight-module category frame used as an authoring reference only; not evidence of Class B exam coverage.",
       "https://www.tceq.texas.gov/licensing/licenses/waterntk.html"
     ],
     "EPASDWA": [
@@ -27,5 +27,5 @@
   "count": 250,
   "calcCount": 75,
   "needs_tceq_blueprint_verification": true,
-  "blueprintBasis": "Texas Class D water package module frame + 30 TAC §30.390 + federal SDWA concepts; ABC need-to-know criteria not retrieved (abccert.org returned 503 on 2026-12-06)."
+  "blueprintBasis": "Author-selected eight-module general water-operations frame, with supporting 30 TAC §30.390 licensing and federal SDWA concepts. No official exam blueprint, complete alignment, exam weights or exam counts are claimed."
 }

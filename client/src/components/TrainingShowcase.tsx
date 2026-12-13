@@ -55,7 +55,9 @@ function TrainingCard({ example, onPlay }: TrainingCardProps) {
 
 export default function TrainingShowcase({ compact = false }: TrainingShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const examples = compact ? TRAINING_EXAMPLES.slice(0, 2) : TRAINING_EXAMPLES;
+  const examples = compact
+    ? TRAINING_EXAMPLES.filter(({ id }) => id === "peel-water-treatment" || id === "peel-wastewater-treatment")
+    : TRAINING_EXAMPLES;
 
   function handlePlay(event: SyntheticEvent<HTMLVideoElement>) {
     const current = event.currentTarget;

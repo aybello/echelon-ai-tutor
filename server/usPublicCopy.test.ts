@@ -3,11 +3,19 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COURSE_SEO_PAGES, formatCad } from "../shared/seoCatalog";
 import { US_STATE_NAMES } from "../shared/usStateNames";
+import { getCourseByKey } from "../shared/courseRegistry";
+import { formatProductPrice } from "../shared/products";
+import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { injectSeoIntoTemplate, STATIC_PAGE_META } from "./pageSsr";
 
+// Raw body templates still contain CA-origin links; regional canonicals are US-owned.
 const SITE_URL = "https://echeloninstitute.ca";
+const US_SITE_URL = "https://echelonpass.com";
 const US_INDEX_PATHS = ["/us", "/us/courses", "/us/states"] as const;
 const landing = readFileSync(resolve(process.cwd(), "client/src/pages/USLanding.tsx"), "utf8");
+const layout = readFileSync(resolve(process.cwd(), "client/src/components/USPageLayout.tsx"), "utf8");
+const layoutCss = readFileSync(resolve(process.cwd(), "client/src/components/USPageLayout.css"), "utf8");
+const nav = readFileSync(resolve(process.cwd(), "client/src/components/SiteNav.tsx"), "utf8");
 const template = readFileSync(resolve(process.cwd(), "client/index.html"), "utf8");
 
 function pageFor(path: (typeof US_INDEX_PATHS)[number]) {
@@ -50,7 +58,17 @@ describe("US public index copy", () => {
     expect(body).toContain("current documents control");
     expect(body).toMatch(/independent/i);
     expect(body).toContain("not affiliated with or endorsed by ABC, WPI, or any state certifying authority");
-    expect(body).toContain("CAD");
+    expect(body).not.toContain("Prices are in Canadian dollars (CAD)");
+    expect(body).toContain(path === "/us/courses" ? 'id="course-prices"' : 'href="/us/courses#course-prices"');
+  });
+
+  it("describes native-currency pricing without relabelling US state banks as CAD", () => {
+    for (const path of ["/us", "/us/courses"] as const) {
+      const body = pageFor(path).bodyHtml!;
+      expect(body).toContain("US state-bank prices are in USD");
+      expect(body).toMatch(/shared[- ]courses? (?:prices )?retain their displayed (?:native )?currency/i);
+      expect(body).toContain("Applicable taxes are shown at checkout");
+    }
   });
 
   it("links every state from the shared identity list exactly once without coverage labels", () => {
@@ -79,7 +97,24 @@ describe("US public index copy", () => {
     }
     expect(body).toContain("one named learner and one selected course");
     expect(body).toContain("12 months of access from successful payment");
-    expect(body).toContain("Prices are in Canadian dollars (CAD)");
+    expect(body).toContain("shared courses retain their displayed native currency");
+  });
+
+  it("renders released state-bank prices in their actual native USD currency", () => {
+    const body = pageFor("/us/courses").bodyHtml!;
+    const released = US_COMMERCIAL_RELEASE_KEYS.flatMap(key => {
+      const product = getReleasedUSProduct(key);
+      const course = getCourseByKey(key);
+      return product && course ? [{ product, course }] : [];
+    });
+    expect(released.length).toBeGreaterThan(0);
+    for (const { product, course } of released) {
+      expect(product.currency).toBe("usd");
+      expect(product.priceUSD).toBeGreaterThan(0);
+      const escapedName = course.displayName.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      expect(body).toContain(`<a href="${course.quizPath}">${escapedName}</a>: ${formatProductPrice(product)}`);
+      expect(formatProductPrice(product)).toMatch(/^US\$/);
+    }
   });
 
   it("renders the dedicated US Class I courses with their own links and prices", () => {
@@ -134,54 +169,74 @@ describe("US public index copy", () => {
     const page = pageFor(path);
     const html = injectSeoIntoTemplate(template, page);
     expect(html.match(/rel="canonical"/g)).toHaveLength(1);
-    expect(html).toContain(`href="${SITE_URL}${path}"`);
+    const canonical = `${US_SITE_URL}${path === "/us" ? "/" : path}`;
+    expect(html).toContain(`rel="canonical" href="${canonical}"`);
+    expect(html).toContain(`property="og:url" content="${canonical}"`);
+    expect(html).not.toContain(`rel="canonical" href="${SITE_URL}${path}"`);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+    expect(schema).toMatchObject({ url: canonical, inLanguage: "en-US", isPartOf: { url: `${US_SITE_URL}/` } });
     expect(html).toContain(`<h1>${page.h1}</h1>`);
     expect(html).toContain(page.bodyHtml!);
     expect(html).not.toMatch(/45\s+(?:US\s+)?states|85\s*%|on the first try/i);
   });
 });
 
-describe("US landing copy and original presentation", () => {
+describe("US landing copy and shared presentation", () => {
   it("removes blanket alignment and outcome claims without removing actual study tools", () => {
-    for (const claim of unsupportedClaims) expect(landing, `${claim}`).not.toMatch(claim);
-    for (const feature of ["Topic-Based Practice", "AI Tutor Study Support", "Timed Mock Exams", "Flashcard Review Mode", "Formula Reference Sheets", "Progress Dashboard"]) {
+    for (const claim of unsupportedClaims) expect(`${landing}\n${layout}`, `${claim}`).not.toMatch(claim);
+    for (const feature of ["Topic practice", "AI Tutor", "Timed mock exams", "Flashcards", "Formula references", "Progress dashboard"]) {
       expect(landing).toContain(feature);
     }
-    expect(landing).toContain("Practice scores are not a guarantee of an exam result");
-    // Scope limit stays: standardized content never replaces a state's own regulations.
-    expect(landing).toContain("not any single state's own regulations");
-    expect(landing).toMatch(/not affiliated with or endorsed by ABC, WPI, or any state certifying authority/i);
+    expect(landing).toContain("Study tools vary by course");
+    expect(landing).toContain("With an active course pass");
+    expect(landing).toContain("Independent practice banks are listed separately from confirmed exam matches");
+    expect(pageFor("/us").bodyHtml).toContain("not a guarantee of an exam result");
+    expect(pageFor("/us/courses").bodyHtml).toContain("No course replaces state-specific regulations or authority study material");
+    // The redesign centralizes visible independence and state-rule copy in the shared footer.
+    expect(landing).toContain("<USPageLayout>");
+    expect(layout).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");
+    expect(layout).toContain("State rules, exam versions and local grade names can differ");
   });
 
   it("uses shared state identities rather than legacy coverage or exam-adoption flags", () => {
-    expect(landing).toContain('import { US_STATE_NAMES } from "../../../shared/usStateNames"');
-    expect(landing).toContain("US_STATE_NAMES.filter");
-    expect(landing).toContain('href={`/us/states/${state.slug}`}');
-    expect(landing).not.toMatch(/stateConfig|US_STATE_CONFIGS|usesWPI|coverageLevel|FULL_COVERAGE|PARTIAL_COVERAGE/);
+    expect(landing).toContain('import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames"');
+    expect(landing).toContain("US_STATE_NAMES.map");
+    expect(landing).toContain('usStateIdentity(query.get("state"))');
+    expect(landing).toContain('`/us/states/${state.slug}`');
+    expect(landing).toContain('href={stateDetailsHref}');
+    expect(landing).not.toMatch(/US_STATE_CONFIGS|usesWPI|coverageLevel|FULL_COVERAGE|PARTIAL_COVERAGE/);
   });
 
-  it("replaces workforce totals with study scope and keeps state-first primary links", () => {
-    for (const value of ["4 Streams", "Class I-IV", "398 Questions", "State Rules"]) {
-      expect(landing).toContain(`value="${value}"`);
-    }
+  it("keeps the state-first finder, honest study scope and source pricing instead of retired statistics", () => {
+    expect(landing).toContain("Start with your state");
+    expect(landing).toContain("US customary units");
+    expect(landing).toContain("Classes I–IV across the four streams");
     expect(landing).not.toMatch(/132400|10700|58,260|US Operators Employed|Annual Job Openings|Median Annual Salary/);
-    // Match the class token, not an exact class string, so extra styling classes cannot break the destination check.
-    const primaryLinks = [...landing.matchAll(/<Link href="([^"]+)" className="(?:[^"]*\s)?btn-pulse(?:\s[^"]*)?"/g)].map(match => match[1]);
-    expect(primaryLinks).toEqual(["/us/states", "/us/states"]);
+    expect(landing).toMatch(/<form\b[^>]*action="\/us\/courses"[^>]*method="get"/);
+    expect(landing).toMatch(/<select\b[^>]*name="state"[^>]*required/);
+    expect(landing).toContain("if (state) navigate(catalogueHref(streamKey))");
+    expect(landing).toContain('href={catalogueHref(item.key)}');
     expect(landing).toContain('href="/us/courses"');
-    expect(landing).toContain("one selected course from successful payment");
-    expect(landing).toContain("Canadian dollars (CAD)");
-    expect(landing).toContain('href="/pricing?country=US"');
-    expect(landing).not.toContain('href="/pricing"');
+    expect(landing).toContain('href="/us/teams"');
+    expect(landing).not.toMatch(/href="\/pricing(?:[?"#])/);
+    expect(pageFor("/us").bodyHtml).toContain("one named learner, one selected course");
+    expect(pageFor("/us").bodyHtml).toContain("12 months of access from successful payment");
+    expect(nav).toContain('`${regionalCoursesHref}#course-prices`');
   });
 
-  it("preserves the current logo, Sora type, dark rounded blue-teal design, and unnested link controls", () => {
-    expect(landing).toContain("echelon-icon-v2_5c9ed3a7.webp");
-    expect(landing).toContain("Sora, sans-serif");
-    expect(landing).toContain('background: "#0F172A"');
-    expect(landing).toContain("linear-gradient(135deg, #2563EB, #0E7490)");
-    expect(landing).toContain("borderRadius: 12");
-    expect(landing).toContain("borderRadius: 16");
-    expect(landing).not.toMatch(/<(?:Link|a)\b[^>]*>\s*<button\b/s);
+  it("preserves shared branding, the approved light design, accessible controls and unnested links", () => {
+    expect(layout).toContain('<LandingNav currentPath={path} />');
+    expect(layout).toContain('src={ECHELON_LOGO_URL}');
+    expect(layout).toContain("<strong>Echelon Institute</strong>");
+    expect(nav).toContain("echelon-icon-v2_5c9ed3a7.webp");
+    expect(layoutCss).toContain("--us-display: Manrope, 'Source Sans 3'");
+    expect(layoutCss).toContain("--us-canvas: #F4F8FD");
+    expect(layoutCss).toContain("background: var(--us-canvas)");
+    expect(layoutCss).toContain("border-radius: 16px");
+    expect(layoutCss).toContain(":focus-visible");
+    expect(layoutCss).toContain("min-height: 44px");
+    for (const source of [landing, layout, nav]) {
+      expect(source).not.toMatch(/<(?:Link|a)\b[^>]*>\s*<button\b/s);
+    }
   });
 });

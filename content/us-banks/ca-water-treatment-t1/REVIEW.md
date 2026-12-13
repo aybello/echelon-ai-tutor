@@ -1,6 +1,6 @@
-# California Water Treatment Operator, Grade T1 (State Water Board): 280-question review
+# California Water Treatment Operator, Grade T1 — Independent Practice: 280-question review
 
-280 original practice questions: 208 conceptual and 72 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the T1 treatment exam (scaled from 100 to 250: source water 63, water treatment processes 62, operation and maintenance 50, laboratory procedures 38, regulations, administrative duties and safety 37). A sixth batch of 30 questions was added after a coverage check of the bank against the T1 objective list found objectives with no question. Only objectives marked for T1 are used. More questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
+280 questions: 208 conceptual and 72 calculations. Final bank counts are source water 71, water treatment processes 62, operation and maintenance 52, laboratory procedures 50, and regulations, administrative duties and safety 45. Safety items test recognition only; they do not authorize work or replace employer-approved procedures and training.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -327,7 +327,7 @@ Which chemical is commonly added to raise alkalinity?
 
 **Answer: C. Soda ash**
 
-Soda ash is sodium carbonate and adds carbonate alkalinity. Carbon dioxide lowers pH and shifts the carbonate balance without directly changing total alkalinity, while chlorine gas and sulfuric acid are acids that use up alkalinity.
+Soda ash is sodium carbonate and adds carbonate alkalinity. Carbon dioxide lowers pH and shifts the carbonate balance without directly changing total alkalinity. Chlorine gas forms acids in water; both chlorine gas feed and sulfuric acid feed consume alkalinity.
 
 ### 26: Alkalinity, hardness and hard water problems (medium)
 
@@ -366,7 +366,7 @@ Which statement about alkalinity and hardness is correct?
 
 **Answer: A. Water rich in sodium bicarbonate can have high alkalinity and low hardness**
 
-The two properties are separate. Hardness comes from calcium and magnesium, while alkalinity comes from carbonate species that sodium can also supply.
+Calcium and magnesium contribute hardness. In sodium bicarbonate, bicarbonate contributes alkalinity; the sodium ion contributes neither carbonate alkalinity nor hardness.
 
 ### 29: Raw water contaminants and their sources (easy)
 
@@ -827,14 +827,14 @@ A residual keeps working after the plant, helping control microbial regrowth or 
 
 In principle, what does an acceptable residual mean?
 
-- **A.** Protection without exceeding the maximum or causing complaints
+- **A.** A residual meeting disinfection targets and applicable limits
 - **B.** A residual that matches the dose applied at the plant
 - **C.** A residual set by what the feed equipment can deliver
 - **D.** A residual that ignores demand and uses only the total residual
 
-**Answer: A. Protection without exceeding the maximum or causing complaints**
+**Answer: A. A residual meeting disinfection targets and applicable limits**
 
-An acceptable residual balances protection against upper limits and customer acceptance. The residual equals the dose minus the demand, so it is lower than the dose whenever demand is positive.
+Taste and odor complaints warrant investigation, but a complaint alone does not determine whether the disinfectant residual is adequate or excessive.
 
 ### 65: Chlorine demand and residual (medium)
 
@@ -847,7 +847,7 @@ At an unchanged dose, the residual drops and the demand rises. What is the most 
 
 **Answer: D. More organics in the raw water**
 
-More material to react with uses up more chlorine, leaving less residual. Cleaner water or a higher feed rate would raise the residual instead.
+At the same dose and contact time, more reactive organic material can consume more chlorine, leaving less residual.
 
 ### 66: Disinfection byproducts and limits (easy)
 
@@ -1787,16 +1787,16 @@ The blank sets the instrument to read zero for the sample as it is. Blanking com
 
 ### 138: pH analysis (medium)
 
-How does the acidity of a sample at pH 5 compare with a sample at pH 6?
+How does hydrogen ion activity in a sample at pH 5 compare with that in a sample at pH 6?
 
-- **A.** About five times more acidic
-- **B.** About one tenth as acidic
-- **C.** About twice as acidic
-- **D.** About ten times more acidic
+- **A.** Five times as high
+- **B.** One tenth as high
+- **C.** Twice as high
+- **D.** Ten times as high
 
-**Answer: D. About ten times more acidic**
+**Answer: D. Ten times as high**
 
-The pH scale is logarithmic, so each whole unit is a tenfold change in hydrogen ion activity. Lower pH means more acidic.
+A one-unit decrease in pH corresponds to a tenfold increase in hydrogen ion activity. The pH values alone do not determine titratable acidity.
 
 ### 139: pH analysis (easy)
 
@@ -1991,7 +1991,7 @@ A report shows pH 6.4 at the plant effluent and a turbidity of 0.15 NTU. How sho
 
 **Answer: A. The water is slightly acidic, and it is very clear**
 
-A pH below 7 is acidic, and 6.4 is only mildly so. A turbidity of 0.15 NTU means few suspended particles are present.
+At typical drinking water temperatures, pH 6.4 is mildly acidic. A turbidity of 0.15 NTU indicates low light scattering, not a count of suspended particles.
 
 ### 154: Standards, MCLs and Waterworks Standards (easy)
 
@@ -2004,7 +2004,7 @@ What is a maximum contaminant level?
 
 **Answer: C. The highest concentration of a contaminant allowed in water delivered to users**
 
-An MCL is an enforceable ceiling for a contaminant in finished drinking water, set to protect public health.
+An MCL limits the concentration of a contaminant in drinking water. Primary MCLs protect health; secondary MCLs address aesthetic and related concerns such as taste, odor and staining.
 
 ### 155: Standards, MCLs and Waterworks Standards (medium)
 
@@ -2021,16 +2021,16 @@ Primary standards address health, while secondary standards address aesthetic an
 
 ### 156: Standards, MCLs and Waterworks Standards (medium)
 
-What is the purpose of NSF standards for water treatment products?
+What is the purpose of NSF health-effects standards for drinking water treatment chemicals and system components?
 
 - **A.** They fix the monitoring schedule that each utility has to follow
-- **B.** They confirm that products touching drinking water add no harmful contaminants
+- **B.** They limit contaminants products may add under specified conditions
 - **C.** They set the highest contaminant levels permitted in finished drinking water
 - **D.** They license the operators who run a treatment plant for the state
 
-**Answer: B. They confirm that products touching drinking water add no harmful contaminants**
+**Answer: B. They limit contaminants products may add under specified conditions**
 
-NSF standards are used to certify products such as treatment chemicals and pipe materials for safe contact with drinking water.
+Certification evaluates a product against the applicable criteria. It does not guarantee zero contaminant contribution.
 
 ### 157: Standards, MCLs and Waterworks Standards (medium)
 
@@ -2186,7 +2186,7 @@ Which illness is a typical waterborne disease concern from fecal contamination?
 
 **Answer: D. Gastroenteritis with diarrhea and cramps**
 
-Fecal pathogens in water commonly cause stomach and intestinal illness, which is why disinfection is required. The other effects come from chemical contaminants, not fecal organisms.
+Fecal pathogens in water commonly cause stomach and intestinal illness. The other effects come from chemical contaminants, not fecal organisms.
 
 ### 169: Pathogens, violations and corrective action (medium)
 
@@ -2216,7 +2216,7 @@ PPE has to match the hazard, such as splash goggles for liquid chemicals or hear
 
 ### 171: Safe work habits, hazards and PPE (easy)
 
-Which is an example of an unsafe condition that an operator should report and correct?
+Which is an example of an unsafe condition that an operator should report?
 
 - **A.** A labeled chemical container stored in its designated area
 - **B.** A guard that is fitted properly over a rotating coupling
@@ -2225,7 +2225,7 @@ Which is an example of an unsafe condition that an operator should report and co
 
 **Answer: D. A wet floor around a pump with no warning sign**
 
-A slippery floor near equipment is a fall and electrical hazard that should be marked, cleaned up and reported.
+A wet floor near equipment can present slip and electrical hazards. Stay clear and report the condition under the employer's safety procedures.
 
 ### 172: Safe work habits, hazards and PPE (easy)
 
@@ -2312,11 +2312,11 @@ Why are some spaces such as tanks and vaults treated as confined spaces?
 - **A.** They hold equipment that is powered by electricity
 - **B.** They are located below ground level and have a depth beyond waist height
 - **C.** They are marked with warning signs and kept locked by the utility
-- **D.** They have limited entry and exit and may hold a bad atmosphere
+- **D.** They fit a worker, limit entry/exit, and are not designed for continuous occupancy
 
-**Answer: D. They have limited entry and exit and may hold a bad atmosphere**
+**Answer: D. They fit a worker, limit entry/exit, and are not designed for continuous occupancy**
 
-A confined space is hard to enter or leave and not meant for continuous work. Air may lack oxygen or contain toxic gas.
+A confined space is large enough for bodily entry and assigned work, has limited or restricted means of entry or exit, and is not designed for continuous employee occupancy. A hazardous atmosphere is a separate potential danger, not a prerequisite for that classification.
 
 ### 179: Confined space, electrical safety and lockout (easy)
 
@@ -2415,12 +2415,12 @@ After a tank has been disinfected, why is the water tested before the tank retur
 
 - **A.** Results show how much water the tank can now hold
 - **B.** Results show how long the tank was out of service
-- **C.** Results show whether the disinfection removed bacterial contamination
+- **C.** Results show whether indicator bacteria were detected
 - **D.** Results show whether the coating inside the tank has cured
 
-**Answer: C. Results show whether the disinfection removed bacterial contamination**
+**Answer: C. Results show whether indicator bacteria were detected**
 
-A bacteriological test confirms the cleaning and disinfection worked. Water should not go to customers until the sample result is acceptable.
+A bacteriological result helps verify water quality. A negative indicator result does not prove all bacteria were removed or inactivated throughout the tank.
 
 ### 187: Replacing a chemical feeder part (hard)
 
@@ -2429,11 +2429,11 @@ A worn diaphragm on a chemical feeder is being replaced. Which pair of reasons e
 - **A.** Isolation lets the pump cool down; the part needs to be the same thickness as the old one
 - **B.** Isolation keeps the feed rate steady; the part needs to match the pump's pressure rating
 - **C.** Isolation protects the chemical from air; the part needs to fit the housing dimensions
-- **D.** Isolation stops chemical escaping; the part must resist that chemical
+- **D.** Isolation limits the risk of chemical release; the part must resist that chemical
 
-**Answer: D. Isolation stops chemical escaping; the part must resist that chemical**
+**Answer: D. Isolation limits the risk of chemical release; the part must resist that chemical**
 
-Closing valves and relieving pressure keeps chemical from spraying out. A part made of the wrong material can be attacked by the chemical and fail early.
+An isolated feeder can still contain hazardous chemical or stored pressure. Servicing requires trained, authorized personnel following the employer's approved procedure. An incompatible diaphragm can fail.
 
 ### 188: Replacing a pump part (medium)
 
@@ -2472,7 +2472,7 @@ What does an unbroken chain of custody protect?
 
 **Answer: D. The ability to defend the result as that sample's**
 
-Documented control shows the sample was not swapped or altered. Cooling and fast delivery are separate steps that protect the sample itself.
+Documented handoffs support the link between the identified sample and its result. They do not prove the sample was never altered. Cooling and timely delivery address preservation.
 
 ### 191: Sample container selection (medium)
 
@@ -2905,7 +2905,7 @@ Feet of head = psi times 2.31. Substitute the stated values: 54 × 2.31 = 124.7 
 
 ### 224: Pressure, head and well head pressure (hard)
 
-A pressure gauge on a closed well head sits at elevation 1240 ft and reads 31 psi. Use 1 psi = 2.31 ft of water. What is the water elevation in ft?
+A gauge in contact with the water in a shut-in artesian well reads a stabilized 31 psi at elevation 1240 ft. Use 1 psi = 2.31 ft of water. At what elevation would water stand in an open standpipe connected at the gauge?
 
 - **A.** 1,311.6 ft
 - **B.** 1,271.0 ft
@@ -2914,7 +2914,7 @@ A pressure gauge on a closed well head sits at elevation 1240 ft and reads 31 ps
 
 **Answer: A. 1,311.6 ft**
 
-Water elevation = gauge elevation plus psi times 2.31. Substitute the stated values: 1240+31 × 2.31 = 1,311.6 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Standpipe water elevation = gauge elevation plus psi times 2.31. Substitute the stated values: 1240+31 × 2.31 = 1,311.6 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 225: Pressure, head and well head pressure (medium)
 
@@ -3061,7 +3061,7 @@ Gallons = pounds needed divided by (8.34 times strength as a decimal). Substitut
 
 ### 236: Hypochlorite quantity for a stated strength (medium)
 
-Calcium hypochlorite is 65 percent available chlorine. How many pounds of the dry product supply 26 lb/day of chlorine?
+Calcium hypochlorite is 65 percent available chlorine. How many lb/day of the dry product supply 26 lb/day of available chlorine?
 
 - **A.** 16.9 lb/day
 - **B.** 40.0 lb/day
@@ -3070,7 +3070,7 @@ Calcium hypochlorite is 65 percent available chlorine. How many pounds of the dr
 
 **Answer: B. 40.0 lb/day**
 
-Pounds of product = chlorine needed divided by the decimal strength. Substitute the stated values: 26 ÷ 0.65 = 40.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Product lb/day = available chlorine lb/day divided by the decimal strength. Substitute the stated values: 26 ÷ 0.65 = 40.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 237: Hypochlorite quantity for a stated strength (hard)
 
@@ -3087,7 +3087,7 @@ Gallons/day = lb/day needed divided by (8.34 times strength as a decimal). Subst
 
 ### 238: Hypochlorite quantity for a stated strength (hard)
 
-A plant treats 1.2 MGD at a chlorine dose of 2 mg/L using 65 percent calcium hypochlorite. Use lb/day = flow × dose × 8.34. How many lb/day of the dry product are needed?
+A plant treats 1.2 MGD at a chlorine dose of 2 mg/L using calcium hypochlorite that is 65 percent available chlorine by weight. Use lb/day = flow × dose × 8.34. How many lb/day of the dry product are needed?
 
 - **A.** 3.7 lb/day
 - **B.** 13.0 lb/day
@@ -3126,7 +3126,7 @@ Percent = mg/L divided by 10,000. Substitute the stated values: 8000 ÷ 10000 = 
 
 ### 241: Chlorine solution strength (hard)
 
-A 12.5 percent hypochlorite solution is diluted to make 50 gal of a 1 percent solution. Use C1 × V1 = C2 × V2. How many gallons of the 12.5 percent solution are needed?
+A 12.5 percent hypochlorite solution is diluted to make 50 gal of a 1 percent solution. Both strengths are percent weight/volume of available chlorine. Use C1 × V1 = C2 × V2. How many gallons of the 12.5 percent solution are needed?
 
 - **A.** 0.1 gal
 - **B.** 46.0 gal
@@ -3607,7 +3607,7 @@ mg/L = percent times 10,000. Substitute the stated values: 12.5 × 10000 = 125,0
 
 ### 278: Chemical strength conversions (hard)
 
-A spill-cleanup solution must be diluted from 5 percent to 0.5 percent. Both concentrations are percent by weight/volume of available chlorine, and the volumes add. How many gallons of water must be added to 2 gal of the 5 percent solution? Use C1 x V1 = C2 x V2.
+In a classroom dilution problem, a salt solution is diluted from 5 percent to 0.5 percent. Both concentrations are percent by weight/volume, and the volumes add. How many gallons of water are added to 2 gal of the 5 percent solution? Use C1 x V1 = C2 x V2.
 
 - **A.** 18 gal
 - **B.** 20 gal
@@ -3633,7 +3633,7 @@ Feet of head = psi times 2.31. Substitute the stated values: 48 × 2.31 = 110.9 
 
 ### 280: Well head pressure and feet of head (hard)
 
-A gauge on a well head reads 38 psi. A second tap on the same pipe sits 25 ft lower. Use 0.433 psi per ft and 2.31 ft per psi. What is the pressure at the lower tap in psi?
+A gauge on a well head reads 38 psi with the water in the pipe at rest. A second tap on the same water-filled pipe sits 25 ft lower. Use 0.433 psi per ft and 2.31 ft per psi. What is the pressure at the lower tap in psi?
 
 - **A.** 63.0 psi
 - **B.** 95.8 psi

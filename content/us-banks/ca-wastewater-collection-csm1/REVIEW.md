@@ -1,6 +1,6 @@
 # California Collection System Maintenance, Grade 1 (CWEA): 295-question review
 
-295 original practice questions: 250 conceptual and 45 calculations, in US customary units, following the six domains of the CWEA CSM Grade 1 outline (operations and maintenance 28%, tools and equipment 20%, mapping 5%, safety and regulations 26%, administration 11%, math 10%). The first 250 were written to that outline's weights; a fifth batch of 45 was added after the bank was compared with the official Grade 1 exam content outline (handbook v2025.01) and found to be missing several sub-domains. More questions can be added later at the end of the source files. This is a local content package, not proof of a production import.
+295 original, independent practice questions for California Collection System Maintenance, Grade 1 (CWEA): 250 conceptual items and 45 calculations in US customary units. Topics include operations and maintenance, tools and equipment, mapping, safety and regulations, administration, and math. This is not an official exam or an officially validated bank, and it does not claim complete exam alignment. Safety items test awareness only; they do not provide work instructions or qualify or authorize anyone to perform the work.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -695,7 +695,7 @@ A location along the pipe lets crews return to the exact spot to repair it or ch
 
 ### 54: Inspection methods and what defects look like (medium)
 
-Why is smoke testing usually avoided when the ground is saturated?
+Even if the water level in the pipe has not risen, why is smoke testing usually avoided when the ground is saturated?
 
 - **A.** Rain turns the smoke into a harmful acid
 - **B.** Smoke becomes heavier in the rain and sinks
@@ -1150,7 +1150,7 @@ A bypass pump and hose carry wastewater past the work area so the line can be re
 
 ### 89: Pumps and portable equipment (easy)
 
-What kind of pump is a trash pump designed for?
+What is a trash pump designed to move?
 
 - **A.** Air for confined spaces
 - **B.** Chemical dosing in small amounts
@@ -1259,11 +1259,11 @@ What does an arrow board on a work vehicle do?
 - **A.** It heats the jetter water before cleaning begins
 - **B.** It supplies power to hand tools at the site
 - **C.** It shows crews which way flow is moving in the pipe below the street
-- **D.** It signals approaching traffic to shift or slow near the work area
+- **D.** It signals a merge at a lane closure or gives a caution warning
 
-**Answer: D. It signals approaching traffic to shift or slow near the work area**
+**Answer: D. It signals a merge at a lane closure or gives a caution warning**
 
-Arrow boards give drivers advance warning of a lane closure or shift, which is part of traffic control around a worksite.
+On a multilane road, an arrow points drivers toward an open lane at a lane closure. A caution pattern warns without directing a merge.
 
 ### 98: Lifting, hoisting and vehicle-mounted equipment (easy)
 
@@ -1696,7 +1696,7 @@ Manholes, vaults and wet wells have limited openings and can hold dangerous atmo
 
 ### 131: Confined-space awareness (easy)
 
-Why is a manhole treated as potentially hazardous even if it looks clean?
+Why can the air inside a manhole be hazardous even if the structure looks clean?
 
 - **A.** Manhole walls are slippery in most kinds of weather
 - **B.** Harmful gases can build up without any sign
@@ -1907,11 +1907,11 @@ Lines may have been moved, added or drawn inexactly. Field marks and careful exp
 Why are utility marks treated as approximate, not exact?
 
 - **A.** The marks fade as soon as the morning dew forms
-- **B.** The true line may be off to one side or depth
+- **B.** The marked path may be offset and does not establish depth
 - **C.** The marks show just the pipes that the agency owns
 - **D.** The marks are put down by the digging crew itself
 
-**Answer: B. The true line may be off to one side or depth**
+**Answer: B. The marked path may be offset and does not establish depth**
 
 Locators and drawings have limits, so lines near the marks are exposed carefully before machines dig.
 
@@ -1991,7 +1991,7 @@ What is the job of an arrow board on a work truck?
 
 **Answer: C. To show approaching drivers how to move past the work**
 
-Boards display a lane shift or caution pattern so drivers know what to do well ahead of the crew.
+An arrow indicates which way to merge out of a closed lane. A caution pattern warns drivers without directing a lane change.
 
 ### 154: Traffic control and work-zone awareness (medium)
 
@@ -2199,7 +2199,7 @@ Why is hearing protection used near a running jetter or generator?
 
 **Answer: A. Loud noise over time can damage hearing**
 
-Hearing loss from noise builds slowly and is permanent, so protection is used before it is noticed.
+Repeated exposure to loud equipment can cause permanent hearing loss before a worker notices a change.
 
 ### 170: Hazardous materials and chemical safety awareness (easy)
 
@@ -2749,7 +2749,7 @@ A rodding machine turns sectional or continuous rod with a cutter on the end, wh
 
 ### 212: Mechanical cleaning equipment in gravity lines (medium)
 
-Which equipment is winched back and forth between two manholes to pull out heavy deposits like sand and gravel?
+Which equipment uses winch cables between two manholes to remove heavy deposits like sand and gravel?
 
 - **A.** Root saw
 - **B.** Chain flail
@@ -2758,7 +2758,7 @@ Which equipment is winched back and forth between two manholes to pull out heavy
 
 **Answer: D. Bucket machine**
 
-A bucket machine is dragged between two access points and brings out settled debris that lighter tools cannot move.
+The winches pull a bucket through the pipe to scoop up settled debris and bring it to a manhole for removal.
 
 ### 213: Mechanical cleaning equipment in gravity lines (medium)
 
@@ -2959,14 +2959,14 @@ Clean-up uses approved methods to limit public contact and environmental harm, a
 
 Spills are often grouped into categories. What general idea separates one category from another?
 
-- **A.** How much reached the environment and where it went
+- **A.** The spill destination and total volume spilled
 - **B.** How many customers called to report the problem
 - **C.** Which type of pipe material the spill came from
 - **D.** How long the crew took to arrive on site
 
-**Answer: A. How much reached the environment and where it went**
+**Answer: A. The spill destination and total volume spilled**
 
-Categories reflect the seriousness of a spill, such as whether it reached a waterway, because that affects how it is handled and reported.
+A discharge to surface water has its own category regardless of volume. Other spills are grouped by total volume spilled, including sewage later recovered.
 
 ### 229: Spills and emergency response (medium)
 

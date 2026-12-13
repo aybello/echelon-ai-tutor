@@ -1,3 +1,4 @@
+import { checkoutOrigin, hostnameFromAuthority, siteForHostname } from "../../shared/sitePolicy";
 import { attemptCourseFilter, attemptIdentityFilter, flexActivityFilter } from "../courseActivityScope";
 /**
  * Teams Flex Router — Production-hardened
@@ -286,6 +287,16 @@ export const teamFlexRouter = router({
       overlapAcknowledged: z.boolean().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
+      const authority = ctx.req.headers.host;
+      let hostname = hostnameFromAuthority(authority);
+      if (!ENV.isProduction && authority) {
+        try { hostname = new URL(`http://${authority}`).hostname; } catch { /* Rejected below. */ }
+      }
+      const baseUrl = checkoutOrigin(hostname, authority, ctx.req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl);
+      if (!baseUrl) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
+      if (siteForHostname(hostname)?.region === "US") {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
+      }
       if (!ORGANIZATION_COMMERCE_ENABLED) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
@@ -506,7 +517,6 @@ export const teamFlexRouter = router({
         quantity: item.quantity,
       }));
 
-      const baseUrl = ENV.appBaseUrl;
       let session;
       try {
         session = await stripe.checkout.sessions.create({

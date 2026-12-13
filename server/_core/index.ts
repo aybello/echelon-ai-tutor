@@ -1,3 +1,4 @@
+import { hostnameFromAuthority, regionalRobots } from "../../shared/sitePolicy";
 import { registerManagedJobs, requireManagedJob } from "../jobs/managedJobs";
 import {
   runPurchaseEmailDelivery,
@@ -700,9 +701,9 @@ async function startServer() {
   // ── Dynamic sitemap — generated from DB at request time ────────────────────────────
   // New posts appear in the sitemap automatically with lastmod dates.
   // Must be registered BEFORE serveStatic (which adds a wildcard catch-all).
-  app.get("/sitemap.xml", async (_req, res) => {
+  app.get("/sitemap.xml", async (req, res) => {
     try {
-      const xml = await buildDynamicSitemap();
+      const xml = await buildDynamicSitemap(hostnameFromAuthority(req.headers.host));
       res
         .status(200)
         .set({ "Content-Type": "application/xml; charset=utf-8" })
@@ -712,6 +713,8 @@ async function startServer() {
       res.status(500).send("Internal server error");
     }
   });
+
+  app.get("/robots.txt", (req, res) => res.type("text/plain").set("Cache-Control", "no-store").send(regionalRobots(hostnameFromAuthority(req.headers.host))));
 
   // ── Static file serving / SPA catch-all — must be LAST ────────────────────────────
   // In production, serve built assets and then fall through to index.html. In dev,

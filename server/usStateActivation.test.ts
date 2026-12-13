@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { getAllActiveCourseKeys, getCourseByKey, getTeamAssignableCourses, getCoursesForSubscriptionTier } from "../shared/courseRegistry";
+import { getAllActiveCourseKeys, getAllCourses, getCourseByKey, getTeamAssignableCourses, getCoursesForSubscriptionTier } from "../shared/courseRegistry";
 import { US_STATE_PRACTICE_BANKS } from "../shared/pennsylvaniaBanks";
 import { independentUSPracticeCourses, getStateByCode, usCourseHref } from "../shared/usExamRouting";
 import { getActiveIndividualProductByKey } from "../shared/products";
@@ -9,22 +9,53 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { eligibleCourseKeys } from "./interactiveContent/engine/compiler";
 
 const release = JSON.parse(readFileSync("content/us-state-activation-20261210.json", "utf8")) as { bankKeys: string[] };
+// Frozen owner-approved December 12 cohort from scripts/lib/allBanksActivation.mjs.
+// Do not derive expectations from whichever banks happen to be active.
+const NEW_BANK_COUNTS = {
+  "ca-wastewater-collection-csm1": 295,
+  "ca-water-distribution-d1": 250,
+  "ca-water-treatment-t1": 280,
+  "fl-water-treatment-c": 150,
+  "la-water-distribution": 250,
+  "nm-cs1-wastewater-collection": 250,
+  "pa-wastewater-treatment-part1-general": 122,
+  "tx-wastewater-a": 302,
+  "tx-wastewater-b": 302,
+  "tx-wastewater-d": 400,
+  "tx-wastewater-treatment-c": 402,
+  "tx-water-a": 271,
+  "tx-water-b": 250,
+  "tx-water-c": 250,
+  "ut-water-distribution-d1": 250,
+} as const;
+const approvedKeys = [...release.bankKeys, ...Object.keys(NEW_BANK_COUNTS)];
 
 describe("owner-authorized US state practice activation", () => {
-  it("activates exactly the 78 selected additions, with 15 earlier banks still inactive", () => {
+  it("preserves the original 78 additions and activates exactly the final 15 approved banks", () => {
     expect(release.bankKeys).toHaveLength(78);
     expect(new Set(release.bankKeys).size).toBe(78);
-    expect(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(81);
-    expect(US_STATE_PRACTICE_BANKS.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(15);
-    expect(getAllActiveCourseKeys().filter(key => key !== "electrician-309a")).toHaveLength(119);
-    for (const key of release.bankKeys) {
+    expect(Object.keys(NEW_BANK_COUNTS)).toHaveLength(15);
+    expect(new Set(approvedKeys).size).toBe(93);
+    expect(US_STATE_PRACTICE_BANKS.map(bank => bank.courseKey).sort()).toEqual([
+      ...approvedKeys, "fl-water-distribution-l3", "pa-class-e-water-distribution", "pa-wastewater-collection-e4",
+    ].sort());
+    for (const [key, count] of Object.entries(NEW_BANK_COUNTS)) {
+      expect(US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key)).toMatchObject({ count });
+    }
+    expect(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(96);
+    expect(US_STATE_PRACTICE_BANKS.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(0);
+    expect(getAllCourses()).toHaveLength(135);
+    expect(new Set(getAllCourses().map(course => course.courseKey)).size).toBe(135);
+    expect(getAllActiveCourseKeys().filter(key => key !== "electrician-309a")).toHaveLength(134);
+    for (const key of approvedKeys) {
       expect(getCourseByKey(key)).toMatchObject({ isActive: true, teamAssignable: false, aliases: [], productKey: key, questionBankKey: key });
     }
   });
   it("lists every activated bank without inventing state adoption for the four ABC banks", () => {
     const global = independentUSPracticeCourses().map(course => course.courseKey);
-    for (const key of release.bankKeys) expect(global).toContain(key);
-    for (const key of release.bankKeys) {
+    expect(global).toHaveLength(96);
+    for (const key of approvedKeys) expect(global).toContain(key);
+    for (const key of approvedKeys) {
       const bank = US_STATE_PRACTICE_BANKS.find(item => item.courseKey === key)!;
       const course = getCourseByKey(key)!;
       for (const tool of ["practice", "mock", "flashcards"] as const) {
@@ -46,7 +77,7 @@ describe("owner-authorized US state practice activation", () => {
     }
   });
   it("releases individual offers without granting free-full-access or Canadian subscriptions", () => {
-    for (const key of release.bankKeys) {
+    for (const key of approvedKeys) {
       expect(getActiveIndividualProductByKey(key)).toBeUndefined();
       expect(resolvePurchaseGateOffer({ productKey: key }).available).toBe(true);
       expect(FREE_EXAM_TYPES.has(key)).toBe(false);

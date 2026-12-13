@@ -184,7 +184,7 @@ function makeCtx(): TrpcContext {
   return {
     user: null,
     studentEmail: null,
-    req: { protocol: "https", headers: { origin: "https://example.com" } } as TrpcContext["req"],
+    req: { protocol: "https", headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" } } as TrpcContext["req"],
     res: { clearCookie: vi.fn(), cookie: vi.fn() } as unknown as TrpcContext["res"],
   };
 }

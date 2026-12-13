@@ -29,7 +29,7 @@ vi.mock("../commercialAvailability", () => ({ ORGANIZATION_COMMERCE_ENABLED: tru
 const course = "class3-water-dist";
 const now = new Date();
 const past = new Date(now.getTime() - 5 * 86400000), future = new Date(now.getTime() + 90 * 86400000);
-const ctx = (email: string | null, userId?: number): TrpcContext => ({ user: userId ? { id: userId, email, openId: `audit-${userId}`, role: "user" } : null, studentEmail: userId ? null : email, req: { headers: {}, cookies: {} }, res: { cookie: vi.fn() } }) as any;
+const ctx = (email: string | null, userId?: number): TrpcContext => ({ user: userId ? { id: userId, email, openId: `audit-${userId}`, role: "user" } : null, studentEmail: userId ? null : email, req: { headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" }, cookies: {} }, res: { cookie: vi.fn() } }) as any;
 const suite = process.env.AUDIT_INTEGRATION_TEST_DB === "1" ? describe : describe.skip;
 let close: () => void | Promise<void>;
 let db: NonNullable<Awaited<ReturnType<typeof getDb>>>;

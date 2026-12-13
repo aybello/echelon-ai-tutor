@@ -1,6 +1,6 @@
-# Texas Public Water System Operator, Class B (practice bank; TCEQ blueprint verification pending): 250-question review
+# Texas Water Operations — General Practice (Class B-level): 250-question review
 
-250 original practice questions (175 conceptual, 75 calculations) for Texas public water system Class B, in US customary units. Module frame from the Texas Class D water package; TCEQ Class B need-to-know pages not yet verified. This is a local content package, not a production import.
+250 original independent practice questions (175 conceptual, 75 calculations) using US customary and metric units, covering general Texas water operations at Class B-level authoring depth. Use the separate stream-specific banks for their stated license focus; no official or complete exam alignment is claimed.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -102,24 +102,24 @@ A Class B surface water applicant has worked at a surface water plant and on a d
 - **A.** Check that at least half the experience is with one employer.
 - **B.** Check that at least half the experience is split between fields.
 - **C.** Check that at least half the experience is in distribution.
-- **D.** Check that at least half the experience is in surface water.
+- **D.** Check that at least half the required experience is in surface water.
 
-**Answer: D. Check that at least half the experience is in surface water.**
+**Answer: D. Check that at least half the required experience is in surface water.**
 
-Under 30 TAC §30.390, Class B applicants need at least half of their experience in the specific field for the license sought.
+Under 30 TAC §30.390, the specific-field share applies to the experience required for the license sought, not to the applicant's entire work history.
 
 ### 9: Rules, licensing and records (Class B depth) (medium)
 
-A Class B public water applicant wants to substitute a degree for experience. The degree is in accounting and has not been accepted as a similar discipline. How should the applicant treat it when planning the application?
+A Class B public water applicant wants to rely on a degree to meet the educational requirements. The degree is in accounting and has not been accepted as a similar discipline. How should the applicant treat it when planning the application?
 
-- **A.** Exclude the degree from the discipline-based experience substitution.
+- **A.** Exclude the degree from the qualifying-degree education route.
 - **B.** Claim the degree because the employer funded the coursework.
 - **C.** Claim the degree because an accredited college awarded it.
 - **D.** Claim the degree because the coursework included quantitative subjects.
 
-**Answer: A. Exclude the degree from the discipline-based experience substitution.**
+**Answer: A. Exclude the degree from the qualifying-degree education route.**
 
-Under 30 TAC §30.390, a qualifying degree must be in a listed scientific or engineering discipline or a similar discipline accepted for substitution.
+Under 30 TAC §30.390(b), a degree used to meet the educational requirements must have a major in a listed scientific or engineering discipline or a similar discipline approved by the executive director.
 
 ### 10: Rules, licensing and records (Class B depth) (medium)
 
@@ -149,7 +149,7 @@ Section 30.340 covers initial wastewater licensing. Section 30.390 covers initia
 
 ### 12: Rules, licensing and records (Class B depth) (medium)
 
-An employee applying for an initial wastewater license has passed the exam. What should the licensing coordinator verify before treating the employee as having met the licensing requirements?
+An employee applying for an initial Class B surface water license has passed the exam. What should the licensing coordinator verify before treating the employee as having met the licensing requirements?
 
 - **A.** The applicant has a passing score and a pending work history.
 - **B.** The applicant meets the general and class requirements.
@@ -158,33 +158,33 @@ An employee applying for an initial wastewater license has passed the exam. What
 
 **Answer: B. The applicant meets the general and class requirements.**
 
-Under 30 TAC §30.340, passing the exam is one requirement; the applicant must also meet the general requirements and the class requirements in the rule's table.
+Under 30 TAC §30.390, passing the exam is one requirement; the applicant must also meet the general and applicable class requirements.
 
 ### 13: Rules, licensing and records (Class B depth) (medium)
 
-A wastewater collection employee is preparing an application for a wastewater treatment license. How should a year of collection-system work be credited toward the treatment license?
+A wastewater collection employee is documenting a year of collection work on a Class B water distribution application. How should the employee present that work?
 
-- **A.** As a year and a half of treatment-license experience credit
-- **B.** As a full year of treatment-license experience credit
-- **C.** As a quarter year of treatment-license experience credit
-- **D.** As half a year of treatment-license experience credit
+- **A.** Report a year of groundwater production because the collection system uses pumps.
+- **B.** Report a year of water distribution operation because both systems use buried mains.
+- **C.** Report half a year of water distribution operation using the wastewater treatment credit formula.
+- **D.** Describe the collection duties and dates for review under public water licensing requirements.
 
-**Answer: D. As half a year of treatment-license experience credit**
+**Answer: D. Describe the collection duties and dates for review under public water licensing requirements.**
 
-Under 30 TAC §30.340, collection-system experience counts at half a year per year toward a wastewater treatment license.
+30 TAC §30.390 governs the initial public water license. A credit formula for wastewater treatment under §30.340 is not a basis for relabeling collection duties as drinking-water operations.
 
 ### 14: Rules, licensing and records (Class B depth) (medium)
 
-A utility employee pursuing a wastewater treatment license has domestic treatment work and related utility work on the experience record. Which experience must account for at least half of the experience for that license?
+A utility employee pursuing a Class B groundwater license has worked in both water production and distribution. Which duty directly documents experience operating a groundwater source?
 
-- **A.** Domestic wastewater treatment operation or maintenance
-- **B.** Public water distribution operation or maintenance
-- **C.** Wastewater collection system operation or maintenance
-- **D.** Utility laboratory work classified as related experience
+- **A.** Operating the system's production wells
+- **B.** Testing hydrants on distribution mains
+- **C.** Maintaining distribution main isolation valves
+- **D.** Repairing customer service connections
 
-**Answer: A. Domestic wastewater treatment operation or maintenance**
+**Answer: A. Operating the system's production wells**
 
-Under 30 TAC §30.340, at least half of the experience for a treatment license must be in domestic wastewater treatment operation or maintenance.
+Operating production wells is groundwater-source work. The other duties are distribution work and do not by themselves document operation of a groundwater source.
 
 ### 15: Rules, licensing and records (Class B depth) (medium)
 
@@ -210,7 +210,7 @@ A quarterly TTHM result exceeds 0.080 mg/L at one monitoring location. Which sum
 
 **Answer: C. The running annual average for that monitoring location**
 
-The TTHM MCL applies to a locational running annual average, so an individual quarterly result does not by itself establish an MCL exceedance.
+For quarterly monitoring, compare the site's locational running annual average with 0.080 mg/L. A quarterly result above that limit does not necessarily put the average above it, but a sufficiently high result can make an exceedance unavoidable.
 
 ### 17: Rules, licensing and records (Class B depth) (medium)
 
@@ -279,7 +279,7 @@ Recording the old and new doses and the timing of turbidity readings lets the ne
 
 ### 22: Rules, licensing and records (Class B depth) (hard)
 
-A Class B public water applicant has qualifying education equivalent to more than two years of experience substitution. The documented work also falls short of the specific-field requirement. Which review conclusion is correct?
+A Class B public water applicant is claiming additional college coursework, not a degree, as an experience substitution. Before the cap, the eligible coursework would be equivalent to more than two years. The documented work also falls short of the specific-field requirement. Which review conclusion is correct?
 
 - **A.** Credit the full education equivalent and assess the specific-field requirement separately.
 - **B.** Apply the one-year cap and categorize the education as specific-field operating work.
@@ -288,7 +288,7 @@ A Class B public water applicant has qualifying education equivalent to more tha
 
 **Answer: C. Apply the two-year substitution cap and assess the specific-field requirement separately.**
 
-Section 30.390 caps Class B experience substitution at two years. The requirement that at least half of the experience be in the specified field must also be addressed.
+Under 30 TAC §30.390, the Class B cap for this coursework substitution is two years. Coursework does not document operating work in the specified field.
 
 ### 23: Rules, licensing and records (Class B depth) (hard)
 
@@ -385,14 +385,14 @@ The posted designation reflects the facility's noise assessment. Perceived loudn
 
 An operator finds an unlabeled jug of clear liquid on the chemical feed bench. How should the operator treat the jug?
 
-- **A.** Set it aside as unidentified pending confirmation
+- **A.** Withhold use and report it as unidentified
 - **B.** Label it from the nearby chemical feed sign
 - **C.** Identify it from the previous shift's feed schedule
 - **D.** Classify it by comparison with nearby labeled liquids
 
-**Answer: A. Set it aside as unidentified pending confirmation**
+**Answer: A. Withhold use and report it as unidentified**
 
-Location, appearance, and the feed schedule do not establish what is in the jug. Its identity must be confirmed before it is labeled for use.
+Appearance, location, and the feed schedule do not establish the contents. Leave the container undisturbed and follow the site's unidentified-chemical procedure.
 
 ### 31: Safety and operator responsibilities (Class B depth) (easy)
 
@@ -1467,7 +1467,7 @@ When one filter is removed for backwashing, the remaining filters show brief tur
 - **A.** A normal post-backwash ripening period began in the remaining beds
 - **B.** A sudden increase in filtration rate disturbed solids in the remaining beds
 - **C.** A sudden drop in filtration rate carried floc out of the remaining beds
-- **D.** A higher settled water solids load reached the remaining beds at once
+- **D.** A spike in settled water solids concentration reached the remaining beds
 
 **Answer: B. A sudden increase in filtration rate disturbed solids in the remaining beds**
 
@@ -1566,7 +1566,7 @@ The combined reading reflects blended flows. Clearer water from higher-flow filt
 
 ### 121: Surface water treatment (Class B depth) (hard)
 
-A plant uses free chlorine in two validated contact segments with different pH values. The operator has the calculated CT and the CT required for the same target Giardia inactivation in each segment. How should the operator assess the combined credit?
+A plant uses free chlorine in two validated contact segments in series at different pH values. The operator has the calculated CT and the CT required for the same target Giardia inactivation in each segment. How should the operator assess the combined credit?
 
 - **A.** Sum the required CT values and compare the total with the higher calculated CT
 - **B.** Sum the ratios of calculated CT to required CT for the two segments
@@ -1575,7 +1575,7 @@ A plant uses free chlorine in two validated contact segments with different pH v
 
 **Answer: B. Sum the ratios of calculated CT to required CT for the two segments**
 
-The ratio for each segment reflects the inactivation achieved under that segment's conditions relative to the common target. Adding the ratios accounts for the different required CT values.
+The ratio for each segment reflects the inactivation achieved under that segment's conditions relative to the common target. Because the water passes through both segments, their credit fractions add.
 
 ### 122: Surface water treatment (Class B depth) (hard)
 
@@ -1588,7 +1588,7 @@ After a source-water change, raw and settled turbidity stay low, but dissolved o
 
 **Answer: C. Compare dissolved organic carbon removal while confirming acceptable settled turbidity**
 
-Low turbidity shows that the water contains few light-scattering particles, not that dissolved organic precursors were removed. Measuring dissolved organic carbon alongside settled turbidity tests both objectives.
+Low turbidity indicates little light scattering; it does not establish that dissolved organic precursors were removed. Measuring dissolved organic carbon alongside settled turbidity tests both objectives.
 
 ### 123: Surface water treatment (Class B depth) (hard)
 
@@ -1852,16 +1852,16 @@ Some incoming water remains in the tanks. Subtracting the net storage gain from 
 
 ### 143: Storage and distribution (Class B depth) (medium)
 
-Two hydrant flow tests in the same pressure zone start at similar static pressures. At the same measured discharge, one test shows a much larger drop at its pressure-monitoring hydrant. What does that result indicate?
+Two hydrant flow tests in a gravity-fed pressure zone start at similar static pressures. The supply water level and other demands stay constant; neglect changes in velocity head. At the same measured discharge, one test shows a much larger drop at its pressure-monitoring hydrant. What does that result indicate?
 
-- **A.** Greater head loss along the active supply path
+- **A.** A greater increase in head loss along the active supply path
 - **B.** Lower friction loss along the active supply path
 - **C.** Greater static head at the storage water surface
 - **D.** Lower elevation at the pressure-monitoring hydrant
 
-**Answer: A. Greater head loss along the active supply path**
+**Answer: A. A greater increase in head loss along the active supply path**
 
-The larger drop from static to flowing pressure at the same discharge indicates greater hydraulic resistance under the test conditions.
+With fixed supply head and negligible velocity-head changes, the drop in pressure head at the monitoring hydrant reflects the added head loss during the test.
 
 ### 144: Storage and distribution (Class B depth) (medium)
 
@@ -2268,16 +2268,16 @@ The required primary treatment must be achieved before water reaches the first c
 
 ### 175: Disinfection (Class B depth) (hard)
 
-A plant finds that prechlorination of high-organic raw water is contributing to TTHM. Its contact facilities allow chlorine addition after clarification while preserving required inactivation. Which adjustment best balances both objectives?
+A plant finds that prechlorination of high-organic raw water is contributing to TTHM. Its contact facilities allow chlorine addition after clarification while preserving required inactivation. Which proposal best balances both objectives for pre-change review?
 
 - **A.** Move the chlorine point upstream and maintain the finished water residual
 - **B.** Lower the finished water residual target and retain the prechlorination point
 - **C.** Increase the prechlorine dose and reduce the downstream contact time
-- **D.** Move the chlorine point downstream of clarification and verify primary CT
+- **D.** Evaluate postclarification chlorination with adequate primary CT
 
-**Answer: D. Move the chlorine point downstream of clarification and verify primary CT**
+**Answer: D. Evaluate postclarification chlorination with adequate primary CT**
 
-Moving chlorination after clarification can reduce chlorine exposure to precursors removed during treatment. Verifying CT confirms that the change still provides the required inactivation.
+Clarification can remove precursors before chlorine contact. The proposed point must preserve required inactivation and undergo applicable site and regulatory review before any change.
 
 ### 176: Groundwater systems calculations (Class B) (medium)
 

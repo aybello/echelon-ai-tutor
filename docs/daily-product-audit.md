@@ -87,3 +87,5 @@ Send father a concise but complete summary:
 - What was fixed or improved, the regression test, exact commit and whether it is live, in a PR, or only local.
 - What remains open or requires a decision. Do not present suspected causes as facts.
 - Evidence and next action. If nothing was found, say so without claiming the whole product is perfect.
+
+After every run, including incomplete, failed or blocked runs, send the actual owner report to `abello@echeloninstitute.ca` through the authorized Echelon Gmail account. Invoke the send action and retain the sent-message ID or receipt. If Gmail presents its Send confirmation, present it rather than stopping at a draft, and never bypass it. If sending cannot complete, record **DELIVERY BLOCKED** with the exact reason and preserve the complete unsent report. This authority covers owner audit reports only, never customer replies or outreach. Do not mark the audit fully delivered without a send receipt.

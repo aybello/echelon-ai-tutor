@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { createWriteStream } from "node:fs";
 import { mkdir, readdir } from "node:fs/promises";
 import { dirname, isAbsolute, resolve } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 
 export const AUDIT_STATUSES = ["pass", "expected_auth_gate", "fail", "warn", "blocked", "skipped"];
 
@@ -44,7 +45,62 @@ export function isolatedBrowserTestEnv(parent = process.env, home = "/tmp/echelo
   if (typeof browserPath !== "string" || !isAbsolute(browserPath) || /[\x00-\x1f\x7f]/.test(browserPath)) {
     throw new Error("Playwright browser cache must be an absolute directory path");
   }
-  return { ...isolatedTestEnv(parent, home), PLAYWRIGHT_BROWSERS_PATH: browserPath };
+  const executable = parent.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  if (executable !== undefined && (typeof executable !== "string" || !isAbsolute(executable) || /[\x00-\x1f\x7f]/.test(executable))) {
+    throw new Error("Playwright Chromium executable must be an absolute file path without control characters");
+  }
+  return { ...isolatedTestEnv(parent, home), PLAYWRIGHT_BROWSERS_PATH: browserPath,
+    ...(executable === undefined ? {} : { PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: executable }) };
+}
+
+/** Persist only public throttling diagnostics, never cookies or arbitrary headers. */
+export function auditRateLimitHeaders(headers) {
+  return Object.fromEntries([...new Headers(headers)].filter(([key]) =>
+    key === "retry-after" || /^(?:x-)?ratelimit(?:-[a-z]+)?$/.test(key)));
+}
+
+/** Audit-only: serialize each API origin, <=55 starts/minute, and never retry a failure. */
+export function createAuditApiThrottle({ budget, now = () => performance.now(), wallNow = Date.now,
+  wait = (ms, signal) => sleep(ms, undefined, { signal }) }) {
+  const origins = new Map();
+  return {
+    run(target, operation, { signal } = {}) {
+      const url = new URL(target);
+      if (!url.pathname.startsWith("/api/")) return operation();
+      const state = origins.get(url.origin) ?? { tail: Promise.resolve(), nextAt: 0 };
+      origins.set(url.origin, state);
+      const result = state.tail.then(async () => {
+        signal?.throwIfAborted();
+        budget.timeoutMs(1);
+        // Recheck after sleep: an early wake must not consume a future slot.
+        while (state.nextAt > now()) {
+          const delay = Math.ceil(state.nextAt - now());
+          if (delay >= budget.remainingMs()) throw new Error("Overall audit deadline reached; API throttle wait not executed");
+          await wait(delay, signal);
+          signal?.throwIfAborted();
+          budget.timeoutMs(1);
+        }
+        state.nextAt = now() + 1100;
+        const response = await operation();
+        if (response.status === 429) {
+          const headers = auditRateLimitHeaders(response.headers);
+          const retry = headers["retry-after"];
+          const retryMs = retry == null ? NaN : /^\d+(?:\.\d+)?$/.test(retry.trim())
+            ? Number(retry) * 1000 : Date.parse(retry) - wallNow();
+          const reset = headers["ratelimit-reset"];
+          const resetMs = reset != null && /^\d+(?:\.\d+)?$/.test(reset.trim()) ? Number(reset) * 1000 : NaN;
+          const legacy = headers["x-ratelimit-reset"];
+          const legacyMs = legacy != null && /^\d+(?:\.\d+)?$/.test(legacy.trim()) ? Number(legacy) * 1000 - wallNow() : NaN;
+          const combined = headers.ratelimit?.match(/(?:reset\s*=\s*|\bt\s*=\s*)(\d+)/i);
+          const hints = [retryMs, resetMs, legacyMs, combined ? Number(combined[1]) * 1000 : NaN].filter(ms => Number.isFinite(ms) && ms >= 0);
+          state.nextAt = Math.max(state.nextAt, now() + (hints.length ? Math.max(...hints) : 60_000));
+        }
+        return response;
+      });
+      state.tail = result.catch(() => {});
+      return result;
+    },
+  };
 }
 
 const ENGINE_STEP = "Engine and interactive router tests (one bounded worker)";

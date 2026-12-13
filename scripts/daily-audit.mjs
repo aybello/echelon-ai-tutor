@@ -20,6 +20,7 @@ import {
   discoverEngineTestFiles, engineTestGroups, evaluateEngineTestGroups, scanPublishedQuestions,
   validateQuizReply, classifyTutorReply, evaluateTutorSequence,
   tutorHistoryAssessment, validateJourneyReport, evaluateServingReleaseIdentity, summarizeResults,
+  createAuditApiThrottle, auditRateLimitHeaders,
 } from "./lib/dailyAudit.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -34,6 +35,7 @@ if (!Number.isInteger(maxSeconds) || maxSeconds < 60 || maxSeconds > 3600) {
   throw new Error("--max-seconds must be an integer between 60 and 3600");
 }
 const budget = createAuditBudget(maxSeconds * 1000);
+const apiThrottle = createAuditApiThrottle({ budget });
 const base = new URL(values["base-url"]);
 if (!["https:", "http:"].includes(base.protocol) || base.username || base.password || base.pathname !== "/" || base.search || base.hash) {
   throw new Error("--base-url must be an HTTP(S) origin without credentials, path or query");
@@ -87,26 +89,31 @@ async function command(name, program, args, timeoutMs, env = childEnv) {
   return runCommand(program, args, { cwd: ROOT, env, logPath: resolve(outputDir, `${name}.log`), timeoutMs: budget.timeoutMs(timeoutMs) });
 }
 async function fetchEvidence(name, path, options = {}, timeoutMs = 30_000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), budget.timeoutMs(timeoutMs));
-  try {
-    const response = await fetch(SITE + path, {
-      ...options, headers: { "user-agent": userAgent, ...options.headers }, signal: controller.signal, redirect: "error",
-    });
-    const reader = response.body?.getReader();
-    const chunks = []; let bytes = 0;
-    if (reader) while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      bytes += value.length;
-      if (bytes > 8 * 1024 * 1024) { await reader.cancel(); throw new Error("HTTP body exceeded 8 MiB safety limit"); }
-      chunks.push(Buffer.from(value));
-    }
-    const body = Buffer.concat(chunks).toString("utf8");
-    const evidence = resolve(outputDir, `${name}.http.json`);
-    await writeFile(evidence, JSON.stringify({ status: response.status, contentType: response.headers.get("content-type"), body }), { mode: 0o600 });
-    return { status: response.status, body, evidence };
-  } finally { clearTimeout(timer); }
+  return apiThrottle.run(SITE + path, async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), budget.timeoutMs(timeoutMs));
+    try {
+      const response = await fetch(SITE + path, {
+        ...options, headers: { "user-agent": userAgent, ...options.headers },
+        signal: options.signal ? AbortSignal.any([controller.signal, options.signal]) : controller.signal, redirect: "error",
+      });
+      const reader = response.body?.getReader();
+      const chunks = []; let bytes = 0;
+      if (reader) while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        bytes += value.length;
+        if (bytes > 8 * 1024 * 1024) { await reader.cancel(); throw new Error("HTTP body exceeded 8 MiB safety limit"); }
+        chunks.push(Buffer.from(value));
+      }
+      const body = Buffer.concat(chunks).toString("utf8");
+      const evidence = resolve(outputDir, `${name}.http.json`);
+      const rateLimitHeaders = auditRateLimitHeaders(response.headers);
+      await writeFile(evidence, JSON.stringify({ status: response.status, contentType: response.headers.get("content-type"),
+        rateLimited: response.status === 429, rateLimitHeaders, body }), { mode: 0o600 });
+      return { status: response.status, headers: response.headers, body, evidence };
+    } finally { clearTimeout(timer); }
+  }, { signal: options.signal });
 }
 function trpcQuery(procedure, input) {
   return `/api/trpc/${procedure}?batch=1&input=${encodeURIComponent(JSON.stringify({ 0: { json: input } }))}`;

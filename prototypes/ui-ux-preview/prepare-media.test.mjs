@@ -67,6 +67,8 @@ const trainingPosterFiles = [
   "rc-harris-water-treatment_2f2a40a8.jpg",
   "peel-water-treatment_a87c2fde.jpg",
   "dewatering-centrifuge_50de944d.jpg",
+  "peel-drinking-water_d33b4eb2.jpg",
+  "peel-wastewater_0b07976f.jpg",
 ];
 const byStoragePath = (left, right) => left.storagePath.localeCompare(right.storagePath);
 const expectedSources = [
@@ -98,9 +100,9 @@ const expectedSources = [
 ].sort(byStoragePath);
 
 function assertSourceInventory(assets) {
-  assert.equal(assets.length, 48);
+  assert.equal(assets.length, 50);
   assert.equal(assets.filter(asset => asset.sha === "7f6045098c044aea234b3788dd2df8c73f591172").length, 34);
-  assert.equal(assets.filter(asset => asset.sha === "HEAD").length, 14);
+  assert.equal(assets.filter(asset => asset.sha === "HEAD").length, 16);
   assert.deepEqual(assets.map(({ sha, source, storagePath }) => ({ sha, source, storagePath })).sort(byStoragePath), expectedSources);
 }
 
@@ -152,6 +154,18 @@ test("inventory rejects every missing historical or released asset, even with un
     assert.throws(() => assertSourceInventory(changed), assert.AssertionError, asset.storagePath);
     assert.throws(() => assertSourceInventory(sources.map(item => item === asset
       ? { ...item, source: "client/public/ceu-covers/unregistered.jpg" } : item)), assert.AssertionError, asset.source);
+  }
+});
+
+test("every current TRAINING_EXAMPLES poster has one registered, byte-verified fixture", async () => {
+  const { TRAINING_EXAMPLES } = await import("../../client/src/lib/trainingExamples.ts");
+  assert.ok(TRAINING_EXAMPLES.length > 0);
+  for (const { posterSrc } of TRAINING_EXAMPLES) {
+    const matches = sources.filter(asset => asset.storagePath === posterSrc);
+    assert.equal(matches.length, 1, `Expected one registered poster: ${posterSrc}`);
+    const [asset] = matches;
+    const bytes = await readFile(new URL(`../../${asset.source}`, import.meta.url));
+    assert.equal(sha256(bytes), asset.sha256, posterSrc);
   }
 });
 

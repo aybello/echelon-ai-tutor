@@ -30,6 +30,7 @@ describe("live visual-audit remediation", () => {
     const landing = source("client/src/pages/Landing.tsx");
     const about = source("client/src/pages/About.tsx");
     const us = source("client/src/pages/USLanding.tsx");
+    const usLayout = source("client/src/components/USPageLayout.tsx");
 
     expect(landing).not.toContain("Not affiliated with MOECP, OWWCO, EOCP, WPI");
     expect(landing).toContain("All rights reserved.");
@@ -43,12 +44,17 @@ describe("live visual-audit remediation", () => {
     expect(about).toContain("15 practice questions, 50 flashcards, 30 mock-exam questions, and three AI Tutor messages");
     expect(about).not.toContain("FDEP exam in Florida");
     expect(about).not.toContain("Master's student");
-    expect(us).toContain('value="4 Streams"');
-    expect(us).toContain('value="Class I-IV"');
-    expect(us).toContain('value="398 Questions"');
-    expect(us).toContain('value="State Rules"');
-    expect(us).toContain("Dedicated US Class I, written in US units");
-    expect(us).toContain("not any single state's own regulations");
+    // The approved shared-layout redesign replaces the old statistics with a state-first finder.
+    expect(us).toContain("Start with your state");
+    expect(us).toContain("US_STATE_NAMES.map");
+    expect(us).toContain("Classes I–IV across the four streams");
+    expect(us).toContain("Dedicated US Class I courses cover water treatment and water distribution in US customary units");
+    expect(us).toContain("Independent practice banks are listed separately from confirmed exam matches");
+    expect(us).toContain("Study tools vary by course");
+    expect(us).toContain("<USPageLayout>");
+    expect(usLayout).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");
+    expect(usLayout).toContain("State rules, exam versions and local grade names can differ");
+    expect(usLayout).toContain("Confirm your exam before choosing a course");
     expect(us).not.toMatch(/132400|10700|58,260/);
     expect(us).not.toContain("const TESTIMONIALS");
   });

@@ -1,3 +1,4 @@
+import { canonicalPage, siteForHostname } from "../shared/sitePolicy";
 import { repairPublishedArticle } from "./publishedArticleRepair";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
@@ -306,7 +307,7 @@ export function registerBlogSsrRoutes(app: Express, isDev: boolean) {
 }
 
 /** Build the dynamic sitemap from DB posts + static routes */
-export async function buildDynamicSitemap(): Promise<string> {
+export async function buildDynamicSitemap(hostname?: string): Promise<string> {
   const supplementalRoutes = [
     { url: `${SITE_URL}/process`, priority: "0.7", changefreq: "monthly" },
     { url: `${SITE_URL}/wastewater`, priority: "0.7", changefreq: "monthly" },
@@ -337,11 +338,15 @@ export async function buildDynamicSitemap(): Promise<string> {
       ...supplementalRoutes,
     ].map(route => [route.url, route])
   );
-  const staticRoutes = Array.from(routeMap.values());
+  const region = siteForHostname(hostname)?.region ?? "CA";
+  const staticRoutes = Array.from(new Map(Array.from(routeMap.values()).flatMap(route => {
+    const canonical = canonicalPage(hostname, { indexable: true, path: new URL(route.url).pathname });
+    return canonical?.region === region ? [[canonical.href, { ...route, url: canonical.href }] as const] : [];
+  })).values());
 
   let postEntries = "";
   try {
-    const db = await getDb();
+    const db = region === "CA" ? await getDb() : null;
     if (db) {
       const posts = await db
         .select({

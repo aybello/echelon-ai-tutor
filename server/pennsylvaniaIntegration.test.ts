@@ -4,7 +4,7 @@ import { PENNSYLVANIA_BANKS, PA_PRACTICE_MOCK, US_STATE_PRACTICE_BANKS } from ".
 import { InteractiveContentEngine } from "./interactiveContent/engine/loader";
 import { getAllActiveCourseKeys, getCourseByKey, getCoursesForSubscriptionTier, courseKeyToTierStrict } from "../shared/courseRegistry";
 import { classifyAppRoute } from "../shared/appRoutes";
-import { matchedUSCourses, getStateBySlug, usCourseHref } from "../shared/usExamRouting";
+import { independentUSPracticeCourses, matchedUSCourses, getStateBySlug, usCourseHref } from "../shared/usExamRouting";
 import { getActiveIndividualProductByKey } from "../shared/products";
 import { resolvePurchaseGateOffer, resolveQuizGateOffer } from "../shared/checkoutOffer";
 import { selectCommercialAvailability } from "./commercialAvailability";
@@ -16,10 +16,10 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { getAllSubscriptionExamTypes, allowedCourseKeysForOrg } from "./stripe/subscriptionProducts";
 
 describe("Pennsylvania exact course identity and scope", () => {
-  it("registers exactly 119 unique active non-309A courses while preserving the 38 game courses", () => {
+  it("registers exactly 134 unique active non-309A courses while preserving the 38 game courses", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a");
-    expect(keys).toHaveLength(119);
-    expect(new Set(keys).size).toBe(119);
+    expect(keys).toHaveLength(134);
+    expect(new Set(keys).size).toBe(134);
     // Only the owner-authorized independent banks join the active, non-game cohort.
     expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
   });
@@ -42,11 +42,17 @@ describe("Pennsylvania exact course identity and scope", () => {
       expect(allowedCourseKeysForOrg("all-access",family)).not.toContain(bank.courseKey);
     }
   });
-  it("links exactly the two intended PA programs, never other states or PA treatment",()=>{
+  it("keeps matched PA programs exact and discovers the newly activated treatment bank only in its own stream",()=>{
     const pa=getStateBySlug("pennsylvania")!;
     expect(matchedUSCourses(pa).map(c=>c.courseKey)).toEqual(PENNSYLVANIA_BANKS.map(b=>b.courseKey));
     expect(matchedUSCourses(pa,"water-treatment")).toEqual([]);
     expect(matchedUSCourses(pa,"wastewater-treatment")).toEqual([]);
+    const treatment = getCourseByKey("pa-wastewater-treatment-part1-general")!;
+    expect(treatment).toMatchObject({ isActive: true, questionBankKey: "pa-wastewater-treatment-part1-general" });
+    expect(independentUSPracticeCourses(pa, "wastewater-treatment").map(course => course.courseKey)).toContain(treatment.courseKey);
+    expect(independentUSPracticeCourses(pa, "water-treatment").map(course => course.courseKey)).not.toContain(treatment.courseKey);
+    expect(usCourseHref(treatment, "practice", "PA")).toContain("country=US&state=PA");
+    expect(usCourseHref(treatment, "practice", "TX")).toBeNull();
     for(const bank of PENNSYLVANIA_BANKS) {
       const course=getCourseByKey(bank.courseKey)!;
       for(const tool of ["practice","mock","flashcards"] as const) {

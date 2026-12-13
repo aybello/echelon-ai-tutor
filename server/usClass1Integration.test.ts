@@ -4,7 +4,8 @@
  * These tests exist to prove the separation claims, not to decorate the build.
  * Each one would fail loudly if a future change let US and Canadian content mix.
  */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as courseRegistry from "../shared/courseRegistry";
 import {
   getAllActiveCourseKeys,
   getAllCourses,
@@ -30,6 +31,8 @@ import { resolveUSStudyContext } from "./usStudyContextServer";
 import { buildTutorSystemPrompt } from "./_core/aiTutorPolicy";
 
 const US_COURSE_KEYS = ["us-class1-water", "us-class1-water-dist"];
+
+afterEach(() => vi.restoreAllMocks());
 
 describe("US courses stay separate from Canadian courses", () => {
   it("registers both US Class I courses in their own exam family", () => {
@@ -121,13 +124,20 @@ describe("US courses stay separate from Canadian courses", () => {
     for (const course of getCoursesForFamily("ontario")) {
       expect(() => courseActivityScope(course.courseKey, { requireActive: true })).not.toThrow();
     }
-    // Any inactive course in the registry must still be refused for study
-    // content while remaining resolvable for learner history.
-    const inactive = getAllCourses().filter(course => !course.isActive);
-    for (const course of inactive) {
-      expect(() => courseActivityScope(course.courseKey, { requireActive: true })).toThrow();
-      expect(courseActivityScope(course.courseKey).course.courseKey).toBe(course.courseKey);
-    }
+    // All real courses may be active. Retire a clone through both public lookup
+    // boundaries rather than mutating the registry's indexed entry references.
+    const original = getCourseByKey("us-class1-water")!;
+    const inactive = { ...original, aliases: [...original.aliases], isActive: false };
+    const realGet = courseRegistry.getCourseByKey;
+    const realResolve = courseRegistry.resolveCourseKey;
+    vi.spyOn(courseRegistry, "getCourseByKey").mockImplementation(key => key === inactive.courseKey ? inactive : realGet(key));
+    vi.spyOn(courseRegistry, "resolveCourseKey").mockImplementation(key => key === inactive.courseKey ? inactive : realResolve(key));
+    expect(getCourseByKey(inactive.courseKey)).toBe(inactive);
+    expect(resolveCourseKey(inactive.courseKey)).toBe(inactive);
+    expect(() => courseActivityScope(inactive.courseKey, { requireActive: true })).toThrow(/Unknown study course/);
+    expect(courseActivityScope(inactive.courseKey)).toEqual({ course: inactive, keys: [inactive.courseKey] });
+    expect(getAllCourses().find(course => course.courseKey === original.courseKey)).toBe(original);
+    expect(original.isActive).toBe(true);
     // An unknown key is refused outright, never silently allowed.
     expect(() => courseActivityScope("not-a-course", { requireActive: true })).toThrow();
   });

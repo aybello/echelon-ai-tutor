@@ -1,6 +1,6 @@
-# Texas Wastewater Treatment Plant Operator, Class B (practice bank; TCEQ blueprint verification pending): 302-question review
+# Texas Wastewater Treatment — Class B-Level Independent Practice: 302-question review
 
-250 original practice questions (175 conceptual, 75 calculations) for Texas wastewater Class B, in US customary units. Category frame from TCEQ need-to-know categories used for Classes C and D; Class B need-to-know pages not yet verified. This is a local content package, not a production import.
+302 original independent practice questions: 227 conceptual and 75 calculations, in US customary units. Class B-level study depth; no official or complete TCEQ exam alignment is claimed. Safety scenarios are recognition-only, not field instructions.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -136,7 +136,7 @@ TCEQ uses the facility's permitted flow and treatment process to determine its c
 
 ### 11: Statutes and Rules (Class B depth) (medium)
 
-Under TCEQ's standard facility-to-license matching system, what is the minimum operator license class for facility categories A, B, C, and D, respectively?
+Under TCEQ's standard facility-to-license matching system, what is the minimum license class for the chief operator at facility categories A, B, C, and D, respectively?
 
 - **A.** Class A, Class B, Class C, Class D
 - **B.** Class A, Class C, Class B, Class D
@@ -145,7 +145,7 @@ Under TCEQ's standard facility-to-license matching system, what is the minimum o
 
 **Answer: A. Class A, Class B, Class C, Class D**
 
-The standard minimum license class matches the facility category: A for A, B for B, C for C, and D for D. A higher class also meets the class requirement.
+Under 30 TAC §30.350(i), the chief operator must hold a license equal to or higher than the facility category. This is not the minimum class for every operator on staff.
 
 ### 12: Statutes and Rules (Class B depth) (medium)
 
@@ -424,14 +424,14 @@ Peak flow and a loaded filter can combine to raise the upstream water surface. T
 
 A plant replaces a dewatering unit that ran daily with one scheduled to run on fewer days each week. Sludge production and feed concentration are unchanged, and storage is adequate between runs. Which basis should the operator use to check the replacement unit's capacity?
 
-- **A.** The dry solids generated between runs and the hours available per run.
+- **A.** Full-cycle dry solids production divided by scheduled dewatering hours.
 - **B.** The dry solids generated each day and the hours in a calendar day.
 - **C.** The dry solids stored at startup and the hours in the longest shutdown.
 - **D.** The dry solids generated each week and the hours the treatment plant operates.
 
-**Answer: A. The dry solids generated between runs and the hours available per run.**
+**Answer: A. Full-cycle dry solids production divided by scheduled dewatering hours.**
 
-The dewatering unit must process the mass that accumulates between runs during its scheduled operating hours. Averaging over hours when the unit is idle understates the required throughput.
+Required throughput is the full scheduling cycle's dry-solids production divided by scheduled dewatering hours. Production during both idle hours and dewatering hours counts toward the load.
 
 ### 34: Design Criteria (Class B depth) (medium)
 
@@ -656,16 +656,16 @@ A pending response does not confirm that the area is clear of gas lines. Follow 
 
 ### 51: Safety (Class B depth) (medium)
 
-A sewer repair trench requires a trench box, and the crew will use a ladder for access. Which setup should the operator approve before anyone enters?
+A sewer repair trench requires a trench box, and the crew will use a ladder for access. Which arrangement illustrates protected ladder access?
 
-- **A.** Secure the access ladder at the pipe location and lower the trench box after workers reach the bottom.
-- **B.** Set the trench box and secure the access ladder just beyond the end of the box.
-- **C.** Lower the trench box to the pipe and have workers use its spreaders as steps into the box.
-- **D.** Set the trench box and secure the access ladder so workers step off inside the box.
+- **A.** The ladder reaches the pipe before the trench box is in place.
+- **B.** The ladder ends in an unprotected section just beyond the box.
+- **C.** The box spreaders serve as steps instead of the access ladder.
+- **D.** A secured ladder provides access directly into and out of the box.
 
-**Answer: D. Set the trench box and secure the access ladder so workers step off inside the box.**
+**Answer: D. A secured ladder provides access directly into and out of the box.**
 
-The trench box must be in place before entry, and the ladder must let workers enter and exit without passing through an unprotected section of trench.
+The access route must not pass through an unprotected section of trench. Recognizing protected access does not replace a competent person's inspection or authorize entry.
 
 ### 52: Safety (Class B depth) (medium)
 
@@ -3191,7 +3191,7 @@ Thirty-minute settled volume times the milligrams per gram conversion divided by
 
 ### 246: Activated Sludge calculations (Class B) (medium)
 
-A plant sends 3,000,000 gpd to two identical secondary clarifiers. A third identical clarifier is on standby. Each clarifier is circular with a 60-ft diameter. What is the surface overflow rate for the clarifiers in service? Use 3.14 for pi.
+Two identical secondary clarifiers have a combined effluent overflow of 3,000,000 gpd. A third identical clarifier is on standby. Each clarifier is circular with a 60-ft diameter. What is the surface overflow rate for the clarifiers in service? Use 3.14 for pi.
 
 - **A.** 354 gpd/sq ft
 - **B.** 133 gpd/sq ft
@@ -3243,7 +3243,7 @@ Aeration solids inventory divided by the sum of waste and final effluent solids 
 
 ### 250: Activated Sludge calculations (Class B) (hard)
 
-A plant has 24,000 lb of solids under aeration and targets a 10-day MCRT. Final effluent carries out 240 lb of solids per day, and the waste sludge contains 9000 mg/L solids. What average waste flow is needed if the inventory stays steady? Use 8.34 for the mass conversion and 1,000,000 gal per MG.
+For its 10-day MCRT target, a plant counts only the 24,000 lb of solids under aeration. Final effluent carries out 240 lb of solids per day, and the waste sludge contains 9000 mg/L solids. What average waste flow is needed if the inventory stays steady? Use 8.34 for the mass conversion and 1,000,000 gal per MG.
 
 - **A.** 28,777 gpd
 - **B.** 35,172 gpd
@@ -3347,7 +3347,7 @@ Multiply length, width, and water depth to find active volume, convert to gallon
 
 ### 258: Process Control calculations (Class B) (medium)
 
-A plant splits 4.48 MGD between two secondary clarifiers. The north clarifier receives 60 percent of the flow and has 160 ft of active effluent weir. The south clarifier has 200 ft of active weir. What is the north clarifier's weir overflow rate?
+Two secondary clarifiers discharge a combined 4.48 MGD over their effluent weirs. The north clarifier accounts for 60 percent of this overflow and has 160 ft of active effluent weir. The south clarifier has 200 ft of active weir. What is the north clarifier's weir overflow rate?
 
 - **A.** 16,800 gpd/ft
 - **B.** 11,200 gpd/ft
@@ -3356,7 +3356,7 @@ A plant splits 4.48 MGD between two secondary clarifiers. The north clarifier re
 
 **Answer: A. 16,800 gpd/ft**
 
-Convert total flow to gallons per day, multiply by the north flow fraction, and divide by the north active weir length. Substitute the stated values: 4.48 × 1000000 × 0.60 ÷ 160 = 16,800 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert combined overflow to gallons per day, multiply by the north overflow fraction, and divide by the north active weir length. Substitute the stated values: 4.48 × 1000000 × 0.60 ÷ 160 = 16,800 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 259: Process Control calculations (Class B) (hard)
 

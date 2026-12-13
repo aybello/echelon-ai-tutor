@@ -13,7 +13,7 @@ export default function USStatePage() {
     <USHero title={`${state.name} operator exam preparation`}>
       <span className="us-badge">{state.code} · Source check: {US_RESEARCH_CHECKED_DATE}</span>
       <p>Choose your certification stream first. We link shared WPI courses only where the standardized exam and class match are confirmed. Other programs need separate preparation.</p>
-      <Link href={`/us/courses?state=${state.code}`} className="us-action">View matched preparation courses</Link>
+      <Link href={`/us/courses?state=${state.code}`} className="us-action">View courses and practice</Link>
     </USHero>
     <main className="us-main">
       <div className="us-notice"><h2>Confirm your exact exam</h2><p>Local grade names may not match WPI class numbers. Your authority sets eligibility, rules, exam dates, passing requirements and calculator policies. A WPI course is not a state-approved licence or a guarantee of complete exam coverage.</p></div>
@@ -24,7 +24,7 @@ export default function USStatePage() {
         const practiceCourses = independentUSPracticeCourses(state, stream.key)
           .filter(course => !courses.some(matched => matched.courseKey === course.courseKey));
         return <section key={stream.key} className="us-card us-program" data-program={stream.key}>
-          <span className={`us-badge us-coverage-${coverage.kind}`} data-coverage={coverage.kind}>{courses.some(course => course.examFamily === "us-state") ? "State-specific preparation available" : usProgramLabel(program)}</span><h2>{stream.label}</h2>
+          <span className={`us-badge us-coverage-${coverage.kind}`} data-coverage={coverage.kind}>{courses.some(course => course.examFamily === "us-state") ? "State-specific preparation available" : courses.length === 0 && practiceCourses.length > 0 ? "Independent practice available" : usProgramLabel(program)}</span><h2>{stream.label}</h2>
           {program.authorityName && <p><strong>Program authority:</strong> {program.authorityName}</p>}
           <p><strong>Local levels:</strong> {program.localLevels || "Not confirmed"}</p>
           <p>{program.note}</p>
@@ -37,7 +37,7 @@ export default function USStatePage() {
               {course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state.code)!} className="us-action us-action-secondary">Flashcards</Link>}
             </div>
             <UsCoursePurchase courseKey={course.courseKey} />
-          </article>)}</div> : <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
+          </article>)}</div> : practiceCourses.length === 0 && <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
           {practiceCourses.length > 0 && <div data-independent-practice>
             <h3>Independent practice</h3>
             <p>Try 15 original questions. Not an official exam blueprint. Course passes include 12 months of access with a one-time payment.</p>

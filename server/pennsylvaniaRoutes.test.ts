@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { appRouter } from "./routers";
 import { getDb } from "./db";
@@ -6,6 +6,8 @@ import { questions } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 import { US_STATE_PRACTICE_BANKS } from "../shared/pennsylvaniaBanks";
 import { getCourseByKey } from "../shared/courseRegistry";
+import * as courseRegistry from "../shared/courseRegistry";
+import { courseActivityScope } from "./courseActivityScope";
 import { resolveUSStudyContext } from "./usStudyContextServer";
 import { issueSubscriptionToken } from "./_core/subscriptionToken";
 vi.mock("./db", async original => ({ ...await original<typeof import("./db")>(), getDb: vi.fn() }));
@@ -19,8 +21,8 @@ vi.mock("./_core/access", async original => {
 vi.mock("./teams/attemptAttribution", () => ({ resolveAttemptAttribution: vi.fn(async () => ({ orgId:null, organizationMemberId:null, flexLicenceId:null })), validateIssuedAttribution: vi.fn() }));
 const owned = new Set<string>();
 const dialect = new MySqlDialect();
-const activeBanks = US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive === true);
-const inactiveBanks = US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive === false);
+// Parameterize the required cohort, not the current flags: held banks must fail.
+const activeBanks = US_STATE_PRACTICE_BANKS;
 const fixtures = US_STATE_PRACTICE_BANKS.flatMap((bank, index) => Array.from({length:bank.count},(_,i)=>({
   id:index*1000+i+1,questionNum:i+1,bankKey:bank.courseKey,module:i%2?'Safety':'Operations',question:`${bank.courseKey} synthetic fixture ${i+1}`,
   options:'["A","B","C","D"]',correctIndex:0,explanation:'Synthetic explanation',steps:null,tip:null,isCalc:'no',difficulty:'easy',topic:'Fixture',cognitiveLevel:'recall',
@@ -39,13 +41,13 @@ beforeEach(()=>{
     };return chain;
   }} as any);
 });
+afterEach(() => vi.restoreAllMocks());
 describe('Independent state practice protected quiz and mock boundaries',()=>{
   it('covers every registered state bank without vacuous access cohorts',()=>{
     expect(US_STATE_PRACTICE_BANKS).toHaveLength(96);
-    expect(activeBanks).toHaveLength(81);
-    expect(inactiveBanks).toHaveLength(15);
+    expect(activeBanks.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(96);
+    expect(activeBanks.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(0);
     expect(US_STATE_PRACTICE_BANKS.every(bank => getCourseByKey(bank.courseKey))).toBe(true);
-    expect(activeBanks.length + inactiveBanks.length).toBe(US_STATE_PRACTICE_BANKS.length);
   });
   it.each(activeBanks)('bounds anonymous $courseKey practice and flashcards to 15, without mock access',async bank=>{
     for(const previewSurface of ['practice','flashcards'] as const){
@@ -75,14 +77,23 @@ describe('Independent state practice protected quiz and mock boundaries',()=>{
     owned.clear();const result=await caller().quiz.getQuestions({bankKey:bank.courseKey,accessToken});expect(result.locked).toBe(true);expect(result.questions).toHaveLength(15);
     await expect(caller().exam.startMock({courseKey:bank.courseKey,accessToken})).rejects.toMatchObject({code:'FORBIDDEN'});
   });
-  it.each(inactiveBanks)('keeps inactive $courseKey closed even with exact ownership or a signed token',async bank=>{
-    const accessToken=await issueSubscriptionToken({email:'learner@example.test',examTypes:[bank.courseKey]});
+  it('keeps a synthetically retired bank closed even with ownership or a signed token, while preserving history',async()=>{
+    const bank = US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === 'de-water-treatment')!;
+    const original = getCourseByKey(bank.courseKey)!;
+    expect(original.isActive).toBe(true);
+    const inactive = { ...original, aliases: [...original.aliases], isActive: false };
+    const realGet = courseRegistry.getCourseByKey;
+    const realResolve = courseRegistry.resolveCourseKey;
+    vi.spyOn(courseRegistry, 'getCourseByKey').mockImplementation(key => key === bank.courseKey ? inactive : realGet(key));
+    vi.spyOn(courseRegistry, 'resolveCourseKey').mockImplementation(key => key === bank.courseKey ? inactive : realResolve(key));
+    expect(courseActivityScope(bank.courseKey)).toMatchObject({ course: inactive, keys: [bank.courseKey] });
+    const accessToken=await issueSubscriptionToken({email:'learner@echelon.test',examTypes:[bank.courseKey]});
     owned.add(bank.courseKey);
     for(const ownership of ['owned','revoked'] as const){
       if(ownership==='revoked') owned.clear();
       for(const identity of [
         {email:null,accessToken:undefined},
-        {email:'learner@example.test',accessToken:undefined},
+        {email:'learner@echelon.test',accessToken:undefined},
         {email:null,accessToken},
       ]){
         for(const previewSurface of ['practice','flashcards'] as const){
@@ -93,6 +104,8 @@ describe('Independent state practice protected quiz and mock boundaries',()=>{
           .rejects.toMatchObject({code:'BAD_REQUEST',message:'Unknown mock exam course.'});
       }
     }
+    expect(original).not.toBe(inactive);
+    expect(courseRegistry.getAllCourses().find(course => course.courseKey === bank.courseKey)).toBe(original);
   });
   it('keeps unknown keys closed and the separate electrician route restriction intact',async()=>{
     await expect(caller().quiz.getQuestions({bankKey:'pa-unknown'})).rejects.toThrow();

@@ -35,7 +35,7 @@ The same pump draws 45 brake horsepower while it delivers 800 gpm against 150 ft
 A storage tank holds 6,000 gal of a chemical solution, and the plant uses 250 gal per day. How many days of supply does the tank hold?|Days = tank volume divided by daily use|6000/250|days|1|2.4,240,250|m
 A chlorine cylinder holds 150 lb of chlorine. Keep a 10% reserve in the cylinder, and the plant draws 6 lb/day. How many days will the usable chlorine last?|Days = usable chlorine (90% of 150 lb) divided by daily draw|150*0.9/6|days|1|25,135,2.5|h
 @Iron and Manganese Control|FLHB|Oxidation, filtration and sequestering of metals
-A well has 1.2 mg/L of iron, and the plant flow is 0.8 MGD. Use 8.34 lb/gal. How many pounds of iron per day must be removed?|Pounds per day = iron in mg/L times flow in MGD times 8.34|1.2*0.8*8.34|lb/day|1|0.96,80,10.0|m
+A well has 1.2 mg/L of iron, and the plant treats 0.8 MGD from this well. Use 8.34 lb/gal. How many pounds of iron enter the plant per day from the well?|Pounds per day = iron in mg/L times flow in MGD times 8.34|1.2*0.8*8.34|lb/day|1|0.96,80,10.0|m
 @Laboratory Sampling, Analysis and Interpretation|FLHB|Sampling, quality control and data review
 A sample reads 0.30 mg/L before spiking. A spike of 0.50 mg/L is added, and the spiked sample then reads 0.78 mg/L. What is the percent recovery of the spike?|Recovery = (spiked result minus original result) divided by spike added, times 100|(0.78-0.30)/0.50*100|%|0|48,156,9.6|h
 @Mathematics|FLHB|Units, flow, dose and ratios
@@ -48,7 +48,7 @@ A plant feeds powdered activated carbon at 12 mg/L while treating 2.0 MGD. Use 8
 @Waste Handling and Disposal|FLHB|Backwash, sludge and residuals management
 Sludge from a clarifier contains 1,200 mg/L of solids and is pumped at 0.6 MGD. Use 8.34 lb/gal. How many pounds of solids per day are sent to sludge handling?|Pounds per day = solids in mg/L times flow in MGD times 8.34|1200*0.6*8.34|lb/day|0|720,600.5,60048|m
 @Water Process|FLHB|Process selection and treatment sequence
-A liquid feed product is 25% active ingredient. The plant needs 40 lb/day of active ingredient. How many pounds per day of product must be fed?|Product = active ingredient divided by its strength as a fraction|40/0.25|lb/day|0|10,1600,400|m
+A liquid feed product is 25% active ingredient by weight. The plant needs 40 lb/day of active ingredient. How many pounds per day of product must be fed?|Product = active ingredient divided by its strength as a fraction|40/0.25|lb/day|0|10,1600,400|m
 A feed pump delivers 0.25 gal/min and runs 16 hours per day. How many gallons of solution does it feed per day?|Gallons per day = gallons per minute times minutes per day|0.25*16*60|gal/day|0|4,15,2400|h
 @Coagulation and Flocculation|FLHB|Coagulant feed and jar test calculations
 A 3.0 L jar receives 15 mL of a stock holding 4 mg of alum per mL. What is the jar dose in mg/L?|Dose in mg/L = mass of alum in mg divided by jar volume in L|15*4/3|mg/L|0|60,5,4|m

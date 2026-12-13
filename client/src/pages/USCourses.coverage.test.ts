@@ -2,9 +2,11 @@ import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getCourseByKey } from "@shared/courseRegistry";
 
 let search = "state=AK&stream=water-treatment";
 
+vi.mock("@/components/LandingNav", () => ({ default: () => null }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
@@ -16,7 +18,10 @@ vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { cou
 
 import USCourses from "./USCourses";
 
-beforeEach(() => vi.stubGlobal("React", React));
+beforeEach(() => {
+  vi.stubGlobal("React", React);
+  vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+});
 afterEach(() => vi.unstubAllGlobals());
 
 function renderCourses(query: string) {
@@ -25,6 +30,16 @@ function renderCourses(query: string) {
 }
 
 describe("U.S. catalogue source-backed coverage notes", () => {
+  it("keeps price-section copy accurate for free cards and empty results", () => {
+    for (const query of ["state=TX&stream=water-distribution", "state=invalid"]) {
+      const html = renderCourses(query);
+      expect(html).toContain('id="course-prices"');
+      expect(html).toContain("Cards offering a course pass show its price and currency.");
+      expect(html).toContain("If no courses are listed, change your state or stream filters.");
+      expect(html).not.toContain("each course card below");
+    }
+  });
+
   it("renders the selected mixed-route note rather than only an aggregate count", () => {
     const html = renderCourses("state=AK&stream=water-treatment");
     expect(html).toContain('data-state-coverage="source-backed"');
@@ -33,11 +48,14 @@ describe("U.S. catalogue source-backed coverage notes", () => {
     expect(html).toContain("Only the listed standardized WPI classes are linked.");
   });
 
-  it("fails closed for a selected state-specific route while retaining its evidence note", () => {
+  it("does not invent a shared exam match while showing available California practice", () => {
     const html = renderCourses("state=CA&stream=water-treatment");
     expect(html).toContain('data-program-coverage="state-specific"');
     expect(html).toContain("Water Treatment · State-specific / no shared course.");
-    expect(html).toContain("No source-backed shared course is available for this state and stream.");
+    if (getCourseByKey("ca-water-treatment-t1")?.isActive) {
+      expect(html).toContain('data-course-key="ca-water-treatment-t1"');
+      expect(html).not.toContain('class="us-empty"');
+    } else expect(html).toContain("No source-backed shared course is available for this state and stream.");
   });
 
   it("shows Texas Class D once as a combined course and never under a treatment-only section for distribution", () => {

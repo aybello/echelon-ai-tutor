@@ -1,6 +1,6 @@
-# Louisiana Water Distribution Class 1-4 (practice): 250-question review
+# Louisiana Water Distribution — independent practice (Class 1–4 topics): 250-question review
 
-250 original practice questions: 175 conceptual and 75 calculations, in US customary units, labelled Class 1 (60), Class 2 (65), Class 3 (65) and Class 4 (60). Topic scope comes from the dossier's objective summary. The LDH Need-to-Know outline itself could not be retrieved on 2026-11-27 (HTTP 403 from the origin), so item-level scope has not been checked against it. This is a local content package, not proof of a production import.
+250 original practice questions: 175 conceptual and 75 calculations. The technical practice groups contain 46 Class 1, 61 Class 2, 66 Class 3 and 57 Class 4 questions. A separate module contains 20 Louisiana certification-rule questions. Technical topics follow the dossier summary; rule questions draw on LAC Title 48, Part V, Chapter 73. The LDH Need-to-Know outline was unavailable on 2026-11-27. Neither item-level nor class-by-class exam alignment has been verified.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -75,12 +75,12 @@ What makes a water supply potable in general terms?
 
 - **A.** Water softened for use in boiler feed and process equipment
 - **B.** Water with a high mineral content, which gives it a stronger taste
-- **C.** Water safe to drink, free of harmful microbes and chemicals
+- **C.** Water that is safe to drink at the contaminant levels present
 - **D.** Water that has passed a visual check at the source and the plant
 
-**Answer: C. Water safe to drink, free of harmful microbes and chemicals**
+**Answer: C. Water that is safe to drink at the contaminant levels present**
 
-Potable water is safe for drinking, which depends on microbial, chemical and physical quality. A visual check alone does not establish it.
+Potability concerns whether the water is safe for human consumption. A trace chemical detection does not by itself establish that water is unsafe, and appearance alone cannot establish that it is safe.
 
 ### 7: Potable water quality concepts (medium)
 
@@ -359,14 +359,14 @@ Free chlorine is the active form that keeps disinfecting and reacting in the net
 
 Chlorine demand is best described as
 
-- **A.** Chlorine used up by reactions before a residual remains
+- **A.** Chlorine consumed by reactions over a specified contact time
 - **B.** Total chlorine stored on site at the plant for emergencies
 - **C.** Flow rate at which chlorine is pumped into the main line
 - **D.** Number of feed pumps needed at a booster station in the zone
 
-**Answer: A. Chlorine used up by reactions before a residual remains**
+**Answer: A. Chlorine consumed by reactions over a specified contact time**
 
-Chlorine demand is the chlorine used up by organic matter, iron, manganese and microbes. A residual remains only after demand is met.
+Demand is the applied chlorine dose minus the total chlorine residual measured after the specified contact time. A residual can be present while further reactions continue.
 
 ### 29: Disinfection and residual chlorination (easy)
 
@@ -769,7 +769,7 @@ Head loss at a meter is a concern because
 
 **Answer: B. It reduces the pressure available to customers downstream**
 
-Meter head loss reduces downstream pressure. It does not change the registered volume or the disinfectant level.
+Meter head loss reduces downstream pressure. If that lowers actual use, an accurate meter records the smaller volume. Head loss is not itself a registration error and does not remove disinfectant.
 
 ### 60: Distribution hydraulics and meter error (medium)
 
@@ -778,11 +778,11 @@ A meter that under-registers water use will most likely cause
 - **A.** A rise in measured water use for the zone
 - **B.** Overbilling of the customer for water that was not used
 - **C.** Higher meter head loss at each customer
-- **D.** Lost revenue and a water-loss figure that looks too high
+- **D.** Lost revenue and increased apparent water loss
 
-**Answer: D. Lost revenue and a water-loss figure that looks too high**
+**Answer: D. Lost revenue and increased apparent water loss**
 
-Under-registration records less volume than passed through the meter. Billed use falls while production stays the same, so the calculated water loss rises and revenue is lost.
+Under-registration leaves some actual consumption out of billed use. The discrepancy counts as apparent loss; it does not establish that additional water leaked.
 
 ### 61: Distribution hydraulics and meter error (medium)
 
@@ -795,7 +795,7 @@ A water main that is undersized for the demand in a zone will most likely produc
 
 **Answer: D. Low pressure during peak demand**
 
-Undersized mains raise velocity and friction loss, so pressure falls at peak demand. The other effects are the opposite of what occurs.
+At a given flow, a smaller bore means higher velocity and greater friction loss, reducing downstream pressure. Pipe size alone does not determine the chlorine residual or the volume registered at each meter.
 
 ### 62: Pump types and components (easy)
 
@@ -890,16 +890,16 @@ Ductile iron is tougher than older gray cast iron and handles impact and load we
 
 ### 69: Construction material tradeoffs (medium)
 
-A disadvantage of cast iron pipe in older distribution systems is that it
+Which disadvantage of an aging, unlined cast iron main directly reduces its flow capacity?
 
-- **A.** Is too heavy to lift by hand in a trench of normal depth
-- **B.** Is hard to connect to a valve
-- **C.** Adds hardness to the water as it ages
-- **D.** Can corrode and form tubercles that reduce flow capacity
+- **A.** Its weight makes sections difficult to lift by hand
+- **B.** It can be difficult to connect to a replacement valve
+- **C.** It adds hardness to the water as it ages
+- **D.** It can corrode and form tubercles that narrow the bore
 
-**Answer: D. Can corrode and form tubercles that reduce flow capacity**
+**Answer: D. It can corrode and form tubercles that narrow the bore**
 
-Cast iron corrodes internally and tubercles narrow the flow path. Its weight and valve compatibility are not the usual problems.
+Internal tubercles narrow the flow path and increase friction. Weight affects handling rather than hydraulic capacity.
 
 ### 70: Construction material tradeoffs (medium)
 
@@ -994,7 +994,7 @@ Insufficient production shows up as falling tank levels and low pressure at peak
 
 ### 77: Storage and production adequacy (hard)
 
-Which design factor most directly sets the storage needed when a system depends on one supply point?
+At a known demand rate, which factor most directly sets the reserve volume needed for an outage at a zone's only supply point?
 
 - **A.** The average daily pumping hours at the single source
 - **B.** The number of pump starts the station makes each day
@@ -1003,11 +1003,11 @@ Which design factor most directly sets the storage needed when a system depends 
 
 **Answer: C. The time needed to repair or restore that supply point**
 
-With one supply point, storage must cover the time needed to restore it after an outage. Pump starts, pumping hours and refill counts do not set the volume needed.
+With no alternate supply, the reserve must cover demand for the duration of the outage. Routine pumping hours matter to equalization storage, a different design question.
 
 ### 78: Storage and production adequacy (medium)
 
-A utility is sizing its supply for a zone's peak week. Which demand figure should set the source capacity?
+A zone's storage covers hourly peaks, but its source must supply each day's full demand volume. Which demand figure sets the required daily source production capacity for the zone's peak week?
 
 - **A.** The number of connections in the district
 - **B.** The daily count of valve operations
@@ -1016,7 +1016,7 @@ A utility is sizing its supply for a zone's peak week. Which demand figure shoul
 
 **Answer: D. Maximum-day demand**
 
-Source capacity is usually planned against maximum-day demand, which sets the largest load the source must meet. Bills, connection counts and valve counts do not set it.
+Storage covers peaks within the day, but the source must deliver the full volume used on the highest-demand day.
 
 ### 79: Storage and production adequacy (hard)
 
@@ -1233,22 +1233,22 @@ Non-revenue water is best described as
 - **A.** Water that is held in the storage tank for emergencies and for future fire flow needs
 - **B.** Water used for the plant's own process needs
 - **C.** Water that is billed but not produced at the plant
-- **D.** Water that is produced but not billed, through leaks, unmetered use or meter error
+- **D.** System input volume minus billed authorized consumption for the same period
 
-**Answer: D. Water that is produced but not billed, through leaks, unmetered use or meter error**
+**Answer: D. System input volume minus billed authorized consumption for the same period**
 
-Non-revenue water covers losses from leaks, unmetered use and meter error. It is water put into the system that generates no bill.
+Non-revenue water includes unbilled authorized consumption, apparent losses and real losses. Whether a use is metered does not by itself determine whether it is billed.
 
 ### 96: Water-loss control and flow measurement (easy)
 
 A water balance is used to
 
 - **A.** Estimate the leakage rate of each service line in the zone during the night
-- **B.** Compare water produced with water billed and authorized use to find losses
+- **B.** Compare system input with billed and unbilled authorized use to quantify losses
 - **C.** Compare the production of each well with its pumping hours and electric bill
 - **D.** Set the production target for the next quarter
 
-**Answer: B. Compare water produced with water billed and authorized use to find losses**
+**Answer: B. Compare system input with billed and unbilled authorized use to quantify losses**
 
 A water balance accounts for water entering the system and where it goes, which exposes losses. It is not a per-line leakage or production-target tool.
 
@@ -1488,7 +1488,7 @@ Removing deposits reopens part of the pipe cross section. A liner typically make
 
 ### 115: Pump curves and main carrying-capacity loss (hard)
 
-At the same pressure, a main delivers less flow than it did years ago, with demand unchanged. The best first explanation is
+In flow tests years apart on the same unbranched main, the end-to-end head difference and valve positions are unchanged, but the main now carries less flow. Which change best explains the result?
 
 - **A.** Reduced internal flow area from buildup or corrosion
 - **B.** A higher tank level at the plant
@@ -1497,7 +1497,7 @@ At the same pressure, a main delivers less flow than it did years ago, with dema
 
 **Answer: A. Reduced internal flow area from buildup or corrosion**
 
-Less flow at the same pressure points to a rougher or narrower pipe interior from buildup or corrosion. Pump wear, fixture changes and tank level do not explain a main's loss of capacity at the same pressure.
+Less flow at the same driving head indicates greater hydraulic resistance. Buildup or corrosion can narrow the bore or make the pipe wall rougher.
 
 ### 116: Pump performance testing and curve interpretation (easy)
 
@@ -1592,7 +1592,7 @@ Repeat tests show whether a difference is consistent or is random variation. Nam
 
 ### 123: Pump replacement economics (medium)
 
-A life-cycle cost comparison for a pump considers
+Which list best covers the main factors in a life-cycle cost comparison of pumps providing the same service?
 
 - **A.** The number of customers the pump station serves each day
 - **B.** The pump's paint finish and warranty period
@@ -1601,7 +1601,7 @@ A life-cycle cost comparison for a pump considers
 
 **Answer: D. Purchase price, energy use, maintenance and expected service life**
 
-Life-cycle cost adds up purchase, energy, maintenance and life to compare options. Price alone, paint and customer counts leave out the main costs.
+The comparison accounts for purchase and operating costs over the service life. Finish and warranty can affect individual costs but do not cover the main cost categories.
 
 ### 124: Pump replacement economics (medium)
 
@@ -1618,7 +1618,7 @@ Pumps often run for long hours, so their electricity use accumulates over the li
 
 ### 125: Pump replacement economics (medium)
 
-For a more efficient pump, what is the simple payback period in years?
+Two pumps differ only in purchase price and annual energy cost. How is simple payback in years calculated for the higher-priced pump if its annual energy savings are constant?
 
 - **A.** Yearly energy savings divided by the pump's rated flow
 - **B.** Extra purchase cost divided by the yearly energy savings
@@ -1627,7 +1627,7 @@ For a more efficient pump, what is the simple payback period in years?
 
 **Answer: B. Extra purchase cost divided by the yearly energy savings**
 
-Simple payback is the added upfront cost divided by yearly savings, giving the years to recover it. The other ratios do not measure recovery of cost.
+Simple payback divides the additional upfront cost by net annual savings. Here the only operating cost difference is energy.
 
 ### 126: Pump replacement economics (hard)
 
@@ -1657,7 +1657,7 @@ Replacement decisions weigh condition, performance and repair history together. 
 
 ### 128: Pump replacement economics (medium)
 
-When comparing a rebuild with a new pump, the operator should consider
+When comparing a rebuild with a new pump, which information describes the service benefit the rebuild would provide?
 
 - **A.** The remaining life after rebuild and the performance it restores
 - **B.** The rebuild shop's hourly rate compared with the crew's own rate
@@ -1666,7 +1666,7 @@ When comparing a rebuild with a new pump, the operator should consider
 
 **Answer: A. The remaining life after rebuild and the performance it restores**
 
-A rebuild is compared with new equipment on remaining life, performance and cost. Shop rates and catalog counts matter less than life and performance.
+Restored performance and remaining life describe the service obtained. Labor rates help estimate what that service will cost.
 
 ### 129: Pump replacement economics (hard)
 
@@ -1770,7 +1770,7 @@ A meter shop's main function is to
 
 **Answer: A. Test, repair and calibrate customer meters so that they register accurately**
 
-A meter shop tests, repairs and calibrates meters to keep registration accurate. Service lines, bench valves and backflow testing belong to other groups.
+A meter shop's main function is accurate meter registration through testing, repair and calibration. Other assignments, including upkeep of its test bench, vary by utility.
 
 ### 137: Meter-shop functions (medium)
 
@@ -1891,7 +1891,7 @@ Near-miss reports show hazards that have not yet caused harm, which lets the pro
 
 ### 146: Safety program planning (medium)
 
-Which element belongs in a planned safety program for a distribution department?
+Which element of a distribution department's safety program establishes accountability and ensures the program itself is reassessed?
 
 - **A.** A rule that each crew has its own safety officer regardless of size
 - **B.** A rule that protective equipment is needed on the largest jobs
@@ -1900,7 +1900,7 @@ Which element belongs in a planned safety program for a distribution department?
 
 **Answer: C. Clear responsibilities and a schedule for reviewing the program**
 
-A program needs assigned responsibilities and periodic review. Equipment rules that depend on job size, one safety officer per crew, and unannounced changes are not sound planning.
+Assigned responsibilities establish accountability, and scheduled review keeps the program current. Assigning safety officers to crews can be a staffing choice but does not establish a program review schedule.
 
 ### 147: Safety program planning (hard)
 
@@ -1956,16 +1956,16 @@ Annual reports inform customers about their water and the system. They do not se
 
 ### 151: Public relations and customer communication (hard)
 
-A customer asks why the water looks cloudy after a main break. The best answer explains that
+Which statement accurately explains the possible cause of cloudiness after a main break and what appearance can establish about drinking-water safety?
 
-- **A.** The water has been changed to a different source for good after the main break
-- **B.** The meter at the customer's house has failed
-- **C.** The utility is raising the pressure to test the pipe
-- **D.** Air and sediment stirred up during the repair usually clear with flushing
+- **A.** A clear sample proves that contamination did not enter through the break
+- **B.** A normal meter reading confirms the water is safe despite the cloudiness
+- **C.** Cloudiness proves the source was permanently changed after the main break
+- **D.** Air or sediment may cause cloudiness; appearance does not establish safety
 
-**Answer: D. Air and sediment stirred up during the repair usually clear with flushing**
+**Answer: D. Air or sediment may cause cloudiness; appearance does not establish safety**
 
-Repairs can stir air and sediment that cause temporary cloudiness, and flushing typically clears it. Source changes and pressure tests are not the usual cause.
+Air and disturbed sediment can cause cloudiness after a repair, but appearance cannot establish potability. Customer communication should reflect verified system information and applicable utility or health-authority advisories, not an assurance based on color or clarity.
 
 ### 152: Public relations and customer communication (medium)
 
@@ -2268,7 +2268,7 @@ Under §7337, the committee may grant reciprocity without a Louisiana exam when 
 
 ### 175: Renewal, training approval and reciprocity (hard)
 
-An operator is renewing water distribution, water production, and water treatment certificates. The operator has 18 approved contact hours from the current two-year period, 6 hours from a workshop approved last year but not this year, and 6 approved hours from the previous certification period. How many more approved contact hours are needed during the current period?
+An operator renews water distribution, production and treatment certificates. This two-year period includes 18 approved hours and a 6-hour workshop attended this year. This offering was unapproved; last year's offering was approved. Six other approved hours were earned in the preceding period. How many more approved hours are needed now?
 
 - **A.** 8 contact hours
 - **B.** 12 contact hours
@@ -2277,7 +2277,7 @@ An operator is renewing water distribution, water production, and water treatmen
 
 **Answer: C. 6 contact hours**
 
-Under §7327.A, three water certificates require 24 contact hours because 8 hours per certificate exceeds the 16-hour minimum. The prior-period hours are outside the renewal window, and §7329.A.3 requires separate approval for each workshop offering, so 18 hours count.
+Under §7327.A, three water certificates require 24 hours, the greater of 16 and 3 × 8. The earlier period's hours do not count, and approval does not carry over to this year's offering under §7329.A.3. That leaves 24 minus 18, or 6 hours.
 
 ### 176: Unit conversions and area (medium)
 
@@ -2502,7 +2502,7 @@ Volume equals length times width times depth, times 7.48 gal/ft³. Substitute th
 
 ### 193: Flow, volume and velocity (medium)
 
-How many gallons are held in 1,000 ft of 8-inch pipe running full? Use volume = 0.785 × D² × L with D in feet and L in feet, and 1 ft³ = 7.48 gal.
+How many gallons are held in 1,000 ft of full pipe with an 8-inch inside diameter? Use volume = 0.785 × D² × L with D in feet and L in feet, and 1 ft³ = 7.48 gal.
 
 - **A.** 2,610 gal
 - **B.** 349 gal
@@ -2515,7 +2515,7 @@ Volume equals area in ft² times length in ft, times 7.48 gal/ft³. Substitute t
 
 ### 194: Flow, volume and velocity (medium)
 
-A pump fills a 5,000-gallon tank in 25 minutes. What is the average flow in gallons per minute?
+A pump delivers 5,000 gallons to a tank in 25 minutes. What is its average flow in gallons per minute?
 
 - **A.** 125,000 gpm
 - **B.** 27 gpm
@@ -2524,11 +2524,11 @@ A pump fills a 5,000-gallon tank in 25 minutes. What is the average flow in gall
 
 **Answer: C. 200 gpm**
 
-Flow equals volume divided by time. Substitute the stated values: 5000 ÷ 25 = 200 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Average flow equals volume delivered divided by elapsed time. Substitute the stated values: 5000 ÷ 25 = 200 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 195: Tank capacity and detention time (medium)
 
-A 150,000-gallon basin receives a steady 1.2 MGD. How long is the detention time, in hours, to one decimal place? (1 MGD = 1,000,000 gal/day.)
+A basin holds a constant operating volume of 150,000 gallons of water with a steady throughflow of 1.2 MGD. What is the nominal detention time, in hours, to one decimal place? (1 MGD = 1,000,000 gal/day.)
 
 - **A.** 180.0 h
 - **B.** 5,208.3 h
@@ -2537,7 +2537,7 @@ A 150,000-gallon basin receives a steady 1.2 MGD. How long is the detention time
 
 **Answer: D. 3.0 h**
 
-Detention time equals volume divided by flow, with flow converted to gallons per hour. Substitute the stated values: 150000 ÷ 1200000 × 24 = 3.0 h. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Nominal detention time equals operating water volume divided by throughflow, with flow converted to gallons per hour. Substitute the stated values: 150000 ÷ 1200000 × 24 = 3.0 h. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 196: Tank capacity and detention time (medium)
 
@@ -2580,7 +2580,7 @@ Volume added equals area times rise, times 7.48; divide by 120 minutes. Substitu
 
 ### 199: Tank capacity and detention time (medium)
 
-A 500,000-gallon tank is supplied at an average of 0.25 MGD. How many days does one full turnover take?
+A tank maintains an operating water volume of 500,000 gallons with equal average inflow and outflow of 0.25 MGD. What is the nominal turnover time in days, meaning the time for one tank volume to pass through?
 
 - **A.** 125,000.0 days
 - **B.** 2.0 days
@@ -2589,7 +2589,7 @@ A 500,000-gallon tank is supplied at an average of 0.25 MGD. How many days does 
 
 **Answer: B. 2.0 days**
 
-Days equal tank volume divided by daily supply. Substitute the stated values: 500000 ÷ 250000 = 2.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Nominal turnover time equals operating water volume divided by average daily throughflow. Substitute the stated values: 500000 ÷ 250000 = 2.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 200: Tank capacity and detention time (medium)
 
@@ -2658,7 +2658,7 @@ Loss equals the loss per 1,000 ft times the length in thousands of feet. Substit
 
 ### 205: Pressure, head and friction loss (medium)
 
-A pump lifts water 45 ft from a well to a tank, and friction loss in the discharge line is 12 ft. What is the total dynamic head, in feet?
+A pump moves water from a well to a tank whose water surface is 45 ft above the pumping water level in the well. Both surfaces are at atmospheric pressure with negligible velocity. All pipe and fitting losses total 12 ft. What total dynamic head is required, in feet?
 
 - **A.** 73 ft
 - **B.** 33 ft
@@ -2667,7 +2667,7 @@ A pump lifts water 45 ft from a well to a tank, and friction loss in the dischar
 
 **Answer: C. 57 ft**
 
-Total dynamic head equals static lift plus friction loss. Substitute the stated values: 45+12 = 57 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+With equal surface pressures and negligible surface velocities, add total head loss to the elevation rise. Substitute the stated values: 45+12 = 57 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 206: Chemical dosage (medium)
 
@@ -2706,7 +2706,7 @@ A feed of 45 lb/day is delivered to a 0.9 MGD flow. Use dose (lb/day) = MGD × m
 
 **Answer: A. 6.0 mg/L**
 
-Dose in mg/L equals feed in lb/day divided by MGD times 8.34. Substitute the stated values: 45 ÷ (0.9 × 8.34) = 6.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Dose in mg/L equals feed in lb/day divided by the product of flow in MGD and 8.34. Substitute the stated values: 45 ÷ (0.9 × 8.34) = 6.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 209: Chemical dosage (hard)
 
@@ -2749,7 +2749,7 @@ Water horsepower equals gpm times feet of head divided by 3,960. Substitute the 
 
 ### 212: Pump capacity and water horsepower (hard)
 
-The same pump (800 gpm, 150 ft) has an overall efficiency of 74%. Brake horsepower equals water horsepower divided by efficiency. What is the brake horsepower, to one decimal place?
+A pump delivers 800 gpm at 150 ft of total head. Its shaft-to-water efficiency is 74%. Use water horsepower = gpm × ft ÷ 3,960. What brake horsepower is required at the pump shaft, to one decimal place?
 
 - **A.** 30.3 bhp
 - **B.** 22.4 bhp
@@ -2758,11 +2758,11 @@ The same pump (800 gpm, 150 ft) has an overall efficiency of 74%. Brake horsepow
 
 **Answer: D. 41.0 bhp**
 
-Brake horsepower equals water horsepower divided by efficiency as a decimal. Substitute the stated values: 800 × 150 ÷ 3960 ÷ 0.74 = 41.0 bhp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Brake horsepower equals water horsepower divided by shaft-to-water efficiency as a decimal. Substitute the stated values: 800 × 150 ÷ 3960 ÷ 0.74 = 41.0 bhp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 213: Pump capacity and water horsepower (medium)
 
-A pump fills a 12,000-gallon tank in 16 minutes. What is its capacity in gallons per minute?
+A pump is the only inflow to an initially empty 12,000-gallon tank. It fills the tank in 16 minutes with no withdrawal. What average rate did it deliver in gallons per minute?
 
 - **A.** 192,000 gpm
 - **B.** 750 gpm
@@ -2771,7 +2771,7 @@ A pump fills a 12,000-gallon tank in 16 minutes. What is its capacity in gallons
 
 **Answer: B. 750 gpm**
 
-Capacity equals volume divided by time. Substitute the stated values: 12000 ÷ 16 = 750 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Average delivery rate equals volume pumped divided by elapsed time. Substitute the stated values: 12000 ÷ 16 = 750 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 214: Pump capacity and water horsepower (medium)
 
@@ -2814,7 +2814,7 @@ Input kW equals output hp times 0.746, divided by efficiency. Substitute the sta
 
 ### 217: Pump capacity and water horsepower (medium)
 
-A pump station has three pumps rated 500 gpm each, and one is out of service. The other two run at rated flow. What total is delivered in MGD, to two decimal places? (1 MGD = 694.4 gpm.)
+Three 500-gpm pumps discharge in parallel to a common header. One is out of service, and each of the other two delivers its rated flow. What total is delivered in MGD, to two decimal places? (1 MGD = 694.4 gpm.)
 
 - **A.** 1.44 MGD
 - **B.** 1.00 MGD
@@ -2823,7 +2823,7 @@ A pump station has three pumps rated 500 gpm each, and one is out of service. Th
 
 **Answer: A. 1.44 MGD**
 
-Total gpm of the running pumps divided by 694.4 gpm per MGD. Substitute the stated values: 1000 ÷ 694.4 = 1.44 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Add the two parallel flow rates and divide by 694.4 gpm per MGD. Substitute the stated values: 1000 ÷ 694.4 = 1.44 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 218: Pump capacity and water horsepower (hard)
 
@@ -3165,7 +3165,7 @@ Slope equals total loss divided by length in thousands of feet. Substitute the s
 
 ### 244: Complex friction loss (hard)
 
-The pressure at a pump is 85 psi, and friction through the discharge pipe is 14.5 ft of head. The far end is at the same elevation as the pump and velocity heads are equal. Use 1 psi = 2.31 ft of water. What pressure remains at the far end, in psi, to one decimal place?
+The pump discharge pressure is 85 psi. Total head loss from the discharge gauge to the far end of the pipe is 14.5 ft. The two points are at the same elevation and have equal velocity heads. Use 1 psi = 2.31 ft of water. What pressure remains at the far end, in psi, to one decimal place?
 
 - **A.** 51.5 psi
 - **B.** 70.5 psi
@@ -3178,7 +3178,7 @@ Pressure drop in psi equals head loss divided by 2.31. Substitute the stated val
 
 ### 245: Complex friction loss (medium)
 
-A system has 65 ft of static head, 9.7 ft of friction loss and 1.1 ft of velocity head. What is the total head, in feet, to one decimal place?
+A delivery point is 65 ft above its supply point. Pressure heads at the two points are equal, the delivery velocity head exceeds the supply velocity head by 1.1 ft, and total head loss is 9.7 ft. What head must the pump supply, in feet, to one decimal place?
 
 - **A.** 631.6 ft
 - **B.** 73.8 ft
@@ -3187,7 +3187,7 @@ A system has 65 ft of static head, 9.7 ft of friction loss and 1.1 ft of velocit
 
 **Answer: D. 75.8 ft**
 
-Total head equals static head plus friction loss plus velocity head. Substitute the stated values: 65+9.7+1.1 = 75.8 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Required pump head equals elevation rise plus total head loss plus the increase in velocity head. Substitute the stated values: 65+9.7+1.1 = 75.8 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 246: Pump performance from test data (hard)
 

@@ -1,20 +1,20 @@
 {
-  "version": "2026-12-06-v1",
+  "version": "2026-12-12-independent-practice-v2",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "tx-water-c",
   "state": "TX",
   "stream": "water-treatment-and-distribution",
-  "label": "Texas Public Water System Operator, Class C (practice bank; TCEQ blueprint verification pending)",
+  "label": "Texas Water Operator General Practice — Class C-Level Topics",
   "numberRange": {
     "start": 1,
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the Texas Class C public water system operator exam, built on the eight-module frame of the Texas Class D water package at Class C depth, with the 30 TAC Chapter 30 licensing framework and federal Safe Drinking Water Act concepts. Not an official TCEQ exam, blueprint or answer key. TCEQ Class C need-to-know pages were unavailable during the December 2026 TCEQ outage, so coverage and weights need verification.",
+  "purpose": "Original independent general practice covering groundwater, surface-water treatment, distribution, disinfection, water utility mathematics, and selected Texas licensing and federal drinking-water concepts. Class C-level is a study-depth descriptor, not a separate combined Texas license or exam. Not an official exam, answer key, or claim of complete exam alignment.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "6db50de3e10657228ee9b93f857b9e5faa77093d36654c3e9cd89b8306fbb9fd",
+  "sha256": "c159cd9630ef871ac7ebac72622931adf7f7aac62c47adf47e923cb4b2da0b57",
   "modules": {
     "Rules, licensing and records": 25,
     "Safety and operator responsibilities": 25,
@@ -58,7 +58,7 @@
     "answerCues": {
       "conceptualCount": 175,
       "longestRate": 0.1657142857142857,
-      "shortestRate": 0.2742857142857143,
+      "shortestRate": 0.28,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

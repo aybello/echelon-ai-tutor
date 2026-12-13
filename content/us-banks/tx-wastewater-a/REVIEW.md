@@ -1,6 +1,6 @@
-# Texas Wastewater Treatment Plant Operator, Class A (practice bank; TCEQ blueprint verification pending): 302-question review
+# Texas Wastewater Treatment — Class A-Level Independent Practice: 302-question review
 
-250 original practice questions (175 conceptual, 75 calculations) for Texas wastewater Class A, in US customary units. Category frame from TCEQ need-to-know categories used for Classes C and D; Class A need-to-know pages not yet verified. This is a local content package, not a production import.
+302 original independent practice questions: 227 conceptual and 75 calculations in US customary units. Selected advanced wastewater-treatment topics, not an official or complete exam simulation. Safety content is recognition-only; hypothetical calculation inputs are not operating setpoints or regulatory limits.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -84,16 +84,16 @@ A master's degree in microbiology may substitute for experience at Class A, subj
 
 ### 7: Statutes and Rules (Class A depth) (medium)
 
-A utility employee with extensive distribution experience and some surface water experience is applying for an initial Class B surface water license. What experience check should the utility manager make under the public water system rule?
+A utility employee with both collection and treatment experience is applying for an initial Class A wastewater treatment license. What experience check should the utility manager make under the wastewater licensing rule?
 
-- **A.** At least half of the applicant's experience is in surface water
-- **B.** At least half of the applicant's experience is in water distribution
-- **C.** At least half of the applicant's experience is in domestic wastewater
-- **D.** At least half of the applicant's experience is in groundwater
+- **A.** At least half of the required experience is in domestic wastewater treatment operation or maintenance
+- **B.** At least half of the required experience is in wastewater collection system operation or maintenance
+- **C.** At least half of the required experience is in industrial wastewater treatment operation or maintenance
+- **D.** At least half of the required experience is in public water distribution system operation or maintenance
 
-**Answer: A. At least half of the applicant's experience is in surface water**
+**Answer: A. At least half of the required experience is in domestic wastewater treatment operation or maintenance**
 
-For an initial Class B public water system license, at least half of the experience must be in the specific field for which the applicant seeks licensure.
+Under 30 TAC §30.340, at least half of the required experience for a wastewater treatment license must be in domestic wastewater treatment operation or maintenance.
 
 ### 8: Statutes and Rules (Class A depth) (medium)
 
@@ -110,16 +110,16 @@ Federal secondary treatment benchmarks do not replace the facility's TPDES permi
 
 ### 9: Statutes and Rules (Class A depth) (hard)
 
-A treatment license applicant documents 18 months of domestic wastewater treatment maintenance and four years of collection-system work. With no other experience or substitution claimed, how does this mix fare under the domestic treatment share requirement?
+A treatment license applicant needs four years of qualifying experience and documents 18 months of domestic wastewater treatment maintenance and four years of collection-system work. With no other experience or substitution claimed, how does this mix fare under the domestic treatment share requirement?
 
 - **A.** It falls short because domestic maintenance receives the related experience rate
-- **B.** It falls short because credited collection time exceeds domestic treatment time
+- **B.** It falls short because two years of domestic treatment experience are required
 - **C.** It qualifies because credited collection time counts toward the domestic treatment share
 - **D.** It qualifies because domestic treatment time receives twice the credit rate
 
-**Answer: B. It falls short because credited collection time exceeds domestic treatment time**
+**Answer: B. It falls short because two years of domestic treatment experience are required**
 
-The four collection years yield two years of credit, which is more than the 18 months of domestic treatment maintenance. Domestic treatment therefore makes up less than half of the credited experience.
+Half of the four required years is 24 months. The four collection years yield up to two years of related credit but do not supply the missing six months of domestic treatment experience.
 
 ### 10: Statutes and Rules (Class A depth) (hard)
 
@@ -2684,7 +2684,7 @@ An agronomic rate depends on site-specific nutrient needs and credits from prior
 
 ### 207: Biosolids Disposal (Class A depth) (medium)
 
-A complete set of valid records confirms that a batch meets the applicable pathogen reduction requirement. The plant lacks the records needed to establish vector attraction reduction for its planned land application method. What is the right release decision?
+A complete set of valid records confirms that a batch meets the applicable pathogen reduction requirement. The land application plan requires the plant to document treatment-based vector attraction reduction before shipment, but the plant lacks those records. What is the right release decision?
 
 - **A.** Release the batch after receiving the applicator's planned dates and field locations.
 - **B.** Hold the batch until an additional pathogen sample confirms the original results.
@@ -2745,7 +2745,7 @@ A plant is screening thickening methods for readily settling primary sludge and 
 
 **Answer: B. Gravity suits the primary sludge; flotation can lift the activated sludge; mechanical thickening can save space.**
 
-Gravity thickening depends on settling, whereas dissolved air flotation uses bubbles to lift solids that settle poorly. Mechanical thickeners concentrate solids on a screen or belt and typically occupy less space than gravity tanks.
+Gravity thickening depends on settling, whereas dissolved air flotation uses bubbles to lift solids that settle poorly. Rotary drum and belt thickeners drain water through a screen or porous belt and typically occupy less space than gravity tanks.
 
 ### 212: Biosolids Disposal (Class A depth) (medium)
 

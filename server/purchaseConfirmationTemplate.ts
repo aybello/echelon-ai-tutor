@@ -1,3 +1,4 @@
+import { courseEmailOrigin } from "../shared/sitePolicy";
 import { renderEchelonEmail } from "./emailDesign";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isInteractiveCourseEligible } from "../shared/interactiveEligibility";
@@ -17,7 +18,6 @@ export interface RenderedPurchaseConfirmation {
 }
 
 const SITE_URL = "https://echeloninstitute.ca";
-const ACCOUNT_URL = `${SITE_URL}/account`;
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 const headingFont = "Manrope,Arial,sans-serif";
 const bodyFont = "'Source Sans 3',Arial,sans-serif";
@@ -34,9 +34,9 @@ function escapeHtml(value: string): string {
 }
 
 /** Deliberately reject queries, fragments, escapes, traversal and URL authorities. */
-function internalUrl(path: string): string | undefined {
+function internalUrl(path: string, origin = SITE_URL): string | undefined {
   if (!/^\/[a-z0-9]+(?:[/-][a-z0-9]+)*$/.test(path)) return undefined;
-  return `${SITE_URL}${path}`;
+  return `${origin}${path}`;
 }
 
 /** Rendering has no transport, environment, database, clock or network dependency. */
@@ -47,11 +47,13 @@ export function renderPurchaseConfirmationEmail(
   const resolved = resolveCourseKey(payload.productKey)
     ?? getAllCourses().find(course => course.productKey === payload.productKey);
   const course = resolved?.isActive ? resolved : undefined;
+  const origin = courseEmailOrigin(resolved?.examFamily);
+  const ACCOUNT_URL = `${origin}/account`;
   const links: StudyLink[] = [];
   const features: string[] = [];
   let games: StudyLink | undefined;
   const addLink = (label: string, path: string | null) => {
-    const url = path ? internalUrl(path) : undefined;
+    const url = path ? internalUrl(path, origin) : undefined;
     if (url) links.push({ label, url });
   };
 
@@ -61,7 +63,7 @@ export function renderPurchaseConfirmationEmail(
     addLink("Timed mock exam", course.mockExamPath);
     addLink("Course flashcards", course.flashcardPath);
     // Same notes deep link as client/src/lib/courseNavigation.ts course tools.
-    const quizUrl = internalUrl(course.quizPath);
+    const quizUrl = internalUrl(course.quizPath, origin);
     if (quizUrl) links.push({ label: "Course study notes", url: `${quizUrl}?panel=notes` });
     addLink("Formula sheet", course.formulaPath);
     features.push(
@@ -72,7 +74,7 @@ export function renderPurchaseConfirmationEmail(
     if (course.flashcardPath) features.push("Course flashcards for review.");
     if (course.formulaPath) features.push("A course formula sheet.");
     if (isInteractiveCourseEligible(course.courseKey)) {
-      const url = internalUrl(`/courses/${course.courseKey}/interactive`);
+      const url = internalUrl(`/courses/${course.courseKey}/interactive`, origin);
       if (url) games = { label: "Also available: free interactive practice games", url };
     }
   } else {

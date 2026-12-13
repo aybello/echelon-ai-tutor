@@ -1,0 +1,652 @@
+{
+  "routes": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/quiz"
+    },
+    {
+      "path": "/oit"
+    },
+    {
+      "path": "/interactive-learning"
+    },
+    {
+      "path": "/guides"
+    },
+    {
+      "path": "/process"
+    },
+    {
+      "path": "/wastewater"
+    },
+    {
+      "path": "/career"
+    },
+    {
+      "path": "/pumping"
+    },
+    {
+      "path": "/instrumentation"
+    },
+    {
+      "path": "/mock-exam"
+    },
+    {
+      "path": "/chem-calc"
+    },
+    {
+      "path": "/math-practice"
+    },
+    {
+      "path": "/lab"
+    },
+    {
+      "path": "/equipment-lab"
+    },
+    {
+      "path": "/equipment-lab/:slug"
+    },
+    {
+      "path": "/command"
+    },
+    {
+      "path": "/formulas"
+    },
+    {
+      "path": "/about"
+    },
+    {
+      "path": "/partnerships"
+    },
+    {
+      "path": "/class1"
+    },
+    {
+      "path": "/class1-mock"
+    },
+    {
+      "path": "/wqa"
+    },
+    {
+      "path": "/wqa-mock"
+    },
+    {
+      "path": "/oit-mock"
+    },
+    {
+      "path": "/oit-ww"
+    },
+    {
+      "path": "/oit-ww-mock"
+    },
+    {
+      "path": "/class1-water"
+    },
+    {
+      "path": "/class1-water-mock"
+    },
+    {
+      "path": "/class2-water"
+    },
+    {
+      "path": "/class2-water-mock"
+    },
+    {
+      "path": "/class1-ww"
+    },
+    {
+      "path": "/class1-ww-mock"
+    },
+    {
+      "path": "/class2-ww"
+    },
+    {
+      "path": "/class2-ww-mock"
+    },
+    {
+      "path": "/formulas-water1"
+    },
+    {
+      "path": "/formulas-water2"
+    },
+    {
+      "path": "/formulas-ww1"
+    },
+    {
+      "path": "/formulas-ww2"
+    },
+    {
+      "path": "/class3-water"
+    },
+    {
+      "path": "/class3-water-mock"
+    },
+    {
+      "path": "/formulas-water3"
+    },
+    {
+      "path": "/class4-water"
+    },
+    {
+      "path": "/class4-water-mock"
+    },
+    {
+      "path": "/formulas-water4"
+    },
+    {
+      "path": "/class3-ww"
+    },
+    {
+      "path": "/class3-ww-mock"
+    },
+    {
+      "path": "/formulas-ww3"
+    },
+    {
+      "path": "/class4-ww"
+    },
+    {
+      "path": "/class4-ww-mock"
+    },
+    {
+      "path": "/formulas-ww4"
+    },
+    {
+      "path": "/wpi-class1-water"
+    },
+    {
+      "path": "/wpi-class1-water-mock"
+    },
+    {
+      "path": "/us/practice/:courseKey"
+    },
+    {
+      "path": "/us/mock/:courseKey"
+    },
+    {
+      "path": "/us/flashcards/:courseKey"
+    },
+    {
+      "path": "/us/games/:courseKey"
+    },
+    {
+      "path": "/us/formula/:courseKey"
+    },
+    {
+      "path": "/us-class1-water"
+    },
+    {
+      "path": "/us-class1-water-mock"
+    },
+    {
+      "path": "/us-class1-water-flashcards"
+    },
+    {
+      "path": "/us-class1-water-dist"
+    },
+    {
+      "path": "/us-class1-water-dist-mock"
+    },
+    {
+      "path": "/us-class1-water-dist-flashcards"
+    },
+    {
+      "path": "/us-texas-class-d-water"
+    },
+    {
+      "path": "/us-texas-class-d-water-mock"
+    },
+    {
+      "path": "/us-texas-class-d-water-flashcards"
+    },
+    {
+      "path": "/formulas-us-texas-class-d-water"
+    },
+    {
+      "path": "/formulas-wpi-class1"
+    },
+    {
+      "path": "/formulas-us-class1"
+    },
+    {
+      "path": "/wpi-class2-water"
+    },
+    {
+      "path": "/wpi-class2-water-mock"
+    },
+    {
+      "path": "/wpi"
+    },
+    {
+      "path": "/formulas-wpi-class2"
+    },
+    {
+      "path": "/wpi-class3-water"
+    },
+    {
+      "path": "/wpi-class3-water-mock"
+    },
+    {
+      "path": "/formulas-wpi-class3"
+    },
+    {
+      "path": "/wpi-class4-water"
+    },
+    {
+      "path": "/wpi-class4-water-mock"
+    },
+    {
+      "path": "/formulas-wpi-class4"
+    },
+    {
+      "path": "/wpi-class1-wastewater"
+    },
+    {
+      "path": "/wpi-class1-wastewater-mock"
+    },
+    {
+      "path": "/formulas-wpi-class1-ww"
+    },
+    {
+      "path": "/wpi-class2-wastewater"
+    },
+    {
+      "path": "/wpi-class2-wastewater-mock"
+    },
+    {
+      "path": "/formulas-wpi-class2-ww"
+    },
+    {
+      "path": "/wpi-class3-wastewater"
+    },
+    {
+      "path": "/wpi-class3-wastewater-mock"
+    },
+    {
+      "path": "/formulas-wpi-class3-ww"
+    },
+    {
+      "path": "/wpi-class4-wastewater"
+    },
+    {
+      "path": "/wpi-class4-wastewater-mock"
+    },
+    {
+      "path": "/formulas-wpi-class4-ww"
+    },
+    {
+      "path": "/formulas-wqa"
+    },
+    {
+      "path": "/formulas-wpi-class1-dist"
+    },
+    {
+      "path": "/formulas-wpi-class2-dist"
+    },
+    {
+      "path": "/formulas-wpi-class3-dist"
+    },
+    {
+      "path": "/formulas-wpi-class4-dist"
+    },
+    {
+      "path": "/formulas-wpi-class1-coll"
+    },
+    {
+      "path": "/formulas-wpi-class2-coll"
+    },
+    {
+      "path": "/formulas-wpi-class3-coll"
+    },
+    {
+      "path": "/formulas-wpi-class4-coll"
+    },
+    {
+      "path": "/oit-water-flashcards"
+    },
+    {
+      "path": "/oit-ww-flashcards"
+    },
+    {
+      "path": "/class1-water-flashcards"
+    },
+    {
+      "path": "/class1-ww-flashcards"
+    },
+    {
+      "path": "/class2-water-flashcards"
+    },
+    {
+      "path": "/class2-ww-flashcards"
+    },
+    {
+      "path": "/class3-water-flashcards"
+    },
+    {
+      "path": "/class3-ww-flashcards"
+    },
+    {
+      "path": "/class4-water-flashcards"
+    },
+    {
+      "path": "/class4-ww-flashcards"
+    },
+    {
+      "path": "/wqa-flashcards"
+    },
+    {
+      "path": "/wpi-class1-water-flashcards"
+    },
+    {
+      "path": "/wpi-class1-wastewater-flashcards"
+    },
+    {
+      "path": "/wpi-class2-water-flashcards"
+    },
+    {
+      "path": "/wpi-class2-wastewater-flashcards"
+    },
+    {
+      "path": "/wpi-class3-water-flashcards"
+    },
+    {
+      "path": "/wpi-class3-wastewater-flashcards"
+    },
+    {
+      "path": "/wpi-class4-water-flashcards"
+    },
+    {
+      "path": "/wpi-class4-wastewater-flashcards"
+    },
+    {
+      "path": "/wpi-class1-water-dist"
+    },
+    {
+      "path": "/wpi-class1-water-dist-flashcards"
+    },
+    {
+      "path": "/wpi-class1-water-dist-mock"
+    },
+    {
+      "path": "/wpi-class2-water-dist"
+    },
+    {
+      "path": "/wpi-class2-water-dist-flashcards"
+    },
+    {
+      "path": "/wpi-class2-water-dist-mock"
+    },
+    {
+      "path": "/wpi-class3-water-dist"
+    },
+    {
+      "path": "/wpi-class3-water-dist-flashcards"
+    },
+    {
+      "path": "/wpi-class3-water-dist-mock"
+    },
+    {
+      "path": "/wpi-class4-water-dist"
+    },
+    {
+      "path": "/wpi-class4-water-dist-flashcards"
+    },
+    {
+      "path": "/wpi-class4-water-dist-mock"
+    },
+    {
+      "path": "/wpi-class1-water-coll"
+    },
+    {
+      "path": "/wpi-class1-water-coll-flashcards"
+    },
+    {
+      "path": "/wpi-class1-water-coll-mock"
+    },
+    {
+      "path": "/wpi-class2-water-coll"
+    },
+    {
+      "path": "/wpi-class2-water-coll-flashcards"
+    },
+    {
+      "path": "/wpi-class2-water-coll-mock"
+    },
+    {
+      "path": "/wpi-class3-water-coll"
+    },
+    {
+      "path": "/wpi-class3-water-coll-flashcards"
+    },
+    {
+      "path": "/wpi-class3-water-coll-mock"
+    },
+    {
+      "path": "/wpi-class4-water-coll"
+    },
+    {
+      "path": "/wpi-class4-water-coll-flashcards"
+    },
+    {
+      "path": "/wpi-class4-water-coll-mock"
+    },
+    {
+      "path": "/class1-water-dist"
+    },
+    {
+      "path": "/class1-water-dist-mock"
+    },
+    {
+      "path": "/class1-water-dist-flashcards"
+    },
+    {
+      "path": "/class2-water-dist"
+    },
+    {
+      "path": "/class2-water-dist-mock"
+    },
+    {
+      "path": "/class2-water-dist-flashcards"
+    },
+    {
+      "path": "/class3-water-dist"
+    },
+    {
+      "path": "/class3-water-dist-mock"
+    },
+    {
+      "path": "/class3-water-dist-flashcards"
+    },
+    {
+      "path": "/class4-water-dist"
+    },
+    {
+      "path": "/class4-water-dist-mock"
+    },
+    {
+      "path": "/class4-water-dist-flashcards"
+    },
+    {
+      "path": "/class1-wastewater-coll"
+    },
+    {
+      "path": "/class1-wastewater-coll-mock"
+    },
+    {
+      "path": "/class1-wastewater-coll-flashcards"
+    },
+    {
+      "path": "/class2-wastewater-coll"
+    },
+    {
+      "path": "/class2-wastewater-coll-mock"
+    },
+    {
+      "path": "/class2-wastewater-coll-flashcards"
+    },
+    {
+      "path": "/class3-wastewater-coll"
+    },
+    {
+      "path": "/class3-wastewater-coll-mock"
+    },
+    {
+      "path": "/class3-wastewater-coll-flashcards"
+    },
+    {
+      "path": "/class4-wastewater-coll"
+    },
+    {
+      "path": "/class4-wastewater-coll-mock"
+    },
+    {
+      "path": "/class4-wastewater-coll-flashcards"
+    },
+    {
+      "path": "/distribution-guide"
+    },
+    {
+      "path": "/collection-guide"
+    },
+    {
+      "path": "/preview"
+    },
+    {
+      "path": "/machinist-429a"
+    },
+    {
+      "path": "/admin/course-review/machinist-429a"
+    },
+    {
+      "path": "/electrician-309a"
+    },
+    {
+      "path": "/electrician-309a-mock"
+    },
+    {
+      "path": "/electrician-309a-flashcards"
+    },
+    {
+      "path": "/admin"
+    },
+    {
+      "path": "/pricing"
+    },
+    {
+      "path": "/continuing-education-demo"
+    },
+    {
+      "path": "/continuing-education/:courseKey"
+    },
+    {
+      "path": "/continuing-education"
+    },
+    {
+      "path": "/purchase-success"
+    },
+    {
+      "path": "/subscription-success"
+    },
+    {
+      "path": "/account"
+    },
+    {
+      "path": "/login"
+    },
+    {
+      "path": "/auth/magic"
+    },
+    {
+      "path": "/login/otp"
+    },
+    {
+      "path": "/dashboard"
+    },
+    {
+      "path": "/quick-10"
+    },
+    {
+      "path": "/training-hours"
+    },
+    {
+      "path": "/training-hours/records/:reportId"
+    },
+    {
+      "path": "/teams"
+    },
+    {
+      "path": "/team/login"
+    },
+    {
+      "path": "/team"
+    },
+    {
+      "path": "/team/training-hours"
+    },
+    {
+      "path": "/recruitment/:assignmentId"
+    },
+    {
+      "path": "/course-pass/claim"
+    },
+    {
+      "path": "/activate/:courseKey"
+    },
+    {
+      "path": "/blog/eocp-wastewater-operator-certification-ontario-guide"
+    },
+    {
+      "path": "/blog/:slug"
+    },
+    {
+      "path": "/blog"
+    },
+    {
+      "path": "/jobs"
+    },
+    {
+      "path": "/privacy"
+    },
+    {
+      "path": "/terms"
+    },
+    {
+      "path": "/refund"
+    },
+    {
+      "path": "/faq"
+    },
+    {
+      "path": "/courses/:courseKey/interactive"
+    },
+    {
+      "path": "/courses/:courseKey"
+    },
+    {
+      "path": "/canada/:regionSlug"
+    },
+    {
+      "path": "/us/resources"
+    },
+    {
+      "path": "/us/teams"
+    },
+    {
+      "path": "/us"
+    },
+    {
+      "path": "/us/states"
+    },
+    {
+      "path": "/us/states/:slug"
+    },
+    {
+      "path": "/us/courses"
+    },
+    {
+      "path": "/404"
+    }
+  ]
+}

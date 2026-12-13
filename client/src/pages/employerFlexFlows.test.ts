@@ -237,6 +237,12 @@ describe("manager product terms and existing server contracts", () => {
     expect(source("../components/FlexOrderBuilder.tsx")).toContain("Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.");
   });
   it("uses the shared navigation owner's employer claim and partnerships-route contract", () => {
-    expect(source("../components/SiteNav.tsx")).toContain('["/teams", "/team", "/course-pass/claim", "/partnerships"].some');
+    const nav = source("../components/SiteNav.tsx");
+    const policy = source("../../../shared/sitePolicy.ts");
+    expect(nav).toContain("const isEmployerRoute = isEmployerPath(currentPath)");
+    expect(policy).toContain('["/teams", "/team", "/us/teams", "/partnerships", "/course-pass/claim"]');
+    expect(policy).toContain('path === root || path.startsWith(root + "/")');
+    expect(nav).toContain('const dashboardHref = isEmployerRoute ? "/team"');
+    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b/);
   });
 });

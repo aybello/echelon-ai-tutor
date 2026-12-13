@@ -48,7 +48,7 @@ export function availablePricingSelection(search: string, liveKeys?: ReadonlySet
 export function buildPricingHref(productKey?: string | null, province?: string | null, search = ""): string {
   if (productKey && getReleasedUSProduct(productKey)) {
     const course = resolveCourseKey(productKey)!;
-    return withUSStudyContext(course.quizPath, productKey, "country=US");
+    return withUSStudyContext(course.quizPath, productKey, readUSStudyContext(search).isUS ? search : "country=US");
   }
   const product = getActiveIndividualProductByKey(productKey ?? "");
   const params = new URLSearchParams();

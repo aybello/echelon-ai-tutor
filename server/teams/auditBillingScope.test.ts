@@ -14,7 +14,7 @@ vi.mock("../analytics", () => ({ hashAnalyticsAnonymousId: vi.fn(), trackEvent: 
 const email = "dual-owner@example.test";
 const ctx = (studentEmail: string | null, oauthEmail?: string | null): TrpcContext => ({
   user: oauthEmail !== undefined ? { id: 7001, email: oauthEmail, openId: "synthetic", role: "user" } : null,
-  studentEmail, req: { headers: {} }, res: {},
+  studentEmail, req: { headers: { host: "echeloninstitute.ca" } }, res: {},
 }) as any;
 const personalCaller = () => stripeRouter.createCaller(ctx(email));
 let close: () => void;

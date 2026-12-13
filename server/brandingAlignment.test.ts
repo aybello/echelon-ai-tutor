@@ -116,8 +116,9 @@ describe("bounded company positioning alignment", () => {
 
   it("keeps the fallback shell, private noindex and quiet app-loader behavior unchanged", () => {
     const shell = brandedShell("<h1>Example</h1>");
-    expect(shell).toContain("AI-powered exam prep for skilled trades");
-    expect(shell).toContain("water &amp; wastewater first");
+    expect(shell).toContain("Echelon Institute</a>");
+    expect(shell).toContain("Exam prep for water and wastewater operators");
+    expect(shell).not.toMatch(/official provider|endorsed by|guaranteed pass/i);
     for (const path of ["/oit", "/wpi", "/electrician-309a"]) expect(shell).toContain(`href="${path}"`);
     const privateFallback = prepareAppFallback(template, "/account?email=synthetic%40example.test");
     expect(privateFallback.html).toContain('content="noindex, nofollow"');

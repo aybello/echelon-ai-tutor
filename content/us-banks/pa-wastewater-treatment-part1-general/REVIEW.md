@@ -1,6 +1,6 @@
-# Pennsylvania Wastewater Treatment: Part I General Examination component only: 122-question review
+# Pennsylvania Wastewater Treatment: Independent Part I General Practice: 122-question review
 
-122 original practice questions for the Part I General Examination component of the Pennsylvania wastewater treatment route: 93 conceptual and 29 calculations, in US customary units. Scope follows the narrowed dossier (pa-wastewater-treatment, Narrow). Passing a Part I practice set does not certify anyone and does not cover any Part II examination.
+122 original independent practice questions: 93 conceptual and 29 calculations, in US customary units. Selected general wastewater-treatment topics for Pennsylvania Part I study only; not official or complete exam alignment. Recognition-only concepts and hypothetical calculations, not instructions to operate equipment or handle chemicals. No Part II, master, collection, or laboratory-supervisor exam coverage is claimed.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -396,7 +396,7 @@ Scum floats because it is less dense than water. Skimmers remove it from the sur
 
 ### 31: Biological treatment concepts (medium)
 
-What does a high concentration of biodegradable organic matter in the influent generally mean for biological treatment?
+What does a high concentration of biodegradable organic matter in the influent generally mean for aerobic biological treatment?
 
 - **A.** The organic matter is inert and passes through the biological process unchanged to the effluent
 - **B.** The microorganisms need more oxygen to break it down as they feed on it
@@ -405,7 +405,7 @@ What does a high concentration of biodegradable organic matter in the influent g
 
 **Answer: B. The microorganisms need more oxygen to break it down as they feed on it**
 
-Biodegradable organic matter is food for microorganisms. The more of it there is, the more oxygen the organisms use.
+Biodegradable organic matter is food for microorganisms. A higher concentration means greater oxygen demand per unit volume for aerobic breakdown.
 
 ### 32: Biological treatment concepts (easy)
 
@@ -737,11 +737,11 @@ Water adds volume and mass without adding dry solids, so each unit of dry solids
 In a clarifier designed to operate with a sludge blanket, what role does the blanket play?
 
 - **A.** A gas layer that floats on top of the sludge in the digester and is collected for use
-- **B.** A layer of settled solids that filters particles as the flow rises through it
+- **B.** A layer of suspended floc that filters particles as the flow rises through it
 - **C.** A layer of air bubbles that lifts solids to the surface where they can be skimmed off
 - **D.** A thin layer of grease that prevents the clarified liquid from reaching the weir at the top
 
-**Answer: B. A layer of settled solids that filters particles as the flow rises through it**
+**Answer: B. A layer of suspended floc that filters particles as the flow rises through it**
 
 The blanket acts as a filter for fine particles, and the level of the blanket is an operating measure in clarifiers.
 
@@ -873,7 +873,7 @@ What does cavitation in a pump cause?
 
 **Answer: C. Noise, vibration and surface damage from vapor bubbles that collapse on the impeller**
 
-Cavitation is the formation and collapse of vapor bubbles where local pressure falls too low. The collapse damages surfaces and causes noise.
+Vapor bubbles form where local pressure falls below the liquid's vapor pressure and collapse when pressure rises above it. The collapse damages surfaces and causes noise.
 
 ### 68: Pumps and hydraulics (easy)
 
@@ -981,7 +981,7 @@ Flow is used to control chemical feed, to judge hydraulic loading and to track v
 
 ### 76: Flow measurement (medium)
 
-What does a weir measure?
+Which measurement is used to determine flow over a freely discharging weir?
 
 - **A.** The weight of solids that settle out of the flow as they pass over the crest of the structure
 - **B.** The upstream depth above the crest, which is converted to flow with a head-discharge relationship
@@ -1319,7 +1319,7 @@ Gallons = gpm times 60 times hours run. Substitute the stated values: 600 × 60 
 
 ### 102: Basic math for plant operations (hard)
 
-A plant treats 3.2 MGD and the chlorine dose is 4.5 mg/L. Use the relation dose (lb/day) = flow (MGD) times concentration (mg/L) times 8.34. What is the dose in lb/day?
+A plant treats 3.2 MGD and the chlorine dose is 4.5 mg/L. Use the relation chlorine feed rate (lb/day) = flow (MGD) times dose (mg/L) times 8.34. What is the chlorine feed rate in lb/day?
 
 - **A.** 14.4 lb/day
 - **B.** 120.1 lb/day
@@ -1328,7 +1328,7 @@ A plant treats 3.2 MGD and the chlorine dose is 4.5 mg/L. Use the relation dose 
 
 **Answer: B. 120.1 lb/day**
 
-Dose in lb/day = MGD times mg/L times 8.34. Substitute the stated values: 3.2 × 4.5 × 8.34 = 120.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Chlorine feed rate in lb/day = MGD times mg/L times 8.34. Substitute the stated values: 3.2 × 4.5 × 8.34 = 120.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 103: Basic math for plant operations (hard)
 

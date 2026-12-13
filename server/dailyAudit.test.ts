@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 // @ts-ignore Standalone ESM audit helpers are tested directly without a build step.
-import { isolatedTestEnv, isolatedBrowserTestEnv, ciDeterministicExcludes, ciEngineTestSelectors, isolatedVitestArgs, runCommand, evaluateVitest, combineTestAttempts, parseTrpc, validateQuestion, validateQuizReply, classifyTutorReply, evaluateTutorSequence, tutorHistoryAssessment, importJourneyResults, validateJourneyReport, evaluateServingReleaseIdentity, createAuditBudget, summarizeResults } from "../scripts/lib/dailyAudit.mjs";
+import { isolatedTestEnv, isolatedBrowserTestEnv, ciDeterministicExcludes, ciEngineTestSelectors, isolatedVitestArgs, runCommand, evaluateVitest, combineTestAttempts, parseTrpc, validateQuestion, validateQuizReply, classifyTutorReply, evaluateTutorSequence, tutorHistoryAssessment, importJourneyResults, validateJourneyReport, evaluateServingReleaseIdentity, createAuditBudget, createAuditApiThrottle, auditRateLimitHeaders, summarizeResults } from "../scripts/lib/dailyAudit.mjs";
 
 const envelope = (data: unknown) => JSON.stringify([{ result: { data: { json: data } } }]);
 const trpcError = (code: string) => JSON.stringify([{ error: { json: { message: "test error", data: { code } } } }]);
@@ -48,6 +48,17 @@ describe("daily audit test isolation and full JSON evidence", () => {
   it.each(["", "0", "relative/cache", "https://example.invalid/cache", "/cache\nsecret", "/cache\u0000"])(
     "rejects an invalid explicit browser directory: %j", path => {
       expect(() => isolatedBrowserTestEnv({ PLAYWRIGHT_BROWSERS_PATH: path }, "/empty-test-home")).toThrow(/browser.*absolute.*directory/i);
+    });
+  it("forwards an explicit Chromium executable only to the browser environment", () => {
+    const parent = { PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: "/usr/lib/chromium/chromium", DATABASE_URL: "mysql://production" };
+    expect(isolatedBrowserTestEnv(parent).PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH).toBe(parent.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH);
+    expect(isolatedBrowserTestEnv(parent)).not.toHaveProperty("DATABASE_URL");
+    expect(isolatedTestEnv(parent)).not.toHaveProperty("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH");
+    expect(isolatedBrowserTestEnv({})).not.toHaveProperty("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH");
+  });
+  it.each(["", "chromium", "https://example.invalid/chromium", "/bin/chromium\n", "/bin/chromium\u0000", "/bin/chromium\u007f"])(
+    "rejects an invalid explicit Chromium executable: %j", path => {
+      expect(() => isolatedBrowserTestEnv({ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: path })).toThrow(/executable.*absolute/i);
     });
   it("uses the actual deterministic CI exclude list and does not exclude release tests", async () => {
     const yaml = await readFile(".github/workflows/quality.yml", "utf8");
@@ -199,6 +210,107 @@ describe("daily audit test isolation and full JSON evidence", () => {
     const pending = { ...report(), numTotalTests: 2, numPendingTests: 1, testResults: [{ status: "passed", assertionResults: [{ status: "passed" }, { status: "pending" }] }] };
     expect(evaluateVitest(run(), pending).status).toBe("warn");
     expect(combineTestAttempts({ status: "fail", detail: "first run failed" }, { status: "pass" }).status).toBe("warn");
+  });
+});
+
+describe("daily audit API request pacing", () => {
+  function fixture() {
+    let clock = 0;
+    const waits: number[] = [];
+    const now = () => clock;
+    const budget = createAuditBudget(300_000, now, 5000);
+    const throttle = createAuditApiThrottle({ budget, now, wallNow: () => 1_700_000_000_000,
+      wait: async (ms: number) => { waits.push(ms); clock += ms; } });
+    return { throttle, waits, now, advance: (ms: number) => { clock += ms; } };
+  }
+  const ok = () => ({ status: 200, headers: new Headers() });
+  it("spaces 120 concurrent API requests sequentially per origin, with no catch-up burst", async () => {
+    const { throttle, now, advance } = fixture();
+    const starts: number[] = [];
+    let active = 0;
+    await Promise.all(Array.from({ length: 120 }, (_, i) => throttle.run(`https://audit.invalid/api/trpc/quiz?bank=${i}`, async () => {
+      expect(active++).toBe(0);
+      starts.push(now());
+      await Promise.resolve();
+      if (i === 50) advance(5000);
+      active--;
+      return ok();
+    })));
+    expect(starts).toHaveLength(120);
+    expect(starts.slice(1).every((start, i) => start - starts[i] >= 1100)).toBe(true);
+    expect(starts.every(start => starts.filter(other => other >= start && other < start + 60_000).length <= 60)).toBe(true);
+  });
+  it("does not delay documents or unrelated API origins", async () => {
+    const { throttle, waits, now } = fixture();
+    await throttle.run("https://one.invalid/api/health", ok);
+    await throttle.run("https://one.invalid/quiz", ok);
+    await throttle.run("https://two.invalid/api/health", ok);
+    expect(waits).toEqual([]);
+    expect(now()).toBe(0);
+  });
+  it.each([
+    [{ "retry-after": "12", "ratelimit-reset": "15" }, 15_000],
+    [{ "retry-after": new Date(1_700_000_020_000).toUTCString() }, 20_000],
+    [{ "x-ratelimit-reset": "1700000025" }, 25_000],
+    [{ ratelimit: '"general";r=0;t=18' }, 18_000],
+    [{ "retry-after": "invalid", "ratelimit-reset": "-1" }, 60_000],
+    [{}, 60_000],
+  ])("retains a 429 and cools down only later requests: %j", async (headers, delay) => {
+    const { throttle, waits } = fixture();
+    let calls = 0;
+    const limited = { status: 429, headers: new Headers(headers as Record<string, string>), body: "Too many requests" };
+    const first = await throttle.run("https://audit.invalid/api/trpc/quiz", () => { calls++; return limited; });
+    expect(first).toBe(limited);
+    expect(calls).toBe(1);
+    expect(validateQuizReply(first.status, first.body, { previewLimit: 15 }).status).toBe("fail");
+    await throttle.run("https://audit.invalid/api/health", ok);
+    expect(waits).toEqual([delay]);
+    expect(calls).toBe(1); // No retry converted the original failure into a pass.
+  });
+  it("allowlists all public rate-limit diagnostics but not cookies or credentials", () => {
+    expect(auditRateLimitHeaders(new Headers({ "Retry-After": "60", "RateLimit-Limit": "100", "RateLimit-Remaining": "0",
+      "RateLimit-Reset": "60", "RateLimit-Policy": "100;w=60", "X-RateLimit-Limit": "100", "Set-Cookie": "private", Authorization: "private" })))
+      .toEqual({ "retry-after": "60", "ratelimit-limit": "100", "ratelimit-remaining": "0", "ratelimit-reset": "60",
+        "ratelimit-policy": "100;w=60", "x-ratelimit-limit": "100" });
+  });
+  it("does not sleep or issue a request when cooldown exceeds the shared deadline", async () => {
+    const { throttle, waits, advance } = fixture();
+    await throttle.run("https://audit.invalid/api/health", ok);
+    advance(294_000);
+    await throttle.run("https://audit.invalid/api/health", ok);
+    let called = false;
+    await expect(throttle.run("https://audit.invalid/api/health", () => { called = true; return ok(); })).rejects.toThrow(/deadline/);
+    expect(called).toBe(false);
+    expect(waits).toEqual([]);
+  });
+  it("rechecks the monotonic deadline after an oversleep", async () => {
+    let clock = 0, calls = 0;
+    const throttle = createAuditApiThrottle({ budget: createAuditBudget(10_000, () => clock, 0), now: () => clock,
+      wait: async () => { clock = 10_001; } });
+    await throttle.run("https://audit.invalid/api/health", ok);
+    await expect(throttle.run("https://audit.invalid/api/health", () => { calls++; return ok(); })).rejects.toThrow(/deadline/);
+    expect(calls).toBe(0);
+  });
+  it("cancels a throttle sleep without issuing or poisoning the next request", async () => {
+    const controller = new AbortController();
+    let clock = 0, calls = 0;
+    const throttle = createAuditApiThrottle({ budget: createAuditBudget(10_000, () => clock, 0), now: () => clock,
+      wait: async (ms: number, signal: AbortSignal) => {
+        if (signal) { controller.abort(); signal.throwIfAborted(); }
+        clock += ms;
+      } });
+    await throttle.run("https://audit.invalid/api/health", ok);
+    await expect(throttle.run("https://audit.invalid/api/health", () => { calls++; return ok(); }, { signal: controller.signal })).rejects.toThrow();
+    expect(calls).toBe(0);
+    await expect(throttle.run("https://audit.invalid/api/health", ok)).resolves.toMatchObject({ status: 200 });
+  });
+  it("does not retry transport failures and still spaces later requests", async () => {
+    const { throttle, waits } = fixture();
+    let calls = 0;
+    await expect(throttle.run("https://audit.invalid/api/health", () => { calls++; throw new Error("fixture failure"); })).rejects.toThrow("fixture failure");
+    await throttle.run("https://audit.invalid/api/health", ok);
+    expect(calls).toBe(1);
+    expect(waits).toEqual([1100]);
   });
 });
 

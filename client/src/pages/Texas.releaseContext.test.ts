@@ -15,10 +15,14 @@ vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
   useSearch: () => "country=US&state=TX", useParams: () => ({ slug: "texas" }),
+  useLocation: () => ["/us/states/texas", vi.fn()],
 }));
 import SiteNav from "../components/SiteNav";
 import USStatePage from "./USStatePage";
-beforeEach(() => vi.stubGlobal("React", React));
+beforeEach(() => {
+  vi.stubGlobal("React", React);
+  vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+});
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Texas published course identity", () => {
@@ -32,7 +36,15 @@ describe("Texas published course identity", () => {
   });
   it("marks the offered local course available but does not claim other Texas credentials exist", () => {
     const html = renderToStaticMarkup(createElement(USStatePage));
-    expect(html).toContain("State-specific preparation available");
+    // Class D is one combined treatment/distribution card, not a duplicate in each stream.
+    expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
+    expect(html).toContain("Texas-specific preparation");
+    expect(html).toContain("Covers Texas water treatment and water distribution");
+    expect(html).toContain("120 original questions based on the public TCEQ Class D topic scope");
+    expect(html).toContain("is not endorsed by TCEQ");
+    for (const path of ["/us-texas-class-d-water", "/us-texas-class-d-water-mock", "/us-texas-class-d-water-flashcards"]) {
+      expect(html).toContain(`href="${path}"`);
+    }
     expect(html).toContain("State-specific / no shared course.");
     expect(html).toContain("Unlisted credentials and missing local exam mappings remain research needs.");
     expect(html).toContain("Checkout is temporarily unavailable");

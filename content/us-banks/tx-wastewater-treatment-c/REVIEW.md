@@ -1,6 +1,6 @@
-# Texas Wastewater Treatment Plant Operator, Class C (TCEQ), need-to-know practice bank (Narrow): 402-question review
+# Texas Wastewater Treatment Plant Operator, Class C — Original Independent Practice: 402-question review
 
-402 original practice questions: 284 conceptual and 118 calculations, in US customary units. Scope is Narrow. The questions are aligned to the 20 TCEQ wastewater treatment need-to-know categories for the Class C level. They are practice questions aligned to the TCEQ need-to-know categories; not the official exam blueprint. No weights or counts are claimed. Calculations state every assumption; hypothetical values in stems are not TCEQ limits. Class A and B, collection classes, and water classes are excluded.
+402 original independent practice questions for Texas Class C wastewater treatment: 284 conceptual and 118 calculations. Problems use US customary and laboratory units, including mg/L. Numerical limits, loads and settings in examples are hypothetical, not requirements for a facility. The bank does not cover separate collection or drinking-water licenses.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -19,7 +19,7 @@ Records must show what was measured and when. Substituting or estimating values 
 
 ### 2: Operator duties and records (easy)
 
-Why does an operator keep a current copy of the discharge permit at the plant?
+How does keeping the current discharge permit at the plant help operators make daily treatment decisions?
 
 - **A.** So the operator can confirm the expiration date from the front-office file when filing the renewal.
 - **B.** So the plant can check lab results against the permit once a year instead of daily.
@@ -97,7 +97,7 @@ Event records give context for unusual data and show the plant's response. Witho
 
 ### 8: Operator duties and records (hard)
 
-Which record would have shown a change in the aeration schedule earliest, before any limit was missed?
+Which record directly documents when the air supply ran, rather than inferring a schedule change from treatment results?
 
 - **A.** The equipment maintenance log, which lists work orders without run times.
 - **B.** The monthly summary of effluent results, which shows totals without daily detail.
@@ -106,7 +106,7 @@ Which record would have shown a change in the aeration schedule earliest, before
 
 **Answer: C. The blower run-time log, compared day by day with the effluent results.**
 
-Run-time logs record the process as it changed. Comparing them with effluent data shows the change before results go out of range.
+Blower run records document operation directly. A change in dissolved oxygen can have causes other than a schedule change.
 
 ### 9: Permit conditions and reporting (easy)
 
@@ -201,16 +201,16 @@ A written explanation turns an exceedance into a traceable event with a cause an
 
 ### 16: Permit conditions and reporting (medium)
 
-A result that was in range has drifted upward for six weeks. What is the best reason to act now?
+A reported concentration is below its upper permit limit but has risen for six weeks. What is the best reason to investigate now?
 
 - **A.** Drift is normal for a plant of this type, so the plant should respond when a limit is exceeded.
-- **B.** A steady drift signals a process change, so early action on the trend prevents a later exceedance.
+- **B.** The trend may reflect a process or measurement change that can be addressed before a limit is missed.
 - **C.** Drift is caused by seasonal weather, so the trend can be ignored until results are out of range.
 - **D.** The drift means the lab's calibration is off, so the lab should rerun the samples before any process change is made.
 
-**Answer: B. A steady drift signals a process change, so early action on the trend prevents a later exceedance.**
+**Answer: B. The trend may reflect a process or measurement change that can be addressed before a limit is missed.**
 
-A steady trend is a warning that the process has changed. Responding while results are still compliant gives time to find the cause.
+The trend is a warning, not a diagnosis. Checking the measurements and the process while results are compliant gives time to respond.
 
 ### 17: Permit conditions and reporting (hard)
 
@@ -269,7 +269,7 @@ Mass equals concentration times flow times a conversion factor. A high flow can 
 A permit moves from weekly to daily sampling during a review. What should the operator expect?
 
 - **A.** More data points to show whether a problem continues, and more lab work.
-- **B.** Permission to skip the weekly sample once daily results are on file.
+- **B.** Permission to omit a day's sample when the preceding day's result was within the limit.
 - **C.** A change to the permit limit, since sampling frequency sets the limit.
 - **D.** A lower workload, since each daily grab replaces the weekly composite.
 
@@ -318,7 +318,7 @@ The review checks that the report matches the source data and that exceedances a
 
 ### 25: Permit conditions and monitoring (easy)
 
-Which observation suggests a sampling plan may need review?
+Which observation calls into question whether the sampling location still represents the flow being monitored?
 
 - **A.** A process unit changed, or the samples no longer represent the current flow.
 - **B.** The lab's sample bottles changed color, so the plan's container entry needs an update.
@@ -327,20 +327,20 @@ Which observation suggests a sampling plan may need review?
 
 **Answer: A. A process unit changed, or the samples no longer represent the current flow.**
 
-A monitoring plan has to match the process. A changed unit or a flow that no longer fits the samples means the plan may be out of date.
+A process change can alter the flow reaching a sample point. Container and preservation changes raise different sampling-plan questions.
 
 ### 26: Permit conditions and monitoring (medium)
 
 A plant's flow rises above the design flow stated in its permit. What is the best first step?
 
 - **A.** Reduce the flow to the basis value for the rest of the month, then report the change.
-- **B.** Check whether the flow basis still fits and tell the permitting staff early.
+- **B.** Check the applicable flow and reporting conditions and promptly alert the responsible staff.
 - **C.** Add lab tests and wait for a result before taking any other action.
 - **D.** Keep operating as before, since the permit flow is an average and can be ignored.
 
-**Answer: B. Check whether the flow basis still fits and tell the permitting staff early.**
+**Answer: B. Check the applicable flow and reporting conditions and promptly alert the responsible staff.**
 
-A changed flow basis can change what the permit expects. Raising the issue early lets the agency and the plant plan the change.
+Higher actual flow does not revise the permit. Its terms determine how flow is evaluated and what notification or other action is required.
 
 ### 27: Permit conditions and monitoring (easy)
 
@@ -396,33 +396,33 @@ Comparable data need the same point, method and timing. Recorded flow and proces
 
 ### 31: Permit conditions and monitoring (hard)
 
-A plant plans a second clarifier, and the permit's design flow will not change. What is the key check before construction?
+A plant plans a second clarifier without increasing permitted flow. Which check addresses authorization before construction?
 
-- **A.** Check the new unit's loading and whether the flow basis still applies.
+- **A.** Check whether the proposed unit and its loading are covered or further approval is needed.
 - **B.** Verify that the existing splitter box can divide the permitted discharge evenly between the two clarifiers.
 - **C.** Assume the permit covers it because the change is like-for-like.
 - **D.** Check the construction schedule against the permit's effective date.
 
-**Answer: A. Check the new unit's loading and whether the flow basis still applies.**
+**Answer: A. Check whether the proposed unit and its loading are covered or further approval is needed.**
 
-A new unit can change how loads reach downstream processes. The permitting question is whether the existing flow basis still fits the changed plant.
+Hydraulic design checks do not establish authorization. The proposed modification must be evaluated against the applicable approval requirements.
 
 ### 32: Hydraulic and loading design (easy)
 
-Why do designers size a treatment unit for the highest expected load rather than the average load?
+Why do designers check peak flow when evaluating a treatment unit's hydraulic capacity?
 
 - **A.** Designers size the tank for the heaviest single day, then add the average flow as a margin.
 - **B.** Average flow sets the tank volume, and peak flow is checked later against the pump controls.
-- **C.** The unit must still perform at high flow, and peak flow sets the hydraulic capacity.
+- **C.** The unit needs to pass the expected high flow without backing up or losing treatment performance.
 - **D.** Peak flow sets how much extra tank volume is needed so each day's waste stays in the tank longer.
 
-**Answer: C. The unit must still perform at high flow, and peak flow sets the hydraulic capacity.**
+**Answer: C. The unit needs to pass the expected high flow without backing up or losing treatment performance.**
 
-Average flow describes a typical day, but a unit that cannot handle peaks fails when flow rises. Peak flow sets the hydraulic capacity.
+Average flow does not show whether a unit can pass a hydraulic peak. Organic and solids loading may require separate checks.
 
 ### 33: Hydraulic and loading design (medium)
 
-A designer must add capacity to an existing settling unit without new tankage. Which change most directly moves the load on each unit?
+One of two available clarifiers is in service. At unchanged plant flow, which change lowers the hydraulic loading per square foot of settling area?
 
 - **A.** Adding a chemical that raises the density of the sludge so it settles faster.
 - **B.** Putting another clarifier in service to spread the flow over more surface area.
@@ -431,7 +431,7 @@ A designer must add capacity to an existing settling unit without new tankage. W
 
 **Answer: B. Putting another clarifier in service to spread the flow over more surface area.**
 
-Hydraulic loading is flow per unit of surface area. More surface area in service lowers the loading on each unit.
+Hydraulic loading is flow per unit of surface area. More surface area in service lowers the loading on each unit when flow is shared appropriately.
 
 ### 34: Hydraulic and loading design (easy)
 
@@ -591,42 +591,42 @@ Wide load swings need a basis that covers the range, with controls that can foll
 
 ### 46: Hazard recognition and confined spaces (easy)
 
-Before anyone enters a closed tank or wet well that has been idle, what must be checked first?
+Which check addresses an invisible hazard in an idle tank or wet well before entry is considered?
 
 - **A.** A check that the hatch opens freely and a fan has run for a few minutes before entry.
 - **B.** A visual check that the ladder and lid are in good repair and the area is ventilated.
 - **C.** A quick look from the top to confirm no parts are moving and the air seems fine before anyone climbs down.
-- **D.** The atmosphere, tested for oxygen, flammable gas and toxic gas, with each reading recorded before entry.
+- **D.** Atmospheric testing by authorized personnel for unsafe oxygen levels and flammable or toxic gases.
 
-**Answer: D. The atmosphere, tested for oxygen, flammable gas and toxic gas, with each reading recorded before entry.**
+**Answer: D. Atmospheric testing by authorized personnel for unsafe oxygen levels and flammable or toxic gases.**
 
-Stored or stagnant spaces can hold an oxygen-deficient or toxic atmosphere that a visual check cannot detect. Testing comes before entry.
+A visual check can miss dangerous air. Atmospheric testing is part of the site's confined-space procedure; a reading by itself does not authorize entry.
 
 ### 47: Hazard recognition and confined spaces (medium)
 
-Which element best describes a permit-required confined space?
+Which feature distinguishes a permit-required confined space from another confined space?
 
-- **A.** Any space deeper than five feet that holds water and is fully enclosed by solid walls.
-- **B.** A confined space that requires a ladder for access and has poor lighting at the work level.
-- **C.** A hazard such as a harmful atmosphere, plus a layout that limits entry and exit.
-- **D.** A space with a fall hazard that is open at the top and has a fixed ladder.
+- **A.** It is large enough for a worker to enter bodily and perform assigned work.
+- **B.** It is not designed for people to occupy continuously while working.
+- **C.** A qualifying hazard, such as hazardous air or engulfment potential.
+- **D.** It has a restricted means of entry or exit, such as access through a hatch.
 
-**Answer: C. A hazard such as a harmful atmosphere, plus a layout that limits entry and exit.**
+**Answer: C. A qualifying hazard, such as hazardous air or engulfment potential.**
 
-A confined space is defined by its hazards and its limited entry and exit. Depth alone or a warning sign does not define it.
+A confined space meets the bodily-entry, restricted-access and noncontinuous-occupancy criteria. A hazardous or potentially hazardous atmosphere, engulfment potential, a trapping or asphyxiating shape, or another recognized serious hazard makes it permit-required.
 
 ### 48: Hazard recognition and confined spaces (medium)
 
-A worker is found unconscious in a wet well after a single-person entry. What is the best immediate action?
+A worker is unconscious in a wet well. A coworker who is not an authorized entry rescuer finds the worker. What is the best immediate action?
 
 - **A.** Radio the shift supervisor to assess the situation at the hatch before requesting a confined-space response team.
-- **B.** Call trained rescue help and do not enter without proper equipment and a standby person.
+- **B.** Stay out and summon the designated rescue service under the facility's emergency plan.
 - **C.** Enter at once, with no tools, and carry the worker out before help arrives.
 - **D.** Lower a rope and pull the worker up, with one person at the top holding the line.
 
-**Answer: B. Call trained rescue help and do not enter without proper equipment and a standby person.**
+**Answer: B. Stay out and summon the designated rescue service under the facility's emergency plan.**
 
-Most rescuers are injured while trying to help without equipment or a standby person. Trained help and proper equipment come first.
+An unplanned entry can create another casualty. Activate the site rescue plan and leave entry rescue to trained, authorized rescuers.
 
 ### 49: Hazard recognition and confined spaces (easy)
 
@@ -669,16 +669,16 @@ A detector reading is only as good as its calibration. A drifting sensor can mis
 
 ### 52: Hazard recognition and confined spaces (hard)
 
-A worker smells rotten eggs in a lift station wet well. What is the best interpretation and response?
+A worker smells rotten eggs at a lift station wet well. What is the best interpretation and response?
 
 - **A.** Run the blower until the odor fades, then use the weaker odor as the clearance for entry.
 - **B.** Treat it as a routine sewage odor if the pumps and ventilation fan are running normally.
 - **C.** Open the lid and let the odor clear before testing, since it fades quickly.
-- **D.** Treat it as hazardous and test first, since high levels can dull the sense of smell.
+- **D.** Suspect hydrogen sulfide, move to safety and alert the site under its emergency procedure.
 
-**Answer: D. Treat it as hazardous and test first, since high levels can dull the sense of smell.**
+**Answer: D. Suspect hydrogen sulfide, move to safety and alert the site under its emergency procedure.**
 
-Hydrogen sulfide is toxic, and a high level can deaden the sense of smell. The smell cannot be used to judge safety, so testing comes first.
+Hydrogen sulfide can impair the sense of smell. A fading odor is not clearance; leave atmospheric assessment to trained, authorized personnel.
 
 ### 53: Chemicals and electrical hazards (easy)
 
@@ -724,13 +724,13 @@ Wet floors and blocked access raise both shock and fall risks. Good access is a 
 A pump is locked out for repair, but a warm spot is noticed on a nearby control box. What is the best action?
 
 - **A.** Leave the pump isolated and finish the repair, since the enclosure is outside the job's isolation boundary.
-- **B.** Keep the lockout, confirm stored energy is controlled and report the hot spot.
+- **B.** Pause work, keep the lockout in place and report the box for assessment by qualified electrical personnel.
 - **C.** Mark the hot spot for the next shift and finish the repair while the lockout stays in place.
 - **D.** Ignore the hot spot if the motor itself still feels cool to the touch.
 
-**Answer: B. Keep the lockout, confirm stored energy is controlled and report the hot spot.**
+**Answer: B. Pause work, keep the lockout in place and report the box for assessment by qualified electrical personnel.**
 
-A hot spot is an unexplained hazard. The lockout stays in place, and the condition is reported before the work continues.
+The pump's lockout does not establish the electrical condition of a nearby enclosure. Stay clear and follow the site's procedure for the unexplained hazard.
 
 ### 57: Chemicals and electrical hazards (easy)
 
@@ -739,11 +739,11 @@ Which practice best controls the hazard of a chemical splash to the eyes?
 - **A.** Wearing safety glasses with no side shields, since they block most splashes from the front.
 - **B.** Using a larger drum with a spigot, so fewer pours mean less exposure.
 - **C.** Pouring slowly from a low height, which keeps spray and splash from forming.
-- **D.** Suitable eye protection and an eyewash or shower within a short distance.
+- **D.** Chemical splash goggles suited to the hazard and an immediately accessible emergency eyewash.
 
-**Answer: D. Suitable eye protection and an eyewash or shower within a short distance.**
+**Answer: D. Chemical splash goggles suited to the hazard and an immediately accessible emergency eyewash.**
 
-Suitable eye protection and quick flushing reduce the injury from a splash. Sunglasses and containers do not provide that protection.
+Splash protection helps prevent eye exposure. An eyewash provides prompt eye flushing if exposure occurs; a body shower alone does not serve that purpose.
 
 ### 58: Chemicals and electrical hazards (medium)
 
@@ -762,14 +762,14 @@ Hypochlorite and acid release chlorine gas when they mix. Separate storage and h
 
 After a chlorine leak alarm sounds and then stops, what is the best response?
 
-- **A.** Follow the facility procedure now, and do not enter until detection shows the area is safe.
+- **A.** Follow the emergency procedure, stay clear and wait for clearance from authorized personnel.
 - **B.** Turn on the fan and enter at once, since the fan clears the gas quickly.
 - **C.** Enter quickly through the door, since the alarm stopped and the gas has probably cleared.
 - **D.** Open the door, stand at the threshold for a moment, then return to the work area.
 
-**Answer: A. Follow the facility procedure now, and do not enter until detection shows the area is safe.**
+**Answer: A. Follow the emergency procedure, stay clear and wait for clearance from authorized personnel.**
 
-An alarm that stops does not prove the gas is gone. Entry should wait for verified conditions and the facility's procedure.
+An alarm that stops does not prove chlorine is gone. Trained, authorized personnel assess the hazard and control reentry under the facility's procedure.
 
 ### 60: Sampling and sample handling (easy)
 
@@ -786,16 +786,16 @@ A composite reflects the whole period when aliquots are combined in proportion t
 
 ### 61: Sampling and sample handling (hard)
 
-A sample for ammonia is left warm for two days before analysis. What is the most likely effect?
+An unpreserved wastewater sample for ammonia is left warm for two days. Which biological process can bias the result?
 
 - **A.** Warm storage lets some ammonia escape as gas, so the sample should be analyzed sooner.
-- **B.** Ammonia is removed from the sample when it is kept at room temperature.
+- **B.** Ammonium salts settle out of the sample when it is kept at room temperature.
 - **C.** Biological conversion of nitrogen forms can change the measured concentration.
 - **D.** The ammonia result stays the same because a tight cap keeps the ammonia in the bottle.
 
 **Answer: C. Biological conversion of nitrogen forms can change the measured concentration.**
 
-Microorganisms can convert nitrogen forms during storage. Proper preservation and prompt analysis limit that change.
+Microorganisms can convert nitrogen forms during storage. Loss of ammonia gas, when it occurs, is a physical loss rather than biological conversion.
 
 ### 62: Sampling and sample handling (easy)
 
@@ -825,7 +825,7 @@ Carry-over from one sample into the next can bias results. Clean containers and 
 
 ### 64: Sampling and sample handling (medium)
 
-A chain-of-custody form is completed for a set of samples. What does it document?
+Which information on a chain-of-custody form establishes continuity of sample possession?
 
 - **A.** The date each sample was prepped and the name of the lab's QA reviewer.
 - **B.** The preservative added to each bottle and the bottle's volume in milliliters.
@@ -981,7 +981,7 @@ Structured training with supervision builds competence safely. Unsupervised earl
 
 ### 76: Staffing and training (medium)
 
-Why does a supervisor review operator logs each shift?
+How does shift-by-shift review of operator logs help a supervisor respond to a developing process upset?
 
 - **A.** To count how many shifts each operator has worked, so the next schedule can be balanced.
 - **B.** To catch changes or missing entries early, when a problem can still be corrected.
@@ -994,7 +994,7 @@ Early review of logs allows problems to be corrected while they are still small.
 
 ### 77: Staffing and training (easy)
 
-What does a good training record include?
+Which training record shows that a particular operator was trained and evaluated on a specific plant task?
 
 - **A.** Who was trained, on what task, when, and how competence was checked.
 - **B.** The trainee's job title and the score from the most recent safety course.
@@ -1003,7 +1003,7 @@ What does a good training record include?
 
 **Answer: A. Who was trained, on what task, when, and how competence was checked.**
 
-A training record shows who learned what and whether the person can perform the task. Those facts support safe, compliant operation.
+Attendance records document participation. A task-specific evaluation also documents what the operator was assessed on and how.
 
 ### 78: Staffing and training (hard)
 
@@ -1033,7 +1033,7 @@ A handover keeps operation continuous by sharing the facts the next crew needs t
 
 ### 80: Staffing and training (medium)
 
-Why should overtime be tracked alongside equipment problems?
+When reviewing equipment incidents, which human-performance risk can a pattern of overtime bring to light?
 
 - **A.** Overtime tracks each breakdown, since crews log extra hours just when equipment fails.
 - **B.** Fatigue from long hours can raise the risk of process errors.
@@ -1042,7 +1042,7 @@ Why should overtime be tracked alongside equipment problems?
 
 **Answer: B. Fatigue from long hours can raise the risk of process errors.**
 
-Tired crews make more errors. Looking at overtime with process problems can show a staffing cause behind them.
+Long hours can contribute to fatigue. Comparing incident and staffing records can identify a risk worth investigating, not prove the cause of an incident.
 
 ### 81: Budget, communication and planning (easy)
 
@@ -1150,7 +1150,7 @@ Water leaves the land by evaporation from surfaces and by transpiration from pla
 
 ### 89: Water cycle and treatment purposes (easy)
 
-Why is a sewer system designed to let flow run downhill where possible?
+What energy and maintenance advantage does a gravity sewer offer where the terrain permits downhill flow?
 
 - **A.** Gravity keeps air out of the pipes and stops odor from forming there.
 - **B.** Steeper grades keep grit moving even when the sewer is carrying very little.
@@ -1159,7 +1159,7 @@ Why is a sewer system designed to let flow run downhill where possible?
 
 **Answer: D. Gravity moves flow without pumps, which lowers energy use and maintenance.**
 
-Gravity flow needs no energy input and fewer pumping stations. Pumps are added only where the ground does not allow gravity flow.
+A suitable downhill grade supplies the driving head, avoiding the power and equipment upkeep that pumping would require.
 
 ### 90: Water cycle and treatment purposes (easy)
 
@@ -1202,7 +1202,7 @@ Temperature changes microbial activity, the oxygen that water can hold and how s
 
 ### 93: Water cycle and treatment purposes (medium)
 
-Which statement about flow units is correct?
+Which flow is equivalent to one million US gallons per day?
 
 - **A.** About 6,944 gallons per minute, found by multiplying the daily flow by ten.
 - **B.** About 69.4 gallons per minute, found by dividing the daily flow by ten.
@@ -1280,7 +1280,7 @@ Permeability and the hydraulic gradient control how fast water and dissolved mat
 
 ### 99: Public health and environment (medium)
 
-Why do operators keep records of public complaints about odor or noise?
+How do records of public complaints about odor or noise help operators troubleshoot plant performance?
 
 - **A.** They show patterns that point to a process or operating cause that needs attention.
 - **B.** They help the plant decide which complaints can be closed with a phone call.
@@ -1289,7 +1289,7 @@ Why do operators keep records of public complaints about odor or noise?
 
 **Answer: A. They show patterns that point to a process or operating cause that needs attention.**
 
-Repeated complaints in one place or time point to a specific cause, such as a unit or a schedule, that can be fixed.
+Repeated complaints in one place or time can point to a unit or operating schedule worth investigating.
 
 ### 100: Public health and environment (easy)
 
@@ -1349,16 +1349,16 @@ What does infiltration mean in a collection system?
 
 - **A.** Subsurface water that the plant's lift stations pump out of the collection system.
 - **B.** Sewage leaving the pipe through cracks and soaking into the ground near the line.
-- **C.** Groundwater or stormwater entering the sewer through cracks, joints or defective pipe.
+- **C.** Water seeping from the surrounding ground into the sewer through cracks, joints or defective pipe.
 - **D.** Rainwater running into the sanitary system from a roof downspout tied to a service lateral.
 
-**Answer: C. Groundwater or stormwater entering the sewer through cracks, joints or defective pipe.**
+**Answer: C. Water seeping from the surrounding ground into the sewer through cracks, joints or defective pipe.**
 
-Infiltration is groundwater entering through defects. Exfiltration is the reverse, and it is a separate problem.
+The entry path matters: water that seeps through the ground into a defective sewer is infiltration, even if it originated as rain.
 
 ### 105: Collection system components (medium)
 
-Why is storm-water entry different from infiltration?
+How does direct stormwater inflow differ from infiltration?
 
 - **A.** Inflow is groundwater that seeps into pipe joints, while infiltration comes from storm runoff.
 - **B.** Inflow and infiltration are two names for the same condition in sewers.
@@ -1367,11 +1367,11 @@ Why is storm-water entry different from infiltration?
 
 **Answer: C. Inflow enters through direct connections such as roof drains.**
 
-Inflow enters through direct connections and responds quickly to rain. Infiltration seeps in through defects more slowly.
+Direct inflow often responds quickly to rain. Infiltration reaches sewer defects through the surrounding ground.
 
 ### 106: Collection system components (medium)
 
-Which practice helps find blockages in a gravity sewer before an overflow occurs?
+Which routine practice directly locates roots or debris obstructing the inside of a gravity sewer?
 
 - **A.** Regular cleaning and closed-circuit television inspection of the line.
 - **B.** Comparing the plant's total influent each shift, since a blockage shows up as a sudden drop.
@@ -1380,7 +1380,7 @@ Which practice helps find blockages in a gravity sewer before an overflow occurs
 
 **Answer: A. Regular cleaning and closed-circuit television inspection of the line.**
 
-Scheduled cleaning and camera inspection find grease, roots and debris before they block the line.
+A camera shows the location and nature of an obstruction. Flow or level changes can warn of a restriction without identifying the material.
 
 ### 107: Collection system components (hard)
 
@@ -1410,7 +1410,7 @@ Accurate location and depth records speed up repairs and help crews avoid hazard
 
 ### 109: Collection system operation (easy)
 
-Why is a lift station needed on a collection system?
+What hydraulic problem is a lift station built to overcome in a collection system?
 
 - **A.** To raise sewage that will not flow by gravity to a higher point in the system.
 - **B.** To add air to the sewage so it does not turn septic.
@@ -1419,7 +1419,7 @@ Why is a lift station needed on a collection system?
 
 **Answer: A. To raise sewage that will not flow by gravity to a higher point in the system.**
 
-A lift station pumps sewage uphill where the ground does not allow gravity flow. It does not store sewage or treat it.
+The pumps supply head where gravity cannot carry sewage onward. The wet well can temporarily hold flow between pump cycles.
 
 ### 110: Collection system operation (medium)
 
@@ -1475,9 +1475,9 @@ A sag lowers velocity and lets solids settle. Cleaning restores flow, and the sl
 
 ### 114: Collection system operation (medium)
 
-Why do operators coordinate with the plant when a sewer line is cleaned?
+What change in the influent should a plant anticipate when an upstream sewer line is cleaned?
 
-- **A.** The plant's bar screen needs extra raking while the crew works upstream, since debris is expected.
+- **A.** Flushing keeps dislodged debris upstream, reducing the solids reaching the plant during cleaning.
 - **B.** Cleaning can send debris and surges to the plant for treatment.
 - **C.** The plant's operators can join the crew for the shift, so the plant needs a staffing plan.
 - **D.** Line work adds sewer gas to the plant's influent, so the headworks needs more venting.
@@ -1558,7 +1558,7 @@ Why do operators record pump run hours?
 - **A.** Run hours set the utility's demand charge for the plant each billing period.
 - **B.** Run hours show how many starts the pump made during each shift.
 - **C.** Run hours guide maintenance and show changes in pump use.
-- **D.** Run hours decide which pump's oil is changed first, since oil loses viscosity with use.
+- **D.** Run hours show how much lubricant remains in the bearing housing between service visits.
 
 **Answer: C. Run hours guide maintenance and show changes in pump use.**
 
@@ -1579,7 +1579,7 @@ Alternating lead and lag equalizes wear and confirms that the standby pump will 
 
 ### 122: Pump types and operation (hard)
 
-Two identical pumps run in parallel and do not double the flow at the same head. Why?
+Two identical fixed-speed centrifugal pumps share a discharge line with appreciable friction. Why is their combined flow less than twice the one-pump flow?
 
 - **A.** Parallel pumps deliver the same flow regardless of the head in the line.
 - **B.** The two units split the discharge pressure, reducing the output of each one.
@@ -1588,7 +1588,7 @@ Two identical pumps run in parallel and do not double the flow at the same head.
 
 **Answer: C. The system curve rises with flow, so the added pump works against higher head.**
 
-Higher flow raises friction losses, so the combined flow rises less than double. The pumps operate on the system curve.
+At a fixed head the two pump flows add. In the shared line, higher total flow increases friction head, so each pump delivers less than it did alone.
 
 ### 123: Pump controls and performance (easy)
 
@@ -1618,16 +1618,16 @@ A check valve keeps water from draining back through a stopped pump and reduces 
 
 ### 125: Pump controls and performance (medium)
 
-Why does a pump operate near its best point on the curve?
+Why select a centrifugal pump whose best efficiency point is near the required flow and head?
 
 - **A.** It puts the motor at the lowest current draw shown on the pump curve.
 - **B.** It produces the highest discharge head the pump can develop at its rated speed.
-- **C.** It uses less energy per unit of water moved and reduces wear.
+- **C.** It delivers the required duty efficiently and generally reduces vibration and wear.
 - **D.** It gives the pump its greatest suction lift, making it easier to hold prime.
 
-**Answer: C. It uses less energy per unit of water moved and reduces wear.**
+**Answer: C. It delivers the required duty efficiently and generally reduces vibration and wear.**
 
-Efficiency is highest near the best efficiency point. Running there reduces energy use per gallon and wear on the pump.
+The pump and system curves determine the operating point. At the required duty, higher efficiency means less input energy for the same hydraulic work.
 
 ### 126: Pump controls and performance (medium)
 
@@ -1686,7 +1686,7 @@ Suction pressure shows whether enough liquid reaches the pump. A drop can point 
 Why is a bar screen placed ahead of the pumps?
 
 - **A.** To protect pumps and downstream equipment from rags and large solids.
-- **B.** To catch the plastic bags that float in the wet well before they reach the pumps.
+- **B.** To cut floating plastic into smaller pieces that can pass through the impeller.
 - **C.** To keep the wet well's level steady by trapping debris that would otherwise back up the flow.
 - **D.** To capture sand before it settles on the wet well floor.
 
@@ -1725,13 +1725,13 @@ A comminutor shreds solids so they pass downstream instead of being removed as s
 Why are screenings washed and dewatered before disposal?
 
 - **A.** Rinsing returns the screenings' fine solids to the influent, so the screen catches them again.
-- **B.** Washing removes organic material and dewatering reduces the weight and odor.
+- **B.** Washing removes odor-producing organic matter, and dewatering reduces hauling weight.
 - **C.** Pressing adds water to the screenings so they can be pumped to the landfill.
-- **D.** Washing makes the screenings lighter so they haul more easily.
+- **D.** Washing presses retained water out, while dewatering rinses organic material off the debris.
 
-**Answer: B. Washing removes organic material and dewatering reduces the weight and odor.**
+**Answer: B. Washing removes odor-producing organic matter, and dewatering reduces hauling weight.**
 
-Washing and pressing reduce odor and weight, which makes handling and disposal easier.
+Washing removes attached organics. Pressing removes water that would otherwise be hauled with the screenings.
 
 ### 134: Screening (hard)
 
@@ -1761,7 +1761,7 @@ Finer openings capture smaller solids, which protects downstream units. They usu
 
 ### 136: Screening (easy)
 
-What is a sign of a worn or damaged screen?
+Which finding directly identifies damage to the screen bars rather than wear in the rake drive?
 
 - **A.** The screen makes a humming sound when it is turned on and off.
 - **B.** The rake chain stretches a little each week, so the rake starts to lag behind the screen.
@@ -1770,7 +1770,7 @@ What is a sign of a worn or damaged screen?
 
 **Answer: C. Debris passes through the openings, and the screen bars show gaps or bends.**
 
-Gaps and bent bars let debris pass. Bypassing the screen can damage downstream equipment.
+Gaps and bent bars let debris pass. Chain stretch points to the drive rather than damage to the bars.
 
 ### 137: Grit removal (easy)
 
@@ -1787,7 +1787,7 @@ Grit is abrasive and settles in equipment. Removing it early protects pumps, pip
 
 ### 138: Grit removal (medium)
 
-A grit chamber captures heavy particles while keeping lighter material in flow. What controls this separation?
+In a horizontal-flow grit channel, what operating condition allows dense grit to settle while lighter organic material stays in flow?
 
 - **A.** The water depth, with the same depth setting used at different inflow rates.
 - **B.** Flow velocity, held in a range that settles grit but keeps organics moving.
@@ -1826,7 +1826,7 @@ Grit is inert and dense, so it settles in pipes and tanks. Returning it creates 
 
 ### 141: Grit removal (medium)
 
-Why is grit separated from its attached matter in a washer?
+How does washing grit reduce nuisance odors during storage and disposal?
 
 - **A.** The washer dissolves the grit's coating so the discharge flows more evenly to the bin.
 - **B.** Washing removes organic material clinging to grit, which lowers odor.
@@ -1835,11 +1835,11 @@ Why is grit separated from its attached matter in a washer?
 
 **Answer: B. Washing removes organic material clinging to grit, which lowers odor.**
 
-Clean grit handles better and produces less odor. Organic material is removed and handled separately.
+Organics attached to grit can decay and release odors. Washing separates them from the grit before disposal.
 
 ### 142: Grit removal (medium)
 
-Which information should an operator consider when choosing a grit removal method?
+Which influent data describe what a grit removal system needs to separate over its operating range?
 
 - **A.** Flow range, grit quantity and the characteristics of the grit being removed.
 - **B.** The existing hopper capacity, used as the basis for sizing the new separator.
@@ -1848,7 +1848,7 @@ Which information should an operator consider when choosing a grit removal metho
 
 **Answer: A. Flow range, grit quantity and the characteristics of the grit being removed.**
 
-Flow range and grit quantity decide the equipment and its sizing. Grit characteristics affect how it settles.
+Flow range and grit quantity affect sizing. Grit characteristics affect how readily the particles settle.
 
 ### 143: Grit removal (hard)
 
@@ -1930,16 +1930,16 @@ A rising blanket means solids are accumulating faster than they are removed. Car
 
 ### 149: Primary clarifiers (easy)
 
-Why do operators measure how thick the primary sludge is?
+How does a primary sludge solids measurement help determine the load sent to a digester?
 
-- **A.** It sets how much solids are pumped to the digester and how much water is removed.
+- **A.** Concentration times daily pumped volume gives the dry solids load.
 - **B.** It sets the number of sludge loads the hauler picks up each week.
 - **C.** It tells the operator how fast incoming particles will settle in the primary tank.
 - **D.** It sets the age of the sludge, which determines how long the thickener needs to hold it.
 
-**Answer: A. It sets how much solids are pumped to the digester and how much water is removed.**
+**Answer: A. Concentration times daily pumped volume gives the dry solids load.**
 
-Solids concentration controls pumping, digester loading and the volume of sludge to handle.
+Concentration describes the solids in a unit volume. Daily dry solids load also depends on how much sludge is pumped.
 
 ### 150: Primary clarifiers (medium)
 
@@ -1956,7 +1956,7 @@ A steadily rising blanket between pumping cycles means the sludge is being remov
 
 ### 151: Primary sludge and skimming (hard)
 
-Why does sludge from the first settling step have a higher solids content than secondary sludge?
+Why is untreated primary sludge typically more concentrated than waste biological sludge?
 
 - **A.** First-stage sludge has been aerated longer, so more of its water has been driven off.
 - **B.** The first tank concentrates its underflow by recycling it through the inlet.
@@ -1982,20 +1982,20 @@ Over-pumping draws in more water, which dilutes the sludge and can upset the dig
 
 ### 153: Primary sludge and skimming (easy)
 
-What does a sludge pump's run time control in a primary clarifier?
+At a fixed pumping rate, what does a longer sludge draw-off cycle change in a primary clarifier?
 
-- **A.** The sludge removal rate, which sets the blanket depth and solids load.
+- **A.** The volume of sludge withdrawn during that cycle.
 - **B.** The number of days between sludge pumping cycles at the plant.
 - **C.** The scum skimmer speed, which controls how much grease leaves the tank.
 - **D.** The volume drawn off per minute while the unit runs.
 
-**Answer: A. The sludge removal rate, which sets the blanket depth and solids load.**
+**Answer: A. The volume of sludge withdrawn during that cycle.**
 
-Pump run time sets the removal rate, and that controls the blanket depth and the solids load.
+Volume per cycle equals pump flow times run time. Longer operation increases the withdrawal without changing the flow per minute.
 
 ### 154: Primary sludge and skimming (medium)
 
-Why is skimmed grease usually kept out of the anaerobic feed?
+Why might a plant limit the skimmed grease sent to an anaerobic digester?
 
 - **A.** The skimmed material raises the feed pH enough to require acid addition.
 - **B.** The skimmed material has too little biodegradable matter to contribute much to gas production.
@@ -2004,11 +2004,11 @@ Why is skimmed grease usually kept out of the anaerobic feed?
 
 **Answer: D. Grease can clog pipes and reduce digester performance if it is not handled properly.**
 
-Excess grease causes scum and pipe problems in digesters. Separate handling protects the process.
+Grease can be digested, but excess grease can cause scum and pipe problems. The appropriate load depends on the system.
 
 ### 155: Primary sludge and skimming (easy)
 
-Why is the sludge draw-off from a primary clarifier checked for rags?
+What problem can rags in primary sludge cause in the draw-off equipment?
 
 - **A.** Finding cloth indicates that the draw-off valve has been opened too wide during the pump cycle.
 - **B.** The amount of fabric in the draw-off shows how well the bar screen is operating upstream.
@@ -2034,16 +2034,16 @@ A sudden drop often means a valve, line or pump problem changed the draw-off. Ch
 
 ### 157: Primary sludge and skimming (medium)
 
-What is a reasonable check after a change in skimming frequency?
+After a change in primary clarifier skimming frequency, which check shows whether floating material is being controlled?
 
-- **A.** Confirm that skimmed grease is removed without carrying solids into the sludge line.
+- **A.** Check that scum reaches the collection trough rather than escaping over the effluent weir.
 - **B.** Confirm that the scum box is emptied by pump once a week and the grease is logged.
 - **C.** Confirm that the skimmer runs at the old speed, so the grease load stays the same.
 - **D.** Confirm that the skimmer speed matches the sludge pump run time and the scum pump rate.
 
-**Answer: A. Confirm that skimmed grease is removed without carrying solids into the sludge line.**
+**Answer: A. Check that scum reaches the collection trough rather than escaping over the effluent weir.**
 
-A skimming change should be checked against both the grease removal and the sludge quality.
+Effective skimming removes floating material before it carries over. Settled solids are withdrawn through the sludge line.
 
 ### 158: Pond types and operation (easy)
 
@@ -2073,7 +2073,7 @@ Algae photosynthesis supplies oxygen to the aerobic layer that the bacteria need
 
 ### 160: Pond types and operation (medium)
 
-A pond has an odor problem in summer. What is the most likely cause?
+A pond develops a sulfide odor during a still summer period, and deeper water is poorly mixed with the surface. What is the most likely cause?
 
 - **A.** Summer rain washes fertilizer into the pond, which feeds algae and raises the pH.
 - **B.** Warm water makes incoming particles settle faster and collect near the inlet.
@@ -2082,11 +2082,11 @@ A pond has an odor problem in summer. What is the most likely cause?
 
 **Answer: D. Stratification and low oxygen, which produce odorous gases.**
 
-Stratified ponds lose oxygen at depth, and anaerobic breakdown then releases odorous compounds.
+Stratified ponds can lose oxygen at depth, allowing anaerobic breakdown and sulfide formation.
 
 ### 161: Pond types and operation (easy)
 
-Why do operators keep weeds and shrubs off the slopes and at the inlet?
+Which embankment integrity concern explains controlling weeds and shrubs on pond slopes?
 
 - **A.** Clearing the banks lets the wind mix the pond surface, which keeps it aerated.
 - **B.** Vegetation lowers the pond's volume by settling into the bottom sludge.
@@ -2125,14 +2125,14 @@ A liner controls seepage through the bottom and sides, which protects groundwate
 
 ### 164: Pond types and operation (hard)
 
-A pond shows short-circuiting, with flow reaching the outlet quickly. What is the likely cause?
+Which layout can give a pond a direct short-circuit path from inlet to outlet?
 
 - **A.** The inlet is set too close to the crest, so wastewater spills over the embankment.
 - **B.** A uniform layer of settled solids has raised the bottom across the basin.
-- **C.** Inlet and outlet placement that lets flow bypass the pond.
+- **C.** The inlet and outlet are close together with no baffle between them.
 - **D.** The pond is too deep, so the water sinks too fast to be treated.
 
-**Answer: C. Inlet and outlet placement that lets flow bypass the pond.**
+**Answer: C. The inlet and outlet are close together with no baffle between them.**
 
 Poor inlet and outlet placement, or missing baffles, lets flow skip most of the pond volume.
 
@@ -2177,7 +2177,7 @@ Biological rates fall as temperature drops, which lowers BOD removal.
 
 ### 168: Pond loading and performance (medium)
 
-What do operators check to see whether a pond is overloaded?
+Which measurements let operators assess both the organic load entering a pond and the oxygen response within it?
 
 - **A.** The afternoon pH and water color, checked against the previous week's readings.
 - **B.** The effluent clarity and settleable solids, checked against the discharge permit limits.
@@ -2186,7 +2186,7 @@ What do operators check to see whether a pond is overloaded?
 
 **Answer: C. Influent BOD, flow and the pond's dissolved oxygen trend compared with design.**
 
-Overload shows up in the loading and in the oxygen trend. Comparing them with design shows whether the pond is in range.
+Influent BOD and flow give the applied organic load. The oxygen trend helps show whether the pond is keeping up with it.
 
 ### 169: Pond loading and performance (medium)
 
@@ -2307,7 +2307,7 @@ Hydraulic shear from higher wetting helps shed excess biofilm. Stopping flow rem
 
 ### 178: Filter media and distribution (easy)
 
-What does a filter dosing siphon or pump do?
+What is the influent dosing function of a trickling filter siphon or feed pump?
 
 - **A.** It removes the sludge from the bottom of the final clarifier at a set time.
 - **B.** It adds disinfectant to the wastewater at each dosing cycle before the clarifier.
@@ -2333,7 +2333,7 @@ Organic loading compares the BOD applied with the volume of media, which governs
 
 ### 180: Loading and performance (hard)
 
-A trickling filter's performance drops after a long rain. What is the most likely reason?
+After rain, a filter's flow rises sharply while temperature is steady. What hydraulic effect can reduce treatment performance?
 
 - **A.** The hydraulic load rose, so less contact time is available between the biofilm and the flow.
 - **B.** Stormwater carried grit onto the packing, which scoured the slime off the media.
@@ -2424,7 +2424,7 @@ The biology needs dissolved oxygen to oxidize BOD. Without it, the process shift
 
 ### 187: Aeration and oxygen (medium)
 
-What does a dissolved oxygen reading that is too low usually mean in an aeration tank?
+Verified readings at representative points show dissolved oxygen falling below what the aeration tank biology needs. What does this indicate?
 
 - **A.** The probe has been left in the sample bottle too long before the reading.
 - **B.** The return sludge rate is too high, so the mixed liquor is thinned and carries less oxygen.
@@ -2433,24 +2433,24 @@ What does a dissolved oxygen reading that is too low usually mean in an aeration
 
 **Answer: D. Oxygen demand exceeds the supply, so the biology is not getting enough oxygen.**
 
-When demand exceeds the oxygen supplied, dissolved oxygen falls and the biology slows or turns anaerobic.
+When oxygen is consumed faster than it is supplied, dissolved oxygen falls. Representative readings distinguish this trend from a single local low reading.
 
 ### 188: Aeration and oxygen (medium)
 
-What is a common result of running the tank with too much dissolved oxygen?
+What is a possible result of supplying excessive aeration beyond process and mixing needs?
 
 - **A.** Better settling in the clarifier with little change to the rest of the process.
 - **B.** A lower BOD in the effluent with a small energy cost.
-- **C.** Wasted energy from over-aeration, and possible loss of settling when floc is shredded.
+- **C.** Wasted energy and, if turbulence becomes excessive, damage to biological floc.
 - **D.** A reduction in the number of biological organisms in the tank within a day.
 
-**Answer: C. Wasted energy from over-aeration, and possible loss of settling when floc is shredded.**
+**Answer: C. Wasted energy and, if turbulence becomes excessive, damage to biological floc.**
 
-Excess aeration costs power and can break up floc, which weakens settling in the clarifier.
+Air supplied beyond treatment needs wastes power. Excessive turbulence can damage floc; a high dissolved oxygen concentration by itself is not the mechanical cause.
 
 ### 189: Aeration and oxygen (easy)
 
-Why are fine bubble diffusers used in many aeration tanks?
+For the same volume of air, what oxygen-transfer advantage do fine bubbles have over coarse bubbles?
 
 - **A.** They let the blower deliver the same airflow against less backpressure.
 - **B.** They keep solids from settling as the air lifts the floc upward.
@@ -2476,7 +2476,7 @@ Matching air supply to the measured demand corrects the imbalance. Stopping blow
 
 ### 191: Aeration and oxygen (medium)
 
-What does it mean when the mixed liquor in an aeration tank turns a dark, septic color?
+Mixed liquor turns dark and develops a septic odor as verified dissolved oxygen readings fall. What do these signs suggest?
 
 - **A.** Oxygen has run short, and anaerobic conditions are developing in the tank.
 - **B.** A stronger incoming feed has darkened the floc without upsetting treatment.
@@ -2485,7 +2485,7 @@ What does it mean when the mixed liquor in an aeration tank turns a dark, septic
 
 **Answer: A. Oxygen has run short, and anaerobic conditions are developing in the tank.**
 
-A dark, septic color and odor usually mean the tank has gone anaerobic from low oxygen or overload.
+A septic odor together with falling dissolved oxygen supports oxygen deficiency. Color on its own is not diagnostic.
 
 ### 192: Aeration and oxygen (easy)
 
@@ -2554,20 +2554,20 @@ Clarifier performance depends on settling. Solids that fail to settle leave with
 
 ### 197: Solids and sludge age (hard)
 
-A clarifier shows pin floc and a cloudy effluent. What is the most likely problem?
+A settling test leaves tiny compact floc particles above the settled sludge. Records show a long sludge age and low food-to-biomass ratio. Which condition fits?
 
 - **A.** The influent is too strong, so the solids pass through the clarifier without settling.
 - **B.** The effluent is too cold, so the floc breaks up during the night.
-- **C.** Young or dispersed biomass, often from a short sludge age or an upset in the biology.
+- **C.** Older sludge forming pin floc that can escape with the clarified water.
 - **D.** The clarifier is too shallow, so the floc has little room to form between the feed and the weirs.
 
-**Answer: C. Young or dispersed biomass, often from a short sludge age or an upset in the biology.**
+**Answer: C. Older sludge forming pin floc that can escape with the clarified water.**
 
-Pin floc and cloudy effluent point to a biology that is not forming strong floc, often from a short sludge age.
+Pin floc consists of small aggregates and can occur in older sludge at low food loading. Young dispersed growth consists largely of unattached cells.
 
 ### 198: Solids and sludge age (medium)
 
-What do operators do with the sludge recycle when the blanket rises in the settling unit?
+Sludge settles normally, but the secondary clarifier blanket rises after the return rate is cut below that needed to withdraw incoming solids. Which recycle change addresses the cause?
 
 - **A.** Slow the recycle pump to give the blanket more time to compact.
 - **B.** Stop the sludge pumps briefly, so the blanket can settle before the next draw.
@@ -2576,7 +2576,7 @@ What do operators do with the sludge recycle when the blanket rises in the settl
 
 **Answer: D. Increase the return rate, within the limits of the clarifier, to pull solids back to the aeration tank.**
 
-Returning more sludge lowers the blanket, but the rate must stay within the clarifier's capacity.
+Here the blanket rises because withdrawal is insufficient. A rising blanket caused by poor settling or excessive loading requires a different assessment.
 
 ### 199: Solids and sludge age (medium)
 
@@ -2596,17 +2596,17 @@ Wasting removes solids that have built up beyond what the process can hold. It c
 What does a sludge volume index that is rising over several days suggest?
 
 - **A.** The mixed liquor is getting more concentrated without a change in how well it compacts.
-- **B.** The sludge is settling more slowly, and the process needs a closer look at the biology.
+- **B.** More volume is occupied per gram after settling, suggesting poorer settling or compaction.
 - **C.** The sludge is settling faster, so the return rate can be reduced to save pumping energy at the plant.
 - **D.** The plant has been running longer each day, so the floc is older and compacts more slowly.
 
-**Answer: B. The sludge is settling more slowly, and the process needs a closer look at the biology.**
+**Answer: B. More volume is occupied per gram after settling, suggesting poorer settling or compaction.**
 
-A rising SVI means the sludge is becoming less compact and settling more slowly. That is an early warning.
+SVI relates the 30-minute settled volume to the mass of suspended solids. It does not directly measure settling speed or sludge age.
 
 ### 201: Monitoring and response (easy)
 
-What is the first step when a measured value moves outside its normal range?
+During a routine nonemergency process check, a measured value moves outside its usual range. What is the first step?
 
 - **A.** Record the reading in the log and wait until the next scheduled check, which is later today.
 - **B.** Adjust the set point to the new reading and leave the process to run.
@@ -2671,7 +2671,7 @@ A single low reading can come from fouling, placement or local aeration. The sen
 
 ### 206: Monitoring and response (medium)
 
-Why are alarm set points chosen with a margin from the normal operating range?
+Why set a high process alarm below the level at which harm or a permit exceedance could occur?
 
 - **A.** So operators have time to respond before the process reaches a harmful state.
 - **B.** So the gap can serve as the allowable calibration error for the probe.
@@ -2680,7 +2680,7 @@ Why are alarm set points chosen with a margin from the normal operating range?
 
 **Answer: A. So operators have time to respond before the process reaches a harmful state.**
 
-A margin gives time to act before the process reaches a limit that causes harm or a violation.
+The margin to the harmful threshold gives time to act. Separation from normal fluctuations serves a different purpose: avoiding nuisance alarms.
 
 ### 207: Monitoring and response (hard)
 
@@ -2788,29 +2788,29 @@ A rising demand trend can lead to a quality problem later. Acting early on the l
 
 ### 215: Chlorine chemistry and dosing (easy)
 
-What does the demand of a wastewater for disinfectant describe?
+What does the chlorine demand of wastewater describe at a specified contact time?
 
 - **A.** The chlorine residual left in the water after the contact time ends.
 - **B.** The total quantity of disinfectant applied to the wastewater at the selected feed setting.
 - **C.** The chlorine that the feed pump adds to the water each hour during the day shift.
-- **D.** The amount of chlorine consumed by reactions before a residual remains.
+- **D.** The amount consumed, measured as the applied dose minus the residual at that time.
 
-**Answer: D. The amount of chlorine consumed by reactions before a residual remains.**
+**Answer: D. The amount consumed, measured as the applied dose minus the residual at that time.**
 
-Demand is the chlorine used up by the wastewater before any residual is left. Dose minus demand gives the residual.
+Chlorine can continue reacting while a residual is measurable. Demand and residual must refer to the same contact period.
 
 ### 216: Chlorine chemistry and dosing (easy)
 
-Why is the chlorine level checked after the mixing time?
+Why measure the chlorine residual at the end of the contact period?
 
 - **A.** It shows how much the mixer has dispersed the chlorine across the flow.
-- **B.** It shows whether enough disinfectant remains to meet the disinfection goal.
+- **B.** To compare the chlorine remaining after demand with the contact-basin residual target.
 - **C.** It confirms the feed pump's stroke rate, since residual rises as the pump speeds up.
 - **D.** It shows the dose rate, since residual directly reflects the feed pump setting.
 
-**Answer: B. It shows whether enough disinfectant remains to meet the disinfection goal.**
+**Answer: B. To compare the chlorine remaining after demand with the contact-basin residual target.**
 
-The residual at the end of contact shows whether the disinfection goal was met.
+The reading measures remaining chlorine. Effective contact time and water conditions also affect inactivation; residual alone does not verify microbial reduction.
 
 ### 217: Chlorine chemistry and dosing (easy)
 
@@ -2840,7 +2840,7 @@ Liquid hypochlorite avoids the pressurized gas hazard. It still needs residual t
 
 ### 219: Chlorine chemistry and dosing (medium)
 
-What does a demand curve for disinfectant show?
+In a breakpoint chlorination test, samples receive different doses and have the same contact time. What does the curve show?
 
 - **A.** How much chemical to apply at different plant flows to maintain a fixed reading.
 - **B.** How the measured disinfectant level drops over time at a fixed application rate.
@@ -2849,7 +2849,7 @@ What does a demand curve for disinfectant show?
 
 **Answer: C. How the residual changes as the chlorine dose increases for a given water.**
 
-A demand curve plots residual against dose. The breakpoint shows where demand is satisfied and free residual begins.
+The curve plots residual against applied dose under comparable conditions. Beyond the breakpoint, additional chlorine appears mainly as free residual.
 
 ### 220: Chlorine chemistry and dosing (medium)
 
@@ -2866,7 +2866,7 @@ Start-up and shutdown are when feed problems and leaks often appear. Checks conf
 
 ### 221: Chlorine chemistry and dosing (hard)
 
-A disinfectant reading falls while the feed rate and the flow are both unchanged. What is the most likely cause?
+Independent tests at the same point and contact time confirm a lower chlorine residual. The actual feed rate and wastewater flow are unchanged. What explains the decrease?
 
 - **A.** Demand has risen, so the same dose leaves less residual after the reactions.
 - **B.** The lab has changed the test method this month, so the residual has dropped on paper.
@@ -2875,7 +2875,7 @@ A disinfectant reading falls while the feed rate and the flow are both unchanged
 
 **Answer: A. Demand has risen, so the same dose leaves less residual after the reactions.**
 
-With a fixed feed, a lower residual usually means the demand has increased. The dose is being used up.
+At the same dose and contact time, a confirmed decrease in residual means more chlorine has been consumed.
 
 ### 222: Contact time and residual (easy)
 
@@ -2918,20 +2918,20 @@ Baffles reduce short-circuiting and improve plug flow, which gives the water mor
 
 ### 225: Contact time and residual (easy)
 
-Why is a check needed at the outlet end of the contact basin?
+Why measure chlorine residual at the contact basin outlet before dechlorination?
 
 - **A.** To check that the chlorine in the basin's influent matches the sample taken at the outlet.
-- **B.** To confirm the residual that actually reaches the outfall meets the goal.
+- **B.** To check whether the residual at the end of the contact period meets its target.
 - **C.** To verify the chemical feed pump's delivery rate from the outlet reading.
 - **D.** To check the number of fecal coliforms that survive the disinfection step.
 
-**Answer: B. To confirm the residual that actually reaches the outfall meets the goal.**
+**Answer: B. To check whether the residual at the end of the contact period meets its target.**
 
-The residual at the outfall is what the disinfection goal depends on. Checking it shows whether the residual target is being met.
+This test measures chlorine remaining after contact, not surviving organisms. The residual at a downstream outfall may differ.
 
 ### 226: Contact time and residual (hard)
 
-Why does disinfection power fall at high pH?
+Why does free chlorine disinfect more slowly as pH rises?
 
 - **A.** Alkaline water uses up the disinfectant faster, leaving less available to kill bacteria.
 - **B.** An alkaline environment makes indicator bacteria more resistant to the disinfectant.
@@ -2959,14 +2959,14 @@ Cold water slows the rate of inactivation, so the design has to allow for more c
 
 A contact basin's residual test shows the target is met at the inlet but not at the outlet. What is the best next step?
 
-- **A.** Check the flow pattern and short-circuiting, then review the basin's detention time.
+- **A.** Confirm readings and sample points, then assess dose and demand during contact.
 - **B.** Replace the outlet sample probe, which may have drifted and given the low result.
 - **C.** Raise the chemical feed rate based on the outlet reading before investigating the basin.
 - **D.** Add more chlorine at the inlet until the outlet reads the same as the inlet.
 
-**Answer: A. Check the flow pattern and short-circuiting, then review the basin's detention time.**
+**Answer: A. Confirm readings and sample points, then assess dose and demand during contact.**
 
-Losing residual between inlet and outlet points to short-circuiting or a dead zone. The flow pattern is the first thing to check.
+Chlorine can be consumed during normal contact. A residual drop alone does not diagnose short-circuiting or establish that the feed should change.
 
 ### 229: Digester operation (easy)
 
@@ -2996,16 +2996,16 @@ Volatile acids build up when acid formers outpace methane formers. The imbalance
 
 ### 231: Digester operation (easy)
 
-Why is a digester mixed?
+Why is sludge mixed in a heated anaerobic digester?
 
 - **A.** Mixing removes the gas from the sludge so the digester can take more feed.
 - **B.** Mixing adds air to the digester so the process stays aerobic.
 - **C.** Agitation breaks down enough volatile solids to stabilize the sludge before it is drawn off.
-- **D.** Mixing spreads heat and food and prevents scum and grit layers.
+- **D.** Mixing distributes heat and feed, improves contact with microbes and limits scum buildup.
 
-**Answer: D. Mixing spreads heat and food and prevents scum and grit layers.**
+**Answer: D. Mixing distributes heat and feed, improves contact with microbes and limits scum buildup.**
 
-Mixing keeps the contents uniform and limits layers of scum and grit.
+Mixing promotes uniform conditions and limits layering. It does not remove grit from the digester.
 
 ### 232: Digester operation (medium)
 
@@ -3044,7 +3044,7 @@ A digester's feed is increased sharply. What is the likely effect?
 
 **Answer: B. Loading rises, which can upset the balance between acid and methane formers.**
 
-A sudden feed increase overloads the acid formers and can drive the digester toward an upset.
+After a rapid load increase, acids can form faster than methane-forming organisms consume them. Acid accumulation can depress pH and impair digestion.
 
 ### 235: Digester operation (hard)
 
@@ -3100,7 +3100,7 @@ Gas output follows the breakdown of volatile solids, so the trend is a good chec
 
 ### 239: Gas and solids reduction (medium)
 
-Why measure the fraction of CH4 in gas from the tank?
+What do measurements of methane fraction in collected digester gas help show about fuel value and process performance?
 
 - **A.** The fraction shows how much carbon dioxide the unit releases to the air each week.
 - **B.** Gas composition shows how much sludge the tank can hold before it has to be emptied.
@@ -3126,7 +3126,7 @@ If sludge leaves before it is digested, or the load exceeds capacity, the destru
 
 ### 241: Gas and solids reduction (easy)
 
-Why is the cover of a sludge tank kept sealed?
+Why does a gas-collecting anaerobic digester have a gas-tight cover?
 
 - **A.** To prevent evaporation from concentrating the sludge enough to interfere with pumping.
 - **B.** To prevent the contents from cooling enough to settle between routine mixing cycles.
@@ -3135,7 +3135,7 @@ Why is the cover of a sludge tank kept sealed?
 
 **Answer: D. To hold gas for use and keep air out so the digester stays anaerobic.**
 
-An anaerobic digester needs a sealed, gas-tight cover. Air entry upsets the methane-forming process and creates a hazard.
+The cover is part of the designed gas-handling system. It limits gas escape and air entry; it is not a reason to obstruct pressure protection.
 
 ### 242: Gas and solids reduction (hard)
 
@@ -3230,7 +3230,7 @@ Filtrate solids show how well the press captures solids, which is a direct check
 
 ### 249: Dewatering and handling (hard)
 
-A press's cake solids drop while the feed rate is steady. What is the most likely cause?
+A press's cake solids drop at steady feed flow. Which potential cause relates to sludge conditioning or feed solids characteristics?
 
 - **A.** Polymer dosing has fallen or feed solids have changed, leaving wetter cake.
 - **B.** The belt tension has increased, closing the openings in the fabric and restricting drainage.
@@ -3269,20 +3269,20 @@ A quality check confirms the material suits the route it will take, whether disp
 
 ### 252: Disposal and beneficial use (easy)
 
-Why is cake stored on a pad rather than in an open pile?
+Why store cake on a contained pad with runoff collection rather than directly on bare ground?
 
 - **A.** A paved surface keeps the cake warm, so it dries faster than cake on bare ground.
-- **B.** A pad controls runoff and keeps the material contained until it is removed.
+- **B.** A contained pad intercepts runoff and keeps the material contained until it is removed.
 - **C.** A hard surface keeps the cake warm enough that pathogens stop regrowing for a week.
 - **D.** The paved surface makes rain run off into the pile, so the cake stays damp.
 
-**Answer: B. A pad controls runoff and keeps the material contained until it is removed.**
+**Answer: B. A contained pad intercepts runoff and keeps the material contained until it is removed.**
 
-A contained pad limits runoff and stops the material from spreading, which protects the environment.
+Containment and collection keep runoff from carrying material off site. A hard surface alone does not provide that control.
 
 ### 253: Disposal and beneficial use (medium)
 
-What information should a land application plan include?
+Which set of information describes the application site, agronomic loading and monitoring together?
 
 - **A.** The distance from the field to the nearest public road and the crop's harvest date.
 - **B.** Site, loading rate, crop or cover, and the monitoring that will be done.
@@ -3308,7 +3308,7 @@ Odors draw complaints and can trigger action, so the plant manages them along th
 
 ### 255: Disposal and beneficial use (easy)
 
-What is the purpose of storing biosolids in a covered area?
+Which water-quality concern is addressed by storing biosolids under cover?
 
 - **A.** To keep rain off the stockpile so the cake can skip its stabilization test.
 - **B.** To keep the material warm so the bacteria stay active in storage.
@@ -3373,7 +3373,7 @@ A mixing zone is the limited area where the effluent has not yet fully mixed wit
 
 ### 260: Discharge and dilution (easy)
 
-Why can a warm effluent be a concern for a receiving stream?
+How can a warmer discharge affect the receiving stream's capacity to hold dissolved oxygen?
 
 - **A.** Warm water is lighter, so it floats on top and stays on the surface.
 - **B.** Higher temperatures slow the rate at which bacteria break down organic matter in the stream.
@@ -3389,7 +3389,7 @@ Warmer water holds less oxygen, and higher temperatures also speed up biological
 What is a common cause of a plume that does not mix well?
 
 - **A.** A single outfall port with no diffuser, in a stream with low velocity.
-- **B.** A diffuser with blocked ports that fail to discharge the flow.
+- **B.** A diffuser with clear, well-spaced ports distributing the discharge across the current.
 - **C.** A large stream with a steady current and a deep channel, which slows the mixing.
 - **D.** A deep discharge pipe ending on the stream bed, where the current is hard to measure.
 
@@ -3399,7 +3399,7 @@ A single port in slow water gives a concentrated plume that is slow to disperse.
 
 ### 262: Discharge and dilution (medium)
 
-What should be checked before a discharge change is made?
+Before changing effluent flow or quality, which checks address receiving-water effects and permit compliance?
 
 - **A.** The number of inspections the regulator has logged at the outfall this year.
 - **B.** The depth of the outfall pipe and the material of the headwall.
@@ -3408,7 +3408,7 @@ What should be checked before a discharge change is made?
 
 **Answer: C. The receiving water flow, the new effluent quality and the permit conditions.**
 
-A discharge change affects the receiving water and the permit. Those are the first items to confirm.
+Receiving flow affects dilution, effluent quality affects exposure, and the permit sets the applicable discharge conditions.
 
 ### 263: Discharge and dilution (hard)
 
@@ -3442,10 +3442,10 @@ Why is dechlorination used after disinfection?
 
 - **A.** It brings the discharge pH back to neutral after the disinfection step.
 - **B.** It prevents the disinfectant from corroding the pipes between the basin and the outfall.
-- **C.** It removes residual chlorine so the effluent is not toxic downstream.
+- **C.** It reduces residual chlorine to protect downstream aquatic life from chlorine toxicity.
 - **D.** It raises the oxygen concentration before the treated flow enters the stream.
 
-**Answer: C. It removes residual chlorine so the effluent is not toxic downstream.**
+**Answer: C. It reduces residual chlorine to protect downstream aquatic life from chlorine toxicity.**
 
 Dechlorination removes residual chlorine before discharge to protect aquatic life downstream.
 
@@ -3490,7 +3490,7 @@ A post-dechlorination check verifies that the residual is removed before the wat
 
 ### 269: Chlorine residual and dechlorination (medium)
 
-Why is chlorine residual checked at the final discharge point?
+How does chlorine residual measurement at the final discharge point support protection of the receiving water?
 
 - **A.** The sample at the pipe's end shows how much chlorine the stream will keep after mixing.
 - **B.** The final sample indicates how much disinfectant was consumed in the contact basin.
@@ -3542,16 +3542,16 @@ Pressure in psi and head in feet are related by 2.31 feet of water per psi.
 
 ### 273: Unit conversion and flow (easy)
 
-Why must units agree before the arithmetic starts?
+Why check that the units fit the formula before calculating?
 
 - **A.** Units matter in the final answer, after the arithmetic is complete and checked.
 - **B.** Matching units is needed for a lab report, but field work can be rounded.
 - **C.** The numbers can be calculated as written and labeled with the requested unit afterward.
-- **D.** Mixed units give wrong answers unless each is converted first.
+- **D.** A formula's conversion factors apply to specified units, so a mismatch can change the result.
 
-**Answer: D. Mixed units give wrong answers unless each is converted first.**
+**Answer: D. A formula's conversion factors apply to specified units, so a mismatch can change the result.**
 
-A calculation with mixed units gives a wrong result, even when each step is done correctly.
+Use compatible units or include the needed conversion factors in the calculation. Relabeling a result does not convert it.
 
 ### 274: Unit conversion and flow (easy)
 
@@ -3672,16 +3672,16 @@ A rate describes an amount per unit of time, such as gallons per minute.
 
 ### 283: Area, volume and dosage (hard)
 
-Which step is a common error when working out a circular tank's volume in water units?
+Which step is a common error when working out a circular tank's volume in US gallons from dimensions in feet?
 
-- **A.** Converting the cubic feet to gallons by dividing by 7.48 instead of multiplying.
+- **A.** Converting the cubic feet to gallons by multiplying by 7.48 gallons per cubic foot.
 - **B.** Multiplying the diameter by the depth and leaving out pi.
-- **C.** Squaring the diameter and leaving the result in cubic feet until the last step.
-- **D.** Using the diameter where the radius belongs, which makes the volume four times too large.
+- **C.** Using pi times the diameter squared divided by four for the base area.
+- **D.** Multiplying the base area in square feet by the liquid depth in feet.
 
 **Answer: B. Multiplying the diameter by the depth and leaving out pi.**
 
-A cylinder's volume uses the squared radius and pi. Using the diameter in place of the radius, or leaving out pi, gives a wrong volume.
+Diameter times depth has units of area, not volume. Cylinder volume is pi times radius squared times depth; multiplying cubic feet by 7.48 gives US gallons.
 
 ### 284: Area, volume and dosage (medium)
 
@@ -3737,7 +3737,7 @@ Compliant days divided by days in the month, times 100. Substitute the stated va
 
 ### 288: Permit conditions and monitoring (medium)
 
-A permit limit is 15 mg/L of total suspended solids at a flow of 3.2 MGD. Assume 8.34 lb per gallon. What is the mass limit in pounds per day, rounded to the nearest pound?
+A permit limit is 15 mg/L of total suspended solids at a flow of 3.2 MGD. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the mass limit in pounds per day, rounded to the nearest pound?
 
 - **A.** 4,003 lb/day
 - **B.** 400 lb/day
@@ -3750,7 +3750,7 @@ Mass per day equals concentration times flow times 8.34. Substitute the stated v
 
 ### 289: Permit conditions and monitoring (medium)
 
-A plant discharges 0.9 MGD with a BOD of 22 mg/L. Assume 8.34 lb per gallon. What is the BOD load in pounds per day, rounded to the nearest pound?
+A plant discharges 0.9 MGD with a BOD of 22 mg/L. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the BOD load in pounds per day, rounded to the nearest pound?
 
 - **A.** 165 lb/day
 - **B.** 1,651 lb/day
@@ -3776,7 +3776,7 @@ Exceedances divided by total results, times 100. Substitute the stated values: 2
 
 ### 291: Permit changes and flow basis (medium)
 
-The plant adds 0.5 MGD of flow at a constant BOD of 18 mg/L. Assume 8.34 lb per gallon. What extra BOD load in pounds per day does the added flow bring, rounded to one decimal place?
+The plant adds 0.5 MGD of flow at a constant BOD of 18 mg/L. Use the mass conversion factor 8.34 lb per MG per mg/L. What extra BOD load in pounds per day does the added flow bring, rounded to one decimal place?
 
 - **A.** 9.0 lb/day
 - **B.** 750.6 lb/day
@@ -3906,7 +3906,7 @@ Basin volume in gallons divided by flow in gallons per minute. Substitute the st
 
 ### 301: Hazard recognition and confined spaces (medium)
 
-A pump room measures 10 ft wide, 12 ft long and 8 ft high. A fan moves 400 cubic feet per minute into the room. How many air changes per hour does the fan provide? Round to one decimal place.
+A pump room measures 10 ft wide, 12 ft long and 8 ft high. A fan moves 400 cubic feet per minute into the room. How many nominal air changes per hour does the fan provide? Round to one decimal place.
 
 - **A.** 2.5 changes/hour
 - **B.** 0.4 changes/hour
@@ -3919,7 +3919,7 @@ Airflow per hour divided by room volume. Substitute the stated values: 400 × 60
 
 ### 302: Hazard recognition and confined spaces (medium)
 
-A room measures 30 ft by 20 ft by 10 ft and needs 6 air changes per hour. What fan rate in cubic feet per minute is needed? Round to the nearest whole number.
+A room measures 30 ft by 20 ft by 10 ft and uses an illustrative target of 6 nominal air changes per hour. What fan rate in cubic feet per minute is needed? Round to the nearest whole number.
 
 - **A.** 10 cfm
 - **B.** 36,000 cfm
@@ -3932,7 +3932,7 @@ Room volume times changes per hour, divided by 60 minutes per hour. Substitute t
 
 ### 303: Hazard recognition and confined spaces (hard)
 
-A closed room measures 12 ft by 15 ft by 9 ft. Air is supplied at 250 cubic feet per minute. How many air changes per hour does the room get? Round to one decimal place.
+A closed room measures 12 ft by 15 ft by 9 ft. Air is supplied at 250 cubic feet per minute. How many nominal air changes per hour does the room get? Round to one decimal place.
 
 - **A.** 0.1 changes/hour
 - **B.** 9.3 changes/hour
@@ -3971,7 +3971,7 @@ Cylinder contents divided by daily use. Substitute the stated values: 150 ÷ 6 =
 
 ### 306: Chemicals and electrical hazards (medium)
 
-A drum holds 55 gallons of sodium hypochlorite solution at 12 percent available chlorine. Assume the solution weighs 10.0 lb per gallon. How many pounds of available chlorine are in the drum? Round to one decimal place.
+A drum holds 55 gallons of sodium hypochlorite solution at 12 percent available chlorine by weight. Assume the solution weighs 10.0 lb per gallon. How many pounds of available chlorine are in the drum? Round to one decimal place.
 
 - **A.** 660.0 lb
 - **B.** 6,600.0 lb
@@ -4361,7 +4361,7 @@ Flow in gpm times 60 minutes per hour times hours per day. Substitute the stated
 
 ### 336: Pump controls and performance (hard)
 
-The plant needs 2.4 MGD pumped in 6 hours of run time. What average flow in gpm is needed during those hours, rounded to the nearest gpm?
+The plant must pump 2.4 million gallons each day in 6 hours of run time per day. What average flow in gpm is needed during those hours, rounded to the nearest gpm?
 
 - **A.** 1,667 gpm
 - **B.** 66,667 gpm
@@ -4389,14 +4389,14 @@ Flow in cfs divided by the open area in square feet. Substitute the stated value
 
 A grit basin receives 0.9 MGD. The grit collected is 35 cubic feet per million gallons. How many cubic feet of grit are collected per day? Round to one decimal place.
 
-- **A.** 3.5 ft3
-- **B.** 315.0 ft3
-- **C.** 31.5 ft3
-- **D.** 38.9 ft3
+- **A.** 3.5 ft3/day
+- **B.** 315.0 ft3/day
+- **C.** 31.5 ft3/day
+- **D.** 38.9 ft3/day
 
-**Answer: C. 31.5 ft3**
+**Answer: C. 31.5 ft3/day**
 
-Flow in MGD times grit per million gallons. Substitute the stated values: 0.9 × 35 = 31.5 ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Flow in MGD times grit per million gallons. Substitute the stated values: 0.9 × 35 = 31.5 ft3/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 339: Screening (medium)
 
@@ -4441,14 +4441,14 @@ Flow in cfs times detention time in seconds. Substitute the stated values: 0.6 �
 
 A plant removes 12 cubic feet of grit per million gallons. It treats 2.5 MGD. How many cubic yards of grit are removed per day, rounded to two decimal places? Use 27 cubic feet per cubic yard.
 
-- **A.** 11.11 yd3
-- **B.** 1.11 yd3
-- **C.** 30.00 yd3
-- **D.** 0.44 yd3
+- **A.** 11.11 yd3/day
+- **B.** 1.11 yd3/day
+- **C.** 30.00 yd3/day
+- **D.** 0.44 yd3/day
 
-**Answer: B. 1.11 yd3**
+**Answer: B. 1.11 yd3/day**
 
-Grit per million gallons times MGD, divided by 27 cubic feet per cubic yard. Substitute the stated values: 12 × 2.5 ÷ 27 = 1.11 yd3. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Grit per million gallons times MGD, divided by 27 cubic feet per cubic yard. Substitute the stated values: 12 × 2.5 ÷ 27 = 1.11 yd3/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 343: Primary clarifiers (medium)
 
@@ -4517,7 +4517,7 @@ Gallons times 8.34 lb per gallon times solids fraction. Substitute the stated va
 
 ### 348: Primary sludge and skimming (hard)
 
-A primary clarifier removes 35 percent of the BOD from an influent of 200 mg/L at 1.0 MGD. Use 8.34 lb per gallon. How many pounds per day of BOD are removed, rounded to the nearest pound?
+A primary clarifier removes 35 percent of the BOD from an influent of 200 mg/L at 1.0 MGD. Use the mass conversion factor 8.34 lb per MG per mg/L. How many pounds per day of BOD are removed, rounded to the nearest pound?
 
 - **A.** 1,167 lb/day
 - **B.** 70 lb/day
@@ -4569,7 +4569,7 @@ Area in square feet times depth. Substitute the stated values: 6 × 43560 × 4 =
 
 ### 352: Pond loading and performance (medium)
 
-A pond of 12 acres receives 0.45 MGD of influent at 180 mg/L BOD. Use 8.34 lb per gallon. What is the BOD loading per acre in pounds per day? Round to one decimal place.
+A pond of 12 acres receives 0.45 MGD of influent at 180 mg/L BOD. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the BOD loading per acre in pounds per day? Round to one decimal place.
 
 - **A.** 675.5 lb/day/acre
 - **B.** 112.6 lb/day/acre
@@ -4595,7 +4595,7 @@ Flow times detention time. Substitute the stated values: 0.3 × 45 = 13.5 MG. Ro
 
 ### 354: Pond loading and performance (hard)
 
-A pond has an influent of 240 mg/L BOD and removes 50 percent of it. The flow is 0.5 MGD. Use 8.34 lb per gallon. What is the effluent BOD load in pounds per day, rounded to the nearest pound?
+A pond has an influent of 240 mg/L BOD and removes 50 percent of it. The flow is 0.5 MGD. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the effluent BOD load in pounds per day, rounded to the nearest pound?
 
 - **A.** 60 lb/day
 - **B.** 1,000 lb/day
@@ -4660,7 +4660,7 @@ Daily BOD divided by media volume in thousands of cubic feet. Substitute the sta
 
 ### 359: Loading and performance (easy)
 
-A trickling filter receives 0.4 MGD of influent at 180 mg/L BOD. Use 8.34 lb per gallon. What is the BOD load in pounds per day? Round to one decimal place.
+A trickling filter receives 0.4 MGD of influent at 180 mg/L BOD. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the BOD load in pounds per day? Round to one decimal place.
 
 - **A.** 600.5 lb/day
 - **B.** 72.0 lb/day
@@ -4686,7 +4686,7 @@ Total flow in gallons per day divided by surface area. Substitute the stated val
 
 ### 361: Aeration and oxygen (medium)
 
-An aeration tank is 60 ft long, 20 ft wide and 15 ft deep. Mixed liquor suspended solids are 2,500 mg/L. Use 7.48 gal per cubic foot and 8.34 lb per gallon. How many pounds of MLSS are in the tank? Round to the nearest pound.
+An aeration tank is 60 ft long, 20 ft wide and 15 ft deep. Mixed liquor suspended solids are 2,500 mg/L. Use 7.48 gal per cubic foot and 8.34 lb per MG for each mg/L. How many pounds of MLSS are in the tank? Round to the nearest pound.
 
 - **A.** 337 lb
 - **B.** 2,807 lb
@@ -4695,7 +4695,7 @@ An aeration tank is 60 ft long, 20 ft wide and 15 ft deep. Mixed liquor suspende
 
 **Answer: B. 2,807 lb**
 
-Volume in gallons times MLSS in mg/L times 8.34 lb per gallon, divided by one million. Substitute the stated values: 60 × 20 × 15 × 7.48 × 2500 × 8.34 ÷ 1000000 = 2,807 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert gallons to MG, then multiply by MLSS in mg/L and 8.34 lb per MG per mg/L. Substitute the stated values: 60 × 20 × 15 × 7.48 × 2500 × 8.34 ÷ 1000000 = 2,807 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 362: Aeration and oxygen (easy)
 
@@ -4712,7 +4712,7 @@ BOD removed times oxygen demand factor. Substitute the stated values: 800 × 1.1
 
 ### 363: Aeration and oxygen (hard)
 
-A plant receives 3.0 MGD of wastewater with 200 mg/L of BOD, and removes 90 percent of the BOD. It needs 1.1 lb of oxygen per pound of BOD removed. Use 8.34 lb per gallon. How many pounds of oxygen per day are needed? Round to the nearest pound.
+A plant receives 3.0 MGD of wastewater with 200 mg/L of BOD, and removes 90 percent of the BOD. It needs 1.1 lb of oxygen per pound of BOD removed. Use the mass conversion factor 8.34 lb per MG per mg/L. How many pounds of oxygen per day are needed? Round to the nearest pound.
 
 - **A.** 49,540 lb/day
 - **B.** 5,404 lb/day
@@ -4725,7 +4725,7 @@ Influent flow times BOD times removal fraction, times 8.34 times oxygen factor. 
 
 ### 364: Solids and sludge age (hard)
 
-An aeration tank holds 0.4 MG at 2,800 mg/L MLSS with a volatile fraction of 0.75. Influent BOD is 180 mg/L at 2.0 MGD. What is the food-to-microorganism ratio, rounded to two decimal places? Use 8.34 lb per gallon.
+An aeration tank holds 0.4 MG at 2,800 mg/L MLSS with a volatile fraction of 0.75. Influent BOD is 180 mg/L at 2.0 MGD. What is the food-to-microorganism ratio, rounded to two decimal places? Use the mass conversion factor 8.34 lb per MG per mg/L.
 
 - **A.** 2.33 lb BOD/lb MLVSS-day
 - **B.** 0.32 lb BOD/lb MLVSS-day
@@ -4738,7 +4738,7 @@ Daily BOD load divided by pounds of MLVSS. Substitute the stated values: (2 × 1
 
 ### 365: Solids and sludge age (easy)
 
-Solids in the aeration tank and clarifier total 14,000 lb. The plant wastes 1,000 lb of solids per day. What is the sludge age in days, rounded to one decimal place?
+Solids in the aeration tank and clarifier total 14,000 lb. The plant wastes 1,000 lb of solids per day. Neglect effluent solids and other losses. What is the sludge age in days, rounded to one decimal place?
 
 - **A.** 7.0 days
 - **B.** 14.0 days
@@ -4747,7 +4747,7 @@ Solids in the aeration tank and clarifier total 14,000 lb. The plant wastes 1,00
 
 **Answer: B. 14.0 days**
 
-Solids in the system divided by solids wasted per day. Substitute the stated values: 14000 ÷ 1000 = 14.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Solids inventory divided by total solids leaving per day, here represented by waste solids. Substitute the stated values: 14000 ÷ 1000 = 14.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 366: Solids and sludge age (medium)
 
@@ -4816,7 +4816,7 @@ Change divided by the average, times 100. Substitute the stated values: (18-12) 
 
 ### 371: Trend interpretation (medium)
 
-A plant treats 2.0 MGD of wastewater with a chlorine dose of 8 mg/L. Use 8.34 lb per gallon. What is the chlorine feed in pounds per day? Round to one decimal place.
+A plant treats 2.0 MGD of wastewater with a chlorine dose of 8 mg/L. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the chlorine feed in pounds per day? Round to one decimal place.
 
 - **A.** 16.0 lb/day
 - **B.** 133.4 lb/day
@@ -4855,7 +4855,7 @@ Dose minus demand. Substitute the stated values: 8.0-6.0 = 2.0 mg/L. Round only 
 
 ### 374: Chlorine chemistry and dosing (medium)
 
-A plant treats 3.5 MGD and doses chlorine at 6 mg/L. Use 8.34 lb per gallon. How many pounds of chlorine per day are fed? Round to one decimal place.
+A plant treats 3.5 MGD and doses chlorine at 6 mg/L. Use the mass conversion factor 8.34 lb per MG per mg/L. How many pounds of chlorine per day are fed? Round to one decimal place.
 
 - **A.** 1,751.4 lb/day
 - **B.** 21.0 lb/day
@@ -4868,7 +4868,7 @@ Flow in MGD times dose in mg/L times 8.34. Substitute the stated values: 3.5 × 
 
 ### 375: Chlorine chemistry and dosing (hard)
 
-Sodium hypochlorite is 12.5 percent available chlorine and weighs 10.0 lb per gallon. To supply 100 lb per day of available chlorine, how many gallons per day of solution are needed? Round to one decimal place.
+Sodium hypochlorite solution is 12.5 percent available chlorine by weight and weighs 10.0 lb per gallon. To supply 100 lb per day of available chlorine, how many gallons per day of solution are needed? Round to one decimal place.
 
 - **A.** 800.0 gal/day
 - **B.** 0.8 gal/day
@@ -5089,7 +5089,7 @@ Flow-weighted average of the two concentrations. Substitute the stated values: (
 
 ### 392: Discharge and dilution (easy)
 
-A dechlorination feed of sulfur dioxide must remove a residual of 0.5 mg/L at 4.0 MGD. Use 8.34 lb per gallon and a 1 to 1 ratio. How many pounds per day are needed? Round to one decimal place.
+For this calculation, assume 1 lb of sulfur dioxide per lb of residual chlorine removed. The residual is 0.5 mg/L at 4.0 MGD. Use 8.34 lb per MG for each mg/L. How many pounds per day of sulfur dioxide are needed? Round to one decimal place.
 
 - **A.** 8.3 lb/day
 - **B.** 16.7 lb/day
@@ -5098,7 +5098,7 @@ A dechlorination feed of sulfur dioxide must remove a residual of 0.5 mg/L at 4.
 
 **Answer: B. 16.7 lb/day**
 
-Residual times flow times 8.34 lb per gallon. Substitute the stated values: 0.5 × 4 × 8.34 = 16.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Residual in mg/L times flow in MGD times 8.34, using the stated mass ratio. Substitute the stated values: 0.5 × 4 × 8.34 = 16.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 393: Discharge and dilution (hard)
 
@@ -5115,7 +5115,7 @@ Effluent flow divided by total flow, times 100. Substitute the stated values: 2 
 
 ### 394: Chlorine residual and dechlorination (medium)
 
-A plant effluent flow is 1.2 MGD with a residual of 0.8 mg/L. Use 8.34 lb per gallon and a 1 to 1 dechlorination ratio. How many pounds per day of dechlorinant are needed? Round to one decimal place.
+A plant effluent flow is 1.2 MGD with a chlorine residual of 0.8 mg/L. For this calculation, use 1 lb of dechlorinant per lb of residual and 8.34 lb per MG for each mg/L. How many pounds per day of dechlorinant are needed? Round to one decimal place.
 
 - **A.** 0.8 lb/day
 - **B.** 8.0 lb/day
@@ -5124,11 +5124,11 @@ A plant effluent flow is 1.2 MGD with a residual of 0.8 mg/L. Use 8.34 lb per ga
 
 **Answer: B. 8.0 lb/day**
 
-Residual times flow times 8.34 lb per gallon. Substitute the stated values: 1.2 × 0.8 × 8.34 = 8.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Residual in mg/L times flow in MGD times 8.34, using the stated mass ratio. Substitute the stated values: 1.2 × 0.8 × 8.34 = 8.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 395: Chlorine residual and dechlorination (easy)
 
-A plant discharges 2 MGD with 13 mg/L of ammonia nitrogen. Use 8.34 lb per gallon. What is the ammonia-nitrogen load in pounds per day? Round to one decimal place.
+A plant discharges 2 MGD with 13 mg/L of ammonia nitrogen. Use the mass conversion factor 8.34 lb per MG per mg/L. What is the ammonia-nitrogen load in pounds per day? Round to one decimal place.
 
 - **A.** 108.4 lb/day
 - **B.** 2,168.4 lb/day
@@ -5141,7 +5141,7 @@ Flow in MGD times concentration in mg/L times 8.34. Substitute the stated values
 
 ### 396: Chlorine residual and dechlorination (hard)
 
-A plant at 2 MGD has a 2.0 mg/L residual, and dechlorination removes 90 percent of it. Use 8.34 lb per gallon. How many pounds per day of residual remain after removal? Round to one decimal place.
+A plant at 2 MGD has a 2.0 mg/L residual, and dechlorination removes 90 percent of it. Use the mass conversion factor 8.34 lb per MG per mg/L. How many pounds per day of residual remain after removal? Round to one decimal place.
 
 - **A.** 33.4 lb/day
 - **B.** 0.2 lb/day

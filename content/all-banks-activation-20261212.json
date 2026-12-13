@@ -1,0 +1,249 @@
+{
+  "releaseKey": "all-banks-activation-20261212",
+  "sourceCommit": "ed81d6855fb5d667338ef589d5366500cc93f396",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-12",
+  "bankKeys": [
+    "ca-wastewater-collection-csm1",
+    "ca-water-distribution-d1",
+    "ca-water-treatment-t1",
+    "fl-water-treatment-c",
+    "la-water-distribution",
+    "nm-cs1-wastewater-collection",
+    "pa-wastewater-treatment-part1-general",
+    "tx-wastewater-a",
+    "tx-wastewater-b",
+    "tx-wastewater-d",
+    "tx-wastewater-treatment-c",
+    "tx-water-a",
+    "tx-water-b",
+    "tx-water-c",
+    "ut-water-distribution-d1"
+  ],
+  "packages": [
+    {
+      "key": "ca-wastewater-collection-csm1",
+      "state": "CA",
+      "stream": "wastewater-collection",
+      "count": 295,
+      "files": {
+        "config.json": "7935b2d95c778e06217bfa259ea569e4bf6efe205a898ba3f0d54a34c4b99545",
+        "manifest.json": "58650049ede3ff2aa6f7bbb72ad0785504b4b9ef7bba0656a2e0e7c9fb58d431",
+        "REVIEW-RESULT.md": "a5f98fbb63b223ce46135f0b60bc363f20147b742e26006a29c01352e57ad96b",
+        "source/conceptual.txt": "517a90cb65cdf1ecfe78faab1c9c7d994a4771fd6ac98bd7838f1b6d94e92b70",
+        "source/calculations.txt": "4299ae482d31f56082727840775b0098449fe7501c123116608a8d9a672821e2",
+        "questions/bank-295.json": "b9c070b53f0fd593b6ca5e0e5f274ba5514e683a8617e9b67f66374bb22c98ee",
+        "FINAL-CONTENT-REVIEW.json": "537aa0ff11099b4ba6157fa4be822c5c74423437880ad51c4d51b1196e977fb5"
+      }
+    },
+    {
+      "key": "ca-water-distribution-d1",
+      "state": "CA",
+      "stream": "water-distribution",
+      "count": 250,
+      "files": {
+        "config.json": "2f2bc0af13b29f2667074c3dd8488370afc70a54043ba9b50724df94e49687c0",
+        "manifest.json": "6a4c755990227dfd1ad1993e1209a51a318cdc7038ccb220e9e924e32c4ed148",
+        "REVIEW-RESULT.md": "2f506f7148182b387d4f1443e2815b90d3d311beed6982442d5edb1c8e152ffd",
+        "source/conceptual.txt": "82aa7ec4dcb17b3dff9d7c6c1deccd2983edc92c78a72d366c7903f8296118be",
+        "source/calculations.txt": "2f2706de06589b05131bf65bc344614b10675ff780e68d5182cce2eacecf0fb2",
+        "questions/bank-250.json": "efdbba4eddffb29a2f23e8e1f357a9588c3ab673f2c669b308927d5817a9510b",
+        "FINAL-CONTENT-REVIEW.json": "d0ac15e6605172ba3025171d350cb548b589524041ba43da32b8ead0b6961aa3"
+      }
+    },
+    {
+      "key": "ca-water-treatment-t1",
+      "state": "CA",
+      "stream": "water-treatment",
+      "count": 280,
+      "files": {
+        "config.json": "9f42a16681a91092a353b9f10ed8c3a2f47924ce93ef23fd762bc1c91ddd7225",
+        "manifest.json": "887a759f9ed7ff493c9108506fbb9cc639a392cd84eccd61e5ed4a89902a4e8b",
+        "REVIEW-RESULT.md": "c89904102fb837d0816520b5384f3dd91c5300ea43a41edc6023059e0acb8532",
+        "source/conceptual.txt": "59a7d3ff790e6eedb7d43e74106534710afe1cd2580b76d7ca00708f5d896d54",
+        "source/calculations.txt": "f73a81b3ea6a170864b519f5cb4d69e71da41f96b26a5f2d311eaf6f4dc2ca28",
+        "questions/bank-280.json": "58d3d95fe1dc6607271b6ed7e46d3a155dcedd203d0ca636339f981d9938dbaf",
+        "FINAL-CONTENT-REVIEW.json": "cc41a046cd49d255255306eda146ca7d95e1cb8ecfdc93d12704c134f36eb158"
+      }
+    },
+    {
+      "key": "fl-water-treatment-c",
+      "state": "FL",
+      "stream": "water-treatment",
+      "count": 150,
+      "files": {
+        "config.json": "e7e7c0053da7d52abda508d5bc81a706e4fcd187510b5ba919646b9f7628e030",
+        "manifest.json": "84f9f3524970f869862c3d6dc5c1a5efe2b08678825f4d2bfd7aedd3ce30a13b",
+        "REVIEW-RESULT.md": "7609e47118c1e103cd70976bda3ebabbec93a0f43bdbdcb34f9e3daf287af0dd",
+        "source/conceptual.txt": "560700dcdd5e1f76ba744a5dc1d120cfd606d8360d2c7a4bff5685256f343d3d",
+        "source/calculations.txt": "c8e62f9a5655679b4bb4d039dbfce1576612f2c49fdcb51071cec623f47c9345",
+        "questions/bank-150.json": "f8daced3559bd47401f81ea2ef8578349286ee98cab391b5c7a811b3579ba8fe",
+        "FINAL-CONTENT-REVIEW.json": "0dafbc9293bf0a426a78dae1a6e29b7adde43a2ff9a8a8d38c19584047bd32c7"
+      }
+    },
+    {
+      "key": "la-water-distribution",
+      "state": "LA",
+      "stream": "water-distribution",
+      "count": 250,
+      "files": {
+        "config.json": "c911cf1cef72b777070dbe6cfd1fbd3e4a501a70a00eab9dca2f94871ac7df87",
+        "manifest.json": "c6f91751e25ad908b2c1405223271aa37c9a2c8f3e11c1be1d5e9b80abbbad15",
+        "REVIEW-RESULT.md": "54c38b4191fff9fd4ee0a46e9973ceea79c48703f5e3991d5de6633df4c246df",
+        "source/conceptual.txt": "71e48f68c5b3f1571e95e5f9b5b88a04e6b8d8f4690feec86cf1b7933a45fe0f",
+        "source/calculations.txt": "2fb3d544eecf1a5372c01f3403c224d25e49480921c0e52919e96b6c1e4a9348",
+        "questions/bank-250.json": "c1ee0c5ba5c55897deb37b749c338db3d6c310bf761d85f670d5f84cee174c84",
+        "FINAL-CONTENT-REVIEW.json": "63ff8452e46ec85316e235ad6d35bf4448e19417f0db8fd38c0da891b299330d"
+      }
+    },
+    {
+      "key": "nm-cs1-wastewater-collection",
+      "state": "NM",
+      "stream": "wastewater-collection",
+      "count": 250,
+      "files": {
+        "config.json": "38540570e88e4b768f4c0bb5f73a2694e6f727d0bee5541023bbfdbb44733c1e",
+        "manifest.json": "c5f58ded0c6cf4cc572dd48dcc5b2f7c5daa0eda7a002ba09feb92d8a928f36d",
+        "REVIEW-RESULT.md": "7c5f4b11798e03b0b3cb6c75db178dc67a22f187a84df9545281a495f9180a7a",
+        "source/conceptual.txt": "6b2ea33c5eeb4009a37160775968916d6eb2776e0f17e1dbc91ba868ffc19f0d",
+        "source/calculations.txt": "998e88eb15b3bce5feedfa2a7fe5eeb42ed43a28ac17f2eb47d6e8480048187e",
+        "questions/bank-250.json": "39f32e05721ed06a1aef8715ee6b09ef501c35e1825762f0454f3c67f5c4c1db",
+        "FINAL-CONTENT-REVIEW.json": "ddf51f460b965cefa784644aaa4778e41134cc9ed342445990b329d8f7cfef75"
+      }
+    },
+    {
+      "key": "pa-wastewater-treatment-part1-general",
+      "state": "PA",
+      "stream": "wastewater-treatment",
+      "count": 122,
+      "files": {
+        "config.json": "cab0d7e8c258bac55dfe88afa032847d8f82a4565e6e28275c9e8a490c58c485",
+        "manifest.json": "6a7829aca9bb5b8b8e32268e52118a61e70d002693fa2af22ec16ca4d03d1843",
+        "REVIEW-RESULT.md": "c8cb1f48748306b156200c218e8c97f619873e99b1e37c89ec1a9461fee410f0",
+        "source/conceptual.txt": "6ad4cf500102b3a844bb2e8dbff5bf9bed19f563781435464290f8c5ace7e41a",
+        "source/calculations.txt": "07909e6ed45522ea54227a2cc916fb43cb133e3b92e166ab5e0c1d255dfeb104",
+        "questions/bank-122.json": "8ccfd978fe1c24f237707326a7fd74922e49bb469053235265796073c676dd84",
+        "FINAL-CONTENT-REVIEW.json": "08fb89bc3defeef09050bdf211890326ca5e10a1b812f0327970f5bc60582492"
+      }
+    },
+    {
+      "key": "tx-wastewater-a",
+      "state": "TX",
+      "stream": "wastewater-treatment",
+      "count": 302,
+      "files": {
+        "config.json": "b0a7bbfad42ff325fe6dc66827978485ff140a6f0264d26db686169d2f68d890",
+        "manifest.json": "81cfe3fb2c4b27ec8f94fd36aa2925ba690f50227426e1ce736240cf7fede1f8",
+        "REVIEW-RESULT.md": "9df50e22e41a3c5fdaa84278ca4512aa5d914623c470196ab0aa8a5c562403c6",
+        "source/conceptual.txt": "5bc502a27b33bb60224cfb75a69506bb4a873636f7e64cb349af0ca6eb675991",
+        "source/calculations.txt": "56d0a95c6ced10748179ddca5c99308e75712f29f94fa02e256116e74425ceea",
+        "questions/bank-302.json": "659bf898dfdc36ef873bd1a7db1c2e65e1627f91576b1bd27359e10c0ae93a4b",
+        "FINAL-CONTENT-REVIEW.json": "da3470ddd48d9499d665b699088d43cb10022bd5705a19000f018cc570987619"
+      }
+    },
+    {
+      "key": "tx-wastewater-b",
+      "state": "TX",
+      "stream": "wastewater-treatment",
+      "count": 302,
+      "files": {
+        "config.json": "6971a400bd49203b9daec1fb54ddb1d4e93a825be0b1a57279ced2eb66622635",
+        "manifest.json": "47eb150b0d16dbb8806a8821d0c4d0a6f0437ed086f6fa4238f4d7f46a727f4b",
+        "REVIEW-RESULT.md": "72c8396af0a3708f31cec58212d8bfcdcdc63cbdad5e4542fe3f1cc98bdbf894",
+        "source/conceptual.txt": "c694a9501505ca8e8207d7ddc7ba6ea249f598e304d4f37a5e2a068e291af412",
+        "source/calculations.txt": "e6be296f92f8a4062c1ca33cc6e658c384226054c23cb4959f80ce3be3e438b8",
+        "questions/bank-302.json": "3a1cdcc32408ea130741a56c9f04fadf3b00e9327cb56655a26ac30a07a794a9",
+        "FINAL-CONTENT-REVIEW.json": "5a866e779f67461053ac98b14e15499dd7788acd8c03237ed7434c3ac21da78c"
+      }
+    },
+    {
+      "key": "tx-wastewater-d",
+      "state": "TX",
+      "stream": "wastewater-treatment-class-d",
+      "count": 400,
+      "files": {
+        "config.json": "34adb8627af933a51cb0d51d33e771e2a49b63a97c2d2c8286b5db3e3b8fa124",
+        "manifest.json": "7b96d92595ef77fb10aa553762dfc88d9c2e1ca3bd85b9a814af177e5a9fbbc3",
+        "REVIEW-RESULT.md": "2146da98cca5509bc032f705869cc3a22667eb2aefc26f58dfd37cdf71125705",
+        "source/conceptual.txt": "ee2d1c44ec0460536c60932342bac4f8b1be2735bac465709cef5f93e27be0b9",
+        "source/calculations.txt": "25ae9e1350d76631ce58c5c925c4d890eaa4158a8e0b363bff8a405e65794d71",
+        "questions/bank-400.json": "55220acbf8812e8bb7e5185ebc221baa5f6a1b5789b0153bfde1bc58f1aba5a2",
+        "FINAL-CONTENT-REVIEW.json": "be5d361c8b9efdc3c40c4db3a689ddff8a038cab7ea513aacbe9fca26134f12a"
+      }
+    },
+    {
+      "key": "tx-wastewater-treatment-c",
+      "state": "TX",
+      "stream": "wastewater-treatment",
+      "count": 402,
+      "files": {
+        "config.json": "2f0ce23ebab476a569b303e78b83fa49153f8e9cb7f3b666ae6922bd730c4aed",
+        "manifest.json": "8b025b08e1b60ca0be0a66401da0898cb7b76f7348b3ff1eb3d75970c375f386",
+        "REVIEW-RESULT.md": "e4cf5ac528f751abd5b76d946f0e460e9688bf86210f0ef39598c941d4604eb5",
+        "source/conceptual.txt": "29042d70dcf7f677c4e3fbbf9721100eaca561cae2d1a4827ee6fc879f78e21a",
+        "source/calculations.txt": "8a3626ed6503bb03be6612df7de01a295c6e5e48a87adc9bc9b8457e99acc576",
+        "questions/bank-402.json": "36de504bafc2f85294a29ee169c935cb3409bc0b984251bb7c4ab61a2ec61313",
+        "FINAL-CONTENT-REVIEW.json": "637969e0fd8f8e733f3750e8bd456468e01900613dc829a3c39078451da207a2"
+      }
+    },
+    {
+      "key": "tx-water-a",
+      "state": "TX",
+      "stream": "water-treatment-and-distribution",
+      "count": 271,
+      "files": {
+        "config.json": "036b8475d34c87ad720665e1fd847869b50c6085bc8951098c60c54796f3109a",
+        "manifest.json": "b5b46ad9a8e6a7475593d2e8166ceb729bd7321f594b4de687aa924af8fa0768",
+        "REVIEW-RESULT.md": "c442afd616ca4b8e11409d6234917bb194dc492d072f6fd7685ca426962b9d46",
+        "source/conceptual.txt": "69b81c3702607e4d596339245a5044c8f339609eb7256a60d8666de17fdffe81",
+        "source/calculations.txt": "3cc2f438a32a6426683d3dbd31e0bc4ee509a54790d9a64c9d5176559d850450",
+        "questions/bank-271.json": "d4d88e37c4d91e3ebb2e27bcdebb49f571faa7f4405ff580c5bc08a4a8c6bd47",
+        "FINAL-CONTENT-REVIEW.json": "59f1a04a2589f11e6729a3845e95a1340ee54dc56eb2d35834c1ac2a2fcee62b"
+      }
+    },
+    {
+      "key": "tx-water-b",
+      "state": "TX",
+      "stream": "water-treatment-and-distribution",
+      "count": 250,
+      "files": {
+        "config.json": "1bbd70205c3eaf5580b853a1056a4a28869f9bc9ea605adea3945c9aff190305",
+        "manifest.json": "632b598b96b0955028b75881665071445ede6dd2bac4b161a2779862249af740",
+        "REVIEW-RESULT.md": "f6f4ca68f3a40bab8fb7b54fffd58354354293dce08fd5c93ceda96e205e644b",
+        "source/conceptual.txt": "23d8020747978cd095c763230127b2baaf03cd4809effa8b5740f9bf340b3d29",
+        "source/calculations.txt": "29dbd36bf0236a65570eedd1b26375028228008a1cfe9fe79d78ecc21ede9e2d",
+        "questions/bank-250.json": "6acfc259bc353cdd624d912d6ff9bbdd4aea0256622264ca2a15aa000fbc90f6",
+        "FINAL-CONTENT-REVIEW.json": "a31a0fa0af374da006607bca88ec04d3b3457075d257e1267cb8e12e817fac7e"
+      }
+    },
+    {
+      "key": "tx-water-c",
+      "state": "TX",
+      "stream": "water-treatment-and-distribution",
+      "count": 250,
+      "files": {
+        "config.json": "3897ae1224dec995a9cf6b237d61e7c8daec08cb88e15cd1a98be7370635ef8c",
+        "manifest.json": "258665bd2e2290ce8efd6801ac14965be165e9bf76d284a2a785addd76996196",
+        "REVIEW-RESULT.md": "3e6855dc65e1cc9fa388443d4dfd8e5e37191771f49d53a593287581cdf444b2",
+        "source/conceptual.txt": "6f9e0c6d5755b3473e7ac704184dbb158660d87b519ff838c52995cc65485784",
+        "source/calculations.txt": "ae89f5caae5e11140a297ce304dc5a26db349aae3c5291560ad49c05a7fa42c2",
+        "questions/bank-250.json": "c159cd9630ef871ac7ebac72622931adf7f7aac62c47adf47e923cb4b2da0b57",
+        "FINAL-CONTENT-REVIEW.json": "17afa5095dfe236377475f2c3a77e4edf188383cae5d4f071d59299e5e943cee"
+      }
+    },
+    {
+      "key": "ut-water-distribution-d1",
+      "state": "UT",
+      "stream": "water-distribution",
+      "count": 250,
+      "files": {
+        "config.json": "0a3d931e5b1e072ace635dda064611815b2aed18825bdb0993ee3e0da71232e4",
+        "manifest.json": "36ae21fd4765c0a8b77fa80e458ffb42beb09c5929664e78b0389b766425ffbb",
+        "REVIEW-RESULT.md": "ee9d640692ee19e6305f34caa8c6bad58ddaff1c79700b4a9027c257ec21bec0",
+        "source/conceptual.txt": "30ffb88183f6fd41ae5a1b2fedb1f689447cef5aeb61c9df22923ee976686843",
+        "source/calculations.txt": "c9bdc956552baf1985c318e851a8bc9fb70af1b113693643d6557e6291249281",
+        "questions/bank-250.json": "3cf93ff253a30e441dde6ad2849bc84ceafdebd712f5450f8d8f5f560e065965",
+        "FINAL-CONTENT-REVIEW.json": "26d9138cd7861b88274633e511949ebc38ff940cc6cb8f7976ac9099636cb027"
+      }
+    }
+  ]
+}

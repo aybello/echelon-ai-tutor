@@ -1,4 +1,4 @@
-# Texas Public Water System Operator, Class A (practice bank; TCEQ blueprint verification pending). Calculations; the builder recomputes each answer from its expression.
+# Texas Water Operator — Advanced General Practice (Class A topics). Hypothetical educational calculations; not legal limits, field settings, or operational instructions.
 @Groundwater systems|TXWCAT|Groundwater systems calculations (Class A)
 A groundwater plant treats 2.40 MGD. At this flow, the chlorine demand is 1.30 mg/L, and the target residual after contact is 0.70 mg/L. Using 8.34 as the conversion factor, how many pounds per day of chlorine are needed?|Flow in MGD times the sum of chlorine demand and target residual times the conversion factor|(2.40*(1.30+0.70)*8.34)|lb/day|1|26.0,14.0,12.0|m
 A rectangular groundwater contact tank is 24 ft long, 16 ft wide, and 12 ft deep. The water surface is 2 ft below the top. At a steady flow of 480 gpm, what is the theoretical detention time? Use 7.48 gal per cubic foot.|Length times width times water depth times gallons per cubic foot divided by flow|24*16*(12-2)*7.48/480|min|2|71.81,8.00,11.97|m

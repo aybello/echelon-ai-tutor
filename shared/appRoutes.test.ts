@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as courseRegistry from "./courseRegistry";
 import { classifyAppRoute, PUBLIC_APP_PATHS, PRIVATE_APP_PATTERNS, DYNAMIC_PUBLIC_PATTERNS } from "./appRoutes";
 import { COURSE_SEO_PAGES, REGION_SEO_PAGES } from "./seoCatalog";
 import { CEU_COURSES } from "./ceuCourses";
@@ -8,6 +9,8 @@ import { US_STATE_CONFIGS } from "../client/src/lib/stateConfig";
 const app = readFileSync("client/src/App.tsx", "utf8");
 const appPaths = Array.from(app.matchAll(/<Route path=\{"([^"]+)"\}/g), match => match[1]);
 const registryPaths = [...PUBLIC_APP_PATHS, ...PRIVATE_APP_PATTERNS, ...DYNAMIC_PUBLIC_PATTERNS, "/404"];
+
+afterEach(() => vi.restoreAllMocks());
 
 describe("App route existence contract", () => {
   it("covers exactly all registered routes, so additions cannot silently 404", () => {
@@ -38,11 +41,26 @@ describe("App route existence contract", () => {
   });
   it("recognizes games and formulas only for canonical active independent banks", () => {
     for (const tool of ["games", "formula"]) {
-      expect(classifyAppRoute(`/us/${tool}/de-water-treatment`).kind).toBe("public");
-      for (const key of ["ca-water-treatment-t1", "unknown", "class1-water", "class1-wastewater"]) {
+      for (const key of ["de-water-treatment", "ca-water-treatment-t1", "ca-water-distribution-d1", "ca-wastewater-collection-csm1"]) {
+        expect(classifyAppRoute(`/us/${tool}/${key}`).kind).toBe("public");
+        expect(classifyAppRoute(`/us/${tool}/${key}/?country=US&state=CA&course=${key}`).kind).toBe("public");
+      }
+      for (const key of ["unknown", "future-product", "class1-water", "wpi-class1-water", "class1-wastewater", "wpi-class1-wastewater-coll", "us-pa-class-e"]) {
         expect(classifyAppRoute(`/us/${tool}/${key}`).kind).toBe("not-found");
       }
     }
+  });
+  it("rejects a synthetically inactive independent bank on every new-study tool route", () => {
+    const key = "de-water-treatment";
+    const original = courseRegistry.getCourseByKey(key)!;
+    expect(original.isActive).toBe(true);
+    const inactive = { ...original, aliases: [...original.aliases], isActive: false };
+    const realGet = courseRegistry.getCourseByKey;
+    vi.spyOn(courseRegistry, "getCourseByKey").mockImplementation(candidate => candidate === key ? inactive : realGet(candidate));
+    for (const tool of ["practice", "mock", "flashcards", "games", "formula"]) {
+      expect(classifyAppRoute(`/us/${tool}/${key}`).kind).toBe("not-found");
+    }
+    expect(courseRegistry.getAllCourses().find(course => course.courseKey === key)).toBe(original);
   });
   it.each(["/404", "/ordinary-missing-page", "/class9-water", "/class3-water-quiz", "/pricing/extra", "/courses/no-such-course", "/canada/no-such-region", "/us/states/no-such-state", "/continuing-education/no-such-course", "/blog/x/extra", "/blog/%2fprivate", "/team/extra", "/activate/a/b", "/assets", "/api/no-such-endpoint", "/%2faccount", "/pricing//"])("rejects genuine unknown %s", route => {
     expect(classifyAppRoute(route).kind).toBe("not-found");

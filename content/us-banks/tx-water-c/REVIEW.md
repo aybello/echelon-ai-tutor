@@ -1,6 +1,6 @@
-# Texas Public Water System Operator, Class C (practice bank; TCEQ blueprint verification pending): 250-question review
+# Texas Water Operator General Practice — Class C-Level Topics: 250-question review
 
-250 original practice questions (175 conceptual, 75 calculations) for Texas public water system Class C, in US customary units. Module frame from the Texas Class D water package; TCEQ Class C need-to-know pages not yet verified. This is a local content package, not a production import.
+250 original independent practice questions (175 conceptual, 75 calculations) in US customary units. Mixed groundwater, surface-water treatment, and distribution topics at a Class C study depth. No separate combined license or exam is implied; no official or complete alignment is claimed. Safety content is recognition-only and does not authorize field work.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -71,7 +71,7 @@ Public notification is tiered by urgency so that situations needing a quicker pu
 
 ### 6: Rules, licensing and records (Class C depth) (easy)
 
-A Class C groundwater applicant is sorting work records by field. What minimum share of the applicant's experience must be in groundwater?
+A Class C groundwater applicant is sorting work records by field. What minimum share of the required work experience must be in groundwater?
 
 - **A.** At least one-quarter of the experience
 - **B.** At least one-third of the experience
@@ -80,7 +80,7 @@ A Class C groundwater applicant is sorting work records by field. What minimum s
 
 **Answer: D. At least one-half of the experience**
 
-Texas requires Class C and B public water applicants to have at least half of their experience in the specific field sought.
+For a Class C groundwater license, at least half of the required work experience must be in groundwater.
 
 ### 7: Rules, licensing and records (Class C depth) (easy)
 
@@ -305,16 +305,16 @@ The site's TTHM average exceeds 0.080 mg/L, while its HAA5 average is below 0.06
 
 ### 24: Rules, licensing and records (Class C depth) (hard)
 
-A Class C distribution applicant documents credited work experience with 45 percent in distribution and 55 percent in groundwater. The applicant also has 20 eligible extra training credit hours. Which qualification finding follows from those facts?
+A Class C distribution applicant documents credited work experience with 45 percent in distribution and 55 percent in groundwater production only. The total duration is not stated. The applicant also has 20 eligible extra training credit hours. Which finding follows from those facts?
 
-- **A.** The groundwater work is classified as distribution operating experience
-- **B.** The credited work record falls short on distribution experience
-- **C.** The credited work record meets the required distribution share
-- **D.** The training credits are entered as distribution operating experience
+- **A.** The groundwater production work documents additional months worked in distribution
+- **B.** The distribution months require the unstated total work duration
+- **C.** The credited work record establishes at least one year worked in distribution
+- **D.** The training credits are entered as months worked in distribution
 
-**Answer: B. The credited work record falls short on distribution experience**
+**Answer: B. The distribution months require the unstated total work duration**
 
-At least half of the applicant's experience must be in distribution. The extra training can substitute for six months of experience but does not document additional work in distribution.
+The months worked in distribution equal 45 percent of an unstated total. The extra training can substitute for six months of eligible experience but does not document additional work in distribution.
 
 ### 25: Rules, licensing and records (Class C depth) (hard)
 
@@ -1072,7 +1072,7 @@ EPA sets the federal primary drinking water regulations, and TCEQ enforces them 
 
 ### 83: Groundwater systems (Class C depth) (easy)
 
-A Class C groundwater license applicant has experience in both groundwater and distribution. What share must be in the groundwater field to meet the specific-field experience requirement?
+A Class C groundwater license applicant has experience in both groundwater and distribution. What share of the required work experience must be in the groundwater field?
 
 - **A.** At least one-third of the experience
 - **B.** At least one-quarter of the experience
@@ -1081,7 +1081,7 @@ A Class C groundwater license applicant has experience in both groundwater and d
 
 **Answer: C. At least half of the experience**
 
-For a Class C public water license, at least half of the applicant's experience must be in the specific field of the license sought.
+For a Class C groundwater license, at least half of the required work experience must be in groundwater.
 
 ### 84: Groundwater systems (Class C depth) (medium)
 
@@ -2333,7 +2333,7 @@ Subtract the outlet concentration from the inlet concentration, divide by the in
 
 ### 180: Groundwater systems calculations (Class C) (hard)
 
-A well pump delivers 520 gpm. It lifts water 145 ft from the pumping water level to the discharge gauge, where the pressure is 52 psi. Friction loss is 18 ft. Use 2.31 ft of head per psi and a water horsepower divisor of 3,960. What water horsepower does the pump deliver?
+A well pump delivers 520 gpm. It lifts water 145 ft from the pumping water level to the discharge gauge, where the pressure is 52 psi. Friction loss is 18 ft. Neglect velocity head. Use 2.31 ft of head per psi and a water horsepower divisor of 3,960. What water horsepower does the pump deliver?
 
 - **A.** 28.23 hp
 - **B.** 37.18 hp

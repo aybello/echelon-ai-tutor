@@ -1,51 +1,47 @@
-/**
- * hreflang emission and Organization sameAs population.
- *
- * These are the two smallest SEO fixes but easy to regress on rewrite, so we pin them.
- */
+/** Regional hreflang emission and Organization sameAs population. */
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { STATIC_PAGE_META } from "./pageSsr";
+import { injectSeoIntoTemplate, STATIC_PAGE_META } from "./pageSsr";
 
-// buildSeoHead and buildOrganizationJsonLd are not exported directly; verify their
-// output via the shape of `META_MAP` / `STATIC_PAGE_META` and the raw file contents.
-import fs from "fs";
-import path from "path";
-
-const pageSsrSource = fs.readFileSync(
-  path.resolve(process.cwd(), "server/pageSsr.ts"),
-  "utf8"
-);
+const template = readFileSync("client/index.html", "utf8");
+function render(path: string) {
+  const meta = STATIC_PAGE_META.find(page => page.path === path);
+  if (!meta) throw new Error(`Missing public metadata for ${path}`);
+  return injectSeoIntoTemplate(template, meta);
+}
 
 describe("Organization JSON-LD", () => {
   it("populates sameAs with the LinkedIn company page", () => {
     const homepage = STATIC_PAGE_META.find(m => m.path === "/");
     expect(homepage?.jsonLd).toBeDefined();
-    expect(homepage!.jsonLd).toContain(
-      "https://www.linkedin.com/company/echeloninstitute"
-    );
+    expect(homepage!.jsonLd).toContain("https://www.linkedin.com/company/echeloninstitute");
   });
 });
 
 describe("hreflang pairs", () => {
-  it("declares the /us <-> / language pair", () => {
-    expect(pageSsrSource).toMatch(
-      /HREFLANG_GROUPS[\s\S]*?enCA:\s*"\/"[\s\S]*?enUS:\s*"\/us"/
-    );
+  it.each(["/", "/us"])("emits the exact cross-domain homepage language pair on %s", path => {
+    const html = render(path);
+    expect(html.match(/rel="alternate" hreflang=/g)).toHaveLength(3);
+    expect(html).toContain('hreflang="en-CA" href="https://echeloninstitute.ca/"');
+    expect(html).toContain('hreflang="en-US" href="https://echelonpass.com/"');
+    expect(html).toContain('hreflang="x-default" href="https://echeloninstitute.ca/"');
+    expect(html).not.toContain('hreflang="en-US" href="https://echeloninstitute.ca/us"');
   });
 
-  it("declares the /wpi <-> /us/courses pair", () => {
-    expect(pageSsrSource).toMatch(
-      /enCA:\s*"\/wpi"[\s\S]*?enUS:\s*"\/us\/courses"/
-    );
+  it.each(["/wpi", "/us/courses", "/us/states"])("does not claim non-equivalent catalogues are translations on %s", path => {
+    expect(render(path)).not.toContain("hreflang=");
   });
 
-  it("emits en-CA, en-US, and x-default alternates", () => {
-    expect(pageSsrSource).toContain('hreflang="en-CA"');
-    expect(pageSsrSource).toContain('hreflang="en-US"');
-    expect(pageSsrSource).toContain('hreflang="x-default"');
-  });
-
-  it("switches og:locale for /us pages", () => {
-    expect(pageSsrSource).toMatch(/isUsPage[\s\S]*?en_US/);
+  it.each([
+    ["/", "https://echeloninstitute.ca/", "en_CA"],
+    ["/us", "https://echelonpass.com/", "en_US"],
+    ["/us/courses", "https://echelonpass.com/us/courses", "en_US"],
+    ["/wpi", "https://echeloninstitute.ca/wpi", "en_CA"],
+  ])("keeps canonical and Open Graph locale regional on %s", (path, canonical, locale) => {
+    const html = render(path);
+    expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+    expect(html).toContain(`rel="canonical" href="${canonical}"`);
+    expect(html).toContain(`property="og:url" content="${canonical}"`);
+    expect(html).toContain(`property="og:locale" content="${locale}"`);
   });
 });

@@ -920,7 +920,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ca-wastewater-collection-csm1",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ca-water-distribution-d1",
@@ -939,7 +939,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ca-water-distribution-d1",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ca-water-treatment-t1",
@@ -958,7 +958,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ca-water-treatment-t1",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "fl-water-treatment-c",
@@ -977,7 +977,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "fl-water-treatment-c",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "nm-cs1-wastewater-collection",
@@ -996,7 +996,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "nm-cs1-wastewater-collection",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "pa-wastewater-treatment-part1-general",
@@ -1015,7 +1015,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "pa-wastewater-treatment-part1-general",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-d",
@@ -1034,7 +1034,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-d",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-treatment-c",
@@ -1053,7 +1053,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-treatment-c",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-b",
@@ -1072,7 +1072,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-b",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-wastewater-a",
@@ -1091,12 +1091,12 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-wastewater-a",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-c",
-      "displayName": "Texas Public Water System Operator Class C",
-      "shortName": "TX Class C Water",
+      "displayName": "Texas Water Operator General Practice - Class C-Level Topics",
+      "shortName": "TX C General Practice",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -1110,12 +1110,12 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-c",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-b",
-      "displayName": "Texas Public Water System Operator Class B",
-      "shortName": "TX Class B Water",
+      "displayName": "Texas Water Operations - General Practice (Class B-level)",
+      "shortName": "TX B General Practice",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -1129,12 +1129,12 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-b",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "tx-water-a",
-      "displayName": "Texas Public Water System Operator Class A",
-      "shortName": "TX Class A Water",
+      "displayName": "Texas Water Operator - Advanced General Practice (Class A topics)",
+      "shortName": "TX A General Practice",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -1148,7 +1148,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "tx-water-a",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "ut-water-distribution-d1",
@@ -1167,7 +1167,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "ut-water-distribution-d1",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "la-water-distribution",
@@ -1186,7 +1186,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "la-water-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 
   {
