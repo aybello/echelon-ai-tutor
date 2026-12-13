@@ -1,4 +1,4 @@
-# California Wastewater Treatment Plant Operator, Grade I (practice bank): 250-question review
+# California Wastewater Treatment Plant Operator, Grade I (practice bank): 500-question review
 
 250 original practice questions (175 conceptual, 75 calculations) for the California wastewater treatment Grade I operator exam, in US customary units, written from the SWRCB Grade I examination-information sheet (read 2026-12-12) and federal Clean Water Act/40 CFR 133 secondary-treatment concepts. This is a local content package, not a production import.
 
@@ -2279,33 +2279,2308 @@ A plant must meet both a bacteria limit and a chlorine residual limit. Why can t
 
 Operators must dose enough to disinfect yet dechlorinate so residual chlorine stays under the toxicity limit.
 
-### 176: Sampling and simple analysis calculations (medium)
+### 176: California classification and certification rules (medium)
+
+A Grade II operator wants to earn a Grade III certificate. Beyond passing the Grade III exam, what is generally required?
+
+- **A.** A new NPDES discharge permit for the site
+- **B.** A letter from the chemical supplier on file
+- **C.** Additional qualifying operating experience
+- **D.** A higher plant classification at the site
+
+**Answer: C. Additional qualifying operating experience**
+
+Higher grades require both passing the examination and meeting the added operating-experience requirement.
+
+### 177: California classification and certification rules (medium)
+
+What does operator in responsible charge mean at a treatment plant?
+
+- **A.** The certified operator responsible for daily technical operation
+- **B.** The clerk who files the monthly discharge reports during the shift
+- **C.** The outside contractor who services the pumps
+- **D.** The newest operator assigned to the night shift
+
+**Answer: A. The certified operator responsible for daily technical operation**
+
+The operator in responsible charge is the certified operator accountable for day-to-day technical decisions.
+
+### 178: California classification and certification rules (medium)
+
+A plant adds secondary treatment and is reclassified to a higher class. What staffing effect is most likely?
+
+- **A.** The plant may reduce its certified operator staff at the plant
+- **B.** The discharge limits are relaxed for the plant
+- **C.** The chlorine dose requirement is lowered for it
+- **D.** Operators of a higher grade may be required on staff
+
+**Answer: D. Operators of a higher grade may be required on staff**
+
+A higher facility classification generally raises the operator grades the plant must employ to stay compliant.
+
+### 179: California classification and certification rules (medium)
+
+Why does California tie required operator grades to the plant's classification?
+
+- **A.** To schedule the laboratory sampling runs
+- **B.** To match operator competency to plant complexity
+- **C.** To decide the plant chemical budget yearly
+- **D.** To set the plant effluent limits each year at the plant
+
+**Answer: B. To match operator competency to plant complexity**
+
+Linking required grades to classification ensures operators are qualified for the complexity of the facility.
+
+### 180: California classification and certification rules (easy)
+
+When an operator changes employers, what happens to their certificate?
+
+- **A.** It transfers to the new employing agency
+- **B.** It must be reissued at a lower grade step
+- **C.** It stays with the operator, not the employer
+- **D.** It is suspended until a new exam is passed at the plant
+
+**Answer: C. It stays with the operator, not the employer**
+
+An operator certificate belongs to the individual and remains valid when the operator changes jobs.
+
+### 181: California classification and certification rules (medium)
+
+An applicant provides false information on a certification application. What is a likely consequence?
+
+- **A.** The certificate is issued at a higher grade
+- **B.** The examination fee is simply refunded to them at the plant
+- **C.** The application may be denied or a certificate revoked
+- **D.** The experience requirement is waived for them
+
+**Answer: C. The application may be denied or a certificate revoked**
+
+Falsifying an application can lead to denial, or to revocation of a certificate already granted.
+
+### 182: California classification and certification rules (easy)
+
+What is commonly required to renew an operator certificate before it expires?
+
+- **A.** Completing continuing education and renewing on time
+- **B.** Transferring the certificate to the employing agency
+- **C.** Retaking the full certification examination each period
+- **D.** Raising the plant classification before renewal
+
+**Answer: A. Completing continuing education and renewing on time**
+
+Renewal typically requires continuing education and timely submission before the certificate lapses.
+
+### 183: California classification and certification rules (medium)
+
+A contract firm operates a small plant under an agreement. Who must hold the required operator grade?
+
+- **A.** The city clerk who signs the service contract
+- **B.** The equipment vendor who supplied the pumps
+- **C.** The firm's distant corporate office manager
+- **D.** The operator actually performing the duties
+
+**Answer: D. The operator actually performing the duties**
+
+Certification applies to whoever performs the operating duties, so the on-site operator must hold the grade.
+
+### 184: California classification and certification rules (medium)
+
+An operator certified in another state moves to California. What is generally necessary?
+
+- **A.** Wait for the old certificate to expire first
+- **B.** Apply and meet California certification requirements
+- **C.** Have the employer mail in the old wallet card
+- **D.** Begin work immediately with the old certificate at the plant
+
+**Answer: B. Apply and meet California certification requirements**
+
+Out-of-state certification does not transfer automatically; the operator must meet California's requirements.
+
+### 185: California classification and certification rules (easy)
+
+What factors most determine a wastewater plant's assigned classification?
+
+- **A.** The number of operators who live nearby
+- **B.** The color of the final treated effluent
+- **C.** Its size, complexity, and treatment processes
+- **D.** The brand of chemicals the plant purchases at the plant
+
+**Answer: C. Its size, complexity, and treatment processes**
+
+Plant classification reflects design size, process complexity, and the treatment steps the facility performs.
+
+### 186: California classification and certification rules (medium)
+
+An applicant passes the Grade I exam but is short on operating experience. What is the usual outcome?
+
+- **A.** The certificate is issued once experience is met
+- **B.** The experience requirement is permanently waived
+- **C.** The exam result is discarded as invalid now
+- **D.** The certificate is issued at a higher grade
+
+**Answer: A. The certificate is issued once experience is met**
+
+Certification generally requires both the passing exam result and the full qualifying experience.
+
+### 187: California classification and certification rules (hard)
+
+During a short staffing gap, an operator is asked to run a plant above their certified grade. What is the proper response?
+
+- **A.** Ask the chemical vendor to sign off on it
+- **B.** Arrange properly certified coverage for the duties
+- **C.** Lower the plant classification for the week at the plant
+- **D.** Keep running the plant and skip any notice
+
+**Answer: B. Arrange properly certified coverage for the duties**
+
+Operating above one's grade is not a routine fix; proper coverage or notification should be arranged.
+
+### 188: California classification and certification rules (easy)
+
+Who administers the wastewater operator certification program in California?
+
+- **A.** The plant's own in-house training office
+- **B.** The county road and public works office
+- **C.** The local fire department inspection unit at the plant
+- **D.** The State Water Board operator certification office
+
+**Answer: D. The State Water Board operator certification office**
+
+The State Water Resources Control Board's operator certification office administers the program statewide.
+
+### 189: California classification and certification rules (medium)
+
+A plant lists a Grade III requirement for its chief operator but names a Grade I operator as chief. What is the problem?
+
+- **A.** The plant must raise its discharge limits at the plant
+- **B.** The chief operator does not meet the required grade
+- **C.** The chlorine contact time must be doubled
+- **D.** The influent flow meter must be replaced
+
+**Answer: B. The chief operator does not meet the required grade**
+
+Staffing rules set a minimum grade for the chief operator role, which a lower-grade operator does not meet.
+
+### 190: California classification and certification rules (easy)
+
+Why keep a current record of the grade an operator holds?
+
+- **A.** To document the operator's certified grade
+- **B.** To set the plant daily discharge limits at the plant
+- **C.** To schedule the digester cleaning dates
+- **D.** To calculate the plant energy budget
+
+**Answer: A. To document the operator's certified grade**
+
+A current certificate record documents the grade held, which staffing and compliance reviews rely on.
+
+### 191: California classification and certification rules (medium)
+
+An operator's duties expand to include process decisions on a larger process. Why might a higher grade be needed?
+
+- **A.** Higher grades reduce the sampling workload
+- **B.** A higher grade lowers the plant's energy use at the plant
+- **C.** More complex duties can require a higher grade
+- **D.** Larger plants tend to need fewer operators
+
+**Answer: C. More complex duties can require a higher grade**
+
+As duties grow in complexity, the operator may need a higher certificate grade suited to those duties.
+
+### 192: California classification and certification rules (medium)
+
+What is the practical difference between a certificate grade and a job title at a utility?
+
+- **A.** The title is a state credential and the grade local
+- **B.** Both are issued by the State Water Board only
+- **C.** Both are set by the plant's discharge permit
+- **D.** The grade is a state credential; the title is local
+
+**Answer: D. The grade is a state credential; the title is local**
+
+A certificate grade is a state-issued credential, while a job title is assigned locally by the employer.
+
+### 193: California classification and certification rules (medium)
+
+A new chief operator wants to confirm the plant's required minimum staffing. Where should they look first?
+
+- **A.** The staffing rule tied to the plant classification
+- **B.** The digester gas production readings
+- **C.** The daily chlorine residual logbook entries at the plant
+- **D.** The chemical supplier's delivery schedule
+
+**Answer: A. The staffing rule tied to the plant classification**
+
+Required minimum staffing is set by regulation according to the facility's assigned classification.
+
+### 194: Safety practices (medium)
+
+An operator must enter a dry pit to service a pump. The space has limited ventilation and one access hatch. What classification likely applies?
+
+- **A.** It is an open area needing no special entry at the plant
+- **B.** It is likely a permit-required confined space
+- **C.** It is exempt because a pump is installed
+- **D.** It is safe once the pump is locked out
+
+**Answer: B. It is likely a permit-required confined space**
+
+Limited ventilation and restricted entry are hallmarks of a permit-required confined space requiring an entry program.
+
+### 195: Safety practices (easy)
+
+Before opening a chlorine gas system for maintenance, what document should the operator review for hazards and first aid?
+
+- **A.** The chemical delivery weight ticket at the plant
+- **B.** The plant monthly discharge report
+- **C.** The chlorine product safety data sheet
+- **D.** The pump maintenance run-hour log
+
+**Answer: C. The chlorine product safety data sheet**
+
+The safety data sheet lists the chemical's hazards, handling steps, and first-aid measures for responders.
+
+### 196: Safety practices (medium)
+
+A confined-space gas monitor reads 19.0 percent oxygen before entry. What should the operator do?
+
+- **A.** Enter promptly since the reading looks close at the plant
+- **B.** Ignore the reading and rely on the odor
+- **C.** Add pure oxygen to raise the reading fast
+- **D.** Ventilate and retest before entering the space
+
+**Answer: D. Ventilate and retest before entering the space**
+
+Normal oxygen is about 20.9 percent; a low reading requires ventilation and a retest before any entry.
+
+### 197: Safety practices (medium)
+
+Why should chemical storage areas separate incompatible chemicals such as acids and hypochlorite?
+
+- **A.** Mixing them improves the disinfection result at the plant
+- **B.** Mixing them can release toxic or reactive gas
+- **C.** Separation lowers the plant electricity bill
+- **D.** Separation slows down the chemical delivery
+
+**Answer: B. Mixing them can release toxic or reactive gas**
+
+Keeping incompatible chemicals apart prevents accidental mixing that can generate toxic gases such as chlorine.
+
+### 198: Safety practices (medium)
+
+An operator will work above an open basin from a fixed platform. Which control best prevents a fall into the water?
+
+- **A.** A warning sign posted at the stairway base
+- **B.** A single rope strung loosely at waist height
+- **C.** A verbal reminder to the crew to be careful
+- **D.** Standard guardrails along the open edge
+
+**Answer: D. Standard guardrails along the open edge**
+
+Guardrails provide a physical barrier at the edge, the most reliable protection against a fall into the basin.
+
+### 199: Safety practices (easy)
+
+What is the main reason to de-energize and lock out a conveyor before clearing a jam?
+
+- **A.** To keep it from starting while hands are inside
+- **B.** To record the conveyor's total run hours
+- **C.** To raise the conveyor belt's travel speed at the plant
+- **D.** To reduce the conveyor's electricity draw
+
+**Answer: A. To keep it from starting while hands are inside**
+
+Lockout keeps the machine from starting unexpectedly while an operator's hands are near moving parts.
+
+### 200: Safety practices (easy)
+
+An operator notices an extension cord with exposed conductors near a wet floor. What is the correct action?
+
+- **A.** Wrap the exposed spot and keep working
+- **B.** Coil it and store it for later reuse
+- **C.** Remove it from service and tag it out
+- **D.** Keep using it until the task is finished
+
+**Answer: C. Remove it from service and tag it out**
+
+A damaged cord in a wet area is a shock hazard and must be removed from service and tagged out at once.
+
+### 201: Safety practices (medium)
+
+A worker shows confusion and heavy sweating in protective gear on a hot day. What is the best first action?
+
+- **A.** Stop work, move them to shade, and cool them
+- **B.** Give a salty snack and keep them working
+- **C.** Have them finish the task then rest later at the plant
+- **D.** Remove their respirator and continue work
+
+**Answer: A. Stop work, move them to shade, and cool them**
+
+Confusion and heavy sweating can signal heat illness; stopping work and cooling the worker is the priority.
+
+### 202: Safety practices (easy)
+
+Why is a buddy or attendant required for confined-space entry?
+
+- **A.** To reduce the amount of PPE needed
+- **B.** To keep the entry space cleaner inside at the plant
+- **C.** To finish the work in half the time
+- **D.** To monitor the entrant and summon rescue
+
+**Answer: D. To monitor the entrant and summon rescue**
+
+An outside attendant watches the entrant and can call for rescue if the entrant is overcome inside.
+
+### 203: Safety practices (easy)
+
+What is the primary purpose of machine guarding on a screw pump or screen?
+
+- **A.** To speed up the equipment operation
+- **B.** To keep body parts away from moving parts
+- **C.** To reduce odors in the headworks area at the plant
+- **D.** To improve the final effluent clarity
+
+**Answer: B. To keep body parts away from moving parts**
+
+Guards prevent contact with moving parts that can cause crushing or entanglement injuries.
+
+### 204: Safety practices (easy)
+
+An operator will transfer sodium hypochlorite between containers. What eye protection is most appropriate?
+
+- **A.** Hearing protection rated for noise
+- **B.** A simple dust mask over the nose
+- **C.** Chemical splash goggles or a face shield
+- **D.** Tinted glasses to reduce outdoor glare at the plant
+
+**Answer: C. Chemical splash goggles or a face shield**
+
+Splash goggles or a face shield guard the eyes against chemical splashes during transfer work.
+
+### 205: Safety practices (medium)
+
+A newly delivered chemical lacks a label identifying its contents. What should the operator do before using it?
+
+- **A.** Mix a small amount to test its reaction
+- **B.** Do not use it until it is properly identified
+- **C.** Smell it carefully to identify the contents at the plant
+- **D.** Use it since it came from a known supplier
+
+**Answer: B. Do not use it until it is properly identified**
+
+Unidentified chemicals must not be used; proper labeling and identification are required before handling.
+
+### 206: Safety practices (medium)
+
+Why should an operator avoid storing a chlorine cylinder near an open flame or heat source?
+
+- **A.** Heat keeps the cylinder valve from sticking
+- **B.** Heat lowers the plant's overall energy cost
+- **C.** Heat improves the chlorine disinfection power
+- **D.** Heat raises cylinder pressure and leak risk
+
+**Answer: D. Heat raises cylinder pressure and leak risk**
+
+Heating a pressurized gas cylinder increases internal pressure and the chance of a dangerous release.
+
+### 207: Safety practices (medium)
+
+An operator finds a fire extinguisher with a discharged pressure gauge in the red zone. What should they do?
+
+- **A.** Take it out of service and have it recharged
+- **B.** Shake it to restore the internal pressure
+- **C.** Leave it in place since it may still work at the plant
+- **D.** Move it to a storage closet for later
+
+**Answer: A. Take it out of service and have it recharged**
+
+A discharged extinguisher cannot be relied on and must be removed from service and recharged.
+
+### 208: Safety practices (easy)
+
+What is the safest practice when using a portable ladder to reach a valve on a tank?
+
+- **A.** Lean it at a shallow angle to save reach at the plant
+- **B.** Place it on a wet grate for a quick job
+- **C.** Inspect it and set it on firm, level footing
+- **D.** Stand on the top rung to reach higher
+
+**Answer: C. Inspect it and set it on firm, level footing**
+
+Inspecting the ladder and placing it on stable footing reduces the risk of a fall from height.
+
+### 209: Safety practices (medium)
+
+An operator smells natural gas near a boiler room and hears a faint hiss. What is the best immediate response?
+
+- **A.** Avoid ignition sources, ventilate, and report it
+- **B.** Keep working and monitor for a stronger smell at the plant
+- **C.** Start a fan motor to clear the odor fast
+- **D.** Switch on the lights to inspect the room
+
+**Answer: A. Avoid ignition sources, ventilate, and report it**
+
+A possible gas leak calls for avoiding ignition sources, ventilating, and reporting it, not creating sparks.
+
+### 210: Safety practices (easy)
+
+Why wear cut-resistant gloves when clearing debris from a manually raked bar screen?
+
+- **A.** The rake tends to freeze to the hand
+- **B.** The screenings are usually very hot
+- **C.** Screenings can contain sharp objects
+- **D.** The gloves speed up the raking motion
+
+**Answer: C. Screenings can contain sharp objects**
+
+Raw screenings often include glass, metal, and sharp debris that can cut unprotected hands.
+
+### 211: Safety practices (medium)
+
+A spill of corrosive cleaner spreads across a chemical room floor. What is the best first step for the operator?
+
+- **A.** Leave it and finish the current feed task
+- **B.** Protect themselves, then contain and control it
+- **C.** Wash it toward the nearest floor drain fast at the plant
+- **D.** Walk through it quickly to reach the valve
+
+**Answer: B. Protect themselves, then contain and control it**
+
+Responders first protect themselves with PPE, then contain the spill to limit spread and exposure.
+
+### 212: Safety practices (medium)
+
+What does the pressure gauge on a stored compressed-gas cylinder help an operator monitor?
+
+- **A.** The temperature of the surrounding room
+- **B.** The purity of the gas inside the cylinder at the plant
+- **C.** The exact weight of the cylinder contents
+- **D.** Whether the cylinder is pressurized or leaking
+
+**Answer: D. Whether the cylinder is pressurized or leaking**
+
+A cylinder pressure gauge indicates internal pressure, helping detect a leak or an empty cylinder.
+
+### 213: Safety practices (hard)
+
+An operator must weld near a sludge area where gas could be present. What should be checked first?
+
+- **A.** The digester's total gas production record
+- **B.** The atmosphere for flammable gas before hot work
+- **C.** The influent flow meter reading for the day
+- **D.** The final effluent chlorine residual reading at the plant
+
+**Answer: B. The atmosphere for flammable gas before hot work**
+
+Hot work near possible flammable gas requires atmospheric testing and a hot-work permit beforehand.
+
+### 214: Safety practices (easy)
+
+Why are emergency showers and eyewashes located close to chemical handling areas?
+
+- **A.** To allow immediate flushing after exposure
+- **B.** To rinse tools after the shift ends
+- **C.** To cool the room on hot summer days
+- **D.** To store spare PPE for the operators at the plant
+
+**Answer: A. To allow immediate flushing after exposure**
+
+Quick access to flushing water limits contact time with corrosive chemicals and reduces injury severity.
+
+### 215: Safety practices (medium)
+
+An operator notices a coworker about to enter a wet well without testing the air. What is the best action?
+
+- **A.** Hand them a flashlight and watch closely
+- **B.** Prop the hatch open and allow the entry
+- **C.** Stop the entry until the atmosphere is tested
+- **D.** Let them enter since it looks clear today at the plant
+
+**Answer: C. Stop the entry until the atmosphere is tested**
+
+Entry without atmospheric testing is unsafe; the entry should be stopped until the air is tested.
+
+### 216: Safety practices (easy)
+
+What is a key reason to keep safety data sheets accessible to all operators on every shift?
+
+- **A.** So the plant can reduce its chemical orders at the plant
+- **B.** So the lab can skip routine sample testing
+- **C.** So the plant can raise its discharge limits
+- **D.** So hazard and first-aid information is available fast
+
+**Answer: D. So hazard and first-aid information is available fast**
+
+Ready access to safety data sheets gives operators immediate hazard and first-aid information when needed.
+
+### 217: Safety practices (hard)
+
+An operator feels lightheaded shortly after entering a below-grade vault. What should they do first?
+
+- **A.** Sit down inside and rest for a few minutes
+- **B.** Keep working and watch for worse symptoms
+- **C.** Remove the gas monitor to check the battery
+- **D.** Exit to fresh air and signal the attendant
+
+**Answer: D. Exit to fresh air and signal the attendant**
+
+Lightheadedness can signal a hazardous atmosphere; the entrant should leave immediately and alert the attendant.
+
+### 218: Safety practices (medium)
+
+Why should operators avoid using water to fight a fire involving energized electrical equipment?
+
+- **A.** Water can conduct current and cause shock
+- **B.** Water raises the room temperature further
+- **C.** Water puts out the fire too slowly here
+- **D.** Water reacts with the metal to form gas
+
+**Answer: A. Water can conduct current and cause shock**
+
+Water conducts electricity, so using it on energized equipment creates a serious shock hazard.
+
+### 219: Safety practices (easy)
+
+What hazard does inadequate lighting create for operators walking plant catwalks at night?
+
+- **A.** It lowers the plant's nighttime energy use
+- **B.** It keeps the catwalk surfaces drier at night
+- **C.** It raises the risk of slips, trips, and falls
+- **D.** It improves the operator's night vision over time
+
+**Answer: C. It raises the risk of slips, trips, and falls**
+
+Poor lighting makes trip and fall hazards harder to see, increasing the chance of injury on walkways.
+
+### 220: Safety practices (medium)
+
+An operator plans a task that could expose them to wastewater splash to the face. What PPE combination fits best?
+
+- **A.** A hard hat worn with a cloth mask
+- **B.** Face shield with splash goggles underneath
+- **C.** Tinted safety glasses with work gloves at the plant
+- **D.** Hearing protection with a dust mask
+
+**Answer: B. Face shield with splash goggles underneath**
+
+A face shield over splash goggles protects both the eyes and face from wastewater splash and aerosols.
+
+### 221: Safety practices (easy)
+
+Why should flammable solvents be stored in approved, closed containers away from ignition sources?
+
+- **A.** To make the containers easier to carry
+- **B.** To improve the solvent cleaning power
+- **C.** To keep the solvent from evaporating fully
+- **D.** To limit vapor buildup and fire risk
+
+**Answer: D. To limit vapor buildup and fire risk**
+
+Approved closed containers limit flammable vapor release and keep solvents away from ignition sources.
+
+### 222: Safety practices (medium)
+
+An operator discovers a missing guardrail section along a tank walkway during a round. What is the best immediate action?
+
+- **A.** Mark it for the monthly inspection list
+- **B.** Step around the gap carefully each time at the plant
+- **C.** Barricade the gap and warn others until repair
+- **D.** Note it and continue the normal round
+
+**Answer: C. Barricade the gap and warn others until repair**
+
+An open edge is a serious fall hazard; barricading and warning protect workers until the rail is repaired.
+
+### 223: Hazards during plant operations (medium)
+
+An operator approaches a sludge pump station and detects a rotten-egg odor that quickly fades. Why is the fading odor dangerous?
+
+- **A.** The gas has safely cleared from the area at the plant
+- **B.** Hydrogen sulfide can deaden the sense of smell
+- **C.** Humidity has absorbed the remaining gas
+- **D.** Fresh air has raised the oxygen level
+
+**Answer: B. Hydrogen sulfide can deaden the sense of smell**
+
+At higher concentrations hydrogen sulfide paralyzes the sense of smell while dangerous gas may remain.
+
+### 224: Hazards during plant operations (medium)
+
+A combustible-gas meter reads 20 percent LEL in a digester gallery. What does this indicate?
+
+- **A.** A flammable atmosphere is developing
+- **B.** The meter sensor needs replacement now
+- **C.** The space is safe for immediate entry
+- **D.** Oxygen is being produced in the space
+
+**Answer: A. A flammable atmosphere is developing**
+
+A rising percent-LEL reading shows flammable gas accumulating; the hazard must be controlled before entry.
+
+### 225: Hazards during plant operations (easy)
+
+Why is carbon monoxide a hazard when an engine runs inside an enclosed plant building?
+
+- **A.** It is heavier than air and settles out
+- **B.** It reacts with chlorine to form acid
+- **C.** It raises the room's oxygen content
+- **D.** It is toxic and can build up unseen
+
+**Answer: D. It is toxic and can build up unseen**
+
+Carbon monoxide is a colorless, odorless toxic gas that can accumulate dangerously in enclosed spaces.
+
+### 226: Hazards during plant operations (medium)
+
+An operator must service energized germicidal UV equipment. What exposure is the main concern?
+
+- **A.** High humidity near the UV lamp sleeves
+- **B.** Loud noise from the UV ballast unit
+- **C.** Ultraviolet light harmful to eyes and skin
+- **D.** Cold temperatures around the UV channel at the plant
+
+**Answer: C. Ultraviolet light harmful to eyes and skin**
+
+Energized germicidal UV lamps emit light that can injure unprotected eyes and skin even at a distance.
+
+### 227: Hazards during plant operations (easy)
+
+Why does decomposing wastewater in a sealed tank lower the oxygen level?
+
+- **A.** Microbial activity consumes available oxygen
+- **B.** Cold air sinks and pushes oxygen out
+- **C.** Oxygen leaks out through the tank walls
+- **D.** Chlorine gas displaces the oxygen inside at the plant
+
+**Answer: A. Microbial activity consumes available oxygen**
+
+Microbes consuming organics use up oxygen, which can create an oxygen-deficient, hazardous atmosphere.
+
+### 228: Hazards during plant operations (medium)
+
+A grit-handling area is both slippery and prone to gas release. Which combined hazard should the operator plan for?
+
+- **A.** Cold stress plus a static shock risk
+- **B.** A fall hazard plus a possible toxic atmosphere
+- **C.** Bright glare plus loud equipment noise at the plant
+- **D.** Dust exposure plus radiation hazard
+
+**Answer: B. A fall hazard plus a possible toxic atmosphere**
+
+The operator faces both a slip-and-fall hazard and a possible toxic or oxygen-deficient atmosphere.
+
+### 229: Hazards during plant operations (medium)
+
+An operator notices rising hydrogen sulfide readings in a long force main's discharge. What does this suggest about the wastewater?
+
+- **A.** It is becoming over-chlorinated now
+- **B.** It is cooling toward the freezing point
+- **C.** It is turning septic from low oxygen
+- **D.** It is gaining dissolved oxygen steadily
+
+**Answer: C. It is turning septic from low oxygen**
+
+Septic conditions in a long force main generate hydrogen sulfide, signaling oxygen depletion in the sewage.
+
+### 230: Hazards during plant operations (easy)
+
+Why is methane from digesters handled as an explosion hazard?
+
+- **A.** It sharply raises dissolved oxygen
+- **B.** It forms flammable mixtures with air
+- **C.** It is heavier than grit and settles at the plant
+- **D.** It neutralizes chlorine gas quickly
+
+**Answer: B. It forms flammable mixtures with air**
+
+Methane forms flammable mixtures with air, so digester gas systems require strict ignition-source control.
+
+### 231: Hazards during plant operations (medium)
+
+During an open-tank digester cleaning, which residual hazard is most specific to that space?
+
+- **A.** Intense ultraviolet light exposure
+- **B.** Excess chlorine residual in the tank
+- **C.** High-pressure potable water lines
+- **D.** Trapped flammable and toxic gases
+
+**Answer: D. Trapped flammable and toxic gases**
+
+An emptied digester can retain flammable methane and toxic gases, so testing and ventilation are essential.
+
+### 232: Hazards during plant operations (medium)
+
+An oxygen meter reads 23.8 percent in a space recently purged with pure oxygen. What is the concern?
+
+- **A.** An oxygen-enriched atmosphere raises fire risk
+- **B.** The meter is actually measuring humidity
+- **C.** The reading proves the space is safe to enter at the plant
+- **D.** Oxygen enrichment removes any fire hazard
+
+**Answer: A. An oxygen-enriched atmosphere raises fire risk**
+
+Oxygen above the normal 20.9 percent enriches the atmosphere, making any fire burn hotter and faster.
+
+### 233: Hazards during plant operations (easy)
+
+Why do operators limit time and exert care around high-noise blower rooms?
+
+- **A.** Prolonged noise can cause hearing loss
+- **B.** Noise increases the effluent turbidity
+- **C.** Noise raises the room oxygen demand
+- **D.** Noise lowers the blower efficiency fast
+
+**Answer: A. Prolonged noise can cause hearing loss**
+
+Prolonged exposure to high noise damages hearing, so exposure time and protection are controlled.
+
+### 234: Hazards during plant operations (medium)
+
+An operator in an impermeable suit works through a hot afternoon task. Why is heat stress a specific hazard here?
+
+- **A.** The suit supplies the worker extra air
+- **B.** The suit traps heat and limits body cooling
+- **C.** The suit lowers the worker's workload
+- **D.** The suit reflects away all sunlight safely at the plant
+
+**Answer: B. The suit traps heat and limits body cooling**
+
+Impermeable suits block evaporative cooling, so body heat builds up and heat illness becomes a real risk.
+
+### 235: Hazards during plant operations (hard)
+
+Why should an operator treat a confined-space gas reading taken only at the top of a vault with caution?
+
+- **A.** Gas stays uniform with height in a vault at the plant
+- **B.** The top reading reflects the worst case
+- **C.** Heavier gases can collect lower in the space
+- **D.** A single reading covers the whole space
+
+**Answer: C. Heavier gases can collect lower in the space**
+
+Some gases are denser than air and pool near the bottom, so the atmosphere must be tested at several depths.
+
+### 236: Hazards during plant operations (medium)
+
+An operator sees a biosolids truck backing across a walkway used by staff. What control best reduces the struck-by risk?
+
+- **A.** Post a simple be-careful reminder sign at the plant
+- **B.** Add one more mirror to the truck cab
+- **C.** Install a slightly louder backup alarm
+- **D.** Separate foot traffic from the backing path
+
+**Answer: D. Separate foot traffic from the backing path**
+
+Physically separating pedestrians from the vehicle path removes the hazard rather than relying on warnings.
+
+### 237: Hazards during plant operations (easy)
+
+What hazard is created when flammable vapors collect in an unventilated pump room?
+
+- **A.** A fire or explosion can occur
+- **B.** The indoor air quality improves
+- **C.** The ambient noise level drops
+- **D.** Equipment corrosion is reduced
+
+**Answer: A. A fire or explosion can occur**
+
+Accumulated flammable vapors can ignite, so ventilation and ignition-source control are required.
+
+### 238: Hazards during plant operations (medium)
+
+A night-shift operator finds a floor grating missing over a deep channel. What is the best immediate response?
+
+- **A.** Set one cone nearby and keep moving
+- **B.** Log it for the next day's work order
+- **C.** Step across it carefully and continue
+- **D.** Barricade the opening and warn others
+
+**Answer: D. Barricade the opening and warn others**
+
+An open floor hole is a serious fall hazard; barricading and warning protect others until it is repaired.
+
+### 239: Hazards during plant operations (easy)
+
+Why is contact with raw screenings and grit a biological hazard to operators?
+
+- **A.** They are highly flammable when wet
+- **B.** They can carry disease-causing pathogens
+- **C.** They are typically extremely cold
+- **D.** They are usually strongly radioactive at the plant
+
+**Answer: B. They can carry disease-causing pathogens**
+
+Raw screenings and grit carry pathogens, so gloves, tools, and good hygiene are needed when handling them.
+
+### 240: Hazards during plant operations (medium)
+
+An operator develops a skin rash after handling equipment splashed with wastewater. What practice best prevents recurrence?
+
+- **A.** Rinse the skin with plant effluent water
+- **B.** Apply chlorine solution to the bare skin
+- **C.** Wear gloves and wash skin after contact
+- **D.** Work faster to limit the contact time
+
+**Answer: C. Wear gloves and wash skin after contact**
+
+Wearing gloves and washing after contact limits pathogen exposure and prevents skin problems.
+
+### 241: Hazards during plant operations (medium)
+
+Why is a chlorine gas release treated as an evacuate-upwind emergency?
+
+- **A.** The gas raises the area oxygen level
+- **B.** The gas is inert and simply smells bad at the plant
+- **C.** The gas is toxic and corrosive to breathe
+- **D.** The gas will not react with any metal
+
+**Answer: C. The gas is toxic and corrosive to breathe**
+
+Chlorine gas is toxic and corrosive, so personnel evacuate upwind and follow the leak-response plan.
+
+### 242: Hazards during plant operations (hard)
+
+A pump-room floor is wet and an electrical panel door is open nearby. Which hazard should the operator address first?
+
+- **A.** The shock hazard from water near live parts
+- **B.** The minor rise in the room temperature
+- **C.** The small drop in the pump efficiency
+- **D.** The slight extra humidity in the room air at the plant
+
+**Answer: A. The shock hazard from water near live parts**
+
+Water near energized electrical parts creates a serious shock hazard that must be controlled first.
+
+### 243: Sampling and simple analysis (medium)
+
+An operator must collect an effluent sample for dissolved oxygen but the meter was not calibrated today. How should the result be treated?
+
+- **A.** As fully reliable for the monthly report
+- **B.** As suspect until the meter is calibrated
+- **C.** As a direct replacement for the BOD test
+- **D.** As proof the process has clearly failed
+
+**Answer: B. As suspect until the meter is calibrated**
+
+Uncalibrated instrument data are uncertain and should be verified after calibration before being relied on.
+
+### 244: Sampling and simple analysis (medium)
+
+A permit requires a 24-hour flow-proportional composite for BOD. Why not use a single grab instead?
+
+- **A.** A grab is harder to collect than a composite at the plant
+- **B.** A grab reads higher than a composite does
+- **C.** A grab needs a larger sample volume overall
+- **D.** A grab misses the day's flow and load variation
+
+**Answer: D. A grab misses the day's flow and load variation**
+
+A grab captures one instant, while a flow-proportional composite reflects the day's changing flow and load.
+
+### 245: Sampling and simple analysis (medium)
+
+An operator collects a bacteriological sample in a bottle rinsed with tap water. Why is the result questionable?
+
+- **A.** Rinsing warms the sample before testing
+- **B.** Rinsing can add organisms and bias the count
+- **C.** Rinsing dilutes the sample by half exactly
+- **D.** Rinsing adds chlorine residual to the sample
+
+**Answer: B. Rinsing can add organisms and bias the count**
+
+Bacteriological bottles must stay sterile; rinsing can introduce organisms that bias the microbial result.
+
+### 246: Sampling and simple analysis (medium)
+
+What does comparing split samples sent to two labs primarily check?
+
+- **A.** The chlorine contact time in the tank at the plant
+- **B.** The plant's daily influent flow rate
+- **C.** Agreement and accuracy between the labs
+- **D.** The digester's daily gas production
+
+**Answer: C. Agreement and accuracy between the labs**
+
+Split samples analyzed by two labs check whether results agree, supporting data accuracy and confidence.
+
+### 247: Sampling and simple analysis (medium)
+
+An operator reads an effluent pH of 9.2 against a permit maximum of 9.0. What is the best next step?
+
+- **A.** Confirm with a calibrated meter and resample
+- **B.** Disregard it because grabs do not count
+- **C.** Report the limit value instead of the reading
+- **D.** Add acid to force the reading downward
+
+**Answer: A. Confirm with a calibrated meter and resample**
+
+A possible excursion should be confirmed with a calibrated meter and a resample before any conclusion.
+
+### 248: Sampling and simple analysis (medium)
+
+Why must a sample for a specific test be preserved and held within its allowed holding time?
+
+- **A.** Holding time controls the lab fee charged
+- **B.** A longer hold lowers the reading value
+- **C.** Holding time sets the required sample size at the plant
+- **D.** Results drift once the holding time is exceeded
+
+**Answer: D. Results drift once the holding time is exceeded**
+
+Analytes change over time, so samples must be preserved and analyzed within method holding times for valid data.
+
+### 249: Sampling and simple analysis (medium)
+
+A composite sampler intake sits in a zone where solids settle. How does this bias the TSS result?
+
+- **A.** The result shows a higher dissolved oxygen at the plant
+- **B.** The result reads exactly correct anyway
+- **C.** The result matches a surface grab exactly
+- **D.** The result may not represent the true solids
+
+**Answer: D. The result may not represent the true solids**
+
+A non-representative intake skews solids data, so the intake should sit in well-mixed, representative flow.
+
+### 250: Sampling and simple analysis (easy)
+
+What does a 30-minute settleometer test of mixed liquor help an operator judge quickly?
+
+- **A.** The digester's daily biogas production
+- **B.** The exact bacterial count in the effluent at the plant
+- **C.** How the activated sludge settles and compacts
+- **D.** The influent daily flow rate at the plant
+
+**Answer: C. How the activated sludge settles and compacts**
+
+The settleometer gives a fast field indication of how mixed liquor settles, a useful process check.
+
+### 251: Sampling and simple analysis (medium)
+
+An operator notes the reagent for a test expired last month. How should today's results be viewed?
+
+- **A.** As reading higher than the true value
+- **B.** As suspect until fresh reagent is used
+- **C.** As valid since the test still ran fine
+- **D.** As a substitute for a calibration check
+
+**Answer: B. As suspect until fresh reagent is used**
+
+Expired reagents can bias results, so data are suspect until the test is repeated with fresh reagent.
+
+### 252: Sampling and simple analysis (easy)
+
+Why record the exact time and location when collecting a grab sample?
+
+- **A.** To support a defensible, traceable record
+- **B.** To speed up the laboratory analysis
+- **C.** To raise the measured BOD result
+- **D.** To lower the required sample volume at the plant
+
+**Answer: A. To support a defensible, traceable record**
+
+Complete time and location records support traceability and the defensibility of the reported data.
+
+### 253: Sampling and simple analysis (medium)
+
+An effluent TSS result is far higher than the plant's recent trend with no process change noted. What should the operator do first?
+
+- **A.** Report the high value and take no action at the plant
+- **B.** Lower the reported number to the trend
+- **C.** Assume the whole process has failed now
+- **D.** Check sampling and lab technique, then resample
+
+**Answer: D. Check sampling and lab technique, then resample**
+
+An outlier with no process explanation warrants checking technique and resampling before drawing conclusions.
+
+### 254: Sampling and simple analysis (easy)
+
+What is the main purpose of a chain-of-custody form for compliance samples?
+
+- **A.** To document who handled the sample and when
+- **B.** To log the plant's monthly energy demand
+- **C.** To schedule the plant's operator training at the plant
+- **D.** To record the daily chlorine chemical use
+
+**Answer: A. To document who handled the sample and when**
+
+A chain-of-custody form records sample handling from field to lab, supporting the data's legal defensibility.
+
+### 255: Sampling and simple analysis (medium)
+
+An operator must sample a channel that is poorly mixed near the wall. Where is a more representative spot?
+
+- **A.** At the bottom where solids settle out
+- **B.** In the well-mixed flow away from the wall
+- **C.** In the stagnant corner behind a baffle
+- **D.** At the very surface near the still edge at the plant
+
+**Answer: B. In the well-mixed flow away from the wall**
+
+A representative sample comes from well-mixed flow, not from stagnant edges or settling zones.
+
+### 256: Sampling and simple analysis (medium)
+
+Why is dissolved oxygen often measured in the field rather than hours later in the lab?
+
+- **A.** DO needs a five-day incubation to read at the plant
+- **B.** DO can only be read under lab lighting
+- **C.** DO changes quickly once a sample is held
+- **D.** DO requires a sterilized sample bottle
+
+**Answer: C. DO changes quickly once a sample is held**
+
+Dissolved oxygen exchanges with air and shifts biologically, so it is best measured promptly in the field.
+
+### 257: Sampling and simple analysis (easy)
+
+A lab tech reports a BOD result the same day the sample was taken. Why is that not valid?
+
+- **A.** BOD5 is computed from the pH value
+- **B.** BOD5 needs only an hour of settling at the plant
+- **C.** BOD5 is read instantly on a meter
+- **D.** BOD5 requires five days of incubation
+
+**Answer: D. BOD5 requires five days of incubation**
+
+The BOD5 test measures oxygen use over five days of incubation, so a same-day value cannot be valid.
+
+### 258: Sampling and simple analysis (easy)
+
+What does turbidity in an effluent sample indicate to the operator?
+
+- **A.** The dissolved oxygen concentration
+- **B.** Cloudiness from suspended particles
+- **C.** The exact pathogen count present
+- **D.** The total chlorine dose that was applied
+
+**Answer: B. Cloudiness from suspended particles**
+
+Turbidity measures cloudiness from suspended particles that scatter light, a quick clarity indicator.
+
+### 259: Sampling and simple analysis (hard)
+
+An operator must document a possible permit excursion found in a sample. What is the best practice?
+
+- **A.** Delete the result and recollect quietly at the plant
+- **B.** Average it away with other readings
+- **C.** Record it accurately and follow reporting steps
+- **D.** Hold the data until the next quarter
+
+**Answer: C. Record it accurately and follow reporting steps**
+
+Suspected excursions are recorded accurately and reported per the permit, not hidden or averaged out.
+
+### 260: Sampling and simple analysis (medium)
+
+Two aliquots of a composite were logged with the same clock time by mistake. Why does this matter?
+
+- **A.** The record no longer reflects actual timing
+- **B.** The pH reading becomes more accurate
+- **C.** The composite sample volume is doubled at the plant
+- **D.** The composite now equals a single grab
+
+**Answer: A. The record no longer reflects actual timing**
+
+Accurate timestamps are part of a defensible record; mislabeled times undermine the data's validity.
+
+### 261: Sampling and simple analysis (medium)
+
+A grab sample for oil and grease is collected in a plastic bottle the method prohibits. Why is this a problem?
+
+- **A.** The plastic bottle holds too little sample
+- **B.** The plastic raises the sample temperature
+- **C.** The plastic adds chlorine to the sample
+- **D.** The wrong container can bias the result
+
+**Answer: D. The wrong container can bias the result**
+
+Methods specify container types because the wrong material can adsorb or alter the analyte and bias results.
+
+### 262: Sampling and simple analysis (easy)
+
+Why is a representative sample essential for compliance reporting?
+
+- **A.** Reported data must reflect the real discharge
+- **B.** Samples should be as small as possible at the plant
+- **C.** Samples should be taken only at night
+- **D.** The sample sets the plant's flow rate
+
+**Answer: A. Reported data must reflect the real discharge**
+
+Representative samples ensure the reported values truly reflect what the plant discharges to the receiving water.
+
+### 263: Sampling and simple analysis (medium)
+
+An operator notices the sample refrigerator failed overnight and samples warmed. How should those samples be treated?
+
+- **A.** As reading lower than the true value
+- **B.** As compromised; recollect where possible
+- **C.** As valid since they were collected right
+- **D.** As ready to report without any note
+
+**Answer: B. As compromised; recollect where possible**
+
+Samples that exceeded preservation temperature are compromised and should be recollected when feasible.
+
+### 264: Sampling and simple analysis (medium)
+
+What is the value of running a method blank alongside field samples?
+
+- **A.** It shortens the required holding time at the plant
+- **B.** It raises the measured sample result
+- **C.** It checks for contamination in the process
+- **D.** It replaces the need for calibration
+
+**Answer: C. It checks for contamination in the process**
+
+A method blank reveals contamination introduced during handling or analysis, supporting result quality.
+
+### 265: Preliminary and primary treatment (medium)
+
+An operator sees water backing up ahead of a mechanically cleaned bar screen. What is the most likely cause?
+
+- **A.** The downstream pumps are oversized
+- **B.** The grit chamber was built too deep at the plant
+- **C.** The effluent weir is set too long
+- **D.** The screen is clogged or the rake has stalled
+
+**Answer: D. The screen is clogged or the rake has stalled**
+
+A backup upstream of the screen usually means it is clogged or the cleaning mechanism has stalled.
+
+### 266: Preliminary and primary treatment (medium)
+
+Why is maintaining the design velocity in a grit channel important?
+
+- **A.** It settles grit while passing organic solids
+- **B.** It thickens the primary sludge in the tank
+- **C.** It raises the final effluent chlorine level at the plant
+- **D.** It disinfects the incoming raw wastewater
+
+**Answer: A. It settles grit while passing organic solids**
+
+The proper channel velocity lets dense grit settle while lighter organics stay suspended and move on.
+
+### 267: Preliminary and primary treatment (medium)
+
+A grit chamber is capturing excessive organic material with the grit. What adjustment usually helps?
+
+- **A.** Stop the flow through it for hours
+- **B.** Lower the velocity toward zero flow
+- **C.** Restore the proper channel velocity
+- **D.** Add polymer into the grit channel
+
+**Answer: C. Restore the proper channel velocity**
+
+If velocity is too low, organics settle with the grit; restoring proper velocity corrects the separation.
+
+### 268: Preliminary and primary treatment (medium)
+
+An operator finds heavy solids carrying over a primary clarifier weir during peak flow. What is the likely cause?
+
+- **A.** The sludge pump is running too long at the plant
+- **B.** The surface overflow rate is too high now
+- **C.** The weir plate is mounted too low
+- **D.** The influent is too cold to settle
+
+**Answer: B. The surface overflow rate is too high now**
+
+High flow raises the overflow rate and shortens settling time, so solids escape over the weir.
+
+### 269: Preliminary and primary treatment (easy)
+
+What is the purpose of a scum baffle ahead of a clarifier's effluent weir?
+
+- **A.** To hold floating material back for skimming
+- **B.** To meter the sludge withdrawal rate
+- **C.** To screen out heavy grit particles
+- **D.** To aerate the clarifier surface water at the plant
+
+**Answer: A. To hold floating material back for skimming**
+
+A scum baffle keeps floating material from passing over the weir so it can be collected and removed.
+
+### 270: Preliminary and primary treatment (medium)
+
+A primary clarifier's sludge blanket is rising toward the weir. What is the best operator response?
+
+- **A.** Raise the effluent weir elevation
+- **B.** Increase sludge withdrawal from the tank
+- **C.** Reduce sludge pumping down to zero
+- **D.** Add polymer to the effluent launder at the plant
+
+**Answer: B. Increase sludge withdrawal from the tank**
+
+Increasing withdrawal lowers the blanket so solids do not approach and carry over the weir.
+
+### 271: Preliminary and primary treatment (easy)
+
+Why is preliminary treatment placed ahead of primary clarifiers?
+
+- **A.** To disinfect the flow before it settles at the plant
+- **B.** To thicken the sludge before pumping it
+- **C.** To protect downstream units from debris and grit
+- **D.** To cool the incoming raw wastewater
+
+**Answer: C. To protect downstream units from debris and grit**
+
+Removing debris and grit first protects clarifiers, pumps, and piping from clogging and abrasion.
+
+### 272: Preliminary and primary treatment (medium)
+
+A comminutor jams and flow starts backing up at the headworks. What is the appropriate immediate action?
+
+- **A.** Close the plant inlet gate fully
+- **B.** Increase the influent pumping rate
+- **C.** Add chlorine ahead of the comminutor
+- **D.** Divert flow to the manual bar screen
+
+**Answer: D. Divert flow to the manual bar screen**
+
+Diverting to a backup bar screen keeps flow moving and solids captured while the comminutor is cleared.
+
+### 273: Preliminary and primary treatment (medium)
+
+An operator wants a thicker primary sludge and less water pumped. What pumping approach helps?
+
+- **A.** Pump less often to draw a denser blanket
+- **B.** Raise the clarifier weir elevation
+- **C.** Run the pump continuously at full speed at the plant
+- **D.** Add dilution water to the suction line
+
+**Answer: A. Pump less often to draw a denser blanket**
+
+Timing withdrawals to pull a thicker blanket avoids pumping mostly water and improves sludge concentration.
+
+### 274: Preliminary and primary treatment (medium)
+
+What problem can occur when a primary clarifier sits at very long detention during low overnight flow?
+
+- **A.** The weir overflow rate climbs sharply at the plant
+- **B.** Grit begins carrying over the weir
+- **C.** Settled sludge can turn septic in the tank
+- **D.** Solids suddenly stop settling at all
+
+**Answer: C. Settled sludge can turn septic in the tank**
+
+Very long detention at low flow lets settled sludge go septic, releasing gas and causing odors.
+
+### 275: Preliminary and primary treatment (medium)
+
+A primary clarifier develops strong odors and gassy, floating sludge. What is the most likely cause?
+
+- **A.** The effluent weir is set far too long at the plant
+- **B.** Sludge is being held too long in the tank
+- **C.** The chlorine dose has grown too high
+- **D.** The influent is unusually cold today
+
+**Answer: B. Sludge is being held too long in the tank**
+
+Holding sludge too long lets it go septic, producing gas that floats solids and causes odors.
+
+### 276: Preliminary and primary treatment (easy)
+
+Why are two primary clarifiers often run in parallel at a plant?
+
+- **A.** To thicken the waste activated sludge at the plant
+- **B.** To double the chlorine contact time
+- **C.** To cool the incoming wastewater
+- **D.** To share flow and allow one to be serviced
+
+**Answer: D. To share flow and allow one to be serviced**
+
+Parallel units split the flow and let one stay in service while the other is cleaned or repaired.
+
+### 277: Preliminary and primary treatment (medium)
+
+An operator notices one of two parallel clarifiers is receiving most of the flow. What should be checked first?
+
+- **A.** The chlorine contact tank level
+- **B.** The final effluent pH reading
+- **C.** The digester gas system pressure at the plant
+- **D.** The flow-splitting structure and its gates
+
+**Answer: D. The flow-splitting structure and its gates**
+
+Uneven splitting usually traces to the distribution structure or gate settings, which should be rebalanced.
+
+### 278: Preliminary and primary treatment (easy)
+
+What is the main function of a flow equalization basin ahead of treatment?
+
+- **A.** To dampen peaks in flow and loading
+- **B.** To disinfect the raw influent flow
+- **C.** To remove dissolved salts from flow
+- **D.** To thicken the primary sludge stream
+
+**Answer: A. To dampen peaks in flow and loading**
+
+Equalization smooths flow and load swings so downstream processes operate more steadily and reliably.
+
+### 279: Preliminary and primary treatment (medium)
+
+A primary clarifier's collector mechanism trips offline. Why should the operator respond quickly?
+
+- **A.** The grit chamber will overflow at once
+- **B.** The influent flow meter will stop reading
+- **C.** Settled sludge can pile up and go septic
+- **D.** The effluent will instantly over-chlorinate
+
+**Answer: C. Settled sludge can pile up and go septic**
+
+Without the collector moving sludge to the hopper, solids compact and can turn septic, causing problems.
+
+### 280: Preliminary and primary treatment (easy)
+
+Why is even flow distribution to parallel clarifiers important?
+
+- **A.** The chlorine dose can then be skipped
+- **B.** Each unit then settles within its design rate
+- **C.** Grit removal is no longer needed then
+- **D.** One unit can handle the whole plant flow at the plant
+
+**Answer: B. Each unit then settles within its design rate**
+
+Splitting flow evenly keeps each clarifier within its design overflow rate for effective settling.
+
+### 281: Preliminary and primary treatment (easy)
+
+What does the detention time in a primary clarifier describe?
+
+- **A.** How deep the grit settles in the tank
+- **B.** How fast the effluent weir overflows
+- **C.** How much chlorine is added to the flow at the plant
+- **D.** How long flow stays in the tank on average
+
+**Answer: D. How long flow stays in the tank on average**
+
+Detention time is the average period water stays in the tank, which affects how well solids settle out.
+
+### 282: Preliminary and primary treatment (easy)
+
+An operator must dispose of screenings collected from the bar screen. Why handle them as a contaminated waste?
+
+- **A.** They carry pathogens and must be contained
+- **B.** They are a valuable recyclable material
+- **C.** They are inert and need no handling care at the plant
+- **D.** They can be returned to the raw influent
+
+**Answer: A. They carry pathogens and must be contained**
+
+Screenings carry pathogens and odors, so they are contained and disposed of as a contaminated solid waste.
+
+### 283: Preliminary and primary treatment (medium)
+
+A grit chamber's manual cleaning interval is being set. What determines how often grit must be removed?
+
+- **A.** The final effluent chlorine residual
+- **B.** How quickly grit accumulates in it
+- **C.** The raw influent pH each morning
+- **D.** The digester daily gas production
+
+**Answer: B. How quickly grit accumulates in it**
+
+Cleaning frequency depends on how fast grit builds up, which varies with flow and influent characteristics.
+
+### 284: Preliminary and primary treatment (medium)
+
+Why does a sudden storm surge cause solids to wash through a primary clarifier?
+
+- **A.** The weirs are suddenly set too high
+- **B.** The grit chamber is far oversized
+- **C.** Higher flow shortens the settling time
+- **D.** The sludge becomes too thick to pump at the plant
+
+**Answer: C. Higher flow shortens the settling time**
+
+Storm surges raise the overflow rate and cut detention time, so solids have less chance to settle.
+
+### 285: Preliminary and primary treatment (easy)
+
+What is the purpose of skimming scum from a primary clarifier surface regularly?
+
+- **A.** To return it into the raw influent flow
+- **B.** To raise the clarifier overflow rate
+- **C.** To seal the surface against odor release at the plant
+- **D.** To keep it from carrying into later stages
+
+**Answer: D. To keep it from carrying into later stages**
+
+Floating scum is skimmed and removed so it does not carry over into secondary treatment or the effluent.
+
+### 286: Preliminary and primary treatment (medium)
+
+An operator sees grit appearing in the primary sludge and downstream pumps wearing fast. What is the likely cause?
+
+- **A.** The clarifier weir is set too high now at the plant
+- **B.** The disinfection dose is far too low
+- **C.** Grit is not being fully removed upstream
+- **D.** The digester is running too warm today
+
+**Answer: C. Grit is not being fully removed upstream**
+
+Grit carrying past the grit chamber abrades downstream pumps, pointing to poor upstream grit removal.
+
+### 287: Preliminary and primary treatment (easy)
+
+What does a comminutor or grinder do at the headworks?
+
+- **A.** Shreds coarse solids into smaller pieces
+- **B.** Settles out grit by gravity in a channel
+- **C.** Meters the influent flow into the plant
+- **D.** Disinfects the incoming raw wastewater
+
+**Answer: A. Shreds coarse solids into smaller pieces**
+
+A comminutor shreds coarse solids so they pass downstream without clogging pumps and piping.
+
+### 288: Preliminary and primary treatment (medium)
+
+An operator must take one of two parallel clarifiers out of service for repair. What should be done with the flow?
+
+- **A.** Hold the flow in the grit chamber
+- **B.** Route the full flow to the remaining unit
+- **C.** Send the flow around both clarifiers at the plant
+- **D.** Shut the plant inlet gate for now
+
+**Answer: B. Route the full flow to the remaining unit**
+
+With one clarifier down, flow is routed to the in-service unit, which must handle it within its limits.
+
+### 289: Preliminary and primary treatment (easy)
+
+Why does removing grit early protect the plant's equipment?
+
+- **A.** Grit replaces the need for bar screening
+- **B.** Grit is abrasive and wears pumps and pipes
+- **C.** Grit raises the effluent chlorine residual
+- **D.** Grit increases the influent BOD loading
+
+**Answer: B. Grit is abrasive and wears pumps and pipes**
+
+Grit is abrasive; early removal reduces wear on pumps, piping, and downstream mechanical equipment.
+
+### 290: Preliminary and primary treatment (medium)
+
+An operator notices the primary effluent is unusually cloudy with fine solids. What should be evaluated first?
+
+- **A.** The chlorine contact tank water level
+- **B.** The digester daily biogas production rate at the plant
+- **C.** Clarifier loading and solids-removal performance
+- **D.** The raw influent sampling schedule
+
+**Answer: C. Clarifier loading and solids-removal performance**
+
+Cloudy primary effluent points to a settling or loading issue in the clarifier that should be checked first.
+
+### 291: Stabilization ponds (medium)
+
+A facultative pond turns grayish and odorous during a cold, cloudy stretch. What is the most likely cause?
+
+- **A.** A sudden drop in the organic loading
+- **B.** Excess chlorine residual within the pond at the plant
+- **C.** Too much dissolved oxygen at the surface
+- **D.** Reduced algae activity and more anaerobic conditions
+
+**Answer: D. Reduced algae activity and more anaerobic conditions**
+
+Cold, low-light weather cuts algal oxygen production, shifting the pond toward anaerobic, odorous conditions.
+
+### 292: Stabilization ponds (easy)
+
+Why is pond water-level control important to treatment performance?
+
+- **A.** It affects detention time and treatment
+- **B.** It sets the chlorine dose directly at the plant
+- **C.** It measures the influent BOD load
+- **D.** It controls the grit removal rate
+
+**Answer: A. It affects detention time and treatment**
+
+Water level and depth influence detention time, which affects how completely the pond treats the waste.
+
+### 293: Stabilization ponds (medium)
+
+An operator sees thick floating algae mats drifting toward a pond outlet. Why manage them?
+
+- **A.** They can wash out and raise effluent solids
+- **B.** They lower the pond detention time
+- **C.** They disinfect the pond water directly at the plant
+- **D.** They add oxygen to the pond bottom
+
+**Answer: A. They can wash out and raise effluent solids**
+
+Floating mats can break up and leave over the outlet, raising effluent TSS and BOD, so they are managed.
+
+### 294: Stabilization ponds (medium)
+
+What causes the daily swing of high daytime and low nighttime dissolved oxygen in a pond?
+
+- **A.** The influent flow pauses every night
+- **B.** Algae make oxygen by day and use it at night
+- **C.** Chlorine is added only in daylight hours
+- **D.** Grit settles faster in the warm daytime water
+
+**Answer: B. Algae make oxygen by day and use it at night**
+
+Daytime photosynthesis raises DO; at night algae and bacteria respire, drawing the DO level down.
+
+### 295: Stabilization ponds (easy)
+
+Why are stabilization ponds often operated as cells in series?
+
+- **A.** To add chlorine between the cells
+- **B.** To skip the need for any screening at the plant
+- **C.** To cool the influent much faster
+- **D.** To provide staged treatment and better removal
+
+**Answer: D. To provide staged treatment and better removal**
+
+Cells in series give staged treatment, improving overall removal compared with a single pond.
+
+### 296: Stabilization ponds (medium)
+
+An operator suspects short-circuiting in a large pond. What effect does short-circuiting have?
+
+- **A.** It increases the effective detention time
+- **B.** It removes all the grit instantly
+- **C.** It reduces the effective detention time
+- **D.** It raises the dissolved oxygen level
+
+**Answer: C. It reduces the effective detention time**
+
+Short-circuiting lets water bypass much of the pond, cutting effective detention and treatment.
+
+### 297: Stabilization ponds (medium)
+
+A pond's embankment shows erosion and animal burrows near the waterline. Why fix this promptly?
+
+- **A.** It improves the pond detention time at the plant
+- **B.** It usefully increases algae growth
+- **C.** It raises the pond oxygen level
+- **D.** It can weaken the berm and cause leaks
+
+**Answer: D. It can weaken the berm and cause leaks**
+
+Erosion and burrows weaken berms, risking seepage or failure, so they are repaired and controlled.
+
+### 298: Stabilization ponds (easy)
+
+Why is adequate freeboard maintained on a stabilization pond?
+
+- **A.** To speed up surface algae growth
+- **B.** To measure the daily influent flow
+- **C.** To contain waves and prevent overtopping
+- **D.** To raise the applied chlorine dose at the plant
+
+**Answer: C. To contain waves and prevent overtopping**
+
+Freeboard is the height above the water that keeps waves or surges from overtopping the berm.
+
+### 299: Stabilization ponds (medium)
+
+An operator notices rising effluent BOD from a pond series over several weeks. What should be evaluated first?
+
+- **A.** The organic loading and detention in the cells
+- **B.** The final effluent chlorine color
+- **C.** The grit chamber approach velocity at the plant
+- **D.** The digester daily gas production
+
+**Answer: A. The organic loading and detention in the cells**
+
+Rising pond effluent BOD points to loading or detention problems in the cells, which are checked first.
+
+### 300: Stabilization ponds (easy)
+
+What is a common visual sign of a healthy facultative pond?
+
+- **A.** A black, septic-looking surface
+- **B.** A green color from active algae
+- **C.** A strong rotten-egg surface odor
+- **D.** A thick floating scum blanket
+
+**Answer: B. A green color from active algae**
+
+A healthy green color shows an active algal population producing oxygen, a sign of good pond function.
+
+### 301: Stabilization ponds (medium)
+
+A pond's outlet draws water only from the surface. Why can this be a problem?
+
+- **A.** Only clear bottom water would discharge
+- **B.** It removes the need for disinfection
+- **C.** It raises the pond effective detention time at the plant
+- **D.** Floating algae and scum may leave in the effluent
+
+**Answer: D. Floating algae and scum may leave in the effluent**
+
+A surface-only draw can carry floating algae and scum out, raising effluent solids, so outlet depth matters.
+
+### 302: Stabilization ponds (medium)
+
+Why is controlling weeds and vegetation around a pond's edge part of good operation?
+
+- **A.** It adds oxygen to the pond bottom layer at the plant
+- **B.** It limits pests and keeps flow paths open
+- **C.** It increases the pond detention time
+- **D.** It disinfects the pond water well
+
+**Answer: B. It limits pests and keeps flow paths open**
+
+Edge vegetation shelters mosquitoes and rodents and can impede flow, so pond edges are kept clear.
+
+### 303: Stabilization ponds (easy)
+
+An operator wants a quick daily read on pond condition. What observations help most?
+
+- **A.** The grit hopper fill level
+- **B.** The bar screen debris loading
+- **C.** Color, odor, and surface appearance
+- **D.** The digester gas flow for the day at the plant
+
+**Answer: C. Color, odor, and surface appearance**
+
+Daily checks of color, odor, and surface appearance give fast cues to how the pond is performing.
+
+### 304: Stabilization ponds (easy)
+
+What is the main pathogen-reduction mechanism in a long-detention stabilization pond?
+
+- **A.** Natural die-off over extended time
+- **B.** Instant chemical chlorination
+- **C.** Fine mechanical filtration of flow
+- **D.** Rapid grit settling by gravity
+
+**Answer: A. Natural die-off over extended time**
+
+Long detention, sunlight, and a hostile environment cause natural pathogen die-off in ponds over time.
+
+### 305: Stabilization ponds (medium)
+
+A pond system is overloaded and odors increase. What is the underlying cause of the odor?
+
+- **A.** Too much dissolved oxygen at the surface at the plant
+- **B.** Excess chlorine residual in the water
+- **C.** An unusually low influent temperature
+- **D.** Anaerobic conditions from excess organic load
+
+**Answer: D. Anaerobic conditions from excess organic load**
+
+Overloading overwhelms the aerobic zone, so anaerobic decomposition dominates and odors increase.
+
+### 306: Stabilization ponds (hard)
+
+An operator considers taking one pond cell offline for maintenance. Why plan the flow routing carefully first?
+
+- **A.** The offline cell keeps treating at full rate at the plant
+- **B.** Flow routing has no effect on treatment
+- **C.** The remaining cells must handle the load and detention
+- **D.** Chlorine can then be fed into the cell
+
+**Answer: C. The remaining cells must handle the load and detention**
+
+Removing a cell reduces treatment capacity, so routing must keep enough detention in the remaining cells.
+
+### 307: Anaerobic sludge digestion (medium)
+
+A digester's volatile acids are climbing while pH slowly falls. What does this usually indicate?
+
+- **A.** The digester is becoming overloaded or upset
+- **B.** The biogas is too pure to burn
+- **C.** The sludge is now fully stabilized
+- **D.** The heating system is far too strong at the plant
+
+**Answer: A. The digester is becoming overloaded or upset**
+
+Rising volatile acids with falling pH shows acid formers outpacing methane formers, a digester upset.
+
+### 308: Anaerobic sludge digestion (easy)
+
+What are the two broad microbial groups working in anaerobic digestion?
+
+- **A.** Nitrifiers and denitrifiers
+- **B.** Acid formers and methane formers
+- **C.** Aerobes and phototrophs
+- **D.** Algae and protozoa populations at the plant
+
+**Answer: B. Acid formers and methane formers**
+
+Acid-forming bacteria make intermediates that methane-forming microbes then convert to biogas.
+
+### 309: Anaerobic sludge digestion (medium)
+
+Methane formers are more sensitive than acid formers. Why does this matter during an upset?
+
+- **A.** They produce the acids that cut gas yield at the plant
+- **B.** They thrive best at very low pH levels
+- **C.** They can be inhibited, letting acids build up
+- **D.** They work best with no digester heating
+
+**Answer: C. They can be inhibited, letting acids build up**
+
+If sensitive methane formers are inhibited, acids accumulate, pH drops, and the digester can sour.
+
+### 310: Anaerobic sludge digestion (easy)
+
+Why is steady temperature control important in a heated digester?
+
+- **A.** It raises the final effluent pH at the plant
+- **B.** It keeps the microbes active and stable
+- **C.** It disinfects the biogas stream
+- **D.** It removes grit much faster
+
+**Answer: B. It keeps the microbes active and stable**
+
+Digestion microbes are temperature-sensitive, so a steady temperature keeps the process stable and productive.
+
+### 311: Anaerobic sludge digestion (medium)
+
+A digester's gas production falls sharply over a few days. What should the operator check first?
+
+- **A.** Feed rate, temperature, and pH balance
+- **B.** The headworks bar screen loading
+- **C.** The final effluent chlorine residual at the plant
+- **D.** The grit chamber approach velocity
+
+**Answer: A. Feed rate, temperature, and pH balance**
+
+Gas output depends on steady feeding, temperature, and pH, so these are checked when production drops.
+
+### 312: Anaerobic sludge digestion (easy)
+
+What does destruction of volatile solids in a digester indicate?
+
+- **A.** Grit was removed from the sludge
+- **B.** The effluent was fully disinfected
+- **C.** The pH was raised artificially
+- **D.** Organic solids were broken down
+
+**Answer: D. Organic solids were broken down**
+
+Reduction of volatile solids shows the digester is stabilizing the sludge by breaking down organic matter.
+
+### 313: Anaerobic sludge digestion (medium)
+
+An operator notices foaming with gas carryover in a digester. Why is this a concern?
+
+- **A.** It lowers the digester temperature fast at the plant
+- **B.** It can foul gas lines and overflow solids
+- **C.** It improves the gas combustion quality
+- **D.** It raises the plant effluent chlorine
+
+**Answer: B. It can foul gas lines and overflow solids**
+
+Digester foam can carry into gas piping and overflow structures, causing fouling and housekeeping problems.
+
+### 314: Anaerobic sludge digestion (easy)
+
+Why is anaerobic digester gas handled as a fire and explosion hazard?
+
+- **A.** The gas raises dissolved oxygen
+- **B.** The gas is inert and harmless
+- **C.** The gas is heavier than grit
+- **D.** Methane is flammable in air
+
+**Answer: D. Methane is flammable in air**
+
+Methane forms flammable mixtures with air, so digester gas systems need strict ignition-source control.
+
+### 315: Anaerobic sludge digestion (medium)
+
+A digester's temperature slowly drifts down several degrees. What is the likely effect on treatment?
+
+- **A.** Faster and more complete digestion
+- **B.** Immediate disinfection of the effluent
+- **C.** Slower digestion and lower gas output
+- **D.** Higher grit removal in the chamber
+
+**Answer: C. Slower digestion and lower gas output**
+
+Cooling slows microbial activity, reducing volatile-solids destruction and biogas production.
+
+### 316: Anaerobic sludge digestion (easy)
+
+What is supernatant drawn from a digester?
+
+- **A.** The clarified liquid layer above the sludge
+- **B.** The captured raw biogas stream
+- **C.** The disinfected final plant effluent at the plant
+- **D.** The settled grit held at the bottom
+
+**Answer: A. The clarified liquid layer above the sludge**
+
+Supernatant is the clarified liquid between the gas and the denser sludge, often returned for treatment.
+
+### 317: Anaerobic sludge digestion (medium)
+
+Why can returning strong digester supernatant to the plant head cause problems?
+
+- **A.** It raises the plant effluent clarity
+- **B.** It removes all the grit in the channel at the plant
+- **C.** It instantly lowers the influent flow
+- **D.** It adds BOD and solids load to the processes
+
+**Answer: D. It adds BOD and solids load to the processes**
+
+Strong supernatant adds BOD, solids, and nutrients back to the plant, loading the upstream processes.
+
+### 318: Anaerobic sludge digestion (easy)
+
+Why is good mixing important in an anaerobic digester?
+
+- **A.** It keeps contents uniform for steady digestion
+- **B.** It screens out the large debris
+- **C.** It chlorinates the collected biogas
+- **D.** It adds oxygen for the digester microbes at the plant
+
+**Answer: A. It keeps contents uniform for steady digestion**
+
+Mixing distributes feed, heat, and microbes evenly, avoiding dead zones and keeping digestion stable.
+
+### 319: Anaerobic sludge digestion (medium)
+
+Feeding cold sludge to a heated digester can cause which problem?
+
+- **A.** A rise in the effluent chlorine demand
+- **B.** Faster grit settling in the headworks channel
+- **C.** A temperature drop that slows the microbes
+- **D.** An immediate boost in biogas production
+
+**Answer: C. A temperature drop that slows the microbes**
+
+Cold feed lowers digester temperature and slows the temperature-sensitive microbes, reducing gas output.
+
+### 320: Anaerobic sludge digestion (medium)
+
+Why is anaerobic digester gas collected rather than released to the air?
+
+- **A.** To thicken the plant primary sludge stream
+- **B.** To recover energy and control the hazard
+- **C.** To raise the plant final effluent pH
+- **D.** To remove grit from the raw influent
+
+**Answer: B. To recover energy and control the hazard**
+
+Collected biogas is a usable fuel and a fire hazard, so it is captured for energy and safety rather than vented.
+
+### 321: Anaerobic sludge digestion (medium)
+
+A digester shows good gas output and stable pH with steady volatile-solids reduction. What does this indicate?
+
+- **A.** The methane formers have been inhibited
+- **B.** The digester is becoming badly overloaded
+- **C.** The digestion process is operating well
+- **D.** The sludge feed should be stopped now
+
+**Answer: C. The digestion process is operating well**
+
+Stable pH, steady gas, and good volatile-solids reduction together indicate a healthy, well-run digester.
+
+### 322: Anaerobic sludge digestion (hard)
+
+An operator sees the digester gas pressure dropping and suspects a leak. Why act promptly?
+
+- **A.** Leaking methane is a fire and safety hazard
+- **B.** A leak cleans the gas piping safely
+- **C.** A leak improves the gas combustion
+- **D.** A leak raises the digester temperature at the plant
+
+**Answer: A. Leaking methane is a fire and safety hazard**
+
+A digester gas leak releases flammable methane, a fire and explosion hazard that must be addressed promptly.
+
+### 323: Anaerobic sludge digestion (easy)
+
+Why is the biogas from digestion often used to heat the digester itself?
+
+- **A.** It thickens the plant primary sludge
+- **B.** It recovers energy to maintain temperature
+- **C.** It removes grit from the raw influent
+- **D.** It disinfects the plant final effluent at the plant
+
+**Answer: B. It recovers energy to maintain temperature**
+
+Burning biogas to heat the digester recovers energy from the sludge and helps hold the process temperature.
+
+### 324: Disinfection (medium)
+
+An operator applies chlorine but measures no residual after the contact tank. What does this most likely mean?
+
+- **A.** The water is already fully disinfected at the plant
+- **B.** The contact time is far too long now
+- **C.** The sample was badly over-chlorinated
+- **D.** Demand is high, so the dose must increase
+
+**Answer: D. Demand is high, so the dose must increase**
+
+No residual means demand consumed all the chlorine, so the dose or contact must be increased.
+
+### 325: Disinfection (medium)
+
+A chlorine contact tank shows signs of short-circuiting. How does that affect disinfection?
+
+- **A.** Some flow gets less than the design contact time
+- **B.** The effluent pH rises sharply
+- **C.** All flow receives extra contact time at the plant
+- **D.** The chlorine demand drops to zero
+
+**Answer: A. Some flow gets less than the design contact time**
+
+Short-circuiting lets part of the flow exit early with too little contact, weakening disinfection.
+
+### 326: Disinfection (easy)
+
+Why is adequate chlorine contact time important for disinfection?
+
+- **A.** It thickens the sludge blanket layer
+- **B.** It settles the grit particles out
+- **C.** It raises the final effluent temperature
+- **D.** Pathogens need time to be inactivated
+
+**Answer: D. Pathogens need time to be inactivated**
+
+Adequate contact time lets the disinfectant act on organisms, improving pathogen inactivation.
+
+### 327: Disinfection (medium)
+
+Disinfection is poor despite a good residual, and effluent TSS is high. How do solids affect disinfection?
+
+- **A.** Particles shorten the contact time only
+- **B.** Particles add helpful dissolved oxygen
+- **C.** Particles can shield organisms from the disinfectant
+- **D.** Particles raise the measured chlorine residual at the plant
+
+**Answer: C. Particles can shield organisms from the disinfectant**
+
+Suspended solids can shelter pathogens from the disinfectant, so solids control supports disinfection.
+
+### 328: Disinfection (medium)
+
+Why is residual chlorine often removed before the effluent is discharged?
+
+- **A.** It adds chlorine back into the effluent at the plant
+- **B.** It is toxic to aquatic life in the receiving water
+- **C.** It raises the final effluent solids
+- **D.** It thickens the digested sludge
+
+**Answer: B. It is toxic to aquatic life in the receiving water**
+
+Residual chlorine harms aquatic life, so it is neutralized before discharge to meet permit toxicity limits.
+
+### 329: Disinfection (easy)
+
+Which type of chemical is commonly used to dechlorinate effluent before discharge?
+
+- **A.** Additional pressurized chlorine gas at the plant
+- **B.** Powdered activated carbon by itself
+- **C.** A sulfur-based chemical such as sulfur dioxide
+- **D.** Lime added for pH adjustment
+
+**Answer: C. A sulfur-based chemical such as sulfur dioxide**
+
+Dechlorination typically uses sulfur-based chemicals such as sulfur dioxide or sodium bisulfite.
+
+### 330: Disinfection (medium)
+
+A UV disinfection system's lamp sleeves are coated with a film. How does this affect disinfection?
+
+- **A.** More UV then reaches the water
+- **B.** It raises the free chlorine residual
+- **C.** It lengthens the effective contact time at the plant
+- **D.** Less UV reaches the water, lowering the dose
+
+**Answer: D. Less UV reaches the water, lowering the dose**
+
+Fouling blocks UV transmission, lowering the delivered dose, so sleeves must be cleaned regularly.
+
+### 331: Disinfection (easy)
+
+Why does effluent UV transmittance matter for UV disinfection performance?
+
+- **A.** It controls the grit channel velocity at the plant
+- **B.** It affects how far UV penetrates the water
+- **C.** It measures the activated sludge age
+- **D.** It directly sets the chlorine demand
+
+**Answer: B. It affects how far UV penetrates the water**
+
+Low UV transmittance from cloudy or colored water cuts penetration and the effective dose delivered.
+
+### 332: Disinfection (medium)
+
+An operator finds disinfection worsens whenever effluent turbidity spikes. What is the best long-term fix?
+
+- **A.** Improve upstream solids and turbidity control
+- **B.** Reduce the UV lamp output level
+- **C.** Increase the final effluent flow rate at the plant
+- **D.** Lower the contact tank water level
+
+**Answer: A. Improve upstream solids and turbidity control**
+
+Better upstream solids control improves both chlorine and UV disinfection reliability over the long term.
+
+### 333: Disinfection (easy)
+
+What does the chlorine residual measurement tell the operator?
+
+- **A.** The digester daily gas volume
+- **B.** Disinfectant remains after demand is met
+- **C.** The influent daily BOD loading
+- **D.** The grit chamber approach velocity at the plant
+
+**Answer: B. Disinfectant remains after demand is met**
+
+Residual chlorine is what remains after demand, indicating disinfecting capacity is still available.
+
+### 334: Disinfection (medium)
+
+Chlorine use rises sharply though plant flow is steady. What is a plausible cause?
+
+- **A.** Higher demand from more organics or ammonia
+- **B.** The UV lamps are shining too brightly
+- **C.** The contact tank has grown too long
+- **D.** The effluent has simply become too clean at the plant
+
+**Answer: A. Higher demand from more organics or ammonia**
+
+Increased organics, ammonia, or solids raise chlorine demand, so dose climbs to hold the same residual.
+
+### 335: Disinfection (easy)
+
+Why is a serpentine, baffled chlorine contact tank preferred over an open basin?
+
+- **A.** It heats up the effluent stream
+- **B.** It removes grit particles by gravity
+- **C.** It mixes effluent back with the influent at the plant
+- **D.** It promotes plug flow and full contact time
+
+**Answer: D. It promotes plug flow and full contact time**
+
+Baffling creates plug-flow conditions that reduce short-circuiting and help ensure the design contact time.
+
+### 336: Disinfection (medium)
+
+Why is a continuous chlorine residual analyzer on the contact-tank effluent useful?
+
+- **A.** It controls the grit channel approach velocity
+- **B.** It measures the influent daily BOD load
+- **C.** It tracks disinfection in near real time
+- **D.** It records the digester daily gas volume
+
+**Answer: C. It tracks disinfection in near real time**
+
+A continuous residual analyzer gives near-real-time feedback so operators can keep disinfection on target.
+
+### 337: Disinfection (easy)
+
+What is the purpose of effluent disinfection at a treatment plant?
+
+- **A.** To raise the final effluent BOD
+- **B.** To inactivate disease-causing organisms
+- **C.** To thicken the waste sludge stream
+- **D.** To remove grit from the final flow at the plant
+
+**Answer: B. To inactivate disease-causing organisms**
+
+Disinfection inactivates pathogens so the discharged effluent is safer for the receiving water.
+
+### 338: Disinfection (medium)
+
+How is ultraviolet disinfection different from chlorination in how it works?
+
+- **A.** UV uses light rather than a chemical
+- **B.** UV filters solids with fine screens
+- **C.** UV settles pathogens out by gravity
+- **D.** UV adds chlorine gas to the effluent
+
+**Answer: A. UV uses light rather than a chemical**
+
+UV disinfection uses light to damage organisms' genetic material rather than adding a chemical disinfectant.
+
+### 339: Disinfection (medium)
+
+An operator sees the chlorine residual swinging widely over a shift at steady flow. What should be checked first?
+
+- **A.** The grit hopper fill level
+- **B.** The digester gas production rate at the plant
+- **C.** The raw influent sampling times
+- **D.** The chlorine feed control and mixing
+
+**Answer: D. The chlorine feed control and mixing**
+
+Erratic residual at steady flow often traces to feed-control or mixing problems that should be checked first.
+
+### 340: Disinfection (easy)
+
+What is chlorine demand in a wastewater effluent?
+
+- **A.** The flow through the contact tank
+- **B.** The chlorine left after the contact time at the plant
+- **C.** Chlorine consumed before a residual appears
+- **D.** The pH of the chlorinated water
+
+**Answer: C. Chlorine consumed before a residual appears**
+
+Chlorine demand is the amount consumed by reactions in the water before a measurable residual remains.
+
+### 341: Disinfection (hard)
+
+A plant's dechlorination chemical feed fails and effluent residual chlorine rises. Why is this an urgent concern?
+
+- **A.** It improves the effluent clarity
+- **B.** It raises the effluent dissolved oxygen at the plant
+- **C.** It lowers the plant chemical cost
+- **D.** Residual chlorine can harm the receiving water
+
+**Answer: D. Residual chlorine can harm the receiving water**
+
+A dechlorination failure lets toxic residual chlorine reach the receiving water, risking a permit violation.
+
+### 342: Disinfection (easy)
+
+Why must gaseous chlorine be stored and handled with strict precautions?
+
+- **A.** It is toxic and corrosive if released
+- **B.** It raises the room oxygen level
+- **C.** It will not react with any metals
+- **D.** It is a harmless, non-reactive gas at the plant
+
+**Answer: A. It is toxic and corrosive if released**
+
+Chlorine gas is toxic and corrosive, so storage, handling, and leak-response planning require strict care.
+
+### 343: Disinfection (medium)
+
+An operator must verify disinfection is adequate during a high-flow event. Which factor is most at risk?
+
+- **A.** The raw influent screening rate
+- **B.** The grit chamber approach velocity at the plant
+- **C.** The contact time as flow rises in the tank
+- **D.** The digester gas pressure reading
+
+**Answer: C. The contact time as flow rises in the tank**
+
+Higher flow shortens contact time in a fixed tank, putting disinfection most at risk during high-flow events.
+
+### 344: Effluent disinfection and discharge limits (medium)
+
+An NPDES permit sets both a bacteria limit and a maximum residual chlorine limit. Why can meeting both be a balancing act?
+
+- **A.** Using less chlorine meets both limits at once
+- **B.** Dose enough to disinfect, then dechlorinate the excess
+- **C.** Chlorine has no effect on either of the limits
+- **D.** Dosing more chlorine meets both limits at once at the plant
+
+**Answer: B. Dose enough to disinfect, then dechlorinate the excess**
+
+Operators must dose enough to disinfect yet dechlorinate so residual stays under the toxicity limit.
+
+### 345: Effluent disinfection and discharge limits (medium)
+
+Why does an NPDES permit cap total residual chlorine in the discharge?
+
+- **A.** Chlorine adds BOD to the receiving water at the plant
+- **B.** Chlorine removes dissolved oxygen demand
+- **C.** Chlorine raises the final effluent flow
+- **D.** Residual chlorine is toxic to aquatic life
+
+**Answer: D. Residual chlorine is toxic to aquatic life**
+
+Permits limit residual chlorine because it is toxic to fish and aquatic organisms in the receiving water.
+
+### 346: Effluent disinfection and discharge limits (easy)
+
+Under the Clean Water Act, what is the goal of effluent limits on pathogens?
+
+- **A.** To raise the plant's influent flow rate at the plant
+- **B.** To protect public health and receiving waters
+- **C.** To increase the plant's chemical sales
+- **D.** To thicken the plant's digested sludge
+
+**Answer: B. To protect public health and receiving waters**
+
+NPDES effluent limits protect human health and aquatic life in the waters that receive the treated discharge.
+
+### 347: Effluent disinfection and discharge limits (hard)
+
+A plant exceeds its effluent fecal coliform limit on one sample. What is the appropriate operator response?
+
+- **A.** Investigate the cause and follow reporting steps
+- **B.** Discard the sample and report a pass
+- **C.** Wait until the next quarter to review it at the plant
+- **D.** Average it with passing samples quietly
+
+**Answer: A. Investigate the cause and follow reporting steps**
+
+A limit exceedance is investigated and reported per the permit, not hidden or averaged away.
+
+### 348: Effluent disinfection and discharge limits (medium)
+
+Why does a discharge monitoring report require accurate, complete data?
+
+- **A.** It controls the digester feeding rate
+- **B.** It schedules the operator training classes at the plant
+- **C.** It is the legal record of permit compliance
+- **D.** It sets the plant's daily chemical order
+
+**Answer: C. It is the legal record of permit compliance**
+
+The discharge monitoring report is the legal compliance record, so its data must be accurate and complete.
+
+### 349: Effluent disinfection and discharge limits (easy)
+
+What is the purpose of an effluent limit in an NPDES permit?
+
+- **A.** To define the operator certification grade at the plant
+- **B.** To set the plant's internal energy budget
+- **C.** To schedule the plant maintenance work
+- **D.** To cap pollutants to protect the receiving water
+
+**Answer: D. To cap pollutants to protect the receiving water**
+
+Effluent limits cap the pollutants a plant may discharge to protect the quality of the receiving water.
+
+### 350: Effluent disinfection and discharge limits (medium)
+
+A plant consistently meets its bacteria limit but trends near the chlorine residual cap. What is the best proactive step?
+
+- **A.** Optimize dechlorination to keep residual in check
+- **B.** Raise the chlorine dose well above demand at the plant
+- **C.** Ignore the trend until a violation occurs
+- **D.** Stop sampling the residual to avoid data
+
+**Answer: A. Optimize dechlorination to keep residual in check**
+
+Trending near a limit calls for optimizing dechlorination proactively to keep residual safely below the cap.
+
+### 351: Sampling and simple analysis calculations (medium)
 
 Three composite periods carried 1.0, 2.0, and 2.0 MG at TSS of 90, 150, and 210 mg/L. What flow-weighted TSS does the composite represent? Round to the nearest mg/L.
 
 - **A.** 180 mg/L
-- **B.** 150 mg/L
-- **C.** 162 mg/L
-- **D.** 174 mg/L
+- **B.** 162 mg/L
+- **C.** 174 mg/L
+- **D.** 150 mg/L
 
-**Answer: C. 162 mg/L**
+**Answer: B. 162 mg/L**
 
 Multiply each period volume by its concentration, sum, and divide by total volume.. Substitute the stated values: (1.0 × 90+2.0 × 150+2.0 × 210) ÷ (1.0+2.0+2.0) = 162 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 177: Sampling and simple analysis calculations (medium)
+### 352: Sampling and simple analysis calculations (medium)
 
 A plant treats 3.0 MGD with effluent TSS of 25 mg/L. Using 8.34, what is the TSS mass discharged per day? Round to the nearest pound per day.
 
-- **A.** 626 lb/day
-- **B.** 1,877 lb/day
-- **C.** 250 lb/day
+- **A.** 1,877 lb/day
+- **B.** 250 lb/day
+- **C.** 626 lb/day
 - **D.** 75 lb/day
 
-**Answer: A. 626 lb/day**
+**Answer: C. 626 lb/day**
 
 Multiply flow in MGD by concentration and the 8.34 factor.. Substitute the stated values: 3.0 × 25 × 8.34 = 626 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 178: Sampling and simple analysis calculations (medium)
+### 353: Sampling and simple analysis calculations (medium)
 
 Influent BOD5 is 200 mg/L and primary effluent BOD5 is 140 mg/L. What percent of BOD5 is removed across the primary stage by concentration? Round to the nearest whole percent.
 
@@ -2318,233 +4593,233 @@ Influent BOD5 is 200 mg/L and primary effluent BOD5 is 140 mg/L. What percent of
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (200-140) ÷ 200 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 179: Sampling and simple analysis calculations (medium)
+### 354: Sampling and simple analysis calculations (medium)
 
 A 100 mL TSS sample's filter gains 0.0120 g after drying. Using 1,000 mg/g and 1,000 mL/L, what is the TSS? Round to the nearest mg/L.
 
-- **A.** 1,200 mg/L
-- **B.** 120 mg/L
+- **A.** 120 mg/L
+- **B.** 12 mg/L
 - **C.** 60 mg/L
-- **D.** 12 mg/L
+- **D.** 1,200 mg/L
 
-**Answer: B. 120 mg/L**
+**Answer: A. 120 mg/L**
 
 Convert the mass gain to milligrams and divide by the sample volume in liters.. Substitute the stated values: 0.0120 × 1000 ÷ (100 ÷ 1000) = 120 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 180: Sampling and simple analysis calculations (medium)
+### 355: Sampling and simple analysis calculations (medium)
 
 A plant flow is 1.8 MGD at 180 mg/L influent BOD5. Using 8.34, what is the influent BOD5 load? Round to the nearest pound per day.
 
 - **A.** 324 lb/day
-- **B.** 1,500 lb/day
-- **C.** 2,702 lb/day
-- **D.** 5,405 lb/day
+- **B.** 2,702 lb/day
+- **C.** 5,405 lb/day
+- **D.** 1,500 lb/day
 
-**Answer: C. 2,702 lb/day**
+**Answer: B. 2,702 lb/day**
 
 Multiply flow by concentration and 8.34.. Substitute the stated values: 1.8 × 180 × 8.34 = 2,702 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 181: Sampling and simple analysis calculations (easy)
+### 356: Sampling and simple analysis calculations (easy)
 
 An operator averages three grab TSS results of 110, 130, and 150 mg/L. What is the arithmetic mean? Round to the nearest mg/L.
 
 - **A.** 120 mg/L
-- **B.** 390 mg/L
+- **B.** 140 mg/L
 - **C.** 130 mg/L
-- **D.** 140 mg/L
+- **D.** 390 mg/L
 
 **Answer: C. 130 mg/L**
 
 Add the three results and divide by three.. Substitute the stated values: (110+130+150) ÷ 3 = 130 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 182: Sampling and simple analysis calculations (medium)
+### 357: Sampling and simple analysis calculations (medium)
 
 Two streams combine: 2.0 MGD at 30 mg/L and 1.0 MGD at 60 mg/L. What blended concentration results? Round to the nearest mg/L.
 
-- **A.** 40 mg/L
+- **A.** 45 mg/L
 - **B.** 60 mg/L
-- **C.** 45 mg/L
-- **D.** 30 mg/L
+- **C.** 30 mg/L
+- **D.** 40 mg/L
 
-**Answer: A. 40 mg/L**
+**Answer: D. 40 mg/L**
 
 Multiply each flow by its concentration, sum, and divide by total flow.. Substitute the stated values: (2.0 × 30+1.0 × 60) ÷ (2.0+1.0) = 40 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 183: Sampling and simple analysis calculations (medium)
+### 358: Sampling and simple analysis calculations (medium)
 
 A BOD bottle's DO drops from 8.0 to 3.0 mg/L with a 30 mL sample in a 300 mL bottle. What is the BOD5? Round to the nearest mg/L.
 
-- **A.** 25 mg/L
+- **A.** 50 mg/L
 - **B.** 500 mg/L
 - **C.** 5 mg/L
-- **D.** 50 mg/L
+- **D.** 25 mg/L
 
-**Answer: D. 50 mg/L**
+**Answer: A. 50 mg/L**
 
 Divide the DO depletion by the sample volume fraction.. Substitute the stated values: (8.0-3.0) ÷ (30 ÷ 300) = 50 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 184: Sampling and simple analysis calculations (medium)
+### 359: Sampling and simple analysis calculations (medium)
 
 A final effluent flow is 2.5 MGD at 15 mg/L TSS. Using 8.34, what mass of TSS leaves per day? Round to the nearest pound per day.
 
-- **A.** 150 lb/day
-- **B.** 313 lb/day
-- **C.** 938 lb/day
-- **D.** 38 lb/day
+- **A.** 38 lb/day
+- **B.** 150 lb/day
+- **C.** 313 lb/day
+- **D.** 938 lb/day
 
-**Answer: B. 313 lb/day**
+**Answer: C. 313 lb/day**
 
 Multiply flow by concentration and 8.34.. Substitute the stated values: 2.5 × 15 × 8.34 = 313 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 185: Sampling and simple analysis calculations (medium)
+### 360: Sampling and simple analysis calculations (medium)
 
 Lab duplicate TSS results are 48 and 52 mg/L. What is their relative percent difference using the mean as the denominator? Round to one decimal place.
 
-- **A.** 4.0 %
-- **B.** 2.0 %
-- **C.** 8.0 %
-- **D.** 8.3 %
+- **A.** 2.0 %
+- **B.** 8.0 %
+- **C.** 8.3 %
+- **D.** 4.0 %
 
-**Answer: C. 8.0 %**
+**Answer: B. 8.0 %**
 
 Divide the absolute difference by the mean and multiply by 100.. Substitute the stated values: (52-48) ÷ ((48+52) ÷ 2) × 100 = 8.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 186: Sampling and simple analysis calculations (medium)
+### 361: Sampling and simple analysis calculations (medium)
 
 An operator dilutes 10 mL of sample to 100 mL and reads 2.5 mg/L. What was the original concentration? Round to one decimal place.
 
 - **A.** 25.0 mg/L
-- **B.** 2.5 mg/L
+- **B.** 0.3 mg/L
 - **C.** 12.5 mg/L
-- **D.** 0.3 mg/L
+- **D.** 2.5 mg/L
 
 **Answer: A. 25.0 mg/L**
 
 Multiply the reading by the dilution factor, final volume over initial volume.. Substitute the stated values: 2.5 × (100 ÷ 10) = 25.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 187: Sampling and simple analysis calculations (easy)
+### 362: Sampling and simple analysis calculations (easy)
 
 Three Imhoff cones read 6, 8, and 10 mL/L of settleable solids. What is the average? Round to one decimal place.
 
-- **A.** 24.0 mL/L
-- **B.** 8.0 mL/L
-- **C.** 9.0 mL/L
-- **D.** 7.0 mL/L
+- **A.** 9.0 mL/L
+- **B.** 24.0 mL/L
+- **C.** 7.0 mL/L
+- **D.** 8.0 mL/L
 
-**Answer: B. 8.0 mL/L**
+**Answer: D. 8.0 mL/L**
 
 Add the three readings and divide by three.. Substitute the stated values: (6+8+10) ÷ 3 = 8.0 mL/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 188: Sampling and simple analysis calculations (easy)
+### 363: Sampling and simple analysis calculations (easy)
 
 A composite is built from aliquots totaling 2,400 mL over 24 hours. If each aliquot is 100 mL, how many aliquots were collected?
 
-- **A.** 240 aliquots
+- **A.** 12 aliquots
 - **B.** 48 aliquots
-- **C.** 12 aliquots
-- **D.** 24 aliquots
+- **C.** 24 aliquots
+- **D.** 240 aliquots
 
-**Answer: D. 24 aliquots**
+**Answer: C. 24 aliquots**
 
 Divide the total composite volume by the aliquot volume.. Substitute the stated values: 2400 ÷ 100 = 24 aliquots. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 189: Sampling and simple analysis calculations (easy)
+### 364: Sampling and simple analysis calculations (easy)
 
 An effluent sample reads 6.5 mg/L DO at a saturation of 9.1 mg/L. What is the DO deficit? Round to one decimal place.
 
-- **A.** 15.6 mg/L
+- **A.** 1.6 mg/L
 - **B.** 2.6 mg/L
-- **C.** 3.6 mg/L
-- **D.** 1.6 mg/L
+- **C.** 15.6 mg/L
+- **D.** 3.6 mg/L
 
 **Answer: B. 2.6 mg/L**
 
 Subtract the measured DO from the saturation DO.. Substitute the stated values: 9.1-6.5 = 2.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 190: Sampling and simple analysis calculations (medium)
+### 365: Sampling and simple analysis calculations (medium)
 
 Influent TSS is 240 mg/L and effluent TSS is 30 mg/L. What is the percent TSS removal by concentration? Round to the nearest whole percent.
 
-- **A.** 88 %
-- **B.** 13 %
+- **A.** 13 %
+- **B.** 210 %
 - **C.** 80 %
-- **D.** 210 %
+- **D.** 88 %
 
-**Answer: A. 88 %**
+**Answer: D. 88 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (240-30) ÷ 240 × 100 = 88 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 191: Sampling and simple analysis calculations (medium)
+### 366: Sampling and simple analysis calculations (medium)
 
 A plant receives 2.2 MGD at 210 mg/L BOD5. Using 8.34, what BOD5 load arrives per day? Round to the nearest pound per day.
 
-- **A.** 3,100 lb/day
-- **B.** 4,620 lb/day
-- **C.** 3,853 lb/day
-- **D.** 462 lb/day
+- **A.** 462 lb/day
+- **B.** 3,853 lb/day
+- **C.** 3,100 lb/day
+- **D.** 4,620 lb/day
 
-**Answer: C. 3,853 lb/day**
+**Answer: B. 3,853 lb/day**
 
 Multiply flow by concentration and 8.34.. Substitute the stated values: 2.2 × 210 × 8.34 = 3,853 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 192: Preliminary and primary treatment calculations (medium)
+### 367: Preliminary and primary treatment calculations (medium)
 
 A rectangular grit channel is 3.0 ft wide with water 1.0 ft deep, carrying 1.0 cfs. What is the approach velocity? Round to two decimal places.
 
-- **A.** 0.30 ft/s
-- **B.** 1.00 ft/s
+- **A.** 0.33 ft/s
+- **B.** 0.30 ft/s
 - **C.** 3.00 ft/s
-- **D.** 0.33 ft/s
+- **D.** 1.00 ft/s
 
-**Answer: D. 0.33 ft/s**
+**Answer: A. 0.33 ft/s**
 
 Divide the flow in cubic feet per second by the wetted cross-sectional area.. Substitute the stated values: 1.0 ÷ (3.0 × 1.0) = 0.33 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 193: Preliminary and primary treatment calculations (medium)
+### 368: Preliminary and primary treatment calculations (medium)
 
 A circular primary clarifier is 40 ft in diameter and treats 1,200,000 gpd. Using 0.785 for the area factor, what is the surface overflow rate? Round to the nearest gpd/sq ft.
 
-- **A.** 955 gpd/sq ft
-- **B.** 478 gpd/sq ft
-- **C.** 750 gpd/sq ft
-- **D.** 1,500 gpd/sq ft
+- **A.** 750 gpd/sq ft
+- **B.** 1,500 gpd/sq ft
+- **C.** 955 gpd/sq ft
+- **D.** 478 gpd/sq ft
 
-**Answer: A. 955 gpd/sq ft**
+**Answer: C. 955 gpd/sq ft**
 
 Divide the daily flow by the clarifier surface area.. Substitute the stated values: 1200000 ÷ (0.785 × 40 × 40) = 955 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 194: Preliminary and primary treatment calculations (medium)
+### 369: Preliminary and primary treatment calculations (medium)
 
 A rectangular primary clarifier is 60 ft long, 20 ft wide, and 10 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
 
-- **A.** 12,000 gal
-- **B.** 89,760 gal
-- **C.** 8,976 gal
-- **D.** 897,600 gal
+- **A.** 8,976 gal
+- **B.** 897,600 gal
+- **C.** 89,760 gal
+- **D.** 12,000 gal
 
-**Answer: B. 89,760 gal**
+**Answer: C. 89,760 gal**
 
 Multiply length, width, and depth, then multiply by 7.48.. Substitute the stated values: 60 × 20 × 10 × 7.48 = 89,760 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 195: Preliminary and primary treatment calculations (medium)
+### 370: Preliminary and primary treatment calculations (medium)
 
 A clarifier holds 90,000 gal and flow is 1.5 MGD. What is the detention time? Round to two decimal places.
 
-- **A.** 1.00 hours
-- **B.** 0.06 hours
-- **C.** 1.44 hours
-- **D.** 2.40 hours
+- **A.** 1.44 hours
+- **B.** 1.00 hours
+- **C.** 2.40 hours
+- **D.** 0.06 hours
 
-**Answer: C. 1.44 hours**
+**Answer: A. 1.44 hours**
 
 Divide the tank volume by the daily flow, then convert days to hours.. Substitute the stated values: 90000 ÷ 1500000 × 24 = 1.44 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 196: Preliminary and primary treatment calculations (easy)
+### 371: Preliminary and primary treatment calculations (easy)
 
 A clarifier weir is 120 ft long and the effluent flow is 960,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.
 
-- **A.** 800 gpd/ft
-- **B.** 12,000 gpd/ft
+- **A.** 12,000 gpd/ft
+- **B.** 800 gpd/ft
 - **C.** 80,000 gpd/ft
 - **D.** 8,000 gpd/ft
 
@@ -2552,280 +4827,280 @@ A clarifier weir is 120 ft long and the effluent flow is 960,000 gpd. What is th
 
 Divide the daily effluent flow by the weir length.. Substitute the stated values: 960000 ÷ 120 = 8,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 197: Preliminary and primary treatment calculations (easy)
+### 372: Preliminary and primary treatment calculations (easy)
 
 A grit chamber is 30 ft long, 2 ft wide, with water 2 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
 
-- **A.** 120 gal
+- **A.** 8,976 gal
 - **B.** 898 gal
-- **C.** 8,976 gal
-- **D.** 449 gal
+- **C.** 449 gal
+- **D.** 120 gal
 
 **Answer: B. 898 gal**
 
 Multiply length, width, and depth, then by 7.48.. Substitute the stated values: 30 × 2 × 2 × 7.48 = 898 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 198: Preliminary and primary treatment calculations (easy)
+### 373: Preliminary and primary treatment calculations (easy)
 
 Flow is 800 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what is the flow in MGD? Round to two decimal places.
 
-- **A.** 2.30 MGD
-- **B.** 1.44 MGD
-- **C.** 0.80 MGD
-- **D.** 1.15 MGD
+- **A.** 1.15 MGD
+- **B.** 0.80 MGD
+- **C.** 2.30 MGD
+- **D.** 1.44 MGD
 
-**Answer: D. 1.15 MGD**
+**Answer: A. 1.15 MGD**
 
 Multiply gpm by minutes per day, then divide by one million.. Substitute the stated values: 800 × 1440 ÷ 1000000 = 1.15 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 199: Preliminary and primary treatment calculations (easy)
+### 374: Preliminary and primary treatment calculations (easy)
 
 A clarifier surface is 1,250 sq ft and flow is 1,000,000 gpd. What is the overflow rate? Round to the nearest gpd/sq ft.
 
-- **A.** 800 gpd/sq ft
+- **A.** 1,250 gpd/sq ft
 - **B.** 400 gpd/sq ft
-- **C.** 1,250 gpd/sq ft
-- **D.** 1,600 gpd/sq ft
+- **C.** 1,600 gpd/sq ft
+- **D.** 800 gpd/sq ft
 
-**Answer: A. 800 gpd/sq ft**
+**Answer: D. 800 gpd/sq ft**
 
 Divide the daily flow by the surface area.. Substitute the stated values: 1000000 ÷ 1250 = 800 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 200: Preliminary and primary treatment calculations (easy)
+### 375: Preliminary and primary treatment calculations (easy)
 
 A pump moves 500 gpm. How many gallons move in an 8-hour shift? Use 60 min/hour. Round to the nearest gallon.
 
-- **A.** 30,000 gal
-- **B.** 480,000 gal
-- **C.** 240,000 gal
+- **A.** 480,000 gal
+- **B.** 240,000 gal
+- **C.** 30,000 gal
 - **D.** 4,000 gal
 
-**Answer: C. 240,000 gal**
+**Answer: B. 240,000 gal**
 
 Multiply the pumping rate by minutes per hour and hours.. Substitute the stated values: 500 × 60 × 8 = 240,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 201: Preliminary and primary treatment calculations (medium)
+### 376: Preliminary and primary treatment calculations (medium)
 
 A primary clarifier reduces BOD5 from 220 to 150 mg/L at 2.0 MGD. Using 8.34, how many pounds of BOD5 are removed per day? Round to the nearest pound per day.
 
-- **A.** 1,168 lb/day
-- **B.** 584 lb/day
-- **C.** 70 lb/day
+- **A.** 584 lb/day
+- **B.** 70 lb/day
+- **C.** 1,168 lb/day
 - **D.** 2,502 lb/day
 
-**Answer: A. 1,168 lb/day**
+**Answer: C. 1,168 lb/day**
 
 Subtract effluent from influent concentration, then multiply by flow and 8.34.. Substitute the stated values: (220-150) × 2.0 × 8.34 = 1,168 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 202: Preliminary and primary treatment calculations (hard)
+### 377: Preliminary and primary treatment calculations (hard)
 
 Two circular clarifiers each 45 ft in diameter share 2,000,000 gpd equally. Using 0.785, what is each unit's overflow rate? Round to the nearest gpd/sq ft.
 
-- **A.** 1,259 gpd/sq ft
-- **B.** 790 gpd/sq ft
-- **C.** 315 gpd/sq ft
-- **D.** 629 gpd/sq ft
+- **A.** 629 gpd/sq ft
+- **B.** 1,259 gpd/sq ft
+- **C.** 790 gpd/sq ft
+- **D.** 315 gpd/sq ft
 
-**Answer: D. 629 gpd/sq ft**
+**Answer: A. 629 gpd/sq ft**
 
 Divide the total flow by the combined surface area of both clarifiers.. Substitute the stated values: 2000000 ÷ (2 × 0.785 × 45 × 45) = 629 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 203: Preliminary and primary treatment calculations (medium)
+### 378: Preliminary and primary treatment calculations (medium)
 
 A bar screen channel is 2.5 ft wide, water 1.2 ft deep, flow 1.5 cfs. What is the approach velocity? Round to two decimal places.
 
-- **A.** 0.40 ft/s
+- **A.** 1.00 ft/s
 - **B.** 0.50 ft/s
-- **C.** 1.00 ft/s
+- **C.** 0.40 ft/s
 - **D.** 1.25 ft/s
 
 **Answer: B. 0.50 ft/s**
 
 Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 1.5 ÷ (2.5 × 1.2) = 0.50 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 204: Preliminary and primary treatment calculations (medium)
+### 379: Preliminary and primary treatment calculations (medium)
 
 A clarifier detention target is 2.0 hours at 1.2 MGD. Using 1,000,000 gal/MG and 24 hr/day, what tank volume is needed? Round to the nearest gallon.
 
 - **A.** 120,000 gal
-- **B.** 240,000 gal
+- **B.** 50,000 gal
 - **C.** 100,000 gal
-- **D.** 50,000 gal
+- **D.** 240,000 gal
 
 **Answer: C. 100,000 gal**
 
 Multiply the daily flow by the detention hours divided by 24.. Substitute the stated values: 1200000 × 2.0 ÷ 24 = 100,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 205: Preliminary and primary treatment calculations (medium)
+### 380: Preliminary and primary treatment calculations (medium)
 
 A grit channel carries 2.0 cfs with width 3 ft and depth 1.5 ft. What is the velocity? Round to two decimal places.
 
-- **A.** 1.00 ft/s
-- **B.** 0.44 ft/s
-- **C.** 0.67 ft/s
-- **D.** 0.22 ft/s
+- **A.** 0.22 ft/s
+- **B.** 0.67 ft/s
+- **C.** 1.00 ft/s
+- **D.** 0.44 ft/s
 
-**Answer: B. 0.44 ft/s**
+**Answer: D. 0.44 ft/s**
 
 Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 2.0 ÷ (3 × 1.5) = 0.44 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 206: Preliminary and primary treatment calculations (easy)
+### 381: Preliminary and primary treatment calculations (easy)
 
 A primary clarifier is 60 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.
 
 - **A.** 5,652 sq ft
-- **B.** 3,140 sq ft
+- **B.** 2,826 sq ft
 - **C.** 1,413 sq ft
-- **D.** 2,826 sq ft
+- **D.** 3,140 sq ft
 
-**Answer: D. 2,826 sq ft**
+**Answer: B. 2,826 sq ft**
 
 Multiply 0.785 by the diameter squared.. Substitute the stated values: 0.785 × 60 × 60 = 2,826 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 207: Preliminary and primary treatment calculations (easy)
+### 382: Preliminary and primary treatment calculations (easy)
 
 A weir is 90 ft long with an effluent flow of 1,350,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.
 
-- **A.** 15,000 gpd/ft
+- **A.** 150,000 gpd/ft
 - **B.** 30,000 gpd/ft
 - **C.** 1,500 gpd/ft
-- **D.** 150,000 gpd/ft
+- **D.** 15,000 gpd/ft
 
-**Answer: A. 15,000 gpd/ft**
+**Answer: D. 15,000 gpd/ft**
 
 Divide the daily effluent flow by the weir length.. Substitute the stated values: 1350000 ÷ 90 = 15,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 208: Preliminary and primary treatment calculations (easy)
+### 383: Preliminary and primary treatment calculations (easy)
 
 A pump station must move 1.44 MGD. What is this in gallons per minute? Use 1,440 min/day. Round to the nearest gpm.
 
-- **A.** 500 gpm
-- **B.** 2,000 gpm
-- **C.** 1,000 gpm
+- **A.** 1,000 gpm
+- **B.** 500 gpm
+- **C.** 2,000 gpm
 - **D.** 100 gpm
 
-**Answer: C. 1,000 gpm**
+**Answer: A. 1,000 gpm**
 
 Divide the daily flow in gallons by minutes per day.. Substitute the stated values: 1440000 ÷ 1440 = 1,000 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 209: Preliminary and primary treatment calculations (medium)
+### 384: Preliminary and primary treatment calculations (medium)
 
 A rectangular clarifier is 70 ft long, 15 ft wide, with a flow of 900,000 gpd. What is the surface overflow rate? Round to the nearest gpd/sq ft.
 
-- **A.** 857 gpd/sq ft
+- **A.** 1,286 gpd/sq ft
 - **B.** 640 gpd/sq ft
-- **C.** 1,286 gpd/sq ft
+- **C.** 857 gpd/sq ft
 - **D.** 428 gpd/sq ft
 
-**Answer: A. 857 gpd/sq ft**
+**Answer: C. 857 gpd/sq ft**
 
 Divide the daily flow by the length times width.. Substitute the stated values: 900000 ÷ (70 × 15) = 857 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 210: Preliminary and primary treatment calculations (easy)
+### 385: Preliminary and primary treatment calculations (easy)
 
 A grit chamber must be cleaned when it holds 50 cu ft of grit and it fills at 5 cu ft/day. How many days pass between cleanings?
 
-- **A.** 25 days
-- **B.** 5 days
+- **A.** 100 days
+- **B.** 25 days
 - **C.** 10 days
-- **D.** 100 days
+- **D.** 5 days
 
 **Answer: C. 10 days**
 
 Divide the grit capacity by the daily accumulation rate.. Substitute the stated values: 50 ÷ 5 = 10 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 211: Preliminary and primary treatment calculations (medium)
+### 386: Preliminary and primary treatment calculations (medium)
 
 A clarifier is 80 ft long, 20 ft wide, and 12 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
 
 - **A.** 1,436,160 gal
-- **B.** 143,616 gal
-- **C.** 14,362 gal
-- **D.** 19,200 gal
+- **B.** 14,362 gal
+- **C.** 19,200 gal
+- **D.** 143,616 gal
 
-**Answer: B. 143,616 gal**
+**Answer: D. 143,616 gal**
 
 Multiply length, width, and depth, then by 7.48.. Substitute the stated values: 80 × 20 × 12 × 7.48 = 143,616 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 212: Stabilization ponds calculations (medium)
+### 387: Stabilization ponds calculations (medium)
 
 A pond is 400 ft long, 200 ft wide, and 5 ft deep, with a flow of 200,000 gpd. Using 7.48, what is the detention time? Round to two decimal places.
 
-- **A.** 29.92 days
-- **B.** 7.48 days
+- **A.** 7.48 days
+- **B.** 14.96 days
 - **C.** 1.50 days
-- **D.** 14.96 days
+- **D.** 29.92 days
 
-**Answer: D. 14.96 days**
+**Answer: B. 14.96 days**
 
 Multiply length, width, depth, and 7.48 for volume, then divide by the daily flow.. Substitute the stated values: 400 × 200 × 5 × 7.48 ÷ 200000 = 14.96 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 213: Stabilization ponds calculations (medium)
+### 388: Stabilization ponds calculations (medium)
 
 A facultative pond has 20 acres of surface and receives 0.5 MGD at 150 mg/L BOD5. Using 8.34, what is the surface organic loading? Round to one decimal place.
 
-- **A.** 125.1 lb BOD5/acre/day
-- **B.** 31.3 lb BOD5/acre/day
-- **C.** 625.5 lb BOD5/acre/day
+- **A.** 31.3 lb BOD5/acre/day
+- **B.** 625.5 lb BOD5/acre/day
+- **C.** 125.1 lb BOD5/acre/day
 - **D.** 6.3 lb BOD5/acre/day
 
-**Answer: B. 31.3 lb BOD5/acre/day**
+**Answer: A. 31.3 lb BOD5/acre/day**
 
 Multiply flow by BOD5 and 8.34, then divide by acres.. Substitute the stated values: 0.5 × 150 × 8.34 ÷ 20 = 31.3 lb BOD5/acre/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 214: Stabilization ponds calculations (medium)
+### 389: Stabilization ponds calculations (medium)
 
 Pond influent BOD5 is 180 mg/L and effluent is 36 mg/L. What is the BOD5 removal? Round to the nearest whole percent.
 
-- **A.** 80 %
-- **B.** 36 %
-- **C.** 144 %
-- **D.** 20 %
+- **A.** 36 %
+- **B.** 144 %
+- **C.** 20 %
+- **D.** 80 %
 
-**Answer: A. 80 %**
+**Answer: D. 80 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (180-36) ÷ 180 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 215: Stabilization ponds calculations (easy)
+### 390: Stabilization ponds calculations (easy)
 
 A pond cell is 300 ft by 150 ft. What is its surface area in square feet?
 
 - **A.** 4,500 sq ft
-- **B.** 90,000 sq ft
-- **C.** 45,000 sq ft
-- **D.** 450 sq ft
+- **B.** 45,000 sq ft
+- **C.** 450 sq ft
+- **D.** 90,000 sq ft
 
-**Answer: C. 45,000 sq ft**
+**Answer: B. 45,000 sq ft**
 
 Multiply length by width.. Substitute the stated values: 300 × 150 = 45,000 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 216: Stabilization ponds calculations (easy)
+### 391: Stabilization ponds calculations (easy)
 
 A pond surface is 45,000 sq ft. Using 43,560 sq ft/acre, what is its area in acres? Round to two decimal places.
 
-- **A.** 0.52 acres
+- **A.** 1.03 acres
 - **B.** 1.97 acres
 - **C.** 2.00 acres
-- **D.** 1.03 acres
+- **D.** 0.52 acres
 
-**Answer: D. 1.03 acres**
+**Answer: A. 1.03 acres**
 
 Divide the surface area in square feet by square feet per acre.. Substitute the stated values: 45000 ÷ 43560 = 1.03 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 217: Stabilization ponds calculations (medium)
+### 392: Stabilization ponds calculations (medium)
 
 Two pond cells discharge to one channel: 0.3 MGD at 20 mg/L and 0.2 MGD at 40 mg/L. What is the blended BOD5? Round to one decimal place.
 
-- **A.** 30.0 mg/L
-- **B.** 14.0 mg/L
-- **C.** 24.0 mg/L
-- **D.** 28.0 mg/L
+- **A.** 14.0 mg/L
+- **B.** 30.0 mg/L
+- **C.** 28.0 mg/L
+- **D.** 24.0 mg/L
 
-**Answer: D. 28.0 mg/L**
+**Answer: C. 28.0 mg/L**
 
 Multiply each flow by its concentration, sum, and divide by total flow.. Substitute the stated values: (0.3 × 20+0.2 × 40) ÷ (0.3+0.2) = 28.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 218: Stabilization ponds calculations (easy)
+### 393: Stabilization ponds calculations (easy)
 
 A pond holds 3,000,000 gal and the flow is 250,000 gpd. What is the detention time? Round to one decimal place.
 
@@ -2838,33 +5113,33 @@ A pond holds 3,000,000 gal and the flow is 250,000 gpd. What is the detention ti
 
 Divide the pond volume by the daily flow.. Substitute the stated values: 3000000 ÷ 250000 = 12.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 219: Stabilization ponds calculations (medium)
+### 394: Stabilization ponds calculations (medium)
 
 A pond receives 0.4 MGD at 160 mg/L BOD5. Using 8.34, what BOD5 load enters per day? Round to the nearest pound per day.
 
-- **A.** 64 lb/day
-- **B.** 1,335 lb/day
-- **C.** 534 lb/day
+- **A.** 1,335 lb/day
+- **B.** 534 lb/day
+- **C.** 64 lb/day
 - **D.** 320 lb/day
 
-**Answer: C. 534 lb/day**
+**Answer: B. 534 lb/day**
 
 Multiply flow by concentration and 8.34.. Substitute the stated values: 0.4 × 160 × 8.34 = 534 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 220: Stabilization ponds calculations (medium)
+### 395: Stabilization ponds calculations (medium)
 
 A pond is 500 ft by 250 ft with a 6 ft depth. Using 7.48, what is its volume? Round to the nearest gallon.
 
-- **A.** 561,000 gal
-- **B.** 5,610,000 gal
-- **C.** 125,000 gal
-- **D.** 750,000 gal
+- **A.** 750,000 gal
+- **B.** 561,000 gal
+- **C.** 5,610,000 gal
+- **D.** 125,000 gal
 
-**Answer: B. 5,610,000 gal**
+**Answer: C. 5,610,000 gal**
 
 Multiply length, width, depth, and 7.48.. Substitute the stated values: 500 × 250 × 6 × 7.48 = 5,610,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 221: Stabilization ponds calculations (easy)
+### 396: Stabilization ponds calculations (easy)
 
 A pond's organic load is 500 lb BOD5/day over 10 acres. What is the areal loading? Round to the nearest whole number.
 
@@ -2877,202 +5152,202 @@ A pond's organic load is 500 lb BOD5/day over 10 acres. What is the areal loadin
 
 Divide the daily BOD5 load by the surface acres.. Substitute the stated values: 500 ÷ 10 = 50 lb BOD5/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 222: Stabilization ponds calculations (medium)
+### 397: Stabilization ponds calculations (medium)
 
 A pond system reduces TSS from 200 to 50 mg/L. What is the TSS removal? Round to the nearest whole percent.
 
-- **A.** 50 %
+- **A.** 75 %
 - **B.** 150 %
-- **C.** 75 %
+- **C.** 50 %
 - **D.** 25 %
 
-**Answer: C. 75 %**
+**Answer: A. 75 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (200-50) ÷ 200 × 100 = 75 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 223: Stabilization ponds calculations (easy)
+### 398: Stabilization ponds calculations (easy)
 
 A pond receives 0.6 MGD. Over a 30-day month, how many million gallons arrive? Round to the nearest MG.
 
 - **A.** 6 MG
-- **B.** 18 MG
+- **B.** 180 MG
 - **C.** 36 MG
-- **D.** 180 MG
+- **D.** 18 MG
 
-**Answer: B. 18 MG**
+**Answer: D. 18 MG**
 
 Multiply the daily flow by the number of days.. Substitute the stated values: 0.6 × 30 = 18 MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 224: Disinfection calculations (easy)
+### 399: Disinfection calculations (easy)
 
 An operator applies 8.0 mg/L chlorine and measures 1.5 mg/L residual. What is the chlorine demand? Round to one decimal place.
 
-- **A.** 6.5 mg/L
-- **B.** 8.0 mg/L
-- **C.** 9.5 mg/L
-- **D.** 1.5 mg/L
+- **A.** 8.0 mg/L
+- **B.** 6.5 mg/L
+- **C.** 1.5 mg/L
+- **D.** 9.5 mg/L
 
-**Answer: A. 6.5 mg/L**
+**Answer: B. 6.5 mg/L**
 
 Subtract the residual from the applied dose.. Substitute the stated values: 8.0-1.5 = 6.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 225: Disinfection calculations (easy)
+### 400: Disinfection calculations (easy)
 
 A plant treats 2.0 MGD and doses 6.0 mg/L chlorine. Using 8.34, how many pounds of chlorine are used per day? Round to the nearest pound per day.
 
 - **A.** 50 lb/day
-- **B.** 150 lb/day
-- **C.** 500 lb/day
-- **D.** 100 lb/day
+- **B.** 500 lb/day
+- **C.** 100 lb/day
+- **D.** 150 lb/day
 
-**Answer: D. 100 lb/day**
+**Answer: C. 100 lb/day**
 
 Multiply flow by dose and 8.34.. Substitute the stated values: 2.0 × 6.0 × 8.34 = 100 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 226: Disinfection calculations (easy)
+### 401: Disinfection calculations (easy)
 
 Chlorine demand is 5.0 mg/L and a 0.5 mg/L residual is required. What dose is needed? Round to one decimal place.
 
-- **A.** 2.5 mg/L
-- **B.** 4.5 mg/L
-- **C.** 5.5 mg/L
-- **D.** 10.0 mg/L
+- **A.** 5.5 mg/L
+- **B.** 10.0 mg/L
+- **C.** 2.5 mg/L
+- **D.** 4.5 mg/L
 
-**Answer: C. 5.5 mg/L**
+**Answer: A. 5.5 mg/L**
 
 Add the chlorine demand and the required residual.. Substitute the stated values: 5.0+0.5 = 5.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 227: Disinfection calculations (medium)
+### 402: Disinfection calculations (medium)
 
 A plant doses 100 lb/day of chlorine into 1.5 MGD. Using 8.34, what is the dose? Round to one decimal place.
 
-- **A.** 8.0 mg/L
-- **B.** 16.7 mg/L
-- **C.** 6.7 mg/L
-- **D.** 12.5 mg/L
+- **A.** 16.7 mg/L
+- **B.** 6.7 mg/L
+- **C.** 12.5 mg/L
+- **D.** 8.0 mg/L
 
-**Answer: A. 8.0 mg/L**
+**Answer: D. 8.0 mg/L**
 
 Divide the pounds per day by flow and 8.34.. Substitute the stated values: 100 ÷ (1.5 × 8.34) = 8.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 228: Disinfection calculations (easy)
+### 403: Disinfection calculations (easy)
 
 A chlorine contact tank is 50 ft long, 10 ft wide, and 8 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
 
 - **A.** 2,992 gal
 - **B.** 29,920 gal
-- **C.** 4,000 gal
-- **D.** 299,200 gal
+- **C.** 299,200 gal
+- **D.** 4,000 gal
 
 **Answer: B. 29,920 gal**
 
 Multiply length, width, depth, and 7.48.. Substitute the stated values: 50 × 10 × 8 × 7.48 = 29,920 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 229: Disinfection calculations (easy)
+### 404: Disinfection calculations (easy)
 
 A contact tank holds 30,000 gal and the flow is 1.44 MGD. What is the contact time? Round to the nearest minute.
 
-- **A.** 20 minutes
+- **A.** 100 minutes
 - **B.** 50 minutes
 - **C.** 30 minutes
-- **D.** 100 minutes
+- **D.** 20 minutes
 
 **Answer: C. 30 minutes**
 
 Divide the tank volume by flow converted to gallons per minute.. Substitute the stated values: 30000 ÷ (1440000 ÷ 1440) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 230: Disinfection calculations (medium)
+### 405: Disinfection calculations (medium)
 
 An operator needs a 2.5 mg/L dose in 3.0 MGD. Using 8.34, how many pounds per day of chlorine are required? Round to the nearest pound per day.
 
-- **A.** 75 lb/day
-- **B.** 63 lb/day
-- **C.** 25 lb/day
-- **D.** 125 lb/day
+- **A.** 125 lb/day
+- **B.** 25 lb/day
+- **C.** 63 lb/day
+- **D.** 75 lb/day
 
-**Answer: B. 63 lb/day**
+**Answer: C. 63 lb/day**
 
 Multiply flow by dose and 8.34.. Substitute the stated values: 3.0 × 2.5 × 8.34 = 63 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 231: Disinfection calculations (medium)
+### 406: Disinfection calculations (medium)
 
 Chlorine applied is 10.0 mg/L and the residual after contact is 2.5 mg/L. What percent of the dose was demand? Round to one decimal place.
 
-- **A.** 100.0 %
-- **B.** 25.0 %
-- **C.** 7.5 %
-- **D.** 75.0 %
+- **A.** 75.0 %
+- **B.** 7.5 %
+- **C.** 100.0 %
+- **D.** 25.0 %
 
-**Answer: D. 75.0 %**
+**Answer: A. 75.0 %**
 
 Divide the demand by the applied dose and multiply by 100.. Substitute the stated values: (10.0-2.5) ÷ 10.0 × 100 = 75.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 232: Disinfection calculations (medium)
+### 407: Disinfection calculations (medium)
 
 A hypochlorite feed supplies 120 lb/day of chlorine to 2.4 MGD. Using 8.34, what is the dose? Round to one decimal place.
 
-- **A.** 6.0 mg/L
-- **B.** 10.0 mg/L
-- **C.** 5.0 mg/L
-- **D.** 12.0 mg/L
+- **A.** 10.0 mg/L
+- **B.** 5.0 mg/L
+- **C.** 12.0 mg/L
+- **D.** 6.0 mg/L
 
-**Answer: A. 6.0 mg/L**
+**Answer: D. 6.0 mg/L**
 
 Divide the pounds per day by flow and 8.34.. Substitute the stated values: 120 ÷ (2.4 × 8.34) = 6.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 233: Disinfection calculations (medium)
+### 408: Disinfection calculations (medium)
 
 A plant uses 150 lb of chlorine in one day treating 2.0 MGD. Using 8.34, what dose does this represent? Round to one decimal place.
 
-- **A.** 9.0 mg/L
-- **B.** 4.5 mg/L
-- **C.** 18.0 mg/L
-- **D.** 7.5 mg/L
+- **A.** 18.0 mg/L
+- **B.** 9.0 mg/L
+- **C.** 7.5 mg/L
+- **D.** 4.5 mg/L
 
-**Answer: A. 9.0 mg/L**
+**Answer: B. 9.0 mg/L**
 
 Divide the pounds per day by flow and 8.34.. Substitute the stated values: 150 ÷ (2.0 × 8.34) = 9.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 234: Disinfection calculations (medium)
+### 409: Disinfection calculations (medium)
 
 A contact tank gives 45 minutes of contact at 1.0 MGD. If flow rises to 1.5 MGD, what is the new contact time at the same volume? Round to the nearest minute.
 
-- **A.** 68 minutes
+- **A.** 15 minutes
 - **B.** 30 minutes
-- **C.** 15 minutes
-- **D.** 23 minutes
+- **C.** 23 minutes
+- **D.** 68 minutes
 
 **Answer: B. 30 minutes**
 
 Multiply the original time by the ratio of old flow to new flow.. Substitute the stated values: 45 × (1.0 ÷ 1.5) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 235: Disinfection calculations (medium)
+### 410: Disinfection calculations (medium)
 
 A plant must dose 4.0 mg/L into 0.9 MGD. Using 8.34, how many pounds per day of chlorine are needed? Round to one decimal place.
 
-- **A.** 3.3 lb/day
+- **A.** 60.0 lb/day
 - **B.** 36.0 lb/day
-- **C.** 30.0 lb/day
-- **D.** 60.0 lb/day
+- **C.** 3.3 lb/day
+- **D.** 30.0 lb/day
 
-**Answer: C. 30.0 lb/day**
+**Answer: D. 30.0 lb/day**
 
 Multiply flow by dose and 8.34.. Substitute the stated values: 0.9 × 4.0 × 8.34 = 30.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 236: Anaerobic sludge digestion calculations (medium)
+### 411: Anaerobic sludge digestion calculations (medium)
 
 A digester is 40 ft in diameter and 25 ft deep. Using 0.785 and 7.48, what is its volume? Round to the nearest gallon.
 
-- **A.** 100,000 gal
-- **B.** 31,400 gal
-- **C.** 23,487 gal
-- **D.** 234,872 gal
+- **A.** 31,400 gal
+- **B.** 100,000 gal
+- **C.** 234,872 gal
+- **D.** 23,487 gal
 
-**Answer: D. 234,872 gal**
+**Answer: C. 234,872 gal**
 
 Multiply 0.785 by the diameter squared and the depth, then by 7.48.. Substitute the stated values: 0.785 × 40 × 40 × 25 × 7.48 = 234,872 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 237: Anaerobic sludge digestion calculations (easy)
+### 412: Anaerobic sludge digestion calculations (easy)
 
 Raw sludge has 70,000 mg/L total solids. What percent solids is that? Use 10,000 mg/L per 1 percent. Round to one decimal place.
 
@@ -3085,171 +5360,1146 @@ Raw sludge has 70,000 mg/L total solids. What percent solids is that? Use 10,000
 
 Divide the total solids in mg/L by 10,000.. Substitute the stated values: 70000 ÷ 10000 = 7.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 238: Anaerobic sludge digestion calculations (easy)
+### 413: Anaerobic sludge digestion calculations (easy)
 
 A digester receives 5,000 gal/day of sludge and holds 150,000 gal. What is the detention time? Round to the nearest day.
 
-- **A.** 150 days
+- **A.** 20 days
 - **B.** 60 days
-- **C.** 20 days
-- **D.** 30 days
+- **C.** 30 days
+- **D.** 150 days
 
-**Answer: D. 30 days**
+**Answer: C. 30 days**
 
 Divide the digester volume by the daily feed.. Substitute the stated values: 150000 ÷ 5000 = 30 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 239: Anaerobic sludge digestion calculations (medium)
+### 414: Anaerobic sludge digestion calculations (medium)
 
 Sludge feed is 2,000 lb/day of volatile solids to a digester holding 100,000 lb of solids. What is the loading per pound of solids? Round to three decimal places.
 
-- **A.** 0.050 lb VS/lb/day
-- **B.** 0.020 lb VS/lb/day
+- **A.** 0.020 lb VS/lb/day
+- **B.** 0.050 lb VS/lb/day
 - **C.** 0.200 lb VS/lb/day
 - **D.** 0.002 lb VS/lb/day
 
-**Answer: B. 0.020 lb VS/lb/day**
+**Answer: A. 0.020 lb VS/lb/day**
 
 Divide the daily volatile solids fed by the digester solids inventory.. Substitute the stated values: 2000 ÷ 100000 = 0.020 lb VS/lb/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 240: Anaerobic sludge digestion calculations (medium)
+### 415: Anaerobic sludge digestion calculations (medium)
 
 Volatile solids drop from 6,000 to 2,400 lb/day across a digester. What is the volatile-solids reduction? Round to the nearest whole percent.
 
-- **A.** 40 %
-- **B.** 24 %
-- **C.** 60 %
-- **D.** 36 %
+- **A.** 24 %
+- **B.** 60 %
+- **C.** 36 %
+- **D.** 40 %
 
-**Answer: C. 60 %**
+**Answer: B. 60 %**
 
 Subtract the out value from the in value, divide by the in value, and multiply by 100.. Substitute the stated values: (6000-2400) ÷ 6000 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 241: Anaerobic sludge digestion calculations (medium)
+### 416: Anaerobic sludge digestion calculations (medium)
 
 A digester produces 12,000 cu ft/day of gas from 800 lb/day of volatile solids destroyed. What is the gas yield per pound destroyed? Round to one decimal place.
 
-- **A.** 20.0 cu ft/lb
-- **B.** 6.7 cu ft/lb
-- **C.** 15.0 cu ft/lb
-- **D.** 150.0 cu ft/lb
+- **A.** 6.7 cu ft/lb
+- **B.** 20.0 cu ft/lb
+- **C.** 150.0 cu ft/lb
+- **D.** 15.0 cu ft/lb
 
-**Answer: C. 15.0 cu ft/lb**
+**Answer: D. 15.0 cu ft/lb**
 
 Divide the daily gas volume by the pounds of volatile solids destroyed.. Substitute the stated values: 12000 ÷ 800 = 15.0 cu ft/lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 242: Anaerobic sludge digestion calculations (easy)
+### 417: Anaerobic sludge digestion calculations (easy)
 
 A digester holds 200,000 gal and receives 8,000 gal/day. What is the detention time? Round to the nearest day.
 
-- **A.** 25 days
+- **A.** 20 days
 - **B.** 80 days
 - **C.** 40 days
-- **D.** 20 days
+- **D.** 25 days
 
-**Answer: A. 25 days**
+**Answer: D. 25 days**
 
 Divide the digester volume by the daily feed.. Substitute the stated values: 200000 ÷ 8000 = 25 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 243: Anaerobic sludge digestion calculations (easy)
+### 418: Anaerobic sludge digestion calculations (easy)
 
 Sludge is 4.0 percent solids. Using 10,000 mg/L per 1 percent, what is the solids concentration in mg/L? Round to the nearest mg/L.
 
 - **A.** 400 mg/L
-- **B.** 40,000 mg/L
-- **C.** 4,000 mg/L
-- **D.** 400,000 mg/L
+- **B.** 400,000 mg/L
+- **C.** 40,000 mg/L
+- **D.** 4,000 mg/L
 
-**Answer: B. 40,000 mg/L**
+**Answer: C. 40,000 mg/L**
 
 Multiply the percent solids by 10,000.. Substitute the stated values: 4.0 × 10000 = 40,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 244: Wastewater math calculations (easy)
+### 419: Wastewater math calculations (easy)
 
 A tank is 20 ft long, 10 ft wide, and 8 ft deep. What is its volume in cubic feet?
 
-- **A.** 200 cu ft
+- **A.** 1,600 cu ft
 - **B.** 800 cu ft
-- **C.** 16,000 cu ft
-- **D.** 1,600 cu ft
+- **C.** 200 cu ft
+- **D.** 16,000 cu ft
 
-**Answer: D. 1,600 cu ft**
+**Answer: A. 1,600 cu ft**
 
 Multiply length by width by depth.. Substitute the stated values: 20 × 10 × 8 = 1,600 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 245: Wastewater math calculations (easy)
+### 420: Wastewater math calculations (easy)
 
 A flow of 700 gpm runs for 24 hours. How many gallons is that? Use 60 min/hour. Round to the nearest gallon.
 
-- **A.** 16,800 gal
+- **A.** 100,800 gal
 - **B.** 1,008,000 gal
 - **C.** 42,000 gal
-- **D.** 100,800 gal
+- **D.** 16,800 gal
 
 **Answer: B. 1,008,000 gal**
 
 Multiply the rate by minutes per hour and hours.. Substitute the stated values: 700 × 60 × 24 = 1,008,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 246: Wastewater math calculations (medium)
+### 421: Wastewater math calculations (medium)
 
 Convert 2.5 MGD to gallons per minute. Use 1,440 min/day. Round to the nearest gpm.
 
-- **A.** 2,500 gpm
-- **B.** 1,042 gpm
-- **C.** 1,736 gpm
-- **D.** 3,472 gpm
+- **A.** 1,736 gpm
+- **B.** 3,472 gpm
+- **C.** 2,500 gpm
+- **D.** 1,042 gpm
 
-**Answer: C. 1,736 gpm**
+**Answer: A. 1,736 gpm**
 
 Multiply MGD by one million and divide by minutes per day.. Substitute the stated values: 2500000 ÷ 1440 = 1,736 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 247: Wastewater math calculations (easy)
+### 422: Wastewater math calculations (easy)
 
 A pipe delivers 1.5 cfs. Using 448.8 gpm per cfs, what is the flow in gpm? Round to the nearest gpm.
 
-- **A.** 673 gpm
-- **B.** 1,346 gpm
-- **C.** 299 gpm
-- **D.** 898 gpm
+- **A.** 1,346 gpm
+- **B.** 299 gpm
+- **C.** 898 gpm
+- **D.** 673 gpm
 
-**Answer: A. 673 gpm**
+**Answer: D. 673 gpm**
 
 Multiply the flow in cubic feet per second by 448.8.. Substitute the stated values: 1.5 × 448.8 = 673 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 248: Wastewater math calculations (easy)
+### 423: Wastewater math calculations (easy)
 
 A circular tank is 20 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.
 
-- **A.** 785 sq ft
-- **B.** 157 sq ft
+- **A.** 157 sq ft
+- **B.** 314 sq ft
 - **C.** 628 sq ft
-- **D.** 314 sq ft
+- **D.** 785 sq ft
 
-**Answer: D. 314 sq ft**
+**Answer: B. 314 sq ft**
 
 Multiply 0.785 by the diameter squared.. Substitute the stated values: 0.785 × 20 × 20 = 314 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 249: Wastewater math calculations (medium)
+### 424: Wastewater math calculations (medium)
 
 A flow is 450 gpm. What is this in MGD? Use 1,440 min/day and 1,000,000 gal/MG. Round to two decimal places.
 
-- **A.** 1.44 MGD
+- **A.** 0.32 MGD
 - **B.** 0.45 MGD
-- **C.** 0.32 MGD
-- **D.** 0.65 MGD
+- **C.** 0.65 MGD
+- **D.** 1.44 MGD
 
-**Answer: D. 0.65 MGD**
+**Answer: C. 0.65 MGD**
 
 Multiply gpm by minutes per day and divide by one million.. Substitute the stated values: 450 × 1440 ÷ 1000000 = 0.65 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 250: Wastewater math calculations (medium)
+### 425: Wastewater math calculations (medium)
 
 A rectangular basin holds 120,000 gal. Using 7.48, what is its volume in cubic feet? Round to the nearest cubic foot.
 
-- **A.** 16,000 cu ft
-- **B.** 8,976 cu ft
+- **A.** 8,976 cu ft
+- **B.** 897,600 cu ft
 - **C.** 16,043 cu ft
-- **D.** 897,600 cu ft
+- **D.** 16,000 cu ft
 
 **Answer: C. 16,043 cu ft**
 
 Divide the gallons by 7.48.. Substitute the stated values: 120000 ÷ 7.48 = 16,043 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Sampling and simple analysis calculations (medium)
+
+Three composite periods carried 2.0, 1.0, and 3.0 MG at TSS of 100, 200, and 80 mg/L. What flow-weighted TSS does the composite represent? Round to the nearest mg/L.
+
+- **A.** 160 mg/L
+- **B.** 120 mg/L
+- **C.** 100 mg/L
+- **D.** 107 mg/L
+
+**Answer: D. 107 mg/L**
+
+Multiply each period volume by its concentration, sum, and divide by total volume.. Substitute the stated values: (2.0 × 100+1.0 × 200+3.0 × 80) ÷ (2.0+1.0+3.0) = 107 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 427: Sampling and simple analysis calculations (medium)
+
+A final effluent flow is 4.0 MGD at 20 mg/L TSS. Using 8.34, what mass of TSS is discharged per day? Round to the nearest pound per day.
+
+- **A.** 667 lb/day
+- **B.** 1,200 lb/day
+- **C.** 500 lb/day
+- **D.** 800 lb/day
+
+**Answer: A. 667 lb/day**
+
+Multiply flow in MGD by concentration and the 8.34 factor.. Substitute the stated values: 4.0 × 20 × 8.34 = 667 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Sampling and simple analysis calculations (medium)
+
+Influent BOD5 is 180 mg/L and primary effluent BOD5 is 126 mg/L. What percent of BOD5 is removed across the primary stage? Round to the nearest whole percent.
+
+- **A.** 70 %
+- **B.** 30 %
+- **C.** 54 %
+- **D.** 45 %
+
+**Answer: B. 30 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (180-126) ÷ 180 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Sampling and simple analysis calculations (medium)
+
+A 150 mL TSS sample's filter gains 0.0150 g after drying. Using 1,000 mg/g and 1,000 mL/L, what is the TSS? Round to the nearest mg/L.
+
+- **A.** 50 mg/L
+- **B.** 100 mg/L
+- **C.** 10 mg/L
+- **D.** 150 mg/L
+
+**Answer: B. 100 mg/L**
+
+Convert the mass gain to milligrams and divide by the sample volume in liters.. Substitute the stated values: 0.0150 × 1000 ÷ (150 ÷ 1000) = 100 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Sampling and simple analysis calculations (medium)
+
+A plant flow is 2.4 MGD at 160 mg/L influent BOD5. Using 8.34, what is the influent BOD5 load? Round to the nearest pound per day.
+
+- **A.** 3,203 lb/day
+- **B.** 384 lb/day
+- **C.** 4,000 lb/day
+- **D.** 1,600 lb/day
+
+**Answer: A. 3,203 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 2.4 × 160 × 8.34 = 3,203 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 431: Sampling and simple analysis calculations (easy)
+
+An operator averages three grab TSS results of 90, 120, and 150 mg/L. What is the arithmetic mean? Round to the nearest mg/L.
+
+- **A.** 130 mg/L
+- **B.** 360 mg/L
+- **C.** 100 mg/L
+- **D.** 120 mg/L
+
+**Answer: D. 120 mg/L**
+
+Add the three results and divide by three.. Substitute the stated values: (90+120+150) ÷ 3 = 120 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 432: Sampling and simple analysis calculations (medium)
+
+Two streams combine: 3.0 MGD at 40 mg/L and 2.0 MGD at 90 mg/L. What blended concentration results? Round to the nearest mg/L.
+
+- **A.** 65 mg/L
+- **B.** 130 mg/L
+- **C.** 60 mg/L
+- **D.** 45 mg/L
+
+**Answer: C. 60 mg/L**
+
+Multiply each flow by its concentration, sum, and divide by total flow.. Substitute the stated values: (3.0 × 40+2.0 × 90) ÷ (3.0+2.0) = 60 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Sampling and simple analysis calculations (medium)
+
+A BOD bottle's DO drops from 9.0 to 2.0 mg/L with a 15 mL sample in a 300 mL bottle. What is the BOD5? Round to the nearest mg/L.
+
+- **A.** 7 mg/L
+- **B.** 140 mg/L
+- **C.** 70 mg/L
+- **D.** 35 mg/L
+
+**Answer: B. 140 mg/L**
+
+Divide the DO depletion by the sample volume fraction.. Substitute the stated values: (9.0-2.0) ÷ (15 ÷ 300) = 140 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Sampling and simple analysis calculations (medium)
+
+A final effluent flow is 3.5 MGD at 10 mg/L TSS. Using 8.34, what mass of TSS leaves per day? Round to the nearest pound per day.
+
+- **A.** 292 lb/day
+- **B.** 150 lb/day
+- **C.** 500 lb/day
+- **D.** 35 lb/day
+
+**Answer: A. 292 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 3.5 × 10 × 8.34 = 292 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Sampling and simple analysis calculations (medium)
+
+Lab duplicate TSS results are 44 and 56 mg/L. What is their relative percent difference using the mean as the denominator? Round to one decimal place.
+
+- **A.** 12.0 %
+- **B.** 48.0 %
+- **C.** 24.0 %
+- **D.** 6.0 %
+
+**Answer: C. 24.0 %**
+
+Divide the absolute difference by the mean and multiply by 100.. Substitute the stated values: (56-44) ÷ ((44+56) ÷ 2) × 100 = 24.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Sampling and simple analysis calculations (medium)
+
+An operator dilutes 5 mL of sample to 100 mL and reads 3.0 mg/L. What was the original concentration? Round to one decimal place.
+
+- **A.** 30.0 mg/L
+- **B.** 0.2 mg/L
+- **C.** 15.0 mg/L
+- **D.** 60.0 mg/L
+
+**Answer: D. 60.0 mg/L**
+
+Multiply the reading by the dilution factor, final volume over initial volume.. Substitute the stated values: 3.0 × (100 ÷ 5) = 60.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Sampling and simple analysis calculations (easy)
+
+Three Imhoff cones read 4, 7, and 10 mL/L of settleable solids. What is the average? Round to one decimal place.
+
+- **A.** 8.5 mL/L
+- **B.** 5.5 mL/L
+- **C.** 21.0 mL/L
+- **D.** 7.0 mL/L
+
+**Answer: D. 7.0 mL/L**
+
+Add the three readings and divide by three.. Substitute the stated values: (4+7+10) ÷ 3 = 7.0 mL/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Sampling and simple analysis calculations (easy)
+
+A composite is built from aliquots totaling 3,600 mL over 24 hours. If each aliquot is 150 mL, how many aliquots were collected?
+
+- **A.** 24 aliquots
+- **B.** 12 aliquots
+- **C.** 36 aliquots
+- **D.** 540 aliquots
+
+**Answer: A. 24 aliquots**
+
+Divide the total composite volume by the aliquot volume.. Substitute the stated values: 3600 ÷ 150 = 24 aliquots. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Sampling and simple analysis calculations (easy)
+
+An effluent sample reads 5.5 mg/L DO at a saturation of 9.2 mg/L. What is the DO deficit? Round to one decimal place.
+
+- **A.** 4.7 mg/L
+- **B.** 3.7 mg/L
+- **C.** 2.7 mg/L
+- **D.** 14.7 mg/L
+
+**Answer: B. 3.7 mg/L**
+
+Subtract the measured DO from the saturation DO.. Substitute the stated values: 9.2-5.5 = 3.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Preliminary and primary treatment calculations (medium)
+
+A rectangular grit channel is 4.0 ft wide with water 1.0 ft deep, carrying 1.6 cfs. What is the approach velocity? Round to two decimal places.
+
+- **A.** 1.00 ft/s
+- **B.** 0.25 ft/s
+- **C.** 0.40 ft/s
+- **D.** 1.60 ft/s
+
+**Answer: C. 0.40 ft/s**
+
+Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 1.6 ÷ (4.0 × 1.0) = 0.40 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Preliminary and primary treatment calculations (medium)
+
+A circular primary clarifier is 50 ft in diameter and treats 1,500,000 gpd. Using 0.785, what is the surface overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 600 gpd/sq ft
+- **B.** 1,200 gpd/sq ft
+- **C.** 382 gpd/sq ft
+- **D.** 764 gpd/sq ft
+
+**Answer: D. 764 gpd/sq ft**
+
+Divide the daily flow by the clarifier surface area.. Substitute the stated values: 1500000 ÷ (0.785 × 50 × 50) = 764 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Preliminary and primary treatment calculations (medium)
+
+A rectangular primary clarifier is 70 ft long, 25 ft wide, and 10 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 17,500 gal
+- **B.** 13,090 gal
+- **C.** 130,900 gal
+- **D.** 1,309,000 gal
+
+**Answer: C. 130,900 gal**
+
+Multiply length, width, and depth, then multiply by 7.48.. Substitute the stated values: 70 × 25 × 10 × 7.48 = 130,900 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Preliminary and primary treatment calculations (medium)
+
+A clarifier holds 120,000 gal and flow is 2.0 MGD. What is the detention time? Round to two decimal places.
+
+- **A.** 0.06 hours
+- **B.** 1.44 hours
+- **C.** 1.00 hours
+- **D.** 2.40 hours
+
+**Answer: B. 1.44 hours**
+
+Divide the tank volume by the daily flow, then convert days to hours.. Substitute the stated values: 120000 ÷ 2000000 × 24 = 1.44 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Preliminary and primary treatment calculations (easy)
+
+A clarifier weir is 100 ft long and the effluent flow is 1,200,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.
+
+- **A.** 12,000 gpd/ft
+- **B.** 1,000 gpd/ft
+- **C.** 120,000 gpd/ft
+- **D.** 1,200 gpd/ft
+
+**Answer: A. 12,000 gpd/ft**
+
+Divide the daily effluent flow by the weir length.. Substitute the stated values: 1200000 ÷ 100 = 12,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Preliminary and primary treatment calculations (easy)
+
+A grit chamber is 25 ft long, 3 ft wide, with water 2 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 1,122 gal
+- **B.** 150 gal
+- **C.** 561 gal
+- **D.** 11,220 gal
+
+**Answer: A. 1,122 gal**
+
+Multiply length, width, and depth, then by 7.48.. Substitute the stated values: 25 × 3 × 2 × 7.48 = 1,122 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Preliminary and primary treatment calculations (easy)
+
+Flow is 600 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what is the flow in MGD? Round to two decimal places.
+
+- **A.** 0.60 MGD
+- **B.** 1.80 MGD
+- **C.** 0.86 MGD
+- **D.** 1.44 MGD
+
+**Answer: C. 0.86 MGD**
+
+Multiply gpm by minutes per day, then divide by one million.. Substitute the stated values: 600 × 1440 ÷ 1000000 = 0.86 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Preliminary and primary treatment calculations (easy)
+
+A clarifier surface is 1,500 sq ft and flow is 900,000 gpd. What is the overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 450 gpd/sq ft
+- **B.** 600 gpd/sq ft
+- **C.** 1,500 gpd/sq ft
+- **D.** 750 gpd/sq ft
+
+**Answer: B. 600 gpd/sq ft**
+
+Divide the daily flow by the surface area.. Substitute the stated values: 900000 ÷ 1500 = 600 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 448: Preliminary and primary treatment calculations (easy)
+
+A pump moves 400 gpm. How many gallons move in a 6-hour run? Use 60 min/hour. Round to the nearest gallon.
+
+- **A.** 2,400 gal
+- **B.** 24,000 gal
+- **C.** 1,440,000 gal
+- **D.** 144,000 gal
+
+**Answer: D. 144,000 gal**
+
+Multiply the pumping rate by minutes per hour and hours.. Substitute the stated values: 400 × 60 × 6 = 144,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 449: Preliminary and primary treatment calculations (medium)
+
+A primary clarifier reduces BOD5 from 200 to 140 mg/L at 1.5 MGD. Using 8.34, how many pounds of BOD5 are removed per day? Round to the nearest pound per day.
+
+- **A.** 60 lb/day
+- **B.** 2,502 lb/day
+- **C.** 500 lb/day
+- **D.** 751 lb/day
+
+**Answer: D. 751 lb/day**
+
+Subtract effluent from influent concentration, then multiply by flow and 8.34.. Substitute the stated values: (200-140) × 1.5 × 8.34 = 751 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 450: Preliminary and primary treatment calculations (hard)
+
+Two circular clarifiers each 40 ft in diameter share 1,800,000 gpd equally. Using 0.785, what is each unit's overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 1,433 gpd/sq ft
+- **B.** 358 gpd/sq ft
+- **C.** 717 gpd/sq ft
+- **D.** 900 gpd/sq ft
+
+**Answer: C. 717 gpd/sq ft**
+
+Divide the total flow by the combined surface area of both clarifiers.. Substitute the stated values: 1800000 ÷ (2 × 0.785 × 40 × 40) = 717 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Preliminary and primary treatment calculations (medium)
+
+A bar screen channel is 3.0 ft wide, water 1.0 ft deep, flow 2.1 cfs. What is the approach velocity? Round to two decimal places.
+
+- **A.** 1.40 ft/s
+- **B.** 0.70 ft/s
+- **C.** 1.00 ft/s
+- **D.** 0.35 ft/s
+
+**Answer: B. 0.70 ft/s**
+
+Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 2.1 ÷ (3.0 × 1.0) = 0.70 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Preliminary and primary treatment calculations (medium)
+
+A clarifier detention target is 2.5 hours at 1.5 MGD. Using 1,000,000 gal/MG and 24 hr/day, what tank volume is needed? Round to the nearest gallon.
+
+- **A.** 156,250 gal
+- **B.** 150,000 gal
+- **C.** 375,000 gal
+- **D.** 62,500 gal
+
+**Answer: A. 156,250 gal**
+
+Multiply the daily flow by the detention hours divided by 24.. Substitute the stated values: 1500000 × 2.5 ÷ 24 = 156,250 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Preliminary and primary treatment calculations (medium)
+
+A grit channel carries 2.5 cfs with width 3 ft and depth 1.2 ft. What is the velocity? Round to two decimal places.
+
+- **A.** 0.83 ft/s
+- **B.** 0.42 ft/s
+- **C.** 1.00 ft/s
+- **D.** 0.69 ft/s
+
+**Answer: D. 0.69 ft/s**
+
+Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 2.5 ÷ (3 × 1.2) = 0.69 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Preliminary and primary treatment calculations (easy)
+
+A primary clarifier is 72 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.
+
+- **A.** 8,139 sq ft
+- **B.** 2,035 sq ft
+- **C.** 4,069 sq ft
+- **D.** 227 sq ft
+
+**Answer: C. 4,069 sq ft**
+
+Multiply 0.785 by the diameter squared.. Substitute the stated values: 0.785 × 72 × 72 = 4,069 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Preliminary and primary treatment calculations (easy)
+
+A weir is 150 ft long with an effluent flow of 2,250,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.
+
+- **A.** 15,000 gpd/ft
+- **B.** 1,500 gpd/ft
+- **C.** 150,000 gpd/ft
+- **D.** 30,000 gpd/ft
+
+**Answer: A. 15,000 gpd/ft**
+
+Divide the daily effluent flow by the weir length.. Substitute the stated values: 2250000 ÷ 150 = 15,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Preliminary and primary treatment calculations (easy)
+
+A pump station must move 2.16 MGD. What is this in gallons per minute? Use 1,440 min/day. Round to the nearest gpm.
+
+- **A.** 1,000 gpm
+- **B.** 1,500 gpm
+- **C.** 2,000 gpm
+- **D.** 500 gpm
+
+**Answer: B. 1,500 gpm**
+
+Divide the daily flow in gallons by minutes per day.. Substitute the stated values: 2160000 ÷ 1440 = 1,500 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: Preliminary and primary treatment calculations (medium)
+
+A rectangular clarifier is 80 ft long, 18 ft wide, with a flow of 1,000,000 gpd. What is the surface overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 640 gpd/sq ft
+- **B.** 694 gpd/sq ft
+- **C.** 347 gpd/sq ft
+- **D.** 1,389 gpd/sq ft
+
+**Answer: B. 694 gpd/sq ft**
+
+Divide the daily flow by the length times width.. Substitute the stated values: 1000000 ÷ (80 × 18) = 694 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 458: Stabilization ponds calculations (medium)
+
+A pond is 500 ft long, 200 ft wide, and 5 ft deep, with a flow of 250,000 gpd. Using 7.48, what is the detention time? Round to two decimal places.
+
+- **A.** 1.50 days
+- **B.** 29.92 days
+- **C.** 7.48 days
+- **D.** 14.96 days
+
+**Answer: D. 14.96 days**
+
+Multiply length, width, depth, and 7.48 for volume, then divide by the daily flow.. Substitute the stated values: 500 × 200 × 5 × 7.48 ÷ 250000 = 14.96 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 459: Stabilization ponds calculations (medium)
+
+A facultative pond has 25 acres of surface and receives 0.6 MGD at 120 mg/L BOD5. Using 8.34, what is the surface organic loading? Round to one decimal place.
+
+- **A.** 120.1 lb BOD5/acre/day
+- **B.** 600.5 lb BOD5/acre/day
+- **C.** 24.0 lb BOD5/acre/day
+- **D.** 6.0 lb BOD5/acre/day
+
+**Answer: C. 24.0 lb BOD5/acre/day**
+
+Multiply flow by BOD5 and 8.34, then divide by acres.. Substitute the stated values: 0.6 × 120 × 8.34 ÷ 25 = 24.0 lb BOD5/acre/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 460: Stabilization ponds calculations (medium)
+
+Pond influent BOD5 is 150 mg/L and effluent is 30 mg/L. What is the BOD5 removal? Round to the nearest whole percent.
+
+- **A.** 80 %
+- **B.** 20 %
+- **C.** 50 %
+- **D.** 120 %
+
+**Answer: A. 80 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (150-30) ÷ 150 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 461: Stabilization ponds calculations (easy)
+
+A pond cell is 350 ft by 180 ft. What is its surface area in square feet?
+
+- **A.** 5,300 sq ft
+- **B.** 63,000 sq ft
+- **C.** 900,000 sq ft
+- **D.** 530 sq ft
+
+**Answer: B. 63,000 sq ft**
+
+Multiply length by width.. Substitute the stated values: 350 × 180 = 63,000 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 462: Stabilization ponds calculations (easy)
+
+A pond surface is 60,000 sq ft. Using 43,560 sq ft/acre, what is its area in acres? Round to two decimal places.
+
+- **A.** 2.00 acres
+- **B.** 1.97 acres
+- **C.** 1.38 acres
+- **D.** 0.73 acres
+
+**Answer: C. 1.38 acres**
+
+Divide the surface area in square feet by square feet per acre.. Substitute the stated values: 60000 ÷ 43560 = 1.38 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 463: Stabilization ponds calculations (medium)
+
+Two pond cells discharge to one channel: 0.4 MGD at 25 mg/L and 0.3 MGD at 45 mg/L. What is the blended BOD5? Round to one decimal place.
+
+- **A.** 33.6 mg/L
+- **B.** 35.0 mg/L
+- **C.** 20.0 mg/L
+- **D.** 30.0 mg/L
+
+**Answer: A. 33.6 mg/L**
+
+Multiply each flow by its concentration, sum, and divide by total flow.. Substitute the stated values: (0.4 × 25+0.3 × 45) ÷ (0.4+0.3) = 33.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 464: Stabilization ponds calculations (easy)
+
+A pond holds 4,000,000 gal and the flow is 200,000 gpd. What is the detention time? Round to one decimal place.
+
+- **A.** 24.0 days
+- **B.** 200.0 days
+- **C.** 8.0 days
+- **D.** 20.0 days
+
+**Answer: D. 20.0 days**
+
+Divide the pond volume by the daily flow.. Substitute the stated values: 4000000 ÷ 200000 = 20.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 465: Stabilization ponds calculations (medium)
+
+A pond receives 0.5 MGD at 140 mg/L BOD5. Using 8.34, what BOD5 load enters per day? Round to the nearest pound per day.
+
+- **A.** 584 lb/day
+- **B.** 70 lb/day
+- **C.** 350 lb/day
+- **D.** 1,168 lb/day
+
+**Answer: A. 584 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 0.5 × 140 × 8.34 = 584 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 466: Stabilization ponds calculations (medium)
+
+A pond is 450 ft by 220 ft with a 6 ft depth. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 2,960,000 gal
+- **B.** 4,443,120 gal
+- **C.** 594,000 gal
+- **D.** 99,000 gal
+
+**Answer: B. 4,443,120 gal**
+
+Multiply length, width, depth, and 7.48.. Substitute the stated values: 450 × 220 × 6 × 7.48 = 4,443,120 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Stabilization ponds calculations (easy)
+
+A pond's organic load is 450 lb BOD5/day over 9 acres. What is the areal loading? Round to the nearest whole number.
+
+- **A.** 5 lb BOD5/acre/day
+- **B.** 100 lb BOD5/acre/day
+- **C.** 250 lb BOD5/acre/day
+- **D.** 50 lb BOD5/acre/day
+
+**Answer: D. 50 lb BOD5/acre/day**
+
+Divide the daily BOD5 load by the surface acres.. Substitute the stated values: 450 ÷ 9 = 50 lb BOD5/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Disinfection calculations (easy)
+
+An operator applies 9.0 mg/L chlorine and measures 2.0 mg/L residual. What is the chlorine demand? Round to one decimal place.
+
+- **A.** 2.0 mg/L
+- **B.** 11.0 mg/L
+- **C.** 7.0 mg/L
+- **D.** 4.5 mg/L
+
+**Answer: C. 7.0 mg/L**
+
+Subtract the residual from the applied dose.. Substitute the stated values: 9.0-2.0 = 7.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Disinfection calculations (easy)
+
+A plant treats 2.5 MGD and doses 5.0 mg/L chlorine. Using 8.34, how many pounds of chlorine are used per day? Round to the nearest pound per day.
+
+- **A.** 210 lb/day
+- **B.** 104 lb/day
+- **C.** 500 lb/day
+- **D.** 42 lb/day
+
+**Answer: B. 104 lb/day**
+
+Multiply flow by dose and 8.34.. Substitute the stated values: 2.5 × 5.0 × 8.34 = 104 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Disinfection calculations (easy)
+
+Chlorine demand is 4.0 mg/L and a 1.0 mg/L residual is required. What dose is needed? Round to one decimal place.
+
+- **A.** 5.0 mg/L
+- **B.** 3.0 mg/L
+- **C.** 8.0 mg/L
+- **D.** 2.5 mg/L
+
+**Answer: A. 5.0 mg/L**
+
+Add the chlorine demand and the required residual.. Substitute the stated values: 4.0+1.0 = 5.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Disinfection calculations (medium)
+
+A plant doses 120 lb/day of chlorine into 2.0 MGD. Using 8.34, what is the dose? Round to one decimal place.
+
+- **A.** 14.4 mg/L
+- **B.** 5.0 mg/L
+- **C.** 16.7 mg/L
+- **D.** 7.2 mg/L
+
+**Answer: D. 7.2 mg/L**
+
+Divide the pounds per day by flow and 8.34.. Substitute the stated values: 120 ÷ (2.0 × 8.34) = 7.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Disinfection calculations (easy)
+
+A chlorine contact tank is 60 ft long, 12 ft wide, and 8 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 5,760 gal
+- **B.** 430,848 gal
+- **C.** 43,085 gal
+- **D.** 4,308 gal
+
+**Answer: C. 43,085 gal**
+
+Multiply length, width, depth, and 7.48.. Substitute the stated values: 60 × 12 × 8 × 7.48 = 43,085 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Disinfection calculations (easy)
+
+A contact tank holds 40,000 gal and the flow is 1.0 MGD. What is the contact time? Round to the nearest minute.
+
+- **A.** 58 minutes
+- **B.** 40 minutes
+- **C.** 29 minutes
+- **D.** 100 minutes
+
+**Answer: A. 58 minutes**
+
+Divide the tank volume by flow converted to gallons per minute.. Substitute the stated values: 40000 ÷ (1000000 ÷ 1440) = 58 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Disinfection calculations (medium)
+
+An operator needs a 3.5 mg/L dose in 2.0 MGD. Using 8.34, how many pounds per day of chlorine are required? Round to the nearest pound per day.
+
+- **A.** 200 lb/day
+- **B.** 117 lb/day
+- **C.** 58 lb/day
+- **D.** 29 lb/day
+
+**Answer: C. 58 lb/day**
+
+Multiply flow by dose and 8.34.. Substitute the stated values: 2.0 × 3.5 × 8.34 = 58 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Disinfection calculations (medium)
+
+Chlorine applied is 12.0 mg/L and the residual after contact is 3.0 mg/L. What percent of the dose was demand? Round to one decimal place.
+
+- **A.** 25.0 %
+- **B.** 9.0 %
+- **C.** 100.0 %
+- **D.** 75.0 %
+
+**Answer: D. 75.0 %**
+
+Divide the demand by the applied dose and multiply by 100.. Substitute the stated values: (12.0-3.0) ÷ 12.0 × 100 = 75.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Disinfection calculations (medium)
+
+A hypochlorite feed supplies 100 lb/day of chlorine to 2.0 MGD. Using 8.34, what is the dose? Round to one decimal place.
+
+- **A.** 10.0 mg/L
+- **B.** 6.0 mg/L
+- **C.** 4.2 mg/L
+- **D.** 12.0 mg/L
+
+**Answer: B. 6.0 mg/L**
+
+Divide the pounds per day by flow and 8.34.. Substitute the stated values: 100 ÷ (2.0 × 8.34) = 6.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Disinfection calculations (medium)
+
+A plant uses 180 lb of chlorine in one day treating 3.0 MGD. Using 8.34, what dose does this represent? Round to one decimal place.
+
+- **A.** 7.2 mg/L
+- **B.** 4.5 mg/L
+- **C.** 6.0 mg/L
+- **D.** 18.0 mg/L
+
+**Answer: A. 7.2 mg/L**
+
+Divide the pounds per day by flow and 8.34.. Substitute the stated values: 180 ÷ (3.0 × 8.34) = 7.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Disinfection calculations (medium)
+
+A contact tank gives 60 minutes of contact at 1.0 MGD. If flow rises to 2.0 MGD, what is the new contact time at the same volume? Round to the nearest minute.
+
+- **A.** 45 minutes
+- **B.** 15 minutes
+- **C.** 120 minutes
+- **D.** 30 minutes
+
+**Answer: D. 30 minutes**
+
+Multiply the original time by the ratio of old flow to new flow.. Substitute the stated values: 60 × (1.0 ÷ 2.0) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Disinfection calculations (medium)
+
+A plant must dose 4.0 mg/L into 0.8 MGD. Using 8.34, how many pounds per day of chlorine are needed? Round to one decimal place.
+
+- **A.** 53.4 lb/day
+- **B.** 3.3 lb/day
+- **C.** 26.7 lb/day
+- **D.** 33.4 lb/day
+
+**Answer: C. 26.7 lb/day**
+
+Multiply flow by dose and 8.34.. Substitute the stated values: 0.8 × 4.0 × 8.34 = 26.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Disinfection calculations (easy)
+
+An operator applies 8.0 mg/L chlorine with a chlorine demand of 6.5 mg/L. What residual remains? Round to one decimal place.
+
+- **A.** 0.5 mg/L
+- **B.** 1.5 mg/L
+- **C.** 14.5 mg/L
+- **D.** 6.5 mg/L
+
+**Answer: B. 1.5 mg/L**
+
+Subtract the demand from the applied dose.. Substitute the stated values: 8.0-6.5 = 1.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Disinfection calculations (easy)
+
+A contact tank maintains a 1.0 mg/L residual over 30 minutes of contact. What CT value does this provide? Round to the nearest whole number.
+
+- **A.** 60 mg-min/L
+- **B.** 30 mg-min/L
+- **C.** 15 mg-min/L
+- **D.** 3 mg-min/L
+
+**Answer: B. 30 mg-min/L**
+
+Multiply the residual concentration by the contact time.. Substitute the stated values: 1.0 × 30 = 30 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Anaerobic sludge digestion calculations (medium)
+
+A digester is 45 ft in diameter and 22 ft deep. Using 0.785 and 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 100,000 gal
+- **B.** 523,177 gal
+- **C.** 261,589 gal
+- **D.** 31,400 gal
+
+**Answer: C. 261,589 gal**
+
+Multiply 0.785 by the diameter squared and the depth, then by 7.48.. Substitute the stated values: 0.785 × 45 × 45 × 22 × 7.48 = 261,589 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Anaerobic sludge digestion calculations (easy)
+
+Raw sludge has 55,000 mg/L total solids. What percent solids is that? Use 10,000 mg/L per 1 percent. Round to one decimal place.
+
+- **A.** 5.5 %
+- **B.** 55.0 %
+- **C.** 550.0 %
+- **D.** 0.6 %
+
+**Answer: A. 5.5 %**
+
+Divide the total solids in mg/L by 10,000.. Substitute the stated values: 55000 ÷ 10000 = 5.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Anaerobic sludge digestion calculations (easy)
+
+A digester receives 6,000 gal/day of sludge and holds 180,000 gal. What is the detention time? Round to the nearest day.
+
+- **A.** 60 days
+- **B.** 180 days
+- **C.** 20 days
+- **D.** 30 days
+
+**Answer: D. 30 days**
+
+Divide the digester volume by the daily feed.. Substitute the stated values: 180000 ÷ 6000 = 30 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Anaerobic sludge digestion calculations (medium)
+
+Sludge feed is 2,500 lb/day of volatile solids to a digester holding 125,000 lb of solids. What is the loading per pound of solids? Round to three decimal places.
+
+- **A.** 0.200 lb VS/lb/day
+- **B.** 0.050 lb VS/lb/day
+- **C.** 0.020 lb VS/lb/day
+- **D.** 0.002 lb VS/lb/day
+
+**Answer: C. 0.020 lb VS/lb/day**
+
+Divide the daily volatile solids fed by the digester solids inventory.. Substitute the stated values: 2500 ÷ 125000 = 0.020 lb VS/lb/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Anaerobic sludge digestion calculations (medium)
+
+Volatile solids drop from 5,000 to 2,000 lb/day across a digester. What is the volatile-solids reduction? Round to the nearest whole percent.
+
+- **A.** 60 %
+- **B.** 30 %
+- **C.** 40 %
+- **D.** 36 %
+
+**Answer: A. 60 %**
+
+Subtract the out value from the in value, divide by the in value, and multiply by 100.. Substitute the stated values: (5000-2000) ÷ 5000 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Anaerobic sludge digestion calculations (medium)
+
+A digester produces 15,000 cu ft/day of gas from 1,000 lb/day of volatile solids destroyed. What is the gas yield per pound destroyed? Round to one decimal place.
+
+- **A.** 6.7 cu ft/lb
+- **B.** 150.0 cu ft/lb
+- **C.** 20.0 cu ft/lb
+- **D.** 15.0 cu ft/lb
+
+**Answer: D. 15.0 cu ft/lb**
+
+Divide the daily gas volume by the pounds of volatile solids destroyed.. Substitute the stated values: 15000 ÷ 1000 = 15.0 cu ft/lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Anaerobic sludge digestion calculations (easy)
+
+A digester holds 240,000 gal and receives 10,000 gal/day. What is the detention time? Round to the nearest day.
+
+- **A.** 12 days
+- **B.** 24 days
+- **C.** 48 days
+- **D.** 96 days
+
+**Answer: B. 24 days**
+
+Divide the digester volume by the daily feed.. Substitute the stated values: 240000 ÷ 10000 = 24 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Anaerobic sludge digestion calculations (easy)
+
+Sludge is 3.5 percent solids. Using 10,000 mg/L per 1 percent, what is the solids concentration in mg/L? Round to the nearest mg/L.
+
+- **A.** 350 mg/L
+- **B.** 35,000 mg/L
+- **C.** 350,000 mg/L
+- **D.** 3,500 mg/L
+
+**Answer: B. 35,000 mg/L**
+
+Multiply the percent solids by 10,000.. Substitute the stated values: 3.5 × 10000 = 35,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Wastewater math calculations (easy)
+
+A tank is 25 ft long, 12 ft wide, and 8 ft deep. What is its volume in cubic feet?
+
+- **A.** 800 cu ft
+- **B.** 240 cu ft
+- **C.** 37,440 cu ft
+- **D.** 2,400 cu ft
+
+**Answer: D. 2,400 cu ft**
+
+Multiply length by width by depth.. Substitute the stated values: 25 × 12 × 8 = 2,400 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Wastewater math calculations (easy)
+
+A flow of 600 gpm runs for 12 hours. How many gallons is that? Use 60 min/hour. Round to the nearest gallon.
+
+- **A.** 432,000 gal
+- **B.** 43,200 gal
+- **C.** 72,000 gal
+- **D.** 7,200 gal
+
+**Answer: A. 432,000 gal**
+
+Multiply the rate by minutes per hour and hours.. Substitute the stated values: 600 × 60 × 12 = 432,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Wastewater math calculations (medium)
+
+Convert 3.0 MGD to gallons per minute. Use 1,440 min/day. Round to the nearest gpm.
+
+- **A.** 4,167 gpm
+- **B.** 3,000 gpm
+- **C.** 2,083 gpm
+- **D.** 1,042 gpm
+
+**Answer: C. 2,083 gpm**
+
+Multiply MGD by one million and divide by minutes per day.. Substitute the stated values: 3000000 ÷ 1440 = 2,083 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Wastewater math calculations (easy)
+
+A pipe delivers 2.0 cfs. Using 448.8 gpm per cfs, what is the flow in gpm? Round to the nearest gpm.
+
+- **A.** 898 gpm
+- **B.** 1,346 gpm
+- **C.** 449 gpm
+- **D.** 224 gpm
+
+**Answer: A. 898 gpm**
+
+Multiply the flow in cubic feet per second by 448.8.. Substitute the stated values: 2.0 × 448.8 = 898 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Wastewater math calculations (easy)
+
+A circular tank is 25 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.
+
+- **A.** 98 sq ft
+- **B.** 785 sq ft
+- **C.** 491 sq ft
+- **D.** 196 sq ft
+
+**Answer: C. 491 sq ft**
+
+Multiply 0.785 by the diameter squared.. Substitute the stated values: 0.785 × 25 × 25 = 491 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Wastewater math calculations (medium)
+
+A flow is 700 gpm. What is this in MGD? Use 1,440 min/day and 1,000,000 gal/MG. Round to two decimal places.
+
+- **A.** 0.70 MGD
+- **B.** 1.01 MGD
+- **C.** 1.44 MGD
+- **D.** 0.50 MGD
+
+**Answer: B. 1.01 MGD**
+
+Multiply gpm by minutes per day and divide by one million.. Substitute the stated values: 700 × 1440 ÷ 1000000 = 1.01 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Wastewater math calculations (easy)
+
+A rectangular basin holds 3,000 cu ft. Using 7.48, what is its volume in gallons? Round to the nearest gallon.
+
+- **A.** 3,000 gal
+- **B.** 401 gal
+- **C.** 224,400 gal
+- **D.** 22,440 gal
+
+**Answer: D. 22,440 gal**
+
+Multiply the cubic feet by 7.48.. Substitute the stated values: 3000 × 7.48 = 22,440 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Wastewater math calculations (medium)
+
+A clarifier holds 50,000 gal at a flow of 1.2 MGD. What is the detention time? Round to two decimal places.
+
+- **A.** 0.60 hours
+- **B.** 0.50 hours
+- **C.** 2.40 hours
+- **D.** 1.00 hours
+
+**Answer: D. 1.00 hours**
+
+Divide the tank volume by the daily flow, then convert days to hours.. Substitute the stated values: 50000 ÷ 1200000 × 24 = 1.00 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 498: Wastewater math calculations (easy)
+
+A rectangular basin is 60 ft long and 25 ft wide. What is its surface area in square feet?
+
+- **A.** 1,500 sq ft
+- **B.** 85 sq ft
+- **C.** 150,000 sq ft
+- **D.** 850 sq ft
+
+**Answer: A. 1,500 sq ft**
+
+Multiply length by width.. Substitute the stated values: 60 × 25 = 1,500 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: Wastewater math calculations (easy)
+
+A pump runs at 350 gpm continuously. What daily volume does it move? Use 1,440 min/day. Round to the nearest gallon.
+
+- **A.** 50,400 gal
+- **B.** 504,000 gal
+- **C.** 21,000 gal
+- **D.** 5,040,000 gal
+
+**Answer: B. 504,000 gal**
+
+Multiply the pumping rate by minutes per day.. Substitute the stated values: 350 × 1440 = 504,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Wastewater math calculations (easy)
+
+An operator reports 45 mg/L of a constituent against a 180 mg/L total. What percent of the total is that? Round to the nearest whole percent.
+
+- **A.** 4 %
+- **B.** 400 %
+- **C.** 25 %
+- **D.** 75 %
+
+**Answer: C. 25 %**
+
+Divide the part by the total and multiply by 100.. Substitute the stated values: 45 ÷ 180 × 100 = 25 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.

@@ -1,6 +1,6 @@
-# California Collection System Maintenance, Grade 2 (CWEA): 250-question review
+# California Collection System Maintenance, Grade 2 (CWEA): 500-question review
 
-250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the six domains of the CWEA CSM Grade 2 examination content outline (operations and maintenance 27%, tools and equipment 18%, plans/maps/as-builts 13%, safety and regulations 20%, administration 12%, math 10%). Grade 2 is a journey-level exam, so items emphasize hands-on cleaning and repair methods, CCTV and physical-testing equipment, plan and map interpretation, confined-space and trenching safety, SSO containment and reporting, and the arithmetic of flow, volume, slope and spill estimation. Grounded in the CWEA CSM Candidate Handbook (Grade 2 outline, effective May 2025) and EPA CMOM collection-system guidance. This is a local content package, not proof of a production import.
+500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the six domains of the CWEA CSM Grade 2 examination content outline (operations and maintenance 27%, tools and equipment 18%, plans/maps/as-builts 13%, safety and regulations 20%, administration 12%, math 10%). Grade 2 is a journey-level exam, so items emphasize hands-on cleaning and repair methods, CCTV and physical-testing equipment, plan and map interpretation, confined-space and trenching safety, SSO containment and reporting, and the arithmetic of flow, volume, slope and spill estimation. Grounded in the CWEA CSM Candidate Handbook (Grade 2 outline, effective May 2025) and EPA CMOM collection-system guidance. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -2279,46 +2279,2321 @@ A new worker is being onboarded to field crews. What should the training emphasi
 
 Field onboarding leads with the life-safety practices, confined space, traffic control, and excavation, because those hazards are present from day one.
 
-### 176: Slope, flow, velocity and travel time (medium)
+### 176: Mechanical cleaning of gravity sewers (hard)
+
+A rodding machine's rod snaps part-way down a clay main. What is the safe first step before retrieving it?
+
+- **A.** Raise the downstream plug and flush the line hard
+- **B.** Stop the drive and relieve the stored tension on the rod
+- **C.** Send a worker into the upstream manhole to grab the broken rod end by hand right away
+- **D.** Feed in more rod to drive the break through
+
+**Answer: B. Stop the drive and relieve the stored tension on the rod**
+
+A snapped rod holds stored tension that can whip, so the drive is stopped and tension relieved before the crew carefully pulls the rod back.
+
+### 177: Mechanical cleaning of gravity sewers (medium)
+
+A crew picks a chain flail for a 15-inch main heavy with hardened grease and scale. Why does the flail suit this job?
+
+- **A.** It sprays a warm foam that is meant to dissolve the grease layer without any scraping at all
+- **B.** Spinning chains scrape the full pipe wall clear of hard buildup
+- **C.** It reads the slope between the two manholes
+- **D.** It seals the pipe so water pressure can build
+
+**Answer: B. Spinning chains scrape the full pipe wall clear of hard buildup**
+
+A chain flail spins knockers or chains that mechanically scour hardened grease and scale from the whole pipe wall, which a jet alone may not remove.
+
+### 178: Mechanical cleaning of gravity sewers (medium)
+
+An operator must choose between a bucket machine and a rodder for a line packed with settled sand. Which fits better and why?
+
+- **A.** The bucket machine, since it hauls heavy grit out of the pipe
+- **B.** The rodder, since it vacuums grit to the truck
+- **C.** The rodder, since it dissolves sand on contact
+- **D.** The bucket machine, because it floods the line with enough water to carry every bit of the sand away
+
+**Answer: A. The bucket machine, since it hauls heavy grit out of the pipe**
+
+A bucket machine drags a scoop through the line to physically remove heavy settled grit that a rod would only push around.
+
+### 179: Mechanical cleaning of gravity sewers (medium)
+
+Why does a crew set up at both manholes when running a powered rodder through a segment?
+
+- **A.** To record the install year of the segment
+- **B.** To make sure the two lift-station pumps keep alternating on their normal schedule
+- **C.** To raise the water pressure inside the pipe
+- **D.** To feed and retrieve the rod and watch for debris at each end
+
+**Answer: D. To feed and retrieve the rod and watch for debris at each end**
+
+Working both ends lets the crew feed and recover the rod and catch material pushed to the downstream manhole before it moves on.
+
+### 180: Mechanical cleaning of gravity sewers (hard)
+
+A balling run is planned on a small grease-fouled main. What condition must the crew control for it to work?
+
+- **A.** A fully dry pipe with no flow at all
+- **B.** A pressurized force main feeding the segment
+- **C.** Enough upstream flow to build scouring velocity past the ball
+- **D.** A downstream manhole that has been grouted shut so the line holds a steady internal pressure
+
+**Answer: C. Enough upstream flow to build scouring velocity past the ball**
+
+A ball cleans by forcing flow to speed up past it, so the crew needs controlled upstream flow to create the scouring velocity that lifts grease.
+
+### 181: Mechanical cleaning of gravity sewers (medium)
+
+What is a basic limitation of mechanical rodding compared with high-velocity jetting?
+
+- **A.** It can be run on pressurized force mains while the pumps keep running at full output
+- **B.** It needs no operator at the reel
+- **C.** It clears a path but may leave wall debris a jet would flush
+- **D.** It uses far more water per run
+
+**Answer: C. It clears a path but may leave wall debris a jet would flush**
+
+A rod bores through a blockage but can leave grease and grit on the wall, while a jet both cuts and flushes the loosened material downstream.
+
+### 182: Hydraulic cleaning and jetting (medium)
+
+A jetter is cleaning uphill and return flow at the downstream manhole suddenly turns black and heavy. What does this indicate?
+
+- **A.** The pipe is already clean and the run is done
+- **B.** The downstream manhole cover has been set level with the newly paved road surface
+- **C.** The water tank on the truck has just been refilled
+- **D.** The nozzle has reached and is breaking up a packed blockage
+
+**Answer: D. The nozzle has reached and is breaking up a packed blockage**
+
+A surge of dark, heavy return flow means the jet has hit and is dislodging a packed deposit, so the crew works it and watches the downstream manhole.
+
+### 183: Hydraulic cleaning and jetting (medium)
+
+Why does a jetting crew usually start at the downstream manhole and work upstream?
+
+- **A.** Loosened debris then washes back toward the crew's pickup point
+- **B.** It keeps the camera crawler from ever needing its larger set of wheels on the job
+- **C.** It lets the nozzle climb faster on the slope
+- **D.** It raises the pressure at the pump
+
+**Answer: A. Loosened debris then washes back toward the crew's pickup point**
+
+Starting downstream means gravity and the return flow carry loosened material back to the crew's manhole for recovery rather than pushing it further out.
+
+### 184: Hydraulic cleaning and jetting (hard)
+
+A high-velocity nozzle keeps backing up the hose on its own before the crew feeds it. What is the likely cause?
+
+- **A.** The pipe is a force main under pressure
+- **B.** The rear jets are angled too far back, overdriving the nozzle
+- **C.** The water tank is nearly empty
+- **D.** The traffic-control taper upstream was set with the cones spaced a little too far apart
+
+**Answer: B. The rear jets are angled too far back, overdriving the nozzle**
+
+Rear jets angled too steeply drive the nozzle upstream faster than intended; a nozzle with a shallower rear-jet angle or lower pressure steadies the advance.
+
+### 185: Hydraulic cleaning and jetting (medium)
+
+After a jetting pass, the crew makes a second slower pass over the same segment. Why?
+
+- **A.** It is done so the combination truck burns through its remaining diesel before returning
+- **B.** A finishing pass flushes loosened debris the first pass left behind
+- **C.** It sets the slope the pipe was built to
+- **D.** It recharges the jetter's hydraulic battery
+
+**Answer: B. A finishing pass flushes loosened debris the first pass left behind**
+
+A slower finishing pass carries off the grease and grit the cutting pass loosened, leaving the line clear rather than loaded with mobilized debris.
+
+### 186: Hydraulic cleaning and jetting (hard)
+
+A jetter must clean a line known to have a partly open cleanout at a house. What risk does the crew manage?
+
+- **A.** The pipe changing material from clay to PVC
+- **B.** The nozzle freezing solid inside the pipe
+- **C.** Water and debris surging up through the cleanout onto the property
+- **D.** The downstream treatment plant losing its chlorine supply during the cleaning run
+
+**Answer: C. Water and debris surging up through the cleanout onto the property**
+
+High jetting pressure can blow water and debris up an open cleanout, so the crew locates it and controls pressure to avoid a surcharge onto the property.
+
+### 187: Hydraulic cleaning and jetting (medium)
+
+Why is water-tank capacity a planning factor for a long jetting run?
+
+- **A.** Running the pump dry damages it, so supply is matched to the run
+- **B.** The water level in the tank is what fixes the spill reporting category for the shift
+- **C.** A fuller tank raises the nozzle's cutting angle
+- **D.** Tank level sets the pipe's flow direction
+
+**Answer: A. Running the pump dry damages it, so supply is matched to the run**
+
+The jetter draws from the onboard tank, so the crew plans refills to the segment length because losing prime and running the pump dry will damage it.
+
+### 188: Root, odor and vector control (medium)
+
+A main on a tree-lined street blocks with roots every spring despite yearly cutting. What program change helps most?
+
+- **A.** Stop cleaning the line to save crew hours
+- **B.** Replace the cast-iron covers with heavier covers so the roots have a harder time pushing in
+- **C.** Raise every manhole frame to road grade
+- **D.** Cut, then apply an approved root-control agent and shorten the cycle
+
+**Answer: D. Cut, then apply an approved root-control agent and shorten the cycle**
+
+Pairing mechanical cutting with a root-control chemical and a tighter interval treats the regrowth, which repeated cutting alone does not slow.
+
+### 189: Root, odor and vector control (hard)
+
+Residents report sewer odor from a yard cleanout only on hot afternoons. What is the most likely driver?
+
+- **A.** Warm, slow flow turning septic and releasing hydrogen sulfide
+- **B.** A potable water line leaking under the yard
+- **C.** A storm drain nearby that carries only clean rainwater and no sanitary flow whatsoever
+- **D.** Fresh paint curing on the cleanout cap
+
+**Answer: A. Warm, slow flow turning septic and releasing hydrogen sulfide**
+
+Heat speeds the biology that strips oxygen from slow flow, producing hydrogen sulfide odor that vents at openings such as a loose cleanout cap.
+
+### 190: Root, odor and vector control (hard)
+
+Why does hydrogen sulfide corrosion concentrate at the crown of a concrete sewer rather than the invert?
+
+- **A.** The crown is the newest part of the pipe wall
+- **B.** The invert carries more current
+- **C.** The crown is the single point where the pipe slope is steepest along the whole run
+- **D.** Gas above the flow forms acid that attacks the exposed crown
+
+**Answer: D. Gas above the flow forms acid that attacks the exposed crown**
+
+Sulfide gas released above the waterline oxidizes to sulfuric acid on moist exposed concrete at the crown, where it eats the cement over time.
+
+### 191: Root, odor and vector control (medium)
+
+A lift station's wet well gives off strong odor after sitting full during a low-flow night. What operating change reduces it?
+
+- **A.** Lower the pump start level so the well stays fuller
+- **B.** Exercise the pumps more often so flow does not sit and go septic
+- **C.** Paint the inside of the wet well a lighter color so the stored wastewater stays cooler overnight
+- **D.** Shut the ventilation to trap the odor inside
+
+**Answer: B. Exercise the pumps more often so flow does not sit and go septic**
+
+Letting flow stand lets it turn septic and make sulfide; cycling the pumps more often keeps it fresher and cuts the odor it gives off.
+
+### 192: Root, odor and vector control (medium)
+
+Why are debris and standing water removed from catch basins as a vector-control step?
+
+- **A.** A clean catch basin is what resets the lift station's lead and lag pump rotation
+- **B.** Debris in a basin changes the pipe's slope
+- **C.** Trapped water and trash breed mosquitoes and shelter rodents
+- **D.** Clean basins raise the main's flow velocity
+
+**Answer: C. Trapped water and trash breed mosquitoes and shelter rodents**
+
+Stagnant water and debris in a basin host mosquito larvae and draw rodents, so clearing them is part of controlling disease-carrying pests.
+
+### 193: Root, odor and vector control (medium)
+
+A crew considers a chemical root treatment near a creek. What must they confirm first?
+
+- **A.** That the product is approved for use and applied per its label
+- **B.** That the creek is downhill of the manhole
+- **C.** That the roots are from oak rather than pine
+- **D.** That the treatment will raise the measured flow velocity in the treated pipe segment
+
+**Answer: A. That the product is approved for use and applied per its label**
+
+Root-control chemicals are used only where approved and strictly per label, especially near surface water, to protect the receiving environment.
+
+### 194: Manhole, lateral and catch-basin maintenance (medium)
+
+A manhole inspection finds the bench cracked and sewage ponding on it. What does this condition promote if left?
+
+- **A.** A lower hydrogen sulfide level in the pipe
+- **B.** A higher flow velocity through the structure
+- **C.** A cleaner invert channel that needs far less attention from the maintenance crew
+- **D.** Solids settling and odor as flow no longer sweeps across the bench
+
+**Answer: D. Solids settling and odor as flow no longer sweeps across the bench**
+
+A damaged bench lets flow pond rather than sweep to the channel, so solids settle and go septic, which is why the bench is repaired and reshaped.
+
+### 195: Manhole, lateral and catch-basin maintenance (medium)
+
+Groundwater is seen weeping through a manhole wall joint during a dry-weather inspection. How is this classified?
+
+- **A.** A sign the downstream pump station has lost power and backed water up the line
+- **B.** An illicit connection the agency approved
+- **C.** Infiltration entering through a defect, adding clear flow
+- **D.** A normal feature of a sound manhole
+
+**Answer: C. Infiltration entering through a defect, adding clear flow**
+
+Clear water entering through a wall or joint defect is infiltration; it adds flow the system must carry and marks the structure for sealing.
+
+### 196: Manhole, lateral and catch-basin maintenance (medium)
+
+A lateral backs up at a house, and the cleanout shows water standing to the rim. Where is the blockage most likely?
+
+- **A.** In the public main well upstream
+- **B.** Downstream of the cleanout, between it and the main
+- **C.** In the home's interior vent stack
+- **D.** In the treatment plant headworks several miles down the collection system from the house
+
+**Answer: B. Downstream of the cleanout, between it and the main**
+
+Water standing at the cleanout means flow is blocked downstream of that point, typically in the lateral between the cleanout and the main.
+
+### 197: Manhole, lateral and catch-basin maintenance (medium)
+
+Why is a raised, grassed-over manhole in an easement a maintenance concern?
+
+- **A.** A raised frame raises the pipe's flow rate
+- **B.** A hidden manhole is the device that controls the station's pump alternation cycle
+- **C.** A buried frame is hard to find and access in an emergency
+- **D.** Grass over a frame improves the pipe slope
+
+**Answer: C. A buried frame is hard to find and access in an emergency**
+
+A manhole lost under grade and vegetation delays access during a blockage or spill, so crews locate, expose, and sometimes raise the frame.
+
+### 198: Manhole, lateral and catch-basin maintenance (medium)
+
+A catch-basin lead is found half full of compacted silt. What is the direct consequence for the system?
+
+- **A.** Reduced capacity that can back water up during a storm
+- **B.** A lower risk of any surface flooding nearby
+- **C.** A cleaner connected sanitary main that needs no grit removal for the rest of the year
+- **D.** A faster flow velocity in the connected main
+
+**Answer: A. Reduced capacity that can back water up during a storm**
+
+Silt packed in the lead cuts the cross-section available for flow, so the basin drains slowly and can back up and flood during rain until cleared.
+
+### 199: Manhole, lateral and catch-basin maintenance (medium)
+
+A manhole frame rocks under traffic and the seal to the cone is broken. What two problems does this create?
+
+- **A.** A steeper pipe slope through the structure
+- **B.** Inflow through the gap and a failing frame that can drop
+- **C.** A quieter street surface that needs no repair for several more years of heavy use
+- **D.** Higher downstream chlorine demand only
+
+**Answer: B. Inflow through the gap and a failing frame that can drop**
+
+A loose frame lets surface water in through the broken seal and can shift or drop under load, so it is reset and sealed to the cone promptly.
+
+### 200: Manhole, lateral and catch-basin maintenance (hard)
+
+A homeowner asks a crew to clear a lateral blockage on the private side of the cleanout. How should the crew respond?
+
+- **A.** Clear it at agency cost without any discussion
+- **B.** Tell the owner the main is surely at fault
+- **C.** Climb down the nearest public manhole and begin rodding the city main upstream of the house instead
+- **D.** Explain the private lateral is the owner's responsibility
+
+**Answer: D. Explain the private lateral is the owner's responsibility**
+
+The lateral past the cleanout is private, so the crew explains responsibility and refers the owner to a plumber rather than working private pipe.
+
+### 201: Locating and assessing pipe defects (medium)
+
+A CCTV run logs a joint where the pipe ends are offset and roots enter the gap. What defect type is this and its usual cause?
+
+- **A.** An offset joint from ground movement, now a root entry point
+- **B.** A deliberate inspection port that the original installer cut into the pipe during construction
+- **C.** A fresh factory seam in new pipe
+- **D.** A grease deposit from kitchen waste
+
+**Answer: A. An offset joint from ground movement, now a root entry point**
+
+Offset joints come from settlement or ground movement and open a gap where roots and infiltration enter, so they are graded and flagged for repair.
+
+### 202: Locating and assessing pipe defects (hard)
+
+An operator reviews footage showing standing water filling the invert for a long stretch on a line with uniform slope. What does this suggest?
+
+- **A.** That the camera lens is simply fogged
+- **B.** A downstream sag or belly holding water in the pipe
+- **C.** That the pipe is a pressurized force main
+- **D.** That the inspection truck is low on the diesel fuel needed to drive the crawler forward
+
+**Answer: B. A downstream sag or belly holding water in the pipe**
+
+A pool over a stretch of otherwise even pipe points to a sag or belly where the grade dips and flow stands, a defect the crew maps for correction.
+
+### 203: Locating and assessing pipe defects (medium)
+
+Why does a crew grade defects by severity rather than just note that they exist?
+
+- **A.** So the agency knows which color to repaint the manhole lids along the route
+- **B.** So the stored video files take up less space
+- **C.** So the pipe's slope can be recalculated
+- **D.** So limited repair funds go to the defects that risk failure first
+
+**Answer: D. So limited repair funds go to the defects that risk failure first**
+
+Severity grading ranks defects so the worst, most failure-prone ones are repaired first when budgets and crews are limited.
+
+### 204: Locating and assessing pipe defects (hard)
+
+A push camera shows a clear pipe but the crew suspects a leak not visible on video. What added test confirms a leak path?
+
+- **A.** A repaint of the upstream manhole frame
+- **B.** A tally of how many vehicles pass over the pipe on the street during the inspection shift
+- **C.** An air or water pressure test on the isolated segment
+- **D.** A louder nozzle on the jetting truck
+
+**Answer: C. An air or water pressure test on the isolated segment**
+
+CCTV shows visible defects, but a pressure test on an isolated reach reveals leakage the camera cannot see by checking whether the segment holds pressure.
+
+### 205: Locating and assessing pipe defects (medium)
+
+A defect is logged at a clock position of six o'clock. Where on the pipe is it, and why note that?
+
+- **A.** Outside the pipe in the soil
+- **B.** At the crown, well above the flowing invert
+- **C.** On the truck's control screen rather than anywhere inside the actual pipe being inspected
+- **D.** At the invert, so the repair crew knows where to work
+
+**Answer: D. At the invert, so the repair crew knows where to work**
+
+Clock positions orient defects on the pipe wall; six o'clock is the invert, so recording it tells a repair crew exactly where the problem sits.
+
+### 206: Locating and assessing pipe defects (medium)
+
+A CCTV inspection is ordered after a segment blocked three times in a year. What is the main purpose of inspecting now?
+
+- **A.** To lower the segment's install-year value
+- **B.** To find whether a structural defect, not just debris, drives the blocks
+- **C.** To reset the station's pump rotation
+- **D.** To decide the paint color for the next batch of the agency's service trucks
+
+**Answer: B. To find whether a structural defect, not just debris, drives the blocks**
+
+Repeated blockages can mean a root intrusion, offset, or sag rather than ordinary debris, so CCTV identifies the cause before choosing repair or cleaning.
+
+### 207: Excavation, trenching and shoring for repair (hard)
+
+A crew exposes a sewer in a 6-ft trench and water begins seeping in at the base, softening the wall. What hazard rises and what is the response?
+
+- **A.** Slope rises, so steepen the pipe grade
+- **B.** Odor rises, so seal the manhole covers
+- **C.** Cave-in risk rises, so dewater and reassess the protective system
+- **D.** Traffic risk rises, so move all the warning cones from the trench over to the far sidewalk
+
+**Answer: C. Cave-in risk rises, so dewater and reassess the protective system**
+
+Water seeping in weakens the trench wall and raises cave-in risk, so the crew dewaters and the competent person reassesses the protection before anyone works.
+
+### 208: Excavation, trenching and shoring for repair (medium)
+
+Why is the soil type classified before a crew picks sloping versus shoring for a repair trench?
+
+- **A.** Soil strength sets the safe slope angle and the support needed
+- **B.** Soil color decides the cover paint
+- **C.** Soil type is what determines which radio channel the crew uses to reach dispatch
+- **D.** Soil type sets the pipe's flow direction
+
+**Answer: A. Soil strength sets the safe slope angle and the support needed**
+
+Soil class governs how steeply a wall can be laid back and whether shoring or a shield is needed, so it is determined before the protective system is chosen.
+
+### 209: Excavation, trenching and shoring for repair (medium)
+
+A repair trench must stay open overnight in a street. What is the correct safety step?
+
+- **A.** Backfill it loosely without compaction
+- **B.** Leave it fully open and unmarked for speed
+- **C.** Park the combination truck directly over the open trench so the crew can resume faster at dawn
+- **D.** Secure the excavation with barriers and proper lighting
+
+**Answer: D. Secure the excavation with barriers and proper lighting**
+
+An open trench left overnight is barricaded, covered or plated, and lighted so the public and traffic are protected until work resumes.
+
+### 210: Excavation, trenching and shoring for repair (hard)
+
+A crew will enter a trench next to an existing parallel gas line that was marked. What added precaution applies?
+
+- **A.** Cut the gas line to move it aside
+- **B.** Assume the gas line is empty because the sanitary sewer beside it carries no pressure at all
+- **C.** Hand-dig near the marks and support the exposed line
+- **D.** Dig faster with the machine to clear it
+
+**Answer: C. Hand-dig near the marks and support the exposed line**
+
+Near marked utilities crews pothole and hand-dig to avoid a strike and support any exposed line, since machine digging risks rupturing it.
+
+### 211: Excavation, trenching and shoring for repair (medium)
+
+Spoil from a repair trench is piled right at the edge and a worker notices the wall bulging. What does the spoil placement contribute to?
+
+- **A.** A lower hydrogen sulfide level in the pipe
+- **B.** Added surface load at the edge that can trigger a cave-in
+- **C.** A steeper finished pipe slope
+- **D.** A cleaner work zone that needs no further attention from the competent person on site
+
+**Answer: B. Added surface load at the edge that can trigger a cave-in**
+
+A spoil pile at the lip loads the trench wall and can cave it, so spoil is kept back at least two feet from the edge to relieve that load.
+
+### 212: Pipe repair, materials and trenchless methods (hard)
+
+A short section of VCP main has a single circumferential crack but sound surrounding soil. Why might a cured-in-place point liner be chosen over open-cut?
+
+- **A.** It seals the defect from inside with little surface disruption
+- **B.** It converts the gravity line into a force main
+- **C.** It raises the pipe's slope to speed flow
+- **D.** It lets the crew skip the required one-call locate because no real digging is involved
+
+**Answer: A. It seals the defect from inside with little surface disruption**
+
+A point CIPP liner repairs a localized crack from within the pipe without a long excavation, which suits an isolated defect in otherwise stable ground.
+
+### 213: Pipe repair, materials and trenchless methods (hard)
+
+A crew compares pipe bursting with CIPP lining for a deteriorated segment. When does bursting have the clear advantage?
+
+- **A.** When added pipe capacity is wanted, since a larger pipe can be pulled in
+- **B.** When the only goal is to coat a thin resin layer over an otherwise sound pipe wall
+- **C.** When the surface must stay fully undisturbed at both pits
+- **D.** When no new pipe is available
+
+**Answer: A. When added pipe capacity is wanted, since a larger pipe can be pulled in**
+
+Bursting fractures the old pipe and pulls in a new one that can be the same size or larger, so it is chosen when more capacity is desired, unlike a liner.
+
+### 214: Pipe repair, materials and trenchless methods (medium)
+
+While coupling two pipe materials of different diameters, which fitting lets the crew make the joint watertight?
+
+- **A.** A standard same-size band only
+- **B.** A transition coupling sized for both pipe outside diameters
+- **C.** A cured-in-place liner pulled the full length of the run between the two manholes
+- **D.** A length of flexible garden hose
+
+**Answer: B. A transition coupling sized for both pipe outside diameters**
+
+A transition (reducing) coupling is made to seal across two different pipe sizes or materials, giving a watertight joint where a same-size band would not fit.
+
+### 215: Pipe repair, materials and trenchless methods (medium)
+
+Why does a crew confirm the pipe class and joint type against the specification before installing a repair section?
+
+- **A.** The spec sets the crew's break schedule
+- **B.** The specification is what decides the paint color applied to the agency service trucks
+- **C.** The listed class changes the map scale
+- **D.** Off-spec pipe may not meet the strength or watertightness required
+
+**Answer: D. Off-spec pipe may not meet the strength or watertightness required**
+
+Using the specified class and joint ensures the repair carries the design loads and stays tight; a weaker substitute can deflect, crack, or leak later.
+
+### 216: Pipe repair, materials and trenchless methods (medium)
+
+A ductile-iron force-main section must be cut to length in the field. What practice protects the pipe and the crew?
+
+- **A.** Score it once and snap it over a knee
+- **B.** Let the pipe hang unsupported off the trench edge while a worker cuts straight down through it
+- **C.** Mark, support, and cut square with the proper saw and PPE
+- **D.** Heat it with a torch until it parts
+
+**Answer: C. Mark, support, and cut square with the proper saw and PPE**
+
+Cutting iron pipe calls for support, a square mark, the right powered saw, and PPE so the cut is clean and the pipe does not drop or bind on the blade.
+
+### 217: Pipe repair, materials and trenchless methods (medium)
+
+After a dig-up repair, the crew backfills and the pavement later settles into a dip. What backfill error most likely caused it?
+
+- **A.** Backfill compacted in thin lifts as specified
+- **B.** Painting the buried pipe before the trench was closed back up over the new section
+- **C.** Backfill placed in thick lifts and not compacted properly
+- **D.** Use of the specified bedding stone
+
+**Answer: C. Backfill placed in thick lifts and not compacted properly**
+
+Settlement usually traces to backfill dumped in deep lifts without adequate compaction, leaving voids that consolidate under traffic and drop the surface.
+
+### 218: Pumps, force mains and SCADA basics (hard)
+
+A lift station alarms on high wet-well level while the SCADA screen shows the lead pump running and drawing low amps. What does the low amp draw suggest?
+
+- **A.** The motor is overloaded and about to trip
+- **B.** The station's standby generator has taken over the full electrical load for the site
+- **C.** The force main pressure is far too high
+- **D.** The pump is running but moving little flow, as in a clog or air lock
+
+**Answer: D. The pump is running but moving little flow, as in a clog or air lock**
+
+A pump that runs but pulls low current is doing little work, pointing to a clogged impeller, closed valve, or air lock rather than an overload condition.
+
+### 219: Pumps, force mains and SCADA basics (hard)
+
+Both pumps at a duplex station are running yet the wet well keeps rising in dry weather. What should be checked at the discharge side?
+
+- **A.** The paint on the control panel
+- **B.** A closed or stuck discharge valve or a blocked force main
+- **C.** The upstream gravity sewer's slope
+- **D.** Whether the inspection crew remembered to refuel the combination truck earlier in the day
+
+**Answer: B. A closed or stuck discharge valve or a blocked force main**
+
+If both pumps run and level still climbs, flow is not leaving; a shut or stuck discharge valve or a force-main obstruction is the likely cause.
+
+### 220: Pumps, force mains and SCADA basics (medium)
+
+A new operator asks why the pumps alternate lead and lag automatically. What is the operational reason?
+
+- **A.** It balances run-time wear and keeps a rested backup ready
+- **B.** It sets the exact minute that the crew's tailgate safety meeting begins each morning
+- **C.** It doubles the voltage to the motors
+- **D.** It removes the need for a wet well
+
+**Answer: A. It balances run-time wear and keeps a rested backup ready**
+
+Alternating the duty pump evens wear across both units and keeps the second pump available as a standby, improving station reliability.
+
+### 221: Pumps, force mains and SCADA basics (medium)
+
+A pump curve shows that as the discharge head rises, the delivered flow falls. How does an operator use this relationship?
+
+- **A.** To set the chlorine dose at the plant
+- **B.** To predict how flow drops if the force main fouls and head climbs
+- **C.** To choose the paint for the pumps
+- **D.** To decide how many warning signs the traffic-control setup needs on the street above
+
+**Answer: B. To predict how flow drops if the force main fouls and head climbs**
+
+Reading the curve, an operator anticipates that added head from a fouling main or a partly closed valve reduces delivered flow, prompting investigation.
+
+### 222: Pumps, force mains and SCADA basics (medium)
+
+Air collects at a high point in a force main and delivered flow slowly drops. What device addresses this?
+
+- **A.** An air-release valve at the high point to bleed trapped air
+- **B.** A larger wet well
+- **C.** A check valve at the pump only
+- **D.** A second set of warning cones placed along the taper of the street work zone upstream
+
+**Answer: A. An air-release valve at the high point to bleed trapped air**
+
+An air-release valve at the high point vents accumulated air that otherwise acts like a partial blockage and cuts the flow the main can carry.
+
+### 223: Pumps, force mains and SCADA basics (hard)
+
+A check valve on a pump discharge is suspected of leaking back. What symptom would the crew expect?
+
+- **A.** A steady rise in wet-well temperature
+- **B.** A lower chlorine demand downstream
+- **C.** The street traffic over the force main slowing during the afternoon commute hours
+- **D.** The pump short-cycling as liquid drains back after each stop
+
+**Answer: D. The pump short-cycling as liquid drains back after each stop**
+
+A failing check valve lets the force-main column run back into the wet well at shutoff, refilling it and making the pump start again sooner than it should.
+
+### 224: Spill response, categories and reporting (hard)
+
+A 200-gallon overflow reaches a gutter flowing toward a storm drain. After stopping the flow, which step most reduces harm to waters of the state?
+
+- **A.** Leave it to evaporate on the pavement
+- **B.** Measure the upstream pipe slope before doing anything else about the material on the ground
+- **C.** Block the storm-drain inlet and recover the spilled sewage
+- **D.** Hose the sewage into the inlet to clear the street
+
+**Answer: C. Block the storm-drain inlet and recover the spilled sewage**
+
+Keeping the spill out of the storm drain and recovering it prevents it from reaching surface water, which is the priority once the flow is stopped.
+
+### 225: Spill response, categories and reporting (medium)
+
+Why does the responder record the spill start time as closely as possible?
+
+- **A.** It fixes the color code that will be painted on the repaired section of the main
+- **B.** It decides the pipe's rebuild slope
+- **C.** It drives the volume estimate and the reporting timeline
+- **D.** It sets the operator's pay rate
+
+**Answer: C. It drives the volume estimate and the reporting timeline**
+
+The start time, with the flow rate, yields the volume estimate and the time span, both of which determine the spill category and reporting duties.
+
+### 226: Spill response, categories and reporting (medium)
+
+A small overflow is fully contained in a manhole and recovered with none reaching a drain. How does this differ in duties from a spill reaching a creek?
+
+- **A.** It requires the whole segment to be rebuilt to a steeper slope before service resumes
+- **B.** A contained spill carries lesser notification duties than one reaching water
+- **C.** It carries the same strict timeline as a creek spill
+- **D.** It needs no cleanup at all
+
+**Answer: B. A contained spill carries lesser notification duties than one reaching water**
+
+Spills that reach waters of the state carry the tightest notification requirements, while a small fully contained and recovered event has lesser obligations.
+
+### 227: Spill response, categories and reporting (medium)
+
+A crew sets up an emergency bypass around a failed main. What is the bypass meant to prevent during the repair?
+
+- **A.** A delay in repainting the manhole lids along the affected block of the street
+- **B.** A rise in the downstream chlorine residual
+- **C.** A change in the pipe's installed slope
+- **D.** An upstream backup and overflow while the pipe is out of service
+
+**Answer: D. An upstream backup and overflow while the pipe is out of service**
+
+A bypass carries flow around the out-of-service segment so wastewater keeps moving and does not back up and overflow upstream while crews repair the pipe.
+
+### 228: CCTV inspection equipment and data (medium)
+
+A CCTV crawler's video is sharp but the image rolls and the steering lags intermittently. Which subsystem is the likely fault?
+
+- **A.** The control cable or its connector carrying power and signal
+- **B.** The pipe's installed slope
+- **C.** The spill-reporting form the crew started filling out earlier in the shift
+- **D.** The water tank level on the truck
+
+**Answer: A. The control cable or its connector carrying power and signal**
+
+Rolling video with laggy control points to a degraded cable or connector, since the same tether carries the crawler's power, video, and steering signals.
+
+### 229: CCTV inspection equipment and data (hard)
+
+During an inspection the crawler's lights dim and the camera browns out when climbing a grade. What is the probable cause?
+
+- **A.** Too much chlorine in the wastewater
+- **B.** The pipe being made of clay
+- **C.** The combination truck idling at too low an engine speed for the radio to work
+- **D.** A voltage drop over a long or damaged cable run
+
+**Answer: D. A voltage drop over a long or damaged cable run**
+
+Lights that dim under load on a long run point to voltage drop from cable length or damage, which starves the camera as the crawler draws more current climbing.
+
+### 230: CCTV inspection equipment and data (medium)
+
+Why does the crew verify the footage counter against a known manhole-to-manhole distance before trusting defect locations?
+
+- **A.** To raise the camera's image resolution
+- **B.** To confirm the distance encoder is accurate for locating repairs
+- **C.** To decide which of the two station pumps should be designated as the lead pump
+- **D.** To set the pipe's flow direction
+
+**Answer: B. To confirm the distance encoder is accurate for locating repairs**
+
+Checking the counter against a surveyed span confirms the encoder reads true, so a defect's logged distance will actually lead a repair crew to the right spot.
+
+### 231: CCTV inspection equipment and data (medium)
+
+An inspection is scheduled on a line carrying heavy flow that hides the invert. What should the crew do first?
+
+- **A.** Reduce or plug the upstream flow so the invert is visible
+- **B.** Repaint the upstream manhole frame before launching the crawler into the flooded pipe
+- **C.** Raise the camera resolution to see through water
+- **D.** Inspect anyway and note the invert as sound
+
+**Answer: A. Reduce or plug the upstream flow so the invert is visible**
+
+Deep flow submerges the invert and hides cracks and deposits, so the crew lowers the flow by plugging or timing the run before inspecting that reach.
+
+### 232: CCTV inspection equipment and data (medium)
+
+A sonde-equipped camera is stopped at a defect, but the surface locator picks up nothing. After checking the sonde power, what else is verified?
+
+- **A.** That the pipe is made of PVC
+- **B.** That the manhole cover is painted
+- **C.** That the locator is tuned to the sonde's transmitting frequency
+- **D.** That the office has filed the paperwork from the crew's previous inspection job
+
+**Answer: C. That the locator is tuned to the sonde's transmitting frequency**
+
+A locator reads the sonde only when set to its frequency, so after confirming the sonde is energized the crew checks the locator's frequency setting.
+
+### 233: CCTV inspection equipment and data (medium)
+
+Why are standardized condition codes used when logging CCTV findings instead of free-text notes?
+
+- **A.** They let defects be compared and ranked consistently across the system
+- **B.** They make the video file smaller
+- **C.** They set the pipe's slope
+- **D.** They decide the brand of coffee the crew brings along to the next cleaning job
+
+**Answer: A. They let defects be compared and ranked consistently across the system**
+
+A common coding standard rates each defect the same way everywhere, so findings from different crews and dates can be compared and prioritized reliably.
+
+### 234: CCTV inspection equipment and data (easy)
+
+A combination jet/vacuum truck is readied for a CCTV-and-clean shift. Which pre-trip item is essential for safe operation?
+
+- **A.** The outstanding balance on the agency's monthly municipal water utility bill
+- **B.** Water, fuel, hydraulic oil, hoses, and the boom's condition
+- **C.** The office printer's toner level
+- **D.** The plant's chlorine feed rate
+
+**Answer: B. Water, fuel, hydraulic oil, hoses, and the boom's condition**
+
+A pre-trip check of water, fuel, hydraulics, hoses, and the boom finds faults before they cause a failure or injury during the day's cleaning and inspection.
+
+### 235: CCTV inspection equipment and data (hard)
+
+Smoke testing a neighborhood, the crew sees smoke rising from a storm-drain grate down the block. What does this most likely show?
+
+- **A.** A buried potable water line that has been located correctly by the one-call crew
+- **B.** A sound, properly separated storm drain
+- **C.** A cross-connection between the sanitary sewer and the storm system
+- **D.** A gas leak from a nearby home furnace
+
+**Answer: C. A cross-connection between the sanitary sewer and the storm system**
+
+Smoke from the sanitary test appearing in the storm system reveals a cross-connection that lets flow pass between the two systems, a defect to document.
+
+### 236: CCTV inspection equipment and data (medium)
+
+Why is dye testing chosen when the crew needs to confirm one specific suspected connection?
+
+- **A.** It reveals the exact age of the pipe material in the segment being inspected
+- **B.** It counts the vehicles passing above the line
+- **C.** It measures the chlorine demand of the flow
+- **D.** Dye introduced at the source shows whether it reaches the sewer
+
+**Answer: D. Dye introduced at the source shows whether it reaches the sewer**
+
+Placing dye at a suspected source and watching for it downstream proves whether that particular connection ties into the sewer, which smoke cannot pinpoint.
+
+### 237: CCTV inspection equipment and data (medium)
+
+A CCTV record must be tied to the correct asset in the system afterward. What identifying data is logged with the video?
+
+- **A.** The number of homes the inspected main happens to serve along the block
+- **B.** The paint color on the inspection truck
+- **C.** Upstream and downstream manhole IDs, direction, date, and segment
+- **D.** The crew's lunch time for the day
+
+**Answer: C. Upstream and downstream manhole IDs, direction, date, and segment**
+
+Linking the video to the manhole IDs, flow direction, date, and segment lets the recording match the mapped asset so findings reach the right pipe record.
+
+### 238: CCTV inspection equipment and data (medium)
+
+A push camera is used instead of a crawler for a short lateral inspection. What is the main reason for this choice?
+
+- **A.** It removes the need to test the manhole atmosphere before the crew sets up to work
+- **B.** It cleans the pipe as it inspects
+- **C.** It reads the pipe's slope directly
+- **D.** A push rod reaches small-diameter lateral pipe too tight for a crawler
+
+**Answer: D. A push rod reaches small-diameter lateral pipe too tight for a crawler**
+
+A push camera on a flexible rod reaches into small laterals and short runs where a tracked crawler is too large to travel, making it the right tool there.
+
+### 239: CCTV inspection equipment and data (medium)
+
+A crawler repeatedly stalls at a lipped joint in a larger main. Which equipment change helps it pass?
+
+- **A.** Switching to a wider nozzle on a jetting truck working a different segment across town
+- **B.** Fitting larger wheels or a carriage sized to the pipe
+- **C.** Adding a brighter lamp to the camera
+- **D.** Loading a second sonde on the body
+
+**Answer: B. Fitting larger wheels or a carriage sized to the pipe**
+
+Larger wheels or a pipe-matched carriage lift the crawler over small offsets and lips, letting it climb a joint that smaller wheels hang up on.
+
+### 240: CCTV inspection equipment and data (medium)
+
+Why does the crew keep the crawler's cable off the ground and clear of grit during a run?
+
+- **A.** Abrasion and kinks damage it and cause signal loss
+- **B.** A clean cable raises the water pressure
+- **C.** The jacket color of the cable has to match the material of the pipe being inspected
+- **D.** Cable cleanliness sets the pipe slope
+
+**Answer: A. Abrasion and kinks damage it and cause signal loss**
+
+The tether carries power, video, and control, so grit abrasion and sharp kinks degrade it and can cause a mid-run failure, which keeping it clear prevents.
+
+### 241: CCTV inspection equipment and data (medium)
+
+After each inspection the crawler wheels are checked for wear. Why does a worn wheel matter for the data?
+
+- **A.** A fresh wheel resets the handheld gas meter the crew carries on entries
+- **B.** A new wheel raises the camera resolution
+- **C.** Wheel wear changes the pipe's slope
+- **D.** A slipping wheel skews the distance count and the steering
+
+**Answer: D. A slipping wheel skews the distance count and the steering**
+
+Worn or slipping wheels make the crawler drift and misreport distance, so checking and replacing them keeps the footage locations and steering accurate.
+
+### 242: CCTV inspection equipment and data (medium)
+
+A CCTV inspection finds nothing structurally wrong, yet the segment still blocks often. What does the crew record to guide the next decision?
+
+- **A.** That the slope should be lowered
+- **B.** That the pipe must be replaced immediately
+- **C.** That cleaning, not repair, is the appropriate recurring remedy here
+- **D.** That the line should be converted into a pressurized force main at the next opportunity
+
+**Answer: C. That cleaning, not repair, is the appropriate recurring remedy here**
+
+If the pipe is sound but fouls repeatedly, the record supports a scheduled cleaning program rather than a capital repair, directing resources sensibly.
+
+### 243: CCTV inspection equipment and data (medium)
+
+Why is a bright, even light source important on a CCTV camera head during inspection?
+
+- **A.** Shadows and dark spots can hide cracks and deposits
+- **B.** Light level sets the truck's fuel use
+- **C.** The lamp brightness fixes the spill reporting category for any overflow that day
+- **D.** Brighter light raises the pipe's slope
+
+**Answer: A. Shadows and dark spots can hide cracks and deposits**
+
+Adequate, even lighting reveals fine cracks, joint gaps, and thin deposits that poor light would leave in shadow and miss during the inspection.
+
+### 244: CCTV inspection equipment and data (easy)
+
+A crew saves and backs up inspection video at the end of a shift. Why does this matter for the program?
+
+- **A.** Backups raise the camera's resolution
+- **B.** The records support later defect review, planning, and reporting
+- **C.** Saving video sets the pipe slope
+- **D.** It decides the paint color of the agency's next new service truck
+
+**Answer: B. The records support later defect review, planning, and reporting**
+
+Stored, backed-up footage lets engineers and planners review defects, rank repairs, and meet reporting needs long after the field crew has left the site.
+
+### 245: CCTV inspection equipment and data (easy)
+
+A new technician is shown how to launch the crawler without dropping it at the manhole. Why is careful launching part of equipment care?
+
+- **A.** A drop can damage the camera, lights, or sonde
+- **B.** Careful launching raises the pipe's flow
+- **C.** It changes the printed scale on the agency's paper system map sheet
+- **D.** It sets the station's pump rotation
+
+**Answer: A. A drop can damage the camera, lights, or sonde**
+
+The camera, lights, and sonde are delicate and costly, so a controlled launch into the manhole protects the gear from an impact that would take it out of service.
+
+### 246: Maintenance tools, vehicles and plugs (hard)
+
+A pneumatic plug is set to hold back flow for a repair, and a worker must briefly work just downstream. What control prevents a blow-out injury?
+
+- **A.** Over-inflate the plug for a tighter seal
+- **B.** Remove the plug's safety tether to work faster
+- **C.** Have a second worker sit on the plug inside the pipe to help hold it firmly in place
+- **D.** Secure and monitor the plug and keep pressure within its rating
+
+**Answer: D. Secure and monitor the plug and keep pressure within its rating**
+
+A plug holds back head and can blow out if over-pressured or unsecured, so it is restrained, monitored, and kept within its rated pressure to protect anyone downstream.
+
+### 247: Maintenance tools, vehicles and plugs (medium)
+
+A hydraulic breaker on a repair loses power and the hose feels hot to the touch. What does the crew check first?
+
+- **A.** The inside diameter of the pipe
+- **B.** The spill-response form the crew began completing earlier at the site
+- **C.** The fluid level and for a restricted or kinked hose
+- **D.** The spacing of the manhole steps
+
+**Answer: C. The fluid level and for a restricted or kinked hose**
+
+A hydraulic tool losing power with a hot hose points to low fluid or a restricted line, so those are checked before suspecting the tool itself.
+
+### 248: Maintenance tools, vehicles and plugs (medium)
+
+Why is reporting a cracked windshield or worn brakes on a crew truck a safety duty, not a paperwork chore?
+
+- **A.** The report is what sets the fuel economy the vehicle will achieve over its life
+- **B.** An unreported fault can cause a failure or crash in service
+- **C.** A report raises the truck's resale value
+- **D.** Reporting takes the place of operator training
+
+**Answer: B. An unreported fault can cause a failure or crash in service**
+
+Prompt reporting of vehicle defects gets them fixed before they cause an unsafe failure on the road, keeping the crew and the public safe.
+
+### 249: Maintenance tools, vehicles and plugs (medium)
+
+A boom lifts a pump out of a wet well near the crew. What rigging practice reduces struck-by risk?
+
+- **A.** Keep workers clear of the load path and steady it with a tagline
+- **B.** Swing the load over the crew to save time
+- **C.** Let a worker ride the load up to guide it
+- **D.** Lift at the very end of the boom's reach regardless of the posted load chart
+
+**Answer: A. Keep workers clear of the load path and steady it with a tagline**
+
+Keeping people out from under a suspended load and controlling it with a tagline, within the rated capacity, prevents struck-by and crushing injuries.
+
+### 250: Maintenance tools, vehicles and plugs (medium)
+
+A trench shield is stamped with a maximum depth rating. Why must the crew honor that rating on a repair?
+
+- **A.** The rating decides the cover's paint color
+- **B.** The rating sets the pipe's flow velocity
+- **C.** Beyond its rating the shield can fail and the trench collapse
+- **D.** The rating is what fixes the spill reporting category for an overflow that day
+
+**Answer: C. Beyond its rating the shield can fail and the trench collapse**
+
+A shield is engineered for a maximum depth and soil load; using it deeper than rated can let it fail and the trench cave in on the workers inside.
+
+### 251: Maintenance tools, vehicles and plugs (medium)
+
+A grout pump sealing a manhole suddenly stops delivering material. Which cause does the crew check first?
+
+- **A.** The footage shown on the CCTV counter
+- **B.** The color of the paddle the flagger is holding at the end of the work zone
+- **C.** The name printed on the nearest street sign
+- **D.** A plugged hose or hopper, or grout that has begun to set
+
+**Answer: D. A plugged hose or hopper, or grout that has begun to set**
+
+A grout pump that stalls usually has a blocked line or hopper, or material that has started to cure, so the crew clears or flushes those first.
+
+### 252: Maintenance tools, vehicles and plugs (medium)
+
+Before a manhole entry, the ventilation blower is run and its ducting checked end to end. Why inspect the duct, not just the blower?
+
+- **A.** The ducting length fixes the agency's spill reporting category for the day
+- **B.** A torn or kinked duct will not deliver clean air to the space
+- **C.** The duct sets the pipe's slope
+- **D.** A clean duct raises the main's flow rate
+
+**Answer: B. A torn or kinked duct will not deliver clean air to the space**
+
+Ventilation protects the entrant only if intact ducting carries the air all the way to the space, so a torn or crushed duct is as serious as a weak blower.
+
+### 253: Maintenance tools, vehicles and plugs (medium)
+
+What qualifies a worker to set up and use shoring on a repair trench?
+
+- **A.** Having the longest service on the crew
+- **B.** Owning a personal set of hand tools
+- **C.** Simply holding a current driver's license issued by the state of California
+- **D.** Training on its correct setup, use, and rated limits
+
+**Answer: D. Training on its correct setup, use, and rated limits**
+
+Operating protective systems safely requires training on proper setup, use, and limits, not seniority or an unrelated license, so trained workers handle shoring.
+
+### 254: Maintenance tools, vehicles and plugs (medium)
+
+Why does a combination truck crew stop jetting and refill when the water tank runs low?
+
+- **A.** Tank level sets the pipe slope
+- **B.** Running the pump dry damages it and ruins the prime
+- **C.** An empty tank changes the spill reporting category for the shift's work
+- **D.** Low water raises the nozzle's cutting angle
+
+**Answer: B. Running the pump dry damages it and ruins the prime**
+
+The jetter pump is damaged if run dry, so the crew refills before resuming rather than pushing the tank to empty and losing prime on the pump.
+
+### 255: Maintenance tools, vehicles and plugs (hard)
+
+A vacuum truck's debris tank is nearly full on a long cleaning job. What is the correct next step?
+
+- **A.** Offload at an approved disposal site before vacuuming more
+- **B.** Keep vacuuming until the tank overflows
+- **C.** Drive the full tank faster to the disposal site to make up for the lost working time
+- **D.** Add water to the tank to make room
+
+**Answer: A. Offload at an approved disposal site before vacuuming more**
+
+A full debris tank cannot pick up more and risks spilling, so the crew offloads at an approved site before resuming to keep suction and avoid a mess.
+
+### 256: Maintenance tools, vehicles and plugs (medium)
+
+Why does a jetting crew carry nozzles of several sizes and jet patterns?
+
+- **A.** Spare nozzles raise the truck's water capacity
+- **B.** Carrying spares is what keeps the hydraulic oil in the system from overheating on the job
+- **C.** Different pipe sizes and deposits call for different nozzles
+- **D.** Extra nozzles change the pipe's slope
+
+**Answer: C. Different pipe sizes and deposits call for different nozzles**
+
+Matching the nozzle size and jet pattern to the pipe diameter and the type of deposit gives effective scour, so a range of nozzles is kept ready on the truck.
+
+### 257: Maintenance tools, vehicles and plugs (medium)
+
+Lifting slings are inspected before a heavy lift and one shows a cut strand. What is the correct action?
+
+- **A.** Lift lighter loads with the cut sling
+- **B.** Remove the damaged sling from service and use a sound one
+- **C.** Keep using the damaged sling until the end of the shift and tag it for the office later
+- **D.** Wrap tape over the cut and lift anyway
+
+**Answer: B. Remove the damaged sling from service and use a sound one**
+
+A sling with a cut or frayed strand can part under load, so it is pulled from service immediately and replaced with a sound, rated sling before lifting.
+
+### 258: Maintenance tools, vehicles and plugs (medium)
+
+A pre-shift check finds a tire on the combination truck worn to the cords. Why does this ground the truck until fixed?
+
+- **A.** Tire wear sets the pump alternation
+- **B.** A worn tire raises the pipe's flow rate
+- **C.** A failing tire can blow out and cause a crash under a heavy load
+- **D.** A bald tire changes the printed scale on the agency's system map
+
+**Answer: C. A failing tire can blow out and cause a crash under a heavy load**
+
+A tire worn to the cords can fail under the heavy loaded truck and cause a crash, so the vehicle is taken out of service until the tire is replaced.
+
+### 259: Maintenance tools, vehicles and plugs (medium)
+
+Why does the crew bleed air from a hydraulic tool's lines after changing a hose?
+
+- **A.** Trapped air makes the tool act spongy and lose force
+- **B.** It changes the chlorine residual measured in the line being repaired
+- **C.** Bleeding sets the station's pump rotation
+- **D.** Air in the line raises the pipe's slope
+
+**Answer: A. Trapped air makes the tool act spongy and lose force**
+
+Air trapped in hydraulic lines compresses, so the tool feels spongy and delivers less force until the air is bled, restoring firm, full-power operation.
+
+### 260: Maintenance tools, vehicles and plugs (medium)
+
+A pneumatic plug will be left in a line during a longer repair. Why does the crew post a watch and check pressure periodically?
+
+- **A.** The watch decides which manhole on the route gets opened first each morning
+- **B.** The watch raises the main's flow rate
+- **C.** Checking pressure sets the pipe's slope
+- **D.** Pressure can drift and a slipping plug could release the held flow
+
+**Answer: D. Pressure can drift and a slipping plug could release the held flow**
+
+A plug under head can lose pressure or shift over time, releasing a surge downstream, so it is watched and its pressure rechecked throughout the repair.
+
+### 261: Maintenance tools, vehicles and plugs (medium)
+
+A worker reaches past the end of a trench box to place a coupling just outside its walls. Why is this unsafe?
+
+- **A.** The box blocks the camera signal there
+- **B.** The soil past the box is known solid rock
+- **C.** The soil past the box is unsupported and can cave on the worker
+- **D.** The box carries an electrical charge that reaches a short distance beyond its steel walls
+
+**Answer: C. The soil past the box is unsupported and can cave on the worker**
+
+A shield protects only the space it encloses, so reaching or stepping past it puts a worker in unsupported soil that can collapse on them.
+
+### 262: Maintenance tools, vehicles and plugs (medium)
+
+Why is a loose or worn hydraulic fitting on a tool a hazard beyond lost performance?
+
+- **A.** A loose fitting raises the pipe slope
+- **B.** It resets the station's pump rotation
+- **C.** It changes the paint color used on the agency's maintenance trucks
+- **D.** Pressurized fluid can spray and injure the operator
+
+**Answer: D. Pressurized fluid can spray and injure the operator**
+
+Hydraulic systems run at high pressure, so a failing fitting can release a fluid jet that injures skin and eyes, making it a safety issue, not just a performance one.
+
+### 263: Reading system maps and GIS (medium)
+
+A dispatcher sends a crew to a blockage and the GIS shows the upstream main is 8-inch VCP on a shallow slope. How should the crew plan the approach?
+
+- **A.** Bring clay-appropriate tools and expect root-prone joints
+- **B.** Bring force-main tools and expect high pressure
+- **C.** Assume the line carries plain storm runoff and skip the usual sanitary-spill precautions
+- **D.** Expect flexible plastic that resists all roots
+
+**Answer: A. Bring clay-appropriate tools and expect root-prone joints**
+
+Knowing the size, material, and slope ahead lets the crew bring clay-suited cutting tools and anticipate the root-prone joints typical of VCP on a flat grade.
+
+### 264: Reading system maps and GIS (medium)
+
+Two map layers disagree on where a manhole sits, one a hand sketch and one a field survey. Which governs for the dig and why?
+
+- **A.** The resident's memory of where the lid used to be before the street was repaved
+- **B.** The field survey, because it is verified against ground truth
+- **C.** The hand sketch, because it is older
+- **D.** Whichever was printed last
+
+**Answer: B. The field survey, because it is verified against ground truth**
+
+A field-surveyed or as-built record is verified and governs over an unverified sketch, so the crew digs to the survey to place the excavation correctly.
+
+### 265: Reading system maps and GIS (medium)
+
+A field crew finds a lateral tie-in that the GIS does not show. What is the correct response?
+
+- **A.** Repaint the printed legend in the corner of the map sheet to invent a new symbol for it
+- **B.** Treat the GIS as final and ignore the tie-in
+- **C.** Dig the lateral out to match the old map
+- **D.** Record its location and submit a map correction
+
+**Answer: D. Record its location and submit a map correction**
+
+Verified field features missing from the map are documented and submitted as corrections so the GIS stays accurate for the crews who follow.
+
+### 266: Reading system maps and GIS (hard)
+
+A printed map notes a scale of one inch to one hundred feet. How does a crew use that during planning?
+
+- **A.** Measure on the map to estimate real distances between features
+- **B.** Count the homes a main serves
+- **C.** Determine the chlorine dose the line will need over the coming month of operation
+- **D.** Read the internal pressure in the pipe
+
+**Answer: A. Measure on the map to estimate real distances between features**
+
+A stated scale lets a crew convert a measured map distance into a real length, helping size a cleaning run or locate the nearest access point before arriving.
+
+### 267: Reading system maps and GIS (medium)
+
+A mobile GIS tablet shows a main's attributes and lets the crew flag a defect in the field. What is the advantage over a paper map here?
+
+- **A.** It changes the slope the pipe was built to
+- **B.** It removes the legal duty to call the one-call center before any excavation begins
+- **C.** It shows current data and captures the correction on the spot
+- **D.** It raises the water pressure at the hydrant
+
+**Answer: C. It shows current data and captures the correction on the spot**
+
+A mobile GIS presents the latest asset data and records field corrections immediately, keeping records current without waiting for a separate office step.
+
+### 268: Reading system maps and GIS (medium)
+
+A GIS attribute lists a segment's install year as 1962. Why does that inform the crew's inspection planning?
+
+- **A.** The year sets the crew's overtime pay rate
+- **B.** Older pipe may warrant closer inspection and more frequent care
+- **C.** The install year fixes the chlorine dose required for the segment each month
+- **D.** The year decides the flagger paddle color
+
+**Answer: B. Older pipe may warrant closer inspection and more frequent care**
+
+Age flags pipe that may be nearing the end of its service life, so an old install year points the crew toward more frequent inspection of that segment.
+
+### 269: Reading system maps and GIS (medium)
+
+A flow-direction arrow on a map points from manhole A to manhole B. How does the crew use that for a cleaning setup?
+
+- **A.** Set up to push debris against the flow
+- **B.** Read it only to decide the paint color used on the covers of the two manholes
+- **C.** Ignore it, since arrows show pipe age
+- **D.** Set up to work with the flow, recovering debris downstream
+
+**Answer: D. Set up to work with the flow, recovering debris downstream**
+
+The arrow shows which way wastewater moves, so the crew positions its cleaning and recovery to carry loosened debris to the downstream manhole.
+
+### 270: Reading system maps and GIS (medium)
+
+A map shows a sewer easement crossing a back yard. What right does that easement give the agency?
+
+- **A.** Ownership of the house on the parcel
+- **B.** The right to bill the owner for all repairs
+- **C.** The right to enter the strip to access and maintain the line
+- **D.** The authority to reroute the public street that runs above the easement strip
+
+**Answer: C. The right to enter the strip to access and maintain the line**
+
+A recorded easement grants access to the described strip to maintain the sewer; it does not transfer ownership of the property or the structures on it.
+
+### 271: Reading system maps and GIS (medium)
+
+A manhole on the map carries two invert elevations and a rim elevation. What can the crew compute from these?
+
+- **A.** The age of the frame and cover
+- **B.** The slope between pipes and the drop through the structure
+- **C.** The number of vehicles that cross the street above the manhole each day
+- **D.** The chlorine residual in the line
+
+**Answer: B. The slope between pipes and the drop through the structure**
+
+Rim and invert elevations give depth and let the crew compute slope between manholes and any built-in drop, useful for planning cleaning and repairs.
+
+### 272: Reading system maps and GIS (medium)
+
+A GIS layer tags pipe diameters along a planned jetting route. Why pull that before the job?
+
+- **A.** To bring the right nozzle, hose, and pressure for each size
+- **B.** To replace testing the manhole atmosphere before the crew sets up to work
+- **C.** To set the overtime rate for night work
+- **D.** To decide the color the pipe is marked
+
+**Answer: A. To bring the right nozzle, hose, and pressure for each size**
+
+Knowing diameters in advance lets the crew match nozzle size, hose, and pressure to each segment rather than arriving unprepared for a change in pipe size.
+
+### 273: Reading system maps and GIS (medium)
+
+A cleanout symbol appears on the map near a lateral the crew must clear. Why note cleanout locations before arriving?
+
+- **A.** They show where a force main turns to gravity
+- **B.** They indicate the single deepest point along the whole length of the sewer segment
+- **C.** They mark the service-area boundary
+- **D.** They give an access point to insert cleaning tools
+
+**Answer: D. They give an access point to insert cleaning tools**
+
+A cleanout is an access point for rodding or jetting a lateral or main, so noting it from the map lets the crew plan where to insert tools and set up.
+
+### 274: Reading system maps and GIS (easy)
+
+A map's legend defines symbols for manholes, laterals, and force mains. Why read the legend before using an unfamiliar map?
+
+- **A.** The legend sets the pipe's slope
+- **B.** The legend lists the operators' pay
+- **C.** Symbols vary between agencies and can be misread without it
+- **D.** The legend determines the chlorine feed rate used at the downstream treatment plant
+
+**Answer: C. Symbols vary between agencies and can be misread without it**
+
+Map symbols and line types differ between map sets, so reading the legend first prevents the crew from misreading a feature and planning the wrong work.
+
+### 275: Reading system maps and GIS (medium)
+
+A GIS query highlights all segments cleaned more than three times this year. How does that view help the program?
+
+- **A.** It flags recurring problems that may need inspection or repair
+- **B.** It raises the resolution of the stored map
+- **C.** It chooses the paint color for the agency's next service-truck order
+- **D.** It sets the pump alternation at the stations
+
+**Answer: A. It flags recurring problems that may need inspection or repair**
+
+Filtering for repeat-maintenance segments surfaces lines with a likely structural or capacity problem, directing CCTV inspection and repair decisions.
+
+### 276: Construction plans, profiles and specifications (medium)
+
+On a plan-and-profile sheet, a crew needs the depth to a buried sewer before digging. Which view gives it and how?
+
+- **A.** The plan view, which shows only the overhead layout
+- **B.** The profile, which shows elevations and slope along the pipe
+- **C.** The legend, which lists symbols
+- **D.** The general notes, which state the project's governing standards and material requirements
+
+**Answer: B. The profile, which shows elevations and slope along the pipe**
+
+The profile is the side view showing pipe elevations and ground surface, so the crew reads depth and slope there, while the plan shows horizontal position.
+
+### 277: Construction plans, profiles and specifications (hard)
+
+A specification calls for Class B bedding under a new sewer. What does the bedding requirement control?
+
+- **A.** How the pipe is supported so it carries load without cracking
+- **B.** The brand stamped on the cover
+- **C.** The color the backfill is dyed
+- **D.** The route the CCTV crawler cable follows through the finished pipe during inspection
+
+**Answer: A. How the pipe is supported so it carries load without cracking**
+
+Bedding class sets the material and placement that cradle the pipe so loads spread evenly and the pipe does not settle, deflect, or crack in service.
+
+### 278: Construction plans, profiles and specifications (medium)
+
+A record drawing shows a lateral that the crew does not find where expected during a repair. How is the discrepancy handled?
+
+- **A.** Dig up and relocate the field pipe so it matches the original drawing exactly
+- **B.** Red-line the drawing to show the actual field condition
+- **C.** Bury the difference and leave the record alone
+- **D.** Halt the project permanently on the spot
+
+**Answer: B. Red-line the drawing to show the actual field condition**
+
+Differences between record and field are red-lined onto the drawing so the as-built reflects reality and future crews and designers work from facts.
+
+### 279: Construction plans, profiles and specifications (medium)
+
+A profile shows a proposed sewer passing beneath a water main. Why does the crossing detail matter to the installer?
+
+- **A.** It names the supplier that will provide the marking paint used on the project
+- **B.** It lists the resale value of the sewer pipe
+- **C.** It sets the required vertical separation to protect the water main
+- **D.** It fixes the operator's weekly schedule
+
+**Answer: C. It sets the required vertical separation to protect the water main**
+
+Sewer-water crossings require a specified separation, and sometimes casing, so that a sewer leak cannot contaminate the potable main above it.
+
+### 280: Construction plans, profiles and specifications (medium)
+
+A plan uses stationing such as 8+25 along the alignment. How does stationing help a crew locate a fitting?
+
+- **A.** It reads the internal pressure in the pipe
+- **B.** It sets the voltage supplied to the lift-station pump motor downstream
+- **C.** It identifies the pipe's manufacturer
+- **D.** It pinpoints a position measured in feet along the pipe route
+
+**Answer: D. It pinpoints a position measured in feet along the pipe route**
+
+Stationing marks distance along the alignment, so a crew can tie a fitting or defect to a precise point measured in feet from a known reference.
+
+### 281: Construction plans, profiles and specifications (medium)
+
+A detail sheet enlarges a manhole base and connection. Why does the installer follow the detail rather than estimate?
+
+- **A.** It assigns the color code painted on the finished manhole lid after construction
+- **B.** It fixes the accepted dimensions and materials for the structure
+- **C.** It records the names of the site inspectors
+- **D.** It sets the resale price of removed pipe
+
+**Answer: B. It fixes the accepted dimensions and materials for the structure**
+
+A detail defines the agency's accepted dimensions and materials, so following it ensures the built structure meets the standard rather than a field guess.
+
+### 282: Construction plans, profiles and specifications (medium)
+
+Specs require backfill compacted in lifts of a stated thickness. Why is the lift thickness specified?
+
+- **A.** Thin lifts compact fully and resist later settlement
+- **B.** Lifts make the pipe flow at a higher velocity
+- **C.** Lifts set the spill reporting category
+- **D.** Placing backfill in lifts is the step that raises the chlorine residual carried in the pipe
+
+**Answer: A. Thin lifts compact fully and resist later settlement**
+
+Limiting lift thickness lets each layer be densified completely, preventing the voids that cause trench and pavement settlement under later traffic.
+
+### 283: Construction plans, profiles and specifications (medium)
+
+A crew compares an as-built to field GPS coordinates before excavating. What does this confirm?
+
+- **A.** The paint color for the manhole lid
+- **B.** The chlorine residual carried in the line on the day of the work
+- **C.** Where the pipe actually lies, so the dig is placed correctly
+- **D.** The pump alternation cycle at the station
+
+**Answer: C. Where the pipe actually lies, so the dig is placed correctly**
+
+Checking the as-built against field coordinates verifies the true pipe location so the excavation is placed accurately and clear of the pipe and other lines.
+
+### 284: Construction plans, profiles and specifications (medium)
+
+A plan note requires a mandrel pull on new flexible pipe. What does that acceptance test confirm?
+
+- **A.** That the finished pipe was laid to the steeper of the two allowable slopes
+- **B.** That the pipe is the specified color
+- **C.** That the crew worked the scheduled hours
+- **D.** That the installed pipe is round within the deflection limit
+
+**Answer: D. That the installed pipe is round within the deflection limit**
+
+A mandrel pull checks that flexible pipe has not deflected past the allowed limit after backfill, confirming it was installed and compacted correctly.
+
+### 285: Construction plans, profiles and specifications (easy)
+
+General notes on a plan set state the governing standards and materials. Why does a crew read them before starting work?
+
+- **A.** They list the addresses of nearby residents
+- **B.** They set the plant's chlorine feed schedule
+- **C.** They define the rules the whole project must be built to
+- **D.** They record the diesel fuel the service truck burned on the previous job
+
+**Answer: C. They define the rules the whole project must be built to**
+
+General notes lay out the governing standards, materials, and requirements for the entire project, so crews read them to work to the correct rules.
+
+### 286: Construction plans, profiles and specifications (hard)
+
+A profile's hydraulic grade line rises above the pipe crown at one point. What does that tell the operator about that reach?
+
+- **A.** The pipe is surcharged and under pressure there
+- **B.** The map was printed at the wrong scale
+- **C.** The reach has run dry everywhere along its length during the design storm condition
+- **D.** The pipe is empty at that spot
+
+**Answer: A. The pipe is surcharged and under pressure there**
+
+When the hydraulic grade line sits above the crown, the pipe is flowing full and under pressure there rather than as an open-channel gravity flow.
+
+### 287: Construction plans, profiles and specifications (medium)
+
+A spec sets a maximum allowable deflection for flexible pipe. Why is deflection capped on new installations?
+
+- **A.** It changes the color of the backfill
+- **B.** Excess deflection can crack the pipe or open its joints
+- **C.** Capping deflection is the step that resets the spill reporting category for the agency
+- **D.** It makes the flow run uphill in the pipe
+
+**Answer: B. Excess deflection can crack the pipe or open its joints**
+
+Flexible pipe may deflect slightly, but beyond the cap it can crack, buckle a liner, or open joints and leak, so the limit protects the installation.
+
+### 288: Safety policy, hazard control and lockout/tagout (medium)
+
+A pump is to be pulled for impeller service while its control is in auto. What must be done to its energy before the crew's hands go in?
+
+- **A.** Switch the control selector from the lead to the lag position and then start the work
+- **B.** Tape a note to the panel and begin work
+- **C.** Leave it in auto so it can be bump-tested
+- **D.** Lock out and tag out the disconnect to isolate the pump
+
+**Answer: D. Lock out and tag out the disconnect to isolate the pump**
+
+Lockout/tagout isolates and secures the energy so the pump cannot start while a worker services the impeller, which a note or a selector change does not ensure.
+
+### 289: Safety policy, hazard control and lockout/tagout (hard)
+
+A worker applied a lock to a panel and left for the day without removing it. Who may remove that lock and under what rule?
+
+- **A.** Any crew member who needs the machine
+- **B.** The absent worker under the procedure, or by a documented controlled removal
+- **C.** The equipment vendor giving directions to the crew by telephone from out of state
+- **D.** The newest apprentice on shift
+
+**Answer: B. The absent worker under the procedure, or by a documented controlled removal**
+
+A lock is normally removed by the person who applied it; if they are unavailable, the written procedure allows a controlled removal only after verifying no one is exposed.
+
+### 290: Safety policy, hazard control and lockout/tagout (hard)
+
+A supervisor sees a worker about to enter an unprotected 6-ft trench. What is the correct immediate action?
+
+- **A.** Note it for the annual safety review
+- **B.** Ask the worker to climb back out quickly and simply work faster next time around
+- **C.** Allow it because the task will be quick
+- **D.** Stop the entry and install protection before anyone goes in
+
+**Answer: D. Stop the entry and install protection before anyone goes in**
+
+An unprotected trench of that depth is an imminent hazard, so the competent person stops the work and shoring or a shield is set before entry.
+
+### 291: Safety policy, hazard control and lockout/tagout (medium)
+
+Why is a pre-job hazard assessment done even for a familiar cleaning task?
+
+- **A.** Traffic, atmosphere, and cave-in risks still vary by site and day
+- **B.** It picks which radio station plays in the cab of the service truck during the shift
+- **C.** It records the hourly pay for the crew
+- **D.** It fixes the pump's discharge pressure
+
+**Answer: A. Traffic, atmosphere, and cave-in risks still vary by site and day**
+
+Conditions such as traffic, weather, atmosphere, and soil change by site and day, so a quick hazard assessment sets the right controls before each job.
+
+### 292: Safety policy, hazard control and lockout/tagout (medium)
+
+A worker finds a hazard on private property while servicing an easement line. What should they do about it?
+
+- **A.** Ignore it because it is not agency property
+- **B.** Tear out the owner's fence so the crew can reach the easement line more quickly
+- **C.** Control it and report it under the agency procedure
+- **D.** Leave the job site for the rest of the day
+
+**Answer: C. Control it and report it under the agency procedure**
+
+Hazards encountered while working an easement are controlled and reported under the agency's procedure so the crew and the public stay protected.
+
+### 293: Safety policy, hazard control and lockout/tagout (medium)
+
+A tool slips during a repair and narrowly misses a worker's hand. Why is this near-miss reported?
+
+- **A.** Reporting raises the resale value of the tool
+- **B.** Reporting the near-miss is what changes the finished slope of the repaired pipe
+- **C.** A report takes the place of fixing the tool
+- **D.** It flags a hazard to correct before it causes a real injury
+
+**Answer: D. It flags a hazard to correct before it causes a real injury**
+
+A near-miss reveals a hazard that nearly caused harm, so reporting it lets the crew fix the condition before the next time ends in an actual injury.
+
+### 294: Safety policy, hazard control and lockout/tagout (easy)
+
+Why does a collection crew hold a tailgate safety meeting before starting the day's tasks?
+
+- **A.** To set the chlorine dose that will be fed at the downstream treatment plant that day
+- **B.** To collect everyone's timesheets
+- **C.** To review the specific hazards and safe methods for that work
+- **D.** To decide the lunch order
+
+**Answer: C. To review the specific hazards and safe methods for that work**
+
+A short tailgate meeting walks through the day's particular hazards and safe procedures so the crew starts aware and prepared rather than improvising on site.
+
+### 295: Confined space entry (medium)
+
+A crew prepares to enter a manhole; the first duty is to decide its classification. Why is a sewer manhole treated as a permit-required confined space?
+
+- **A.** It has limited entry and can hold a hazardous atmosphere
+- **B.** It has wide doors and steady fresh air
+- **C.** It carries a posted street name and a seated cover
+- **D.** It has a fire hydrant standing somewhere nearby on the same block as the manhole
+
+**Answer: A. It has limited entry and can hold a hazardous atmosphere**
+
+A permit-required confined space has restricted entry and the potential for a hazardous atmosphere or other serious hazard, which describes a sewer manhole.
+
+### 296: Confined space entry (hard)
+
+Before a manhole entry the atmosphere is tested in a set order. Which order is correct and why?
+
+- **A.** Any order will do, as long as at least one single reading is taken somewhere in the space
+- **B.** Oxygen, then flammable gas, then toxics, since the other sensors need oxygen
+- **C.** Toxics, then oxygen, then flammables
+- **D.** Flammables, then toxics, then oxygen
+
+**Answer: B. Oxygen, then flammable gas, then toxics, since the other sensors need oxygen**
+
+Oxygen is read first because combustible and toxic sensors need adequate oxygen to read correctly, then flammable gas, then toxics such as hydrogen sulfide.
+
+### 297: Confined space entry (hard)
+
+An entrant is working in a manhole when the attendant's meter alarms for high hydrogen sulfide. What is the correct response?
+
+- **A.** Evacuate the entrant and stop entry until it tests safe again
+- **B.** Reach over to silence the alarm and let the entrant keep on working below
+- **C.** Have the entrant hold a breath and finish the task
+- **D.** Send a second worker down to help lift tools out
+
+**Answer: A. Evacuate the entrant and stop entry until it tests safe again**
+
+An alarm means the atmosphere is unsafe, so the entrant leaves and entry stops until ventilation and retesting show the space is within safe limits again.
+
+### 298: Confined space entry (medium)
+
+What is the attendant's primary duty while an entrant is inside the manhole?
+
+- **A.** Enter the space to help carry tools
+- **B.** Monitor the entrant and conditions and order evacuation if needed
+- **C.** Drive the truck to the next job site
+- **D.** Complete the crew's weekly payroll paperwork back at the field office during the entry
+
+**Answer: B. Monitor the entrant and conditions and order evacuation if needed**
+
+The attendant stays outside, watches the entrant and the conditions, keeps communication, and orders evacuation or summons rescue if anything goes wrong.
+
+### 299: Confined space entry (medium)
+
+Continuous forced-air ventilation runs throughout a manhole entry. What is it meant to do?
+
+- **A.** Recharge the battery in the crew's handheld gas-detection meter during the work
+- **B.** Speed up the flow through the sewer
+- **C.** Keep the atmosphere within safe limits for the whole entry
+- **D.** Dry the interior pipe walls for inspection
+
+**Answer: C. Keep the atmosphere within safe limits for the whole entry**
+
+Mechanical ventilation supplies fresh air and dilutes hazardous gas for the duration of the entry, so conditions stay safe rather than only at the start.
+
+### 300: Confined space entry (medium)
+
+A gas meter is overdue for its bump test but the crew is in a hurry. Why not skip it this once?
+
+- **A.** The bump test sets the pipe's slope
+- **B.** The bump test changes the measured depth of the manhole structure being entered
+- **C.** Skipping it raises the pump's discharge head
+- **D.** An unverified meter may read safe when the space is not
+
+**Answer: D. An unverified meter may read safe when the space is not**
+
+A meter that has not passed a bump test may fail to warn of a real hazard, so verifying it is a life-safety step that is not skipped before an entry.
+
+### 301: Confined space entry (medium)
+
+A non-entry retrieval system with a tripod and winch is rigged at a deep manhole. What does it make possible?
+
+- **A.** Lowering heavier tools into the space faster
+- **B.** Running the inspection camera from the surface without ever opening the cover at all
+- **C.** Skipping the atmospheric testing step
+- **D.** Pulling the entrant out from the surface without a rescuer entering
+
+**Answer: D. Pulling the entrant out from the surface without a rescuer entering**
+
+A retrieval harness, tripod, and winch let the attendant hoist the entrant out from above, so a would-be rescuer need not enter the hazardous space.
+
+### 302: Confined space entry (medium)
+
+What is completed and posted before each permit-required manhole entry?
+
+- **A.** A customer satisfaction survey for the block
+- **B.** A purchase order covering the next batch of utility-marking paint for the agency
+- **C.** An entry permit listing hazards, test results, and controls
+- **D.** The truck's current registration card
+
+**Answer: C. An entry permit listing hazards, test results, and controls**
+
+The entry permit documents the hazards, atmospheric readings, ventilation, and rescue plan and is filled out and posted before anyone enters the space.
+
+### 303: Confined space entry (hard)
+
+Why can a manhole that tested safe become unsafe partway through the entry?
+
+- **A.** Disturbing sludge or a flow surge can release trapped gas
+- **B.** The posted permit vents the gas on a timer
+- **C.** The changing daylight overhead shifts the gas concentration down inside the manhole
+- **D.** Testing the air uses up the oxygen in the space
+
+**Answer: A. Disturbing sludge or a flow surge can release trapped gas**
+
+Stirring settled solids or a surge of upstream flow can release sulfide or displace oxygen, so monitoring is continuous rather than a single pre-entry check.
+
+### 304: Underground Service Alert (USA 811) (medium)
+
+A crew plans to excavate for a repair in three days. When must they notify the one-call center?
+
+- **A.** After a buried line has already been struck in the field
+- **B.** In advance, giving the required working-day notice before digging
+- **C.** Only on a weekend when traffic over the dig site is at its lightest point of the week
+- **D.** Only if the dig will exceed ten feet deep
+
+**Answer: B. In advance, giving the required working-day notice before digging**
+
+The one-call center is notified the required working days before excavation so each utility owner can mark its buried lines before the crew digs.
+
+### 305: Underground Service Alert (USA 811) (medium)
+
+After a locate, the crew sees yellow paint marks crossing the dig area. What utility do yellow marks indicate?
+
+- **A.** Gas, oil, or other hazardous pressurized lines
+- **B.** Sewer and storm drain lines running under the planned excavation area
+- **C.** Electric power and lighting
+- **D.** Potable water
+
+**Answer: A. Gas, oil, or other hazardous pressurized lines**
+
+In the uniform color code, yellow marks gas, oil, steam, or other pressurized hazardous lines, so the crew hand-digs carefully near those marks.
+
+### 306: Underground Service Alert (USA 811) (hard)
+
+While digging, a crew finds a pipe that no utility marked. What is the correct action?
+
+- **A.** Assume the unmarked pipe is abandoned and continue digging straight past it with the machine
+- **B.** Cut through it to stay on schedule
+- **C.** Cover it back over and keep moving
+- **D.** Stop, protect it, and have it identified before digging on
+
+**Answer: D. Stop, protect it, and have it identified before digging on**
+
+An unmarked line is treated as live, so the crew stops, protects it, and gets it identified before resuming to avoid a dangerous and costly strike.
+
+### 307: Underground Service Alert (USA 811) (easy)
+
+Why is the one-call locate required by law rather than left to the crew's judgment?
+
+- **A.** Calling it in is the step that changes the printed scale on the agency's system map sheet
+- **B.** It affects only the agency's monthly water bill
+- **C.** Striking a gas or electric line can kill workers and bring liability
+- **D.** It sets the station's pump alternation cycle
+
+**Answer: C. Striking a gas or electric line can kill workers and bring liability**
+
+Hitting an unmarked energized or gas line can be fatal and creates legal liability, so the one-call locate is a legal requirement before any excavation.
+
+### 308: Underground Service Alert (USA 811) (medium)
+
+A locate response is incomplete when the crew is ready to dig. What should they do?
+
+- **A.** Treat no response as a clear area
+- **B.** Hold off excavating until all responses are in
+- **C.** Dig the marked portion and finish the rest later
+- **D.** Begin machine excavation anywhere the first utility has already placed its marks on the ground
+
+**Answer: B. Hold off excavating until all responses are in**
+
+Digging is held until every utility has responded, because an incomplete locate leaves unmarked lines that could be struck during excavation.
+
+### 309: Traffic control and MUTCD (medium)
+
+A crew sets up a lane closure on a 40 mph street. What governs the spacing of cones, the taper, and the advance signs?
+
+- **A.** The pump curve at the nearest lift station
+- **B.** The bedding class listed in the specification for the pipe being repaired
+- **C.** The MUTCD and the agency's traffic-control standards
+- **D.** The spill-reporting form carried in the truck
+
+**Answer: C. The MUTCD and the agency's traffic-control standards**
+
+Temporary traffic control follows the MUTCD and agency standards, which set advance warning distance, taper length, and device spacing for the posted speed.
+
+### 310: Traffic control and MUTCD (medium)
+
+Why is an advance warning area placed well ahead of a work zone?
+
+- **A.** So drivers can slow and merge before reaching the crew
+- **B.** So the gas meter can be tested before an entry
+- **C.** So the crew's tools can be stored there for the day
+- **D.** So the marking stakes showing the surveyed sewer invert can be set out there
+
+**Answer: A. So drivers can slow and merge before reaching the crew**
+
+The advance warning area gives drivers time to understand the closure and slow or change lanes before they reach the workers, reducing crash risk.
+
+### 311: Traffic control and MUTCD (easy)
+
+A flagger controls alternating one-way traffic past a work zone. What equipment is required for the role?
+
+- **A.** A clipboard and a cup of coffee
+- **B.** High-visibility clothing and a stop/slow paddle
+- **C.** A grout pump and a loaded hopper of sealing material for the next manhole on the route
+- **D.** A locating sonde and a camera
+
+**Answer: B. High-visibility clothing and a stop/slow paddle**
+
+A flagger wears high-visibility clothing and uses a stop/slow paddle so drivers can see them and follow clear signals safely through the work zone.
+
+### 312: Traffic control and MUTCD (medium)
+
+Why are channelizing devices spaced evenly along a taper rather than bunched at the lane edge?
+
+- **A.** To mark the slope of the repaired pipe
+- **B.** To signal to the rest of the crew the exact minute the scheduled lunch break begins
+- **C.** To use up the spare cones carried on the truck
+- **D.** To guide drivers gradually and smoothly out of the closed lane
+
+**Answer: D. To guide drivers gradually and smoothly out of the closed lane**
+
+An even taper leads traffic smoothly away from the work space, where a cluster of devices would not give drivers a clear path around the closure.
+
+### 313: Traffic control and MUTCD (medium)
+
+A lane closure is set up at night for an emergency repair. Which measure grows more important after dark?
+
+- **A.** A louder nozzle fitted to the jetting truck
+- **B.** Reflective and lighted devices and adequate work-zone lighting
+- **C.** A larger printed scale on the face of the agency's paper collection-system map
+- **D.** Brightly dyed bedding placed in the trench
+
+**Answer: B. Reflective and lighted devices and adequate work-zone lighting**
+
+After dark, reflective and illuminated devices and good work-zone lighting make the setup and the crew visible to drivers, which cuts the risk of a crash.
+
+### 314: Traffic control and MUTCD (medium)
+
+Where should workers on foot position themselves relative to live traffic in a work zone?
+
+- **A.** Standing on the painted line dividing the lanes
+- **B.** Out in the open lane to watch for cars
+- **C.** Within the protected space, clear of the open lane
+- **D.** On the far sidewalk across the street from the work so they stay well out of the way
+
+**Answer: C. Within the protected space, clear of the open lane**
+
+Workers stay inside the protected space, using the buffer and devices to separate them from passing vehicles rather than standing in or beside the live lane.
+
+### 315: Traffic control and MUTCD (medium)
+
+Why is a buffer space left between the end of the taper and the first worker in a lane closure?
+
+- **A.** It gives an errant vehicle room to slow before reaching the crew
+- **B.** It stores the crew's spare cones for the day
+- **C.** It marks the slope of the repaired pipe
+- **D.** It is where the flagger parks the agency truck during the lane closure for the whole shift
+
+**Answer: A. It gives an errant vehicle room to slow before reaching the crew**
+
+A longitudinal buffer absorbs an errant vehicle's stopping distance, so a stray car is less likely to reach the workers in the closed lane.
+
+### 316: Trenching, hazmat and first aid (medium)
+
+At what trench depth does a protective system generally become required, and what is the exception?
+
+- **A.** Twenty feet, regardless of the soil type
+- **B.** Only once standing water has begun to collect in the bottom of the excavation itself
+- **C.** Two feet in any kind of soil
+- **D.** Five feet, unless the excavation is cut in stable rock
+
+**Answer: D. Five feet, unless the excavation is cut in stable rock**
+
+Protective systems are generally required at five feet or deeper, except in stable rock, and may be needed shallower where a competent person finds a hazard.
+
+### 317: Trenching, hazmat and first aid (medium)
+
+Who classifies the soil and selects sloping, shoring, or shielding for a repair trench?
+
+- **A.** The nearest resident standing at the curb
+- **B.** The newest apprentice on the crew
+- **C.** A dispatcher giving directions to the field crew by radio from the office miles away
+- **D.** A competent person trained to identify and correct hazards
+
+**Answer: D. A competent person trained to identify and correct hazards**
+
+A competent person, trained and authorized, classifies the soil and chooses the protective system, and has the authority to stop work to correct a hazard.
+
+### 318: Trenching, hazmat and first aid (medium)
+
+A Safety Data Sheet is reviewed before a crew handles an odor-control chemical. What does the SDS provide?
+
+- **A.** The printed scale found in the corner of the agency's collection-system map sheet
+- **B.** The type of fuel the service truck burns
+- **C.** The hazards, required PPE, handling, and first-aid guidance
+- **D.** The resale price of the chemical
+
+**Answer: C. The hazards, required PPE, handling, and first-aid guidance**
+
+An SDS lists a product's hazards, the PPE needed, safe handling and storage, and first-aid steps, so the crew knows how to use it and respond to exposure.
+
+### 319: Trenching, hazmat and first aid (medium)
+
+Why are collection-system workers trained on bloodborne pathogens?
+
+- **A.** The topic applies only to the agency's office administrative staff, not field crews
+- **B.** Raw wastewater can carry infectious organisms
+- **C.** Pathogens raise the flow velocity in the pipe
+- **D.** The training fixes the sewer's slope
+
+**Answer: B. Raw wastewater can carry infectious organisms**
+
+Wastewater can hold infectious agents, so training covers exposure control, PPE, hygiene, and response to contact in order to protect the field crews.
+
+### 320: Trenching, hazmat and first aid (medium)
+
+A crew works a long, hot afternoon in full PPE. Which heat-illness prevention step applies?
+
+- **A.** Provide water, rest, and shade and watch for early symptoms
+- **B.** Remove the PPE to cool down quickly
+- **C.** Skip the water breaks to finish sooner
+- **D.** Push the crew to a much faster pace so the job finishes before the afternoon heat peaks
+
+**Answer: A. Provide water, rest, and shade and watch for early symptoms**
+
+Heat-illness prevention calls for water, rest, shade, and watching for early signs so a worker does not progress toward heat exhaustion or heat stroke.
+
+### 321: Trenching, hazmat and first aid (medium)
+
+A worker gets wastewater splashed into an eye during a repair. What is the immediate first-aid step?
+
+- **A.** Wait to see whether the irritation passes
+- **B.** Finish the current pipe-coupling task before taking any time to rinse out the eye
+- **C.** Rub the eye with a gloved hand
+- **D.** Flush the eye with clean water right away
+
+**Answer: D. Flush the eye with clean water right away**
+
+Prompt flushing with clean water dilutes and removes the contaminant, and medical evaluation follows depending on the exposure and any symptoms.
+
+### 322: Trenching, hazmat and first aid (medium)
+
+Why is heat stress a greater risk for a crew working inside a plastic-lined trench on a sunny day?
+
+- **A.** The trench walls give off chlorine gas
+- **B.** The trench depth sets the chlorine dose fed at the downstream treatment plant that day
+- **C.** Reflected heat and limited air movement raise body heat fast
+- **D.** The plastic lining lowers the oxygen level
+
+**Answer: C. Reflected heat and limited air movement raise body heat fast**
+
+A lined, shielded trench traps heat and limits air movement, so workers heat up quickly and need water, rest, shade, and monitoring to prevent heat illness.
+
+### 323: Environmental regulations, WDR and SSMP (medium)
+
+California's statewide requirements for sanitary sewer systems are aimed mainly at what outcome?
+
+- **A.** Reducing sanitary sewer overflows and requiring consistent reporting
+- **B.** Setting chlorine limits for drinking water
+- **C.** Approving building permits for housing tracts
+- **D.** Licensing the companies that build and sell the pumps used by public collection agencies
+
+**Answer: A. Reducing sanitary sewer overflows and requiring consistent reporting**
+
+The statewide order for sanitary sewer systems is designed to prevent and reduce overflows and to require standard reporting and management of the system.
+
+### 324: Environmental regulations, WDR and SSMP (medium)
+
+An inspector finds a roof downspout and a sump pump both piped into a sanitary lateral. How is this classified and what follows?
+
+- **A.** A required backflow-prevention device fitted onto the building's private sewer lateral
+- **B.** An illicit connection adding inflow, marked for removal
+- **C.** A normal part of the sanitary design
+- **D.** A permitted connection the agency wants to keep
+
+**Answer: B. An illicit connection adding inflow, marked for removal**
+
+Stormwater sources tied to the sanitary sewer are illicit connections that add inflow and use capacity, so they are documented and scheduled for removal.
+
+### 325: Environmental regulations, WDR and SSMP (medium)
+
+Why does excess inflow and infiltration work against the spill-prevention goals of the statewide order?
+
+- **A.** It improves treatment downstream
+- **B.** It is a condition the statewide general order specifically encourages agencies to allow
+- **C.** It lowers the station's pumping cost
+- **D.** It fills capacity meant for wastewater and raises wet-weather overflow risk
+
+**Answer: D. It fills capacity meant for wastewater and raises wet-weather overflow risk**
+
+Clear water entering the sewer uses capacity intended for wastewater and can trigger overflows during storms, directly opposing the spill-reduction goal.
+
+### 326: Environmental regulations, WDR and SSMP (medium)
+
+Which routine activity most directly supports the overflow-prevention aim of a Sewer System Management Plan?
+
+- **A.** Scheduled cleaning and root and grease control on problem lines
+- **B.** Printing an extra run of business cards for the agency's administrative staff
+- **C.** Repainting the outside of the agency office
+- **D.** Buying new chairs for the break room
+
+**Answer: A. Scheduled cleaning and root and grease control on problem lines**
+
+Routine cleaning and root and grease control on trouble-prone lines prevent the blockages behind most overflows, directly serving the plan's aim.
+
+### 327: Records, reports and documentation (hard)
+
+A line has been cleaned four times this year and blocks again. What does its maintenance history point the supervisor toward?
+
+- **A.** Setting a new cover level with the road grade
+- **B.** Leaving the segment as sound and needing no further attention from any crew
+- **C.** Scheduling CCTV to find a structural or capacity cause
+- **D.** Cleaning the line less often from now on
+
+**Answer: C. Scheduling CCTV to find a structural or capacity cause**
+
+A record of repeat blockages flags a likely structural or capacity defect, so the next step is inspection to decide on repair rather than endless cleaning.
+
+### 328: Records, reports and documentation (medium)
+
+What belongs in the closeout of a work order for a completed cleaning job?
+
+- **A.** The full purchase price the agency originally paid for the combination truck that was used
+- **B.** The segment, the method used, findings, and time spent
+- **C.** The home address of the operator on the crew
+- **D.** The personal phone number of the city mayor
+
+**Answer: B. The segment, the method used, findings, and time spent**
+
+Closing a work order records the segment cleaned, the method, any defects found, and the labor and equipment time, which builds the asset history.
+
+### 329: Records, reports and documentation (medium)
+
+Why does the crew log the footage distance and clock position of each CCTV defect in the record?
+
+- **A.** So the stored video file takes up less space
+- **B.** So a repair crew can relocate and orient to the defect later
+- **C.** So the pipe's slope can be recalculated
+- **D.** So the agency knows which color to repaint the lids of the manholes along the route
+
+**Answer: B. So a repair crew can relocate and orient to the defect later**
+
+Recording distance from the manhole and the clock position lets a later crew find the defect and know where on the pipe wall it sits for the repair.
+
+### 330: Records, reports and documentation (medium)
+
+A supervisor must report the agency's annual overflow performance. Which records support that report?
+
+- **A.** The purchase orders placed for routine office supplies over the course of the year
+- **B.** The truck-wash schedule kept by the yard
+- **C.** Logged spill events with volumes, causes, and responses
+- **D.** The crew's collected lunch receipts for the year
+
+**Answer: C. Logged spill events with volumes, causes, and responses**
+
+Reporting overflow performance draws on the logged spill records, including dates, volumes, causes, and corrective actions, as the rules require.
+
+### 331: Records, reports and documentation (easy)
+
+Why are easement and as-built records kept current and easy to retrieve?
+
+- **A.** They set the electric rate charged for the pumps
+- **B.** They are the records that control the running speed of the lift-station pump motor
+- **C.** They are needed by newly hired staff alone
+- **D.** Crews rely on them to locate and reach lines quickly
+
+**Answer: D. Crews rely on them to locate and reach lines quickly**
+
+Accurate easement and as-built records let crews find access rights and pipe locations fast, which matters in both routine work and emergencies.
+
+### 332: Records, reports and documentation (medium)
+
+Condition grades from CCTV are stored in the asset system. What is the main use of that stored data?
+
+- **A.** Prioritizing repairs and planning capital work
+- **B.** Picking the flagger's weekly work schedule
+- **C.** Deciding the paint color for the agency's next new service-truck purchase order
+- **D.** Setting the thermostat in the agency office
+
+**Answer: A. Prioritizing repairs and planning capital work**
+
+Stored, graded condition data lets the agency rank defects, plan rehabilitation, and build its capital program from the pipe's actual recorded condition.
+
+### 333: Records, reports and documentation (medium)
+
+A crew finishes a repair and the supervisor asks for photos and measurements for the file. Why document a completed repair this way?
+
+- **A.** It sets the station's pump alternation cycle
+- **B.** It records what was done for future reference and reporting
+- **C.** It changes the chlorine residual measured in the repaired line on the day of the work
+- **D.** It raises the resale value of the repaired pipe
+
+**Answer: B. It records what was done for future reference and reporting**
+
+Photos and measurements of a finished repair document the work for the asset record, future crews, warranty, and any required reporting on the segment.
+
+### 334: Records, reports and documentation (medium)
+
+Why does an accurate records system matter when planning next year's cleaning schedule?
+
+- **A.** Records set the plant's chlorine dose
+- **B.** Records are kept strictly for the use of the agency's billing office and no one else
+- **C.** Histories show which lines foul fastest and need priority
+- **D.** Records replace the system map sheet
+
+**Answer: C. Histories show which lines foul fastest and need priority**
+
+Maintenance histories reveal which segments block most often, so the schedule can put crews on the trouble-prone lines before they overflow.
+
+### 335: Customer service and public communication (medium)
+
+A resident calls to report sewage backing up into their home. What is the professional first step for the responder?
+
+- **A.** Gather the address and details and dispatch a crew to check the main
+- **B.** Hang up on the caller and set the matter aside to be handled sometime the following week
+- **C.** Promise a cash refund over the phone at once
+- **D.** Tell the resident the agency bears no blame
+
+**Answer: A. Gather the address and details and dispatch a crew to check the main**
+
+The responder collects the address and symptoms and sends a crew to determine whether the main or the private lateral is at fault, acting promptly.
+
+### 336: Customer service and public communication (medium)
+
+Before planned maintenance that may briefly interrupt service, what is good practice toward affected residents?
+
+- **A.** Wait until the work is finished to tell them
+- **B.** Bill them a fee for the advance notice itself
+- **C.** Ask all the affected residents to leave town for the full duration of the planned maintenance work
+- **D.** Notify them ahead of the work and its expected impacts
+
+**Answer: D. Notify them ahead of the work and its expected impacts**
+
+Advance notice of planned work and its impacts lets residents prepare and heads off complaints, reflecting sound public-communication practice.
+
+### 337: Customer service and public communication (medium)
+
+An upset caller complains about a persistent odor near their home. How should the worker handle the call?
+
+- **A.** Argue that the odor the caller reports is impossible
+- **B.** Listen, log the complaint, and explain the next steps
+- **C.** Transfer the call from desk to desk until they give up
+- **D.** Flatly deny that the agency owns or maintains any sewers anywhere in that neighborhood
+
+**Answer: B. Listen, log the complaint, and explain the next steps**
+
+Handling complaints tactfully means listening, recording the details, and explaining the response, which keeps public trust even with an angry caller.
+
+### 338: Customer service and public communication (medium)
+
+Why is every sewer complaint from the public logged and tracked over time?
+
+- **A.** Patterns across complaints can reveal a developing system problem
+- **B.** The complaint log is maintained strictly for the use of the agency billing office
+- **C.** Logged complaints change the slope of the pipe
+- **D.** The logs set the lift stations' pump alternation cycle
+
+**Answer: A. Patterns across complaints can reveal a developing system problem**
+
+Tracking complaints can reveal clusters, such as repeated backups or odors in one area, that point to a line needing inspection or repair.
+
+### 339: Customer service and public communication (easy)
+
+A passerby asks a field crew what they are doing at an open manhole. What is the appropriate response?
+
+- **A.** Tell the person to phone the governor's office
+- **B.** Invite the curious passerby to climb down into the open manhole for a closer look at the work
+- **C.** Briefly explain the work and keep the person back from it
+- **D.** Ignore the person and keep working in silence
+
+**Answer: C. Briefly explain the work and keep the person back from it**
+
+A brief, courteous explanation keeps good public relations, and keeping the person clear of the work zone protects their safety and the crew's.
+
+### 340: Customer service and public communication (medium)
+
+A service call turns out to be a blockage in the owner's private lateral. What should the crew explain?
+
+- **A.** That the agency will repair the private lateral at no cost
+- **B.** That the downstream treatment plant staff are the ones to blame for the backup at the house
+- **C.** That the owner should expect to hear little more about it
+- **D.** That the private lateral is the owner's responsibility and a plumber is needed
+
+**Answer: D. That the private lateral is the owner's responsibility and a plumber is needed**
+
+Clearly explaining that the lateral past the cleanout is the owner's responsibility, and that a plumber is needed, is accurate and helpful service.
+
+### 341: Customer service and public communication (medium)
+
+A reporter arrives at a spill site and asks the field crew questions. What is the correct crew response?
+
+- **A.** Tell the reporter there is no spill at all
+- **B.** Give the reporter a detailed on-the-spot technical briefing
+- **C.** Refer the reporter to the designated agency spokesperson
+- **D.** Order the reporter to leave the public street where the spill response is underway immediately
+
+**Answer: C. Refer the reporter to the designated agency spokesperson**
+
+Field crews refer media to the agency's designated spokesperson so that public information is accurate and consistent rather than improvised at the scene.
+
+### 342: Customer service and public communication (medium)
+
+Why does prompt, courteous handling of a stoppage complaint matter beyond fixing the pipe?
+
+- **A.** It maintains public trust and cooperation with the agency
+- **B.** It decides the brand of paint used on the covers of the manholes along the street
+- **C.** It sets the pipe's installed slope
+- **D.** It raises the resale value of the service truck
+
+**Answer: A. It maintains public trust and cooperation with the agency**
+
+Good complaint handling builds public trust and cooperation, which helps the agency gain access, report accurately, and keep community support.
+
+### 343: Training, planning and supervision (medium)
+
+A supervisor assigns a two-person crew to a confined-space cleaning task. What must the assignment account for first?
+
+- **A.** The brand of paint most recently applied to the covers of the manholes on the route
+- **B.** The crew's preferred lunch hour that day
+- **C.** The resale value of the equipment used
+- **D.** Trained entrant, attendant, and the required rescue arrangement
+
+**Answer: D. Trained entrant, attendant, and the required rescue arrangement**
+
+A confined-space job needs a trained entrant and attendant and a rescue plan, so the supervisor confirms roles and coverage before assigning the task.
+
+### 344: Training, planning and supervision (medium)
+
+Why does a supervisor verify that a work order has the correct location and scope before the crew leaves?
+
+- **A.** Verification sets the pump alternation cycle
+- **B.** Wrong information sends the crew to the wrong site or task
+- **C.** Checking the work order changes the chlorine dose fed at the downstream plant that day
+- **D.** The work order fixes the pipe's slope
+
+**Answer: B. Wrong information sends the crew to the wrong site or task**
+
+Confirming the work-order location, segment, and scope keeps the crew from arriving unprepared or at the wrong place, wasting a trip and delaying the work.
+
+### 345: Training, planning and supervision (medium)
+
+A crew will tackle an unfamiliar trenchless repair method. What is the supervisor's training responsibility?
+
+- **A.** Ensure the crew is trained on the method and its hazards before starting
+- **B.** Let the crew learn it by trial during the live job
+- **C.** Assign it to the least experienced worker alone
+- **D.** Hand the crew the manufacturer's sales brochure and expect them to work it out on site
+
+**Answer: A. Ensure the crew is trained on the method and its hazards before starting**
+
+Supervisors ensure crews are trained on a new method and its hazards before the work, so the job is done safely and correctly rather than by guesswork.
+
+### 346: Training, planning and supervision (medium)
+
+Why does a supervisor plan materials and equipment before dispatching a repair crew?
+
+- **A.** So the crew's pay rate is set for the day
+- **B.** So the crew arrives with what the job needs and avoids return trips
+- **C.** So the agency knows which radio station to play in the cab of the service truck
+- **D.** So the pipe's installed slope is recorded
+
+**Answer: B. So the crew arrives with what the job needs and avoids return trips**
+
+Planning the pipe, fittings, and tools the repair needs keeps the crew from arriving short and having to leave and return, which delays the restoration.
+
+### 347: Training, planning and supervision (easy)
+
+A new hire shadows an experienced operator during jetting. What is the main purpose of this on-the-job training?
+
+- **A.** Filling an empty seat on the truck for the day
+- **B.** Lowering the segment's recorded install year
+- **C.** Building safe, correct skills under experienced guidance
+- **D.** Setting the exact minute the crew's lunch break begins each working day
+
+**Answer: C. Building safe, correct skills under experienced guidance**
+
+On-the-job training under an experienced operator builds the new worker's safe, correct technique before they work tasks on their own.
+
+### 348: Training, planning and supervision (medium)
+
+A supervisor notices a crew skipping a step in the cleaning procedure. What is the right response?
+
+- **A.** Reassign the whole crew to office work for the rest of the month as a response
+- **B.** Wait and note it in the annual review
+- **C.** Ignore it since the job still gets finished
+- **D.** Coach the crew on the correct procedure and why it matters
+
+**Answer: D. Coach the crew on the correct procedure and why it matters**
+
+Coaching the crew on the correct procedure and its purpose corrects the practice promptly and keeps the work safe and consistent going forward.
+
+### 349: Training, planning and supervision (medium)
+
+Why does a supervisor balance crew workload across the week's scheduled segments?
+
+- **A.** So the chlorine dose at the plant can be lowered
+- **B.** So crews and equipment are used steadily without overload
+- **C.** So the pipe slope stays within the specification
+- **D.** So the manhole covers along the route get repainted on a fixed rotation schedule
+
+**Answer: B. So crews and equipment are used steadily without overload**
+
+Spreading the scheduled segments across the week keeps crews and equipment productive without overloading any day, improving reliability and safety.
+
+### 350: Training, planning and supervision (medium)
+
+A crew member reports they are not confident operating a new shoring system. How should the supervisor act?
+
+- **A.** Tell the worker to use it and figure it out live
+- **B.** Send the worker home for the day and leave the shoring task undone on the crew schedule
+- **C.** Arrange hands-on training before the worker uses it in the field
+- **D.** Assign the task to that worker without any training
+
+**Answer: C. Arrange hands-on training before the worker uses it in the field**
+
+Arranging hands-on training before field use ensures the worker can set up and use the protective system safely rather than learning it during a live dig.
+
+### 351: Slope, flow, velocity and travel time (medium)
 
 A gravity sewer drops 3.6 ft over a run of 900 ft. What is the slope as a percent?
 
 - **A.** 4.0 %
-- **B.** 0.4 %
-- **C.** 2.5 %
-- **D.** 0.0 %
+- **B.** 2.5 %
+- **C.** 0.0 %
+- **D.** 0.4 %
 
-**Answer: B. 0.4 %**
+**Answer: D. 0.4 %**
 
 Slope percent = fall divided by length, times 100. Substitute the stated values: 3.6 ÷ 900 × 100 = 0.4 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 177: Slope, flow, velocity and travel time (hard)
+### 352: Slope, flow, velocity and travel time (hard)
 
 A 12-in sewer (1.0 ft diameter) flows full at 2.5 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1,962 gpm
-- **B.** 881 gpm
+- **A.** 881 gpm
+- **B.** 2 gpm
 - **C.** 393 gpm
-- **D.** 2 gpm
+- **D.** 1,962 gpm
 
-**Answer: B. 881 gpm**
+**Answer: A. 881 gpm**
 
 Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 1 × 1 × 2.5 × 448.8 = 881 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 178: Slope, flow, velocity and travel time (medium)
+### 353: Slope, flow, velocity and travel time (medium)
 
 Flow runs through 3,000 ft of sewer at an average velocity of 2.5 ft/s. How many minutes does it take to travel that distance?
 
 - **A.** 20.0 min
-- **B.** 50.0 min
-- **C.** 1,200.0 min
+- **B.** 1,200.0 min
+- **C.** 50.0 min
 - **D.** 0.8 min
 
 **Answer: A. 20.0 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 3000 ÷ 2.5 ÷ 60 = 20.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 179: Slope, flow, velocity and travel time (medium)
+### 354: Slope, flow, velocity and travel time (medium)
 
 A basin averages 360,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?
 
@@ -2331,20 +4606,20 @@ A basin averages 360,000 gallons per day. Use 1,440 min/day. What is the average
 
 gpm = gallons per day divided by 1,440. Substitute the stated values: 360000 ÷ 1440 = 250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 180: Slope, flow, velocity and travel time (medium)
+### 355: Slope, flow, velocity and travel time (medium)
 
 An 8-in sewer (0.667 ft diameter) is 500 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the pipe hold when full?
 
-- **A.** 175 gal
-- **B.** 408 gal
-- **C.** 1,306 gal
-- **D.** 9,774 gal
+- **A.** 9,774 gal
+- **B.** 1,306 gal
+- **C.** 175 gal
+- **D.** 408 gal
 
-**Answer: C. 1,306 gal**
+**Answer: B. 1,306 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.667 × 0.667 × 500 × 7.48 = 1,306 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 181: Slope, flow, velocity and travel time (medium)
+### 356: Slope, flow, velocity and travel time (medium)
 
 A round manhole 4 ft in diameter holds 12 ft of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons does it hold?
 
@@ -2357,137 +4632,137 @@ A round manhole 4 ft in diameter holds 12 ft of water. Use volume = 0.785 × D²
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 4 × 4 × 12 × 7.48 = 1,127 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 182: Slope, flow, velocity and travel time (hard)
+### 357: Slope, flow, velocity and travel time (hard)
 
 A 6-in force main (0.5 ft diameter) runs 2,000 ft. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does it hold when full?
 
-- **A.** 1,175 gal
-- **B.** 22,000 gal
-- **C.** 393 gal
+- **A.** 393 gal
+- **B.** 1,175 gal
+- **C.** 22,000 gal
 - **D.** 2,936 gal
 
 **Answer: D. 2,936 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 2000 × 7.48 = 2,936 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 183: Slope, flow, velocity and travel time (hard)
+### 358: Slope, flow, velocity and travel time (hard)
 
 With the pumps off, a 7-ft diameter wet well rises 1.5 ft in 8 minutes. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?
 
-- **A.** 54 gpm
-- **B.** 27 gpm
-- **C.** 432 gpm
-- **D.** 7 gpm
+- **A.** 7 gpm
+- **B.** 54 gpm
+- **C.** 27 gpm
+- **D.** 432 gpm
 
-**Answer: A. 54 gpm**
+**Answer: B. 54 gpm**
 
 Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 7 × 7 × 1.5 × 7.48 ÷ 8 = 54 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 184: Slope, flow, velocity and travel time (medium)
+### 359: Slope, flow, velocity and travel time (medium)
 
 A sanitary sewer overflow runs at an estimated 15 gpm for 45 minutes before it is stopped. What is the estimated spill volume?
 
-- **A.** 3 gal
-- **B.** 675 gal
-- **C.** 60 gal
-- **D.** 0 gal
+- **A.** 675 gal
+- **B.** 60 gal
+- **C.** 0 gal
+- **D.** 3 gal
 
-**Answer: B. 675 gal**
+**Answer: A. 675 gal**
 
 Volume = flow rate times the time it ran. Substitute the stated values: 15 × 45 = 675 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 185: Slope, flow, velocity and travel time (hard)
+### 360: Slope, flow, velocity and travel time (hard)
 
 A spill pools in a rectangle 20 ft by 12 ft at an average depth of 0.25 ft. Use 1 ft³ = 7.48 gal. What is the estimated spill volume?
 
-- **A.** 359 gal
-- **B.** 449 gal
-- **C.** 1,795 gal
-- **D.** 60 gal
+- **A.** 60 gal
+- **B.** 359 gal
+- **C.** 449 gal
+- **D.** 1,795 gal
 
-**Answer: B. 449 gal**
+**Answer: C. 449 gal**
 
 Volume = length times width times depth times 7.48. Substitute the stated values: 20 × 12 × 0.25 × 7.48 = 449 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 186: Slope, flow, velocity and travel time (medium)
+### 361: Slope, flow, velocity and travel time (medium)
 
 A basin carries 50,000 gpd in dry weather and 180,000 gpd during a storm. How much of the wet-weather flow is inflow and infiltration?
 
-- **A.** 4 gpd
-- **B.** 230,000 gpd
-- **C.** 130,000 gpd
-- **D.** 115,000 gpd
+- **A.** 130,000 gpd
+- **B.** 115,000 gpd
+- **C.** 230,000 gpd
+- **D.** 4 gpd
 
-**Answer: C. 130,000 gpd**
+**Answer: A. 130,000 gpd**
 
 I/I = wet-weather flow minus dry-weather flow. Substitute the stated values: 180000-50000 = 130,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 187: Slope, flow, velocity and travel time (medium)
+### 362: Slope, flow, velocity and travel time (medium)
 
 A sewer segment carries a peak flow of 0.9 MGD and has a rated capacity of 1.5 MGD. What percent of capacity is in use at peak?
 
-- **A.** 60 %
-- **B.** 135 %
-- **C.** 167 %
-- **D.** 1 %
+- **A.** 1 %
+- **B.** 167 %
+- **C.** 135 %
+- **D.** 60 %
 
-**Answer: A. 60 %**
+**Answer: D. 60 %**
 
 Percent = peak flow divided by capacity, times 100. Substitute the stated values: 0.9 ÷ 1.5 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 188: Slope, flow, velocity and travel time (medium)
+### 363: Slope, flow, velocity and travel time (medium)
 
 A new sewer is laid at a slope of 0.005 ft/ft over a 1,200-ft run. What is the total drop in elevation?
 
-- **A.** 0.6 ft
-- **B.** 2.4 ft
-- **C.** 60.0 ft
-- **D.** 6.0 ft
+- **A.** 2.4 ft
+- **B.** 6.0 ft
+- **C.** 0.6 ft
+- **D.** 60.0 ft
 
-**Answer: D. 6.0 ft**
+**Answer: B. 6.0 ft**
 
 Drop = slope times length. Substitute the stated values: 1200 × 0.005 = 6.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 189: Slope, flow, velocity and travel time (medium)
+### 364: Slope, flow, velocity and travel time (medium)
 
 A 12-in channel (area 0.785 ft²) carries 2.0 cfs. What is the velocity of the flow?
 
-- **A.** 2.55 ft/s
+- **A.** 25.48 ft/s
 - **B.** 1.57 ft/s
-- **C.** 25.48 ft/s
+- **C.** 2.55 ft/s
 - **D.** 0.39 ft/s
 
-**Answer: A. 2.55 ft/s**
+**Answer: C. 2.55 ft/s**
 
 Velocity = flow divided by area. Substitute the stated values: 2.0 ÷ 0.785 = 2.55 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 190: Slope, flow, velocity and travel time (medium)
+### 365: Slope, flow, velocity and travel time (medium)
 
 A 6-ft diameter wet well has 3 ft of usable storage depth. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. How many gallons is the usable volume?
 
 - **A.** 202 gal
-- **B.** 85 gal
-- **C.** 4,752 gal
+- **B.** 4,752 gal
+- **C.** 85 gal
 - **D.** 634 gal
 
 **Answer: D. 634 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 6 × 6 × 3 × 7.48 = 634 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 191: Slope, flow, velocity and travel time (medium)
+### 366: Slope, flow, velocity and travel time (medium)
 
 A lift station pumps a steady 180 gpm. Use 1,440 min/day. How many gallons does it move in a full day?
 
-- **A.** 2,880 gpd
-- **B.** 259,200 gpd
-- **C.** 720 gpd
-- **D.** 10,800 gpd
+- **A.** 259,200 gpd
+- **B.** 2,880 gpd
+- **C.** 10,800 gpd
+- **D.** 720 gpd
 
-**Answer: B. 259,200 gpd**
+**Answer: A. 259,200 gpd**
 
 Gallons per day = gpm times 1,440. Substitute the stated values: 180 × 1440 = 259,200 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 192: Slope, flow, velocity and travel time (medium)
+### 367: Slope, flow, velocity and travel time (medium)
 
 A crew cleans an 1,800-ft segment at a pace of 25 ft/min. How many minutes does the cleaning run take?
 
@@ -2500,241 +4775,241 @@ A crew cleans an 1,800-ft segment at a pace of 25 ft/min. How many minutes does 
 
 Minutes = length divided by cleaning pace. Substitute the stated values: 1800 ÷ 25 = 72 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 193: Slope, flow, velocity and travel time (hard)
+### 368: Slope, flow, velocity and travel time (hard)
 
 Upstream invert is 101.20 ft and downstream invert is 99.80 ft over a 350-ft run. What is the slope as a percent?
 
-- **A.** 0.40 %
-- **B.** 0.04 %
+- **A.** 0.04 %
+- **B.** 0.40 %
 - **C.** 4.00 %
 - **D.** 2.50 %
 
-**Answer: A. 0.40 %**
+**Answer: B. 0.40 %**
 
 Slope percent = invert drop divided by length, times 100. Substitute the stated values: (101.20-99.80) ÷ 350 × 100 = 0.40 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 194: Slope, flow, velocity and travel time (medium)
+### 369: Slope, flow, velocity and travel time (medium)
 
 A pump discharges a steady 350 gpm for 20 minutes during a drawdown test. How many gallons are moved?
 
-- **A.** 420 gal
-- **B.** 17 gal
-- **C.** 370 gal
-- **D.** 7,000 gal
+- **A.** 370 gal
+- **B.** 7,000 gal
+- **C.** 17 gal
+- **D.** 420 gal
 
-**Answer: D. 7,000 gal**
+**Answer: B. 7,000 gal**
 
 Gallons = flow rate times the run time. Substitute the stated values: 350 × 20 = 7,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 195: Slope, flow, velocity and travel time (easy)
+### 370: Slope, flow, velocity and travel time (easy)
 
 Three flow readings on a main are 240, 260, and 250 gpm. What is the average flow?
 
-- **A.** 255 gpm
-- **B.** 83 gpm
-- **C.** 250 gpm
-- **D.** 750 gpm
+- **A.** 250 gpm
+- **B.** 750 gpm
+- **C.** 255 gpm
+- **D.** 83 gpm
 
-**Answer: C. 250 gpm**
+**Answer: A. 250 gpm**
 
 Average = sum of the readings divided by three. Substitute the stated values: (240+260+250) ÷ 3 = 250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 196: Slope, flow, velocity and travel time (medium)
+### 371: Slope, flow, velocity and travel time (medium)
 
 A spill is estimated at 900 gallons leaving a manhole at about 30 gpm. For how many minutes was it overflowing?
 
-- **A.** 15 min
-- **B.** 30 min
-- **C.** 27,000 min
+- **A.** 27,000 min
+- **B.** 15 min
+- **C.** 30 min
 - **D.** 870 min
 
-**Answer: B. 30 min**
+**Answer: C. 30 min**
 
 Minutes = spill volume divided by overflow rate. Substitute the stated values: 900 ÷ 30 = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 197: Slope, flow, velocity and travel time (medium)
+### 372: Slope, flow, velocity and travel time (medium)
 
 A manhole-to-manhole segment is 2,640 ft and manholes are spaced about 300 ft apart. About how many pipe sections are between them?
 
 - **A.** 0.1 sections
 - **B.** 2.9 sections
-- **C.** 8.8 sections
-- **D.** 88.0 sections
+- **C.** 88.0 sections
+- **D.** 8.8 sections
 
-**Answer: C. 8.8 sections**
+**Answer: D. 8.8 sections**
 
 Sections = segment length divided by spacing. Substitute the stated values: 2640 ÷ 300 = 8.8 sections. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 198: Equipment, trucks and GVWR calculations (medium)
+### 373: Equipment, trucks and GVWR calculations (medium)
 
 A pump fills a 50-gal container in 40 seconds. What is the pump flow in gpm?
 
-- **A.** 75 gpm
+- **A.** 80 gpm
 - **B.** 3,000 gpm
-- **C.** 80 gpm
-- **D.** 33 gpm
+- **C.** 33 gpm
+- **D.** 75 gpm
 
-**Answer: A. 75 gpm**
+**Answer: D. 75 gpm**
 
 gpm = gallons divided by seconds, times 60. Substitute the stated values: 50 ÷ 40 × 60 = 75 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 199: Equipment, trucks and GVWR calculations (medium)
+### 374: Equipment, trucks and GVWR calculations (medium)
 
 A jetter uses 65 gpm and runs for 25 minutes on a cleaning job. How many gallons of water are used?
 
 - **A.** 1,565 gal
 - **B.** 1,625 gal
-- **C.** 40 gal
-- **D.** 90 gal
+- **C.** 90 gal
+- **D.** 40 gal
 
 **Answer: B. 1,625 gal**
 
 Gallons = flow rate times run time. Substitute the stated values: 65 × 25 = 1,625 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 200: Equipment, trucks and GVWR calculations (hard)
+### 375: Equipment, trucks and GVWR calculations (hard)
 
 A jetting truck carries a 1,200-gal tank and keeps 15 percent in reserve. The jetter uses 55 gpm. How many minutes can it run before reaching the reserve?
 
-- **A.** 21.8 min
-- **B.** 3.1 min
-- **C.** 1,020.0 min
-- **D.** 18.5 min
+- **A.** 3.1 min
+- **B.** 21.8 min
+- **C.** 18.5 min
+- **D.** 1,020.0 min
 
-**Answer: D. 18.5 min**
+**Answer: C. 18.5 min**
 
 Minutes = usable tank volume divided by gpm. Substitute the stated values: 1200 × 0.85 ÷ 55 = 18.5 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 201: Equipment, trucks and GVWR calculations (hard)
+### 376: Equipment, trucks and GVWR calculations (hard)
 
 A 3-in discharge hose (0.25 ft diameter) is 150 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons does the full hose hold?
 
 - **A.** 55.0 gal
-- **B.** 412.6 gal
-- **C.** 17.3 gal
+- **B.** 17.3 gal
+- **C.** 412.6 gal
 - **D.** 7.4 gal
 
 **Answer: A. 55.0 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.25 × 0.25 × 150 × 7.48 = 55.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 202: Equipment, trucks and GVWR calculations (medium)
+### 377: Equipment, trucks and GVWR calculations (medium)
 
 A trash pump is rated at 1,200 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?
 
-- **A.** 538,560.00 cfs
-- **B.** 2.67 cfs
-- **C.** 120.00 cfs
+- **A.** 2.67 cfs
+- **B.** 120.00 cfs
+- **C.** 538,560.00 cfs
 - **D.** 0.37 cfs
 
-**Answer: B. 2.67 cfs**
+**Answer: A. 2.67 cfs**
 
 cfs = gpm divided by 448.8. Substitute the stated values: 1200 ÷ 448.8 = 2.67 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 203: Equipment, trucks and GVWR calculations (medium)
+### 378: Equipment, trucks and GVWR calculations (medium)
 
 A work truck weighs 18,000 lb empty and is loaded with 9,500 lb of equipment and water. What is the gross vehicle weight?
 
-- **A.** 27,000 lb
-- **B.** 8,500 lb
+- **A.** 8,500 lb
+- **B.** 27,500 lb
 - **C.** 171,000 lb
-- **D.** 27,500 lb
+- **D.** 27,000 lb
 
-**Answer: D. 27,500 lb**
+**Answer: B. 27,500 lb**
 
 Gross weight = empty weight plus the load. Substitute the stated values: 18000+9500 = 27,500 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 204: Equipment, trucks and GVWR calculations (medium)
+### 379: Equipment, trucks and GVWR calculations (medium)
 
 A truck has a GVWR of 33,000 lb and currently grosses 27,500 lb. How much payload capacity remains?
 
-- **A.** 550 lb
-- **B.** 6,050 lb
+- **A.** 60,500 lb
+- **B.** 550 lb
 - **C.** 5,500 lb
-- **D.** 60,500 lb
+- **D.** 6,050 lb
 
 **Answer: C. 5,500 lb**
 
 Remaining payload = GVWR minus current gross weight. Substitute the stated values: 33000-27500 = 5,500 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 205: Equipment, trucks and GVWR calculations (easy)
+### 380: Equipment, trucks and GVWR calculations (easy)
 
 A 1,500-gal water tank is filled at a rate of 50 gpm. How many minutes does it take to fill?
 
 - **A.** 15 min
-- **B.** 75,000 min
-- **C.** 150 min
+- **B.** 150 min
+- **C.** 75,000 min
 - **D.** 30 min
 
 **Answer: D. 30 min**
 
 Minutes = tank volume divided by fill rate. Substitute the stated values: 1500 ÷ 50 = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 206: Equipment, trucks and GVWR calculations (medium)
+### 381: Equipment, trucks and GVWR calculations (medium)
 
 A jetter runs until it has used 2,100 gallons at 70 gpm. For how many minutes did it run?
 
 - **A.** 147,000 min
-- **B.** 30 min
-- **C.** 15 min
+- **B.** 15 min
+- **C.** 30 min
 - **D.** 300 min
 
-**Answer: B. 30 min**
+**Answer: C. 30 min**
 
 Minutes = gallons used divided by gpm. Substitute the stated values: 2100 ÷ 70 = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 207: Equipment, trucks and GVWR calculations (easy)
+### 382: Equipment, trucks and GVWR calculations (easy)
 
 A combination truck has a 1,500-gal debris tank filled to 60 percent of capacity. How many gallons are in it?
 
-- **A.** 90 gal
-- **B.** 2,500 gal
-- **C.** 900 gal
-- **D.** 1,440 gal
+- **A.** 1,440 gal
+- **B.** 900 gal
+- **C.** 90 gal
+- **D.** 2,500 gal
 
-**Answer: C. 900 gal**
+**Answer: B. 900 gal**
 
 Gallons = tank capacity times the fill fraction. Substitute the stated values: 1500 × 0.60 = 900 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 208: Equipment, trucks and GVWR calculations (easy)
+### 383: Equipment, trucks and GVWR calculations (easy)
 
 A hydraulic reservoir holds 12 gallons and the sight glass reads 8.5 gallons. How many gallons are needed to top it off?
 
-- **A.** 3.5 gal
-- **B.** 1.4 gal
-- **C.** 0.7 gal
-- **D.** 20.5 gal
+- **A.** 1.4 gal
+- **B.** 0.7 gal
+- **C.** 20.5 gal
+- **D.** 3.5 gal
 
-**Answer: A. 3.5 gal**
+**Answer: D. 3.5 gal**
 
 Gallons to add = full volume minus current level. Substitute the stated values: 12-8.5 = 3.5 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 209: Equipment, trucks and GVWR calculations (easy)
+### 384: Equipment, trucks and GVWR calculations (easy)
 
 A generator burns 8 gallons of fuel per hour and runs for 6 hours during a bypass. How many gallons are used?
 
-- **A.** 14 gal
+- **A.** 48 gal
 - **B.** 1 gal
-- **C.** 2 gal
-- **D.** 48 gal
+- **C.** 14 gal
+- **D.** 2 gal
 
-**Answer: D. 48 gal**
+**Answer: A. 48 gal**
 
 Gallons = burn rate times hours run. Substitute the stated values: 8 × 6 = 48 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 210: Equipment, trucks and GVWR calculations (medium)
+### 385: Equipment, trucks and GVWR calculations (medium)
 
 A reel holds 300 ft of rod and a segment needs 480 ft cleaned through. How many reel lengths of rod does that distance equal?
 
-- **A.** 144,000.0 reels
-- **B.** 3.2 reels
-- **C.** 1.6 reels
-- **D.** 0.6 reels
+- **A.** 3.2 reels
+- **B.** 144,000.0 reels
+- **C.** 0.6 reels
+- **D.** 1.6 reels
 
-**Answer: C. 1.6 reels**
+**Answer: D. 1.6 reels**
 
 Reel lengths = segment length divided by reel capacity. Substitute the stated values: 480 ÷ 300 = 1.6 reels. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 211: Equipment, trucks and GVWR calculations (easy)
+### 386: Equipment, trucks and GVWR calculations (easy)
 
 A cleaning setup runs two nozzles that each pass 60 gpm. What is the combined flow through both?
 
@@ -2747,402 +5022,402 @@ A cleaning setup runs two nozzles that each pass 60 gpm. What is the combined fl
 
 Combined flow = per-nozzle flow times the number of nozzles. Substitute the stated values: 60 × 2 = 120 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 212: Equipment, trucks and GVWR calculations (easy)
+### 387: Equipment, trucks and GVWR calculations (easy)
 
 A piece of equipment is used 3.5 hours per day for 5 days on a project. How many equipment-hours are logged?
 
 - **A.** 17.5 equipment-hours
-- **B.** 0.7 equipment-hours
-- **C.** 8.5 equipment-hours
-- **D.** 87.5 equipment-hours
+- **B.** 8.5 equipment-hours
+- **C.** 87.5 equipment-hours
+- **D.** 0.7 equipment-hours
 
 **Answer: A. 17.5 equipment-hours**
 
 Equipment-hours = hours per day times number of days. Substitute the stated values: 3.5 × 5 = 17.5 equipment-hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 213: Equipment, trucks and GVWR calculations (easy)
+### 388: Equipment, trucks and GVWR calculations (easy)
 
 A CCTV reel holds 1,000 ft of cable and 640 ft has been paid out into the line. How many feet remain on the reel?
 
-- **A.** 360 ft
-- **B.** 1,360 ft
-- **C.** 1,640 ft
-- **D.** 36 ft
+- **A.** 1,640 ft
+- **B.** 36 ft
+- **C.** 360 ft
+- **D.** 1,360 ft
 
-**Answer: A. 360 ft**
+**Answer: C. 360 ft**
 
 Remaining cable = reel capacity minus cable paid out. Substitute the stated values: 1000-640 = 360 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 214: Labor, materials, cost and productivity (easy)
+### 389: Labor, materials, cost and productivity (easy)
 
 A crew of 4 works 7.5 hours each on a repair. How many labor-hours are recorded for the job?
 
-- **A.** 11.5 labor-hours
-- **B.** 30.0 labor-hours
-- **C.** 120.0 labor-hours
-- **D.** 1.9 labor-hours
+- **A.** 1.9 labor-hours
+- **B.** 120.0 labor-hours
+- **C.** 30.0 labor-hours
+- **D.** 11.5 labor-hours
 
-**Answer: B. 30.0 labor-hours**
+**Answer: C. 30.0 labor-hours**
 
 Labor-hours = number of workers times hours worked. Substitute the stated values: 4 × 7.5 = 30.0 labor-hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 215: Labor, materials, cost and productivity (medium)
+### 390: Labor, materials, cost and productivity (medium)
 
 A stockroom has 600 ft of pipe. One job uses 7 sections of 20 ft and another uses 5 sections of 20 ft. How many feet remain?
 
-- **A.** 240 ft
+- **A.** 120 ft
 - **B.** 480 ft
-- **C.** 120 ft
+- **C.** 240 ft
 - **D.** 360 ft
 
 **Answer: D. 360 ft**
 
 Remaining = starting feet minus the feet used on both jobs. Substitute the stated values: 600-(7 × 20+5 × 20) = 360 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 216: Labor, materials, cost and productivity (medium)
+### 391: Labor, materials, cost and productivity (medium)
 
 A truck odometer reads 61,240 mi at the start and 61,336 mi at the end of a shift. At 9 mi per gallon, how many gallons were used?
 
-- **A.** 864.00 gal
-- **B.** 5.33 gal
-- **C.** 10.67 gal
+- **A.** 10.67 gal
+- **B.** 864.00 gal
+- **C.** 5.33 gal
 - **D.** 0.09 gal
 
-**Answer: C. 10.67 gal**
+**Answer: A. 10.67 gal**
 
 Gallons = miles driven divided by miles per gallon. Substitute the stated values: (61336-61240) ÷ 9 = 10.67 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 217: Labor, materials, cost and productivity (medium)
+### 392: Labor, materials, cost and productivity (medium)
 
 A 3-person crew works 6 hours on a job and the labor rate is $42 per hour per person. What is the labor cost?
 
-- **A.** 252 dollars
-- **B.** 2,268 dollars
-- **C.** 756 dollars
-- **D.** 126 dollars
+- **A.** 126 dollars
+- **B.** 756 dollars
+- **C.** 252 dollars
+- **D.** 2,268 dollars
 
-**Answer: C. 756 dollars**
+**Answer: B. 756 dollars**
 
 Cost = workers times hours times hourly rate. Substitute the stated values: 3 × 6 × 42 = 756 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 218: Labor, materials, cost and productivity (medium)
+### 393: Labor, materials, cost and productivity (medium)
 
 A crew cleans 3,600 ft of sewer in 6 hours. What is the cleaning rate in feet per hour?
 
-- **A.** 21,600 ft/hr
-- **B.** 1,200 ft/hr
-- **C.** 300 ft/hr
+- **A.** 300 ft/hr
+- **B.** 21,600 ft/hr
+- **C.** 1,200 ft/hr
 - **D.** 600 ft/hr
 
 **Answer: D. 600 ft/hr**
 
 Rate = feet cleaned divided by hours worked. Substitute the stated values: 3600 ÷ 6 = 600 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 219: Labor, materials, cost and productivity (easy)
+### 394: Labor, materials, cost and productivity (easy)
 
 A maintenance plan has 24 segments and 18 have been cleaned. What percent of the segments are complete?
 
-- **A.** 6 %
-- **B.** 75 %
+- **A.** 75 %
+- **B.** 6 %
 - **C.** 133 %
 - **D.** 25 %
 
-**Answer: B. 75 %**
+**Answer: A. 75 %**
 
 Percent = segments done divided by total, times 100. Substitute the stated values: 18 ÷ 24 × 100 = 75 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 220: Labor, materials, cost and productivity (medium)
+### 395: Labor, materials, cost and productivity (medium)
 
 A worker logs 4 overtime hours at an overtime rate of $63 per hour. What is the overtime pay?
 
-- **A.** 252 dollars
-- **B.** 250 dollars
-- **C.** 67 dollars
-- **D.** 504 dollars
+- **A.** 504 dollars
+- **B.** 67 dollars
+- **C.** 252 dollars
+- **D.** 250 dollars
 
-**Answer: A. 252 dollars**
+**Answer: C. 252 dollars**
 
 Overtime pay = overtime hours times the overtime rate. Substitute the stated values: 4 × 63 = 252 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 221: Labor, materials, cost and productivity (medium)
+### 396: Labor, materials, cost and productivity (medium)
 
 A repair uses 240 ft of pipe priced at $12.50 per foot. What is the material cost?
 
-- **A.** 19.20 dollars
+- **A.** 252.50 dollars
 - **B.** 3,000.00 dollars
-- **C.** 252.50 dollars
-- **D.** 1,500.00 dollars
+- **C.** 1,500.00 dollars
+- **D.** 19.20 dollars
 
 **Answer: B. 3,000.00 dollars**
 
 Cost = feet of pipe times the price per foot. Substitute the stated values: 240 × 12.50 = 3,000.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 222: Labor, materials, cost and productivity (easy)
+### 397: Labor, materials, cost and productivity (easy)
 
 A collection program has a $50,000 annual repair budget and has spent $38,500. How much remains?
 
-- **A.** 11,500 dollars
-- **B.** 5,750 dollars
-- **C.** 88,500 dollars
-- **D.** 11,000 dollars
+- **A.** 5,750 dollars
+- **B.** 11,000 dollars
+- **C.** 11,500 dollars
+- **D.** 88,500 dollars
 
-**Answer: A. 11,500 dollars**
+**Answer: C. 11,500 dollars**
 
 Remaining budget = total budget minus amount spent. Substitute the stated values: 50000-38500 = 11,500 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 223: Labor, materials, cost and productivity (easy)
+### 398: Labor, materials, cost and productivity (easy)
 
 A service line handles 45 customer calls over 5 days. What is the average number of calls per day?
 
-- **A.** 225 calls/day
-- **B.** 4 calls/day
-- **C.** 50 calls/day
+- **A.** 50 calls/day
+- **B.** 225 calls/day
+- **C.** 4 calls/day
 - **D.** 9 calls/day
 
 **Answer: D. 9 calls/day**
 
 Average = total calls divided by number of days. Substitute the stated values: 45 ÷ 5 = 9 calls/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 224: Labor, materials, cost and productivity (medium)
+### 399: Labor, materials, cost and productivity (medium)
 
 A stockroom starts with 500 couplings and uses 15 per week for 8 weeks. How many remain?
 
-- **A.** 120 couplings
-- **B.** 440 couplings
-- **C.** 380 couplings
-- **D.** 620 couplings
+- **A.** 380 couplings
+- **B.** 620 couplings
+- **C.** 120 couplings
+- **D.** 440 couplings
 
-**Answer: C. 380 couplings**
+**Answer: A. 380 couplings**
 
 Remaining = starting count minus weekly use times weeks. Substitute the stated values: 500-15 × 8 = 380 couplings. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 225: Labor, materials, cost and productivity (medium)
+### 400: Labor, materials, cost and productivity (medium)
 
 A crew inspects 12 manholes in 4.5 hours. What is the average time per manhole?
 
 - **A.** 0.04 hr
-- **B.** 54.00 hr
-- **C.** 0.38 hr
+- **B.** 0.38 hr
+- **C.** 54.00 hr
 - **D.** 2.67 hr
 
-**Answer: C. 0.38 hr**
+**Answer: B. 0.38 hr**
 
 Time per manhole = hours worked divided by manholes inspected. Substitute the stated values: 4.5 ÷ 12 = 0.38 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 226: Unit conversions and basic geometry (medium)
+### 401: Unit conversions and basic geometry (medium)
 
 A pump delivers 480 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
-- **A.** 0.069 MGD
+- **A.** 1.447 MGD
 - **B.** 0.691 MGD
-- **C.** 1.447 MGD
-- **D.** 6.912 MGD
+- **C.** 6.912 MGD
+- **D.** 0.069 MGD
 
 **Answer: B. 0.691 MGD**
 
 MGD = gpm divided by 694.4. Substitute the stated values: 480 ÷ 694.4 = 0.691 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 227: Unit conversions and basic geometry (medium)
+### 402: Unit conversions and basic geometry (medium)
 
 A flow of 0.75 MGD is reported. Use 1 MGD = 694.4 gpm. What is the flow in gpm?
 
 - **A.** 0.0 gpm
-- **B.** 925.9 gpm
-- **C.** 52.1 gpm
-- **D.** 520.8 gpm
+- **B.** 52.1 gpm
+- **C.** 520.8 gpm
+- **D.** 925.9 gpm
 
-**Answer: D. 520.8 gpm**
+**Answer: C. 520.8 gpm**
 
 gpm = MGD times 694.4. Substitute the stated values: 0.75 × 694.4 = 520.8 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 228: Unit conversions and basic geometry (medium)
+### 403: Unit conversions and basic geometry (medium)
 
 A channel carries 2.5 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
 - **A.** 1,122 gpm
-- **B.** 11,220 gpm
-- **C.** 897 gpm
-- **D.** 180 gpm
+- **B.** 897 gpm
+- **C.** 180 gpm
+- **D.** 11,220 gpm
 
 **Answer: A. 1,122 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 2.5 × 448.8 = 1,122 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 229: Unit conversions and basic geometry (medium)
+### 404: Unit conversions and basic geometry (medium)
 
 A pump moves 1,500 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?
 
 - **A.** 673,200.00 cfs
-- **B.** 299.00 cfs
-- **C.** 0.33 cfs
+- **B.** 0.33 cfs
+- **C.** 299.00 cfs
 - **D.** 3.34 cfs
 
 **Answer: D. 3.34 cfs**
 
 cfs = gpm divided by 448.8. Substitute the stated values: 1500 ÷ 448.8 = 3.34 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 230: Unit conversions and basic geometry (easy)
+### 405: Unit conversions and basic geometry (easy)
 
 A tank holds 85 cubic feet of water. Use 1 ft³ = 7.48 gal. How many gallons is that?
 
-- **A.** 11.4 gal
-- **B.** 635.8 gal
-- **C.** 85.0 gal
-- **D.** 6,358.0 gal
+- **A.** 6,358.0 gal
+- **B.** 11.4 gal
+- **C.** 635.8 gal
+- **D.** 85.0 gal
 
-**Answer: B. 635.8 gal**
+**Answer: C. 635.8 gal**
 
 Gallons = cubic feet times 7.48. Substitute the stated values: 85 × 7.48 = 635.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 231: Unit conversions and basic geometry (medium)
+### 406: Unit conversions and basic geometry (medium)
 
 A structure holds 1,000 gallons. Use 1 ft³ = 7.48 gal. What is the volume in cubic feet?
 
 - **A.** 133.69 ft³
-- **B.** 1,337.00 ft³
+- **B.** 7,480.00 ft³
 - **C.** 13.37 ft³
-- **D.** 7,480.00 ft³
+- **D.** 1,337.00 ft³
 
 **Answer: A. 133.69 ft³**
 
 Cubic feet = gallons divided by 7.48. Substitute the stated values: 1000 ÷ 7.48 = 133.69 ft³. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 232: Unit conversions and basic geometry (easy)
+### 407: Unit conversions and basic geometry (easy)
 
 What is the area of a circle 3 ft in diameter? Use area = 0.785 × D².
 
 - **A.** 2.36 ft²
-- **B.** 9.42 ft²
-- **C.** 7.06 ft²
+- **B.** 7.06 ft²
+- **C.** 9.42 ft²
 - **D.** 70.65 ft²
 
-**Answer: C. 7.06 ft²**
+**Answer: B. 7.06 ft²**
 
 Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 3 × 3 = 7.06 ft². Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 233: Unit conversions and basic geometry (easy)
+### 408: Unit conversions and basic geometry (easy)
 
 What is the area of a rectangular basin that measures 20 ft by 8 ft?
 
-- **A.** 160 ft²
+- **A.** 28 ft²
 - **B.** 56 ft²
-- **C.** 28 ft²
-- **D.** 1,600 ft²
+- **C.** 1,600 ft²
+- **D.** 160 ft²
 
-**Answer: A. 160 ft²**
+**Answer: D. 160 ft²**
 
 Area = length times width. Substitute the stated values: 20 × 8 = 160 ft². Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 234: Unit conversions and basic geometry (easy)
+### 409: Unit conversions and basic geometry (easy)
 
 A rectangular tank is 10 ft long, 4 ft wide, and 3 ft deep. What is its volume?
 
-- **A.** 1,200 ft³
-- **B.** 120 ft³
-- **C.** 17 ft³
-- **D.** 40 ft³
+- **A.** 17 ft³
+- **B.** 40 ft³
+- **C.** 120 ft³
+- **D.** 1,200 ft³
 
-**Answer: B. 120 ft³**
+**Answer: C. 120 ft³**
 
 Volume = length times width times depth. Substitute the stated values: 10 × 4 × 3 = 120 ft³. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 235: Unit conversions and basic geometry (medium)
+### 410: Unit conversions and basic geometry (medium)
 
 A rectangular tank is 10 ft long, 4 ft wide, and 3 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold?
 
-- **A.** 8,976 gal
+- **A.** 898 gal
 - **B.** 16 gal
-- **C.** 898 gal
+- **C.** 8,976 gal
 - **D.** 120 gal
 
-**Answer: C. 898 gal**
+**Answer: A. 898 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 10 × 4 × 3 × 7.48 = 898 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 236: Unit conversions and basic geometry (easy)
+### 411: Unit conversions and basic geometry (easy)
 
 Flow covers 500 ft in 200 seconds. What is the velocity in ft/s?
 
-- **A.** 2.0 ft/s
-- **B.** 100,000.0 ft/s
-- **C.** 0.4 ft/s
+- **A.** 0.4 ft/s
+- **B.** 2.0 ft/s
+- **C.** 100,000.0 ft/s
 - **D.** 2.5 ft/s
 
 **Answer: D. 2.5 ft/s**
 
 Velocity = distance divided by time. Substitute the stated values: 500 ÷ 200 = 2.5 ft/s. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 237: Unit conversions and basic geometry (easy)
+### 412: Unit conversions and basic geometry (easy)
 
 A channel has a flow area of 0.5 ft² and a velocity of 3 ft/s. What is the flow in cfs?
 
 - **A.** 0.5 cfs
-- **B.** 6.0 cfs
-- **C.** 1.5 cfs
-- **D.** 0.2 cfs
+- **B.** 1.5 cfs
+- **C.** 0.2 cfs
+- **D.** 6.0 cfs
 
-**Answer: C. 1.5 cfs**
+**Answer: B. 1.5 cfs**
 
 Flow = area times velocity. Substitute the stated values: 0.5 × 3 = 1.5 cfs. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 238: Unit conversions and basic geometry (medium)
+### 413: Unit conversions and basic geometry (medium)
 
 A pipe drops 2.5 ft over 500 ft. What is the slope as a percent?
 
-- **A.** 0.20 %
-- **B.** 0.05 %
-- **C.** 5.00 %
+- **A.** 5.00 %
+- **B.** 0.20 %
+- **C.** 0.05 %
 - **D.** 0.50 %
 
 **Answer: D. 0.50 %**
 
 Slope percent = drop divided by length, times 100. Substitute the stated values: 2.5 ÷ 500 × 100 = 0.50 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 239: Unit conversions and basic geometry (easy)
+### 414: Unit conversions and basic geometry (easy)
 
 Invert A is 100.00 ft and invert B is 98.60 ft. What is the drop between them?
 
-- **A.** 2.80 ft
+- **A.** 0.70 ft
 - **B.** 1.40 ft
-- **C.** 198.60 ft
-- **D.** 0.70 ft
+- **C.** 2.80 ft
+- **D.** 198.60 ft
 
 **Answer: B. 1.40 ft**
 
 Drop = upstream invert minus downstream invert. Substitute the stated values: 100.00-98.60 = 1.40 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 240: Unit conversions and basic geometry (easy)
+### 415: Unit conversions and basic geometry (easy)
 
 Of 140 manholes, 35 were inspected this quarter. What percent were inspected?
 
-- **A.** 25 %
+- **A.** 75 %
 - **B.** 400 %
-- **C.** 75 %
+- **C.** 25 %
 - **D.** 4 %
 
-**Answer: A. 25 %**
+**Answer: C. 25 %**
 
 Percent = inspected divided by total, times 100. Substitute the stated values: 35 ÷ 140 × 100 = 25 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 241: Unit conversions and basic geometry (easy)
+### 416: Unit conversions and basic geometry (easy)
 
 Four daily counts are 12, 18, 15, and 9 service calls. What is the average per day?
 
-- **A.** 3.7 calls/day
+- **A.** 13.5 calls/day
 - **B.** 54.0 calls/day
 - **C.** 13.0 calls/day
-- **D.** 13.5 calls/day
+- **D.** 3.7 calls/day
 
-**Answer: D. 13.5 calls/day**
+**Answer: A. 13.5 calls/day**
 
 Average = sum of the counts divided by four. Substitute the stated values: (12+18+15+9) ÷ 4 = 13.5 calls/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 242: Unit conversions and basic geometry (easy)
+### 417: Unit conversions and basic geometry (easy)
 
 A plant receives 144,000 gpd. Use 1,440 min/day. What is the flow in gpm?
 
-- **A.** 2,880 gpm
-- **B.** 10 gpm
+- **A.** 10 gpm
+- **B.** 2,880 gpm
 - **C.** 100 gpm
 - **D.** 1 gpm
 
@@ -3150,106 +5425,1081 @@ A plant receives 144,000 gpd. Use 1,440 min/day. What is the flow in gpm?
 
 gpm = gallons per day divided by 1,440. Substitute the stated values: 144000 ÷ 1440 = 100 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 243: Unit conversions and basic geometry (easy)
+### 418: Unit conversions and basic geometry (easy)
 
 A job takes 135 minutes. How many hours is that?
 
 - **A.** 2.25 hr
-- **B.** 0.44 hr
+- **B.** 8,100.00 hr
 - **C.** 1.35 hr
-- **D.** 8,100.00 hr
+- **D.** 0.44 hr
 
 **Answer: A. 2.25 hr**
 
 Hours = minutes divided by 60. Substitute the stated values: 135 ÷ 60 = 2.25 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 244: Unit conversions and basic geometry (easy)
+### 419: Unit conversions and basic geometry (easy)
 
 A trench is 6.5 ft deep. How many inches is that? Use 12 in per foot.
 
-- **A.** 1 in
+- **A.** 65 in
 - **B.** 78 in
 - **C.** 19 in
-- **D.** 65 in
+- **D.** 1 in
 
 **Answer: B. 78 in**
 
 Inches = feet times 12. Substitute the stated values: 6.5 × 12 = 78 in. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 245: Unit conversions and basic geometry (medium)
+### 420: Unit conversions and basic geometry (medium)
 
 A structure holds 1,000 gallons of water. Use 8.34 lb per gallon. What is the weight of the water?
 
-- **A.** 8,340 lb
-- **B.** 119 lb
-- **C.** 83,400 lb
-- **D.** 1,008 lb
+- **A.** 119 lb
+- **B.** 83,400 lb
+- **C.** 1,008 lb
+- **D.** 8,340 lb
 
-**Answer: A. 8,340 lb**
+**Answer: D. 8,340 lb**
 
 Weight = gallons times 8.34 lb per gallon. Substitute the stated values: 1000 × 8.34 = 8,340 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 246: Unit conversions and basic geometry (hard)
+### 421: Unit conversions and basic geometry (hard)
 
 A dose of 10 mg/L is applied to 0.5 MGD. Use lb = MGD × 8.34 × mg/L. What is the dose in lb per day?
 
-- **A.** 4.2 lb/day
-- **B.** 167.0 lb/day
-- **C.** 0.6 lb/day
-- **D.** 41.7 lb/day
+- **A.** 41.7 lb/day
+- **B.** 4.2 lb/day
+- **C.** 167.0 lb/day
+- **D.** 0.6 lb/day
 
-**Answer: D. 41.7 lb/day**
+**Answer: A. 41.7 lb/day**
 
 Pounds per day = MGD times 8.34 times the dose in mg/L. Substitute the stated values: 0.5 × 8.34 × 10 = 41.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 247: Unit conversions and basic geometry (medium)
+### 422: Unit conversions and basic geometry (medium)
 
 A truck grosses 27,500 lb against a GVWR of 33,000 lb. What percent of the rating is in use?
 
 - **A.** 120.0 %
 - **B.** 8.3 %
-- **C.** 83.3 %
-- **D.** 1.2 %
+- **C.** 1.2 %
+- **D.** 83.3 %
 
-**Answer: C. 83.3 %**
+**Answer: D. 83.3 %**
 
 Percent = gross weight divided by GVWR, times 100. Substitute the stated values: 27500 ÷ 33000 × 100 = 83.3 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 248: Unit conversions and basic geometry (medium)
+### 423: Unit conversions and basic geometry (medium)
 
 A cylindrical structure is 2 ft in diameter and 10 ft deep. Use volume = 0.785 × D² × H. What is its volume in cubic feet?
 
 - **A.** 314.0 ft³
 - **B.** 31.4 ft³
-- **C.** 7.9 ft³
-- **D.** 62.8 ft³
+- **C.** 62.8 ft³
+- **D.** 7.9 ft³
 
 **Answer: B. 31.4 ft³**
 
 Volume = 0.785 times diameter squared times depth. Substitute the stated values: 0.785 × 2 × 2 × 10 = 31.4 ft³. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 249: Unit conversions and basic geometry (medium)
+### 424: Unit conversions and basic geometry (medium)
 
 A cylindrical structure 2 ft in diameter and 10 ft deep is full of water. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. How many gallons does it hold?
 
-- **A.** 235 gal
-- **B.** 63 gal
-- **C.** 31 gal
-- **D.** 2,349 gal
+- **A.** 2,349 gal
+- **B.** 31 gal
+- **C.** 235 gal
+- **D.** 63 gal
 
-**Answer: A. 235 gal**
+**Answer: C. 235 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 2 × 2 × 10 × 7.48 = 235 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 250: Unit conversions and basic geometry (medium)
+### 425: Unit conversions and basic geometry (medium)
 
 A main's flow rose from 200 gpm to 260 gpm. What is the percent increase?
 
-- **A.** 23 %
-- **B.** 130 %
+- **A.** 130 %
+- **B.** 460 %
 - **C.** 30 %
-- **D.** 460 %
+- **D.** 23 %
 
 **Answer: C. 30 %**
 
 Percent increase = change divided by the original, times 100. Substitute the stated values: (260-200) ÷ 200 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Slope, flow, velocity and travel time (medium)
+
+A gravity sewer drops 2.4 ft over a 600-ft run. What is the slope as a percent?
+
+- **A.** 0.4 %
+- **B.** 4.0 %
+- **C.** 0.8 %
+- **D.** 0.2 %
+
+**Answer: A. 0.4 %**
+
+Slope percent = fall divided by length, times 100. Substitute the stated values: 2.4 ÷ 600 × 100 = 0.4 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 427: Slope, flow, velocity and travel time (medium)
+
+A sewer falls 5.0 ft across 1,250 ft. What is the slope as a percent?
+
+- **A.** 0.80 %
+- **B.** 0.40 %
+- **C.** 4.00 %
+- **D.** 0.20 %
+
+**Answer: B. 0.40 %**
+
+Slope percent = fall divided by length, times 100. Substitute the stated values: 5.0 ÷ 1250 × 100 = 0.40 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Slope, flow, velocity and travel time (hard)
+
+Upstream invert is 212.60 ft and downstream invert is 210.80 ft over a 450-ft segment. What is the slope as a percent?
+
+- **A.** 0.20 %
+- **B.** 4.00 %
+- **C.** 0.80 %
+- **D.** 0.40 %
+
+**Answer: D. 0.40 %**
+
+Slope percent = invert drop divided by length, times 100. Substitute the stated values: (212.60-210.80) ÷ 450 × 100 = 0.40 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Slope, flow, velocity and travel time (hard)
+
+A 10-in sewer (0.833 ft diameter) flows full at 2.2 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 5,378 gpm
+- **B.** 538 gpm
+- **C.** 1,076 gpm
+- **D.** 269 gpm
+
+**Answer: B. 538 gpm**
+
+Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 0.833 × 0.833 × 2.2 × 448.8 = 538 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Slope, flow, velocity and travel time (hard)
+
+A 15-in sewer (1.25 ft diameter) flows full at 3.0 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 1,651 gpm
+- **B.** 3,303 gpm
+- **C.** 16,514 gpm
+- **D.** 826 gpm
+
+**Answer: A. 1,651 gpm**
+
+Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 1.25 × 1.25 × 3.0 × 448.8 = 1,651 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 431: Slope, flow, velocity and travel time (medium)
+
+Flow runs through 4,500 ft of sewer at an average velocity of 3.0 ft/s. How many minutes does the travel take?
+
+- **A.** 12.5 min
+- **B.** 50.0 min
+- **C.** 25.0 min
+- **D.** 250.0 min
+
+**Answer: C. 25.0 min**
+
+Minutes = length divided by velocity, divided by 60. Substitute the stated values: 4500 ÷ 3.0 ÷ 60 = 25.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 432: Slope, flow, velocity and travel time (medium)
+
+Flow travels 2,200 ft at an average velocity of 1.8 ft/s. How many minutes does that take?
+
+- **A.** 40.7 min
+- **B.** 10.2 min
+- **C.** 203.7 min
+- **D.** 20.4 min
+
+**Answer: D. 20.4 min**
+
+Minutes = length divided by velocity, divided by 60. Substitute the stated values: 2200 ÷ 1.8 ÷ 60 = 20.4 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Slope, flow, velocity and travel time (medium)
+
+A basin averages 540,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?
+
+- **A.** 750 gpm
+- **B.** 375 gpm
+- **C.** 188 gpm
+- **D.** 3,750 gpm
+
+**Answer: B. 375 gpm**
+
+gpm = gallons per day divided by 1,440. Substitute the stated values: 540000 ÷ 1440 = 375 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Slope, flow, velocity and travel time (medium)
+
+A lift station pumps a steady 240 gpm. Use 1,440 min/day. How many gallons does it move in a full day?
+
+- **A.** 345,600 gpd
+- **B.** 172,800 gpd
+- **C.** 691,200 gpd
+- **D.** 3,456,000 gpd
+
+**Answer: A. 345,600 gpd**
+
+Gallons per day = gpm times 1,440. Substitute the stated values: 240 × 1440 = 345,600 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Slope, flow, velocity and travel time (medium)
+
+A 12-in channel (area 0.785 ft squared) carries 3.2 cfs. What is the velocity of the flow?
+
+- **A.** 40.76 ft/s
+- **B.** 2.04 ft/s
+- **C.** 4.08 ft/s
+- **D.** 8.15 ft/s
+
+**Answer: C. 4.08 ft/s**
+
+Velocity = flow divided by area. Substitute the stated values: 3.2 ÷ 0.785 = 4.08 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Slope, flow, velocity and travel time (medium)
+
+An 18-in channel (area 1.767 ft squared) carries 5.0 cfs. What is the velocity of the flow?
+
+- **A.** 28.30 ft/s
+- **B.** 5.66 ft/s
+- **C.** 1.41 ft/s
+- **D.** 2.83 ft/s
+
+**Answer: D. 2.83 ft/s**
+
+Velocity = flow divided by area. Substitute the stated values: 5.0 ÷ 1.767 = 2.83 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Slope, flow, velocity and travel time (medium)
+
+A sewer segment carries a peak flow of 1.2 MGD against a rated capacity of 2.0 MGD. What percent of capacity is used at peak?
+
+- **A.** 30 %
+- **B.** 120 %
+- **C.** 600 %
+- **D.** 60 %
+
+**Answer: D. 60 %**
+
+Percent = peak flow divided by capacity, times 100. Substitute the stated values: 1.2 ÷ 2.0 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Slope, flow, velocity and travel time (medium)
+
+A main carries a peak flow of 0.75 MGD with a rated capacity of 1.25 MGD. What percent of capacity is in use at peak?
+
+- **A.** 120 %
+- **B.** 600 %
+- **C.** 60 %
+- **D.** 30 %
+
+**Answer: C. 60 %**
+
+Percent = peak flow divided by capacity, times 100. Substitute the stated values: 0.75 ÷ 1.25 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Slope, flow, velocity and travel time (medium)
+
+A new sewer is laid at a slope of 0.004 ft/ft over a 900-ft run. What is the total drop in elevation?
+
+- **A.** 36.00 ft
+- **B.** 3.60 ft
+- **C.** 7.20 ft
+- **D.** 1.80 ft
+
+**Answer: B. 3.60 ft**
+
+Drop = slope times length. Substitute the stated values: 900 × 0.004 = 3.60 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Slope, flow, velocity and travel time (medium)
+
+A sewer is laid at 0.006 ft/ft across 1,500 ft. What is the total drop in elevation?
+
+- **A.** 9.0 ft
+- **B.** 90.0 ft
+- **C.** 18.0 ft
+- **D.** 4.5 ft
+
+**Answer: A. 9.0 ft**
+
+Drop = slope times length. Substitute the stated values: 1500 × 0.006 = 9.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Slope, flow, velocity and travel time (hard)
+
+A 10-in sewer (0.833 ft diameter) runs 650 ft. Use volume = 0.785 x D squared x length and 1 cubic ft = 7.48 gal. How many gallons when full?
+
+- **A.** 1,324 gal
+- **B.** 5,297 gal
+- **C.** 2,648 gal
+- **D.** 26,483 gal
+
+**Answer: C. 2,648 gal**
+
+Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.833 × 0.833 × 650 × 7.48 = 2,648 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Slope, flow, velocity and travel time (medium)
+
+A 4-in lateral (0.333 ft diameter) runs 90 ft. Use volume = 0.785 x D squared x length and 1 cubic ft = 7.48 gal. How many gallons when full?
+
+- **A.** 29 gal
+- **B.** 59 gal
+- **C.** 117 gal
+- **D.** 586 gal
+
+**Answer: B. 59 gal**
+
+Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.333 × 0.333 × 90 × 7.48 = 59 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Slope, flow, velocity and travel time (medium)
+
+A round wet well 5 ft in diameter holds 9 ft of water. Use volume = 0.785 x D squared x depth and 1 cubic ft = 7.48 gal. How many gallons?
+
+- **A.** 661 gal
+- **B.** 2,642 gal
+- **C.** 13,212 gal
+- **D.** 1,321 gal
+
+**Answer: D. 1,321 gal**
+
+Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 5 × 5 × 9 × 7.48 = 1,321 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Slope, flow, velocity and travel time (medium)
+
+A round manhole 4 ft in diameter holds 8 ft of water. Use volume = 0.785 x D squared x depth and 1 cubic ft = 7.48 gal. How many gallons?
+
+- **A.** 752 gal
+- **B.** 376 gal
+- **C.** 1,503 gal
+- **D.** 7,516 gal
+
+**Answer: A. 752 gal**
+
+Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 4 × 4 × 8 × 7.48 = 752 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Slope, flow, velocity and travel time (hard)
+
+With the pumps off, a 6-ft diameter wet well rises 2.0 ft in 10 minutes. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. What is the inflow in gpm?
+
+- **A.** 42 gpm
+- **B.** 85 gpm
+- **C.** 21 gpm
+- **D.** 423 gpm
+
+**Answer: A. 42 gpm**
+
+Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 6 × 6 × 2.0 × 7.48 ÷ 10 = 42 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Slope, flow, velocity and travel time (hard)
+
+With the pumps off, a 7-ft diameter wet well rises 1.0 ft in 6 minutes. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. What is the inflow in gpm?
+
+- **A.** 24 gpm
+- **B.** 96 gpm
+- **C.** 480 gpm
+- **D.** 48 gpm
+
+**Answer: D. 48 gpm**
+
+Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 7 × 7 × 1.0 × 7.48 ÷ 6 = 48 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Slope, flow, velocity and travel time (medium)
+
+A sanitary sewer overflow runs at an estimated 22 gpm for 35 minutes before it is stopped. What is the estimated spill volume?
+
+- **A.** 1,540 gal
+- **B.** 385 gal
+- **C.** 770 gal
+- **D.** 7,700 gal
+
+**Answer: C. 770 gal**
+
+Volume = flow rate times the time it ran. Substitute the stated values: 22 × 35 = 770 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 448: Slope, flow, velocity and travel time (medium)
+
+A spill is estimated at 1,200 gallons leaving a manhole at about 40 gpm. For how many minutes was it overflowing?
+
+- **A.** 300 min
+- **B.** 30 min
+- **C.** 15 min
+- **D.** 60 min
+
+**Answer: B. 30 min**
+
+Minutes = spill volume divided by overflow rate. Substitute the stated values: 1200 ÷ 40 = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 449: Slope, flow, velocity and travel time (hard)
+
+A spill pools in a rectangle 25 ft by 10 ft at an average depth of 0.2 ft. Use 1 cubic ft = 7.48 gal. What is the estimated spill volume?
+
+- **A.** 187 gal
+- **B.** 748 gal
+- **C.** 3,740 gal
+- **D.** 374 gal
+
+**Answer: D. 374 gal**
+
+Volume = length times width times depth times 7.48. Substitute the stated values: 25 × 10 × 0.2 × 7.48 = 374 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 450: Slope, flow, velocity and travel time (medium)
+
+A basin carries 60,000 gpd in dry weather and 210,000 gpd during a storm. How much of the wet-weather flow is inflow and infiltration?
+
+- **A.** 150,000 gpd
+- **B.** 1,500,000 gpd
+- **C.** 300,000 gpd
+- **D.** 75,000 gpd
+
+**Answer: A. 150,000 gpd**
+
+I and I = wet-weather flow minus dry-weather flow. Substitute the stated values: 210000-60000 = 150,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Slope, flow, velocity and travel time (medium)
+
+A pump discharges a steady 400 gpm for 15 minutes during a drawdown test. How many gallons are moved?
+
+- **A.** 3,000 gal
+- **B.** 60,000 gal
+- **C.** 6,000 gal
+- **D.** 12,000 gal
+
+**Answer: C. 6,000 gal**
+
+Gallons = flow rate times the run time. Substitute the stated values: 400 × 15 = 6,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Slope, flow, velocity and travel time (easy)
+
+Four flow readings on a main are 310, 290, 300, and 320 gpm. What is the average flow?
+
+- **A.** 3,050 gpm
+- **B.** 305 gpm
+- **C.** 153 gpm
+- **D.** 610 gpm
+
+**Answer: B. 305 gpm**
+
+Average = sum of the readings divided by four. Substitute the stated values: (310+290+300+320) ÷ 4 = 305 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Slope, flow, velocity and travel time (medium)
+
+A crew cleans a 2,400-ft segment at a pace of 30 ft/min. How many minutes does the cleaning run take?
+
+- **A.** 40 min
+- **B.** 80 min
+- **C.** 160 min
+- **D.** 800 min
+
+**Answer: B. 80 min**
+
+Minutes = length divided by cleaning pace. Substitute the stated values: 2400 ÷ 30 = 80 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Slope, flow, velocity and travel time (medium)
+
+A 6-ft diameter wet well has 4 ft of usable storage depth. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. How many gallons is the usable volume?
+
+- **A.** 846 gal
+- **B.** 1,691 gal
+- **C.** 423 gal
+- **D.** 8,455 gal
+
+**Answer: A. 846 gal**
+
+Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 6 × 6 × 4 × 7.48 = 846 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Slope, flow, velocity and travel time (medium)
+
+A manhole-to-manhole segment is 3,000 ft and manholes are spaced about 250 ft apart. About how many pipe sections lie between them?
+
+- **A.** 6 sections
+- **B.** 24 sections
+- **C.** 12 sections
+- **D.** 120 sections
+
+**Answer: C. 12 sections**
+
+Sections = segment length divided by spacing. Substitute the stated values: 3000 ÷ 250 = 12 sections. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Equipment, trucks and GVWR calculations (medium)
+
+A truck has a tare weight of 9,200 lb and a gross vehicle weight rating of 15,000 lb. How much payload can be added before it is overloaded?
+
+- **A.** 58,000 lb
+- **B.** 2,900 lb
+- **C.** 11,600 lb
+- **D.** 5,800 lb
+
+**Answer: D. 5,800 lb**
+
+Payload = gross rating minus the tare weight. Substitute the stated values: 15000-9200 = 5,800 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: Equipment, trucks and GVWR calculations (medium)
+
+A vehicle has a tare weight of 6,400 lb and a GVWR of 10,000 lb. What is the maximum payload it can carry?
+
+- **A.** 7,200 lb
+- **B.** 3,600 lb
+- **C.** 36,000 lb
+- **D.** 1,800 lb
+
+**Answer: B. 3,600 lb**
+
+Payload = gross rating minus the tare weight. Substitute the stated values: 10000-6400 = 3,600 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 458: Equipment, trucks and GVWR calculations (medium)
+
+A jetter uses 60 gpm and runs for 30 minutes on a cleaning job. How many gallons of water are used?
+
+- **A.** 900 gal
+- **B.** 18,000 gal
+- **C.** 1,800 gal
+- **D.** 3,600 gal
+
+**Answer: C. 1,800 gal**
+
+Gallons = flow rate times the run time. Substitute the stated values: 60 × 30 = 1,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 459: Equipment, trucks and GVWR calculations (medium)
+
+A combination truck's water tank holds 1,500 gallons and the jetter draws 75 gpm. How many minutes of jetting does a full tank allow?
+
+- **A.** 200 min
+- **B.** 40 min
+- **C.** 10 min
+- **D.** 20 min
+
+**Answer: D. 20 min**
+
+Minutes = tank volume divided by the draw rate. Substitute the stated values: 1500 ÷ 75 = 20 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 460: Equipment, trucks and GVWR calculations (medium)
+
+A pump fills a 55-gallon drum in 22 seconds. What is the pump flow in gpm?
+
+- **A.** 150 gpm
+- **B.** 75 gpm
+- **C.** 1,500 gpm
+- **D.** 300 gpm
+
+**Answer: A. 150 gpm**
+
+gpm = gallons divided by seconds, times 60. Substitute the stated values: 55 ÷ 22 × 60 = 150 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 461: Equipment, trucks and GVWR calculations (medium)
+
+A vacuum truck's debris tank holds 10 cubic yards and a job generates 2.5 cubic yards per hour. How many hours to fill the tank?
+
+- **A.** 40 hr
+- **B.** 2 hr
+- **C.** 4 hr
+- **D.** 8 hr
+
+**Answer: C. 4 hr**
+
+Hours = tank capacity divided by the fill rate. Substitute the stated values: 10 ÷ 2.5 = 4 hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 462: Equipment, trucks and GVWR calculations (easy)
+
+A crew loads 3 reels weighing 480 lb each onto a truck. What total weight do the reels add?
+
+- **A.** 1,440 lb
+- **B.** 720 lb
+- **C.** 2,880 lb
+- **D.** 14,400 lb
+
+**Answer: A. 1,440 lb**
+
+Total weight = weight per reel times the number of reels. Substitute the stated values: 3 × 480 = 1,440 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 463: Equipment, trucks and GVWR calculations (medium)
+
+A truck axle is rated for 12,000 lb and currently carries 9,750 lb. How much more load can that axle take?
+
+- **A.** 1,125 lb
+- **B.** 4,500 lb
+- **C.** 22,500 lb
+- **D.** 2,250 lb
+
+**Answer: D. 2,250 lb**
+
+Remaining capacity = axle rating minus the current load. Substitute the stated values: 12000-9750 = 2,250 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 464: Equipment, trucks and GVWR calculations (easy)
+
+A root cutter is run for 4 jobs averaging 45 minutes each. What is the total run time in minutes?
+
+- **A.** 90 min
+- **B.** 180 min
+- **C.** 1,800 min
+- **D.** 360 min
+
+**Answer: B. 180 min**
+
+Total minutes = minutes per job times the number of jobs. Substitute the stated values: 45 × 4 = 180 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 465: Equipment, trucks and GVWR calculations (medium)
+
+A jetter nozzle flows 65 gpm at the pump. Over a 12-minute run, how many gallons pass through it?
+
+- **A.** 780 gal
+- **B.** 1,560 gal
+- **C.** 390 gal
+- **D.** 7,800 gal
+
+**Answer: A. 780 gal**
+
+Gallons = flow rate times the run time. Substitute the stated values: 65 × 12 = 780 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 466: Equipment, trucks and GVWR calculations (easy)
+
+A trailer weighs 3,500 lb empty and carries 2,800 lb of equipment. What is its loaded weight?
+
+- **A.** 63,000 lb
+- **B.** 12,600 lb
+- **C.** 6,300 lb
+- **D.** 3,150 lb
+
+**Answer: C. 6,300 lb**
+
+Loaded weight = empty weight plus the equipment weight. Substitute the stated values: 3500+2800 = 6,300 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Equipment, trucks and GVWR calculations (medium)
+
+A generator burns 1.8 gallons of diesel per hour and runs for 7 hours on a bypass job. How many gallons does it burn?
+
+- **A.** 25.2 gal
+- **B.** 12.6 gal
+- **C.** 126.0 gal
+- **D.** 6.3 gal
+
+**Answer: B. 12.6 gal**
+
+Gallons = burn rate times the run hours. Substitute the stated values: 1.8 × 7 = 12.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Labor, materials, cost and productivity (easy)
+
+A two-person crew works a 6-hour repair. How many labor-hours does the job consume?
+
+- **A.** 24 labor-hours
+- **B.** 120 labor-hours
+- **C.** 6 labor-hours
+- **D.** 12 labor-hours
+
+**Answer: D. 12 labor-hours**
+
+Labor-hours = crew size times the hours worked. Substitute the stated values: 2 × 6 = 12 labor-hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Labor, materials, cost and productivity (medium)
+
+A crew of 3 works 5 hours at a labor rate of 42 dollars per hour. What is the total labor cost?
+
+- **A.** 630 dollars
+- **B.** 315 dollars
+- **C.** 1,260 dollars
+- **D.** 6,300 dollars
+
+**Answer: A. 630 dollars**
+
+Cost = crew size times hours times the hourly rate. Substitute the stated values: 3 × 5 × 42 = 630 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Labor, materials, cost and productivity (medium)
+
+A cleaning crew completes 9 segments in an 8-hour shift. What is the average time per segment in minutes?
+
+- **A.** 533.3 min
+- **B.** 106.7 min
+- **C.** 53.3 min
+- **D.** 26.7 min
+
+**Answer: C. 53.3 min**
+
+Minutes per segment = shift minutes divided by segments. Substitute the stated values: 8 × 60 ÷ 9 = 53.3 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Labor, materials, cost and productivity (easy)
+
+Repair materials cost 1,250 dollars and labor costs 1,800 dollars. What is the total job cost?
+
+- **A.** 6,100 dollars
+- **B.** 30,500 dollars
+- **C.** 1,525 dollars
+- **D.** 3,050 dollars
+
+**Answer: D. 3,050 dollars**
+
+Total cost = material cost plus labor cost. Substitute the stated values: 1250+1800 = 3,050 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Labor, materials, cost and productivity (medium)
+
+A crew jets 3,600 ft in 4 hours. What is the production rate in feet per hour?
+
+- **A.** 1,800 ft/hr
+- **B.** 900 ft/hr
+- **C.** 9,000 ft/hr
+- **D.** 450 ft/hr
+
+**Answer: B. 900 ft/hr**
+
+Rate = feet cleaned divided by hours worked. Substitute the stated values: 3600 ÷ 4 = 900 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Labor, materials, cost and productivity (easy)
+
+A segment needs 24 ft of pipe and the pipe costs 18 dollars per foot. What is the material cost for the pipe?
+
+- **A.** 4,320 dollars
+- **B.** 864 dollars
+- **C.** 432 dollars
+- **D.** 216 dollars
+
+**Answer: C. 432 dollars**
+
+Cost = feet of pipe times the cost per foot. Substitute the stated values: 24 × 18 = 432 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Labor, materials, cost and productivity (easy)
+
+A crew uses 6 bags of patch mix at 14 dollars per bag. What is the total cost of the patch mix?
+
+- **A.** 84 dollars
+- **B.** 840 dollars
+- **C.** 168 dollars
+- **D.** 42 dollars
+
+**Answer: A. 84 dollars**
+
+Cost = bags used times the cost per bag. Substitute the stated values: 6 × 14 = 84 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Labor, materials, cost and productivity (hard)
+
+A crew is paid for 10 hours including 2 hours of overtime at 1.5 times a base rate of 40 dollars. What is the total pay?
+
+- **A.** 220 dollars
+- **B.** 440 dollars
+- **C.** 880 dollars
+- **D.** 4,400 dollars
+
+**Answer: B. 440 dollars**
+
+Pay = base hours times rate plus overtime hours times 1.5 times rate. Substitute the stated values: 8 × 40+2 × 1.5 × 40 = 440 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Labor, materials, cost and productivity (medium)
+
+A shift logs 48 labor-hours and clears 12 blockages. What is the average labor-hours per blockage?
+
+- **A.** 8 labor-hours
+- **B.** 40 labor-hours
+- **C.** 2 labor-hours
+- **D.** 4 labor-hours
+
+**Answer: D. 4 labor-hours**
+
+Labor-hours per blockage = total labor-hours divided by blockages. Substitute the stated values: 48 ÷ 12 = 4 labor-hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Labor, materials, cost and productivity (medium)
+
+A crew cleans 15,000 ft in a 5-day week. What is the average footage cleaned per day?
+
+- **A.** 6,000 ft/day
+- **B.** 1,500 ft/day
+- **C.** 3,000 ft/day
+- **D.** 30,000 ft/day
+
+**Answer: C. 3,000 ft/day**
+
+Average per day = total feet divided by the number of days. Substitute the stated values: 15000 ÷ 5 = 3,000 ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Labor, materials, cost and productivity (medium)
+
+A contractor bids 95 dollars per foot to line 180 ft of sewer. What is the total lining cost?
+
+- **A.** 17,100 dollars
+- **B.** 171,000 dollars
+- **C.** 8,550 dollars
+- **D.** 34,200 dollars
+
+**Answer: A. 17,100 dollars**
+
+Cost = cost per foot times the feet lined. Substitute the stated values: 95 × 180 = 17,100 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Labor, materials, cost and productivity (hard)
+
+A crew spends 3 hours mobilizing and 9 hours working on a repair. What fraction of the total time was spent working, as a percent?
+
+- **A.** 150 %
+- **B.** 38 %
+- **C.** 750 %
+- **D.** 75 %
+
+**Answer: D. 75 %**
+
+Percent working = working hours divided by total hours, times 100. Substitute the stated values: 9 ÷ (3+9) × 100 = 75 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Labor, materials, cost and productivity (medium)
+
+Over a month a crew responds to 60 calls and 9 are after-hours emergencies. What percent of calls are after-hours emergencies?
+
+- **A.** 8 %
+- **B.** 15 %
+- **C.** 150 %
+- **D.** 30 %
+
+**Answer: B. 15 %**
+
+Percent = emergency calls divided by total calls, times 100. Substitute the stated values: 9 ÷ 60 × 100 = 15 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Labor, materials, cost and productivity (easy)
+
+A warehouse holds 500 ft of pipe and a project will use 320 ft. How many feet remain after the project?
+
+- **A.** 360 ft
+- **B.** 180 ft
+- **C.** 90 ft
+- **D.** 1,800 ft
+
+**Answer: B. 180 ft**
+
+Remaining = starting stock minus the feet used. Substitute the stated values: 500-320 = 180 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Labor, materials, cost and productivity (medium)
+
+A crew's productivity target is 2,000 ft per shift and they clean 1,700 ft. What percent of target did they reach?
+
+- **A.** 43 %
+- **B.** 850 %
+- **C.** 85 %
+- **D.** 170 %
+
+**Answer: C. 85 %**
+
+Percent of target = feet cleaned divided by target, times 100. Substitute the stated values: 1700 ÷ 2000 × 100 = 85 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Unit conversions and basic geometry (medium)
+
+Convert 0.68 cubic feet per second to million gallons per day. Use 1 cfs = 0.646 MGD.
+
+- **A.** 4.39 MGD
+- **B.** 0.22 MGD
+- **C.** 0.88 MGD
+- **D.** 0.44 MGD
+
+**Answer: D. 0.44 MGD**
+
+MGD = cfs times 0.646. Substitute the stated values: 0.68 × 0.646 = 0.44 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Unit conversions and basic geometry (medium)
+
+Convert 2.5 cubic feet per second to gallons per minute. Use 1 cfs = 448.8 gpm.
+
+- **A.** 1,122 gpm
+- **B.** 2,244 gpm
+- **C.** 561 gpm
+- **D.** 11,220 gpm
+
+**Answer: A. 1,122 gpm**
+
+gpm = cfs times 448.8. Substitute the stated values: 2.5 × 448.8 = 1,122 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Unit conversions and basic geometry (easy)
+
+Convert 36 inches to feet. Use 12 inches per foot.
+
+- **A.** 30 ft
+- **B.** 3 ft
+- **C.** 6 ft
+- **D.** 2 ft
+
+**Answer: B. 3 ft**
+
+Feet = inches divided by 12. Substitute the stated values: 36 ÷ 12 = 3 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Unit conversions and basic geometry (easy)
+
+Convert 2.5 feet to inches. Use 12 inches per foot.
+
+- **A.** 60 in
+- **B.** 15 in
+- **C.** 300 in
+- **D.** 30 in
+
+**Answer: D. 30 in**
+
+Inches = feet times 12. Substitute the stated values: 2.5 × 12 = 30 in. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Unit conversions and basic geometry (easy)
+
+A rectangular pad measures 8 ft by 12 ft. What is its area?
+
+- **A.** 192 sq ft
+- **B.** 960 sq ft
+- **C.** 96 sq ft
+- **D.** 48 sq ft
+
+**Answer: C. 96 sq ft**
+
+Area = length times width. Substitute the stated values: 8 × 12 = 96 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Unit conversions and basic geometry (medium)
+
+A circular manhole is 4 ft in diameter. What is its cross-sectional area? Use area = 0.785 x D squared.
+
+- **A.** 12.56 sq ft
+- **B.** 125.60 sq ft
+- **C.** 6.28 sq ft
+- **D.** 25.12 sq ft
+
+**Answer: A. 12.56 sq ft**
+
+Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 4 × 4 = 12.56 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Unit conversions and basic geometry (medium)
+
+A trench is 3 ft wide, 60 ft long, and 5 ft deep. What is its volume in cubic feet?
+
+- **A.** 450 cu ft
+- **B.** 9,000 cu ft
+- **C.** 900 cu ft
+- **D.** 1,800 cu ft
+
+**Answer: C. 900 cu ft**
+
+Volume = width times length times depth. Substitute the stated values: 3 × 60 × 5 = 900 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Unit conversions and basic geometry (medium)
+
+Convert 900 cubic feet to gallons. Use 1 cubic ft = 7.48 gal.
+
+- **A.** 6,732 gal
+- **B.** 67,320 gal
+- **C.** 3,366 gal
+- **D.** 13,464 gal
+
+**Answer: A. 6,732 gal**
+
+Gallons = cubic feet times 7.48. Substitute the stated values: 900 × 7.48 = 6,732 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Unit conversions and basic geometry (medium)
+
+Convert 1,496 gallons to cubic feet. Use 1 cubic ft = 7.48 gal.
+
+- **A.** 400 cu ft
+- **B.** 100 cu ft
+- **C.** 2,000 cu ft
+- **D.** 200 cu ft
+
+**Answer: D. 200 cu ft**
+
+Cubic feet = gallons divided by 7.48. Substitute the stated values: 1496 ÷ 7.48 = 200 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Unit conversions and basic geometry (medium)
+
+A pipe is 0.5 ft in diameter. What is its cross-sectional area? Use area = 0.785 x D squared.
+
+- **A.** 0.393 sq ft
+- **B.** 0.196 sq ft
+- **C.** 1.963 sq ft
+- **D.** 0.098 sq ft
+
+**Answer: B. 0.196 sq ft**
+
+Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 0.5 × 0.5 = 0.196 sq ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Unit conversions and basic geometry (medium)
+
+Convert 3,000 feet to miles. Use 5,280 feet per mile.
+
+- **A.** 0.28 mi
+- **B.** 5.68 mi
+- **C.** 1.14 mi
+- **D.** 0.57 mi
+
+**Answer: D. 0.57 mi**
+
+Miles = feet divided by 5,280. Substitute the stated values: 3000 ÷ 5280 = 0.57 mi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Unit conversions and basic geometry (easy)
+
+A box measures 2 ft by 2 ft by 3 ft. What is its volume in cubic feet?
+
+- **A.** 24 cu ft
+- **B.** 12 cu ft
+- **C.** 6 cu ft
+- **D.** 120 cu ft
+
+**Answer: B. 12 cu ft**
+
+Volume = length times width times height. Substitute the stated values: 2 × 2 × 3 = 12 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Unit conversions and basic geometry (medium)
+
+Convert 0.5 MGD to gallons per minute. Use 1 MGD = 694.4 gpm.
+
+- **A.** 3,472 gpm
+- **B.** 694 gpm
+- **C.** 347 gpm
+- **D.** 174 gpm
+
+**Answer: C. 347 gpm**
+
+gpm = MGD times 694.4. Substitute the stated values: 0.5 × 694.4 = 347 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Unit conversions and basic geometry (medium)
+
+A circular pipe is 1.5 ft in diameter. What is its cross-sectional area? Use area = 0.785 x D squared.
+
+- **A.** 1.77 sq ft
+- **B.** 0.88 sq ft
+- **C.** 3.53 sq ft
+- **D.** 17.66 sq ft
+
+**Answer: A. 1.77 sq ft**
+
+Area = 0.785 times diameter squared. Substitute the stated values: 0.785 × 1.5 × 1.5 = 1.77 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Unit conversions and basic geometry (medium)
+
+A rectangular wet well floor is 5 ft by 6 ft and the water is 4 ft deep. What is the stored volume in cubic feet?
+
+- **A.** 1,200 cu ft
+- **B.** 120 cu ft
+- **C.** 240 cu ft
+- **D.** 60 cu ft
+
+**Answer: B. 120 cu ft**
+
+Volume = length times width times depth. Substitute the stated values: 5 × 6 × 4 = 120 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 498: Unit conversions and basic geometry (medium)
+
+Convert 150 gallons per minute to gallons per day. Use 1,440 min/day.
+
+- **A.** 2,160,000 gpd
+- **B.** 108,000 gpd
+- **C.** 216,000 gpd
+- **D.** 432,000 gpd
+
+**Answer: C. 216,000 gpd**
+
+Gallons per day = gpm times 1,440. Substitute the stated values: 150 × 1440 = 216,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: Unit conversions and basic geometry (easy)
+
+A square catch basin measures 2.5 ft on each side. What is its floor area?
+
+- **A.** 6.25 sq ft
+- **B.** 3.13 sq ft
+- **C.** 12.50 sq ft
+- **D.** 62.50 sq ft
+
+**Answer: A. 6.25 sq ft**
+
+Area = side times side. Substitute the stated values: 2.5 × 2.5 = 6.25 sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Unit conversions and basic geometry (easy)
+
+Convert 4 feet 6 inches to decimal feet. Use 12 inches per foot.
+
+- **A.** 2.3 ft
+- **B.** 9.0 ft
+- **C.** 45.0 ft
+- **D.** 4.5 ft
+
+**Answer: D. 4.5 ft**
+
+Decimal feet = feet plus inches divided by 12. Substitute the stated values: 4+6 ÷ 12 = 4.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.

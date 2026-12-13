@@ -2,7 +2,7 @@
   "id": "ca-wastewater-treatment-iv",
   "bankKey": "ca-wastewater-treatment-iv",
   "itemPrefix": "CA-WWT-IV",
-  "version": "2026-12-12-caiv-v1",
+  "version": "2026-12-12-caiv-v2",
   "state": "CA",
   "stream": "wastewater-treatment",
   "label": "California Wastewater Treatment Plant Operator, Grade IV (practice bank)",
@@ -20,7 +20,7 @@
     ]
   },
   "startNumber": 1,
-  "count": 250,
-  "calcCount": 75,
+  "count": 500,
+  "calcCount": 150,
   "blueprintBasis": "California SWRCB Grade IV wastewater treatment examination-information subject list + federal CWA/40 CFR 133 and reuse concepts; no published weights."
 }

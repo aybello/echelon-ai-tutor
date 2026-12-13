@@ -1,6 +1,6 @@
-# California Collection System Maintenance, Grade 4 (CWEA): 250-question review
+# California Collection System Maintenance, Grade 4 (CWEA): 500-question review
 
-250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the three domains of the CWEA CSM Grade 4 examination content outline (operations and maintenance 28%, collection system management 39%, safety and regulations 33%). Grade 4 is a management-level exam: the Grade 1-3 math and tools domains give way to a Collection System Management domain, so items emphasize budgeting, resource planning, contract and consultant administration, CMMS and GIS management, KPIs and process improvement, supervision and labor relations, public and media relations, hydraulic modeling and capacity assurance, condition-assessment programs, CIWQS certification and annual reporting, SERP and contingency planning, and oversight of safety programs and SSMP/WDR compliance. Calculations are embedded in the three domains (budget and cost, capacity and hydraulics, spill estimation) since Grade 4 has no separate math domain, and difficulty is the hardest of the ladder. Grounded in the CWEA CSM Candidate Handbook (Grade 4 outline, effective May 2025) and EPA CMOM collection-system guidance. This is a local content package, not proof of a production import.
+500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the three domains of the CWEA CSM Grade 4 examination content outline (operations and maintenance 28%, collection system management 39%, safety and regulations 33%). Grade 4 is a management-level exam: the Grade 1-3 math and tools domains give way to a Collection System Management domain, so items emphasize budgeting, resource planning, contract and consultant administration, CMMS and GIS management, KPIs and process improvement, supervision and labor relations, public and media relations, hydraulic modeling and capacity assurance, condition-assessment programs, CIWQS certification and annual reporting, SERP and contingency planning, and oversight of safety programs and SSMP/WDR compliance. Calculations are embedded in the three domains (budget and cost, capacity and hydraulics, spill estimation) since Grade 4 has no separate math domain, and difficulty is the hardest of the ladder. Grounded in the CWEA CSM Candidate Handbook (Grade 4 outline, effective May 2025) and EPA CMOM collection-system guidance. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -2279,358 +2279,2633 @@ A manager oversees coordination with Cal-OES and the regional board during a maj
 
 Major spills require notifying and coordinating with the designated agencies, so the manager ensures the required notifications and updates are made within the rules.
 
-### 176: Capacity, hydraulics and spill calculations (medium)
+### 176: Directing maintenance programs and performance indicators (medium)
+
+As program manager, you must show the maintenance program is effective. Which indicator best demonstrates that?
+
+- **A.** The total gallons of water the jetters use
+- **B.** The trend in overflows and blockages per mile of main
+- **C.** The average tenure of the operators assigned to the cleaning crews each year
+- **D.** The number of trucks parked at the yard
+
+**Answer: B. The trend in overflows and blockages per mile of main**
+
+Overflows and blockages per mile tie directly to the program's purpose, so their trend is the clearest evidence of effectiveness for management.
+
+### 177: Directing maintenance programs and performance indicators (hard)
+
+You review a maintenance program that cleans every main on the same cycle. What change do you direct to improve outcomes and cost?
+
+- **A.** Hand the schedule to the newest crew member to rebuild on their own from scratch
+- **B.** Adopt a risk-based cycle driven by condition and failure history
+- **C.** Clean all mains twice as often regardless of need
+- **D.** Stop scheduled cleaning and respond only to calls
+
+**Answer: B. Adopt a risk-based cycle driven by condition and failure history**
+
+A risk-based cycle focuses effort on lines that fail most, improving prevention while controlling cost, which a uniform cycle does not achieve.
+
+### 178: Directing maintenance programs and performance indicators (medium)
+
+A KPI you report is tracked but never acted upon. Why do you treat that as a failure of the program?
+
+- **A.** A KPI drives improvement only when results are reviewed and acted on
+- **B.** An unreviewed KPI still appears on the dashboard
+- **C.** Tracking it alone changes the slope of the pipes
+- **D.** The KPI sets the paint color for the next fleet order regardless of review
+
+**Answer: A. A KPI drives improvement only when results are reviewed and acted on**
+
+A KPI delivers value only when its trend prompts action, so one that is tracked but ignored is not doing its job and signals a management gap.
+
+### 179: Directing maintenance programs and performance indicators (hard)
+
+You must prioritize the annual work plan against limited resources. What basis best directs the plan?
+
+- **A.** The proximity of segments to the maintenance yard
+- **B.** The alphabetical order of the street names
+- **C.** The age of the operators who would be assigned to each segment of the plan
+- **D.** Risk and consequence of failure across the system
+
+**Answer: D. Risk and consequence of failure across the system**
+
+Directing the plan by failure risk and consequence puts limited resources where a failure would do the most harm, which is sound program management.
+
+### 180: Directing maintenance programs and performance indicators (hard)
+
+A performance review shows reactive repairs rising against planned work. As manager, what does this trend indicate?
+
+- **A.** The indicator is meaningless and should be dropped
+- **B.** The program is performing ahead of plan
+- **C.** Reactive work is eroding the preventive program
+- **D.** The crews are simply choosing to earn more overtime pay on their own initiative
+
+**Answer: C. Reactive work is eroding the preventive program**
+
+A rising ratio of reactive to planned work shows preventive maintenance is being displaced, which the manager addresses by protecting planned work and funding.
+
+### 181: Directing maintenance programs and performance indicators (hard)
+
+You evaluate alternatives for a chronic problem basin and must direct a course of action. What analysis best supports your decision?
+
+- **A.** A count of how many map sheets the agency has printed for the basin over the years
+- **B.** Condition, flow, and failure data weighed against cost and risk
+- **C.** The crews' preference for which basin to work
+- **D.** The color of the manhole covers in the basin
+
+**Answer: B. Condition, flow, and failure data weighed against cost and risk**
+
+Weighing condition, flow, and failure data against cost and risk gives an objective basis for directing action, which is the manager's analytical role.
+
+### 182: Directing maintenance programs and performance indicators (medium)
+
+You set performance indicators for the collection program. Which set best balances the program's goals?
+
+- **A.** Overflow rate, response time, and preventive-to-reactive ratio
+- **B.** Only the total footage cleaned each month
+- **C.** The number of coffee breaks and the fleet's paint scheme for the year ahead
+- **D.** Only the number of complaints received
+
+**Answer: A. Overflow rate, response time, and preventive-to-reactive ratio**
+
+A balanced set covering overflows, response time, and the preventive-to-reactive ratio reflects the program's goals better than any single activity count.
+
+### 183: Directing maintenance programs and performance indicators (medium)
+
+A proposed process improvement would cut repeat repairs. How do you adopt it responsibly as manager?
+
+- **A.** Adopt it only for the trucks painted the agency's newest color scheme this year
+- **B.** Roll it out system-wide before any testing
+- **C.** Pilot it, measure the results, then standardize if it helps
+- **D.** Reject all changes to the existing process
+
+**Answer: C. Pilot it, measure the results, then standardize if it helps**
+
+Piloting the change, measuring results, and standardizing only if it helps manages risk and confirms the benefit before a full rollout, which is responsible adoption.
+
+### 184: Directing maintenance programs and performance indicators (medium)
+
+You must defend the maintenance budget to the governing board. Which case is most persuasive?
+
+- **A.** A statement that the pipes are simply getting older
+- **B.** A description of how many hours the office staff spend preparing reports each week
+- **C.** The crews' request for newer equipment
+- **D.** Performance data linking spending to reduced overflows
+
+**Answer: D. Performance data linking spending to reduced overflows**
+
+Linking spending to measurable reductions in overflows makes an objective, persuasive case to the board, which impressions or unrelated workload figures do not.
+
+### 185: Directing maintenance programs and performance indicators (hard)
+
+A basin shows rising wet-weather overflows year over year. As manager, what root issue should you investigate?
+
+- **A.** The color coding used on the basin's maps
+- **B.** The schedule on which the basin's manhole covers are repainted each year
+- **C.** The number of operators certified at Grade 1
+- **D.** Inflow and infiltration overwhelming the system's capacity
+
+**Answer: D. Inflow and infiltration overwhelming the system's capacity**
+
+Rising wet-weather overflows point to inflow and infiltration consuming capacity, so the manager directs an I/I investigation as the root issue.
+
+### 186: Directing maintenance programs and performance indicators (medium)
+
+You direct crews to shift from calendar cleaning to condition-based cleaning. What data makes that shift defensible?
+
+- **A.** CCTV grades and blockage history identifying the real problem lines
+- **B.** The proximity of lines to the yard
+- **C.** The crews' preference for a new routine
+- **D.** The resale value of the combination trucks that would do the cleaning work
+
+**Answer: A. CCTV grades and blockage history identifying the real problem lines**
+
+Condition grades and blockage history identify which lines truly need attention, giving the manager a defensible basis for condition-based cleaning.
+
+### 187: Directing maintenance programs and performance indicators (medium)
+
+Management asks how performance indicators guide your decisions. What is the best explanation?
+
+- **A.** They decide which radio station the field crews listen to during their shifts
+- **B.** They raise the water pressure available at the hydrants
+- **C.** They reveal trends that direct resources and flag emerging problems
+- **D.** They set the slope the pipes were originally built to
+
+**Answer: C. They reveal trends that direct resources and flag emerging problems**
+
+Indicators reveal trends that direct resources and surface emerging problems early, which is how they guide a manager's decisions, not operational settings.
+
+### 188: Directing maintenance programs and performance indicators (hard)
+
+You evaluate program effectiveness and must take corrective action on a declining metric. What is the sound sequence?
+
+- **A.** Take no action until the metric recovers on its own
+- **B.** Analyze the cause, target a fix, then verify the metric improves
+- **C.** Change the metric so the decline disappears
+- **D.** Reassign the reporting duty to a different staff member and leave the program unchanged
+
+**Answer: B. Analyze the cause, target a fix, then verify the metric improves**
+
+Analyzing the cause, applying a targeted fix, and verifying the metric improves is a sound corrective sequence, where hiding or ignoring the decline is not.
+
+### 189: Condition assessment programs (medium)
+
+You are standing up a system-wide condition-assessment program. What is the foundational element?
+
+- **A.** A preference for the newest camera brand
+- **B.** A standardized defect-coding method applied consistently
+- **C.** A rule that only senior staff may inspect
+- **D.** A policy that sets the color of the inspection trucks across the whole fleet
+
+**Answer: B. A standardized defect-coding method applied consistently**
+
+A standardized coding method applied consistently is the foundation that makes condition data comparable and usable, which the program depends on.
+
+### 190: Condition assessment programs (hard)
+
+You must prioritize pipeline repairs from assessment results. What distinguishes a capital defect from a maintenance item?
+
+- **A.** The clarity of the inspection video image
+- **B.** The time of day the inspection crew happened to record the segment
+- **C.** The brand of crawler used for the run
+- **D.** A structural defect threatening integrity versus routine debris
+
+**Answer: D. A structural defect threatening integrity versus routine debris**
+
+Structural defects that threaten pipe integrity drive capital renewal, while grease, roots, and debris are maintenance items, so that distinction sets priority.
+
+### 191: Condition assessment programs (hard)
+
+Your condition-assessment data must inform the capital improvement plan. How does it best do so?
+
+- **A.** By ranking defects so renewal targets the highest risk first
+- **B.** By recording the crews' daily start times
+- **C.** By listing the total number of manholes inspected
+- **D.** By noting the color of each pipe segment on the inspection report form
+
+**Answer: A. By ranking defects so renewal targets the highest risk first**
+
+Ranking defects by severity lets the capital plan target the highest-risk renewals first, which is how assessment data should inform the CIP.
+
+### 192: Condition assessment programs (medium)
+
+You oversee that inspection records are maintained. Why is this a program requirement, not a clerical nicety?
+
+- **A.** Records determine the paint color used on the covers of the inspected manholes
+- **B.** Records change the slope of the inspected pipes
+- **C.** The records are the evidence base for repair and capital decisions
+- **D.** Complete records make the reports print faster
+
+**Answer: C. The records are the evidence base for repair and capital decisions**
+
+Inspection records are the evidence base for prioritizing repairs and justifying capital work, so maintaining them is a core program requirement.
+
+### 193: Condition assessment programs (hard)
+
+You review assessment coverage and find several high-consequence trunk lines never inspected. What do you direct?
+
+- **A.** Remove them from the asset inventory
+- **B.** Inspect the shortest and easiest lines first regardless of their consequence
+- **C.** Leave them until they fail in service
+- **D.** Prioritize those trunk lines in the next inspection cycle
+
+**Answer: D. Prioritize those trunk lines in the next inspection cycle**
+
+High-consequence trunk lines carry the greatest failure impact, so the manager directs inspecting them first rather than leaving critical assets unassessed.
+
+### 194: Condition assessment programs (medium)
+
+A contractor's condition grades look inconsistent with your crews' grades. As manager, how do you resolve it?
+
+- **A.** Calibrate both against the coding standard with sample reviews
+- **B.** Let each party keep its own scale and merge the numbers without any reconciliation
+- **C.** Discard all grading and rely on impressions
+- **D.** Accept whichever grades are more favorable
+
+**Answer: A. Calibrate both against the coding standard with sample reviews**
+
+Calibrating both sets against the coding standard through sample reviews resolves the inconsistency and protects the integrity of the condition data.
+
+### 195: Condition assessment programs (medium)
+
+You must decide how often to re-inspect assets. What basis best sets the interval?
+
+- **A.** The alphabetical order of the street names
+- **B.** The crews' preferred inspection schedule
+- **C.** Pipe material, age, condition grade, and consequence of failure
+- **D.** The resale value of the camera equipment used on each run of the program
+
+**Answer: C. Pipe material, age, condition grade, and consequence of failure**
+
+Setting the re-inspection interval by material, age, condition, and failure consequence targets effort where deterioration and risk are greatest.
+
+### 196: Condition assessment programs (medium)
+
+Assessment shows a basin mostly graded fair with a few severe defects. How do you structure the response?
+
+- **A.** Ignore the severe defects since most are fair
+- **B.** Repair the severe defects and monitor the fair majority
+- **C.** Repaint every manhole in the basin before addressing any pipe defect found
+- **D.** Replace the entire basin at once
+
+**Answer: B. Repair the severe defects and monitor the fair majority**
+
+Repairing the severe defects while monitoring the fair majority matches the response to the data, spending capital where failure risk is real.
+
+### 197: Condition assessment programs (medium)
+
+You integrate condition data with GIS and CMMS. What is the main management benefit?
+
+- **A.** A faster-printing set of map sheets
+- **B.** A standard paint color across the agency's inspection and service fleet
+- **C.** A change in the slope the pipes were built to
+- **D.** A single view linking condition, work history, and location for planning
+
+**Answer: D. A single view linking condition, work history, and location for planning**
+
+Integrating condition, work history, and location gives the manager one view for planning and prioritization, which is the benefit of linking the systems.
+
+### 198: Condition assessment programs (medium)
+
+You present the condition program's value to management. What outcome best demonstrates it?
+
+- **A.** More water used during cleaning runs
+- **B.** A new color code painted on the covers of the inspected manholes each year
+- **C.** Fewer failures through repairs made before pipes collapse
+- **D.** Higher flow velocity in inspected pipes
+
+**Answer: C. Fewer failures through repairs made before pipes collapse**
+
+Finding defects early so repairs precede failures reduces collapses and overflows, which is the outcome that demonstrates the program's value.
+
+### 199: Condition assessment programs (hard)
+
+A severe defect is found on a line scheduled for inspection but not repair funding. As manager, what is the right action?
+
+- **A.** Reprioritize funding to address the imminent-failure risk
+- **B.** Downgrade the defect on paper so it fits within the current funding plan
+- **C.** Record it and wait for the next budget year
+- **D.** Remove the line from the assessment records
+
+**Answer: A. Reprioritize funding to address the imminent-failure risk**
+
+An imminent-failure risk warrants reprioritizing funds to address it rather than waiting or, worse, misrecording the severity to fit the budget.
+
+### 200: Condition assessment programs (medium)
+
+You evaluate whether to expand the condition-assessment program. Which justification is strongest to management?
+
+- **A.** The availability of a newer camera model on the market
+- **B.** Unassessed high-risk assets and the failures early detection would prevent
+- **C.** A statement that the current program simply looks small next to peer agencies
+- **D.** The crews' wish to use the cameras more often
+
+**Answer: B. Unassessed high-risk assets and the failures early detection would prevent**
+
+Justifying expansion by the unassessed high-risk assets and the failures early detection prevents ties the request to risk reduction, the strongest basis.
+
+### 201: Hydraulic modeling and capacity assurance (medium)
+
+Your agency must assure capacity for projected growth. What does a hydraulic model let you evaluate?
+
+- **A.** The color scheme that should be used on the agency's system maps
+- **B.** The resale value of the collection system's pipes
+- **C.** How the system responds to flows and where capacity falls short
+- **D.** The crews' preferred cleaning routine
+
+**Answer: C. How the system responds to flows and where capacity falls short**
+
+A hydraulic model predicts how the system handles flows and reveals where capacity is deficient, which is what capacity assurance planning requires.
+
+### 202: Hydraulic modeling and capacity assurance (hard)
+
+A model shows a trunk surcharging under the design storm. As manager, what does that finding direct you toward?
+
+- **A.** Ignoring it since models are only estimates
+- **B.** Capacity improvements or I/I reduction on that trunk
+- **C.** Reducing the number of inspections scheduled on that trunk for the coming year
+- **D.** Repainting the trunk's manholes for tracking
+
+**Answer: B. Capacity improvements or I/I reduction on that trunk**
+
+A modeled surcharge under the design storm directs the manager to capacity upgrades or I/I reduction so the trunk does not overflow in a real storm.
+
+### 203: Hydraulic modeling and capacity assurance (hard)
+
+You must decide between adding capacity and reducing inflow in an overloaded basin. What analysis informs the choice?
+
+- **A.** The number of operators certified at the lower grades in that basin's crews
+- **B.** The color of the basin on the system map
+- **C.** The crews' preference for construction work
+- **D.** The cost and effectiveness of I/I reduction versus added capacity
+
+**Answer: D. The cost and effectiveness of I/I reduction versus added capacity**
+
+Comparing the cost and effectiveness of I/I reduction against building capacity informs which approach best resolves the basin's overload, which the manager weighs.
+
+### 204: Hydraulic modeling and capacity assurance (medium)
+
+A model is only as good as its inputs. What data most affects its accuracy for capacity planning?
+
+- **A.** Flow-monitoring data and accurate pipe sizes and slopes
+- **B.** The crews' lunch schedule during monitoring
+- **C.** The paint color recorded for each pipe
+- **D.** The resale value assigned to each segment in the asset system records
+
+**Answer: A. Flow-monitoring data and accurate pipe sizes and slopes**
+
+Accurate flow-monitoring data and correct pipe sizes and slopes most affect a model's accuracy, so those inputs drive reliable capacity planning.
+
+### 205: Hydraulic modeling and capacity assurance (medium)
+
+You use capacity analysis to guide development review. How does it protect the system?
+
+- **A.** It shows whether new flows can be served without causing overflows
+- **B.** It fixes the developer's construction schedule
+- **C.** It determines which radio channel the inspection crews use near the new development
+- **D.** It sets the slope the new pipes must be painted
+
+**Answer: A. It shows whether new flows can be served without causing overflows**
+
+Capacity analysis shows whether proposed new flows can be accepted without overloading the system, which protects it during development review.
+
+### 206: Hydraulic modeling and capacity assurance (medium)
+
+A model predicts a bottleneck years before growth arrives. As manager, how do you use this foresight?
+
+- **A.** Wait for the bottleneck to cause overflows first
+- **B.** Assume growth will not occur and drop the segment from the capital plan
+- **C.** Program the upgrade into the long-range capital plan
+- **D.** Remove the bottleneck segment from the model
+
+**Answer: C. Program the upgrade into the long-range capital plan**
+
+Foresight of a future bottleneck lets the manager program the upgrade into the long-range capital plan so capacity is in place before growth arrives.
+
+### 207: Hydraulic modeling and capacity assurance (hard)
+
+Flow monitoring reveals far more wet-weather flow than dry-weather flow in one basin. What does this indicate for capacity?
+
+- **A.** The basin has excess capacity to spare
+- **B.** Significant I/I is consuming capacity during storms
+- **C.** The flow meter must be reading everything correctly as designed
+- **D.** The basin's pipes are oversized and should be downsized at the next opportunity
+
+**Answer: B. Significant I/I is consuming capacity during storms**
+
+A large wet-to-dry flow difference indicates significant inflow and infiltration consuming capacity in storms, a key finding for capacity assurance.
+
+### 208: Hydraulic modeling and capacity assurance (medium)
+
+You must assure capacity before approving a large new connection. What step is essential?
+
+- **A.** Verify the new building's street address appears correctly on the agency map
+- **B.** Confirm the developer prefers a particular pipe color
+- **C.** Check the crews' availability for the connection date
+- **D.** Analyze downstream capacity to the treatment plant for the added load
+
+**Answer: D. Analyze downstream capacity to the treatment plant for the added load**
+
+Analyzing downstream capacity for the added load is essential before approving a large connection so the new flow does not overload existing mains.
+
+### 209: Hydraulic modeling and capacity assurance (medium)
+
+A capacity assurance plan is questioned by the board for cost. What evidence best supports it?
+
+- **A.** Modeled deficiencies and the overflow risk of inaction
+- **B.** The crews' preference for new construction
+- **C.** A statement that neighboring agencies have similar plans in place already
+- **D.** The color scheme proposed for the project signage
+
+**Answer: A. Modeled deficiencies and the overflow risk of inaction**
+
+Modeled deficiencies paired with the overflow risk of doing nothing make an evidence-based case for the capacity plan, which cost objections require.
+
+### 210: Hydraulic modeling and capacity assurance (hard)
+
+You review a model calibration against field data. Why is calibration essential before relying on results?
+
+- **A.** Calibration makes the model file smaller
+- **B.** An uncalibrated model may misstate where capacity is deficient
+- **C.** Calibration decides the paint color used on the covers of the modeled manholes
+- **D.** Calibration sets the slope the pipes were built to
+
+**Answer: B. An uncalibrated model may misstate where capacity is deficient**
+
+Calibrating the model against measured field data ensures it reproduces real behavior, so results reliably show where capacity is deficient before decisions rest on them.
+
+### 211: Hydraulic modeling and capacity assurance (hard)
+
+A proposed infill project would add flow to a near-capacity main. As manager, what do you require of the developer?
+
+- **A.** A preferred color for the new manhole lids
+- **B.** A faster construction schedule than planned
+- **C.** Mitigation such as capacity upgrades or offsetting I/I reduction
+- **D.** A promise to repaint the existing upstream manholes after connecting
+
+**Answer: C. Mitigation such as capacity upgrades or offsetting I/I reduction**
+
+Requiring mitigation such as capacity upgrades or offsetting I/I reduction lets the near-capacity main accept the new flow without overflowing, which capacity assurance demands.
+
+### 212: Hydraulic modeling and capacity assurance (medium)
+
+You explain capacity assurance to a new engineer. What is its core purpose?
+
+- **A.** Scheduling the crews' vacations around the storm season each year
+- **B.** Choosing the paint for the agency's service fleet
+- **C.** Setting the chlorine dose at the treatment plant
+- **D.** Ensuring the system can carry current and future flows without overflowing
+
+**Answer: D. Ensuring the system can carry current and future flows without overflowing**
+
+Capacity assurance exists to ensure the system can carry present and projected flows without overflowing, which is the core purpose the manager conveys.
+
+### 213: Equipment programs (medium)
+
+You develop an equipment replacement program for the collection fleet. What basis best sets replacement timing?
+
+- **A.** Life-cycle cost, reliability, and downtime history
+- **B.** The color options available on new units
+- **C.** The alphabetical order of the equipment in the inventory list maintained by the yard
+- **D.** The crews' preference for newer models
+
+**Answer: A. Life-cycle cost, reliability, and downtime history**
+
+Basing replacement on life-cycle cost, reliability, and downtime retires equipment at the economic point and keeps the fleet available, which a preference or inventory order does not.
+
+### 214: Equipment programs (medium)
+
+You must recommend whether to buy or contract specialized rehabilitation equipment used rarely. What favors contracting?
+
+- **A.** The crews prefer to own all equipment
+- **B.** Low annual use makes ownership and upkeep hard to justify
+- **C.** Contracting removes the need to train any staff on the rehabilitation work at all
+- **D.** Contracted equipment tends to be more reliable
+
+**Answer: B. Low annual use makes ownership and upkeep hard to justify**
+
+When specialized equipment is used rarely, its purchase and upkeep are hard to justify, so contracting for those jobs can be the better value, which the manager weighs.
+
+### 215: Equipment programs (medium)
+
+You evaluate a major equipment purchase for the board. Which justification is strongest?
+
+- **A.** The color scheme the new unit could carry
+- **B.** A statement that the current unit looks dated beside newer fleet vehicles
+- **C.** Workload, reliability needs, and the downtime the unit would reduce
+- **D.** The crews' wish for a newer vehicle
+
+**Answer: C. Workload, reliability needs, and the downtime the unit would reduce**
+
+Justifying the purchase by workload, reliability needs, and reduced downtime ties it to program performance, the strongest case for the board.
+
+### 216: Equipment programs (medium)
+
+You oversee diagnosis and repair methods for collection equipment. What practice most improves fleet reliability?
+
+- **A.** Running equipment until it fails each time
+- **B.** Assigning all repairs to whichever crew happens to be nearest at the moment
+- **C.** Repainting units on a fixed rotation
+- **D.** A preventive-maintenance schedule based on usage and condition
+
+**Answer: D. A preventive-maintenance schedule based on usage and condition**
+
+A preventive-maintenance schedule driven by usage and condition catches wear before failure, which improves fleet reliability more than run-to-failure or cosmetic upkeep.
+
+### 217: Equipment programs (medium)
+
+You research equipment, parts, and suppliers before a purchase. Why does supplier evaluation matter to the program?
+
+- **A.** The supplier with the longest name signals the most reliable equipment available
+- **B.** The supplier's logo color should match the fleet
+- **C.** The nearest supplier is usually the right choice
+- **D.** Parts availability and support affect long-term uptime and cost
+
+**Answer: D. Parts availability and support affect long-term uptime and cost**
+
+Evaluating suppliers for parts availability and support protects long-term uptime and cost, which is why it matters beyond the purchase price alone.
+
+### 218: Equipment programs (medium)
+
+A new equipment technology is proposed for fleet-wide adoption. How do you proceed as manager?
+
+- **A.** Trial it on representative work and evaluate before committing
+- **B.** Adopt it only on the units painted the agency's newest color scheme this year
+- **C.** Buy it for the whole fleet immediately
+- **D.** Reject it without any evaluation
+
+**Answer: A. Trial it on representative work and evaluate before committing**
+
+Trialing new technology on representative work and evaluating results before a fleet-wide purchase manages cost and confirms the benefit, which is sound practice.
+
+### 219: Spill certification, annual reporting and contingency plans (hard)
+
+As the certifying official, you must certify a CIWQS spill report. What must you confirm before certifying?
+
+- **A.** That the operator's name is spelled correctly
+- **B.** The volume estimate, times, and causes are accurate and supported
+- **C.** That the affected manhole has been repainted since the spill occurred
+- **D.** That the report is simply submitted on time
+
+**Answer: B. The volume estimate, times, and causes are accurate and supported**
+
+Certifying a CIWQS report means attesting the volume estimate, times, and causes are accurate and supported, which the official must confirm before signing.
+
+### 220: Spill certification, annual reporting and contingency plans (medium)
+
+You prepare and certify the annual collection-system report in CIWQS. What is its purpose?
+
+- **A.** To record the resale value of the agency's response vehicles and equipment
+- **B.** To set the chlorine dose at the treatment plant
+- **C.** To summarize spill performance and program activities to the regulator
+- **D.** To list the crews' vacation days for the year
+
+**Answer: C. To summarize spill performance and program activities to the regulator**
+
+The annual report summarizes spill performance and program activities for the regulator, which is its purpose, not an internal schedule or asset valuation.
+
+### 221: Spill certification, annual reporting and contingency plans (medium)
+
+You own the Spill Emergency Response Plan. Why must you keep it updated and exercised?
+
+- **A.** An outdated or untested plan fails when a real spill occurs
+- **B.** The plan's revision date sets the paint color for the response trucks
+- **C.** Updating it changes the slope of the pipes
+- **D.** A current plan simply prints more cleanly
+
+**Answer: A. An outdated or untested plan fails when a real spill occurs**
+
+A response plan only works if it reflects current conditions and the crews have practiced it, so keeping it updated and exercised is essential to real performance.
+
+### 222: Spill certification, annual reporting and contingency plans (hard)
+
+You develop contingency plans for emergency bypass at critical stations. What makes a contingency plan effective?
+
+- **A.** A note that the crews will decide what to do when the emergency actually happens
+- **B.** A plan written only after the first failure
+- **C.** A single pump with no backup identified
+- **D.** Pre-identified equipment, routes, and roles ready before an emergency
+
+**Answer: D. Pre-identified equipment, routes, and roles ready before an emergency**
+
+Pre-identifying equipment, routes, and roles before an emergency lets the crew act fast and reliably, which is what makes a bypass contingency plan effective.
+
+### 223: Spill certification, annual reporting and contingency plans (medium)
+
+You evaluate the effectiveness of spill response procedures after an event. What review best drives improvement?
+
+- **A.** A tally of how many vehicles passed the site during the response window
+- **B.** A decision to make no changes until the next spill
+- **C.** An after-action review of response times, actions, and outcomes
+- **D.** A note that the spill was eventually stopped
+
+**Answer: C. An after-action review of response times, actions, and outcomes**
+
+An after-action review of response times, actions, and outcomes identifies what to improve, which drives better future performance more than simply noting the spill ended.
+
+### 224: Spill certification, annual reporting and contingency plans (hard)
+
+You must verify a volume estimate before certifying a large spill report. Why is the estimate's basis so important?
+
+- **A.** It decides the color code painted on the repaired section of the main
+- **B.** It determines the spill category and the regulatory obligations
+- **C.** It sets the crew's pay for the response
+- **D.** It fixes the slope the repaired pipe is rebuilt to
+
+**Answer: B. It determines the spill category and the regulatory obligations**
+
+The volume estimate and its basis determine the spill category and the resulting regulatory obligations, so its accuracy is central to a defensible certification.
+
+### 225: Budgeting and procurement (medium)
+
+You develop the collection-system annual budget. Which approach best grounds the operating request?
+
+- **A.** Workload, condition-driven repairs, and equipment and staffing needs
+- **B.** The resale value of the office furniture in the administration building
+- **C.** The crews' vacation preferences for the year
+- **D.** The preferred font and cover color of the budget document
+
+**Answer: A. Workload, condition-driven repairs, and equipment and staffing needs**
+
+Grounding the budget in workload, condition-driven repairs, and equipment and staffing needs ties it to what the system requires, which is the defensible basis.
+
+### 226: Budgeting and procurement (medium)
+
+You monitor expenditures mid-year and a line is tracking over budget. As manager, what is the sound response?
+
+- **A.** Move the overage onto an unrelated line so the report appears balanced
+- **B.** Stop all work on that program line immediately
+- **C.** Analyze the cause and adjust spending or reallocate within the budget
+- **D.** Ignore it until the year ends
+
+**Answer: C. Analyze the cause and adjust spending or reallocate within the budget**
+
+Analyzing the cause and adjusting or reallocating within the budget manages the overage responsibly, where ignoring it or disguising it would not.
+
+### 227: Budgeting and procurement (medium)
+
+You write specifications for an equipment purchase to solicit bids. What makes a specification sound?
+
+- **A.** A requirement that the equipment be a specific color
+- **B.** A spec written to match only one vendor's model
+- **C.** A description copied from a brochure without regard to the agency's conditions
+- **D.** Clear performance and quality requirements tied to the agency's needs
+
+**Answer: D. Clear performance and quality requirements tied to the agency's needs**
+
+A sound specification states clear performance and quality requirements tied to the agency's needs, which supports fair competition and a fit-for-purpose purchase.
+
+### 228: Budgeting and procurement (medium)
+
+You prepare a scope of work to request proposals for a rehabilitation project. Why is a clear scope important?
+
+- **A.** It makes the document look more professional
+- **B.** It lets vendors bid accurately and holds them to defined deliverables
+- **C.** It sets the slope the rehabilitated pipe is built to
+- **D.** It determines the paint color of the vehicles the contractor will use on site
+
+**Answer: B. It lets vendors bid accurately and holds them to defined deliverables**
+
+A clear scope lets vendors bid accurately and defines the deliverables they are held to, which protects the project from disputes and underbidding.
+
+### 229: Budgeting and procurement (medium)
+
+You must forecast resources for next year's program. Which analysis best supports the forecast?
+
+- **A.** Workload trends, backlog, and planned capital work
+- **B.** The number of parking spaces at the yard
+- **C.** The color scheme used on the agency's public website homepage this year
+- **D.** The age of the oldest truck in the fleet
+
+**Answer: A. Workload trends, backlog, and planned capital work**
+
+Forecasting from workload trends, backlog, and planned capital work grounds the resource request in demonstrable need, which is the basis a budget review expects.
+
+### 230: Budgeting and procurement (medium)
+
+You approve purchase requisitions for materials and supplies. What control protects public funds in this process?
+
+- **A.** Approving requests in the order the requesters' names fall in the alphabet
+- **B.** Approving every request to avoid delay
+- **C.** Approving only requests from senior staff
+- **D.** Verifying need, specification, and budget authority before approval
+
+**Answer: D. Verifying need, specification, and budget authority before approval**
+
+Verifying the need, the specification, and the budget authority before approving protects public funds, which approving everything or using arbitrary criteria would not.
+
+### 231: Budgeting and procurement (hard)
+
+A bid comes in well below the others for a rehabilitation project. As manager, what is the prudent step?
+
+- **A.** Award it only if the bidder's trucks match the agency's fleet color
+- **B.** Award it at once because it is cheapest
+- **C.** Examine whether the low bid covers the full scope and is responsive
+- **D.** Reject it just for being the lowest bid
+
+**Answer: C. Examine whether the low bid covers the full scope and is responsive**
+
+A low bid is examined to confirm it covers the full scope and is responsive before award, since an incomplete or non-responsive bid can cost more later.
+
+### 232: Budgeting and procurement (medium)
+
+You track and forecast resources for staffing, equipment, and materials. Why integrate these rather than budget them separately?
+
+- **A.** Separate budgets simply print on fewer pages
+- **B.** Work requires them together, so integrated forecasting avoids shortfalls
+- **C.** Integration changes the slope of the pipes
+- **D.** Integration sets the radio station the crews listen to during their shifts
+
+**Answer: B. Work requires them together, so integrated forecasting avoids shortfalls**
+
+Field work needs staffing, equipment, and materials together, so integrated forecasting prevents a shortfall in one from stalling work funded in the others.
+
+### 233: Budgeting and procurement (medium)
+
+You calculate the cost of a maintenance activity to inform the budget. What makes the cost estimate reliable?
+
+- **A.** Using the lowest plausible number to look efficient
+- **B.** Counting only the most visible direct cost
+- **C.** Including labor, equipment, materials, and overhead, not labor alone
+- **D.** Basing it on the color of the equipment used for the activity in the field
+
+**Answer: C. Including labor, equipment, materials, and overhead, not labor alone**
+
+A reliable estimate includes labor, equipment, materials, and overhead, since counting labor alone or lowballing understates the true cost and misleads the budget.
+
+### 234: Budgeting and procurement (medium)
+
+A grant could fund part of a capital project. As manager, what must you weigh before pursuing it?
+
+- **A.** The color the grant logo would add to signage
+- **B.** Whether the crews prefer grant-funded work
+- **C.** Whether the grant application form is shorter than the agency's own forms
+- **D.** The match, reporting burden, and fit with program priorities
+
+**Answer: D. The match, reporting burden, and fit with program priorities**
+
+Weighing the required match, reporting burden, and fit with priorities determines whether a grant is worth pursuing, which the manager assesses before committing staff time.
+
+### 235: Budgeting and procurement (medium)
+
+You compare leasing versus buying a major vehicle. Which factor most belongs in that analysis?
+
+- **A.** The color options each arrangement offers
+- **B.** Total cost of ownership over the service life, including maintenance
+- **C.** The order the dealerships appear in an internet search for the vehicle
+- **D.** The crews' preference to own equipment
+
+**Answer: B. Total cost of ownership over the service life, including maintenance**
+
+Comparing total cost of ownership over the service life, maintenance included, is the factor that belongs in a lease-versus-buy analysis, not preference or appearance.
+
+### 236: Budgeting and procurement (hard)
+
+You must reduce next year's budget without harming core service. What approach best protects the program?
+
+- **A.** Defer lower-risk work and protect preventive maintenance and safety
+- **B.** Reduce the budget evenly across every line regardless of each line's risk
+- **C.** Cut preventive maintenance first to save the most
+- **D.** Cancel all training and safety programs
+
+**Answer: A. Defer lower-risk work and protect preventive maintenance and safety**
+
+Deferring lower-risk work while protecting preventive maintenance and safety preserves core service, where cutting prevention or safety first raises long-term risk and cost.
+
+### 237: Budgeting and procurement (medium)
+
+A sole-source purchase is proposed for a proprietary part. As manager, what do you require to justify it?
+
+- **A.** That the vendor's name come first alphabetically among possible suppliers
+- **B.** Documentation that no equivalent exists and the price is reasonable
+- **C.** A verbal assurance from the requesting crew
+- **D.** The part to match the fleet's color scheme
+
+**Answer: B. Documentation that no equivalent exists and the price is reasonable**
+
+A sole-source purchase requires documented justification that no equivalent exists and the price is reasonable, which protects the integrity of the procurement.
+
+### 238: Budgeting and procurement (medium)
+
+You evaluate whether a capital project delivers value. Which measure best informs that judgment?
+
+- **A.** The risk reduced and life extended per dollar spent
+- **B.** The crews' enthusiasm for the construction work
+- **C.** The number of pages in the project report
+- **D.** The color chosen for the project's completion plaque at the site
+
+**Answer: A. The risk reduced and life extended per dollar spent**
+
+Measuring the risk reduced and asset life extended per dollar spent informs whether a capital project delivers value, which page counts and preferences do not.
+
+### 239: Management, planning and systems (medium)
+
+You coordinate with the POTW ahead of a major flow change from a new connection. Why is early coordination essential?
+
+- **A.** It sets the slope the new pipe is built to
+- **B.** It raises the resale value of the collection fleet
+- **C.** The plant must plan for the added load and any timing constraints
+- **D.** It decides the paint color used on the covers of the new connection's manholes
+
+**Answer: C. The plant must plan for the added load and any timing constraints**
+
+Coordinating early lets the treatment plant plan for the added load and timing, preventing downstream problems, which is why the manager engages the POTW ahead of the change.
+
+### 240: Management, planning and systems (medium)
+
+You administer the work of contractors and consultants on a capital project. What most protects the agency's interest?
+
+- **A.** Trusting the contractor to self-report progress
+- **B.** Selecting the contractor whose trucks match the agency's fleet color
+- **C.** Paying in full before the work is verified
+- **D.** Clear scope, defined deliverables, and active inspection of the work
+
+**Answer: D. Clear scope, defined deliverables, and active inspection of the work**
+
+A clear scope, defined deliverables, and active inspection protect the agency's interest, where paying before verification or trusting self-reports exposes it to risk.
+
+### 241: Management, planning and systems (medium)
+
+You direct development of collection-system goals and policies. What keeps them effective rather than symbolic?
+
+- **A.** Goals set by whoever is nearest the keyboard that day without any review
+- **B.** Measurable objectives with assigned responsibility and follow-up
+- **C.** Policies written and then filed away unused
+- **D.** A longer list of aspirational statements
+
+**Answer: B. Measurable objectives with assigned responsibility and follow-up**
+
+Measurable objectives with assigned responsibility and follow-up turn goals into action, where aspirational statements filed away accomplish nothing.
+
+### 242: Management, planning and systems (medium)
+
+You manage the CMMS for the collection program. What is its primary management value?
+
+- **A.** It raises the water pressure at the hydrants
+- **B.** It decides the radio station the crews listen to during their shifts
+- **C.** It schedules, tracks, and documents work to support planning and reporting
+- **D.** It sets the slope the pipes were built to
+
+**Answer: C. It schedules, tracks, and documents work to support planning and reporting**
+
+The CMMS schedules, tracks, and documents work, giving the manager the data to plan, justify resources, and report, which is its primary value.
+
+### 243: Management, planning and systems (medium)
+
+You oversee GIS use across collection operations. How does strong GIS governance most help the program?
+
+- **A.** It determines the order in which streets are listed on the agency website
+- **B.** It changes the slope the pipes were built to
+- **C.** It sets the paint color of the manhole covers system-wide
+- **D.** It keeps asset data accurate so decisions rest on reliable records
+
+**Answer: D. It keeps asset data accurate so decisions rest on reliable records**
+
+Strong GIS governance keeps asset data accurate, so planning, dispatch, and capital decisions rest on reliable records, which is its chief benefit to the program.
+
+### 244: Management, planning and systems (medium)
+
+You serve as the collection subject-matter expert to upper management. What does this role chiefly require of you?
+
+- **A.** Translating technical conditions into clear options and recommendations
+- **B.** Memorizing the color codes used on the agency's system maps and little else
+- **C.** Approving every purchase without review
+- **D.** Performing all field repairs personally
+
+**Answer: A. Translating technical conditions into clear options and recommendations**
+
+Serving as SME means translating technical conditions into clear options and recommendations for decision-makers, which is the substance of the role.
+
+### 245: Management, planning and systems (medium)
+
+You respond to a liability claim alleging a backup damaged a home. What is the correct management approach?
+
+- **A.** Deny the claim without any investigation
+- **B.** Tell the claimant the downstream plant is the responsible party here
+- **C.** Approve the claim immediately to avoid conflict
+- **D.** Investigate the facts and route the claim through the agency's process
+
+**Answer: D. Investigate the facts and route the claim through the agency's process**
+
+Investigating the facts and routing the claim through the agency's established process is the correct approach, protecting both the claimant and the agency.
+
+### 246: Management, planning and systems (medium)
+
+You develop KPIs for the program and must ensure they are met. What makes a KPI program work?
+
+- **A.** Targets, regular review, and action when results miss the target
+- **B.** Setting targets but not measuring against them
+- **C.** Choosing metrics by which ones are easiest to report rather than most meaningful
+- **D.** A long list of metrics no one reviews
+
+**Answer: A. Targets, regular review, and action when results miss the target**
+
+A KPI program works when it has targets, regular review, and action on misses, where unreviewed or unmeasured metrics deliver no management value.
+
+### 247: Management, planning and systems (medium)
+
+You prepare a staff report for the governing board on a capacity issue. What makes the report effective for decision-making?
+
+- **A.** A detailed history with no recommendation
+- **B.** Technical jargon without plain explanation
+- **C.** A clear problem statement, options, costs, and a recommendation
+- **D.** A description of the font and layout choices used in the document
+
+**Answer: C. A clear problem statement, options, costs, and a recommendation**
+
+An effective board report states the problem, lays out options and costs, and gives a recommendation, which supports a decision better than history or jargon alone.
+
+### 248: Management, planning and systems (medium)
+
+You must integrate SCADA, CMMS, and GIS data for planning. What is the chief benefit of integration?
+
+- **A.** A reduction in the slope of the modeled pipes
+- **B.** A connected picture of condition, work, and performance for decisions
+- **C.** A faster way to repaint the covers of the system's manholes
+- **D.** A single color scheme across the software screens
+
+**Answer: B. A connected picture of condition, work, and performance for decisions**
+
+Integrating SCADA, CMMS, and GIS gives a connected picture of condition, work, and performance, which supports better planning decisions than isolated systems.
+
+### 249: Management, planning and systems (medium)
+
+A new regulatory requirement will affect operations. As manager, what is the sound first step?
+
+- **A.** Delegate it to the newest employee without any guidance or review
+- **B.** Ignore it until an inspector raises it
+- **C.** Assume current practice already complies
+- **D.** Assess the impact on programs and plan the changes needed to comply
+
+**Answer: D. Assess the impact on programs and plan the changes needed to comply**
+
+Assessing the impact on programs and planning the compliance changes is the sound first step, where ignoring the requirement or assuming compliance invites violations.
+
+### 250: Management, planning and systems (hard)
+
+You plan a multi-year program with competing priorities. What basis best sequences the work?
+
+- **A.** Risk, consequence, and interdependencies among the projects
+- **B.** The order the projects were first proposed
+- **C.** The alphabetical order of the project names
+- **D.** The preference of whichever crew will perform each project
+
+**Answer: A. Risk, consequence, and interdependencies among the projects**
+
+Sequencing by risk, consequence, and interdependencies directs effort to the greatest need and respects how projects depend on one another, which arbitrary order does not.
+
+### 251: Management, planning and systems (medium)
+
+You review whether a program change achieved its goal. What completes the management cycle?
+
+- **A.** Filing the plan away without any measurement of the outcome
+- **B.** Assuming success because the change was made
+- **C.** Measuring results against the goal and adjusting as needed
+- **D.** Announcing the change and moving on
+
+**Answer: C. Measuring results against the goal and adjusting as needed**
+
+Measuring results against the goal and adjusting completes the management cycle, where announcing a change without measuring its effect leaves success unknown.
+
+### 252: Management, planning and systems (medium)
+
+You must decide whether to in-source or contract a recurring activity. Which analysis informs that decision?
+
+- **A.** The crews' preference for the work
+- **B.** Cost, control, risk, and the agency's capacity to perform it
+- **C.** The order the contractors appear in a web search for the service
+- **D.** The color of the contractor's equipment
+
+**Answer: B. Cost, control, risk, and the agency's capacity to perform it**
+
+Comparing cost, control, risk, and the agency's own capacity informs an in-source-versus-contract decision, which preference or appearance cannot.
+
+### 253: Management, planning and systems (medium)
+
+You find two divisions duplicating effort on asset data. As manager, what is the right correction?
+
+- **A.** Let both continue to avoid conflict
+- **B.** Delete one division's data without review
+- **C.** Assign the data to whichever division has the newer computers in its office
+- **D.** Define a single authoritative source and clear data ownership
+
+**Answer: D. Define a single authoritative source and clear data ownership**
+
+Defining a single authoritative source with clear ownership eliminates duplication and conflicting records, which letting both continue or arbitrary assignment would not.
+
+### 254: Management, planning and systems (medium)
+
+You evaluate a proposal to centralize scheduling across crews. What benefit most justifies it?
+
+- **A.** Fewer pages in the printed schedule
+- **B.** Better use of crews and equipment through coordinated planning
+- **C.** A way to list the crews alphabetically on the board at the yard
+- **D.** A uniform color for all the crews' schedules
+
+**Answer: B. Better use of crews and equipment through coordinated planning**
+
+Centralized scheduling coordinates crews and equipment for better use of both, which is the benefit that justifies it, not cosmetic or clerical changes.
+
+### 255: Management, planning and systems (medium)
+
+A plan-check request for a new development reaches your desk. What is your key review concern as manager?
+
+- **A.** Whether the design meets standards and the system can serve the flow
+- **B.** The color the developer chose for the manhole lids
+- **C.** Whether the plan sheets use the same font as the agency's own drawings
+- **D.** Whether the developer's schedule is convenient for the crews
+
+**Answer: A. Whether the design meets standards and the system can serve the flow**
+
+The key review concern is whether the design meets standards and the system can serve the added flow, which protects the collection system, not cosmetic details.
+
+### 256: Management, planning and systems (medium)
+
+You oversee implementation of new standard operating procedures. What makes the rollout succeed?
+
+- **A.** Issuing the SOPs in a color-coded binder and taking no further step
+- **B.** Writing SOPs only senior staff may read
+- **C.** Training, clear communication, and verification that crews follow them
+- **D.** Posting the SOPs and assuming compliance
+
+**Answer: C. Training, clear communication, and verification that crews follow them**
+
+An SOP rollout succeeds with training, clear communication, and verification of compliance, where merely posting them and assuming adherence does not change practice.
+
+### 257: Supervision, training and labor relations (medium)
+
+An employee's attendance has become excessive and is affecting the crew. As supervisor, what is the sound first step?
+
+- **A.** Discuss the impact with the employee and the expectation to improve
+- **B.** Ignore it and hope it resolves on its own
+- **C.** Recognize other employees for good attendance to send the employee a subtle hint
+- **D.** Begin formal discipline without any conversation
+
+**Answer: A. Discuss the impact with the employee and the expectation to improve**
+
+Discussing the impact and the expectation directly with the employee is the sound first step, giving a chance to correct before escalating, which indirect hints do not.
+
+### 258: Supervision, training and labor relations (medium)
+
+You must evaluate the completion of duties you delegated to a supervisor. What approach is most effective?
+
+- **A.** Redo the work yourself to be sure
+- **B.** Assume the work was done correctly
+- **C.** Set clear expectations and review results against them
+- **D.** Delegate the same duty again to a different person without reviewing the first result
+
+**Answer: C. Set clear expectations and review results against them**
+
+Setting clear expectations and reviewing results against them is effective delegation, where assuming completion or redoing the work defeats the purpose of delegating.
+
+### 259: Supervision, training and labor relations (medium)
+
+You develop a training plan for all collection personnel. What makes the plan effective?
+
+- **A.** It trains only the newest employees
+- **B.** It schedules training by the color of each crew's assigned trucks
+- **C.** It lists the same generic course for everyone
+- **D.** It targets the competencies and certifications the jobs require
+
+**Answer: D. It targets the competencies and certifications the jobs require**
+
+A training plan is effective when it targets the competencies and certifications the roles require, where a one-size course or training only new hires leaves gaps.
+
+### 260: Supervision, training and labor relations (medium)
+
+You must implement a disciplinary action under agency policy and the labor agreement. What protects both the employee and the agency?
+
+- **A.** Applying the rule to some employees and not others
+- **B.** Following the established process consistently and documenting it
+- **C.** Acting quickly without regard to the process
+- **D.** Deciding the outcome before gathering any of the relevant facts in the matter
+
+**Answer: B. Following the established process consistently and documenting it**
+
+Following the established disciplinary process consistently and documenting it protects the employee's rights and the agency, where inconsistency or prejudgment does not.
+
+### 261: Supervision, training and labor relations (medium)
+
+You motivate staff toward performance goals. Which approach best sustains performance?
+
+- **A.** Clear goals, feedback, and recognition tied to results
+- **B.** Rewarding the employee whose name comes first in the alphabet each quarter
+- **C.** Threats of discipline for any shortfall
+- **D.** Setting goals and not discussing them again
+
+**Answer: A. Clear goals, feedback, and recognition tied to results**
+
+Clear goals, regular feedback, and recognition tied to results sustain performance, where threats or ignoring goals after setting them does not build lasting improvement.
+
+### 262: Supervision, training and labor relations (medium)
+
+You participate in hiring for a collection position. What practice best supports a sound, fair hire?
+
+- **A.** Selecting the candidate whose last name sorts first in the applicant list
+- **B.** Job-related criteria applied consistently to all candidates
+- **C.** Hiring the first applicant to apply
+- **D.** Choosing based on personal familiarity
+
+**Answer: B. Job-related criteria applied consistently to all candidates**
+
+Applying job-related criteria consistently to all candidates supports a sound, fair hire, where first-come or familiarity-based choices risk a poor or unfair selection.
+
+### 263: Supervision, training and labor relations (medium)
+
+A grievance is filed over a work assignment. As manager, what is the correct handling?
+
+- **A.** Dismiss it because it is inconvenient
+- **B.** Decide it in the agency's favor before reading the facts of the grievance
+- **C.** Retaliate against the employee who filed it
+- **D.** Review it against the agreement and respond through the process
+
+**Answer: D. Review it against the agreement and respond through the process**
+
+Reviewing the grievance against the labor agreement and responding through the established process is correct, where dismissal or retaliation violates the agreement and the law.
+
+### 264: Supervision, training and labor relations (medium)
+
+You coach a supervisor who avoids giving corrective feedback. Why does this matter to the program?
+
+- **A.** It sets the paint color for the crew's trucks
+- **B.** It determines the order the crews are dispatched each morning at the yard
+- **C.** Unaddressed performance issues spread and lower crew standards
+- **D.** Coaching changes the slope of the pipes
+
+**Answer: C. Unaddressed performance issues spread and lower crew standards**
+
+A supervisor who avoids corrective feedback lets performance issues spread and standards slip, so the manager coaches them to address issues, which protects the program.
+
+### 265: Supervision, training and labor relations (medium)
+
+You must develop and maintain the training plan as certifications lapse. Why track certification status actively?
+
+- **A.** Lapsed certifications can leave required work without qualified staff
+- **B.** Tracking changes the slope of the pipes
+- **C.** It sets the color of the training room door
+- **D.** It decides which radio station plays in the training room during sessions
+
+**Answer: A. Lapsed certifications can leave required work without qualified staff**
+
+Actively tracking certification status prevents required work from being left without qualified staff, which is why the manager maintains the training plan rather than reacting to lapses.
+
+### 266: Supervision, training and labor relations (medium)
+
+A capable employee is ready for more responsibility. As manager, how do you develop them?
+
+- **A.** Promote them with no added support
+- **B.** Provide stretch assignments, mentoring, and a development path
+- **C.** Keep them in the same role to avoid disruption
+- **D.** Assign them busywork until a position happens to open somewhere in the agency
+
+**Answer: B. Provide stretch assignments, mentoring, and a development path**
+
+Developing a ready employee with stretch assignments, mentoring, and a path builds capacity and retention, where holding them back or promoting without support serves neither.
+
+### 267: Supervision, training and labor relations (medium)
+
+You assign, evaluate, and supervise crew work across the program. What makes supervision effective at this level?
+
+- **A.** Doing the crews' work for them
+- **B.** Avoiding evaluations to prevent conflict
+- **C.** Assigning work in the alphabetical order of the crew members' last names
+- **D.** Clear expectations, fair evaluation, and support to do the work safely
+
+**Answer: D. Clear expectations, fair evaluation, and support to do the work safely**
+
+Effective supervision sets clear expectations, evaluates fairly, and supports safe work, where doing the work for crews or avoiding evaluation undermines performance.
+
+### 268: Supervision, training and labor relations (medium)
+
+You design SOPs and business processes for the program. What keeps them useful over time?
+
+- **A.** Keeping them secret from the crews who do the work
+- **B.** Writing them once and not revisiting them later
+- **C.** Periodic review and updates as conditions and rules change
+- **D.** Printing them in a color that matches the agency's logo and filing them away
+
+**Answer: C. Periodic review and updates as conditions and rules change**
+
+Periodic review and updates keep SOPs aligned with current conditions and rules, where a write-once document drifts out of date and loses its usefulness.
+
+### 269: Supervision, training and labor relations (medium)
+
+A labor-relations issue could escalate if mishandled. As manager, what approach reduces that risk?
+
+- **A.** Act unilaterally and inform no one
+- **B.** Follow the agreement, document facts, and engage HR early
+- **C.** Discuss the employee's case openly with the rest of the crew to build support
+- **D.** Delay any response and hope it fades
+
+**Answer: B. Follow the agreement, document facts, and engage HR early**
+
+Following the labor agreement, documenting facts, and engaging HR early reduces the risk of escalation, where unilateral action or airing the matter publicly increases it.
+
+### 270: Supervision, training and labor relations (medium)
+
+You must evaluate a supervisor's performance objectively. What basis best supports a fair evaluation?
+
+- **A.** Personal rapport with the supervisor
+- **B.** The order the supervisors' names appear on the organization chart
+- **C.** Documented results against defined expectations over the period
+- **D.** A single recent incident, good or bad
+
+**Answer: C. Documented results against defined expectations over the period**
+
+Evaluating against documented results and defined expectations over the full period is fair and objective, where one incident or personal rapport distorts the assessment.
+
+### 271: Public and media relations (medium)
+
+A reporter requests comment during a significant spill. As manager, what is the appropriate response?
+
+- **A.** Provide accurate information through the agency's established process
+- **B.** Give an off-the-cuff technical account at the scene
+- **C.** Direct the reporter to leave the public area where the response is underway at once
+- **D.** Refuse to acknowledge the spill occurred
+
+**Answer: A. Provide accurate information through the agency's established process**
+
+Providing accurate information through the agency's process serves the public and protects credibility, where denial or an unprepared account undermines both.
+
+### 272: Public and media relations (medium)
+
+You must resolve a sensitive complaint from a resident whose property flooded. What approach best serves the agency and the public?
+
+- **A.** Tell the resident the matter is closed and no further contact will occur at all
+- **B.** Promise a settlement before any investigation
+- **C.** Dismiss the complaint to close it quickly
+- **D.** Acknowledge the concern, investigate, and communicate the findings
+
+**Answer: D. Acknowledge the concern, investigate, and communicate the findings**
+
+Acknowledging the concern, investigating, and communicating the findings serves the public and the agency, where dismissal or premature promises damage trust and expose the agency.
+
+### 273: Public and media relations (medium)
+
+You assist in developing a public-awareness program on proper grease disposal. What outcome best measures its success?
+
+- **A.** The number of brochures printed
+- **B.** The color scheme chosen for the campaign materials
+- **C.** A reduction in grease-related blockages over time
+- **D.** The number of staff hours spent designing the program's logo and slogan
+
+**Answer: C. A reduction in grease-related blockages over time**
+
+A drop in grease-related blockages measures whether the awareness program achieved its purpose, where output counts like brochures printed do not show impact.
+
+### 274: Public and media relations (medium)
+
+You negotiate with another agency over a shared collection-system issue. What approach best protects your agency's interest?
+
+- **A.** Seek a documented agreement that defines responsibilities and costs
+- **B.** Rely on an informal verbal understanding
+- **C.** Concede the issue to avoid any conflict
+- **D.** Delay the discussion until the problem forces an emergency decision
+
+**Answer: A. Seek a documented agreement that defines responsibilities and costs**
+
+A documented agreement defining responsibilities and costs protects the agency's interest, where an informal understanding or delay leaves it exposed when the issue resurfaces.
+
+### 275: Public and media relations (medium)
+
+You direct staff on handling public inquiries during a boil-notice-style event. What guidance is most important?
+
+- **A.** Let each employee improvise their own message
+- **B.** Give consistent, accurate information and refer media to the spokesperson
+- **C.** Tell the public there is no issue to discuss
+- **D.** Answer only inquiries from residents whose names the staff happen to recognize
+
+**Answer: B. Give consistent, accurate information and refer media to the spokesperson**
+
+Consistent, accurate information with media referred to the spokesperson prevents confusion and misinformation, which improvised or dismissive responses would create.
+
+### 276: Public and media relations (medium)
+
+A public outreach effort must reach a diverse service area. What makes the effort effective?
+
+- **A.** Materials produced only in the format the staff find easiest to make
+- **B.** A single notice posted only at the agency office
+- **C.** Technical language aimed at engineers
+- **D.** Clear messages delivered through channels the community actually uses
+
+**Answer: D. Clear messages delivered through channels the community actually uses**
+
+Effective outreach uses clear messages on the channels the community actually uses, where a single office notice or technical language fails to reach most residents.
+
+### 277: Public and media relations (medium)
+
+You respond to recurring odor complaints that have drawn media attention. As manager, what response best addresses both the issue and the public concern?
+
+- **A.** Tell residents the odor is harmless and take no action
+- **B.** Deny the odor exists to calm the coverage
+- **C.** Investigate and fix the source while communicating the actions taken
+- **D.** Blame the odor on the downstream treatment plant without investigating the cause
+
+**Answer: C. Investigate and fix the source while communicating the actions taken**
+
+Investigating and fixing the source while communicating the actions taken addresses the problem and maintains public trust, where denial or blame-shifting erodes it.
+
+### 278: Public and media relations (medium)
+
+You support supervisors in delivering quality customer service. What management practice best sustains it?
+
+- **A.** Set service standards, measure them, and coach to the results
+- **B.** Judge service only by the number of calls received each week
+- **C.** Leave service quality to each crew's discretion
+- **D.** Measure little and assume service is fine
+
+**Answer: A. Set service standards, measure them, and coach to the results**
+
+Setting service standards, measuring them, and coaching to the results sustains quality service, where leaving it to discretion or measuring nothing lets standards drift.
+
+### 279: Public and media relations (medium)
+
+A council member asks you to explain a capital request publicly. What makes your explanation effective?
+
+- **A.** A refusal to discuss the request in public
+- **B.** A description of the fonts and colors used in the capital document itself
+- **C.** Dense technical detail with no context
+- **D.** Plain language linking the spending to risk reduced and service protected
+
+**Answer: D. Plain language linking the spending to risk reduced and service protected**
+
+Explaining in plain language how the spending reduces risk and protects service is effective public communication, where technical detail without context or refusal is not.
+
+### 280: Public and media relations (medium)
+
+You must communicate a planned service interruption to a neighborhood. What makes the notice effective?
+
+- **A.** A request that residents leave the area for the full duration of the work
+- **B.** Clear timing, expected impact, and whom to contact for questions
+- **C.** No notice at all to avoid alarming residents
+- **D.** A vague note with no dates or contact information
+
+**Answer: B. Clear timing, expected impact, and whom to contact for questions**
+
+An effective notice states the timing, the impact, and a contact, so residents can prepare, where a vague or absent notice leaves them uninformed and frustrated.
+
+### 281: Public and media relations (medium)
+
+You review how the agency handled a past public-relations incident. What lesson most improves future response?
+
+- **A.** The incident's outcome depended only on the weather that week
+- **B.** Prepared messages and a single spokesperson prevent mixed signals
+- **C.** Saying as little as possible is the safest approach
+- **D.** Each employee speaking freely improves transparency
+
+**Answer: B. Prepared messages and a single spokesperson prevent mixed signals**
+
+Prepared messaging and a single spokesperson prevent the mixed signals that damage credibility, which is the lesson that most improves future public-relations response.
+
+### 282: Public and media relations (medium)
+
+You build relationships with external partners before emergencies occur. Why does this matter to the program?
+
+- **A.** It raises the resale value of the agency fleet
+- **B.** It sets the slope the pipes are built to
+- **C.** Established relationships speed coordination when a real event hits
+- **D.** It decides the color scheme used on the agency's outreach materials
+
+**Answer: C. Established relationships speed coordination when a real event hits**
+
+Relationships built before an emergency speed coordination with partners when a real event occurs, which is why the manager invests in them in advance.
+
+### 283: Developing and overseeing safety programs (medium)
+
+You develop the collection group's safety program. Which element most directly reduces repeat incidents?
+
+- **A.** Hazard identification with correction and verified follow-up
+- **B.** More frequent repainting of equipment
+- **C.** A rule that only senior staff may report hazards to management
+- **D.** A longer list of posted safety rules
+
+**Answer: A. Hazard identification with correction and verified follow-up**
+
+Identifying hazards, correcting them, and verifying the fix closes the loop that prevents repeat incidents, which is the core of an effective safety program.
+
+### 284: Developing and overseeing safety programs (medium)
+
+You oversee the IIPP for a large collection operation. What demonstrates the program is actually working?
+
+- **A.** A high count of safety meetings with no follow-up
+- **B.** A thick binder of unused procedures
+- **C.** The color coding applied to the safety binders stored in the office
+- **D.** Declining incident rates and closed corrective actions
+
+**Answer: D. Declining incident rates and closed corrective actions**
+
+Declining incident rates and corrective actions that are completed demonstrate the IIPP is working, where an unused binder or meetings without follow-up do not.
+
+### 285: Developing and overseeing safety programs (medium)
+
+You must ensure traffic-control plans meet the California MUTCD across all crews. Why does conformance matter beyond passing an audit?
+
+- **A.** It sets the color scheme applied to the agency's entire service-truck fleet
+- **B.** Conformance makes the plans print faster
+- **C.** It changes the slope of the pipes being repaired
+- **D.** Correct work-zone setups protect crews and the public from traffic
+
+**Answer: D. Correct work-zone setups protect crews and the public from traffic**
+
+MUTCD-conforming setups give drivers proper warning and clear paths, protecting crews and the public, which is why conformance matters beyond the audit itself.
+
+### 286: Developing and overseeing safety programs (medium)
+
+You implement a safety tailgate program across shifts. What makes it effective rather than a formality?
+
+- **A.** Reading the same generic notice every day
+- **B.** Reviewing the specific hazards and controls for each day's tasks
+- **C.** Collecting signatures with no discussion
+- **D.** Holding it only when a senior manager happens to visit the yard
+
+**Answer: B. Reviewing the specific hazards and controls for each day's tasks**
+
+An effective tailgate reviews the particular hazards and controls for the day's work, where a rote reading or a signature sheet conveys nothing and changes no behavior.
+
+### 287: Developing and overseeing safety programs (medium)
+
+You develop safety training for collection personnel. What makes the training reduce real risk?
+
+- **A.** It addresses the actual hazards of the work with hands-on practice
+- **B.** It is scheduled by the color of each crew's assigned vehicles
+- **C.** It is the same slideshow for every role
+- **D.** It covers only topics that are easy to teach
+
+**Answer: A. It addresses the actual hazards of the work with hands-on practice**
+
+Training that addresses the actual hazards with hands-on practice reduces real risk, where a generic slideshow or convenient-topic selection leaves crews unprepared.
+
+### 288: Developing and overseeing safety programs (medium)
+
+You must ensure compliance with confined-space, traffic, and bloodborne-pathogen requirements. What oversight approach gives real assurance?
+
+- **A.** Asking crews once a year whether they like the safety programs as written
+- **B.** Counting the safety documents on file
+- **C.** Periodic audits of practice against the written programs
+- **D.** Trusting that crews comply without checking
+
+**Answer: C. Periodic audits of practice against the written programs**
+
+Periodic audits of actual practice against the written programs give real assurance of compliance and surface gaps, where trust or document counts do not verify behavior.
+
+### 289: Developing and overseeing safety programs (medium)
+
+A safety audit finds crews improvising confined-space procedures. As manager, what is the systemic correction?
+
+- **A.** Rewrite the procedure to match whatever the crews were already doing in the field
+- **B.** Retrain to the written procedure and verify compliance going forward
+- **C.** Replace the crews and take no other action
+- **D.** Stop all confined-space work permanently
+
+**Answer: B. Retrain to the written procedure and verify compliance going forward**
+
+Retraining to the written procedure and verifying compliance corrects the system, where simply replacing crews or endorsing the improvised practice leaves the hazard in place.
+
+### 290: Developing and overseeing safety programs (medium)
+
+You evaluate whether a new hazard warrants a program change. What basis best supports that decision?
+
+- **A.** The color of the equipment involved in the hazard
+- **B.** The order the hazard was reported relative to other items on the list
+- **C.** The crews' preference about the new task
+- **D.** An assessment of the risk and the controls needed to manage it
+
+**Answer: D. An assessment of the risk and the controls needed to manage it**
+
+Assessing the risk and the controls needed supports a sound decision on whether to change the program, where preference or report order does not reflect the actual risk.
+
+### 291: Developing and overseeing safety programs (medium)
+
+You review accident trends and see repeated manual-handling injuries. What corrective action fits the trend?
+
+- **A.** Tell crews to work faster to reduce exposure time
+- **B.** Accept the injuries as normal for the work
+- **C.** Provide lifting aids and training and redesign the task
+- **D.** Reassign the affected crews to office duty for the remainder of the year
+
+**Answer: C. Provide lifting aids and training and redesign the task**
+
+Repeated manual-handling injuries call for engineering and training controls such as lifting aids and task redesign, which address the cause rather than tolerate the harm.
+
+### 292: Developing and overseeing safety programs (medium)
+
+You must assure the safety program is funded in a tight budget. How do you justify protecting it?
+
+- **A.** Incident and claim costs avoided outweigh the program's cost
+- **B.** Safety spending is required to be the largest line item
+- **C.** The program simply looks good to the public
+- **D.** The program's binders match the agency's color scheme for the year
+
+**Answer: A. Incident and claim costs avoided outweigh the program's cost**
+
+Justifying safety funding by the incident and claim costs it avoids ties it to real value, which protects it in a tight budget better than appearance-based arguments.
+
+### 293: Developing and overseeing safety programs (medium)
+
+You oversee that lockout/tagout is followed across crews. What verification gives you confidence it works?
+
+- **A.** Periodic audits of LOTO practice against the written procedure
+- **B.** Trusting crews to follow it without any checks
+- **C.** Asking the crews once a year whether the procedure is convenient for them
+- **D.** Counting the number of locks the agency purchased
+
+**Answer: A. Periodic audits of LOTO practice against the written procedure**
+
+Periodic audits of actual lockout/tagout practice against the written procedure verify it is working and reveal gaps, where lock counts or trust provide no real assurance.
+
+### 294: Developing and overseeing safety programs (medium)
+
+A near-miss program is proposed for the collection group. What is its chief safety value?
+
+- **A.** It records events that have no bearing on future safety at all
+- **B.** It assigns blame faster after incidents
+- **C.** It surfaces hazards to correct before they cause an injury
+- **D.** It increases the paperwork crews must file
+
+**Answer: C. It surfaces hazards to correct before they cause an injury**
+
+A near-miss program surfaces hazards that nearly caused harm so they can be corrected before an injury, which is its chief value to the safety program.
+
+### 295: Developing and overseeing safety programs (medium)
+
+You must set the safety culture for the collection group. Which management behavior most shapes it?
+
+- **A.** Punishing workers who report problems
+- **B.** Visibly acting on hazards and supporting those who report them
+- **C.** Treating safety as separate from daily work
+- **D.** Mentioning safety only during the annual performance review cycle
+
+**Answer: B. Visibly acting on hazards and supporting those who report them**
+
+Visibly acting on hazards and supporting those who report them shapes a strong safety culture, where punishing reporters or treating safety as separate undermines it.
+
+### 296: Developing and overseeing safety programs (hard)
+
+You review whether safety training is current across active crews. Which gap most increases risk if unaddressed?
+
+- **A.** An outdated list of the training room's chairs
+- **B.** An unpainted sign on the door of the training room at the yard
+- **C.** A missing copy of last year's picnic schedule
+- **D.** Lapsed confined-space or gas-monitoring training for working crews
+
+**Answer: D. Lapsed confined-space or gas-monitoring training for working crews**
+
+Lapsed confined-space or gas-monitoring training leaves active crews doing high-hazard work without current competency, which is the gap that most raises risk.
+
+### 297: Developing and overseeing safety programs (medium)
+
+You develop safety policies with input from the crews who do the work. Why involve them?
+
+- **A.** Frontline input produces practical controls crews will actually follow
+- **B.** Involving crews is required to set the color of the policy binders
+- **C.** Only managers understand the hazards involved
+- **D.** It slows the process without adding value
+
+**Answer: A. Frontline input produces practical controls crews will actually follow**
+
+Involving the crews who face the hazards produces practical controls they will follow, which makes the policy effective, where top-down rules may miss real conditions.
+
+### 298: Developing and overseeing safety programs (hard)
+
+You must respond to a serious injury and prevent recurrence. What is the sound management sequence?
+
+- **A.** File the report and make no change
+- **B.** Wait for a second injury before investigating the first one at all
+- **C.** Care for the injured, investigate the root cause, and correct the system
+- **D.** Assign blame and close the matter quickly
+
+**Answer: C. Care for the injured, investigate the root cause, and correct the system**
+
+Caring for the injured, finding the root cause, and correcting the system prevents recurrence, where assigning blame or changing nothing leaves the hazard for the next worker.
+
+### 299: Accident investigation, training and traffic safety (medium)
+
+You lead an accident investigation and must find the root cause, not just the immediate act. Why does root-cause analysis matter?
+
+- **A.** It assigns fault to one worker faster
+- **B.** It determines the paint color used on the equipment involved in the accident
+- **C.** It shortens the report to a single line
+- **D.** Correcting the underlying cause prevents similar accidents recurring
+
+**Answer: D. Correcting the underlying cause prevents similar accidents recurring**
+
+Root-cause analysis finds the underlying conditions so they can be corrected, preventing recurrence, where stopping at the immediate act leaves the real cause in place.
+
+### 300: Accident investigation, training and traffic safety (medium)
+
+You investigate a work-zone intrusion that nearly struck a worker. What corrective action best addresses it?
+
+- **A.** Tell the crew to work faster next time
+- **B.** Strengthen the traffic-control setup and review it against the MUTCD
+- **C.** Move the crew's break area and leave the traffic-control setup unchanged
+- **D.** Accept intrusions as normal for street work
+
+**Answer: B. Strengthen the traffic-control setup and review it against the MUTCD**
+
+Strengthening the work-zone setup and checking it against the MUTCD addresses the intrusion hazard, where working faster or accepting intrusions leaves the crew exposed.
+
+### 301: Accident investigation, training and traffic safety (medium)
+
+You must ensure accidents and near misses are documented and reported to the required entities. Why is complete reporting important?
+
+- **A.** It raises the resale value of the equipment
+- **B.** It decides the radio channel the crews use during their shifts
+- **C.** It sets the slope the pipes are built to
+- **D.** It meets legal duties and provides data to prevent recurrence
+
+**Answer: D. It meets legal duties and provides data to prevent recurrence**
+
+Complete reporting meets legal obligations and builds the data needed to find and correct hazards, which is why the manager ensures accidents and near misses are documented.
+
+### 302: Accident investigation, training and traffic safety (medium)
+
+You develop traffic-safety training for crews who work in live lanes. What content most reduces their risk?
+
+- **A.** The resale value of the cones and signs used in the work zone
+- **B.** Work-zone setup, PPE, and safe positioning relative to traffic
+- **C.** The color theory behind warning-sign design
+- **D.** The history of the MUTCD document itself
+
+**Answer: B. Work-zone setup, PPE, and safe positioning relative to traffic**
+
+Training on work-zone setup, PPE, and safe positioning relative to traffic directly reduces the struck-by risk crews face in live lanes, where background topics do not.
+
+### 303: Accident investigation, training and traffic safety (medium)
+
+An investigation finds a gas meter was not bump-tested before a confined-space entry. What systemic fix follows?
+
+- **A.** Buy more meters without changing the testing practice that failed
+- **B.** Stop all confined-space entries permanently
+- **C.** Enforce a calibration and bump-test schedule with records
+- **D.** Replace the entrant and take no other action
+
+**Answer: C. Enforce a calibration and bump-test schedule with records**
+
+Enforcing a documented calibration and bump-test schedule corrects the system that allowed an unverified meter into service, which merely replacing staff or buying meters does not.
+
+### 304: Accident investigation, training and traffic safety (hard)
+
+You review an accident report that blames only operator error. Why do you probe further as manager?
+
+- **A.** Underlying conditions often enable the error and must be corrected
+- **B.** Probing further changes the slope of the repaired pipe at the site
+- **C.** The report is complete once a person is named
+- **D.** Operator error is the final cause in every case
+
+**Answer: A. Underlying conditions often enable the error and must be corrected**
+
+Probing beyond operator error finds the underlying conditions that enabled it, which must be corrected to prevent recurrence, so a blame-only report is incomplete.
+
+### 305: Accident investigation, training and traffic safety (medium)
+
+You must evaluate whether a traffic-control plan is adequate for a high-speed road. What factor most affects the setup?
+
+- **A.** The crew's preferred lunch schedule
+- **B.** Longer tapers and greater buffer distance for the higher speed
+- **C.** The color of the crew's vehicles
+- **D.** The order the warning signs were purchased from the supplier
+
+**Answer: B. Longer tapers and greater buffer distance for the higher speed**
+
+Higher speeds require longer tapers and greater buffer distance so drivers have time to react, which is the factor that most affects the setup on a high-speed road.
+
+### 306: Accident investigation, training and traffic safety (hard)
+
+A pattern of similar injuries appears across several crews. As manager, what does the pattern call for?
+
+- **A.** A systemic cause and a program-level corrective action
+- **B.** Changing the color of the equipment the injured crews use in the field
+- **C.** Treating each injury as an unrelated event
+- **D.** Disciplining the most recently injured worker
+
+**Answer: A. A systemic cause and a program-level corrective action**
+
+A pattern across crews points to a systemic cause, so the manager seeks a program-level correction rather than treating each injury as isolated or blaming one worker.
+
+### 307: Accident investigation, training and traffic safety (medium)
+
+You train supervisors to investigate incidents. What skill is most important for them to learn?
+
+- **A.** Writing the shortest possible report
+- **B.** Assigning blame quickly to close the case
+- **C.** Gathering facts objectively and identifying root causes
+- **D.** Memorizing the color codes used on the system maps
+
+**Answer: C. Gathering facts objectively and identifying root causes**
+
+Gathering facts objectively and identifying root causes is the key investigation skill, which leads to effective corrections, where fast blame or brevity undermines the purpose.
+
+### 308: Accident investigation, training and traffic safety (medium)
+
+You assess whether traffic-safety performance is improving. Which measure best reflects it?
+
+- **A.** The age of the vehicles the crews drive to the work zones
+- **B.** The color of the warning signs in use
+- **C.** The number of cones owned by the agency
+- **D.** The trend in work-zone incidents and near misses over time
+
+**Answer: D. The trend in work-zone incidents and near misses over time**
+
+The trend in work-zone incidents and near misses reflects whether traffic safety is improving, where equipment counts or vehicle age do not measure outcomes.
+
+### 309: Accident investigation, training and traffic safety (medium)
+
+You must decide whether an incident requires an external report. What governs that determination?
+
+- **A.** The regulatory thresholds for the type and severity of the incident
+- **B.** The order in which incidents were logged during the month
+- **C.** The manager's personal preference on the day
+- **D.** The color of the equipment involved
+
+**Answer: A. The regulatory thresholds for the type and severity of the incident**
+
+Regulatory thresholds for the incident's type and severity govern whether an external report is required, which the manager applies rather than personal preference.
+
+### 310: Accident investigation, training and traffic safety (medium)
+
+An investigation reveals a procedure was unclear and led to the accident. What is the right correction?
+
+- **A.** Leave the procedure as is and warn crews verbally
+- **B.** Discipline the worker who followed the unclear procedure
+- **C.** Change the color of the procedure binder and consider the matter resolved
+- **D.** Revise the procedure and retrain the affected crews
+
+**Answer: D. Revise the procedure and retrain the affected crews**
+
+Revising the unclear procedure and retraining the crews corrects the cause, where disciplining a worker who followed the flawed procedure or leaving it unchanged does not.
+
+### 311: Accident investigation, training and traffic safety (medium)
+
+You evaluate the agency's overall incident-investigation process. What makes it effective?
+
+- **A.** Fast closure regardless of findings
+- **B.** Timely, objective investigations that produce verified corrective actions
+- **C.** A process judged by the length of its written reports
+- **D.** Investigations that quickly name a single culprit and close the case out
+
+**Answer: B. Timely, objective investigations that produce verified corrective actions**
+
+An effective process runs timely, objective investigations that produce corrective actions which are verified, where fast closure or blame-seeking fails to prevent recurrence.
+
+### 312: Accident investigation, training and traffic safety (medium)
+
+You integrate safety-performance data into management reviews. Why include it at that level?
+
+- **A.** It changes the slope the pipes are built to
+- **B.** It sets the paint color for the agency's safety signage
+- **C.** It lets leadership direct resources to the highest safety risks
+- **D.** It makes the review meetings longer
+
+**Answer: C. It lets leadership direct resources to the highest safety risks**
+
+Including safety-performance data in management reviews lets leadership direct resources to the highest risks, which is why it belongs at that level of oversight.
+
+### 313: SSMP, WDR general order and regulatory interpretation (medium)
+
+You own development and implementation of the SSMP. How is the plan best described?
+
+- **A.** A daily log of the chlorine dose fed at the downstream treatment plant
+- **B.** A single map of the collection system
+- **C.** A monthly payroll report for the crews
+- **D.** A comprehensive set of programs to operate the system and reduce overflows
+
+**Answer: D. A comprehensive set of programs to operate the system and reduce overflows**
+
+The SSMP is the agency's comprehensive set of operation, maintenance, capacity, and response programs required to manage the system and reduce overflows.
+
+### 314: SSMP, WDR general order and regulatory interpretation (medium)
+
+You must ensure compliance with the statewide WDR general order for sanitary sewer systems. What is the order's central aim?
+
+- **A.** Preventing and reducing sanitary sewer overflows with consistent reporting
+- **B.** Licensing the firms that manufacture collection-system pumps for agencies
+- **C.** Approving building permits for new tracts
+- **D.** Setting chlorine limits for drinking water
+
+**Answer: A. Preventing and reducing sanitary sewer overflows with consistent reporting**
+
+The statewide order aims to prevent and reduce sanitary sewer overflows and to require consistent reporting and management, which is the compliance aim the manager oversees.
+
+### 315: SSMP, WDR general order and regulatory interpretation (medium)
+
+You interpret a new regulatory requirement for the collection program. What is the sound first management step?
+
+- **A.** Assume current practice already complies with it
+- **B.** Assess how it affects current programs and plan the needed changes
+- **C.** Wait for an inspector to raise the issue
+- **D.** Delegate the interpretation to the newest employee without any review
+
+**Answer: B. Assess how it affects current programs and plan the needed changes**
+
+Assessing the requirement's impact on current programs and planning the changes is the sound first step, where assuming compliance or waiting for enforcement invites violations.
+
+### 316: SSMP, WDR general order and regulatory interpretation (medium)
+
+You oversee SSMP audits and updates. Why must the SSMP be kept current, as a compliance matter?
+
+- **A.** The revision date sets the paint color for the agency's service trucks
+- **B.** Updating it changes the slope of the pipes
+- **C.** An outdated SSMP no longer reflects how the system is actually managed
+- **D.** A current SSMP simply prints more cleanly
+
+**Answer: C. An outdated SSMP no longer reflects how the system is actually managed**
+
+The SSMP must reflect how the system is actually operated and maintained, so keeping it current is a compliance matter because an outdated plan no longer does that.
+
+### 317: SSMP, WDR general order and regulatory interpretation (medium)
+
+An inspector questions whether the agency's I/I program meets the order's intent. What evidence best answers that?
+
+- **A.** The age of the operators assigned to the program
+- **B.** The color scheme and cover design used on the agency's I/I program reference binder
+- **C.** Monitoring data and projects showing active I/I identification and reduction
+- **D.** A statement that the agency intends to address I/I
+
+**Answer: C. Monitoring data and projects showing active I/I identification and reduction**
+
+Monitoring data and completed projects showing the agency actively identifies and reduces I/I demonstrate the program meets the order's intent, which intentions alone do not.
+
+### 318: SSMP, WDR general order and regulatory interpretation (medium)
+
+You must decide how the agency documents compliance with the order. What record set best demonstrates it?
+
+- **A.** The purchase orders for office supplies placed during the year
+- **B.** The crews' timesheets alone
+- **C.** A single annual memo with no supporting data
+- **D.** Maintenance, inspection, and spill records tied to program goals
+
+**Answer: D. Maintenance, inspection, and spill records tied to program goals**
+
+Maintenance, inspection, and spill records tied to program goals demonstrate compliance with the order, where an unsupported memo or unrelated records do not.
+
+### 319: SSMP, WDR general order and regulatory interpretation (hard)
+
+You interpret how the order's overflow-reporting requirements apply to a specific event. What determines the reporting obligation?
+
+- **A.** The spill category, volume, and whether it reached surface water
+- **B.** The operator's seniority on the responding crew
+- **C.** The color of the manhole where the spill occurred
+- **D.** The number of vehicles that passed the site during the response window
+
+**Answer: A. The spill category, volume, and whether it reached surface water**
+
+The spill's category, volume, and whether it reached surface water determine the reporting obligation under the order, which the manager applies to the specific event.
+
+### 320: SSMP, WDR general order and regulatory interpretation (medium)
+
+You provide input to a regional board inquiry about the agency's program. What approach best serves the agency?
+
+- **A.** Responding only after the deadline to limit what must be disclosed
+- **B.** Accurate, documented information presented through the proper channel
+- **C.** Minimizing the issue regardless of the facts
+- **D.** Declining to respond to the inquiry
+
+**Answer: B. Accurate, documented information presented through the proper channel**
+
+Providing accurate, documented information through the proper channel serves the agency and meets its obligations, where minimizing facts or stonewalling increases regulatory risk.
+
+### 321: SSMP, WDR general order and regulatory interpretation (medium)
+
+You evaluate whether the agency's SSMP element on monitoring and measurement is adequate. What shows it is working?
+
+- **A.** A monitoring binder that matches the agency's color scheme
+- **B.** Data that is collected, reviewed, and used to improve the programs
+- **C.** A plan to collect data at some future point
+- **D.** A large volume of data no one reviews
+
+**Answer: B. Data that is collected, reviewed, and used to improve the programs**
+
+Monitoring and measurement work when the data is collected, reviewed, and used to improve the programs, where uncollected or unreviewed data shows the element is not functioning.
+
+### 322: SSMP, WDR general order and regulatory interpretation (medium)
+
+A proposed ordinance would strengthen control of illicit discharges. As manager, how do you evaluate supporting it?
+
+- **A.** Decide based on the color the new ordinance's cover page would use
+- **B.** Oppose any new ordinance by default
+- **C.** Support it only if it shortens the agency's forms
+- **D.** Assess its effect on overflow risk, enforceability, and program fit
+
+**Answer: D. Assess its effect on overflow risk, enforceability, and program fit**
+
+Assessing the ordinance's effect on overflow risk, its enforceability, and its fit with the program is the sound basis for a position, where reflexive opposition or trivia is not.
+
+### 323: SSMP, WDR general order and regulatory interpretation (hard)
+
+You must ensure the agency can defend its spill-volume estimates to regulators. What practice supports defensibility?
+
+- **A.** A consistent estimation method documented for each event
+- **B.** Estimating volume only for spills that reach the news media
+- **C.** Rounding every estimate down to look better
+- **D.** A different ad hoc method chosen for each spill
+
+**Answer: A. A consistent estimation method documented for each event**
+
+A consistent, documented estimation method for each event supports defensible volume estimates, where ad hoc methods or selective estimating undermine credibility with regulators.
+
+### 324: SSMP, WDR general order and regulatory interpretation (medium)
+
+You review how the agency interprets its obligations under the order during a dispute. What governs the interpretation?
+
+- **A.** The oldest employee's recollection of past practice
+- **B.** The color coding and layout used across the agency's compliance documents and binders
+- **C.** The order's text and the regional board's guidance, applied to the facts
+- **D.** The agency's preference for the least burdensome reading
+
+**Answer: C. The order's text and the regional board's guidance, applied to the facts**
+
+The order's text and the regional board's guidance applied to the facts govern the interpretation, where a convenient reading or recollection does not determine compliance.
+
+### 325: Spill reporting principles and oversight (medium)
+
+You oversee spill reporting for the agency. What is the overriding principle you enforce?
+
+- **A.** Timely, accurate reporting based on sound volume estimates
+- **B.** Delaying reports until the cause is fully repaired
+- **C.** Reporting a spill only after the affected manhole has been repainted
+- **D.** Reporting just the spills that are impossible to hide
+
+**Answer: A. Timely, accurate reporting based on sound volume estimates**
+
+Timely, accurate reporting based on sound volume estimates is the overriding principle of spill reporting, which the manager enforces regardless of how the event looks.
+
+### 326: Spill reporting principles and oversight (hard)
+
+You must assure the volume estimate on a reported spill is sound before it is submitted. Why is this oversight essential?
+
+- **A.** It decides the color code painted on the repaired section of the main
+- **B.** The estimate sets the crew's pay for the response
+- **C.** It fixes the slope the repaired pipe is rebuilt to
+- **D.** The estimate drives the spill category and the agency's obligations
+
+**Answer: D. The estimate drives the spill category and the agency's obligations**
+
+The volume estimate drives the spill category and the resulting obligations, so assuring it is sound before submission is essential oversight for defensible reporting.
+
+### 327: Spill reporting principles and oversight (medium)
+
+A borderline event may or may not meet a reporting threshold. As manager, what is the prudent approach?
+
+- **A.** Base the decision on the color of the manhole where it occurred
+- **B.** Apply the criteria carefully and report when the thresholds are met
+- **C.** Decline to report anything borderline to avoid paperwork
+- **D.** Report it only if a regulator asks about it later
+
+**Answer: B. Apply the criteria carefully and report when the thresholds are met**
+
+Applying the reporting criteria carefully and reporting when thresholds are met is prudent, where avoiding borderline reports or waiting to be asked risks a compliance failure.
+
+### 328: Spill reporting principles and oversight (medium)
+
+You train staff on the principles of spill reporting. What understanding is most important for them to hold?
+
+- **A.** The resale value of the response equipment
+- **B.** The color codes used on the system maps
+- **C.** What to report, how to estimate volume, and the applicable timelines
+- **D.** The order the staff members' names appear on the duty roster
+
+**Answer: C. What to report, how to estimate volume, and the applicable timelines**
+
+Staff must understand what to report, how to estimate volume, and the applicable timelines, which is the core of spill reporting, not map codes or roster order.
+
+### 329: Spill reporting principles and oversight (medium)
+
+You assure spill-volume estimates across many events are consistent. Why does consistency matter for oversight?
+
+- **A.** It changes the slope of the pipes involved
+- **B.** It sets the paint color used on the covers of the affected manholes
+- **C.** It makes the reports print faster
+- **D.** It makes categories and reports comparable and defensible over time
+
+**Answer: D. It makes categories and reports comparable and defensible over time**
+
+Consistent volume estimation makes spill categories and reports comparable and defensible over time, which is why the manager assures a uniform method across events.
+
+### 330: Spill reporting principles and oversight (hard)
+
+You review a spill report before certification and find the response times are missing. What do you require?
+
+- **A.** Removing the time fields so the gap is hidden
+- **B.** The documented timeline added before the report is certified
+- **C.** Certifying it anyway to meet the deadline
+- **D.** Certifying it only after the affected manhole is repainted
+
+**Answer: B. The documented timeline added before the report is certified**
+
+Requiring the documented response timeline before certification keeps the report accurate and defensible, where certifying with gaps or hiding the missing fields undermines it.
+
+### 331: Spill reporting principles and oversight (medium)
+
+You oversee how private-lateral spills are handled in reporting. What determines the agency's reporting role?
+
+- **A.** The color of the lateral's cleanout cap
+- **B.** The homeowner's preference about reporting
+- **C.** The agency's jurisdiction and the regulatory definitions that apply
+- **D.** The order the call came in relative to other service calls that day
+
+**Answer: C. The agency's jurisdiction and the regulatory definitions that apply**
+
+The agency's jurisdiction and the applicable regulatory definitions determine its reporting role for a private-lateral spill, which the manager applies rather than preference.
+
+### 332: Spill reporting principles and oversight (hard)
+
+You must ensure the agency does not under-report spills. What oversight practice best guards against it?
+
+- **A.** Cross-checking field reports against complaints, SCADA, and records
+- **B.** Trusting that every spill is reported without checking
+- **C.** Reporting the spills the crews happen to volunteer
+- **D.** Counting reported spills without comparing them to other data sources
+
+**Answer: A. Cross-checking field reports against complaints, SCADA, and records**
+
+Cross-checking field reports against complaints, SCADA alarms, and records guards against under-reporting, where trusting self-reports alone can leave events unreported.
+
+### 333: Spill reporting principles and oversight (medium)
+
+A regulator asks how the agency assures the accuracy of its spill data. What answer demonstrates sound oversight?
+
+- **A.** A description of the color scheme and fonts used throughout the agency's data reports
+- **B.** A documented process with verification and periodic review of estimates
+- **C.** A statement that the staff do their best
+- **D.** A promise to improve at some future point
+
+**Answer: B. A documented process with verification and periodic review of estimates**
+
+A documented process with verification and periodic review of estimates demonstrates sound oversight of spill-data accuracy, where vague assurances or trivia do not.
+
+### 334: Spill reporting principles and oversight (medium)
+
+You evaluate whether to invest in flow monitoring to improve spill estimates. What benefit most justifies it?
+
+- **A.** More accurate volumes that improve categorization and defensibility
+- **B.** The crews' preference for more gadgets
+- **C.** A way to match the monitors to the agency's equipment color
+- **D.** A newer-looking set of field instruments
+
+**Answer: A. More accurate volumes that improve categorization and defensibility**
+
+More accurate volume estimates that improve categorization and defensibility most justify investing in flow monitoring, where appearance or preference does not.
+
+### 335: Spill reporting principles and oversight (medium)
+
+You find two recent reports used different methods to estimate similar spills. As manager, what is the right correction?
+
+- **A.** Discard the reports and start over with no method
+- **B.** Accept both methods to avoid friction
+- **C.** Choose whichever method produced the smaller reported volume
+- **D.** Standardize the estimation method and retrain staff to apply it
+
+**Answer: D. Standardize the estimation method and retrain staff to apply it**
+
+Standardizing the estimation method and retraining staff ensures consistent, defensible estimates, where accepting mixed methods or minimizing volumes undermines the reporting program.
+
+### 336: Spill reporting principles and oversight (medium)
+
+You brief new supervisors on why spill reporting is taken so seriously. What is the core reason?
+
+- **A.** It is mainly a paperwork exercise for the office
+- **B.** It affects only the agency's internal budget
+- **C.** It protects public health and water quality and meets legal duties
+- **D.** It determines the paint color used on the response fleet each year
+
+**Answer: C. It protects public health and water quality and meets legal duties**
+
+Spill reporting protects public health and water quality and meets legal obligations, which is the core reason it is taken seriously, not an internal or cosmetic matter.
+
+### 337: Budgeting and procurement (hard)
+
+You must choose between funding a capital renewal and expanding preventive maintenance with the same dollars. What analysis guides the choice?
+
+- **A.** The crews' preference for which work to do
+- **B.** The order the two options were first written on the planning whiteboard
+- **C.** The color scheme each option would add to reports
+- **D.** The risk reduced per dollar under each option
+
+**Answer: D. The risk reduced per dollar under each option**
+
+Comparing the risk reduced per dollar under each option guides a sound funding choice, where crew preference or trivia does not weigh the alternatives on their merits.
+
+### 338: Budgeting and procurement (medium)
+
+A vendor's quote omits several items in your scope of work. As manager, what is the right response?
+
+- **A.** Return it for a complete quote covering the full scope
+- **B.** Approve it if the vendor's trucks match the agency's fleet color
+- **C.** Award it because the stated total is lowest
+- **D.** Accept it and absorb the missing items later
+
+**Answer: A. Return it for a complete quote covering the full scope**
+
+Returning the incomplete quote for a full-scope response protects the agency from change orders and cost overruns, where accepting a partial quote shifts cost onto the agency later.
+
+### 339: Budgeting and procurement (medium)
+
+You review mid-year spending and a capital project is trending under budget. What is the prudent management step?
+
+- **A.** Spend the surplus on unrelated items quickly
+- **B.** Confirm scope is intact before reallocating the surplus
+- **C.** Move the surplus to whichever line is nearest it in the budget document
+- **D.** Assume the savings mean the work is complete
+
+**Answer: B. Confirm scope is intact before reallocating the surplus**
+
+Confirming the scope is fully delivered before reallocating a surplus avoids mistaking deferred work for savings, which prudent budget management requires.
+
+### 340: Budgeting and procurement (medium)
+
+You prepare bid specifications and want fair competition. What practice supports that goal?
+
+- **A.** Keeping the requirements vague to attract bids
+- **B.** Naming a single brand as the only acceptable option
+- **C.** Writing to performance needs rather than one vendor's product
+- **D.** Choosing the specification that uses the agency's preferred document color
+
+**Answer: C. Writing to performance needs rather than one vendor's product**
+
+Writing specifications to performance needs rather than one product supports fair competition and a fit-for-purpose result, where brand-locking narrows the field unfairly.
+
+### 341: Budgeting and procurement (medium)
+
+You must forecast a multi-year replacement budget for aging assets. Which basis best supports it?
+
+- **A.** The color of the assets on the system map
+- **B.** The order the assets were entered into the inventory system
+- **C.** Asset age, condition, and expected remaining service life
+- **D.** The crews' preference for newer equipment
+
+**Answer: C. Asset age, condition, and expected remaining service life**
+
+Forecasting replacement from asset age, condition, and remaining service life grounds the multi-year budget in deterioration data, which preference or entry order cannot provide.
+
+### 342: Management, planning and systems (medium)
+
+You discover crews and the office keep separate, conflicting asset lists. As manager, what is the correct fix?
+
+- **A.** Keep whichever list is stored on the newer computer in the building
+- **B.** Establish one authoritative record with clear ownership
+- **C.** Let both lists continue to avoid disruption
+- **D.** Delete the office list without any review
+
+**Answer: B. Establish one authoritative record with clear ownership**
+
+Establishing a single authoritative record with clear ownership removes conflicting data, where letting both continue or an arbitrary choice leaves decisions resting on unreliable records.
+
+### 343: Management, planning and systems (medium)
+
+You plan a transition to a new CMMS. What step most protects continuity of operations?
+
+- **A.** Choose the new system by which vendor's screens use the agency's colors
+- **B.** Keep the old system as the sole record indefinitely
+- **C.** Switch systems overnight with no preparation
+- **D.** Migrate and validate data and train staff before cutover
+
+**Answer: D. Migrate and validate data and train staff before cutover**
+
+Migrating and validating data and training staff before cutover protects continuity, where an abrupt switch risks losing history and stalling the crews who depend on the system.
+
+### 344: Management, planning and systems (medium)
+
+You must align the collection program's goals with the agency's strategic plan. Why does this alignment matter?
+
+- **A.** It secures support and resources by tying work to agency priorities
+- **B.** It sets the paint color for the program's vehicles
+- **C.** It decides the order staff names appear on the organization chart
+- **D.** It changes the slope the pipes are built to
+
+**Answer: A. It secures support and resources by tying work to agency priorities**
+
+Aligning program goals with the agency's priorities secures leadership support and resources, which is why the manager ties the collection work to the strategic plan.
+
+### 345: Management, planning and systems (medium)
+
+You oversee contractors on several concurrent projects. What management control best prevents problems?
+
+- **A.** Assigning projects to contractors in alphabetical order of their names
+- **B.** Paying in advance to speed the work
+- **C.** Trusting each contractor to self-manage
+- **D.** Defined scopes, scheduled inspections, and documented progress
+
+**Answer: D. Defined scopes, scheduled inspections, and documented progress**
+
+Defined scopes, scheduled inspections, and documented progress keep concurrent projects on track, where trusting self-management or paying in advance exposes the agency to risk.
+
+### 346: Management, planning and systems (medium)
+
+You must decide whether to adopt a new asset-management practice from a peer agency. How do you evaluate it?
+
+- **A.** Assess its fit with your system, data, and resources before adopting
+- **B.** Reject it because it was not developed in-house
+- **C.** Adopt it immediately because a peer uses it
+- **D.** Adopt it only if it uses the agency's preferred software color theme
+
+**Answer: A. Assess its fit with your system, data, and resources before adopting**
+
+Assessing the practice's fit with your system, data, and resources before adopting manages the change responsibly, where copying a peer blindly or rejecting outside ideas does not.
+
+### 347: Developing and overseeing safety programs (medium)
+
+You must decide how to measure whether the safety program is improving. Which measure is most meaningful?
+
+- **A.** The number of pages in the agency's written safety manual and its appendices
+- **B.** The color of the safety program binders
+- **C.** The trend in recordable incidents and completed corrective actions
+- **D.** The number of safety posters hung in the yard
+
+**Answer: C. The trend in recordable incidents and completed corrective actions**
+
+The trend in recordable incidents and completed corrective actions meaningfully measures safety improvement, where poster counts or manual length do not reflect real outcomes.
+
+### 348: Developing and overseeing safety programs (medium)
+
+You oversee safety across multiple crews and shifts. What approach best ensures consistent safe practice?
+
+- **A.** Relying on verbal reminders with no written basis
+- **B.** Standardized procedures with training and periodic audits
+- **C.** Scheduling safety work by the color of each crew's assigned trucks
+- **D.** Letting each shift set its own safety rules
+
+**Answer: B. Standardized procedures with training and periodic audits**
+
+Standardized procedures backed by training and periodic audits ensure consistent safe practice across crews and shifts, where shift-by-shift rules or verbal reminders leave gaps.
+
+### 349: Accident investigation, training and traffic safety (medium)
+
+You must decide whether an incident investigation should be led by a supervisor or a cross-functional team. What favors a team review?
+
+- **A.** The supervisor simply being unavailable that week
+- **B.** A minor first-aid case with an obvious single cause
+- **C.** The incident occurring on a street whose name sorts late in the alphabet
+- **D.** A serious or complex incident with causes spanning several areas
+
+**Answer: D. A serious or complex incident with causes spanning several areas**
+
+A serious or complex incident whose causes span several areas favors a cross-functional team review, where a minor case with an obvious cause does not require that depth.
+
+### 350: Accident investigation, training and traffic safety (medium)
+
+You evaluate whether traffic-safety training has reduced work-zone risk. Which evidence best shows the effect?
+
+- **A.** A decline in work-zone incidents and intrusions after the training
+- **B.** The length of the training session in hours
+- **C.** The number of trainees who attended each session over the course of the year
+- **D.** The color of the slides used in the training
+
+**Answer: A. A decline in work-zone incidents and intrusions after the training**
+
+A decline in work-zone incidents and intrusions after training shows the training reduced risk, where attendance counts or slide colors do not demonstrate an effect on safety.
+
+### 351: Capacity, hydraulics and spill calculations (medium)
 
 A trunk carries a peak flow of 2.1 MGD against a rated capacity of 3.0 MGD. What percent of capacity is used at peak?
 
-- **A.** 143 %
+- **A.** 30 %
 - **B.** 70 %
-- **C.** 30 %
-- **D.** 1 %
+- **C.** 1 %
+- **D.** 143 %
 
 **Answer: B. 70 %**
 
 Percent = peak flow divided by capacity, times 100. Substitute the stated values: 2.1 ÷ 3.0 × 100 = 70 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 177: Capacity, hydraulics and spill calculations (medium)
+### 352: Capacity, hydraulics and spill calculations (medium)
 
 A basin's peak flow is 3.6 MGD and its capacity is 4.5 MGD. What percent of capacity is in use at peak?
 
 - **A.** 20 %
-- **B.** 80 %
-- **C.** 125 %
-- **D.** 1 %
+- **B.** 1 %
+- **C.** 80 %
+- **D.** 125 %
 
-**Answer: B. 80 %**
+**Answer: C. 80 %**
 
 Percent = peak flow divided by capacity, times 100. Substitute the stated values: 3.6 ÷ 4.5 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 178: Capacity, hydraulics and spill calculations (hard)
+### 353: Capacity, hydraulics and spill calculations (hard)
 
 A 24-in channel has a flow area of 0.785 × 2.0² ft² and carries 5.0 cfs. What is the velocity?
 
-- **A.** 1.59 ft/s
-- **B.** 3.14 ft/s
-- **C.** 15.70 ft/s
-- **D.** 0.63 ft/s
+- **A.** 0.63 ft/s
+- **B.** 15.70 ft/s
+- **C.** 3.14 ft/s
+- **D.** 1.59 ft/s
 
-**Answer: A. 1.59 ft/s**
+**Answer: D. 1.59 ft/s**
 
 Velocity = flow divided by flow area. Substitute the stated values: 5.0 ÷ (0.785 × 2 × 2) = 1.59 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 179: Capacity, hydraulics and spill calculations (hard)
+### 354: Capacity, hydraulics and spill calculations (hard)
 
 A 24-in sewer (2.0 ft diameter) flows full at 2.5 ft/s. Use area = 0.785 × D² and 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 1,570 gpm
-- **B.** 5 gpm
-- **C.** 7,850 gpm
-- **D.** 3,523 gpm
+- **A.** 3,523 gpm
+- **B.** 1,570 gpm
+- **C.** 5 gpm
+- **D.** 7,850 gpm
 
-**Answer: D. 3,523 gpm**
+**Answer: A. 3,523 gpm**
 
 Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 2 × 2 × 2.5 × 448.8 = 3,523 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 180: Capacity, hydraulics and spill calculations (medium)
+### 355: Capacity, hydraulics and spill calculations (medium)
 
 A channel has a flow area of 1.2 ft² and a velocity of 3.0 ft/s. What is the flow in cfs?
 
-- **A.** 4.2 cfs
-- **B.** 0.4 cfs
-- **C.** 3.6 cfs
-- **D.** 1.2 cfs
+- **A.** 1.2 cfs
+- **B.** 3.6 cfs
+- **C.** 4.2 cfs
+- **D.** 0.4 cfs
 
-**Answer: C. 3.6 cfs**
+**Answer: B. 3.6 cfs**
 
 Flow = area times velocity. Substitute the stated values: 1.2 × 3.0 = 3.6 cfs. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 181: Capacity, hydraulics and spill calculations (hard)
+### 356: Capacity, hydraulics and spill calculations (hard)
 
 An overflow runs at 40 gpm for 120 minutes, and 400 gallons are recovered. What volume is counted as reaching the environment?
 
-- **A.** 400 gal
-- **B.** 4,400 gal
-- **C.** 4,800 gal
-- **D.** 5,200 gal
+- **A.** 4,800 gal
+- **B.** 5,200 gal
+- **C.** 4,400 gal
+- **D.** 400 gal
 
-**Answer: B. 4,400 gal**
+**Answer: C. 4,400 gal**
 
 Net volume = rate times time, minus the recovered amount. Substitute the stated values: 40 × 120-400 = 4,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 182: Capacity, hydraulics and spill calculations (hard)
+### 357: Capacity, hydraulics and spill calculations (hard)
 
 A spill pools in a rectangle 40 ft by 20 ft at an average depth of 0.4 ft. Use 1 ft³ = 7.48 gal. What is the estimated spill volume?
 
 - **A.** 2,394 gal
 - **B.** 320 gal
-- **C.** 5,984 gal
-- **D.** 107 gal
+- **C.** 107 gal
+- **D.** 5,984 gal
 
 **Answer: A. 2,394 gal**
 
 Volume = length times width times depth times 7.48. Substitute the stated values: 40 × 20 × 0.4 × 7.48 = 2,394 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 183: Capacity, hydraulics and spill calculations (medium)
+### 358: Capacity, hydraulics and spill calculations (medium)
 
 A basin carries 120,000 gpd dry and 450,000 gpd in a storm. How much of the wet-weather flow is I/I?
 
 - **A.** 330 gpd
-- **B.** 570,000 gpd
+- **B.** 165,000 gpd
 - **C.** 330,000 gpd
-- **D.** 165,000 gpd
+- **D.** 570,000 gpd
 
 **Answer: C. 330,000 gpd**
 
 I/I = wet-weather flow minus dry-weather flow. Substitute the stated values: 450000-120000 = 330,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 184: Capacity, hydraulics and spill calculations (hard)
+### 359: Capacity, hydraulics and spill calculations (hard)
 
 With pumps off, a 10-ft diameter wet well rises 1.5 ft in 10 minutes. Use volume = 0.785 × D² × H and 1 ft³ = 7.48 gal. What is the inflow in gpm?
 
 - **A.** 881 gpm
-- **B.** 44 gpm
-- **C.** 9 gpm
+- **B.** 9 gpm
+- **C.** 44 gpm
 - **D.** 88 gpm
 
 **Answer: D. 88 gpm**
 
 Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 10 × 10 × 1.5 × 7.48 ÷ 10 = 88 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 185: Capacity, hydraulics and spill calculations (medium)
+### 360: Capacity, hydraulics and spill calculations (medium)
 
 A round manhole 6 ft in diameter holds 20 ft of water. Use volume = 0.785 × D² × depth and 1 ft³ = 7.48 gal. How many gallons?
 
 - **A.** 565 gal
-- **B.** 31,640 gal
+- **B.** 4,228 gal
 - **C.** 849 gal
-- **D.** 4,228 gal
+- **D.** 31,640 gal
 
-**Answer: D. 4,228 gal**
+**Answer: B. 4,228 gal**
 
 Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 6 × 6 × 20 × 7.48 = 4,228 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 186: Capacity, hydraulics and spill calculations (hard)
+### 361: Capacity, hydraulics and spill calculations (hard)
 
 A 12-in force main (1.0 ft diameter) runs 5,000 ft. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons when full?
 
-- **A.** 29,359 gal
-- **B.** 5,869 gal
-- **C.** 3,925 gal
-- **D.** 219,714 gal
+- **A.** 5,869 gal
+- **B.** 3,925 gal
+- **C.** 219,714 gal
+- **D.** 29,359 gal
 
-**Answer: A. 29,359 gal**
+**Answer: D. 29,359 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1 × 1 × 5000 × 7.48 = 29,359 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 187: Capacity, hydraulics and spill calculations (medium)
+### 362: Capacity, hydraulics and spill calculations (medium)
 
 Flow moves through 6,000 ft of sewer at 2.5 ft/s. How many minutes does it take to travel that distance?
 
 - **A.** 1 min
-- **B.** 2,400 min
+- **B.** 150 min
 - **C.** 40 min
-- **D.** 150 min
+- **D.** 2,400 min
 
 **Answer: C. 40 min**
 
 Minutes = length divided by velocity, divided by 60. Substitute the stated values: 6000 ÷ 2.5 ÷ 60 = 40 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 188: Capacity, hydraulics and spill calculations (medium)
+### 363: Capacity, hydraulics and spill calculations (medium)
 
 A basin averages 720,000 gallons per day. Use 1,440 min/day. What is the average flow in gpm?
 
-- **A.** 1,000 gpm
+- **A.** 30,000 gpm
 - **B.** 500 gpm
 - **C.** 50 gpm
-- **D.** 30,000 gpm
+- **D.** 1,000 gpm
 
 **Answer: B. 500 gpm**
 
 gpm = gallons per day divided by 1,440. Substitute the stated values: 720000 ÷ 1440 = 500 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 189: Capacity, hydraulics and spill calculations (medium)
+### 364: Capacity, hydraulics and spill calculations (medium)
 
 A gravity main drops 6.0 ft over a 1,500-ft run. What is the slope as a percent?
 
-- **A.** 0.04 %
-- **B.** 0.40 %
-- **C.** 4.00 %
-- **D.** 0.25 %
+- **A.** 0.40 %
+- **B.** 4.00 %
+- **C.** 0.25 %
+- **D.** 0.04 %
 
-**Answer: B. 0.40 %**
+**Answer: A. 0.40 %**
 
 Slope percent = fall divided by length, times 100. Substitute the stated values: 6.0 ÷ 1500 × 100 = 0.40 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 190: Capacity, hydraulics and spill calculations (easy)
+### 365: Capacity, hydraulics and spill calculations (easy)
 
 Upstream invert is 105.60 ft and downstream invert is 102.30 ft. What is the drop between them?
 
-- **A.** 207.90 ft
-- **B.** 6.60 ft
-- **C.** 1.65 ft
-- **D.** 3.30 ft
+- **A.** 3.30 ft
+- **B.** 1.65 ft
+- **C.** 207.90 ft
+- **D.** 6.60 ft
 
-**Answer: D. 3.30 ft**
+**Answer: A. 3.30 ft**
 
 Drop = upstream invert minus downstream invert. Substitute the stated values: 105.60-102.30 = 3.30 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 191: Capacity, hydraulics and spill calculations (medium)
+### 366: Capacity, hydraulics and spill calculations (medium)
 
 A flow is 900 gpm. Use 1 MGD = 694.4 gpm. What is the flow in MGD?
 
-- **A.** 1.296 MGD
-- **B.** 0.772 MGD
+- **A.** 0.772 MGD
+- **B.** 12.960 MGD
 - **C.** 625,000.000 MGD
-- **D.** 12.960 MGD
+- **D.** 1.296 MGD
 
-**Answer: A. 1.296 MGD**
+**Answer: D. 1.296 MGD**
 
 MGD = gpm divided by 694.4. Substitute the stated values: 900 ÷ 694.4 = 1.296 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 192: Capacity, hydraulics and spill calculations (medium)
+### 367: Capacity, hydraulics and spill calculations (medium)
 
 A flow is reported as 2.5 MGD. Use 1 MGD = 694.4 gpm. What is the flow in gpm?
 
 - **A.** 1,739 gpm
-- **B.** 174 gpm
-- **C.** 1,736 gpm
+- **B.** 1,736 gpm
+- **C.** 174 gpm
 - **D.** 278 gpm
 
-**Answer: C. 1,736 gpm**
+**Answer: B. 1,736 gpm**
 
 gpm = MGD times 694.4. Substitute the stated values: 2.5 × 694.4 = 1,736 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 193: Capacity, hydraulics and spill calculations (medium)
+### 368: Capacity, hydraulics and spill calculations (medium)
 
 A channel carries 5.0 cfs. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 11 gpm
+- **A.** 89 gpm
 - **B.** 22,440 gpm
-- **C.** 89 gpm
-- **D.** 2,244 gpm
+- **C.** 2,244 gpm
+- **D.** 11 gpm
 
-**Answer: D. 2,244 gpm**
+**Answer: C. 2,244 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 5.0 × 448.8 = 2,244 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 194: Capacity, hydraulics and spill calculations (medium)
+### 369: Capacity, hydraulics and spill calculations (medium)
 
 A pump moves 3,000 gpm. Use 1 cfs = 448.8 gpm. What is the flow in cfs?
 
 - **A.** 6.68 cfs
-- **B.** 0.67 cfs
+- **B.** 1,346,400.00 cfs
 - **C.** 598.00 cfs
-- **D.** 1,346,400.00 cfs
+- **D.** 0.67 cfs
 
 **Answer: A. 6.68 cfs**
 
 cfs = gpm divided by 448.8. Substitute the stated values: 3000 ÷ 448.8 = 6.68 cfs. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 195: Capacity, hydraulics and spill calculations (hard)
+### 370: Capacity, hydraulics and spill calculations (hard)
 
 A sulfide-control dose of 8 mg/L is applied to 2.0 MGD. Use lb = MGD × 8.34 × mg/L. What is the dose in lb per day?
 
 - **A.** 16.7 lb/day
-- **B.** 1,067.5 lb/day
-- **C.** 133.4 lb/day
+- **B.** 133.4 lb/day
+- **C.** 1,067.5 lb/day
 - **D.** 16.0 lb/day
 
-**Answer: C. 133.4 lb/day**
+**Answer: B. 133.4 lb/day**
 
 Pounds per day = MGD times 8.34 times the dose in mg/L. Substitute the stated values: 2.0 × 8.34 × 8 = 133.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 196: Capacity, hydraulics and spill calculations (hard)
+### 371: Capacity, hydraulics and spill calculations (hard)
 
 A column of water stands 60 ft high. Use 1 ft of head = 0.433 psi. What pressure is at the bottom?
 
-- **A.** 2.60 psi
-- **B.** 25.98 psi
+- **A.** 138.57 psi
+- **B.** 2.60 psi
 - **C.** 30.00 psi
-- **D.** 138.57 psi
+- **D.** 25.98 psi
 
-**Answer: B. 25.98 psi**
+**Answer: D. 25.98 psi**
 
 Pressure = head in feet times 0.433. Substitute the stated values: 60 × 0.433 = 25.98 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 197: Capacity, hydraulics and spill calculations (hard)
+### 372: Capacity, hydraulics and spill calculations (hard)
 
 A gauge reads 45 psi at a low point. Use 1 ft of head = 0.433 psi. What head in feet does that represent?
 
-- **A.** 19.5 ft
-- **B.** 0.1 ft
-- **C.** 10.4 ft
-- **D.** 103.9 ft
+- **A.** 0.1 ft
+- **B.** 19.5 ft
+- **C.** 103.9 ft
+- **D.** 10.4 ft
 
-**Answer: D. 103.9 ft**
+**Answer: C. 103.9 ft**
 
 Head = pressure divided by 0.433. Substitute the stated values: 45 ÷ 0.433 = 103.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 198: Capacity, hydraulics and spill calculations (medium)
+### 373: Capacity, hydraulics and spill calculations (medium)
 
 A wet well holds 3,000 gallons of usable storage and is emptied at 75 gpm. How many minutes to empty it?
 
-- **A.** 225,000 min
-- **B.** 8 min
-- **C.** 40 min
-- **D.** 20 min
+- **A.** 8 min
+- **B.** 40 min
+- **C.** 20 min
+- **D.** 225,000 min
 
-**Answer: C. 40 min**
+**Answer: B. 40 min**
 
 Minutes = volume divided by pumping rate. Substitute the stated values: 3000 ÷ 75 = 40 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 199: Capacity, hydraulics and spill calculations (hard)
+### 374: Capacity, hydraulics and spill calculations (hard)
 
 A 10-in sewer (0.833 ft diameter) is 600 ft long. Use volume = 0.785 × D² × length and 1 ft³ = 7.48 gal. How many gallons when full?
 
-- **A.** 2,445 gal
-- **B.** 18,283 gal
-- **C.** 327 gal
-- **D.** 764 gal
+- **A.** 18,283 gal
+- **B.** 764 gal
+- **C.** 2,445 gal
+- **D.** 327 gal
 
-**Answer: A. 2,445 gal**
+**Answer: C. 2,445 gal**
 
 Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.833 × 0.833 × 600 × 7.48 = 2,445 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 200: Capacity, hydraulics and spill calculations (medium)
+### 375: Capacity, hydraulics and spill calculations (medium)
 
 Current average flow is 1.5 MGD and the design capacity is 2.5 MGD. What percent of design capacity is in use?
 
-- **A.** 1 %
-- **B.** 60 %
-- **C.** 40 %
-- **D.** 167 %
+- **A.** 60 %
+- **B.** 40 %
+- **C.** 167 %
+- **D.** 1 %
 
-**Answer: B. 60 %**
+**Answer: A. 60 %**
 
 Percent = current flow divided by design, times 100. Substitute the stated values: 1.5 ÷ 2.5 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 201: Capacity, hydraulics and spill calculations (medium)
+### 376: Capacity, hydraulics and spill calculations (medium)
 
 A wet well has 2,400 gallons of usable storage and a net drawdown rate of 200 gpm. How many minutes to draw it down?
 
 - **A.** 4 min
 - **B.** 480,000 min
-- **C.** 12 min
-- **D.** 6 min
+- **C.** 6 min
+- **D.** 12 min
 
-**Answer: C. 12 min**
+**Answer: D. 12 min**
 
 Minutes = usable volume divided by net drawdown rate. Substitute the stated values: 2400 ÷ 200 = 12 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 202: Capacity, hydraulics and spill calculations (medium)
+### 377: Capacity, hydraulics and spill calculations (medium)
 
 A lift station pumps a steady 350 gpm. Use 1,440 min/day. How many gallons does it move in a day?
 
-- **A.** 5,040 gpd
-- **B.** 504,000 gpd
-- **C.** 2,100 gpd
-- **D.** 21,000 gpd
+- **A.** 21,000 gpd
+- **B.** 5,040 gpd
+- **C.** 504,000 gpd
+- **D.** 2,100 gpd
 
-**Answer: B. 504,000 gpd**
+**Answer: C. 504,000 gpd**
 
 Gallons per day = gpm times 1,440. Substitute the stated values: 350 × 1440 = 504,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 203: Capacity, hydraulics and spill calculations (hard)
+### 378: Capacity, hydraulics and spill calculations (hard)
 
 A basin's peak flow is 3.0 MGD and its average flow is 1.2 MGD. What is the peaking factor?
 
@@ -2643,103 +4918,103 @@ A basin's peak flow is 3.0 MGD and its average flow is 1.2 MGD. What is the peak
 
 Peaking factor = peak flow divided by average flow. Substitute the stated values: 3.0 ÷ 1.2 = 2.50 factor. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 204: Capacity, hydraulics and spill calculations (medium)
+### 379: Capacity, hydraulics and spill calculations (medium)
 
 A main's flow rose from 400 gpm to 520 gpm. What is the percent increase?
 
-- **A.** 30 %
-- **B.** 23 %
+- **A.** 460 %
+- **B.** 30 %
 - **C.** 130 %
-- **D.** 460 %
+- **D.** 23 %
 
-**Answer: A. 30 %**
+**Answer: B. 30 %**
 
 Percent increase = change divided by original, times 100. Substitute the stated values: (520-400) ÷ 400 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 205: Capacity, hydraulics and spill calculations (medium)
+### 380: Capacity, hydraulics and spill calculations (medium)
 
 Stored flow is needed for an inflow of 150 gpm held for 30 minutes during a bypass. How many gallons must be stored?
 
 - **A.** 4,500 gal
-- **B.** 180 gal
-- **C.** 750 gal
-- **D.** 5 gal
+- **B.** 750 gal
+- **C.** 5 gal
+- **D.** 180 gal
 
 **Answer: A. 4,500 gal**
 
 Gallons = inflow rate times the holding time. Substitute the stated values: 150 × 30 = 4,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 206: Budget, cost and resource calculations (easy)
+### 381: Budget, cost and resource calculations (easy)
 
 A budget has three lines of $45,000, $28,000, and $17,000. What is the total budget?
 
-- **A.** 45,000 dollars
-- **B.** 900,000 dollars
-- **C.** 90,000 dollars
-- **D.** 30,000 dollars
+- **A.** 30,000 dollars
+- **B.** 90,000 dollars
+- **C.** 900,000 dollars
+- **D.** 45,000 dollars
 
-**Answer: C. 90,000 dollars**
+**Answer: B. 90,000 dollars**
 
 Total = the sum of the three line amounts. Substitute the stated values: 45000+28000+17000 = 90,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 207: Budget, cost and resource calculations (easy)
+### 382: Budget, cost and resource calculations (easy)
 
 A program has a $250,000 budget and has spent $187,600. How much remains?
 
 - **A.** 437,600 dollars
-- **B.** 62,400 dollars
-- **C.** 31,200 dollars
+- **B.** 31,200 dollars
+- **C.** 62,400 dollars
 - **D.** 62,000 dollars
 
-**Answer: B. 62,400 dollars**
+**Answer: C. 62,400 dollars**
 
 Remaining = total budget minus amount spent. Substitute the stated values: 250000-187600 = 62,400 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 208: Budget, cost and resource calculations (medium)
+### 383: Budget, cost and resource calculations (medium)
 
 A program has spent $187,600 of a $250,000 budget. What percent has been spent?
 
 - **A.** 25.0 %
-- **B.** 133.3 %
-- **C.** 1.3 %
+- **B.** 1.3 %
+- **C.** 133.3 %
 - **D.** 75.0 %
 
 **Answer: D. 75.0 %**
 
 Percent = spent divided by budget, times 100. Substitute the stated values: 187600 ÷ 250000 × 100 = 75.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 209: Budget, cost and resource calculations (medium)
+### 384: Budget, cost and resource calculations (medium)
 
 A crew of 6 works 8 hours each at a loaded rate of $48 per hour per person. What is the labor cost?
 
 - **A.** 2,304 dollars
-- **B.** 384 dollars
-- **C.** 4,608 dollars
-- **D.** 288 dollars
+- **B.** 288 dollars
+- **C.** 384 dollars
+- **D.** 4,608 dollars
 
 **Answer: A. 2,304 dollars**
 
 Cost = workers times hours times rate. Substitute the stated values: 6 × 8 × 48 = 2,304 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 210: Budget, cost and resource calculations (medium)
+### 385: Budget, cost and resource calculations (medium)
 
 A rehabilitation uses 500 ft of pipe priced at $16.20 per foot. What is the material cost?
 
-- **A.** 30.86 dollars
+- **A.** 4,050.00 dollars
 - **B.** 8,100.00 dollars
-- **C.** 4,050.00 dollars
-- **D.** 516.20 dollars
+- **C.** 516.20 dollars
+- **D.** 30.86 dollars
 
 **Answer: B. 8,100.00 dollars**
 
 Cost = feet of pipe times price per foot. Substitute the stated values: 500 × 16.20 = 8,100.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 211: Budget, cost and resource calculations (medium)
+### 386: Budget, cost and resource calculations (medium)
 
 A piece of equipment costs $120,000 and lasts 12 years. What is its annualized cost?
 
-- **A.** 1,440,000 dollars/yr
-- **B.** 132 dollars/yr
+- **A.** 132 dollars/yr
+- **B.** 1,440,000 dollars/yr
 - **C.** 10,000 dollars/yr
 - **D.** 5,000 dollars/yr
 
@@ -2747,59 +5022,59 @@ A piece of equipment costs $120,000 and lasts 12 years. What is its annualized c
 
 Annualized cost = purchase price divided by service life. Substitute the stated values: 120000 ÷ 12 = 10,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 212: Budget, cost and resource calculations (easy)
+### 387: Budget, cost and resource calculations (easy)
 
 A combination truck weighs 22,000 lb empty and carries a 13,500 lb load. What is the gross vehicle weight?
 
-- **A.** 35,000 lb
-- **B.** 297,000 lb
-- **C.** 8,500 lb
-- **D.** 35,500 lb
+- **A.** 35,500 lb
+- **B.** 35,000 lb
+- **C.** 297,000 lb
+- **D.** 8,500 lb
 
-**Answer: D. 35,500 lb**
+**Answer: A. 35,500 lb**
 
 Gross weight = empty weight plus the load. Substitute the stated values: 22000+13500 = 35,500 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 213: Budget, cost and resource calculations (medium)
+### 388: Budget, cost and resource calculations (medium)
 
 A truck has a GVWR of 40,000 lb and grosses 35,500 lb. How much payload capacity remains?
 
-- **A.** 4,500 lb
-- **B.** 450 lb
-- **C.** 6,750 lb
-- **D.** 75,500 lb
+- **A.** 450 lb
+- **B.** 6,750 lb
+- **C.** 75,500 lb
+- **D.** 4,500 lb
 
-**Answer: A. 4,500 lb**
+**Answer: D. 4,500 lb**
 
 Remaining payload = GVWR minus current gross weight. Substitute the stated values: 40000-35500 = 4,500 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 214: Budget, cost and resource calculations (easy)
+### 389: Budget, cost and resource calculations (easy)
 
 A piece of equipment runs 7 hours per day for 6 days. How many equipment-hours are logged?
 
-- **A.** 1 equipment-hours
+- **A.** 420 equipment-hours
 - **B.** 42 equipment-hours
-- **C.** 420 equipment-hours
-- **D.** 13 equipment-hours
+- **C.** 13 equipment-hours
+- **D.** 1 equipment-hours
 
 **Answer: B. 42 equipment-hours**
 
 Equipment-hours = hours per day times number of days. Substitute the stated values: 7 × 6 = 42 equipment-hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 215: Budget, cost and resource calculations (easy)
+### 390: Budget, cost and resource calculations (easy)
 
 A crew of 5 is scheduled for a 40-hour week. How many crew labor-hours does that represent?
 
-- **A.** 45 labor-hours
-- **B.** 2,000 labor-hours
+- **A.** 2,000 labor-hours
+- **B.** 8 labor-hours
 - **C.** 200 labor-hours
-- **D.** 8 labor-hours
+- **D.** 45 labor-hours
 
 **Answer: C. 200 labor-hours**
 
 Labor-hours = number of workers times scheduled hours. Substitute the stated values: 5 × 40 = 200 labor-hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 216: Budget, cost and resource calculations (medium)
+### 391: Budget, cost and resource calculations (medium)
 
 A crew cleans 7,200 ft of sewer in 12 hours. What is the cleaning rate in feet per hour?
 
@@ -2812,444 +5087,1419 @@ A crew cleans 7,200 ft of sewer in 12 hours. What is the cleaning rate in feet p
 
 Rate = feet cleaned divided by hours worked. Substitute the stated values: 7200 ÷ 12 = 600 ft/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 217: Budget, cost and resource calculations (easy)
+### 392: Budget, cost and resource calculations (easy)
 
 A preventive-maintenance program completed 46 of 50 scheduled tasks. What percent is complete?
 
-- **A.** 54 %
+- **A.** 92 %
 - **B.** 109 %
-- **C.** 1 %
-- **D.** 92 %
+- **C.** 54 %
+- **D.** 1 %
 
-**Answer: D. 92 %**
+**Answer: A. 92 %**
 
 Percent = tasks done divided by scheduled, times 100. Substitute the stated values: 46 ÷ 50 × 100 = 92 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 218: Budget, cost and resource calculations (medium)
+### 393: Budget, cost and resource calculations (medium)
 
 A $45,000 repair covers 3,000 ft of pipe. What is the cost per foot?
 
 - **A.** 15.00 dollars/ft
-- **B.** 7.50 dollars/ft
-- **C.** 135,000,000.00 dollars/ft
+- **B.** 135,000,000.00 dollars/ft
+- **C.** 7.50 dollars/ft
 - **D.** 200.00 dollars/ft
 
 **Answer: A. 15.00 dollars/ft**
 
 Cost per foot = total cost divided by feet of pipe. Substitute the stated values: 45000 ÷ 3000 = 15.00 dollars/ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 219: Budget, cost and resource calculations (medium)
+### 394: Budget, cost and resource calculations (medium)
 
 A stockroom starts with 1,000 parts and uses 35 per week for 12 weeks. How many remain?
 
-- **A.** 420 parts
+- **A.** 1,420 parts
 - **B.** 580 parts
 - **C.** 290 parts
-- **D.** 1,420 parts
+- **D.** 420 parts
 
 **Answer: B. 580 parts**
 
 Remaining = starting count minus weekly use times weeks. Substitute the stated values: 1000-35 × 12 = 580 parts. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 220: Budget, cost and resource calculations (medium)
+### 395: Budget, cost and resource calculations (medium)
 
 A truck odometer reads 85,320 mi at the start and 85,470 mi at the end. At 7 mi per gallon, how many gallons were used?
 
-- **A.** 10.71 gal
-- **B.** 0.05 gal
+- **A.** 0.05 gal
+- **B.** 1,050.00 gal
 - **C.** 21.43 gal
-- **D.** 1,050.00 gal
+- **D.** 10.71 gal
 
 **Answer: C. 21.43 gal**
 
 Gallons = miles driven divided by miles per gallon. Substitute the stated values: (85470-85320) ÷ 7 = 21.43 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 221: Budget, cost and resource calculations (medium)
+### 396: Budget, cost and resource calculations (medium)
 
 A crew logs 320 overtime hours in a year at $72 per hour. What is the total overtime cost?
 
-- **A.** 23,040 dollars
-- **B.** 11,520 dollars
-- **C.** 392 dollars
-- **D.** 4 dollars
+- **A.** 4 dollars
+- **B.** 392 dollars
+- **C.** 11,520 dollars
+- **D.** 23,040 dollars
 
-**Answer: A. 23,040 dollars**
+**Answer: D. 23,040 dollars**
 
 Cost = overtime hours times the hourly rate. Substitute the stated values: 320 × 72 = 23,040 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 222: Budget, cost and resource calculations (hard)
+### 397: Budget, cost and resource calculations (hard)
 
 A crew logs 1,500 productive hours out of 1,800 paid hours. What is the utilization percent?
 
-- **A.** 8.3 %
+- **A.** 120.0 %
 - **B.** 1.2 %
-- **C.** 120.0 %
+- **C.** 8.3 %
 - **D.** 83.3 %
 
 **Answer: D. 83.3 %**
 
 Utilization = productive hours divided by paid hours, times 100. Substitute the stated values: 1500 ÷ 1800 × 100 = 83.3 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 223: Budget, cost and resource calculations (medium)
+### 398: Budget, cost and resource calculations (medium)
 
 A $96,000 rehabilitation program covers 48 segments. What is the average cost per segment?
 
-- **A.** 1,000 dollars
+- **A.** 2,000 dollars
 - **B.** 144 dollars
-- **C.** 2,000 dollars
-- **D.** 4,608,000 dollars
+- **C.** 4,608,000 dollars
+- **D.** 1,000 dollars
 
-**Answer: C. 2,000 dollars**
+**Answer: A. 2,000 dollars**
 
 Cost per segment = total cost divided by segments. Substitute the stated values: 96000 ÷ 48 = 2,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 224: Budget, cost and resource calculations (hard)
+### 399: Budget, cost and resource calculations (hard)
 
 A line item was budgeted at $120,000 and $132,000 was spent. By what percent is it over budget?
 
-- **A.** 9 %
-- **B.** 10 %
-- **C.** 110 %
-- **D.** 12 %
+- **A.** 12 %
+- **B.** 9 %
+- **C.** 10 %
+- **D.** 110 %
 
-**Answer: B. 10 %**
+**Answer: C. 10 %**
 
 Percent over = overage divided by budget, times 100. Substitute the stated values: (132000-120000) ÷ 120000 × 100 = 10 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 225: Budget, cost and resource calculations (medium)
+### 400: Budget, cost and resource calculations (medium)
 
 Reducing overtime by 400 hours at $72 per hour saves how much per year?
 
-- **A.** 28,800 dollars
-- **B.** 14,400 dollars
-- **C.** 472 dollars
+- **A.** 472 dollars
+- **B.** 28,800 dollars
+- **C.** 14,400 dollars
 - **D.** 6 dollars
 
-**Answer: A. 28,800 dollars**
+**Answer: B. 28,800 dollars**
 
 Savings = hours reduced times the hourly rate. Substitute the stated values: 400 × 72 = 28,800 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 226: Budget, cost and resource calculations (medium)
+### 401: Budget, cost and resource calculations (medium)
 
 Four project response times are 3, 5, 4, and 8 days. What is the average response time?
 
 - **A.** 1.3 days
-- **B.** 4.0 days
-- **C.** 5.0 days
-- **D.** 20.0 days
+- **B.** 5.0 days
+- **C.** 20.0 days
+- **D.** 4.0 days
 
-**Answer: C. 5.0 days**
+**Answer: B. 5.0 days**
 
 Average = sum of the times divided by four. Substitute the stated values: (3+5+4+8) ÷ 4 = 5.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 227: Budget, cost and resource calculations (easy)
+### 402: Budget, cost and resource calculations (easy)
 
 A job needs 3 adjustment rings for each of 8 manholes. How many rings are needed?
 
-- **A.** 5 rings
-- **B.** 11 rings
-- **C.** 2 rings
-- **D.** 24 rings
+- **A.** 11 rings
+- **B.** 2 rings
+- **C.** 24 rings
+- **D.** 5 rings
 
-**Answer: D. 24 rings**
+**Answer: C. 24 rings**
 
 Rings = rings per manhole times the number of manholes. Substitute the stated values: 8 × 3 = 24 rings. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 228: Budget, cost and resource calculations (medium)
+### 403: Budget, cost and resource calculations (medium)
 
 A budget grew from $90,000 to $108,000. What is the percent increase?
 
-- **A.** 120 %
-- **B.** 20 %
+- **A.** 20 %
+- **B.** 120 %
 - **C.** 17 %
 - **D.** 83 %
 
-**Answer: B. 20 %**
+**Answer: A. 20 %**
 
 Percent increase = change divided by original, times 100. Substitute the stated values: (108000-90000) ÷ 90000 × 100 = 20 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 229: Budget, cost and resource calculations (medium)
+### 404: Budget, cost and resource calculations (medium)
 
 Three crews each work 8 hours a day for 5 days on a project. How many labor-hours is that?
 
-- **A.** 120 labor-hours
+- **A.** 1,200 labor-hours
 - **B.** 16 labor-hours
-- **C.** 1,200 labor-hours
-- **D.** 13 labor-hours
+- **C.** 13 labor-hours
+- **D.** 120 labor-hours
 
-**Answer: A. 120 labor-hours**
+**Answer: D. 120 labor-hours**
 
 Labor-hours = crews times hours per day times days. Substitute the stated values: 3 × 8 × 5 = 120 labor-hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 230: Budget, cost and resource calculations (medium)
+### 405: Budget, cost and resource calculations (medium)
 
 A project base cost is $80,000 with a 10 percent contingency added. What is the total with contingency?
 
-- **A.** 72,000 dollars
-- **B.** 8,000 dollars
-- **C.** 80,010 dollars
-- **D.** 88,000 dollars
+- **A.** 8,000 dollars
+- **B.** 80,010 dollars
+- **C.** 88,000 dollars
+- **D.** 72,000 dollars
 
-**Answer: D. 88,000 dollars**
+**Answer: C. 88,000 dollars**
 
 Total = base cost times one plus the contingency fraction. Substitute the stated values: 80000 × 1.10 = 88,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 231: Budget, cost and resource calculations (medium)
+### 406: Budget, cost and resource calculations (medium)
 
 A base wage is $38 per hour with a 1.4 burden multiplier. What is the loaded hourly rate?
 
-- **A.** 106.40 dollars/hr
-- **B.** 27.14 dollars/hr
-- **C.** 53.20 dollars/hr
-- **D.** 39.40 dollars/hr
+- **A.** 39.40 dollars/hr
+- **B.** 106.40 dollars/hr
+- **C.** 27.14 dollars/hr
+- **D.** 53.20 dollars/hr
 
-**Answer: C. 53.20 dollars/hr**
+**Answer: D. 53.20 dollars/hr**
 
 Loaded rate = base wage times the burden multiplier. Substitute the stated values: 38 × 1.4 = 53.20 dollars/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 232: Budget, cost and resource calculations (medium)
+### 407: Budget, cost and resource calculations (medium)
 
 A fleet replacement reserve of $600,000 is set aside over 15 years. What is the annual set-aside?
 
-- **A.** 9,000,000 dollars/yr
+- **A.** 585 dollars/yr
 - **B.** 40,000 dollars/yr
-- **C.** 585 dollars/yr
-- **D.** 20,000 dollars/yr
+- **C.** 20,000 dollars/yr
+- **D.** 9,000,000 dollars/yr
 
 **Answer: B. 40,000 dollars/yr**
 
 Annual set-aside = reserve divided by the number of years. Substitute the stated values: 600000 ÷ 15 = 40,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 233: Budget, cost and resource calculations (medium)
+### 408: Budget, cost and resource calculations (medium)
 
 One line item is $36,000 within a $240,000 budget. What percent of the budget is that item?
 
-- **A.** 7 %
+- **A.** 15 %
 - **B.** 667 %
-- **C.** 15 %
-- **D.** 85 %
+- **C.** 85 %
+- **D.** 7 %
 
-**Answer: C. 15 %**
+**Answer: A. 15 %**
 
 Percent = item divided by budget, times 100. Substitute the stated values: 36000 ÷ 240000 × 100 = 15 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 234: Budget, cost and resource calculations (easy)
+### 409: Budget, cost and resource calculations (easy)
 
 A job needs 2,400 ft of pipe supplied in 20-ft sections. How many sections are required?
 
 - **A.** 48,000 sections
-- **B.** 60 sections
-- **C.** 8 sections
-- **D.** 120 sections
+- **B.** 120 sections
+- **C.** 60 sections
+- **D.** 8 sections
 
-**Answer: D. 120 sections**
+**Answer: B. 120 sections**
 
 Sections = total length divided by section length. Substitute the stated values: 2400 ÷ 20 = 120 sections. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 235: Budget, cost and resource calculations (medium)
+### 410: Budget, cost and resource calculations (medium)
 
 Reducing pumping energy by 50,000 kWh at $0.12 per kWh saves how much per year?
 
 - **A.** 416,667 dollars
-- **B.** 6,000 dollars
-- **C.** 3,000 dollars
+- **B.** 3,000 dollars
+- **C.** 6,000 dollars
 - **D.** 50,012 dollars
 
-**Answer: B. 6,000 dollars**
+**Answer: C. 6,000 dollars**
 
 Savings = energy reduced times the cost per kWh. Substitute the stated values: 50000 × 0.12 = 6,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 236: Budget, cost and resource calculations (medium)
+### 411: Budget, cost and resource calculations (medium)
 
 A customer-service line handles 240 calls at a program cost of $18,000. What is the cost per call?
 
-- **A.** 75.00 dollars
-- **B.** 37.50 dollars
-- **C.** 4,320,000.00 dollars
-- **D.** 13.33 dollars
+- **A.** 4,320,000.00 dollars
+- **B.** 13.33 dollars
+- **C.** 37.50 dollars
+- **D.** 75.00 dollars
 
-**Answer: A. 75.00 dollars**
+**Answer: D. 75.00 dollars**
 
 Cost per call = program cost divided by calls. Substitute the stated values: 18000 ÷ 240 = 75.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 237: Budget, cost and resource calculations (easy)
+### 412: Budget, cost and resource calculations (easy)
 
 An annual budget of $240,000 is spread evenly over 12 months. What is the monthly budget?
 
-- **A.** 10,000 dollars
-- **B.** 20,000 dollars
-- **C.** 2,880,000 dollars
-- **D.** 20,012 dollars
+- **A.** 20,000 dollars
+- **B.** 2,880,000 dollars
+- **C.** 20,012 dollars
+- **D.** 10,000 dollars
 
-**Answer: B. 20,000 dollars**
+**Answer: A. 20,000 dollars**
 
 Monthly budget = annual budget divided by twelve. Substitute the stated values: 240000 ÷ 12 = 20,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 238: Budget, cost and resource calculations (easy)
+### 413: Budget, cost and resource calculations (easy)
 
 A capital program has completed 7 of 20 planned projects. What percent is complete?
 
-- **A.** 35 %
+- **A.** 286 %
 - **B.** 3 %
-- **C.** 286 %
+- **C.** 35 %
 - **D.** 65 %
 
-**Answer: A. 35 %**
+**Answer: C. 35 %**
 
 Percent = completed divided by planned, times 100. Substitute the stated values: 7 ÷ 20 × 100 = 35 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 239: Budget, cost and resource calculations (medium)
+### 414: Budget, cost and resource calculations (medium)
 
 Avoiding 12 overflows at an estimated $5,000 each avoids how much in cost?
 
-- **A.** 417 dollars
-- **B.** 2 dollars
-- **C.** 60,000 dollars
-- **D.** 30,000 dollars
+- **A.** 2 dollars
+- **B.** 30,000 dollars
+- **C.** 417 dollars
+- **D.** 60,000 dollars
 
-**Answer: C. 60,000 dollars**
+**Answer: D. 60,000 dollars**
 
 Avoided cost = number of overflows times cost each. Substitute the stated values: 12 × 5000 = 60,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 240: Budget, cost and resource calculations (medium)
+### 415: Budget, cost and resource calculations (medium)
 
 A manager compares two bids of $82,000 and $95,000 for the same scope. How much is saved by choosing the lower bid?
 
-- **A.** 177,000 dollars
-- **B.** 6,500 dollars
+- **A.** 13,000 dollars
+- **B.** 177,000 dollars
 - **C.** 1 dollars
-- **D.** 13,000 dollars
+- **D.** 6,500 dollars
 
-**Answer: D. 13,000 dollars**
+**Answer: A. 13,000 dollars**
 
 Savings = higher bid minus the lower bid. Substitute the stated values: 95000-82000 = 13,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 241: Spill volume, gas and ventilation calculations (medium)
+### 416: Spill volume, gas and ventilation calculations (medium)
 
 An overflow runs at 35 gpm for 60 minutes before it is stopped. What is the estimated spill volume?
 
-- **A.** 4,200 gal
+- **A.** 1 gal
 - **B.** 2,100 gal
-- **C.** 95 gal
-- **D.** 1 gal
+- **C.** 4,200 gal
+- **D.** 95 gal
 
 **Answer: B. 2,100 gal**
 
 Volume = flow rate times the time it ran. Substitute the stated values: 35 × 60 = 2,100 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 242: Spill volume, gas and ventilation calculations (hard)
+### 417: Spill volume, gas and ventilation calculations (hard)
 
 A gas is measured at 2.5 percent by volume and its lower explosive limit is 5 percent by volume. What percent of the LEL is that?
 
-- **A.** 2 %
+- **A.** 50 %
 - **B.** 13 %
-- **C.** 50 %
+- **C.** 2 %
 - **D.** 200 %
 
-**Answer: C. 50 %**
+**Answer: A. 50 %**
 
 Percent of LEL = measured percent divided by the LEL, times 100. Substitute the stated values: 2.5 ÷ 5 × 100 = 50 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 243: Spill volume, gas and ventilation calculations (medium)
+### 418: Spill volume, gas and ventilation calculations (medium)
 
 A manhole is 4 ft in diameter and 18 ft deep. Use volume = 0.785 × D² × depth. What is its volume in cubic feet?
 
-- **A.** 2,260.8 ft³
-- **B.** 56.5 ft³
-- **C.** 14.1 ft³
-- **D.** 226.1 ft³
+- **A.** 56.5 ft³
+- **B.** 14.1 ft³
+- **C.** 226.1 ft³
+- **D.** 2,260.8 ft³
 
-**Answer: D. 226.1 ft³**
+**Answer: C. 226.1 ft³**
 
 Volume = 0.785 times diameter squared times depth. Substitute the stated values: 0.785 × 4 × 4 × 18 = 226.1 ft³. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 244: Spill volume, gas and ventilation calculations (hard)
+### 419: Spill volume, gas and ventilation calculations (hard)
 
 A 226-ft³ space is ventilated at 300 cfm for 5 minutes. How many air changes does that provide? Use changes = cfm × minutes ÷ volume.
 
-- **A.** 6.6 changes
-- **B.** 13.3 changes
-- **C.** 0.2 changes
-- **D.** 45.2 changes
+- **A.** 0.2 changes
+- **B.** 45.2 changes
+- **C.** 13.3 changes
+- **D.** 6.6 changes
 
-**Answer: A. 6.6 changes**
+**Answer: D. 6.6 changes**
 
 Air changes = airflow times minutes, divided by the space volume. Substitute the stated values: 300 × 5 ÷ 226 = 6.6 changes. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 245: Spill volume, gas and ventilation calculations (medium)
+### 420: Spill volume, gas and ventilation calculations (medium)
 
 A 240-ft³ space must be cleared at a blower rate of 120 cfm. How many minutes for one air change?
 
 - **A.** 0.5 min
-- **B.** 1.0 min
+- **B.** 2.0 min
 - **C.** 28,800.0 min
-- **D.** 2.0 min
+- **D.** 1.0 min
 
-**Answer: D. 2.0 min**
+**Answer: B. 2.0 min**
 
 Minutes = space volume divided by the blower rate. Substitute the stated values: 240 ÷ 120 = 2.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 246: Spill volume, gas and ventilation calculations (hard)
+### 421: Spill volume, gas and ventilation calculations (hard)
 
 A spill is estimated at 1,800 gallons, and 1,680 gallons are recovered before reaching a channel. How much reaches the environment?
 
-- **A.** 120 gal
-- **B.** 60 gal
+- **A.** 60 gal
+- **B.** 120 gal
 - **C.** 1,740 gal
 - **D.** 3,480 gal
 
-**Answer: A. 120 gal**
+**Answer: B. 120 gal**
 
 Reaching = total spill minus the recovered amount. Substitute the stated values: 1800-1680 = 120 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 247: Spill volume, gas and ventilation calculations (hard)
+### 422: Spill volume, gas and ventilation calculations (hard)
 
 An odor-control dose of 10 mg/L is applied to 1.5 MGD. Use lb = MGD × 8.34 × mg/L. What is the dose in lb per day?
 
-- **A.** 12.5 lb/day
-- **B.** 1,251.0 lb/day
-- **C.** 125.1 lb/day
-- **D.** 15.0 lb/day
+- **A.** 15.0 lb/day
+- **B.** 12.5 lb/day
+- **C.** 1,251.0 lb/day
+- **D.** 125.1 lb/day
 
-**Answer: C. 125.1 lb/day**
+**Answer: D. 125.1 lb/day**
 
 Pounds per day = MGD times 8.34 times the dose in mg/L. Substitute the stated values: 1.5 × 8.34 × 10 = 125.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 248: Spill volume, gas and ventilation calculations (medium)
+### 423: Spill volume, gas and ventilation calculations (medium)
 
 A spill of 3,600 gallons occurred over 120 minutes. What was the average overflow rate?
 
-- **A.** 15 gpm
-- **B.** 30 gpm
-- **C.** 60 gpm
-- **D.** 432,000 gpm
+- **A.** 30 gpm
+- **B.** 60 gpm
+- **C.** 432,000 gpm
+- **D.** 15 gpm
 
-**Answer: B. 30 gpm**
+**Answer: A. 30 gpm**
 
 Rate = spill volume divided by the time it ran. Substitute the stated values: 3600 ÷ 120 = 30 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 249: Spill volume, gas and ventilation calculations (medium)
+### 424: Spill volume, gas and ventilation calculations (medium)
 
 Normal air is 20.9 percent oxygen and a meter reads 19.0 percent in a manhole. What is the drop in oxygen?
 
 - **A.** 3.8 percent
-- **B.** 39.9 percent
-- **C.** 0.9 percent
-- **D.** 1.9 percent
+- **B.** 0.9 percent
+- **C.** 1.9 percent
+- **D.** 39.9 percent
 
-**Answer: D. 1.9 percent**
+**Answer: C. 1.9 percent**
 
 Drop = normal percent minus the measured percent. Substitute the stated values: 20.9-19.0 = 1.9 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 250: Spill volume, gas and ventilation calculations (medium)
+### 425: Spill volume, gas and ventilation calculations (medium)
 
 A confined space of 320 ft³ needs 7 air changes to clear. How many cubic feet of air is that?
 
-- **A.** 2,240 ft³
+- **A.** 2 ft³
 - **B.** 1,120 ft³
 - **C.** 45 ft³
-- **D.** 2 ft³
+- **D.** 2,240 ft³
 
-**Answer: A. 2,240 ft³**
+**Answer: D. 2,240 ft³**
 
 Total air = space volume times the number of air changes. Substitute the stated values: 320 × 7 = 2,240 ft³. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Capacity, hydraulics and spill calculations (medium)
+
+A trunk carries a peak flow of 4.2 MGD against a rated capacity of 6.0 MGD. What percent of capacity is used at peak?
+
+- **A.** 70 %
+- **B.** 700 %
+- **C.** 35 %
+- **D.** 140 %
+
+**Answer: A. 70 %**
+
+Percent = peak flow divided by capacity, times 100. Substitute the stated values: 4.2 ÷ 6.0 × 100 = 70 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 427: Capacity, hydraulics and spill calculations (hard)
+
+A 24-in main (2.0 ft diameter) flows full at 3.0 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 42,277 gpm
+- **B.** 4,228 gpm
+- **C.** 2,114 gpm
+- **D.** 8,455 gpm
+
+**Answer: B. 4,228 gpm**
+
+Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 2.0 × 2.0 × 3.0 × 448.8 = 4,228 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Capacity, hydraulics and spill calculations (medium)
+
+A basin's dry-weather flow is 1.2 MGD and the wet-weather peak is 4.8 MGD. What is the peaking factor?
+
+- **A.** 2.0 ratio
+- **B.** 40.0 ratio
+- **C.** 4.0 ratio
+- **D.** 8.0 ratio
+
+**Answer: C. 4.0 ratio**
+
+Peaking factor = wet-weather peak divided by dry-weather flow. Substitute the stated values: 4.8 ÷ 1.2 = 4.0 ratio. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Capacity, hydraulics and spill calculations (medium)
+
+A flow of 0.90 cfs enters a 24-in mainline (area 3.14 ft squared). What is the velocity?
+
+- **A.** 0.29 ft/s
+- **B.** 0.14 ft/s
+- **C.** 0.57 ft/s
+- **D.** 2.87 ft/s
+
+**Answer: A. 0.29 ft/s**
+
+Velocity = flow divided by area. Substitute the stated values: 0.90 ÷ 3.14 = 0.29 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Capacity, hydraulics and spill calculations (hard)
+
+A model shows 5.5 MGD reaching a trunk rated 5.0 MGD. By what percent does flow exceed capacity?
+
+- **A.** 5 %
+- **B.** 100 %
+- **C.** 10 %
+- **D.** 20 %
+
+**Answer: C. 10 %**
+
+Percent over = (flow minus capacity) divided by capacity, times 100. Substitute the stated values: (5.5-5.0) ÷ 5.0 × 100 = 10 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 431: Capacity, hydraulics and spill calculations (medium)
+
+A spill is estimated at an average 45 gpm for 2 hours before control. What is the estimated volume?
+
+- **A.** 10,800 gal
+- **B.** 5,400 gal
+- **C.** 54,000 gal
+- **D.** 2,700 gal
+
+**Answer: B. 5,400 gal**
+
+Volume = flow rate times the total minutes it ran. Substitute the stated values: 45 × 120 = 5,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 432: Capacity, hydraulics and spill calculations (hard)
+
+A spill pools in a rectangle 40 ft by 25 ft at an average depth of 0.3 ft. Use 1 cubic ft = 7.48 gal. What is the estimated volume?
+
+- **A.** 4,488 gal
+- **B.** 1,122 gal
+- **C.** 22,440 gal
+- **D.** 2,244 gal
+
+**Answer: D. 2,244 gal**
+
+Volume = length times width times depth times 7.48. Substitute the stated values: 40 × 25 × 0.3 × 7.48 = 2,244 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Capacity, hydraulics and spill calculations (hard)
+
+A wet well 10 ft in diameter rises 2.0 ft in 4 minutes with pumps off. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. What is the inflow in gpm?
+
+- **A.** 2,936 gpm
+- **B.** 147 gpm
+- **C.** 294 gpm
+- **D.** 587 gpm
+
+**Answer: C. 294 gpm**
+
+Inflow = volume gained divided by time. Substitute the stated values: 0.785 × 10 × 10 × 2.0 × 7.48 ÷ 4 = 294 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Capacity, hydraulics and spill calculations (medium)
+
+A projected flow is 3.5 MGD and current capacity is 2.8 MGD. How much additional capacity is needed, in MGD?
+
+- **A.** 1.4 MGD
+- **B.** 0.7 MGD
+- **C.** 0.4 MGD
+- **D.** 7.0 MGD
+
+**Answer: B. 0.7 MGD**
+
+Additional capacity = projected flow minus current capacity. Substitute the stated values: 3.5-2.8 = 0.7 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Capacity, hydraulics and spill calculations (medium)
+
+Convert a peak flow of 7.0 cfs to million gallons per day. Use 1 cfs = 0.646 MGD.
+
+- **A.** 9.04 MGD
+- **B.** 45.22 MGD
+- **C.** 2.26 MGD
+- **D.** 4.52 MGD
+
+**Answer: D. 4.52 MGD**
+
+MGD = cfs times 0.646. Substitute the stated values: 7.0 × 0.646 = 4.52 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Capacity, hydraulics and spill calculations (hard)
+
+A 42-in interceptor (3.5 ft diameter) flows full at 2.6 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 11,221 gpm
+- **B.** 112,210 gpm
+- **C.** 5,611 gpm
+- **D.** 22,442 gpm
+
+**Answer: A. 11,221 gpm**
+
+Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 3.5 × 3.5 × 2.6 × 448.8 = 11,221 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Capacity, hydraulics and spill calculations (medium)
+
+A 20,000-gallon storage facility fills at a net 500 gpm during a surcharge. How many minutes until it is full from empty?
+
+- **A.** 40 min
+- **B.** 80 min
+- **C.** 400 min
+- **D.** 20 min
+
+**Answer: A. 40 min**
+
+Minutes = volume divided by the net fill rate. Substitute the stated values: 20000 ÷ 500 = 40 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Capacity, hydraulics and spill calculations (medium)
+
+A spill of 8,500 gallons is recovered at 85 gpm by vacuum trucks. How many minutes does recovery take?
+
+- **A.** 50 min
+- **B.** 100 min
+- **C.** 1,000 min
+- **D.** 200 min
+
+**Answer: B. 100 min**
+
+Minutes = volume divided by the recovery rate. Substitute the stated values: 8500 ÷ 85 = 100 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Capacity, hydraulics and spill calculations (medium)
+
+Storm inflow is 3,000 gpm while firm pumping capacity is 2,200 gpm. At what net rate does the wet well fill?
+
+- **A.** 1,600 gpm
+- **B.** 400 gpm
+- **C.** 8,000 gpm
+- **D.** 800 gpm
+
+**Answer: D. 800 gpm**
+
+Net fill rate = inflow minus the pumping capacity. Substitute the stated values: 3000-2200 = 800 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Capacity, hydraulics and spill calculations (hard)
+
+A 48-in trunk (4.0 ft diameter) runs 1,500 ft. Use volume = 0.785 x D squared x length and 1 cubic ft = 7.48 gal. How many gallons when full?
+
+- **A.** 1,409,232 gal
+- **B.** 281,846 gal
+- **C.** 140,923 gal
+- **D.** 70,462 gal
+
+**Answer: C. 140,923 gal**
+
+Gallons = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 4.0 × 4.0 × 1500 × 7.48 = 140,923 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Capacity, hydraulics and spill calculations (medium)
+
+A model predicts 2.1 MGD in a basin with 1.5 MGD of firm capacity. What is the ratio of demand to capacity?
+
+- **A.** 1.40 ratio
+- **B.** 0.70 ratio
+- **C.** 2.80 ratio
+- **D.** 14.00 ratio
+
+**Answer: A. 1.40 ratio**
+
+Ratio = projected demand divided by firm capacity. Substitute the stated values: 2.1 ÷ 1.5 = 1.40 ratio. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Capacity, hydraulics and spill calculations (medium)
+
+A pump station must move 1.8 MGD. Convert that to gpm using 1 MGD = 694.4 gpm.
+
+- **A.** 2,500 gpm
+- **B.** 1,250 gpm
+- **C.** 625 gpm
+- **D.** 12,499 gpm
+
+**Answer: B. 1,250 gpm**
+
+gpm = MGD times 694.4. Substitute the stated values: 1.8 × 694.4 = 1,250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Capacity, hydraulics and spill calculations (medium)
+
+An overflow is estimated at 3,600 gallons and the log shows it ran 48 minutes. What was the average overflow rate?
+
+- **A.** 150 gpm
+- **B.** 750 gpm
+- **C.** 75 gpm
+- **D.** 38 gpm
+
+**Answer: C. 75 gpm**
+
+Average rate = volume divided by the minutes it ran. Substitute the stated values: 3600 ÷ 48 = 75 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Capacity, hydraulics and spill calculations (medium)
+
+A 60-in outfall (5.0 ft diameter, area 19.63 ft squared) carries 40 cfs. What is the velocity?
+
+- **A.** 20.38 ft/s
+- **B.** 1.02 ft/s
+- **C.** 4.08 ft/s
+- **D.** 2.04 ft/s
+
+**Answer: D. 2.04 ft/s**
+
+Velocity = flow divided by area. Substitute the stated values: 40 ÷ 19.63 = 2.04 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Capacity, hydraulics and spill calculations (easy)
+
+Three basins contribute 1.1, 0.8, and 1.6 MGD to a trunk. What is the combined flow?
+
+- **A.** 35.0 MGD
+- **B.** 3.5 MGD
+- **C.** 7.0 MGD
+- **D.** 1.8 MGD
+
+**Answer: B. 3.5 MGD**
+
+Combined flow = the three basin flows added together. Substitute the stated values: 1.1+0.8+1.6 = 3.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Capacity, hydraulics and spill calculations (medium)
+
+A wet well 12 ft in diameter holds 15 ft of water. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. How many gallons?
+
+- **A.** 12,683 gal
+- **B.** 126,831 gal
+- **C.** 25,366 gal
+- **D.** 6,342 gal
+
+**Answer: A. 12,683 gal**
+
+Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 12 × 12 × 15 × 7.48 = 12,683 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Capacity, hydraulics and spill calculations (medium)
+
+A storm adds 1.5 MGD of I/I to a basin with 2.0 MGD of dry-weather flow. What is the total wet-weather flow?
+
+- **A.** 7.0 MGD
+- **B.** 35.0 MGD
+- **C.** 3.5 MGD
+- **D.** 1.8 MGD
+
+**Answer: C. 3.5 MGD**
+
+Total wet-weather flow = dry-weather flow plus the added I/I. Substitute the stated values: 2.0+1.5 = 3.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 448: Capacity, hydraulics and spill calculations (medium)
+
+Flow travels 8,000 ft at an average velocity of 2.0 ft/s. How many minutes does it take?
+
+- **A.** 33.3 min
+- **B.** 133.3 min
+- **C.** 666.7 min
+- **D.** 66.7 min
+
+**Answer: D. 66.7 min**
+
+Minutes = length divided by velocity, divided by 60. Substitute the stated values: 8000 ÷ 2.0 ÷ 60 = 66.7 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 449: Capacity, hydraulics and spill calculations (hard)
+
+A trunk is rated 9.0 MGD and current peak flow is 6.3 MGD. What percent of capacity remains unused at peak?
+
+- **A.** 300 %
+- **B.** 60 %
+- **C.** 15 %
+- **D.** 30 %
+
+**Answer: D. 30 %**
+
+Percent unused = (capacity minus peak) divided by capacity, times 100. Substitute the stated values: (9.0-6.3) ÷ 9.0 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 450: Capacity, hydraulics and spill calculations (medium)
+
+A spill runs an average 120 gpm for 3 hours 15 minutes. What is the estimated volume?
+
+- **A.** 234,000 gal
+- **B.** 46,800 gal
+- **C.** 23,400 gal
+- **D.** 11,700 gal
+
+**Answer: C. 23,400 gal**
+
+Volume = average flow rate times the total minutes. Substitute the stated values: 120 × 195 = 23,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Budget, cost and resource calculations (medium)
+
+A capital project costs 1,200,000 dollars and extends asset life by 50 years. What is the annualized cost?
+
+- **A.** 12,000 dollars/yr
+- **B.** 24,000 dollars/yr
+- **C.** 48,000 dollars/yr
+- **D.** 240,000 dollars/yr
+
+**Answer: B. 24,000 dollars/yr**
+
+Annualized cost = project cost divided by the years of life added. Substitute the stated values: 1200000 ÷ 50 = 24,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Budget, cost and resource calculations (medium)
+
+A program budget is 1,500,000 dollars and labor is 55 percent of it. How many dollars are budgeted for labor?
+
+- **A.** 825,000 dollars
+- **B.** 1,650,000 dollars
+- **C.** 412,500 dollars
+- **D.** 8,250,000 dollars
+
+**Answer: A. 825,000 dollars**
+
+Labor budget = total budget times 0.55. Substitute the stated values: 1500000 × 0.55 = 825,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Budget, cost and resource calculations (medium)
+
+A crew of 5 works 8 hours at a fully burdened rate of 72 dollars per hour. What is the total labor cost?
+
+- **A.** 5,760 dollars
+- **B.** 1,440 dollars
+- **C.** 28,800 dollars
+- **D.** 2,880 dollars
+
+**Answer: D. 2,880 dollars**
+
+Cost = crew size times hours times the burdened rate. Substitute the stated values: 5 × 8 × 72 = 2,880 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Budget, cost and resource calculations (medium)
+
+A rehabilitation contract is 890,000 dollars with a 10 percent contingency. What is the total including contingency?
+
+- **A.** 1,958,000 dollars
+- **B.** 979,000 dollars
+- **C.** 489,500 dollars
+- **D.** 9,790,000 dollars
+
+**Answer: B. 979,000 dollars**
+
+Total = contract amount times 1.10. Substitute the stated values: 890000 × 1.10 = 979,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Budget, cost and resource calculations (medium)
+
+A budget line of 200,000 dollars has 145,000 dollars committed. What percent of the line remains uncommitted?
+
+- **A.** 28 %
+- **B.** 55 %
+- **C.** 14 %
+- **D.** 275 %
+
+**Answer: A. 28 %**
+
+Percent remaining = (budget minus committed) divided by budget, times 100. Substitute the stated values: (200000-145000) ÷ 200000 × 100 = 28 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Budget, cost and resource calculations (medium)
+
+A CCTV program must inspect 250,000 ft with crews averaging 2,000 ft per day. How many crew-days are needed?
+
+- **A.** 63 crew-days
+- **B.** 1,250 crew-days
+- **C.** 125 crew-days
+- **D.** 250 crew-days
+
+**Answer: C. 125 crew-days**
+
+Crew-days = total footage divided by daily footage. Substitute the stated values: 250000 ÷ 2000 = 125 crew-days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: Budget, cost and resource calculations (easy)
+
+A fleet of 10 vehicles each costs 22,000 dollars per year to operate. What is the annual fleet operating cost?
+
+- **A.** 440,000 dollars
+- **B.** 220,000 dollars
+- **C.** 2,200,000 dollars
+- **D.** 110,000 dollars
+
+**Answer: B. 220,000 dollars**
+
+Cost = cost per vehicle times the number of vehicles. Substitute the stated values: 10 × 22000 = 220,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 458: Budget, cost and resource calculations (medium)
+
+A project is bid at 95 dollars per foot for 3,200 ft of lining. What is the total lining cost?
+
+- **A.** 152,000 dollars
+- **B.** 608,000 dollars
+- **C.** 304,000 dollars
+- **D.** 3,040,000 dollars
+
+**Answer: C. 304,000 dollars**
+
+Cost = cost per foot times the feet lined. Substitute the stated values: 95 × 3200 = 304,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 459: Budget, cost and resource calculations (easy)
+
+A 5-year plan totals 6,000,000 dollars of renewal. What is the average annual renewal spending?
+
+- **A.** 1,200,000 dollars/yr
+- **B.** 2,400,000 dollars/yr
+- **C.** 600,000 dollars/yr
+- **D.** 12,000,000 dollars/yr
+
+**Answer: A. 1,200,000 dollars/yr**
+
+Average annual spending = total divided by the number of years. Substitute the stated values: 6000000 ÷ 5 = 1,200,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 460: Budget, cost and resource calculations (medium)
+
+Overtime this year was 1,200 hours against 24,000 regular hours. What percent of regular hours was overtime?
+
+- **A.** 10 %
+- **B.** 50 %
+- **C.** 3 %
+- **D.** 5 %
+
+**Answer: D. 5 %**
+
+Percent = overtime hours divided by regular hours, times 100. Substitute the stated values: 1200 ÷ 24000 × 100 = 5 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 461: Budget, cost and resource calculations (medium)
+
+A grant covers 40 percent of a 750,000-dollar project. How many dollars must the agency fund as its match?
+
+- **A.** 900,000 dollars
+- **B.** 225,000 dollars
+- **C.** 4,500,000 dollars
+- **D.** 450,000 dollars
+
+**Answer: D. 450,000 dollars**
+
+Agency match = project cost times (1 minus 0.40). Substitute the stated values: 750000 × (1-0.40) = 450,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 462: Budget, cost and resource calculations (hard)
+
+A staffing analysis shows 36,000 labor-hours of work and each FTE provides 1,800 productive hours per year. How many FTEs are needed?
+
+- **A.** 10 FTE
+- **B.** 40 FTE
+- **C.** 20 FTE
+- **D.** 200 FTE
+
+**Answer: C. 20 FTE**
+
+FTEs needed = total labor-hours divided by hours per FTE. Substitute the stated values: 36000 ÷ 1800 = 20 FTE. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 463: Budget, cost and resource calculations (medium)
+
+A preventive program costs 300,000 dollars per year and is credited with avoiding 450,000 dollars in overflow costs. What is the net annual benefit?
+
+- **A.** 75,000 dollars
+- **B.** 150,000 dollars
+- **C.** 300,000 dollars
+- **D.** 1,500,000 dollars
+
+**Answer: B. 150,000 dollars**
+
+Net benefit = avoided cost minus the program cost. Substitute the stated values: 450000-300000 = 150,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 464: Budget, cost and resource calculations (medium)
+
+A budget request totals 2,400,000 dollars and the board approves 90 percent. How many dollars are approved?
+
+- **A.** 2,160,000 dollars
+- **B.** 21,600,000 dollars
+- **C.** 1,080,000 dollars
+- **D.** 4,320,000 dollars
+
+**Answer: A. 2,160,000 dollars**
+
+Approved amount = request times 0.90. Substitute the stated values: 2400000 × 0.90 = 2,160,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 465: Budget, cost and resource calculations (medium)
+
+A contractor bills 18,500 dollars and retention is 5 percent. How many dollars are withheld as retention?
+
+- **A.** 463 dollars
+- **B.** 1,850 dollars
+- **C.** 9,250 dollars
+- **D.** 925 dollars
+
+**Answer: D. 925 dollars**
+
+Retention = bill amount times 0.05. Substitute the stated values: 18500 × 0.05 = 925 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 466: Budget, cost and resource calculations (medium)
+
+A project's labor is 260,000 dollars and materials are 140,000 dollars. What percent of the total is labor?
+
+- **A.** 65 %
+- **B.** 33 %
+- **C.** 650 %
+- **D.** 130 %
+
+**Answer: A. 65 %**
+
+Percent labor = labor divided by (labor plus materials), times 100. Substitute the stated values: 260000 ÷ (260000+140000) × 100 = 65 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Budget, cost and resource calculations (easy)
+
+A manager must equip 4 crews with tool kits at 3,250 dollars each. What is the total equipment cost?
+
+- **A.** 26,000 dollars
+- **B.** 13,000 dollars
+- **C.** 130,000 dollars
+- **D.** 6,500 dollars
+
+**Answer: B. 13,000 dollars**
+
+Cost = cost per kit times the number of crews. Substitute the stated values: 4 × 3250 = 13,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Budget, cost and resource calculations (medium)
+
+Annual maintenance is budgeted at 840,000 dollars across 12 months. What is the average monthly budget?
+
+- **A.** 140,000 dollars/mo
+- **B.** 35,000 dollars/mo
+- **C.** 70,000 dollars/mo
+- **D.** 700,000 dollars/mo
+
+**Answer: C. 70,000 dollars/mo**
+
+Monthly budget = annual budget divided by 12. Substitute the stated values: 840000 ÷ 12 = 70,000 dollars/mo. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Budget, cost and resource calculations (medium)
+
+A capacity project will serve 1,500 new connections at a cost of 4,500,000 dollars. What is the cost per connection?
+
+- **A.** 1,500 dollars
+- **B.** 6,000 dollars
+- **C.** 3,000 dollars
+- **D.** 30,000 dollars
+
+**Answer: C. 3,000 dollars**
+
+Cost per connection = total cost divided by the number of connections. Substitute the stated values: 4500000 ÷ 1500 = 3,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Budget, cost and resource calculations (medium)
+
+A program cleared 18,000 ft of backlog in a quarter and the total backlog was 60,000 ft. What percent of the backlog was cleared?
+
+- **A.** 60 %
+- **B.** 30 %
+- **C.** 300 %
+- **D.** 15 %
+
+**Answer: B. 30 %**
+
+Percent cleared = footage cleared divided by total backlog, times 100. Substitute the stated values: 18000 ÷ 60000 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Spill volume, gas and ventilation calculations (medium)
+
+A manhole barrel 4 ft in diameter holds 20 ft of air space. Use volume = 0.785 x D squared x depth. What is the air volume in cubic feet?
+
+- **A.** 251 cu ft
+- **B.** 126 cu ft
+- **C.** 502 cu ft
+- **D.** 2,512 cu ft
+
+**Answer: A. 251 cu ft**
+
+Volume = 0.785 times diameter squared times depth. Substitute the stated values: 0.785 × 4 × 4 × 20 = 251 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Spill volume, gas and ventilation calculations (medium)
+
+A blower delivers 1,500 cubic feet per minute into a 250-cubic-foot space. How many air changes per minute does that provide?
+
+- **A.** 12 changes/min
+- **B.** 60 changes/min
+- **C.** 3 changes/min
+- **D.** 6 changes/min
+
+**Answer: D. 6 changes/min**
+
+Air changes per minute = blower rate divided by the space volume. Substitute the stated values: 1500 ÷ 250 = 6 changes/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Spill volume, gas and ventilation calculations (medium)
+
+A confined space holds 600 cubic feet and must receive 10 air changes before entry. How many cubic feet of air must be moved?
+
+- **A.** 3,000 cu ft
+- **B.** 60,000 cu ft
+- **C.** 12,000 cu ft
+- **D.** 6,000 cu ft
+
+**Answer: D. 6,000 cu ft**
+
+Air required = space volume times the number of air changes. Substitute the stated values: 600 × 10 = 6,000 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Spill volume, gas and ventilation calculations (medium)
+
+A blower moves 800 cubic feet per minute and the space needs 8,000 cubic feet of fresh air before entry. How many minutes of ventilation are required?
+
+- **A.** 5 min
+- **B.** 100 min
+- **C.** 10 min
+- **D.** 20 min
+
+**Answer: C. 10 min**
+
+Minutes = air required divided by the blower rate. Substitute the stated values: 8000 ÷ 800 = 10 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Spill volume, gas and ventilation calculations (medium)
+
+A hydrogen sulfide reading is 25 ppm. The alarm set point is 10 ppm. By how many ppm does the reading exceed the set point?
+
+- **A.** 15 ppm
+- **B.** 30 ppm
+- **C.** 8 ppm
+- **D.** 150 ppm
+
+**Answer: A. 15 ppm**
+
+Excess = reading minus the alarm set point. Substitute the stated values: 25-10 = 15 ppm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Spill volume, gas and ventilation calculations (hard)
+
+A spill footprint is a circle 30 ft in diameter at 0.4 ft deep. Use area = 0.785 x D squared and 1 cubic ft = 7.48 gal. What is the volume?
+
+- **A.** 1,057 gal
+- **B.** 2,114 gal
+- **C.** 21,138 gal
+- **D.** 4,228 gal
+
+**Answer: B. 2,114 gal**
+
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 30 × 30 × 0.4 × 7.48 = 2,114 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Spill volume, gas and ventilation calculations (medium)
+
+An oxygen meter reads 19.0 percent against a safe minimum of 19.5 percent. By how many percentage points is it below the minimum?
+
+- **A.** 0.5 percent
+- **B.** 0.3 percent
+- **C.** 5.0 percent
+- **D.** 1.0 percent
+
+**Answer: A. 0.5 percent**
+
+Shortfall = safe minimum minus the reading. Substitute the stated values: 19.5-19.0 = 0.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Spill volume, gas and ventilation calculations (medium)
+
+A wet well 6 ft in diameter has 4 ft of air space above the water. Use volume = 0.785 x D squared x depth. What is the air space in cubic feet?
+
+- **A.** 226 cu ft
+- **B.** 57 cu ft
+- **C.** 1,130 cu ft
+- **D.** 113 cu ft
+
+**Answer: D. 113 cu ft**
+
+Volume = 0.785 times diameter squared times depth. Substitute the stated values: 0.785 × 6 × 6 × 4 = 113 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Spill volume, gas and ventilation calculations (medium)
+
+A spill is estimated at 1,000 gpm for 12 minutes before isolation. What is the estimated volume?
+
+- **A.** 120,000 gal
+- **B.** 6,000 gal
+- **C.** 12,000 gal
+- **D.** 24,000 gal
+
+**Answer: C. 12,000 gal**
+
+Volume = flow rate times the minutes it ran. Substitute the stated values: 1000 × 12 = 12,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Spill volume, gas and ventilation calculations (medium)
+
+A blower provides 1,200 cfm to a 300-cubic-foot vault. How many complete air changes occur in 5 minutes?
+
+- **A.** 10 changes
+- **B.** 20 changes
+- **C.** 200 changes
+- **D.** 40 changes
+
+**Answer: B. 20 changes**
+
+Air changes = blower rate times minutes divided by the space volume. Substitute the stated values: 1200 × 5 ÷ 300 = 20 changes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Spill volume, gas and ventilation calculations (medium)
+
+A manhole 5 ft in diameter is ventilated through 25 ft of depth. Use volume = 0.785 x D squared x depth. What is the volume in cubic feet?
+
+- **A.** 4,906 cu ft
+- **B.** 491 cu ft
+- **C.** 981 cu ft
+- **D.** 245 cu ft
+
+**Answer: B. 491 cu ft**
+
+Volume = 0.785 times diameter squared times depth. Substitute the stated values: 0.785 × 5 × 5 × 25 = 491 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Spill volume, gas and ventilation calculations (medium)
+
+A gas reading of 35 ppm must be diluted to below 10 ppm. By what factor must the air be diluted?
+
+- **A.** 35.0 factor
+- **B.** 7.0 factor
+- **C.** 1.8 factor
+- **D.** 3.5 factor
+
+**Answer: D. 3.5 factor**
+
+Dilution factor = the reading divided by the target level. Substitute the stated values: 35 ÷ 10 = 3.5 factor. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Spill volume, gas and ventilation calculations (hard)
+
+A spill pools in a rectangle 50 ft by 30 ft at 0.25 ft deep. Use 1 cubic ft = 7.48 gal. What is the estimated volume?
+
+- **A.** 1,403 gal
+- **B.** 5,610 gal
+- **C.** 2,805 gal
+- **D.** 28,050 gal
+
+**Answer: C. 2,805 gal**
+
+Volume = length times width times depth times 7.48. Substitute the stated values: 50 × 30 × 0.25 × 7.48 = 2,805 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Spill volume, gas and ventilation calculations (medium)
+
+A blower must deliver 6,000 cubic feet of air and runs at 750 cfm. How many minutes does it run?
+
+- **A.** 8 min
+- **B.** 80 min
+- **C.** 16 min
+- **D.** 4 min
+
+**Answer: A. 8 min**
+
+Minutes = air required divided by the blower rate. Substitute the stated values: 6000 ÷ 750 = 8 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Spill volume, gas and ventilation calculations (medium)
+
+A lower explosive limit meter reads 8 percent LEL. The action level is 10 percent LEL. By how many percentage points is the reading below the action level?
+
+- **A.** 1 percent LEL
+- **B.** 2 percent LEL
+- **C.** 20 percent LEL
+- **D.** 4 percent LEL
+
+**Answer: B. 2 percent LEL**
+
+Margin = action level minus the reading. Substitute the stated values: 10-8 = 2 percent LEL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Spill volume, gas and ventilation calculations (medium)
+
+A spill of 15,000 gallons reached a creek and 9,000 gallons were recovered. How many gallons were not recovered?
+
+- **A.** 6,000 gal
+- **B.** 3,000 gal
+- **C.** 60,000 gal
+- **D.** 12,000 gal
+
+**Answer: A. 6,000 gal**
+
+Unrecovered = total spill minus the gallons recovered. Substitute the stated values: 15000-9000 = 6,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Spill volume, gas and ventilation calculations (medium)
+
+A vault is 8 ft by 8 ft by 10 ft. How many cubic feet of air does it contain?
+
+- **A.** 320 cu ft
+- **B.** 6,400 cu ft
+- **C.** 640 cu ft
+- **D.** 1,280 cu ft
+
+**Answer: C. 640 cu ft**
+
+Volume = length times width times height. Substitute the stated values: 8 × 8 × 10 = 640 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Spill volume, gas and ventilation calculations (hard)
+
+A blower delivers 900 cfm and a 450-cubic-foot space needs 20 air changes. How many minutes of ventilation are required?
+
+- **A.** 20 min
+- **B.** 5 min
+- **C.** 100 min
+- **D.** 10 min
+
+**Answer: D. 10 min**
+
+Minutes = space volume times air changes divided by the blower rate. Substitute the stated values: 450 × 20 ÷ 900 = 10 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Spill volume, gas and ventilation calculations (medium)
+
+An estimated spill rate of 200 gpm runs for 1 hour 30 minutes. What is the estimated volume?
+
+- **A.** 9,000 gal
+- **B.** 180,000 gal
+- **C.** 18,000 gal
+- **D.** 36,000 gal
+
+**Answer: C. 18,000 gal**
+
+Volume = flow rate times the total minutes. Substitute the stated values: 200 × 90 = 18,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Spill volume, gas and ventilation calculations (medium)
+
+A confined space of 1,000 cubic feet is ventilated at 2,000 cfm. How many air changes occur per minute?
+
+- **A.** 20 changes/min
+- **B.** 4 changes/min
+- **C.** 1 changes/min
+- **D.** 2 changes/min
+
+**Answer: D. 2 changes/min**
+
+Air changes per minute = blower rate divided by the space volume. Substitute the stated values: 2000 ÷ 1000 = 2 changes/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Capacity, hydraulics and spill calculations (medium)
+
+A trunk rated 8.0 MGD carries 5.2 MGD at peak. What percent of capacity is used at peak?
+
+- **A.** 130 %
+- **B.** 65 %
+- **C.** 650 %
+- **D.** 33 %
+
+**Answer: B. 65 %**
+
+Percent = peak flow divided by capacity, times 100. Substitute the stated values: 5.2 ÷ 8.0 × 100 = 65 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Capacity, hydraulics and spill calculations (hard)
+
+A 30-in main (2.5 ft diameter) flows full at 2.4 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 5,285 gpm
+- **B.** 52,846 gpm
+- **C.** 2,642 gpm
+- **D.** 10,569 gpm
+
+**Answer: A. 5,285 gpm**
+
+Flow in cfs = area times velocity, then convert to gpm. Substitute the stated values: 0.785 × 2.5 × 2.5 × 2.4 × 448.8 = 5,285 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Capacity, hydraulics and spill calculations (medium)
+
+A spill runs an average 75 gpm for 50 minutes before control. What is the estimated volume?
+
+- **A.** 37,500 gal
+- **B.** 1,875 gal
+- **C.** 7,500 gal
+- **D.** 3,750 gal
+
+**Answer: D. 3,750 gal**
+
+Volume = flow rate times the minutes it ran. Substitute the stated values: 75 × 50 = 3,750 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Capacity, hydraulics and spill calculations (medium)
+
+A wet well 9 ft in diameter holds 11 ft of water. Use volume = 0.785 x D squared x H and 1 cubic ft = 7.48 gal. How many gallons?
+
+- **A.** 2,616 gal
+- **B.** 10,464 gal
+- **C.** 5,232 gal
+- **D.** 52,318 gal
+
+**Answer: C. 5,232 gal**
+
+Gallons = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 9 × 9 × 11 × 7.48 = 5,232 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Budget, cost and resource calculations (easy)
+
+A capital program is 3,600,000 dollars over 6 years. What is the average annual spending?
+
+- **A.** 1,200,000 dollars/yr
+- **B.** 600,000 dollars/yr
+- **C.** 6,000,000 dollars/yr
+- **D.** 300,000 dollars/yr
+
+**Answer: B. 600,000 dollars/yr**
+
+Average annual spending = total divided by the number of years. Substitute the stated values: 3600000 ÷ 6 = 600,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Budget, cost and resource calculations (medium)
+
+A project costs 525,000 dollars and a grant covers 35 percent. How many dollars does the grant provide?
+
+- **A.** 183,750 dollars
+- **B.** 1,837,500 dollars
+- **C.** 91,875 dollars
+- **D.** 367,500 dollars
+
+**Answer: A. 183,750 dollars**
+
+Grant amount = project cost times 0.35. Substitute the stated values: 525000 × 0.35 = 183,750 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Budget, cost and resource calculations (medium)
+
+A staffing plan needs 45,000 labor-hours and each FTE gives 1,500 productive hours yearly. How many FTEs are required?
+
+- **A.** 60 FTE
+- **B.** 15 FTE
+- **C.** 30 FTE
+- **D.** 300 FTE
+
+**Answer: C. 30 FTE**
+
+FTEs = total labor-hours divided by hours per FTE. Substitute the stated values: 45000 ÷ 1500 = 30 FTE. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 498: Spill volume, gas and ventilation calculations (medium)
+
+A blower delivers 1,000 cfm to a 200-cubic-foot vault. How many air changes per minute does it provide?
+
+- **A.** 50 changes/min
+- **B.** 5 changes/min
+- **C.** 3 changes/min
+- **D.** 10 changes/min
+
+**Answer: B. 5 changes/min**
+
+Air changes per minute = blower rate divided by the space volume. Substitute the stated values: 1000 ÷ 200 = 5 changes/min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: Spill volume, gas and ventilation calculations (medium)
+
+A manhole 6 ft in diameter is ventilated through 22 ft of depth. Use volume = 0.785 x D squared x depth. What is the volume in cubic feet?
+
+- **A.** 1,243 cu ft
+- **B.** 311 cu ft
+- **C.** 6,217 cu ft
+- **D.** 622 cu ft
+
+**Answer: D. 622 cu ft**
+
+Volume = 0.785 times diameter squared times depth. Substitute the stated values: 0.785 × 6 × 6 × 22 = 622 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Spill volume, gas and ventilation calculations (medium)
+
+A spill of 20,000 gallons reached a channel and 12,500 gallons were recovered. How many gallons were not recovered?
+
+- **A.** 7,500 gal
+- **B.** 15,000 gal
+- **C.** 3,750 gal
+- **D.** 75,000 gal
+
+**Answer: A. 7,500 gal**
+
+Unrecovered = total spill minus the gallons recovered. Substitute the stated values: 20000-12500 = 7,500 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.

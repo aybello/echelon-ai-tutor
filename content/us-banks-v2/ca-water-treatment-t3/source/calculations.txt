@@ -123,3 +123,130 @@ A plant uses 500 kWh per day at $0.15 per kWh. What is the daily power cost?|Dai
 
 @Regulations, administrative duties and safety|CAT3|Container volume
 A cylindrical chemical tank is 8 ft in diameter and 10 ft tall. Use 0.785 × D² × height × 7.48 gal/ft³. How many gallons does it hold when full?|Volume = 0.785 times diameter squared times height times 7.48|0.785*8*8*10*7.48|gal|1|375.8,7516.0,1879.0|m
+
+# --- v2 expansion (+75 calc): T3, multi-step / compliance-coupled ---
+
+@Source water|CAT3|Flow rate and water velocity
+A 12-inch pipe (12/12 ft diameter) carries water at 4 ft/s. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the flow in gpm?|Flow in gpm = area times velocity times 7.48 times 60|0.785*(12/12)*(12/12)*4*7.48*60|gpm|1|704.6,2818.5,23.5|m
+A 16-inch main (16/12 ft) carries 900 gpm. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the velocity in ft/s?|Velocity = flow in gpm divided by (7.48 times 60 times area)|900/7.48/60/(0.785*(16/12)*(16/12))|ft/s|2|0.72,5.75,2.01|h
+A rectangular channel is 8 ft wide with water 3 ft deep moving at 1.2 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?|Flow in gpm = width times depth times velocity times 448.8|8*3*1.2*448.8|gpm|0|25851,6463,10771|m
+Water moves at 3 ft/s through a 6000 ft pipeline. How many minutes does a drop take to travel the full length?|Time in minutes = length divided by velocity divided by 60|6000/3/60|min|1|2000.0,11.1,66.7|m
+
+@Source water|CAT3|Storage volume and detention time
+A cylindrical tank is 50 ft in diameter and holds water 25 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*50*50*25*7.48|gal|0|183494,733975,49063|m
+A rectangular reservoir is 80 ft long and 40 ft wide, with water 10 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold?|Volume = length times width times depth times 7.48|80*40*10*7.48|gal|0|119680,478720,32000|m
+A 1.5 MG tank runs full with steady, simultaneous inflow and outflow of 900 gpm. Use 1 MG = 1,000,000 gal. What is the theoretical detention time in hours?|Hours = volume in gallons divided by flow in gpm divided by 60|1.5*1000000/900/60|hr|1|1666.7,1.7,55.6|h
+
+@Source water|CAT3|Well drawdown and specific capacity
+A well has a static water level of 55 ft and a pumping water level of 103 ft. What is the drawdown?|Drawdown = pumping level minus static level|103-55|ft|1|158.0,24.0,103.0|m
+A well yields 450 gpm with a drawdown of 50 ft. What is the specific capacity?|Specific capacity = yield divided by drawdown|450/50|gpm/ft|1|22500.0,0.1,4.5|m
+A well yields 300 gpm, with a static level of 40 ft and a pumping level of 85 ft. What is the specific capacity?|Specific capacity = yield divided by drawdown|300/(85-40)|gpm/ft|1|3.3,13.5,6.0|m
+
+@Source water|CAT3|Pressure, head and well head pressure
+A column of water is 120 ft high. Use 1 psi = 2.31 ft of head. What is the pressure at the bottom in psi?|Pressure = height of water divided by 2.31|120/2.31|psi|1|277.2,25.9,103.9|m
+A gauge reads 65 psi. Use 1 psi = 2.31 ft of head. What is the equivalent head in feet?|Head in feet = pressure times 2.31|65*2.31|ft|1|28.1,75.1,300.3|m
+
+@Source water|CAT3|Unit conversions
+Convert 2.5 MGD to gpm. Use 1 MGD = 1,000,000 gal/day and 1,440 min per day.|gpm = gallons per day divided by 1,440|2.5*1000000/1440|gpm|1|868.1,3472.2,2500.0|m
+Convert 1800 gpm to MGD. Use 1,440 min per day and 1 MG = 1,000,000 gal.|MGD = gpm times 1,440 divided by 1,000,000|1800*1440/1000000|MGD|2|1.30,5.18,1.25|m
+
+@Water treatment processes|CAT3|Chemical dose in pounds per day
+A plant treats 5.0 MGD at a dose of 2.8 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|5.0*2.8*8.34|lb/day|1|58.4,233.5,14.0|m
+A plant treats 2.5 MGD at a dose of 4.0 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|2.5*4.0*8.34|lb/day|1|41.7,166.8,20.9|m
+A plant treats 8.0 MGD at a dose of 1.2 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|8.0*1.2*8.34|lb/day|1|40.0,160.1,9.6|m
+A dry product is 85 percent pure. The dose is 2.5 mg/L of active chemical at 3.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of product are fed?|Pounds of product = flow times dose times 8.34 divided by the purity fraction|3.0*2.5*8.34/0.85|lb/day|1|62.6,53.2,86.5|h
+A plant treats 4.5 MGD at a dose of 3.2 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|4.5*3.2*8.34|lb/day|1|60.0,240.2,14.4|m
+
+@Water treatment processes|CAT3|Chlorine solution strength and hypochlorite
+A feeder delivers 80 gal/day of a 12.5 percent hypochlorite solution weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?|Pounds of chlorine = gallons times weight per gallon times percent as a fraction|80*8.34*0.125|lb/day|1|41.7,166.8,10.4|m
+A plant needs 30 lb/day of chlorine from a 10 percent hypochlorite weighing 9.0 lb/gal. How many gal/day of solution must be fed?|Gallons per day = pounds needed divided by (weight per gallon times percent as a fraction)|30/(9.0*0.10)|gal/day|1|16.7,66.7,3.3|h
+Calcium hypochlorite is 65 percent available chlorine. To supply 22 lb/day of available chlorine, how many lb/day of product are needed?|Pounds of product = chlorine needed divided by the available fraction|22/0.65|lb/day|1|14.3,67.7,50.8|m
+A feeder delivers 50 gal/day of a 15 percent hypochlorite solution weighing 9.8 lb/gal. How many lb/day of available chlorine are fed?|Pounds of chlorine = gallons times weight per gallon times percent as a fraction|50*9.8*0.15|lb/day|1|36.8,147.0,7.4|m
+
+@Water treatment processes|CAT3|Chlorine demand and residual
+A water is dosed at 3.5 mg/L and holds a residual of 0.8 mg/L. What is the chlorine demand?|Demand = dose minus residual|3.5-0.8|mg/L|1|4.3,0.4,2.8|m
+A water exerts a chlorine demand of 2.2 mg/L and a residual of 1.0 mg/L is wanted. What dose is required?|Dose = demand plus desired residual|2.2+1.0|mg/L|1|1.2,2.2,6.4|m
+A water exerts a chlorine demand of 2.5 mg/L and is dosed at 4.0 mg/L. What free residual remains?|Residual = dose minus demand|4.0-2.5|mg/L|1|6.5,0.5,3.0|m
+
+@Water treatment processes|CAT3|CT value for disinfection
+A contact basin holds a 1.6 mg/L residual with a 45-minute contact time. What is the CT value?|CT = residual times contact time|1.6*45|mg-min/L|0|28,144,36|m
+A required CT is 100 mg-min/L and the residual is 2.0 mg/L. What contact time in minutes is needed?|Time = required CT divided by residual|100/2.0|min|0|200,25,98|m
+The contact time is 40 minutes and the residual is 1.25 mg/L. What CT value is achieved?|CT = residual times contact time|40*1.25|mg-min/L|0|32,100,41|m
+
+@Water treatment processes|CAT3|Daily filter production
+A filter runs at 1800 gpm for 48 hours between backwashes. Use 60 min per hour. How many gallons does it produce?|Gallons = flow times hours times 60|1800*48*60|gal|0|2592000,10368000,86400|m
+A filter produces 5.0 MG in a run and uses 0.18 MG for backwash. What is the net water produced in MG?|Net = production minus backwash use|5.0-0.18|MG|2|5.18,4.64,2.50|m
+A filter has 400 ft² of area and runs at a filtration rate of 3.5 gpm/ft². What is the total flow in gpm?|Flow = area times filtration rate|400*3.5|gpm|0|114,4900,700|m
+
+@Water treatment processes|CAT3|Filter backwash rate
+A filter is 20 ft by 20 ft and is backwashed at 8000 gpm. What is the backwash rate in gpm/ft²?|Rate = backwash flow divided by filter area|8000/(20*20)|gpm/ft2|1|40.0,10.0,16.0|m
+A backwash rate of 18 gpm/ft² is applied to a 350 ft² filter. What backwash flow in gpm is required?|Flow = rate times area|18*350|gpm|0|3150,12600,19|m
+A backwash runs 12 minutes at 7000 gpm. How many gallons are used?|Gallons = flow times minutes|12*7000|gal|0|42000,168000,583|m
+
+@Water treatment processes|CAT3|Filtration and loading rate
+A filter has 350 ft² of surface area and treats 1400 gpm. What is the filtration rate in gpm/ft²?|Rate = flow divided by area|1400/350|gpm/ft2|1|2.0,8.0,0.3|m
+A filter is 26 ft by 18 ft and treats 3500 gpm. What is the loading rate in gpm/ft²?|Loading rate = flow divided by area|3500/(26*18)|gpm/ft2|1|3.7,15.0,13.5|m
+A filter of 500 ft² treats 3.0 MGD. Use 1 MGD = 1,000,000 gal/day and 1,440 min per day. What is the filtration rate in gpm/ft²?|Rate = flow in gpm divided by area|3.0*1000000/1440/500|gpm/ft2|1|2.1,8.3,6.0|h
+Two filters of 400 ft² each share a total flow of 4800 gpm. What is the filtration rate per filter in gpm/ft²?|Rate = half the total flow divided by one filter area|4800/2/400|gpm/ft2|1|3.0,12.0,4.8|m
+
+@Water treatment processes|CAT3|Jar-test and filter-aid dose
+A jar test indicates a best alum dose of 14 mg/L at a flow of 3.5 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of alum are needed?|Pounds per day = flow times dose times 8.34|14*3.5*8.34|lb/day|1|204.3,817.3,49.0|m
+A filter-aid polymer is dosed at 0.20 mg/L at a flow of 3.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day are fed?|Pounds per day = flow times dose times 8.34|0.20*3.0*8.34|lb/day|1|2.5,10.0,0.6|m
+In a jar test, 8 mL of a 1 percent alum stock (10,000 mg/L) is added to a 1 L (1,000 mL) jar. What is the dose in mg/L?|Dose = stock concentration times volume added divided by jar volume|10000*8/1000|mg/L|0|40,160,8|m
+
+@Water treatment processes|CAT3|Filter media volume
+A filter is 22 ft by 20 ft with a media depth of 28 inches (28/12 ft). What is the media volume in cubic feet?|Volume = length times width times depth|22*20*(28/12)|ft3|1|513.3,2053.3,440.0|m
+A filter bed holds 1200 cubic feet of media. Use 1 ft³ = 7.48 gal. What is this volume in gallons?|Gallons = cubic feet times 7.48|1200*7.48|gal|0|4488,17952,160|e
+
+@Water treatment processes|CAT3|Blending calculations
+Blending 2.5 MGD at 36 mg/L nitrate with 3.5 MGD at 4 mg/L gives what blended concentration?|Blended = sum of (flow times concentration) divided by total flow|(2.5*36+3.5*4)/(2.5+3.5)|mg/L|1|20.0,8.7,34.7|h
+Blending 1.5 MGD at 25 mg/L with 3.5 MGD at 3 mg/L gives what blended concentration?|Blended = sum of (flow times concentration) divided by total flow|(1.5*25+3.5*3)/(1.5+3.5)|mg/L|1|14.0,4.8,19.2|h
+
+@Operation and maintenance|CAT3|Feeder calibration and feed rate
+A calibration cylinder shows a feeder delivering 200 mL per minute. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?|Gallons per day = mL per minute divided by 3,785 times 1,440|200/3785*1440|gal/day|1|38.0,152.2,7.6|m
+A feeder pumps 450 mL in 5 min during a calibration test. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?|Gallons per day = mL per minute divided by 3,785 times 1,440|450/5/3785*1440|gal/day|1|17.1,68.5,3.4|m
+A feeder is to deliver 60 gal/day. Use 3,785 mL per gal and 1,440 min per day. What mL/min should the calibration cylinder show?|mL per minute = gallons per day times 3,785 divided by 1,440|60*3785/1440|mL/min|1|78.9,315.4,41.7|m
+A metering pump delivers 130 mL per minute. Use 3,785 mL per gal and 60 min per hour. What is the feed rate in gal/hr?|Gallons per hour = mL per minute divided by 3,785 times 60|130/3785*60|gal/hr|1|1.0,4.1,34.3|m
+
+@Operation and maintenance|CAT3|Meter readings and flow
+A meter reads 3,200,000 gal, then 3,248,000 gal 8 hours later. Use 60 min per hour. What is the average flow in gpm?|Average gpm = gallons used divided by minutes elapsed|(3248000-3200000)/8/60|gpm|0|50,200,800|m
+A meter registers 90,000 gal over 5 hours. Use 60 min per hour. What is the average flow in gpm?|Average gpm = gallons divided by minutes|90000/5/60|gpm|0|150,600,1500|m
+A meter registers 5.2 MG in one day. Use 1 MG = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?|Average gpm = gallons divided by 1,440|5.2*1000000/1440|gpm|1|1805.6,7222.2,5200.0|m
+
+@Operation and maintenance|CAT3|Pressure and head of water
+An elevated tank's water surface is 125 ft above a service point. Use 1 psi = 2.31 ft. What static pressure in psi results?|Pressure = height divided by 2.31|125/2.31|psi|1|27.1,108.2,288.8|m
+A gauge reads 92 psi. Use 1 psi = 2.31 ft. What head of water in feet does this represent?|Head = pressure times 2.31|92*2.31|ft|1|39.8,106.3,425.0|m
+Water stands 45 ft deep over a point. Use 0.433 psi per foot of water. What is the pressure at that point in psi?|Pressure = depth times 0.433|45*0.433|psi|1|9.7,39.0,104.0|m
+
+@Laboratory procedures|CAT3|Solution concentration
+A chemical is dissolved at 12 lb in 180 gallons of solution. Use mg/L = lb ÷ (MG × 8.34) with 180 gal = 0.00018 MG. What is the concentration in mg/L?|Concentration = pounds divided by (million gallons times 8.34)|12/(0.00018*8.34)|mg/L|1|3996.8,15987.2,999.2|h
+A solution contains 4 lb of chemical in 10 gallons of water weighing 8.34 lb/gal. What is the percent by weight?|Percent = pounds of chemical divided by total pounds times 100|4/(10*8.34)*100|%|2|2.40,9.59,1.20|m
+A chemical is dissolved at 50 g in 750 mL of solution. Use 1 L = 1,000 mL. What is the concentration in g/L?|Concentration = grams divided by mL times 1,000|50/750*1000|g/L|1|33.3,133.3,6.7|m
+
+@Laboratory procedures|CAT3|Dilution factor and dilutions
+A 10 mL sample is diluted to a 250 mL final volume. What is the dilution factor?|Dilution factor = final volume divided by sample volume|250/10|dilution factor|0|12,50,2|m
+To make 500 mL of a 1-in-20 dilution, how many mL of concentrate are needed?|Concentrate = final volume divided by the dilution ratio|500/20|mL|0|12,50,480|m
+Using C1V1 = C2V2, how many mL of a 30 percent stock make 600 mL of a 3 percent solution?|Volume of stock = target percent times final volume divided by stock percent|3*600/30|mL|0|30,120,540|h
+A diluted sample reads 2.8 mg/L and the dilution factor was 40. What was the original concentration in mg/L?|Original = measured value times dilution factor|2.8*40|mg/L|0|56,224,70|m
+
+@Laboratory procedures|CAT3|Percent strength and replicate averages
+Three chlorine residual readings are 1.10, 1.02 and 0.95 mg/L. What is the average?|Average = sum of readings divided by the count|(1.10+1.02+0.95)/3|mg/L|2|0.51,2.05,1.07|e
+A 20 percent solution is diluted 1-in-4. What is the resulting percent strength?|Result = starting percent divided by the dilution ratio|20/4|%|1|2.5,10.0,16.0|m
+
+@Laboratory procedures|CAT3|Percent and log removal
+Influent turbidity is 3.0 NTU and filtered turbidity is 0.12 NTU. What percent removal is achieved?|Percent removal = (influent minus effluent) divided by influent times 100|(3.0-0.12)/3.0*100|%|1|48.0,4.0,25.0|m
+Influent concentration is 220 mg/L and effluent is 33 mg/L. What percent removal is achieved?|Percent removal = (influent minus effluent) divided by influent times 100|(220-33)/220*100|%|1|42.5,15.0,33.0|m
+
+@Regulations, administrative duties and safety|CAT3|Percent and log removal compliance
+A 4-log removal corresponds to what percent reduction? Use percent = (1 − 1/10000) × 100.|Percent = one minus one over ten thousand, times 100|(1-1/10000)*100|%|2|99.90,99.00,50.00|m
+Influent TOC is 5.0 mg/L and effluent TOC is 2.0 mg/L. What percent TOC removal is achieved?|Percent removal = (influent minus effluent) divided by influent times 100|(5.0-2.0)/5.0*100|%|1|30.0,40.0,2.5|m
+A 2-log removal corresponds to what percent reduction? Use percent = (1 − 1/100) × 100.|Percent = one minus one over one hundred, times 100|(1-1/100)*100|%|1|49.5,90.0,98.0|m
+
+@Regulations, administrative duties and safety|CAT3|Cost of treatment operations
+A treatment chemical costs $0.18 per lb and the plant feeds 250 lb/day. What is the daily chemical cost?|Daily cost = cost per pound times pounds per day|0.18*250|dollars|2|22.50,90.00,13.89|e
+A plant treats 4.0 MG per day at a cost of $38 per MG treated. What is the daily cost?|Daily cost = cost per million gallons times million gallons treated|4.0*38|dollars|2|76.00,304.00,9.50|e
+A plant uses 650 kWh per day at $0.14 per kWh. What is the daily power cost?|Daily cost = kilowatt-hours times cost per kilowatt-hour|650*0.14|dollars|2|45.50,182.00,4643.00|e
+
+@Regulations, administrative duties and safety|CAT3|Container volume and hazard dilution
+A cylindrical chemical tank is 6 ft in diameter and 8 ft tall. Use 0.785 × D² × height × 7.48 gal/ft³. How many gallons does it hold when full?|Volume = 0.785 times diameter squared times height times 7.48|0.785*6*6*8*7.48|gal|1|845.6,3382.3,226.1|m
+A 5-gallon spill of a 50 percent solution is diluted into 2000 gallons. What is the resulting percent strength?|Result = percent times spilled gallons divided by total gallons|50*5/2000|%|3|0.250,0.063,0.025|m

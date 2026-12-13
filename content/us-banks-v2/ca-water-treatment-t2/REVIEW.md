@@ -1,6 +1,6 @@
-# California Water Treatment Operator, Grade T2 (State Water Board): 250-question review
+# California Water Treatment Operator, Grade T2 (State Water Board): 500-question review
 
-250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the content categories in the State Water Board's Expected Range of Knowledge for the T2 treatment exam (source water, water treatment processes, operation and maintenance, laboratory procedures, and regulations, administrative duties and safety). Module proportions follow the T2 column of the Expected Range of Knowledge question table. Only objectives marked for T2 are used, which adds depth over T1 on CT disinfection, filter production and backwash, dilutions, SCADA monitoring, and routine regulatory sampling. This is a local content package, not proof of a production import.
+500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the content categories in the State Water Board's Expected Range of Knowledge for the T2 treatment exam (source water, water treatment processes, operation and maintenance, laboratory procedures, and regulations, administrative duties and safety). Module proportions follow the T2 column of the Expected Range of Knowledge question table. Only objectives marked for T2 are used, which adds depth over T1 on CT disinfection, filter production and backwash, dilutions, SCADA monitoring, and routine regulatory sampling. The expansion to 500 is application-, scenario- and troubleshooting-led per the item-variety mandate, grade-weighted to the T2 column. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -2279,137 +2279,2412 @@ HAZWOPER-related training for operators has what main aim?
 
 HAZWOPER training prepares workers to recognize and respond safely to hazardous substance releases and cleanup situations.
 
-### 176: Flow rate and water velocity (medium)
+### 176: Flow measurement devices and velocity (expansion) (medium)
+
+A Venturi meter reports flow by sensing which quantity?
+
+- **A.** The pressure difference between the throat and the inlet
+- **B.** The water color
+- **C.** The pipe wall thickness at the throat section
+- **D.** The temperature rise of the water as it is squeezed through the narrowed throat
+
+**Answer: A. The pressure difference between the throat and the inlet**
+
+A Venturi develops a pressure difference between the full-bore inlet and the narrowed throat, and that difference relates directly to flow rate.
+
+### 177: Flow measurement devices and velocity (expansion) (medium)
+
+A sharp-crested weir measures open-channel flow by relating the rate to what?
+
+- **A.** The downstream channel slope angle
+- **B.** The weir plate weight
+- **C.** The head of water measured over the weir crest
+- **D.** The elapsed travel time of surface debris drifting across the pooled approach channel
+
+**Answer: C. The head of water measured over the weir crest**
+
+A weir converts a measured head above its crest into a flow rate through a fixed head-discharge relationship for its shape.
+
+### 178: Flow measurement devices and velocity (expansion) (medium)
+
+Velocity in a transmission main drops well below normal during low-demand hours. Why does this concern an operator?
+
+- **A.** The lower velocity permanently raises the calcium hardness delivered to customers downstream
+- **B.** It increases chlorine residual
+- **C.** It changes the pipe diameter over time
+- **D.** Sediment and sludge can settle out and accumulate in the pipe
+
+**Answer: D. Sediment and sludge can settle out and accumulate in the pipe**
+
+At very low velocity, suspended material settles in the main, building deposits that foster regrowth and can later slough off into the water.
+
+### 179: Flow measurement devices and velocity (expansion) (hard)
+
+A Parshall flume shows a submerged, backed-up downstream condition. What does this mean for the head reading?
+
+- **A.** The reading is unaffected because the standard point sits upstream of the throat
+- **B.** The reported flow may be inaccurate until free-flow is restored
+- **C.** It only affects nighttime readings
+- **D.** It reads exactly half the true flow
+
+**Answer: B. The reported flow may be inaccurate until free-flow is restored**
+
+Submergence from downstream backwater violates the free-flow condition a flume needs, so its head-to-flow conversion is no longer reliable.
+
+### 180: Flow measurement devices and velocity (expansion) (medium)
+
+An orifice-plate meter creates a flow reading by doing what?
+
+- **A.** Forcing flow through a fixed opening and sensing the pressure drop
+- **B.** Timing a float through the bore
+- **C.** Counting the suspended particles that pass the plate edge during each minute of flow
+- **D.** Weighing the retained solids
+
+**Answer: A. Forcing flow through a fixed opening and sensing the pressure drop**
+
+An orifice plate restricts the flow and the resulting pressure drop across it is proportional to flow rate, a common differential-head method.
+
+### 181: Flow measurement devices and velocity (expansion) (easy)
+
+A totalizer and a rate meter on the same line differ in that the totalizer shows what?
+
+- **A.** The pressure at the meter
+- **B.** The instantaneous speed of the water moving through the metered section right now
+- **C.** Only the peak hourly flow
+- **D.** The cumulative volume that has passed over time
+
+**Answer: D. The cumulative volume that has passed over time**
+
+A totalizer accumulates total volume passed, while a rate indicator shows the instantaneous flow; both are read to manage a plant.
+
+### 182: Flow measurement devices and velocity (expansion) (hard)
+
+A doppler ultrasonic flow meter is best suited to water that is what?
+
+- **A.** Clear water free of suspended matter so the beam has little to strike
+- **B.** Warmer than the surrounding air
+- **C.** Carrying particles or bubbles that reflect the signal
+- **D.** Under very high pressure only
+
+**Answer: C. Carrying particles or bubbles that reflect the signal**
+
+A doppler meter needs reflectors such as particles or bubbles in the stream, so it suits dirtier water, unlike a transit-time unit for clean water.
+
+### 183: Flow measurement devices and velocity (expansion) (medium)
+
+A pitot gauge during a hydrant flow test reads which quantity?
+
+- **A.** The static main pressure only
+- **B.** The velocity head of the water leaving the outlet
+- **C.** The depth of the water main
+- **D.** The total number of gallons the hydrant has delivered since it was last tested
+
+**Answer: B. The velocity head of the water leaving the outlet**
+
+A pitot gauge senses velocity head at the flowing outlet, which is converted with the outlet size to estimate hydrant discharge.
+
+### 184: Well construction, components and water-level measurement (expansion) (medium)
+
+A pitless adapter on a well is installed to do what?
+
+- **A.** Route the discharge below frost depth while sealing the casing top
+- **B.** Increase the specific capacity of the well during the coldest part of the winter
+- **C.** Add chlorine to the well
+- **D.** Measure the pumping level
+
+**Answer: A. Route the discharge below frost depth while sealing the casing top**
+
+A pitless adapter carries the discharge out through the casing below the frost line while keeping the casing top sealed against contamination.
+
+### 185: Well construction, components and water-level measurement (expansion) (hard)
+
+The air-line method estimates a well's water level by reading what?
+
+- **A.** The total volume of air that the compressor delivers into the well each minute
+- **B.** The motor current draw
+- **C.** The air pressure needed to just push water out of the submerged tube
+- **D.** The casing temperature
+
+**Answer: C. The air pressure needed to just push water out of the submerged tube**
+
+The air-line method reads the pressure required to clear water from a submerged tube of known length, which gives the depth of submergence.
+
+### 186: Well construction, components and water-level measurement (expansion) (hard)
+
+Choosing a well screen slot size is based mainly on what?
+
+- **A.** The depth of the frost line
+- **B.** The grain size of the aquifer material and gravel pack
+- **C.** The horsepower rating of the vertical turbine pump chosen for the installation
+- **D.** The color of the casing
+
+**Answer: B. The grain size of the aquifer material and gravel pack**
+
+Slot size is matched to the aquifer and gravel-pack gradation so water passes freely while fine sand is held back from the well.
+
+### 187: Well construction, components and water-level measurement (expansion) (medium)
+
+The column pipe in a deep-well vertical turbine assembly does what?
+
+- **A.** Measures the drawdown
+- **B.** Seals the annular space
+- **C.** Stores a reserve of disinfectant that is slowly released into the pumped water
+- **D.** Carries water from the bowls up to the surface discharge
+
+**Answer: D. Carries water from the bowls up to the surface discharge**
+
+The column pipe conveys pumped water from the submerged bowl assembly up to the surface and supports the line shaft inside it.
+
+### 188: Well construction, components and water-level measurement (expansion) (hard)
+
+A well pump that spins backward briefly each time it stops suggests what missing or failed component?
+
+- **A.** A discharge check valve that should prevent backflow
+- **B.** A deeper screen
+- **C.** A sanitary seal that should close the top of the well casing annulus
+- **D.** A larger gravel pack
+
+**Answer: A. A discharge check valve that should prevent backflow**
+
+Backspin on shutdown means water is draining back through the pump, indicating a missing or failed check valve on the discharge.
+
+### 189: Drawdown, well interference and recovery (expansion) (medium)
+
+The cone of depression around a pumping well describes what?
+
+- **A.** The casing taper
+- **B.** The lowered water-table surface shaped around the well
+- **C.** A surface runoff pattern
+- **D.** The buildup of mineral scale that forms a cone inside the well screen openings
+
+**Answer: B. The lowered water-table surface shaped around the well**
+
+Pumping draws the water level down most at the well and less with distance, forming a cone-shaped depression in the surrounding water table.
+
+### 190: Drawdown, well interference and recovery (expansion) (hard)
+
+Two wells close together each lose yield when both run at once. What explains this?
+
+- **A.** Their cones of depression overlap and increase drawdown
+- **B.** The casings have corroded shut
+- **C.** The meters have failed together
+- **D.** One well is slowly pumping chlorinated water directly into the other well's screen
+
+**Answer: A. Their cones of depression overlap and increase drawdown**
+
+When cones of depression overlap, each well sees extra drawdown from the other, so combined pumping lowers the available yield at each.
+
+### 191: Drawdown, well interference and recovery (expansion) (medium)
+
+A well recovery test measures what after the pump stops?
+
+- **A.** The casing wall thickness
+- **B.** The chlorine demand of the aquifer
+- **C.** The rate at which the discharge check valve leaks back into the casing
+- **D.** How quickly the water level returns toward static
+
+**Answer: D. How quickly the water level returns toward static**
+
+A recovery test tracks the rise of water level back toward static after shutdown, which reflects how readily the aquifer transmits water.
+
+### 192: Drawdown, well interference and recovery (expansion) (medium)
+
+Regional static water levels have dropped across many wells over several dry years. What is the most likely cause?
+
+- **A.** Colder pumped water
+- **B.** Rising chlorine demand
+- **C.** Reduced aquifer recharge from the extended drought
+- **D.** A simultaneous failure of the water-level sounders at every well in the region
+
+**Answer: C. Reduced aquifer recharge from the extended drought**
+
+A broad, multi-well decline in static level during drought points to reduced recharge lowering the regional water table, not instrument error.
+
+### 193: Aquifers, hydrology and surface water influence (expansion) (easy)
+
+The water table is best defined as what?
+
+- **A.** The top of the confining clay
+- **B.** The lowest point that any well in the area has ever been drilled down to reach
+- **C.** The reservoir pool elevation
+- **D.** The upper surface of the saturated zone in an unconfined aquifer
+
+**Answer: D. The upper surface of the saturated zone in an unconfined aquifer**
+
+The water table is the top of the zone of saturation in an unconfined aquifer, rising and falling with recharge and withdrawal.
+
+### 194: Aquifers, hydrology and surface water influence (expansion) (hard)
+
+A perched aquifer differs from the main water table because it is what?
+
+- **A.** The deepest and most heavily mineralized water found anywhere in the basin
+- **B.** A confined, pressurized zone
+- **C.** A saturated zone held up by a local impermeable layer
+- **D.** A layer of pure surface runoff
+
+**Answer: C. A saturated zone held up by a local impermeable layer**
+
+A perched aquifer is a limited saturated zone sitting on a localized impermeable lens above the regional water table.
+
+### 195: Aquifers, hydrology and surface water influence (expansion) (hard)
+
+A spring that flows much harder within hours of a rainstorm suggests what about its source?
+
+- **A.** It is likely connected to shallow, surface-influenced water
+- **B.** It has a corroded casing
+- **C.** It draws from a deep, fully confined aquifer with a thick protective cap
+- **D.** It is losing specific capacity
+
+**Answer: A. It is likely connected to shallow, surface-influenced water**
+
+A quick, large flow response to rain indicates a shallow source under surface-water influence, which carries greater contamination risk.
+
+### 196: Aquifers, hydrology and surface water influence (expansion) (medium)
+
+Permeability of an aquifer describes what?
+
+- **A.** Its depth below the land
+- **B.** How readily it transmits water through its pore spaces
+- **C.** The total share of its volume that is made up of open pore space
+- **D.** Its dissolved oxygen level
+
+**Answer: B. How readily it transmits water through its pore spaces**
+
+Permeability is the ability of the formation to transmit water, distinct from porosity, which is the fraction of open space.
+
+### 197: Aquifers, hydrology and surface water influence (expansion) (medium)
+
+Porosity of an aquifer material refers to what?
+
+- **A.** The fraction of its volume made up of open spaces
+- **B.** The casing slot width
+- **C.** The mineral hardness
+- **D.** The speed at which water moves horizontally through the saturated formation
+
+**Answer: A. The fraction of its volume made up of open spaces**
+
+Porosity is the proportion of void space in the material, which governs how much water it can store, separate from how fast water moves.
+
+### 198: Source water quality and contaminant sources (expansion) (hard)
+
+Low dissolved oxygen in deep groundwater often lets iron and manganese stay in what form?
+
+- **A.** A hardness scale
+- **B.** A chlorinated residual
+- **C.** A settled solid that drops out before the water reaches the pump intake
+- **D.** A dissolved, reduced form that passes into the plant
+
+**Answer: D. A dissolved, reduced form that passes into the plant**
+
+Without oxygen, iron and manganese remain in soluble reduced forms underground, dissolving into the pumped water until the plant oxidizes them.
+
+### 199: Source water quality and contaminant sources (expansion) (medium)
+
+A rotten-egg odor in water drawn from a deep well most likely comes from what?
+
+- **A.** A sudden rise in the calcium and magnesium hardness of the aquifer water
+- **B.** Excess chlorine residual
+- **C.** Hydrogen sulfide gas dissolved in the groundwater
+- **D.** Suspended clay particles
+
+**Answer: C. Hydrogen sulfide gas dissolved in the groundwater**
+
+Hydrogen sulfide from anaerobic groundwater produces a rotten-egg odor and is addressed by oxidation and aeration during treatment.
+
+### 200: Source water quality and contaminant sources (expansion) (medium)
+
+A fuel-like odor appears in a shallow well near a service station. What source should be investigated?
+
+- **A.** An overdose of fluoride
+- **B.** A leaking underground fuel storage tank nearby
+- **C.** A warmer casing temperature
+- **D.** A seasonal increase in the natural hardness of the shallow aquifer water
+
+**Answer: B. A leaking underground fuel storage tank nearby**
+
+A gasoline or solvent odor near a fuel site points to a leaking tank contaminating the shallow aquifer, which warrants immediate investigation.
+
+### 201: Source water quality and contaminant sources (expansion) (hard)
+
+A warm, calm reservoir develops a toxic cyanobacterial bloom. Beyond taste and odor, why is this a treatment concern?
+
+- **A.** It instantly raises the delivered water pressure at every customer service connection
+- **B.** It lowers the source alkalinity
+- **C.** It can release cyanotoxins that require added treatment
+- **D.** It removes all turbidity
+
+**Answer: C. It can release cyanotoxins that require added treatment**
+
+Cyanobacterial blooms can release cyanotoxins such as microcystin, which standard clarification may not remove, so added treatment is needed.
+
+### 202: Source water quality and contaminant sources (expansion) (medium)
+
+Total dissolved solids in a source water come mainly from what?
+
+- **A.** Suspended clay particles that scatter light in the turbidity meter
+- **B.** Chlorine added at the plant
+- **C.** Entrained air bubbles
+- **D.** Minerals and salts dissolved from soil and rock
+
+**Answer: D. Minerals and salts dissolved from soil and rock**
+
+TDS reflects dissolved minerals and salts picked up from contact with soil and rock, measured apart from suspended, light-scattering turbidity.
+
+### 203: Alkalinity, hardness and buffering (expansion) (hard)
+
+Carbonate hardness is the portion of hardness associated with which ions?
+
+- **A.** Bicarbonate and carbonate alkalinity in the water
+- **B.** Dissolved oxygen
+- **C.** Sodium and potassium only
+- **D.** The chloride and sulfate anions dissolved in the same water sample
+
+**Answer: A. Bicarbonate and carbonate alkalinity in the water**
+
+Carbonate (temporary) hardness is the share balanced by bicarbonate and carbonate, distinct from noncarbonate hardness tied to chloride and sulfate.
+
+### 204: Alkalinity, hardness and buffering (expansion) (hard)
+
+Why can a water with very low alkalinity show large pH swings when a small amount of acid is added?
+
+- **A.** It carries so much calcium that the pH holds perfectly steady
+- **B.** It has little buffering capacity to absorb the acid
+- **C.** It has high turbidity
+- **D.** It holds excess dissolved oxygen
+
+**Answer: B. It has little buffering capacity to absorb the acid**
+
+Low alkalinity means little buffering, so even a small acid addition drives a large pH change, which complicates treatment control.
+
+### 205: Alkalinity, hardness and buffering (expansion) (hard)
+
+Noncarbonate hardness is associated mainly with which compounds?
+
+- **A.** Calcium and magnesium paired with sulfate and chloride
+- **B.** Bicarbonate and carbonate that also provide the water's alkalinity
+- **C.** Sodium bicarbonate only
+- **D.** Dissolved carbon dioxide
+
+**Answer: A. Calcium and magnesium paired with sulfate and chloride**
+
+Noncarbonate (permanent) hardness comes from calcium and magnesium balanced by sulfate and chloride, and it is not removed by boiling.
+
+### 206: Reservoir dynamics, intake management and pretreatment (expansion) (hard)
+
+In fall turnover, a stratified reservoir mixes top to bottom. Why does this challenge the plant?
+
+- **A.** The source hardness falls to zero
+- **B.** The intake freezes shut
+- **C.** The reservoir instantly loses all of its stored water through the intake
+- **D.** Low-quality bottom water with iron, manganese and odor mixes upward
+
+**Answer: D. Low-quality bottom water with iron, manganese and odor mixes upward**
+
+Turnover mixes oxygen-poor bottom water carrying iron, manganese, and odor compounds throughout the reservoir, raising the treatment load.
+
+### 207: Reservoir dynamics, intake management and pretreatment (expansion) (medium)
+
+The thermocline in a stratified reservoir is best described as what?
+
+- **A.** The visible scum layer that forms on the surface during an algal bloom
+- **B.** The intake screen opening
+- **C.** The zone of rapid temperature change between warm and cold layers
+- **D.** The sediment layer on the bottom
+
+**Answer: C. The zone of rapid temperature change between warm and cold layers**
+
+The thermocline is the transition zone where temperature drops sharply between the warm upper layer and the cold lower layer in summer.
+
+### 208: Reservoir dynamics, intake management and pretreatment (expansion) (hard)
+
+An operator shifts to a mid-depth intake during a surface algal bloom. What is the goal?
+
+- **A.** To bypass all disinfection
+- **B.** To draw water that avoids the surface algae and bottom low-oxygen zone
+- **C.** To raise the delivered pressure at the customers served by the plant
+- **D.** To increase the source hardness
+
+**Answer: B. To draw water that avoids the surface algae and bottom low-oxygen zone**
+
+Selecting a mid-depth intake lets the operator avoid both surface algae and anoxic bottom water, drawing the best available raw water.
+
+### 209: Reservoir dynamics, intake management and pretreatment (expansion) (medium)
+
+Presedimentation ahead of the main plant is most useful for a source that is what?
+
+- **A.** A clear, protected groundwater well with very low turbidity
+- **B.** A finished-water storage tank
+- **C.** A chlorine contact basin
+- **D.** A river carrying heavy silt and sand loads
+
+**Answer: D. A river carrying heavy silt and sand loads**
+
+Presedimentation removes heavy silt and sand before the main process, so it benefits turbid river sources far more than clean groundwater.
+
+### 210: Reservoir dynamics, intake management and pretreatment (expansion) (easy)
+
+A bar screen or microstrainer at a surface intake serves what purpose?
+
+- **A.** To measure the intake flow rate
+- **B.** To add the final disinfectant dose to the raw water as it enters
+- **C.** To remove debris, leaves and large organisms before treatment
+- **D.** To raise the finished water alkalinity
+
+**Answer: C. To remove debris, leaves and large organisms before treatment**
+
+Screens at the intake keep debris, leaves, fish, and large organisms out of the plant, protecting pumps and downstream processes.
+
+### 211: Security, cross-connections and storage protection (expansion) (medium)
+
+A cross-connection between a potable main and a non-potable source is a hazard because it can do what?
+
+- **A.** Allow backflow of contamination into the drinking water
+- **B.** Lower the main pressure during peak demand
+- **C.** Raise the chlorine residual at the plant above its normal target
+- **D.** Increase the source water hardness
+
+**Answer: A. Allow backflow of contamination into the drinking water**
+
+A cross-connection can let contaminated water back-siphon or be pushed into the potable system, so backflow prevention is required at the hazard.
+
+### 212: Security, cross-connections and storage protection (expansion) (medium)
+
+During a storage-tank inspection the operator finds a torn vent screen and droppings inside. What is the immediate concern?
+
+- **A.** The tank has lost pressure and fails to deliver to customers
+- **B.** Birds or insects may have contaminated the stored water
+- **C.** The paint coating has become too thick
+- **D.** The water hardness has risen inside the tank
+
+**Answer: B. Birds or insects may have contaminated the stored water**
+
+A torn vent screen with evidence of entry signals possible contamination, so the water is tested and the screen repaired before the tank stays in service.
+
+### 213: Source monitoring and abnormal conditions (expansion) (hard)
+
+A reservoir that was clear turns milky-green over one warm week with a rising pH each afternoon. What is the likely cause?
+
+- **A.** An increase in dissolved iron
+- **B.** A failure of the intake screen
+- **C.** Photosynthesis by an algal bloom consuming carbon dioxide
+- **D.** A sudden drop in the reservoir water level caused by a downstream pipe break
+
+**Answer: C. Photosynthesis by an algal bloom consuming carbon dioxide**
+
+Heavy daytime photosynthesis by algae removes carbon dioxide and raises pH, and the green color signals a developing bloom.
+
+### 214: Source monitoring and abnormal conditions (expansion) (medium)
+
+An intake screen shows a steadily rising head loss over several days. What should the operator suspect?
+
+- **A.** Debris or biological growth clogging the screen openings
+- **B.** A gradual rise in the finished water chlorine residual at the plant
+- **C.** A reduction in system demand
+- **D.** A drop in the source water temperature
+
+**Answer: A. Debris or biological growth clogging the screen openings**
+
+Rising head loss across an intake screen indicates it is clogging with debris or growth and needs cleaning to protect the intake.
+
+### 215: Source monitoring and abnormal conditions (expansion) (medium)
+
+Why is raw-water turbidity logged continuously at a surface plant?
+
+- **A.** It directly sets the hardness delivered to the served customers
+- **B.** It drives coagulant dosing and warns of upstream events
+- **C.** It records the system pressure
+- **D.** It measures the chlorine demand of the clearwell
+
+**Answer: B. It drives coagulant dosing and warns of upstream events**
+
+Continuous raw turbidity guides coagulant dose changes and flags storms or spills early, so the plant can respond before finished water suffers.
+
+### 216: Source monitoring and abnormal conditions (expansion) (medium)
+
+A groundwater source shows a slow, year-over-year rise in nitrate. What source is most consistent with this trend?
+
+- **A.** An overdose of plant coagulant
+- **B.** A corroding cast-iron water main in the distribution system
+- **C.** An algal bloom in a surface reservoir
+- **D.** Long-term agricultural fertilizer and manure leaching
+
+**Answer: D. Long-term agricultural fertilizer and manure leaching**
+
+A gradual nitrate climb in groundwater typically reflects sustained fertilizer and manure leaching into the aquifer over years.
+
+### 217: Source monitoring and abnormal conditions (expansion) (medium)
+
+An operator reviews a sanitary survey of the watershed to do what?
+
+- **A.** Calibrate the plant turbidimeter against a standard
+- **B.** Measure the finished water hardness
+- **C.** Identify potential contamination sources upstream of the intake
+- **D.** Set the exact chlorine dose fed at the plant each day
+
+**Answer: C. Identify potential contamination sources upstream of the intake**
+
+A watershed sanitary survey locates and evaluates potential contamination sources, supporting source protection and treatment planning.
+
+### 218: Coagulation and settling basics (expansion) (medium)
+
+Rapid or flash mixing at the head of a plant serves what purpose?
+
+- **A.** To disperse coagulant quickly through the water
+- **B.** To hold the water still so heavy particles settle to the floor
+- **C.** To add the final chlorine dose
+- **D.** To strain out large debris
+
+**Answer: A. To disperse coagulant quickly through the water**
+
+Flash mixing spreads coagulant uniformly and almost instantly so it can destabilize particles before flocculation begins.
+
+### 219: Coagulation and settling basics (expansion) (medium)
+
+A sedimentation basin shows floc carrying over the effluent weir. What is a likely cause?
+
+- **A.** The water in the basin has become too cold to hold any floc
+- **B.** The flow exceeds the basin's settling capacity
+- **C.** The chlorine residual is too high
+- **D.** The source alkalinity is too low
+
+**Answer: B. The flow exceeds the basin's settling capacity**
+
+Floc carryover often means the basin is overloaded hydraulically, so solids do not have time to settle before reaching the weir.
+
+### 220: Coagulation and settling basics (expansion) (medium)
+
+Why is coagulant dose set from jar tests rather than a fixed recipe?
+
+- **A.** The law requires one specific dose for all surface plants
+- **B.** Coagulant cost is identical at every dose
+- **C.** Jar tests measure the chlorine residual
+- **D.** Raw water quality varies, so the best dose changes
+
+**Answer: D. Raw water quality varies, so the best dose changes**
+
+Jar tests find the dose that best clarifies the current raw water, which shifts with turbidity, temperature, and alkalinity.
+
+### 221: Coagulation and settling basics (expansion) (medium)
+
+Floc that is small, slow-settling and cloudy in a jar test most likely indicates what?
+
+- **A.** A perfectly optimized dose that needs no change
+- **B.** An excess of finished water chlorine
+- **C.** An inadequate coagulant dose for the raw water
+- **D.** A rise in system pressure
+
+**Answer: C. An inadequate coagulant dose for the raw water**
+
+Pin floc that will not settle usually signals too little coagulant or poor mixing for the current raw water, so the dose is adjusted.
+
+### 222: Filtration operation and backwash (expansion) (medium)
+
+Filter ripening just after a backwash describes what?
+
+- **A.** A brief period of higher turbidity until the bed re-establishes removal
+- **B.** The addition of chlorine to the filtered water
+- **C.** The clogging of the underdrain with gravel
+- **D.** The permanent loss of the filter's ability to remove particles
+
+**Answer: A. A brief period of higher turbidity until the bed re-establishes removal**
+
+Right after backwash a clean bed removes particles less efficiently for a short time, so effluent turbidity is watched until the filter ripens.
+
+### 223: Filtration operation and backwash (expansion) (medium)
+
+Filtering to waste after a backwash is practiced to do what?
+
+- **A.** Raise the head loss across a clean bed
+- **B.** Permanently lower the plant's production capacity
+- **C.** Add the final disinfectant to the backwash water before reuse
+- **D.** Divert the first, higher-turbidity filtrate until quality improves
+
+**Answer: D. Divert the first, higher-turbidity filtrate until quality improves**
+
+Filter-to-waste sends the initial poorer-quality water during ripening to waste rather than to the clearwell, protecting finished quality.
+
+### 224: Filtration operation and backwash (expansion) (medium)
+
+In backwash sequencing, an air scour step before the water wash does what?
+
+- **A.** Raises the clean-bed head loss
+- **B.** Loosens attached solids so the water wash removes them better
+- **C.** Permanently compacts the media bed
+- **D.** Adds the final chlorine dose into the backwash supply
+
+**Answer: B. Loosens attached solids so the water wash removes them better**
+
+Air scour agitates and loosens trapped solids and surface grime first, so the following water wash cleans the bed more completely.
+
+### 225: Filtration operation and backwash (expansion) (hard)
+
+A filter backwash rate set too high can cause what problem?
+
+- **A.** A drop in the raw water turbidity
+- **B.** An increase in source water hardness
+- **C.** Loss of filter media out with the wash water
+- **D.** A permanent rise in the clean-bed filtration rate
+
+**Answer: C. Loss of filter media out with the wash water**
+
+Excessive backwash velocity fluidizes the bed too much and can carry media over the troughs, gradually depleting the filter.
+
+### 226: Filtration operation and backwash (expansion) (medium)
+
+A filter run that ends far sooner than normal at the same flow suggests what?
+
+- **A.** A heavier solids load or a partly clogged bed
+- **B.** A drop in the system demand overnight
+- **C.** A larger gravel support layer
+- **D.** An increase in the finished water chlorine residual
+
+**Answer: A. A heavier solids load or a partly clogged bed**
+
+Short runs at normal flow point to a higher incoming solids load or a bed not fully cleaned, both of which shorten the time to terminal head loss.
+
+### 227: Filtration operation and backwash (expansion) (hard)
+
+Dual-media filters place anthracite over sand for what reason?
+
+- **A.** The arrangement lowers the source alkalinity
+- **B.** The coal adds chlorine to the filtrate
+- **C.** Sand on top would backwash out more easily than the coarse coal
+- **D.** Coarser anthracite on top traps large floc, extending the run
+
+**Answer: D. Coarser anthracite on top traps large floc, extending the run**
+
+Coarse, light anthracite over fine, dense sand provides graded filtration, catching large particles up top so runs last longer before terminal head loss.
+
+### 228: Filtration operation and backwash (expansion) (medium)
+
+Why does the operator record both initial and terminal head loss for each filter?
+
+- **A.** To set the chlorine demand of the clearwell each day
+- **B.** To track fouling and judge when backwash is due
+- **C.** To calibrate the raw turbidimeter
+- **D.** To measure the source water color
+
+**Answer: B. To track fouling and judge when backwash is due**
+
+Logging head loss shows how quickly the bed fouls and helps the operator schedule backwash before breakthrough or air binding occurs.
+
+### 229: Disinfection chemistry and control (expansion) (hard)
+
+Why does cold water usually require a higher CT for the same pathogen inactivation?
+
+- **A.** Cold water carries more turbidity
+- **B.** Cold water holds far less chlorine in solution
+- **C.** Cold water has a much higher pH
+- **D.** Disinfection reactions slow as temperature drops
+
+**Answer: D. Disinfection reactions slow as temperature drops**
+
+Disinfection kinetics slow in cold water, so a greater CT (higher concentration, longer time, or both) is needed to reach the same inactivation.
+
+### 230: Disinfection chemistry and control (expansion) (hard)
+
+At a fixed chlorine dose, raising the pH of the water tends to do what to disinfection?
+
+- **A.** Have no effect on the reaction at all
+- **B.** Strengthen it by forming more dissolved chlorine gas
+- **C.** Weaken it as more hypochlorite ion forms
+- **D.** Remove the turbidity directly
+
+**Answer: C. Weaken it as more hypochlorite ion forms**
+
+Higher pH shifts the free chlorine toward the weaker hypochlorite ion, so the same dose disinfects less effectively unless CT is increased.
+
+### 231: Disinfection chemistry and control (expansion) (hard)
+
+An operator must raise CT quickly during a high-flow event. Which change is most direct?
+
+- **A.** Reduce the basin's baffling
+- **B.** Increase the chlorine residual in the contact basin
+- **C.** Decrease the applied dose
+- **D.** Lower the temperature of the water held in the contact basin
+
+**Answer: B. Increase the chlorine residual in the contact basin**
+
+Since contact time falls as flow rises, raising the residual increases concentration and restores CT most directly during a high-flow period.
+
+### 232: Disinfection chemistry and control (expansion) (hard)
+
+Poor baffling in a chlorine contact basin reduces effective CT because it does what?
+
+- **A.** Allows short-circuiting that cuts real contact time
+- **B.** Raises the measured chlorine residual above the dose
+- **C.** Removes turbidity from the water
+- **D.** Increases the source water alkalinity
+
+**Answer: A. Allows short-circuiting that cuts real contact time**
+
+Short-circuiting lets some water pass quickly with less contact, so the effective contact time and the real CT are lower than the basin volume implies.
+
+### 233: Disinfection chemistry and control (expansion) (hard)
+
+A plant switches from free chlorine to chloramine for the distribution residual. What tradeoff should the operator expect?
+
+- **A.** A large rise in source turbidity
+- **B.** A complete end to all monitoring
+- **C.** A faster kill but a shorter-lasting residual
+- **D.** A more stable residual but slower disinfection
+
+**Answer: D. A more stable residual but slower disinfection**
+
+Chloramine holds a longer, more stable residual in the mains and forms fewer regulated byproducts, but it disinfects more slowly than free chlorine.
+
+### 234: Disinfection chemistry and control (expansion) (hard)
+
+Nitrification in a chloraminated distribution system is signaled by what?
+
+- **A.** A drop in the system pressure overnight
+- **B.** A sharp rise in the source water hardness entering the plant
+- **C.** A loss of residual with rising nitrite and bacterial counts
+- **D.** An increase in the finished water turbidity at the plant
+
+**Answer: C. A loss of residual with rising nitrite and bacterial counts**
+
+Nitrifying bacteria consume chloramine, so a falling residual with rising nitrite and heterotrophic counts warns of nitrification in the system.
+
+### 235: Byproducts, TOC and precursor control (expansion) (hard)
+
+Which operating change tends to lower trihalomethane formation?
+
+- **A.** Raising the chlorine dose well above the demand early in the plant
+- **B.** Removing organic precursors before adding chlorine
+- **C.** Holding the chlorinated water longer before delivery
+- **D.** Increasing the finished water turbidity
+
+**Answer: B. Removing organic precursors before adding chlorine**
+
+Lowering precursors by enhanced coagulation or carbon, and delaying chlorination, reduces the organic material available to form THMs.
+
+### 236: Byproducts, TOC and precursor control (expansion) (medium)
+
+Haloacetic acids and trihalomethanes are grouped together in monitoring because they are what?
+
+- **A.** Regulated disinfection byproducts of chlorination
+- **B.** Indicators of adequate system pressure
+- **C.** Two forms of hardness in the source water
+- **D.** Two coagulant chemicals fed at the flash mixer
+
+**Answer: A. Regulated disinfection byproducts of chlorination**
+
+HAAs and THMs are both regulated chlorination byproducts, so systems monitor and control them together under the disinfection byproduct rule.
+
+### 237: Byproducts, TOC and precursor control (expansion) (medium)
+
+A plant sees THM results climb every summer. What is the most likely driver?
+
+- **A.** A seasonal drop in the source water hardness entering the plant
+- **B.** Cooler water slowing all plant reactions
+- **C.** Warmer water and higher organics speed byproduct formation
+- **D.** A reduction in the applied chlorine dose
+
+**Answer: C. Warmer water and higher organics speed byproduct formation**
+
+Warm temperatures and seasonal organic loads accelerate THM formation, so summer results commonly rise and prompt precursor control.
+
+### 238: Corrosion control and sequestration (expansion) (medium)
+
+A system adds orthophosphate for corrosion control. How does it work?
+
+- **A.** It strips the chlorine residual from the water
+- **B.** It forms a protective film on pipe interior surfaces
+- **C.** It increases the water hardness sharply
+- **D.** It raises the source water turbidity to coat the pipe
+
+**Answer: B. It forms a protective film on pipe interior surfaces**
+
+Orthophosphate builds a protective film on pipe walls that limits metal release, a common corrosion-control approach for lead and copper.
+
+### 239: Corrosion control and sequestration (expansion) (hard)
+
+The Langelier Index is used by an operator to estimate what?
+
+- **A.** Whether water tends to deposit or dissolve calcium carbonate
+- **B.** The turbidity of the filtered water
+- **C.** The flow rate through a Parshall flume
+- **D.** The exact chlorine residual leaving the contact basin
+
+**Answer: A. Whether water tends to deposit or dissolve calcium carbonate**
+
+The LSI indicates whether water is scale-forming or corrosive with respect to calcium carbonate, guiding pH and alkalinity adjustment.
+
+### 240: Corrosion control and sequestration (expansion) (medium)
+
+Sequestration with a polyphosphate controls low levels of iron and manganese by doing what?
+
+- **A.** Removing the chlorine residual
+- **B.** Oxidizing and filtering them out of the water
+- **C.** Raising the water pH above 10
+- **D.** Holding them in solution so they do not stain
+
+**Answer: D. Holding them in solution so they do not stain**
+
+Sequestration binds low concentrations of iron and manganese in solution so they do not precipitate and stain, rather than removing them.
+
+### 241: Taste, odor, iron and manganese (expansion) (medium)
+
+Potassium permanganate is fed ahead of filtration mainly to do what?
+
+- **A.** Lower the finished water chlorine residual directly
+- **B.** Raise the source water alkalinity
+- **C.** Oxidize iron and manganese so they can be filtered out
+- **D.** Add color to aid flow measurement
+
+**Answer: C. Oxidize iron and manganese so they can be filtered out**
+
+Permanganate oxidizes dissolved iron and manganese to filterable solids and also helps with some taste and odor compounds ahead of filtration.
+
+### 242: Taste, odor, iron and manganese (expansion) (hard)
+
+A chlorinous complaint appears only at the far ends of the system, while the plant residual looks normal. What is the usual explanation?
+
+- **A.** Long detention lets the residual change and byproducts form
+- **B.** The turbidimeter needs calibration
+- **C.** The plant is overdosing chlorine at the headworks
+- **D.** The source hardness has risen sharply
+
+**Answer: A. Long detention lets the residual change and byproducts form**
+
+Water aging in the far reaches of the system can shift taste and raise byproducts even when the plant residual is normal, prompting flushing or dosing review.
+
+### 243: Taste, odor, iron and manganese (expansion) (medium)
+
+Earthy, musty complaints from geosmin and MIB are best treated with what?
+
+- **A.** A reduction in the contact basin baffling
+- **B.** Powdered or granular activated carbon adsorption
+- **C.** An increase in the backwash rate
+- **D.** A higher chlorine dose at the plant headworks
+
+**Answer: B. Powdered or granular activated carbon adsorption**
+
+Activated carbon adsorbs geosmin and MIB, the common earthy-musty compounds from algae, which chlorination alone does not remove well.
+
+### 244: Best available technology and removal (expansion) (medium)
+
+Aeration is an effective treatment for which group of source-water problems?
+
+- **A.** Suspended clay turbidity particles
+- **B.** Dissolved calcium and magnesium hardness in the source water
+- **C.** Coliform bacteria in the mains
+- **D.** Volatile compounds, radon, and some taste and odor
+
+**Answer: D. Volatile compounds, radon, and some taste and odor**
+
+Aeration strips volatile organic compounds, radon, hydrogen sulfide, and some taste and odor compounds, and can oxidize iron and manganese.
+
+### 245: Best available technology and removal (expansion) (medium)
+
+Ion exchange is commonly applied to reduce which contaminant?
+
+- **A.** Suspended turbidity particles in the raw water
+- **B.** The chlorine residual in the clearwell
+- **C.** Nitrate or hardness, by swapping ions on a resin
+- **D.** The system operating pressure
+
+**Answer: C. Nitrate or hardness, by swapping ions on a resin**
+
+Ion exchange swaps target ions such as nitrate or hardness for benign ions on a resin, a recognized technology for those contaminants.
+
+### 246: Best available technology and removal (expansion) (medium)
+
+Granular activated carbon contactors are chosen mainly to remove what?
+
+- **A.** Suspended sand carried over from the settling basin
+- **B.** Dissolved organic compounds and taste and odor
+- **C.** Chlorine gas from the cylinders
+- **D.** Calcium hardness from the source water
+
+**Answer: B. Dissolved organic compounds and taste and odor**
+
+GAC adsorbs dissolved organics, synthetic chemicals, and taste and odor compounds, and is a best available technology for several of them.
+
+### 247: Disinfectant selection and application points (expansion) (hard)
+
+UV disinfection is valued against Cryptosporidium for what reason?
+
+- **A.** It leaves a strong lasting residual throughout the distribution mains
+- **B.** It raises the source water alkalinity
+- **C.** It removes dissolved hardness from the water
+- **D.** It inactivates the oocysts that resist chlorine well
+
+**Answer: D. It inactivates the oocysts that resist chlorine well**
+
+UV light damages the genetic material of chlorine-resistant protozoa such as Cryptosporidium, though it leaves no residual, so chlorine is still added.
+
+### 248: Disinfectant selection and application points (expansion) (hard)
+
+Ozone is a powerful treatment oxidant, but its main operational limitation is what?
+
+- **A.** It leaves no lasting residual in the distribution system
+- **B.** It is far too weak to inactivate most waterborne pathogens
+- **C.** It raises the finished water turbidity sharply
+- **D.** It can only be used in groundwater plants
+
+**Answer: A. It leaves no lasting residual in the distribution system**
+
+Ozone disinfects and oxidizes strongly but decays quickly and leaves no residual, so a secondary disinfectant is added for distribution protection.
+
+### 249: Disinfectant selection and application points (expansion) (hard)
+
+Pre-chlorination at the plant headworks can raise byproducts, so an operator may instead apply chlorine where?
+
+- **A.** Directly into the raw-water reservoir months ahead
+- **B.** After clarification, once organic precursors are reduced
+- **C.** Into the backwash waste stream
+- **D.** Only at the farthest customer tap
+
+**Answer: B. After clarification, once organic precursors are reduced**
+
+Moving the chlorination point past coagulation and settling means fewer organic precursors remain, lowering byproduct formation while keeping disinfection.
+
+### 250: Disinfectant selection and application points (expansion) (hard)
+
+Why might a plant maintain a small free-chlorine residual even when using chloramines in the system?
+
+- **A.** Periodic free-chlorine burns help control nitrification
+- **B.** Free chlorine lowers the source turbidity
+- **C.** Free chlorine removes the hardness that chloramine leaves behind
+- **D.** It eliminates the need for any monitoring
+
+**Answer: A. Periodic free-chlorine burns help control nitrification**
+
+Temporary free-chlorine conversions ("burns") help suppress nitrifying bacteria that can degrade chloramine residual in the distribution system.
+
+### 251: Disinfectant selection and application points (expansion) (medium)
+
+A disinfectant's effectiveness is reduced by high turbidity because particles do what?
+
+- **A.** Add alkalinity that speeds inactivation
+- **B.** Raise the water pH toward the strong disinfecting range
+- **C.** Shield microorganisms from contact with the disinfectant
+- **D.** Increase the dissolved oxygen available for the reaction
+
+**Answer: C. Shield microorganisms from contact with the disinfectant**
+
+Particles can harbor and shield microbes from the disinfectant, so low turbidity is required before disinfection is credited.
+
+### 252: Turbidity, head loss and process troubleshooting (expansion) (hard)
+
+Combined filter effluent reads 0.08 NTU but one individual filter reads 0.9 NTU. What should the operator do?
+
+- **A.** Raise the chlorine dose to offset the high filter
+- **B.** Increase the backwash rate on all filters at once
+- **C.** Record only the low combined value and take no action
+- **D.** Investigate and likely remove the high filter from service
+
+**Answer: D. Investigate and likely remove the high filter from service**
+
+An individual filter well above the others signals a failing bed; the operator investigates and may take it offline rather than hide it in the blend.
+
+### 253: Turbidity, head loss and process troubleshooting (expansion) (hard)
+
+Air binding in a filter is most likely when what condition develops?
+
+- **A.** The backwash rate is set far too low for the bed
+- **B.** The source water turbidity drops near zero
+- **C.** Head loss grows so large that gases come out of solution
+- **D.** The clearwell residual rises above target
+
+**Answer: C. Head loss grows so large that gases come out of solution**
+
+When head loss becomes excessive, pressure in the bed can drop enough to release dissolved gases, forming air pockets that disrupt filtration.
+
+### 254: Turbidity, head loss and process troubleshooting (expansion) (medium)
+
+A sudden turbidity breakthrough late in a filter run is best handled by doing what?
+
+- **A.** Raising the filtration rate to flush the particles through
+- **B.** Taking the filter offline and backwashing it
+- **C.** Lowering the plant chlorine dose
+- **D.** Increasing the source alkalinity
+
+**Answer: B. Taking the filter offline and backwashing it**
+
+Breakthrough means the bed is passing particles, so the filter is removed from service and backwashed rather than run harder.
+
+### 255: Turbidity, head loss and process troubleshooting (expansion) (medium)
+
+Why is filtration rate limited to a maximum value for a given filter design?
+
+- **A.** Excessive rate drives particle breakthrough and shortens runs
+- **B.** A lower rate raises the chlorine demand
+- **C.** The rate sets the system pressure directly
+- **D.** Higher rates reduce the source water hardness at the plant
+
+**Answer: A. Excessive rate drives particle breakthrough and shortens runs**
+
+Running above the design filtration rate pushes particles through and shortens runs, so a maximum rate protects finished-water quality.
+
+### 256: Chlorine handling and feed response (expansion) (medium)
+
+A chlorine residual analyzer at the plant drops toward zero while dose is unchanged. What should the operator check first?
+
+- **A.** An increase in the source water hardness
+- **B.** A change in the distribution system pressure
+- **C.** A calibration of the finished-water turbidimeter
+- **D.** A rise in chlorine demand or a feed interruption
+
+**Answer: D. A rise in chlorine demand or a feed interruption**
+
+A falling residual at a steady dose points to higher demand or a feed problem, so the operator checks the feed system and demand before other causes.
+
+### 257: Chlorine handling and feed response (expansion) (medium)
+
+A gas chlorinator's rotameter ball sticks and the feed becomes erratic. What is the appropriate response?
+
+- **A.** Ignore it because the dial still displays a number
+- **B.** Service the rotameter and verify the actual feed rate
+- **C.** Raise the system pressure to free the ball
+- **D.** Switch the residual analyzer to manual
+
+**Answer: B. Service the rotameter and verify the actual feed rate**
+
+A sticking rotameter gives false feed readings, so it is serviced and the true feed rate verified to maintain accurate dosing.
+
+### 258: Chlorine handling and feed response (expansion) (medium)
+
+Why is a chlorine leak detector required in a gas chlorine room?
+
+- **A.** It measures the source water alkalinity
+- **B.** It sets the plant filtration rate
+- **C.** The detector raises the available chlorine of the cylinders
+- **D.** Chlorine gas is toxic and detection enables fast response
+
+**Answer: D. Chlorine gas is toxic and detection enables fast response**
+
+Because chlorine gas is toxic and heavier than air, a detector gives early warning so operators can respond and evacuate as needed.
+
+### 259: Chemical feeder operation and troubleshooting (expansion) (medium)
+
+A metering pump runs but delivers no chemical. Which cause should the operator check first?
+
+- **A.** A lost prime or air-bound suction line
+- **B.** A gradual rise in the finished water hardness
+- **C.** An increase in the system demand
+- **D.** A dirty finished-water turbidimeter
+
+**Answer: A. A lost prime or air-bound suction line**
+
+A pump that runs without delivering is usually air-bound or has lost prime, so the suction side and foot valve are checked before other causes.
+
+### 260: Chemical feeder operation and troubleshooting (expansion) (medium)
+
+A dry chemical feeder bridges and stops delivering powder. What is the likely cause?
+
+- **A.** The water temperature dropped overnight
+- **B.** The feed rate was set too low on the controller
+- **C.** Moisture or caking has clogged the hopper flow
+- **D.** The chlorine residual rose above target
+
+**Answer: C. Moisture or caking has clogged the hopper flow**
+
+Bridging occurs when damp or caked powder arches over the outlet and stops flowing, so the hopper is kept dry and agitated to maintain feed.
+
+### 261: Chemical feeder operation and troubleshooting (expansion) (medium)
+
+An eductor on a gas chlorinator or a hypochlorite feed creates what?
+
+- **A.** A rise in the finished water pH
+- **B.** A measurement of the source turbidity
+- **C.** A high-pressure zone that blocks the chemical feed
+- **D.** A vacuum or suction that draws and injects the chemical
+
+**Answer: D. A vacuum or suction that draws and injects the chemical**
+
+An eductor uses flowing water to create a vacuum that draws the chemical in and injects it into the process stream, central to solution feed systems.
+
+### 262: Chemical feeder operation and troubleshooting (expansion) (medium)
+
+Scaling inside a hypochlorite feed line is reduced by doing what?
+
+- **A.** Diluting the solution and flushing the line periodically
+- **B.** Adding hardness to the carrier water
+- **C.** Raising the hypochlorite strength to its maximum
+- **D.** Lowering the plant filtration rate
+
+**Answer: A. Diluting the solution and flushing the line periodically**
+
+Concentrated hypochlorite scales lines with calcium deposits, so diluting the feed and periodic flushing keep the injection point and line clear.
+
+### 263: Chemical feeder operation and troubleshooting (expansion) (medium)
+
+To verify a chemical feeder's true output, the operator performs what check?
+
+- **A.** A measurement of the system pressure
+- **B.** A calibration of the plant turbidimeter
+- **C.** A drawdown test timing a known volume used
+- **D.** A reading of the finished-water chlorine residual only
+
+**Answer: C. A drawdown test timing a known volume used**
+
+A drawdown test times the volume drawn from a calibration column over a set period, giving the feeder's actual delivered output.
+
+### 264: Chemical feeder operation and troubleshooting (expansion) (medium)
+
+A feed system uses a pulsation dampener on a metering pump discharge to do what?
+
+- **A.** Increase the source water alkalinity
+- **B.** Smooth the pulsing flow into a steadier feed
+- **C.** Raise the available chlorine of the fed solution
+- **D.** Measure the delivered dose directly
+
+**Answer: B. Smooth the pulsing flow into a steadier feed**
+
+A dampener evens out the stroke-by-stroke pulses of a positive-displacement pump so the chemical feed and any downstream reading are steadier.
+
+### 265: Chemical feeder operation and troubleshooting (expansion) (hard)
+
+A back-pressure or anti-siphon valve on a chemical feed line prevents what?
+
+- **A.** The source water from entering the plant
+- **B.** The pump from building any discharge pressure
+- **C.** The measurement of the feed rate
+- **D.** Uncontrolled siphoning of chemical into the main
+
+**Answer: D. Uncontrolled siphoning of chemical into the main**
+
+A back-pressure/anti-siphon valve stops chemical from siphoning freely when downstream pressure is low, keeping dosing controlled and accurate.
+
+### 266: Pumps, motors and gearboxes (expansion) (medium)
+
+A centrifugal pump's discharge pressure and flow both fall off suddenly. Which cause fits best?
+
+- **A.** A drop in the outdoor air temperature
+- **B.** A rise in the finished water chlorine residual
+- **C.** A clogged suction, closed valve, or loss of prime
+- **D.** A scheduled change to the plant turbidity target
+
+**Answer: C. A clogged suction, closed valve, or loss of prime**
+
+A simultaneous loss of flow and pressure usually means the pump is starved on the suction side or has lost prime, so those are checked first.
+
+### 267: Pumps, motors and gearboxes (expansion) (hard)
+
+Why is net positive suction head important when operating a centrifugal pump?
+
+- **A.** It determines the source water hardness
+- **B.** Too little available suction head leads to cavitation
+- **C.** It fixes the distribution system pressure
+- **D.** It sets the chlorine dose delivered by the plant
+
+**Answer: B. Too little available suction head leads to cavitation**
+
+If the available suction head falls below what the pump requires, the water flashes to vapor and cavitation damages the impeller, so NPSH is managed.
+
+### 268: Pumps, motors and gearboxes (expansion) (hard)
+
+A pump operated far off its best efficiency point tends to do what?
+
+- **A.** Suffer more vibration, heat and premature wear
+- **B.** Deliver a higher available chlorine residual
+- **C.** Raise the source alkalinity
+- **D.** Lower the raw water turbidity
+
+**Answer: A. Suffer more vibration, heat and premature wear**
+
+Running well away from the best efficiency point raises radial loads, vibration, and heat, which shortens the life of bearings and seals.
+
+### 269: Pumps, motors and gearboxes (expansion) (medium)
+
+A packing gland on a pump shaft is adjusted to allow what?
+
+- **A.** A rise in the finished water hardness
+- **B.** An increase in the discharge pressure
+- **C.** A slow drip that lubricates and cools the packing
+- **D.** A bone-dry seal that shows no visible leakage
+
+**Answer: C. A slow drip that lubricates and cools the packing**
+
+Packing is set to drip slightly so the shaft stays lubricated and cool; a bone-dry gland overheats and scores the shaft.
+
+### 270: Pumps, motors and gearboxes (expansion) (medium)
+
+A gearbox runs hotter than normal and its oil looks milky. What does the milky oil indicate?
+
+- **A.** The source water temperature has dropped
+- **B.** The chlorine residual has risen in the plant
+- **C.** The gear ratio has changed during operation
+- **D.** Water has entered and contaminated the lubricant
+
+**Answer: D. Water has entered and contaminated the lubricant**
+
+Milky oil shows water contamination of the lubricant, which destroys its film strength and leads to overheating and gear wear.
+
+### 271: Pumps, motors and gearboxes (expansion) (hard)
+
+A three-phase motor hums but will not start. Which cause should be checked first?
+
+- **A.** A rise in the plant finished water turbidity
+- **B.** A lost phase or a locked rotor condition
+- **C.** An increase in the source water alkalinity
+- **D.** A change in the distribution demand
+
+**Answer: B. A lost phase or a locked rotor condition**
+
+A motor that hums without starting often has a lost phase or a mechanically locked rotor, so power and the driven load are checked before restarting.
+
+### 272: Pumps, motors and gearboxes (expansion) (medium)
+
+Why is a motor's bearing temperature trended over time?
+
+- **A.** A rising trend warns of lubrication or alignment problems
+- **B.** It measures the source water hardness
+- **C.** It fixes the backwash rate for the filters
+- **D.** It sets the chlorine dose that the plant feeds throughout the day
+
+**Answer: A. A rising trend warns of lubrication or alignment problems**
+
+Tracking bearing temperature catches developing lubrication, alignment, or load faults early, before a bearing fails and damages the motor.
+
+### 273: Pumps, motors and gearboxes (expansion) (hard)
+
+A vertical turbine well pump loses capacity over several months with no change in drawdown. What internal cause fits?
+
+- **A.** Worn impellers or bowls reducing developed head
+- **B.** A larger gravel pack around the screen
+- **C.** A drop in the finished water turbidity
+- **D.** A rise in the source water chlorine demand
+
+**Answer: A. Worn impellers or bowls reducing developed head**
+
+If drawdown is unchanged but capacity falls, worn bowls or impellers inside the pump are likely losing developed head, so the pump is inspected.
+
+### 274: Valves and appurtenances (expansion) (medium)
+
+A butterfly valve controls flow using what element?
+
+- **A.** A rising stem gate that slides across the bore
+- **B.** A free-swinging hinged flap
+- **C.** A rotating disc that pivots in the flow
+- **D.** A flexible rubber diaphragm pushed by air
+
+**Answer: C. A rotating disc that pivots in the flow**
+
+A butterfly valve uses a disc on a shaft that rotates to open, close, or throttle flow, and it is compact for larger lines.
+
+### 275: Valves and appurtenances (expansion) (medium)
+
+An air-release valve on a pipeline high point serves what purpose?
+
+- **A.** To drain sediment from the low point
+- **B.** To let trapped air escape and prevent air binding
+- **C.** To measure the pressure at the high point
+- **D.** To add chlorine to the water at that point
+
+**Answer: B. To let trapped air escape and prevent air binding**
+
+Air collects at high points and can block flow, so an air-release valve vents it to prevent air binding and keep the line hydraulically full.
+
+### 276: Valves and appurtenances (expansion) (medium)
+
+A pressure-reducing valve in a distribution system does what?
+
+- **A.** Measures the flow through the main
+- **B.** Raises the upstream pressure to match demand peaks
+- **C.** Adds a disinfectant residual to the water
+- **D.** Lowers a higher upstream pressure to a set downstream value
+
+**Answer: D. Lowers a higher upstream pressure to a set downstream value**
+
+A PRV automatically throttles to hold a set, lower downstream pressure, protecting pipes and fixtures in lower-elevation pressure zones.
+
+### 277: Valves and appurtenances (expansion) (medium)
+
+Water hammer in a main is reduced by doing what to valve operation?
+
+- **A.** Raising the chlorine dose during the change
+- **B.** Slamming the valve shut as fast as possible
+- **C.** Lowering the source water alkalinity
+- **D.** Opening and closing valves slowly
+
+**Answer: D. Opening and closing valves slowly**
+
+Rapid valve closure sends a pressure surge through the line, so valves are operated slowly and surge controls are used to limit water hammer.
+
+### 278: Water meters and measurement (expansion) (medium)
+
+A customer's bill drops sharply though usage seems unchanged. Which meter problem fits best?
+
+- **A.** A meter that has begun to over-register the flow
+- **B.** A rise in the source water hardness
+- **C.** A worn meter under-registering the true flow
+- **D.** An increase in the system pressure zone
+
+**Answer: C. A worn meter under-registering the true flow**
+
+Worn meters typically slow and under-register, so a sudden drop in registered use with steady actual demand points to a failing meter.
+
+### 279: Water meters and measurement (expansion) (medium)
+
+A turbine water meter is better suited than a displacement meter for what service?
+
+- **A.** Steady, higher flows in larger mains
+- **B.** Measuring chlorine residual directly
+- **C.** Open-channel flow at a weir
+- **D.** Very low, intermittent residential flows
+
+**Answer: A. Steady, higher flows in larger mains**
+
+Turbine meters read steady, higher flows accurately in larger lines, while displacement meters better capture low, variable service flows.
+
+### 280: Water meters and measurement (expansion) (medium)
+
+A new large meter is tested at low, intermediate and high flows for what reason?
+
+- **A.** Only the highest flow matters for billing
+- **B.** Accuracy can differ across the meter's flow range
+- **C.** The test sets the plant chlorine dose
+- **D.** It measures the source water color
+
+**Answer: B. Accuracy can differ across the meter's flow range**
+
+Meters can read differently at different flows, so testing across the range confirms accuracy where the service actually operates.
+
+### 281: Pressure gauges and SCADA monitoring (expansion) (medium)
+
+A diaphragm seal is added to a pressure gauge serving a chemical line for what reason?
+
+- **A.** To measure the chemical's strength directly
+- **B.** To add chlorine to the chemical stream
+- **C.** To isolate the gauge from the corrosive chemical
+- **D.** To raise the pressure the gauge is able to read
+
+**Answer: C. To isolate the gauge from the corrosive chemical**
+
+A diaphragm seal keeps aggressive chemicals out of the gauge mechanism while still transmitting pressure, protecting and prolonging the gauge.
+
+### 282: Pressure gauges and SCADA monitoring (expansion) (hard)
+
+A SCADA screen shows a tank level flat-lined while field staff report it is filling. What is the likely problem?
+
+- **A.** A rise in the source water hardness
+- **B.** A change in the plant chlorine dose
+- **C.** A true overflow that the alarms correctly suppressed
+- **D.** A failed level signal or frozen data point
+
+**Answer: D. A failed level signal or frozen data point**
+
+A flat-lined value that conflicts with the field indicates a failed sensor or stalled signal, so the operator verifies in the field and services the point.
+
+### 283: Pressure gauges and SCADA monitoring (expansion) (medium)
+
+A key reason to trend SCADA data rather than only read instantaneous values is what?
+
+- **A.** Trends set the distribution system pressure
+- **B.** Trends reveal gradual drift and developing problems
+- **C.** Trends lower the source water turbidity
+- **D.** Trends raise the finished water chlorine residual
+
+**Answer: B. Trends reveal gradual drift and developing problems**
+
+Trending shows slow changes an instantaneous reading hides, helping operators catch fouling, drift, or creeping failures before they become upsets.
+
+### 284: Pressure gauges and SCADA monitoring (expansion) (medium)
+
+An online pH analyzer disagrees with a fresh grab sample by a wide margin. What is the usual first step?
+
+- **A.** Clean and recalibrate the analyzer against buffers
+- **B.** Change the plant coagulant dose to match the analyzer
+- **C.** Increase the backwash rate on the filters
+- **D.** Raise the system pressure to reset the probe
+
+**Answer: A. Clean and recalibrate the analyzer against buffers**
+
+Online probes foul and drift, so cleaning and recalibrating against known buffers is the routine first step before trusting the online reading.
+
+### 285: Pressure gauges and SCADA monitoring (expansion) (medium)
+
+Why are critical SCADA alarms backed up with independent local alarms or manual checks?
+
+- **A.** Local alarms raise the finished water residual
+- **B.** It removes the need for any recordkeeping
+- **C.** Manual checks lower the source water hardness
+- **D.** A single monitoring path can fail without warning
+
+**Answer: D. A single monitoring path can fail without warning**
+
+Relying on one monitoring path risks an undetected failure, so independent local alarms and manual checks provide redundancy for critical points.
+
+### 286: Instrumentation and feed reliability (expansion) (medium)
+
+An online analyzer's sample line plugs intermittently, giving erratic readings. What is a sound corrective action?
+
+- **A.** Install and maintain a sample strainer and flush schedule
+- **B.** Lower the distribution system pressure zone
+- **C.** Increase the source water alkalinity feed
+- **D.** Raise the plant chlorine dose until the readings steady out
+
+**Answer: A. Install and maintain a sample strainer and flush schedule**
+
+A plugging sample line gives false readings, so a strainer and a regular flush schedule keep the analyzer fed with representative water.
+
+### 287: Instrumentation and feed reliability (expansion) (medium)
+
+A grab sample is used to verify an online analyzer because it provides what?
+
+- **A.** A measure of the source water color only
+- **B.** A continuous record that takes the analyzer's place
+- **C.** An independent reference measured by a known method
+- **D.** A direct reading of the system pressure
+
+**Answer: C. An independent reference measured by a known method**
+
+A grab sample analyzed by a known method gives an independent check, so the operator can confirm or correct the online reading.
+
+### 288: Instrumentation and feed reliability (expansion) (medium)
+
+Why does a chemical feed system include a day tank with a low-level alarm?
+
+- **A.** To raise the available chlorine of the stored chemical
+- **B.** To warn before the feed runs dry and dosing stops
+- **C.** To measure the source water hardness
+- **D.** To increase the system pressure at the pump
+
+**Answer: B. To warn before the feed runs dry and dosing stops**
+
+A low-level alarm on the day tank warns the operator before the supply is exhausted, preventing an undetected loss of chemical feed.
+
+### 289: Instrumentation and feed reliability (expansion) (medium)
+
+A redundant, automatically starting standby chemical feed pump is provided for what reason?
+
+- **A.** To measure the delivered chlorine residual
+- **B.** To raise the finished water hardness on demand
+- **C.** To maintain dosing if the duty pump fails
+- **D.** To lower the source water turbidity at night
+
+**Answer: C. To maintain dosing if the duty pump fails**
+
+A standby pump that starts on failure of the duty pump keeps critical chemical feed, such as disinfectant, running without interruption.
+
+### 290: Instrumentation and feed reliability (expansion) (hard)
+
+Flow-paced chemical feed adjusts the dose based on what?
+
+- **A.** The measured plant flow, to hold a steady concentration
+- **B.** The color of the raw source water
+- **C.** The time of day on the controller clock
+- **D.** The outdoor air temperature at the plant site
+
+**Answer: A. The measured plant flow, to hold a steady concentration**
+
+Flow-paced control changes the feed rate with measured flow so the applied concentration stays constant as the plant flow rises and falls.
+
+### 291: Instrumentation and feed reliability (expansion) (hard)
+
+Compound-loop chlorine control combines flow pacing with what added input?
+
+- **A.** A manual dial that the operator sets each shift
+- **B.** A residual analyzer signal that trims the dose
+- **C.** A turbidimeter on the backwash waste line
+- **D.** A pressure gauge on the distribution main
+
+**Answer: B. A residual analyzer signal that trims the dose**
+
+Compound-loop control paces feed to flow and trims it using a residual analyzer signal, holding the target residual as both flow and demand change.
+
+### 292: Instrumentation and feed reliability (expansion) (medium)
+
+A pressure gauge chosen for a pump discharge should have a range about what?
+
+- **A.** Exactly equal to the normal operating pressure
+- **B.** One-tenth of the operating pressure
+- **C.** Ten times the operating pressure
+- **D.** Roughly double the normal operating pressure
+
+**Answer: D. Roughly double the normal operating pressure**
+
+A gauge reads best near mid-scale, so a range about twice the normal operating pressure keeps the needle in its most accurate, durable zone.
+
+### 293: Instrumentation and feed reliability (expansion) (medium)
+
+A water meter register that reads in hundreds of gallons requires the operator to do what when logging?
+
+- **A.** Divide the reading by the system pressure
+- **B.** Apply the correct multiplier to the dial reading
+- **C.** Convert the reading to a chlorine residual
+- **D.** Record only the last digit shown on the dial
+
+**Answer: B. Apply the correct multiplier to the dial reading**
+
+Many large registers read in multiples, so the operator applies the stated multiplier to convert the dial reading to actual volume.
+
+### 294: Instrumentation and feed reliability (expansion) (medium)
+
+A flexible coupling between a pump and motor is installed to do what?
+
+- **A.** Raise the pump discharge pressure directly
+- **B.** Measure the shaft rotational speed
+- **C.** Accommodate slight misalignment and dampen shock
+- **D.** Add chlorine to the pumped water
+
+**Answer: C. Accommodate slight misalignment and dampen shock**
+
+A flexible coupling tolerates minor misalignment and absorbs torsional shock, protecting bearings and seals while transmitting power.
+
+### 295: Sampling, collection and site selection (expansion) (hard)
+
+A sample for dissolved metals is often field-filtered and acid-preserved for what reason?
+
+- **A.** To increase the turbidity of the sample
+- **B.** To raise the sample pH before it reaches the laboratory
+- **C.** To add a chlorine residual to the sample bottle
+- **D.** To fix the dissolved fraction and prevent precipitation
+
+**Answer: D. To fix the dissolved fraction and prevent precipitation**
+
+Filtering isolates the dissolved fraction and acid keeps metals in solution, so the result reflects the dissolved metals at the time of sampling.
+
+### 296: Sampling, collection and site selection (expansion) (hard)
+
+Why is a sample bottle filled to overflowing with no headspace for volatile analytes?
+
+- **A.** To keep volatile compounds from escaping into trapped air
+- **B.** To dilute the sample before analysis
+- **C.** To warm the sample during transport
+- **D.** To raise the chlorine residual measured in the sample
+
+**Answer: A. To keep volatile compounds from escaping into trapped air**
+
+Volatile compounds partition into any headspace air and are lost, so bottles for VOC analysis are filled with no bubbles or headspace.
+
+### 297: Sampling, collection and site selection (expansion) (medium)
+
+A distribution sampling plan spreads sites across the system to achieve what?
+
+- **A.** A measure of the raw source turbidity
+- **B.** The highest possible chlorine residual at the plant
+- **C.** A single reading from the lowest-pressure point
+- **D.** Results that represent conditions customers experience
+
+**Answer: D. Results that represent conditions customers experience**
+
+A spread of sites gives data representative of the whole system rather than one spot, supporting valid compliance and operational decisions.
+
+### 298: Sampling, collection and site selection (expansion) (hard)
+
+When sampling for lead and copper, first-draw samples are collected after the water has done what?
+
+- **A.** Been dosed with extra chlorine
+- **B.** Been flushed hard for several minutes first
+- **C.** Sat motionless in the plumbing for several hours
+- **D.** Been heated to near boiling at the tap
+
+**Answer: C. Sat motionless in the plumbing for several hours**
+
+First-draw lead and copper samples follow a stagnation period so the water has had maximum contact with plumbing, capturing worst-case metal release.
+
+### 299: Chain of custody, preservation and holding times (expansion) (medium)
+
+A sample arrives at the lab past its holding time. What is the correct action?
+
+- **A.** Note it and recollect, since the result may be invalid
+- **B.** Analyze it and report it as a fully valid result anyway
+- **C.** Dilute it to extend the holding time
+- **D.** Raise its temperature to restore it
+
+**Answer: A. Note it and recollect, since the result may be invalid**
+
+Exceeding the holding time can invalidate the result, so the exceedance is documented and, where required, the sample is recollected.
+
+### 300: Chain of custody, preservation and holding times (expansion) (medium)
+
+Why are many samples chilled to near 4 degrees C during transport?
+
+- **A.** Cooling increases the sample turbidity
+- **B.** Cooling slows chemical and biological change
+- **C.** Cooling sets the sample pH to neutral
+- **D.** Cooling raises the measured chlorine residual
+
+**Answer: B. Cooling slows chemical and biological change**
+
+Chilling slows reactions and microbial activity so the sample better represents field conditions when it is analyzed within the holding time.
+
+### 301: Chain of custody, preservation and holding times (expansion) (medium)
+
+A chain-of-custody form with a gap in the signatures creates what problem?
+
+- **A.** The sample still meets all required holding times
+- **B.** The sample's handling is not fully documented
+- **C.** The sample gains a higher chlorine residual
+- **D.** The result is converted to a hardness value
+
+**Answer: B. The sample's handling is not fully documented**
+
+A break in the custody record means handling is not fully documented, which can undermine the defensibility and acceptance of the result.
+
+### 302: Chlorine and pH analysis (expansion) (hard)
+
+In the DPD method, free chlorine is read first and total chlorine after adding what?
+
+- **A.** An iodide reagent that develops the combined fraction
+- **B.** A preservative that stops the reaction
+- **C.** A coagulant that settles the color out
+- **D.** A buffer that strips all chlorine from the sample
+
+**Answer: A. An iodide reagent that develops the combined fraction**
+
+DPD develops color with free chlorine immediately, and adding potassium iodide lets the combined chlorine react so total chlorine can be read.
+
+### 303: Chlorine and pH analysis (expansion) (hard)
+
+A DPD chlorine reading is biased high by which interference?
+
+- **A.** A properly zeroed and clean sample cell
+- **B.** A sample analyzed immediately after collection
+- **C.** A correctly prepared reagent blank
+- **D.** High manganese or chromium in the sample
+
+**Answer: D. High manganese or chromium in the sample**
+
+Oxidized manganese and some other oxidants react like chlorine in the DPD test, biasing the result high, so known interferences are accounted for.
+
+### 304: Chlorine and pH analysis (expansion) (medium)
+
+A pH meter reads correctly in pH 7 buffer but is off in pH 10 buffer. What does this indicate?
+
+- **A.** A rise in the sample chlorine residual
+- **B.** An increase in the sample turbidity
+- **C.** A slope or calibration problem needing a two-point fix
+- **D.** A perfectly calibrated electrode needing no action
+
+**Answer: C. A slope or calibration problem needing a two-point fix**
+
+Matching one buffer but not another shows a slope error, so a proper two-point (or three-point) calibration across the range is needed.
+
+### 305: Chlorine and pH analysis (expansion) (hard)
+
+Temperature compensation matters in pH measurement because pH readings do what with temperature?
+
+- **A.** Depend only on the chlorine residual
+- **B.** Depend only on the sample turbidity
+- **C.** Shift with temperature, so the meter corrects for it
+- **D.** Stay perfectly fixed regardless of temperature
+
+**Answer: C. Shift with temperature, so the meter corrects for it**
+
+Electrode response and the sample's true pH both vary with temperature, so meters apply temperature compensation for an accurate reading.
+
+### 306: Turbidity, color and physical measurements (expansion) (hard)
+
+An operator indexes a turbidimeter sample cell to the same orientation each time for what reason?
+
+- **A.** It increases the sample temperature evenly
+- **B.** Small scratches and flaws then affect readings consistently
+- **C.** It raises the measured chlorine residual in the cell
+- **D.** It lowers the sample pH before the reading
+
+**Answer: B. Small scratches and flaws then affect readings consistently**
+
+Indexing the cell to a mark keeps any minor imperfections in the same position, reducing their variable effect on repeated readings.
+
+### 307: Turbidity, color and physical measurements (expansion) (medium)
+
+Why is a turbidimeter zeroed or verified with a low standard before a run of readings?
+
+- **A.** To confirm it reads accurately near the low end
+- **B.** To raise the sample temperature uniformly
+- **C.** To convert turbidity into a hardness value
+- **D.** To add a chlorine residual to the samples
+
+**Answer: A. To confirm it reads accurately near the low end**
+
+Verifying against a low standard confirms the instrument reads correctly at the low turbidities that matter for filtered water before samples are run.
+
+### 308: Turbidity, color and physical measurements (expansion) (hard)
+
+True color is distinguished from apparent color by doing what to the sample first?
+
+- **A.** Heating the sample to near boiling
+- **B.** Raising the sample pH to 10
+- **C.** Adding a measured chlorine residual to the sample before reading
+- **D.** Filtering or centrifuging to remove suspended particles
+
+**Answer: D. Filtering or centrifuging to remove suspended particles**
+
+True color is measured after turbidity is removed, so only the dissolved color remains, while apparent color includes particle-caused color.
+
+### 309: Turbidity, color and physical measurements (expansion) (medium)
+
+A sample for color analysis also has high turbidity. Why is this a problem?
+
+- **A.** The turbidity lowers the sample chlorine residual
+- **B.** The color test raises the sample hardness
+- **C.** Turbidity has no effect on the color result
+- **D.** Suspended particles bias the color reading upward
+
+**Answer: D. Suspended particles bias the color reading upward**
+
+Suspended particles scatter and absorb light like color does, so turbidity must be removed to measure true color without a positive bias.
+
+### 310: Hardness, alkalinity and general lab practice (expansion) (hard)
+
+An EDTA titration for hardness reaches its endpoint at what visible change?
+
+- **A.** The sample turning clear and colorless
+- **B.** A color shift of the indicator from red to blue
+- **C.** The formation of a heavy white precipitate
+- **D.** A sudden drop in the sample temperature
+
+**Answer: B. A color shift of the indicator from red to blue**
+
+In the EDTA method the indicator changes from wine-red to blue when all the calcium and magnesium are complexed, marking the hardness endpoint.
+
+### 311: Hardness, alkalinity and general lab practice (expansion) (medium)
+
+An alkalinity titration to a pH 4.5 endpoint measures what?
+
+- **A.** The suspended turbidity of the sample
+- **B.** The free chlorine residual in the sample
+- **C.** The total alkalinity of the water sample
+- **D.** The total calcium and magnesium hardness present
+
+**Answer: C. The total alkalinity of the water sample**
+
+Titrating with acid to about pH 4.5 neutralizes the bicarbonate and carbonate, so the acid used measures the sample's total alkalinity.
+
+### 312: Hardness, alkalinity and general lab practice (expansion) (medium)
+
+Why is a reagent blank run alongside laboratory samples?
+
+- **A.** To detect contamination or bias from the reagents
+- **B.** To increase the hardness of the samples
+- **C.** To warm the samples before analysis
+- **D.** To raise the chlorine residual in the samples
+
+**Answer: A. To detect contamination or bias from the reagents**
+
+A reagent blank reveals any contamination or color contributed by the reagents and glassware, so that bias can be subtracted from sample results.
+
+### 313: Hardness, alkalinity and general lab practice (expansion) (medium)
+
+When preparing a reagent, an operator mixes acid into water rather than water into acid for what reason?
+
+- **A.** To lower the reagent pH to neutral
+- **B.** To add a chlorine residual to the reagent
+- **C.** To raise the strength of the finished reagent
+- **D.** To release the heat of mixing safely and avoid spatter
+
+**Answer: D. To release the heat of mixing safely and avoid spatter**
+
+Adding acid to water disperses the mixing heat safely; the reverse can boil and spatter concentrated acid, so the safe order is always observed.
+
+### 314: Hardness, alkalinity and general lab practice (expansion) (medium)
+
+Glassware used for trace analysis is acid-rinsed and dedicated to do what?
+
+- **A.** Raise the chlorine residual of the samples
+- **B.** Prevent carryover contamination between samples
+- **C.** Increase the turbidity of the samples
+- **D.** Convert the result to a hardness value
+
+**Answer: B. Prevent carryover contamination between samples**
+
+Acid-cleaned, dedicated glassware avoids carryover of analytes between samples, which protects the accuracy of low-level measurements.
+
+### 315: Microbiology and indicators (expansion) (medium)
+
+A total coliform-positive sample is followed by an E. coli analysis because E. coli indicates what?
+
+- **A.** A higher calcium hardness in the sample
+- **B.** An elevated chlorine residual in the main
+- **C.** A more specific sign of fecal contamination
+- **D.** A rise in the system pressure zone
+
+**Answer: C. A more specific sign of fecal contamination**
+
+E. coli is a more specific indicator of fecal contamination than total coliforms, so a positive total coliform is tested further for E. coli.
+
+### 316: Microbiology and indicators (expansion) (hard)
+
+A heterotrophic plate count rises steadily in a chloraminated system. What can this signal?
+
+- **A.** A loss of disinfectant residual and possible nitrification
+- **B.** A calibration error in the turbidimeter
+- **C.** An increase in the distribution system pressure zone overnight
+- **D.** A rise in the source water hardness
+
+**Answer: A. A loss of disinfectant residual and possible nitrification**
+
+A climbing HPC with falling residual can signal regrowth and nitrification in a chloraminated system, prompting flushing and residual review.
+
+### 317: Microbiology and indicators (expansion) (medium)
+
+Why must microbiological samples be analyzed within a short holding time and kept cold?
+
+- **A.** The sample hardness increases over time
+- **B.** Bacterial populations change quickly after collection
+- **C.** The turbidity drops during transport
+- **D.** The chlorine residual rises steadily during cold storage
+
+**Answer: B. Bacterial populations change quickly after collection**
+
+Bacterial counts shift rapidly after sampling, so prompt, chilled analysis is required for the result to represent conditions at collection.
+
+### 318: Microbiology and indicators (expansion) (easy)
+
+A presence/absence coliform result is reported as what?
+
+- **A.** An exact colony count reported per milliliter of sample
+- **B.** A chlorine residual in mg/L
+- **C.** Detected or not detected in the sample volume
+- **D.** A turbidity value in NTU
+
+**Answer: C. Detected or not detected in the sample volume**
+
+A presence/absence test reports simply whether coliforms were detected in the sample volume, serving as a sanitary screen rather than a count.
+
+### 319: Standards, MCLs and interpreting results (expansion) (medium)
+
+A finished-water result sits just below a contaminant's MCL. How should the operator treat it?
+
+- **A.** As a violation requiring immediate public notice
+- **B.** As a reason to stop treating for that contaminant
+- **C.** As proof the source needs no further monitoring
+- **D.** As compliant but worth watching and controlling the source
+
+**Answer: D. As compliant but worth watching and controlling the source**
+
+A result below the MCL is compliant, but a value near the limit warrants continued monitoring and source control to stay in compliance.
+
+### 320: Standards, MCLs and interpreting results (expansion) (medium)
+
+A secondary standard is exceeded for color while all primary standards are met. What does this mean?
+
+- **A.** An aesthetic concern exists, not a health-based violation
+- **B.** The source water hardness is too high
+- **C.** The system must shut down at once
+- **D.** An immediate health-based violation has occurred
+
+**Answer: A. An aesthetic concern exists, not a health-based violation**
+
+Secondary standards address aesthetics such as color and taste, so exceeding one is an aesthetic concern rather than a health-based violation.
+
+### 321: Standards, MCLs and interpreting results (expansion) (hard)
+
+An action level, as in the Lead and Copper Rule, differs from an MCL because it does what?
+
+- **A.** Sets the exact daily chlorine dose
+- **B.** Triggers treatment or other steps rather than being a fixed ceiling
+- **C.** Measures the system operating pressure
+- **D.** Applies only to the raw source water quality measured at the intake
+
+**Answer: B. Triggers treatment or other steps rather than being a fixed ceiling**
+
+An action level triggers required actions such as corrosion control or public education when exceeded, rather than acting as a simple delivered-water ceiling.
+
+### 322: Standards, MCLs and interpreting results (expansion) (medium)
+
+Why are Maximum Residual Disinfectant Levels set for chlorine and chloramine?
+
+- **A.** To set the source water turbidity target
+- **B.** To require the highest possible residual at all times
+- **C.** To fix the distribution system pressure
+- **D.** To limit the disinfectant itself to protect health
+
+**Answer: D. To limit the disinfectant itself to protect health**
+
+MRDLs cap the disinfectant concentration delivered to protect health, balancing pathogen control against the risks of the disinfectant itself.
+
+### 323: Standards, MCLs and interpreting results (expansion) (medium)
+
+The California Waterworks Standards primarily govern what?
+
+- **A.** The wages paid to certified operators
+- **B.** The color of water storage tanks
+- **C.** Design and operation requirements for public water systems
+- **D.** The retail price of water charged to each of the served customers
+
+**Answer: C. Design and operation requirements for public water systems**
+
+The Waterworks Standards set requirements for the design, construction, and operation of public water systems to protect public health.
+
+### 324: Named rules and their intent (expansion) (medium)
+
+The Groundwater Rule is primarily aimed at controlling what?
+
+- **A.** Fecal contamination risk in groundwater systems
+- **B.** Corrosion of lead and copper in home plumbing
+- **C.** Disinfection byproduct formation in surface plants
+- **D.** Turbidity carryover from filter beds
+
+**Answer: A. Fecal contamination risk in groundwater systems**
+
+The Groundwater Rule targets fecal contamination pathways in groundwater systems, requiring assessments and corrective action where risk is found.
+
+### 325: Named rules and their intent (expansion) (hard)
+
+Under the Revised Total Coliform Rule, a positive sample triggers what kind of response?
+
+- **A.** An automatic doubling of the plant chlorine dose
+- **B.** An immediate rate increase for customers
+- **C.** An assessment to find and fix the sanitary problem
+- **D.** A permanent increase in delivered water hardness
+
+**Answer: C. An assessment to find and fix the sanitary problem**
+
+The Revised Total Coliform Rule focuses on finding and correcting sanitary defects through assessments when coliforms are detected.
+
+### 326: Named rules and their intent (expansion) (medium)
+
+The Filter Backwash Recycling Rule addresses what practice?
+
+- **A.** Choosing the color of filter media
+- **B.** Fixing the distribution system pressure
+- **C.** Setting the price charged for backwash disposal
+- **D.** Returning recycled backwash water ahead of the plant
+
+**Answer: D. Returning recycled backwash water ahead of the plant**
+
+The rule governs how spent filter backwash is recycled to the front of the plant so the practice does not compromise pathogen removal.
+
+### 327: Named rules and their intent (expansion) (hard)
+
+A Cryptosporidium action plan is important because this organism does what?
+
+- **A.** Resists chlorine and requires physical removal or UV
+- **B.** Only appears in deep confined aquifers
+- **C.** Settles out quickly without any treatment
+- **D.** Raises the finished water hardness directly
+
+**Answer: A. Resists chlorine and requires physical removal or UV**
+
+Cryptosporidium oocysts resist chlorine, so control depends on filtration and disinfectants such as UV or ozone, which an action plan addresses.
+
+### 328: Named rules and their intent (expansion) (medium)
+
+The Safe Drinking Water Act establishes what at the federal level?
+
+- **A.** The retail billing rates for every utility
+- **B.** Authority to set national drinking water standards
+- **C.** The design of each plant's filters
+- **D.** The wages of water system operators
+
+**Answer: B. Authority to set national drinking water standards**
+
+The Safe Drinking Water Act gives federal authority to set enforceable national drinking water standards and oversee their implementation.
+
+### 329: Monitoring, reporting and corrective action (expansion) (medium)
+
+A monitoring result is missed for a required period. How is this generally classified?
+
+- **A.** As an automatic aesthetic exceedance
+- **B.** As proof the water is unsafe to drink
+- **C.** As a monitoring or reporting violation
+- **D.** As a health-based MCL violation only
+
+**Answer: C. As a monitoring or reporting violation**
+
+A missed required sample is typically a monitoring and reporting violation, distinct from a health-based MCL violation, and it still requires follow-up.
+
+### 330: Monitoring, reporting and corrective action (expansion) (medium)
+
+Tier 1 public notification is reserved for situations that do what?
+
+- **A.** Concern routine annual reporting
+- **B.** Address billing disputes with customers
+- **C.** Involve minor aesthetic complaints only
+- **D.** Pose an acute risk requiring the fastest notice
+
+**Answer: D. Pose an acute risk requiring the fastest notice**
+
+Tier 1 notice applies to acute health risks and requires the most rapid notification, while lesser situations fall under slower tiers.
+
+### 331: Monitoring, reporting and corrective action (expansion) (medium)
+
+Why does a utility retain microbiological and chemical records for the required periods?
+
+- **A.** To document compliance and support later review
+- **B.** To raise the finished water chlorine residual
+- **C.** To lower the source water turbidity
+- **D.** To set the distribution system pressure
+
+**Answer: A. To document compliance and support later review**
+
+Retaining records for the required periods documents compliance history and supports audits, troubleshooting, and regulatory review.
+
+### 332: Monitoring, reporting and corrective action (expansion) (medium)
+
+After confirming an MCL exceedance, the operator's compliance duties include what?
+
+- **A.** Raising the delivered water hardness to compensate
+- **B.** Notifying as required and taking corrective action
+- **C.** Halting all routine monitoring immediately
+- **D.** Lowering the system pressure zone
+
+**Answer: B. Notifying as required and taking corrective action**
+
+A confirmed exceedance triggers required public notification and corrective action, since compliance includes reporting and remedying the problem.
+
+### 333: Monitoring, reporting and corrective action (expansion) (easy)
+
+A Consumer Confidence Report must reach customers on what general schedule?
+
+- **A.** Every time the chlorine dose changes
+- **B.** Whenever the system pressure drops
+- **C.** Annually, summarizing the prior year's water quality
+- **D.** Only once, at the time a customer first connects to the system
+
+**Answer: C. Annually, summarizing the prior year's water quality**
+
+The CCR is an annual report delivered to customers summarizing the previous year's water quality, sources, and any detected contaminants.
+
+### 334: Surface water treatment performance (expansion) (hard)
+
+Combined filtration and disinfection credits are tracked so the system can show what?
+
+- **A.** That the system pressure stays constant
+- **B.** That the source color is below a set limit
+- **C.** That the delivered water hardness stays constant
+- **D.** That required pathogen log removal and inactivation are met
+
+**Answer: D. That required pathogen log removal and inactivation are met**
+
+Systems track removal and inactivation credits to demonstrate the required total log reduction of pathogens under the surface water rules.
+
+### 335: Surface water treatment performance (expansion) (hard)
+
+Turbidity limits on filtered water are set so low because turbidity serves as what?
+
+- **A.** A direct measure of the chlorine residual
+- **B.** A surrogate showing particles and pathogens are removed
+- **C.** An indicator of the system operating pressure
+- **D.** A measure of the source water hardness
+
+**Answer: B. A surrogate showing particles and pathogens are removed**
+
+Low filtered turbidity is a practical surrogate for effective particle and pathogen removal, so tight limits help confirm treatment performance.
+
+### 336: Surface water treatment performance (expansion) (medium)
+
+Why must a surface water system meet both removal and disinfection requirements rather than one alone?
+
+- **A.** The multiple-barrier approach guards against a single failure
+- **B.** Filtration alone inactivates all viruses
+- **C.** One barrier can remove the entire pathogen load reliably
+- **D.** Disinfection alone handles all protozoan cysts
+
+**Answer: A. The multiple-barrier approach guards against a single failure**
+
+Requiring both filtration and disinfection applies the multiple-barrier principle, so a lapse in one process is backstopped by the other.
+
+### 337: Surface water treatment performance (expansion) (hard)
+
+A disinfection profile and benchmark are developed to do what before changing disinfection?
+
+- **A.** Ensure a change does not reduce existing pathogen inactivation
+- **B.** Raise the finished water hardness delivered to customers permanently
+- **C.** Lower the distribution system pressure
+- **D.** Set the retail water rate schedule
+
+**Answer: A. Ensure a change does not reduce existing pathogen inactivation**
+
+A disinfection profile and benchmark document current inactivation so a planned change, such as for byproduct control, does not weaken pathogen protection.
+
+### 338: Maintenance program and administration (expansion) (medium)
+
+A preventive maintenance schedule for critical pumps is justified mainly because it does what?
+
+- **A.** Raises the finished water chlorine residual directly
+- **B.** Reduces unexpected failures that could threaten compliance
+- **C.** Lowers the source water turbidity at the intake
+- **D.** Increases the delivered water hardness
+
+**Answer: B. Reduces unexpected failures that could threaten compliance**
+
+Scheduled preventive maintenance keeps critical equipment reliable, reducing surprise failures that could interrupt treatment and compliance.
+
+### 339: Maintenance program and administration (expansion) (medium)
+
+Why does a utility maintain a spare-parts inventory for critical equipment?
+
+- **A.** To lower the system operating pressure
+- **B.** To increase the source water alkalinity
+- **C.** To raise the available chlorine of its cylinders
+- **D.** To restore service quickly when a key part fails
+
+**Answer: D. To restore service quickly when a key part fails**
+
+Stocking critical spares shortens downtime when a key component fails, protecting continuous treatment and regulatory compliance.
+
+### 340: Maintenance program and administration (expansion) (medium)
+
+Tracking pending regulations lets a utility do what?
+
+- **A.** Raise the current finished water hardness delivered well in advance
+- **B.** Set the price of water for customers
+- **C.** Plan budgets, equipment, and monitoring before rules take effect
+- **D.** Lower the source turbidity ahead of a storm
+
+**Answer: C. Plan budgets, equipment, and monitoring before rules take effect**
+
+Following pending rules gives time to plan capital, monitoring, and staffing changes so the utility is ready when new requirements become effective.
+
+### 341: Safety practices and hazards (expansion) (medium)
+
+Before entering a below-grade vault to service a valve, the first safety step is what?
+
+- **A.** Raise the distribution system pressure
+- **B.** Collect a turbidity sample from the vault
+- **C.** Test the atmosphere for oxygen and hazardous gases
+- **D.** Increase the plant chlorine dose for protection
+
+**Answer: C. Test the atmosphere for oxygen and hazardous gases**
+
+A below-grade vault can be a confined space, so the atmosphere is tested for oxygen deficiency and hazardous gases before anyone enters.
+
+### 342: Safety practices and hazards (expansion) (medium)
+
+A lock-out/tag-out program protects a worker servicing a pump by doing what?
+
+- **A.** Measuring the pump's delivered flow
+- **B.** Raising the pump's discharge pressure during work
+- **C.** Adding chlorine to the pumped water
+- **D.** Isolating and securing the equipment's energy sources
+
+**Answer: D. Isolating and securing the equipment's energy sources**
+
+Lock-out/tag-out isolates and locks energy sources so equipment cannot be energized or moved while a worker services it, preventing injury.
+
+### 343: Safety practices and hazards (expansion) (medium)
+
+Chlorine gas is heavier than air, which affects emergency response how?
+
+- **A.** The gas has no effect on where staff should go
+- **B.** Leaked gas settles into low areas, so staff move to higher ground
+- **C.** Responders should enter the lowest areas of the site first without gear
+- **D.** Leaked gas rises quickly and disperses harmlessly
+
+**Answer: B. Leaked gas settles into low areas, so staff move to higher ground**
+
+Because chlorine gas is denser than air, it accumulates in low spots, so during a leak people move to higher ground and use proper protection.
+
+### 344: Safety practices and hazards (expansion) (medium)
+
+A self-contained breathing apparatus is required for a chlorine gas emergency because the air may be what?
+
+- **A.** Oxygen-deficient or toxic and not safe to breathe
+- **B.** Only a concern for long exposures
+- **C.** Too humid for an ordinary dust mask
+- **D.** Simply uncomfortable but fully safe to breathe
+
+**Answer: A. Oxygen-deficient or toxic and not safe to breathe**
+
+In a chlorine release the atmosphere can be toxic or oxygen-deficient, so an SCBA that supplies clean air is required rather than a filtering mask.
+
+### 345: Safety practices and hazards (expansion) (medium)
+
+Incompatible chemicals such as acids and hypochlorite are stored apart because mixing them can do what?
+
+- **A.** Release toxic chlorine gas
+- **B.** Improve the chemicals' shelf life
+- **C.** Lower the storage room temperature
+- **D.** Raise the finished water hardness
+
+**Answer: A. Release toxic chlorine gas**
+
+Mixing acid with hypochlorite liberates toxic chlorine gas, so incompatible chemicals are separated in storage to prevent a dangerous reaction.
+
+### 346: Safety practices and hazards (expansion) (easy)
+
+A safety data sheet's first-aid section is consulted to learn what?
+
+- **A.** The chemical's effect on water hardness
+- **B.** The correct response to exposure to the chemical
+- **C.** The purchase price of the chemical per ton
+- **D.** The pump size needed to feed the chemical
+
+**Answer: B. The correct response to exposure to the chemical**
+
+The first-aid section of an SDS describes the correct immediate response to skin, eye, inhalation, or ingestion exposure for that chemical.
+
+### 347: Safety practices and hazards (expansion) (easy)
+
+Why is a safety shower and eyewash located near a chemical feed area?
+
+- **A.** To raise the available chlorine of the chemical
+- **B.** To lower the source water turbidity
+- **C.** To rinse exposure quickly before serious injury occurs
+- **D.** To measure the chemical feed rate
+
+**Answer: C. To rinse exposure quickly before serious injury occurs**
+
+Immediate rinsing limits chemical injury, so safety showers and eyewash stations are placed close to where corrosive chemicals are handled.
+
+### 348: Safety practices and hazards (expansion) (medium)
+
+Confined-space entry often requires a trained attendant outside for what reason?
+
+- **A.** To increase the system pressure zone
+- **B.** To collect routine turbidity samples
+- **C.** To raise the plant chlorine dose during entry
+- **D.** To summon rescue and monitor the entrant's safety
+
+**Answer: D. To summon rescue and monitor the entrant's safety**
+
+A posted attendant monitors conditions and the entrant and can summon rescue, which is required for permit-required confined-space entries.
+
+### 349: Specific conductance and field measurement (expansion) (medium)
+
+A specific conductance meter gives an operator a quick estimate of what?
+
+- **A.** The suspended turbidity particles scattering light
+- **B.** The dissolved mineral content of the water
+- **C.** The free chlorine residual in the sample
+- **D.** The microbial population in the sample
+
+**Answer: B. The dissolved mineral content of the water**
+
+Specific conductance rises with dissolved ionized minerals, so it gives a fast field estimate of a water's dissolved solids content.
+
+### 350: Operator certification and duties (expansion) (medium)
+
+Operator certification at the grade matching the facility is required so that what is assured?
+
+- **A.** The source water hardness remains constant
+- **B.** The retail water rate charged to every served customer stays fixed
+- **C.** The distribution system pressure stays fixed
+- **D.** Qualified operators make treatment and compliance decisions
+
+**Answer: D. Qualified operators make treatment and compliance decisions**
+
+Certification requirements ensure that operators who make treatment and compliance decisions are trained and qualified for that facility's complexity.
+
+### 351: Flow rate and water velocity (medium)
 
 A 10-inch pipe (10/12 ft diameter) carries water at 3 ft/s. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the flow in gpm?
 
-- **A.** 734.0 gpm
-- **B.** 611.6 gpm
-- **C.** 880.8 gpm
-- **D.** 122.3 gpm
+- **A.** 122.3 gpm
+- **B.** 880.8 gpm
+- **C.** 734.0 gpm
+- **D.** 611.6 gpm
 
-**Answer: A. 734.0 gpm**
+**Answer: C. 734.0 gpm**
 
 Flow in gpm = area times velocity times 7.48 times 60. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 3 × 7.48 × 60 = 734.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 177: Flow rate and water velocity (hard)
+### 352: Flow rate and water velocity (hard)
 
 A 6-inch main (0.5 ft) carries 300 gpm. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the velocity in ft/s?
 
-- **A.** 6.81 ft/s
+- **A.** 3.41 ft/s
 - **B.** 0.85 ft/s
-- **C.** 3.41 ft/s
+- **C.** 6.81 ft/s
 - **D.** 1.70 ft/s
 
-**Answer: C. 3.41 ft/s**
+**Answer: A. 3.41 ft/s**
 
 Velocity = flow in gpm divided by (7.48 times 60 times area). Substitute the stated values: 300 ÷ 7.48 ÷ 60 ÷ (0.785 × 0.5 × 0.5) = 3.41 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 178: Flow rate and water velocity (medium)
+### 353: Flow rate and water velocity (medium)
 
 A rectangular channel is 5 ft wide with water 2 ft deep moving at 1.5 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
 
-- **A.** 673 gpm
+- **A.** 6,732 gpm
 - **B.** 3,366 gpm
-- **C.** 10,098 gpm
-- **D.** 6,732 gpm
+- **C.** 673 gpm
+- **D.** 10,098 gpm
 
-**Answer: D. 6,732 gpm**
+**Answer: A. 6,732 gpm**
 
 Flow in gpm = width times depth times velocity times 448.8. Substitute the stated values: 5 × 2 × 1.5 × 448.8 = 6,732 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 179: Flow rate and water velocity (medium)
+### 354: Flow rate and water velocity (medium)
 
 Water moves at 2.5 ft/s through a 4500 ft pipeline. How many minutes does it take a drop to travel the full length?
 
-- **A.** 3.0 min
-- **B.** 30.0 min
-- **C.** 15.0 min
-- **D.** 300.0 min
+- **A.** 15.0 min
+- **B.** 3.0 min
+- **C.** 300.0 min
+- **D.** 30.0 min
 
-**Answer: B. 30.0 min**
+**Answer: D. 30.0 min**
 
 Time in minutes = length divided by velocity divided by 60. Substitute the stated values: 4500 ÷ 2.5 ÷ 60 = 30.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 180: Storage volume and detention time (medium)
+### 355: Storage volume and detention time (medium)
 
 A cylindrical tank is 60 ft in diameter and holds water 18 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons does it hold?
 
-- **A.** 380,493 gal
-- **B.** 190,246 gal
-- **C.** 50,868 gal
-- **D.** 760,985 gal
+- **A.** 50,868 gal
+- **B.** 760,985 gal
+- **C.** 380,493 gal
+- **D.** 190,246 gal
 
-**Answer: A. 380,493 gal**
+**Answer: C. 380,493 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 60 × 60 × 18 × 7.48 = 380,493 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 181: Storage volume and detention time (medium)
+### 356: Storage volume and detention time (medium)
 
 A rectangular reservoir is 100 ft long and 50 ft wide, with water 12 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold?
 
-- **A.** 224,400 gal
-- **B.** 60,000 gal
-- **C.** 897,600 gal
-- **D.** 448,800 gal
+- **A.** 60,000 gal
+- **B.** 448,800 gal
+- **C.** 224,400 gal
+- **D.** 897,600 gal
 
-**Answer: D. 448,800 gal**
+**Answer: B. 448,800 gal**
 
 Volume = length times width times depth times 7.48. Substitute the stated values: 100 × 50 × 12 × 7.48 = 448,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 182: Storage volume and detention time (hard)
+### 357: Storage volume and detention time (hard)
 
 A 1.0 MG tank runs full with steady, simultaneous inflow and outflow of 600 gpm. Use 1 MG = 1,000,000 gal. What is the theoretical detention time in hours?
 
 - **A.** 1.7 hr
-- **B.** 16.7 hr
+- **B.** 55.6 hr
 - **C.** 27.8 hr
-- **D.** 55.6 hr
+- **D.** 16.7 hr
 
 **Answer: C. 27.8 hr**
 
 Hours = volume in gallons divided by flow in gpm divided by 60. Substitute the stated values: 1.0 × 1000000 ÷ 600 ÷ 60 = 27.8 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 183: Storage volume and detention time (hard)
+### 358: Storage volume and detention time (hard)
 
 A circular basin is 40 ft in diameter and 14 ft deep and runs full. Flow through it is 500 gpm. Use 0.785 × D² × depth × 7.48 gal/ft³. What is the detention time in minutes?
 
-- **A.** 526.1 min
+- **A.** 131.5 min
 - **B.** 263.1 min
-- **C.** 131.5 min
-- **D.** 26.3 min
+- **C.** 26.3 min
+- **D.** 526.1 min
 
 **Answer: B. 263.1 min**
 
 Minutes = basin volume in gallons divided by flow in gpm. Substitute the stated values: 0.785 × 40 × 40 × 14 × 7.48 ÷ 500 = 263.1 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 184: Well drawdown and specific capacity (medium)
+### 359: Well drawdown and specific capacity (medium)
 
 A well has a static water level of 60 ft and a pumping water level of 92 ft. What is the drawdown?
 
-- **A.** 32.0 ft
-- **B.** 152.0 ft
+- **A.** 152.0 ft
+- **B.** 16.0 ft
 - **C.** 64.0 ft
-- **D.** 16.0 ft
+- **D.** 32.0 ft
 
-**Answer: A. 32.0 ft**
+**Answer: D. 32.0 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 92-60 = 32.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 185: Well drawdown and specific capacity (medium)
+### 360: Well drawdown and specific capacity (medium)
 
 A well yields 220 gpm with a drawdown of 40 ft. What is the specific capacity?
 
-- **A.** 8,800.0 gpm/ft
-- **B.** 2.8 gpm/ft
-- **C.** 5.5 gpm/ft
-- **D.** 0.2 gpm/ft
+- **A.** 5.5 gpm/ft
+- **B.** 0.2 gpm/ft
+- **C.** 2.8 gpm/ft
+- **D.** 8,800.0 gpm/ft
 
-**Answer: C. 5.5 gpm/ft**
+**Answer: A. 5.5 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 220 ÷ 40 = 5.5 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 186: Well drawdown and specific capacity (hard)
+### 361: Well drawdown and specific capacity (hard)
 
 A well yields 450 gpm, with a static level of 55 ft and a pumping level of 105 ft. What is the specific capacity?
 
@@ -2422,605 +4697,605 @@ A well yields 450 gpm, with a static level of 55 ft and a pumping level of 105 f
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 450 ÷ (105-55) = 9.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 187: Well drawdown and specific capacity (medium)
+### 362: Well drawdown and specific capacity (medium)
 
 A well has a specific capacity of 6 gpm/ft. At a drawdown of 35 ft, what yield is expected?
 
-- **A.** 105.0 gpm
-- **B.** 420.0 gpm
-- **C.** 5.8 gpm
-- **D.** 210.0 gpm
+- **A.** 420.0 gpm
+- **B.** 5.8 gpm
+- **C.** 210.0 gpm
+- **D.** 105.0 gpm
 
-**Answer: D. 210.0 gpm**
+**Answer: C. 210.0 gpm**
 
 Yield = specific capacity times drawdown. Substitute the stated values: 6 × 35 = 210.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 188: Pressure, head and well head pressure (medium)
+### 363: Pressure, head and well head pressure (medium)
 
 A column of water is 120 ft high. Use 1 psi = 2.31 ft of head. What is the pressure at the bottom in psi?
 
-- **A.** 51.9 psi
+- **A.** 277.2 psi
 - **B.** 103.9 psi
-- **C.** 277.2 psi
-- **D.** 26.0 psi
+- **C.** 26.0 psi
+- **D.** 51.9 psi
 
-**Answer: A. 51.9 psi**
+**Answer: D. 51.9 psi**
 
 Pressure = head in feet divided by 2.31. Substitute the stated values: 120 ÷ 2.31 = 51.9 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 189: Pressure, head and well head pressure (medium)
+### 364: Pressure, head and well head pressure (medium)
 
 A gauge reads 65 psi. Use 1 psi = 2.31 ft of head. What is the equivalent head in feet?
 
-- **A.** 300.3 ft
-- **B.** 150.2 ft
+- **A.** 150.2 ft
+- **B.** 300.3 ft
 - **C.** 75.1 ft
 - **D.** 28.1 ft
 
-**Answer: B. 150.2 ft**
+**Answer: A. 150.2 ft**
 
 Head = pressure times 2.31. Substitute the stated values: 65 × 2.31 = 150.2 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 190: Pressure, head and well head pressure (medium)
+### 365: Pressure, head and well head pressure (medium)
 
 A well's water level stands 80 ft above the gauge. Use 1 psi = 2.31 ft. What well head pressure in psi does the gauge show?
 
 - **A.** 34.6 psi
-- **B.** 17.3 psi
-- **C.** 69.3 psi
-- **D.** 184.8 psi
+- **B.** 69.3 psi
+- **C.** 184.8 psi
+- **D.** 17.3 psi
 
 **Answer: A. 34.6 psi**
 
 Pressure = head in feet divided by 2.31. Substitute the stated values: 80 ÷ 2.31 = 34.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 191: Unit conversions (medium)
+### 366: Unit conversions (medium)
 
 Convert 2.5 MGD to gpm. Use 1 MGD = 1,000,000 gal/day and 1,440 min per day.
 
-- **A.** 104,166.7 gpm
-- **B.** 3,472.2 gpm
-- **C.** 173.6 gpm
+- **A.** 3,472.2 gpm
+- **B.** 173.6 gpm
+- **C.** 104,166.7 gpm
 - **D.** 1,736.1 gpm
 
 **Answer: D. 1,736.1 gpm**
 
 gpm = MGD times 1,000,000 divided by 1,440. Substitute the stated values: 2.5 × 1000000 ÷ 1440 = 1,736.1 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 192: Unit conversions (medium)
+### 367: Unit conversions (medium)
 
 Convert 850 gpm to MGD. Use 1,440 min per day and 1 MG = 1,000,000 gal.
 
-- **A.** 0.085 MGD
-- **B.** 2.448 MGD
+- **A.** 0.612 MGD
+- **B.** 0.085 MGD
 - **C.** 1.224 MGD
-- **D.** 0.612 MGD
+- **D.** 2.448 MGD
 
 **Answer: C. 1.224 MGD**
 
 MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 850 × 1440 ÷ 1000000 = 1.224 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 193: Unit conversions (medium)
+### 368: Unit conversions (medium)
 
 Convert 3.2 cubic feet per second to gpm. Use 1 cfs = 448.8 gpm.
 
 - **A.** 2,872.3 gpm
-- **B.** 143.6 gpm
-- **C.** 718.1 gpm
-- **D.** 1,436.2 gpm
+- **B.** 1,436.2 gpm
+- **C.** 143.6 gpm
+- **D.** 718.1 gpm
 
-**Answer: D. 1,436.2 gpm**
+**Answer: B. 1,436.2 gpm**
 
 gpm = cfs times 448.8. Substitute the stated values: 3.2 × 448.8 = 1,436.2 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 194: Unit conversions (medium)
+### 369: Unit conversions (medium)
 
 Convert 5000 gallons to cubic feet. Use 1 ft³ = 7.48 gal.
 
-- **A.** 37,400.0 ft3
-- **B.** 334.2 ft3
-- **C.** 668.4 ft3
+- **A.** 334.2 ft3
+- **B.** 668.4 ft3
+- **C.** 37,400.0 ft3
 - **D.** 6,684.5 ft3
 
-**Answer: C. 668.4 ft3**
+**Answer: B. 668.4 ft3**
 
 Cubic feet = gallons divided by 7.48. Substitute the stated values: 5000 ÷ 7.48 = 668.4 ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 195: Unit conversions (medium)
+### 370: Unit conversions (medium)
 
 Convert 18 inches to feet. Use 12 inches per foot.
 
-- **A.** 1.50 ft
+- **A.** 216.00 ft
 - **B.** 0.75 ft
-- **C.** 216.00 ft
+- **C.** 1.50 ft
 - **D.** 6.00 ft
 
-**Answer: A. 1.50 ft**
+**Answer: C. 1.50 ft**
 
 Feet = inches divided by 12. Substitute the stated values: 18 ÷ 12 = 1.50 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 196: Chemical dose in pounds per day (medium)
+### 371: Chemical dose in pounds per day (medium)
 
 A plant treats 2.0 MGD at a dose of 2.5 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
 
-- **A.** 417.0 lb/day
-- **B.** 41.7 lb/day
-- **C.** 4.2 lb/day
+- **A.** 41.7 lb/day
+- **B.** 4.2 lb/day
+- **C.** 417.0 lb/day
 - **D.** 20.9 lb/day
 
-**Answer: B. 41.7 lb/day**
+**Answer: A. 41.7 lb/day**
 
 lb/day = flow times dose times 8.34. Substitute the stated values: 2.0 × 2.5 × 8.34 = 41.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 197: Chemical dose in pounds per day (medium)
+### 372: Chemical dose in pounds per day (medium)
 
 A plant treats 0.75 MGD at a dose of 3.0 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
 
-- **A.** 18.8 lb/day
-- **B.** 187.7 lb/day
-- **C.** 9.4 lb/day
-- **D.** 1.9 lb/day
+- **A.** 187.7 lb/day
+- **B.** 9.4 lb/day
+- **C.** 1.9 lb/day
+- **D.** 18.8 lb/day
 
-**Answer: A. 18.8 lb/day**
+**Answer: D. 18.8 lb/day**
 
 lb/day = flow times dose times 8.34. Substitute the stated values: 0.75 × 3.0 × 8.34 = 18.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 198: Chemical dose in pounds per day (hard)
+### 373: Chemical dose in pounds per day (hard)
 
 A dry product is 85 percent pure. The dose is 2.5 mg/L of active chemical at 1.8 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of product are fed?
 
 - **A.** 88.3 lb/day
-- **B.** 37.5 lb/day
-- **C.** 31.9 lb/day
-- **D.** 44.2 lb/day
+- **B.** 44.2 lb/day
+- **C.** 37.5 lb/day
+- **D.** 31.9 lb/day
 
-**Answer: D. 44.2 lb/day**
+**Answer: B. 44.2 lb/day**
 
 lb/day of product = flow times dose times 8.34 divided by decimal purity. Substitute the stated values: 1.8 × 2.5 × 8.34 ÷ 0.85 = 44.2 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 199: Chemical dose in pounds per day (medium)
+### 374: Chemical dose in pounds per day (medium)
 
 A plant treats 3.5 MGD at a dose of 1.8 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
 
-- **A.** 5.3 lb/day
-- **B.** 525.4 lb/day
-- **C.** 52.5 lb/day
-- **D.** 26.3 lb/day
+- **A.** 26.3 lb/day
+- **B.** 5.3 lb/day
+- **C.** 525.4 lb/day
+- **D.** 52.5 lb/day
 
-**Answer: C. 52.5 lb/day**
+**Answer: D. 52.5 lb/day**
 
 lb/day = flow times dose times 8.34. Substitute the stated values: 3.5 × 1.8 × 8.34 = 52.5 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 200: Chlorine solution strength and hypochlorite (hard)
+### 375: Chlorine solution strength and hypochlorite (hard)
 
 A feeder delivers 50 gal/day of a 12 percent hypochlorite solution weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?
 
-- **A.** 417.0 lb/day
-- **B.** 50.0 lb/day
-- **C.** 25.0 lb/day
-- **D.** 5.0 lb/day
+- **A.** 25.0 lb/day
+- **B.** 5.0 lb/day
+- **C.** 50.0 lb/day
+- **D.** 417.0 lb/day
 
-**Answer: B. 50.0 lb/day**
+**Answer: C. 50.0 lb/day**
 
 lb/day = gal/day times 8.34 times strength as a decimal. Substitute the stated values: 50 × 8.34 × 0.12 = 50.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 201: Chlorine solution strength and hypochlorite (hard)
+### 376: Chlorine solution strength and hypochlorite (hard)
 
 A plant needs 20 lb/day of chlorine from a 10 percent hypochlorite weighing 9.0 lb/gal. How many gal/day of solution must be fed?
 
-- **A.** 2.2 gal/day
+- **A.** 22.2 gal/day
 - **B.** 44.4 gal/day
-- **C.** 22.2 gal/day
-- **D.** 180.0 gal/day
+- **C.** 180.0 gal/day
+- **D.** 2.2 gal/day
 
-**Answer: C. 22.2 gal/day**
+**Answer: A. 22.2 gal/day**
 
 gal/day = lb/day needed divided by (lb/gal times strength as a decimal). Substitute the stated values: 20 ÷ (9.0 × 0.10) = 22.2 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 202: Chlorine solution strength and hypochlorite (medium)
+### 377: Chlorine solution strength and hypochlorite (medium)
 
 Calcium hypochlorite is 65 percent available chlorine. To supply 15 lb/day of available chlorine, how many lb/day of product are needed?
 
-- **A.** 9.8 lb/day
+- **A.** 23.1 lb/day
 - **B.** 15.0 lb/day
-- **C.** 46.2 lb/day
-- **D.** 23.1 lb/day
+- **C.** 9.8 lb/day
+- **D.** 46.2 lb/day
 
-**Answer: D. 23.1 lb/day**
+**Answer: A. 23.1 lb/day**
 
 lb/day of product = available chlorine needed divided by decimal strength. Substitute the stated values: 15 ÷ 0.65 = 23.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 203: Chlorine solution strength and hypochlorite (medium)
+### 378: Chlorine solution strength and hypochlorite (medium)
 
 A stock solution is made from 5 lb of a 70 percent calcium hypochlorite. How many lb of available chlorine does it contain?
 
-- **A.** 3.5 lb
-- **B.** 1.8 lb
-- **C.** 7.1 lb
-- **D.** 0.4 lb
+- **A.** 0.4 lb
+- **B.** 7.1 lb
+- **C.** 1.8 lb
+- **D.** 3.5 lb
 
-**Answer: A. 3.5 lb**
+**Answer: D. 3.5 lb**
 
 Available chlorine = product weight times decimal strength. Substitute the stated values: 5 × 0.70 = 3.5 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 204: Chlorine demand and residual (medium)
+### 379: Chlorine demand and residual (medium)
 
 A dose of 3.2 mg/L leaves a residual of 0.8 mg/L. What is the chlorine demand?
 
-- **A.** 4.0 mg/L
-- **B.** 2.4 mg/L
-- **C.** 0.3 mg/L
-- **D.** 1.2 mg/L
+- **A.** 0.3 mg/L
+- **B.** 1.2 mg/L
+- **C.** 2.4 mg/L
+- **D.** 4.0 mg/L
 
-**Answer: B. 2.4 mg/L**
+**Answer: C. 2.4 mg/L**
 
 Demand = dose minus residual. Substitute the stated values: 3.2-0.8 = 2.4 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 205: Chlorine demand and residual (medium)
+### 380: Chlorine demand and residual (medium)
 
 The chlorine demand is 1.5 mg/L and the target residual is 1.0 mg/L. What dose is required?
 
-- **A.** 2.5 mg/L
-- **B.** 0.5 mg/L
+- **A.** 5.0 mg/L
+- **B.** 2.5 mg/L
 - **C.** 1.3 mg/L
-- **D.** 5.0 mg/L
+- **D.** 0.5 mg/L
 
-**Answer: A. 2.5 mg/L**
+**Answer: B. 2.5 mg/L**
 
 Dose = demand plus target residual. Substitute the stated values: 1.5+1.0 = 2.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 206: Chlorine demand and residual (hard)
+### 381: Chlorine demand and residual (hard)
 
 A plant treats 1.2 MGD with a 2.6 mg/L dose and a 0.6 mg/L residual. Use lb/day = flow × (dose − residual) × 8.34. What chlorine demand in lb/day is satisfied?
 
-- **A.** 6.0 lb/day
-- **B.** 10.0 lb/day
-- **C.** 26.0 lb/day
-- **D.** 20.0 lb/day
+- **A.** 20.0 lb/day
+- **B.** 26.0 lb/day
+- **C.** 6.0 lb/day
+- **D.** 10.0 lb/day
 
-**Answer: D. 20.0 lb/day**
+**Answer: A. 20.0 lb/day**
 
 lb/day = flow times demand times 8.34. Substitute the stated values: 1.2 × (2.6-0.6) × 8.34 = 20.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 207: CT value for disinfection (medium)
+### 382: CT value for disinfection (medium)
 
 A disinfection basin holds a 1.2 mg/L residual with a 45-minute contact time. What is the CT value?
 
-- **A.** 5.4 mg-min/L
-- **B.** 108.0 mg-min/L
+- **A.** 108.0 mg-min/L
+- **B.** 37.5 mg-min/L
 - **C.** 54.0 mg-min/L
-- **D.** 37.5 mg-min/L
+- **D.** 5.4 mg-min/L
 
 **Answer: C. 54.0 mg-min/L**
 
 CT = concentration times contact time. Substitute the stated values: 1.2 × 45 = 54.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 208: CT value for disinfection (medium)
+### 383: CT value for disinfection (medium)
 
 A required CT is 60 mg-min/L and the residual is 1.5 mg/L. What contact time in minutes is needed?
 
-- **A.** 20.0 min
+- **A.** 90.0 min
 - **B.** 40.0 min
-- **C.** 90.0 min
+- **C.** 20.0 min
 - **D.** 4.0 min
 
 **Answer: B. 40.0 min**
 
 Contact time = required CT divided by concentration. Substitute the stated values: 60 ÷ 1.5 = 40.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 209: CT value for disinfection (medium)
+### 384: CT value for disinfection (medium)
 
 The contact time is 30 minutes and the residual is 0.9 mg/L. What CT value is achieved?
 
-- **A.** 2.7 mg-min/L
-- **B.** 33.3 mg-min/L
-- **C.** 54.0 mg-min/L
+- **A.** 33.3 mg-min/L
+- **B.** 54.0 mg-min/L
+- **C.** 2.7 mg-min/L
 - **D.** 27.0 mg-min/L
 
 **Answer: D. 27.0 mg-min/L**
 
 CT = concentration times contact time. Substitute the stated values: 0.9 × 30 = 27.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 210: CT value for disinfection (hard)
+### 385: CT value for disinfection (hard)
 
 A required CT is 80 mg-min/L with a 50-minute contact time. What residual in mg/L is needed?
 
-- **A.** 3.20 mg/L
-- **B.** 4,000.00 mg/L
-- **C.** 1.60 mg/L
-- **D.** 0.63 mg/L
+- **A.** 0.63 mg/L
+- **B.** 3.20 mg/L
+- **C.** 4,000.00 mg/L
+- **D.** 1.60 mg/L
 
-**Answer: C. 1.60 mg/L**
+**Answer: D. 1.60 mg/L**
 
 Residual = required CT divided by contact time. Substitute the stated values: 80 ÷ 50 = 1.60 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 211: Daily filter production (medium)
+### 386: Daily filter production (medium)
 
 A filter runs at 1800 gpm for 72 hours between backwashes. Use 60 min per hour. How many gallons does it produce?
 
 - **A.** 7,776,000 gal
-- **B.** 7,776 gal
-- **C.** 129,600 gal
-- **D.** 3,888,000 gal
+- **B.** 129,600 gal
+- **C.** 3,888,000 gal
+- **D.** 7,776 gal
 
 **Answer: A. 7,776,000 gal**
 
 Gallons = flow in gpm times 60 times hours. Substitute the stated values: 1800 × 60 × 72 = 7,776,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 212: Daily filter production (medium)
+### 387: Daily filter production (medium)
 
 A filter produces 5.2 MG in a run and uses 0.18 MG for backwash. What is the net water produced in MG?
 
-- **A.** 5.38 MG
-- **B.** 5.02 MG
-- **C.** 2.51 MG
-- **D.** 0.94 MG
+- **A.** 0.94 MG
+- **B.** 2.51 MG
+- **C.** 5.02 MG
+- **D.** 5.38 MG
 
-**Answer: B. 5.02 MG**
+**Answer: C. 5.02 MG**
 
 Net = production minus backwash water. Substitute the stated values: 5.2-0.18 = 5.02 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 213: Daily filter production (medium)
+### 388: Daily filter production (medium)
 
 A filter has 400 ft² of area and runs at a filtration rate of 4 gpm/ft². What is the total flow in gpm?
 
-- **A.** 800.0 gpm
-- **B.** 3,200.0 gpm
-- **C.** 1,600.0 gpm
-- **D.** 100.0 gpm
+- **A.** 3,200.0 gpm
+- **B.** 1,600.0 gpm
+- **C.** 100.0 gpm
+- **D.** 800.0 gpm
 
-**Answer: C. 1,600.0 gpm**
+**Answer: B. 1,600.0 gpm**
 
 Flow = area times filtration rate. Substitute the stated values: 400 × 4 = 1,600.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 214: Daily filter production (hard)
+### 389: Daily filter production (hard)
 
 A single filter runs 60 hours at 2500 gpm. Use 60 min per hour and 1 MG = 1,000,000 gal. How many MG does it produce?
 
 - **A.** 9.00 MG
-- **B.** 0.15 MG
-- **C.** 18.00 MG
+- **B.** 18.00 MG
+- **C.** 0.15 MG
 - **D.** 4.50 MG
 
 **Answer: A. 9.00 MG**
 
 MG = flow times 60 times hours divided by 1,000,000. Substitute the stated values: 2500 × 60 × 60 ÷ 1000000 = 9.00 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 215: Filter backwash rate (medium)
+### 390: Filter backwash rate (medium)
 
 A filter is 20 ft by 20 ft and is backwashed at 8000 gpm. What is the backwash rate in gpm/ft²?
 
-- **A.** 2.0 gpm/ft2
-- **B.** 20.0 gpm/ft2
-- **C.** 10.0 gpm/ft2
-- **D.** 40.0 gpm/ft2
+- **A.** 10.0 gpm/ft2
+- **B.** 40.0 gpm/ft2
+- **C.** 20.0 gpm/ft2
+- **D.** 2.0 gpm/ft2
 
-**Answer: B. 20.0 gpm/ft2**
+**Answer: C. 20.0 gpm/ft2**
 
 Backwash rate = backwash flow divided by filter area. Substitute the stated values: 8000 ÷ (20 × 20) = 20.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 216: Filter backwash rate (medium)
+### 391: Filter backwash rate (medium)
 
 A backwash rate of 18 gpm/ft² is applied to a 350 ft² filter. What backwash flow in gpm is required?
 
-- **A.** 3,150.0 gpm
-- **B.** 630.0 gpm
+- **A.** 630.0 gpm
+- **B.** 6,300.0 gpm
 - **C.** 19.4 gpm
-- **D.** 6,300.0 gpm
+- **D.** 3,150.0 gpm
 
-**Answer: D. 6,300.0 gpm**
+**Answer: B. 6,300.0 gpm**
 
 Backwash flow = rate times filter area. Substitute the stated values: 18 × 350 = 6,300.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 217: Filter backwash rate (medium)
+### 392: Filter backwash rate (medium)
 
 A backwash runs 12 minutes at 7200 gpm. How many gallons are used?
 
 - **A.** 172,800 gal
 - **B.** 43,200 gal
-- **C.** 86,400 gal
-- **D.** 600 gal
+- **C.** 600 gal
+- **D.** 86,400 gal
 
-**Answer: C. 86,400 gal**
+**Answer: D. 86,400 gal**
 
 Gallons = flow times time in minutes. Substitute the stated values: 7200 × 12 = 86,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 218: Feeder calibration and feed rate (medium)
+### 393: Feeder calibration and feed rate (medium)
 
 A calibration cylinder shows a feeder delivering 150 mL per minute. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?
 
 - **A.** 57.1 gal/day
-- **B.** 5.7 gal/day
+- **B.** 114.1 gal/day
 - **C.** 2.5 gal/day
-- **D.** 114.1 gal/day
+- **D.** 5.7 gal/day
 
 **Answer: A. 57.1 gal/day**
 
 gal/day = mL/min times 1,440 divided by 3,785. Substitute the stated values: 150 × 1440 ÷ 3785 = 57.1 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 219: Feeder calibration and feed rate (medium)
+### 394: Feeder calibration and feed rate (medium)
 
 A feeder pumps 300 mL in 5 min during a calibration test. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?
 
-- **A.** 2.3 gal/day
+- **A.** 45.7 gal/day
 - **B.** 22.8 gal/day
-- **C.** 45.7 gal/day
-- **D.** 11.4 gal/day
+- **C.** 11.4 gal/day
+- **D.** 2.3 gal/day
 
 **Answer: B. 22.8 gal/day**
 
 mL/min = volume divided by time; gal/day = mL/min times 1,440 divided by 3,785. Substitute the stated values: 300 ÷ 5 × 1440 ÷ 3785 = 22.8 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 220: Feeder calibration and feed rate (medium)
+### 395: Feeder calibration and feed rate (medium)
 
 A feeder is to deliver 45 gal/day. Use 3,785 mL per gal and 1,440 min per day. What mL/min should the calibration cylinder show?
 
 - **A.** 11.8 mL/min
 - **B.** 236.6 mL/min
-- **C.** 59.1 mL/min
-- **D.** 118.3 mL/min
+- **C.** 118.3 mL/min
+- **D.** 59.1 mL/min
 
-**Answer: D. 118.3 mL/min**
+**Answer: C. 118.3 mL/min**
 
 mL/min = gal/day times 3,785 divided by 1,440. Substitute the stated values: 45 × 3785 ÷ 1440 = 118.3 mL/min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 221: Feeder calibration and feed rate (medium)
+### 396: Feeder calibration and feed rate (medium)
 
 A metering pump delivers 90 mL per minute. Use 3,785 mL per gal and 60 min per hour. What is the feed rate in gal/hr?
 
 - **A.** 0.14 gal/hr
-- **B.** 2.85 gal/hr
-- **C.** 1.43 gal/hr
-- **D.** 0.71 gal/hr
+- **B.** 0.71 gal/hr
+- **C.** 2.85 gal/hr
+- **D.** 1.43 gal/hr
 
-**Answer: C. 1.43 gal/hr**
+**Answer: D. 1.43 gal/hr**
 
 gal/hr = mL/min times 60 divided by 3,785. Substitute the stated values: 90 × 60 ÷ 3785 = 1.43 gal/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 222: Feeder calibration and feed rate (medium)
+### 397: Feeder calibration and feed rate (medium)
 
 A feeder draws down 500 mL in 2.5 minutes during a test. What is the feed rate in mL/min?
 
-- **A.** 200.0 mL/min
-- **B.** 100.0 mL/min
-- **C.** 1,250.0 mL/min
+- **A.** 100.0 mL/min
+- **B.** 1,250.0 mL/min
+- **C.** 200.0 mL/min
 - **D.** 20.0 mL/min
 
-**Answer: A. 200.0 mL/min**
+**Answer: C. 200.0 mL/min**
 
 mL/min = volume divided by time. Substitute the stated values: 500 ÷ 2.5 = 200.0 mL/min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 223: Meter readings and flow (medium)
+### 398: Meter readings and flow (medium)
 
 A meter reads 1,245,600 gal, then 1,268,400 gal 8 hours later. Use 60 min per hour. What is the average flow in gpm?
 
-- **A.** 2,850.0 gpm
+- **A.** 47.5 gpm
 - **B.** 95.0 gpm
 - **C.** 4.8 gpm
-- **D.** 47.5 gpm
+- **D.** 2,850.0 gpm
 
-**Answer: D. 47.5 gpm**
+**Answer: A. 47.5 gpm**
 
 gpm = volume change divided by hours divided by 60. Substitute the stated values: (1268400-1245600) ÷ 8 ÷ 60 = 47.5 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 224: Meter readings and flow (medium)
+### 399: Meter readings and flow (medium)
 
 A meter registers 48,000 gal over 4 hours. Use 60 min per hour. What is the average flow in gpm?
 
 - **A.** 100.0 gpm
-- **B.** 200.0 gpm
+- **B.** 20.0 gpm
 - **C.** 12,000.0 gpm
-- **D.** 20.0 gpm
+- **D.** 200.0 gpm
 
-**Answer: B. 200.0 gpm**
+**Answer: D. 200.0 gpm**
 
 gpm = volume divided by hours divided by 60. Substitute the stated values: 48000 ÷ 4 ÷ 60 = 200.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 225: Meter readings and flow (medium)
+### 400: Meter readings and flow (medium)
 
 A meter registers 3.6 MG in one day. Use 1 MG = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?
 
-- **A.** 150,000.0 gpm
-- **B.** 5,000.0 gpm
-- **C.** 2,500.0 gpm
-- **D.** 250.0 gpm
+- **A.** 5,000.0 gpm
+- **B.** 2,500.0 gpm
+- **C.** 250.0 gpm
+- **D.** 150,000.0 gpm
 
-**Answer: C. 2,500.0 gpm**
+**Answer: B. 2,500.0 gpm**
 
 gpm = MG times 1,000,000 divided by 1,440. Substitute the stated values: 3.6 × 1000000 ÷ 1440 = 2,500.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 226: Meter readings and flow (hard)
+### 401: Meter readings and flow (hard)
 
 A meter advances 335 units of 100 gal each over 6 hours. What is the flow in gal/hr?
 
 - **A.** 5,583.3 gal/hr
-- **B.** 11,166.7 gal/hr
-- **C.** 2,791.7 gal/hr
+- **B.** 2,791.7 gal/hr
+- **C.** 11,166.7 gal/hr
 - **D.** 558.3 gal/hr
 
 **Answer: A. 5,583.3 gal/hr**
 
 gal/hr = units times 100 divided by hours. Substitute the stated values: 335 × 100 ÷ 6 = 5,583.3 gal/hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 227: Meter readings and flow (medium)
+### 402: Meter readings and flow (medium)
 
 A meter reads a steady 920 gpm. Use 1,440 min per day and 1 MG = 1,000,000 gal. What is the flow in MGD?
 
-- **A.** 0.092 MGD
-- **B.** 2.650 MGD
-- **C.** 0.662 MGD
+- **A.** 0.662 MGD
+- **B.** 0.092 MGD
+- **C.** 2.650 MGD
 - **D.** 1.325 MGD
 
 **Answer: D. 1.325 MGD**
 
 MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 920 × 1440 ÷ 1000000 = 1.325 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 228: Pressure and head of water (medium)
+### 403: Pressure and head of water (medium)
 
 An elevated tank's water surface is 95 ft above a service point. Use 1 psi = 2.31 ft. What static pressure in psi results?
 
-- **A.** 219.5 psi
+- **A.** 82.3 psi
 - **B.** 41.1 psi
-- **C.** 82.3 psi
+- **C.** 219.5 psi
 - **D.** 20.6 psi
 
 **Answer: B. 41.1 psi**
 
 Pressure = head divided by 2.31. Substitute the stated values: 95 ÷ 2.31 = 41.1 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 229: Pressure and head of water (medium)
+### 404: Pressure and head of water (medium)
 
 A gauge reads 72 psi. Use 1 psi = 2.31 ft. What head of water in feet does this represent?
 
 - **A.** 332.6 ft
-- **B.** 31.2 ft
-- **C.** 83.2 ft
-- **D.** 166.3 ft
+- **B.** 83.2 ft
+- **C.** 166.3 ft
+- **D.** 31.2 ft
 
-**Answer: D. 166.3 ft**
+**Answer: C. 166.3 ft**
 
 Head = pressure times 2.31. Substitute the stated values: 72 × 2.31 = 166.3 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 230: Pressure and head of water (medium)
+### 405: Pressure and head of water (medium)
 
 A pump adds 140 ft of head. Use 1 psi = 2.31 ft. What pressure increase in psi does this provide?
 
-- **A.** 30.3 psi
+- **A.** 60.6 psi
 - **B.** 323.4 psi
-- **C.** 60.6 psi
-- **D.** 121.2 psi
+- **C.** 121.2 psi
+- **D.** 30.3 psi
 
-**Answer: C. 60.6 psi**
+**Answer: A. 60.6 psi**
 
 Pressure = head divided by 2.31. Substitute the stated values: 140 ÷ 2.31 = 60.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 231: Pressure and head of water (medium)
+### 406: Pressure and head of water (medium)
 
 Water stands 25 ft deep over a point. Use 0.433 psi per foot of water. What is the pressure at that point in psi?
 
 - **A.** 5.4 psi
-- **B.** 10.8 psi
-- **C.** 21.7 psi
+- **B.** 21.7 psi
+- **C.** 10.8 psi
 - **D.** 57.7 psi
 
-**Answer: B. 10.8 psi**
+**Answer: C. 10.8 psi**
 
 Pressure = depth times 0.433. Substitute the stated values: 25 × 0.433 = 10.8 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 232: Solution concentration (hard)
+### 407: Solution concentration (hard)
 
 A chemical is dissolved at 8 lb in 100 gallons of solution. Use mg/L = lb ÷ (MG × 8.34) with 100 gal = 0.0001 MG. What is the concentration in mg/L?
 
-- **A.** 9,592.3 mg/L
-- **B.** 959.2 mg/L
-- **C.** 4,796.2 mg/L
-- **D.** 19,184.7 mg/L
+- **A.** 4,796.2 mg/L
+- **B.** 9,592.3 mg/L
+- **C.** 19,184.7 mg/L
+- **D.** 959.2 mg/L
 
-**Answer: A. 9,592.3 mg/L**
+**Answer: B. 9,592.3 mg/L**
 
 mg/L = pounds divided by (million gallons times 8.34). Substitute the stated values: 8 ÷ (0.0001 × 8.34) = 9,592.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 233: Solution concentration (hard)
+### 408: Solution concentration (hard)
 
 A solution contains 2.0 lb of chemical in 5 gallons of water weighing 8.34 lb/gal. What is the percent by weight?
 
@@ -3033,59 +5308,59 @@ A solution contains 2.0 lb of chemical in 5 gallons of water weighing 8.34 lb/ga
 
 Percent = chemical weight divided by total weight times 100. Substitute the stated values: 2.0 ÷ (2.0+5 × 8.34) × 100 = 4.58 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 234: Solution concentration (medium)
+### 409: Solution concentration (medium)
 
 A 5 percent solution weighs 8.5 lb/gal. How many lb of chemical are in 40 gallons of the solution?
 
-- **A.** 8.5 lb
-- **B.** 1.7 lb
+- **A.** 1.7 lb
+- **B.** 34.0 lb
 - **C.** 17.0 lb
-- **D.** 34.0 lb
+- **D.** 8.5 lb
 
 **Answer: C. 17.0 lb**
 
 Pounds = decimal strength times gallons times lb/gal. Substitute the stated values: 0.05 × 40 × 8.5 = 17.0 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 235: Solution concentration (medium)
+### 410: Solution concentration (medium)
 
 A chemical is dissolved at 25 g in 500 mL of solution. Use 1 L = 1,000 mL. What is the concentration in g/L?
 
-- **A.** 5.0 g/L
-- **B.** 50.0 g/L
-- **C.** 12.5 g/L
-- **D.** 100.0 g/L
+- **A.** 12.5 g/L
+- **B.** 100.0 g/L
+- **C.** 5.0 g/L
+- **D.** 50.0 g/L
 
-**Answer: B. 50.0 g/L**
+**Answer: D. 50.0 g/L**
 
 g/L = grams divided by mL times 1,000. Substitute the stated values: 25 ÷ 500 × 1000 = 50.0 g/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 236: Dilution factor and dilutions (medium)
+### 411: Dilution factor and dilutions (medium)
 
 A sample is diluted by taking 10 mL up to a 100 mL final volume. What is the dilution factor?
 
-- **A.** 10.0 times
-- **B.** 20.0 times
-- **C.** 5.0 times
-- **D.** 0.1 times
+- **A.** 5.0 times
+- **B.** 10.0 times
+- **C.** 0.1 times
+- **D.** 20.0 times
 
-**Answer: A. 10.0 times**
+**Answer: B. 10.0 times**
 
 Dilution factor = final volume divided by sample volume. Substitute the stated values: 100 ÷ 10 = 10.0 times. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 237: Dilution factor and dilutions (medium)
+### 412: Dilution factor and dilutions (medium)
 
 To make 500 mL of a 1-in-20 dilution, how many mL of concentrate are needed?
 
-- **A.** 2.5 mL
+- **A.** 25.0 mL
 - **B.** 10,000.0 mL
-- **C.** 25.0 mL
+- **C.** 2.5 mL
 - **D.** 50.0 mL
 
-**Answer: C. 25.0 mL**
+**Answer: A. 25.0 mL**
 
 Concentrate = final volume divided by the dilution factor. Substitute the stated values: 500 ÷ 20 = 25.0 mL. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 238: Dilution factor and dilutions (hard)
+### 413: Dilution factor and dilutions (hard)
 
 Using C1V1 = C2V2, how many mL of a 50 percent stock make 250 mL of a 5 percent solution?
 
@@ -3098,77 +5373,77 @@ Using C1V1 = C2V2, how many mL of a 50 percent stock make 250 mL of a 5 percent 
 
 Stock volume = C2 times V2 divided by C1. Substitute the stated values: 5 × 250 ÷ 50 = 25.0 mL. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 239: Dilution factor and dilutions (medium)
+### 414: Dilution factor and dilutions (medium)
 
 A 5 mL sample is diluted to a 250 mL final volume. What is the dilution factor?
 
-- **A.** 50.0 times
+- **A.** 100.0 times
 - **B.** 25.0 times
-- **C.** 100.0 times
-- **D.** 5.0 times
+- **C.** 5.0 times
+- **D.** 50.0 times
 
-**Answer: A. 50.0 times**
+**Answer: D. 50.0 times**
 
 Dilution factor = final volume divided by sample volume. Substitute the stated values: 250 ÷ 5 = 50.0 times. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 240: Dilution factor and dilutions (hard)
+### 415: Dilution factor and dilutions (hard)
 
 A diluted sample reads 2.4 mg/L and the dilution factor was 25. What was the original concentration in mg/L?
 
-- **A.** 120.0 mg/L
+- **A.** 60.0 mg/L
 - **B.** 0.1 mg/L
 - **C.** 30.0 mg/L
-- **D.** 60.0 mg/L
+- **D.** 120.0 mg/L
 
-**Answer: D. 60.0 mg/L**
+**Answer: A. 60.0 mg/L**
 
 Original = measured result times dilution factor. Substitute the stated values: 2.4 × 25 = 60.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 241: Percent strength and replicate averages (medium)
+### 416: Percent strength and replicate averages (medium)
 
 Three chlorine residual readings are 0.82, 0.76 and 0.88 mg/L. What is the average?
 
 - **A.** 2.46 mg/L
-- **B.** 0.41 mg/L
+- **B.** 1.23 mg/L
 - **C.** 0.82 mg/L
-- **D.** 1.23 mg/L
+- **D.** 0.41 mg/L
 
 **Answer: C. 0.82 mg/L**
 
 Average = sum of readings divided by the count. Substitute the stated values: (0.82+0.76+0.88) ÷ 3 = 0.82 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 242: Percent strength and replicate averages (medium)
+### 417: Percent strength and replicate averages (medium)
 
 Four turbidity readings are 0.10, 0.12, 0.09 and 0.13 NTU. What is the average?
 
-- **A.** 0.11 NTU
-- **B.** 0.06 NTU
-- **C.** 0.44 NTU
-- **D.** 0.22 NTU
+- **A.** 0.22 NTU
+- **B.** 0.11 NTU
+- **C.** 0.06 NTU
+- **D.** 0.44 NTU
 
-**Answer: A. 0.11 NTU**
+**Answer: B. 0.11 NTU**
 
 Average = sum of readings divided by the count. Substitute the stated values: (0.10+0.12+0.09+0.13) ÷ 4 = 0.11 NTU. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 243: Percent strength and replicate averages (medium)
+### 418: Percent strength and replicate averages (medium)
 
 A 12.5 percent solution is diluted 1-in-5. What is the resulting percent strength?
 
-- **A.** 5.00 percent
-- **B.** 2.50 percent
+- **A.** 2.50 percent
+- **B.** 5.00 percent
 - **C.** 1.25 percent
 - **D.** 62.50 percent
 
-**Answer: B. 2.50 percent**
+**Answer: A. 2.50 percent**
 
 Resulting percent = starting percent divided by the dilution factor. Substitute the stated values: 12.5 ÷ 5 = 2.50 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 244: Percent strength and replicate averages (medium)
+### 419: Percent strength and replicate averages (medium)
 
 Two hardness results are 118 and 126 mg/L. What is the average?
 
-- **A.** 61.0 mg/L
-- **B.** 244.0 mg/L
+- **A.** 244.0 mg/L
+- **B.** 61.0 mg/L
 - **C.** 8.0 mg/L
 - **D.** 122.0 mg/L
 
@@ -3176,12 +5451,12 @@ Two hardness results are 118 and 126 mg/L. What is the average?
 
 Average = sum of readings divided by the count. Substitute the stated values: (118+126) ÷ 2 = 122.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 245: Container volume and hazard dilution (medium)
+### 420: Container volume and hazard dilution (medium)
 
 A cylindrical chemical tank is 6 ft in diameter and 8 ft tall. Use 0.785 × D² × height × 7.48 gal/ft³. How many gallons does it hold when full?
 
-- **A.** 169.1 gal
-- **B.** 3,382.2 gal
+- **A.** 3,382.2 gal
+- **B.** 169.1 gal
 - **C.** 1,691.1 gal
 - **D.** 845.5 gal
 
@@ -3189,67 +5464,1042 @@ A cylindrical chemical tank is 6 ft in diameter and 8 ft tall. Use 0.785 × D² 
 
 Volume = 0.785 times diameter squared times height times 7.48. Substitute the stated values: 0.785 × 6 × 6 × 8 × 7.48 = 1,691.1 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 246: Container volume and hazard dilution (hard)
+### 421: Container volume and hazard dilution (hard)
 
 A 5-gallon spill of a 30 percent solution is diluted into 2000 gallons of water. What is the resulting percent by volume?
 
-- **A.** 0.038 percent
-- **B.** 0.075 percent
-- **C.** 0.015 percent
+- **A.** 0.075 percent
+- **B.** 0.015 percent
+- **C.** 0.038 percent
 - **D.** 0.150 percent
 
-**Answer: B. 0.075 percent**
+**Answer: A. 0.075 percent**
 
 Resulting percent = spill volume times percent divided by total volume. Substitute the stated values: 5 × 30 ÷ 2000 = 0.075 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 247: Container volume and hazard dilution (medium)
+### 422: Container volume and hazard dilution (medium)
 
 A rectangular containment area is 10 ft by 8 ft by 2 ft deep. Use 1 ft³ = 7.48 gal. How many gallons can it hold?
 
-- **A.** 119.7 gal
+- **A.** 2,393.6 gal
 - **B.** 598.4 gal
-- **C.** 2,393.6 gal
+- **C.** 119.7 gal
 - **D.** 1,196.8 gal
 
 **Answer: D. 1,196.8 gal**
 
 Gallons = length times width times depth times 7.48. Substitute the stated values: 10 × 8 × 2 × 7.48 = 1,196.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 248: Chemical strength conversions (medium)
+### 423: Chemical strength conversions (medium)
 
 Convert a dose of 2.5 mg/L to pounds per million gallons. Use 1 mg/L = 8.34 lb/MG.
 
-- **A.** 20.9 lb/MG
-- **B.** 2.1 lb/MG
-- **C.** 41.7 lb/MG
-- **D.** 10.4 lb/MG
+- **A.** 10.4 lb/MG
+- **B.** 41.7 lb/MG
+- **C.** 20.9 lb/MG
+- **D.** 2.1 lb/MG
 
-**Answer: A. 20.9 lb/MG**
+**Answer: C. 20.9 lb/MG**
 
 lb/MG = mg/L times 8.34. Substitute the stated values: 2.5 × 8.34 = 20.9 lb/MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 249: Chemical strength conversions (medium)
+### 424: Chemical strength conversions (medium)
 
 Convert 0.5 percent by weight to mg/L. Use 1 percent = 10,000 mg/L.
 
-- **A.** 500.0 mg/L
+- **A.** 10,000.0 mg/L
 - **B.** 5,000.0 mg/L
 - **C.** 50.0 mg/L
-- **D.** 10,000.0 mg/L
+- **D.** 500.0 mg/L
 
 **Answer: B. 5,000.0 mg/L**
 
 mg/L = percent times 10,000. Substitute the stated values: 0.5 × 10000 = 5,000.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 250: Chemical strength conversions (medium)
+### 425: Chemical strength conversions (medium)
 
 Convert 1.5 grains per gallon of hardness to mg/L. Use 1 grain per gallon = 17.1 mg/L.
 
-- **A.** 25.7 mg/L
-- **B.** 51.3 mg/L
-- **C.** 2.6 mg/L
-- **D.** 12.8 mg/L
+- **A.** 12.8 mg/L
+- **B.** 2.6 mg/L
+- **C.** 51.3 mg/L
+- **D.** 25.7 mg/L
 
-**Answer: A. 25.7 mg/L**
+**Answer: D. 25.7 mg/L**
 
 mg/L = grains per gallon times 17.1. Substitute the stated values: 1.5 × 17.1 = 25.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Flow rate and velocity (expansion) (medium)
+
+An 8-inch pipe (8/12 ft diameter) carries water at 2.5 ft/s. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the flow in gpm?
+
+- **A.** 6.5 gpm
+- **B.** 391.5 gpm
+- **C.** 195.7 gpm
+- **D.** 783.0 gpm
+
+**Answer: B. 391.5 gpm**
+
+Flow in gpm = area times velocity times 7.48 times 60. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 2.5 × 7.48 × 60 = 391.5 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 427: Flow rate and velocity (expansion) (hard)
+
+A 12-inch main (1.0 ft) carries 500 gpm. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the velocity in ft/s?
+
+- **A.** 5.68 ft/s
+- **B.** 2.84 ft/s
+- **C.** 1.42 ft/s
+- **D.** 0.71 ft/s
+
+**Answer: C. 1.42 ft/s**
+
+Velocity = flow in gpm divided by (7.48 times 60 times area). Substitute the stated values: 500 ÷ 7.48 ÷ 60 ÷ (0.785 × 1.0 × 1.0) = 1.42 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Flow rate and velocity (expansion) (medium)
+
+A rectangular channel is 4 ft wide with water 3 ft deep moving at 2 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 10,771 gpm
+- **B.** 5,386 gpm
+- **C.** 2,693 gpm
+- **D.** 21,542 gpm
+
+**Answer: A. 10,771 gpm**
+
+Flow in gpm = width times depth times velocity times 448.8. Substitute the stated values: 4 × 3 × 2 × 448.8 = 10,771 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Flow rate and velocity (expansion) (medium)
+
+Water moves at 3 ft/s through a 6000 ft pipeline. How many minutes does a drop take to travel the full length?
+
+- **A.** 100.0 min
+- **B.** 33.3 min
+- **C.** 2,000.0 min
+- **D.** 20.0 min
+
+**Answer: B. 33.3 min**
+
+Time in minutes = length divided by velocity divided by 60. Substitute the stated values: 6000 ÷ 3 ÷ 60 = 33.3 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Flow rate and velocity (expansion) (medium)
+
+A 24-inch pipe (2.0 ft diameter) carries water at 4 ft/s. Use area = 0.785 × D², 1 ft³ = 7.48 gal and 60 s per min. What is the flow in gpm?
+
+- **A.** 5,636.9 gpm
+- **B.** 11,273.9 gpm
+- **C.** 93.9 gpm
+- **D.** 2,818.5 gpm
+
+**Answer: A. 5,636.9 gpm**
+
+Flow in gpm = area times velocity times 7.48 times 60. Substitute the stated values: 0.785 × 2.0 × 2.0 × 4 × 7.48 × 60 = 5,636.9 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 431: Storage volume and detention time (expansion) (medium)
+
+A cylindrical tank is 50 ft in diameter and holds water 20 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons does it hold?
+
+- **A.** 587,180 gal
+- **B.** 146,795 gal
+- **C.** 39,250 gal
+- **D.** 293,590 gal
+
+**Answer: D. 293,590 gal**
+
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 50 × 50 × 20 × 7.48 = 293,590 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 432: Storage volume and detention time (expansion) (medium)
+
+A rectangular basin is 80 ft long and 30 ft wide, with water 10 ft deep. Use 1 ft³ = 7.48 gal. How many gallons does it hold?
+
+- **A.** 89,760 gal
+- **B.** 359,040 gal
+- **C.** 179,520 gal
+- **D.** 24,000 gal
+
+**Answer: C. 179,520 gal**
+
+Volume = length times width times depth times 7.48. Substitute the stated values: 80 × 30 × 10 × 7.48 = 179,520 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Storage volume and detention time (expansion) (hard)
+
+A 2.0 MG tank runs full with steady, simultaneous inflow and outflow of 1000 gpm. Use 1 MG = 1,000,000 gal. What is the theoretical detention time in hours?
+
+- **A.** 133.3 hr
+- **B.** 2,000.0 hr
+- **C.** 3.3 hr
+- **D.** 33.3 hr
+
+**Answer: D. 33.3 hr**
+
+Hours = volume in gallons divided by flow in gpm divided by 60. Substitute the stated values: 2.0 × 1000000 ÷ 1000 ÷ 60 = 33.3 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Storage volume and detention time (expansion) (hard)
+
+A circular basin is 35 ft in diameter and 12 ft deep and runs full. Flow through it is 400 gpm. Use 0.785 × D² × depth × 7.48 gal/ft³. What is the detention time in minutes?
+
+- **A.** 215.8 min
+- **B.** 107.9 min
+- **C.** 86,315.5 min
+- **D.** 431.6 min
+
+**Answer: A. 215.8 min**
+
+Minutes = basin volume in gallons divided by flow in gpm. Substitute the stated values: 0.785 × 35 × 35 × 12 × 7.48 ÷ 400 = 215.8 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Storage volume and detention time (expansion) (medium)
+
+A 12-inch pipeline (1.0 ft diameter) is 2000 ft long. Use volume = 0.785 × D² × length × 7.48 gal/ft³. How many gallons does the full pipe hold?
+
+- **A.** 1,570.0 gal
+- **B.** 5,871.8 gal
+- **C.** 11,743.6 gal
+- **D.** 23,487.2 gal
+
+**Answer: C. 11,743.6 gal**
+
+Volume = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1.0 × 1.0 × 2000 × 7.48 = 11,743.6 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Well drawdown and specific capacity (expansion) (medium)
+
+A well has a static water level of 45 ft and a pumping water level of 88 ft. What is the drawdown?
+
+- **A.** 1.9 ft
+- **B.** 43.0 ft
+- **C.** 133.0 ft
+- **D.** 21.5 ft
+
+**Answer: B. 43.0 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 88-45 = 43.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Well drawdown and specific capacity (expansion) (medium)
+
+A well yields 360 gpm with a drawdown of 45 ft. What is the specific capacity?
+
+- **A.** 16,200.0 gpm/ft
+- **B.** 4.0 gpm/ft
+- **C.** 0.1 gpm/ft
+- **D.** 8.0 gpm/ft
+
+**Answer: D. 8.0 gpm/ft**
+
+Specific capacity = yield divided by drawdown. Substitute the stated values: 360 ÷ 45 = 8.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Well drawdown and specific capacity (expansion) (hard)
+
+A well yields 500 gpm, with a static level of 40 ft and a pumping level of 95 ft. What is the specific capacity?
+
+- **A.** 18.2 gpm/ft
+- **B.** 4.5 gpm/ft
+- **C.** 9.1 gpm/ft
+- **D.** 5.3 gpm/ft
+
+**Answer: C. 9.1 gpm/ft**
+
+Specific capacity = yield divided by drawdown. Substitute the stated values: 500 ÷ (95-40) = 9.1 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Well drawdown and specific capacity (expansion) (medium)
+
+A well has a specific capacity of 5 gpm/ft. At a drawdown of 48 ft, what yield is expected?
+
+- **A.** 240.0 gpm
+- **B.** 9.6 gpm
+- **C.** 480.0 gpm
+- **D.** 120.0 gpm
+
+**Answer: A. 240.0 gpm**
+
+Yield = specific capacity times drawdown. Substitute the stated values: 5 × 48 = 240.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Pressure, head and well head pressure (expansion) (medium)
+
+A column of water is 150 ft high. Use 1 psi = 2.31 ft of head. What is the pressure at the bottom in psi?
+
+- **A.** 129.9 psi
+- **B.** 64.9 psi
+- **C.** 346.5 psi
+- **D.** 32.5 psi
+
+**Answer: B. 64.9 psi**
+
+Pressure = head in feet divided by 2.31. Substitute the stated values: 150 ÷ 2.31 = 64.9 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Pressure, head and well head pressure (expansion) (medium)
+
+A gauge reads 50 psi. Use 1 psi = 2.31 ft of head. What is the equivalent head in feet?
+
+- **A.** 115.5 ft
+- **B.** 21.6 ft
+- **C.** 57.8 ft
+- **D.** 231.0 ft
+
+**Answer: A. 115.5 ft**
+
+Head = pressure times 2.31. Substitute the stated values: 50 × 2.31 = 115.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Pressure, head and well head pressure (expansion) (medium)
+
+A well's water level stands 110 ft above the gauge. Use 1 psi = 2.31 ft. What well head pressure in psi does the gauge show?
+
+- **A.** 23.8 psi
+- **B.** 47.6 psi
+- **C.** 95.2 psi
+- **D.** 254.1 psi
+
+**Answer: B. 47.6 psi**
+
+Pressure = head in feet divided by 2.31. Substitute the stated values: 110 ÷ 2.31 = 47.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Unit conversions (expansion) (medium)
+
+Convert 1.8 MGD to gpm. Use 1 MGD = 1,000,000 gal/day and 1,440 min per day.
+
+- **A.** 75,000.0 gpm
+- **B.** 125.0 gpm
+- **C.** 1,250.0 gpm
+- **D.** 2,500.0 gpm
+
+**Answer: C. 1,250.0 gpm**
+
+gpm = MGD times 1,000,000 divided by 1,440. Substitute the stated values: 1.8 × 1000000 ÷ 1440 = 1,250.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Unit conversions (expansion) (medium)
+
+Convert 1200 gpm to MGD. Use 1,440 min per day and 1 MG = 1,000,000 gal.
+
+- **A.** 3.456 MGD
+- **B.** 0.864 MGD
+- **C.** 0.120 MGD
+- **D.** 1.728 MGD
+
+**Answer: D. 1.728 MGD**
+
+MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 1200 × 1440 ÷ 1000000 = 1.728 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Unit conversions (expansion) (medium)
+
+Convert 4.5 cubic feet per second to gpm. Use 1 cfs = 448.8 gpm.
+
+- **A.** 4,039.2 gpm
+- **B.** 99.7 gpm
+- **C.** 2,019.6 gpm
+- **D.** 1,009.8 gpm
+
+**Answer: C. 2,019.6 gpm**
+
+gpm = cfs times 448.8. Substitute the stated values: 4.5 × 448.8 = 2,019.6 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Chemical dose in pounds per day (expansion) (medium)
+
+A plant treats 3.0 MGD at a dose of 2.2 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
+
+- **A.** 27.5 lb/day
+- **B.** 55.0 lb/day
+- **C.** 110.1 lb/day
+- **D.** 6.6 lb/day
+
+**Answer: B. 55.0 lb/day**
+
+lb/day = flow times dose times 8.34. Substitute the stated values: 3.0 × 2.2 × 8.34 = 55.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Chemical dose in pounds per day (expansion) (medium)
+
+A plant treats 1.5 MGD at a dose of 4.0 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
+
+- **A.** 25.0 lb/day
+- **B.** 100.1 lb/day
+- **C.** 6.0 lb/day
+- **D.** 50.0 lb/day
+
+**Answer: D. 50.0 lb/day**
+
+lb/day = flow times dose times 8.34. Substitute the stated values: 1.5 × 4.0 × 8.34 = 50.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 448: Chemical dose in pounds per day (expansion) (hard)
+
+A dry product is 70 percent pure. The dose is 3.0 mg/L of active chemical at 2.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of product are fed?
+
+- **A.** 71.5 lb/day
+- **B.** 35.0 lb/day
+- **C.** 50.0 lb/day
+- **D.** 143.0 lb/day
+
+**Answer: A. 71.5 lb/day**
+
+lb/day of product = flow times dose times 8.34 divided by decimal purity. Substitute the stated values: 2.0 × 3.0 × 8.34 ÷ 0.70 = 71.5 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 449: Chemical dose in pounds per day (expansion) (medium)
+
+A plant treats 5.0 MGD at a dose of 1.6 mg/L. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
+
+- **A.** 66.7 lb/day
+- **B.** 133.4 lb/day
+- **C.** 33.4 lb/day
+- **D.** 8.0 lb/day
+
+**Answer: A. 66.7 lb/day**
+
+lb/day = flow times dose times 8.34. Substitute the stated values: 5.0 × 1.6 × 8.34 = 66.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 450: Chlorine solution strength and hypochlorite (expansion) (hard)
+
+A feeder delivers 40 gal/day of a 12.5 percent hypochlorite solution weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?
+
+- **A.** 83.4 lb/day
+- **B.** 4.2 lb/day
+- **C.** 41.7 lb/day
+- **D.** 20.9 lb/day
+
+**Answer: C. 41.7 lb/day**
+
+lb/day = gal/day times 8.34 times strength as a decimal. Substitute the stated values: 40 × 8.34 × 0.125 = 41.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Chlorine solution strength and hypochlorite (expansion) (hard)
+
+A plant needs 25 lb/day of chlorine from a 12 percent hypochlorite weighing 9.0 lb/gal. How many gal/day of solution must be fed?
+
+- **A.** 46.3 gal/day
+- **B.** 231.5 gal/day
+- **C.** 2.3 gal/day
+- **D.** 23.1 gal/day
+
+**Answer: D. 23.1 gal/day**
+
+gal/day = lb/day needed divided by (lb/gal times strength as a decimal). Substitute the stated values: 25 ÷ (9.0 × 0.12) = 23.1 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Chlorine solution strength and hypochlorite (expansion) (medium)
+
+Calcium hypochlorite is 65 percent available chlorine. To supply 20 lb/day of available chlorine, how many lb/day of product are needed?
+
+- **A.** 13.0 lb/day
+- **B.** 30.8 lb/day
+- **C.** 61.5 lb/day
+- **D.** 20.0 lb/day
+
+**Answer: B. 30.8 lb/day**
+
+lb/day of product = available chlorine needed divided by decimal strength. Substitute the stated values: 20 ÷ 0.65 = 30.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Chlorine solution strength and hypochlorite (expansion) (medium)
+
+A stock solution is made from 6 lb of a 68 percent calcium hypochlorite. How many lb of available chlorine does it contain?
+
+- **A.** 4.1 lb
+- **B.** 1.8 lb
+- **C.** 0.4 lb
+- **D.** 8.8 lb
+
+**Answer: A. 4.1 lb**
+
+Available chlorine = product weight times decimal strength. Substitute the stated values: 6 × 0.68 = 4.1 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Chlorine demand and residual (expansion) (medium)
+
+A dose of 2.8 mg/L leaves a residual of 0.9 mg/L. What is the chlorine demand?
+
+- **A.** 2.5 mg/L
+- **B.** 3.7 mg/L
+- **C.** 1.9 mg/L
+- **D.** 0.3 mg/L
+
+**Answer: C. 1.9 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 2.8-0.9 = 1.9 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Chlorine demand and residual (expansion) (medium)
+
+The chlorine demand is 2.0 mg/L and the target residual is 1.2 mg/L. What dose is required?
+
+- **A.** 1.7 mg/L
+- **B.** 3.2 mg/L
+- **C.** 0.8 mg/L
+- **D.** 6.4 mg/L
+
+**Answer: B. 3.2 mg/L**
+
+Dose = demand plus target residual. Substitute the stated values: 2.0+1.2 = 3.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Chlorine demand and residual (expansion) (hard)
+
+A plant treats 1.5 MGD with a 3.0 mg/L dose and a 0.7 mg/L residual. Use lb/day = flow × (dose − residual) × 8.34. What chlorine demand in lb/day is satisfied?
+
+- **A.** 14.4 lb/day
+- **B.** 2.3 lb/day
+- **C.** 37.5 lb/day
+- **D.** 28.8 lb/day
+
+**Answer: D. 28.8 lb/day**
+
+lb/day = flow times demand times 8.34. Substitute the stated values: 1.5 × (3.0-0.7) × 8.34 = 28.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: CT value for disinfection (expansion) (medium)
+
+A disinfection basin holds a 1.0 mg/L residual with a 50-minute contact time. What is the CT value?
+
+- **A.** 50.0 mg-min/L
+- **B.** 5.0 mg-min/L
+- **C.** 51.0 mg-min/L
+- **D.** 100.0 mg-min/L
+
+**Answer: A. 50.0 mg-min/L**
+
+CT = concentration times contact time. Substitute the stated values: 1.0 × 50 = 50.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 458: CT value for disinfection (expansion) (medium)
+
+A required CT is 90 mg-min/L and the residual is 1.5 mg/L. What contact time in minutes is needed?
+
+- **A.** 30.0 min
+- **B.** 60.0 min
+- **C.** 135.0 min
+- **D.** 6.0 min
+
+**Answer: B. 60.0 min**
+
+Contact time = required CT divided by concentration. Substitute the stated values: 90 ÷ 1.5 = 60.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 459: CT value for disinfection (expansion) (hard)
+
+A required CT is 100 mg-min/L with a 40-minute contact time. What residual in mg/L is needed to meet it?
+
+- **A.** 1.30 mg/L
+- **B.** 4,000.00 mg/L
+- **C.** 0.40 mg/L
+- **D.** 2.50 mg/L
+
+**Answer: D. 2.50 mg/L**
+
+Residual = required CT divided by contact time. Substitute the stated values: 100 ÷ 40 = 2.50 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 460: CT value for disinfection (expansion) (medium)
+
+The contact time is 25 minutes and the residual is 0.8 mg/L. What CT value is achieved (the required CT is 30 mg-min/L)?
+
+- **A.** 31.3 mg-min/L
+- **B.** 40.0 mg-min/L
+- **C.** 20.0 mg-min/L
+- **D.** 2.0 mg-min/L
+
+**Answer: C. 20.0 mg-min/L**
+
+CT = concentration times contact time. Substitute the stated values: 0.8 × 25 = 20.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 461: Daily filter production (expansion) (medium)
+
+A filter runs at 1500 gpm for 60 hours between backwashes. Use 60 min per hour. How many gallons does it produce?
+
+- **A.** 2,700,000 gal
+- **B.** 5,400,000 gal
+- **C.** 90,000 gal
+- **D.** 10,800,000 gal
+
+**Answer: B. 5,400,000 gal**
+
+Gallons = flow in gpm times 60 times hours. Substitute the stated values: 1500 × 60 × 60 = 5,400,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 462: Daily filter production (expansion) (medium)
+
+A filter produces 6.0 MG in a run and uses 0.22 MG for backwash. What is the net water produced in MG?
+
+- **A.** 5.78 MG
+- **B.** 6.22 MG
+- **C.** 1.32 MG
+- **D.** 2.89 MG
+
+**Answer: A. 5.78 MG**
+
+Net = production minus backwash water. Substitute the stated values: 6.0-0.22 = 5.78 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 463: Daily filter production (expansion) (medium)
+
+A filter has 500 ft² of area and runs at a filtration rate of 5 gpm/ft². What is the total flow in gpm?
+
+- **A.** 5,000.0 gpm
+- **B.** 100.0 gpm
+- **C.** 1,250.0 gpm
+- **D.** 2,500.0 gpm
+
+**Answer: D. 2,500.0 gpm**
+
+Flow = area times filtration rate. Substitute the stated values: 500 × 5 = 2,500.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 464: Daily filter production (expansion) (hard)
+
+A single filter runs 48 hours at 3000 gpm. Use 60 min per hour and 1 MG = 1,000,000 gal. How many MG does it produce?
+
+- **A.** 0.14 MG
+- **B.** 17.28 MG
+- **C.** 8.64 MG
+- **D.** 4.32 MG
+
+**Answer: C. 8.64 MG**
+
+MG = flow times 60 times hours divided by 1,000,000. Substitute the stated values: 3000 × 60 × 48 ÷ 1000000 = 8.64 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 465: Filter backwash rate (expansion) (medium)
+
+A filter is 18 ft by 18 ft and is backwashed at 7000 gpm. What is the backwash rate in gpm/ft²?
+
+- **A.** 21.6 gpm/ft2
+- **B.** 2.2 gpm/ft2
+- **C.** 10.8 gpm/ft2
+- **D.** 43.2 gpm/ft2
+
+**Answer: A. 21.6 gpm/ft2**
+
+Backwash rate = backwash flow divided by filter area. Substitute the stated values: 7000 ÷ (18 × 18) = 21.6 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 466: Filter backwash rate (expansion) (medium)
+
+A backwash rate of 20 gpm/ft² is applied to a 300 ft² filter. What backwash flow in gpm is required?
+
+- **A.** 3,000.0 gpm
+- **B.** 12,000.0 gpm
+- **C.** 15.0 gpm
+- **D.** 6,000.0 gpm
+
+**Answer: D. 6,000.0 gpm**
+
+Backwash flow = rate times filter area. Substitute the stated values: 20 × 300 = 6,000.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Filter backwash rate (expansion) (medium)
+
+A backwash runs 10 minutes at 6500 gpm. How many gallons are used?
+
+- **A.** 650 gal
+- **B.** 130,000 gal
+- **C.** 65,000 gal
+- **D.** 32,500 gal
+
+**Answer: C. 65,000 gal**
+
+Gallons = flow times time in minutes. Substitute the stated values: 6500 × 10 = 65,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Feeder calibration and feed rate (expansion) (medium)
+
+A calibration cylinder shows a feeder delivering 120 mL per minute. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?
+
+- **A.** 91.3 gal/day
+- **B.** 45.7 gal/day
+- **C.** 4.6 gal/day
+- **D.** 2.0 gal/day
+
+**Answer: B. 45.7 gal/day**
+
+gal/day = mL/min times 1,440 divided by 3,785. Substitute the stated values: 120 × 1440 ÷ 3785 = 45.7 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Feeder calibration and feed rate (expansion) (medium)
+
+A feeder draws down 250 mL in 5 minutes during a test. What is the feed rate in mL/min?
+
+- **A.** 100.0 mL/min
+- **B.** 50.0 mL/min
+- **C.** 5.0 mL/min
+- **D.** 1,250.0 mL/min
+
+**Answer: B. 50.0 mL/min**
+
+mL/min = volume divided by time. Substitute the stated values: 250 ÷ 5 = 50.0 mL/min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Feeder calibration and feed rate (expansion) (medium)
+
+A feeder is to deliver 60 gal/day. Use 3,785 mL per gal and 1,440 min per day. What mL/min should the calibration cylinder show?
+
+- **A.** 15.8 mL/min
+- **B.** 78.9 mL/min
+- **C.** 315.4 mL/min
+- **D.** 157.7 mL/min
+
+**Answer: D. 157.7 mL/min**
+
+mL/min = gal/day times 3,785 divided by 1,440. Substitute the stated values: 60 × 3785 ÷ 1440 = 157.7 mL/min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Feeder calibration and feed rate (expansion) (medium)
+
+A metering pump delivers 120 mL per minute. Use 3,785 mL per gal and 60 min per hour. What is the feed rate in gal/hr?
+
+- **A.** 3.80 gal/hr
+- **B.** 0.14 gal/hr
+- **C.** 1.90 gal/hr
+- **D.** 0.95 gal/hr
+
+**Answer: C. 1.90 gal/hr**
+
+gal/hr = mL/min times 60 divided by 3,785. Substitute the stated values: 120 × 60 ÷ 3785 = 1.90 gal/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Feeder calibration and feed rate (expansion) (medium)
+
+A feeder draws down 600 mL in 3 minutes during a test. What is the feed rate in mL/min?
+
+- **A.** 200.0 mL/min
+- **B.** 1,800.0 mL/min
+- **C.** 100.0 mL/min
+- **D.** 50.0 mL/min
+
+**Answer: A. 200.0 mL/min**
+
+mL/min = volume divided by time. Substitute the stated values: 600 ÷ 3 = 200.0 mL/min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Meter readings and flow (expansion) (medium)
+
+A meter reads 2,450,000 gal, then 2,498,000 gal 6 hours later. Use 60 min per hour. What is the average flow in gpm?
+
+- **A.** 266.7 gpm
+- **B.** 8,000.0 gpm
+- **C.** 66.7 gpm
+- **D.** 133.3 gpm
+
+**Answer: D. 133.3 gpm**
+
+gpm = volume change divided by hours divided by 60. Substitute the stated values: (2498000-2450000) ÷ 6 ÷ 60 = 133.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Meter readings and flow (expansion) (medium)
+
+A meter registers 72,000 gal over 5 hours. Use 60 min per hour. What is the average flow in gpm?
+
+- **A.** 120.0 gpm
+- **B.** 480.0 gpm
+- **C.** 240.0 gpm
+- **D.** 14,400.0 gpm
+
+**Answer: C. 240.0 gpm**
+
+gpm = volume divided by hours divided by 60. Substitute the stated values: 72000 ÷ 5 ÷ 60 = 240.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Meter readings and flow (expansion) (medium)
+
+A meter registers 5.4 MG in one day. Use 1 MG = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?
+
+- **A.** 375.0 gpm
+- **B.** 3,750.0 gpm
+- **C.** 225,000.0 gpm
+- **D.** 7,500.0 gpm
+
+**Answer: B. 3,750.0 gpm**
+
+gpm = MG times 1,000,000 divided by 1,440. Substitute the stated values: 5.4 × 1000000 ÷ 1440 = 3,750.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Meter readings and flow (expansion) (hard)
+
+A meter advances 420 units of 100 gal each over 7 hours. What is the flow in gal/hr?
+
+- **A.** 6,000.0 gal/hr
+- **B.** 12,000.0 gal/hr
+- **C.** 3,000.0 gal/hr
+- **D.** 600.0 gal/hr
+
+**Answer: A. 6,000.0 gal/hr**
+
+gal/hr = units times 100 divided by hours. Substitute the stated values: 420 × 100 ÷ 7 = 6,000.0 gal/hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Meter readings and flow (expansion) (medium)
+
+A meter reads a steady 650 gpm. Use 1,440 min per day and 1 MG = 1,000,000 gal. What is the flow in MGD?
+
+- **A.** 0.065 MGD
+- **B.** 0.936 MGD
+- **C.** 1.872 MGD
+- **D.** 0.451 MGD
+
+**Answer: B. 0.936 MGD**
+
+MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 650 × 1440 ÷ 1000000 = 0.936 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Pressure and head of water (expansion) (medium)
+
+An elevated tank's water surface is 120 ft above a service point. Use 1 psi = 2.31 ft. What static pressure in psi results?
+
+- **A.** 51.9 psi
+- **B.** 277.2 psi
+- **C.** 26.0 psi
+- **D.** 103.9 psi
+
+**Answer: A. 51.9 psi**
+
+Pressure = head divided by 2.31. Substitute the stated values: 120 ÷ 2.31 = 51.9 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Pressure and head of water (expansion) (medium)
+
+A gauge reads 80 psi. Use 1 psi = 2.31 ft. What head of water in feet does this represent?
+
+- **A.** 92.4 ft
+- **B.** 369.6 ft
+- **C.** 34.6 ft
+- **D.** 184.8 ft
+
+**Answer: D. 184.8 ft**
+
+Head = pressure times 2.31. Substitute the stated values: 80 × 2.31 = 184.8 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Pressure and head of water (expansion) (medium)
+
+A pump adds 160 ft of head. Use 1 psi = 2.31 ft. What pressure increase in psi does this provide?
+
+- **A.** 34.6 psi
+- **B.** 369.6 psi
+- **C.** 69.3 psi
+- **D.** 138.5 psi
+
+**Answer: C. 69.3 psi**
+
+Pressure = head divided by 2.31. Substitute the stated values: 160 ÷ 2.31 = 69.3 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Pressure and head of water (expansion) (medium)
+
+Water stands 30 ft deep over a point. Use 0.433 psi per foot of water. What is the pressure at that point in psi?
+
+- **A.** 69.3 psi
+- **B.** 13.0 psi
+- **C.** 6.5 psi
+- **D.** 26.0 psi
+
+**Answer: B. 13.0 psi**
+
+Pressure = depth times 0.433. Substitute the stated values: 30 × 0.433 = 13.0 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Solution concentration (expansion) (hard)
+
+A chemical is dissolved at 10 lb in 100 gallons of solution. Use mg/L = lb ÷ (MG × 8.34) with 100 gal = 0.0001 MG. What is the concentration in mg/L?
+
+- **A.** 1,199.0 mg/L
+- **B.** 23,980.8 mg/L
+- **C.** 5,995.2 mg/L
+- **D.** 11,990.4 mg/L
+
+**Answer: D. 11,990.4 mg/L**
+
+mg/L = pounds divided by (million gallons times 8.34). Substitute the stated values: 10 ÷ (0.0001 × 8.34) = 11,990.4 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Solution concentration (expansion) (hard)
+
+A solution contains 3.0 lb of chemical in 6 gallons of water weighing 8.34 lb/gal. What is the percent by weight?
+
+- **A.** 5.66 percent
+- **B.** 6.00 percent
+- **C.** 2.83 percent
+- **D.** 11.31 percent
+
+**Answer: A. 5.66 percent**
+
+Percent = chemical weight divided by total weight times 100. Substitute the stated values: 3.0 ÷ (3.0+6 × 8.34) × 100 = 5.66 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Solution concentration (expansion) (medium)
+
+A 6 percent solution weighs 8.6 lb/gal. How many lb of chemical are in 50 gallons of the solution?
+
+- **A.** 2.6 lb
+- **B.** 12.9 lb
+- **C.** 25.8 lb
+- **D.** 51.6 lb
+
+**Answer: C. 25.8 lb**
+
+Pounds = decimal strength times gallons times lb/gal. Substitute the stated values: 0.06 × 50 × 8.6 = 25.8 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Dilution factor and dilutions (expansion) (medium)
+
+A sample is diluted by taking 5 mL up to a 200 mL final volume. What is the dilution factor?
+
+- **A.** 0.1 times
+- **B.** 40.0 times
+- **C.** 80.0 times
+- **D.** 20.0 times
+
+**Answer: B. 40.0 times**
+
+Dilution factor = final volume divided by sample volume. Substitute the stated values: 200 ÷ 5 = 40.0 times. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Dilution factor and dilutions (expansion) (medium)
+
+To make 250 mL of a 1-in-25 dilution, how many mL of concentrate are needed?
+
+- **A.** 6,250.0 mL
+- **B.** 5.0 mL
+- **C.** 25.0 mL
+- **D.** 10.0 mL
+
+**Answer: D. 10.0 mL**
+
+Concentrate = final volume divided by the dilution factor. Substitute the stated values: 250 ÷ 25 = 10.0 mL. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Dilution factor and dilutions (expansion) (hard)
+
+Using C1V1 = C2V2, how many mL of a 40 percent stock make 500 mL of a 4 percent solution?
+
+- **A.** 25.0 mL
+- **B.** 100.0 mL
+- **C.** 50.0 mL
+- **D.** 2.0 mL
+
+**Answer: C. 50.0 mL**
+
+Stock volume = C2 times V2 divided by C1. Substitute the stated values: 4 × 500 ÷ 40 = 50.0 mL. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Dilution factor and dilutions (expansion) (hard)
+
+A diluted sample reads 1.8 mg/L and the dilution factor was 50. What was the original concentration in mg/L?
+
+- **A.** 90.0 mg/L
+- **B.** 180.0 mg/L
+- **C.** 45.0 mg/L
+- **D.** 0.1 mg/L
+
+**Answer: A. 90.0 mg/L**
+
+Original = measured result times dilution factor. Substitute the stated values: 1.8 × 50 = 90.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Averages and percent strength (expansion) (medium)
+
+Three chlorine residual readings are 0.90, 0.84 and 0.96 mg/L. What is the average?
+
+- **A.** 1.35 mg/L
+- **B.** 2.70 mg/L
+- **C.** 0.45 mg/L
+- **D.** 0.90 mg/L
+
+**Answer: D. 0.90 mg/L**
+
+Average = sum of readings divided by the count. Substitute the stated values: (0.90+0.84+0.96) ÷ 3 = 0.90 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Averages and percent strength (expansion) (medium)
+
+Four turbidity readings are 0.08, 0.11, 0.07 and 0.10 NTU. What is the average?
+
+- **A.** 0.18 NTU
+- **B.** 0.05 NTU
+- **C.** 0.09 NTU
+- **D.** 0.36 NTU
+
+**Answer: C. 0.09 NTU**
+
+Average = sum of readings divided by the count. Substitute the stated values: (0.08+0.11+0.07+0.10) ÷ 4 = 0.09 NTU. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Averages and percent strength (expansion) (medium)
+
+A 15 percent solution is diluted 1-in-3. What is the resulting percent strength?
+
+- **A.** 7.50 percent
+- **B.** 5.00 percent
+- **C.** 45.00 percent
+- **D.** 1.67 percent
+
+**Answer: B. 5.00 percent**
+
+Resulting percent = starting percent divided by the dilution factor. Substitute the stated values: 15 ÷ 3 = 5.00 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Hardness and strength conversions (expansion) (medium)
+
+Convert 2.0 grains per gallon of hardness to mg/L. Use 1 grain per gallon = 17.1 mg/L.
+
+- **A.** 34.2 mg/L
+- **B.** 102.6 mg/L
+- **C.** 8.5 mg/L
+- **D.** 17.1 mg/L
+
+**Answer: A. 34.2 mg/L**
+
+mg/L = grains per gallon times 17.1. Substitute the stated values: 2.0 × 17.1 = 34.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Hardness and strength conversions (expansion) (medium)
+
+A chemical is dissolved at 25 g in 400 mL of solution. Use 1 L = 1,000 mL. What is the concentration in g/L?
+
+- **A.** 100.0 g/L
+- **B.** 62.5 g/L
+- **C.** 6.3 g/L
+- **D.** 156.3 g/L
+
+**Answer: B. 62.5 g/L**
+
+g/L = grams divided by mL times 1,000. Substitute the stated values: 25 ÷ 400 × 1000 = 62.5 g/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Hardness and strength conversions (expansion) (medium)
+
+Two hardness results are 132 and 148 mg/L. What is the average?
+
+- **A.** 70.0 mg/L
+- **B.** 280.0 mg/L
+- **C.** 8.0 mg/L
+- **D.** 140.0 mg/L
+
+**Answer: D. 140.0 mg/L**
+
+Average = sum of readings divided by the count. Substitute the stated values: (132+148) ÷ 2 = 140.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Container volume and secondary containment (expansion) (medium)
+
+A cylindrical chemical tank is 5 ft in diameter and 10 ft tall. Use 0.785 × D² × height × 7.48 gal/ft³. How many gallons does it hold when full?
+
+- **A.** 2,935.9 gal
+- **B.** 146.8 gal
+- **C.** 1,468.0 gal
+- **D.** 733.9 gal
+
+**Answer: C. 1,468.0 gal**
+
+Volume = 0.785 times diameter squared times height times 7.48. Substitute the stated values: 0.785 × 5 × 5 × 10 × 7.48 = 1,468.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Container volume and secondary containment (expansion) (hard)
+
+A 4-gallon spill of a 25 percent solution is diluted into 1500 gallons of water. What is the resulting percent by volume?
+
+- **A.** 0.067 percent
+- **B.** 0.167 percent
+- **C.** 0.027 percent
+- **D.** 0.667 percent
+
+**Answer: A. 0.067 percent**
+
+Resulting percent = spill volume times percent divided by total volume. Substitute the stated values: 4 × 25 ÷ 1500 = 0.067 percent. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Container volume and secondary containment (expansion) (medium)
+
+A rectangular containment area is 12 ft by 10 ft by 3 ft deep. Use 1 ft³ = 7.48 gal. How many gallons can it hold?
+
+- **A.** 48.1 gal
+- **B.** 5,385.6 gal
+- **C.** 1,346.4 gal
+- **D.** 2,692.8 gal
+
+**Answer: D. 2,692.8 gal**
+
+Gallons = length times width times depth times 7.48. Substitute the stated values: 12 × 10 × 3 × 7.48 = 2,692.8 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 498: Container volume and secondary containment (expansion) (medium)
+
+Secondary containment must hold 110 percent of a 2000-gallon chemical tank. What containment volume in gallons is required?
+
+- **A.** 1,818.2 gal
+- **B.** 2,200.0 gal
+- **C.** 200.0 gal
+- **D.** 4,400.0 gal
+
+**Answer: B. 2,200.0 gal**
+
+Required volume = tank volume times 1.10. Substitute the stated values: 2000 × 1.10 = 2,200.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: Container volume and secondary containment (expansion) (medium)
+
+Convert a dose of 3.2 mg/L to pounds per million gallons. Use 1 mg/L = 8.34 lb/MG.
+
+- **A.** 26.7 lb/MG
+- **B.** 53.4 lb/MG
+- **C.** 2.7 lb/MG
+- **D.** 13.3 lb/MG
+
+**Answer: A. 26.7 lb/MG**
+
+lb/MG = mg/L times 8.34. Substitute the stated values: 3.2 × 8.34 = 26.7 lb/MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Container volume and secondary containment (expansion) (medium)
+
+Convert 0.8 percent by weight to mg/L. Use 1 percent = 10,000 mg/L.
+
+- **A.** 800.0 mg/L
+- **B.** 16,000.0 mg/L
+- **C.** 8,000.0 mg/L
+- **D.** 80.0 mg/L
+
+**Answer: C. 8,000.0 mg/L**
+
+mg/L = percent times 10,000. Substitute the stated values: 0.8 × 10000 = 8,000.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
