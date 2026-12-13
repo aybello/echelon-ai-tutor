@@ -1,6 +1,6 @@
-# California Water Distribution Operator, Grade D4 (State Water Board): 250-question review
+# California Water Distribution Operator, Grade D4 (State Water Board): 500-question review
 
-250 original practice questions: 175 conceptual and 75 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the D4 distribution exam (scaled from 100 to 250: disinfection 38, distribution system design and hydraulics 25, equipment operation, maintenance and inspections 50, drinking water regulations, management and safety 87, water mains and piping 13, water quality and water source 37). Only objectives the Expected Range of Knowledge marks for Grade D4 are used. Reflecting the D4 grade, the bank weights heavily toward regulations, compliance, planning, budgets, supervision and advanced analysis rather than hands-on mains work. This is a local content package, not proof of a production import.
+500 original practice questions: 350 conceptual and 150 calculations, in US customary units, following the question counts by content category in the State Water Board's Expected Range of Knowledge for the D4 distribution exam (scaled from 100 to 500: disinfection 76, distribution system design and hydraulics 50, equipment operation, maintenance and inspections 98, drinking water regulations, management and safety 176, water mains and piping 26, water quality and water source 74). The expansion to 500 is management-led: added items put the operator in responsible charge of compliance decisions, program design and advanced analysis, with D4-depth math (hydraulic gradient, cost of pumping, water loss rate, production cost and future-needs estimates). Only objectives the Expected Range of Knowledge marks for Grade D4 are used. Reflecting the D4 grade, the bank weights heavily toward regulations, compliance, planning, budgets, supervision and advanced analysis rather than hands-on mains work. This is a local content package, not proof of a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -2279,168 +2279,2443 @@ Why does a manager map minimum pressures across the system?
 
 Mapping minimum pressures shows where the system risks dropping below the required minimum, guiding reinforcement and operation decisions.
 
-### 176: Dosage, CT and volume math (medium)
+### 176: CT and contact-time management (hard)
+
+As operator in responsible charge, you must raise inactivation without raising the dose. Which lever do you direct?
+
+- **A.** Increase the contact time credited before the first customer
+- **B.** Narrow the mains so the flow velocity rises
+- **C.** Change the field reagent used for the residual test in the distribution system
+- **D.** Lower the clearwell level to cut detention
+
+**Answer: A. Increase the contact time credited before the first customer**
+
+CT is residual times time, so directing more credited contact time raises inactivation when the applied dose is held.
+
+### 177: CT and contact-time management (hard)
+
+Two systems report the same CT, one at high residual briefly, one at low residual longer. How should you treat their exposures?
+
+- **A.** As near zero for the low-residual system
+- **B.** As comparable, since CT combines residual and time
+- **C.** As far higher for the brief high-residual system across the service area
+- **D.** As unrelated to the inactivation achieved
+
+**Answer: B. As comparable, since CT combines residual and time**
+
+Because CT is residual multiplied by time, a short high residual can match a longer low residual in exposure.
+
+### 178: CT and contact-time management (hard)
+
+You review a clearwell baffling change that shortened effective contact time. What must you confirm about CT afterward?
+
+- **A.** That the map scale still matches field distances
+- **B.** That the service meters still register low flows
+- **C.** That the credited CT still meets the inactivation target
+- **D.** That the chlorine demand of the source water fell under normal operating conditions
+
+**Answer: C. That the credited CT still meets the inactivation target**
+
+Shortened contact time lowers CT, so the manager confirms the credited CT still meets the inactivation requirement.
+
+### 179: CT and contact-time management (medium)
+
+Cold winter water lowers inactivation at your plant. As ORC, what program change compensates?
+
+- **A.** Hold more residual or contact time while temperatures are low
+- **B.** Reduce the residual because cold water disinfects faster at the affected location
+- **C.** Shorten detention because cold water reacts quickly
+- **D.** Switch the lab to a cold-water-only method
+
+**Answer: A. Hold more residual or contact time while temperatures are low**
+
+Disinfection slows in cold water, so the manager directs added residual or contact time through the cold season.
+
+### 180: CT and contact-time management (hard)
+
+A tracer study revises the contact time credit downward at a tank. What follows for the disinfection program?
+
+- **A.** The chlorine demand of the stored water is lowered
+- **B.** The printed map scale is corrected
+- **C.** The service pressure in the zone is raised
+- **D.** The credited CT is recalculated against the target
+
+**Answer: D. The credited CT is recalculated against the target**
+
+A tracer study sets the real contact time, so the credited CT is recomputed and compared against the inactivation target.
+
+### 181: Chloramination program management and nitrification (hard)
+
+Your chloraminated storage shows falling residual, rising nitrite and rising heterotrophic counts. What program response fits?
+
+- **A.** Raise turnover and consider a temporary free-chlorine conversion
+- **B.** Reduce the frequency of residual monitoring
+- **C.** Lower the chlorine-to-ammonia ratio further still during routine operation
+- **D.** Raise the stored volume to hold a larger reserve
+
+**Answer: A. Raise turnover and consider a temporary free-chlorine conversion**
+
+Nitrification calls for faster turnover and often a periodic free-chlorine burn to oxidize nitrifiers and restore control.
+
+### 182: Chloramination program management and nitrification (hard)
+
+As ORC you set a nitrification action plan. Which early indicator triggers the first response step?
+
+- **A.** An increase in the diameter of a transmission main
+- **B.** A rising source pressure during the overnight hours
+- **C.** A declining chloramine residual with rising nitrite
+- **D.** A drop in the number of services on a route
+
+**Answer: C. A declining chloramine residual with rising nitrite**
+
+Falling residual with rising nitrite is an early nitrification signal, so the action plan keys its first steps to that trend.
+
+### 183: Chloramination program management and nitrification (hard)
+
+You manage the chlorine-to-ammonia feed to favor monochloramine. What most governs which species forms?
+
+- **A.** Lowering the contact time at the feed point
+- **B.** Raising the water temperature before the feed
+- **C.** Feeding ammonia at the far edge of the system throughout the pressure zone
+- **D.** Holding the feed ratio within the target range
+
+**Answer: D. Holding the feed ratio within the target range**
+
+The feed ratio governs which chloramine species forms, so the program holds it near target to favor monochloramine.
+
+### 184: Chloramination program management and nitrification (hard)
+
+Why does your chloramine program monitor free ammonia alongside residual?
+
+- **A.** Free ammonia strengthens the disinfecting power of chloramine
+- **B.** Excess free ammonia feeds nitrifying bacteria downstream
+- **C.** Free ammonia lowers the chlorine demand of the source
+- **D.** Free ammonia raises the pressure at the connections
+
+**Answer: B. Excess free ammonia feeds nitrifying bacteria downstream**
+
+Unreacted ammonia feeds nitrifiers, so tracking it lets the manager catch conditions that lead to nitrification.
+
+### 185: Chloramination program management and nitrification (hard)
+
+A seasonal free-chlorine conversion is scheduled each spring in your chloraminated system. What is its purpose?
+
+- **A.** To flush sediment from the distribution mains
+- **B.** To oxidize nitrifiers and restore disinfection control
+- **C.** To dechlorinate discharge and protect aquatic life for that part of the system
+- **D.** To size the chemical feed equipment for the year
+
+**Answer: B. To oxidize nitrifiers and restore disinfection control**
+
+A periodic free-chlorine burn oxidizes nitrifying bacteria and restores control in a chloraminated system.
+
+### 186: Disinfection by-product control decisions (hard)
+
+By-products read highest at far dead ends in summer. As ORC, which control do you direct first?
+
+- **A.** Raise the plant dose to oxidize the by-products formed
+- **B.** Switch the by-product laboratory method to another test in day-to-day operation
+- **C.** Replace the service meters near the monitoring sites
+- **D.** Reduce water age there through flushing and storage turnover
+
+**Answer: D. Reduce water age there through flushing and storage turnover**
+
+By-products track water age, so reducing age through flushing and turnover is the first control a manager directs.
+
+### 187: Disinfection by-product control decisions (hard)
+
+You weigh converting to chloramine to cut regulated by-products. What trade-off must you plan for?
+
+- **A.** A more persistent residual but added nitrification risk
+- **B.** A higher by-product yield than free chlorine gives
+- **C.** A faster-acting residual with no monitoring needed
+- **D.** A lower residual that will not reach the system edge within the service area
+
+**Answer: A. A more persistent residual but added nitrification risk**
+
+Chloramine lowers by-products and persists longer but raises nitrification risk, which the program must manage.
+
+### 188: Disinfection by-product control decisions (hard)
+
+A locational running annual average approaches the by-product MCL. What does your program do with the trend?
+
+- **A.** Install a backflow assembly at each affected service
+- **B.** Replace every dead-end main across the whole system
+- **C.** Act to lower water age before the average exceeds the limit
+- **D.** Raise the chlorine dose well past the breakpoint demand at the monitoring site
+
+**Answer: C. Act to lower water age before the average exceeds the limit**
+
+Approaching the MCL calls for action to lower water age and by-product formation before the average exceeds the limit.
+
+### 189: Disinfection by-product control decisions (medium)
+
+Which source-side step best reduces by-product formation across the system?
+
+- **A.** Raising the dose beyond the breakpoint demand level
+- **B.** Blending in a source with higher organic content
+- **C.** Holding treated water longer in distribution storage along the affected route
+- **D.** Removing organic precursors before chlorine is applied
+
+**Answer: D. Removing organic precursors before chlorine is applied**
+
+Removing precursors before chlorination leaves less material for chlorine to react with, lowering by-product formation.
+
+### 190: Disinfectant selection, standards and practice (medium)
+
+A deep system loses free-chlorine residual before its edge. As ORC, which change best holds a residual there?
+
+- **A.** Lower the plant dose to slow the residual decay
+- **B.** Convert to chloramine for a more persistent residual
+- **C.** Switch the field residual test to a new reagent under the current program
+- **D.** Shorten the clearwell detention at the plant
+
+**Answer: B. Convert to chloramine for a more persistent residual**
+
+Chloramine persists longer than free chlorine, so it holds a residual deeper into systems with long detention.
+
+### 191: Disinfectant selection, standards and practice (medium)
+
+You select AWWA-standard procedures for disinfecting a new main. Why follow the standard rather than improvise?
+
+- **A.** It sets proven dose, contact and testing steps for safety
+- **B.** It raises the pressure rating of the disinfected main
+- **C.** It fixes the meter size used on the new service lines
+- **D.** It lowers the chlorine demand exerted by the new pipe in the distribution system
+
+**Answer: A. It sets proven dose, contact and testing steps for safety**
+
+AWWA disinfection standards set proven dose, contact and clearance steps, so following them gives a defensible, safe result.
+
+### 192: Disinfectant selection, standards and practice (medium)
+
+Turbidity rises in finished water and measured inactivation falls. What links the two for your program?
+
+- **A.** Particles lower the chlorine demand of the treated water across the service area
+- **B.** Particles lengthen the contact time within the clearwell
+- **C.** Particles shield organisms from contact with the disinfectant
+- **D.** Particles raise the hypochlorous acid fraction present
+
+**Answer: C. Particles shield organisms from contact with the disinfectant**
+
+Particles can shield organisms, so turbidity reduces the effectiveness of a residual and is controlled in the program.
+
+### 193: Disinfectant selection, standards and practice (medium)
+
+A new hypochlorite batch gives a weaker residual at the same pump setting. What does your program account for?
+
+- **A.** The day tank was mixed at a higher solution strength
+- **B.** Hypochlorite loses available chlorine as it is stored
+- **C.** The suction line drew a fresher and stronger batch
+- **D.** The downstream pressure returned to its normal value under normal operating conditions
+
+**Answer: B. Hypochlorite loses available chlorine as it is stored**
+
+Hypochlorite decays in storage, so the program accounts for strength loss when setting the feed for a target dose.
+
+### 194: Disinfectant selection, standards and practice (medium)
+
+Why does your program track the free fraction with a DPD method rather than total alone?
+
+- **A.** Free chlorine is the fast-acting fraction that protects water
+- **B.** Total chlorine is read with a different reagent and scale at the affected location
+- **C.** Free chlorine appears later in the test color sequence
+- **D.** Total chlorine reflects only the combined chlorine forms
+
+**Answer: A. Free chlorine is the fast-acting fraction that protects water**
+
+The free fraction is the stronger disinfectant, so the program tracks it to judge the protection actually available.
+
+### 195: Water main, well and tank disinfection practice (medium)
+
+A new main's far-end residual drops below target before the hold ends. What do you direct the crew to do?
+
+- **A.** Lower the fill rate and leave the dose unchanged
+- **B.** Switch to the tablet method partway through the hold during routine operation
+- **C.** Add chlorine, restore the target, then time the full hold
+- **D.** Shorten the hold to match the lower residual reached
+
+**Answer: C. Add chlorine, restore the target, then time the full hold**
+
+A valid hold needs the target residual maintained, so the crew restores it and times the full contact period.
+
+### 196: Water main, well and tank disinfection practice (hard)
+
+A high point in a main being disinfected will not fill. Why clear the air before timing the hold?
+
+- **A.** The pocket raises velocity and shortens contact time
+- **B.** The pocket lowers the dose at the far downstream end throughout the pressure zone
+- **C.** The pocket consumes chlorine faster than water does
+- **D.** The dry surface there receives no disinfectant contact
+
+**Answer: D. The dry surface there receives no disinfectant contact**
+
+Air holds water back, leaving a dry uncontacted surface, so the high point is vented before the hold is timed.
+
+### 197: Water main, well and tank disinfection practice (medium)
+
+Before a disinfected main returns to service, which result clears it for use?
+
+- **A.** Clear water seen leaving the flushing hydrant
+- **B.** A strong residual measured during the contact period
+- **C.** A pressure test on the main that holds several hours for that part of the system
+- **D.** Satisfactory coliform samples collected after flushing
+
+**Answer: D. Satisfactory coliform samples collected after flushing**
+
+Passing bacteriological samples after flushing clear the main; a held residual or clear water alone do not establish safety.
+
+### 198: Water main, well and tank disinfection practice (hard)
+
+A storage reservoir is cleaned of floor sediment before disinfecting. Why require that step?
+
+- **A.** Sediment makes the solution settle before reaching walls
+- **B.** Sediment adds the hardness that then blocks chlorine action in day-to-day operation
+- **C.** Sediment exerts demand and can shelter organisms from chlorine
+- **D.** Sediment turns chlorine into a wall-staining compound
+
+**Answer: C. Sediment exerts demand and can shelter organisms from chlorine**
+
+Deposits consume chlorine and shield organisms, so surfaces are cleaned first for the disinfectant to reach them.
+
+### 199: Water main, well and tank disinfection practice (medium)
+
+After a pump is pulled and reset, the well is disinfected. What risk does that address?
+
+- **A.** The oil on the column breeds bacteria in the aquifer within the service area
+- **B.** Tools and the pump column can carry surface organisms in
+- **C.** Resetting the pump lowered the static water level
+- **D.** Pulling the pump drew treated water down the casing
+
+**Answer: B. Tools and the pump column can carry surface organisms in**
+
+Equipment lowered into a well can introduce surface bacteria, so disinfection treats that possible contamination.
+
+### 200: Water main, well and tank disinfection practice (easy)
+
+Heavily chlorinated flush water must be discharged to a creek. What step comes first?
+
+- **A.** Dechlorinating it to protect the receiving environment
+- **B.** Warming the water before it enters the storm drain
+- **C.** Raising the residual further to speed the discharge at the monitoring site
+- **D.** Measuring the discharge flow at a service meter
+
+**Answer: A. Dechlorinating it to protect the receiving environment**
+
+Strong chlorine harms aquatic life, so the water is dechlorinated before release to a creek or storm drain.
+
+### 201: Water main, well and tank disinfection practice (medium)
+
+Why is the water volume in a well determined before disinfecting it?
+
+- **A.** The chlorine needed for a target dose depends on volume
+- **B.** The solution strength is set by the depth to water
+- **C.** The residual after flushing is set by the pump size along the affected route
+- **D.** The contact time is fixed by the casing diameter
+
+**Answer: A. The chlorine needed for a target dose depends on volume**
+
+Chlorine for a stated dose follows from the water volume, so casing diameter and water depth are determined first.
+
+### 202: Hydraulic gradient and system analysis (hard)
+
+You plot the hydraulic grade line between two points to study a low-pressure complaint. What does its slope represent?
+
+- **A.** The chlorine demand exerted along that pipe run under the current program
+- **B.** The pressure rating of the pipe along that run
+- **C.** The head loss per unit length along that pipe run
+- **D.** The map scale used to draw that pipe run
+
+**Answer: C. The head loss per unit length along that pipe run**
+
+The hydraulic grade line's slope is the head loss per length, so a steep slope points to excessive friction on that run.
+
+### 203: Hydraulic gradient and system analysis (hard)
+
+A steep hydraulic gradient appears on an old main feeding a high-demand area. What does this most likely indicate?
+
+- **A.** A surplus of capacity on that section of main in the distribution system
+- **B.** Excessive head loss from a roughened or undersized main
+- **C.** A rise in the pressure rating of that main
+- **D.** A fall in the chlorine demand of the water
+
+**Answer: B. Excessive head loss from a roughened or undersized main**
+
+A steep gradient means large head loss per length, pointing to a roughened, tuberculated or undersized main.
+
+### 204: Hydraulic gradient and system analysis (hard)
+
+As ORC you compare the hydraulic grade line against ground elevation along a route. What are you checking for?
+
+- **A.** Points where the map legend is mislabeled
+- **B.** Points where the chlorine residual rises too high across the service area
+- **C.** Points where the meter size is set incorrectly
+- **D.** Points where pressure falls too low to serve customers
+
+**Answer: D. Points where pressure falls too low to serve customers**
+
+Where the grade line nears the ground, available pressure is low, so the manager checks for points that cannot serve demand.
+
+### 205: Hydraulic gradient and system analysis (hard)
+
+A gradient analysis shows adequate head but low pressure at a hilltop service. What explains it?
+
+- **A.** The high ground elevation leaves little pressure there
+- **B.** The valley water has a lower chlorine demand
+- **C.** The hilltop meter was installed at the wrong angle under normal operating conditions
+- **D.** The hilltop main carries a larger inside diameter
+
+**Answer: A. The high ground elevation leaves little pressure there**
+
+Pressure is head minus elevation, so a high hilltop leaves little pressure even when the hydraulic grade line is adequate.
+
+### 206: Demand analysis and storage planning (hard)
+
+You size storage to cover equalization, fire and emergency reserve. Which demand sets the equalization portion?
+
+- **A.** The minimum night demand drawing down storage
+- **B.** The per-capita demand used only for planning
+- **C.** The pressure rating of the storage tank shell
+- **D.** The swing between peak and average day demand
+
+**Answer: D. The swing between peak and average day demand**
+
+Equalization storage covers the difference between peak demand and the steadier supply, so the demand swing sets that portion.
+
+### 207: Demand analysis and storage planning (hard)
+
+A growing zone's maximum day demand now approaches source capacity. As ORC, what does this trigger in planning?
+
+- **A.** Lowering the chlorine demand of the delivered water at the affected location
+- **B.** Evaluating added source, storage or capacity upgrades
+- **C.** Raising the pressure rating of the existing valves
+- **D.** Rescaling the printed distribution system map
+
+**Answer: B. Evaluating added source, storage or capacity upgrades**
+
+Maximum day demand nearing source capacity signals the need to plan added source, storage or capacity upgrades.
+
+### 208: Demand analysis and storage planning (medium)
+
+Why does an elevated tank floating on the system stabilize pressure during peaks?
+
+- **A.** It raises the chlorine demand of the delivered water during routine operation
+- **B.** It replaces all booster pumping in the zone
+- **C.** It feeds stored water as demand exceeds the supply rate
+- **D.** It lowers the water temperature held in the tank
+
+**Answer: C. It feeds stored water as demand exceeds the supply rate**
+
+An elevated tank feeds stored water when demand outruns supply, holding pressure through the peak, then refills off-peak.
+
+### 209: Demand analysis and storage planning (medium)
+
+You estimate future demand from population and per-capita use for a planning year. What figure does per-capita use provide?
+
+- **A.** The number of services on one supply main
+- **B.** Average daily use per person to scale total demand
+- **C.** The highest flow a single service can deliver throughout the pressure zone
+- **D.** The reserve storage required for one zone
+
+**Answer: B. Average daily use per person to scale total demand**
+
+Per-capita use is average daily use per person, used with population to estimate total future demand in planning.
+
+### 210: Head loss, capacity and pressure analysis (medium)
+
+An old unlined main carries less than its design flow at rated pressure. What is the usual cause you investigate?
+
+- **A.** A chlorine residual in the main that steadily rose for that part of the system
+- **B.** A main that gained inside diameter as it aged
+- **C.** Tuberculation that roughened the wall and raised head loss
+- **D.** A pump pressure rating that rose over the years
+
+**Answer: C. Tuberculation that roughened the wall and raised head loss**
+
+Tuberculation roughens and narrows the bore, raising head loss, so an aged main carries less than its design flow.
+
+### 211: Head loss, capacity and pressure analysis (hard)
+
+How does internal corrosion in a main relate to head loss over its service life?
+
+- **A.** Corrosion has no relationship to the head loss
+- **B.** Corrosion smooths the wall and lowers the head loss in day-to-day operation
+- **C.** Head loss falls as corrosion narrows the pipe bore
+- **D.** Roughening from corrosion raises friction and head loss
+
+**Answer: D. Roughening from corrosion raises friction and head loss**
+
+Corrosion roughens and narrows the bore, so friction and head loss rise as a main corrodes over its service life.
+
+### 212: Head loss, capacity and pressure analysis (hard)
+
+A capacity study shows a transmission main is undersized for projected flow. What does sizing to flow demand ensure?
+
+- **A.** Enough capacity to deliver the required flow at adequate pressure
+- **B.** A smaller meter size at each service connection
+- **C.** A lower chlorine demand exerted by the delivered water within the service area
+- **D.** A reduced pressure rating needed for the new pipe
+
+**Answer: A. Enough capacity to deliver the required flow at adequate pressure**
+
+Sizing a main to its flow-demand requirement ensures it can carry the needed flow at adequate pressure as demand grows.
+
+### 213: Head loss, capacity and pressure analysis (medium)
+
+Why does an operator watch for abnormally high pressure when analyzing a zone?
+
+- **A.** High pressure stresses mains and drives leaks and breaks
+- **B.** High pressure raises the detention time in storage
+- **C.** High pressure cuts the meter accuracy to zero
+- **D.** High pressure lowers the chlorine demand of the water at the monitoring site
+
+**Answer: A. High pressure stresses mains and drives leaks and breaks**
+
+Excess pressure stresses pipe, joints and fittings and drives leaks and breaks, so it is kept within a safe band.
+
+### 214: Pressure, velocity and surge analysis (hard)
+
+A pump station trips offline and a surge is recorded in the mains. What control reduces such surges?
+
+- **A.** Leaving the pump discharge throttled at all times along the affected route
+- **B.** Closing valves as fast as possible on a trip
+- **C.** Raising the chlorine dose at the station
+- **D.** Slower valve and pump operation plus surge protection
+
+**Answer: D. Slower valve and pump operation plus surge protection**
+
+Surges come from abrupt flow changes, so slower operation and surge protection reduce the pressure transients on a trip.
+
+### 215: Pressure, velocity and surge analysis (hard)
+
+As water speeds through a constriction, pressure there drops. What does this relationship let you diagnose?
+
+- **A.** A rise in pressure wherever the velocity increases
+- **B.** A chlorine demand that changes with the velocity
+- **C.** Local pressure loss tied to high velocity at the restriction
+- **D.** A velocity that has no effect on the local pressure under the current program
+
+**Answer: C. Local pressure loss tied to high velocity at the restriction**
+
+As velocity rises, pressure energy converts to velocity energy, so a local pressure drop flags a high-velocity restriction.
+
+### 216: Pressure, velocity and surge analysis (hard)
+
+A check valve slams at pump shutdown and a surge travels the mains. What problem is this, and how is it reduced?
+
+- **A.** A bearing failure, reduced by better shaft alignment
+- **B.** Water hammer, reduced with slow-closing or cushioned checks
+- **C.** A turbidity rise, reduced by slower system filling
+- **D.** A leak dropping pressure, reduced by raising the dose in the distribution system
+
+**Answer: B. Water hammer, reduced with slow-closing or cushioned checks**
+
+A slamming check lets flow reverse abruptly, causing water hammer, which slow-closing or cushioned check valves reduce.
+
+### 217: Pump analysis, curves and efficiency (hard)
+
+A pump runs far right of its best efficiency point and energy use climbs. As ORC, what do you direct?
+
+- **A.** Raise the chlorine dose fed at that station
+- **B.** Cycle the pump on and off more frequently
+- **C.** Trim or resize to move operation toward best efficiency
+- **D.** Throttle the discharge harder to force more head across the service area
+
+**Answer: C. Trim or resize to move operation toward best efficiency**
+
+Operating near best efficiency uses the least energy per volume, so the manager moves the duty point toward it.
+
+### 218: Pump analysis, curves and efficiency (hard)
+
+Two curves cross where a pump curve meets the system curve. What does that intersection give you?
+
+- **A.** The flow and head at which the pump actually runs
+- **B.** The map scale used on the station drawing
+- **C.** The chlorine dose required at that station
+- **D.** The pressure rating of the discharge valve under normal operating conditions
+
+**Answer: A. The flow and head at which the pump actually runs**
+
+The operating point is where the pump and system curves meet, giving the flow and head the pump will deliver.
+
+### 219: Pump analysis, curves and efficiency (hard)
+
+You compare two pumps for a tall zone needing high head at modest flow. Which choice fits the duty?
+
+- **A.** A high-flow low-head pump for a flat transfer line at the affected location
+- **B.** A high-head pump sized for that lift at modest flow
+- **C.** A small chemical metering pump for a fixed dose
+- **D.** A sump pump intended for dewatering a trench
+
+**Answer: B. A high-head pump sized for that lift at modest flow**
+
+Matching the pump to the application means a high-head unit for a tall lift, not a high-flow low-head transfer pump.
+
+### 220: Pump analysis, curves and efficiency (hard)
+
+A pump's measured efficiency has fallen over several years at the same duty point. What does this trend suggest?
+
+- **A.** A normal response to cooler water temperature
+- **B.** A correctly maintained pump at its rated output
+- **C.** A fully closed isolation valve on the discharge during routine operation
+- **D.** Wear in the impeller and wear rings reducing efficiency
+
+**Answer: D. Wear in the impeller and wear rings reducing efficiency**
+
+Falling efficiency at the same duty point points to internal wear, prompting inspection and overhaul planning.
+
+### 221: Pump analysis, curves and efficiency (hard)
+
+Why read a pump curve before approving an impeller trim?
+
+- **A.** The trim sets the chlorine demand of the pumped water
+- **B.** The trim fixes the pressure rating of the discharge valve
+- **C.** The trim shifts the curve and the resulting flow and head
+- **D.** The trim determines the meter size on the discharge main
+
+**Answer: C. The trim shifts the curve and the resulting flow and head**
+
+Trimming an impeller shifts the curve, changing head and flow, so the curve is read before a trim is chosen.
+
+### 222: Pump analysis, curves and efficiency (hard)
+
+A duty point sits left of best efficiency and the pump runs hot at low flow. What risk do you manage?
+
+- **A.** A surplus of flow far beyond the rated capacity throughout the pressure zone
+- **B.** A rise in the chlorine residual at the station
+- **C.** A drop in the discharge pressure to zero head
+- **D.** Overheating and recirculation from running at low flow
+
+**Answer: D. Overheating and recirculation from running at low flow**
+
+Running well below best efficiency causes recirculation and heating, so the manager addresses the low-flow operating point.
+
+### 223: Pump and motor maintenance management (hard)
+
+A motor is pulled after a flooded wet well. Why require a megger test before you authorize restart?
+
+- **A.** To fix the pressure rating of the discharge valve
+- **B.** To confirm winding insulation resistance is safe to energize
+- **C.** To measure the discharge pressure the pump will make for that part of the system
+- **D.** To set the pump alignment with the motor shaft
+
+**Answer: B. To confirm winding insulation resistance is safe to energize**
+
+A megohmmeter reads winding insulation resistance, so the manager requires it to confirm a flooded motor is safe to energize.
+
+### 224: Pump and motor maintenance management (hard)
+
+A low megger reading comes back on a motor your crew dried out. What does the result tell you?
+
+- **A.** Insulation is still compromised and the motor is not ready
+- **B.** The motor is dry and cleared for immediate restart
+- **C.** The reading is normal for a healthy winding
+- **D.** The fault lies only in the discharge pressure gauge in day-to-day operation
+
+**Answer: A. Insulation is still compromised and the motor is not ready**
+
+Low insulation resistance means moisture or failing insulation remains, so the motor is not energized until it recovers.
+
+### 225: Pump and motor maintenance management (medium)
+
+You set a predictive-maintenance program at pump stations. Which practice fits that approach?
+
+- **A.** Repairing equipment only after it has failed
+- **B.** Infrared and vibration monitoring to catch faults early
+- **C.** Flushing mains to clear accumulated sediment within the service area
+- **D.** Pressure-testing a main before returning it
+
+**Answer: B. Infrared and vibration monitoring to catch faults early**
+
+Infrared and vibration monitoring are predictive maintenance, catching developing faults before they cause failure.
+
+### 226: Pump and motor maintenance management (medium)
+
+Why does your program log pump run hours and output over time?
+
+- **A.** The log raises the pressure available in the zone
+- **B.** The hours set the pressure rating of the main valve at the monitoring site
+- **C.** Trends reveal wear and guide maintenance and overhaul timing
+- **D.** The log lowers the chlorine demand of the water
+
+**Answer: C. Trends reveal wear and guide maintenance and overhaul timing**
+
+Logging run time and output reveals decline, so the manager schedules maintenance and overhauls before failures occur.
+
+### 227: Pump and motor maintenance management (medium)
+
+After a coupling change, a pump vibrates and seals wear fast. What root cause do you direct the crew to check?
+
+- **A.** Shaft misalignment between the pump and the motor
+- **B.** A valve pressure rating that is too low
+- **C.** A chlorine dose set too high at the station along the affected route
+- **D.** A map scale drawn at the wrong ratio
+
+**Answer: A. Shaft misalignment between the pump and the motor**
+
+Misalignment loads bearings and seals unevenly, causing vibration and early wear, so alignment is checked and corrected.
+
+### 228: Pump and motor maintenance management (hard)
+
+A packed stuffing box runs dry and the shaft overheats. Why does your standard allow a small drip?
+
+- **A.** The leak raises the discharge pressure of the pump under the current program
+- **B.** The drip lowers the chlorine demand of the water
+- **C.** The flow measures the total output of the pump
+- **D.** The flow lubricates and cools the packing and shaft
+
+**Answer: D. The flow lubricates and cools the packing and shaft**
+
+A controlled drip keeps packing and shaft lubricated and cool; packing run dry overheats and scores the shaft.
+
+### 229: Power requirements, efficiency and generators (hard)
+
+You evaluate a pump's power requirement to budget energy. Which factor raises the power needed for the same flow?
+
+- **A.** A higher chlorine residual in the pumped water
+- **B.** A higher total head the pump must work against
+- **C.** A lower total head the pump must work against
+- **D.** A larger service meter on the discharge main
+
+**Answer: B. A higher total head the pump must work against**
+
+Power rises with the head the pump works against at a given flow, so higher head means higher energy use to pump it.
+
+### 230: Power requirements, efficiency and generators (hard)
+
+A more efficient pump is proposed to cut energy cost at a station. How does higher efficiency lower cost?
+
+- **A.** More head is produced without any added input power
+- **B.** The chlorine demand of the pumped water is reduced
+- **C.** Less input power is needed for the same water horsepower
+- **D.** The service meter registers a smaller delivered volume in the distribution system
+
+**Answer: C. Less input power is needed for the same water horsepower**
+
+Higher efficiency means less brake horsepower, and thus less energy, for the same water horsepower delivered.
+
+### 231: Power requirements, efficiency and generators (medium)
+
+Why is a standby generator exercised under load on a schedule?
+
+- **A.** To confirm it starts and carries the load when needed
+- **B.** To measure the flow passing the service meter
+- **C.** To lower the chlorine demand of the stored water
+- **D.** To raise the working pressure available in the zone across the service area
+
+**Answer: A. To confirm it starts and carries the load when needed**
+
+Regular exercise under load confirms the unit starts and performs during an outage, when it is most needed.
+
+### 232: Power requirements, efficiency and generators (hard)
+
+You size a standby generator for a pump station. Which requirement drives the sizing?
+
+- **A.** The pressure rating of the downstream valves
+- **B.** The chlorine residual held in the nearest tank under normal operating conditions
+- **C.** The printed scale used on the system map
+- **D.** The starting and running load of the connected equipment
+
+**Answer: D. The starting and running load of the connected equipment**
+
+A generator must carry the starting and running load of its equipment, so that load drives the capacity selected.
+
+### 233: Power requirements, efficiency and generators (medium)
+
+Before a storm you check a standby generator. Which items confirm it will perform?
+
+- **A.** The fuel, coolant, oil and transfer-switch action
+- **B.** The printed scale used on the system map
+- **C.** The pressure rating of the downstream valves at the affected location
+- **D.** The chlorine residual in the nearest tank
+
+**Answer: A. The fuel, coolant, oil and transfer-switch action**
+
+Start-up checks cover fuel, fluids and the transfer switch so the unit will start and transfer load reliably.
+
+### 234: SCADA, monitoring and control (hard)
+
+SCADA trends show a tank level falling while one station's run time climbs. What does the pattern tell you?
+
+- **A.** A change in the pressure rating of the valves
+- **B.** A properly performing station needing no attention
+- **C.** A reason to stop calibrating the field sensors
+- **D.** A developing problem such as pump wear or a leak
+
+**Answer: D. A developing problem such as pump wear or a leak**
+
+Rising run time with falling level points to lost capacity, such as pump wear or a leak, that trends reveal before failure.
+
+### 235: SCADA, monitoring and control (hard)
+
+As ORC you set SCADA alarm limits for tank levels and residuals. What is the goal of setting them?
+
+- **A.** To replace the need for any field verification
+- **B.** To prompt a response before a limit becomes a violation
+- **C.** To lower the chlorine demand of the delivered water
+- **D.** To raise the pressure available in each pressure zone during routine operation
+
+**Answer: B. To prompt a response before a limit becomes a violation**
+
+Alarm limits prompt action before an excursion becomes a violation, so they are set inside the compliance boundaries.
+
+### 236: SCADA, monitoring and control (medium)
+
+An in-line residual analyzer trends high against grab samples all week. What is the first step you direct?
+
+- **A.** Raise the plant dose to match the analyzer reading
+- **B.** Replace the mains along the sampled route
+- **C.** Calibrate the analyzer against a known standard
+- **D.** Lower the sample line flow to the analyzer cell
+
+**Answer: C. Calibrate the analyzer against a known standard**
+
+Drift between an analyzer and grab samples points to calibration, so the analyzer is checked against a known standard first.
+
+### 237: SCADA, monitoring and control (medium)
+
+An RTU at a remote site stops reporting to SCADA during a storm. What has most likely failed?
+
+- **A.** The communication link or the remote terminal unit
+- **B.** The sacrificial anode protecting a buried tank
+- **C.** The thrust block restraining a bend in the piping throughout the pressure zone
+- **D.** The pressure-reducing valve on a service line
+
+**Answer: A. The communication link or the remote terminal unit**
+
+An RTU gathers field signals and passes them on, so loss of reporting points to the RTU or its communication link.
+
+### 238: SCADA, monitoring and control (medium)
+
+Why does your program verify a SCADA reading with a field grab sample before acting on it?
+
+- **A.** To raise the residual value the sensor is reporting
+- **B.** To change the calibration standard currently in use for that part of the system
+- **C.** To confirm the instrument against an independent measurement
+- **D.** To lower the flow passing through the sample line
+
+**Answer: C. To confirm the instrument against an independent measurement**
+
+A grab sample by an accepted method confirms the sensor reads correctly before a decision is based on its value.
+
+### 239: Corrosion control and condition management (medium)
+
+A tank coating inspection finds widespread rust blistering. As ORC, why act on the finding promptly?
+
+- **A.** Corrosion increases the chlorine residual in the tank
+- **B.** Corrosion lowers the detention time of the stored water
+- **C.** Corrosion raises the delivered pressure the tank can hold
+- **D.** Corrosion can degrade water quality and shorten tank life
+
+**Answer: D. Corrosion can degrade water quality and shorten tank life**
+
+Coating failure leads to corrosion that degrades water quality and shortens service life, so it is addressed on a schedule.
+
+### 240: Corrosion control and condition management (medium)
+
+You review a rectifier log for an impressed-current system on a buried main. What does the output confirm?
+
+- **A.** That the chlorine residual in the main is on target
+- **B.** That protective current is still reaching the steel
+- **C.** That the service meters are registering correctly
+- **D.** That the map scale matches the field distances
+
+**Answer: B. That protective current is still reaching the steel**
+
+A rectifier drives impressed current, so its logged output confirms the structure is still receiving corrosion protection.
+
+### 241: Corrosion control and condition management (hard)
+
+A condition assessment ranks mains for replacement. Which factor most signals a main near end of life?
+
+- **A.** A recent rise in the pressure rating of the pipe
+- **B.** A history of frequent breaks and falling carrying capacity
+- **C.** A drop in the chlorine demand of the water in it in day-to-day operation
+- **D.** A change to the meter size on its service taps
+
+**Answer: B. A history of frequent breaks and falling carrying capacity**
+
+Frequent breaks and declining capacity mark a main near end of life, so a condition program ranks such mains for replacement.
+
+### 242: Corrosion control and condition management (hard)
+
+Dissimilar metals are joined in a wet main and one corrodes quickly. What process drives this?
+
+- **A.** A change in the meter size on the service line
+- **B.** A rise in the pressure rating at the joined section within the service area
+- **C.** A galvanic cell in which the more active metal corrodes
+- **D.** A fall in the chlorine demand across the joint
+
+**Answer: C. A galvanic cell in which the more active metal corrodes**
+
+Dissimilar metals in water form a galvanic cell, and the more active metal corrodes, so joints are chosen to avoid it.
+
+### 243: Corrosion control and condition management (hard)
+
+As ORC you plan corrosion control after lead and copper rose at taps. Which measure targets the cause?
+
+- **A.** Rescaling the distribution system map
+- **B.** Replacing the service meters at affected homes
+- **C.** Raising the chlorine residual at the system edge at the monitoring site
+- **D.** Adjusting water chemistry to make it less corrosive
+
+**Answer: D. Adjusting water chemistry to make it less corrosive**
+
+Corrosive water releases lead and copper, so adjusting chemistry toward a less corrosive condition targets the cause.
+
+### 244: Wells and inspection program management (hard)
+
+A well shows declining specific capacity over several years. What does this trend indicate?
+
+- **A.** Clogging or wear reducing the well's yield per foot of drawdown
+- **B.** A larger casing diameter than when drilled
+- **C.** A rising aquifer level raising the well yield along the affected route
+- **D.** A lower chlorine demand in the groundwater
+
+**Answer: A. Clogging or wear reducing the well's yield per foot of drawdown**
+
+Falling specific capacity signals screen clogging or pump wear, so the well is scheduled for rehabilitation or testing.
+
+### 245: Wells and inspection program management (hard)
+
+You oversee abandonment of an old well. Why do permit and sealing requirements apply?
+
+- **A.** A sealed abandonment keeps the old bore from contaminating the aquifer
+- **B.** Sealing sets the meter size at the new wellhead
+- **C.** Sealing raises the yield of nearby active wells
+- **D.** Sealing lowers the chlorine demand of the groundwater under the current program
+
+**Answer: A. A sealed abandonment keeps the old bore from contaminating the aquifer**
+
+An unsealed abandoned well is a contamination pathway, so permit and sealing requirements protect the aquifer.
+
+### 246: Wells and inspection program management (hard)
+
+A new well's gravel pack and screen depth are specified in the design. Why do these details matter?
+
+- **A.** They fix the pressure rating of the discharge main
+- **B.** They control sand production and the well's yield
+- **C.** They set the chlorine residual the well will carry
+- **D.** They determine the service meter size at the well
+
+**Answer: B. They control sand production and the well's yield**
+
+Proper gravel packing and screen depth control sand entry and yield, so they are set and verified during well construction.
+
+### 247: Wells and inspection program management (medium)
+
+A sanitary seal is inspected at a well casing. What does a sound seal accomplish?
+
+- **A.** It lowers the chlorine demand of the groundwater in the distribution system
+- **B.** It measures the depth to water in the casing
+- **C.** It raises the water yield the well can produce
+- **D.** It keeps surface water and contaminants out of the well
+
+**Answer: D. It keeps surface water and contaminants out of the well**
+
+A sanitary seal closes the casing around the pump column so surface water and contaminants cannot enter the well.
+
+### 248: Wells and inspection program management (medium)
+
+You set the inspection schedule for storage tanks. Which items does a tank inspection confirm?
+
+- **A.** A lower chlorine demand exerted by the water
+- **B.** A higher working pressure held inside the tank across the service area
+- **C.** Secure hatches, intact vent screens and coating condition
+- **D.** A measured rise in the tank water level
+
+**Answer: C. Secure hatches, intact vent screens and coating condition**
+
+Tank inspections confirm secure hatches, screened vents and coating condition so the stored water stays protected.
+
+### 249: Wells and inspection program management (hard)
+
+Why does your program verify three-phase balance on pump motors during inspection?
+
+- **A.** Unbalanced phases overheat windings and shorten motor life
+- **B.** Phase balance sets the valve pressure rating
+- **C.** Phase balance fixes the scale on the system map
+- **D.** Balanced phases raise the chlorine residual in the mains under normal operating conditions
+
+**Answer: A. Unbalanced phases overheat windings and shorten motor life**
+
+Unbalanced phase currents overheat windings and shorten life, so phase balance is verified on three-phase motors.
+
+### 250: Safe Drinking Water Act and penalties (hard)
+
+A system keeps missing a correction deadline for a known violation. Under the SDWA, what can the state impose?
+
+- **A.** A reduction in the chlorine demand of the water
+- **B.** A change to the printed scale on the system map
+- **C.** Enforcement actions and penalties for continued non-compliance
+- **D.** An automatic increase in the system working pressure at the affected location
+
+**Answer: C. Enforcement actions and penalties for continued non-compliance**
+
+The SDWA provides for enforcement and penalties when a system fails to return to compliance, escalating with severity.
+
+### 251: Safe Drinking Water Act and penalties (medium)
+
+As ORC you brief the board on why SDWA recordkeeping must stay current. What is the reason?
+
+- **A.** The records set the scale used on the system map
+- **B.** The records lower the chlorine demand of the water
+- **C.** The records raise the pressure available in the system during routine operation
+- **D.** The records prove compliance and support state oversight
+
+**Answer: D. The records prove compliance and support state oversight**
+
+Records and reports demonstrate that monitoring and standards are met and give the state the basis for oversight.
+
+### 252: Safe Drinking Water Act and penalties (medium)
+
+What is the fundamental purpose of the Safe Drinking Water Act?
+
+- **A.** To design the physical layout of distribution mains
+- **B.** To protect public health by regulating public water systems
+- **C.** To set the water rates that are charged to customers throughout the pressure zone
+- **D.** To schedule the exercise of system isolation valves
+
+**Answer: B. To protect public health by regulating public water systems**
+
+The SDWA establishes national standards and oversight for public water systems to protect public health.
+
+### 253: Safe Drinking Water Act and penalties (hard)
+
+A continued serious violation goes uncorrected despite notices. What is the likely escalation path?
+
+- **A.** From enforcement toward a lower monitoring burden
+- **B.** From notices toward formal enforcement and penalties
+- **C.** From penalties back to a simple reminder letter
+- **D.** From violation directly to a rate increase approval for that part of the system
+
+**Answer: B. From notices toward formal enforcement and penalties**
+
+Uncorrected serious violations escalate from notices to formal enforcement and penalties under the SDWA framework.
+
+### 254: Safe Drinking Water Act and penalties (medium)
+
+Why does an ORC maintain reporting timelines as a managed program rather than ad hoc?
+
+- **A.** Timelines raise the pressure available in the system in day-to-day operation
+- **B.** Timelines set the meter size at each connection
+- **C.** Timelines lower the chlorine demand of the water
+- **D.** Missed timelines are themselves reportable violations
+
+**Answer: D. Missed timelines are themselves reportable violations**
+
+Reporting deadlines are enforceable, and a missed one is itself a violation, so the ORC manages them as a program.
+
+### 255: MCLs and recognizing violations (medium)
+
+A contaminant reads above its enforceable health limit on the compliance average. What has the system incurred?
+
+- **A.** A secondary standard exceedance only
+- **B.** A monitoring schedule change only
+- **C.** A primary MCL violation
+- **D.** A normal excursion requiring no action
+
+**Answer: C. A primary MCL violation**
+
+An MCL is the enforceable upper limit for a contaminant in delivered water, so exceeding a primary MCL is a violation.
+
+### 256: MCLs and recognizing violations (medium)
+
+Customers report a metallic taste while every health limit is met. Which standard is likely exceeded?
+
+- **A.** A secondary standard for taste and appearance
+- **B.** The maximum residual disinfectant level for chlorine
+- **C.** A primary MCL that protects against a health risk
+- **D.** The total coliform rule sampling requirement
+
+**Answer: A. A secondary standard for taste and appearance**
+
+Secondary standards address taste, odor and appearance and are not health-based, matching an aesthetic complaint within limits.
+
+### 257: MCLs and recognizing violations (medium)
+
+A running annual average chlorine level exceeds the MRDL. What does the MRDL limit?
+
+- **A.** The under-registration of low service flows
+- **B.** The loss of system pressure during peak demand use
+- **C.** The corrosion of mains caused by the disinfectant
+- **D.** Consumer exposure to the disinfectant itself
+
+**Answer: D. Consumer exposure to the disinfectant itself**
+
+The MRDL caps the running average chlorine delivered, limiting exposure to the disinfectant rather than a contaminant.
+
+### 258: MCLs and recognizing violations (hard)
+
+As ORC you classify a result as an acute violation. What does that classification signify?
+
+- **A.** A reading that falls within the normal range
+- **B.** An immediate health risk calling for the fastest notice
+- **C.** A routine result that needs no further action within the service area
+- **D.** A minor paperwork error with no health effect
+
+**Answer: B. An immediate health risk calling for the fastest notice**
+
+An acute violation poses an immediate health risk, so it triggers the shortest public-notification timeline.
+
+### 259: MCLs and recognizing violations (hard)
+
+A single sample exceeds a limit that is judged on an average. How do you determine whether a violation occurred?
+
+- **A.** By raising the dose until the next sample is lower
+- **B.** By discarding any single result above the limit
+- **C.** By applying the result to the rule's compliance averaging
+- **D.** By treating the single sample as an automatic violation at the monitoring site
+
+**Answer: C. By applying the result to the rule's compliance averaging**
+
+Many MCLs are judged on an averaging basis, so the ORC applies the rule's calculation before declaring a violation.
+
+### 260: Disinfection by-product rule compliance (hard)
+
+A locational running annual average for a by-product exceeds its MCL. What has the system incurred?
+
+- **A.** A violation of the by-product rule MCL
+- **B.** A normal operating excursion requiring no action
+- **C.** A monitoring adjustment with no reportable result
+- **D.** A secondary standard exceedance for appearance only
+
+**Answer: A. A violation of the by-product rule MCL**
+
+Exceeding the by-product MCL on the locational running annual average is a rule violation, triggering reporting and notification.
+
+### 261: Disinfection by-product rule compliance (hard)
+
+As ORC you design by-product monitoring. Why are sites chosen at representative high-age locations?
+
+- **A.** They set the meter size used at those sites
+- **B.** They raise the pressure available at those sites along the affected route
+- **C.** They lower the chlorine demand of the water
+- **D.** They capture the highest expected by-product levels
+
+**Answer: D. They capture the highest expected by-product levels**
+
+By-products peak in older water, so monitoring at representative high-age sites captures the system's worst-case levels.
+
+### 262: Disinfection by-product rule compliance (hard)
+
+A by-product result trends toward its MCL across quarters. What does your program do with the trend?
+
+- **A.** Raise the chlorine dose well past the breakpoint under the current program
+- **B.** Install a backflow assembly at each service
+- **C.** Act to lower water age before the average exceeds the limit
+- **D.** Replace every dead-end main across the system
+
+**Answer: C. Act to lower water age before the average exceeds the limit**
+
+Approaching the MCL calls for action to lower water age and by-product formation before the average exceeds the limit.
+
+### 263: Disinfection by-product rule compliance (medium)
+
+Under the by-product rule, what reporting does a monitoring result require?
+
+- **A.** Installing an air gap at each service connection
+- **B.** Reporting results to the state on the rule's schedule
+- **C.** Raising the residual beyond the breakpoint demand in the distribution system
+- **D.** Replacing the mains along the sampled route
+
+**Answer: B. Reporting results to the state on the rule's schedule**
+
+The by-product rule sets monitoring and reporting requirements, so results are reported to the state on schedule.
+
+### 264: Lead and Copper Rule compliance (hard)
+
+Lead results exceed the action level at more than ten percent of the required sites. As ORC, what does the rule direct?
+
+- **A.** Corrosion-control review and public-education steps
+- **B.** Raising the chlorine residual beyond the MRDL cap
+- **C.** An immediate shutdown of the whole distribution system
+- **D.** Replacing the meters at the sampled connections
+
+**Answer: A. Corrosion-control review and public-education steps**
+
+Exceeding the lead action level triggers corrosion-control and public-education steps under the rule, not a shutdown.
+
+### 265: Lead and Copper Rule compliance (hard)
+
+How do you recognize a Lead and Copper Rule exceedance from a sampling round?
+
+- **A.** Any single first-draw sample is above the action level across the service area
+- **B.** The average of all samples is below the action level
+- **C.** The ninetieth-percentile result is above the action level
+- **D.** A repeat sample comes back free of lead and copper
+
+**Answer: C. The ninetieth-percentile result is above the action level**
+
+The rule compares the ninetieth-percentile result to the action level, so that value determines an exceedance, not one sample.
+
+### 266: Lead and Copper Rule compliance (hard)
+
+Why must lead and copper samples be first-draw from targeted high-risk sites?
+
+- **A.** They capture water that sat in lead-bearing plumbing
+- **B.** They lower the pressure delivered to the sampled home
+- **C.** They raise the chlorine residual measured at the tap
+- **D.** They change the meter size used at that connection
+
+**Answer: A. They capture water that sat in lead-bearing plumbing**
+
+First-draw samples at high-risk sites capture water that contacted lead-bearing plumbing, as the rule requires.
+
+### 267: Lead and Copper Rule compliance (medium)
+
+A lead action-level exceedance requires informing customers. Which rule governs that step?
+
+- **A.** The water rate schedule for the service area
+- **B.** The map legend showing the system symbols
+- **C.** The annual operating budget for the fiscal year
+- **D.** The Lead and Copper Rule public-education requirements
+
+**Answer: D. The Lead and Copper Rule public-education requirements**
+
+The Lead and Copper Rule requires public education after an action-level exceedance so customers can reduce exposure.
+
+### 268: Lead and Copper Rule compliance (hard)
+
+As ORC you plan the response to elevated lead at taps. Which measure targets the cause rather than a symptom?
+
+- **A.** Replacing the meter at each affected connection
+- **B.** Optimizing corrosion control to reduce metal release
+- **C.** Flushing each affected home once and closing the case
+- **D.** Raising the residual at the system edge
+
+**Answer: B. Optimizing corrosion control to reduce metal release**
+
+Corrosive water releases lead, so optimizing corrosion control targets the cause, while one-time flushing only treats a symptom.
+
+### 269: Coliform monitoring and assessment (hard)
+
+A routine coliform sample is positive. As ORC, what does the rule direct before any conclusion?
+
+- **A.** Shutting the whole distribution system down at once
+- **B.** Raising the chlorine residual beyond the MRDL cap
+- **C.** Replacing the meter located at the sample point
+- **D.** Collecting repeat samples to confirm and locate the problem
+
+**Answer: D. Collecting repeat samples to confirm and locate the problem**
+
+A positive routine sample triggers repeat sampling to confirm the result and find the source before further action.
+
+### 270: Coliform monitoring and assessment (hard)
+
+Repeated coliform positives trigger an assessment of the system. What is that assessment meant to find?
+
+- **A.** A way to lower the chlorine demand of the water
+- **B.** Sanitary defects or conditions that let contamination in
+- **C.** A way to raise the pressure available at the taps
+- **D.** A new printed scale for the system map
+
+**Answer: B. Sanitary defects or conditions that let contamination in**
+
+An assessment looks for sanitary defects and conditions behind the positives so corrective action can address the cause.
+
+### 271: Coliform monitoring and assessment (medium)
+
+Why does your siting plan fix the locations for routine coliform samples?
+
+- **A.** So the pressure available at each tap is raised
+- **B.** So the chlorine demand of the water is lowered
+- **C.** So results represent water quality across the whole system
+- **D.** So the meter size at each connection is set
+
+**Answer: C. So results represent water quality across the whole system**
+
+A siting plan fixes sampling locations so routine results represent water quality across the distribution system.
+
+### 272: Coliform monitoring and assessment (hard)
+
+A positive sample is presumptive and not yet confirmed. Why not act as if contamination is proven?
+
+- **A.** Confirmation is needed before conclusions are drawn
+- **B.** A presumptive result tends to overstate the true risk
+- **C.** A confirmed result is less reliable than a presumptive one
+- **D.** A confirmed result needs no reporting to the state
+
+**Answer: A. Confirmation is needed before conclusions are drawn**
+
+A presumptive positive suggests organisms may be present; a confirmatory step is needed before acting on the result.
+
+### 273: Public notification requirements (hard)
+
+An acute violation requires the fastest public notice. What governs the wording an ORC must use?
+
+- **A.** The map legend showing the system symbols
+- **B.** The annual operating budget for the coming year
+- **C.** The rule's required public-notification language for that tier
+- **D.** The water rate schedule set for the service area under normal operating conditions
+
+**Answer: C. The rule's required public-notification language for that tier**
+
+Public-notification rules prescribe required language and content by violation tier, so the ORC follows that language.
+
+### 274: Public notification requirements (hard)
+
+A boil-water notice must reach customers quickly and widely. Which element do the rules address besides content?
+
+- **A.** The pressure rating of the mains in the affected area
+- **B.** The chlorine demand exerted by the source water
+- **C.** The meter size installed at each affected service
+- **D.** The notification paths such as broadcast, print and electronic
+
+**Answer: D. The notification paths such as broadcast, print and electronic**
+
+Notification rules set both the required content and the delivery paths, so an acute notice reaches customers quickly.
+
+### 275: Public notification requirements (medium)
+
+As ORC you must notify the public of a health-based violation. What sets how fast the notice must go out?
+
+- **A.** The tier and severity of the violation
+- **B.** The pressure available in the affected zone
+- **C.** The chlorine demand of the delivered water
+- **D.** The scale printed on the system map
+
+**Answer: A. The tier and severity of the violation**
+
+Notification timelines scale with the tier and severity of the violation, with acute risks requiring the fastest notice.
+
+### 276: Public notification requirements (hard)
+
+Why do notification rules prescribe specific language rather than leaving wording to the utility?
+
+- **A.** To set the meter size at each service connection
+- **B.** To ensure the notice is clear, accurate and not misleading
+- **C.** To lower the chlorine demand of the delivered water
+- **D.** To raise the pressure available at the customer taps
+
+**Answer: B. To ensure the notice is clear, accurate and not misleading**
+
+Prescribed language keeps notices clear, accurate and consistent so the public understands the risk and what to do.
+
+### 277: Public notification requirements (medium)
+
+A violation is not acute but still health-based. How does its notification differ from an acute one?
+
+- **A.** It allows a longer, though still defined, notification window
+- **B.** It needs no public notification of any kind
+- **C.** It requires faster notice than an acute violation does
+- **D.** It is handled only in the next annual report
+
+**Answer: A. It allows a longer, though still defined, notification window**
+
+Non-acute health-based violations allow a longer defined window than acute ones, which demand the fastest notice.
+
+### 278: Monitoring and sampling program management (medium)
+
+A courier delay will push a sample past its holding time. As ORC, why does this matter to compliance?
+
+- **A.** The delay lowers the pressure in the sampled main
+- **B.** The delay changes the scale used on the system map
+- **C.** The analyte can change, making the result unrepresentative
+- **D.** The delay raises the chlorine residual in the sample
+
+**Answer: C. The analyte can change, making the result unrepresentative**
+
+Many analytes change after collection, so exceeding holding times makes the laboratory result invalid for compliance.
+
+### 279: Monitoring and sampling program management (medium)
+
+A required sample for the period was never collected. What kind of violation is this?
+
+- **A.** An acute health-based violation of a primary MCL
+- **B.** A monitoring and reporting violation
+- **C.** A normal result needing no reporting at all
+- **D.** A secondary standard exceedance for appearance
+
+**Answer: B. A monitoring and reporting violation**
+
+Failing to collect a required sample is a monitoring and reporting violation, distinct from a health-based MCL violation.
+
+### 280: Monitoring and sampling program management (medium)
+
+Why does an ORC manage the sampling schedule as a tracked program?
+
+- **A.** The schedule lowers the chlorine demand of the water
+- **B.** The schedule raises the pressure available in the system
+- **C.** The schedule sets the meter size at each connection
+- **D.** Missed or late samples are reportable compliance failures
+
+**Answer: D. Missed or late samples are reportable compliance failures**
+
+Monitoring deadlines are enforceable, and missed samples are violations, so the ORC tracks the schedule as a program.
+
+### 281: Monitoring and sampling program management (medium)
+
+Your program sets preservation and holding-time controls for samples. What do these protect?
+
+- **A.** The validity of the laboratory result for compliance
+- **B.** The pressure available at each sample tap
+- **C.** The meter size installed at the sample site
+- **D.** The chlorine demand exerted by the water
+
+**Answer: A. The validity of the laboratory result for compliance**
+
+Preservation and holding times keep the analyte stable so the result remains valid for compliance decisions.
+
+### 282: Monitoring and sampling program management (medium)
+
+How should an ORC document that monitoring and reporting requirements were met?
+
+- **A.** With a higher pressure reading in each zone
+- **B.** With an updated printed scale on the system map
+- **C.** With a lower chlorine demand in the finished water
+- **D.** With records and reports that support state oversight
+
+**Answer: D. With records and reports that support state oversight**
+
+Records and reports document that monitoring and standards were met and give the state the basis for oversight.
+
+### 283: Operator certification and oversight (medium)
+
+A D4-certified operator serves as operator in responsible charge. What does that role carry?
+
+- **A.** Ownership of the system's physical facilities
+- **B.** Responsibility for the treatment plant design across the whole service area
+- **C.** Accountability for the system's operational decisions and compliance
+- **D.** Authority to set the customer water rates
+
+**Answer: C. Accountability for the system's operational decisions and compliance**
+
+The ORC holds accountability for operational decisions and compliance at the certified level, a role tied to the grade.
+
+### 284: Operator certification and oversight (easy)
+
+A newly hired operator holds a valid D4 distribution certificate. What does the credential demonstrate?
+
+- **A.** That the operator designed the water treatment process
+- **B.** That the operator met the state requirements for the grade
+- **C.** That the operator sets the rates charged to customers
+- **D.** That the operator owns the distribution facilities
+
+**Answer: B. That the operator met the state requirements for the grade**
+
+Certification shows the operator has met the education, experience and examination requirements for the grade held.
+
+### 285: Operator certification and oversight (medium)
+
+Why must a system staff positions at the certification grade the state requires?
+
+- **A.** Higher grades set the meter size at each connection
+- **B.** Operating below the required grade is itself a violation
+- **C.** Higher grades lower the chlorine demand of the water
+- **D.** Higher grades raise the pressure available in the system
+
+**Answer: B. Operating below the required grade is itself a violation**
+
+Certification regulations require staffing at the system's grade, so operating below it is a compliance violation.
+
+### 286: Emergency response and vulnerability (hard)
+
+A utility ranks which assets would most disrupt service if lost or attacked. What process is this?
+
+- **A.** A vulnerability assessment of the system
+- **B.** A map symbol legend update
+- **C.** A water rate study for the service area
+- **D.** A routine valve exercise program
+
+**Answer: A. A vulnerability assessment of the system**
+
+A vulnerability assessment identifies critical assets and threats so the utility can prioritize protection and response.
+
+### 287: Emergency response and vulnerability (medium)
+
+During a contamination event the ORC opens a document for roles and contacts. Which document is it?
+
+- **A.** The annual operating budget
+- **B.** The water rate schedule
+- **C.** The map symbol legend
+- **D.** The emergency response plan
+
+**Answer: D. The emergency response plan**
+
+An emergency response plan sets out roles, procedures and contacts for responding to events and restoring safe service.
+
+### 288: Emergency response and vulnerability (medium)
+
+Why does an ORC train personnel on emergency procedures before an event occurs?
+
+- **A.** So the printed scale on the system map is corrected
+- **B.** So the chlorine demand of the source water is lowered
+- **C.** So the response is fast and organized when an event hits
+- **D.** So the pressure rating of the system valves is raised
+
+**Answer: C. So the response is fast and organized when an event hits**
+
+Training staff in advance means roles and steps are understood, so the response is fast and coordinated during an event.
+
+### 289: Emergency response and vulnerability (medium)
+
+After a flood recedes, a crew performs damage assessment and recovery planning. What is its goal?
+
+- **A.** To change the scale printed on the system map
+- **B.** To lower the chlorine demand of the source water
+- **C.** To raise the pressure available throughout the system
+- **D.** To identify damage and plan restoration of safe service
+
+**Answer: D. To identify damage and plan restoration of safe service**
+
+Damage assessment and recovery planning identify what failed and set the sequence for restoring safe, reliable service.
+
+### 290: Future planning and capital management (hard)
+
+A utility forecasts demand twenty years out to plan supply. Which input scales total future demand?
+
+- **A.** Projected population times per-capita use
+- **B.** The present pressure rating of the system valves
+- **C.** The current chlorine demand of the source water
+- **D.** The printed scale on the distribution map
+
+**Answer: A. Projected population times per-capita use**
+
+Future demand is estimated from projected population and per-capita use, the basis for long-term supply planning.
+
+### 291: Future planning and capital management (hard)
+
+As ORC you build a capital replacement program. Which assets rank highest for replacement?
+
+- **A.** Those with the largest printed map symbols
+- **B.** Those with frequent failures and remaining short service life
+- **C.** Those with the highest chlorine residual nearby throughout the affected pressure zone
+- **D.** Those recently installed and performing well
+
+**Answer: B. Those with frequent failures and remaining short service life**
+
+A capital program ranks aging, failure-prone assets with little remaining life highest for planned replacement.
+
+### 292: Future planning and capital management (hard)
+
+Why does long-term water-availability planning matter for a growing system?
+
+- **A.** It raises the pressure available at the taps today
+- **B.** It lowers the chlorine demand of the source water
+- **C.** Supply must be secured before demand outpaces it
+- **D.** It sets the meter size at each service connection
+
+**Answer: C. Supply must be secured before demand outpaces it**
+
+Long-term planning secures supply before growth outpaces it, avoiding shortfalls that emergency measures cannot fix.
+
+### 293: Future planning and capital management (medium)
+
+A capital improvement plan schedules major projects over many years. What is its main purpose?
+
+- **A.** To rescale the printed distribution system map
+- **B.** To lower the chlorine demand of the delivered water
+- **C.** To fund and sequence replacement and expansion in time
+- **D.** To raise the pressure rating of the system valves
+
+**Answer: C. To fund and sequence replacement and expansion in time**
+
+A capital improvement plan sequences and funds major replacement and expansion so needs are met in a planned order.
+
+### 294: Future planning and capital management (hard)
+
+An ORC estimates future needs to justify a new source. What does that estimate rest on?
+
+- **A.** The present pressure available in each zone
+- **B.** The current chlorine demand of the water
+- **C.** The scale printed on the system map
+- **D.** Growth projections and historical demand trends
+
+**Answer: D. Growth projections and historical demand trends**
+
+Estimating future needs rests on growth projections and demand history, the evidence used to justify new supply.
+
+### 295: Maintenance plan management (easy)
+
+A system schedules predictive, preventive and corrective work in one document. What is it?
+
+- **A.** A distribution system map
+- **B.** A system maintenance plan
+- **C.** A water rate schedule
+- **D.** A public notification notice
+
+**Answer: B. A system maintenance plan**
+
+A maintenance plan organizes predictive, preventive and corrective activities to keep facilities reliable and compliant.
+
+### 296: Maintenance plan management (medium)
+
+As ORC you require a valve-exercise program. What does it accomplish for operations?
+
+- **A.** It keeps isolation valves operable and locatable for outages
+- **B.** It lowers the chlorine demand of the treated water
+- **C.** It measures the flow passing through each main
+- **D.** It raises the pressure delivered to the customers
+
+**Answer: A. It keeps isolation valves operable and locatable for outages**
+
+Exercising valves keeps them operable and locatable, so sections can be isolated quickly during a break.
+
+### 297: Maintenance plan management (medium)
+
+A hydrant testing program runs each year. What does it confirm for the system?
+
+- **A.** That hydrants deliver the flow and pressure fire service needs
+- **B.** That hydrants set the pressure rating of a valve
+- **C.** That hydrants measure the flow within the main
+- **D.** That hydrants lower the chlorine demand in the branch
+
+**Answer: A. That hydrants deliver the flow and pressure fire service needs**
+
+Hydrant flow testing verifies hydrants can deliver the flow and residual pressure that fire protection requires.
+
+### 298: Maintenance plan management (medium)
+
+Why does an ORC keep maintenance records across the asset's life?
+
+- **A.** They lower the chlorine demand of the finished water
+- **B.** They reveal recurring problems and guide replacement timing
+- **C.** They set the meter size installed at each service
+- **D.** They raise the pressure available within the system
+
+**Answer: B. They reveal recurring problems and guide replacement timing**
+
+A maintenance history reveals recurring problems and remaining service life, supporting repair and replacement decisions.
+
+### 299: Maintenance plan management (medium)
+
+A maintenance plan shifts a pump station from run-to-failure to scheduled service. What benefit is expected?
+
+- **A.** A higher chlorine residual carried in the mains
+- **B.** A lower pressure rating on the system valves
+- **C.** A higher demand placed on the water source
+- **D.** Fewer unplanned outages and lower emergency repair cost
+
+**Answer: D. Fewer unplanned outages and lower emergency repair cost**
+
+Scheduled service replaces wear items and catches faults early, cutting unplanned outages and emergency repair cost.
+
+### 300: Safety plan, IIPP and OSHA (medium)
+
+As ORC you develop and implement a written safety plan. What is its core function?
+
+- **A.** To fix the chlorine dose fed at the plant
+- **B.** To set the rates charged to the customers
+- **C.** To find, evaluate and correct workplace hazards systematically
+- **D.** To schedule the exercise of the system valves during routine system operation
+
+**Answer: C. To find, evaluate and correct workplace hazards systematically**
+
+A safety plan, built on the IIPP, systematically finds, evaluates and corrects hazards and trains staff, which the ORC implements.
+
+### 301: Safety plan, IIPP and OSHA (medium)
+
+Why does a utility keep OSHA injury and illness records over time?
+
+- **A.** They set the meter size installed at each service
+- **B.** They lower the chlorine demand of the finished water
+- **C.** They raise the pressure available within the system
+- **D.** They document safety performance and meet reporting rules
+
+**Answer: D. They document safety performance and meet reporting rules**
+
+Recordkeeping documents injuries and illnesses, meeting OSHA reporting rules and guiding safety improvements.
+
+### 302: Safety plan, IIPP and OSHA (hard)
+
+A worker must enter a trench seven feet deep in loose soil. What does your safety plan require first?
+
+- **A.** A larger meter on the affected service line
+- **B.** A protective system such as shoring or sloping
+- **C.** A lower pressure rating on the adjacent valve
+- **D.** A higher chlorine residual in the nearby water main
+
+**Answer: B. A protective system such as shoring or sloping**
+
+Trenches at or beyond five feet need a protective system to guard against cave-in, a leading cause of excavation deaths.
+
+### 303: Safety plan, IIPP and OSHA (hard)
+
+Before a crew enters a permit-required confined space, what must be done?
+
+- **A.** The atmosphere is tested and controls are in place
+- **B.** The meter at the service connection is replaced
+- **C.** The chlorine residual in the nearby main is raised
+- **D.** The scale used on the system map is rechecked
+
+**Answer: A. The atmosphere is tested and controls are in place**
+
+Confined-space entry requires atmospheric testing, ventilation and attendant and rescue provisions before anyone enters.
+
+### 304: Safety plan, IIPP and OSHA (hard)
+
+Pump equipment must be serviced safely under your program. What does lockout and tagout accomplish?
+
+- **A.** It measures the flow leaving the pump
+- **B.** It raises the discharge pressure of the pump
+- **C.** It keeps the equipment de-energized during service
+- **D.** It lowers the chlorine demand of the water
+
+**Answer: C. It keeps the equipment de-energized during service**
+
+Lockout and tagout isolates and secures energy sources so equipment cannot start while a worker is servicing it.
+
+### 305: Safety plan, IIPP and OSHA (medium)
+
+What distinguishes implementing a safety plan from merely writing one?
+
+- **A.** A higher pressure rating on the system valves under normal operating conditions
+- **B.** A longer document with more printed sections
+- **C.** Training, enforcement and recordkeeping put it into practice
+- **D.** A lower chlorine demand in the finished water
+
+**Answer: C. Training, enforcement and recordkeeping put it into practice**
+
+Implementation means training staff, enforcing procedures and keeping records, not just producing a written document.
+
+### 306: Water conservation planning (hard)
+
+A utility conducts a water audit to find non-revenue water. What does the audit compare?
+
+- **A.** The map scale against the measured field distances
+- **B.** The chlorine demand of the source against the finished water
+- **C.** The pressure in each zone against its design value
+- **D.** Water produced against water billed and otherwise accounted for
+
+**Answer: D. Water produced against water billed and otherwise accounted for**
+
+A water audit compares water produced to water billed and accounted for, revealing apparent and real losses.
+
+### 307: Water conservation planning (hard)
+
+As ORC you compute a water loss rate for the system. What does a rising loss rate point to?
+
+- **A.** A rising pressure rating on the system valves
+- **B.** Growing leakage or metering and billing inaccuracy
+- **C.** A falling chlorine demand in the source water
+- **D.** A change in the printed scale on the system map
+
+**Answer: B. Growing leakage or metering and billing inaccuracy**
+
+A rising loss rate signals more leakage or metering and billing error, directing where audits and leak detection should focus.
+
+### 308: Water conservation planning (hard)
+
+Why does an ORC track water production costs over time?
+
+- **A.** They inform rate-setting and reveal rising energy or chemical use
+- **B.** They set the meter size installed at each service
+- **C.** They raise the pressure available in each zone
+- **D.** They lower the chlorine demand of the delivered water across the whole service area
+
+**Answer: A. They inform rate-setting and reveal rising energy or chemical use**
+
+Tracking production costs informs rate-setting and flags rising energy or chemical use that erodes efficiency.
+
+### 309: Water conservation planning (hard)
+
+Which conservation measure most directly reduces real water loss?
+
+- **A.** A public campaign to shorten customer showers
+- **B.** A leak detection and repair program on the mains
+- **C.** A change to the printed distribution map scale
+- **D.** A rate increase applied to every customer class
+
+**Answer: B. A leak detection and repair program on the mains**
+
+Real losses are physical leakage, so a leak detection and repair program on the mains most directly reduces them.
+
+### 310: Water conservation planning (hard)
+
+An energy-conservation review targets pump stations. Which practice conserves the most energy?
+
+- **A.** Throttling every pump hard against its discharge
+- **B.** Raising the chlorine dose at each station
+- **C.** Operating pumps near their best efficiency point
+- **D.** Cycling pumps on and off as often as possible
+
+**Answer: C. Operating pumps near their best efficiency point**
+
+Operating near best efficiency and avoiding needless throttling and cycling conserves energy at pump stations.
+
+### 311: Water conservation planning (hard)
+
+A conservation plan sets a target to cut non-revenue water. Which pair of actions supports that target?
+
+- **A.** A new map scale and relabeled symbols
+- **B.** More flushing and larger service meters
+- **C.** Higher pressure and faster valve closure
+- **D.** Leak detection and meter accuracy improvement
+
+**Answer: D. Leak detection and meter accuracy improvement**
+
+Non-revenue water falls through leak detection and better meter accuracy, the core actions a conservation plan directs.
+
+### 312: Additional disinfection program decisions (medium)
+
+A residual trend drifts down across the system over a month with no main breaks. As ORC, what do you investigate first?
+
+- **A.** Rising demand or water age consuming the residual
+- **B.** A sudden rise in the source supply pressure
+- **C.** A cooler water temperature at the plant only
+- **D.** A larger diameter installed on the trunk mains
+
+**Answer: A. Rising demand or water age consuming the residual**
+
+A gradual system-wide residual decline usually reflects rising demand or water age, which the manager investigates first.
+
+### 313: Additional disinfection program decisions (hard)
+
+You set the free-chlorine target at the plant to hold a residual at the system edge. What governs the target you choose?
+
+- **A.** The pressure rating of the mains along the route
+- **B.** The demand and travel time out to the farthest point
+- **C.** The meter size installed at the farthest service
+- **D.** The printed scale used on the system map
+
+**Answer: B. The demand and travel time out to the farthest point**
+
+The plant target is set so a residual survives the demand and travel time out to the farthest customer.
+
+### 314: Additional disinfection program decisions (medium)
+
+A monitoring site at a dead end repeatedly shows the lowest residual. What program step addresses it?
+
+- **A.** A scheduled flushing routine to restore circulation there
+- **B.** A higher pressure rating for the dead-end main
+- **C.** A rate increase applied to customers on that street
+- **D.** A larger printed symbol for that site on the map
+
+**Answer: A. A scheduled flushing routine to restore circulation there**
+
+Residual lags at stagnant dead ends, so a scheduled flushing routine restores circulation and a measurable residual.
+
+### 315: Additional disinfection program decisions (medium)
+
+Why does your disinfection program log daily residuals at fixed points?
+
+- **A.** The log sets the meter size used at each connection
+- **B.** The log lowers the chlorine demand of the source water
+- **C.** Trends catch developing demand or decay before a failure
+- **D.** The log raises the pressure available in the service area
+
+**Answer: C. Trends catch developing demand or decay before a failure**
+
+A residual log reveals trends, so the manager can act on rising demand or decay before a point falls out of compliance.
+
+### 316: Administering compliance and budgets (hard)
+
+An ORC builds the operating budget for the coming year. Which items belong in an O&M budget?
+
+- **A.** The printed scale used on the distribution map
+- **B.** The chlorine residual held in the storage tanks throughout the affected pressure zone
+- **C.** The pressure rating stamped on each valve
+- **D.** Labor, chemicals, energy, supplies and professional services
+
+**Answer: D. Labor, chemicals, energy, supplies and professional services**
+
+An O&M budget covers recurring costs such as labor, chemicals, energy, supplies and services needed to run the system.
+
+### 317: Administering compliance and budgets (hard)
+
+Why does an ORC separate capital costs from operating costs in the budget?
+
+- **A.** Capital lowers the chlorine demand of the water
+- **B.** The split rescales the printed system map
+- **C.** Capital funds long-lived assets while O&M funds yearly operation
+- **D.** Operating costs raise the pressure rating of valves during routine system operation
+
+**Answer: C. Capital funds long-lived assets while O&M funds yearly operation**
+
+Capital budgets fund long-lived assets and O&M funds recurring operation, so separating them supports sound financial planning.
+
+### 318: Administering compliance and budgets (medium)
+
+A compliance calendar tracks every monitoring and reporting deadline. What does managing it prevent?
+
+- **A.** A fall in the chlorine demand of the source water
+- **B.** A rise in the pressure available across the system
+- **C.** A change to the scale printed on the system map
+- **D.** Missed deadlines that are themselves reportable violations
+
+**Answer: D. Missed deadlines that are themselves reportable violations**
+
+A compliance calendar prevents missed monitoring and reporting deadlines, each of which is a reportable violation.
+
+### 319: Administering compliance and budgets (medium)
+
+An ORC must certify that CDPH water-quality regulations were followed. What supports that certification?
+
+- **A.** Complete monitoring records and compliance documentation
+- **B.** A higher pressure reading in each pressure zone
+- **C.** A lower chlorine demand in the finished water
+- **D.** An updated printed scale on the system map
+
+**Answer: A. Complete monitoring records and compliance documentation**
+
+Complete monitoring and compliance records support the ORC's certification that water-quality regulations were met.
+
+### 320: Water loss, condition and replacement planning (hard)
+
+A condition assessment ranks mains for replacement. Which history most flags a main near end of life?
+
+- **A.** A change to the meter size on its service taps
+- **B.** Frequent breaks and declining carrying capacity
+- **C.** A recent rise in the pressure rating of the pipe
+- **D.** A drop in the chlorine demand of the water in it
+
+**Answer: B. Frequent breaks and declining carrying capacity**
+
+Frequent breaks and falling capacity mark a main near end of life, so the condition program ranks it high for replacement.
+
+### 321: Water loss, condition and replacement planning (hard)
+
+As ORC you target real water loss in the distribution system. Which program most directly cuts it?
+
+- **A.** A change to the printed distribution map scale
+- **B.** A leak detection and repair program on the mains
+- **C.** A rate increase applied to every customer class
+- **D.** A public campaign to shorten customer showers
+
+**Answer: B. A leak detection and repair program on the mains**
+
+Real losses are physical leakage, so a leak detection and repair program on the mains most directly reduces them.
+
+### 322: Water loss, condition and replacement planning (hard)
+
+A main shows a dropping C-factor and rising breaks over years. What does this combination indicate?
+
+- **A.** A rise in the pressure rating of that main
+- **B.** A fall in the chlorine demand of the water
+- **C.** Aging and corrosion pointing toward replacement
+- **D.** A surplus of capacity on that section of main
+
+**Answer: C. Aging and corrosion pointing toward replacement**
+
+A falling C-factor with rising breaks signals aging and corrosion, directing the main toward the replacement program.
+
+### 323: Water loss, condition and replacement planning (hard)
+
+Why does an ORC weigh pipe material against soil conditions when planning replacement?
+
+- **A.** Aggressive soils can corrode some materials and shorten life
+- **B.** The material fixes the pressure available to customers
+- **C.** The material sets the chlorine residual the pipe carries
+- **D.** The material determines the printed map scale used
+
+**Answer: A. Aggressive soils can corrode some materials and shorten life**
+
+Aggressive soils corrode some materials, so matching pipe material to soil conditions extends service life in replacement planning.
+
+### 324: Water loss, condition and replacement planning (hard)
+
+A leak survey finds most loss on a few old cast-iron mains. What does this focus support?
+
+- **A.** Raising the pressure across the whole system
+- **B.** Lowering the chlorine demand of the source water
+- **C.** Rescaling the printed distribution system map
+- **D.** Prioritizing those mains in the replacement program
+
+**Answer: D. Prioritizing those mains in the replacement program**
+
+Concentrated loss on specific old mains supports prioritizing them for replacement, directing capital where losses are greatest.
+
+### 325: Water loss, condition and replacement planning (medium)
+
+How does tuberculation in an aging main affect its hydraulic capacity?
+
+- **A.** It raises the pressure rating of the affected pipe
+- **B.** It narrows the bore and roughens the wall, cutting capacity
+- **C.** It increases the chlorine residual carried in the water
+- **D.** It smooths the wall and raises the carrying capacity
+
+**Answer: B. It narrows the bore and roughens the wall, cutting capacity**
+
+Tuberculation reduces the effective diameter and roughens the surface, so friction rises and carrying capacity falls.
+
+### 326: Water loss, condition and replacement planning (hard)
+
+A restrained-joint design is specified where a thrust block will not hold. Why is it chosen?
+
+- **A.** It resists thrust where poor soil blocks a conventional block
+- **B.** It lowers the chlorine demand exerted by the water
+- **C.** It measures the flow passing through the fitting
+- **D.** It raises the pressure the pipe is able to carry
+
+**Answer: A. It resists thrust where poor soil blocks a conventional block**
+
+Restrained joints lock pipe to resist thrust where poor soil or tight space make a conventional thrust block impractical.
+
+### 327: Water loss, condition and replacement planning (medium)
+
+As ORC you review allowable leak loss after a main pressure test. What do the records document?
+
+- **A.** That the chlorine demand of the water fell
+- **B.** That the meter size at each service changed
+- **C.** That the joints met the acceptance limit for leakage
+- **D.** That the pressure available in the system rose
+
+**Answer: C. That the joints met the acceptance limit for leakage**
+
+Pressure-test records show the tested main lost no more than the allowed amount, documenting that the joints are sound.
+
+### 328: Water loss, condition and replacement planning (medium)
+
+Why does an ORC notify customers before a planned main shutdown and flush?
+
+- **A.** Flushing raises the pressure at every one of the service taps
+- **B.** Flushing lowers the chlorine demand exerted by the source
+- **C.** Flushing changes the meter size used at each connection
+- **D.** Flushing can briefly discolor water, which they should expect
+
+**Answer: D. Flushing can briefly discolor water, which they should expect**
+
+Flushing can stir sediment and discolor water briefly, so advance notice lets customers plan around it.
+
+### 329: Corrosivity and Langelier interpretation (hard)
+
+A source's Langelier Index is calculated as strongly negative. As ORC, how do you interpret it?
+
+- **A.** The water carries a high residual to the system edge
+- **B.** The water is scale-forming and protects the pipe
+- **C.** The water is neutral and needs no corrosion control
+- **D.** The water is corrosive and tends to dissolve metal
+
+**Answer: D. The water is corrosive and tends to dissolve metal**
+
+A negative Langelier Index indicates corrosive, metal-dissolving water, prompting corrosion-control measures.
+
+### 330: Corrosivity and Langelier interpretation (hard)
+
+After a source change the Langelier Index turns positive. What do you expect in the system?
+
+- **A.** A tendency to deposit scale rather than dissolve metal
+- **B.** A higher chlorine residual at the system edge
+- **C.** More corrosive water releasing lead and copper
+- **D.** No change to the metals released at the taps
+
+**Answer: A. A tendency to deposit scale rather than dissolve metal**
+
+A positive index indicates scale-forming water, less likely to dissolve metals than corrosive, negative-index water.
+
+### 331: Corrosivity and Langelier interpretation (hard)
+
+Lead and copper rose at taps and the index is negative. Which corrosion-control goal fits?
+
+- **A.** Making the water more corrosive to clear deposits
+- **B.** Shifting the water toward a less corrosive, slightly scaling condition
+- **C.** Raising the residual to offset the metal release
+- **D.** Leaving the chemistry unchanged and flushing taps under normal operating conditions
+
+**Answer: B. Shifting the water toward a less corrosive, slightly scaling condition**
+
+Corrosive water releases metals, so corrosion control shifts chemistry toward a less corrosive, slightly scale-forming condition.
+
+### 332: Corrosivity and Langelier interpretation (hard)
+
+Why does an ORC interpret the Langelier Index rather than rely on pH alone?
+
+- **A.** It reports the pressure available at the taps
+- **B.** It measures only the chlorine demand of the water
+- **C.** It combines pH, alkalinity, hardness and temperature effects
+- **D.** It fixes the meter size at each service connection
+
+**Answer: C. It combines pH, alkalinity, hardness and temperature effects**
+
+The index integrates pH, alkalinity, calcium and temperature, giving a fuller corrosion picture than pH alone.
+
+### 333: Corrosivity and Langelier interpretation (hard)
+
+Customers on one street report blue-green staining with elevated copper. What does this point to?
+
+- **A.** A high chlorine residual reaching the customer taps
+- **B.** Corrosive water dissolving copper from household plumbing
+- **C.** A larger meter size needed at those service connections
+- **D.** A low working pressure available only to those customers
+
+**Answer: B. Corrosive water dissolving copper from household plumbing**
+
+Corrosive water dissolves copper from plumbing, producing blue-green staining and elevated copper at the tap.
+
+### 334: Corrosivity and Langelier interpretation (hard)
+
+How are corrosion in the system and lead-copper levels related?
+
+- **A.** Corrosive water dissolves lead and copper into the water
+- **B.** Corrosion raises the chlorine residual at the customer tap
+- **C.** Corrosion increases the meter size needed at a service
+- **D.** Corrosion lowers the pressure available to customers only
+
+**Answer: A. Corrosive water dissolves lead and copper into the water**
+
+Corrosion dissolves metals from pipe and plumbing, so corrosive water tends to raise lead and copper at the tap.
+
+### 335: Contaminants and source monitoring (medium)
+
+Nitrate rises at a well near farmland and septic systems. What is the likely source?
+
+- **A.** Air drawn inward through the storage tank vent screen
+- **B.** Chlorine added during the disinfection step at the well
+- **C.** Iron released from the inside of the distribution pipe
+- **D.** Fertilizer and wastewater seeping into the groundwater
+
+**Answer: D. Fertilizer and wastewater seeping into the groundwater**
+
+Nitrate commonly enters groundwater from fertilizer and septic or wastewater sources, and high levels are a health concern.
+
+### 336: Contaminants and source monitoring (medium)
+
+Why is elevated nitrate a particular health concern an ORC monitors closely?
+
+- **A.** It lowers the working pressure held within the service mains
+- **B.** It raises the chlorine demand of the delivered water sharply
+- **C.** It poses a serious risk to very young bottle-fed infants
+- **D.** It increases the mineral hardness found in the delivered water
+
+**Answer: C. It poses a serious risk to very young bottle-fed infants**
+
+High nitrate is especially dangerous to infants, so it carries a health-based MCL and is watched at vulnerable sources.
+
+### 337: Contaminants and source monitoring (hard)
+
+A well shows a synthetic organic compound traced to a nearby industrial site. What category is this?
+
+- **A.** An organic contaminant from an industrial source
+- **B.** A disinfection by-product formed in the mains
+- **C.** A hardness mineral deposited as pipe scale
+- **D.** An inorganic mineral dissolved from the aquifer rock
+
+**Answer: A. An organic contaminant from an industrial source**
+
+Synthetic organic compounds from industrial activity are organic contaminants, distinct from inorganic minerals or by-products.
+
+### 338: Contaminants and source monitoring (hard)
+
+A well shows elevated arsenic drawn from the aquifer. What category is this contaminant?
+
+- **A.** An organic solvent from a surface industrial spill
+- **B.** A coliform indicator organism from surface runoff
+- **C.** An inorganic contaminant from the geological source
+- **D.** A disinfection by-product formed during chlorination
+
+**Answer: C. An inorganic contaminant from the geological source**
+
+Arsenic is a naturally occurring inorganic contaminant from geology, distinct from organic compounds or by-products.
+
+### 339: Contaminants and source monitoring (hard)
+
+As ORC you design source monitoring for a new well. What should the program reflect?
+
+- **A.** The meter size installed at the wellhead
+- **B.** The pressure rating of the mains near the well
+- **C.** The printed scale used on the system map
+- **D.** The contaminants the source geology and land use suggest
+
+**Answer: D. The contaminants the source geology and land use suggest**
+
+Source monitoring targets the contaminants that the local geology and surrounding land use make likely, focusing the program.
+
+### 340: Contaminants and source monitoring (medium)
+
+Heterotrophic plate counts climb in a low-turnover area with little residual. What does the trend suggest?
+
+- **A.** An increase in the working pressure at the services there
+- **B.** A loss of disinfectant residual and general regrowth there
+- **C.** A perfectly normal condition for that part of the system
+- **D.** A change in the meter size matched to those service lines
+
+**Answer: B. A loss of disinfectant residual and general regrowth there**
+
+Rising heterotrophic counts with low residual indicate regrowth and declining water quality in a stagnant area.
+
+### 341: Groundwater, aquifers and protection (hard)
+
+An ORC reviews aquifer characteristics before relying on a new source. Why do these matter?
+
+- **A.** They affect yield, water quality and vulnerability to contamination
+- **B.** They set the pressure rating of the mains near the well across the whole service area
+- **C.** They fix the meter size installed at the wellhead
+- **D.** They determine the printed scale on the system map
+
+**Answer: A. They affect yield, water quality and vulnerability to contamination**
+
+Aquifer characteristics such as transmissivity, confinement and recharge affect yield, quality and how readily contamination reaches the well.
+
+### 342: Groundwater, aquifers and protection (hard)
+
+A confined aquifer is compared with an unconfined one for a supply well. How do they differ in protection?
+
+- **A.** Confinement raises the chlorine demand of the water
+- **B.** An unconfined aquifer is better protected from the surface throughout the affected pressure zone
+- **C.** Both are equally shielded from surface contamination
+- **D.** A confining layer shields a confined aquifer from surface contamination
+
+**Answer: D. A confining layer shields a confined aquifer from surface contamination**
+
+A confining layer above a confined aquifer slows surface contamination, so it is generally better protected than an unconfined one.
+
+### 343: Groundwater, aquifers and protection (hard)
+
+Why is the zone of influence around a well protected from contamination?
+
+- **A.** It sets the working pressure the well is able to deliver
+- **B.** Contamination within it can be drawn into the pumping well
+- **C.** It determines the service meter size used at the wellhead
+- **D.** It fixes the chlorine demand exerted by the groundwater
+
+**Answer: B. Contamination within it can be drawn into the pumping well**
+
+The zone of influence is the area a pumping well draws from, so contamination within it can reach the well.
+
+### 344: Groundwater, aquifers and protection (hard)
+
+A new well site must meet setback distances from hazards. Why do well location requirements exist?
+
+- **A.** To lower the chlorine demand exerted by the groundwater
+- **B.** To raise the yield the new well is able to produce
+- **C.** To keep the well away from sources that could contaminate it
+- **D.** To set the service meter size used at the wellhead
+
+**Answer: C. To keep the well away from sources that could contaminate it**
+
+Well location requirements set setbacks from septic systems, tanks and other hazards so contamination is less likely to reach the well.
+
+### 345: Groundwater, aquifers and protection (hard)
+
+A well's specific capacity has declined over several years. What does this indicate to the ORC?
+
+- **A.** A larger casing diameter than when the well was drilled
+- **B.** A rising aquifer level that raised the well yield
+- **C.** A lower chlorine demand in the groundwater supply
+- **D.** Screen clogging or pump wear reducing yield per foot of drawdown
+
+**Answer: D. Screen clogging or pump wear reducing yield per foot of drawdown**
+
+Falling specific capacity signals screen clogging or pump wear, prompting well rehabilitation or testing.
+
+### 346: Groundwater, aquifers and protection (medium)
+
+Why does an ORC protect surface grading and seals around a wellhead?
+
+- **A.** Runoff can carry contaminants toward the well if not diverted
+- **B.** Grading raises the working pressure available at the well
+- **C.** Grading increases the yield that the well can produce
+- **D.** Seals lower the chlorine demand exerted by the water
+
+**Answer: A. Runoff can carry contaminants toward the well if not diverted**
+
+Surface runoff can carry bacteria and chemicals toward a well, so grading and seals keep it away from the casing.
+
+### 347: Sanitary survey and source assessment (hard)
+
+A state sanitary survey is scheduled for the system. What does the survey evaluate?
+
+- **A.** The pressure available at the service connections during routine system operation
+- **B.** Source, facilities, operation and management for sanitary defects
+- **C.** The chlorine residual held at the sample taps
+- **D.** The printed scale used on the system map
+
+**Answer: B. Source, facilities, operation and management for sanitary defects**
+
+A sanitary survey reviews source, facilities, operation and management to find sanitary defects and ensure safe operation.
+
+### 348: Sanitary survey and source assessment (hard)
+
+As ORC you prepare for a sanitary survey. Why know the survey requirements in advance?
+
+- **A.** So the pressure available in each zone is raised
+- **B.** So the chlorine demand of the source water is lowered
+- **C.** So deficiencies are found and corrected before the review
+- **D.** So the printed scale on the system map is corrected
+
+**Answer: C. So deficiencies are found and corrected before the review**
+
+Knowing the requirements lets the ORC find and correct deficiencies before the survey, reducing findings and risk.
+
+### 349: Sanitary survey and source assessment (medium)
+
+A sanitary survey flags an unprotected wellhead. Why act on that finding promptly?
+
+- **A.** It lowers the chlorine demand exerted by the water
+- **B.** It is a direct pathway for contamination to reach the source
+- **C.** It changes the printed scale used on the system map
+- **D.** It raises the working pressure available at the well
+
+**Answer: B. It is a direct pathway for contamination to reach the source**
+
+An unprotected wellhead is a contamination pathway, so a survey finding there is corrected promptly to protect the source.
+
+### 350: Sanitary survey and source assessment (medium)
+
+Why does an ORC recognize potential sources of contamination during a source assessment?
+
+- **A.** So the meter size at each service is set
+- **B.** So the chlorine demand of the water is lowered
+- **C.** So the pressure available at the taps is raised under normal operating conditions
+- **D.** So protective measures can be targeted before contamination occurs
+
+**Answer: D. So protective measures can be targeted before contamination occurs**
+
+Identifying potential contamination sources lets the system target protection before a source is affected.
+
+### 351: Dosage, CT and volume math (medium)
 
 A chlorine dose of 4.0 mg/L is fed and the residual after contact is 1.3 mg/L. What is the chlorine demand in mg/L?
 
-- **A.** 2.7 mg/L
-- **B.** 5.3 mg/L
-- **C.** 0.3 mg/L
-- **D.** 2.6 mg/L
+- **A.** 2.6 mg/L
+- **B.** 0.3 mg/L
+- **C.** 2.7 mg/L
+- **D.** 5.3 mg/L
 
-**Answer: A. 2.7 mg/L**
+**Answer: C. 2.7 mg/L**
 
 Demand = dose minus residual. Substitute the stated values: 4.0-1.3 = 2.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 177: Dosage, CT and volume math (medium)
+### 352: Dosage, CT and volume math (medium)
 
 How many lb of chlorine are needed to dose 0.8 MG at 30 mg/L? Use 8.34 lb/gal.
 
-- **A.** 333.60 lb
-- **B.** 200.16 lb
-- **C.** 24.00 lb
-- **D.** 0.14 lb
+- **A.** 200.16 lb
+- **B.** 333.60 lb
+- **C.** 0.14 lb
+- **D.** 24.00 lb
 
-**Answer: B. 200.16 lb**
+**Answer: A. 200.16 lb**
 
 Pounds = concentration times volume in MG times 8.34. Substitute the stated values: 30 × 0.8 × 8.34 = 200.16 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 178: Dosage, CT and volume math (hard)
+### 353: Dosage, CT and volume math (hard)
 
 A residual of 1.0 mg/L is held for a contact time of 100 minutes. What is the CT value in mg/L-min?
 
-- **A.** 101 mg/L-min
-- **B.** 200 mg/L-min
-- **C.** 100 mg/L-min
-- **D.** 50 mg/L-min
+- **A.** 200 mg/L-min
+- **B.** 50 mg/L-min
+- **C.** 101 mg/L-min
+- **D.** 100 mg/L-min
 
-**Answer: C. 100 mg/L-min**
+**Answer: D. 100 mg/L-min**
 
 CT = residual concentration times contact time. Substitute the stated values: 1.0 × 100 = 100 mg/L-min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 179: Dosage, CT and volume math (hard)
+### 354: Dosage, CT and volume math (hard)
 
 A target CT of 150 mg/L-min must be met with a 1.25 mg/L residual. What contact time in minutes is needed?
 
 - **A.** 120 min
-- **B.** 188 min
-- **C.** 96 min
+- **B.** 96 min
+- **C.** 188 min
 - **D.** 375 min
 
 **Answer: A. 120 min**
 
 Contact time = target CT divided by residual. Substitute the stated values: 150 ÷ 1.25 = 120 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 180: Dosage, CT and volume math (hard)
+### 355: Dosage, CT and volume math (hard)
 
 An 8-inch well (8/12 ft) holds water 100 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 522 gal
+- **A.** 35 gal
 - **B.** 1,958 gal
-- **C.** 35 gal
-- **D.** 261 gal
+- **C.** 261 gal
+- **D.** 522 gal
 
-**Answer: D. 261 gal**
+**Answer: C. 261 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 100 × 7.48 = 261 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 181: Dosage, CT and volume math (medium)
+### 356: Dosage, CT and volume math (medium)
 
 A cylindrical reservoir is 50 ft in diameter and holds water 22 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 322,949 gal
-- **B.** 6,467 gal
-- **C.** 645,898 gal
+- **A.** 645,898 gal
+- **B.** 322,949 gal
+- **C.** 6,467 gal
 - **D.** 43,175 gal
 
-**Answer: A. 322,949 gal**
+**Answer: B. 322,949 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 50 × 50 × 22 × 7.48 = 322,949 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 182: Dosage, CT and volume math (hard)
+### 357: Dosage, CT and volume math (hard)
 
 A 0.5 MG tank is dosed at 10 mg/L with a 12.5% hypochlorite solution weighing 8.34 lb/gal. Use 8.34 lb/gal for water. How many gallons of solution are needed?
 
-- **A.** 333.60 gal
-- **B.** 4.00 gal
-- **C.** 40.00 gal
-- **D.** 0.08 gal
+- **A.** 0.08 gal
+- **B.** 40.00 gal
+- **C.** 4.00 gal
+- **D.** 333.60 gal
 
-**Answer: C. 40.00 gal**
+**Answer: B. 40.00 gal**
 
 Gallons = pounds of chlorine divided by (8.34 times strength as a decimal). Substitute the stated values: 10 × 0.5 × 8.34 ÷ (8.34 × 0.125) = 40.00 gal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 183: Dosage, CT and volume math (medium)
+### 358: Dosage, CT and volume math (medium)
 
 A crew adds 12 lb of chlorine to 0.2 MG of water. Use 8.34 lb/gal. What is the dose in mg/L?
 
-- **A.** 0.14 mg/L
+- **A.** 3.60 mg/L
 - **B.** 100.08 mg/L
-- **C.** 3.60 mg/L
+- **C.** 0.14 mg/L
 - **D.** 7.19 mg/L
 
 **Answer: D. 7.19 mg/L**
 
 Dose = pounds divided by (volume in MG times 8.34). Substitute the stated values: 12 ÷ (0.2 × 8.34) = 7.19 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 184: Hydraulic gradient, head and velocity math (hard)
+### 359: Hydraulic gradient, head and velocity math (hard)
 
 A main loses 24 ft of head over a 4,000 ft run. What is the hydraulic gradient in ft per 1,000 ft?
 
-- **A.** 166.7 ft/1000ft
-- **B.** 6.0 ft/1000ft
-- **C.** 0.6 ft/1000ft
-- **D.** 12.0 ft/1000ft
+- **A.** 6.0 ft/1000ft
+- **B.** 166.7 ft/1000ft
+- **C.** 12.0 ft/1000ft
+- **D.** 0.6 ft/1000ft
 
-**Answer: B. 6.0 ft/1000ft**
+**Answer: A. 6.0 ft/1000ft**
 
 Gradient = head loss divided by length times 1000. Substitute the stated values: 24 ÷ 4000 × 1000 = 6.0 ft/1000ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 185: Hydraulic gradient, head and velocity math (hard)
+### 360: Hydraulic gradient, head and velocity math (hard)
 
 A main loses 45 ft of head over a 6,000 ft run. What is the hydraulic gradient in ft per 1,000 ft?
 
-- **A.** 15.0 ft/1000ft
-- **B.** 7.5 ft/1000ft
-- **C.** 133.3 ft/1000ft
-- **D.** 0.8 ft/1000ft
+- **A.** 0.8 ft/1000ft
+- **B.** 15.0 ft/1000ft
+- **C.** 7.5 ft/1000ft
+- **D.** 133.3 ft/1000ft
 
-**Answer: B. 7.5 ft/1000ft**
+**Answer: C. 7.5 ft/1000ft**
 
 Gradient = head loss divided by length times 1000. Substitute the stated values: 45 ÷ 6000 × 1000 = 7.5 ft/1000ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 186: Hydraulic gradient, head and velocity math (medium)
+### 361: Hydraulic gradient, head and velocity math (medium)
 
 A gauge reads 70 psi. Use 1 psi = 2.31 ft of head. How many feet of head does this equal?
 
-- **A.** 30.3 ft
-- **B.** 323.4 ft
-- **C.** 72.3 ft
-- **D.** 161.7 ft
+- **A.** 323.4 ft
+- **B.** 161.7 ft
+- **C.** 30.3 ft
+- **D.** 72.3 ft
 
-**Answer: D. 161.7 ft**
+**Answer: B. 161.7 ft**
 
 Feet of head = psi times 2.31. Substitute the stated values: 70 × 2.31 = 161.7 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 187: Hydraulic gradient, head and velocity math (medium)
+### 362: Hydraulic gradient, head and velocity math (medium)
 
 A pressure head of 200 ft is measured. Use 1 psi = 2.31 ft. What is the pressure in psi?
 
 - **A.** 86.6 psi
 - **B.** 17.3 psi
-- **C.** 462.0 psi
-- **D.** 197.7 psi
+- **C.** 197.7 psi
+- **D.** 462.0 psi
 
 **Answer: A. 86.6 psi**
 
 Psi = feet of head divided by 2.31. Substitute the stated values: 200 ÷ 2.31 = 86.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 188: Hydraulic gradient, head and velocity math (medium)
+### 363: Hydraulic gradient, head and velocity math (medium)
 
 A tank water surface is 160 ft above a gauge. Use 0.433 psi per foot of water. What is the static pressure in psi?
 
-- **A.** 34.6 psi
-- **B.** 159.6 psi
+- **A.** 159.6 psi
+- **B.** 34.6 psi
 - **C.** 69.3 psi
 - **D.** 369.5 psi
 
@@ -2448,33 +4723,33 @@ A tank water surface is 160 ft above a gauge. Use 0.433 psi per foot of water. W
 
 Psi = height in feet times 0.433. Substitute the stated values: 160 × 0.433 = 69.3 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 189: Hydraulic gradient, head and velocity math (hard)
+### 364: Hydraulic gradient, head and velocity math (hard)
 
 A tank surface is at elevation 1500 ft and a hydrant is at 1300 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?
 
-- **A.** 461.9 psi
-- **B.** 73.3 psi
-- **C.** 200.0 psi
+- **A.** 200.0 psi
+- **B.** 461.9 psi
+- **C.** 73.3 psi
 - **D.** 86.6 psi
 
 **Answer: D. 86.6 psi**
 
 Psi = (tank elevation minus hydrant elevation) times 0.433. Substitute the stated values: (1500-1300) × 0.433 = 86.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 190: Hydraulic gradient, head and velocity math (hard)
+### 365: Hydraulic gradient, head and velocity math (hard)
 
 A gauge reads 90 psi static and 66 psi while a hydrant flows. Use 2.31 ft per psi. How many feet of head are lost?
 
 - **A.** 10.4 ft
-- **B.** 55.4 ft
-- **C.** 24.0 ft
-- **D.** 381.2 ft
+- **B.** 381.2 ft
+- **C.** 55.4 ft
+- **D.** 24.0 ft
 
-**Answer: B. 55.4 ft**
+**Answer: C. 55.4 ft**
 
 Feet lost = (static psi minus flowing psi) times 2.31. Substitute the stated values: (90-66) × 2.31 = 55.4 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 191: Hydraulic gradient, head and velocity math (hard)
+### 366: Hydraulic gradient, head and velocity math (hard)
 
 Water flows at 1,600 gpm through a 10-inch main (10/12 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?
 
@@ -2487,20 +4762,20 @@ Water flows at 1,600 gpm through a 10-inch main (10/12 ft). Use 448.8 gpm per cf
 
 Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1600 ÷ 448.8 ÷ (0.785 × (10 ÷ 12) × (10 ÷ 12)) = 6.54 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 192: Hydraulic gradient, head and velocity math (hard)
+### 367: Hydraulic gradient, head and velocity math (hard)
 
 Water flows at 1,100 gpm through an 8-inch main (8/12 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?
 
 - **A.** 21.08 ft/s
-- **B.** 0.07 ft/s
-- **C.** 7.03 ft/s
-- **D.** 2.45 ft/s
+- **B.** 2.45 ft/s
+- **C.** 0.07 ft/s
+- **D.** 7.03 ft/s
 
-**Answer: C. 7.03 ft/s**
+**Answer: D. 7.03 ft/s**
 
 Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1100 ÷ 448.8 ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12)) = 7.03 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 193: Hydraulic gradient, head and velocity math (medium)
+### 368: Hydraulic gradient, head and velocity math (medium)
 
 What flow in gpm moves at 3.5 ft/s through a 10-inch main (10/12 ft)? Use area = 0.785 x D squared and 448.8 gpm per cfs.
 
@@ -2513,25 +4788,25 @@ What flow in gpm moves at 3.5 ft/s through a 10-inch main (10/12 ft)? Use area =
 
 Flow = area times velocity times 448.8. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 3.5 × 448.8 = 856.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 194: Pump efficiency, horsepower and pumping-cost math (hard)
+### 369: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump moves 600 gpm against 130 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?
 
-- **A.** 19.70 hp
-- **B.** 78,000.00 hp
+- **A.** 78,000.00 hp
+- **B.** 39.39 hp
 - **C.** 4.62 hp
-- **D.** 39.39 hp
+- **D.** 19.70 hp
 
-**Answer: A. 19.70 hp**
+**Answer: D. 19.70 hp**
 
 Water horsepower = flow times head divided by 3960. Substitute the stated values: 600 × 130 ÷ 3960 = 19.70 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 195: Pump efficiency, horsepower and pumping-cost math (hard)
+### 370: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump moves 900 gpm against 110 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?
 
-- **A.** 8.18 hp
-- **B.** 50.00 hp
+- **A.** 50.00 hp
+- **B.** 8.18 hp
 - **C.** 25.00 hp
 - **D.** 99,000.00 hp
 
@@ -2539,59 +4814,59 @@ A pump moves 900 gpm against 110 ft of head. Use WHP = gpm x head divided by 396
 
 Water horsepower = flow times head divided by 3960. Substitute the stated values: 900 × 110 ÷ 3960 = 25.00 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 196: Pump efficiency, horsepower and pumping-cost math (hard)
+### 371: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump needs 22 water horsepower and is 78% efficient. What brake horsepower in hp is required?
 
-- **A.** 17.16 hp
+- **A.** 28.21 hp
 - **B.** 0.04 hp
-- **C.** 56.41 hp
-- **D.** 28.21 hp
+- **C.** 17.16 hp
+- **D.** 56.41 hp
 
-**Answer: D. 28.21 hp**
+**Answer: A. 28.21 hp**
 
 Brake horsepower = water horsepower divided by efficiency. Substitute the stated values: 22 ÷ 0.78 = 28.21 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 197: Pump efficiency, horsepower and pumping-cost math (hard)
+### 372: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump needs 30 water horsepower and is 82% efficient. What brake horsepower in hp is required?
 
-- **A.** 73.17 hp
-- **B.** 24.60 hp
+- **A.** 24.60 hp
+- **B.** 36.59 hp
 - **C.** 0.03 hp
-- **D.** 36.59 hp
+- **D.** 73.17 hp
 
-**Answer: D. 36.59 hp**
+**Answer: B. 36.59 hp**
 
 Brake horsepower = water horsepower divided by efficiency. Substitute the stated values: 30 ÷ 0.82 = 36.59 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 198: Pump efficiency, horsepower and pumping-cost math (hard)
+### 373: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump produces 24 water horsepower while drawing 32 brake horsepower. What is the pump efficiency in percent?
 
 - **A.** 133.3 percent
-- **B.** 7.5 percent
+- **B.** 66.7 percent
 - **C.** 75.0 percent
-- **D.** 66.7 percent
+- **D.** 7.5 percent
 
 **Answer: C. 75.0 percent**
 
 Efficiency = water horsepower divided by brake horsepower times 100. Substitute the stated values: 24 ÷ 32 × 100 = 75.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 199: Pump efficiency, horsepower and pumping-cost math (hard)
+### 374: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump produces 28 water horsepower while drawing 40 brake horsepower. What is the pump efficiency in percent?
 
 - **A.** 56.0 percent
-- **B.** 70.0 percent
-- **C.** 7.0 percent
-- **D.** 142.9 percent
+- **B.** 7.0 percent
+- **C.** 142.9 percent
+- **D.** 70.0 percent
 
-**Answer: B. 70.0 percent**
+**Answer: D. 70.0 percent**
 
 Efficiency = water horsepower divided by brake horsepower times 100. Substitute the stated values: 28 ÷ 40 × 100 = 70.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 200: Pump efficiency, horsepower and pumping-cost math (medium)
+### 375: Pump efficiency, horsepower and pumping-cost math (medium)
 
 A pump station draws 40 kW and runs 10 hours at $0.14 per kWh. What is the pumping cost in dollars?
 
@@ -2604,129 +4879,129 @@ A pump station draws 40 kW and runs 10 hours at $0.14 per kWh. What is the pumpi
 
 Cost = power times hours times rate. Substitute the stated values: 40 × 10 × 0.14 = 56.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 201: Pump efficiency, horsepower and pumping-cost math (medium)
+### 376: Pump efficiency, horsepower and pumping-cost math (medium)
 
 A pump station draws 25 kW and runs 16 hours at $0.16 per kWh. What is the pumping cost in dollars?
 
-- **A.** 64.00 dollars
-- **B.** 400.00 dollars
-- **C.** 0.64 dollars
-- **D.** 4.00 dollars
+- **A.** 400.00 dollars
+- **B.** 64.00 dollars
+- **C.** 4.00 dollars
+- **D.** 0.64 dollars
 
-**Answer: A. 64.00 dollars**
+**Answer: B. 64.00 dollars**
 
 Cost = power times hours times rate. Substitute the stated values: 25 × 16 × 0.16 = 64.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 202: Pump efficiency, horsepower and pumping-cost math (medium)
+### 377: Pump efficiency, horsepower and pumping-cost math (medium)
 
 A motor draws 35 brake horsepower. Use 0.746 kW per hp. What is the power draw in kW?
 
-- **A.** 46.92 kW
-- **B.** 0.75 kW
-- **C.** 26.11 kW
+- **A.** 0.75 kW
+- **B.** 26.11 kW
+- **C.** 46.92 kW
 - **D.** 52.22 kW
 
-**Answer: C. 26.11 kW**
+**Answer: B. 26.11 kW**
 
 Kilowatts = brake horsepower times 0.746. Substitute the stated values: 35 × 0.746 = 26.11 kW. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 203: Pump efficiency, horsepower and pumping-cost math (medium)
+### 378: Pump efficiency, horsepower and pumping-cost math (medium)
 
 A pump draws 30 kW and runs 12 hours at $0.15 per kWh. What is the pumping cost in dollars?
 
 - **A.** 3.60 dollars
-- **B.** 54.00 dollars
-- **C.** 360.00 dollars
-- **D.** 0.54 dollars
+- **B.** 360.00 dollars
+- **C.** 0.54 dollars
+- **D.** 54.00 dollars
 
-**Answer: B. 54.00 dollars**
+**Answer: D. 54.00 dollars**
 
 Cost = power times hours times rate. Substitute the stated values: 30 × 12 × 0.15 = 54.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 204: Pump efficiency, horsepower and pumping-cost math (hard)
+### 379: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A well yields 500 gpm at 50 ft of drawdown. What is the specific capacity in gpm per foot?
 
-- **A.** 5.0 gpm/ft
-- **B.** 25,000.0 gpm/ft
-- **C.** 0.1 gpm/ft
-- **D.** 10.0 gpm/ft
+- **A.** 10.0 gpm/ft
+- **B.** 0.1 gpm/ft
+- **C.** 25,000.0 gpm/ft
+- **D.** 5.0 gpm/ft
 
-**Answer: D. 10.0 gpm/ft**
+**Answer: A. 10.0 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 500 ÷ 50 = 10.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 205: Pump efficiency, horsepower and pumping-cost math (hard)
+### 380: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A well yields 720 gpm at 60 ft of drawdown. What is the specific capacity in gpm per foot?
 
-- **A.** 12.00 gpm/ft
+- **A.** 43,200.00 gpm/ft
 - **B.** 0.08 gpm/ft
-- **C.** 6.00 gpm/ft
-- **D.** 43,200.00 gpm/ft
+- **C.** 12.00 gpm/ft
+- **D.** 6.00 gpm/ft
 
-**Answer: A. 12.00 gpm/ft**
+**Answer: C. 12.00 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 720 ÷ 60 = 12.00 gpm/ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 206: Pump efficiency, horsepower and pumping-cost math (medium)
+### 381: Pump efficiency, horsepower and pumping-cost math (medium)
 
 A well has a static level of 140 ft and a pumping level of 200 ft. What is the drawdown in ft?
 
 - **A.** 140 ft
-- **B.** 340 ft
-- **C.** 200 ft
+- **B.** 200 ft
+- **C.** 340 ft
 - **D.** 60 ft
 
 **Answer: D. 60 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 200-140 = 60 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 207: Pump efficiency, horsepower and pumping-cost math (medium)
+### 382: Pump efficiency, horsepower and pumping-cost math (medium)
 
 A well has a static level of 118 ft and a pumping level of 175 ft. What is the drawdown in ft?
 
-- **A.** 293 ft
-- **B.** 57 ft
-- **C.** 118 ft
-- **D.** 175 ft
+- **A.** 175 ft
+- **B.** 118 ft
+- **C.** 57 ft
+- **D.** 293 ft
 
-**Answer: B. 57 ft**
+**Answer: C. 57 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 175-118 = 57 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 208: Pump efficiency, horsepower and pumping-cost math (hard)
+### 383: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A 10-inch well (10/12 ft) holds water 130 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 1,060 gal
-- **B.** 3,977 gal
-- **C.** 530 gal
+- **A.** 3,977 gal
+- **B.** 530 gal
+- **C.** 1,060 gal
 - **D.** 71 gal
 
-**Answer: C. 530 gal**
+**Answer: B. 530 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 130 × 7.48 = 530 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 209: Pump efficiency, horsepower and pumping-cost math (hard)
+### 384: Pump efficiency, horsepower and pumping-cost math (hard)
 
 A pump moves 750 gpm against 150 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?
 
-- **A.** 56.82 hp
-- **B.** 28.41 hp
-- **C.** 112,500.00 hp
+- **A.** 28.41 hp
+- **B.** 112,500.00 hp
+- **C.** 56.82 hp
 - **D.** 5.00 hp
 
-**Answer: B. 28.41 hp**
+**Answer: A. 28.41 hp**
 
 Water horsepower = flow times head divided by 3960. Substitute the stated values: 750 × 150 ÷ 3960 = 28.41 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 210: Water loss, production cost and planning math (hard)
+### 385: Water loss, production cost and planning math (hard)
 
 A system produces 5.0 MG and bills 4.4 MG. What is the water loss rate in percent?
 
-- **A.** 13.6 percent
-- **B.** 88.0 percent
+- **A.** 88.0 percent
+- **B.** 13.6 percent
 - **C.** 12.0 percent
 - **D.** 0.6 percent
 
@@ -2734,46 +5009,46 @@ A system produces 5.0 MG and bills 4.4 MG. What is the water loss rate in percen
 
 Loss rate = (produced minus billed) divided by produced times 100. Substitute the stated values: (5.0-4.4) ÷ 5.0 × 100 = 12.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 211: Water loss, production cost and planning math (hard)
+### 386: Water loss, production cost and planning math (hard)
 
 A system produces 8.0 MG and bills 6.8 MG. What is the water loss rate in percent?
 
-- **A.** 1.2 percent
-- **B.** 85.0 percent
-- **C.** 17.6 percent
-- **D.** 15.0 percent
+- **A.** 17.6 percent
+- **B.** 15.0 percent
+- **C.** 85.0 percent
+- **D.** 1.2 percent
 
-**Answer: D. 15.0 percent**
+**Answer: B. 15.0 percent**
 
 Loss rate = (produced minus billed) divided by produced times 100. Substitute the stated values: (8.0-6.8) ÷ 8.0 × 100 = 15.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 212: Water loss, production cost and planning math (hard)
+### 387: Water loss, production cost and planning math (hard)
 
 A system produces 9.0 MG and bills 7.9 MG. What is the water loss rate in percent?
 
 - **A.** 12.2 percent
-- **B.** 14.0 percent
-- **C.** 87.8 percent
-- **D.** 1.1 percent
+- **B.** 87.8 percent
+- **C.** 1.1 percent
+- **D.** 14.0 percent
 
 **Answer: A. 12.2 percent**
 
 Loss rate = (produced minus billed) divided by produced times 100. Substitute the stated values: (9.0-7.9) ÷ 9.0 × 100 = 12.2 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 213: Water loss, production cost and planning math (medium)
+### 388: Water loss, production cost and planning math (medium)
 
 A system produces 6.2 MG and bills 5.5 MG. What is the unaccounted-for volume in MG?
 
-- **A.** 0.70 MG
-- **B.** 6.20 MG
-- **C.** 5.50 MG
-- **D.** 11.70 MG
+- **A.** 6.20 MG
+- **B.** 5.50 MG
+- **C.** 11.70 MG
+- **D.** 0.70 MG
 
-**Answer: A. 0.70 MG**
+**Answer: D. 0.70 MG**
 
 Unaccounted volume = produced minus billed. Substitute the stated values: 6.2-5.5 = 0.70 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 214: Water loss, production cost and planning math (medium)
+### 389: Water loss, production cost and planning math (medium)
 
 A system produces 9.4 MG and bills 8.1 MG. What is the unaccounted-for volume in MG?
 
@@ -2786,470 +5061,1445 @@ A system produces 9.4 MG and bills 8.1 MG. What is the unaccounted-for volume in
 
 Unaccounted volume = produced minus billed. Substitute the stated values: 9.4-8.1 = 1.3 MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 215: Water loss, production cost and planning math (medium)
+### 390: Water loss, production cost and planning math (medium)
 
 It costs $4,800 to produce 3.0 MG. What is the unit production cost in dollars per MG?
 
-- **A.** 14,400.00 dollars/MG
-- **B.** 1,584.00 dollars/MG
-- **C.** 1,600.00 dollars/MG
-- **D.** 0.63 dollars/MG
+- **A.** 0.63 dollars/MG
+- **B.** 1,600.00 dollars/MG
+- **C.** 14,400.00 dollars/MG
+- **D.** 1,584.00 dollars/MG
 
-**Answer: C. 1,600.00 dollars/MG**
+**Answer: B. 1,600.00 dollars/MG**
 
 Unit cost = total cost divided by volume in MG. Substitute the stated values: 4800 ÷ 3.0 = 1,600.00 dollars/MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 216: Water loss, production cost and planning math (medium)
+### 391: Water loss, production cost and planning math (medium)
 
 A system produces 2.8 MG at $210 per MG. What is the production cost in dollars?
 
-- **A.** 1,176.00 dollars
-- **B.** 588.00 dollars
-- **C.** 212.80 dollars
-- **D.** 75.00 dollars
+- **A.** 588.00 dollars
+- **B.** 212.80 dollars
+- **C.** 75.00 dollars
+- **D.** 1,176.00 dollars
 
-**Answer: B. 588.00 dollars**
+**Answer: A. 588.00 dollars**
 
 Cost = volume in MG times unit cost. Substitute the stated values: 2.8 × 210 = 588.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 217: Water loss, production cost and planning math (medium)
+### 392: Water loss, production cost and planning math (medium)
 
 It costs $2,100 to produce 1,500 thousand gallons. What is the unit cost in dollars per thousand gallons?
 
 - **A.** 2.80 dollars/kgal
-- **B.** 3,150,000.00 dollars/kgal
+- **B.** 0.71 dollars/kgal
 - **C.** 1.40 dollars/kgal
-- **D.** 0.71 dollars/kgal
+- **D.** 3,150,000.00 dollars/kgal
 
 **Answer: C. 1.40 dollars/kgal**
 
 Unit cost = total cost divided by thousand-gallon units. Substitute the stated values: 2100 ÷ 1500 = 1.40 dollars/kgal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 218: Water loss, production cost and planning math (medium)
+### 393: Water loss, production cost and planning math (medium)
 
 A system produces 1,800 thousand gallons at $1.10 per thousand gallons. What is the production cost in dollars?
 
-- **A.** 1,980.00 dollars
-- **B.** 3,960.00 dollars
-- **C.** 1,636.36 dollars
-- **D.** 0.61 dollars
+- **A.** 0.61 dollars
+- **B.** 1,636.36 dollars
+- **C.** 3,960.00 dollars
+- **D.** 1,980.00 dollars
 
-**Answer: A. 1,980.00 dollars**
+**Answer: D. 1,980.00 dollars**
 
 Cost = thousand-gallon units times unit cost. Substitute the stated values: 1800 × 1.10 = 1,980.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 219: Water loss, production cost and planning math (medium)
+### 394: Water loss, production cost and planning math (medium)
 
 A projected population of 12,000 uses 165 gal per person per day. What is the projected demand in gpd?
 
-- **A.** 73 gpd
-- **B.** 1,980,000 gpd
-- **C.** 12,165 gpd
-- **D.** 198,000 gpd
+- **A.** 198,000 gpd
+- **B.** 73 gpd
+- **C.** 1,980,000 gpd
+- **D.** 12,165 gpd
 
-**Answer: B. 1,980,000 gpd**
+**Answer: C. 1,980,000 gpd**
 
 Demand = population times per-capita use. Substitute the stated values: 12000 × 165 = 1,980,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 220: Water loss, production cost and planning math (medium)
+### 395: Water loss, production cost and planning math (medium)
 
 A projected population of 25,000 uses 140 gal per person per day. What is the projected demand in gpd?
 
-- **A.** 25,140 gpd
+- **A.** 3,500,000 gpd
 - **B.** 179 gpd
-- **C.** 350,000 gpd
-- **D.** 3,500,000 gpd
+- **C.** 25,140 gpd
+- **D.** 350,000 gpd
 
-**Answer: D. 3,500,000 gpd**
+**Answer: A. 3,500,000 gpd**
 
 Demand = population times per-capita use. Substitute the stated values: 25000 × 140 = 3,500,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 221: Water loss, production cost and planning math (medium)
+### 396: Water loss, production cost and planning math (medium)
 
 A population of 18,000 grows 3% in a year. What is the projected population next year?
 
 - **A.** 540 people
-- **B.** 17,476 people
-- **C.** 18,540 people
+- **B.** 18,540 people
+- **C.** 17,476 people
 - **D.** 55,620 people
 
-**Answer: C. 18,540 people**
+**Answer: B. 18,540 people**
 
 Projected = present population times growth factor. Substitute the stated values: 18000 × 1.03 = 18,540 people. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 222: Water loss, production cost and planning math (hard)
+### 397: Water loss, production cost and planning math (hard)
 
 A projected population of 18,540 uses 150 gal per person per day. What is the projected demand in gpd?
 
-- **A.** 124 gpd
-- **B.** 18,690 gpd
-- **C.** 278,100 gpd
-- **D.** 2,781,000 gpd
+- **A.** 18,690 gpd
+- **B.** 124 gpd
+- **C.** 2,781,000 gpd
+- **D.** 278,100 gpd
 
-**Answer: D. 2,781,000 gpd**
+**Answer: C. 2,781,000 gpd**
 
 Demand = population times per-capita use. Substitute the stated values: 18540 × 150 = 2,781,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 223: Water loss, production cost and planning math (medium)
+### 398: Water loss, production cost and planning math (medium)
 
 A pump station draws 45 kW and runs 14 hours at $0.13 per kWh. What is the pumping cost in dollars?
 
-- **A.** 0.82 dollars
+- **A.** 585.00 dollars
 - **B.** 81.90 dollars
-- **C.** 585.00 dollars
-- **D.** 8.19 dollars
+- **C.** 8.19 dollars
+- **D.** 0.82 dollars
 
 **Answer: B. 81.90 dollars**
 
 Cost = power times hours times rate. Substitute the stated values: 45 × 14 × 0.13 = 81.90 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 224: Water loss, production cost and planning math (hard)
+### 399: Water loss, production cost and planning math (hard)
 
 A 20 kW pump runs all 8,760 hours of a year at $0.12 per kWh. What is the annual energy cost in dollars?
 
 - **A.** 21,024.00 dollars
 - **B.** 175,200.00 dollars
-- **C.** 2,102.40 dollars
-- **D.** 42,048.00 dollars
+- **C.** 42,048.00 dollars
+- **D.** 2,102.40 dollars
 
 **Answer: A. 21,024.00 dollars**
 
 Cost = power times hours times rate. Substitute the stated values: 20 × 8760 × 0.12 = 21,024.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 225: Water loss, production cost and planning math (hard)
+### 400: Water loss, production cost and planning math (hard)
 
 A system produces 7.5 MG and bills 6.0 MG. What is the water loss rate in percent?
 
-- **A.** 80.0 percent
-- **B.** 20.0 percent
+- **A.** 1.5 percent
+- **B.** 80.0 percent
 - **C.** 24.0 percent
-- **D.** 1.5 percent
+- **D.** 20.0 percent
 
-**Answer: B. 20.0 percent**
+**Answer: D. 20.0 percent**
 
 Loss rate = (produced minus billed) divided by produced times 100. Substitute the stated values: (7.5-6.0) ÷ 7.5 × 100 = 20.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 226: Water loss, production cost and planning math (medium)
+### 401: Water loss, production cost and planning math (medium)
 
 Labor is $420,000 of a $600,000 operating budget. What percent of the budget is labor?
 
 - **A.** 142.9 percent
-- **B.** 7.0 percent
+- **B.** 30.0 percent
 - **C.** 70.0 percent
-- **D.** 30.0 percent
+- **D.** 7.0 percent
 
 **Answer: C. 70.0 percent**
 
 Percent = labor divided by total budget times 100. Substitute the stated values: 420000 ÷ 600000 × 100 = 70.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 227: Water loss, production cost and planning math (medium)
+### 402: Water loss, production cost and planning math (medium)
 
 A system produces 36 MG in a month at $195 per MG. What is the monthly production cost in dollars?
 
-- **A.** 7,020.00 dollars
-- **B.** 231.00 dollars
+- **A.** 3,510.00 dollars
+- **B.** 7,020.00 dollars
 - **C.** 0.18 dollars
-- **D.** 3,510.00 dollars
+- **D.** 231.00 dollars
 
-**Answer: A. 7,020.00 dollars**
+**Answer: B. 7,020.00 dollars**
 
 Cost = volume in MG times unit cost. Substitute the stated values: 36 × 195 = 7,020.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 228: Water loss, production cost and planning math (medium)
+### 403: Water loss, production cost and planning math (medium)
 
 A system bills 88% of the 5.0 MG it produces. What volume in MG is billed?
 
-- **A.** 0.18 MG
-- **B.** 8.80 MG
-- **C.** 5.68 MG
+- **A.** 5.68 MG
+- **B.** 0.18 MG
+- **C.** 8.80 MG
 - **D.** 4.40 MG
 
 **Answer: D. 4.40 MG**
 
 Billed volume = produced times billed fraction. Substitute the stated values: 5.0 × 0.88 = 4.40 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 229: Water loss, production cost and planning math (hard)
+### 404: Water loss, production cost and planning math (hard)
 
 A system produces 15.0 MG and bills 12.6 MG. What is the water loss rate in percent?
 
-- **A.** 18.6 percent
-- **B.** 16.0 percent
-- **C.** 84.0 percent
-- **D.** 2.4 percent
+- **A.** 16.0 percent
+- **B.** 18.6 percent
+- **C.** 2.4 percent
+- **D.** 84.0 percent
 
-**Answer: B. 16.0 percent**
+**Answer: A. 16.0 percent**
 
 Loss rate = (produced minus billed) divided by produced times 100. Substitute the stated values: (15.0-12.6) ÷ 15.0 × 100 = 16.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 230: Water loss, production cost and planning math (medium)
+### 405: Water loss, production cost and planning math (medium)
 
 It costs $9,100 to produce 6.5 MG. What is the unit production cost in dollars per MG?
 
-- **A.** 59,150.00 dollars/MG
+- **A.** 1,400.00 dollars/MG
 - **B.** 0.71 dollars/MG
-- **C.** 1,400.00 dollars/MG
-- **D.** 1,386.00 dollars/MG
+- **C.** 1,386.00 dollars/MG
+- **D.** 59,150.00 dollars/MG
 
-**Answer: C. 1,400.00 dollars/MG**
+**Answer: A. 1,400.00 dollars/MG**
 
 Unit cost = total cost divided by volume in MG. Substitute the stated values: 9100 ÷ 6.5 = 1,400.00 dollars/MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 231: Water loss, production cost and planning math (medium)
+### 406: Water loss, production cost and planning math (medium)
 
 An average daily demand of 2.0 MGD has a peak factor of 1.8. What is the peak-day demand in MGD?
 
-- **A.** 3.60 MGD
-- **B.** 7.20 MGD
-- **C.** 3.80 MGD
-- **D.** 1.11 MGD
+- **A.** 3.80 MGD
+- **B.** 1.11 MGD
+- **C.** 3.60 MGD
+- **D.** 7.20 MGD
 
-**Answer: A. 3.60 MGD**
+**Answer: C. 3.60 MGD**
 
 Peak demand = average demand times peak factor. Substitute the stated values: 2.0 × 1.8 = 3.60 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 232: Water loss and pipe volume math (medium)
+### 407: Water loss and pipe volume math (medium)
 
 A 12-inch main (1.0 ft) is 2,200 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?
 
 - **A.** 25,836 gal
-- **B.** 1,727 gal
-- **C.** 6,459 gal
+- **B.** 6,459 gal
+- **C.** 1,727 gal
 - **D.** 12,918 gal
 
 **Answer: D. 12,918 gal**
 
 Volume = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 1 × 1 × 2200 × 7.48 = 12,918 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 233: Water loss and pipe volume math (medium)
+### 408: Water loss and pipe volume math (medium)
 
 A system loses an estimated 36,000 gpd across 12 miles of main. What is the loss per mile in gpd?
 
-- **A.** 3,000 gpd/mile
-- **B.** 300 gpd/mile
-- **C.** 2,988 gpd/mile
-- **D.** 432,000 gpd/mile
+- **A.** 2,988 gpd/mile
+- **B.** 3,000 gpd/mile
+- **C.** 432,000 gpd/mile
+- **D.** 300 gpd/mile
 
-**Answer: A. 3,000 gpd/mile**
+**Answer: B. 3,000 gpd/mile**
 
 Loss per mile = total loss divided by miles. Substitute the stated values: 36000 ÷ 12 = 3,000 gpd/mile. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 234: Water loss and pipe volume math (medium)
+### 409: Water loss and pipe volume math (medium)
 
 An 8-inch main (8/12 ft) is 2,500 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 4,349 gal
+- **A.** 6,524 gal
 - **B.** 13,049 gal
-- **C.** 872 gal
-- **D.** 6,524 gal
+- **C.** 4,349 gal
+- **D.** 872 gal
 
-**Answer: D. 6,524 gal**
+**Answer: A. 6,524 gal**
 
 Volume = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 2500 × 7.48 = 6,524 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 235: Water loss and pipe volume math (medium)
+### 410: Water loss and pipe volume math (medium)
 
 A leak runs at 15 gpm. How many gallons are lost per day?
 
-- **A.** 10,800 gpd
-- **B.** 21,600 gpd
-- **C.** 21,615 gpd
-- **D.** 900 gpd
+- **A.** 900 gpd
+- **B.** 10,800 gpd
+- **C.** 21,600 gpd
+- **D.** 21,615 gpd
 
-**Answer: B. 21,600 gpd**
+**Answer: C. 21,600 gpd**
 
 Gallons per day = flow times 1440 minutes. Substitute the stated values: 15 × 1440 = 21,600 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 236: Specific capacity, drawdown, volume and velocity math (hard)
+### 411: Specific capacity, drawdown, volume and velocity math (hard)
 
 A well yields 600 gpm at 60 ft of drawdown. What is the specific capacity in gpm per foot?
 
-- **A.** 36,000.0 gpm/ft
-- **B.** 5.0 gpm/ft
-- **C.** 10.0 gpm/ft
+- **A.** 5.0 gpm/ft
+- **B.** 10.0 gpm/ft
+- **C.** 36,000.0 gpm/ft
 - **D.** 0.1 gpm/ft
 
-**Answer: C. 10.0 gpm/ft**
+**Answer: B. 10.0 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 600 ÷ 60 = 10.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 237: Specific capacity, drawdown, volume and velocity math (hard)
+### 412: Specific capacity, drawdown, volume and velocity math (hard)
 
 A well yields 450 gpm at 50 ft of drawdown. What is the specific capacity in gpm per foot?
 
-- **A.** 9.00 gpm/ft
-- **B.** 22,500.00 gpm/ft
+- **A.** 22,500.00 gpm/ft
+- **B.** 4.50 gpm/ft
 - **C.** 0.11 gpm/ft
-- **D.** 4.50 gpm/ft
+- **D.** 9.00 gpm/ft
 
-**Answer: A. 9.00 gpm/ft**
+**Answer: D. 9.00 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 450 ÷ 50 = 9.00 gpm/ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 238: Specific capacity, drawdown, volume and velocity math (medium)
+### 413: Specific capacity, drawdown, volume and velocity math (medium)
 
 A well has a static level of 128 ft and a pumping level of 190 ft. What is the drawdown in ft?
 
-- **A.** 318 ft
-- **B.** 190 ft
-- **C.** 62 ft
-- **D.** 128 ft
+- **A.** 190 ft
+- **B.** 62 ft
+- **C.** 128 ft
+- **D.** 318 ft
 
-**Answer: C. 62 ft**
+**Answer: B. 62 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 190-128 = 62 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 239: Specific capacity, drawdown, volume and velocity math (medium)
+### 414: Specific capacity, drawdown, volume and velocity math (medium)
 
 A well has a static level of 166 ft and a pumping level of 240 ft. What is the drawdown in ft?
 
-- **A.** 240 ft
-- **B.** 166 ft
-- **C.** 406 ft
-- **D.** 74 ft
+- **A.** 406 ft
+- **B.** 240 ft
+- **C.** 74 ft
+- **D.** 166 ft
 
-**Answer: D. 74 ft**
+**Answer: C. 74 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 240-166 = 74 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 240: Specific capacity, drawdown, volume and velocity math (hard)
+### 415: Specific capacity, drawdown, volume and velocity math (hard)
 
 An 8-inch well (8/12 ft) holds water 85 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 444 gal
-- **B.** 222 gal
+- **A.** 222 gal
+- **B.** 444 gal
 - **C.** 30 gal
 - **D.** 1,664 gal
 
-**Answer: B. 222 gal**
+**Answer: A. 222 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 85 × 7.48 = 222 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 241: Specific capacity, drawdown, volume and velocity math (hard)
+### 416: Specific capacity, drawdown, volume and velocity math (hard)
 
 A 10-inch well (10/12 ft) holds water 115 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
 
-- **A.** 938 gal
-- **B.** 469 gal
-- **C.** 63 gal
-- **D.** 3,517 gal
+- **A.** 3,517 gal
+- **B.** 63 gal
+- **C.** 938 gal
+- **D.** 469 gal
 
-**Answer: B. 469 gal**
+**Answer: D. 469 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 115 × 7.48 = 469 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 242: Specific capacity, drawdown, volume and velocity math (hard)
+### 417: Specific capacity, drawdown, volume and velocity math (hard)
 
 A 6-inch main (0.5 ft) is flushed at 700 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?
 
-- **A.** 0.09 ft/s
-- **B.** 1.56 ft/s
+- **A.** 1.56 ft/s
+- **B.** 31.79 ft/s
 - **C.** 7.95 ft/s
-- **D.** 31.79 ft/s
+- **D.** 0.09 ft/s
 
 **Answer: C. 7.95 ft/s**
 
 Velocity = flow in cfs divided by pipe area. Substitute the stated values: 700 ÷ 448.8 ÷ (0.785 × 0.5 × 0.5) = 7.95 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 243: Specific capacity, drawdown, volume and velocity math (hard)
+### 418: Specific capacity, drawdown, volume and velocity math (hard)
 
 An 8-inch main (8/12 ft) is flushed at 1,000 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?
 
-- **A.** 0.06 ft/s
+- **A.** 6.39 ft/s
 - **B.** 15.96 ft/s
-- **C.** 2.23 ft/s
-- **D.** 6.39 ft/s
+- **C.** 0.06 ft/s
+- **D.** 2.23 ft/s
 
-**Answer: D. 6.39 ft/s**
+**Answer: A. 6.39 ft/s**
 
 Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1000 ÷ 448.8 ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12)) = 6.39 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 244: Specific capacity, drawdown, volume and velocity math (hard)
+### 419: Specific capacity, drawdown, volume and velocity math (hard)
 
 A gauge reads 32 psi at a well. Use 0.433 psi per foot of water. What depth of water in ft is above the gauge?
 
-- **A.** 73.9 ft
-- **B.** 147.8 ft
-- **C.** 13.9 ft
-- **D.** 64.0 ft
+- **A.** 13.9 ft
+- **B.** 64.0 ft
+- **C.** 147.8 ft
+- **D.** 73.9 ft
 
-**Answer: A. 73.9 ft**
+**Answer: D. 73.9 ft**
 
 Depth = psi divided by 0.433. Substitute the stated values: 32 ÷ 0.433 = 73.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 245: Specific capacity, drawdown, volume and velocity math (medium)
+### 420: Specific capacity, drawdown, volume and velocity math (medium)
 
 A gauge reads 28 psi at a point. Use 1 psi = 2.31 ft. What is the equivalent depth of water in ft?
 
-- **A.** 64.7 ft
-- **B.** 60.6 ft
-- **C.** 12.1 ft
-- **D.** 129.4 ft
+- **A.** 12.1 ft
+- **B.** 64.7 ft
+- **C.** 129.4 ft
+- **D.** 60.6 ft
 
-**Answer: A. 64.7 ft**
+**Answer: B. 64.7 ft**
 
 Depth = psi times 2.31. Substitute the stated values: 28 × 2.31 = 64.7 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 246: Specific capacity, drawdown, volume and velocity math (medium)
+### 421: Specific capacity, drawdown, volume and velocity math (medium)
 
 A column of water 140 ft deep sits above a gauge. Use 0.433 psi per foot. What pressure in psi does it produce?
 
-- **A.** 139.6 psi
-- **B.** 60.6 psi
-- **C.** 323.3 psi
-- **D.** 30.3 psi
+- **A.** 30.3 psi
+- **B.** 323.3 psi
+- **C.** 139.6 psi
+- **D.** 60.6 psi
 
-**Answer: B. 60.6 psi**
+**Answer: D. 60.6 psi**
 
 Psi = depth times 0.433. Substitute the stated values: 140 × 0.433 = 60.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 247: Specific capacity, drawdown, volume and velocity math (medium)
+### 422: Specific capacity, drawdown, volume and velocity math (medium)
 
 A tape touches the bottom of a well at 320 ft. The reference point is 3.5 ft above the ground. What is the well depth below ground in ft?
 
-- **A.** 1,120.0 ft
-- **B.** 112.0 ft
-- **C.** 323.5 ft
-- **D.** 316.5 ft
+- **A.** 323.5 ft
+- **B.** 316.5 ft
+- **C.** 1,120.0 ft
+- **D.** 112.0 ft
 
-**Answer: D. 316.5 ft**
+**Answer: B. 316.5 ft**
 
 Depth below ground = tape reading minus reference height. Substitute the stated values: 320-3.5 = 316.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 248: Specific capacity, drawdown, volume and velocity math (medium)
+### 423: Specific capacity, drawdown, volume and velocity math (medium)
 
 A well has a static level of 104 ft and a pumping level of 150 ft. What is the drawdown in ft?
 
-- **A.** 104 ft
+- **A.** 46 ft
 - **B.** 254 ft
-- **C.** 46 ft
+- **C.** 104 ft
 - **D.** 150 ft
 
-**Answer: C. 46 ft**
+**Answer: A. 46 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 150-104 = 46 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 249: Specific capacity, drawdown, volume and velocity math (hard)
+### 424: Specific capacity, drawdown, volume and velocity math (hard)
 
 A well yields 840 gpm at 70 ft of drawdown. What is the specific capacity in gpm per foot?
 
-- **A.** 12.0 gpm/ft
-- **B.** 0.1 gpm/ft
-- **C.** 6.0 gpm/ft
-- **D.** 58,800.0 gpm/ft
+- **A.** 6.0 gpm/ft
+- **B.** 58,800.0 gpm/ft
+- **C.** 12.0 gpm/ft
+- **D.** 0.1 gpm/ft
 
-**Answer: A. 12.0 gpm/ft**
+**Answer: C. 12.0 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 840 ÷ 70 = 12.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 250: Specific capacity, drawdown, volume and velocity math (hard)
+### 425: Specific capacity, drawdown, volume and velocity math (hard)
 
 A 10-inch main (10/12 ft) is flushed at 1,400 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?
 
-- **A.** 14.31 ft/s
+- **A.** 3.12 ft/s
 - **B.** 0.06 ft/s
 - **C.** 5.72 ft/s
-- **D.** 3.12 ft/s
+- **D.** 14.31 ft/s
 
 **Answer: C. 5.72 ft/s**
 
 Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1400 ÷ 448.8 ÷ (0.785 × (10 ÷ 12) × (10 ÷ 12)) = 5.72 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Additional dosage, CT and volume math (medium)
+
+A chlorine dose of 2.6 mg/L is fed and the residual is 0.6 mg/L. What is the chlorine demand in mg/L?
+
+- **A.** 3.2 mg/L
+- **B.** 2.0 mg/L
+- **C.** 1.3 mg/L
+- **D.** 0.3 mg/L
+
+**Answer: B. 2.0 mg/L**
+
+Demand = dose minus residual. Substitute the stated values: 2.6-0.6 = 2.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 427: Additional dosage, CT and volume math (hard)
+
+A clearwell holds a 1.5 mg/L residual for 60 minutes of contact. What CT is achieved?
+
+- **A.** 90 mg/L-min
+- **B.** 900 mg/L-min
+- **C.** 40 mg/L-min
+- **D.** 61 mg/L-min
+
+**Answer: A. 90 mg/L-min**
+
+CT = residual times contact time. Substitute the stated values: 1.5 × 60 = 90 mg/L-min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Additional dosage, CT and volume math (hard)
+
+A reservoir holds a 0.6 mg/L residual for 120 minutes of contact. What CT is achieved?
+
+- **A.** 120 mg/L-min
+- **B.** 200 mg/L-min
+- **C.** 6 mg/L-min
+- **D.** 72 mg/L-min
+
+**Answer: D. 72 mg/L-min**
+
+CT = residual times contact time. Substitute the stated values: 0.6 × 120 = 72 mg/L-min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Additional dosage, CT and volume math (medium)
+
+How many lb of chlorine dose 0.9 MG of water at 18 mg/L? Use 8.34 lb/gal.
+
+- **A.** 135.11 lb
+- **B.** 162.13 lb
+- **C.** 20.00 lb
+- **D.** 16.21 lb
+
+**Answer: A. 135.11 lb**
+
+Pounds = concentration times volume in MG times 8.34. Substitute the stated values: 18 × 0.9 × 8.34 = 135.11 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Additional dosage, CT and volume math (hard)
+
+A 0.45 MG tank is disinfected at 11 mg/L using calcium hypochlorite that is 65% available chlorine. Use 8.34 lb/gal. How many lb are needed?
+
+- **A.** 97.71 lb
+- **B.** 41.28 lb
+- **C.** 63.51 lb
+- **D.** 26.83 lb
+
+**Answer: C. 63.51 lb**
+
+Pounds of product = (dose times MG times 8.34) divided by strength as a decimal. Substitute the stated values: 11 × 0.45 × 8.34 ÷ 0.65 = 63.51 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 431: Additional dosage, CT and volume math (medium)
+
+A cylindrical reservoir is 42 ft in diameter and holds water 19 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
+
+- **A.** 557,235 gal
+- **B.** 196,799 gal
+- **C.** 49,200 gal
+- **D.** 5,261 gal
+
+**Answer: B. 196,799 gal**
+
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 42 × 42 × 19 × 7.48 = 196,799 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 432: Additional dosage, CT and volume math (medium)
+
+A system targets a 4 to 1 chlorine-to-ammonia ratio and feeds 4.8 mg/L of chlorine. How much ammonia-nitrogen in mg/L is needed?
+
+- **A.** 19.20 mg/L
+- **B.** 0.60 mg/L
+- **C.** 0.83 mg/L
+- **D.** 1.20 mg/L
+
+**Answer: D. 1.20 mg/L**
+
+Ammonia = chlorine divided by the ratio. Substitute the stated values: 4.8 ÷ 4 = 1.20 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Additional dosage, CT and volume math (medium)
+
+A crew adds 10 lb of chlorine to 0.22 MG of water. Use 8.34 lb/gal. What is the dose in mg/L?
+
+- **A.** 54.50 mg/L
+- **B.** 5.45 mg/L
+- **C.** 12.00 mg/L
+- **D.** 1.83 mg/L
+
+**Answer: B. 5.45 mg/L**
+
+Dose = pounds divided by (volume in MG times 8.34). Substitute the stated values: 10 ÷ (0.22 × 8.34) = 5.45 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Additional hydraulic gradient, head, velocity and force math (hard)
+
+A main loses 18 ft of head over a 3,000 ft run. What is the hydraulic gradient in ft per 1000 ft?
+
+- **A.** 6.0 ft per 1000 ft
+- **B.** 54.0 ft per 1000 ft
+- **C.** 166.7 ft per 1000 ft
+- **D.** 0.6 ft per 1000 ft
+
+**Answer: A. 6.0 ft per 1000 ft**
+
+Gradient = head loss divided by length, expressed per 1000 ft. Substitute the stated values: 18 ÷ 3000 × 1000 = 6.0 ft per 1000 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Additional hydraulic gradient, head, velocity and force math (hard)
+
+The hydraulic grade line falls from elevation 540 ft to 528 ft over 4,000 ft. What is the gradient in ft per 1000 ft?
+
+- **A.** 0.3 ft per 1000 ft
+- **B.** 12.0 ft per 1000 ft
+- **C.** 3.0 ft per 1000 ft
+- **D.** 333.3 ft per 1000 ft
+
+**Answer: C. 3.0 ft per 1000 ft**
+
+Gradient = head loss divided by length, expressed per 1000 ft. Substitute the stated values: (540-528) ÷ 4000 × 1000 = 3.0 ft per 1000 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Additional hydraulic gradient, head, velocity and force math (medium)
+
+A gauge on a main reads 62 psi. Use 1 psi = 2.31 ft of head. How many feet of head does this equal?
+
+- **A.** 329.0 ft
+- **B.** 26.8 ft
+- **C.** 64.3 ft
+- **D.** 143.2 ft
+
+**Answer: D. 143.2 ft**
+
+Feet of head = psi times 2.31. Substitute the stated values: 62 × 2.31 = 143.2 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Additional hydraulic gradient, head, velocity and force math (medium)
+
+A pressure head of 195 ft is measured in the system. Use 1 psi = 2.31 ft. What is the pressure in psi?
+
+- **A.** 192.69 psi
+- **B.** 84.42 psi
+- **C.** 97.50 psi
+- **D.** 450.45 psi
+
+**Answer: B. 84.42 psi**
+
+Psi = feet of head divided by 2.31. Substitute the stated values: 195 ÷ 2.31 = 84.42 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Additional hydraulic gradient, head, velocity and force math (hard)
+
+A tank surface is at elevation 1680 ft and a hydrant is at 1500 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?
+
+- **A.** 415.68 psi
+- **B.** 180.00 psi
+- **C.** 77.94 psi
+- **D.** 54.00 psi
+
+**Answer: C. 77.94 psi**
+
+Psi = (tank elevation minus hydrant elevation) times 0.433. Substitute the stated values: (1680-1500) × 0.433 = 77.94 psi. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Additional hydraulic gradient, head, velocity and force math (hard)
+
+A 16-inch valve holds back 55 psi. Use force = pressure x 0.785 x D squared with D in inches. What is the total force on the valve face in lb?
+
+- **A.** 11,052.8 lb
+- **B.** 690.3 lb
+- **C.** 14,080.0 lb
+- **D.** 1,105.3 lb
+
+**Answer: A. 11,052.8 lb**
+
+Force = pressure times 0.785 times diameter squared. Substitute the stated values: 55 × 0.785 × 16 × 16 = 11,052.8 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Additional hydraulic gradient, head, velocity and force math (hard)
+
+Water flows at 1,600 gpm through a 12-inch main (1.0 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?
+
+- **A.** 0.63 ft/s
+- **B.** 2.27 ft/s
+- **C.** 3.56 ft/s
+- **D.** 4.54 ft/s
+
+**Answer: D. 4.54 ft/s**
+
+Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1600 ÷ 448.8 ÷ (0.785 × 1 × 1) = 4.54 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Additional hydraulic gradient, head, velocity and force math (hard)
+
+Water flows at 900 gpm through a 10-inch main (10/12 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?
+
+- **A.** 0.07 ft/s
+- **B.** 16.52 ft/s
+- **C.** 2.01 ft/s
+- **D.** 3.68 ft/s
+
+**Answer: D. 3.68 ft/s**
+
+Velocity = flow in cfs divided by pipe area. Substitute the stated values: 900 ÷ 448.8 ÷ (0.785 × (10 ÷ 12) × (10 ÷ 12)) = 3.68 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Additional hydraulic gradient, head, velocity and force math (medium)
+
+What flow in gpm gives 5 ft/s in a 12-inch main (1.0 ft)? Use area = 0.785 x D squared and 448.8 gpm per cfs.
+
+- **A.** 1,761.5 gpm
+- **B.** 587.2 gpm
+- **C.** 3.9 gpm
+- **D.** 5,284.6 gpm
+
+**Answer: A. 1,761.5 gpm**
+
+Flow = area times velocity times 448.8. Substitute the stated values: 0.785 × 1 × 1 × 5 × 448.8 = 1,761.5 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Additional hydraulic gradient, head, velocity and force math (medium)
+
+A storage tank delivers 300,000 gal over 75 minutes. What is the average flow in gpm?
+
+- **A.** 22,500 gpm
+- **B.** 4,250 gpm
+- **C.** 4,000 gpm
+- **D.** 3,750 gpm
+
+**Answer: C. 4,000 gpm**
+
+Flow = volume divided by time. Substitute the stated values: 300000 ÷ 75 = 4,000 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump moves 700 gpm against 140 ft of head. Use 3960. What is the water horsepower?
+
+- **A.** 19.80 hp
+- **B.** 24.75 hp
+- **C.** 0.08 hp
+- **D.** 32.32 hp
+
+**Answer: B. 24.75 hp**
+
+Water horsepower = flow times head divided by 3960. Substitute the stated values: 700 × 140 ÷ 3960 = 24.75 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump moves 700 gpm against 140 ft of head at 78% efficiency. Use 3960. What is the brake horsepower?
+
+- **A.** 24.75 hp
+- **B.** 19.31 hp
+- **C.** 31.73 hp
+- **D.** 43.75 hp
+
+**Answer: C. 31.73 hp**
+
+Brake horsepower = (flow times head divided by 3960) divided by efficiency as a decimal. Substitute the stated values: (700 × 140 ÷ 3960) ÷ 0.78 = 31.73 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump develops 24.75 water horsepower while drawing 31.73 brake horsepower. What is its efficiency in percent?
+
+- **A.** 7.8 %
+- **B.** 128.2 %
+- **C.** 56.5 %
+- **D.** 78.0 %
+
+**Answer: D. 78.0 %**
+
+Efficiency percent = water horsepower divided by brake horsepower times 100. Substitute the stated values: 24.75 ÷ 31.73 × 100 = 78.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump draws 30 brake horsepower and runs 10 hours. Use 0.746 kW per hp. How many kWh does it use?
+
+- **A.** 22.4 kWh
+- **B.** 223.8 kWh
+- **C.** 402.2 kWh
+- **D.** 300.0 kWh
+
+**Answer: B. 223.8 kWh**
+
+Energy = horsepower times 0.746 times hours. Substitute the stated values: 30 × 0.746 × 10 = 223.8 kWh. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 448: Additional horsepower, efficiency and pumping-cost math (medium)
+
+A pump uses 224 kWh of energy at a power cost of 0.14 dollars per kWh. What is the energy cost?
+
+- **A.** 31.36 dollars
+- **B.** 22.40 dollars
+- **C.** 3.14 dollars
+- **D.** 1,600.00 dollars
+
+**Answer: A. 31.36 dollars**
+
+Cost = kWh times cost per kWh. Substitute the stated values: 224 × 0.14 = 31.36 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 449: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A well yields 400 gpm with 32 ft of drawdown. What is the specific capacity in gpm per ft?
+
+- **A.** 12,800.0 gpm/ft
+- **B.** 11.3 gpm/ft
+- **C.** 12.5 gpm/ft
+- **D.** 0.1 gpm/ft
+
+**Answer: C. 12.5 gpm/ft**
+
+Specific capacity = well yield divided by drawdown. Substitute the stated values: 400 ÷ 32 = 12.5 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 450: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A well yields 525 gpm with 42 ft of drawdown. What is the specific capacity in gpm per ft?
+
+- **A.** 12.50 gpm/ft
+- **B.** 0.08 gpm/ft
+- **C.** 11.25 gpm/ft
+- **D.** 22,050.00 gpm/ft
+
+**Answer: A. 12.50 gpm/ft**
+
+Specific capacity = well yield divided by drawdown. Substitute the stated values: 525 ÷ 42 = 12.50 gpm/ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Additional horsepower, efficiency and pumping-cost math (medium)
+
+The static level in a well is 130 ft and the pumping level is 178 ft. What is the drawdown in ft?
+
+- **A.** 308 ft
+- **B.** 48 ft
+- **C.** 178 ft
+- **D.** 130 ft
+
+**Answer: B. 48 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 178-130 = 48 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Additional horsepower, efficiency and pumping-cost math (medium)
+
+A 12-inch well (1.0 ft) holds water 110 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
+
+- **A.** 52 gal
+- **B.** 862 gal
+- **C.** 6,459 gal
+- **D.** 646 gal
+
+**Answer: D. 646 gal**
+
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 1 × 1 × 110 × 7.48 = 646 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Additional horsepower, efficiency and pumping-cost math (medium)
+
+A meter registers 3,000 cubic feet of use. Use 7.48 gal per cubic foot. How many gallons is that?
+
+- **A.** 401 gal
+- **B.** 22,440 gal
+- **C.** 22,500 gal
+- **D.** 44,880 gal
+
+**Answer: B. 22,440 gal**
+
+Gallons = cubic feet times 7.48. Substitute the stated values: 3000 × 7.48 = 22,440 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump moves 850 gpm against 95 ft of head at 72% efficiency. Use 3960. What is the brake horsepower?
+
+- **A.** 39.33 hp
+- **B.** 14.68 hp
+- **C.** 20.39 hp
+- **D.** 28.32 hp
+
+**Answer: D. 28.32 hp**
+
+Brake horsepower = (flow times head divided by 3960) divided by efficiency as a decimal. Substitute the stated values: (850 × 95 ÷ 3960) ÷ 0.72 = 28.32 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump moves 950 gpm against 80 ft of head. Use 3960. What is the water horsepower?
+
+- **A.** 15.35 hp
+- **B.** 0.08 hp
+- **C.** 19.19 hp
+- **D.** 25.07 hp
+
+**Answer: C. 19.19 hp**
+
+Water horsepower = flow times head divided by 3960. Substitute the stated values: 950 × 80 ÷ 3960 = 19.19 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump develops 20 water horsepower while drawing 27 brake horsepower. What is its efficiency in percent?
+
+- **A.** 74.1 %
+- **B.** 46.0 %
+- **C.** 135.0 %
+- **D.** 7.4 %
+
+**Answer: A. 74.1 %**
+
+Efficiency percent = water horsepower divided by brake horsepower times 100. Substitute the stated values: 20 ÷ 27 × 100 = 74.1 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A pump draws 25 brake horsepower and runs 16 hours. Use 0.746 kW per hp. How many kWh does it use?
+
+- **A.** 18.7 kWh
+- **B.** 298.4 kWh
+- **C.** 536.3 kWh
+- **D.** 400.0 kWh
+
+**Answer: B. 298.4 kWh**
+
+Energy = horsepower times 0.746 times hours. Substitute the stated values: 25 × 0.746 × 16 = 298.4 kWh. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 458: Additional horsepower, efficiency and pumping-cost math (hard)
+
+A well yields 700 gpm with 50 ft of drawdown. What is the specific capacity in gpm per ft?
+
+- **A.** 0.1 gpm/ft
+- **B.** 12.6 gpm/ft
+- **C.** 35,000.0 gpm/ft
+- **D.** 14.0 gpm/ft
+
+**Answer: D. 14.0 gpm/ft**
+
+Specific capacity = well yield divided by drawdown. Substitute the stated values: 700 ÷ 50 = 14.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 459: Additional horsepower, efficiency and pumping-cost math (medium)
+
+The static level in a well is 90 ft and the pumping level is 141 ft. What is the drawdown in ft?
+
+- **A.** 51 ft
+- **B.** 231 ft
+- **C.** 141 ft
+- **D.** 90 ft
+
+**Answer: A. 51 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 141-90 = 51 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 460: Water loss, production cost, future-needs and planning math (hard)
+
+A system produces 6.0 MG and bills 5.4 MG. What is the water loss rate in percent?
+
+- **A.** 90.0 %
+- **B.** 11.1 %
+- **C.** 10.0 %
+- **D.** 0.6 %
+
+**Answer: C. 10.0 %**
+
+Loss percent = (produced minus billed) divided by produced times 100. Substitute the stated values: (6.0-5.4) ÷ 6.0 × 100 = 10.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 461: Water loss, production cost, future-needs and planning math (hard)
+
+A system produces 8.2 MG and bills 7.1 MG. What is the water loss rate in percent?
+
+- **A.** 15.49 %
+- **B.** 1.10 %
+- **C.** 86.59 %
+- **D.** 13.41 %
+
+**Answer: D. 13.41 %**
+
+Loss percent = (produced minus billed) divided by produced times 100. Substitute the stated values: (8.2-7.1) ÷ 8.2 × 100 = 13.41 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 462: Water loss, production cost, future-needs and planning math (medium)
+
+A system produces 6.0 MG and bills 5.4 MG. What is the non-revenue water volume in MG?
+
+- **A.** 0.6 MG
+- **B.** 0.1 MG
+- **C.** 11.4 MG
+- **D.** 5.4 MG
+
+**Answer: A. 0.6 MG**
+
+Non-revenue water = produced minus billed. Substitute the stated values: 6.0-5.4 = 0.6 MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 463: Water loss, production cost, future-needs and planning math (medium)
+
+A plant produces 2.2 MG at a production cost of 105 dollars per MG. What is the daily production cost?
+
+- **A.** 242.00 dollars
+- **B.** 47.73 dollars
+- **C.** 231.00 dollars
+- **D.** 210.00 dollars
+
+**Answer: C. 231.00 dollars**
+
+Cost = volume in MG times cost per MG. Substitute the stated values: 2.2 × 105 = 231.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 464: Water loss, production cost, future-needs and planning math (hard)
+
+A plant spends 5,600 dollars to produce 7,000 thousand gallons. What is the unit cost in dollars per thousand gallons?
+
+- **A.** 8.00 dollars/kgal
+- **B.** 0.80 dollars/kgal
+- **C.** 0.08 dollars/kgal
+- **D.** 1.25 dollars/kgal
+
+**Answer: B. 0.80 dollars/kgal**
+
+Unit cost = total cost divided by thousands of gallons. Substitute the stated values: 5600 ÷ 7000 = 0.80 dollars/kgal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 465: Water loss, production cost, future-needs and planning math (medium)
+
+A service area of 24,000 people uses 160 gallons per person per day. What is the total demand in gpd?
+
+- **A.** 3,840,000 gpd
+- **B.** 2,400,000 gpd
+- **C.** 3,840 gpd
+- **D.** 150 gpd
+
+**Answer: A. 3,840,000 gpd**
+
+Demand = population times per-capita use. Substitute the stated values: 24000 × 160 = 3,840,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 466: Water loss, production cost, future-needs and planning math (medium)
+
+A system plans for 30,000 people at 150 gallons per person per day. What is the projected demand in gpd?
+
+- **A.** 200 gpd
+- **B.** 3,000,000 gpd
+- **C.** 4,500,000 gpd
+- **D.** 4,500 gpd
+
+**Answer: C. 4,500,000 gpd**
+
+Demand = population times per-capita use. Substitute the stated values: 30000 × 150 = 4,500,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Water loss, production cost, future-needs and planning math (medium)
+
+A service area grows from 20,000 to 23,000 people. What is the percent growth?
+
+- **A.** 13.0 %
+- **B.** 15.0 %
+- **C.** 0.2 %
+- **D.** 3,000.0 %
+
+**Answer: B. 15.0 %**
+
+Percent growth = (new minus old) divided by old times 100. Substitute the stated values: (23000-20000) ÷ 20000 × 100 = 15.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Water loss, production cost, future-needs and planning math (medium)
+
+Four quarterly by-product results are 55, 61, 58 and 66 ug/L. What is the running annual average in ug/L?
+
+- **A.** 55.0 ug/L
+- **B.** 66.0 ug/L
+- **C.** 240.0 ug/L
+- **D.** 60.0 ug/L
+
+**Answer: D. 60.0 ug/L**
+
+Average = sum of the four quarters divided by 4. Substitute the stated values: (55+61+58+66) ÷ 4 = 60.0 ug/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Water loss, production cost, future-needs and planning math (medium)
+
+A system collects 50 samples and 5 are positive. What percent of the samples are positive?
+
+- **A.** 9.0 %
+- **B.** 10.0 %
+- **C.** 0.1 %
+- **D.** 45.0 %
+
+**Answer: B. 10.0 %**
+
+Percent = positives divided by total times 100. Substitute the stated values: 5 ÷ 50 × 100 = 10.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Water loss, production cost, future-needs and planning math (hard)
+
+A system produces 4.5 MG and bills 3.9 MG. What is the water loss rate in percent?
+
+- **A.** 15.38 %
+- **B.** 0.60 %
+- **C.** 86.67 %
+- **D.** 13.33 %
+
+**Answer: D. 13.33 %**
+
+Loss percent = (produced minus billed) divided by produced times 100. Substitute the stated values: (4.5-3.9) ÷ 4.5 × 100 = 13.33 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Water loss, production cost, future-needs and planning math (medium)
+
+A plant produces 3.1 MG at a production cost of 90 dollars per MG. What is the daily production cost?
+
+- **A.** 279.00 dollars
+- **B.** 270.00 dollars
+- **C.** 310.00 dollars
+- **D.** 90.00 dollars
+
+**Answer: A. 279.00 dollars**
+
+Cost = volume in MG times cost per MG. Substitute the stated values: 3.1 × 90 = 279.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Water loss, production cost, future-needs and planning math (hard)
+
+A plant spends 9,000 dollars to produce 10,000 thousand gallons. What is the unit cost in dollars per thousand gallons?
+
+- **A.** 9.00 dollars/kgal
+- **B.** 0.09 dollars/kgal
+- **C.** 0.90 dollars/kgal
+- **D.** 1.11 dollars/kgal
+
+**Answer: C. 0.90 dollars/kgal**
+
+Unit cost = total cost divided by thousands of gallons. Substitute the stated values: 9000 ÷ 10000 = 0.90 dollars/kgal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Water loss, production cost, future-needs and planning math (medium)
+
+A service area of 18,000 people uses 175 gallons per person per day. What is the total demand in gpd?
+
+- **A.** 3,150 gpd
+- **B.** 3,150,000 gpd
+- **C.** 2,250,000 gpd
+- **D.** 103 gpd
+
+**Answer: B. 3,150,000 gpd**
+
+Demand = population times per-capita use. Substitute the stated values: 18000 × 175 = 3,150,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Water loss, production cost, future-needs and planning math (medium)
+
+A service area grows from 25,000 to 28,000 people. What is the percent growth?
+
+- **A.** 12.0 %
+- **B.** 3,000.0 %
+- **C.** 0.1 %
+- **D.** 10.7 %
+
+**Answer: A. 12.0 %**
+
+Percent growth = (new minus old) divided by old times 100. Substitute the stated values: (28000-25000) ÷ 25000 × 100 = 12.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Water loss, production cost, future-needs and planning math (medium)
+
+A system produces 10.0 MG and bills 8.8 MG. What is the non-revenue water volume in MG?
+
+- **A.** 8.8 MG
+- **B.** 0.1 MG
+- **C.** 1.2 MG
+- **D.** 18.8 MG
+
+**Answer: C. 1.2 MG**
+
+Non-revenue water = produced minus billed. Substitute the stated values: 10.0-8.8 = 1.2 MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Water loss, production cost, future-needs and planning math (hard)
+
+A system produces 12.0 MG and bills 10.2 MG. What is the water loss rate in percent?
+
+- **A.** 17.6 %
+- **B.** 1.8 %
+- **C.** 85.0 %
+- **D.** 15.0 %
+
+**Answer: D. 15.0 %**
+
+Loss percent = (produced minus billed) divided by produced times 100. Substitute the stated values: (12.0-10.2) ÷ 12.0 × 100 = 15.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Water loss, production cost, future-needs and planning math (hard)
+
+A plant produces 2.0 MG per day at 80 dollars per MG. What is the annual production cost over 365 days?
+
+- **A.** 146,000 dollars
+- **B.** 584 dollars
+- **C.** 730 dollars
+- **D.** 58,400 dollars
+
+**Answer: D. 58,400 dollars**
+
+Annual cost = daily volume in MG times cost per MG times 365. Substitute the stated values: 2.0 × 80 × 365 = 58,400 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Water loss, production cost, future-needs and planning math (hard)
+
+A plant spends 8,250 dollars to produce 7,500 thousand gallons. What is the unit cost in dollars per thousand gallons?
+
+- **A.** 11.00 dollars/kgal
+- **B.** 1.10 dollars/kgal
+- **C.** 0.11 dollars/kgal
+- **D.** 0.91 dollars/kgal
+
+**Answer: B. 1.10 dollars/kgal**
+
+Unit cost = total cost divided by thousands of gallons. Substitute the stated values: 8250 ÷ 7500 = 1.10 dollars/kgal. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Water loss, production cost, future-needs and planning math (medium)
+
+A system reports 48 of 50 required samples collected on time. What percent is that?
+
+- **A.** 96.0 %
+- **B.** 1.0 %
+- **C.** 2.0 %
+- **D.** 104.2 %
+
+**Answer: A. 96.0 %**
+
+Percent = collected divided by required times 100. Substitute the stated values: 48 ÷ 50 × 100 = 96.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Water loss, production cost, future-needs and planning math (hard)
+
+A system produces 5.5 MG and bills 5.0 MG. What is the water loss rate in percent?
+
+- **A.** 10.00 %
+- **B.** 0.50 %
+- **C.** 9.09 %
+- **D.** 90.91 %
+
+**Answer: C. 9.09 %**
+
+Loss percent = (produced minus billed) divided by produced times 100. Substitute the stated values: (5.5-5.0) ÷ 5.5 × 100 = 9.09 %. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Water loss, production cost, future-needs and planning math (medium)
+
+A service area of 32,000 people uses 140 gallons per person per day. What is the total demand in gpd?
+
+- **A.** 3,200,000 gpd
+- **B.** 4,480 gpd
+- **C.** 229 gpd
+- **D.** 4,480,000 gpd
+
+**Answer: D. 4,480,000 gpd**
+
+Demand = population times per-capita use. Substitute the stated values: 32000 × 140 = 4,480,000 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Additional pipe volume, trench and loss math (medium)
+
+An 8-inch main (8/12 ft) is 3,000 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?
+
+- **A.** 1,044 gal
+- **B.** 15,658 gal
+- **C.** 7,829 gal
+- **D.** 5,219 gal
+
+**Answer: C. 7,829 gal**
+
+Volume = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 3000 × 7.48 = 7,829 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Additional pipe volume, trench and loss math (medium)
+
+A 6-inch main (0.5 ft) is 2,000 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?
+
+- **A.** 734 gal
+- **B.** 2,936 gal
+- **C.** 5,873 gal
+- **D.** 979 gal
+
+**Answer: B. 2,936 gal**
+
+Volume = 0.785 times diameter squared times length times 7.48. Substitute the stated values: 0.785 × 0.5 × 0.5 × 2000 × 7.48 = 2,936 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Additional pipe volume, trench and loss math (easy)
+
+A trench is 160 ft long, 3 ft wide and 7 ft deep. What is its volume in cubic feet?
+
+- **A.** 3,360 ft3
+- **B.** 1,680 ft3
+- **C.** 1,120 ft3
+- **D.** 6,720 ft3
+
+**Answer: A. 3,360 ft3**
+
+Volume = length times width times depth. Substitute the stated values: 160 × 3 × 7 = 3,360 ft3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Additional pipe volume, trench and loss math (hard)
+
+A main zone produces 7.5 MG and 0.9 MG is non-revenue water. What is the loss rate in percent?
+
+- **A.** 0.9 %
+- **B.** 12.0 %
+- **C.** 8.3 %
+- **D.** 88.0 %
+
+**Answer: B. 12.0 %**
+
+Loss percent = non-revenue water divided by produced times 100. Substitute the stated values: 0.9 ÷ 7.5 × 100 = 12.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A well yields 380 gpm with 30 ft of drawdown. What is the specific capacity in gpm per ft?
+
+- **A.** 11,400.00 gpm/ft
+- **B.** 11.40 gpm/ft
+- **C.** 0.08 gpm/ft
+- **D.** 12.67 gpm/ft
+
+**Answer: D. 12.67 gpm/ft**
+
+Specific capacity = well yield divided by drawdown. Substitute the stated values: 380 ÷ 30 = 12.67 gpm/ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Additional specific capacity, drawdown, volume and velocity math (medium)
+
+The static level in a well is 100 ft and the pumping level is 145 ft. What is the drawdown in ft?
+
+- **A.** 45 ft
+- **B.** 100 ft
+- **C.** 245 ft
+- **D.** 145 ft
+
+**Answer: A. 45 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 145-100 = 45 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Additional specific capacity, drawdown, volume and velocity math (medium)
+
+A tape touches the bottom of a well at 310 ft. The reference point is 3 ft above the ground. What is the well depth below ground in ft?
+
+- **A.** 930 ft
+- **B.** 313 ft
+- **C.** 307 ft
+- **D.** 103 ft
+
+**Answer: C. 307 ft**
+
+Depth below ground = tape reading minus reference height. Substitute the stated values: 310-3 = 307 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A 10-inch well (10/12 ft) holds water 95 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
+
+- **A.** 52 gal
+- **B.** 387 gal
+- **C.** 3,099 gal
+- **D.** 775 gal
+
+**Answer: B. 387 gal**
+
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 95 × 7.48 = 387 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A 6-inch main (0.5 ft) is flushed at 680 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?
+
+- **A.** 7.72 ft/s
+- **B.** 0.09 ft/s
+- **C.** 1.52 ft/s
+- **D.** 30.89 ft/s
+
+**Answer: A. 7.72 ft/s**
+
+Velocity = flow in cfs divided by pipe area. Substitute the stated values: 680 ÷ 448.8 ÷ (0.785 × 0.5 × 0.5) = 7.72 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+An 8-inch main (8/12 ft) is flushed at 950 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?
+
+- **A.** 15.17 ft/s
+- **B.** 2.12 ft/s
+- **C.** 0.05 ft/s
+- **D.** 6.07 ft/s
+
+**Answer: D. 6.07 ft/s**
+
+Velocity = flow in cfs divided by pipe area. Substitute the stated values: 950 ÷ 448.8 ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12)) = 6.07 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A gauge reads 38 psi at a well. Use 0.433 psi per foot of water. What depth of water in ft is above the gauge?
+
+- **A.** 16.5 ft
+- **B.** 175.5 ft
+- **C.** 87.8 ft
+- **D.** 190.0 ft
+
+**Answer: C. 87.8 ft**
+
+Depth = psi divided by 0.433. Substitute the stated values: 38 ÷ 0.433 = 87.8 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Additional specific capacity, drawdown, volume and velocity math (medium)
+
+A column of water 125 ft deep sits above a gauge. Use 0.433 psi per foot. What pressure in psi does it produce?
+
+- **A.** 124.6 psi
+- **B.** 27.1 psi
+- **C.** 54.1 psi
+- **D.** 288.7 psi
+
+**Answer: C. 54.1 psi**
+
+Psi = depth times 0.433. Substitute the stated values: 125 × 0.433 = 54.1 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Additional specific capacity, drawdown, volume and velocity math (medium)
+
+A gauge reads 21 psi at a sample point. Use 1 psi = 2.31 ft. What is the equivalent depth of water in ft?
+
+- **A.** 97.0 ft
+- **B.** 48.5 ft
+- **C.** 24.3 ft
+- **D.** 9.1 ft
+
+**Answer: B. 48.5 ft**
+
+Depth = psi times 2.31. Substitute the stated values: 21 × 2.31 = 48.5 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A well yields 500 gpm with 40 ft of drawdown. What is the specific capacity in gpm per ft?
+
+- **A.** 0.1 gpm/ft
+- **B.** 11.3 gpm/ft
+- **C.** 20,000.0 gpm/ft
+- **D.** 12.5 gpm/ft
+
+**Answer: D. 12.5 gpm/ft**
+
+Specific capacity = well yield divided by drawdown. Substitute the stated values: 500 ÷ 40 = 12.5 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Additional specific capacity, drawdown, volume and velocity math (medium)
+
+The static level in a well is 75 ft and the pumping level is 118 ft. What is the drawdown in ft?
+
+- **A.** 43 ft
+- **B.** 193 ft
+- **C.** 118 ft
+- **D.** 75 ft
+
+**Answer: A. 43 ft**
+
+Drawdown = pumping level minus static level. Substitute the stated values: 118-75 = 43 ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+Water flows at 1,800 gpm in a 12-inch main (1.0 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?
+
+- **A.** 2.55 ft/s
+- **B.** 4.01 ft/s
+- **C.** 5.11 ft/s
+- **D.** 0.71 ft/s
+
+**Answer: C. 5.11 ft/s**
+
+Velocity = flow in cfs divided by pipe area. Substitute the stated values: 1800 ÷ 448.8 ÷ (0.785 × 1 × 1) = 5.11 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 498: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A 10-inch well (10/12 ft) holds water 70 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?
+
+- **A.** 571 gal
+- **B.** 285 gal
+- **C.** 2,284 gal
+- **D.** 38 gal
+
+**Answer: B. 285 gal**
+
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × (10 ÷ 12) × (10 ÷ 12) × 70 × 7.48 = 285 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: Additional specific capacity, drawdown, volume and velocity math (hard)
+
+A gauge reads 45 psi at a point. Use 0.433 psi per foot of water. What depth of water in ft is above the gauge?
+
+- **A.** 103.9 ft
+- **B.** 207.9 ft
+- **C.** 225.0 ft
+- **D.** 19.5 ft
+
+**Answer: A. 103.9 ft**
+
+Depth = psi divided by 0.433. Substitute the stated values: 45 ÷ 0.433 = 103.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Additional specific capacity, drawdown, volume and velocity math (medium)
+
+A column of water 160 ft deep sits above a gauge. Use 0.433 psi per foot. What pressure in psi does it produce?
+
+- **A.** 34.6 psi
+- **B.** 369.5 psi
+- **C.** 159.6 psi
+- **D.** 69.3 psi
+
+**Answer: D. 69.3 psi**
+
+Psi = depth times 0.433. Substitute the stated values: 160 × 0.433 = 69.3 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
