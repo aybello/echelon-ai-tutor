@@ -347,7 +347,7 @@ export default function About() {
             Ready to Start Studying?
           </h2>
           <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 36, lineHeight: 1.7 }}>
-            Try the complete OIT study system free: 15 practice questions, 50 flashcards, 30 mock-exam questions, and three AI Tutor messages. No account or credit card required.
+            Try Echelon free: every course's preview includes 15 practice questions and 10 AI Tutor messages, and the OIT preview adds 50 flashcards and 30 mock-exam questions. No account or credit card required.
           </p>
           {/* Google Review CTA */}
           <a

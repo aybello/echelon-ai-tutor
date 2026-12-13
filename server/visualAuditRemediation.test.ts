@@ -36,14 +36,14 @@ describe("live visual-audit remediation", () => {
 
     expect(landing).not.toContain("Not affiliated with MOECP, OWWCO, EOCP, WPI");
     expect(landing).toContain("All rights reserved.");
-    expect(landing).toContain("15 practice questions, 50 flashcards, 30 mock questions and 3 AI Tutor messages");
+    expect(landing).toContain("15 practice questions and 10 AI Tutor messages");
     expect(landing).not.toContain("{passPriceLabel}");
     expect(landing).toContain('section id="faq"');
     expect(landing).toContain('<Link href="/refund">Refund policy</Link>');
     expect(landing).toContain('aria-invalid={Boolean(fieldErrors.email)}');
     expect(landing).toContain("Enter a valid email address.");
     expect(landing).toContain("Enter at least 10 characters so we can help.");
-    expect(about).toContain("15 practice questions, 50 flashcards, 30 mock-exam questions, and three AI Tutor messages");
+    expect(about).toContain("15 practice questions and 10 AI Tutor messages");
     expect(about).not.toContain("FDEP exam in Florida");
     expect(about).not.toContain("Master's student");
     // The shared-layout redesign replaces the old statistics with the shared finder and a course-first hero.

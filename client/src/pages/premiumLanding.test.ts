@@ -44,7 +44,7 @@ describe("premium homepage contracts", () => {
     expect(landing).toContain('aria-controls="oit-preview-choice"');
     expect(landing).toContain('href="/quiz" className="homepage-preview-path"');
     expect(landing).toContain('href="/oit-ww" className="homepage-preview-path"');
-    expect(landing).toContain("50 flashcards, 30 mock questions and 3 AI Tutor messages");
+    expect(landing).toContain("the OIT preview adds 50 flashcards and 30 mock questions");
     expect(landing).toContain("Employer%20training%20enquiry");
     const employer = landing.split('<section id="teams"')[1].split("</section>")[0];
     expect(employer).not.toMatch(/href="\/(?:pricing|quiz|oit-ww)"/);
