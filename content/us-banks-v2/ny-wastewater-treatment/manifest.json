@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-13-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ny-wastewater-treatment",
+  "state": "NY",
+  "stream": "wastewater-treatment",
+  "label": "New York Wastewater Treatment Plant Operator (NYSDEC Part 650, ABC exam)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the New York State wastewater treatment plant operator certification, which uses the Association of Boards of Certification (ABC/WPI) standardized exam delivered by PSI. Technical content follows the WPI/ABC Need-to-Know task domains and general operator practice across the NY Grade 1/1A through 4/4A tiers; a dedicated module covers the New York 6 NYCRR Part 650 classification and regulatory overlay (plant-score grade tiers, the activated-sludge 'A' rule, SPDES permits, laboratory proficiency and renewal). Not an official ABC/WPI exam or answer key and not issued by NYSDEC or NYWEA.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "cb06cc50a0c442ef695fa8681a2d2f22fd5cd6e10fe72036e311d68733036514",
+  "modules": {
+    "NYSDEC Part 650 regulatory overlay": 84,
+    "Preliminary and primary treatment": 52,
+    "Activated sludge": 72,
+    "Fixed-film: trickling filters and RBCs": 40,
+    "Lagoons and ponds": 35,
+    "Disinfection and dechlorination": 44,
+    "Nutrient removal": 32,
+    "Solids thickening, digestion and dewatering": 46,
+    "Monitoring, process control and SPDES": 36,
+    "Laboratory": 34,
+    "Safety": 25
+  },
+  "difficulty": {
+    "easy": 64,
+    "medium": 364,
+    "hard": 72
+  },
+  "topics": {
+    "NYSDEC Part 650 regulatory overlay": 84,
+    "Preliminary and primary treatment": 32,
+    "Activated sludge": 39,
+    "Fixed-film: trickling filters and RBCs": 26,
+    "Lagoons and ponds": 21,
+    "Disinfection and dechlorination": 26,
+    "Nutrient removal": 22,
+    "Solids thickening, digestion and dewatering": 27,
+    "Monitoring, process control and SPDES": 26,
+    "Laboratory": 22,
+    "Safety": 25,
+    "Preliminary and primary treatment calculations": 20,
+    "Activated sludge calculations": 33,
+    "Fixed-film: trickling filters and RBCs calculations": 14,
+    "Lagoons and ponds calculations": 14,
+    "Disinfection and dechlorination calculations": 18,
+    "Nutrient removal calculations": 10,
+    "Solids thickening, digestion and dewatering calculations": 19,
+    "Monitoring, process control and SPDES calculations": 10,
+    "Laboratory calculations": 12
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.3,
+      "shortestRate": 0.02857142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
