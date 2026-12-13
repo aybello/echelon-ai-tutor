@@ -31,6 +31,8 @@ describe("live visual-audit remediation", () => {
     const about = source("client/src/pages/About.tsx");
     const us = source("client/src/pages/USLanding.tsx");
     const usLayout = source("client/src/components/USPageLayout.tsx");
+    const discovery = source("client/src/components/HomepageCourseDiscovery.tsx");
+    const finder = source("client/src/components/CourseFinder.tsx");
 
     expect(landing).not.toContain("Not affiliated with MOECP, OWWCO, EOCP, WPI");
     expect(landing).toContain("All rights reserved.");
@@ -46,7 +48,9 @@ describe("live visual-audit remediation", () => {
     expect(about).not.toContain("Master's student");
     // The approved shared-layout redesign replaces the old statistics with a state-first finder.
     expect(us).toContain("Start with your state");
-    expect(us).toContain("US_STATE_NAMES.map");
+    expect(us).toContain('<HomepageCourseDiscovery defaultCountry="us" />');
+    expect(discovery).toContain('<CourseFinder country="us" />');
+    expect(finder).toContain("US_STATE_NAMES.map");
     expect(us).toContain("Classes I–IV across the four streams");
     expect(us).toContain("Dedicated US Class I courses cover water treatment and water distribution in US customary units");
     expect(us).toContain("Independent practice banks are listed separately from confirmed exam matches");
