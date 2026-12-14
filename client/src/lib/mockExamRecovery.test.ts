@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
+import { studyText } from "@shared/studyLocale";
 
 // Execute the component's real callbacks, following mockAssessmentTracking.test.ts.
 // No component imports, DOM, network, database, credentials, or copied handler logic.
@@ -130,7 +131,9 @@ describe("mock exam terminal results recovery action", () => {
       ts.forEachChild(node, visit);
     }
     visit(fallback);
-    const recoveryButton = buttons.find(button => /Start a new exam/.test(button.getText(ast)));
+    // The label comes from the locale catalogue now, so find the button by the
+    // key it renders. The wording itself is pinned just below.
+    const recoveryButton = buttons.find(button => /mock\.finalizing\.startNew/.test(button.getText(ast)));
     expect(recoveryButton, "terminal results fallback needs an explicit Start a new exam action, not only Retry saving result").toBeDefined();
     if (!recoveryButton) return;
     const attrs = recoveryButton.openingElement.attributes.properties;
@@ -138,6 +141,7 @@ describe("mock exam terminal results recovery action", () => {
     const disabled = attrs.find(attr => ts.isJsxAttribute(attr) && attr.name.getText(ast) === "disabled");
     expect(click?.getText(ast)).toMatch(/\bstartExam\b/);
     expect(disabled?.getText(ast)).toContain("startMock.isPending");
+    expect(studyText("en", "mock.finalizing.startNew")).toBe("Start a new exam");
   });
   it("existing startExam suppresses duplicate starts until the in-flight start finishes", async () => {
     let finish!: (issued: unknown) => void;

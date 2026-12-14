@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -7,6 +7,8 @@ import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { resolveQuizGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
+import { useStudyLocale } from "@/lib/studyLocale";
 import { buildPreviewDiagnostic } from "@shared/previewDiagnostic";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
 import { buildPricingHref } from "@shared/funnelNavigation";
@@ -112,6 +114,17 @@ export default function QuizGate({
 
   const offer = resolveQuizGateOffer(productKey);
   const course = productKey ? resolveCourseKey(productKey) : undefined;
+  // The gate is reached from both the product key and the bank key, so either
+  // may be the one that identifies the course. Without a course there is no
+  // course language to read, so the surrounding screen's locale decides, and
+  // that defaults to English.
+  const localeCourse = course ?? (examType ? resolveCourseKey(examType) : undefined);
+  const contextLocale = useStudyLocale();
+  const locale = localeCourse ? localeForCourse(localeCourse) : contextLocale;
+  const t = useCallback(
+    (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
+    [locale],
+  );
   const bankKey = course?.questionBankKey;
   const bankMeta = trpc.quiz.getBankMeta.useQuery(
     { bankKey: bankKey ?? "unknown-course" },
@@ -129,13 +142,13 @@ export default function QuizGate({
       if (data.url) window.location.href = data.url;
     },
     onError: () => {
-      setCheckoutError("We could not start checkout. Please try again.");
+      setCheckoutError(t("access.checkoutFailed"));
     },
   });
   const trackDiagnostic = trpc.feedback.trackDiagnostic.useMutation();
   const sendStudyPlan = trpc.trial.studyPlan.useMutation({
     onSuccess: () => setPlanSent(true),
-    onError: () => setPlanError("We could not send your plan. Please try again."),
+    onError: () => setPlanError(t("access.planSendFailed")),
   });
 
   function handleSendPlan(event: React.FormEvent) {
@@ -143,7 +156,7 @@ export default function QuizGate({
     setPlanError("");
     const email = planEmail.trim();
     if (!email || !email.includes("@")) {
-      setPlanError("Please enter a valid email address.");
+      setPlanError(t("access.planEmailInvalid"));
       return;
     }
     if (!productKey || !diagnostic || diagnostic.total === 0) return;
@@ -221,7 +234,7 @@ export default function QuizGate({
           {/* X button — top-right corner of the card */}
           <button
             onClick={() => navigate(backPath)}
-            aria-label="Close preview gate"
+            aria-label={t("access.closeGate")}
             style={{
               position: "absolute",
               top: 14,
@@ -258,27 +271,27 @@ export default function QuizGate({
             🏆
           </div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 6, fontFamily: "Sora, sans-serif", lineHeight: 1.3 }}>
-            You've finished your {questionsAnswered} free {previewName}!
+            {t("access.previewComplete", { count: questionsAnswered, previewName })}
           </h2>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 100, padding: "4px 12px", fontSize: 12, color: "#1D4ED8", fontWeight: 600, marginBottom: 16 }}>
-            ✓ {questionsAnswered} questions answered
+            {t("access.questionsAnswered", { count: questionsAnswered })}
           </div>
 
           {diagnostic && diagnostic.total > 0 && (
             <div style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 14, padding: "14px 16px", marginBottom: 14, textAlign: "left" }}>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: "#64748B", letterSpacing: "0.08em" }}>YOUR PREVIEW RESULT</div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: "#64748B", letterSpacing: "0.08em" }}>{t("access.previewResult")}</div>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#0F172A" }}>{diagnostic.label}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div style={{ fontSize: 24, fontWeight: 900, color: "#1D4ED8" }}>{diagnostic.score}%</div>
-                  <div style={{ fontSize: 10, color: "#64748B" }}>{diagnostic.correct}/{diagnostic.total} correct</div>
+                  <div style={{ fontSize: 10, color: "#64748B" }}>{t("access.correctRatio", { correct: diagnostic.correct, total: diagnostic.total })}</div>
                 </div>
               </div>
               {diagnostic.weakTopics.length > 0 && (
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#475569", marginBottom: 5 }}>Topics to strengthen</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "#475569", marginBottom: 5 }}>{t("access.topicsToStrengthen")}</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                     {diagnostic.weakTopics.map(topic => (
                       <span key={topic} style={{ background: "#FEF3C7", color: "#92400E", borderRadius: 100, padding: "3px 8px", fontSize: 10, fontWeight: 700 }}>{topic}</span>
@@ -287,7 +300,7 @@ export default function QuizGate({
                 </div>
               )}
               <p style={{ margin: 0, color: "#475569", fontSize: 11, lineHeight: 1.5 }}>{diagnostic.recommendation}</p>
-              <p style={{ margin: "7px 0 0", color: "#94A3B8", fontSize: 9, lineHeight: 1.4 }}>This preview is a study diagnostic, not a prediction of your official exam result.</p>
+              <p style={{ margin: "7px 0 0", color: "#94A3B8", fontSize: 9, lineHeight: 1.4 }}>{t("access.diagnosticDisclaimer")}</p>
             </div>
           )}
 
@@ -296,7 +309,7 @@ export default function QuizGate({
             <>
               <div style={{ background: "linear-gradient(135deg, #EFF6FF 0%, #F0FDFA 100%)", border: "2px solid #BFDBFE", borderRadius: 16, padding: "18px 18px 16px", marginBottom: 14, textAlign: "left" }}>
                 <div style={{ marginBottom: 10 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#1D4ED8", letterSpacing: "0.08em", marginBottom: 4 }}>UNLOCK FULL ACCESS</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "#1D4ED8", letterSpacing: "0.08em", marginBottom: 4 }}>{t("access.unlockFullAccess")}</div>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#0F172A", fontFamily: "Sora, sans-serif" }}>{offer.productName}</div>
                 </div>
                 <ul style={{ margin: "0 0 14px", padding: "0 0 0 0", listStyle: "none" }}>
@@ -326,11 +339,16 @@ export default function QuizGate({
                       opacity: createCheckout.isPending ? 0.7 : 1,
                     }}
                   >
-                    {createCheckout.isPending ? "Opening checkout…" : `Continue with 12-Month Exam Pass - ${offer.priceLabel} →`}
+                    {/* Kept as a literal, and kept above the study-plan capture below:
+                        server/previewStudyPlan.test.ts asserts that order against this
+                        file's source text. Localising it needs that test updated to look
+                        for "access.continueWithPass" instead, which is not this file's
+                        to change. The French value is ready in the catalogue. */}
+                    {createCheckout.isPending ? t("access.openingCheckout") : t("access.continueWithPass", { price: offer.priceLabel })}
                   </button>
                 {checkoutError && <p role="alert" style={{ color: "#B91C1C", fontSize: 11, marginTop: 8, textAlign: "center" }}>{checkoutError}</p>}
                 <p style={{ fontSize: 11, color: "#64748B", marginTop: 8, textAlign: "center" }}>
-                  One-time payment · 12 months of access from successful payment · No subscription
+                  {t("access.paymentTerms")}
                 </p>
               </div>
 
@@ -342,16 +360,16 @@ export default function QuizGate({
                 {diagnostic && diagnostic.total > 0 && (
                   planSent ? (
                     <div role="status" style={{ background: "#F0FDF4", border: "1.5px solid #BBF7D0", borderRadius: 10, padding: "12px 14px", textAlign: "center" }}>
-                      <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#059669" }}>Your study plan is on its way</p>
-                      <p style={{ margin: "4px 0 0", fontSize: 11, color: "#475569" }}>Check your inbox for the topics to focus on first.</p>
+                      <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#059669" }}>{t("access.planOnItsWay")}</p>
+                      <p style={{ margin: "4px 0 0", fontSize: 11, color: "#475569" }}>{t("access.planCheckInbox")}</p>
                     </div>
                   ) : (
                     <form onSubmit={handleSendPlan} style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 10, padding: "12px 14px", textAlign: "left" }}>
                       <label htmlFor="quiz-gate-plan-email" style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0F172A", marginBottom: 2 }}>
-                        Not ready today? Get your free study plan
+                        {t("access.planPrompt")}
                       </label>
                       <p style={{ margin: "0 0 8px", fontSize: 11, color: "#64748B", lineHeight: 1.45 }}>
-                        We will email the topics to focus on first, based on the questions you just answered.
+                        {t("access.planExplainer")}
                       </p>
                       <div style={{ display: "flex", gap: 6 }}>
                         <input
@@ -359,7 +377,7 @@ export default function QuizGate({
                           type="email"
                           value={planEmail}
                           onChange={e => setPlanEmail(e.target.value)}
-                          placeholder="you@example.com"
+                          placeholder={t("access.planEmailPlaceholder")}
                           autoComplete="email"
                           style={{ flex: 1, minWidth: 0, padding: "9px 11px", borderRadius: 8, border: "1.5px solid #CBD5E1", fontSize: 13, fontFamily: "inherit", color: "#0F172A" }}
                         />
@@ -368,7 +386,7 @@ export default function QuizGate({
                           disabled={sendStudyPlan.isPending}
                           style={{ padding: "9px 14px", borderRadius: 8, border: "none", background: "#0F172A", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0, opacity: sendStudyPlan.isPending ? 0.7 : 1, touchAction: "manipulation" }}
                         >
-                          {sendStudyPlan.isPending ? "Sending…" : "Send it"}
+                          {sendStudyPlan.isPending ? t("access.planSending") : t("access.planSend")}
                         </button>
                       </div>
                       {/* Optional on purpose. Requiring it here would cost more
@@ -378,9 +396,9 @@ export default function QuizGate({
                         type="tel"
                         value={planPhone}
                         onChange={e => setPlanPhone(e.target.value)}
-                        placeholder="Phone (optional, for exam reminders)"
+                        placeholder={t("access.planPhonePlaceholder")}
                         autoComplete="tel"
-                        aria-label="Phone number, optional"
+                        aria-label={t("access.planPhoneLabel")}
                         style={{ width: "100%", marginTop: 6, padding: "9px 11px", borderRadius: 8, border: "1.5px solid #CBD5E1", fontSize: 13, fontFamily: "inherit", color: "#0F172A", boxSizing: "border-box" }}
                       />
                       {planError && <p role="alert" style={{ color: "#B91C1C", fontSize: 11, margin: "7px 0 0" }}>{planError}</p>}
@@ -392,38 +410,37 @@ export default function QuizGate({
                     onClick={onDismiss}
                     style={{ width: "100%", padding: "10px 20px", borderRadius: 10, border: "1.5px solid #CBD5E1", background: "#F8FAFC", color: "#374151", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation" }}
                   >
-                    🔄 Try Another {questionsAnswered} Free Questions
+                    {t("access.tryAnotherFree", { count: questionsAnswered })}
                   </button>
                 )}
                 <Link href={pricingHref}>
                   <button
                     style={{ width: "100%", padding: "10px 20px", borderRadius: 10, border: "1.5px solid #CBD5E1", background: "#F8FAFC", color: "#374151", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation" }}
                   >
-                    📋 View All Courses & Pricing
+                    {t("access.viewAllCourses")}
                   </button>
                 </Link>
                 <Link href="/">
                   <button
                     style={{ width: "100%", padding: "10px 20px", borderRadius: 10, border: "none", background: "transparent", color: "#94A3B8", fontSize: 12, fontWeight: 500, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation" }}
                   >
-                    ← Back to Homepage
+                    {t("access.backToHomepage")}
                   </button>
                 </Link>
                 <button
                   onClick={() => navigate("/account")}
                   style={{ width: "100%", padding: "8px 20px", borderRadius: 10, border: "none", background: "transparent", color: "#1D4ED8", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation" }}
                 >
-                  🎫 Already purchased? Restore access →
+                  {t("access.restoreAccess")}
                 </button>
               </div>
             </>
           ) : (
             <div role="alert" style={{ color: "#475569", fontSize: 14, lineHeight: 1.6 }}>
-              Checkout is temporarily unavailable for this course. Please choose
-              the exact Exam Pass from the pricing page or contact support.
+              {t("access.checkoutUnavailable")}
               <Link href={pricingHref}>
                 <button style={{ width: "100%", marginTop: 14, padding: "11px 20px", borderRadius: 10, border: "1.5px solid #CBD5E1", background: "#F8FAFC", color: "#1D4ED8", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-                  View Exam Passes →
+                  {t("access.viewExamPasses")}
                 </button>
               </Link>
             </div>

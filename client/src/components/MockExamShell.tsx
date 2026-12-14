@@ -12,6 +12,7 @@ import PurchaseGate from "@/components/PurchaseGate";
 import QuizGate from "@/components/QuizGate";
 import NextStepCard from "@/components/NextStepCard";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import ReportErrorModal from "@/components/ReportErrorModal";
 import ScoreHistory from "@/components/ScoreHistory";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -53,7 +54,10 @@ function mockFormulaHref(path: string | undefined, courseKey: string, search: st
 
 // ─── Inline AI Tutor for review mode ─────────────────────────────────────────
 
-function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, visible }: { q: ExamQuestion; userAnswerIdx: number | null; examType: string; sessionToken: string; reviewToken?: string; visible: boolean }) {
+/** Translate function bound to the open course's locale. */
+type Translate = (key: StudyStringKey, params?: Record<string, string | number>) => string;
+
+function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, visible, t }: { q: ExamQuestion; userAnswerIdx: number | null; examType: string; sessionToken: string; reviewToken?: string; visible: boolean; t: Translate }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<TutorDisplayMessage[]>([]);
   const [input, setInput] = useState("");
@@ -119,7 +123,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
     setOpen(true);
     if (messages.length === 0) {
       // Auto-ask for explanation on first open
-      sendMessage("Explain why the correct answer is right and what I got wrong.");
+      sendMessage(t("mock.tutor.autoExplain"));
     }
   };
 
@@ -139,19 +143,19 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
             cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6,
           }}
         >
-          <TutorGuideMark size={14} /> Ask AI Tutor
+          <TutorGuideMark size={14} /> {t("mock.tutor.ask")}
         </button>
       ) : (
         <div style={{ background: "#F8FAFC", borderRadius: 10, border: "1.5px solid #E0E7FF", padding: "12px 14px", marginTop: 4 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: "#4338CA", letterSpacing: "0.06em" }}><TutorGuideMark size={13} /> AI TUTOR</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: "#4338CA", letterSpacing: "0.06em" }}><TutorGuideMark size={13} /> {t("mock.tutor.label")}</span>
             <button
               type="button"
-              aria-label="Close AI Tutor"
-              title="Close AI Tutor"
+              aria-label={t("mock.tutor.close")}
+              title={t("mock.tutor.close")}
               onClick={closeTutor}
               style={{ background: "none", border: "1px solid #C7D2FE", cursor: "pointer", color: "#4338CA", fontSize: 11, fontWeight: 700, padding: "4px 8px", borderRadius: 6 }}
-            >Close ×</button>
+            >{t("mock.tutor.closeButton")}</button>
           </div>
           <div style={{ maxHeight: 200, overflowY: "auto", marginBottom: 8 }}>
             {messages.map((m, i) => (
@@ -162,13 +166,13 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
                 border: m.role === "assistant" ? "1px solid #E0E7FF" : "none",
                 fontSize: 12, color: "#0F172A", lineHeight: 1.6,
               }}>
-                {m.role === "user" && <span style={{ fontWeight: 700, color: "#4338CA", marginRight: 4 }}>You:</span>}
+                {m.role === "user" && <span style={{ fontWeight: 700, color: "#4338CA", marginRight: 4 }}>{t("mock.tutor.you")}</span>}
                 {m.role === "assistant" && !m.uiError ? <TutorAssistantMessage content={m.content} /> : <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.content}</span>}
               </div>
             ))}
             {loading && (
               <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#94A3B8" }}>
-                Thinking…
+                {t("mock.tutor.thinking")}
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -179,7 +183,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
               value={input}
               onChange={e => { setInput(e.target.value); setDraftError(null); }}
               onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); } }}
-              placeholder="Ask a follow-up question…"
+              placeholder={t("mock.tutor.placeholder")}
               style={{
                 flex: 1, minWidth: 0, padding: "7px 10px", borderRadius: 8, border: "1.5px solid #E0E7FF",
                 fontSize: 12, fontFamily: "inherit", outline: "none", background: "#fff",
@@ -196,7 +200,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
                 fontFamily: "inherit",
               }}
             >
-              Send
+              {t("mock.tutor.send")}
             </button>
           </div>
         </div>
@@ -426,6 +430,18 @@ export default function MockExamShell({
   renderQuestionSupplement,
 }: MockExamConfig) {
   const search = useSearch();
+  // The study screens follow the course's own language: a Quebec course is in
+  // French because its qualification exam is. Never the browser locale, so an
+  // Ontario course cannot be flipped into French and a Quebec course cannot
+  // quietly appear in English because of a device setting. The registered
+  // course comes from the gate key, which a stream selection only narrows
+  // within the same exam family.
+  const canonicalCourse = resolveCourseKey(productKeyProp);
+  const locale = localeForCourse(canonicalCourse);
+  const t = useCallback(
+    (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
+    [locale],
+  );
   const { user, loading: authLoading } = useAuth();
   const [navigatorOpen, setNavigatorOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 769px)").matches);
   useEffect(() => {
@@ -462,7 +478,12 @@ export default function MockExamShell({
 
   usePageMeta({
     title,
-    description: metaDescription ?? `${title} — ${EXAM_QUESTIONS} questions, ${Math.round(EXAM_DURATION / 3600)}-hour timer, ${Math.round(passThreshold * 100)}% pass threshold.`,
+    description: metaDescription ?? t("mock.meta.description", {
+      title,
+      questions: EXAM_QUESTIONS,
+      hours: Math.round(EXAM_DURATION / 3600),
+      percent: Math.round(passThreshold * 100),
+    }),
     keywords: metaKeywords,
     path: currentPath,
     noindex,
@@ -614,7 +635,7 @@ export default function MockExamShell({
       resultSavedRef.current = false;
       setExamState("active");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not start the exam. Please try again.");
+      toast.error(error instanceof Error ? error.message : t("mock.intro.startFailed"));
     } finally { startingRef.current = false; }
   }, [productKey, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey]);
 
@@ -688,7 +709,7 @@ export default function MockExamShell({
       // items, even after the deadline. Do not reconstruct saved scores locally.
       resultSavedRef.current = false;
       setSaveStatus(legacy ? "guest" : "idle");
-      toast.info(legacy ? "Your previous answers are available for review. Start a new exam to save a new result." : "Your exam has been restored.");
+      toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ }
   }, [recoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp]);
 
@@ -849,9 +870,13 @@ export default function MockExamShell({
               <div style={{ width: 72, height: 72, borderRadius: 20, background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, margin: "0 auto 16px" }}>📋</div>
               <h1 style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
               <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                {EXAM_QUESTIONS} questions · {Math.round(EXAM_DURATION / 3600)}-hour timer · {Math.round(passThreshold * 100)}% to pass
+                {t("mock.intro.summary", {
+                  questions: EXAM_QUESTIONS,
+                  hours: Math.round(EXAM_DURATION / 3600),
+                  percent: Math.round(passThreshold * 100),
+                })}
               </p>
-              <p style={{ color: "#94A3B8", fontSize: 13, marginTop: 6 }}>Choose your stream to begin</p>
+              <p style={{ color: "#94A3B8", fontSize: 13, marginTop: 6 }}>{t("mock.intro.chooseStream")}</p>
             </div>
 
             {/* Stream cards */}
@@ -897,7 +922,7 @@ export default function MockExamShell({
             {/* Back link */}
             <div style={{ textAlign: "center" }}>
               <Link href={practicePath} style={{ fontSize: 12, color: "#94A3B8", textDecoration: "none" }}>
-                &laquo; Back to {practiceLabel}
+                {t("mock.intro.backTo", { label: practiceLabel })}
               </Link>
             </div>
           </div>
@@ -936,7 +961,7 @@ export default function MockExamShell({
               {/* Province selector */}
               {showProvinceSelector && (
                 <div style={{ marginBottom: 24, textAlign: "left" }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>YOUR PROVINCE</label>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {provinceOptions.map(p => (
                       <button
@@ -959,7 +984,7 @@ export default function MockExamShell({
                   </div>
                   {selectedProvince !== "Ontario" && (
                     <div style={{ marginTop: 10, padding: "10px 14px", borderRadius: 10, background: "#FFF7ED", border: "1px solid #FED7AA", fontSize: 12, color: "#92400E" }}>
-                      📌 The question bank is currently optimised for Ontario. Province-specific content for {selectedProvince} is coming soon.
+                      {t("mock.intro.provinceNotice", { province: selectedProvince })}
                     </div>
                   )}
                 </div>
@@ -968,10 +993,10 @@ export default function MockExamShell({
               {/* Stats grid */}
               <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
                 {[
-                  { icon: "📝", label: "Questions",  value: `${EXAM_QUESTIONS} MCQ` },
-                  { icon: "⏱️", label: "Time Limit", value: `${Math.round(EXAM_DURATION / 3600)} Hour${EXAM_DURATION >= 7200 ? "s" : ""}` },
-                  { icon: "🎯", label: "Pass Mark",  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * (productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS))}/${productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS})` },
-                  { icon: "📊", label: "Modules",    value: `${moduleCount ?? Object.keys(moduleTargets).length} Topics` },
+                  { icon: "📝", label: t("mock.intro.statQuestions"),  value: t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
+                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
+                  { icon: "🎯", label: t("mock.intro.statPassMark"),  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * (productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS))}/${productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS})` },
+                  { icon: "📊", label: t("mock.intro.statModules"),    value: t("mock.intro.statModulesValue", { count: moduleCount ?? Object.keys(moduleTargets).length }) },
                 ].map(({ icon, label, value }) => (
                   <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
                     <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>
@@ -983,7 +1008,7 @@ export default function MockExamShell({
 
               {/* Module distribution */}
               <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", marginBottom: 10 }}>EXAM DISTRIBUTION</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {Object.entries(moduleTargets).map(([mod, n]) => (
                     <span key={mod} style={{ padding: "3px 8px", borderRadius: 20, background: moduleColors[mod]?.bg ?? "#E0F2FE", color: moduleColors[mod]?.color ?? accentColor, fontSize: 10, fontWeight: 600 }}>
@@ -999,11 +1024,11 @@ export default function MockExamShell({
                 onClick={() => startExam()}
                 style={{ width: "100%", padding: "14px 24px", borderRadius: 14, background: `linear-gradient(135deg, ${resolvedAccent}, ${resolvedAccent2})`, color: "#fff", fontWeight: 800, fontSize: 16, border: "none", cursor: "pointer", fontFamily: "inherit" }}
               >
-                {startMock.isPending ? "Preparing exam…" : "🚀 Start Exam"}
+                {startMock.isPending ? t("mock.intro.preparing") : t("mock.intro.start")}
               </button>
               <div style={{ marginTop: 16 }}>
                 <Link href={practicePath} style={{ fontSize: 12, color: "#94A3B8", textDecoration: "none" }}>
-                  &laquo; Back to {practiceLabel}
+                  {t("mock.intro.backTo", { label: practiceLabel })}
                 </Link>
               </div>
             </div>
@@ -1027,18 +1052,17 @@ export default function MockExamShell({
         <SiteNav currentPath={currentPath} />
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "32px 20px 80px" }}>
             {!!scoredResult?.unavailableCount && <p role="status" className="mb-3 rounded bg-amber-50 p-3 text-amber-900">
-              {scoredResult.unavailableCount} question(s) became unavailable during your exam and counted as incorrect.
-              The full {scoredResult.total}-question denominator is retained. Answer explanations below reflect the questions when your exam started.
+              {t("mock.results.unavailable", { count: scoredResult.unavailableCount, total: scoredResult.total })}
             </p>}
           <div role="status" aria-live="polite" style={{ marginBottom: 16 }}>
-            {saveStatus === "saving" && "Saving your exam result…"}
-            {saveStatus === "saved" && "Exam result saved."}
-            {saveStatus === "guest" && (legacyDraft ? "Your previous answers are available for review. Start a new exam to save a new result." : previewSession ? "Preview complete. Full mock exams are saved with an active course pass." : "Your result is shown below. Sign in before your next exam to save results to your history.")}
-            {saveStatus === "error" && <><span>{saveError || "Your result could not be saved."} Your answers are kept in this tab. </span>
-              <button onClick={saveResult}>Retry saving result</button></>}
+            {saveStatus === "saving" && t("mock.save.saving")}
+            {saveStatus === "saved" && t("mock.save.saved")}
+            {saveStatus === "guest" && (legacyDraft ? t("mock.recovery.legacy") : previewSession ? t("mock.save.previewComplete") : t("mock.save.guest"))}
+            {saveStatus === "error" && <><span>{saveError || t("mock.save.failed")} {t("mock.save.answersKept")} </span>
+              <button onClick={saveResult}>{t("mock.save.retry")}</button></>}
           </div>
           {activitySaveError && <p role="status" style={{ color: "#92400E", fontSize: 12 }}>
-            Some learning activity has not saved. Your exam result is separate. <button onClick={() => void retryActivity()}>Retry activity save</button>
+            {t("mock.activity.resultsError")} <button onClick={() => void retryActivity()}>{t("mock.activity.retry")}</button>
           </p>}
           {/* Score hero */}
           <div style={{
@@ -1050,28 +1074,34 @@ export default function MockExamShell({
           }} className="mes-results-hero">
             <div style={{ fontSize: 52, marginBottom: 8 }}>{passed ? "🎉" : "📚"}</div>
             <div style={{ fontSize: 48, fontWeight: 900, marginBottom: 4 }}>{pct}%</div>
-            <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{previewSession ? "PREVIEW COMPLETE" : passed ? "PASSED" : "NOT YET"}</div>
+            <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{previewSession ? t("mock.results.previewComplete") : passed ? t("mock.results.passed") : t("mock.results.notYet")}</div>
             <div style={{ fontSize: 14, opacity: 0.85, marginBottom: 24 }}>
-              {correct} / {scoredTotal} scored questions correct · {previewSession ? "Practice preview — not a full mock result" : passed ? `You met the ${Math.round(passThreshold * 100)}% pass threshold` : `${Math.round(passThreshold * 100)}% required to pass`}
+              {t("mock.results.scoreSummary", {
+                correct,
+                total: scoredTotal,
+                detail: previewSession
+                  ? t("mock.results.previewDetail")
+                  : t(passed ? "mock.results.passedDetail" : "mock.results.requiredDetail", { percent: Math.round(passThreshold * 100) }),
+              })}
             </div>
-            {scoredResult && questions.length > scoredResult.total && <p>{questions.length - scoredResult.total} unscored practice items are excluded from your result and readiness history.</p>}
+            {scoredResult && questions.length > scoredResult.total && <p>{t("mock.results.unscoredExcluded", { count: questions.length - scoredResult.total })}</p>}
             <div className="mes-results-hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button
                 disabled={startMock.isPending || saveStatus === "saving" || (saveStatus === "error" && !saveError.includes("expired"))}
                 onClick={() => { resultSavedRef.current = false; startExam(); }}
                 style={{ padding: "12px 28px", borderRadius: 10, background: "rgba(255,255,255,0.2)", color: "#fff", border: "2px solid rgba(255,255,255,0.4)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
               >
-                🔄 Retake Exam
+                {t("mock.results.retake")}
               </button>
               <button
                 onClick={() => setShowReview(v => !v)}
                 style={{ padding: "12px 28px", borderRadius: 10, background: "rgba(255,255,255,0.15)", color: "#fff", border: "2px solid rgba(255,255,255,0.3)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
               >
-                {showReview ? "Hide" : "Review"} Answers
+                {showReview ? t("mock.results.hideAnswers") : t("mock.results.reviewAnswers")}
               </button>
               <Link href={practicePath}>
                 <button style={{ padding: "12px 28px", borderRadius: 10, background: "rgba(255,255,255,0.1)", color: "#fff", border: "2px solid rgba(255,255,255,0.25)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-                  📝 Practice Mode
+                  {t("mock.results.practiceMode")}
                 </button>
               </Link>
             </div>
@@ -1085,10 +1115,10 @@ export default function MockExamShell({
           {/* Stats grid */}
           <div className="mes-stats-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 24 }}>
             {[
-              { label: "Correct",   value: correct,   color: "#059669", bg: "#DCFCE7" },
-              { label: "Incorrect", value: incorrect, color: "#DC2626", bg: "#FEE2E2" },
-              { label: "Skipped",   value: skipped,   color: "#D97706", bg: "#FEF9C3" },
-              { label: "Flagged",   value: flagged.length, color: "#7C3AED", bg: "#EDE9FE" },
+              { label: t("mock.results.statCorrect"),   value: correct,   color: "#059669", bg: "#DCFCE7" },
+              { label: t("mock.results.statIncorrect"), value: incorrect, color: "#DC2626", bg: "#FEE2E2" },
+              { label: t("mock.results.statSkipped"),   value: skipped,   color: "#D97706", bg: "#FEF9C3" },
+              { label: t("mock.results.statFlagged"),   value: flagged.length, color: "#7C3AED", bg: "#EDE9FE" },
             ].map(({ label, value, color, bg }) => (
               <div key={label} style={{ background: bg, borderRadius: 14, padding: "16px 12px", textAlign: "center" }}>
                 <div style={{ fontSize: 28, fontWeight: 900, color }}>{value}</div>
@@ -1102,7 +1132,7 @@ export default function MockExamShell({
 
           {/* Module breakdown — weakest first */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "#0F172A", marginBottom: 16 }}>📊 Module Breakdown (Weakest First)</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "#0F172A", marginBottom: 16 }}>{t("mock.results.moduleBreakdown")}</div>
             {sortedModules.map(([module, bd]) => {
               const modPct = bd.total > 0 ? bd.correct / bd.total : 0;
               const barColor = modPct >= 0.7 ? "#22C55E" : modPct >= 0.5 ? "#F59E0B" : "#EF4444";
@@ -1129,7 +1159,7 @@ export default function MockExamShell({
             <div key={JSON.stringify([activityActorKey, productKey, sessionId, sessionToken, reviewToken])}
               hidden={!showReview}
               style={{ display: showReview ? undefined : "none", background: "#fff", borderRadius: 16, padding: "20px 24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Question Review</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>{t("mock.review.heading")}</div>
               {questions.map((q, i) => {
                 const a = answers[i];
                 const reviewAvailable = q.correct !== undefined;
@@ -1141,22 +1171,22 @@ export default function MockExamShell({
                       <span style={{ fontSize: 16, flexShrink: 0 }}>{!reviewAvailable ? "ℹ️" : wasSkipped ? "⏭️" : isCorrect ? "✅" : "❌"}</span>
                       <div style={{ fontSize: 13, fontWeight: 600, color: "#0F172A", lineHeight: 1.5 }}>Q{i + 1}. {q.question}</div>
                     </div>
-                    {q.scored === false && <p className="mb-2 text-xs text-slate-600">Unscored practice item — excluded from your score and readiness.</p>}
-                    {!reviewAvailable ? <div style={{ fontSize: 12, color: "#64748B" }}>Answer review is unavailable because this question changed after your exam was finalized.</div> : <>
+                    {q.scored === false && <p className="mb-2 text-xs text-slate-600">{t("mock.review.unscoredItem")}</p>}
+                    {!reviewAvailable ? <div style={{ fontSize: 12, color: "#64748B" }}>{t("mock.review.unavailable")}</div> : <>
                     {!wasSkipped && !isCorrect && (
-                      <div style={{ fontSize: 12, color: "#DC2626", marginBottom: 4 }}>Your answer: {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
+                      <div style={{ fontSize: 12, color: "#DC2626", marginBottom: 4 }}>{t("mock.review.yourAnswer")} {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     )}
                     <div style={{ fontSize: 12, color: "#059669", fontWeight: 600, marginBottom: q.explanation ? 4 : 0 }}>✓ {q.options[q.correct!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     {q.explanation && (
                       <details onToggle={event => {
                         if (event.currentTarget.open) observeActivity({ action: "explanation_opened", itemId: activityItemId(q) });
                       }} style={{ fontSize: 12, color: "#64748B", lineHeight: 1.5, marginBottom: 4 }}>
-                        <summary style={{ cursor: "pointer", fontWeight: 600 }}>Show explanation</summary>
+                        <summary style={{ cursor: "pointer", fontWeight: 600 }}>{t("mock.review.showExplanation")}</summary>
                         <div style={{ whiteSpace: "pre-line" }}>{q.explanation}</div>
                       </details>
                     )}
                     {(!isCorrect || wasSkipped) && (
-                      <ReviewAITutor q={q} userAnswerIdx={wasSkipped ? null : (a.selected ?? null)} examType={productKey} sessionToken={sessionToken} reviewToken={reviewToken} visible={showReview} />
+                      <ReviewAITutor q={q} userAnswerIdx={wasSkipped ? null : (a.selected ?? null)} examType={productKey} sessionToken={sessionToken} reviewToken={reviewToken} visible={showReview} t={t} />
                     )}
                     </>}
                   </div>
@@ -1199,16 +1229,16 @@ export default function MockExamShell({
         <SiteNav currentPath={currentPath} />
         <div style={{ maxWidth: 600, margin: "0 auto", padding: "72px 20px" }}>
           <div style={{ background: "#fff", borderRadius: 20, padding: "36px", textAlign: "center", boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}>
-            <h1 style={{ margin: "0 0 12px", color: "#0F172A", fontSize: 24 }}>Finalizing your result</h1>
+            <h1 style={{ margin: "0 0 12px", color: "#0F172A", fontSize: 24 }}>{t("mock.finalizing.heading")}</h1>
             {saveStatus === "error" ? <>
-              <p style={{ color: "#B91C1C", lineHeight: 1.6 }}>{saveError || "Your result could not be saved."} Your answers remain in this tab.</p>
+              <p style={{ color: "#B91C1C", lineHeight: 1.6 }}>{saveError || t("mock.save.failed")} {t("mock.finalizing.answersRemain")}</p>
               <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-                <button onClick={saveResult} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "none", borderRadius: 10, background: resolvedAccent, color: "#fff", fontWeight: 700, cursor: "pointer" }}>Retry saving result</button>
+                <button onClick={saveResult} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "none", borderRadius: 10, background: resolvedAccent, color: "#fff", fontWeight: 700, cursor: "pointer" }}>{t("mock.save.retry")}</button>
                 <button onClick={() => {
-                  if (window.confirm("Start a new exam? Your current answers will be replaced only after a new exam starts.")) void startExam();
-                }} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "1px solid #CBD5E1", borderRadius: 10, background: "#fff", color: "#334155", fontWeight: 700, cursor: "pointer" }}>{startMock.isPending ? "Starting..." : "Start a new exam"}</button>
+                  if (window.confirm(t("mock.finalizing.confirmNewExam"))) void startExam();
+                }} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "1px solid #CBD5E1", borderRadius: 10, background: "#fff", color: "#334155", fontWeight: 700, cursor: "pointer" }}>{startMock.isPending ? t("mock.finalizing.starting") : t("mock.finalizing.startNew")}</button>
               </div>
-            </> : <p style={{ color: "#475569", lineHeight: 1.6 }}>The server is scoring your complete signed exam. Answer keys are revealed only after scoring finishes.</p>}
+            </> : <p style={{ color: "#475569", lineHeight: 1.6 }}>{t("mock.finalizing.scoring")}</p>}
           </div>
         </div>
       </div>
@@ -1230,7 +1260,7 @@ export default function MockExamShell({
             {/* Exit button — lets user abandon the exam and return to the practice page */}
             <button
               onClick={() => {
-                if (window.confirm("Leave this exam? Your progress is kept in this tab, and the exam timer will keep running.")) {
+                if (window.confirm(t("mock.active.confirmLeave"))) {
                   window.location.href = practicePath;
                 }
               }}
@@ -1249,12 +1279,12 @@ export default function MockExamShell({
                 gap: 5,
               }}
             >
-              ← Exit
+              {t("mock.active.exit")}
             </button>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A" }}>
               Q{currentIdx + 1} / {questions.length}
               <span style={{ marginLeft: 12, fontSize: 12, color: "#64748B", fontWeight: 500 }}>
-                {answered} answered · {flagged.length} flagged
+                {t("mock.active.answeredFlagged", { answered, flagged: flagged.length })}
               </span>
             </div>
           </div>
@@ -1263,10 +1293,10 @@ export default function MockExamShell({
               ⏱ {formatTime(timeLeft)}
             </div>
             <button
-              onClick={() => { if (window.confirm(`Submit exam? You have answered ${answered}/${questions.length} questions.`)) handleSubmit(); }}
+              onClick={() => { if (window.confirm(t("mock.active.confirmSubmit", { answered, total: questions.length }))) handleSubmit(); }}
               style={{ padding: "8px 18px", borderRadius: 10, border: "none", background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, color: "#fff", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
             >
-              Submit ✓
+              {t("mock.active.submit")}
             </button>
           </div>
         </div>
@@ -1275,10 +1305,10 @@ export default function MockExamShell({
         <div className="mes-mobile-progress" style={{ maxWidth: 1100, margin: "6px auto 0", display: "none" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
             <span style={{ fontSize: 11, fontWeight: 600, color: "#64748B" }}>
-              {answered} / {questions.length} answered
+              {t("mock.active.answeredOfTotal", { answered, total: questions.length })}
             </span>
             <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#D97706" : "#94A3B8" }}>
-              {flagged.length > 0 ? `🚩 ${flagged.length} flagged` : `Q${currentIdx + 1} of ${questions.length}`}
+              {flagged.length > 0 ? t("mock.active.flaggedCount", { count: flagged.length }) : t("mock.active.questionOfTotal", { current: currentIdx + 1, total: questions.length })}
             </span>
           </div>
           {/* Track bar */}
@@ -1295,7 +1325,7 @@ export default function MockExamShell({
       </div>
 
       {activitySaveError && <p role="status" style={{ maxWidth: 1100, margin: "12px auto", padding: "0 20px", color: "#92400E", fontSize: 12 }}>
-        Some learning activity has not saved. You can keep answering. <button onClick={() => void retryActivity()}>Retry activity save</button>
+        {t("mock.activity.activeError")} <button onClick={() => void retryActivity()}>{t("mock.activity.retry")}</button>
       </p>}
       <div className="mes-active-grid" style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px 80px", display: "grid", gridTemplateColumns: "1fr 220px", gap: 20, alignItems: "start" }}>
         {/* Question card */}
@@ -1351,35 +1381,35 @@ export default function MockExamShell({
               disabled={currentIdx === 0}
               style={{ flex: 1, minWidth: 100, padding: "12px", borderRadius: 12, border: "1.5px solid #E2E8F0", background: "#fff", color: currentIdx === 0 ? "#CBD5E1" : "#0F172A", fontWeight: 700, fontSize: 14, cursor: currentIdx === 0 ? "not-allowed" : "pointer", fontFamily: "inherit" }}
             >
-              &laquo; Prev
+              {t("mock.active.prev")}
             </button>
             <button
               onClick={toggleFlag}
               aria-pressed={isFlagged}
               style={{ padding: "12px 16px", borderRadius: 12, border: `1.5px solid ${isFlagged ? "#D97706" : "#E2E8F0"}`, background: isFlagged ? "#FEF9C3" : "#fff", color: isFlagged ? "#A16207" : "#64748B", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
             >
-              {isFlagged ? "Flagged for review" : "Flag for review"}
+              {isFlagged ? t("mock.active.flagged") : t("mock.active.flag")}
             </button>
             <button
               onClick={() => setReportModal({ id: currentQ.id, text: currentQ.question, module: currentQ.module })}
               style={{ padding: "12px 14px", borderRadius: 12, border: "1.5px solid #E2E8F0", background: "#fff", color: "#94A3B8", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
-              title="Report an error"
+              title={t("mock.active.reportTitle")}
             >
-              Report question
+              {t("mock.active.report")}
             </button>
             {isLastQ ? (
               <button
-                onClick={() => { if (window.confirm(`Submit exam? You have answered ${answered}/${questions.length} questions.`)) handleSubmit(); }}
+                onClick={() => { if (window.confirm(t("mock.active.confirmSubmit", { answered, total: questions.length }))) handleSubmit(); }}
                 style={{ flex: 1, minWidth: 100, padding: "12px", borderRadius: 12, border: "none", background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, color: "#fff", fontWeight: 800, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
               >
-                Submit Exam ✓
+                {t("mock.active.submitExam")}
               </button>
             ) : (
               <button
                 onClick={() => setCurrentIdx(i => Math.min(questions.length - 1, i + 1))}
                 style={{ flex: 1, minWidth: 100, padding: "12px", borderRadius: 12, border: "none", background: accentColor, color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
               >
-                Next &rarr;
+                {t("mock.active.next")}
               </button>
             )}
           </div>
@@ -1387,7 +1417,7 @@ export default function MockExamShell({
 
         {/* Question navigator */}
         <details className="mes-navigator" open={navigatorOpen} onToggle={event => setNavigatorOpen(event.currentTarget.open)} style={{ background: "#fff", borderRadius: 16, padding: "16px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", position: "sticky", top: 70 }}>
-          <summary>Questions · {answered} of {questions.length} answered</summary>
+          <summary>{t("mock.nav.summary", { answered, total: questions.length })}</summary>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 4 }}>
             {questions.map((_, i) => {
               const isAnswered = answers[i]?.selected !== null;
@@ -1397,7 +1427,9 @@ export default function MockExamShell({
                 <button
                   key={i}
                   onClick={() => { setCurrentIdx(i); if (!window.matchMedia("(min-width: 769px)").matches) setNavigatorOpen(false); }}
-                  aria-label={`Question ${i + 1}${isFlaggedQ ? ", flagged" : ""}${isAnswered ? ", answered" : ", unanswered"}`}
+                  aria-label={t(isFlaggedQ
+                    ? (isAnswered ? "mock.nav.questionFlaggedAnswered" : "mock.nav.questionFlaggedUnanswered")
+                    : (isAnswered ? "mock.nav.questionAnswered" : "mock.nav.questionUnanswered"), { number: i + 1 })}
                   aria-current={isCurrent ? "step" : undefined}
                   style={{
                     padding: "6px 0", borderRadius: 6,
@@ -1414,9 +1446,9 @@ export default function MockExamShell({
           </div>
           <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 4 }}>
             {[
-              { color: "#DCFCE7", textColor: "#15803D", label: "Answered" },
-              { color: "#FEF9C3", textColor: "#A16207", label: "Flagged" },
-              { color: "#F8FAFC", textColor: "#94A3B8", label: "Unanswered" },
+              { color: "#DCFCE7", textColor: "#15803D", label: t("mock.nav.legendAnswered") },
+              { color: "#FEF9C3", textColor: "#A16207", label: t("mock.nav.legendFlagged") },
+              { color: "#F8FAFC", textColor: "#94A3B8", label: t("mock.nav.legendUnanswered") },
             ].map(({ color, textColor, label }) => (
               <div key={label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 12, height: 12, borderRadius: 3, background: color, border: "1px solid #E2E8F0" }} />
@@ -1425,10 +1457,10 @@ export default function MockExamShell({
             ))}
           </div>
           <button
-            onClick={() => { if (window.confirm(`Submit exam? You have answered ${answered}/${questions.length} questions.`)) handleSubmit(); }}
+            onClick={() => { if (window.confirm(t("mock.active.confirmSubmit", { answered, total: questions.length }))) handleSubmit(); }}
             style={{ width: "100%", marginTop: 14, padding: "10px", borderRadius: 10, border: "none", background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, color: "#fff", fontWeight: 800, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
           >
-            Submit Exam ✓
+            {t("mock.active.submitExam")}
           </button>
         </details>
       </div>
@@ -1447,7 +1479,7 @@ export default function MockExamShell({
           paidFeatures={features}
           examType={productKey}
           diagnosticAvailable={false}
-          previewName="mock-exam questions"
+          previewName={t("mock.gate.previewName")}
           backPath={practicePath}
           onUnlocked={() => {}}
         />

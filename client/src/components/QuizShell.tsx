@@ -28,6 +28,7 @@ import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markA
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
+import { StudyLocaleProvider } from "@/lib/studyLocale";
 import { buildPricingHref, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -689,6 +690,9 @@ export default function QuizShell({
   );
 
   return (
+    // Children without a course of their own, such as the settings drawer, read
+    // the locale from here rather than defaulting to English inside a French quiz.
+    <StudyLocaleProvider locale={locale}>
     <div className={`practice-page practice-screen learning-redesign${tutorOpen && renderAITutor ? " has-tutor" : ""}${showSessionRail ? " has-session-rail" : ""}`} style={{ background: "#F4F7FB", fontFamily: "'Sora', sans-serif", overscrollBehavior: "none" }}>
       <style>{`
         @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
@@ -1295,5 +1299,6 @@ export default function QuizShell({
       {/* ── Gate overlay (paywall) — rendered on top of the quiz ── */}
       {gate}
     </div>
+    </StudyLocaleProvider>
   );
 }

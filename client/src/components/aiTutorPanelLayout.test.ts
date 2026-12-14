@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { studyText } from "@shared/studyLocale";
 
 /**
  * Regression cover for two AI Tutor panel defects found on the live site 2026-10-16.
@@ -27,7 +28,11 @@ describe("AI Tutor quick prompts stay clickable", () => {
 
   it("renders the prompt buttons in a plain always-visible container", () => {
     const block = tsx.slice(tsx.indexOf("ai-tutor-prompts"));
-    expect(block).toContain("QUICK PROMPTS");
+    // The heading moved into the locale catalogue; check the component asks for
+    // it and that the key still reads as it did, rather than grepping for text
+    // that no longer lives in this file.
+    expect(block).toContain('t("tutor.quickPromptsHeading")');
+    expect(studyText("en", "tutor.quickPromptsHeading")).toBe("QUICK PROMPTS");
     // The buttons must still be wired to the send path.
     expect(block).toMatch(/onClick=\{\(\) => sendMessage\(q\)\}/);
   });

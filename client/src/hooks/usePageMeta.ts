@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { canonicalPage, homeAlternates, hostnameFromAuthority } from "@shared/sitePolicy";
 import { classifyAppRoute } from "@shared/appRoutes";
+import { HTML_LANG, type StudyLocale } from "@shared/studyLocale";
 
 interface PageMetaOptions {
   title: string;
@@ -9,6 +10,13 @@ interface PageMetaOptions {
   keywords?: string;
   path?: string;
   noindex?: boolean;
+  /**
+   * Language of this page's own content. A Quebec course is French, so the
+   * document must say so: screen readers pick their pronunciation from it, and
+   * a French page claiming to be English reads as gibberish. Defaults to
+   * English, which is what index.html already declares.
+   */
+  locale?: StudyLocale;
 }
 const BASE_TITLE = "Echelon Institute";
 const OG_IMAGE = "https://echeloninstitute.ca/og-image.png";
@@ -20,7 +28,7 @@ function setMeta(name: string, content: string, property = false) {
   el.setAttribute("content", content);
 }
 
-export function usePageMeta({ title, description, keywords, path, noindex }: PageMetaOptions) {
+export function usePageMeta({ title, description, keywords, path, noindex, locale = "en" }: PageMetaOptions) {
   const [location] = useLocation();
   useEffect(() => {
     const fullTitle = title.toLowerCase().includes(BASE_TITLE.toLowerCase()) ? title : `${title} | ${BASE_TITLE}`;
@@ -28,6 +36,7 @@ export function usePageMeta({ title, description, keywords, path, noindex }: Pag
     const blocked = noindex || route.kind !== "public" || /^\/courses\/[a-z0-9-]+\/interactive$/.test(route.path);
     const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked, path: path ?? route.path });
     document.title = fullTitle;
+    document.documentElement.lang = HTML_LANG[locale];
     setMeta("description", description);
     if (keywords) setMeta("keywords", keywords); else document.querySelector('meta[name="keywords"]')?.remove();
     setMeta("og:title", fullTitle, true);
@@ -35,7 +44,8 @@ export function usePageMeta({ title, description, keywords, path, noindex }: Pag
     setMeta("og:image", OG_IMAGE, true);
     setMeta("og:type", "website", true);
     setMeta("og:site_name", BASE_TITLE, true);
-    setMeta("og:locale", canonical?.locale ?? "en_CA", true);
+    // A French page must not advertise an English locale to a crawler either.
+    setMeta("og:locale", locale === "fr" ? "fr_CA" : canonical?.locale ?? "en_CA", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", fullTitle);
     setMeta("twitter:description", description);
@@ -52,5 +62,5 @@ export function usePageMeta({ title, description, keywords, path, noindex }: Pag
         const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = alternate.language; el.href = alternate.href; document.head.appendChild(el);
       }
     }
-  }, [title, description, keywords, path, noindex, location]);
+  }, [title, description, keywords, path, noindex, locale, location]);
 }
