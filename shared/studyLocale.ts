@@ -14,6 +14,12 @@
 import type { CourseEntry, ExamFamily } from "./courseRegistry";
 import type { Phrase } from "./studyStrings/types";
 import { QUIZ_STRINGS } from "./studyStrings/quiz";
+import { MOCK_EXAM_STRINGS } from "./studyStrings/mockExam";
+import { FLASHCARD_STRINGS } from "./studyStrings/flashcards";
+import { TUTOR_STRINGS } from "./studyStrings/tutor";
+import { ACCESS_STRINGS } from "./studyStrings/access";
+import { MODE_BAR_STRINGS } from "./studyStrings/modeBar";
+import { SETTINGS_STRINGS } from "./studyStrings/settings";
 
 export type { StudyLocale } from "./studyStrings/types";
 import type { StudyLocale } from "./studyStrings/types";
@@ -37,6 +43,12 @@ export const HTML_LANG: Record<StudyLocale, string> = { en: "en", fr: "fr-CA" };
  */
 export const STUDY_STRINGS = {
   ...QUIZ_STRINGS,
+  ...MOCK_EXAM_STRINGS,
+  ...FLASHCARD_STRINGS,
+  ...TUTOR_STRINGS,
+  ...ACCESS_STRINGS,
+  ...MODE_BAR_STRINGS,
+  ...SETTINGS_STRINGS,
 } as const satisfies Record<string, Phrase>;
 
 export type StudyStringKey = keyof typeof STUDY_STRINGS;
