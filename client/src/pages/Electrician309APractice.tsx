@@ -66,6 +66,9 @@ export default function Electrician309APractice() {
     noCalcQuestions={session.noCalcQuestions}
     onCalcOnlyToggle={session.handleCalcOnlyToggle}
     current={session.current}
+    questionStatus={session.questionStatus}
+    questionError={session.questionError}
+    onRetryQuestions={session.retryQuestions}
     selected={session.selected}
     confidence={session.confidence}
     confirmed={session.confirmed}
