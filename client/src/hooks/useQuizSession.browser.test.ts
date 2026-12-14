@@ -17,16 +17,18 @@ beforeAll(async () => {
       import React, { useEffect } from 'react';
       import { createRoot } from 'react-dom/client';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
-      Math.random=()=>0;
+      Math.random=()=>Number(new URLSearchParams(location.search).get('random')??0);
       window.bank = Array.from({length:15}, (_,i)=>({id:i+1,module:i<4?'Safety':'Pumps',topic:i%2?'Topic B':'Topic A',difficulty:'medium',question:'Synthetic '+(i+1),options:['A','B','C','D'],correctIndex:2,explanation:'Synthetic explanation',isCalc:i%2===0}));
       window.attempts=[]; window.requests=[];
       window.timedCallbackCount=0;
       const nativeSetTimeout=window.setTimeout.bind(window);
       window.setTimeout=(callback,delay,...args)=>nativeSetTimeout(()=>{if(delay===800)window.timedCallbackCount++;callback(...args)},delay);
       function App(){
-        const session=useQuizSession({examType:window.course,allQuestions:window.free?window.bank:[],freeCourse:window.free});
+        const [bank,setBank]=React.useState(window.bankOverride??window.bank);
+        window.setBank=setBank;
+        const session=useQuizSession({examType:window.course,allQuestions:window.free?bank:[],freeCourse:window.free});
         window.session=session;
-        useEffect(()=>{if(window.free&&!session.initialized)session.initialize()},[session.initialized]);
+        useEffect(()=>{if(window.free&&!session.initialized)session.initialize()},[session.initialized,session.initialize]);
         return <pre id="state">{JSON.stringify({id:session.current?.id,selected:session.selected,confirmed:session.confirmed,history:session.history.map(h=>h.questionId),status:session.questionStatus,module:session.selectedModule,calc:session.calcOnly,mode:session.quizMode})}</pre>;
       }
       const root=createRoot(document.getElementById('root'));
@@ -81,12 +83,17 @@ beforeAll(async () => {
     },
   });
   script = result.outputFiles[0].text;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+      : {}),
+  });
 }, 30000);
 afterAll(async () => {
   await browser?.close();
 });
-async function setup(course: string, free = false, search = "", hasAccess = true) {
+async function setup(course: string, free = false, search = "", hasAccess = true, options: { bank?: unknown[]; waitForQuestion?: boolean } = {}) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.route("**/*", route =>
@@ -99,19 +106,21 @@ async function setup(course: string, free = false, search = "", hasAccess = true
   );
   await page.goto("https://practice.echelon.test/" + search);
   await page.evaluate(
-    ({ course, free, hasAccess }) => {
-      Object.assign(window, { course, free, access: { hasAccess } });
+    ({ course, free, hasAccess, bank }) => {
+      Object.assign(window, { course, free, access: { hasAccess }, bankOverride: bank });
       localStorage.setItem(
         "echelon_subscription_email",
         "practice@echelon.test"
       );
     },
-    { course, free, hasAccess }
+    { course, free, hasAccess, bank: options.bank }
   );
   await page.addScriptTag({ content: script });
-  await expect
-    .poll(() => page.evaluate(() => (window as any).session.current?.id))
-    .toBeTruthy();
+  if (options.waitForQuestion !== false) {
+    await expect.poll(() => page.evaluate(() => (window as any).session.current?.id)).toBeTruthy();
+  } else {
+    await expect.poll(() => page.evaluate(() => Boolean((window as any).session))).toBe(true);
+  }
   return page;
 }
 async function action(page: Page, name: string, value?: unknown) {
@@ -133,6 +142,83 @@ const courses = [
   ["us-class1-water", false],
   ["electrician-309a", true],
 ] as const;
+describe("free-course initial practice filters", () => {
+  it.each([
+    ["module", "?module=Pumps", "Pumps", false],
+    ["calculation-only", "?calcOnly=true&random=0.1", undefined, true],
+    ["combined", "?module=Pumps&calcOnly=true&random=0.1", "Pumps", true],
+    ["topic", "?topic=Topic%20B", undefined, false],
+  ] as const)("honours the initial %s selection before the first answer", async (_name, search, module, calcOnly) => {
+    const page = await setup("electrician-309a", true, search);
+    try {
+      const current = await page.evaluate(() => (window as any).session.current);
+      if (module) expect(current.module).toBe(module);
+      if (calcOnly) expect(current.isCalc).toBe(true);
+      if (search.includes("topic=")) expect(current.topic).toBe("Topic B");
+      expect(await page.evaluate(() => (window as any).attempts)).toHaveLength(0);
+      expect(await page.evaluate(() => (window as any).requests)).toHaveLength(0);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+describe("free-course filter boundaries", () => {
+  it("keeps an empty deep-link empty on restart and settings, then recovers through module selection", async () => {
+    const page = await setup("electrician-309a", true, "?module=Missing", true, { waitForQuestion: false });
+    try {
+      await expect.poll(() => page.evaluate(() => (window as any).session.initialized)).toBe(true);
+      for (const handler of [null, "resetSession", "handleSettingsApply"]) {
+        if (handler) await action(page, handler, handler === "handleSettingsApply"
+          ? { sessionSize: 15, difficulty: "all", timedMode: false, timedSeconds: 60 } : undefined);
+        expect(await page.evaluate(() => (window as any).session.current)).toBeNull();
+        expect(await page.evaluate(() => (window as any).session.questionStatus)).toBe("empty");
+      }
+      await action(page, "handleModuleChange", "Pumps");
+      expect(await page.evaluate(() => (window as any).session.current.module)).toBe("Pumps");
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).toBeUndefined();
+      await action(page, "handleModuleChange", "Missing");
+      expect(await page.evaluate(() => (window as any).session.current)).toBeNull();
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).toBe("empty");
+      expect(await page.evaluate(() => (window as any).attempts)).toHaveLength(0);
+    } finally { await page.context().close(); }
+  });
+  it("waits for the bank rather than treating unloaded data as an empty selection", async () => {
+    const page = await setup("electrician-309a", true, "?module=Pumps", true, { bank: [], waitForQuestion: false });
+    try {
+      expect(await page.evaluate(() => (window as any).session.initialized)).toBe(false);
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).not.toBe("empty");
+      await page.evaluate(() => (window as any).setBank((window as any).bank));
+      await expect.poll(() => page.evaluate(() => (window as any).session.current?.module)).toBe("Pumps");
+      const first = await page.evaluate(() => (window as any).session.current.id);
+      await action(page, "initialize");
+      expect(await page.evaluate(() => (window as any).session.current.id)).toBe(first);
+    } finally { await page.context().close(); }
+  });
+  it.each([[14, 1], [15, 2]])("uses only the selected slice for the %i-question difficulty threshold", async (mediumCount, expectedId) => {
+    const bank = Array.from({ length: mediumCount + 1 }, (_, i) => ({ id: i + 1, module: "Pumps", difficulty: i === 0 ? "easy" : "medium", question: `Synthetic ${i}`, options: ["A","B","C","D"], correctIndex: 2, explanation: "Synthetic explanation", isCalc: false }));
+    bank.push({ ...bank[1], id: 100, module: "Safety" });
+    const page = await setup("electrician-309a", true, "?module=Pumps", true, { bank });
+    try {
+      expect(await page.evaluate(() => (window as any).session.current.id)).toBe(expectedId);
+      expect(await page.evaluate(() => (window as any).session.current.module)).toBe("Pumps");
+    } finally { await page.context().close(); }
+  });
+  it("does not escape a topic when its small slice is exhausted and restarted", async () => {
+    const page = await setup("electrician-309a", true, "?topic=Topic%20B");
+    try {
+      for (let i = 0; i < 7; i++) {
+        expect(await page.evaluate(() => (window as any).session.current.topic)).toBe("Topic B");
+        await action(page, "setSelected", 2);
+        await action(page, "handleConfirm");
+        await action(page, "handleNext");
+      }
+      expect(await page.evaluate(() => (window as any).session.current)).toBeNull();
+      expect(await page.evaluate(() => (window as any).attempts)).toHaveLength(7);
+      await action(page, "resetSession");
+      expect(await page.evaluate(() => (window as any).session.current.topic)).toBe("Topic B");
+    } finally { await page.context().close(); }
+  });
+});
 describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
   it("does not skip the next unanswered question when Next beats timed auto-advance", async () => {
     const page = await setup(course, free);

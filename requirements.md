@@ -35,3 +35,7 @@ Serve correct initial HTML and client metadata for the US root and regional page
 ## Approved December 13 release
 
 The owner approved PR340's US homepage alignment, PR341's ten free AI Tutor messages per active course, PR342's shared public footer, and PR337's staged banks. Father separately approved native US$129 pricing for us-class1-water, us-class1-water-dist and us-texas-class-d-water at 08:52 Eastern. Preserve legitimate CAD checkout sessions already issued at their original CA$149, without allowing new CAD sales for these products. Free tutor messages are a one-time allowance per course, not daily; anonymous enforcement remains best effort through the existing server-issued identity. Paid course access retains its daily 100-message allowance. Preserve shared Canada/US direct quiz discovery and employer non-diversion. Question-bank v2 files remain staged, not implicitly imported by website publication.
+
+## Free practice selection consistency
+
+The deliberately free 309A course must apply its selected module, topic and calculations-only filters before displaying the first question. Keep the existing medium/hard preference inside the selected slice. Unloaded banks remain pending. A loaded slice with no matches shows the existing recovery controls instead of an unrelated question or blank page. Restart and settings preserve that selection, and choosing an available module clears the empty state. Preserve question identities, attempts, paid delivery, access rules and all commercial policy.
