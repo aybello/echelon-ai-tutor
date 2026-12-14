@@ -17,6 +17,7 @@ beforeAll(async () => {
       import React, { useEffect } from 'react';
       import { createRoot } from 'react-dom/client';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
+      import PracticeQuestionStatus from './client/src/components/PracticeQuestionStatus';
       Math.random=()=>Number(new URLSearchParams(location.search).get('random')??0);
       window.bank = Array.from({length:15}, (_,i)=>({id:i+1,module:i<4?'Safety':'Pumps',topic:i%2?'Topic B':'Topic A',difficulty:'medium',question:'Synthetic '+(i+1),options:['A','B','C','D'],correctIndex:2,explanation:'Synthetic explanation',isCalc:i%2===0}));
       window.attempts=[]; window.requests=[];
@@ -29,7 +30,8 @@ beforeAll(async () => {
         const session=useQuizSession({examType:window.course,allQuestions:window.free?bank:[],freeCourse:window.free});
         window.session=session;
         useEffect(()=>{if(window.free&&!session.initialized)session.initialize()},[session.initialized,session.initialize]);
-        return <pre id="state">{JSON.stringify({id:session.current?.id,selected:session.selected,confirmed:session.confirmed,history:session.history.map(h=>h.questionId),status:session.questionStatus,module:session.selectedModule,calc:session.calcOnly,mode:session.quizMode})}</pre>;
+        return <><pre id="state">{JSON.stringify({id:session.current?.id,selected:session.selected,confirmed:session.confirmed,history:session.history.map(h=>h.questionId),status:session.questionStatus,module:session.selectedModule,calc:session.calcOnly,mode:session.quizMode})}</pre>
+          {session.questionStatus === 'empty' && <PracticeQuestionStatus status="empty" answerCount={session.history.length} modules={[{name:'Safety'},{name:'Pumps'}]} selectedModule={session.selectedModule} calcOnly={session.calcOnly} hasCalcOnly onModuleChange={session.handleModuleChange} onCalcOnlyToggle={session.handleCalcOnlyToggle} onRestart={session.resetSession}/>}</>;
       }
       const root=createRoot(document.getElementById('root'));
       window.unmount=()=>root.unmount();
@@ -190,6 +192,7 @@ describe("free-course filter boundaries", () => {
       await page.evaluate(() => (window as any).setBank((window as any).bank));
       await expect.poll(() => page.evaluate(() => (window as any).session.current?.module)).toBe("Pumps");
       const first = await page.evaluate(() => (window as any).session.current.id);
+      await page.evaluate(() => { Math.random = () => 0.99; });
       await action(page, "initialize");
       expect(await page.evaluate(() => (window as any).session.current.id)).toBe(first);
     } finally { await page.context().close(); }
@@ -216,6 +219,54 @@ describe("free-course filter boundaries", () => {
       expect(await page.evaluate(() => (window as any).attempts)).toHaveLength(7);
       await action(page, "resetSession");
       expect(await page.evaluate(() => (window as any).session.current.topic)).toBe("Topic B");
+    } finally { await page.context().close(); }
+  });
+});
+describe("free-course empty selection recovery", () => {
+  it("retains the topic when calculation-only is turned off", async () => {
+    const page = await setup("electrician-309a", true, "?topic=Topic%20B&calcOnly=true", true, { waitForQuestion: false });
+    try {
+      await expect.poll(() => page.evaluate(() => (window as any).session.questionStatus)).toBe("empty");
+      await action(page, "handleCalcOnlyToggle");
+      expect(await page.evaluate(() => (window as any).session.current?.topic)).toBe("Topic B");
+      expect(await page.evaluate(() => (window as any).session.calcOnly)).toBe(false);
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).toBeUndefined();
+    } finally { await page.context().close(); }
+  });
+  it("recovers through the rendered empty-state Calc Only control without escaping the topic", async () => {
+    const page = await setup("electrician-309a", true, "?topic=Topic%20B&calcOnly=true", true, { waitForQuestion: false });
+    try {
+      await expect.poll(() => page.getByRole("status").textContent()).toContain("No questions are available");
+      await page.getByRole("button", { name: "Turn off Calc Only", exact: true }).click();
+      await expect.poll(() => page.evaluate(() => (window as any).session.current?.topic)).toBe("Topic B");
+      expect(await page.getByRole("status").count()).toBe(0);
+      expect(await page.evaluate(() => (window as any).attempts)).toHaveLength(0);
+    } finally { await page.context().close(); }
+  });
+  it("keeps Standard recovery empty when the retained module has no matches", async () => {
+    const page = await setup("electrician-309a", true, "?mode=missed&module=Missing", true, { waitForQuestion: false });
+    try {
+      await expect.poll(() => page.evaluate(() => (window as any).session.initialized)).toBe(true);
+      await action(page, "handleModeChange", "standard");
+      expect(await page.evaluate(() => (window as any).session.current)).toBeNull();
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).toBe("empty");
+    } finally { await page.context().close(); }
+  });
+  it("retains recovery status when missed IDs have no local bank match", async () => {
+    const bank = [{ id: 1, module: "Safety", topic: "Topic A", difficulty: "medium", question: "Synthetic", options: ["A","B","C","D"], correctIndex: 2, explanation: "Synthetic explanation", isCalc: false }];
+    const page = await setup("electrician-309a", true, "", true, { bank });
+    try {
+      await action(page, "handleModeChange", "missed");
+      expect(await page.evaluate(() => (window as any).session.current)).toBeNull();
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).toBe("empty");
+    } finally { await page.context().close(); }
+  });
+  it("intersects initial bookmarks with the selected module", async () => {
+    const page = await setup("electrician-309a", true, "?mode=bookmarked&module=Pumps", true, { waitForQuestion: false });
+    try {
+      await expect.poll(() => page.evaluate(() => (window as any).session.initialized)).toBe(true);
+      expect(await page.evaluate(() => (window as any).session.current)).toBeNull();
+      expect(await page.evaluate(() => (window as any).session.questionStatus)).toBe("empty");
     } finally { await page.context().close(); }
   });
 });

@@ -550,13 +550,12 @@ export function useQuizSession({
       qs = allQuestions.filter((q) => bookmarkedIds.has(q.id) && !usedIds.has(q.id));
     } else if (quizMode === "low-confidence" && lowConfidenceIds.size > 0) {
       qs = allQuestions.filter((q) => lowConfidenceIds.has(q.id) && !usedIds.has(q.id));
-    } else {
-      if (selectedModule)
-        qs = qs.filter((q) => q.module === selectedModule);
-      if (selectedTopic)
-        qs = qs.filter((q) => (q.topic ?? q.module) === selectedTopic);
-      if (calcOnly) qs = qs.filter((q) => q.isCalc === true);
     }
+    if (selectedModule)
+      qs = qs.filter((q) => q.module === selectedModule);
+    if (selectedTopic)
+      qs = qs.filter((q) => (q.topic ?? q.module) === selectedTopic);
+    if (calcOnly) qs = qs.filter((q) => q.isCalc === true);
     // Apply difficulty filter from quiz settings (only when a specific difficulty is chosen)
     if (quizSettings.difficulty && quizSettings.difficulty !== "all") {
       const filtered = qs.filter((q) => q.difficulty === quizSettings.difficulty);
@@ -967,22 +966,28 @@ export function useQuizSession({
       clearUI();
 
       if (queue) { setRevision(v => v + 1); return; }
+      let newPool = allQuestions;
       if (mode === "missed") {
         const ids = missedData?.questionIds ?? [];
         setMissedIds(ids);
-        if (ids.length > 0) {
-          const missedSet = new Set(ids);
-          const mPool = allQuestions.filter((q) => missedSet.has(q.id));
-          setCurrent(pickRandom(mPool));
-        } else {
-          setCurrent(null);
-        }
-      } else {
-        setCurrent(pickRandom(allQuestions));
+        const missedSet = new Set(ids);
+        newPool = newPool.filter((q) => missedSet.has(q.id));
+      } else if (mode === "bookmarked" && bookmarkedIds.size > 0) {
+        newPool = newPool.filter((q) => bookmarkedIds.has(q.id));
+      } else if (mode === "low-confidence" && lowConfidenceIds.size > 0) {
+        newPool = newPool.filter((q) => lowConfidenceIds.has(q.id));
       }
-      setQuestionStatus(undefined);
+      if (selectedModule) newPool = newPool.filter((q) => q.module === selectedModule);
+      if (selectedTopic) newPool = newPool.filter((q) => (q.topic ?? q.module) === selectedTopic);
+      if (calcOnly) newPool = newPool.filter((q) => q.isCalc === true);
+      if (quizSettings.difficulty && quizSettings.difficulty !== "all") {
+        const filtered = newPool.filter((q) => q.difficulty === quizSettings.difficulty);
+        if (filtered.length > 0) newPool = filtered;
+      }
+      setCurrent(pickRandom(newPool));
+      setQuestionStatus(newPool.length > 0 ? undefined : "empty");
     },
-    [missedData, allQuestions, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity],
+    [missedData, allQuestions, bookmarkedIds, lowConfidenceIds, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity],
   );
 
   // ── Settings apply ─────────────────────────────────────────────────────────
@@ -1024,9 +1029,12 @@ export function useQuizSession({
     }
     const next = !calcOnly;
     const newPool = allQuestions.filter((q) => !next || q.isCalc);
-    const filtered = selectedModule
+    const modulePool = selectedModule
       ? newPool.filter((q) => q.module === selectedModule)
       : newPool;
+    const filtered = selectedTopic
+      ? modulePool.filter((q) => (q.topic ?? q.module) === selectedTopic)
+      : modulePool;
     // Guard: if toggling ON but no calc questions exist, don't toggle — keep current state
     if (!queue && next && filtered.length === 0) {
       setNoCalcQuestions(true);
@@ -1043,7 +1051,7 @@ export function useQuizSession({
     if (queue) return;
     setCurrent(pickRandom(filtered));
     setQuestionStatus(filtered.length > 0 ? undefined : "empty");
-  }, [practiceFiltersEnabled, calcOnly, allQuestions, selectedModule, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity]);
+  }, [practiceFiltersEnabled, calcOnly, allQuestions, selectedModule, selectedTopic, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity]);
 
   // ── Module change ──────────────────────────────────────────────────────────
   const handleModuleChange = useCallback(
