@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { QUEBEC_PRACTICE_BANKS, QUEBEC_OFFICIAL_EXAM, QC_PRACTICE_MOCK, quebecBank } from "./quebecBanks";
 import { getAllCourses, getCourseByKey, resolveCourseKey } from "./courseRegistry";
+import { classifyAppRoute } from "./appRoutes";
 
 const manifest = (bank: string) => JSON.parse(readFileSync(
   fileURLToPath(new URL(`../content/qc-banks/${bank}/manifest.json`, import.meta.url)), "utf8"));
@@ -75,6 +76,36 @@ describe("Quebec practice banks", () => {
       expect(official.maxQuestions).toBeGreaterThan(official.minQuestions);
       expect(official.passMark).toBe(0.6);
       expect(QC_PRACTICE_MOCK.count).toBeGreaterThan(official.maxQuestions);
+    }
+  });
+
+  it("serves the Quebec landing page as a public route", () => {
+    expect(classifyAppRoute("/quebec").kind).toBe("public");
+    expect(classifyAppRoute("/quebec/").kind).toBe("public");
+    expect(classifyAppRoute("/quebec?utm_source=x").kind).toBe("public");
+  });
+
+  // Until a bank is reviewed and released, its study pages must not be reachable
+  // or indexable. They become public automatically once the course is active.
+  it("keeps the study tools out of reach while the courses are unreleased", () => {
+    for (const bank of QUEBEC_PRACTICE_BANKS) {
+      const live = getCourseByKey(bank.courseKey)?.isActive ?? false;
+      for (const tool of ["pratique", "examen", "cartes"]) {
+        expect(classifyAppRoute(`/quebec/${tool}/${bank.courseKey}`).kind)
+          .toBe(live ? "public" : "not-found");
+      }
+    }
+  });
+
+  it("refuses a non-Quebec course key on a Quebec route, and the reverse", () => {
+    for (const tool of ["pratique", "examen", "cartes"]) {
+      // An active US bank must not become reachable through the Quebec section.
+      expect(classifyAppRoute(`/quebec/${tool}/ca-water-treatment-t1`).kind).toBe("not-found");
+      expect(classifyAppRoute(`/quebec/${tool}/class1-water`).kind).toBe("not-found");
+      expect(classifyAppRoute(`/quebec/${tool}/no-such-course`).kind).toBe("not-found");
+    }
+    for (const bank of QUEBEC_PRACTICE_BANKS) {
+      expect(classifyAppRoute(`/us/practice/${bank.courseKey}`).kind).toBe("not-found");
     }
   });
 });
