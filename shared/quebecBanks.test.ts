@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { QUEBEC_PRACTICE_BANKS, QUEBEC_OFFICIAL_EXAM, QC_PRACTICE_MOCK, quebecBank } from "./quebecBanks";
+import { getAllCourses, getCourseByKey, resolveCourseKey } from "./courseRegistry";
+
+const manifest = (bank: string) => JSON.parse(readFileSync(
+  fileURLToPath(new URL(`../content/qc-banks/${bank}/manifest.json`, import.meta.url)), "utf8"));
+
+describe("Quebec practice banks", () => {
+  it("registers exactly the banks that exist as built content", () => {
+    for (const bank of QUEBEC_PRACTICE_BANKS) {
+      const built = manifest(bank.certificate.toLowerCase());
+      expect(built.bankKey).toBe(bank.bankKey);
+      expect(built.count).toBe(bank.count);
+      expect(built.count - built.calculations).toBe(bank.conceptualCount);
+      expect(built.locale).toBe("fr-CA");
+    }
+  });
+
+  it("gives every Quebec bank a course whose question bank is that bank", () => {
+    for (const bank of QUEBEC_PRACTICE_BANKS) {
+      const course = getCourseByKey(bank.courseKey);
+      expect(course, `no course for ${bank.courseKey}`).toBeDefined();
+      expect(course!.questionBankKey).toBe(bank.bankKey);
+      expect(course!.examFamily).toBe("qc-state");
+      expect(course!.provinceOrRegion).toBe("quebec");
+    }
+  });
+
+  it("has no Quebec course without a bank", () => {
+    const quebec = getAllCourses().filter(course => course.examFamily === "qc-state");
+    expect(quebec.map(course => course.courseKey).sort())
+      .toEqual(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey).sort());
+  });
+
+  // The content is unreviewed and nothing is imported, so an accidental flip to
+  // active would put unreviewed French material in front of a paying learner.
+  it("keeps every Quebec course inactive until it is reviewed and released", () => {
+    for (const course of getAllCourses().filter(c => c.examFamily === "qc-state")) {
+      expect(course.isActive, `${course.courseKey} must stay inactive`).toBe(false);
+    }
+  });
+
+  it("never shares a question bank with another exam family", () => {
+    const quebecBankKeys = new Set<string>(QUEBEC_PRACTICE_BANKS.map(bank => bank.bankKey));
+    const foreign = getAllCourses()
+      .filter(course => course.examFamily !== "qc-state" && quebecBankKeys.has(course.questionBankKey));
+    expect(foreign.map(course => course.courseKey)).toEqual([]);
+  });
+
+  it("routes every Quebec course under /quebec/ and nowhere else", () => {
+    for (const course of getAllCourses().filter(c => c.examFamily === "qc-state")) {
+      for (const path of [course.quizPath, course.mockExamPath, course.flashcardPath]) {
+        expect(path, `${course.courseKey} path`).toMatch(/^\/quebec\//);
+      }
+    }
+    const strays = getAllCourses()
+      .filter(c => c.examFamily !== "qc-state" && c.quizPath.startsWith("/quebec/"));
+    expect(strays.map(c => c.courseKey)).toEqual([]);
+  });
+
+  it("resolves Quebec course keys without colliding with another family", () => {
+    for (const bank of QUEBEC_PRACTICE_BANKS) {
+      expect(resolveCourseKey(bank.courseKey)?.examFamily).toBe("qc-state");
+      expect(quebecBank(bank.courseKey)?.bankKey).toBe(bank.bankKey);
+    }
+    expect(quebecBank("pa-class-e-water-distribution")).toBeUndefined();
+  });
+
+  // Our practice session must never be mistaken for the Ministry's exam.
+  it("keeps Echelon practice settings separate from the official exam facts", () => {
+    for (const bank of QUEBEC_PRACTICE_BANKS) {
+      const official = QUEBEC_OFFICIAL_EXAM[bank.courseKey];
+      expect(official.maxQuestions).toBeGreaterThan(official.minQuestions);
+      expect(official.passMark).toBe(0.6);
+      expect(QC_PRACTICE_MOCK.count).toBeGreaterThan(official.maxQuestions);
+    }
+  });
+});

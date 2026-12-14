@@ -63,6 +63,36 @@ de sorte qu'ajouter des questions à la fin ne déplace aucune réponse existant
   une conduite, levée d'un avis d'ébullition, teneur minimale en chlore résiduel dans le réseau),
   aucune question n'affirme de valeur. Voir `AUTHORING-BRIEF.md`.
 
+## Branchement dans l'application (fait)
+
+Les deux cours sont inscrits au registre, **inactifs** :
+
+- `shared/courseRegistry.ts` ajoute la famille d'examens `qc-state` et la region
+  `quebec`, puis les cours `qc-opa` et `qc-ord`. Le Quebec a ses propres certificats,
+  delivres par le ministere du Travail, de l'Emploi et de la Solidarite sociale, et
+  ses examens sont en francais : la famille est donc distincte, et aucune banque
+  quebecoise n'est atteignable depuis une cle de cours ontarienne, WPI ou americaine.
+- `shared/quebecBanks.ts` decrit les deux banques et, separement, les faits publies
+  sur l'examen officiel. Les reglages de la session d'entrainement d'Echelon y sont
+  volontairement a part des faits de l'examen, pour qu'un changement de l'un ne
+  puisse jamais se lire comme un changement de l'autre.
+- `server/_core/aiTutorPolicy.ts` fait repondre le tuteur **en francais** pour un
+  cours quebecois, en unites metriques, et lui interdit d'affirmer une exigence du
+  Ministere ou une valeur que le Reglement ne publie pas.
+- `shared/quebecBanks.test.ts` verrouille l'ensemble : les comptes correspondent aux
+  banques construites, chaque cours pointe sur sa propre banque, aucune banque n'est
+  partagee avec une autre famille, les chemins restent sous `/quebec/`, et **chaque
+  cours doit rester inactif**.
+
+## Ce qui n'est pas encore branche
+
+- **Les routes `/quebec/...` n'existent pas encore** dans `client/src/App.tsx`. Les
+  chemins sont reserves au registre; les pages viennent avec la section francaise.
+- **Aucune banque n'est importee** dans une base de donnees, donc aucun ecran d'etude
+  ne peut encore afficher ces questions, meme en activant un cours.
+- Les ecrans d'etude sont encore en anglais; seules les questions sont en francais.
+- Aucun produit, aucun prix : `productKey` est reserve, rien n'est vendable.
+
 ## Avant la mise en vente — ce qui reste à faire
 
 1. **Révision par un opérateur francophone titulaire du certificat.** Les items sont

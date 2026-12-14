@@ -22,12 +22,14 @@
  * "us-wpi" is a SEPARATE family from "western". Both reference WPI-aligned
  * material, but US courses carry their own course keys, question bank keys,
  * products and mock profile. "us-state" is a separate, state-specific US
- * family. A Canadian bank is never reachable from a US course key, and a US
- * bank is never reachable from a Canadian one. Any code branching on family
- * must handle all four cases explicitly.
+ * family. "qc-state" is the Quebec family: its exams are set by the Quebec
+ * employment ministry, are written in French, and share no bank with any
+ * other family. A Canadian bank is never reachable from a US course key, and
+ * a US bank is never reachable from a Canadian one. Any code branching on
+ * family must handle all five cases explicitly.
  */
-export type ExamFamily = "ontario" | "western" | "us-wpi" | "us-state";
-export type ProvinceOrRegion = "ontario" | "western" | "united-states";
+export type ExamFamily = "ontario" | "western" | "us-wpi" | "us-state" | "qc-state";
+export type ProvinceOrRegion = "ontario" | "western" | "united-states" | "quebec";
 export type TrackType =
   | "water-treatment"
   | "wastewater-treatment"
@@ -2685,6 +2687,44 @@ const REGISTRY: CourseEntry[] = [
       "teamAssignable": false,
       "aliases": [],
       "isActive": true
+  },
+  {
+      "courseKey": "qc-opa",
+      "displayName": "Préposé à l'aqueduc (OPA), qualification du Québec",
+      "shortName": "QC OPA Aqueduc",
+      "provinceOrRegion": "quebec",
+      "examFamily": "qc-state",
+      "track": "water-distribution",
+      "classLevel": 0,
+      "quizPath": "/quebec/pratique/qc-opa",
+      "mockExamPath": "/quebec/examen/qc-opa",
+      "flashcardPath": "/quebec/cartes/qc-opa",
+      "formulaPath": null,
+      "productKey": "qc-opa",
+      "subscriptionTier": "all-access",
+      "questionBankKey": "qc-opa-aqueduc",
+      "teamAssignable": false,
+      "aliases": [],
+      "isActive": false
+  },
+  {
+      "courseKey": "qc-ord",
+      "displayName": "Réseau de distribution d'eau potable (ORD), qualification du Québec",
+      "shortName": "QC ORD Distribution",
+      "provinceOrRegion": "quebec",
+      "examFamily": "qc-state",
+      "track": "water-distribution",
+      "classLevel": 0,
+      "quizPath": "/quebec/pratique/qc-ord",
+      "mockExamPath": "/quebec/examen/qc-ord",
+      "flashcardPath": "/quebec/cartes/qc-ord",
+      "formulaPath": null,
+      "productKey": "qc-ord",
+      "subscriptionTier": "all-access",
+      "questionBankKey": "qc-ord-distribution",
+      "teamAssignable": false,
+      "aliases": [],
+      "isActive": false
   },
 ];
 
