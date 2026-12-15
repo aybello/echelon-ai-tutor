@@ -7,6 +7,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: {
   dashboardAuth: { me: { useQuery: () => ({ data: null }) } },
   stripe: {
     getCommercialAvailability: { useQuery: () => ({ data: { products: [] }, isLoading: false, isError: false }) },
+    checkAccess: { useQuery: () => ({ data: { hasAccess: false } }) },
     createCheckoutSession: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
   },
 } }));

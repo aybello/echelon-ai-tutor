@@ -31,6 +31,7 @@ beforeAll(async () => {
         ? { loader: "tsx", resolveDir: process.cwd(), contents: `import React from 'react'; export const Link=({href,children,...props})=><a href={href} {...props}>{children}</a>;` }
         : { loader: "js", contents: `
         export const trpc={stripe:{
+          checkAccess:{useQuery:()=>({data:{hasAccess:Boolean(window.__owned)}})},
           getCommercialAvailability:{useQuery:()=>({data:{products:[{key:window.__key}]},isLoading:false,isError:false,refetch(){}})},
           createCheckoutSession:{useMutation:(options)=>({isPending:false,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
         }};` });
