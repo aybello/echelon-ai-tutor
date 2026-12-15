@@ -44,9 +44,18 @@ describe("owner-authorized US state practice activation", () => {
     }
     expect(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(96);
     expect(US_STATE_PRACTICE_BANKS.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(0);
-    expect(getAllCourses()).toHaveLength(135);
-    expect(new Set(getAllCourses().map(course => course.courseKey)).size).toBe(135);
-    expect(getAllActiveCourseKeys().filter(key => key !== "electrician-309a")).toHaveLength(134);
+    const courses = getAllCourses();
+    const quebec = courses.filter(course => course.examFamily === "qc-state");
+    const activeKeys = getAllActiveCourseKeys();
+    expect(courses.filter(course => course.examFamily !== "qc-state")).toHaveLength(135);
+    expect(quebec.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
+    expect(new Set(courses.map(course => course.courseKey)).size).toBe(137);
+    for (const course of quebec) {
+      expect(course.isActive).toBe(false);
+      expect(activeKeys).not.toContain(course.courseKey);
+    }
+    expect(activeKeys).toHaveLength(135);
+    expect(activeKeys.filter(key => key !== "electrician-309a")).toHaveLength(134);
     for (const key of approvedKeys) {
       expect(getCourseByKey(key)).toMatchObject({ isActive: true, teamAssignable: false, aliases: [], productKey: key, questionBankKey: key });
     }

@@ -647,6 +647,18 @@
     },
     {
       "path": "/404"
+    },
+    {
+      "path": "/quebec"
+    },
+    {
+      "path": "/quebec/pratique/:courseKey"
+    },
+    {
+      "path": "/quebec/examen/:courseKey"
+    },
+    {
+      "path": "/quebec/cartes/:courseKey"
     }
   ]
 }
