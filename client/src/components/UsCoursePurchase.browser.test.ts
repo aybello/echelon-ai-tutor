@@ -16,6 +16,7 @@ beforeAll(async () => {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
         export const trpc={stripe:{
+          checkAccess:{useQuery:()=>({data:{hasAccess:Boolean(window.__owned)}})},
           getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error,refetch:()=>{window.__refetches=(window.__refetches||0)+1;}})},
           createCheckoutSession:{useMutation:(options)=>({isPending:window.__pending,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
         }};` }));
@@ -80,6 +81,23 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     try { const buy = page.getByRole("button", { name: "Opening checkout…" }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
     finally { await page.close(); }
   });
+  it("sends a learner who already owns the course to it instead of offering a second purchase", async () => {
+    const owned = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      owned.setDefaultTimeout(2500);
+      await owned.route("**/*", route => route.request().isNavigationRequest()
+        ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+      await owned.goto("https://commerce.echelon.test/us/courses");
+      await owned.evaluate(() => Object.assign(window, { __key: "tx-water-c-distribution", __availability: { products: [{ key: "tx-water-c-distribution" }] }, __loading: false, __error: false, __pending: false, __calls: [], __owned: true }));
+      await owned.addScriptTag({ content: script });
+      await owned.waitForFunction(() => Boolean((window as any).__rendered));
+      expect(await owned.locator("body").innerText()).toContain("You already have this course pass.");
+      expect(await owned.getByRole("button", { name: /Buy course pass/ }).count()).toBe(0);
+      expect(await owned.getByRole("link", { name: /^Open / }).getAttribute("href")).toBe("/us/practice/tx-water-c-distribution");
+      expect(await owned.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await owned.close(); }
+  });
+
   it("never renders a buy control for a held bank", async () => {
     const page = await mount(390, "future-us-bank", { products: [{ key: "future-us-bank" }] });
     try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }

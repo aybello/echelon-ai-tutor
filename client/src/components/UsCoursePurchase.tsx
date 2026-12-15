@@ -27,6 +27,9 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
   const availability = trpc.stripe.getCommercialAvailability.useQuery(undefined, {
     enabled: Boolean(product), staleTime: 30_000, retry: 1,
   });
+  // A signed-in learner who already has this course is sent to it, not asked
+  // to pay again. The server answers "no access" for anyone not signed in.
+  const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
       // Leave the guard set while the browser navigates to checkout.
@@ -36,6 +39,13 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
     onError: () => { inFlight.current = false; setError("Checkout could not open. Please try again."); },
   });
   if (!product || !course) return null;
+
+  if (owned.data?.hasAccess === true) {
+    return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
+      <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>You already have this course pass.</strong> No need to buy it again.</p>
+      <a className="us-action" href={course.quizPath}>Open {course.displayName}</a>
+    </div>;
+  }
 
   const listed = availability.data?.products.some(item => item.key === courseKey) === true;
   const status = availability.isLoading ? "loading" : availability.isError ? "error" : listed ? "available" : "unavailable";
