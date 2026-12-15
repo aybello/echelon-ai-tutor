@@ -1200,6 +1200,22 @@ export function injectSeoIntoTemplate(template: string, meta: PageMeta): string 
   return html;
 }
 
+/** Staged Quebec foundation: public information, not an indexed course offer. */
+export function injectQuebecPreparationIntoTemplate(template: string, hostname?: string): string {
+  return injectSeoIntoTemplate(template, {
+    path: "/quebec",
+    hostname,
+    title: "Préparation aux examens des opérateurs en eau potable du Québec",
+    description: "Questions de pratique en français pour les certificats de qualification des opérateurs en eau potable du Québec : préposé à l'aqueduc (OPA) et réseau de distribution (ORD).",
+    h1: "Préparez l'examen de qualification des opérateurs en eau potable",
+    bodyHtml: "<p>En préparation. Les banques de questions OPA et ORD sont rédigées mais ne sont pas encore révisées ni offertes à la vente.</p><h2>Les certificats couverts</h2><p>Préposé à l'aqueduc (OPA) et opérateur de réseau de distribution (ORD).</p><p>Préparation indépendante. Échelon Institute n'est pas affilié au Ministère.</p>",
+  })
+    .replace(/<html\b([^>]*)\blang="[^"]*"/, '<html$1lang="fr-CA"')
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')
+    .replace(/<meta property="og:locale"[^>]*>/, '<meta property="og:locale" content="fr_CA" />')
+    .replace(/"inLanguage":"en-(?:CA|US)"/g, '"inLanguage":"fr-CA"');
+}
+
 /** Build the llms.txt content for AI assistants and answer engines. */
 export function buildLlmsTxt(): string {
   return `# Echelon Institute
@@ -1284,6 +1300,21 @@ export function registerPageSsrRoutes(
   vite?: { transformIndexHtml: (url: string, html: string) => Promise<string> },
   loadBlogLinks: () => Promise<PublicBlogLink[]> = boundedPublicBlogLinks
 ): void {
+  app.get("/quebec", async (req: Request, res: Response) => {
+    try {
+      const seoHtml = injectQuebecPreparationIntoTemplate(getIndexHtml(isDev), hostnameFromAuthority(req.headers.host));
+      const html = isDev && vite ? await vite.transformIndexHtml(req.originalUrl, seoHtml) : seoHtml;
+      res.status(200).set({
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, follow",
+        "Content-Language": "fr-CA",
+      }).end(html);
+    } catch {
+      res.status(503).set({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, follow" }).send("Préparation Québec temporairement indisponible.");
+    }
+  });
+
   // Serve llms.txt for AI model discoverability
   app.get("/llms.txt", (_req: Request, res: Response) => {
     res

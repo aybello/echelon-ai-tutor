@@ -15,6 +15,9 @@ import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { boundTutorHistory } from "@shared/tutorHistory";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
+import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
+import { resolveCourseKey } from "@shared/courseRegistry";
+import { useStudyLocale } from "@/lib/studyLocale";
 
 interface Props {
   question: Question | null;
@@ -35,6 +38,17 @@ export default function AITutor({
 }: Props) {
   const placement = useContext(TutorPanelPlacement);
   const studyLocale = readTutorStudyLocale(examType, typeof window === "undefined" ? "" : window.location.search);
+  // The drawer's own language follows the course, exactly like every other
+  // study screen: a Quebec course must present French chrome. The context
+  // locale is only a fallback for a drawer opened without a known course, and
+  // it defaults to English.
+  const contextLocale = useStudyLocale();
+  const canonicalCourse = resolveCourseKey(examType ?? "");
+  const locale = canonicalCourse ? localeForCourse(canonicalCourse) : contextLocale;
+  const t = useCallback(
+    (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
+    [locale],
+  );
   const [sessionStartMs] = useState(() => Date.now());
   const saveSessionMutation = trpc.tutor.saveSession.useMutation();
   // Support both OAuth and verified email session users for session saving
@@ -126,23 +140,34 @@ export default function AITutor({
         (a, b) => b[1].wrong / b[1].total - a[1].wrong / a[1].total
       )[0];
       if (worst) {
-        initMsg = `I've noticed you're getting ${Math.round((worst[1].wrong / worst[1].total) * 100)}% of **${worst[0]}** questions wrong — that's ${worst[1].wrong} out of ${worst[1].total}.\n\nThis tells me there's likely a core concept that isn't clicking yet, not just exam nerves. Let me figure out exactly where the confusion is.\n\nCan you tell me: when you see a **${worst[0]}** question, what's your thought process? Walk me through how you approach it.`;
+        initMsg = t("tutor.intro.pattern", {
+          percent: Math.round((worst[1].wrong / worst[1].total) * 100),
+          module: worst[0],
+          wrong: worst[1].wrong,
+          total: worst[1].total,
+        });
       } else {
-        initMsg = `Hi! I'm your Echelon AI Tutor. I'm here to help you understand any topic. What would you like to work on?`;
+        initMsg = t("tutor.intro.generic");
       }
     } else if (userAnswer !== null && question && correctIdx !== undefined) {
       const isCorrect = userAnswer === correctIdx;
-      const selectedText = question.options?.[userAnswer] ?? "your selection";
-      const correctText = question.options?.[correctIdx] ?? "the correct option";
+      const selectedText = question.options?.[userAnswer] ?? t("tutor.fallback.yourSelection");
+      const correctText = question.options?.[correctIdx] ?? t("tutor.fallback.correctOption");
       if (isCorrect) {
-        initMsg = `✓ Correct! You selected **${selectedText}**.\n\nWould you like me to explain *why* this is right in more depth, or show you the step-by-step working so you can apply the same logic to harder questions?`;
+        initMsg = t("tutor.intro.correct", { selected: selectedText });
       } else {
-        initMsg = `Let's work through this together.\n\nYou selected **${selectedText}** — ${(question as any).wrongExp?.[userAnswer] || "that's not quite right."}\n\nThe correct answer is **${correctText}**.\n\nWould you like me to walk through the solution step by step, or would you like me to explain the underlying concept first?`;
+        initMsg = t("tutor.intro.incorrect", {
+          selected: selectedText,
+          reason: (question as any).wrongExp?.[userAnswer] || t("tutor.fallback.notQuiteRight"),
+          correct: correctText,
+        });
       }
     } else {
       initMsg = isElectrician309A
-        ? `Hi! I'm your Echelon 309A AI Tutor — here to help you study for the Ontario Construction Electrician exam.\n\nI can explain electrical concepts, walk through calculations, interpret the course diagrams, and help you understand *why* an answer is right or wrong.\n\nWhat would you like to work on?`
-        : `Hi! I'm your Echelon AI Tutor. I'm here to help you master your ${studyLocale.usCountry === "US" ? "US" : "Canadian"} water and wastewater operator certification exam.\n\nI can explain concepts, walk through calculations step by step, and help you understand *why* answers are right or wrong.\n\nWhat would you like to work on?`;
+        ? t("tutor.intro.electrician309a")
+        : t("tutor.intro.operator", {
+            region: t(studyLocale.usCountry === "US" ? "tutor.region.us" : "tutor.region.canadian"),
+          });
     }
 
     setMessages([{ role: "assistant", content: initMsg }]);
@@ -208,16 +233,16 @@ export default function AITutor({
 
   const QUICK = patternMode
     ? [
-        "My thought process for these questions",
-        "What concept am I missing?",
-        "Give me the simplest explanation",
-        "Show me a worked example from scratch",
+        t("tutor.quick.thoughtProcess"),
+        t("tutor.quick.missingConcept"),
+        t("tutor.quick.simplestExplanation"),
+        t("tutor.quick.workedExample"),
       ]
     : [
-        "Show the full calculation: Given, Formula and why, Substitute, Answer and Check",
-        "Why exactly was I wrong?",
-        "Give me a similar question",
-        "How does this apply on the job?",
+        t("tutor.quick.fullCalculation"),
+        t("tutor.quick.whyWrong"),
+        t("tutor.quick.similarQuestion"),
+        t("tutor.quick.onTheJob"),
       ];
 
   const headerGradient = patternMode
@@ -227,7 +252,7 @@ export default function AITutor({
   const panel = (
     <aside
       className={`ai-tutor-panel ai-tutor-panel--${placement} learning-redesign`}
-      aria-label="AI Tutor"
+      aria-label={t("tutor.panelLabel")}
     >
       {/* Header */}
       <div
@@ -263,17 +288,17 @@ export default function AITutor({
             </div>
             <div>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                {patternMode ? "Pattern Analysis Mode" : "Echelon AI Tutor"}
+                {patternMode ? t("tutor.patternTitle") : t("tutor.title")}
               </div>
               <div style={{ fontSize: 10, opacity: 0.8 }}>
                 {patternMode
-                  ? "Diagnosing your learning gap"
-                  : "Always here to help"}
+                  ? t("tutor.patternSubtitle")
+                  : t("tutor.subtitle")}
               </div>
             </div>
           </div>
           <button
-            aria-label="Close AI Tutor"
+            aria-label={t("tutor.closeLabel")}
             onClick={handleClose}
             style={{
               background: "rgba(255,255,255,0.15)",
@@ -291,7 +316,7 @@ export default function AITutor({
               fontFamily: "inherit",
             }}
           >
-            Close ×
+            {t("tutor.close")}
           </button>
         </div>
         {patternMode && (
@@ -303,8 +328,7 @@ export default function AITutor({
               fontSize: 11,
             }}
           >
-            🎯 I'm analysing your mistake patterns to find the root cause — not
-            just the symptoms.
+            {t("tutor.patternBanner")}
           </div>
         )}
       </div>
@@ -328,7 +352,7 @@ export default function AITutor({
               marginBottom: 3,
             }}
           >
-            CURRENT QUESTION
+            {t("tutor.currentQuestion")}
           </div>
           <div
             style={{ fontSize: 11, fontWeight: 600, color: "#0F172A", lineHeight: 1.4 }}
@@ -354,7 +378,7 @@ export default function AITutor({
           )}
           {(question as any).isCalc && (
             <div style={{ fontSize: 10, color: "#475569", marginTop: 6, lineHeight: 1.45 }}>
-              Ask for a full solution to see the formula, units, substitution and a final check.
+              {t("tutor.calcHint")}
             </div>
           )}
         </div>
@@ -364,7 +388,7 @@ export default function AITutor({
       <div
         className="ai-tutor-messages"
         role="log"
-        aria-label="Tutor conversation"
+        aria-label={t("tutor.conversationLabel")}
         ref={chatRef}
         style={{
           flex: 1,
@@ -443,7 +467,7 @@ export default function AITutor({
                         fontFamily: "inherit",
                       }}
                     >
-                      Unlock full access
+                      {t("tutor.unlockFullAccess")}
                     </a>
                   ) : isTutorAllowanceMessage(m.content) ? null : lastUserMsg &&
                     i === messages.length - 1 ? (
@@ -464,7 +488,7 @@ export default function AITutor({
                         fontFamily: "inherit",
                       }}
                     >
-                      🔄 Retry
+                      {t("tutor.retry")}
                     </button>
                   ) : null}
                 </div>
@@ -546,7 +570,7 @@ export default function AITutor({
             marginBottom: 6,
           }}
         >
-          QUICK PROMPTS
+          {t("tutor.quickPromptsHeading")}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
           {QUICK.map((q) => (
@@ -591,8 +615,8 @@ export default function AITutor({
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) sendMessage(input);
           }}
-          aria-label="Ask the AI Tutor"
-          placeholder="Ask anything..."
+          aria-label={t("tutor.askLabel")}
+          placeholder={t("tutor.askPlaceholder")}
           disabled={loading}
           style={{
             flex: 1,
@@ -622,7 +646,7 @@ export default function AITutor({
             transition: "all 0.15s",
           }}
         >
-          Send
+          {t("tutor.send")}
         </button>
       </div>
     </aside>

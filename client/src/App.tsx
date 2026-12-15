@@ -153,6 +153,8 @@ const FormulasWpiClass1Ww = lazy(() => import("./pages/FormulasWpiClass1Ww"));
 
 // US Class I (dedicated US-authored banks, separate from the Canadian WPI courses)
 const UsBankStudyRoute = lazy(() => import("./pages/UsBankStudyRoute"));
+const QuebecLanding = lazy(() => import("./pages/QuebecLanding"));
+const QcBankStudyRoute = lazy(() => import("./pages/QcBankStudyRoute"));
 const UsFormulaSheet = lazy(() => import("./pages/UsFormulaSheet"));
 const UsClass1WaterQuiz = lazy(() => import("./pages/UsClass1WaterQuiz"));
 const UsClass1WaterMockExam = lazy(() => import("./pages/UsClass1WaterMockExam"));
@@ -348,6 +350,10 @@ function Router() {
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>
         <Route path={"/us/games/:courseKey"}>{() => <UsBankStudyRoute tool="games" />}</Route>
         <Route path={"/us/formula/:courseKey"} component={UsFormulaSheet} />
+        <Route path={"/quebec"} component={QuebecLanding} />
+        <Route path={"/quebec/pratique/:courseKey"}>{() => <QcBankStudyRoute tool="practice" />}</Route>
+        <Route path={"/quebec/examen/:courseKey"}>{() => <QcBankStudyRoute tool="mock" />}</Route>
+        <Route path={"/quebec/cartes/:courseKey"}>{() => <QcBankStudyRoute tool="flashcards" />}</Route>
         <Route path={"/us-class1-water"} component={UsClass1WaterQuiz} />
         <Route path={"/us-class1-water-mock"} component={UsClass1WaterMockExam} />
         <Route path={"/us-class1-water-flashcards"} component={UsClass1WaterFlashcards} />

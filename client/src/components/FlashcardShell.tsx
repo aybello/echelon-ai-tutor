@@ -18,6 +18,8 @@ import {
 } from "@/lib/flashcardProgress";
 import { advanceReviewQueue } from "@/lib/flashcardStudy";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
+import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
+import { resolveCourseKey } from "@shared/courseRegistry";
 
 const FREE_FLIP_LIMIT = 10; // cards that can be flipped before paywall
 
@@ -125,6 +127,16 @@ function filterConceptual(qs: FlashcardQuestion[]): FlashcardQuestion[] {
 export default function FlashcardShell({ questions, examName, examType, backPath, modules, freeFlipLimit, productKey, allowMorePreview = true, cardContent, renderFrontSupplement }: FlashcardShellProps) {
   // Remove calculation questions once, before any deck operations
   const conceptualQuestions = useMemo(() => filterConceptual(questions), [questions]);
+  // The study screens follow the course's own language: a Quebec course is in
+  // French because its exam is. Never the browser locale, so an Ontario course
+  // cannot be flipped into French and a Quebec course cannot quietly appear in
+  // English because of a device setting.
+  const canonicalCourse = resolveCourseKey(examType);
+  const locale = localeForCourse(canonicalCourse);
+  const t = useCallback(
+    (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
+    [locale],
+  );
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [previewedIds, setPreviewedIds] = useState<Set<number | string>>(new Set());
@@ -302,39 +314,39 @@ export default function FlashcardShell({ questions, examName, examType, backPath
     return (
       <div className="learning-redesign flashcard-page--complete" style={{ minHeight: "100vh", background: "var(--echelon-canvas)" }}>
         <SiteNav currentPath={window.location.pathname} />
-        {email && persistence.status.startsWith("error") && <p role="status" className="p-3 text-center text-amber-800">Flashcard changes are waiting to save. <button onClick={persistence.retry} className="underline">Retry</button></p>}
+        {email && persistence.status.startsWith("error") && <p role="status" className="p-3 text-center text-amber-800">{t("flash.saveWaiting")} <button onClick={persistence.retry} className="underline">{t("flash.retry")}</button></p>}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 24px" }}>
         <div style={{ background: "#fff", borderRadius: "18px", padding: "48px 40px", maxWidth: "480px", width: "100%", textAlign: "center", border: "1px solid var(--echelon-line)", boxShadow: "var(--echelon-shadow-md)" }}>
           <div style={{ fontSize: "56px", marginBottom: "16px" }}>🎉</div>
-          <h2 style={{ fontSize: "28px", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>Session Complete!</h2>
-          <p style={{ color: "#64748b", fontSize: "16px", marginBottom: "32px" }}>You reviewed all {reviewedTotal} cards</p>
+          <h2 style={{ fontSize: "28px", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>{t("flash.sessionComplete")}</h2>
+          <p style={{ color: "#64748b", fontSize: "16px", marginBottom: "32px" }}>{t("flash.reviewedAll", { total: reviewedTotal })}</p>
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", marginBottom: "32px" }}>
             <div style={{ background: "#DCFCE7", borderRadius: "12px", padding: "16px 24px" }}>
               <div style={{ fontSize: "32px", fontWeight: 800, color: "#15803D" }}>{deckKnownCount}</div>
-              <div style={{ fontSize: "13px", color: "#15803D", fontWeight: 600 }}>Known</div>
+              <div style={{ fontSize: "13px", color: "#15803D", fontWeight: 600 }}>{t("flash.known")}</div>
             </div>
             <div style={{ background: "#FEE2E2", borderRadius: "12px", padding: "16px 24px" }}>
               <div style={{ fontSize: "32px", fontWeight: 800, color: "#B91C1C" }}>{unknownCount}</div>
-              <div style={{ fontSize: "13px", color: "#B91C1C", fontWeight: 600 }}>Review Again</div>
+              <div style={{ fontSize: "13px", color: "#B91C1C", fontWeight: 600 }}>{t("flash.reviewAgain")}</div>
             </div>
           </div>
           {email && (
             <p style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "16px" }}>
-              {persistence.status === "saved" ? `✓ Progress saved for ${email}` : persistence.status === "saving" ? "Saving progress…" : "Progress is not yet saved. Keep this page open and retry."}
-              {persistence.status.startsWith("error") && <button onClick={persistence.retry} className="ml-2 underline">Retry saving</button>}
+              {persistence.status === "saved" ? t("flash.progressSaved", { email }) : persistence.status === "saving" ? t("flash.savingProgress") : t("flash.progressNotSaved")}
+              {persistence.status.startsWith("error") && <button onClick={persistence.retry} className="ml-2 underline">{t("flash.retrySaving")}</button>}
             </p>
           )}
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {unknownCount > 0 && (
               <button onClick={handleReviewUnknown} style={{ background: "#1e40af", color: "#fff", border: "none", borderRadius: "10px", padding: "14px 24px", fontSize: "15px", fontWeight: 700, cursor: "pointer" }}>
-                Review {unknownCount} Missed Cards
+                {t("flash.reviewMissed", { count: unknownCount })}
               </button>
             )}
             <button onClick={handleStudyDeck} style={{ background: "#f1f5f9", color: "#0f172a", border: "none", borderRadius: "10px", padding: "14px 24px", fontSize: "15px", fontWeight: 600, cursor: "pointer" }}>
-              Study This Deck Again
+              {t("flash.studyDeckAgain")}
             </button>
             <Link href={backPath} style={{ display: "block", background: "transparent", color: "#64748b", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", cursor: "pointer", width: "100%", textDecoration: "none", boxSizing: "border-box" }}>
-              Back to {examName}
+              {t("flash.backTo", { examName })}
             </Link>
           </div>
         </div>
@@ -346,7 +358,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
   return (
     <div className="flashcard-page learning-redesign" style={{ minHeight: "100vh", background: "var(--echelon-canvas)", fontFamily: "'Sora', sans-serif" }}>
       <SiteNav currentPath={window.location.pathname} />
-        {email && persistence.status.startsWith("error") && <p role="status" className="p-3 text-center text-amber-800">Flashcard changes are waiting to save. <button onClick={persistence.retry} className="underline">Retry</button></p>}
+        {email && persistence.status.startsWith("error") && <p role="status" className="p-3 text-center text-amber-800">{t("flash.saveWaiting")} <button onClick={persistence.retry} className="underline">{t("flash.retry")}</button></p>}
       <style>{`
         .fc-wrap { perspective: 1200px; width: 100%; max-width: 680px; margin: 0 auto 8px; }
         .fc-inner { position: relative; width: 100%; height: 240px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); cursor: pointer; }
@@ -394,43 +406,43 @@ export default function FlashcardShell({ questions, examName, examType, backPath
       <div className="fc-header" style={{ background: "#fff", borderBottom: "1px solid var(--echelon-line)", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <Link href={backPath} style={{ background: "#F8FAFC", border: "1px solid var(--echelon-line)", color: "#475569", borderRadius: "8px", padding: "8px 14px", fontSize: "13px", cursor: "pointer", textDecoration: "none" }}>
-            Back
+            {t("flash.back")}
           </Link>
           <div>
-            <div className="fc-header-title" style={{ color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>Flashcards: {examName}</div>
-            <div className="fc-header-sub" style={{ color: "#94a3b8", fontSize: "12px" }}>{deck.length} cards{reviewing ? " (missed only)" : ""}</div>
+            <div className="fc-header-title" style={{ color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>{t("flash.title", { examName })}</div>
+            <div className="fc-header-sub" style={{ color: "#94a3b8", fontSize: "12px" }}>{reviewing ? t("flash.cardCountMissedOnly", { count: deck.length }) : t("flash.cardCount", { count: deck.length })}</div>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span style={{ color: "#94a3b8", fontSize: "13px" }}>
-            <span style={{ color: "#22c55e", fontWeight: 700 }}>{scopeSummary.gotIt}</span> got it · {scopeSummary.stillLearning} still learning
-            {email && <span style={{ color: "#475569", marginLeft: 6, fontSize: "11px" }}>· saved</span>}
+            <span style={{ color: "#22c55e", fontWeight: 700 }}>{scopeSummary.gotIt}</span> {t("flash.masterySummary", { stillLearning: scopeSummary.stillLearning })}
+            {email && <span style={{ color: "#475569", marginLeft: 6, fontSize: "11px" }}>{t("flash.savedBadge")}</span>}
           </span>
         </div>
       </div>
 
       <details className="fc-options">
-        <summary>Flashcard options <span>{selectedModule ?? "All modules"} · {reviewing ? "Reviewing still-learning cards" : "Study deck"}</span></summary>
+        <summary>{t("flash.options")} <span>{selectedModule ?? t("flash.allModulesShort")} · {reviewing ? t("flash.reviewingStillLearning") : t("flash.studyDeck")}</span></summary>
       <div className="fc-options-controls">
         <button className="fc-nav-btn" onClick={handleStudyDeck} style={{ background: !reviewing ? "#E5EFF9" : "#fff", color: !reviewing ? "#1E3A5F" : undefined }}>
-          Study deck
+          {t("flash.studyDeck")}
         </button>
         <button className="fc-nav-btn" onClick={handleReviewUnknown} disabled={scopeSummary.stillLearning === 0} style={{ background: reviewing ? "#FEE2E2" : "#fff", color: reviewing ? "#B91C1C" : undefined }}>
-          Review {scopeSummary.stillLearning} still-learning
+          {t("flash.reviewStillLearning", { count: scopeSummary.stillLearning })}
         </button>
-        <button className="fc-nav-btn" onClick={handleShuffle}>Shuffle</button>
+        <button className="fc-nav-btn" onClick={handleShuffle}>{t("flash.shuffle")}</button>
       </div>
 
       {/* Module Filter */}
       {modules.length > 1 && (
-        <div className="fc-module-row" role="group" aria-label="Filter flashcards by module" style={{ padding: "12px 24px", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+        <div className="fc-module-row" role="group" aria-label={t("flash.filterByModule")} style={{ padding: "12px 24px", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
           <button
             type="button"
             className={"fc-mod-tab" + (selectedModule === null ? " active" : "")}
             style={{ background: selectedModule === null ? "#1E3A5F" : "#fff", color: selectedModule === null ? "#fff" : "#475569", borderColor: selectedModule === null ? "#1E3A5F" : "var(--echelon-line)" }}
             onClick={() => handleModuleChange(null)}
           >
-            All Modules
+            {t("flash.allModules")}
           </button>
           {modules.map(mod => (
             <button
@@ -453,8 +465,8 @@ export default function FlashcardShell({ questions, examName, examType, backPath
           <div style={{ background: "#0047AB", height: "100%", width: progress + "%", transition: "width 0.3s ease", borderRadius: "4px" }} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "4px" }}>
-          <span style={{ color: "#64748b", fontSize: "12px" }}>Card {Math.min(index + 1, deck.length)} of {deck.length}</span>
-          <span style={{ color: "#64748b", fontSize: "12px" }}>{progress}% complete</span>
+          <span style={{ color: "#64748b", fontSize: "12px" }}>{t("flash.cardCounter", { current: Math.min(index + 1, deck.length), total: deck.length })}</span>
+          <span style={{ color: "#64748b", fontSize: "12px" }}>{t("flash.percentComplete", { percent: progress })}</span>
         </div>
       </div>
 
@@ -464,7 +476,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
           <div className="fc-wrap">
             {!flipped && (
               <div style={{ textAlign: "center", color: "#64748b", fontSize: "13px", marginBottom: "10px" }}>
-                Tap card to reveal answer
+                {t("flash.tapToReveal")}
               </div>
             )}
             <button
@@ -473,7 +485,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
               data-testid="flashcard-study-card"
               onClick={handleFlip}
               aria-pressed={flipped}
-              aria-label={flipped ? "Hide answer" : "Reveal answer"}
+              aria-label={flipped ? t("flash.hideAnswer") : t("flash.revealAnswer")}
               style={{ background: "none", border: "none", padding: 0, width: "100%", textAlign: "left" }}
             >
               {/* Front */}
@@ -505,14 +517,14 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                   {displayPrompt}
                 </div>
                 <div style={{ marginTop: "12px", color: "#94a3b8", fontSize: "13px", textAlign: "center" }}>
-                  Tap to flip
+                  {t("flash.tapToFlip")}
                 </div>
               </div>
               {/* Back */}
               <div className={"fc-face fc-back" + (projectedContent ? " fc-face-projected" : "")}>
                 <div style={{ marginBottom: "12px" }}>
                   <span style={{ background: "rgba(255,255,255,0.15)", color: "#93c5fd", borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
-                    Correct Answer
+                    {t("flash.correctAnswer")}
                   </span>
                 </div>
                 <div style={{ fontSize: "20px", fontWeight: 800, color: "#ffffff", marginBottom: "16px", lineHeight: 1.4 }}>
@@ -523,7 +535,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                 </div>
                 {projectedContent?.takeaway && (
                   <div style={{ marginTop: "16px", borderTop: "1px solid rgba(255,255,255,0.16)", paddingTop: "14px", color: "#fff", fontSize: "13px", lineHeight: 1.5 }}>
-                    <strong>Key takeaway:</strong> {projectedContent.takeaway}
+                    <strong>{t("flash.keyTakeaway")}</strong> {projectedContent.takeaway}
                   </div>
                 )}
                 {projectedContent?.diagramNote && (
@@ -532,13 +544,13 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                   </div>
                 )}
                 <div style={{ marginTop: "16px", color: "rgba(255,255,255,0.4)", fontSize: "12px", textAlign: "center" }}>
-                  Tap to flip back
+                  {t("flash.tapToFlipBack")}
                 </div>
               </div>
             </button>
           </div>
         ) : (
-          <div style={{ textAlign: "center", color: "#64748b", padding: "48px" }}>No cards in this filter.</div>
+          <div style={{ textAlign: "center", color: "#64748b", padding: "48px" }}>{t("flash.noCards")}</div>
         )}
       </div>
 
@@ -551,14 +563,14 @@ export default function FlashcardShell({ questions, examName, examType, backPath
               style={{ background: "#FEE2E2", color: "#B91C1C" }}
               onClick={(e) => { e.stopPropagation(); markUnknown(); }}
             >
-              Still Learning
+              {t("flash.stillLearning")}
             </button>
             <button
               className="fc-act-btn"
               style={{ background: "#DCFCE7", color: "#15803D" }}
               onClick={(e) => { e.stopPropagation(); markKnown(); }}
             >
-              Got It!
+              {t("flash.gotIt")}
             </button>
           </div>
         </div>
@@ -569,24 +581,24 @@ export default function FlashcardShell({ questions, examName, examType, backPath
         <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.92)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "24px" }}>
           <div style={{ background: "#fff", borderRadius: "20px", padding: "40px 36px", maxWidth: "440px", width: "100%", textAlign: "center", boxShadow: "0 24px 80px rgba(0,0,0,0.5)" }}>
             <div style={{ fontSize: "48px", marginBottom: "12px" }}>🃏</div>
-            <h2 style={{ fontSize: "22px", fontWeight: 800, color: "#0f172a", margin: "0 0 10px" }}>You've previewed {limit} free cards!</h2>
+            <h2 style={{ fontSize: "22px", fontWeight: 800, color: "#0f172a", margin: "0 0 10px" }}>{t("flash.previewedFree", { limit })}</h2>
             <p style={{ color: "#475569", fontSize: "14px", lineHeight: 1.6, marginBottom: "24px" }}>
-              Unlock the full <strong>{examName}</strong> flashcard deck — {questions.length}+ concept flashcards with module filters and saved progress.
+              {t("flash.paywallLead")} <strong>{examName}</strong> {t("flash.paywallRest", { count: questions.length })}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               <Link href={productKey ? `/pricing#${productKey}` : "/pricing"} style={{ display: "block", width: "100%", padding: "14px 20px", borderRadius: "12px", background: "linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%)", color: "#fff", fontSize: "15px", fontWeight: 700, cursor: "pointer", textDecoration: "none", boxSizing: "border-box" }}>
-                Get Full Access →
+                {t("flash.getFullAccess")}
               </Link>
               {allowMorePreview && (
                 <button
                   onClick={() => setPaywallDismissed(true)}
                   style={{ width: "100%", padding: "12px 20px", borderRadius: "12px", border: "1.5px solid #CBD5E1", background: "#F8FAFC", color: "#374151", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}
                 >
-                  🔄 Try {limit} More Free Cards
+                  {t("flash.tryMoreFree", { limit })}
                 </button>
               )}
               <Link href="/pricing" style={{ display: "block", width: "100%", padding: "10px 20px", borderRadius: "12px", background: "transparent", color: "#94A3B8", fontSize: "12px", cursor: "pointer", textDecoration: "none", boxSizing: "border-box" }}>
-                📋 View All Courses & Pricing
+                {t("flash.viewAllCourses")}
               </Link>
             </div>
           </div>
@@ -597,16 +609,16 @@ export default function FlashcardShell({ questions, examName, examType, backPath
       <div style={{ padding: "8px 24px 32px" }}>
         <div style={{ maxWidth: "680px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <button className="fc-nav-btn" onClick={handlePrev} disabled={index === 0}>
-            Prev
+            {t("flash.prev")}
           </button>
           <button
             style={{ background: "#fff", border: "1px solid var(--echelon-line)", color: "#64748B", borderRadius: "10px", padding: "10px 20px", fontSize: "13px", cursor: "pointer" }}
             onClick={handleFlip}
           >
-            {flipped ? "Show Question" : "Show Answer"}
+            {flipped ? t("flash.showQuestion") : t("flash.showAnswer")}
           </button>
           <button className="fc-nav-btn" onClick={handleNext} disabled={index >= deck.length - 1}>
-            Next
+            {t("flash.next")}
           </button>
         </div>
       </div>

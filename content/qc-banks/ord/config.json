@@ -1,0 +1,34 @@
+{
+  "id": "ord",
+  "bankKey": "qc-ord-distribution",
+  "itemPrefix": "QC-ORD",
+  "version": "2026-12-13-ord-v1-250",
+  "province": "QC",
+  "certificate": "ORD",
+  "stream": "water-distribution",
+  "locale": "fr-CA",
+  "label": "Réseau de distribution d'eau potable (ORD) — Qualification obligatoire du Québec",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat en réseau de distribution d'eau potable (ORD) délivré par le ministère du Travail, de l'Emploi et de la Solidarité sociale. Les items originaux suivent les sept éléments de qualification du Guide d'apprentissage ORD et la répartition approximative des questions publiée par le Ministère. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
+  "reviewIntro": "250 questions de pratique originales : 175 questions conceptuelles et 75 calculs, en unités métriques. La répartition suit les pourcentages publiés par le Ministère pour l'examen ORD (échantillonnage 12 %, système de pompage dans le réseau de distribution 14 %, opération d'un réseau d'aqueduc 43 %, systèmes de service 8 %, gestion des stocks 3 %, traitement des plaintes 3 %, systèmes de désinfection et rechloration 17 %), et les modules reprennent les sept éléments de qualification du Guide d'apprentissage ORD. L'examen réel compte de 30 à 40 questions à choix multiple en 3 heures, avec une note de passage de 60 %; cette banque est un volume d'entraînement, pas une reproduction de l'examen. Il s'agit d'un ensemble de contenu local, non d'une preuve d'importation en production.",
+  "sources": {
+    "GUIDEORD": [
+      "Emploi-Québec, Guide d'apprentissage — Réseau de distribution d'eau potable (ORD)",
+      "https://cdn-contenu.quebec.ca/cdn-contenu/emploi/Qualification_professionnelle/GUIAPP_reseau_distribution_eau_potable.pdf"
+    ],
+    "FICHEORD": [
+      "Québec.ca, Certificat en réseau de distribution d'eau potable (ORD) — conditions, formation obligatoire et examen de qualification",
+      "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/reseau-distribution-eau-potable"
+    ],
+    "RQEP": [
+      "Ministère de l'Environnement du Québec, Règlement sur la qualité de l'eau potable — obligations de contrôle et d'échantillonnage",
+      "https://www.environnement.gouv.qc.ca/eau/potable/reglement/index.htm"
+    ],
+    "COMPOP": [
+      "Québec.ca, Compétence des opérateurs d'installations de production et de distribution d'eau potable",
+      "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/eau/potable-usees-pluviales/eau-potable/installations-municipales/production-distribution/competence-operateurs-installations/a-propos"
+    ]
+  }
+}

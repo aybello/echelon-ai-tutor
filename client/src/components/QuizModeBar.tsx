@@ -4,8 +4,10 @@ import { toast } from "sonner";
  * Inspired by PocketPrep: icon cards in a horizontal row, not a floating pill bar.
  * Pass the return value of <QuizModeBar ... /> into QuizShell's `headerExtra` prop.
  */
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
+import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
+import { resolveCourseKey } from "@shared/courseRegistry";
 import { enqueuePracticeSave, removePendingPracticeSave, type PendingPracticeSave } from "@/lib/practiceSaveOutbox";
 import { notifyPracticeSave, useVerifiedPracticeSaveScope } from "./PracticeSaveStatus";
 
@@ -31,33 +33,42 @@ interface ModeCard {
 }
 
 export default function QuizModeBar({
-  examType: _examType,
+  examType,
   currentMode,
   onModeChange,
   missedCount,
   onSettingsOpen,
 }: QuizModeBarProps) {
+  // The locale is derived from the course, never from the browser.
+  const locale = localeForCourse(resolveCourseKey(examType));
+  const t = useCallback(
+    (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
+    [locale],
+  );
+
   const cards: ModeCard[] = [
     {
       id: "standard",
       icon: "📚",
-      label: "Standard",
-      description: "Full question bank, randomised",
+      label: t("mode.standard"),
+      description: t("mode.standardDesc"),
       color: "#1D4ED8",
     },
     {
       id: "quick10",
       icon: "⚡",
-      label: "Quick 10",
-      description: "10 questions, fast session",
-      badge: "10 Qs",
+      label: t("mode.quick10"),
+      description: t("mode.quick10Desc"),
+      badge: t("mode.quick10Badge"),
       color: "#0F766E",
     },
     {
       id: "missed" as QuizMode,
       icon: "🔁",
-      label: "Retry Mistakes",
-      description: missedCount && missedCount > 0 ? `${missedCount} question${missedCount !== 1 ? "s" : ""} to retry` : "No mistakes yet",
+      label: t("mode.retryMistakes"),
+      description: missedCount && missedCount > 0
+        ? t(missedCount !== 1 ? "mode.retryCountMany" : "mode.retryCountOne", { count: missedCount })
+        : t("mode.noMistakes"),
       badge: missedCount && missedCount > 0 ? `${missedCount}` : undefined,
       color: "#DC2626",
       disabled: !missedCount || missedCount === 0,
@@ -154,7 +165,7 @@ export default function QuizModeBar({
       {onSettingsOpen && (
         <button
           onClick={onSettingsOpen}
-          title="Quiz Settings"
+          title={t("mode.quizSettings")}
           className="qs-mode-settings-btn"
           style={{
             display: "flex",
@@ -175,7 +186,7 @@ export default function QuizModeBar({
           }}
         >
           <span style={{ fontSize: 15 }}>⚙️</span>
-          <span>Quiz Settings</span>
+          <span>{t("mode.quizSettings")}</span>
         </button>
       )}
     </div>
@@ -187,6 +198,8 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
   // A lost acknowledgement is ambiguous. Persist exact input and UUID before
   // the first send; recovery is an explicit action, never an automatic replay.
   const logAttempt = trpc.quiz.logAttempt.useMutation({ retry: false });
+  const locale = localeForCourse(resolveCourseKey(examType));
+  const text = (key: StudyStringKey) => studyText(locale, key);
   const scope = useVerifiedPracticeSaveScope(examType);
   const actorKey = scope ? JSON.stringify(scope) : "unverified";
   // New rounds and changed verified actors must never reuse a prior run UUID.
@@ -216,7 +229,7 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
     let durable = false;
     if (item) {
       try { durable = enqueuePracticeSave(window.localStorage, item); } catch { /* private browsing */ }
-      notifyPracticeSave(item.scope, durable ? "Saving answer…" : "Saving answer; browser recovery storage is unavailable.", item.operationId, !durable);
+      notifyPracticeSave(item.scope, durable ? text("mode.savingAnswer") : text("mode.savingAnswerNoStorage"), item.operationId, !durable);
     }
     const request = {
       operationId, accessToken, attemptToken: params.attemptToken, examType,
@@ -228,15 +241,15 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
         if (item && result.success) {
           let removed = !durable;
           if (durable) { try { removed = removePendingPracticeSave(window.localStorage, item.operationId); } catch { /* retain warning */ } }
-          notifyPracticeSave(item.scope, removed ? "Answer saved to your course history." : "Answer saved, but the local pending record could not be cleared. Dismiss the local warning only.", item.operationId);
+          notifyPracticeSave(item.scope, removed ? text("mode.answerSaved") : text("mode.answerSavedPendingNotCleared"), item.operationId);
         } else if (!result.success) {
-          if (item) notifyPracticeSave(item.scope, durable ? "Save not confirmed. The original answer is retained locally for explicit retry." : "Save not confirmed, and browser recovery storage is unavailable. Keep this page open.", item.operationId, !durable);
-          toast.error("Answer save not confirmed. Local session score may differ from saved progress.");
+          if (item) notifyPracticeSave(item.scope, durable ? text("mode.saveNotConfirmedRetained") : text("mode.saveNotConfirmedNoStorage"), item.operationId, !durable);
+          toast.error(text("mode.saveNotConfirmedScore"));
         }
         return result.success === true;
       }).catch(() => {
-        if (item) notifyPracticeSave(item.scope, durable ? "Save not confirmed. The original attempt is retained locally; no automatic retry was made." : "Save not confirmed, and browser recovery storage is unavailable. Keep this page open.", item.operationId, !durable);
-        toast.error("Answer save not confirmed. No automatic retry was made.");
+        if (item) notifyPracticeSave(item.scope, durable ? text("mode.saveNotConfirmedNoRetryRetained") : text("mode.saveNotConfirmedNoStorage"), item.operationId, !durable);
+        toast.error(text("mode.saveNotConfirmedNoRetry"));
         return false;
       });
   };

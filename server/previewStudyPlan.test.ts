@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { studyText } from "../shared/studyLocale";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildStudyPlanSteps } from "./previewStudyPlanEmail";
@@ -118,10 +119,16 @@ describe("preview study plan keeps unconverted learners reachable", () => {
 
   it("places the capture after the offer so it never competes with the sale", () => {
     const gate = read("client/src/components/QuizGate.tsx");
-    const buyAt = gate.indexOf("Continue with 12-Month Exam Pass");
-    const captureAt = gate.indexOf("Not ready today? Get your free study plan");
+    // Both labels come from the locale catalogue now, so look for the keys. The
+    // invariant is unchanged: the offer must appear above the capture.
+    const buyAt = gate.indexOf('t("access.continueWithPass"');
+    const captureAt = gate.indexOf('t("access.planPrompt")');
     expect(buyAt).toBeGreaterThan(-1);
     expect(captureAt).toBeGreaterThan(buyAt);
+    // And the wording those keys carry is still the wording this test protects.
+    expect(studyText("en", "access.continueWithPass", { price: "$149" }))
+      .toBe("Continue with 12-Month Exam Pass - $149 →");
+    expect(studyText("en", "access.planPrompt")).toBe("Not ready today? Get your free study plan");
   });
 
   it("shows the capture on the dashboard funnel", () => {

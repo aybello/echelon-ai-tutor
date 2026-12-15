@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { studyText } from "@shared/studyLocale";
 
 const source = readFileSync(resolve(process.cwd(), "client/src/components/FlashcardShell.tsx"), "utf8");
 
@@ -24,8 +25,13 @@ describe("FlashcardShell action-control layout", () => {
 
   it("groups secondary controls without removing module or mastery actions", () => {
     expect(source).toContain('<details className="fc-options">');
-    expect(source).toContain("Flashcard options");
-    expect(source).toContain('aria-label="Filter flashcards by module"');
+    // These labels moved into the locale catalogue, so assert on what the screen
+    // actually renders: the component asks for the key, and the key still carries
+    // the wording this regression test was written to protect.
+    expect(source).toContain('t("flash.options")');
+    expect(source).toContain('aria-label={t("flash.filterByModule")}');
+    expect(studyText("en", "flash.options")).toBe("Flashcard options");
+    expect(studyText("en", "flash.filterByModule")).toBe("Filter flashcards by module");
     expect(source).toContain("onClick={handleShuffle}");
     expect(source).toContain("onClick={handleStudyDeck}");
     expect(source).toContain("onClick={handleReviewUnknown}");

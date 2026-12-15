@@ -6,6 +6,8 @@
  */
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useStudyText } from "@/lib/studyLocale";
+import type { StudyStringKey } from "@shared/studyLocale";
 
 export type DifficultyFilter = "all" | "easy" | "medium" | "hard";
 
@@ -32,11 +34,11 @@ interface QuizSettingsDrawerProps {
 }
 
 const SESSION_SIZE_OPTIONS = [10, 15, 20, 30, 50];
-const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: string; color: string; icon: string }[] = [
-  { value: "all",    label: "All Levels",  color: "#1D4ED8", icon: "📚" },
-  { value: "easy",   label: "Easy",        color: "#059669", icon: "🟢" },
-  { value: "medium", label: "Medium",      color: "#D97706", icon: "🟡" },
-  { value: "hard",   label: "Hard",        color: "#DC2626", icon: "🔴" },
+const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: StudyStringKey; color: string; icon: string }[] = [
+  { value: "all",    label: "settings.difficultyAll",    color: "#1D4ED8", icon: "📚" },
+  { value: "easy",   label: "settings.difficultyEasy",   color: "#059669", icon: "🟢" },
+  { value: "medium", label: "settings.difficultyMedium", color: "#D97706", icon: "🟡" },
+  { value: "hard",   label: "settings.difficultyHard",   color: "#DC2626", icon: "🔴" },
 ];
 const TIMED_OPTIONS = [30, 45, 60, 90, 120];
 
@@ -47,6 +49,9 @@ export default function QuizSettingsDrawer({
   totalQuestions,
   trialUnlocked = false,
 }: QuizSettingsDrawerProps) {
+  // No course identifier reaches this drawer, so the locale comes from the
+  // provider above it and falls back to English when there is none.
+  const t = useStudyText();
   const [local, setLocal] = useState<QuizSettings>({ ...settings });
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -114,12 +119,12 @@ export default function QuizSettingsDrawer({
           color: "#fff",
         }}>
           <div>
-            <div id={titleId} style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-0.3px" }}>Quiz Settings</div>
+            <div id={titleId} style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-0.3px" }}>{t("settings.heading")}</div>
             <div style={{ fontSize: 12, opacity: 0.8, marginTop: 2 }}>
-              Customise your study session
+              {t("settings.subheading")}
             </div>
           </div>
-          <button type="button" aria-label="Close Quiz Settings"
+          <button type="button" aria-label={t("settings.close")}
             onClick={onClose}
             style={{
               width: 32, height: 32, borderRadius: "50%",
@@ -139,11 +144,14 @@ export default function QuizSettingsDrawer({
           <section>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 10 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#374151", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                Session Size
+                {t("settings.sessionSize")}
               </div>
               {totalQuestions != null && (
                 <div style={{ fontSize: 12, color: "#64748B", fontWeight: 600 }}>
-                  {Math.min(local.sessionSize, totalQuestions).toLocaleString()} of {totalQuestions.toLocaleString()} available
+                  {t("settings.sessionAvailable", {
+                    selected: Math.min(local.sessionSize, totalQuestions).toLocaleString(),
+                    total: totalQuestions.toLocaleString(),
+                  })}
                 </div>
               )}
             </div>
@@ -158,7 +166,7 @@ export default function QuizSettingsDrawer({
                       if (locked) return; // blocked — gate will show on apply
                       setLocal(s => ({ ...s, sessionSize: size }));
                     }}
-                    title={locked ? "Subscribe to unlock sessions longer than 15 questions" : undefined}
+                    title={locked ? t("settings.sessionLockedTitle") : undefined}
                     style={{
                       padding: "8px 16px",
                       borderRadius: 10,
@@ -174,14 +182,14 @@ export default function QuizSettingsDrawer({
                       position: "relative" as const,
                     }}
                   >
-                    {locked ? "🔒 " : ""}{size} Qs
+                    {locked ? "🔒 " : ""}{t("settings.sessionSizeOption", { size })}
                   </button>
                 );
               })}
             </div>
             {!trialUnlocked && (
               <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
-                🔒 Sessions longer than 15 questions require a subscription
+                {t("settings.sessionLockedNote")}
               </div>
             )}
 
@@ -190,7 +198,7 @@ export default function QuizSettingsDrawer({
           {/* Difficulty Filter */}
           <section>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#374151", marginBottom: 10, letterSpacing: "0.04em", textTransform: "uppercase" }}>
-              Difficulty Filter
+              {t("settings.difficulty")}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {DIFFICULTY_OPTIONS.map(opt => {
@@ -217,7 +225,7 @@ export default function QuizSettingsDrawer({
                     }}
                   >
                     <span style={{ fontSize: 16 }}>{opt.icon}</span>
-                    <span>{opt.label}</span>
+                    <span>{t(opt.label)}</span>
                     {active && (
                       <span style={{
                         marginLeft: "auto",
@@ -245,7 +253,7 @@ export default function QuizSettingsDrawer({
               marginBottom: 10,
             }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#374151", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                Timed Mode
+                {t("settings.timedMode")}
               </div>
               {/* Toggle */}
               <button
@@ -276,7 +284,7 @@ export default function QuizSettingsDrawer({
             {local.timedMode && (
               <div>
                 <div style={{ fontSize: 12, color: "#64748B", marginBottom: 8 }}>
-                  Seconds per question
+                  {t("settings.secondsPerQuestion")}
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {TIMED_OPTIONS.map(secs => {
@@ -298,19 +306,19 @@ export default function QuizSettingsDrawer({
                           transition: "all 0.12s",
                         }}
                       >
-                        {secs}s
+                        {t("settings.timedSecondsOption", { secs })}
                       </button>
                     );
                   })}
                 </div>
                 <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
-                  ⏱ A countdown timer will appear on each question
+                  {t("settings.timerNote")}
                 </div>
               </div>
             )}
             {!local.timedMode && (
               <div style={{ fontSize: 12, color: "#94A3B8" }}>
-                Practice at your own pace — no time pressure
+                {t("settings.untimedNote")}
               </div>
             )}
           </section>
@@ -338,7 +346,7 @@ export default function QuizSettingsDrawer({
               fontFamily: "inherit",
             }}
           >
-            Cancel
+            {t("settings.cancel")}
           </button>
           <button
             onClick={handleApply}
@@ -355,7 +363,7 @@ export default function QuizSettingsDrawer({
               fontFamily: "inherit",
             }}
           >
-            Apply Settings →
+            {t("settings.apply")}
           </button>
         </div>
       </div>

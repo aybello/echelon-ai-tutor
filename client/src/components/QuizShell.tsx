@@ -27,6 +27,8 @@ import ProductPulse from "@/components/ProductPulse";
 import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markAsReviewed } from "@/lib/reviewFunnel";
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
+import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
+import { StudyLocaleProvider } from "@/lib/studyLocale";
 import { buildPricingHref, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -300,6 +302,15 @@ export default function QuizShell({
   const search = useSearch();
   const usContext = readUSStudyContext(search);
   const canonicalCourse = resolveCourseKey(examType ?? currentPath.slice(1));
+  // The study screens follow the course's own language: a Quebec course is in
+  // French because its exam is. Never the browser locale, so an Ontario course
+  // cannot be flipped into French and a Quebec course cannot quietly appear in
+  // English because of a device setting.
+  const locale = localeForCourse(canonicalCourse);
+  const t = useCallback(
+    (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
+    [locale],
+  );
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
@@ -325,7 +336,7 @@ export default function QuizShell({
   // Show toast when calc-only has no questions available
   useEffect(() => {
     if (noCalcQuestions) {
-      toast.error("No calculation questions available for this course yet.", { duration: 4000 });
+      toast.error(t("calc.none"), { duration: 4000 });
     }
   }, [noCalcQuestions]);
 
@@ -406,7 +417,7 @@ export default function QuizShell({
       const active = activeBookmarkTargetRef.current;
       if (!data.ok) {
         if (active.questionId === origin?.questionId && active.bankKey === origin?.bankKey && active.scopeKey === origin?.scopeKey) {
-          toast.error("Could not save bookmark — please try again.");
+          toast.error(t("bookmark.saveFailed"));
         }
         return;
       }
@@ -438,14 +449,14 @@ export default function QuizShell({
         }
       }
       if (active.questionId === origin?.questionId && active.bankKey === origin?.bankKey && active.scopeKey === origin?.scopeKey) {
-        toast(data.bookmarked ? "🔖 Bookmarked" : "Bookmark removed");
+        toast(data.bookmarked ? t("bookmark.added") : t("bookmark.removed"));
       }
       if (variables.bankKey) void bookmarkUtils.dashboard.bookmarkedQuestions.invalidate({ examType: variables.bankKey });
     },
     onError: (_error, _variables, origin) => {
       const active = activeBookmarkTargetRef.current;
       if (active.questionId === origin?.questionId && active.bankKey === origin?.bankKey && active.scopeKey === origin?.scopeKey) {
-        toast.error("Could not save bookmark — please try again.");
+        toast.error(t("bookmark.saveFailed"));
       }
     },
   });
@@ -492,7 +503,7 @@ export default function QuizShell({
         fired = true;
         if (timerRef.current) clearInterval(timerRef.current);
         onTimeUp?.();
-        toast.warning("\u23f1\ufe0f Time's up!", { description: "Your selected answer was submitted, or the unanswered question counted as incorrect locally.", duration: 3000 });
+        toast.warning(t("timer.timeUp"), { description: t("timer.timeUpDetail"), duration: 3000 });
       }
     }, 1000);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
@@ -679,6 +690,9 @@ export default function QuizShell({
   );
 
   return (
+    // Children without a course of their own, such as the settings drawer, read
+    // the locale from here rather than defaulting to English inside a French quiz.
+    <StudyLocaleProvider locale={locale}>
     <div className={`practice-page practice-screen learning-redesign${tutorOpen && renderAITutor ? " has-tutor" : ""}${showSessionRail ? " has-session-rail" : ""}`} style={{ background: "#F4F7FB", fontFamily: "'Sora', sans-serif", overscrollBehavior: "none" }}>
       <style>{`
         @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
@@ -768,8 +782,8 @@ export default function QuizShell({
           ) : null}
           {isFreePreview && (
             <div className="practice-preview-banner" role="note">
-              <p><strong>Free preview</strong> · {Math.min(history.length, freeLimit)} of {freeLimit} questions used</p>
-              <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">Unlock all questions</Link>
+              <p><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
+              <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>
             </div>
           )}
           <div className="practice-quick-links" aria-label="Quick ways to practise">
@@ -1040,7 +1054,7 @@ export default function QuizShell({
                     minWidth: 0,
                   }}
                 >
-                  {selected === null ? "Choose an answer" : "Confirm Answer"}
+                  {selected === null ? t("quiz.chooseAnswer") : t("quiz.confirmAnswer")}
                 </button>
               ) : (
                 <button
@@ -1147,10 +1161,10 @@ export default function QuizShell({
             )}
 
             <div className="practice-resource-actions">
-              {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>Read topic notes</button>}
-              <button type="button" onClick={onTutorOpen}>Ask the Tutor about this question</button>
-              {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>Explore the process guide</a>}
-              {getPracticeGuidePath(currentPath) && /clarif|sediment/i.test(current.module ?? "") && <a href="/equipment-lab">Explore equipment</a>}
+              {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
+              <button type="button" onClick={onTutorOpen}>{t("quiz.askTutor")}</button>
+              {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
+              {getPracticeGuidePath(currentPath) && /clarif|sediment/i.test(current.module ?? "") && <a href="/equipment-lab">{t("guide.equipment")}</a>}
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10 }}>
               <button
@@ -1191,10 +1205,10 @@ export default function QuizShell({
                   }}
                 >
                   {bookmarkReadUnavailable
-                    ? "Bookmark unavailable"
+                    ? t("bookmark.unavailable")
                     : bookmarkReadPending
-                      ? "Loading bookmark…"
-                      : bookmarked ? "🔖 Bookmarked" : "📑 Bookmark"}
+                      ? t("bookmark.loading")
+                      : bookmarked ? t("bookmark.added") : t("bookmark.action")}
                 </button>
               )}
             </div>
@@ -1285,5 +1299,6 @@ export default function QuizShell({
       {/* ── Gate overlay (paywall) — rendered on top of the quiz ── */}
       {gate}
     </div>
+    </StudyLocaleProvider>
   );
 }

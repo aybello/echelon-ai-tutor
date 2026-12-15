@@ -6,9 +6,25 @@ import { INDIVIDUAL_PRODUCTS } from "../shared/products";
 import { COURSE_SEO_PAGES, REGION_SEO_PAGES } from "../shared/seoCatalog";
 import { canonicalPage } from "../shared/sitePolicy";
 import { buildDynamicSitemap } from "./blogSsr";
-import { buildLlmsTxt, PUBLIC_SSR_CACHE_CONTROL, STATIC_PAGE_META } from "./pageSsr";
+import { buildLlmsTxt, injectQuebecPreparationIntoTemplate, PUBLIC_SSR_CACHE_CONTROL, STATIC_PAGE_META } from "./pageSsr";
 
 describe("SEO and geographic landing-page contract", () => {
+  it("serves the staged Quebec landing in French without indexing or sales", () => {
+    const template = fs.readFileSync(path.resolve(process.cwd(), "client/index.html"), "utf8");
+    for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com"]) {
+      const html = injectQuebecPreparationIntoTemplate(template, host);
+      expect(html).toContain('lang="fr-CA"');
+      expect(html).toContain('name="robots" content="noindex, follow"');
+      expect(html).not.toContain('name="robots" content="index, follow"');
+      expect(html).toContain('property="og:locale" content="fr_CA"');
+      expect(html).toContain('"inLanguage":"fr-CA"');
+      expect(html).toContain("En préparation.");
+      expect(html).toContain("ni offertes à la vente");
+      expect(html).toContain('href="https://echeloninstitute.ca/quebec"');
+    }
+    expect(STATIC_PAGE_META.some(meta => meta.path === "/quebec")).toBe(false);
+  });
+
   it("uses short edge caching only for static public SSR pages", () => {
     expect(PUBLIC_SSR_CACHE_CONTROL).toContain("s-maxage=300");
     expect(PUBLIC_SSR_CACHE_CONTROL).toContain("stale-while-revalidate");
