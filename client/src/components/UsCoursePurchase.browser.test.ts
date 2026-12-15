@@ -16,7 +16,7 @@ beforeAll(async () => {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
         export const trpc={stripe:{
-          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error})},
+          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error,refetch:()=>{window.__refetches=(window.__refetches||0)+1;}})},
           createCheckoutSession:{useMutation:(options)=>({isPending:window.__pending,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
         }};` }));
     } }],
@@ -44,7 +44,7 @@ describe("US native purchase control", { timeout: 20000 }, () => {
       const buy = page.getByRole("button", { name: "Buy course pass · US$129" });
       await expect.poll(() => buy.count()).toBe(1);
       expect(await buy.isEnabled()).toBe(true);
-      expect(await page.locator("body").innerText()).toContain("12 months of course access");
+      expect(await page.locator("body").innerText()).toContain("One-time payment · 12 months of access to");
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await buy.click();
@@ -58,8 +58,22 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     { data: { products: [{ key: "tx-water-c-distribution" }] }, loading: false, error: true },
   ])("fails closed for unavailable or loading inventory", async ({ data, loading, error }) => {
     const page = await mount(390, "tx-water-c-distribution", data, loading, error);
-    try { const buy = page.getByRole("button"); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
+    try {
+      const buy = page.getByRole("button", { name: /Buy course pass/ });
+      await buy.waitFor(); expect(await buy.isDisabled()).toBe(true);
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    }
     finally { await page.close(); }
+  });
+  it("offers a retry that asks the server again when availability could not be checked", async () => {
+    const page = await mount(390, "tx-water-c-distribution", undefined, false, true);
+    try {
+      expect(await page.getByRole("alert").innerText()).toContain("We could not check whether this course is available.");
+      await page.getByRole("button", { name: "Try again" }).click();
+      expect(await page.evaluate(() => (window as any).__refetches)).toBe(1);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
   });
   it("disables repeated submission while checkout is pending", async () => {
     const page = await mount(390, "tx-water-c-distribution", { products: [{ key: "tx-water-c-distribution" }] }, false, false, true);
