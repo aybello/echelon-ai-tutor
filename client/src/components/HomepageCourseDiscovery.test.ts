@@ -158,15 +158,24 @@ describe("HomepageCourseDiscovery actual render", () => {
         }));
         expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/class1-water?province=ON");
         await page.getByRole("tab", { name: "United States" }).click();
+        // California has one live water treatment course, so it is the answer
+        // straight away, with no level menu to fill in.
         await page.getByLabel("1. State").selectOption("CA");
         await page.getByLabel("2. System").selectOption("water-treatment");
-        await page.getByLabel("3. Level").selectOption("ca-water-treatment-t1");
+        expect(await page.locator("[data-finder-single-level]").innerText()).toContain("T1");
+        expect(await page.getByLabel("3. Level").count()).toBe(0);
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/ca-water-treatment-t1?country=US&state=CA");
+        // Texas has several levels, so the level menu is required.
+        await page.getByLabel("1. State").selectOption("TX");
+        await page.getByLabel("2. System").selectOption("water-treatment");
+        expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
+        await page.getByLabel("3. Level").selectOption("tx-water-c");
         const usControls = await page.getByRole("combobox").evaluateAll(elements => elements.map(el => {
           const style = getComputedStyle(el);
           return [style.height, style.borderRadius, style.fontSize, style.backgroundColor];
         }));
         expect(usControls).toEqual(caControls);
-        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/ca-water-treatment-t1?country=US&state=CA");
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toMatch(/^\/[^?]*tx-water-c[^?]*\?country=US&state=TX$/);
         expect(await selections(page)).toEqual([{ courseKey: "class1-water", examFamily: "ontario" }]);
         expect(await page.evaluate(() => (window as unknown as { provinceSelections: string[] }).provinceSelections)).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -174,18 +183,54 @@ describe("HomepageCourseDiscovery actual render", () => {
         expect(await page.getByLabel("3. Level").inputValue()).toBe("class1-water");
         await page.getByLabel("1. Province").selectOption("bc");
         await page.getByRole("tab", { name: "United States" }).click();
-        expect(await page.getByLabel("1. State").inputValue()).toBe("CA");
-        expect(await page.getByLabel("3. Level").inputValue()).toBe("ca-water-treatment-t1");
+        expect(await page.getByLabel("1. State").inputValue()).toBe("TX");
+        expect(await page.getByLabel("3. Level").inputValue()).toBe("tx-water-c");
         await page.getByLabel("1. State").selectOption("PA");
         expect(await page.getByLabel("2. System").inputValue()).toBe("");
         expect(await page.getByLabel("3. Level").isDisabled()).toBe(true);
         expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
         await page.goBack();
-        expect(await page.getByLabel("1. State").inputValue()).toBe("CA");
-        expect(await page.getByLabel("3. Level").inputValue()).toBe("ca-water-treatment-t1");
+        expect(await page.getByLabel("1. State").inputValue()).toBe("TX");
+        expect(await page.getByLabel("3. Level").inputValue()).toBe("tx-water-c");
       } finally { await page.close(); }
     });
   }
+
+  for (const width of [320, 390, 1280]) it(`tells US learners plainly when a state or system has no course at ${width}px`, async () => {
+    const page = await render({ width });
+    try {
+      await page.getByRole("tab", { name: "United States" }).click();
+      await page.getByLabel("1. State").selectOption("NY");
+      await page.getByLabel("2. System").selectOption("wastewater-treatment");
+      const none = page.locator("[data-finder-none]");
+      expect(await none.innerText()).toContain("We do not have a wastewater treatment course for New York yet.");
+      expect(await none.getByRole("link").getAttribute("href")).toBe("/us/states/new-york?stream=wastewater-treatment");
+      expect(await page.getByLabel("3. Level").count()).toBe(0);
+      expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
+      expect(await page.getByRole("link", { name: "View access plans" }).count()).toBe(0);
+      // A state with no course at all hides the system menu too.
+      await page.getByLabel("1. State").selectOption("CO");
+      expect(await page.getByLabel("2. System").count()).toBe(0);
+      expect(await page.locator("[data-finder-none]").innerText()).toContain("We do not have a course for Colorado yet.");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    } finally { await page.close(); }
+  });
+
+  it("sends 'View access plans' to the chosen US course pass", async () => {
+    const page = await render({ width: 390 });
+    try {
+      await page.getByRole("tab", { name: "United States" }).click();
+      await page.getByLabel("1. State").selectOption("TX");
+      await page.getByLabel("2. System").selectOption("water-distribution");
+      await page.getByLabel("3. Level").selectOption("tx-water-c-distribution");
+      expect(await page.getByRole("link", { name: "View access plans" }).getAttribute("href"))
+        .toBe("/us/courses?country=US&state=TX&stream=water-distribution&usProduct=tx-water-c-distribution#course-prices");
+      // Changing system clears the old level.
+      await page.getByLabel("2. System").selectOption("wastewater-collection");
+      expect(await page.getByLabel("3. Level").inputValue()).toBe("");
+      expect(new URL(page.url()).searchParams.has("usProduct")).toBe(false);
+    } finally { await page.close(); }
+  });
 
   it("does not consume modified keyboard shortcuts in the country tabs", async () => {
     const page = await render();

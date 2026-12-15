@@ -75,3 +75,67 @@ describe("Québec in the course finder", () => {
     }
   });
 });
+
+import { resolveUSFinder, usStateHasNoCourses } from "./courseFinder";
+import { usCoursePassHref } from "../../../shared/funnelNavigation";
+
+describe("US course finder outcomes", () => {
+  const outcomes = () => US_STATE_NAMES.flatMap(state => US_STREAMS.map(stream => ({ state: state.code, stream: stream.key, result: resolveUSFinder(state.code, stream.key) })));
+
+  it("covers every state and system with exactly one of single, several or none", () => {
+    const all = outcomes();
+    expect(all).toHaveLength(US_STATE_NAMES.length * US_STREAMS.length);
+    for (const { state, stream, result } of all) {
+      const n = getUSFinderCourses(state, stream).length;
+      expect(result.kind, `${state}/${stream}`).toBe(n === 0 ? "none" : n === 1 ? "single" : "several");
+    }
+    // Sanity check against the brief's counts; the registry is the source of truth.
+    const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
+    for (const { result } of all) counts[result.kind]++;
+    expect(counts).toEqual({ single: 105, several: 29, none: 66 });
+  });
+
+  it("answers a one-course result directly, without a level choice", () => {
+    for (const { state, stream, result } of outcomes()) {
+      if (result.kind !== "single") continue;
+      expect(result.course.courseKey, `${state}/${stream}`).toBe(getUSFinderCourses(state, stream)[0].courseKey);
+    }
+  });
+
+  it("requires an explicit, valid level when there are several", () => {
+    for (const { state, stream, result } of outcomes()) {
+      if (result.kind !== "several") continue;
+      expect(result.course, `${state}/${stream}`).toBeUndefined();
+      const chosen = result.courses[result.courses.length - 1];
+      expect(resolveUSFinder(state, stream, chosen.courseKey).course?.courseKey).toBe(chosen.courseKey);
+      // A course from another state or system never carries over.
+      expect(resolveUSFinder(state, stream, "pa-class-e-water-distribution").course?.courseKey ?? null)
+        .toBe(result.courses.some(course => course.courseKey === "pa-class-e-water-distribution") ? "pa-class-e-water-distribution" : null);
+      expect(resolveUSFinder(state, stream, "not-a-course").course).toBeUndefined();
+    }
+  });
+
+  it("never offers another state's course when nothing matches", () => {
+    for (const { result } of outcomes()) if (result.kind === "none") expect(result.courses).toEqual([]);
+    expect(resolveUSFinder("", "water-treatment").kind).toBe("incomplete");
+    expect(resolveUSFinder("TX", "").kind).toBe("incomplete");
+    expect(resolveUSFinder("TX", "water-quality").kind).toBe("incomplete");
+    expect(US_STATE_NAMES.filter(state => usStateHasNoCourses(state.code)).map(state => state.code).sort())
+      .toEqual(US_STATE_NAMES.filter(state => US_STREAMS.every(stream => getUSFinderCourses(state.code, stream.key).length === 0)).map(state => state.code).sort());
+    expect(usStateHasNoCourses("TX")).toBe(false);
+    expect(usStateHasNoCourses("ON")).toBe(false);
+  });
+
+  it("sends 'View access plans' for a released course to that exact course pass", () => {
+    for (const { state, result } of outcomes()) {
+      for (const course of result.courses) {
+        const href = usCoursePassHref(course.courseKey, `?country=US&state=${state}`);
+        if (!href) continue;
+        const url = new URL(href, "https://finder.echelon.test");
+        expect(url.pathname).toBe("/us/courses");
+        expect(url.hash).toBe("#course-prices");
+        expect(url.searchParams.get("usProduct")).toBe(course.courseKey);
+      }
+    }
+  });
+});
