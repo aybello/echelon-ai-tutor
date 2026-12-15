@@ -19,6 +19,56 @@ async function origin(app: express.Express) {
 function devVite() { return { middlewares: (_req: unknown, _res: unknown, next: () => void) => next(), transformIndexHtml: vi.fn(async (_url: string, html: string) => html), ssrFixStacktrace: vi.fn() } as any; }
 
 describe("discovery HTTP contract", () => {
+  it.each(["development", "production"])("leaves Quebec study routes to the French noindex fallback in %s", async mode => {
+    const app = express();
+    if (mode === "development") {
+      const vite = devVite();
+      registerPageSsrRoutes(app, true, vite);
+      registerViteFallback(app, vite);
+    } else {
+      const { default: fs } = await import("fs");
+      const read = fs.readFileSync;
+      vi.spyOn(fs, "readFileSync").mockImplementation((file, options) =>
+        String(file).endsWith("index.html") ? template : read(file, options)
+      );
+      registerPageSsrRoutes(app, false);
+      serveStatic(app);
+    }
+    const base = await origin(app);
+    const getHtml = async (path: string) => {
+      const response = await fetch(base + path, { redirect: "manual", headers: { host: "echeloninstitute.ca" } });
+      const html = await response.text();
+      expect(response.status, path).toBe(200);
+      expect(response.headers.get("content-type"), path).toMatch(/^text\/html\b/);
+      return html;
+    };
+
+    for (const key of ["qc-opa", "qc-ord"]) {
+      for (const tool of ["pratique", "examen", "cartes"]) {
+        for (const suffix of ["", "?from=study", "/"]) {
+          const path = `/quebec/${tool}/${key}${suffix}`;
+          const html = await getHtml(path);
+          expect(html, path).toMatch(/<html\b[^>]*\blang="fr-CA"/);
+          expect(html, path).toContain('<meta name="robots" content="noindex, nofollow"');
+          expect(html, path).not.toContain('rel="canonical"');
+          expect(html, path).not.toContain('property="og:url"');
+          expect(html, path).not.toMatch(/"@type"\s*:\s*"LearningResource"|"isAccessibleForFree"\s*:\s*true/);
+          expect(html, path).not.toMatch(/Mock Exam|Flashcards/);
+        }
+      }
+    }
+
+    for (const [path, label] of [
+      ["/class3-water-mock", "Mock Exam"], ["/class3-water-flashcards", "Flashcards"],
+      ["/us-class1-water-mock", "Mock Exam"], ["/us-class1-water-flashcards", "Flashcards"],
+    ] as const) {
+      const html = await getHtml(path);
+      expect(html, path).toMatch(/<html\b[^>]*\blang="en(?:-[^"]+)?"/i);
+      expect(html, path).toContain(` ${label}</h1>`);
+      expect(html, path).not.toMatch(/<meta name="robots"[^>]*\b(?:noindex|nofollow)\b/i);
+      expect(html, path).toMatch(new RegExp(`<link rel="canonical" href="https://[^"]+${path}/?"`));
+    }
+  });
   it("returns true 404/noindex without a homepage canonical in development", async () => {
     const app = express(); registerViteFallback(app, devVite()); const base = await origin(app);
     for (const path of ["/missing-page", "/courses/missing", "/canada/missing", "/pricing/extra"]) {

@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "../shared/courseRegistry";
+import { quebecBank } from "../shared/quebecBanks";
 import { STATIC_PAGE_META } from "./pageSsr";
 import { getStudyUtilityPageMeta } from "./studyUtilityPageMeta";
 
@@ -12,9 +13,15 @@ describe("study-utility SSR page metadata", () => {
   const utility = getStudyUtilityPageMeta();
   const pathsInStatic = new Set(STATIC_PAGE_META.map(m => m.path));
 
-  it("returns at least one page per active course path (mock, flashcards, formulas)", () => {
+  it("keeps Quebec study paths out of utility and static page metadata", () => {
+    const isQuebecStudyPath = (path: string) => /^\/quebec\/(?:pratique|examen|cartes)\//.test(path);
+    expect(utility.map(page => page.path).filter(isQuebecStudyPath)).toEqual([]);
+    expect([...pathsInStatic].filter(isQuebecStudyPath)).toEqual([]);
+  });
+
+  it("covers active non-qc-state course paths (mock, flashcards, formulas)", () => {
     const activeCourses = getAllCourses().filter(
-      c => c.isActive && c.courseKey !== "electrician-309a"
+      c => c.isActive && c.courseKey !== "electrician-309a" && !quebecBank(c.courseKey)
     );
     for (const course of activeCourses) {
       expect(pathsInStatic.has(course.mockExamPath)).toBe(true);
