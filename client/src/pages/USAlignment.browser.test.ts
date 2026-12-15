@@ -113,7 +113,9 @@ it("restores each preceding US finder selection through browser history", async 
     await page.goBack({ waitUntil: "commit" });
     expect(await page.getByLabel("1. State").inputValue()).toBe("PA");
     expect(await page.getByLabel("2. System").inputValue()).toBe("water-distribution");
-    await page.getByLabel("3. Level").selectOption("pa-class-e-water-distribution");
+    // Pennsylvania has one water distribution course, so it is shown directly with no level menu.
+    expect(await page.getByLabel("3. Level").count()).toBe(0);
+    expect(await page.locator("[data-finder-single-level]").count()).toBe(1);
     expect(await page.getByRole("link", { name: "Try this course", exact: true }).getAttribute("href")).toBe("/us/practice/pa-class-e-water-distribution?country=US&state=PA");
   });
 });
