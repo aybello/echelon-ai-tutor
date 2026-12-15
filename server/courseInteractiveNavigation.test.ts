@@ -21,6 +21,14 @@ describe("course-specific interactive navigation", () => {
 
   it("links supported active registry quizzes to their canonical course-specific routes", () => {
     for (const course of getAllCourses().filter((item) => item.isActive)) {
+      if (course.examFamily === "qc-state") {
+        // Quebec courses use the French study routes and have no games yet.
+        expect(course.quizPath).toBe(`/quebec/pratique/${course.courseKey}`);
+        expect(app).toContain('<Route path={"/quebec/pratique/:courseKey"}>{() => <QcBankStudyRoute tool="practice" />}</Route>');
+        expect(classifyAppRoute(course.quizPath).kind).toBe("public");
+        expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
+        continue;
+      }
       if (statePracticeBank(course.courseKey)) {
         expect(course.quizPath).toBe(`/us/practice/${course.courseKey}`);
         expect(app).toContain('<Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>');

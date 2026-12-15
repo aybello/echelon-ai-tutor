@@ -73,10 +73,10 @@ describe("finished training showcase", () => {
     expect(nav).toContain("const isEmployerRoute = isEmployerPath(currentPath)");
     expect(nav).toContain('const teamsHref = regionalUS ? "/us/teams" : "/teams"');
     expect(nav).toContain('const dashboardHref = isEmployerRoute ? "/team"');
-    expect(nav).toMatch(/isEmployerRoute\s*\?\s*<Link href=\{teamsHref\}[^>]*>Team training<\/Link>/);
+    expect(nav).toMatch(/isEmployerRoute\s*\?\s*<Link href=\{teamsHref\}[^>]*>\{t\("Team training"\)\}<\/Link>/);
     expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className="echelon-mobile-pricing-link"/);
     expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className=\{`echelon-pricing-link/);
-    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<div className="echelon-mobile-resources">\s*<span>Course options<\/span>/);
+    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<div className="echelon-mobile-resources">\s*<span>\{t\("Course options"\)\}<\/span>/);
     expect(nav).toContain('countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)');
   });
 

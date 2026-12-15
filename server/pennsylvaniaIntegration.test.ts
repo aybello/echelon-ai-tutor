@@ -16,12 +16,13 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { getAllSubscriptionExamTypes, allowedCourseKeysForOrg } from "./stripe/subscriptionProducts";
 
 describe("Pennsylvania exact course identity and scope", () => {
-  it("registers exactly 134 unique active non-309A courses while preserving the 38 game courses", () => {
+  it("registers exactly 136 unique active non-309A courses while preserving the 38 game courses", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a");
-    expect(keys).toHaveLength(134);
-    expect(new Set(keys).size).toBe(134);
-    // Only the owner-authorized independent banks join the active, non-game cohort.
-    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
+    expect(keys).toHaveLength(136);
+    expect(new Set(keys).size).toBe(136);
+    // Only the owner-authorized independent banks and the two Quebec courses
+    // join the active, non-game cohort.
+    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual([...US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey), "qc-opa", "qc-ord"].sort());
   });
   it.each(PENNSYLVANIA_BANKS)("registers $courseKey with a paid offer but without a bank alias or automatic access grant", bank => {
     const course = getCourseByKey(bank.courseKey)!;

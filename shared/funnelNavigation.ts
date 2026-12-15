@@ -46,6 +46,8 @@ export function availablePricingSelection(search: string, liveKeys?: ReadonlySet
 }
 
 export function buildPricingHref(productKey?: string | null, province?: string | null, search = ""): string {
+  // Quebec courses are sold in French on the Quebec page, never the English pricing page.
+  if (productKey && resolveCourseKey(productKey)?.examFamily === "qc-state") return `/quebec#achat-${productKey}`;
   if (productKey && getReleasedUSProduct(productKey)) {
     const course = resolveCourseKey(productKey)!;
     return withUSStudyContext(course.quizPath, productKey, readUSStudyContext(search).isUS ? search : "country=US");

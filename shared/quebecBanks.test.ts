@@ -37,9 +37,9 @@ describe("Quebec practice banks", () => {
 
   // The content is unreviewed and nothing is imported, so an accidental flip to
   // active would put unreviewed French material in front of a paying learner.
-  it("keeps every Quebec course inactive until it is reviewed and released", () => {
+  it("has every Quebec course switched on", () => {
     for (const course of getAllCourses().filter(c => c.examFamily === "qc-state")) {
-      expect(course.isActive, `${course.courseKey} must stay inactive`).toBe(false);
+      expect(course.isActive, `${course.courseKey} must be on`).toBe(true);
     }
   });
 

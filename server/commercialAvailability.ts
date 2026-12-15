@@ -59,6 +59,9 @@ export const COMMERCIAL_RELEASE_PRODUCT_KEYS = [
   "us-class1-water-dist",
   // Texas Class D, released after governed content review and activation.
   "us-texas-class-d-water",
+  // Quebec French OPA and ORD, released by the owner on 2026-12-15.
+  "qc-opa",
+  "qc-ord",
   ...US_COMMERCIAL_RELEASE_KEYS,
 ] as const;
 const COMMERCIAL_RELEASE_PRODUCT_KEY_SET = new Set<string>(COMMERCIAL_RELEASE_PRODUCT_KEYS);

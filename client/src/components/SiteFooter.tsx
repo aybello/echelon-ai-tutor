@@ -6,7 +6,26 @@ import "./SiteFooter.css";
 const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
 /** The home page's footer, shared by the other public pages so every page ends the same way. */
-export default function SiteFooter({ note }: { note?: ReactNode }) {
+export default function SiteFooter({ note, locale = "en" }: { note?: ReactNode; locale?: "en" | "fr" }) {
+  if (locale === "fr") return (
+    <footer className="site-footer" lang="fr">
+      <div className="site-footer-main">
+        <div className="site-footer-brand">
+          <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
+          <div><strong>Echelon Institute</strong><p>Préparation aux examens propulsée par l'IA, apprentissage interactif et formation continue pour les métiers spécialisés, à commencer par l'eau potable et les eaux usées.</p></div>
+        </div>
+        <nav className="site-footer-links" aria-label="Navigation du pied de page">
+          <div><strong>Explorer</strong><Link href="/quebec#qc-certificats">Trouver mon cours</Link><Link href="/continuing-education">Formation continue</Link><Link href="/guides">Guides d'étude</Link><Link href="/formulas">Formules</Link></div>
+          <div><strong>Équipes</strong><Link href="/teams">Formation d'équipe</Link><Link href="/partnerships">Partenariats</Link><Link href="/jobs">Emplois</Link></div>
+          <div><strong>Aide</strong><Link href="/about">À propos d'Echelon</Link><Link href="/refund">Politique de remboursement</Link><Link href="/privacy">Confidentialité</Link><Link href="/terms">Conditions</Link></div>
+        </nav>
+      </div>
+      <div className="site-footer-bottom">
+        <span>© {new Date().getFullYear()} Echelon Institute. Tous droits réservés.</span>
+        {note && <span>{note}</span>}
+      </div>
+    </footer>
+  );
   return (
     <footer className="site-footer">
       <div className="site-footer-main">

@@ -1,6 +1,6 @@
 # Banques québécoises en français — contenu local, non importé
 
-**Statut : contenu local validé, non révisé, non importé, non activé, non mis en vente.**
+**Statut : lancé par le propriétaire le 2026-12-15. Cours actifs et en vente (CA$99 chacun) dès que les questions sont importées dans la base de données.**
 Chaque item porte `reviewStatus: unreviewed`. Rien dans ce répertoire ne touche la base de données.
 
 Quebec is the one Canadian market whose operator exams are written in French and set against the

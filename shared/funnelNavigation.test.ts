@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "./courseRegistry";
-import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "./products";
+import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS, QUEBEC_PRODUCTS } from "./products";
 import { availablePricingSelection, buildPricingHref, courseCatalogueHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination, signInHref } from "./funnelNavigation";
 
 const live = new Set(ALL_PRODUCTS.map(product => product.key));
@@ -8,7 +8,15 @@ const live = new Set(ALL_PRODUCTS.map(product => product.key));
 // The individual pricing funnel covers the CAD catalogue (including the US
 // CAD products). USD-native US state banks are not offered through this funnel
 // and are exercised by their own pricing tests, so they are excluded here.
-const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad");
+// Quebec courses are sold in French on /quebec, not through the English pricing funnel.
+const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !QUEBEC_PRODUCTS.includes(product));
+
+describe("Quebec purchase destination", () => {
+  it.each(QUEBEC_PRODUCTS)("sends $key to its French purchase card on /quebec", product => {
+    expect(buildPricingHref(product.key, "ON")).toBe(`/quebec#achat-${product.key}`);
+    expect(PRODUCT_STUDY_PATHS[product.key]?.quizPath).toBe(getAllCourses().find(course => course.courseKey === product.key)?.quizPath);
+  });
+});
 
 describe("canonical individual funnel context", () => {
   it.each(CAD_FUNNEL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {

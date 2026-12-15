@@ -533,10 +533,39 @@ export function formatProductPrice(product: EchelonProduct): string {
   return productCurrency(product) === "usd" ? `US$${(cents / 100).toFixed(0)}` : `CA$${(cents / 100).toFixed(0)}`;
 }
 
+/**
+ * Quebec French course passes (CAD). Kept apart from INDIVIDUAL_PRODUCTS, which
+ * drives the English pricing page and the Ontario/Western menus; they are sold
+ * in French on /quebec. Included in ALL_PRODUCTS for checkout and access.
+ */
+export const QUEBEC_PRODUCTS: EchelonProduct[] = [
+  {
+    key: "qc-opa",
+    shortName: "OPA Québec",
+    name: "Préposé à l'aqueduc (OPA) – accès complet",
+    description: "Banque complète de questions de pratique en français pour le certificat OPA du Québec : questions expliquées, examen blanc chronométré, cartes mémoire et Tuteur IA.",
+    priceCAD: 9900,
+    examTypes: ["qc-opa"],
+  },
+  {
+    key: "qc-ord",
+    shortName: "ORD Québec",
+    name: "Réseau de distribution d'eau potable (ORD) – accès complet",
+    description: "Banque complète de questions de pratique en français pour le certificat ORD du Québec : questions expliquées, examen blanc chronométré, cartes mémoire et Tuteur IA.",
+    priceCAD: 9900,
+    examTypes: ["qc-ord"],
+  },
+];
+
+export function getQuebecProductByKey(key: string): EchelonProduct | undefined {
+  return QUEBEC_PRODUCTS.find(product => product.key === key);
+}
+
 export function getProductByKey(key: string): EchelonProduct | EchelonBundle | undefined {
   return (
     INDIVIDUAL_PRODUCTS.find(p => p.key === key) ??
     US_STATE_PRODUCTS.find(p => p.key === key) ??
+    QUEBEC_PRODUCTS.find(p => p.key === key) ??
     US_STATE_BUNDLES.find(b => b.key === key) ??
     BUNDLES.find(b => b.key === key)
   );
@@ -559,7 +588,7 @@ export function formatPriceCAD(cents: number): string {
 // US state banks are included so checkout validation and entitlement resolve,
 // but they remain gated by the commercial release allowlist (unpurchasable
 // until explicitly released).
-export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS];
+export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS, ...QUEBEC_PRODUCTS];
 
 /** Every currently supported individual course, deduplicated. */
 export const ALL_INDIVIDUAL_EXAM_TYPES = Array.from(
@@ -569,6 +598,8 @@ export const ALL_INDIVIDUAL_EXAM_TYPES = Array.from(
 /** Maps product key to quiz and mock exam paths */
 export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   "oit":                    { quizPath: "/quiz",                      mockPath: "/oit-mock" },
+  "qc-opa":                 { quizPath: "/quebec/pratique/qc-opa",   mockPath: "/quebec/examen/qc-opa" },
+  "qc-ord":                 { quizPath: "/quebec/pratique/qc-ord",   mockPath: "/quebec/examen/qc-ord" },
   "oit-ww":                 { quizPath: "/oit-ww",                    mockPath: "/oit-ww-mock" },
   "class1-water":           { quizPath: "/class1-water",              mockPath: "/class1-water-mock" },
   "class1-ww":              { quizPath: "/class1-ww",                 mockPath: "/class1-ww-mock" },

@@ -9,6 +9,7 @@
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import QcCoursePurchase from "@/components/QcCoursePurchase";
 import { QUEBEC_PRACTICE_BANKS, QUEBEC_OFFICIAL_EXAM } from "@shared/quebecBanks";
 import { getCourseByKey } from "@shared/courseRegistry";
 
@@ -22,8 +23,7 @@ export default function QuebecLanding() {
     title: "Préparation aux examens des opérateurs en eau potable du Québec",
     description: "Questions de pratique en français pour les certificats de qualification des opérateurs en eau potable du Québec : préposé à l'aqueduc (OPA) et réseau de distribution (ORD).",
     locale: "fr",
-    // Nothing is on sale until a bank is reviewed and activated, so the page is
-    // kept out of search results until it has something to offer.
+    // Indexed once a course is on; hidden only if none is.
     noindex: !anyLive,
   });
 
@@ -40,16 +40,16 @@ export default function QuebecLanding() {
         rédigées en français, selon la répartition des questions que le Ministère publie pour chaque examen.
       </p>
 
-      {!anyLive && <div role="status" className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-slate-800">
-        <strong>En préparation.</strong> Les banques de questions sont rédigées mais n'ont pas encore été
-        révisées par un opérateur titulaire du certificat. Elles ne sont pas encore offertes à la vente.
-      </div>}
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href="#qc-certificats" className="inline-flex rounded-full bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800">Trouver mon cours</a>
+        {courses[0]?.course?.isActive && <a href={courses[0].course.quizPath} className="inline-flex rounded-full border border-blue-700 px-6 py-3 font-semibold text-blue-700 hover:bg-blue-50">Essayer des questions gratuites</a>}
+      </div>
 
       <h2 id="qc-certificats" className="mt-12 text-2xl font-bold tracking-tight">Les certificats couverts</h2>
       <div className="mt-6 grid gap-5 md:grid-cols-2" aria-labelledby="qc-certificats">
         {courses.map(({ bank, course }) => {
           const exam = QUEBEC_OFFICIAL_EXAM[bank.courseKey];
-          return <article key={bank.courseKey} className="rounded-2xl border border-slate-200 bg-white p-6">
+          return <article key={bank.courseKey} id={`achat-${bank.courseKey}`} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">{bank.certificate}</p>
             <h3 className="mt-2 text-lg font-semibold">{bank.label}</h3>
             <p className="mt-2 text-slate-600">{bank.count} questions de pratique, dont {bank.count - bank.conceptualCount} calculs.</p>
@@ -59,7 +59,20 @@ export default function QuebecLanding() {
               <dt className="font-semibold">Note de passage</dt><dd>{Math.round(exam.passMark * 100)} %</dd>
             </dl>
             {course?.isActive
-              ? <a href={course.quizPath} className="mt-5 inline-flex rounded-full bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800">Commencer la pratique →</a>
+              ? <>
+                <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-slate-600">
+                  <li>Toutes les questions avec solutions expliquées</li>
+                  <li>Examen blanc chronométré</li>
+                  <li>Cartes mémoire</li>
+                  <li>Explications du Tuteur IA</li>
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                  <a className="text-blue-700 underline" href={course.quizPath}>Pratique gratuite</a>
+                  {course.mockExamPath && <a className="text-blue-700 underline" href={course.mockExamPath}>Examen blanc</a>}
+                  {course.flashcardPath && <a className="text-blue-700 underline" href={course.flashcardPath}>Cartes mémoire</a>}
+                </div>
+                <QcCoursePurchase courseKey={bank.courseKey} />
+              </>
               : <p className="mt-5 text-sm font-semibold text-slate-500">Bientôt offert</p>}
           </article>;
         })}
@@ -74,5 +87,5 @@ export default function QuebecLanding() {
       </ul>
       <p className="mt-8 text-slate-600">Les cours de l'Ontario et des États-Unis sont offerts en anglais.</p>
     </section>
-  </main><SiteFooter /></>;
+  </main><SiteFooter locale="fr" /></>;
 }
