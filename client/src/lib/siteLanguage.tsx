@@ -90,13 +90,17 @@ export function useT(): (english: string, french: string) => string {
   return useCallback((english: string, french: string) => language === "fr" ? french : english, [language]);
 }
 
-/** The small EN | FR switch shown in the header and mobile menu. */
+/**
+ * The small EN | FR switch shown in the header and mobile menu. The active
+ * language is marked aria-current, not aria-pressed, so pages that count their
+ * own pressed toggles (filters, province choices) are not affected.
+ */
 export function LanguageSwitch({ className }: { className?: string }) {
   const { language, setLanguage } = useSiteLanguage();
   return (
     <div className={`echelon-language-switch${className ? ` ${className}` : ""}`} role="group" aria-label={language === "fr" ? "Langue du site" : "Site language"}>
       {(["en", "fr"] as const).map(option => (
-        <button key={option} type="button" lang={option} aria-pressed={language === option}
+        <button key={option} type="button" lang={option} aria-current={language === option ? "true" : undefined}
           className={language === option ? "is-active" : undefined}
           onClick={() => setLanguage(option)}>
           <span aria-hidden="true">{option.toUpperCase()}</span>
