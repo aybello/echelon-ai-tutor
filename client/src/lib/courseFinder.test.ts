@@ -59,3 +59,19 @@ describe("US homepage course finder", () => {
     expect(getUSFinderCourses("TX", "water-treatment").some(course => course.courseKey === "us-texas-class-d-water")).toBe(true);
   });
 });
+
+describe("Québec in the course finder", () => {
+  it("lists Québec and only its own active French certificates", () => {
+    expect(FINDER_PROVINCES).toContainEqual({ id: "qc", label: "Québec" });
+    const courses = getFinderCourses("qc", "water-distribution");
+    expect(courses.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
+    expect(courses.every(course => course.examFamily === "qc-state" && course.isActive)).toBe(true);
+    for (const track of ["water-treatment", "wastewater-treatment", "wastewater-collection", "water-quality"]) {
+      expect(getFinderCourses("qc", track)).toEqual([]);
+    }
+    // Quebec courses never appear under another province.
+    for (const province of ["on", "bc", "ab", "sk", "mb", "ns"]) {
+      expect(getFinderCourses(province, "water-distribution").some(course => course.examFamily === "qc-state")).toBe(false);
+    }
+  });
+});

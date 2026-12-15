@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, Redirect, useLocation, useSearch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { SiteLanguageProvider } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
 import PhoneCollectionModal from "./components/PhoneCollectionModal";
 import MarketingPageViewTracker from "./components/MarketingPageViewTracker";
@@ -576,6 +577,7 @@ function App() {
   return (
     <ErrorBoundary recoverModuleErrors>
       <ThemeProvider defaultTheme="light">
+        <SiteLanguageProvider>
         <TooltipProvider>
           <Toaster />
           <GoogleAdsMeasurement />
@@ -587,6 +589,7 @@ function App() {
           </div>
           <PhoneGate />
         </TooltipProvider>
+        </SiteLanguageProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

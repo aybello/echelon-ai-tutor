@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
+import { useSiteLanguage } from "@/lib/siteLanguage";
 import "./SiteFooter.css";
 
 // Same mark as the header. Kept local so pages that stub the navigation in tests still render a footer.
 const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
 /** The home page's footer, shared by the other public pages so every page ends the same way. */
-export default function SiteFooter({ note, locale = "en" }: { note?: ReactNode; locale?: "en" | "fr" }) {
+export default function SiteFooter({ note, locale: fixedLocale }: { note?: ReactNode; locale?: "en" | "fr" }) {
+  const { language } = useSiteLanguage();
+  const locale = fixedLocale ?? language;
   if (locale === "fr") return (
     <footer className="site-footer" lang="fr">
       <div className="site-footer-main">

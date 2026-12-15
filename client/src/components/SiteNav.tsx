@@ -1,4 +1,5 @@
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
+import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -205,8 +206,9 @@ export default function SiteNav({
   const progressCourseKey = currentPath.split("?")[0] === "/dashboard" ? new URLSearchParams(search).get("course") : null;
   const course = getCourseForPath(currentPath, search) ?? (progressCourseKey ? resolveCourseKey(progressCourseKey) : undefined);
   const sharedFormula = !course && isSharedFormulaPath(currentPath);
-  // The Quebec section reads in French; every other page is unchanged.
-  const fr = currentPath.split("?")[0].startsWith("/quebec") || course?.examFamily === "qc-state";
+  // The header follows the visitor's site language; a Quebec course is always French.
+  const { language } = useSiteLanguage();
+  const fr = language === "fr" || course?.examFamily === "qc-state";
   const t = (text: string) => fr ? NAV_FR[text] ?? text : text;
   const tl = <T extends { label: string; description?: string }>(items: readonly T[]): T[] => items.map(item => ({ ...item, label: t(item.label), ...(item.description ? { description: t(item.description) } : {}) }));
   const learningMode = variant === "learning" || (variant === "auto" && !!course);
@@ -214,7 +216,8 @@ export default function SiteNav({
   const regionalUS = marketingRegion(hostname, currentPath) === "US";
   const isEmployerRoute = isEmployerPath(currentPath);
   const teamsHref = regionalUS ? "/us/teams" : "/teams";
-  const isHomepage = currentPath.split('?')[0] === '/' && !learningMode && !regionalUS;
+  // /quebec is the homepage in French, so it shares the homepage's menu.
+  const isHomepage = ['/', '/quebec'].includes(currentPath.split('?')[0]) && !learningMode && !regionalUS;
   const onUSHost = siteForHostname(hostname)?.region === "US";
   const regionalCoursesHref = usMarketingCatalogueHref(currentPath, search) ?? (regionalUS ? usCatalogueHref(readUSStudyContext(search).state?.code) : undefined);
   const regionalCourseLinks = regionalCoursesHref ? [
@@ -298,6 +301,7 @@ export default function SiteNav({
         </div>
 
         <div className="echelon-nav-actions">
+          <LanguageSwitch className="echelon-language-switch-desktop" />
           {!isEmployerRoute && rightSlot}
           {!isEmployerRoute && <PricingLink href={pricingHref} className={`echelon-pricing-link${isPathActive(currentPath, "/pricing") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/pricing") ? "page" : undefined}>{t("Pricing")}</PricingLink>}
           {isAdmin ? (
@@ -416,6 +420,7 @@ export default function SiteNav({
               <span>{t("Resources")}</span>
               {resourceLinks.map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{t(item.label)}</Link>)}
             </div>
+            <LanguageSwitch className="echelon-language-switch-mobile" />
             <div className="echelon-mobile-actions">
               {!isEmployerRoute && <PricingLink href={pricingHref} className="echelon-mobile-pricing-link" onClick={() => setMenuOpen(false)}>{t("Pricing")}</PricingLink>}
               {(!isHomepage || isSignedIn || isAdmin) && <Link href={dashboardHref} onClick={() => setMenuOpen(false)}><LayoutDashboard size={17} /> {t("Dashboard")}</Link>}

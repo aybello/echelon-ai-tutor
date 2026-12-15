@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import { Link } from "wouter";
+import { useSiteLanguage } from "@/lib/siteLanguage";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { ECHELON_LOGO_URL } from "@/components/SiteNav";
 import StepSolution from "@/components/StepSolution";
@@ -47,7 +48,9 @@ const TEXT = {
 type Feedback = { kind: "invalid" | "incorrect" | "correct"; message: string };
 
 /** A self-contained example: no requests, saved learning records, or tracking. */
-export default function HomepageProductDemo({ locale = "en" }: { locale?: "en" | "fr" } = {}) {
+export default function HomepageProductDemo({ locale: fixedLocale }: { locale?: "en" | "fr" } = {}) {
+  const { language } = useSiteLanguage();
+  const locale = fixedLocale ?? language;
   const t = TEXT[locale];
   const course = locale === "fr" ? getCourseByKey("qc-opa") : CLASS_ONE_COURSE;
   const id = useId();
