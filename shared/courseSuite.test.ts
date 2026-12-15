@@ -27,6 +27,11 @@ describe('course suite declarations are not entitlements', () => {
     expect(() => defineCourseSuite({ ...def, sources: { ...def.sources, mock: def.sources.practice } })).toThrow(/separate/);
     expect(() => defineCourseSuite({ ...def, hasTutor: false })).toThrow();
   });
+  it('reserves the unfiltered practice section ID only for signed-split declarations', () => {
+    const sections = ['all', 'units'];
+    expect(() => defineCourseSuite({ ...def, sections })).toThrow(/reserved section ID all/);
+    expect(defineCourseSuite({ ...def, family: 'standard', locale: 'fr', sections }).sections).toEqual(sections);
+  });
   it('validates disjoint actual pools, stable IDs and usable linked material', () => {
     expect(() => validateCourseSuiteSources(def, sources())).not.toThrow();
     type Source = ReturnType<typeof sources>;

@@ -92,7 +92,7 @@ export async function runFreeCourseTutor(authority: FreeCourseTutorAuthority, ve
     quotaOptions: {
       limit: AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT,
       limitMessage: `You have used your ${AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT} free AI Tutor messages for this course. You can keep using the free explanations, notes, flashcards and games.`,
-      window: 'lifetime', scopeExamType: authority.courseKey,
+      window: 'lifetime', scopeExamType: authority.courseKey, ledger: 'signed-suite-free',
       usage: { examType: authority.courseKey, productKey: null },
     },
     systemPrompt, conversation, invoke: invokeCourseTutorLLM, signal, timeoutMs: 100_000,

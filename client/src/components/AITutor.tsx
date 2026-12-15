@@ -61,6 +61,8 @@ function AccountTutor(props: Props) {
 }
 function TutorDrawer({ question, userAnswer, history, patternMode, onClose, examType, adapter, send, save }: Props & { send: Send; save?: (messages: TutorDisplayMessage[]) => void }) {
   const placement = useContext(TutorPanelPlacement);
+  const covering = !!adapter && placement !== 'workspace';
+  const panelRef = useRef<HTMLElement>(null);
   const contextLocale = useStudyLocale();
   const canonicalCourse = adapter ? null : resolveCourseKey(examType ?? '');
   const locale = adapter?.locale ?? (canonicalCourse ? localeForCourse(canonicalCourse) : contextLocale);
@@ -98,10 +100,20 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
     try { save?.(messages); } finally { onClose(); }
   }, [adapter, messages, onClose, save]);
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => { if (isTutorDismissKey(event.key)) handleClose(); };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (isTutorDismissKey(event.key)) { handleClose(); return; }
+      const panel = panelRef.current;
+      if (event.key !== 'Tab' || !covering || !panel) return;
+      const controls = Array.from(panel.querySelectorAll<HTMLElement>('button, input, a[href], select, textarea, [tabindex]'))
+        .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible');
+      const first = controls[0], last = controls[controls.length - 1];
+      if (first && last && (!panel.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last))) {
+        event.preventDefault(); (event.shiftKey ? last : first).focus();
+      }
+    };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleClose]);
+  }, [covering, handleClose]);
 
   useEffect(() => {
     if (adapter) return;
@@ -163,7 +175,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   const headerGradient = patternMode ? 'linear-gradient(135deg, #B45309, #92400E)' : 'linear-gradient(135deg, #1D4ED8, #1757B8)';
 
   const panel = (
-    <aside className={`ai-tutor-panel ai-tutor-panel--${placement} learning-redesign`} aria-label={t('tutor.panelLabel')}>
+    <aside ref={panelRef} className={`ai-tutor-panel ai-tutor-panel--${placement} learning-redesign`} aria-label={t('tutor.panelLabel')}>
       <div style={{ padding: '18px 20px', background: headerGradient, color: '#fff', flexShrink: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: patternMode ? 10 : 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -228,7 +240,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
       </div>
       {draftError && <p role='alert' style={{ margin: 0, padding: '8px 16px', color: '#B91C1C', fontSize: 12 }}>{draftError}</p>}
       <div className='ai-tutor-composer' style={{ padding: '12px 16px', borderTop: '1px solid #E5E7EB', display: 'flex', gap: 8, flexShrink: 0 }}>
-        <input autoFocus={!!adapter && placement !== 'workspace'} value={input} onChange={e => { setInput(e.target.value); setDraftError(null); }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(input); }} aria-label={t('tutor.askLabel')} placeholder={t('tutor.askPlaceholder')} disabled={unavailable}
+        <input autoFocus={covering} value={input} onChange={e => { setInput(e.target.value); setDraftError(null); }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(input); }} aria-label={t('tutor.askLabel')} placeholder={t('tutor.askPlaceholder')} disabled={unavailable}
           style={{ flex: 1, padding: '10px 14px', borderRadius: 10, border: '1px solid #E5E7EB', fontSize: 12, outline: 'none', background: '#F8FAFC', color: '#0F172A', fontFamily: 'inherit' }} />
         <button type='button' onClick={() => sendMessage(input)} disabled={unavailable || !input.trim()}
           style={{ padding: '10px 16px', borderRadius: 10, border: 'none', background: input.trim() && !unavailable ? '#1D4ED8' : '#E5E7EB', color: input.trim() && !unavailable ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 700, cursor: input.trim() && !unavailable ? 'pointer' : 'not-allowed', fontFamily: 'inherit', transition: 'all 0.15s' }}>{t('tutor.send')}</button>

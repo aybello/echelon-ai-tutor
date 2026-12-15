@@ -32,6 +32,7 @@ function checkBinding(def: CourseSuiteDefinition, binding: Binding) {
   }
   const grader = graders.get(m.authority);
   if (!grader || grader.family !== def.family) throw new Error(`Course suite: no matching server grader for ${def.key}`);
+  if (def.family === 'signed-split' && def.locale !== 'en') throw new Error(`Course suite: unsupported locale ${def.locale} for signed-split`);
   validateCourseSuiteSources(def, binding);
   grader.validate(binding);
 }

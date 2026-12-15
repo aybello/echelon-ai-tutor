@@ -31,34 +31,48 @@ type Selections = { pos: number; ticket: string; answers: (number | null)[] };
 export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 'submitted'; pos: number; ticket: string; attempt: string } | { kind: 'expired'; attempt?: string };
 export type SignedSession = {
   saved: { practiceModule: string; pid: string; seen: string[]; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
-  save: (patch: { pid?: string; seen?: string[]; mock?: SignedDraft | null; page?: 'home' }) => void;
+  // A refused sending patch must not be followed by a finish POST.
+  save: (patch: { pid?: string; seen?: string[]; mock?: SignedDraft | null; page?: 'home' }) => boolean;
   beginStart: () => string | null; retainStart: (operation: string, mock: ({ kind: 'open' } & Selections) | null) => boolean;
   changeModule: (value: string | null) => void; retainReceipt: (attempt: string, receipt: string) => void; denied: () => void; startLimitMessage?: string;
 };
 type Props = AssessmentProps<SignedAuthority, SignedSession>;
 class InvalidCourseReply extends Error {}
+function validTicket(value: unknown) {
+  return typeof value === 'string' && value.length <= 16384 && value.trim().length > 0;
+}
+function validPrompt(q: SuitePrompt) {
+  return q && suiteItemId.safeParse(q.id).success && typeof q.stem === 'string' && !!q.stem.trim() && typeof q.area === 'string' && !!q.area.trim() && Array.isArray(q.options) && q.options.length === 4 && q.options.every((s: unknown) => typeof s === 'string' && s.trim());
+}
 function checkActive(p: Active, count: number) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent mock packet. It cannot be opened for editing.');
-  if (p?.status !== 'active' || !p.ticket || !Number.isFinite(p.deadline) || !Number.isFinite(p.serverNow) || !Array.isArray(p.items) || p.items.length !== count) throw invalid();
+  if (p?.status !== 'active' || !validTicket(p.ticket) || !Number.isFinite(p.deadline) || !Number.isFinite(p.serverNow) || !Array.isArray(p.items) || p.items.length !== count) throw invalid();
   const ids = new Set<string>();
   for (const q of p.items) {
-    if (!q || !suiteItemId.safeParse(q.id).success || ids.has(q.id) || !Array.isArray(q.options) || q.options.length !== 4 || !q.options.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
+    if (!validPrompt(q) || ids.has(q.id)) throw invalid();
     ids.add(q.id);
   }
 }
-function checkReport(p: Report, count: number) {
+function checkReport(p: Report, count: number, passPercent: number) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent submitted report. Your saved submission has not been replaced. Retry to reopen the verified result.');
   const integer = (n: number, max: number) => Number.isInteger(n) && n >= 0 && n <= max;
-  if (p?.status !== 'submitted' || typeof p.ticket !== 'string' || !p.ticket.trim() || !Array.isArray(p.items) || p.items.length !== count || p.total !== count || !integer(p.correct, count) || !integer(p.unanswered, count) || p.correct + p.unanswered > count || typeof p.passed !== 'boolean' || !Array.isArray(p.breakdown)) throw invalid();
+  if (p?.status !== 'submitted' || !validTicket(p.ticket) || !Array.isArray(p.items) || p.items.length !== count || p.total !== count || !integer(p.correct, count) || !integer(p.unanswered, count) || p.correct + p.unanswered > count || p.passed !== (p.correct * 100 >= count * passPercent) || !Array.isArray(p.breakdown)) throw invalid();
   const ids = new Set<string>();
+  const sections = new Map<string, { correct: number; total: number }>();
   for (const q of p.items) {
-    if (!q || !suiteItemId.safeParse(q.id).success || ids.has(q.id) || typeof q.stem !== 'string' || !q.stem.trim() || typeof q.area !== 'string' || !q.area.trim() || !Array.isArray(q.options) || q.options.length !== 4 || !q.options.every((s: unknown) => typeof s === 'string' && s.trim()) || !integer(q.key, 3) || q.selected !== null && !integer(q.selected, 3) || typeof q.explanation !== 'string' || !q.explanation.trim() || !Array.isArray(q.steps) || !q.steps.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
+    if (!validPrompt(q) || ids.has(q.id) || !integer(q.key, 3) || q.selected !== null && !integer(q.selected, 3) || typeof q.explanation !== 'string' || !q.explanation.trim() || !Array.isArray(q.steps) || !q.steps.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
     ids.add(q.id);
+    const section = sections.get(q.area) ?? { correct: 0, total: 0 };
+    section.total++; if (q.selected === q.key) section.correct++;
+    sections.set(q.area, section);
   }
   if (p.items.filter(q => q.selected === null).length !== p.unanswered || p.items.filter(q => q.selected === q.key).length !== p.correct) throw invalid();
   for (const part of p.breakdown) {
-    if (!part || typeof part.area !== 'string' || !part.area.trim() || !integer(part.total, count) || !integer(part.correct, part.total)) throw invalid();
+    const section = part && sections.get(part.area);
+    if (!section || part.correct !== section.correct || part.total !== section.total) throw invalid();
+    sections.delete(part.area);
   }
+  if (sections.size) throw invalid();
 }
 function useCall(b: SignedSession) {
   const lifetime = useRef<symbol | null>(null);
@@ -186,20 +200,20 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   }
   function receive(p: Reply, started: number) {
     setConfirm(null);
+    const attempt = d?.kind === 'submitted' ? d.attempt : d && 'ticket' in d ? d.ticket : undefined;
     if (p.status === 'expired' || p.status === 'sealed') {
       setPacket(null); setEnd(null);
-      if (p.status === 'expired') b.save({ mock: { kind: 'expired', attempt: d && 'ticket' in d ? d.ticket : undefined } });
+      if (p.status === 'expired') b.save({ mock: { kind: 'expired', attempt } });
       else if (d?.kind === 'open') b.save({ mock: { ...d, kind: 'sending' } });
       return;
     }
     if (p.status === 'active') {
       checkActive(p, N);
-      const old = d?.kind === 'open' && d.ticket === p.ticket ? d : null;
-      b.save({ mock: old ?? { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) } });
-      showActive(p, started);
+      if (d?.kind !== 'open' || d.ticket !== p.ticket) throw new InvalidCourseReply('The course service returned an inconsistent mock packet for this saved attempt. Your selections have not been replaced.');
+      if (b.save({ mock: d })) showActive(p, started);
     } else {
-      checkReport(p, N);
-      b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: d?.kind === 'submitted' ? d.attempt : d && 'ticket' in d ? d.ticket : p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
+      checkReport(p, N, course.exam.passPercent);
+      b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: attempt ?? p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null); setPacket(p);
     }
   }
@@ -222,15 +236,20 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   function finish() {
     if (!d || !('answers' in d) || busy) return;
     // Latch exactly the outgoing selections before the first POST.
-    b.save({ mock: { ...d, kind: 'sending' } }); setConfirm(null); setPacket(null); setEnd(null);
+    const latched = b.save({ mock: { ...d, kind: 'sending' } }); setConfirm(null); setPacket(null); setEnd(null);
+    if (!latched) return;
     void run(async () => {
       const reply = await authority.finish(d.ticket, d.answers);
       if (reply.status === 'submitted') {
-        checkReport(reply, N);
+        checkReport(reply, N, course.exam.passPercent);
         b.retainReceipt(d.ticket, reply.ticket);
       }
       return reply;
-    }, receive);
+    }, (reply, started) => {
+      // Retention already chose the receipt. Do not write it again from this view.
+      if (reply.status === 'submitted') setPacket(reply);
+      else receive(reply, started);
+    });
   }
   function discard() { setPacket(null); setEnd(null); setConfirm(null); b.save({ mock: null }); }
   const live = d?.kind === 'open' && packet?.status === 'active' && packet.ticket === d.ticket ? packet : null;

@@ -19,7 +19,7 @@ vi.mock('./_core/aiTutorPolicy', async () => ({
 const reserve = vi.mocked(enforceAiTutorDailyQuota);
 const usage = { examType: 'machinist-429a', productKey: null };
 const limitMessage = 'You have used your 10 free AI Tutor messages for this course. You can keep using the free explanations, notes, flashcards and games.';
-const policy = { limit: 10, limitMessage, window: 'lifetime', scopeExamType: 'machinist-429a', usage };
+const policy = { limit: 10, limitMessage, window: 'lifetime', scopeExamType: 'machinist-429a', ledger: 'signed-suite-free', usage };
 const packet = (limited = false) => new Response(JSON.stringify({
   model: 'gpt-6.2-astra', reasoning: { effort: 'max' }, status: limited ? 'incomplete' : 'completed',
   incomplete_details: limited ? { reason: 'max_output_tokens' } : null,
@@ -220,7 +220,7 @@ describe('machinistCourse.tutor', () => {
     const b = await opened();
     const turn = await practice(b);
     const invalid = [
-      { ...turn, question: { stem: 'client solution' } }, { ...turn, courseKey: 'other' },
+      { ...turn, question: { stem: 'client solution' } }, { ...turn, courseKey: 'other' }, { ...turn, ledger: 'signed-suite-free' },
       { ...turn, reference: { ...turn.reference, key: 2 } }, { ...turn, reference: { ...turn.reference, steps: [] } },
       { ...turn, reference: { ...turn.reference, selectedIndex: 4 } }, { ...turn, reference: { ...turn.reference, id: 'x'.repeat(129) } },
       { ...turn, messages: [{ ...messages[0], explanation: 'claimed' }] },

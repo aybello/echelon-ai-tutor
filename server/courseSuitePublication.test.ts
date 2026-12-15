@@ -20,6 +20,9 @@ describe('registered course publication completeness', () => {
   it('validates actual private sources for every registered suite without exporting the reserved pool', () => {
     expect(validateRegisteredCourseSuites()).toEqual(courseSuiteRegistry.definitions.map(d => ({ key: d.key, version: d.version })));
   });
+  it('rejects a signed-split locale the host cannot open', () => {
+    expect(() => publishDeclaration({ ...def, locale: 'fr' })).toThrow(/unsupported locale fr/);
+  });
   it('fails publication if any declared course has no source binding', () => {
     expect(() => validateRegisteredCourseSuites({})).toThrow(/missing server source binding/);
   });

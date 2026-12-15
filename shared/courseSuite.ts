@@ -32,6 +32,7 @@ export function defineCourseSuite<T extends CourseSuiteDefinition>(definition: T
   requireValue(d.exam.questions <= d.exam.poolSize, 'exam length exceeds its source');
   requireValue(d.exam.pool !== 'reserved' || d.sources.practice !== d.sources.mock, 'reserved mock needs a separate source');
   requireValue(new Set(d.sections).size === d.sections.length, 'duplicate section ID');
+  requireValue(d.family !== 'signed-split' || !d.sections.includes('all'), 'reserved section ID all (unfiltered practice)');
   for (const child of [d.exam, d.access, d.sources, d.sections]) Object.freeze(child);
   // Parsing cloned the declaration. Preserve literal keys/versions for typed transports.
   return Object.freeze(d) as Readonly<T>;
