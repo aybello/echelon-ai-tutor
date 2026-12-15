@@ -5,6 +5,8 @@ import { quebecBank } from "./quebecBanks";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
+import { getStateByCode, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { statePracticeBank } from "./pennsylvaniaBanks";
 
 export const FUNNEL_PROVINCES = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
 export type FunnelProvince = typeof FUNNEL_PROVINCES[number];
@@ -23,6 +25,36 @@ function productProvince(productKey: string, province?: string | null): FunnelPr
   return productKey.startsWith("wpi-") || productKey.startsWith("us-")
     ? (requested && requested !== "ON" ? requested : "BC")
     : "ON";
+}
+
+/**
+ * The US catalogue with one released course selected: the single address for a
+ * US course pass, used by every pricing link and by a cancelled checkout.
+ *
+ * The browsing state is kept when that state's catalogue lists the course, so
+ * the learner returns to what they were looking at. Otherwise the course's own
+ * state is used when it has exactly one, and a multi-state course is shown in
+ * the shared catalogue. The result is always a page that lists the course, so
+ * the selection can never fall through to a different one.
+ */
+export function usCoursePassHref(productKey: string, search = ""): string | null {
+  if (!getReleasedUSProduct(productKey)) return null;
+  const course = resolveCourseKey(productKey);
+  if (!course?.isActive) return null;
+  const stream = course.track;
+  const lists = (state?: USStateConfig) => usCatalogueCourses(state, stream).some(item => item.courseKey === productKey);
+  const browsing = getStateByCode(readUSStudyContext(search).state?.code);
+  const own = getStateByCode(statePracticeBank(productKey)?.stateCode);
+  const state = browsing && lists(browsing) ? browsing
+    : own && lists(own) ? own
+    : lists(undefined) ? undefined
+    : null;
+  if (state === null) return null;
+  const query = new URLSearchParams({ country: "US" });
+  if (state) query.set("state", state.code);
+  query.set("stream", stream);
+  query.set("usProduct", productKey);
+  return `/us/courses?${query}#course-prices`;
 }
 
 /** Only canonical individual products are accepted. Conflicting explicit jurisdictions do not select another product. */
@@ -52,9 +84,11 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   if (productKey && quebecBank(productKey)) {
     return "/quebec#qc-certificats";
   }
+  // A released US state bank is sold from its own course card. This used to
+  // return the course's quiz path, which left a learner who tapped "Unlock all
+  // questions" or "Pricing" on the quiz they were already taking.
   if (productKey && getReleasedUSProduct(productKey)) {
-    const course = resolveCourseKey(productKey)!;
-    return withUSStudyContext(course.quizPath, productKey, readUSStudyContext(search).isUS ? search : "country=US");
+    return usCoursePassHref(productKey, search) ?? "/us/courses#course-prices";
   }
   const product = getActiveIndividualProductByKey(productKey ?? "");
   const params = new URLSearchParams();
