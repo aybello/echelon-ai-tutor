@@ -59,7 +59,9 @@ export const ACCESS_STRINGS = {
     en: "We will email the topics to focus on first, based on the questions you just answered.",
     fr: "Nous vous enverrons par courriel les sujets à travailler en premier, d'après les questions auxquelles vous venez de répondre.",
   },
-  "access.planEmailPlaceholder": { en: "you@example.com", fr: "vous@exemple.com" },
+  // example.com is reserved by RFC 2606 and can never be registered; exemple.com
+  // is a real domain, so only the local part is translated.
+  "access.planEmailPlaceholder": { en: "you@example.com", fr: "vous@example.com" },
   "access.planPhonePlaceholder": {
     en: "Phone (optional, for exam reminders)",
     fr: "Téléphone (facultatif, pour les rappels d'examen)",
