@@ -50,9 +50,18 @@ export function catalog(owner: string) {
   const { practice, lessons } = data();
   return { owner, version: VERSION, practice: practice.map(prompt), lessons };
 }
-export function answerPractice(id: string, choice: number) {
+function practiceRow(id: string) {
   const q = data().practiceById.get(id);
   if (!q) throw new TRPCError({ code: 'NOT_FOUND', message: 'Practice item not found.' });
+  return q;
+}
+// Server-only detail for one practice item. Never search the reserved pool.
+export function readPracticeTutorItem(id: string) {
+  const q = practiceRow(id);
+  return { ...prompt(q), key: q.key, explanation: q.explanation, steps: [...q.steps] };
+}
+export function answerPractice(id: string, choice: number) {
+  const q = practiceRow(id);
   if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) throw invalidChoice();
   return { id: q.id, correct: q.key === choice, key: q.key, explanation: q.explanation, steps: [...q.steps] };
 }

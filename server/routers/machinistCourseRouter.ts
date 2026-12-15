@@ -5,9 +5,13 @@ import { z } from 'zod';
 import type { TrpcContext } from '../_core/context';
 import { publicProcedure, router } from '../_core/trpc';
 import { guestOwner } from '../machinistGuest';
+import { validateRegisteredCourseSuites } from '../courseSuitePublication';
+import { courseTutorInput, machinistTutorAuthority, runFreeCourseTutor } from '../courseTutor';
 import {
   VERSION, answerList, catalog, answerPractice, startMock, resumeMock, finishMock, readReview,
 } from '../machinistReview';
+
+validateRegisteredCourseSuites();
 
 // All operations are POST mutations, including reads, and contain no cacheable data.
 const noStore = publicProcedure.use(({ ctx, next }) => {
@@ -40,4 +44,6 @@ export const machinistCourseRouter = router({
     finishMock(await checked(ctx, input.owner), input.ticket, input.answers)),
   review: noStore.input(scope.extend({ ticket })).mutation(async ({ ctx, input }) =>
     readReview(await checked(ctx, input.owner), input.ticket)),
+  tutor: noStore.input(scope.extend(courseTutorInput.shape).strict()).mutation(async opts =>
+    runFreeCourseTutor(machinistTutorAuthority, await checked(opts.ctx, opts.input.owner), opts)),
 });

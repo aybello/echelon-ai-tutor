@@ -5,23 +5,25 @@ import { MACHINIST_FLASHCARDS } from '../components/machinistFlashcardDeck';
 const answerFor=(prompt:string)=>MACHINIST_FLASHCARDS.find(card=>card.front===prompt)!.back;
 let browser: Browser; let script: string; let stylesheet: string;
 beforeAll(async () => {
- const out = await build({bundle:true,write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
- import {TRPCClientError} from '@trpc/client'; window.__TRPCClientError=TRPCClientError; import React from 'react'; import {createRoot} from 'react-dom/client'; import Page from './client/src/pages/Machinist429ACourse'; createRoot(document.getElementById('root')).render(<Page/>);`},alias:{'@':`${process.cwd()}/client/src`},plugins:[{name:'private-fixture',setup(b){
+ const out = await build({bundle:true, loader: { '.woff2': 'dataurl', '.woff': 'dataurl', '.ttf': 'dataurl' },write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
+ import {TRPCClientError} from '@trpc/client'; window.__TRPCClientError=TRPCClientError; import React from 'react'; import {createRoot} from 'react-dom/client'; import Page from './client/src/pages/Machinist429ACourse'; createRoot(document.getElementById('root')).render(<Page/>);`},alias:{'@':`${process.cwd()}/client/src`,'@shared':`${process.cwd()}/shared`},plugins:[{name:'private-fixture',setup(b){
  b.onResolve({filter:/^@\/_core\/hooks\/useAuth$/},()=>({path:'auth',namespace:'f'}));
  b.onResolve({filter:/^@\/components\/SiteNav$/},()=>({path:'nav',namespace:'f'}));
  b.onResolve({filter:/^@\/hooks\/usePageMeta$/},()=>({path:'meta',namespace:'f'}));
  b.onResolve({filter:/^@\/lib\/trpc$/},()=>({path:'api',namespace:'f'}));
  b.onLoad({filter:/.*/,namespace:'f'},args=>({loader:'js',contents:args.path==='nav'?`export default ()=>null;`:args.path==='meta'?`export const usePageMeta=()=>{};`:args.path==='auth'?`export const useAuth=()=>({user:window.__user,loading:false});`:`
- const go=name=>({mutate:async input=>{window.__calls.push({name,input}); return await window.__rpc(name,input);}});
- const api=Object.fromEntries(['open','start','resume','finish','review','practiceAnswer'].map(n=>[n,go(n)]));const utils={client:{machinistReview:api,machinistCourse:api}};export const trpc={useUtils:()=>utils};`}));
- }}]});script=out.outputFiles.find(f=>f.path.endsWith('.js'))!.text;stylesheet=out.outputFiles.find(f=>f.path.endsWith('.css'))?.text ?? '';browser=await chromium.launch({headless:true});
+ const go=name=>({mutate:async input=>{window.__calls.push({name,input});return await window.__rpc(name,input);}});
+ const api=Object.fromEntries(['open','start','resume','finish','review','practiceAnswer'].map(n=>[n,go(n)]));const utils={client:{machinistReview:api,machinistCourse:{...api,tutor:go('tutor')}}};
+ const unexpected=name=>{window.__phantom.push(name);throw Error('Unexpected account service: '+name);};
+ export const trpc={useUtils:()=>utils,dashboardAuth:{me:{useQuery:(_,opts)=>opts?.enabled===false?{}:unexpected('me')}},tutor:{chat:{useMutation:()=>({mutateAsync:()=>unexpected('chat')})},saveSession:{useMutation:()=>({mutate:()=>unexpected('saveSession')})}}};`}));
+ }}]});script=out.outputFiles.find(f=>f.path.endsWith('.js'))!.text;stylesheet=out.outputFiles.find(f=>f.path.endsWith('.css'))?.text ?? '';browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||process.env.CHROMIUM_PATH||undefined});
 },30000);
 afterAll(async()=>{await browser?.close();});
 async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
  const p=await browser.newPage({viewport:{width,height:844}});p.setDefaultTimeout(5000);const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/*',r=>r.request().isNavigationRequest()&&r.request().url()==='https://private.fixture.invalid/'?r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><style>*{box-sizing:border-box}body{margin:0;font:16px Arial}button{min-height:44px}input{flex-shrink:0}select{max-width:100%}</style></head><body><div id="root"></div></body></html>'}):r.abort('blockedbyclient'));
+ await p.route('**/*',r=>{if(r.request().url().includes('/api/trpc'))errors.push('Unexpected background tRPC request');return r.request().isNavigationRequest()&&r.request().url()==='https://private.fixture.invalid/'?r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><style>*{box-sizing:border-box}body{margin:0;font:16px Arial}button{min-height:44px}input{flex-shrink:0}select{max-width:100%}</style></head><body><div id="root"></div></body></html>'}):r.abort('blockedbyclient');});
  try {await p.goto('https://private.fixture.invalid/');await p.evaluate(role=>{
-  const w=window as any;w.__user=role==='none'?null:{id:1,role};w.__calls=[];
+  const w=window as any;w.__user=role==='none'?null:{id:1,role};w.__calls=[];w.__phantom=[];
   const question=(id:string,area:string)=>({id,area,task:1,topic:'Synthetic layout check',stem:'Which synthetic reading is within the specified tolerance?',options:['First reading','Second reading','Third reading','Fourth reading']});
   const references=['drawing','layout','saw chart','drill chart','turning plan','milling plan','wheel marking','program'];
   const lessons=[...'ABCDEFGH'].map((area,i)=>({area,title:'Trade lesson '+area,objectives:['Read','Check','Interpret'].map(verb=>`${verb} the ${references[i]}`),lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits. Step 1: Check both limits.',takeaway:'Check the datum.'}));
@@ -33,9 +35,10 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
    if(name==='start'||name==='resume')return active();
    if(name==='finish'){submitted={status:'submitted',ticket:'synthetic-receipt',items:mock.map((q,i)=>({...q,selected:input.answers[i],key:1,explanation:'Synthetic mock review explanation.',steps:[]})),correct:input.answers.filter((x:any)=>x===1).length,total:135,unanswered:input.answers.filter((x:any)=>x===null).length,passed:false,breakdown:[...'ABCDEFGH'].map(area=>({area,correct:0,total:mock.filter(q=>q.area===area).length}))};return submitted;}
    if(name==='review')return submitted;
+   if(name==='tutor')return {reply:'Fixture tutor reply for '+input.reference.id};
    throw Error('Unexpected synthetic API');
   };
- },role);await p.addStyleTag({content:stylesheet});await p.addScriptTag({content:script});await fn(p);expect(errors).toEqual([]);}finally{await p.close();}
+ },role);await p.addStyleTag({content:stylesheet});await p.addScriptTag({content:script});await fn(p);expect(errors).toEqual([]);expect(await p.evaluate(()=>(window as any).__phantom)).toEqual([]);}finally{await p.close();}
 }
 describe('public free machinist actual React browser',()=>{
  it('uses shared water-course cards and reveals answer styling only after server feedback',async()=>{for(const width of [320,390,1440])await fixture(async p=>{
@@ -126,7 +129,6 @@ describe('public free machinist actual React browser',()=>{
   await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Course paused while this tab is inactive. The mock timer keeps running.',{exact:true}).waitFor();
   await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor();expect(await p.getByLabel('Module',{exact:true}).inputValue()).toBe('B');expect(await p.locator('.practice-options summary').innerText()).toContain('Trade lesson B');await p.getByText('Question 1 of 15',{exact:false}).waitFor();
  },'none');});
-
 });
 
 describe('public free machinist study tools in Chromium',()=>{
@@ -216,4 +218,52 @@ describe('public free machinist study tools in Chromium',()=>{
   for(let i=2;i<8;i++){const a=await answer(i);await questions.nth(i).click();await a.click();}
   await game.getByRole('status').filter({hasText:'Round complete. 7 of 8 matched on the first try.'}).waitFor();
  },'none');},15000);
+});
+
+describe('authorized machinist tutor surfaces',()=>{
+ it('sends only the scoped practice reference and bounded conversation; retries without duplicating the learner',async()=>{
+  for(const width of [320,390,1440]) await fixture(async p=>{
+   const btn=(name:string)=>p.getByRole('button',{name,exact:true}), tutor=btn('AI Tutor');
+   await p.getByRole('heading',{name:'Practice Quiz',exact:true}).waitFor(); expect(await tutor.count()).toBe(0);
+   await p.getByRole('radio').nth(2).check(); expect(await tutor.count()).toBe(0);await btn('Confirm Answer').click();await tutor.click();
+   const panel=p.locator('.ai-tutor-panel'),input=panel.getByRole('textbox');
+   await input.fill('x'.repeat(2001));await input.press('Enter');await panel.getByRole('alert').waitFor();expect((await input.inputValue()).length).toBe(2001);
+   await input.fill('Explain the tolerance.');await input.press('Enter');await panel.getByText('Fixture tutor reply for p-0',{exact:true}).waitFor();
+   await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=(n:string,i:any)=>{if(n==='tutor'){w.__rpc=rpc;throw Error('Fixture unavailable');}return rpc(n,i);};});
+   await input.fill('Which limit first?');await input.press('Enter');await panel.getByRole('button',{name:/retry/i}).click();
+   await p.waitForFunction(()=>document.querySelector('.ai-tutor-panel input:enabled')!==null);
+   const calls=await p.evaluate(()=>(window as any).__calls.filter((x:any)=>x.name==='tutor').map((x:any)=>x.input));
+   const scope={owner:'guest:synthetic-public',version:'429a-2026-12-v1',reference:{kind:'practice',id:'p-0',selectedIndex:2}};
+   const first={role:'user',content:'Explain the tolerance.'},follow={role:'user',content:'Which limit first?'};
+   expect(calls).toEqual([{...scope,messages:[first]},...Array.from({length:2},()=>({...scope,messages:[first,{role:'assistant',content:'Fixture tutor reply for p-0'},follow]}))]);
+   expect(await panel.getByText('Which limit first?',{exact:true}).count()).toBe(1);
+   await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=(n:string,i:any)=>n==='tutor'?new Promise(resolve=>{w.__lateReply=()=>{w.__rpc=rpc;resolve({reply:'Stale previous item'});};}):rpc(n,i);});
+   await input.fill('One more step');await input.press('Enter');await p.waitForFunction(()=>typeof (window as any).__lateReply==='function');
+   // Navigation may change programmatically while the viewport drawer is covering the links.
+   await btn('Next Question').evaluate(el=>(el as HTMLButtonElement).click());await panel.waitFor({state:'detached'});expect(await tutor.count()).toBe(0);
+   await p.getByRole('radio').first().check();await btn('Confirm Answer').click();await tutor.click();await p.evaluate(()=>(window as any).__lateReply());
+   expect(await panel.getByRole('log').innerText()).not.toMatch(/Explain the tolerance|Stale previous item|One more step/);
+   await panel.getByRole('button',{name:/close/i}).click();expect(await panel.count()).toBe(0);
+   expect(await p.evaluate(()=>Object.values(sessionStorage).join(''))).not.toMatch(/Fixture tutor|Explain the tolerance|One more step/);
+  },'none',width);
+ },30000);
+ it('uses the restored submitted receipt, never the attempt or a client selection, and leaves study usable on exhaustion',async()=>{await fixture(async p=>{
+  const btn=(name:string)=>p.getByRole('button',{name,exact:true}),tutor=btn('AI Tutor');
+  await btn('Mock Exam').click();expect(await tutor.count()).toBe(0);await btn('Start four-hour mock now').click();await p.getByRole('radio').first().check();expect(await tutor.count()).toBe(0);
+  await btn('Finish mock…').click();expect(await tutor.count()).toBe(0);await btn('Submit final answers').click();await tutor.waitFor();
+  await btn('Notes').click();await btn('Mock Exam').click();expect(await tutor.count()).toBe(0);await btn('Open submitted review').click();await tutor.click();
+  const panel=p.locator('.ai-tutor-panel'),input=panel.getByRole('textbox');await input.fill('Explain my review');await input.press('Enter');await panel.getByText('Fixture tutor reply for m-0',{exact:true}).waitFor();
+  expect(await p.evaluate(()=>(window as any).__calls.find((x:any)=>x.name==='tutor').input)).toEqual({owner:'guest:synthetic-public',version:'429a-2026-12-v1',messages:[{role:'user',content:'Explain my review'}],reference:{kind:'review',id:'m-0',receipt:'synthetic-receipt'}});
+  await btn('Next').evaluate(el=>(el as HTMLButtonElement).click());await panel.waitFor({state:'detached'});await tutor.click();expect(await panel.getByRole('log').innerText()).not.toMatch(/Explain my review|reply for m-0/);
+  await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=(n:string,i:any)=>{if(n==='tutor'){const e=new w.__TRPCClientError('Free AI Tutor message allowance reached.');e.data={code:'TOO_MANY_REQUESTS'};throw e;}return rpc(n,i);};});
+  await input.fill('Explain this item');await input.press('Enter');await panel.getByText(/still practice and review/).waitFor();
+  expect(await p.evaluate(()=>(window as any).__calls.filter((x:any)=>x.name==='tutor').at(-1).input.reference)).toEqual({kind:'review',id:'m-1',receipt:'synthetic-receipt'});
+  expect(await input.isDisabled()).toBe(true);expect(await panel.locator('a[href="/pricing"]').count()).toBe(0);expect(await panel.getByRole('button',{name:/retry/i}).count()).toBe(0);
+  expect(p.url()).not.toContain('receipt');expect(await p.locator('body').innerHTML()).not.toContain('synthetic-receipt');await p.keyboard.press('Escape');await btn('Practice Quiz').click();await p.getByRole('radio').first().check();await btn('Confirm Answer').click();await tutor.waitFor();
+ },'none');},15000);
+ it('has no tutor in a sealed or expired attempt',async()=>{for(const status of ['sealed','expired'])await fixture(async p=>{
+  await p.evaluate(status=>{const w=window as any,rpc=w.__rpc;w.__rpc=(name:string,input:any)=>name==='resume'?{status}:rpc(name,input);},status);
+  const btn=(name:string)=>p.getByRole('button',{name,exact:true});await btn('Mock Exam').click();await btn('Start four-hour mock now').click();await btn('Exit to overview').click();await btn('Mock Exam').click();await btn('Resume existing attempt').click();
+  await (status==='sealed'?btn('Retry final submission'):btn('Start a new four-hour mock')).waitFor();expect(await btn('AI Tutor').count()).toBe(0);expect(await p.locator('.ai-tutor-panel').count()).toBe(0);
+ },'none');});
 });
