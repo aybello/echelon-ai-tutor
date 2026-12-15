@@ -227,6 +227,15 @@
 .echelon-account-link:hover { background: var(--echelon-navy-soft); }
 .echelon-menu-button { display: none; width: 40px; align-items: center; justify-content: center; border: 1px solid var(--echelon-line); background: #fff; color: var(--echelon-ink); }
 
+/* EN | FR site language switch. Desktop: in the header. Phones: in the menu. */
+.echelon-language-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--echelon-line); border-radius: 9px; background: #fff; }
+.echelon-language-switch button { min-width: 32px; min-height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--echelon-ink); font: inherit; font-size: 11px; font-weight: 750; letter-spacing: .03em; cursor: pointer; }
+.echelon-language-switch button:hover { background: #eff6ff; color: var(--echelon-blue); }
+.echelon-language-switch button.is-active { background: var(--echelon-navy); color: #fff; }
+.echelon-language-switch button:focus-visible { outline: 2px solid var(--echelon-blue); outline-offset: 2px; }
+.echelon-language-switch-mobile { align-self: flex-start; margin: 4px 0 12px; }
+.echelon-language-switch-mobile button { min-width: 44px; min-height: 36px; }
+
 .echelon-courses,
 .echelon-resources { position: relative; }
 .echelon-courses-menu,
@@ -322,6 +331,7 @@
   .echelon-menu-button { display: flex; }
 }
 @media (max-width: 720px) {
+  .echelon-language-switch-desktop { display: none; }
   .echelon-global-nav { height: 58px; padding: 0 12px; gap: 6px; }
   .echelon-brand img { width: 36px; height: 34px; }
   .echelon-brand-copy strong { font-size: 13px; }

@@ -33,7 +33,8 @@ describe("released standard-course question copy", () => {
     expect(product!.description, key).toContain("12 mois");
     expect(product!.description, key).not.toMatch(/\b1[,\s]?000\b/);
     expect(quebecBank(key)?.count, key).toBe(250);
-    const offer = read("client/src/pages/QuebecLanding.tsx");
+    // /quebec is the homepage in French; its course finder states each Quebec course's offer.
+    const offer = read("client/src/components/CourseFinder.tsx");
     expect(offer).toContain("{bank.count} questions de pratique");
     expect(offer).toContain("Aperçu gratuit de 15 questions.");
   });

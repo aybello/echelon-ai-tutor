@@ -1,18 +1,23 @@
 // ECHELON AI TUTOR — data-driven worked solution
 import { normalizeQuestionSteps } from "@shared/questionSteps";
+import { useStudyLocale } from "@/lib/studyLocale";
 
 interface Props {
   steps: unknown;
   tip?: string;
+  /** Overrides the course language, for screens outside a study route. */
+  locale?: "en" | "fr";
 }
 
-export default function StepSolution({ steps, tip }: Props) {
+export default function StepSolution({ steps, tip, locale }: Props) {
+  const courseLocale = useStudyLocale();
+  const fr = (locale ?? courseLocale) === "fr";
   const normalizedSteps = normalizeQuestionSteps(steps);
   return (
-    <section className="practice-solution" aria-label="Step-by-step solution">
-      <h3>Step-by-step solution</h3>
+    <section className="practice-solution" aria-label={fr ? "Solution détaillée" : "Step-by-step solution"}>
+      <h3>{fr ? "Solution détaillée" : "Step-by-step solution"}</h3>
       {normalizedSteps.length === 0 ? (
-        <p className="practice-solution-empty">Worked solution steps are unavailable for this question.</p>
+        <p className="practice-solution-empty">{fr ? "La solution détaillée n'est pas disponible pour cette question." : "Worked solution steps are unavailable for this question."}</p>
       ) : (
         <ol className="practice-solution-list" role="list">
           {normalizedSteps.map((step, index) => (
@@ -26,7 +31,7 @@ export default function StepSolution({ steps, tip }: Props) {
           ))}
         </ol>
       )}
-      {tip && <p className="practice-solution-tip"><strong>Tip:</strong> {tip}</p>}
+      {tip && <p className="practice-solution-tip"><strong>{fr ? "Astuce :" : "Tip:"}</strong> {tip}</p>}
     </section>
   );
 }

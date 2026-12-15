@@ -2,7 +2,10 @@ import { NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@sh
 import { useId } from "react";
 import { useLocation, useSearch } from "wouter";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
-import { FINDER_PROVINCES, FINDER_TRACKS, getFinderCourses, getFinderLevelLabel, getFinderTrackLabel, getUSFinderCourses } from "@/lib/courseFinder";
+import { FINDER_FR, FINDER_PROVINCES, FINDER_TRACKS, getFinderCourses, getFinderLevelLabel, getFinderTrackLabel, getUSFinderCourses } from "@/lib/courseFinder";
+import { useSiteLanguage, useT } from "@/lib/siteLanguage";
+import QcCoursePurchase from "@/components/QcCoursePurchase";
+import { quebecBank } from "@shared/quebecBanks";
 import { buildPricingHref, courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { getStateByCode, US_STREAMS, usCourseHref } from "@shared/usExamRouting";
@@ -18,12 +21,18 @@ type CourseFinderProps = {
 
 export default function CourseFinder({ country = "canada", initialProvince, onProvinceSelected, onCourseSelected }: CourseFinderProps) {
   const id = useId();
+  const t = useT();
+  const fr = useSiteLanguage().language === "fr";
+  // Province, system and level names in the site language.
+  const place = (label: string) => fr ? FINDER_FR[label] ?? label : label;
   const [location, navigate] = useLocation();
   const search = useSearch();
   const params = new URLSearchParams(search);
   const isUS = country === "us";
   const state = getStateByCode(params.get("state"));
-  const province = funnelProvince(params.get("province"))?.toLowerCase()
+  // Quebec is a finder province of its own; it is not a WPI/Ontario funnel province.
+  const province = (params.get("province")?.toUpperCase() === "QC" ? "qc" : undefined)
+    ?? funnelProvince(params.get("province"))?.toLowerCase()
     ?? (FINDER_PROVINCES.some(item => item.id === initialProvince) ? initialProvince! : "");
   const region = isUS ? state?.code ?? "" : province;
   const regionOptions = isUS
@@ -55,7 +64,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       if (nextTrack) next.set("stream", nextTrack);
       if (nextCourse) next.set("usProduct", nextCourse);
     } else {
-      const validProvince = funnelProvince(nextRegion);
+      const validProvince = nextRegion === "qc" ? "QC" : funnelProvince(nextRegion);
       if (validProvince) next.set("province", validProvince);
       if (nextTrack) next.set("track", nextTrack);
       if (nextCourse) next.set("product", nextCourse);
@@ -71,29 +80,37 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   if (track) catalogueParams.set("stream", track);
   const catalogueHref = `/us/courses${catalogueParams.size ? `?${catalogueParams}` : ""}`;
   const quizHref = course ? isUS ? usCourseHref(course, "practice", state?.code) : courseProvinceHref(course.quizPath, course.courseKey, province) : null;
-  const regionLabel = isUS ? "State" : "Province";
+  const regionLabel = isUS ? t("State", "État") : "Province";
+  const isQuebecCourse = course?.examFamily === "qc-state";
   return <section className="course-finder" aria-labelledby={`${id}-title`}>
-    <div className="course-finder-heading"><span className="workspace-eyebrow"><MapPin size={14} /> Your certification path</span>
-      <h2 id={`${id}-title`}>Find your course</h2><p>Choose where you write your exam, your system and your level.</p></div>
+    <div className="course-finder-heading"><span className="workspace-eyebrow"><MapPin size={14} /> {t("Your certification path", "Votre parcours de certification")}</span>
+      <h2 id={`${id}-title`}>{t("Find your course", "Trouvez votre cours")}</h2><p>{t("Choose where you write your exam, your system and your level.", "Choisissez où vous passez votre examen, votre domaine et votre niveau.")}</p></div>
     <div className="course-finder-fields">
       <label htmlFor={`${id}-region`}><span>1. {regionLabel}</span><select id={`${id}-region`} value={region} onChange={event => { choose(event.target.value); if (!isUS) onProvinceSelected?.(event.target.value); }}>
-        <option value="">Select your {regionLabel.toLowerCase()}</option>{regionOptions.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        <option value="">{isUS ? t("Select your state", "Choisissez votre État") : t("Select your province", "Choisissez votre province")}</option>{regionOptions.map(item => <option key={item.id} value={item.id}>{isUS ? item.label : place(item.label)}</option>)}
       </select></label>
-      <label htmlFor={`${id}-track`}><span>2. System</span><select id={`${id}-track`} value={track} disabled={!region || availableTracks.length === 0} onChange={event => choose(region, event.target.value)}>
-        <option value="">Select your system</option>{availableTracks.map(item => <option key={item.id} value={item.id}>{isUS ? item.label : getFinderTrackLabel(province, item.id)}</option>)}
+      <label htmlFor={`${id}-track`}><span>2. {t("System", "Domaine")}</span><select id={`${id}-track`} value={track} disabled={!region || availableTracks.length === 0} onChange={event => choose(region, event.target.value)}>
+        <option value="">{t("Select your system", "Choisissez votre domaine")}</option>{availableTracks.map(item => <option key={item.id} value={item.id}>{isUS ? item.label : place(getFinderTrackLabel(province, item.id))}</option>)}
       </select></label>
-      <label htmlFor={`${id}-course`}><span>3. Level</span><select id={`${id}-course`} value={courseKey} disabled={!track} onChange={event => choose(region, track, event.target.value)}>
-        <option value="">Select your level</option>{courses.map(item => <option key={item.courseKey} value={item.courseKey}>{isUS ? item.displayName : getFinderLevelLabel(item)}</option>)}
+      <label htmlFor={`${id}-course`}><span>3. {isQuebecCourse || province === "qc" ? t("Certificate", "Certificat") : t("Level", "Niveau")}</span><select id={`${id}-course`} value={courseKey} disabled={!track} onChange={event => choose(region, track, event.target.value)}>
+        <option value="">{province === "qc" ? t("Select your certificate", "Choisissez votre certificat") : t("Select your level", "Choisissez votre niveau")}</option>{courses.map(item => <option key={item.courseKey} value={item.courseKey}>{isUS ? item.displayName : place(getFinderLevelLabel(item))}</option>)}
       </select></label>
     </div>
-    {!isUS && province === "ns" && <p role="note">{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>Official exam guidance</a></p>}
+    {!isUS && province === "ns" && <p role="note">{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{t("Official exam guidance", "Information officielle sur l'examen")}</a></p>}
     <div className="course-finder-result" aria-live="polite">
-      {course && quizHref ? <><div><strong><BookOpen size={17} /> {course.displayName}</strong><p>{isUS ? course.examFamily === "us-state" ? "State-specific practice" : "WPI exam preparation" : province === "on" ? "Ontario exam preparation" : "WPI exam preparation"} · Practice, mock exams and study tools</p></div>
-        <a className="workspace-primary" href={quizHref}>Try this course <ArrowRight size={17} /></a><a className="workspace-text-link" href={isUS ? `${catalogueHref}#course-prices` : buildPricingHref(course.courseKey, province)}>View access plans</a></>
-        : isUS && region && availableTracks.length === 0 ? <p>No course is listed for this state yet. <a href={`/us/states/${state!.slug}`}>View state exam details</a> or choose another state.</p>
-        : <p>Select all three options to open the right course. You can try practice questions before buying.</p>}
+      {course && quizHref ? <><div><strong><BookOpen size={17} /> {course.displayName}</strong><p>{isUS ? course.examFamily === "us-state" ? t("State-specific practice", "Pratique propre à l'État") : t("WPI exam preparation", "Préparation à l'examen WPI") : isQuebecCourse ? t("Quebec exam preparation, in French", "Préparation à l'examen du Québec, en français") : province === "on" ? t("Ontario exam preparation", "Préparation à l'examen de l'Ontario") : t("WPI exam preparation", "Préparation à l'examen WPI")} · {t("Practice, mock exams and study tools", "Pratique, examens blancs et outils d'étude")}{fr && !isQuebecCourse ? " · Questions en anglais" : ""}</p></div>
+        <a className="workspace-primary" href={quizHref}>{t("Try this course", "Essayer ce cours")} <ArrowRight size={17} /></a>{!isQuebecCourse && <a className="workspace-text-link" href={isUS ? `${catalogueHref}#course-prices` : buildPricingHref(course.courseKey, province)}>{t("View access plans", "Voir les forfaits")}</a>}</>
+        : isUS && region && availableTracks.length === 0 ? <p>{t("No course is listed for this state yet.", "Aucun cours n'est offert pour cet État pour le moment.")} <a href={`/us/states/${state!.slug}`}>{t("View state exam details", "Voir les détails de l'examen de l'État")}</a> {t("or choose another state.", "ou choisissez un autre État.")}</p>
+        : <p>{t("Select all three options to open the right course. You can try practice questions before buying.", "Faites les trois choix pour ouvrir le bon cours. Vous pouvez essayer des questions avant d'acheter.")}</p>}
     </div>
-    {isUS && course && <p className="course-finder-scope">{course.examFamily === "us-state" ? "Independent practice, not an official exam blueprint." : "Confirm your local exam and class with your state authority."} </p>}
-    <div className="course-finder-other">{isUS ? <><a href={catalogueHref}>Browse US courses</a>{state && <a href={`/us/states/${state.slug}${track ? `?stream=${track}` : ""}`}>View {state.name} exam details</a>}<a href="/us/teams">Training a team?</a></> : <><a href="/us">Looking for a US exam?</a><a href="/electrician-309a">Ontario 309A electrician</a><a href="/teams">Training a team?</a></>}</div>
+    {isQuebecCourse && course && (() => {
+      const bank = quebecBank(course.courseKey);
+      return <div id={`achat-${course.courseKey}`}>
+        {bank && <p className="course-finder-scope" lang="fr">{bank.count} questions de pratique en français, dont {bank.count - bank.conceptualCount} calculs. Aperçu gratuit de 15 questions.</p>}
+        <QcCoursePurchase courseKey={course.courseKey} source="course-finder" />
+      </div>;
+    })()}
+    {isUS && course && <p className="course-finder-scope">{course.examFamily === "us-state" ? t("Independent practice, not an official exam blueprint.", "Pratique indépendante, pas un plan d'examen officiel.") : t("Confirm your local exam and class with your state authority.", "Confirmez votre examen et votre classe auprès de l'autorité de votre État.")} </p>}
+    <div className="course-finder-other">{isUS ? <><a href={catalogueHref}>{t("Browse US courses", "Parcourir les cours américains")}</a>{state && <a href={`/us/states/${state.slug}${track ? `?stream=${track}` : ""}`}>{t(`View ${state.name} exam details`, `Détails de l'examen : ${state.name}`)}</a>}<a href="/us/teams">{t("Training a team?", "Vous formez une équipe?")}</a></> : <><a href="/us">{t("Looking for a US exam?", "Vous cherchez un examen américain?")}</a><a href="/electrician-309a">{t("Ontario 309A electrician", "Électricien 309A (Ontario)")}</a><a href="/teams">{t("Training a team?", "Vous formez une équipe?")}</a></>}</div>
   </section>;
 }

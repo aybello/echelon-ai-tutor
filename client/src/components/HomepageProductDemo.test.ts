@@ -18,6 +18,9 @@ vi.mock("react", async original => ({
   },
 }));
 vi.mock("@/components/SiteNav", () => ({ ECHELON_LOGO_URL: "/fixture-logo.webp" }));
+// Called outside React, so the site and course language are fixed to English here.
+vi.mock("@/lib/siteLanguage", () => ({ useSiteLanguage: () => ({ language: "en", setLanguage() {} }) }));
+vi.mock("@/lib/studyLocale", () => ({ useStudyLocale: () => "en" }));
 import HomepageProductDemo from "./HomepageProductDemo";
 import StepSolution from "./StepSolution";
 

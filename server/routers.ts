@@ -811,6 +811,8 @@ export const appRouter = router({
           email: z.string().email("Please enter a valid email address").max(320),
           subject: z.string().min(1, "Subject is required").max(128),
           message: z.string().min(10, "Message must be at least 10 characters").max(2000),
+          // The visitor's site language, for the automatic reply only.
+          locale: z.enum(["en", "fr"]).optional(),
         })
       )
       .mutation(async ({ input }) => {

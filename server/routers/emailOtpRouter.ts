@@ -59,7 +59,7 @@ export const emailOtpRouter = router({
    * entitled email, success means the SMTP provider accepted the message.
    */
   requestOtp: publicProcedure
-    .input(z.object({ email: z.string().email(), assignmentId: z.string().uuid().optional() }))
+    .input(z.object({ email: z.string().email(), assignmentId: z.string().uuid().optional(), locale: z.enum(["en", "fr"]).optional() }))
     .mutation(async ({ input }) => {
       const email = normalizeEmail(input.email);
 
@@ -100,7 +100,7 @@ export const emailOtpRouter = router({
       // has accepted it. The previous fire-and-forget call could be terminated
       // with the request and silently strand managers on the code-entry screen.
       try {
-        await sendOtpEmail({ email, code, expiresInMinutes: OTP_EXPIRY_MINUTES });
+        await sendOtpEmail({ email, code, expiresInMinutes: OTP_EXPIRY_MINUTES, locale: input.locale });
       } catch (error) {
         // Never leave an undelivered code valid in the database.
         await db

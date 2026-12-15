@@ -39,7 +39,7 @@ describe("live visual-audit remediation", () => {
     expect(landing).toContain("15 practice questions and 10 AI Tutor messages");
     expect(landing).not.toContain("{passPriceLabel}");
     expect(landing).toContain('section id="faq"');
-    expect(landing).toContain('<Link href="/refund">Refund policy</Link>');
+    expect(landing).toContain('<Link href="/refund">{t("Refund policy", "Politique de remboursement")}</Link>');
     expect(landing).toContain('aria-invalid={Boolean(fieldErrors.email)}');
     expect(landing).toContain("Enter a valid email address.");
     expect(landing).toContain("Enter at least 10 characters so we can help.");

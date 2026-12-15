@@ -125,7 +125,7 @@ describe("OTP browser session-kind isolation", () => {
       expect(state.session.echelon_purchased_products).toBeUndefined();
       expect(state.session.theme).toBe("light"); expect(state.privateQuery).toBeNull();
       if (shared) expect(state.local.theme).toBe("dark");
-      expect(state.requests).toEqual([{email:APPLICANT,assignmentId:ASSIGNMENT}]);
+      expect(state.requests).toEqual([{email:APPLICANT,assignmentId:ASSIGNMENT,locale:"en"}]);
       expect(state.verifications).toEqual([{email:APPLICANT,code:"314159",assignmentId:ASSIGNMENT}]);
       expect(await page.getByRole("link", { name: "Continue" }).getAttribute("href")).toBe(`/recruitment/${ASSIGNMENT}`);
       // The real useQuestionBank reads the newly cleared browser storage.
@@ -215,7 +215,7 @@ describe("OTP email request consistency", () => {
       }
       await page.getByText("Incorrect code. 4 attempts remaining.").waitFor();
       const state = await snapshot(page);
-      expect(state.requests).toEqual([{email:"operator@echelon.test",assignmentId:ASSIGNMENT}]);
+      expect(state.requests).toEqual([{email:"operator@echelon.test",assignmentId:ASSIGNMENT,locale:"en"}]);
       expect(state.verifications).toEqual([{email:"operator@echelon.test",code:"314159",assignmentId:ASSIGNMENT}]);
     }, false, `/recruitment/${ASSIGNMENT}`, "  Operator@Echelon.test  ");
   });
@@ -229,8 +229,8 @@ describe("OTP email request consistency", () => {
       await page.getByRole("button", {name:"Resend code",exact:true}).click();
       await page.waitForFunction(() => (window as any).__requestInputs.length === 2);
       expect((await snapshot(page)).requests).toEqual([
-        {email:"operator@echelon.test",assignmentId:ASSIGNMENT},
-        {email:"operator@echelon.test",assignmentId:ASSIGNMENT},
+        {email:"operator@echelon.test",assignmentId:ASSIGNMENT,locale:"en"},
+        {email:"operator@echelon.test",assignmentId:ASSIGNMENT,locale:"en"},
       ]);
     }, false, `/recruitment/${ASSIGNMENT}`, "  Operator@Echelon.test  ");
   });

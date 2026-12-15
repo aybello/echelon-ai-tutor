@@ -16,7 +16,7 @@ describe("premium homepage contracts", () => {
   });
   it("puts course discovery ahead of feature explanations and keeps its attribution", () => {
     expect(landing.indexOf('id="courses"')).toBeLessThan(landing.indexOf('id="tools"'));
-    expect(landing).toContain('<HomepageCourseDiscovery initialProvince={province} onProvinceSelected={handleProvinceSelect} onCourseSelected={recordCourseBrowse} />');
+    expect(landing).toContain('<HomepageCourseDiscovery initialProvince={finderProvince} onProvinceSelected={handleProvinceSelect} onCourseSelected={recordCourseBrowse} />');
     expect(landing).toContain('event: "course_browsed"');
     expect(landing).toContain('getMarketingAttribution("/")');
     expect(landing).not.toContain("<ProvinceBanner");
@@ -32,7 +32,7 @@ describe("premium homepage contracts", () => {
   it("gives continuing education its own catalogue section and non-credit disclosure", () => {
     expect(landing).toContain('id="continuing-education"');
     expect(landing).toContain("{CEU_COURSES.length} self-paced operator courses");
-    expect(landing).toContain("Browse {CEU_COURSES.length} courses");
+    expect(landing).toContain("Browse ${CEU_COURSES.length} courses");
     expect(landing).toContain("Available now as non-credit pilot courses");
     expect(landing).toContain("No approved CEUs, accreditation or regulatory recognition are awarded");
     expect(landing).toContain('href={`/continuing-education/${course.key}`}');

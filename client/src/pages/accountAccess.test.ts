@@ -194,7 +194,7 @@ describe("verified OTP destinations and neutral inbox instructions", () => {
       let tree = render(OtpLogin);
       elements(tree).find(element => element.type === "form")!.props.onSubmit({ preventDefault: vi.fn() });
       const scope = next.endsWith("11111111-1111-4111-8111-111111111111") ? { assignmentId: "11111111-1111-4111-8111-111111111111" } : {};
-      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope });
+      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope, locale: "en" });
       state.options["emailOtp.requestOtp"].onSuccess({ sent: true });
       tree = render(OtpLogin);
       const pasteTarget = elements(tree).find(element => element.props.onPaste)!;
@@ -204,7 +204,7 @@ describe("verified OTP destinations and neutral inbox instructions", () => {
       elements(tree).find(element => element.type === "form")!.props.onSubmit({ preventDefault: vi.fn() });
       expect(state.mutations["emailOtp.verifyOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", code: "314159", ...scope });
       elements(tree).find(element => element.type === "button" && String(element.props.children).startsWith("Resend"))!.props.onClick();
-      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope });
+      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope, locale: "en" });
     },
   );
 
