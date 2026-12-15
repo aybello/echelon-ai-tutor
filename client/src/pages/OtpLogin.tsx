@@ -5,7 +5,7 @@
  * Step 2: Enter 6-digit code → verify → requested page, /account, or /team
  */
 
-import { tr } from "@/lib/siteLanguage";
+import { tr, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import LandingNav from "@/components/LandingNav";
@@ -141,7 +141,7 @@ export default function OtpLogin() {
     e.preventDefault();
     if (!email.trim()) return;
     setErrorMsg("");
-    requestOtp.mutate({ email: normalizedEmail, ...invitationScope });
+    requestOtp.mutate({ email: normalizedEmail, ...invitationScope, locale: currentSiteLanguage() });
   }
 
   function handleCodeInput(index: number, value: string) {
@@ -386,7 +386,7 @@ export default function OtpLogin() {
                 onClick={() => {
                   setCode(["", "", "", "", "", ""]);
                   setErrorMsg("");
-                  requestOtp.mutate({ email: normalizedEmail, ...invitationScope });
+                  requestOtp.mutate({ email: normalizedEmail, ...invitationScope, locale: currentSiteLanguage() });
                 }}
                 disabled={requestOtp.isPending || resendCooldown > 0}
                 style={{

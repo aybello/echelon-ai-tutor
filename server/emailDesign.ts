@@ -12,11 +12,13 @@ interface EmailParts {
   beforeHeadingHtml?: string;
   /** Only for an existing HTML document title, not the mail Subject field. */
   titleHtml?: string;
+  /** Language of the email, for screen readers and mail clients. */
+  lang?: "en-CA" | "fr-CA";
 }
 
-export function renderEchelonEmail({ headingHtml, bodyHtml, footerHtml, beforeHeadingHtml = '', titleHtml = 'Echelon Institute' }: EmailParts): string {
+export function renderEchelonEmail({ headingHtml, bodyHtml, footerHtml, beforeHeadingHtml = '', titleHtml = 'Echelon Institute', lang = 'en-CA' }: EmailParts): string {
   return `<!DOCTYPE html>
-<html lang="en-CA">
+<html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

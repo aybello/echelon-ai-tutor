@@ -1,4 +1,4 @@
-import { tr } from "@/lib/siteLanguage";
+import { tr, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useLogout } from "@/_core/hooks/useLogout";
 /**
  * Student Performance Dashboard
@@ -166,7 +166,7 @@ export default function StudentDashboard() {
   const handleSendOtp = async () => {
     setOtpError("");
     try {
-      await sendOtp.mutateAsync({ email: otpEmail.trim().toLowerCase() });
+      await sendOtp.mutateAsync({ email: otpEmail.trim().toLowerCase(), locale: currentSiteLanguage() });
       setOtpStep("code");
       setOtpSent(true);
     } catch (e: any) {

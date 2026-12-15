@@ -21,7 +21,7 @@ import LearnerReviews from "@/components/LearnerReviews";
 import TrainingShowcase from "@/components/TrainingShowcase";
 import NationalWaitlistModal from "@/components/NationalWaitlistModal";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useT } from "@/lib/siteLanguage";
+import { currentSiteLanguage, useT } from "@/lib/siteLanguage";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { landingPageSchemas } from "@/lib/structuredData";
 import { trpc } from "@/lib/trpc";
@@ -125,7 +125,7 @@ function ContactSection() {
     if (Object.values(nextErrors).some(Boolean)) {
       return;
     }
-    sendContact.mutate(form);
+    sendContact.mutate({ ...form, locale: currentSiteLanguage() });
   };
 
   const updateField = (field: keyof typeof form, value: string) => {

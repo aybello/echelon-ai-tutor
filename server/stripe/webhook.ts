@@ -236,6 +236,8 @@ export function registerStripeWebhook(app: Express) {
             customerName: webhookCustomerName, productKey, productName: productName ?? productKey,
             // Preserve the actual native or historical receipt currency.
             amountCAD: amountPaidCents, paymentCurrency, stripeSessionId, stripePaymentIntentId,
+            // The language the buyer checked out in, for the receipt only.
+            emailLocale: session.metadata?.site_locale === "fr" ? "fr" : "en",
           }, paymentIntentId => stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge"] }));
           if (fulfilled.state === "blocked") {
             return res.json({ received: true, accessBlocked: fulfilled.reason });
