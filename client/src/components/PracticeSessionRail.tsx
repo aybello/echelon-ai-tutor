@@ -2,6 +2,8 @@
  * Desktop side panel for the practice page: how this session is going, topic by topic.
  * Shown only on wide screens (CSS) and only while the AI tutor panel is closed.
  */
+import { useStudyText } from "@/lib/studyLocale";
+
 type Answered = { module?: string; correct?: boolean };
 
 export function summariseByModule(history: readonly Answered[]): Array<{ module: string; total: number; correct: number }> {
@@ -19,11 +21,12 @@ export function summariseByModule(history: readonly Answered[]): Array<{ module:
 
 export default function PracticeSessionRail({ history, missedCount }: { history: readonly Answered[]; missedCount: number }) {
   const rows = summariseByModule(history);
+  const t = useStudyText();
   return (
-    <aside className="practice-session-rail" aria-label="This session">
-      <h2>This session</h2>
+    <aside className="practice-session-rail" aria-label={t("rail.title")}>
+      <h2>{t("rail.title")}</h2>
       {rows.length === 0 ? (
-        <p className="practice-rail-empty">Answer a question and your topics will show up here.</p>
+        <p className="practice-rail-empty">{t("rail.empty")}</p>
       ) : (
         <ul>
           {rows.map(row => {
@@ -31,13 +34,13 @@ export default function PracticeSessionRail({ history, missedCount }: { history:
             return (
               <li key={row.module}>
                 <div className="practice-rail-row"><span>{row.module}</span><strong>{row.correct}/{row.total}</strong></div>
-                <div className="practice-rail-bar" role="img" aria-label={`${pct}% correct in ${row.module}`}><span style={{ width: `${pct}%` }} /></div>
+                <div className="practice-rail-bar" role="img" aria-label={t("rail.barAria", { pct, module: row.module })}><span style={{ width: `${pct}%` }} /></div>
               </li>
             );
           })}
         </ul>
       )}
-      {missedCount > 0 && <p className="practice-rail-missed">{missedCount} missed {missedCount === 1 ? "question" : "questions"} waiting for a retry. Use Retry Mistakes in Practice options.</p>}
+      {missedCount > 0 && <p className="practice-rail-missed">{t(missedCount === 1 ? "rail.missedOne" : "rail.missedMany", { count: missedCount })}</p>}
     </aside>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { useStudyText } from "@/lib/studyLocale";
 
 interface Props {
   questionId: number;
@@ -18,6 +19,7 @@ const REPORT_TYPES = [
 type ReportType = typeof REPORT_TYPES[number]["value"];
 
 export default function ReportErrorModal({ questionId, questionText, module, onClose }: Props) {
+  const t = useStudyText();
   const [reportType, setReportType] = useState<ReportType | "">("");
   const [details, setDetails] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -25,12 +27,12 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
 
   const reportMutation = trpc.question.reportError.useMutation({
     onSuccess: () => setSubmitted(true),
-    onError: () => setError("Failed to submit — please try again."),
+    onError: () => setError(t("report.failed")),
   });
 
   const handleSubmit = () => {
     if (!reportType) {
-      setError("Please select an issue type.");
+      setError(t("report.selectType"));
       return;
     }
     setError("");
@@ -75,10 +77,10 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: 48, marginBottom: 12 }}>✅</div>
             <div style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", marginBottom: 8 }}>
-              Thanks for the report!
+              {t("report.thanks")}
             </div>
             <div style={{ fontSize: 13, color: "#64748B", marginBottom: 24, lineHeight: 1.65 }}>
-              We'll review Q{questionId} and fix any errors. Your feedback helps keep the question bank accurate.
+              {t("report.thanksDetail", { id: questionId })}
             </div>
             <button
               onClick={onClose}
@@ -94,7 +96,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                 fontFamily: "inherit",
               }}
             >
-              Close
+              {t("report.close")}
             </button>
           </div>
         ) : (
@@ -103,7 +105,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
               <div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>
-                  🚩 Report a Question Error
+                  {t("report.title")}
                 </div>
                 <div style={{ fontSize: 11, color: "#94A3B8" }}>
                   Q{questionId} · {module}
@@ -145,7 +147,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
             {/* Issue type */}
             <div style={{ marginBottom: 16 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#374151", marginBottom: 8 }}>
-                What's the issue? <span style={{ color: "#DC2626" }}>*</span>
+                {t("report.issue")} <span style={{ color: "#DC2626" }}>*</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {REPORT_TYPES.map(rt => (
@@ -176,7 +178,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                       fontWeight: reportType === rt.value ? 700 : 500,
                       color: reportType === rt.value ? "#1D4ED8" : "#374151",
                     }}>
-                      {rt.label}
+                      {t(`report.type.${rt.value}`)}
                     </span>
                   </label>
                 ))}
@@ -186,13 +188,13 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
             {/* Optional details */}
             <div style={{ marginBottom: 16 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#374151", marginBottom: 6 }}>
-                Additional details <span style={{ color: "#94A3B8", fontWeight: 400 }}>(optional)</span>
+                {t("report.details")} <span style={{ color: "#94A3B8", fontWeight: 400 }}>{t("report.optional")}</span>
               </div>
               <textarea
                 value={details}
                 onChange={e => setDetails(e.target.value)}
                 maxLength={500}
-                placeholder="e.g. The correct answer should be 1000 L/s because Q = V × A = 2 × 0.5 = 1 m³/s..."
+                placeholder={t("report.placeholder")}
                 style={{
                   width: "100%",
                   minHeight: 80,
@@ -245,7 +247,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                   fontFamily: "inherit",
                 }}
               >
-                Cancel
+                {t("report.cancel")}
               </button>
               <button
                 onClick={handleSubmit}
@@ -264,7 +266,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                   transition: "all 0.15s",
                 }}
               >
-                {reportMutation.isPending ? "Submitting…" : "Submit Report"}
+                {reportMutation.isPending ? t("report.submitting") : t("report.submit")}
               </button>
             </div>
           </>
