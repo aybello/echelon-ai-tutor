@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 let browser: Browser, script: string, css: string;
 beforeAll(async () => {
   const output = await build({ bundle: true, loader: { '.woff2': 'dataurl', '.woff': 'dataurl', '.ttf': 'dataurl' }, write: false, outfile: 'suite.js', jsx: 'automatic', format: 'iife', alias: { '@': `${process.cwd()}/client/src`, '@shared': `${process.cwd()}/shared` }, stdin: { resolveDir: process.cwd(), loader: 'tsx', contents: `
-import {useState} from 'react'; import {createRoot} from 'react-dom/client';
+import {useRef,useState} from 'react'; import {createRoot} from 'react-dom/client';
 import {createCourseSuiteRegistry,defineCourseSuite,validateCourseSuiteSources} from '@shared/courseSuite';
 import {bindCourseSuite,CourseSuiteHost} from '@/courseSuite/CourseSuiteHost'; import {signedSplitDriver} from '@/courseSuite/SignedAssessments';
 const course=defineCourseSuite({key:'meter-study',version:'sample-3',route:'/meter-study',displayName:'Reading meters',subject:'electrical',locale:'en',tutorIntroduction:'Ask about the meter scale.',family:'signed-split',access:{authority:'meterService',label:'Fixture'},sources:{practice:'exercises',mock:'final',lessons:'chapters',cards:'vocabulary'},sections:['range','units'],practiceCount:98,exam:{questions:2,poolSize:2,durationMinutes:25,passPercent:80,pool:'reserved'}});
@@ -18,16 +18,30 @@ const prompts=(prefix,n)=>Array.from({length:n},(_,i)=>({id:prefix+'/'+i,area:co
 const practice=prompts('practice',98),mock=prompts('final',2);
 validateCourseSuiteSources(course,{practice,mock,lessons,cards:deck});
 const sources={practice:{exercises:practice},cards:{vocabulary:deck},lessons:{chapters:lessons}};
-let report,active; window.turns=[];window.restored=0;
-const authority={practiceAnswer:async(id,choice)=>({id,correct:choice===0,key:0,explanation:'The scale begins at red.',steps:[]}),start:async()=>active={status:'active',ticket:'attempt',deadline:Date.now()+1500000,serverNow:Date.now(),items:mock},resume:async(ticket)=>{if(ticket!==active.ticket)throw Error('Wrong attempt');return active;},finish:async(ticket,answers)=>{if(ticket!==active.ticket||answers.length!==2)throw Error('Wrong submission');return report={status:'submitted',ticket:'proof',items:mock.map((q,i)=>({...q,key:0,selected:answers[i],explanation:'Align the reference.',steps:[]})),correct:answers.filter(i=>i===0).length,total:2,unanswered:answers.filter(i=>i===null).length,passed:answers.every(i=>i===0),breakdown:[]};},review:async(ticket)=>{if(ticket!==report.ticket)throw Error('Wrong receipt');window.restored++;return report;}};
-const adapter={key:course.key,version:course.version,id:'meterService',owner:'sample-owner',mockSource:'final',assessment:authority,tutor:async(reference,messages)=>{window.turns.push({reference,messages});return {reply:'Read from the index mark.'};}};
+let report,active,sequence=0; window.turns=[];window.restored=0;
+const authority={practiceAnswer:async(id,choice)=>({id,correct:choice===0,key:0,explanation:'The scale begins at red.',steps:[],tutorReceipt:'meter-feedback-proof'}),start:async()=>active={status:'active',ticket:'attempt',deadline:Date.now()+1500000,serverNow:Date.now(),items:mock},resume:async(ticket)=>{if(ticket!==active.ticket)throw Error('Wrong attempt');return active;},finish:async(ticket,answers)=>{if(ticket!==active.ticket||answers.length!==2)throw Error('Wrong submission');return report={status:'submitted',ticket:'proof',items:mock.map((q,i)=>({...q,key:0,selected:answers[i],explanation:'Align the reference.',steps:[]})),correct:answers.filter(i=>i===0).length,total:2,unanswered:answers.filter(i=>i===null).length,passed:answers.every(i=>i===0),breakdown:[]};},review:async(ticket)=>{if(ticket!==report.ticket)throw Error('Wrong receipt');window.restored++;return report;}};
+const metadata={key:'meter-study',version:'sample-3',authority:'meterService',sources:{practice:'exercises',mock:'final',lessons:'chapters',cards:'vocabulary'},exam:{questions:2,poolSize:2,durationMinutes:25,passPercent:80,pool:'reserved'}};
+const adapter={key:'meter-study',metadata,owner:'sample-owner',assessment:authority,tutor:async(reference,messages)=>{window.turns.push({reference,messages});return {reply:'Read from the index mark.'};}};
 const binding=bindCourseSuite(registry,adapter,signedSplitDriver,sources);
-window.rejections=()=>{let errors=[];const mustReject=(a,d,s)=>{try{bindCourseSuite(registry,a,d,s);errors.push('accepted');}catch(e){errors.push(e.message);}};
+window.rejections=()=>{let errors=[];const mustReject=(a,d,s,r=registry)=>{try{bindCourseSuite(r,a,d,s);errors.push('accepted');}catch(e){errors.push(e.message);}};
  for(const field of ['practice','lessons','cards'])mustReject(adapter,signedSplitDriver,{...sources,[field]:{}});
  for(const op of Object.keys(authority))mustReject({...adapter,assessment:{...authority,[op]:undefined}},signedSplitDriver,sources);
  for(const field of ['Practice','Mock','check'])mustReject(adapter,{...signedSplitDriver,[field]:undefined},sources);
- mustReject({...adapter,tutor:undefined},signedSplitDriver,sources);mustReject({...adapter,key:'not-registered'},signedSplitDriver,sources);mustReject({...adapter,id:'other'},signedSplitDriver,sources);return errors;};
-function App(){const [s,set]=useState({page:'practice',practiceModule:'all',pid:'',mock:null,seen:[],flashcards:{index:0,revealed:false,reviewing:false,reviewLater:['obsolete']}});const save=p=>set(s=>({...s,...p}));const session={saved:s,save,changeModule:v=>save({practiceModule:v??'all',pid:''}),publicCourse:true,denied:()=>{throw Error('Denied');},retainReceipt:(attempt,ticket)=>save({mock:{kind:'submitted',attempt,ticket,pos:0}})};
+ mustReject({...adapter,tutor:undefined},signedSplitDriver,sources);mustReject({...adapter,key:'not-registered'},signedSplitDriver,sources);
+ for(const field of ['key','authority','version'])mustReject({...adapter,metadata:{...metadata,[field]:'other'}},signedSplitDriver,sources);
+ for(const field of Object.keys(metadata.sources))mustReject({...adapter,metadata:{...metadata,sources:{...metadata.sources,[field]:'other'}}},signedSplitDriver,sources);
+ for(const [field,value] of Object.entries({questions:1,poolSize:3,durationMinutes:26,passPercent:70,pool:'shared'}))mustReject({...adapter,metadata:{...metadata,exam:{...metadata.exam,[field]:value}}},signedSplitDriver,sources);
+ mustReject(adapter,signedSplitDriver,sources,createCourseSuiteRegistry([{...course,exam:{...course.exam,questions:1}}]));
+ mustReject(adapter,signedSplitDriver,sources,createCourseSuiteRegistry([{...course,locale:'fr'}]));
+ bindCourseSuite(createCourseSuiteRegistry([{...course,family:'standard',locale:'fr'}]),adapter,{...signedSplitDriver,family:'standard'},sources);
+ return errors;};
+function App(){const [s,set]=useState({page:'practice',practiceModule:'all',pid:'',mock:null,seen:[],flashcards:{index:0,revealed:false,reviewing:false,reviewLater:['obsolete']}});const current=useRef(s);
+ const save=p=>{const next={...current.current,...p};if('mock' in p&&!('startOperation' in p))delete next.startOperation;current.current=next;set(next);};
+ // Even a progress owner with the old presentation flag off must get both suite launchers.
+ const session={saved:s,save,changeModule:v=>save({practiceModule:v??'all',pid:''}),publicCourse:false,denied:()=>{throw Error('Denied');},
+ beginStart:()=>{if(current.current.mock||current.current.startOperation?.pending)return null;const id=String(++sequence);save({startOperation:{id,pending:true}});return id;},
+ retainStart:(id,mock)=>{const op=current.current.startOperation;if(!op?.pending||op.id!==id)return false;save({mock,startOperation:{id,pending:false}});return true;},
+ retainReceipt:(attempt,ticket)=>save({mock:{kind:'submitted',attempt,ticket,pos:0}})};
  return <CourseSuiteHost binding={binding} session={session} page={s.page} onPage={page=>save({page})} answered={s.seen.length} flashcards={s.flashcards} onFlashcards={flashcards=>save({flashcards})} game={s.game} onGame={game=>save({game})}/>;}
 createRoot(document.getElementById('app')).render(<App/>);` } });
   script = output.outputFiles.find(f => f.path.endsWith('.js'))!.text;
@@ -45,11 +59,15 @@ it('runs both assessments, notes, deck, matching and item tutor through the same
     await p.setContent('<main id="app"></main>'); await p.addStyleTag({ content: css }); await p.addScriptTag({ content: script });
     await p.getByText('Reading meters · Fixture', { exact: true }).waitFor();
     const rejected: string[] = await p.evaluate(() => (window as any).rejections());
-    expect(rejected).toHaveLength(14); expect(rejected.every(e => /Course suite:/.test(e))).toBe(true);
+    expect(rejected).toHaveLength(27); expect(rejected.every(e => /Course suite:/.test(e))).toBe(true);
+    expect(rejected.slice(-2)).toEqual(['Course suite: exam questions mismatch', 'Course suite: unsupported locale fr; signed-split supports English only']);
     await p.getByRole('radio').first().check(); await button('Confirm Answer').click();
-    await button('AI Tutor').click(); await p.getByRole('textbox').fill('Which scale?'); await p.getByRole('textbox').press('Enter');
+    await button('AI Tutor').focus(); await p.keyboard.press('Enter');
+    const box = p.getByRole('textbox'); expect(await box.evaluate(el => el === document.activeElement)).toBe(true);
+    await box.fill('Which scale?'); await box.press('Enter');
     await p.getByText('Read from the index mark.', { exact: true }).waitFor(); await p.keyboard.press('Escape');
-    expect(await p.evaluate(() => (window as any).turns)).toEqual([{ reference: { kind: 'practice', id: 'practice/0', selectedIndex: 0 }, messages: [{ role: 'user', content: 'Which scale?' }] }]);
+    expect(await button('AI Tutor').evaluate(el => el === document.activeElement)).toBe(true);
+    expect(await p.evaluate(() => (window as any).turns)).toEqual([{ reference: { kind: 'practice', id: 'practice/0', feedback: 'meter-feedback-proof' }, messages: [{ role: 'user', content: 'Which scale?' }] }]);
     await button('Mock Exam').click(); await button('Start 25-minute mock now').click(); expect(await button('AI Tutor').count()).toBe(0);
     await p.getByRole('radio').first().check(); await button('Exit to overview').click(); await button('Mock Exam').click(); await button('Resume existing attempt').click();
     expect(await p.getByRole('radio').first().isChecked()).toBe(true); await button('Finish mock…').click(); await button('Submit final answers').click();

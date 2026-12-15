@@ -45,6 +45,13 @@ describe('course suite declarations are not entitlements', () => {
     const s = sources(); s.mock[0]!.id = s.practice[0]!.id;
     expect(() => validateCourseSuiteSources({ ...def, exam: { ...def.exam, pool: 'shared' } }, s)).toThrow(/100 distinct/);
   });
+  it('requires four options in both full signed-split sources, not in standard sources', () => {
+    for (const pool of ['practice', 'mock'] as const) for (const options of [['One', 'Two', 'Three'], ['One', 'Two', 'Three', 'Four', 'Five']]) {
+      const s = sources(); s[pool][0]!.options = options;
+      expect(() => validateCourseSuiteSources(def, s)).toThrow(new RegExp(`${pool} requires four options`));
+      expect(() => validateCourseSuiteSources({ ...def, family: 'standard' }, s)).not.toThrow();
+    }
+  });
   it('deals every card into playable rounds, even with more than eight sections', () => {
     const sections = Array.from({ length: 9 }, (_, i) => `station-${i}`);
     const course = defineCourseSuite({ ...def, sections });

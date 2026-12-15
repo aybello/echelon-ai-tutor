@@ -10,6 +10,7 @@ import {
   boundTutorHistory, buildTutorSystemPrompt, type TutorQuestionContext,
 } from './_core/aiTutorPolicy';
 import { readPracticeTutorItem, readReview, VERSION } from './machinistReview';
+import { verifyPracticeTutorProof } from './practiceTutorProof';
 import { invokeCourseTutorLLM } from './courseTutorLLM';
 import { executeTutorTurn } from './tutorTurn';
 
@@ -22,7 +23,7 @@ export const courseTutorInput = z.object({
   ])).min(1).max(AI_TUTOR_MAX_HISTORY_MESSAGES).refine(turns => turns.at(-1)?.role === 'user',
     'The latest tutor message must come from the learner.'),
   reference: z.discriminatedUnion('kind', [
-    z.object({ kind: z.literal('practice'), id, selectedIndex: z.number().int().min(0).max(3).nullable() }).strict(),
+    z.object({ kind: z.literal('practice'), id, feedback: z.string().min(1).max(4096) }).strict(),
     z.object({ kind: z.literal('review'), id, receipt: z.string().min(1).max(16384) }).strict(),
   ]),
 }).strict();
@@ -54,7 +55,10 @@ export const machinistTutorAuthority = {
   courseKey: 'machinist-429a', version: VERSION, courseName: 'General Machinist (429A)',
   examFamily: 'ontario', subject: 'machining',
   async resolve(owner, reference) {
-    if (reference.kind === 'practice') return machiningContext(readPracticeTutorItem(reference.id), reference.selectedIndex);
+    if (reference.kind === 'practice') {
+      const selected = await verifyPracticeTutorProof(owner, reference.id, reference.feedback);
+      return machiningContext(readPracticeTutorItem(reference.id), selected);
+    }
     // Same issuer, audience, version, expiry, owner, acceptance and selection
     // checks as reopening the submitted review. An attempt is never a receipt.
     const review = await readReview(owner, reference.receipt);
@@ -70,7 +74,7 @@ export async function runFreeCourseTutor(authority: FreeCourseTutorAuthority, ve
   assertLearnerStateAllowed(ctx);
   if (input.version !== authority.version) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Course version changed.' });
   const conversation = boundTutorHistory(input.messages);
-  // The structured receipt never leaves the resolver. Also catch course JWTs
+  // Structured proofs never leave the resolver. Also catch course JWTs
   // accidentally pasted into chat rather than forwarding them as learner text.
   if (conversation.some(m => /eyJ[\w-]{1,256}\.[\w-]+\.[\w-]{16,}/.test(m.content))) {
     throw new TRPCError({ code: 'BAD_REQUEST', message: 'Remove private tickets or credentials from your tutor message.' });

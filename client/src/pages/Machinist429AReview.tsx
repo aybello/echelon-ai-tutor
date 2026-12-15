@@ -6,7 +6,7 @@ import { trpc } from '@/lib/trpc';
 import { CourseShell } from '@/components/MachinistCoursePresentation';
 import { flashcardProgressSchema, matchProgressSchema } from '@/components/MachinistStudyTools';
 import { MACHINIST_FLASHCARDS } from '@/components/machinistFlashcardDeck';
-import { courseSuiteRegistry, MACHINIST_429A_SUITE as course } from '@shared/courseSuite';
+import { courseSuiteMetadataSchema, courseSuiteRegistry, MACHINIST_429A_SUITE as course } from '@shared/courseSuite';
 import { bindCourseSuite, CourseSuiteHost, type BoundCourseSuite } from '@/courseSuite/CourseSuiteHost';
 import { Button, card, select, row, Jump, Mock, PracticeItem, signedSplitDriver, type SignedAuthority, type SignedSession } from '@/courseSuite/SignedAssessments';
 
@@ -28,6 +28,7 @@ const draft = z.union([
 ]);
 const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
   practiceModule: z.enum(['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).default('all'), pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable(),
+  startOperation: z.object({ id: z.string().min(1).max(128), pending: z.boolean() }).optional(),
   flashcards: flashcardProgressSchema.optional().catch(undefined), game: matchProgressSchema.optional().catch(undefined) });
 type Saved = z.infer<typeof snapshot>;
 type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
@@ -115,76 +116,107 @@ function PublicBinding(base: Base & { authority: SignedAuthority }) {
       for (const name of ['start', 'resume', 'review', 'finish', 'practiceAnswer'] as const) if (typeof api[name]?.mutate !== 'function') throw new Error(`Missing course procedure: ${name}`);
       const tutor = utils.client.machinistCourse.tutor;
       if (typeof tutor?.mutate !== 'function') throw new Error('Missing course tutor procedure');
-      const suite = bindCourseSuite(courseSuiteRegistry, { key: course.key, version: catalog.version, owner: scope.owner, id: 'machinistCourse', mockSource: course.sources.mock, assessment: authority,
+      const metadata = courseSuiteMetadataSchema.safeParse('suite' in catalog ? catalog.suite : undefined);
+      if (!metadata.success) throw new Error('Course suite: missing or invalid catalog metadata');
+      const suite = bindCourseSuite(courseSuiteRegistry, { key: course.key, metadata: metadata.data, owner: scope.owner, assessment: authority,
         tutor: async (reference, messages, signal) => {
-          // The signed receipt is POST data on the imperative transport, never mutation cache state.
+          // The signed proof is POST data on the imperative transport, never mutation cache state.
           try { return await tutor.mutate({ ...scope, reference, messages }, { signal }); }
           catch (e) { if (e instanceof TRPCClientError && (e.data?.code === 'FORBIDDEN' || e.data?.code === 'UNAUTHORIZED')) denied(); throw e; }
         },
-      }, signedSplitDriver, { practice: { [course.sources.practice]: catalog.practice }, lessons: { [course.sources.lessons]: catalog.lessons }, cards: { [course.sources.cards]: MACHINIST_FLASHCARDS } });
+      }, signedSplitDriver, { practice: { [metadata.data.sources.practice]: catalog.practice }, lessons: { [metadata.data.sources.lessons]: catalog.lessons }, cards: { '429a.study-cards': MACHINIST_FLASHCARDS } });
       return { suite };
     } catch (e) { return { error: e instanceof Error ? e.message : 'Invalid study sources' }; }
   }, [api, utils, catalog, scope, authority, denied]);
   if (!result.suite) return <CourseShell><p role='alert'>Course unavailable: {result.error}</p></CourseShell>;
   return <Desk {...base} suite={result.suite} />;
 }
+function waitingForReceipt(value: Saved, attempt: string) {
+  const mock = value.mock;
+  return !value.startOperation?.pending && ((mock?.kind === 'sending' && mock.ticket === attempt) || (mock?.kind === 'expired' && mock.attempt === attempt));
+}
+function readSnapshot(slot: string) { return snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null')); }
+// Merge only the operation result, never the hidden view's page or other study state.
+function reconcile(slot: string, value: Saved): Saved {
+  const op = value.startOperation;
+  if (!op?.pending && value.mock?.kind !== 'sending' && value.mock?.kind !== 'expired') return value;
+  try {
+    const stored = readSnapshot(slot);
+    if (op?.pending && (!value.mock || value.mock.kind === 'expired') && stored.startOperation?.id === op.id && !stored.startOperation.pending) {
+      return { ...value, startOperation: stored.startOperation, mock: stored.mock };
+    }
+    if (stored.mock?.kind === 'submitted' && waitingForReceipt(value, stored.mock.attempt)) return { ...value, mock: stored.mock };
+  } catch { /* Keep the current state if tab storage is unavailable. */ }
+  return value;
+}
 function Desk(base: Base & { authority: SignedAuthority; suite?: Suite }) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
   const [initial] = useState(() => restore(slot, base.catalog, base.publicCourse));
   const [saved, setSaved] = useState(initial.value);
   const current = useRef(saved);
+  const mounted = useRef(false);
   const [warning, setWarning] = useState(initial.warning);
-  function save(patch: Partial<Saved>) {
-    // Reconcile a receipt completed by the previous hidden Desk before any
-    // navigation save can overwrite it. Explicit discard remains explicit.
-    if (!Object.prototype.hasOwnProperty.call(patch, 'mock') && (current.current.mock?.kind === 'sending' || current.current.mock?.kind === 'expired')) {
-      try {
-        const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-        if (stored.mock?.kind === 'submitted' && stored.mock.attempt === (current.current.mock.kind === 'sending' ? current.current.mock.ticket : current.current.mock.kind === 'expired' ? current.current.mock.attempt : undefined)) current.current = { ...current.current, mock: stored.mock };
-      } catch { /* Keep current draft if storage is unavailable. */ }
-    }
-    // A delivered accepted receipt outranks any later expiry for the same attempt.
-    const change = patch.mock;
-    if (change?.kind === 'expired' && current.current.mock?.kind === 'submitted' && change.attempt === current.current.mock.attempt) return;
-    const value = { ...current.current, ...patch };
+  function commit(value: Saved) {
     current.current = value; setSaved(value);
-    // Only navigation, study progress metadata, answered practice IDs and the mock draft/receipt.
     try { sessionStorage.setItem(slot, JSON.stringify(value)); }
     catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); }
   }
-  const mounted = useRef(false);
-  useLayoutEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
-  function retainReceipt(attempt: string, receipt: string) {
+  function save(patch: Partial<Saved>) {
+    const changesMock = Object.prototype.hasOwnProperty.call(patch, 'mock');
+    const prior = changesMock ? current.current : reconcile(slot, current.current);
+    // A delivered accepted receipt outranks any later expiry for the same attempt.
+    const change = patch.mock;
+    if (change?.kind === 'expired' && prior.mock?.kind === 'submitted' && change.attempt === prior.mock.attempt) return;
+    const value = { ...prior, ...patch };
+    if (changesMock) delete value.startOperation;
+    commit(value);
+  }
+  // Completion is not owned by the requesting React view. Once this Desk has
+  // unmounted, compare against the same verified owner/version slot, not a
+  // captured draft. A deleted slot or a superseded operation is never recreated.
+  function handoff(update: (value: Saved) => Saved | null): boolean {
     try {
-      const value = mounted.current ? current.current : snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-      if (!value.mock || !((value.mock.kind === 'sending' && value.mock.ticket === attempt) || (value.mock.kind === 'expired' && value.mock.attempt === attempt))) return;
-      const mock: Saved['mock'] = { kind: 'submitted', ticket: receipt, attempt, pos: 0 };
-      if (mounted.current) save({ mock });
+      const value = update(mounted.current ? current.current : readSnapshot(slot));
+      if (!value) return false;
+      if (mounted.current) commit(value);
       else {
-        sessionStorage.setItem(slot, JSON.stringify({ ...value, mock }));
-        window.dispatchEvent(new CustomEvent('echelon:429a:receipt', { detail: { slot, attempt, receipt } }));
+        sessionStorage.setItem(slot, JSON.stringify(value));
+        window.dispatchEvent(new CustomEvent('echelon:429a:handoff', { detail: { slot } }));
       }
-    } catch { /* No valid matching draft remains. Do not recreate a discarded attempt. */ }
+      return true;
+    } catch { return false; }
+  }
+  function beginStart() {
+    if (!mounted.current) return null;
+    const value = reconcile(slot, current.current);
+    if (value !== current.current) { current.current = value; setSaved(value); }
+    if (value.startOperation?.pending || (value.mock && value.mock.kind !== 'expired')) return null;
+    const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+    commit({ ...value, startOperation: { id, pending: true } });
+    return id;
+  }
+  const retainStart: SignedSession['retainStart'] = (id, mock) => handoff(value => {
+    if (!value.startOperation?.pending || value.startOperation.id !== id || (value.mock && value.mock.kind !== 'expired')) return null;
+    // Keep the completed operation ID until the next draft change so a Desk
+    // that missed the completion event can match either success or failure.
+    return { ...value, startOperation: { id, pending: false }, mock: mock ?? value.mock };
+  });
+  function retainReceipt(attempt: string, receipt: string) {
+    handoff(value => waitingForReceipt(value, attempt) ? { ...value, mock: { kind: 'submitted', ticket: receipt, attempt, pos: 0 } } : null);
   }
   useLayoutEffect(() => {
-    const receiveReceipt = (event: Event) => {
-      const message = (event as CustomEvent).detail;
-      if (message?.slot === slot && typeof message.attempt === 'string' && typeof message.receipt === 'string') {
-        retainReceipt(message.attempt, message.receipt);
-      }
+    mounted.current = true;
+    const sync = () => {
+      const value = reconcile(slot, current.current);
+      if (value !== current.current) { current.current = value; setSaved(value); }
     };
-    window.addEventListener('echelon:429a:receipt', receiveReceipt);
-    // Completion may have happened after render restored the draft but before subscribing.
-    try {
-      const stored = snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null'));
-      if ((current.current.mock?.kind === 'sending' || current.current.mock?.kind === 'expired') && stored.mock?.kind === 'submitted' && stored.mock.attempt === (current.current.mock.kind === 'sending' ? current.current.mock.ticket : current.current.mock.kind === 'expired' ? current.current.mock.attempt : undefined)) {
-        save({ mock: stored.mock });
-      }
-    } catch { /* Invalid or unavailable tab storage is handled by restore/save. */ }
-    return () => window.removeEventListener('echelon:429a:receipt', receiveReceipt);
+    const receive = (event: Event) => { if ((event as CustomEvent).detail?.slot === slot) sync(); };
+    window.addEventListener('echelon:429a:handoff', receive);
+    sync(); // Completion may have happened between restore and subscription.
+    return () => { mounted.current = false; window.removeEventListener('echelon:429a:handoff', receive); };
   }, [slot]);
   const book = base.catalog;
-  const session: SignedSession = { saved, save, denied: base.denied, publicCourse: !!base.suite, retainReceipt,
+  const session: SignedSession = { saved, save, denied: base.denied, beginStart, retainStart, retainReceipt,
     startLimitMessage: 'This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.',
     changeModule: value => {
       const area = value ?? 'all';

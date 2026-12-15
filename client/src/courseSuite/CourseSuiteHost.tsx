@@ -1,10 +1,10 @@
 import type { ComponentType, ReactNode } from 'react';
-import { courseSuiteTabs, durationLabel, prepareCourseStudy, type CourseSuiteDefinition, type CourseSuiteRegistry, type PreparedCourseStudy, type Flashcard, type StudyLesson, type SuitePage, type SuitePrompt } from '@shared/courseSuite';
+import { courseSuiteTabs, durationLabel, prepareCourseStudy, type CourseSuiteDefinition, type CourseSuiteMetadata, type CourseSuiteRegistry, type PreparedCourseStudy, type Flashcard, type StudyLesson, type SuitePage, type SuitePrompt } from '@shared/courseSuite';
 import { CourseHeading, CourseTabs, type CourseStat } from '@/components/MachinistCoursePresentation';
 import { CourseSuiteTutorProvider, type SuiteTutorSend } from './CourseSuiteTutor';
 import { FlashcardDeck, MatchGame, StudyNotes, type FlashcardProgress, type MatchProgress } from './StudyTools';
 
-export type AssessmentProps<A, P> = { authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy };
+export type AssessmentProps<A, P> = { authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true };
 /** Bind an existing assessment engine once, keeping its own attempt/progress contract. */
 export interface AssessmentDriver<A, P> {
   family: CourseSuiteDefinition['family'];
@@ -23,10 +23,18 @@ function read<T>(files: Files<T>, ref: string) {
   return files[ref]!;
 }
 export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
-  adapter: { key: string; version: string; id: string; owner: string; mockSource: string; assessment: A; tutor: SuiteTutorSend }, driver: AssessmentDriver<A, P>, sources: StudySources,
+  adapter: { key: string; metadata: CourseSuiteMetadata; owner: string; assessment: A; tutor: SuiteTutorSend }, driver: AssessmentDriver<A, P>, sources: StudySources,
 ): BoundCourseSuite<A, P> {
-  const course = registry.byKey(adapter.key);
-  if (!adapter.owner?.trim() || adapter.version !== course.version || adapter.id !== course.access.authority || adapter.mockSource !== course.sources.mock) throw new Error('Course suite: authority, scope or mock source mismatch');
+  const course = registry.byKey(adapter.key), meta = adapter.metadata;
+  if (!adapter.owner?.trim() || meta?.key !== course.key || meta.version !== course.version || meta.authority !== course.access.authority) throw new Error('Course suite: authority or scope mismatch');
+  for (const field of ['practice', 'mock', 'lessons', 'cards'] as const) {
+    if (meta.sources?.[field] !== course.sources[field]) throw new Error(`Course suite: ${field} source mismatch`);
+  }
+  for (const field of ['questions', 'poolSize', 'durationMinutes', 'passPercent', 'pool'] as const) {
+    if (meta.exam?.[field] !== course.exam[field]) throw new Error(`Course suite: exam ${field} mismatch`);
+  }
+  // Signed-split working controls currently support English only, independently of the tab labels.
+  if (course.family === 'signed-split' && course.locale !== 'en') throw new Error(`Course suite: unsupported locale ${course.locale}; signed-split supports English only`);
   if (driver?.family !== course.family || typeof driver.check !== 'function' || typeof driver.Practice !== 'function' || typeof driver.Mock !== 'function') throw new Error('Course suite: missing practice or mock driver');
   if (typeof adapter.tutor !== 'function') throw new Error('Course suite: missing tutor transport');
   const study = prepareCourseStudy(course, read(sources.practice, course.sources.practice), read(sources.lessons, course.sources.lessons), read(sources.cards, course.sources.cards));
@@ -43,7 +51,7 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   const tabs = courseSuiteTabs(course.locale);
   const selected = tabs.find(t => t.id === page);
   if (!selected) throw new Error('Course suite: unregistered study page');
-  const assessment = { authority: binding.authority, session, course, study };
+  const assessment = { authority: binding.authority, session, course, study, inSuite: true as const };
   const done = { value: `${answered} / ${study.practice.length}`, label: 'answered' }, sections = { value: study.lessons.length, label: 'sections' };
   const exit = () => onPage('home');
   // Each navigable tool has both its session stats and its working view. Only

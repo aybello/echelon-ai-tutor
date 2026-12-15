@@ -17,6 +17,9 @@ const schema = z.object({
   exam: z.object({ questions: count, poolSize: count, durationMinutes: z.number().int().positive(), passPercent: z.number().positive().max(100), pool: z.enum(['reserved', 'shared']) }).strict(),
 }).strict();
 export type CourseSuiteDefinition = z.infer<typeof schema>;
+// Shape only. The values in a catalog must come from the bound authority.
+export const courseSuiteMetadataSchema = schema.pick({ key: true, version: true, sources: true, exam: true }).extend({ authority: ref });
+export type CourseSuiteMetadata = z.infer<typeof courseSuiteMetadataSchema>;
 
 function requireValue(condition: unknown, reason: string): asserts condition {
   if (!condition) throw new Error(`Course suite: ${reason}`);
@@ -112,6 +115,7 @@ function checkPool(def: CourseSuiteDefinition, items: readonly SuitePrompt[], la
     requireValue(q && suiteItemId.safeParse(q.id).success && !ids.has(q.id), `invalid or duplicate ${label} ID`);
     requireValue(areas.has(q.area), `${label} item outside course sections`);
     requireValue(nonblank(q.stem) && Array.isArray(q.options) && q.options.length >= 2 && q.options.every(nonblank), `incomplete ${label} prompt`);
+    if (def.family === 'signed-split') requireValue(q.options.length === 4, `signed-split ${label} requires four options per prompt`);
     ids.add(q.id); represented.add(q.area);
   }
   if (label === 'practice') requireValue(represented.size === areas.size, 'section without practice prompts');

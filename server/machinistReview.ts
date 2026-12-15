@@ -11,7 +11,17 @@ const AREAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
 const PRACTICE = 115;
 const MOCK = 135;
 const FOUR_HOURS = 4 * 60 * 60;
+const PASS_PERCENT = 70;
 const RECEIPT_LIFE = 30 * 86400;
+
+// This describes the sources and exam actually served by this authority. Do not
+// initialize it from the suite declaration that the publication gate checks.
+export const MACHINIST_SUITE_METADATA = {
+  key: 'machinist-429a', version: VERSION, authority: 'machinistCourse',
+  sources: { practice: '429a.practice', mock: '429a.reserved', lessons: '429a.lessons', cards: '429a.study-cards' },
+  exam: { questions: MOCK, poolSize: MOCK, durationMinutes: FOUR_HOURS / 60, passPercent: PASS_PERCENT, pool: 'reserved' },
+} as const;
+
 const text = z.string().trim().min(1);
 const area = z.preprocess(s => typeof s === 'string'
   ? /^(?:area\s+)?([A-H])(?:$|[\s:.)–—-])/i.exec(s.trim())?.[1]?.toUpperCase() : s, z.enum(AREAS));
@@ -25,9 +35,9 @@ type Row = z.infer<typeof rowSchema>;
 function badContent() {
   return new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Private course content is unavailable.' });
 }
-function buildIndex() {
-  const bank = z.array(rowSchema).length(PRACTICE + MOCK).safeParse(bankJson);
-  const notes = z.array(lessonSchema).length(AREAS.length).safeParse(lessonsJson);
+function buildIndex(bankSource: unknown = bankJson, lessonSource: unknown = lessonsJson) {
+  const bank = z.array(rowSchema).length(PRACTICE + MOCK).safeParse(bankSource);
+  const notes = z.array(lessonSchema).length(AREAS.length).safeParse(lessonSource);
   if (!bank.success || !notes.success) throw badContent();
   const practice = bank.data.filter(q => q.pool === 'practice');
   const mock = bank.data.filter(q => q.pool === 'mock');
@@ -39,6 +49,16 @@ function buildIndex() {
   if (new Set(bank.data.map(q => q.id)).size !== bank.data.length || practice.length !== PRACTICE || mock.length !== MOCK) throw badContent();
   return { practice, mock, lessons, practiceById: new Map(practice.map(q => [q.id, q] as const)) };
 }
+
+// Exercise the actual grader's content contract on the supplied publication
+// rows, not a cached production index. Joining the pools alone would hide a
+// row bound on the wrong side of the split.
+export function validateMachinistGradedSources(source: { practice: readonly unknown[]; mock: readonly unknown[]; lessons: unknown }) {
+  const labeled = (rows: readonly unknown[], pool: Row['pool']) => rows.every(q =>
+    typeof q === 'object' && q !== null && 'pool' in q && q.pool === pool);
+  if (!labeled(source.practice, 'practice') || !labeled(source.mock, 'mock')) throw badContent();
+  buildIndex([...source.practice, ...source.mock], source.lessons);
+}
 let index: ReturnType<typeof buildIndex> | undefined;
 function data() { return index ??= buildIndex(); }
 
@@ -48,7 +68,7 @@ function prompt(q: Row) {
 }
 export function catalog(owner: string) {
   const { practice, lessons } = data();
-  return { owner, version: VERSION, practice: practice.map(prompt), lessons };
+  return { owner, version: VERSION, suite: MACHINIST_SUITE_METADATA, practice: practice.map(prompt), lessons };
 }
 function practiceRow(id: string) {
   const q = data().practiceById.get(id);
@@ -177,7 +197,7 @@ function report(ticket: string, order: number[], answers: Picks) {
     if (selected === null) unanswered++;
     return { ...prompt(q), selected, key: q.key, explanation: q.explanation, steps: [...q.steps] };
   });
-  return { status: 'submitted' as const, ticket, items, correct, total: MOCK, unanswered, passed: correct / MOCK >= 0.70, breakdown };
+  return { status: 'submitted' as const, ticket, items, correct, total: MOCK, unanswered, passed: correct / MOCK >= PASS_PERCENT / 100, breakdown };
 }
 export async function finishMock(owner: string, ticket: string, answers: Picks) {
   const c = await verify('attempt', owner, ticket);

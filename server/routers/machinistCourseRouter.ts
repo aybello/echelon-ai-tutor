@@ -7,6 +7,7 @@ import { publicProcedure, router } from '../_core/trpc';
 import { guestOwner } from '../machinistGuest';
 import { validateRegisteredCourseSuites } from '../courseSuitePublication';
 import { courseTutorInput, machinistTutorAuthority, runFreeCourseTutor } from '../courseTutor';
+import { signPracticeTutorProof } from '../practiceTutorProof';
 import {
   VERSION, answerList, catalog, answerPractice, startMock, resumeMock, finishMock, readReview,
 } from '../machinistReview';
@@ -34,8 +35,9 @@ export const machinistCourseRouter = router({
     catalog(await checked(ctx, input.owner, true))),
   practiceAnswer: noStore.input(scope.extend({ id: z.string().min(1), choice: z.number().int().nonnegative() }))
     .mutation(async ({ ctx, input }) => {
-      await checked(ctx, input.owner);
-      return answerPractice(input.id, input.choice);
+      const owner = await checked(ctx, input.owner);
+      const grade = answerPractice(input.id, input.choice);
+      return { ...grade, tutorReceipt: await signPracticeTutorProof(owner, grade.id, input.choice) };
     }),
   start: noStore.input(scope).mutation(async ({ ctx, input }) => startMock(await checked(ctx, input.owner), createHmac('sha256', process.env.JWT_SECRET!).update(ipKeyGenerator(ctx.req.ip ?? 'unknown')).digest('hex'))),
   resume: noStore.input(scope.extend({ ticket })).mutation(async ({ ctx, input }) =>

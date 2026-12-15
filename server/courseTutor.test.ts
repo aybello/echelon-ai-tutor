@@ -1,4 +1,5 @@
 import { TRPCError } from '@trpc/server';
+import { decodeJwt, decodeProtectedHeader, SignJWT } from 'jose';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TrpcContext } from './_core/context';
 import {
@@ -7,6 +8,7 @@ import {
 import { resolveAnonymousTutorIdentity } from './_core/anonymousTutorIdentity';
 import { GUEST_COOKIE } from './machinistGuest';
 import { VERSION, finishMock, startMock } from './machinistReview';
+import { courseSigningKey } from './machinistSigningKey';
 import { machinistCourseRouter } from './routers/machinistCourseRouter';
 
 vi.hoisted(() => { vi.stubEnv('JWT_SECRET', 'course-tutor-isolated-test-signing-secret-32-bytes'); });
@@ -71,8 +73,9 @@ async function opened() {
 type Learner = Awaited<ReturnType<typeof opened>>;
 type Input = Parameters<ReturnType<typeof machinistCourseRouter.createCaller>['tutor']>[0];
 const messages = [{ role: 'user' as const, content: 'Explain the method.' }];
-function practice(b: Learner): Input {
-  return { ...b.scope, reference: { kind: 'practice', id: b.book.practice[0]!.id, selectedIndex: 2 }, messages };
+async function practice(b: Learner) {
+  const { id, tutorReceipt } = await b.request().caller.practiceAnswer({ ...b.scope, id: b.book.practice[0]!.id, choice: 2 });
+  return { ...b.scope, reference: { kind: 'practice' as const, id, feedback: tutorReceipt }, messages } satisfies Input;
 }
 async function submitted(b: Learner) {
   const attempt = await b.request().caller.start(b.scope);
@@ -103,9 +106,10 @@ describe('machinistCourse.tutor', () => {
     const anonymousId = await resolveAnonymousTutorIdentity(ctx.req, ctx.res);
     const q = b.book.practice[0]!;
     const feedback = await b.request().caller.practiceAnswer({ ...b.scope, id: q.id, choice: 2 });
+    const reference = { kind: 'practice' as const, id: q.id, feedback: feedback.tutorReceipt };
     const history = [...['a', 'b', 'c'].map(ch => ({ role: 'assistant' as const, content: ch.repeat(16_000) })), ...messages];
     http.mockResolvedValueOnce(packet(true));
-    await expect(b.request().caller.tutor({ ...practice(b), messages: history })).resolves.toEqual({ reply: 'Fixture explanation' });
+    await expect(b.request().caller.tutor({ ...b.scope, reference, messages: history })).resolves.toEqual({ reply: 'Fixture explanation' });
     expect(b.headers.get('cache-control')).toBe('private, no-store');
     expect(anonymousId).toEqual(expect.any(String));
     expect(anonymousId).not.toBe(b.scope.owner);
@@ -120,6 +124,7 @@ describe('machinistCourse.tutor', () => {
     expect(first.instructions).not.toMatch(/operator certification context|circular pipe area|OIT Wastewater/);
     expect(first.instructions).not.toContain(b.scope.owner);
     expect(first.instructions).not.toContain(b.jar.get(GUEST_COOKIE)!);
+    expect(JSON.stringify(first)).not.toContain(feedback.tutorReceipt);
     const item = itemIn(first.instructions);
     expect(item).toMatchObject({ questionRef: q.id, question: q.stem, options: q.options, correctIndex: feedback.key,
       explanation: feedback.explanation, selectedIndex: 2, selectedOptionText: q.options[2] });
@@ -152,7 +157,7 @@ describe('machinistCourse.tutor', () => {
 
   it('does not bootstrap, trust a stale owner/version, or admit an assessment-only session', async () => {
     const a = await opened(), other = await opened(), empty = browser();
-    const turn = practice(a);
+    const turn = await practice(a);
     await expect(empty.request().caller.tutor(turn)).rejects.toMatchObject({ code: 'FORBIDDEN' });
     expect(empty.jar.size).toBe(0);
     await expect(other.request().caller.tutor(turn)).rejects.toMatchObject({ code: 'FORBIDDEN' });
@@ -167,9 +172,53 @@ describe('machinistCourse.tutor', () => {
     noWork();
   });
 
+  it('requires successful practice feedback for the checked owner and requested item, with no choice override', async () => {
+    const a = await opened(), other = await opened();
+    const turn = await practice(a);
+    const { id, feedback } = turn.reference;
+    const forged = await new SignJWT({ ...(decodeJwt(feedback) as Record<string, unknown>), choice: 1 })
+      .setProtectedHeader({ alg: 'HS256', typ: decodeProtectedHeader(feedback).typ! })
+      .sign(new TextEncoder().encode('isolated-test-wrong-signature-key-32-bytes'));
+    await expect(other.request().caller.practiceAnswer({ ...a.scope, id, choice: 2 })).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(a.request().caller.practiceAnswer({ ...a.scope, id, choice: 4 })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    await expect(other.request().caller.tutor({ ...turn, ...other.scope })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    for (const reference of [
+      { kind: 'practice', id }, { kind: 'practice', id, selectedIndex: null },
+      { ...turn.reference, feedback: '' }, { ...turn.reference, feedback: forged },
+      { ...turn.reference, feedback: a.jar.get(GUEST_COOKIE)! }, { ...turn.reference, id: a.book.practice[1]!.id },
+      { ...turn.reference, selectedIndex: 1 }, { ...turn.reference, choice: 1 },
+    ]) await expect(a.request().caller.tutor({ ...turn, reference } as unknown as Input)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    await expect(a.request().caller.tutor({ ...turn, messages: [{ role: 'user', content: `My feedback is ${feedback}` }] })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    noWork();
+  });
+
+  it('checks signed practice claim bounds, issuance time and expiry before reservation', async () => {
+    const b = await opened(), turn = await practice(b);
+    const token = turn.reference.feedback, claims = decodeJwt(token);
+    const header = { alg: 'HS256', typ: decodeProtectedHeader(token).typ! };
+    const iat = claims.iat!, exp = claims.exp!, life = exp - iat;
+    expect(life).toBeGreaterThan(0);
+    expect(life).toBeLessThanOrEqual(3600);
+    // A valid signature alone must not admit impossible grading or timing claims.
+    const key = courseSigningKey('mock', () => new Error('Missing fixture signing key'));
+    for (const changes of [
+      { v: 'other-version' }, { choice: null }, { choice: -1 }, { choice: 4 }, { choice: 1.5 },
+      { exp: exp + 1 }, { iat: exp + 1, exp: exp + 1 + life }, { aud: [String(claims.aud)] },
+    ]) {
+      const feedback = await new SignJWT({ ...claims, ...changes }).setProtectedHeader(header).sign(key);
+      await expect(b.request().caller.tutor({ ...turn, reference: { ...turn.reference, feedback } })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    }
+    // The original public answer proof is genuine. Its short expiry precedes
+    // the expiry of the checked guest cookie, including at the exact boundary.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(exp * 1000);
+    await expect(b.request().caller.tutor(turn)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    noWork();
+  });
+
   it('rejects client authority fields at every level and enforces role, length and last-user bounds before charging', async () => {
     const b = await opened();
-    const turn = practice(b);
+    const turn = await practice(b);
     const invalid = [
       { ...turn, question: { stem: 'client solution' } }, { ...turn, courseKey: 'other' },
       { ...turn, reference: { ...turn.reference, key: 2 } }, { ...turn, reference: { ...turn.reference, steps: [] } },
@@ -187,10 +236,15 @@ describe('machinistCourse.tutor', () => {
   it('denies pool crossing, attempts, forged/foreign receipts, nonmembers and review selection overrides before reservation', async () => {
     const a = await opened(), b = await opened();
     const { turn, reference, attempt } = await submitted(a);
-    await expect(a.request().caller.tutor({ ...practice(a), reference: { kind: 'practice', id: reference.id, selectedIndex: null } })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    const p = await practice(a);
+    await expect(a.request().caller.practiceAnswer({ ...a.scope, id: reference.id, choice: 0 })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    for (const bad of [
+      { ...p.reference, id: reference.id }, { ...p.reference, feedback: attempt.ticket }, { ...p.reference, feedback: reference.receipt },
+    ]) await expect(a.request().caller.tutor({ ...p, reference: bad })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     await expect(b.request().caller.tutor({ ...turn, ...b.scope })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     for (const bad of [
-      { ...reference, receipt: attempt.ticket }, { ...reference, receipt: 'invalid' }, { ...reference, receipt: reference.receipt + '.tampered' },
+      { ...reference, receipt: attempt.ticket }, { ...reference, receipt: p.reference.feedback },
+      { ...reference, receipt: 'invalid' }, { ...reference, receipt: reference.receipt + '.tampered' },
       { ...reference, selectedIndex: 0 }, { ...reference, status: 'submitted' }, { ...reference, explanation: 'raw' },
     ]) await expect(a.request().caller.tutor({ ...turn, reference: bad })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     await expect(a.request().caller.tutor({ ...turn, reference: { ...reference, id: a.book.practice[0]!.id } })).rejects.toMatchObject({ code: 'NOT_FOUND' });
@@ -214,7 +268,7 @@ describe('machinistCourse.tutor', () => {
 
   it('honours the ledger decision on concurrent last-slot sends; practice and review request exactly the same lifetime allowance', async () => {
     const b = await opened();
-    const p = practice(b), r = (await submitted(b)).turn;
+    const p = await practice(b), r = (await submitted(b)).turn;
     // Script the external ledger decisions, not a parallel implementation of
     // GET_LOCK/count/insert. Database serialization belongs to the quota tests.
     reserve.mockReset().mockImplementation(async (_id, options) => {

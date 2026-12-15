@@ -19,7 +19,6 @@ import { useStudyLocale } from "@/lib/studyLocale";
 type Send = (input: { messages: TutorHistoryMessage[] }, signal: AbortSignal) => Promise<{ reply: string }>;
 export interface TutorAdapter {
   send: Send; locale: StudyLocale; introduction: string;
-  allowanceReached?: boolean; onAllowanceReached?: () => void;
 }
 interface Props {
   question: Question | null;
@@ -74,8 +73,10 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   const [draftError, setDraftError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [lastUserMsg, setLastUserMsg] = useState<string | null>(null);
+  // A denial may include a reservation that is subsequently refunded. A later
+  // drawer can ask the server again; this one cannot keep resending on denial.
   const [limited, setLimited] = useState(false);
-  const exhausted = !!adapter && (limited || !!adapter.allowanceReached);
+  const exhausted = !!adapter && limited;
   const unavailable = loading || exhausted;
   const allowanceText = locale === 'fr' ? 'Vous avez utilisé les messages du tuteur pour ce cours. Vous pouvez continuer à étudier.' : 'You have used the AI Tutor allowance for this course. You can still practice and review.';
   const request = useRef<AbortController | null>(null);
@@ -118,7 +119,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
       const selectedText = question.options?.[userAnswer] ?? t('tutor.fallback.yourSelection');
       const correctText = question.options?.[correctIdx] ?? t('tutor.fallback.correctOption');
       initMsg = userAnswer === correctIdx ? t('tutor.intro.correct', { selected: selectedText }) : t('tutor.intro.incorrect', {
-        selected: selectedText, reason: (question as any).wrongExp?.[userAnswer] || t('tutor.fallback.notQuiteRight'), correct: correctText,
+        selected: selectedText, reason: (question as any)?.wrongExp?.[userAnswer] || t('tutor.fallback.notQuiteRight'), correct: correctText,
       });
     } else {
       const studyLocale = readTutorStudyLocale(examType, typeof window === 'undefined' ? '' : window.location.search);
@@ -129,7 +130,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
 
   const sendMessage = async (userMsg: string, priorMessages: TutorDisplayMessage[] = messages, retry = false) => {
     if (!userMsg.trim() || unavailable || request.current) return;
-    const validationError = getTutorDraftError(userMsg);
+    const validationError = getTutorDraftError(userMsg) || (adapter && /eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/.test(userMsg) ? 'Remove private tickets from your message before sending.' : null);
     setDraftError(validationError);
     if (validationError) return;
     const controller = new AbortController();
@@ -148,7 +149,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
       if (controller.signal.aborted) return;
       let message = getTutorFailureMessage(error);
       if (adapter && ((error as { data?: { code?: string } } | null)?.data?.code === 'TOO_MANY_REQUESTS' || isTutorAllowanceMessage(message) || /(?:lifetime (?:message|allowance)|allowance (?:reached|exhausted))/i.test(message))) {
-        setLimited(true); adapter.onAllowanceReached?.(); message = allowanceText;
+        setLimited(true); message = allowanceText;
       }
       setMessages(prev => [...prev, { role: 'assistant', content: message, uiError: true }]);
     } finally {
@@ -183,7 +184,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
           <div style={{ fontSize: 9, fontWeight: 700, color: '#94A3B8', letterSpacing: '0.1em', marginBottom: 3 }}>{t('tutor.currentQuestion')}</div>
           <div style={{ fontSize: 11, fontWeight: 600, color: '#0F172A', lineHeight: 1.4 }}>{question.module}{(question as any).difficulty ? ` — ${(question as any).difficulty}` : ''}</div>
           {(question as any).formula && <div style={{ fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace", fontSize: 11, color: '#1D4ED8', fontWeight: 700, background: '#EFF6FF', padding: '4px 8px', borderRadius: 6, marginTop: 4 }}>{(question as any).formula}</div>}
-          {(question as any).isCalc && <div style={{ fontSize: 10, color: '#475569', marginTop: 6, lineHeight: 1.45 }}>{t('tutor.calcHint')}</div>}
+          {(question as any).isCalc && <div style={{ fontSize: 10, marginTop: 6, color: '#475569' }}>{t('tutor.calcHint')}</div>}
         </div>
       )}
       <div className='ai-tutor-messages' role='log' aria-label={t('tutor.conversationLabel')} ref={chatRef}
@@ -201,10 +202,10 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <span style={{ color: '#DC2626', fontWeight: 600 }}>⚠️ {m.content}</span>
                   {!adapter && isTutorPurchasePrompt(m.content) ? (
-                    <a href='/pricing' style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontWeight: 700, fontSize: 11, alignSelf: 'flex-start', textDecoration: 'none', fontFamily: 'inherit' }}>{t('tutor.unlockFullAccess')}</a>
+                    <a href='/pricing' style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontWeight: 700, alignSelf: 'flex-start', fontSize: 11, textDecoration: 'none', fontFamily: 'inherit' }}>{t('tutor.unlockFullAccess')}</a>
                   ) : exhausted || isTutorAllowanceMessage(m.content) ? null : lastUserMsg && i === messages.length - 1 ? (
                     <button type='button' onClick={() => { void sendMessage(lastUserMsg, messages, true); }}
-                      style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontWeight: 700, fontSize: 11, border: 'none', cursor: 'pointer', alignSelf: 'flex-start', fontFamily: 'inherit' }}>{t('tutor.retry')}</button>
+                      style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontSize: 11, border: 'none', cursor: 'pointer', alignSelf: 'flex-start', fontFamily: 'inherit', fontWeight: 700 }}>{t('tutor.retry')}</button>
                   ) : null}
                 </div>
               ) : m.role === 'assistant' ? <TutorAssistantMessage content={m.content} /> : <span style={{ whiteSpace: 'pre-wrap' }}>{m.content}</span>}
@@ -219,16 +220,15 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
         </div>}
       </div>
       <div className='ai-tutor-prompts' style={{ padding: '10px 16px', borderTop: '1px solid #F1F5F9', flexShrink: 0 }}>
-        <div style={{ fontSize: 10, fontWeight: 700, color: '#94A3B8', letterSpacing: '0.1em', marginBottom: 6 }}>{t('tutor.quickPromptsHeading')}</div>
+        <div style={{ fontSize: 10, fontWeight: 700, color: '#94A3B8', marginBottom: 6 }}>{t("tutor.quickPromptsHeading")}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>{QUICK.map(q => (
           <button key={q} type='button' onClick={() => sendMessage(q)} disabled={unavailable}
             style={{ padding: '5px 10px', borderRadius: 20, border: '1px solid #E5E7EB', background: '#F8FAFC', color: '#374151', fontSize: 10, fontWeight: 500, cursor: unavailable ? 'not-allowed' : 'pointer', opacity: unavailable ? 0.5 : 1, fontFamily: 'inherit', transition: 'all 0.15s' }}>{q}</button>
         ))}</div>
       </div>
-      {exhausted && !limited && <p role='status'>{allowanceText}</p>}
       {draftError && <p role='alert' style={{ margin: 0, padding: '8px 16px', color: '#B91C1C', fontSize: 12 }}>{draftError}</p>}
       <div className='ai-tutor-composer' style={{ padding: '12px 16px', borderTop: '1px solid #E5E7EB', display: 'flex', gap: 8, flexShrink: 0 }}>
-        <input value={input} onChange={e => { setInput(e.target.value); setDraftError(null); }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(input); }} aria-label={t('tutor.askLabel')} placeholder={t('tutor.askPlaceholder')} disabled={unavailable}
+        <input autoFocus={!!adapter && placement !== 'workspace'} value={input} onChange={e => { setInput(e.target.value); setDraftError(null); }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(input); }} aria-label={t('tutor.askLabel')} placeholder={t('tutor.askPlaceholder')} disabled={unavailable}
           style={{ flex: 1, padding: '10px 14px', borderRadius: 10, border: '1px solid #E5E7EB', fontSize: 12, outline: 'none', background: '#F8FAFC', color: '#0F172A', fontFamily: 'inherit' }} />
         <button type='button' onClick={() => sendMessage(input)} disabled={unavailable || !input.trim()}
           style={{ padding: '10px 16px', borderRadius: 10, border: 'none', background: input.trim() && !unavailable ? '#1D4ED8' : '#E5E7EB', color: input.trim() && !unavailable ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 700, cursor: input.trim() && !unavailable ? 'pointer' : 'not-allowed', fontFamily: 'inherit', transition: 'all 0.15s' }}>{t('tutor.send')}</button>
