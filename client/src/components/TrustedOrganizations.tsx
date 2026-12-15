@@ -21,13 +21,13 @@ function OrganizationMark({ organization }: { organization: (typeof customers)[n
   );
 }
 
-export default function TrustedOrganizations() {
+export default function TrustedOrganizations({ heading = "Used by operators at", label = "Customer organizations" }: { heading?: string; label?: string } = {}) {
   return (
-    <section className="trusted-organizations" aria-label="Customer organizations">
+    <section className="trusted-organizations" aria-label={label}>
       <div className="trusted-organizations-inner">
         <div className="trusted-organizations-customers" role="group" aria-labelledby="trusted-organizations-title">
           <div className="trusted-organizations-intro">
-            <h2 id="trusted-organizations-title" className="trusted-organizations-heading">Used by operators at</h2>
+            <h2 id="trusted-organizations-title" className="trusted-organizations-heading">{heading}</h2>
           </div>
           <div className="trusted-organizations-viewport">
             <div className="trusted-organizations-track">
