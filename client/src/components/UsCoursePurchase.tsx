@@ -1,35 +1,80 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
 import { getReleasedUSProduct } from "@shared/usCommercialRelease";
+import { getCourseByKey } from "@shared/courseRegistry";
 
-export default function UsCoursePurchase({ courseKey }: { courseKey: string }) {
+/**
+ * The course pass offer for one released US state bank.
+ *
+ * Viewing it never starts a payment: checkout begins only on a deliberate tap,
+ * and only once the server's live commercial list contains this exact key. The
+ * server stays the authority on currency, amount and access; nothing here sends
+ * a currency or a price.
+ */
+export default function UsCoursePurchase({ courseKey, source = "us-course-catalogue" }: {
+  courseKey: string;
+  /** Where the offer was shown, recorded as the checkout's utmSource. */
+  source?: string;
+}) {
   const product = getReleasedUSProduct(courseKey);
+  const course = getCourseByKey(courseKey);
   const [error, setError] = useState("");
+  // React state updates after a render, so two taps in the same frame would
+  // both see isPending as false. A ref is set synchronously by the first tap,
+  // so one deliberate tap starts exactly one checkout request.
+  const inFlight = useRef(false);
   const availability = trpc.stripe.getCommercialAvailability.useQuery(undefined, {
     enabled: Boolean(product), staleTime: 30_000, retry: 1,
   });
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
+      // Leave the guard set while the browser navigates to checkout.
       if (data.url) window.location.assign(data.url);
-      else setError("Checkout could not open. Please try again.");
+      else { inFlight.current = false; setError("Checkout could not open. Please try again."); }
     },
-    onError: () => setError("Checkout could not open. Please try again."),
+    onError: () => { inFlight.current = false; setError("Checkout could not open. Please try again."); },
   });
-  if (!product) return null;
-  const available = !availability.isLoading && !availability.isError && availability.data?.products.some(item => item.key === courseKey) === true;
-  return <div data-us-purchase={courseKey} style={{ marginTop: 18 }}>
-    <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>{formatProductPrice(product)}</strong> · One-time payment · 12 months of course access</p>
-    <button type="button" className="us-action" disabled={!available || checkout.isPending}
-      style={{ maxWidth: "100%", whiteSpace: "normal", opacity: !available || checkout.isPending ? 0.6 : 1, cursor: !available || checkout.isPending ? "wait" : "pointer" }}
+  if (!product || !course) return null;
+
+  const listed = availability.data?.products.some(item => item.key === courseKey) === true;
+  const status = availability.isLoading ? "loading" : availability.isError ? "error" : listed ? "available" : "unavailable";
+  const pending = checkout.isPending || inFlight.current;
+  const price = formatProductPrice(product);
+  // Inclusions come from this course's own registry entry, so they are true for
+  // the course on sale rather than copied from another.
+  const inclusions = [
+    "Full practice question bank with worked solutions",
+    "Timed mock exam",
+    ...(course.flashcardPath ? ["Flashcards"] : []),
+    "AI Tutor explanations",
+  ];
+
+  return <div data-us-purchase={courseKey} data-purchase-status={status} style={{ marginTop: 18 }}>
+    <p style={{ margin: "0 0 6px", color: "#334155" }}>
+      <strong>{price}</strong> · One-time payment · 12 months of access to {course.displayName}
+    </p>
+    <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
+      {inclusions.map(item => <li key={item}>{item}</li>)}
+    </ul>
+    <button type="button" className="us-action" disabled={status !== "available" || pending} aria-busy={pending}
+      style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}
       onClick={() => {
-        if (!available || checkout.isPending) return;
+        if (status !== "available" || inFlight.current) return;
+        inFlight.current = true;
         setError("");
-        checkout.mutate({ productKey: courseKey, utmSource: "us-course-catalogue" });
+        checkout.mutate({ productKey: courseKey, utmSource: source });
       }}>
-      {checkout.isPending ? "Opening checkout…" : `Buy course pass · ${formatProductPrice(product)}`}
+      {pending ? "Opening checkout…" : `Buy course pass · ${price}`}
     </button>
-    {!available && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>{availability.isLoading ? "Checking course availability…" : "Checkout is temporarily unavailable. Please try again shortly."}</p>}
+    {status === "loading" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking course availability…</p>}
+    {status === "unavailable" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>This course pass is not available to buy right now. Your free preview is still open.</p>}
+    {status === "error" && <p role="alert" style={{ fontSize: 13, marginTop: 8 }}>
+      We could not check whether this course is available.{" "}
+      <button type="button" className="us-text-button" onClick={() => void availability.refetch()} style={{ background: "none", border: 0, padding: 0, color: "#1D4ED8", textDecoration: "underline", cursor: "pointer", font: "inherit" }}>
+        Try again
+      </button>
+    </p>}
     {error && <p role="alert" style={{ color: "#B91C1C", fontSize: 14 }}>{error}</p>}
   </div>;
 }

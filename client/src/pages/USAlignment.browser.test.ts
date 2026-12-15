@@ -230,8 +230,8 @@ it("preserves the selected workspace course in mobile Pricing on the US domain",
   await fixture("/dashboard?course=tx-water-c-distribution", 390, async page => {
     await page.getByRole("button", {name: "Open navigation menu"}).click();
     const href = await page.locator(".echelon-mobile-pricing-link").getAttribute("href");
-    expect(href).toContain("tx-water-c-distribution");
-    expect(href).not.toContain("#course-prices");
+    // The chosen course travels to its own course pass, never back to the quiz.
+    expect(href).toBe("/us/courses?country=US&state=TX&stream=water-distribution&usProduct=tx-water-c-distribution#course-prices");
   }, "echelonpass.com");
 });
 for (const width of [390, 1440]) it(`retains state and stream through Resources at ${width}px`, async () => {

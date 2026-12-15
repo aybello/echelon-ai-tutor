@@ -47,7 +47,7 @@ describe("Texas published course identity", () => {
     }
     expect(html).toContain("State-specific / no shared course.");
     expect(html).toContain("Unlisted credentials and missing local exam mappings remain research needs.");
-    expect(html).toContain("Checkout is temporarily unavailable");
+    expect(html).toContain("This course pass is not available to buy right now. Your free preview is still open.");
     expect(html).not.toContain("Dedicated prep is not available or being sold yet");
   });
 });
