@@ -38,7 +38,8 @@ import {
   resolveAccessForRequest,
   verifyAccessTokenAndRecheckDb,
 } from "./_core/accessService";
-import { AI_TUTOR_CONCISE_RETRY_INSTRUCTION, AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT, AI_TUTOR_MAX_ASSISTANT_MESSAGE_CHARS, AI_TUTOR_MAX_HISTORY_MESSAGES, AI_TUTOR_MAX_OUTPUT_TOKENS, AI_TUTOR_MAX_USER_MESSAGE_CHARS, boundTutorHistory, buildTutorSystemPrompt, enforceAiTutorDailyQuota, isTruncatedTutorCompletion, recordAiTutorUsage, releaseAiTutorReservation } from "./_core/aiTutorPolicy";
+import { AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT, AI_TUTOR_MAX_ASSISTANT_MESSAGE_CHARS, AI_TUTOR_MAX_HISTORY_MESSAGES, AI_TUTOR_MAX_USER_MESSAGE_CHARS, boundTutorHistory, buildTutorSystemPrompt, enforceAiTutorDailyQuota } from "./_core/aiTutorPolicy";
+import { executeTutorTurn, legacyTutorInvoker } from "./tutorTurn";
 import { resolveUSStudyContext } from "./usStudyContextServer";
 import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
@@ -1213,13 +1214,9 @@ export const appRouter = router({
           recentPerformance: input.recentPerformance,
           studentMemory,
         });
-        // Reserve today's slot as the last step before the provider call, so
-        // nothing that can throw sits between the reservation and the release
-        // in the catch below. Reviewers flagged that a database failure while
-        // building context used to burn a message the learner never received.
-        const quotaReservation = await enforceAiTutorDailyQuota(
-          { userId: resolvedUserId, email: resolvedEmail, anonymousId: anonymousTutorId },
-          isFreePreview
+        return executeTutorTurn({
+          identity: { userId: resolvedUserId, email: resolvedEmail, anonymousId: anonymousTutorId },
+          quotaOptions: isFreePreview
             ? {
                 limit: AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT,
                 limitMessage: `You have used your ${AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT} free AI Tutor messages for this course. Unlock this course's Exam Pass to keep asking questions.`,
@@ -1228,50 +1225,8 @@ export const appRouter = router({
                 scopeExamType: course.courseKey,
               }
             : { usage: tutorUsage },
-        );
-        try {
-          // A worked calculation that stops mid-step teaches an incomplete
-          // method, so a length-capped answer is never returned as if it were
-          // the whole thing. Asking the learner to retry an identical request
-          // would strand them, because a prompt that overflows the budget
-          // tends to overflow it again. So one bounded recovery attempt asks
-          // for the same solution more compactly before giving up. Exactly one
-          // retry: an unbounded chain would burn cost and make the learner
-          // wait even longer for an answer that is not coming.
-          let response = await invokeTutorLLM({
-            messages: [{ role: "system", content: systemPrompt }, ...conversation],
-            maxTokens: AI_TUTOR_MAX_OUTPUT_TOKENS,
-          });
-          if (isTruncatedTutorCompletion(response?.choices?.[0]?.finish_reason)) {
-            console.error("[AI Tutor] Explanation hit the output limit, retrying concisely");
-            response = await invokeTutorLLM({
-              messages: [
-                { role: "system", content: systemPrompt + AI_TUTOR_CONCISE_RETRY_INSTRUCTION },
-                ...conversation,
-              ],
-              maxTokens: AI_TUTOR_MAX_OUTPUT_TOKENS,
-            });
-            if (isTruncatedTutorCompletion(response?.choices?.[0]?.finish_reason)) {
-              // Logged distinctly so this is diagnosable as an output-budget
-              // problem rather than being mistaken for a provider outage.
-              console.error("[AI Tutor] Explanation still truncated after concise retry");
-              throw new Error("Tutor explanation hit the output limit before finishing");
-            }
-          }
-          const reply = response?.choices?.[0]?.message?.content;
-          if (typeof reply !== "string" || !reply.trim()) {
-            throw new Error("Tutor provider returned no usable explanation");
-          }
-          await recordAiTutorUsage(quotaReservation, tutorUsage);
-          return { reply };
-        } catch {
-          console.error("[AI Tutor] Response unavailable");
-          await releaseAiTutorReservation(quotaReservation);
-          throw new TRPCError({
-            code: "SERVICE_UNAVAILABLE",
-            message: "The AI Tutor could not finish the explanation. Please retry. Your question is still here.",
-          });
-        }
+          systemPrompt, conversation, invoke: legacyTutorInvoker(invokeTutorLLM),
+        });
       }),
 
     /**

@@ -51,7 +51,7 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   css = result.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
-  browser = await chromium.launch({ headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
