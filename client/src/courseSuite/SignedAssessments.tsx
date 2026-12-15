@@ -42,11 +42,11 @@ function validTicket(value: unknown) {
   return typeof value === 'string' && value.length <= 16384 && value.trim().length > 0;
 }
 function validPrompt(q: SuitePrompt) {
-  return q && suiteItemId.safeParse(q.id).success && typeof q.stem === 'string' && !!q.stem.trim() && typeof q.area === 'string' && !!q.area.trim() && Array.isArray(q.options) && q.options.length === 4 && q.options.every((s: unknown) => typeof s === 'string' && s.trim());
+  return q && suiteItemId.safeParse(q.id).success && typeof q.stem === 'string' && !!q.stem.trim() && typeof q.area === 'string' && !!q.area.trim() && (q.topic === undefined || typeof q.topic === 'string') && (q.task === undefined || typeof q.task === 'string' || typeof q.task === 'number' && Number.isFinite(q.task)) && Array.isArray(q.options) && q.options.length === 4 && q.options.every((s: unknown) => typeof s === 'string' && s.trim());
 }
-function checkActive(p: Active, count: number) {
+function checkActive(p: Active, count: number, durationMinutes: number) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent mock packet. It cannot be opened for editing.');
-  if (p?.status !== 'active' || !validTicket(p.ticket) || !Number.isFinite(p.deadline) || !Number.isFinite(p.serverNow) || !Array.isArray(p.items) || p.items.length !== count) throw invalid();
+  if (p?.status !== 'active' || !validTicket(p.ticket) || !Number.isSafeInteger(p.deadline) || p.deadline <= 0 || !Number.isSafeInteger(p.serverNow) || p.serverNow < 0 || p.deadline - p.serverNow > durationMinutes * 60000 || !Array.isArray(p.items) || p.items.length !== count) throw invalid();
   const ids = new Set<string>();
   for (const q of p.items) {
     if (!validPrompt(q) || ids.has(q.id)) throw invalid();
@@ -156,8 +156,7 @@ export function PracticeItem({ b, authority, q, inSuite = false }: { b: SignedSe
   function answer() {
     if (pick === null) return;
     void run(() => authority.practiceAnswer(q.id, pick), value => {
-      if (value.id !== q.id) return;
-      if (inSuite && (typeof value.tutorReceipt !== 'string' || !value.tutorReceipt.trim())) throw new InvalidCourseReply('Practice feedback could not be verified. Please check the answer again.');
+      if (!value || value.id !== q.id || typeof value.correct !== 'boolean' || !Number.isInteger(value.key) || value.key < 0 || value.key >= q.options.length || value.correct !== (pick === value.key) || typeof value.explanation !== 'string' || !value.explanation.trim() || !Array.isArray(value.steps) || !value.steps.every((step: unknown) => typeof step === 'string' && step.trim()) || inSuite && !validTicket(value.tutorReceipt)) throw new InvalidCourseReply('Practice feedback could not be verified. Please check the answer again.');
       setFeedback(value);
       if (!b.saved.seen.includes(q.id)) b.save({ seen: [...b.saved.seen, q.id] });
     });
@@ -168,7 +167,9 @@ export function PracticeItem({ b, authority, q, inSuite = false }: { b: SignedSe
     {(!inSuite || fb === null) && <Button className={inSuite ? 'machinist-confirm' : ''} disabled={busy || pick === null || fb !== null} onClick={answer}>{inSuite ? 'Confirm Answer' : 'Check practice answer'}</Button>}
     <Notice busy={busy} error={error} />
     {fb && inSuite && <><AnswerFeedback correct={fb.correct} answer={q.options[fb.key]!} explanation={fb.explanation} steps={fb.steps} />
-      <CourseSuiteTutor reference={{ kind: 'practice', id: q.id, feedback: fb.tutorReceipt! }} /></>}
+      <CourseSuiteTutor reference={{ kind: 'practice', id: q.id, feedback: fb.tutorReceipt! }} />
+      <p className='text-sm text-slate-600'>If AI Tutor asks you to confirm again, refresh this answer, then reopen AI Tutor.</p>
+      <Button className='machinist-secondary' disabled={busy || pick === null} onClick={answer}>Refresh answer confirmation</Button></>}
     {fb && !inSuite && <div role='status' className='rounded-md bg-blue-50 p-3'><strong>{fb.correct ? 'Correct.' : 'Not correct.'} Answer: {q.options[fb.key]}</strong><p>{fb.explanation}</p>{fb.steps.length > 0 && <ol className='list-decimal pl-5'>{fb.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>}</div>}
   </div>;
 }
@@ -208,11 +209,12 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
       return;
     }
     if (p.status === 'active') {
-      checkActive(p, N);
+      checkActive(p, N, course.exam.durationMinutes);
       if (d?.kind !== 'open' || d.ticket !== p.ticket) throw new InvalidCourseReply('The course service returned an inconsistent mock packet for this saved attempt. Your selections have not been replaced.');
       if (b.save({ mock: d })) showActive(p, started);
     } else {
       checkReport(p, N, course.exam.passPercent);
+      if (d?.kind === 'submitted' && p.ticket !== d.ticket) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for this saved receipt. Your saved submission has not been replaced. Retry to reopen the verified result.');
       b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: attempt ?? p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null); setPacket(p);
     }
@@ -223,7 +225,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
       if (!operation) return null;
       try {
         const p = await authority.start();
-        checkActive(p, N);
+        checkActive(p, N, course.exam.durationMinutes);
         const retained = b.retainStart(operation, { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) });
         return retained ? p : null;
       } catch (e) { b.retainStart(operation, null); throw e; }
@@ -235,13 +237,15 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   }
   function finish() {
     if (!d || !('answers' in d) || busy) return;
-    // Latch exactly the outgoing selections before the first POST.
-    const latched = b.save({ mock: { ...d, kind: 'sending' } }); setConfirm(null); setPacket(null); setEnd(null);
+    // Snapshot and latch exactly the outgoing selections before the first POST.
+    const answers = [...d.answers];
+    const latched = b.save({ mock: { ...d, answers, kind: 'sending' } }); setConfirm(null); setPacket(null); setEnd(null);
     if (!latched) return;
     void run(async () => {
-      const reply = await authority.finish(d.ticket, d.answers);
+      const reply = await authority.finish(d.ticket, [...answers]);
       if (reply.status === 'submitted') {
         checkReport(reply, N, course.exam.passPercent);
+        if (reply.items.some((item, index) => item.selected !== answers[index])) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for these final selections. Your saved submission has not been replaced. Retry the locked selections.');
         b.retainReceipt(d.ticket, reply.ticket);
       }
       return reply;
