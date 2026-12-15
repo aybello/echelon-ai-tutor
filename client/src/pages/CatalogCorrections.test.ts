@@ -1,5 +1,6 @@
 import React, { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -31,7 +32,11 @@ vi.mock("@/hooks/useGeoRegion", () => ({ useGeoRegion: () => ({ isUS: false }) }
 vi.mock("@/lib/previewMode", () => ({ isPreviewModeActive: () => false }));
 vi.mock("@/lib/marketingAnalytics", () => ({ getMarketingAttribution: () => ({}) }));
 vi.mock("@/lib/anonymousAnalytics", () => ({ getAnonymousAnalyticsId: () => "synthetic-visitor" }));
+const qcAccessQuery = vi.hoisted(() => vi.fn(() => {
+  throw new Error("Legacy catalogue SSR must not query QC access");
+}));
 vi.mock("@/lib/trpc", () => ({ trpc: {
+  useUtils: () => ({ client: { stripe: { checkAccess: { query: qcAccessQuery } } } }),
   quiz: { getBankMeta: { useQuery: () => ({ data: { totalQuestions: 650 } }) } },
   stripe: {
     createCheckoutSession: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
@@ -80,15 +85,26 @@ import PurchaseGate from "@/components/PurchaseGate";
 import { readPricingSelection } from "@shared/funnelNavigation";
 import { getCourseSeoPage, SITE_URL } from "@shared/seoCatalog";
 
-const render = (component: React.ComponentType<any>, props = {}) => renderToStaticMarkup(createElement(component, props));
+const render = (component: React.ComponentType<any>, props = {}) => {
+  const client = new QueryClient();
+  try {
+    return renderToStaticMarkup(createElement(QueryClientProvider, { client }, createElement(component, props)));
+  } finally {
+    client.clear();
+  }
+};
 beforeEach(() => {
+  qcAccessQuery.mockClear();
   state.search = ""; state.courseKey = "oit"; state.track = "water"; state.hasAccess = false;
   state.mockProps = undefined; state.flashcardProps = undefined; state.boundaryProps = undefined;
   state.structuredData = undefined; state.metadata = []; state.bankKeys = [];
   vi.stubGlobal("React", React);
   vi.stubGlobal("window", { location: { pathname: "/courses/oit", search: "" } });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  expect(qcAccessQuery).not.toHaveBeenCalled();
+});
 
 describe("course-detail pricing navigation", () => {
   it.each([

@@ -48,7 +48,8 @@ describe("crawlable pricing", () => {
     expect(body).not.toMatch(/over 500|500\+/i);
     expect(body).not.toMatch(/spaced repetition/i);
     expect(body).toMatch(/course-specific practice questions/i);
-    expect(body).toMatch(/400\+ digital flashcards/i);
+    expect(body).toContain("Question counts, flashcards, notes and other resources vary by course.");
+    expect(body).not.toMatch(/\b400\+\s+(?:(?:digital|concept)\s+)?flashcards\b/i);
   });
 });
 
@@ -72,6 +73,7 @@ describe("Ontario OIT hub SSR", () => {
     expect(body).toContain("CA$49");
     expect(body).toMatch(/12 months of access from successful payment for one named learner/i);
     expect(body).toMatch(/one selected OIT course/i);
+    expect(body).toMatch(/\b400\+\s+(?:(?:digital|concept)\s+)?flashcards\b/i);
     expect(body).toMatch(/OWWCO/);
     expect(body).toMatch(/independent exam-preparation provider/i);
   });
