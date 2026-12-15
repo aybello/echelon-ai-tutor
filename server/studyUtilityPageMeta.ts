@@ -17,6 +17,7 @@
 
 import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
+import { quebecBank } from "../shared/quebecBanks";
 
 const SITE_URL = "https://echeloninstitute.ca";
 
@@ -413,7 +414,8 @@ export function getStudyUtilityPageMeta(): StudyUtilityPageMeta[] {
   for (const hub of STANDALONE_HUBS) push(hub);
 
   for (const course of getAllCourses()) {
-    if (!course.isActive) continue;
+    // qc-state study tools belong to the French, noindex app fallback.
+    if (!course.isActive || quebecBank(course.courseKey)) continue;
     // Skip the 309A mock/flashcards — those are hand-authored in pageSsr.ts already.
     if (course.courseKey === "electrician-309a") continue;
     push(mockPageMeta(course));
