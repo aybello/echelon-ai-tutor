@@ -26,6 +26,7 @@ import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from 
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
 import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock";
+import { QC_PRACTICE_MOCK } from "../../shared/quebecBanks";
 
 export const OIT_PREVIEW_LIMITS = {
   practice: 15,
@@ -40,6 +41,11 @@ export const OIT_PREVIEW_CALC_MINIMUMS = {
 } as const;
 
 export type OitPreviewSurface = keyof typeof OIT_PREVIEW_LIMITS;
+
+export function quebecPreviewRows<T extends { module: string; isCalc: string | null }>(rows: T[], surface: OitPreviewSurface = "practice"): T[] {
+  const membership = buildPreviewSample(rows, FREE_TRIAL_LIMIT, "practice");
+  return surface === "flashcards" ? membership.filter(row => row.isCalc !== "yes") : membership;
+}
 
 /**
  * A learner only needs a session-sized working set in the browser. Keeping the
@@ -296,7 +302,7 @@ async function questionWorkingSet({ input, ctx }: {
       ? OIT_PREVIEW_CALC_MINIMUMS[surface]
       : 0;
     const candidates = previewRowsForBank(rows, input.bankKey);
-    visible = buildPreviewSample(
+    visible = course.examFamily === "qc-state" ? quebecPreviewRows(candidates, surface) : buildPreviewSample(
       surface === "mock" && ["oit", "oit-ww"].includes(examType)
         ? candidates.filter(row => parseLearnerQuestions([row]).length === 1)
         : candidates,
@@ -566,7 +572,7 @@ export const quizRouter = router({
         totalQuestions: total,
         conceptualCards: total - calculations,
         calculationQuestions: calculations,
-        mockQuestions: 100, // WPI/Ontario standard: 100 questions per mock
+        mockQuestions: course.examFamily === "qc-state" ? QC_PRACTICE_MOCK.count : 100,
       };
     }),
 

@@ -35,12 +35,10 @@ describe("Quebec practice banks", () => {
       .toEqual(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey).sort());
   });
 
-  // The content is unreviewed and nothing is imported, so an accidental flip to
-  // active would put unreviewed French material in front of a paying learner.
-  it("keeps every Quebec course inactive until it is reviewed and released", () => {
-    for (const course of getAllCourses().filter(c => c.examFamily === "qc-state")) {
-      expect(course.isActive, `${course.courseKey} must stay inactive`).toBe(false);
-    }
+  it("activates only OPA and ORD, without enabling team assignment", () => {
+    const courses = getAllCourses().filter(c => c.examFamily === "qc-state");
+    expect(courses.filter(c => c.isActive).map(c => c.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
+    for (const course of courses) expect(course.teamAssignable).toBe(false);
   });
 
   it("never shares a question bank with another exam family", () => {
@@ -85,9 +83,7 @@ describe("Quebec practice banks", () => {
     expect(classifyAppRoute("/quebec?utm_source=x").kind).toBe("public");
   });
 
-  // Until a bank is reviewed and released, its study pages must not be reachable
-  // or indexable. They become public automatically once the course is active.
-  it("keeps the study tools out of reach while the courses are unreleased", () => {
+  it("makes study tools reachable only for active Quebec courses", () => {
     for (const bank of QUEBEC_PRACTICE_BANKS) {
       const live = getCourseByKey(bank.courseKey)?.isActive ?? false;
       for (const tool of ["pratique", "examen", "cartes"]) {

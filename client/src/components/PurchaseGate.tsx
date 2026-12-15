@@ -2,7 +2,7 @@
 // If not purchased, shows a paywall overlay with a Stripe checkout CTA
 // Usage: wrap the quiz content in <PurchaseGate examType="oit" productKey="oit" productName="OIT Practice Pass" price={49} />
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
@@ -15,6 +15,7 @@ import { resolvePurchaseGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
 import { readCheckoutJurisdiction } from "@/lib/checkoutJurisdiction";
+import { getStoredAccessToken, useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
 
 /** Read the email stored after a completed purchase or sign-in for access lookup. */
 function getStoredEmail(): string {
@@ -22,15 +23,6 @@ function getStoredEmail(): string {
     return localStorage.getItem("echelon_trial_email") ?? "";
   } catch {
     return "";
-  }
-}
-
-/** Read the signed post-login token. The server still re-checks live access. */
-function getStoredAccessToken(): string | undefined {
-  try {
-    return localStorage.getItem("echelon_access_token") ?? undefined;
-  } catch {
-    return undefined;
   }
 }
 
@@ -43,7 +35,9 @@ interface PurchaseGateProps {
   productName?: string;
   /** Optional fallback for legacy non-catalogue offers. Catalogue prices take precedence. */
   price?: number;
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  /** For readers that need the very credential this gate verified. */
+  renderVerifiedQc?: (scope: QcStudyScope) => React.ReactNode;
   /** Optional feature bullets shown in the paywall */
   features?: string[];
   /** Path to navigate to when the user dismisses the paywall (defaults to "/") */
@@ -135,6 +129,7 @@ export default function PurchaseGate({
   productName,
   price,
   children,
+  renderVerifiedQc,
   features,
   backPath,
   freeAccess = false,
@@ -146,10 +141,13 @@ export default function PurchaseGate({
   const [, navigate] = useLocation();
   const searchString = useSearch();
   const jurisdiction = readCheckoutJurisdiction(searchString);
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user, loading: authLoading } = useAuth();
   const { isUS } = useGeoRegion();
   const offer = resolvePurchaseGateOffer({ productKey, productName, price });
   const course = resolveCourseKey(productKey);
+  const isQuebec = course?.examFamily === "qc-state";
+  const bypass = !isQuebec && (isPreviewModeActive() || freeAccess);
+  const qc = useQcAccess(examType, isQuebec, user?.id, authLoading);
   const bankKey = course?.questionBankKey;
   const bankMeta = trpc.quiz.getBankMeta.useQuery(
     { bankKey: bankKey ?? "unknown-course" },
@@ -166,12 +164,12 @@ export default function PurchaseGate({
     createCheckout.mutate({
       productKey,
       currency: "cad",
-      province: jurisdiction,
+      province: course?.examFamily === "qc-state" ? undefined : jurisdiction,
       utmSource: "purchase-gate",
       visitorId: getAnonymousAnalyticsId(),
       analyticsContext: {
         ...getMarketingAttribution(window.location.pathname),
-        province: isUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
+        province: course?.examFamily === "qc-state" ? "unknown" : isUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
         surface: "purchase-gate",
       },
     });
@@ -188,32 +186,26 @@ export default function PurchaseGate({
     }
   };
 
-  // Owner preview mode — bypass all paywalls instantly
-  if (isPreviewModeActive()) {
-    return <>{children}</>;
-  }
-
-  if (freeAccess) {
-    return <>{children}</>;
-  }
-
-  // Server-side access check — ALWAYS runs when user has email or is authenticated.
-  // localAccess (localStorage) is only used to show content optimistically while the server responds.
+  // Quebec requires current verified owner proof, including token-only buyers.
   const { data: accessData, isLoading } = trpc.stripe.checkAccess.useQuery(
     { examType, email: email || undefined, accessToken },
     {
-      enabled: !!isAuthenticated || !!email,
+      enabled: !isQuebec && !bypass && (!!isAuthenticated || !!email),
       staleTime: 5 * 60 * 1000,
       retry: false,
     }
   );
 
   // Access is granted ONLY if the server confirms it — localStorage cannot bypass this.
-  const hasAccess = accessData?.hasAccess === true;
+  if (bypass) return <>{children}</>;
+  if (isQuebec && qc.proof && qc.studyScope) {
+    return <Fragment key={qc.studyScope.key}>{renderVerifiedQc ? renderVerifiedQc(qc.studyScope) : children}</Fragment>;
+  }
+  const hasAccess = !isQuebec && accessData?.hasAccess === true;
 
   // While the server check is in-flight, show children optimistically for users who
   // appear to have access locally (avoids flash of paywall for legitimate users).
-  if (isLoading && (email || isAuthenticated) && localAccess) {
+  if (!isQuebec && isLoading && (email || isAuthenticated) && localAccess) {
     return <>{children}</>;
   }
 
@@ -222,7 +214,12 @@ export default function PurchaseGate({
     return <>{children}</>;
   }
 
-  const featureList = buildAuthoritativeOfferFeatures({
+  const featureList = isQuebec ? [
+    bankMeta.data?.totalQuestions ? `${bankMeta.data.totalQuestions} questions de pratique avec explications` : "Banque de questions de pratique avec explications",
+    "Examen de simulation de 50 questions, 3 heures, seuil de 60 %",
+    "Cartes mémoire et accès de 12 mois à ce cours",
+    "Préparation indépendante, pas une certification officielle",
+  ] : buildAuthoritativeOfferFeatures({
     courseLabel: course?.displayName ?? offer.productName,
     totalQuestions: bankMeta.data?.totalQuestions,
     suppliedFeatures: features ?? DEFAULT_FEATURES[productKey] ?? FALLBACK_FEATURES,
@@ -250,12 +247,12 @@ export default function PurchaseGate({
         opacity: 0.45,
       }}
     >
-      {children}
+      {!isQuebec && children}
     </div>
     <div
       className="pg-outer"
       style={{
-        fontFamily: "'Sora', sans-serif",
+        fontFamily: isQuebec ? "'Source Sans 3', sans-serif" : "'Sora', sans-serif",
         minHeight: "100vh",
         background: "rgba(248,250,252,0.85)",
         backdropFilter: "blur(2px)",
@@ -286,7 +283,7 @@ export default function PurchaseGate({
         {/* X button — top-right corner of the card */}
         <button
           onClick={handleBack}
-          aria-label="Go back"
+          aria-label={isQuebec ? "Retour" : "Go back"}
           style={{
             position: "absolute",
             top: 14,
@@ -327,7 +324,7 @@ export default function PurchaseGate({
             />
             <span
               style={{
-                fontFamily: "'Sora', sans-serif",
+                fontFamily: isQuebec ? "'Source Sans 3', sans-serif" : "'Sora', sans-serif",
                 fontWeight: 800,
                 fontSize: 17,
                 color: "#0F172A",
@@ -365,12 +362,12 @@ export default function PurchaseGate({
             letterSpacing: "-0.5px",
           }}
         >
-          Unlock {offer.productName}
+          {isQuebec ? `Débloquer ${offer.productName}` : `Unlock ${offer.productName}`}
         </h2>
         <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
           {offer.available
-            ? `Get 12 months of course access from successful payment for ${offer.priceLabel}`
-            : "Checkout is temporarily unavailable for this course."}
+            ? (isQuebec ? `Accès à ce cours pendant 12 mois après paiement, pour ${offer.priceLabel}` : `Get 12 months of course access from successful payment for ${offer.priceLabel}`)
+            : (isQuebec ? "Le paiement est temporairement indisponible pour ce cours." : "Checkout is temporarily unavailable for this course.")}
         </p>
 
         {/* Feature bullets */}
@@ -415,11 +412,12 @@ export default function PurchaseGate({
                 letterSpacing: "0.01em",
               }}
             >
-              {createCheckout.isPending ? "Opening checkout…" : `Buy 12-Month Exam Pass - ${offer.priceLabel} →`}
+              {createCheckout.isPending ? (isQuebec ? "Ouverture du paiement…" : "Opening checkout…") : isQuebec ? `Acheter le cours - ${offer.priceLabel} →` : `Buy 12-Month Exam Pass - ${offer.priceLabel} →`}
             </button>
           <p style={{ fontSize: 11, color: "#64748B", margin: "0 0 4px", textAlign: "center" }}>
-            One-time payment · 12 months of access from successful payment · No subscription
+            {isQuebec ? "Paiement unique · Accès de 12 mois après paiement · Sans abonnement" : "One-time payment · 12 months of access from successful payment · No subscription"}
           </p>
+          {createCheckout.isError && <p role="alert">{isQuebec ? "Le paiement n'a pas pu s'ouvrir. Veuillez réessayer." : "Checkout could not be opened. Please try again."}</p>}
             </>
           ) : (
             <Link href={buildPricingHref(productKey, new URLSearchParams(searchString).get("province"), searchString)}>
@@ -437,12 +435,12 @@ export default function PurchaseGate({
                   fontFamily: "inherit",
                 }}
               >
-                View available Exam Passes →
+                {isQuebec ? "Voir les cours disponibles →" : "View available Exam Passes →"}
               </button>
             </Link>
           )}
 
-          <Link href={courseCatalogueHref(isUS)}>
+          <Link href={isQuebec ? "/quebec#qc-certificats" : courseCatalogueHref(isUS)}>
             <button
               style={{
                 width: "100%",
@@ -457,7 +455,7 @@ export default function PurchaseGate({
                 fontFamily: "inherit",
               }}
             >
-              Browse other courses
+              {isQuebec ? "Voir les autres cours" : "Browse other courses"}
             </button>
           </Link>
         </div>
@@ -481,13 +479,13 @@ export default function PurchaseGate({
               marginBottom: 8,
             }}
           >
-            🎫 Already purchased? Restore access →
+            {isQuebec ? "Déjà acheté? Rétablir mon accès →" : "🎫 Already purchased? Restore access →"}
           </a>
           <a
             href={signInHref(`${window.location.pathname}${window.location.search}`)}
             style={{ display: "block", textAlign: "center", color: "#94A3B8", fontWeight: 500, fontSize: 11 }}
           >
-            Log in to your account →
+            {isQuebec ? "Me connecter à mon compte →" : "Log in to your account →"}
           </a>
       </div>
     </div>
@@ -506,7 +504,7 @@ export default function PurchaseGate({
           fontWeight: 500,
         }}
       >
-        ← Back
+        {isQuebec ? "← Retour" : "← Back"}
       </button>
     </div>
     </>

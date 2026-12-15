@@ -1,6 +1,7 @@
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
+import { quebecBank } from "./quebecBanks";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
@@ -27,7 +28,9 @@ function productProvince(productKey: string, province?: string | null): FunnelPr
 /** Only canonical individual products are accepted. Conflicting explicit jurisdictions do not select another product. */
 export function readPricingSelection(search: string) {
   const params = new URLSearchParams(search);
-  const product = getActiveIndividualProductByKey(params.get("product") ?? "");
+  const key = params.get("product") ?? "";
+  // /pricing has no Quebec tab. Do not select a Quebec product in another province.
+  const product = quebecBank(key) ? undefined : getActiveIndividualProductByKey(key);
   const explicitProvince = funnelProvince(params.get("province"));
   const province = explicitProvince ?? (product ? productProvince(product.key) : params.get("tab") === "western" || readUSStudyContext(search).isUS ? "BC" : "ON");
   // A dedicated US course is only compatible with an explicit US context, so a
@@ -46,6 +49,9 @@ export function availablePricingSelection(search: string, liveKeys?: ReadonlySet
 }
 
 export function buildPricingHref(productKey?: string | null, province?: string | null, search = ""): string {
+  if (productKey && quebecBank(productKey)) {
+    return "/quebec#qc-certificats";
+  }
   if (productKey && getReleasedUSProduct(productKey)) {
     const course = resolveCourseKey(productKey)!;
     return withUSStudyContext(course.quizPath, productKey, readUSStudyContext(search).isUS ? search : "country=US");
@@ -58,6 +64,7 @@ export function buildPricingHref(productKey?: string | null, province?: string |
 }
 
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
+  if (quebecBank(productKey)) return path;
   if (funnelProvince(province) === "NS" && !isNovaScotiaCourseSupported(productKey)) return buildPricingHref(undefined, "NS");
   if (!getActiveIndividualProductByKey(productKey)) return path;
   const url = new URL(path, "https://echelon.invalid");
@@ -67,6 +74,7 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
 
 /** Same-origin referrer preserves the province without adding an untrusted checkout redirect input. */
 export function individualCheckoutCancelPath(productKey: string, referrer: string | undefined, appBaseUrl: string): string {
+  if (quebecBank(productKey)) return resolveCourseKey(productKey)!.quizPath;
   let province: FunnelProvince | undefined;
   let studySearch = "";
   try {

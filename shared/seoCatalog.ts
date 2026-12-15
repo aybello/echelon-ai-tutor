@@ -1,4 +1,4 @@
-import { getAllCourses, type CourseEntry } from "./courseRegistry";
+import { getAllCourses, getCourseByKey, type CourseEntry } from "./courseRegistry";
 import { INDIVIDUAL_PRODUCTS } from "./products";
 
 export const SITE_URL = "https://echeloninstitute.ca";
@@ -151,8 +151,13 @@ function levelLabel(course: CourseEntry): string {
     : `Class ${course.classLevel}`;
 }
 
+/** /quebec is the marketing page for these two certificates. */
+export function isQuebecLandingActive(): boolean {
+  return getCourseByKey("qc-opa")?.isActive === true && getCourseByKey("qc-ord")?.isActive === true;
+}
+
 export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
-  .filter(course => course.isActive && PRODUCT_BY_KEY.has(course.productKey))
+  .filter(course => course.isActive && course.examFamily !== "qc-state" && PRODUCT_BY_KEY.has(course.productKey))
   .map(course => {
     const product = PRODUCT_BY_KEY.get(course.productKey)!;
     const isOntario = course.examFamily === "ontario";

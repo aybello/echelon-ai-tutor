@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13-ord-v1-250",
+  "version": "2026-12-15-ord-v1-250-reviewed-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-ord-distribution",
   "province": "QC",
@@ -12,11 +12,11 @@
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat en réseau de distribution d'eau potable (ORD) délivré par le ministère du Travail, de l'Emploi et de la Solidarité sociale. Les items originaux suivent les sept éléments de qualification du Guide d'apprentissage ORD et la répartition approximative des questions publiée par le Ministère. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
+  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat en réseau de distribution d'eau potable (ORD) délivré par le ministère de l'Emploi et de la Solidarité sociale. Les items originaux suivent les sept éléments de qualification du Guide d'apprentissage ORD et la répartition approximative des questions publiée par le Ministère. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "46f1a5a7a8828fa230d19061bb835dd0fbfb66bb8925e2399421d641b047ae45",
+  "sha256": "63d6dfefb13231e5e826d59dc0499682b2e6b67e4edd338b170c1e8c155503d7",
   "modules": {
     "Échantillonnage selon le Règlement": 30,
     "Système de pompage dans le réseau de distribution": 35,
@@ -130,8 +130,8 @@
     ],
     "answerCues": {
       "conceptualCount": 175,
-      "longestRate": 0.18285714285714286,
-      "shortestRate": 0.05714285714285714,
+      "longestRate": 0.28,
+      "shortestRate": 0.06285714285714286,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

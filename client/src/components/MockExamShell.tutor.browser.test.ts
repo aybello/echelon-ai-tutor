@@ -80,7 +80,7 @@ const modules: Record<string, string> = {
       },[]);
       return {isPending,mutateAsync,mutate:input=>void mutateAsync(input).catch(()=>{}),reset:()=>{}};
     }
-    export const trpc={stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
+    export const trpc={useUtils:()=>({client:{}}),stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
       exam:{startMock:{useMutation:opts=>useMutation('start',opts)},submitMock:{useMutation:opts=>useMutation('submit',opts)}},
       tutor:{chat:{useMutation:opts=>useMutation('tutor',opts)}}};`,
 };
@@ -95,12 +95,12 @@ beforeAll(async () => {
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
     define: { "process.env.NODE_ENV": '"test"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
-      import React from 'react';import {createRoot} from 'react-dom/client';
+      import React from 'react';import {createRoot} from 'react-dom/client';import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
       import MockExamShell from './client/src/components/MockExamShell';
       window.requests=[];window.activityInputs=[];window.examNumber=0;window.tutorNumber=0;window.pendingTutors=[];
-      createRoot(document.getElementById('root')).render(<MockExamShell title="Synthetic mock" badge="Fixture"
+      createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><MockExamShell title="Synthetic mock" badge="Fixture"
         examQuestions={2} examDuration={3600} passThreshold={0.7} moduleTargets={{Treatment:2}} moduleColors={{}}
-        productKey={window.fixtureCourse} freeAccess practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/>);` },
+        productKey={window.fixtureCourse} freeAccess practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/></QueryClientProvider>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-mock-tutor", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|wouter$|sonner$)/ }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
@@ -115,7 +115,7 @@ beforeAll(async () => {
     base: `${process.cwd()}/client/src`, onDependency() {},
   });
   css = stylesheet.build(["font-semibold", "list-decimal", "list-inside", "prose", "prose-sm", "whitespace-normal", "max-w-none", "break-words"]) + css;
-  browser = await chromium.launch({ headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
+  browser = await chromium.launch({ ...(process.env.ECHELON_SYSTEM_CHROMIUM ? {executablePath:"/usr/bin/chromium"} : {}), headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
@@ -198,7 +198,7 @@ for (const course of ["class1-water", "wpi-class1-water", "us-class1-water", "el
       for (let turn = 2; turn <= 12; turn++) await browserExpect(card(page).getByText(`You:Synthetic mock turn ${turn}`, { exact: true })).toHaveCount(1);
       await browserExpect(card(page).getByText("Synthetic reply 0 for question 731", { exact: true })).toHaveCount(1);
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 }
 
 it("renders real active mock bold/list/KaTeX safely and contains long math at phone width while learner text stays literal", async () => {

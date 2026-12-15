@@ -10,6 +10,8 @@
  * Only this route's own chrome is written in French literals, because these
  * pages never render in any other language.
  */
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { quebecBank, QC_PRACTICE_MOCK, type QuebecCourseKey } from "@shared/quebecBanks";
@@ -24,7 +26,9 @@ import QuizModeBar from "@/components/QuizModeBar";
 import QuizSettingsDrawer from "@/components/QuizSettingsDrawer";
 import AITutor from "@/components/AITutor";
 import { useQuestionBank, useMockExamMetadata } from "@/hooks/useQuestionBank";
-import { useQuizSession } from "@/hooks/useQuizSession";
+import { useQuizSession, type QcPracticeScope } from "@/hooks/useQuizSession";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 type StudyTool = "practice" | "mock" | "flashcards";
@@ -33,45 +37,81 @@ export default function QcBankStudyRoute({ tool }: { tool: StudyTool }) {
   const { courseKey = "" } = useParams<{ courseKey: string }>();
   const bank = quebecBank(courseKey);
   const course = getCourseByKey(courseKey);
-  // An inactive course is the normal state until a bank has been reviewed and
-  // released, so this says so plainly instead of pretending the page is broken.
+  // An unknown or inactive key is not a study workspace.
   if (!bank || !course?.isActive) return <QcCourseNotReleased />;
   if (tool === "practice") return <QcBankQuiz key={courseKey} courseKey={bank.courseKey} />;
   if (tool === "mock") return <QcBankMock key={courseKey} courseKey={bank.courseKey} />;
   return <QcBankFlashcards key={courseKey} courseKey={bank.courseKey} />;
 }
 
-/** The normal state until a bank is reviewed and released. */
 function QcCourseNotReleased() {
   usePageMeta({
     title: "Cours non offert",
-    description: "Les banques de pratique québécoises sont en préparation.",
+    description: "Ce cours de préparation n'est pas offert à cette adresse.",
     locale: "fr",
     noindex: true,
   });
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 16px", fontFamily: "'Sora', sans-serif" }}>
-      <h1 style={{ fontSize: 26, marginBottom: 10 }}>Ce cours n'est pas encore offert</h1>
+    <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 16px", fontFamily: "'Source Sans 3', sans-serif" }}>
+      <h1 style={{ fontSize: 26, marginBottom: 10 }}>Ce cours n'est pas offert</h1>
       <p style={{ color: "#475569", lineHeight: 1.6 }}>
-        Les banques de pratique québécoises sont en préparation et n'ont pas encore été révisées.
+        Consultez la liste des cours de préparation offerts au Québec.
       </p>
-      <a href="/quebec" style={{ color: "#0B6B4F", fontWeight: 700 }}>← Préparation Québec</a>
+      <a href="/quebec" style={{ color: "#1757B8", fontWeight: 700 }}>← Préparation Québec</a>
     </main>
   );
 }
 
 function QcBankQuiz({ courseKey }: { courseKey: QuebecCourseKey }) {
-  const course = getCourseByKey(courseKey)!;
+  const { user, loading } = useAuth();
+  const { studyScope, credentialKey } = useQcAccess(courseKey, true, user?.id, loading);
   const bank = quebecBank(courseKey)!;
   usePageMeta({
     title: `${bank.label} - questions de pratique`,
-    description: `Questions de pratique originales en francais pour le certificat ${bank.certificate}. Preparation independante, non affiliee au Ministere.`,
+    description: `Questions de pratique originales en français pour le certificat ${bank.certificate}. Préparation indépendante, non affiliée au Ministère.`,
     locale: "fr",
     noindex: true,
   });
-  const { questions: allQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank(courseKey, "lazy");
-  const MODULES: ModuleConfig[] = dbModules.map(name => ({ name, icon: "QC", bg: "#DCFCE7", color: "#0B6B4F" }));
-  const session = useQuizSession({ examType: courseKey, allQuestions });
+  return <QcPracticeBoundary key={credentialKey} courseKey={courseKey} decision={studyScope} />;
+}
+
+function QcPracticeBoundary({ courseKey, decision }: { courseKey: QuebecCourseKey; decision: QcStudyScope | undefined }) {
+  const retained = useRef(decision);
+  // The boundary is keyed by credential. Within it, a recheck replaces the
+  // grant, not the delivery decision for the same verified owner.
+  const [lockedOwner, setLockedOwner] = useState<string>();
+  useLayoutEffect(() => {
+    if (!decision) return;
+    retained.current = decision;
+    if (lockedOwner !== undefined && lockedOwner !== decision.owner) setLockedOwner(undefined);
+  }, [decision, lockedOwner]);
+  const grant = decision ?? retained.current;
+  const fixedPreview = !!grant?.owner && lockedOwner === grant.owner;
+  const scope = useMemo((): QcPracticeScope | undefined => {
+    if (!grant?.owner) return grant;
+    let retired = false;
+    const isCurrent = () => !retired && grant.isCurrent();
+    const switchSession = () => {
+      if (!isCurrent()) return;
+      // Retire this session's callbacks even if the next uses the same grant.
+      retired = true;
+      flushSync(() => setLockedOwner(fixedPreview ? undefined : grant.owner));
+    };
+    return fixedPreview
+      ? { ...grant, key: `${grant.key}:preview`, owner: undefined, fixedPreview, isCurrent, onUnlocked: switchSession }
+      : { ...grant, isCurrent, onLocked: switchSession };
+  }, [grant, fixedPreview]);
+  if (!scope) return <QuizSkeleton />;
+  return <QcPracticeSession key={JSON.stringify([grant?.owner ?? null, fixedPreview])} courseKey={courseKey} scope={scope} paused={!decision} />;
+}
+
+function QcPracticeSession({ courseKey, scope, paused }: { courseKey: QuebecCourseKey; scope: QcPracticeScope; paused: boolean }) {
+  const course = getCourseByKey(courseKey)!;
+  const bank = quebecBank(courseKey)!;
+  const { questions: allQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank(course.questionBankKey, "lazy");
+  const MODULES: ModuleConfig[] = dbModules.map(name => ({ name, icon: "QC", bg: "#EAF2FE", color: "#1757B8" }));
+  const session = useQuizSession({ examType: courseKey, allQuestions, qcScope: scope, qcPaused: paused });
+  if (paused) return <QuizSkeleton />;
   if (!bankLoading && allQuestions.length > 0 && !session.initialized) session.initialize();
   if (bankLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
@@ -81,12 +121,12 @@ function QcBankQuiz({ courseKey }: { courseKey: QuebecCourseKey }) {
       currentPath={course.quizPath}
       courseLabel={bank.certificate}
       courseTitle={bank.label}
-      courseSubtitle="Quebec - unites metriques - pratique independante"
-      headerGradient="linear-gradient(135deg, #0F172A 0%, #0B6B4F 100%)"
+      courseSubtitle="Québec - unités métriques - pratique indépendante"
+      headerGradient="linear-gradient(135deg, #0B1D30 0%, #1757B8 100%)"
       headerIcon="QC"
       headerActions={[
         { label: "Examen de simulation", href: course.mockExamPath },
-        { label: "Cartes memoire", href: course.flashcardPath! },
+        { label: "Cartes mémoire", href: course.flashcardPath! },
       ]}
       history={session.history}
       correctCount={session.correctCount}
@@ -173,11 +213,12 @@ function QcBankQuiz({ courseKey }: { courseKey: QuebecCourseKey }) {
 function QcBankMock({ courseKey }: { courseKey: QuebecCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = quebecBank(courseKey)!;
-  const { isLoading, dbUnavailable } = useMockExamMetadata(courseKey);
+  usePageMeta({ title: `${bank.label} - examen de simulation`, description: "Examen de simulation indépendant en français.", locale: "fr", noindex: true });
+  const { modules, isLoading, dbUnavailable } = useMockExamMetadata(course.questionBankKey);
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
   return <MockExamShell
-    title={`${bank.label} — examen de simulation`}
+    title={`${bank.label} - examen de simulation`}
     badge={`QUÉBEC · ${bank.certificate} · PRATIQUE INDÉPENDANTE`}
     noindex
     metaDescription={`Séance de pratique d'Échelon. Ce n'est pas l'examen de qualification du Ministère.`}
@@ -185,6 +226,7 @@ function QcBankMock({ courseKey }: { courseKey: QuebecCourseKey }) {
     examDuration={QC_PRACTICE_MOCK.duration}
     passThreshold={QC_PRACTICE_MOCK.passThreshold}
     moduleTargets={{}}
+    moduleCount={modules.length}
     moduleColors={{}}
     productKey={courseKey}
     practicePath={course.quizPath}
@@ -195,20 +237,26 @@ function QcBankMock({ courseKey }: { courseKey: QuebecCourseKey }) {
     infoLine={`Réglages de pratique d'Échelon seulement : ${QC_PRACTICE_MOCK.count} questions. Ce ne sont pas les exigences de l'examen du Ministère.`}
     stream="water"
     showProvinceSelector={false}
-    accentColor="#0B6B4F"
+    accentColor="#1757B8"
   />;
 }
 
 function QcBankFlashcards({ courseKey }: { courseKey: QuebecCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = quebecBank(courseKey)!;
-  const { questions, modules, isLoading, dbUnavailable } = useQuestionBank(courseKey, "full", "flashcards");
+  usePageMeta({ title: `${bank.label} - cartes mémoire`, description: "Cartes mémoire de pratique indépendantes en français.", locale: "fr", noindex: true });
+  return <FlashcardErrorBoundary examName={bank.label} backPath={course.quizPath}>
+    <PurchaseGate examType={courseKey} productKey={course.productKey} backPath={course.quizPath}
+      renderVerifiedQc={scope => <QcFlashcardReader courseKey={courseKey} scope={scope} />} />
+  </FlashcardErrorBoundary>;
+}
+
+function QcFlashcardReader({ courseKey, scope }: { courseKey: QuebecCourseKey; scope: QcStudyScope }) {
+  const course = getCourseByKey(courseKey)!;
+  const bank = quebecBank(courseKey)!;
+  const { questions, modules, isLoading, dbUnavailable } = useQuestionBank(course.questionBankKey, "full", "flashcards", scope);
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
-  return <FlashcardErrorBoundary examName={bank.label} backPath={course.quizPath}>
-    <PurchaseGate examType={courseKey} productKey={course.productKey} backPath={course.quizPath}>
-      <FlashcardShell questions={questions.filter(q => !q.isCalc) as unknown as FlashcardQuestion[]}
-        examName={bank.label} examType={courseKey} backPath={course.quizPath} modules={modules} />
-    </PurchaseGate>
-  </FlashcardErrorBoundary>;
+  return <FlashcardShell questions={questions.filter(q => !q.isCalc) as unknown as FlashcardQuestion[]}
+    examName={bank.label} examType={courseKey} backPath={course.quizPath} modules={modules} />;
 }

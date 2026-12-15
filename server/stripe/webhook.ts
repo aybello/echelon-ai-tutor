@@ -1,4 +1,5 @@
 import { validateOneTimeCheckout } from "./validateOneTimeCheckout";
+import { POST_CUTOVER_CAD_ONLY_PRODUCTS } from "./legacyUsdCheckout";
 import { getProductByKey, productCurrency } from "../../shared/products";
 import { isTeamRegion } from "../../shared/teamPricing";
 import { provisionIndividualSubscription } from "./provisionIndividualSubscription";
@@ -187,10 +188,11 @@ export function registerStripeWebhook(app: Express) {
             return res.json({ received: true, pendingPayment: true });
           }
 
-          // New USD-native state identities have no historical CAD sale policy.
+          // New identities have no unvalidated historical sale policy.
           // Validate canonical amount/currency before the first fulfilment write.
           const checkoutProduct = getProductByKey(session.metadata?.product_key ?? "");
-          if (checkoutProduct && productCurrency(checkoutProduct) === "usd") {
+          if (checkoutProduct && (productCurrency(checkoutProduct) === "usd"
+            || POST_CUTOVER_CAD_ONLY_PRODUCTS.includes(checkoutProduct.key))) {
             validateOneTimeCheckout(session);
           }
           const productKey = session.metadata?.product_key;

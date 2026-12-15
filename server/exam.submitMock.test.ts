@@ -98,6 +98,19 @@ describe("issued mock submission", () => {
   it("passes a complete 70/100 exam", async () => {
     makeDb(); expect(await appRouter.createCaller(ctx).exam.submitMock(input(70))).toMatchObject({ pct: 70, passed: true });
   });
+  it.each(["qc-opa", "qc-ord"])("persists and replays %s with distinct bank and course identities", async key => {
+    const spec = mockSpecification(key), selected = QUESTIONS.slice(0, 50), issuedRows = issuedQuestions.slice(0, 50);
+    const issued = issueMockSession({ ...spec, owner: mockOwner(identity), preview: false, questionNums: selected.map(q => q.questionNum), issuedQuestions: issuedRows });
+    const data = { sessionId: issued.manifest.sessionId, sessionToken: issued.token, examType: spec.examType, bankKey: key, answers: selected.map(q => ({ questionNum: q.questionNum, selectedIndex: 0 })) };
+    const { insertValues } = makeDb(selected);
+    expect(await appRouter.createCaller(ctx).exam.submitMock(data)).toMatchObject({ total: 50, passed: true, persisted: true });
+    expect(insertValues.mock.calls[0][0]).toMatchObject({ bankKey: spec.bankKey, courseKey: spec.courseKey });
+    expect(insertValues.mock.calls[1][0].every((a: any) => a.bankKey === spec.bankKey && a.courseKey === spec.courseKey)).toBe(true);
+    const replay = makeDb([], [{ userId: 5, studentEmail: identity.studentEmail, examType: spec.examType, bankKey: spec.bankKey, courseKey: spec.courseKey, score: 50, total: 50, passed: "yes", moduleBreakdown: "{}" }]);
+    expect(await appRouter.createCaller(ctx).exam.submitMock(data)).toMatchObject({ total: 50, passed: true, persisted: true });
+    expect(replay.insertValues).not.toHaveBeenCalled();
+  });
+
   it("returns answer review only after the server scores the complete signed submission", async () => {
     makeDb();
     const result = await appRouter.createCaller(ctx).exam.submitMock(input(70));

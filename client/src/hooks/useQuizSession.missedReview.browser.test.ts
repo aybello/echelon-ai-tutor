@@ -105,7 +105,7 @@ beforeAll(async () => {
     }],
   });
   script = result.outputFiles[0].text;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, ...(process.env.ECHELON_SYSTEM_CHROMIUM === "1" ? { executablePath: "/usr/bin/chromium", args: ["--no-sandbox"] } : {}) });
 }, 30_000);
 
 afterAll(async () => { await browser?.close(); });

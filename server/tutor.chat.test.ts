@@ -157,6 +157,19 @@ describe("tutor.chat", () => {
     expect(lookup.params).toEqual(["class1-water", 42, "in_review", "rejected"]);
   });
 
+  it.each(["qc-opa", "qc-ord"])("rejects non-preview %s answer context before provider or quota work", async examType => {
+    mocks.resolveAccessForRequest.mockResolvedValue(false);
+    const preview = Array.from({ length: 30 }, (_, i) => ({ questionNum: i + 1, module: `Module ${i % 3}`, isCalc: "no" }));
+    const select = vi.fn(() => ({ from: () => ({ where: () => ({ orderBy: async () => preview }) }) }));
+    mocks.getDb.mockResolvedValue({ select });
+    await expect(appRouter.createCaller(createPaidContext()).tutor.chat({
+      examType, questionNum: 30, messages: [{ role: "user", content: "Explain this answer." }], patternMode: false, recentPerformance: [],
+    })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(select).toHaveBeenCalledOnce();
+    expect(mocks.invokeLLM).not.toHaveBeenCalled();
+    expect(mocks.enforceAiTutorDailyQuota).not.toHaveBeenCalled();
+  });
+
   it("passes canonical wastewater identity and teaching guidance through the shared endpoint", async () => {
     await appRouter.createCaller(createPaidContext()).tutor.chat({
       examType: "class1-wastewater",

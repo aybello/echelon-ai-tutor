@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "./courseRegistry";
+import { quebecBank } from "./quebecBanks";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "./products";
 import { availablePricingSelection, buildPricingHref, courseCatalogueHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination, signInHref } from "./funnelNavigation";
 
@@ -8,7 +9,8 @@ const live = new Set(ALL_PRODUCTS.map(product => product.key));
 // The individual pricing funnel covers the CAD catalogue (including the US
 // CAD products). USD-native US state banks are not offered through this funnel
 // and are exercised by their own pricing tests, so they are excluded here.
-const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad");
+// Quebec uses its French direct-purchase landing, not provincial pricing.
+const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !quebecBank(product.key));
 
 describe("canonical individual funnel context", () => {
   it.each(CAD_FUNNEL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {

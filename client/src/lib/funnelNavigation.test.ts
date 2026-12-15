@@ -1,5 +1,6 @@
 import * as React from "react";
 import { createElement } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,7 +13,7 @@ vi.mock("wouter", () => ({
   useLocation: () => [state.path, vi.fn()],
 }));
 vi.mock("@/lib/trpc", () => ({
-  trpc: new Proxy({}, { get: (_target, namespace) => new Proxy({}, { get: (_target, procedure) => ({
+  trpc: new Proxy({}, { get: (_target, namespace) => namespace === "useUtils" ? () => ({client:{}}) : new Proxy({}, { get: (_target, procedure) => ({
     useQuery: () => namespace === "stripe" && procedure === "getCommercialAvailability"
       ? { data: state.ready ? { products: state.products } : undefined, isLoading: !state.ready, isError: false }
       : { data: undefined, isLoading: false },
@@ -41,7 +42,7 @@ beforeEach(() => {
   vi.stubGlobal("window", { location: { pathname: "/pricing", search: "", origin: "https://echelon.example.test" } });
 });
 afterEach(() => vi.unstubAllGlobals());
-const render = (component: React.ComponentType<any>, props = {}) => renderToStaticMarkup(createElement(component, props));
+const render = (component: React.ComponentType<any>, props = {}) => renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(component, props)));
 
 function selectedPricingArea() {
   return render(Pricing).split('<select id="individual-course-picker"')[1].split('<div style="display:none"')[0];
@@ -57,9 +58,9 @@ describe("rendered funnel navigation", () => {
     expect(html).toContain(`href="/pricing?product=${product}&amp;province=${province}"`);
   });
 
-  // USD-native US state banks are not offered through the CAD pricing funnel
-  // (and have no PRODUCT_STUDY_PATHS entry); they are covered by their own tests.
-  it.each(ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad"))("renders the canonical preview and CAD price for $key", product => {
+  // Quebec uses its French landing and exact direct purchase control, not the
+  // Ontario/Western pricing selector. Native USD offers have their own tests.
+  it.each(ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !product.key.startsWith("qc-")))("renders the canonical preview and CAD price for $key", product => {
     // Each product is exercised in its own jurisdiction context. US courses are
     // reached through country=US, never through a province code, and they are
     // still priced in CAD like every other course.
@@ -80,6 +81,13 @@ describe("rendered funnel navigation", () => {
     expect(html).toContain(`CA$${product.priceCAD / 100}`);
     expect(html.includes("One-time payment · 12 months access")).toBe(true);
     expect(render(Pricing).includes("12 months of access from successful payment")).toBe(true);
+  });
+
+  it.each(["qc-opa", "qc-ord"])("does not misrepresent %s as an Ontario pricing selection", key => {
+    state.search = `product=${key}&province=ON`;
+    (window.location as any).search = `?${state.search}`;
+    expect(selectedPricingArea()).not.toContain(`<option value="${key}"`);
+    expect(selectedPricingArea()).toContain('<option value="" selected="">');
   });
 
   it("offers the dedicated US courses only under an explicit US context", () => {

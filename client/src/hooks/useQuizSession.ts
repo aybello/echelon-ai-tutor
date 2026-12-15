@@ -26,6 +26,7 @@ import { setTrialUnlocked } from "@/components/QuizGate";
 import { useAttemptLogger, type QuizMode } from "@/components/QuizModeBar";
 import { DEFAULT_QUIZ_SETTINGS, type QuizSettings } from "@/components/QuizSettingsDrawer";
 import type { DBQuestion } from "@/hooks/useQuestionBank";
+import type { QcStudyScope } from "@/hooks/useQcAccess";
 import { PracticeQueue } from "@/lib/practiceQueue";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { useAssessmentActivity, type ActivityObservation } from "@/hooks/useAssessmentActivity";
@@ -76,11 +77,16 @@ interface ForwardNavigationSnapshot {
   tutorOpen: boolean;
 }
 
+export type QcPracticeScope = QcStudyScope & { onLocked?: () => void; onUnlocked?: () => void; fixedPreview?: boolean };
+
 export interface UseQuizSessionConfig {
   /** The bank key used for tRPC queries, e.g. "class1-water", "wpi-class1-water", "oit" */
   examType: string;
   /** All questions loaded from useQuestionBank */
   allQuestions: DBQuestion[];
+  /** Provided only by the keyed Quebec route, after a settled access decision. */
+  qcScope?: QcPracticeScope;
+  qcPaused?: boolean;
   /** Deliberately free courses use the standard workspace without a trial gate. */
   freeCourse?: boolean;
   /** Let this course expose the AI Tutor during its free preview. Defaults to
@@ -270,12 +276,15 @@ export function getAdaptiveNext(
 export function useQuizSession({
   examType,
   allQuestions,
+  qcScope,
+  qcPaused = false,
   freeCourse = false,
   freeTutorPreview = true,
 }: UseQuizSessionConfig): UseQuizSessionReturn {
   // ── URL params ─────────────────────────────────────────────────────────────
   const searchString = useSearch();
-  const _urlParams = new URLSearchParams(searchString);
+  const _urlParams = new URLSearchParams(qcScope?.fixedPreview ? "" : searchString);
+  const canAct = useCallback(() => !qcScope || (!qcPaused && qcScope.isCurrent()), [qcScope, qcPaused]);
   const [, navigateTo] = useLocation();
   // Old links to the in-page Quick 10 now open the Quick 10 screen, which chooses the questions on the server.
   const legacyQuick10Target = legacyQuick10Redirect(_urlParams.get("mode"), examType, searchString);
@@ -334,7 +343,7 @@ export function useQuizSession({
   // ── Trial / gate state ─────────────────────────────────────────────────────
   // Paid access must be confirmed by the server. Browser flags are not an
   // entitlement source because they can outlive a refunded or expired pass.
-  const [trialUnlocked, setTrialUnlockedState] = useState(freeCourse);
+  const [trialUnlocked, setTrialUnlockedState] = useState(qcScope ? !!qcScope.owner : freeCourse);
   const [trialDone, setTrialDone] = useState(false);
 
   // ── Server-side access check — lifts gate for paid users on any device ─────
@@ -348,12 +357,14 @@ export function useQuizSession({
         ?? undefined;
     } catch { return undefined; }
   });
-  const [storedAccessTokenForAccess] = useState<string | undefined>(() => {
+  const [initialAccessToken] = useState<string | undefined>(() => {
     try { return localStorage.getItem("echelon_access_token") ?? undefined; } catch { return undefined; }
   });
+  const storedAccessTokenForAccess = qcScope ? qcScope.accessToken : initialAccessToken;
   const { data: accessData } = trpc.stripe.checkAccess.useQuery(
     { examType, email: storedEmailForAccess, accessToken: storedAccessTokenForAccess },
     {
+      ...(qcScope && { enabled: false }),
       staleTime: 5 * 60 * 1000,
       retry: false,
       refetchOnWindowFocus: false,
@@ -362,14 +373,14 @@ export function useQuizSession({
   // Mirror the authoritative server decision so an expired/refunded pass is
   // relocked even when this browser still contains an older unlock flag.
   useEffect(() => {
-    if (accessData) {
+    if (!qcScope && accessData) {
       const unlocked = freeCourse || accessData.hasAccess === true;
       setTrialUnlockedState(unlocked);
       if (unlocked) {
         setTrialUnlocked();
       }
     }
-  }, [accessData, freeCourse]);
+  }, [accessData, freeCourse, qcScope]);
 
   // ── Quiz mode & settings ───────────────────────────────────────────────────
   const [quizMode, setQuizMode] = useState<QuizMode>(initialMode);
@@ -378,7 +389,7 @@ export function useQuizSession({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [activityTracking, setActivityTracking] = useState<AssessmentActivityCapability | null>(null);
   const actorKey = useStablePracticeActorKey(examType);
-  const { observeFor: enqueueObservation, retry: retryActivity } = useAssessmentActivity(activityTracking, actorKey);
+  const { observeFor: enqueueObservation, retry: retryActivity } = useAssessmentActivity(qcPaused ? null : activityTracking, actorKey);
   // Exact-capability writes use the shared same-actor durable worker, including
   // late canonical acknowledgments and terminal Back/Next review.
   type ObservedPage = { cap: AssessmentActivityCapability; ids: Set<number>; answers: Map<number, boolean | null>; left: boolean; closing: boolean; terminal: boolean; observed: boolean };
@@ -396,6 +407,7 @@ export function useQuizSession({
     }
   }, []);
   const settleObservedPages = useCallback(() => {
+    if (!canAct()) return;
     for (const page of observedPages.current.values()) {
       if (!page.observed || page.terminal || [...page.answers.values()].some(answer => answer === null)) continue;
       const complete = page.ids.size > 0 && [...page.ids].every(id => page.answers.get(id) === true);
@@ -403,17 +415,17 @@ export function useQuizSession({
       page.terminal = true;
       enqueueObservation(page.cap, { action: complete ? "completed" : "abandoned" });
     }
-  }, [enqueueObservation]);
+  }, [enqueueObservation, canAct]);
   const previousActor = useRef(actorKey);
   useEffect(() => {
-    if (previousActor.current === actorKey) return;
+    if (qcScope || previousActor.current === actorKey) return; // QC resets at its keyed credential/decision boundary.
     previousActor.current = actorKey;
     setHistory([]);
     setUsedIds(new Set());
     clearForwardNavigation();
     observedPages.current.clear();
     setActivityTracking(null);
-  }, [actorKey, clearForwardNavigation]);
+  }, [actorKey, clearForwardNavigation, qcScope]);
   const questionTracking = (current as (DBQuestion & { activityTracking?: AssessmentActivityCapability }) | null)?.activityTracking;
   const ownsActivityItem = Boolean(questionTracking?.tracking);
   useEffect(() => { setActivityTracking(questionTracking?.tracking ? questionTracking : null); }, [questionTracking]);
@@ -434,7 +446,7 @@ export function useQuizSession({
   }, [allQuestions, freeCourse, questionTracking, registerQuestions, settleObservedPages]);
   const presentationRef = useRef("");
   useEffect(() => {
-    if (!current || !ownsActivityItem) return;
+    if (!canAct() || !current || !ownsActivityItem) return;
     const page = observedPages.current.get(questionTracking!.capability);
     if (page) page.observed = true;
     if (!startedCapabilities.current.has(questionTracking!.capability)) {
@@ -445,16 +457,16 @@ export function useQuizSession({
     if (presentationRef.current === key) return;
     presentationRef.current = key;
     observe({ action: "item_presented", itemId: String(current.id) });
-  }, [activityTracking, current, ownsActivityItem, observe]);
+  }, [activityTracking, current, ownsActivityItem, observe, canAct]);
   // An explanation is displayed automatically, not proof it was read or requested.
   const explanationRef = useRef("");
   useEffect(() => {
-    if (!current || !confirmed || !ownsActivityItem || !current.explanation) return;
+    if (!canAct() || !current || !confirmed || !ownsActivityItem || !current.explanation) return;
     const key = `${questionTracking?.sessionId}:${current.id}`;
     if (explanationRef.current === key) return;
     explanationRef.current = key;
     observe({ action: "explanation_opened", itemId: String(current.id) });
-  }, [activityTracking, confirmed, current, ownsActivityItem, observe]);
+  }, [activityTracking, confirmed, current, ownsActivityItem, observe, canAct]);
   const setShowStepsObserved: React.Dispatch<React.SetStateAction<boolean>> = useCallback(value => {
     const next = typeof value === "function" ? value(showSteps) : value;
     if (next && !showSteps && confirmed && current?.steps?.length && ownsActivityItem) {
@@ -494,7 +506,7 @@ export function useQuizSession({
   const { data: missedData, refetch: refetchMissed } =
     trpc.quiz.getMissedQuestions.useQuery(
       { examType, limit: 50 },
-      { refetchOnWindowFocus: false },
+      { ...(qcPaused && { enabled: false }), refetchOnWindowFocus: false },
     );
   const missedCount = missedData?.total ?? 0;
 
@@ -531,7 +543,7 @@ export function useQuizSession({
   useLearningActivitySession({
     courseKey: examType,
     activityType: "quiz",
-    enabled: initialized && current !== null && !tutorOpen && !trialDone,
+    enabled: !qcPaused && initialized && current !== null && !tutorOpen && !trialDone,
     topic: selectedTopic ?? selectedModule ?? current?.topic ?? current?.module ?? null,
     unitsCompleted: history.length,
     score: correctCount,
@@ -596,8 +608,9 @@ export function useQuizSession({
     [confirmed],
   );
 
+  const tutorHasAccess = qcScope ? trialUnlocked : accessData?.hasAccess === true;
   const setTutorOpen = useCallback((v: boolean) => {
-    if (v && !freeTutorPreview && accessData?.hasAccess !== true) {
+    if (v && !freeTutorPreview && !tutorHasAccess) {
       toast("AI Tutor is included with an active course pass", {
         description: "Unlock this course with a paid pass to ask the tutor questions.",
       });
@@ -607,7 +620,7 @@ export function useQuizSession({
       analyticsMutation.mutate({ event: "ai_tutor_opened", examType, visitorId: getAnonymousAnalyticsId() });
     }
     setTutorOpenState(v);
-  }, [accessData?.hasAccess, analyticsMutation, examType, freeTutorPreview, tutorOpen]);
+  }, [tutorHasAccess, analyticsMutation, examType, freeTutorPreview, tutorOpen]);
 
   const utils = trpc.useUtils();
   const [revision, setRevision] = useState(0);
@@ -615,9 +628,12 @@ export function useQuizSession({
   const [questionError, setQuestionError] = useState("");
   const [availableQuestionCount, setAvailableQuestionCount] = useState(allQuestions.length);
   const visited = useRef(new Set<number>());
+  // An unfilled QC replacement inherits only evidence of a drain for the
+  // same configuration, never the retired queue or its rows.
+  const drainedQcGeneration = useRef<number | null>(null);
   const fetchRef = useRef(utils.client.quiz.getRandomQuestions.query);
   fetchRef.current = utils.client.quiz.getRandomQuestions.query;
-  const practiceQueueScope = useMemo(() => JSON.stringify({
+  const queueConfig = useMemo(() => JSON.stringify({
     examType,
     selectedModule,
     selectedTopic,
@@ -625,35 +641,35 @@ export function useQuizSession({
     difficulty: quizSettings.difficulty,
     quizMode,
     revision,
-    actorKey,
+    actorKey: qcScope ? undefined : actorKey,
     timed: quizSettings.timedMode,
-    accessToken: storedAccessTokenForAccess ?? null,
-  }), [examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revision, actorKey, storedAccessTokenForAccess]);
+    accessToken: qcScope ? undefined : storedAccessTokenForAccess ?? null,
+  }), [examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revision, actorKey, storedAccessTokenForAccess, qcScope]);
+  const practiceQueueScope = qcScope ? JSON.stringify([queueConfig, qcScope.key, qcPaused, actorKey]) : queueConfig;
   const logAttemptFn = useAttemptLogger(examType, quizMode, practiceQueueScope);
   const observeAcknowledgedFinish = useCallback(() => {
+    if (!canAct()) return;
     for (const page of observedPages.current.values()) page.closing = true;
     settleObservedPages();
-  }, [settleObservedPages]);
+  }, [settleObservedPages, canAct]);
   const saveCanonicalAnswer = useCallback((question: DBQuestion, save: Promise<boolean>) => {
     const cap = (question as DBQuestion & { activityTracking?: AssessmentActivityCapability }).activityTracking;
     const page = cap?.tracking ? observedPages.current.get(cap.capability) : undefined;
     if (!page || page.terminal) return;
     page.answers.set(question.id, null);
-    void save.then(saved => {
-      if (observedPages.current.get(page.cap.capability) !== page) return;
+    const settle = (saved: boolean) => {
+      if (!canAct() || observedPages.current.get(page.cap.capability) !== page) return;
       page.answers.set(question.id, saved === true);
       settleObservedPages();
-    }, () => {
-      if (observedPages.current.get(page.cap.capability) !== page) return;
-      page.answers.set(question.id, false);
-      settleObservedPages();
-    });
-  }, [settleObservedPages]);
+    };
+    void save.then(settle, () => settle(false));
+  }, [settleObservedPages, canAct]);
   const practiceQueueGenerationRef = useRef(0);
   const practiceQueueGeneration = useMemo(() => {
     practiceQueueGenerationRef.current += 1;
     return practiceQueueGenerationRef.current;
-  }, [practiceQueueScope]);
+  }, [queueConfig]);
+  const seen = useMemo(() => ["standard", "quick10"].includes(quizMode) ? visited.current : new Set<number>(), [practiceQueueGeneration, quizMode, freeCourse]);
   const activePracticeQueueGeneration = useRef(practiceQueueGeneration);
   activePracticeQueueGeneration.current = practiceQueueGeneration;
   const [initialMissedTotal, setInitialMissedTotal] = useState<{ generation: number; total: number } | null>(null);
@@ -662,12 +678,25 @@ export function useQuizSession({
   const sessionSize = quizMode === "missed" && trialUnlocked && !freeCourse
     ? (initialMissedTotal?.generation === practiceQueueGeneration ? initialMissedTotal.total : 0)
     : configuredSessionSize;
-  const queue = useMemo(() => freeCourse ? null : new PracticeQueue<DBQuestion>(async excludeIds => {
+  const queue = useMemo(() => freeCourse || qcPaused ? null : new PracticeQueue<DBQuestion>(async excludeIds => {
+    if (qcScope && !qcScope.isCurrent()) throw new Error("L’accès au cours a changé.");
     const page = await withPracticeQuestionTimeout(fetchRef.current({ bankKey: examType, module: selectedModule ?? undefined, topic: selectedTopic ?? undefined, calcOnly,
       difficulty: quizSettings.difficulty, reviewMode: quizMode === "quick10" ? "standard" : quizMode,
       excludeIds, limit: Math.min(configuredSessionSize, 50), activityTimed: quizSettings.timedMode, accessToken: storedAccessTokenForAccess }));
-    if (!shouldApplyPracticePageResult(practiceQueueGeneration, activePracticeQueueGeneration.current)) {
-      return page;
+    const active = shouldApplyPracticePageResult(practiceQueueGeneration, activePracticeQueueGeneration.current);
+    if (qcScope && (!active || !qcScope.isCurrent())) {
+      throw new Error("L’accès au cours a changé.");
+    }
+    if (!active) return page;
+    if (qcScope && !qcScope.owner && page.locked !== true) {
+      // Only an owner-backed forced preview can switch. Discard even the
+      // confirming page: the new paid queue must make its own filtered read.
+      if (qcScope.fixedPreview && page.locked === false) qcScope.onUnlocked?.();
+      throw new Error("L’accès au cours a changé.");
+    }
+    if (qcScope?.owner && page.locked !== false) {
+      qcScope.onLocked?.();
+      throw new Error("L’accès au cours a changé.");
     }
     if (quizMode === "missed") {
       setInitialMissedTotal(previous => previous?.generation === practiceQueueGeneration
@@ -677,10 +706,13 @@ export function useQuizSession({
     if ("topicUnavailable" in page && page.topicUnavailable === true) {
       setSelectedTopic(null);
     }
-    if (page.locked === false) {
+    if (qcScope) {
+      setTrialUnlockedState(!!qcScope.owner && page.locked === false);
+    } else if (page.locked === false) {
       setTrialUnlockedState(true);
       setTrialUnlocked();
-    } else if (shouldClearLockedPreviewFilters({
+    }
+    if (shouldClearLockedPreviewFilters({
       pageLocked: page.locked === true,
       pageQuestionCount: page.questions.length,
       selectedModule,
@@ -690,9 +722,8 @@ export function useQuizSession({
       setCalcOnly(false);
     }
     return page;
-  },
-    ["standard", "quick10"].includes(quizMode) ? visited.current : new Set<number>()),
-    [freeCourse, examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions]);
+  }, seen),
+    [freeCourse, examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, seen]);
   const activeQueue = useRef(queue);
   activeQueue.current = queue;
   const retireActivity = useCallback(() => {
@@ -702,13 +733,14 @@ export function useQuizSession({
   useEffect(() => cancelTimedAdvance, [queue, cancelTimedAdvance]);
   const fetching = useRef<PracticeQueue<DBQuestion> | null>(null);
   const requestNext = useCallback(async () => {
-    if (!queue || fetching.current === queue) return;
+    if (!queue || fetching.current === queue || (qcScope && !qcScope.isCurrent())) return;
     fetching.current = queue;
     setQuestionStatus("loading");
     setQuestionError("");
     try {
-      const next = await queue.take(pool => getAdaptiveNext(history, pool, trialUnlocked));
-      if (!shouldApplyPracticeQueueResult(queue, activeQueue.current)) return;
+      const next = await queue.take(pool => qcScope && (!qcScope.isCurrent() || queue !== activeQueue.current) ? null : getAdaptiveNext(history, pool, trialUnlocked));
+      if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
+      if (qcScope) drainedQcGeneration.current = null; // This live queue now has its own result.
       setAvailableQuestionCount(queue.total);
       setCurrent(next);
       clearUI();
@@ -716,26 +748,39 @@ export function useQuizSession({
       setQuestionStatus(next ? undefined : "empty");
       if (!next && history.length) { observeAcknowledgedFinish(); trackQuizCompleted(history, "pool_exhausted"); }
     } catch (error) {
-      if (!shouldApplyPracticeQueueResult(queue, activeQueue.current)) return;
+      if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
       setQuestionError(error instanceof Error ? error.message : "Questions could not be loaded.");
       setQuestionStatus("error");
     } finally { if (fetching.current === queue) fetching.current = null; }
-  }, [queue, history, trialUnlocked, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish]);
+  }, [queue, history, trialUnlocked, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope]);
   const requestNextRef = useRef(requestNext);
   requestNextRef.current = requestNext;
+  const lastSetup = useRef<number | null>(null);
+  const view = useRef({ hasQuestion: !!current, questionStatus });
+  view.current = { hasQuestion: !!current, questionStatus };
   useEffect(() => {
     if (!queue) return;
-    setActivityTracking(null);
-    setCurrent(null);
-    clearForwardNavigation();
+    const resume = !!qcScope && lastSetup.current === practiceQueueGeneration;
+    lastSetup.current = practiceQueueGeneration;
     activeQueue.current = queue;
     setInitialized(true);
-    void requestNextRef.current();
+    if (!resume) {
+      setActivityTracking(null);
+      setCurrent(null);
+      clearForwardNavigation();
+      void requestNextRef.current();
+    } else if (view.current.questionStatus === "loading") {
+      if (view.current.hasQuestion) setQuestionStatus(undefined);
+      else void requestNextRef.current();
+    }
     return () => {
+      // Snapshot the actual queue (including any completed background fill).
+      // Another recheck of an untouched replacement must not erase this fact.
+      if (qcScope && queue.exhausted && queue.size === 0) drainedQcGeneration.current = practiceQueueGeneration;
       observeAcknowledgedFinish();
       if (activeQueue.current === queue) activeQueue.current = null;
     };
-  }, [queue, clearForwardNavigation, observeAcknowledgedFinish]);
+  }, [queue, clearForwardNavigation, observeAcknowledgedFinish, qcScope, practiceQueueGeneration]);
 
   // ── Initialize (call once when allQuestions loads) ──────────────────────────
   const initialize = useCallback(() => {
@@ -750,10 +795,10 @@ export function useQuizSession({
   }, [initialized, allQuestions]);
 
   useEffect(() => {
-    if (!initialized || !current || analyticsStartedRef.current) return;
+    if (!canAct() || !initialized || !current || analyticsStartedRef.current) return;
     analyticsStartedRef.current = true;
     analyticsMutation.mutate({ event: "quiz_started", examType, quizMode, visitorId: getAnonymousAnalyticsId() });
-  }, [analyticsMutation, current, examType, initialized, quizMode]);
+  }, [analyticsMutation, current, examType, initialized, quizMode, canAct]);
 
   // ── Confirm answer (step 1: lock answer, show explanation) ─────────────────
   const handleConfirm = useCallback(() => {
@@ -784,7 +829,7 @@ export function useQuizSession({
     }));
 
     // Refetch missed questions if wrong
-    if (!isCorrect) setTimeout(() => refetchMissed(), 500);
+    if (!isCorrect) setTimeout(() => { if (!qcScope || qcScope.isCurrent()) void refetchMissed(); }, 500);
 
     // Toast warning at 2 questions before paywall
     if (
@@ -792,7 +837,11 @@ export function useQuizSession({
       !trialUnlocked &&
       updatedHistory.length === sessionSize - 2
     ) {
-      toast("2 free questions left", { description: "Subscribe to keep going after this." });
+      if (qcScope) {
+        toast("Il reste 2 questions gratuites", { description: "Un paiement unique donne accès à ce cours pendant 12 mois." });
+      } else {
+        toast("2 free questions left", { description: "Subscribe to keep going after this." });
+      }
     }
 
     // Check if paywall should trigger (only in standard/missed mode, not quick10)
@@ -821,6 +870,7 @@ export function useQuizSession({
     ownsActivityItem,
     observe,
     practiceQueueScope,
+    qcScope,
     saveCanonicalAnswer,
   ]);
 
@@ -932,7 +982,8 @@ export function useQuizSession({
     setTrialDone(false);
     clearUI();
     if (queue) {
-      if (queue.exhausted && queue.size === 0) visited.current.clear();
+      if ((queue.exhausted && queue.size === 0) ||
+          (qcScope && drainedQcGeneration.current === practiceQueueGeneration)) visited.current.clear();
       setRevision(v => v + 1);
       return;
     }
@@ -947,7 +998,7 @@ export function useQuizSession({
     }
     setRevision(v => v + 1);
     setCurrent(pickRandom(newPool.length > 0 ? newPool : allQuestions));
-  }, [allQuestions, selectedModule, calcOnly, quizSettings.difficulty, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity]);
+  }, [allQuestions, selectedModule, calcOnly, quizSettings.difficulty, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity, qcScope, practiceQueueGeneration]);
 
   // ── Mode change ────────────────────────────────────────────────────────────
   const handleModeChange = useCallback(
@@ -1111,12 +1162,13 @@ export function useQuizSession({
     cancelTimedAdvance();
     timedAdvanceRef.current = setTimeout(() => {
       timedAdvanceRef.current = null;
-      handleNextRef.current();
+      if (canAct()) handleNextRef.current();
     }, 800);
-  }, [confirmed, current, logAttemptFn, cancelTimedAdvance, ownsActivityItem, observe, examType, saveCanonicalAnswer]);
+  }, [confirmed, current, logAttemptFn, cancelTimedAdvance, ownsActivityItem, observe, examType, saveCanonicalAnswer, canAct]);
 
   // ── Gate unlocked handler ──────────────────────────────────────────────────
   const handleGateUnlocked = useCallback(() => {
+    if (qcScope) return; // The route will mount a new session on verified approval.
     if (ownsActivityItem) observe({ action: "resumed" });
     setTrialUnlocked();
     setTrialUnlockedState(true);
@@ -1127,7 +1179,12 @@ export function useQuizSession({
     // Resume with next question from pool
     const next = getAdaptiveNext(history, pool, true);
     if (next) setCurrent(next);
-  }, [history, pool, clearUI, queue, clearForwardNavigation]);
+  }, [history, pool, clearUI, queue, clearForwardNavigation, qcScope, ownsActivityItem, observe]);
+
+  // A handler retained by a timer or child belongs to the grant that issued it.
+  function guard<A extends unknown[]>(action: (...args: A) => void) {
+    return qcScope ? (...args: A) => { if (canAct()) action(...args); } : action;
+  }
 
   return {
     // State
@@ -1147,7 +1204,7 @@ export function useQuizSession({
     trialDone,
     trialUnlocked,
     missedCount,
-    questionStatus, questionError, retryQuestions: () => { void retryActivity(); void requestNext(); },
+    questionStatus, questionError, retryQuestions: guard(() => { void retryActivity(); void requestNext(); }),
     availableQuestionCount: freeCourse ? allQuestions.length : availableQuestionCount,
 
     // Derived
@@ -1156,21 +1213,21 @@ export function useQuizSession({
     sessionSize,
 
     // Actions
-    handleConfirm,
-    handleNext,
-    goBack,
-    resetSession,
-    handleModeChange,
-    handleCalcOnlyToggle,
-    handleModuleChange,
-    handleTimeUp,
-    handleSettingsApply,
+    handleConfirm: guard(handleConfirm),
+    handleNext: guard(handleNext),
+    goBack: guard(goBack),
+    resetSession: guard(resetSession),
+    handleModeChange: guard(handleModeChange),
+    handleCalcOnlyToggle: guard(handleCalcOnlyToggle),
+    handleModuleChange: guard(handleModuleChange),
+    handleTimeUp: guard(handleTimeUp),
+    handleSettingsApply: guard(handleSettingsApply),
     handleGateUnlocked,
-    setSelected,
-    setConfidence,
-    setShowSteps: setShowStepsObserved,
-    setTutorOpen,
-    setSettingsOpen,
+    setSelected: guard(setSelected),
+    setConfidence: guard(setConfidence),
+    setShowSteps: guard(setShowStepsObserved),
+    setTutorOpen: guard(setTutorOpen),
+    setSettingsOpen: guard(setSettingsOpen),
 
     // Initialization
     initialized,

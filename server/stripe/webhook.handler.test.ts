@@ -916,6 +916,38 @@ describe("checkout profile updates", () => {
 });
 
 describe("Individual Exam Pass fulfillment", () => {
+  it.each(["qc-opa", "qc-ord"].flatMap(key => [
+    { key, currency: "cad", subtotal: 9900, total: 9900, accepted: true },
+    { key, currency: "cad", subtotal: 9900, total: 7900, accepted: true },
+    { key, currency: "usd", subtotal: 9900, total: 9900, accepted: false },
+    { key, currency: "cad", subtotal: 4900, total: 4900, accepted: false },
+  ]))("validates Quebec $key $currency $subtotal/$total before entitlement writes", async ({ key, currency, subtotal, total, accepted }) => {
+    const Stripe = (await import("stripe")).default;
+    const event = { id: "evt_qc", type: "checkout.session.completed", data: { object: {
+      id: "cs_qc", mode: "payment", payment_status: "paid", currency,
+      amount_subtotal: subtotal, amount_total: total, payment_intent: "pi_qc",
+      metadata: { product_key: key, entitlement_type: INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
+        individual_access_policy: INDIVIDUAL_EXAM_PASS_POLICY_VERSION },
+      customer_details: { email: "buyer@echelon.test", phone: null, name: null },
+    } } };
+    const payload = JSON.stringify(event);
+    const signature = Stripe.webhooks.generateTestHeaderString({ payload, secret: process.env.STRIPE_WEBHOOK_SECRET! });
+    mockConstructEvent.mockImplementation((body, sig, secret) => Stripe.webhooks.constructEvent(body, sig, secret));
+    mockRetrieveCheckout.mockResolvedValue(event.data.object);
+    mockGetDb.mockResolvedValue(dbWithNoOrganization());
+    const req = makeRequest(); req.body = Buffer.from(payload); req.headers["stripe-signature"] = signature;
+    const response = makeResponse(); await captureWebhookHandler()(req, response);
+    if (accepted) {
+      expect(mockRecordPurchase).toHaveBeenCalledOnce();
+      expect(mockRecordPurchase).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ productKey: key, amountCAD: total, paymentCurrency: "cad" }));
+      expect(response.statusCode).toBe(200);
+    } else {
+      expect(mockRecordPurchase).not.toHaveBeenCalled();
+      expect(mockRetrievePaymentIntent).not.toHaveBeenCalled();
+      expect(response.statusCode).toBe(503);
+    }
+  });
+
   it.each([
     { label: "valid native USD", currency: "usd", subtotal: 12900, total: 12900, accepted: true },
     { label: "valid Stripe discount", currency: "usd", subtotal: 12900, total: 9900, accepted: true },

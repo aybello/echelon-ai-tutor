@@ -42,7 +42,8 @@ import { AI_TUTOR_CONCISE_RETRY_INSTRUCTION, AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT
 import { resolveUSStudyContext } from "./usStudyContextServer";
 import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
-import { learnerQuestionColumns, parseLearnerQuestions, quizRouter } from "./routers/quizRouter";
+import { learnerQuestionColumns, parseLearnerQuestions, quebecPreviewRows, quizRouter } from "./routers/quizRouter";
+import { practiceIdentity } from "./practiceQuestionReceipt";
 import { dashboardRouter } from "./routers/dashboardRouter";
 import { quick10Router } from "./routers/quick10Router";
 import { magicLinkRouter } from "./routers/magicLinkRouter";
@@ -413,7 +414,7 @@ export const appRouter = router({
             total: input.total,
             weakTopics: input.weakTopics,
             courseUrl,
-            offerUrl: `${site}/pricing?course=${encodeURIComponent(input.productKey)}`,
+            offerUrl: course?.examFamily === "qc-state" ? `${site}/quebec#qc-certificats` : `${site}/pricing?course=${encodeURIComponent(input.productKey)}`,
             priceLabel: offer.priceLabel ?? "available on the pricing page",
             stage: input.stage,
           });
@@ -436,7 +437,9 @@ export const appRouter = router({
       .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional() }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey);
-        const identity = await resolveLearningIdentity(ctx);
+        const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
+        const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+        const identity = await resolveLearningIdentity(mockContext);
         let targets: Record<string, number> = {};
         let preview = false;
         let blueprintVersion = 1;
@@ -451,6 +454,9 @@ export const appRouter = router({
           preview = !hasAccess;
           if (preview && !["oit", "oit-ww"].includes(spec.courseKey)) {
             throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to start this mock exam." });
+          }
+          if (qcCourse && !identity.userId && !identity.studentEmail) {
+            throw new TRPCError({ code: "FORBIDDEN", message: "Please verify your course access before starting this mock exam." });
           }
           if (preview) {
             pool = (await caller.getQuestions({ bankKey: spec.bankKey, previewSurface: "mock", accessToken: input.accessToken })).questions;
@@ -530,7 +536,7 @@ export const appRouter = router({
         const deliveredQuestions = selected.map(activeMockQuestion);
         // Supplemental observations use only the exact display-safe delivery.
         // No answer keys, worked steps, tips, or scoring classification are disclosed.
-        const activityTracking = await issueAssessmentActivity(ctx, {
+        const activityTracking = await issueAssessmentActivity(mockContext, {
           courseKey: spec.courseKey, mode: "mock", timed: true,
           sourceSessionId: issued.manifest.sessionId,
           items: deliveredQuestions.map(question => ({
@@ -598,6 +604,7 @@ export const appRouter = router({
         sessionId: z.string().min(1).max(64),
         examType: z.string().min(1).max(64),
         bankKey: z.string().min(1).max(64),
+        accessToken: z.string().optional(),
         timeTakenSeconds: z.number().int().nonnegative().optional(),
         stream: z.enum(["water", "wastewater"]).optional(),
         calcOnly: z.boolean().optional(),
@@ -610,9 +617,12 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
-        const identity = await resolveLearningIdentity(ctx);
+        const qcCourse = resolveCourseKey(input.bankKey)?.examFamily === "qc-state";
+        const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+        const identity = await resolveLearningIdentity(mockContext);
         const manifest = verifyMockSession(input.sessionToken, mockOwner(identity));
-        validateMockSubmission(manifest, input);
+        const scoring = validateMockSubmission(manifest, input);
+        const storageBankKey = qcCourse ? manifest.bankKey : manifest.courseKey;
         const hasVerifiedIdentity = Boolean(identity.userId || identity.studentEmail) && !manifest.preview;
         // Read a previously committed result before deadline/content checks, so
         // a lost response can always be retried without duplicating attempts.
@@ -622,7 +632,7 @@ export const appRouter = router({
           if (!existing) return null;
           const owned = (identity.userId && existing.userId === identity.userId)
             || (identity.studentEmail && existing.studentEmail?.toLowerCase() === identity.studentEmail.toLowerCase());
-          if (!owned || existing.examType !== manifest.examType || existing.bankKey !== manifest.courseKey) {
+          if (!owned || existing.examType !== manifest.examType || existing.bankKey !== storageBankKey) {
             throw new TRPCError({ code: "CONFLICT", message: "This exam session is already in use." });
           }
           return existing;
@@ -720,13 +730,13 @@ export const appRouter = router({
             correct: isCorrect ? "yes" as const : "no" as const,
             flexLicenceId: attribution.flexLicenceId,
             difficulty: q?.difficulty ?? null, quizMode: "mock", sessionId: input.sessionId,
-            selectedIndex: answer.selectedIndex, bankKey: input.bankKey, courseKey: input.bankKey,
+            selectedIndex: answer.selectedIndex, bankKey: storageBankKey, courseKey: manifest.courseKey,
             orgId: attribution.orgId, organizationMemberId: attribution.organizationMemberId,
           };
         });
         const total = scoredAnswers.length;
         const pct = Math.round((correct / total) * 100);
-        const passed = !manifest.preview && correct / total >= 0.7;
+        const passed = scoring.passes(correct, scoredIds.size);
         if (hasVerifiedIdentity) {
           try {
             await db.transaction(async tx => {
@@ -737,7 +747,7 @@ export const appRouter = router({
                 examType: input.examType, stream: /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
                 passed: passed ? "yes" : "no", timeTakenSeconds: Math.floor((Math.min(Date.now(), manifest.deadline) - manifest.startedAt) / 1000),
                 moduleBreakdown: JSON.stringify(moduleBreakdown), calcOnly: input.calcOnly ? "yes" : "no",
-                bankKey: input.bankKey, courseKey: input.bankKey,
+                bankKey: storageBankKey, courseKey: manifest.courseKey,
                 orgId: attribution.orgId, organizationMemberId: attribution.organizationMemberId,
               });
               await tx.insert(questionAttempts).values(attempts);
@@ -1036,8 +1046,17 @@ export const appRouter = router({
           if (hasMockReviewContext && (!input.mockSessionToken || !input.mockReviewToken)) {
             throw new TRPCError({ code: "BAD_REQUEST", message: "A complete answer-review context is required." });
           }
+          // A finalized review permit does not expand the learner's current preview.
+          if (isFreePreview && course.examFamily === "qc-state") {
+            const rows = await db.select({ questionNum: questions.questionNum, module: questions.module, isCalc: questions.isCalc })
+              .from(questions).where(and(eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter())).orderBy(questions.questionNum);
+            if (!quebecPreviewRows(rows).some(row => row.questionNum === input.questionNum)) {
+              throw new TRPCError({ code: "FORBIDDEN", message: "This question is outside your free course preview." });
+            }
+          }
           if (input.mockSessionToken && input.mockReviewToken) {
-            const mockIdentity = await resolveLearningIdentity(ctx);
+            const reviewContext = course.examFamily === "qc-state" ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+            const mockIdentity = await resolveLearningIdentity(reviewContext);
             const manifest = verifyMockReviewContext(input.mockSessionToken, input.mockReviewToken, mockOwner(mockIdentity));
             if (manifest.courseKey !== course.courseKey) {
               throw new TRPCError({ code: "BAD_REQUEST", message: "This answer review does not match the selected course." });

@@ -7,9 +7,23 @@ import {
   buildPreviewSample,
   previewRowsForBank,
   previewLimitForRequest,
+  quebecPreviewRows,
 } from "./routers/quizRouter";
 
 describe("server-owned OIT preview pools", () => {
+  it("keeps Quebec flashcards inside the same fifteen-question practice membership without refilling calculations", () => {
+    const rows = Array.from({ length: 60 }, (_, index) => ({
+      questionNum: index + 1, module: `Module ${index % 5}`, isCalc: index % 4 === 0 ? "yes" : "no",
+    }));
+    const practice = quebecPreviewRows(rows);
+    const flashcards = quebecPreviewRows(rows, "flashcards");
+    expect(practice).toHaveLength(15);
+    expect(practice.some(q => q.isCalc === "yes")).toBe(true);
+    expect(flashcards).toEqual(practice.filter(q => q.isCalc !== "yes"));
+    expect(flashcards.length).toBeLessThan(15);
+    expect(flashcards.every(q => practice.some(p => p.questionNum === q.questionNum))).toBe(true);
+  });
+
   it("keeps the promised free limits separate by learning surface", () => {
     expect(OIT_PREVIEW_LIMITS).toEqual({ practice: 15, flashcards: 50, mock: 30 });
     expect(previewLimitForRequest({ bankKey: "oit", previewSurface: "practice" })).toBe(15);
