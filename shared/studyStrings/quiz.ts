@@ -38,7 +38,7 @@ export const QUIZ_STRINGS = {
   "preview.label": { en: "Free preview", fr: "Aperçu gratuit" },
   "preview.used": {
     en: "{used} of {limit} questions used",
-    fr: "{used} questions utilisées sur {limit}",
+    fr: "Questions utilisées : {used} sur {limit}",
   },
 
   "preview.unlock": { en: "Unlock all questions", fr: "Débloquer toutes les questions" },

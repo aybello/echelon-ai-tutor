@@ -1,4 +1,5 @@
 import React, { type ReactNode } from "react";
+import { useStudyText } from "@/lib/studyLocale";
 
 interface PracticeQuestionStatusProps {
   status: "loading" | "error" | "empty";
@@ -22,6 +23,7 @@ export default function PracticeQuestionStatus({
   status, error, answerCount, modules, selectedModule, calcOnly, hasCalcOnly,
   onModuleChange, onCalcOnlyToggle, onRetry, onRestart, children,
 }: PracticeQuestionStatusProps) {
+  const t = useStudyText();
   const filterStyle = (active: boolean) => `${buttonStyle} ${active
     ? "border-blue-700 bg-blue-700 text-white"
     : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"}`;
@@ -29,35 +31,35 @@ export default function PracticeQuestionStatus({
   return <>
     <section className="my-6 rounded-xl border border-slate-200 bg-white p-5 text-slate-900">
       <p role={status === "error" ? "alert" : "status"} className="font-semibold">
-        {status === "loading" ? "Loading practice questions…" : status === "error"
-          ? error || "Questions could not be loaded. Please try again."
-          : "No questions are available for this practice selection."}
+        {status === "loading" ? t("status.loading") : status === "error"
+          ? error || t("status.error")
+          : t("status.empty")}
       </p>
       {status === "error" && onRetry && <button type="button" onClick={onRetry}
-        className={`${buttonStyle} mt-4 border-blue-700 bg-blue-700 text-white`}>Retry loading questions</button>}
+        className={`${buttonStyle} mt-4 border-blue-700 bg-blue-700 text-white`}>{t("status.retry")}</button>}
       {status === "empty" && <>
         {answerCount > 0 && <p className="mt-3 text-sm">
-          Your {answerCount} {answerCount === 1 ? "answer remains" : "answers remain"} in this session.
+          {t(answerCount === 1 ? "status.answersRemainOne" : "status.answersRemainMany", { count: answerCount })}
         </p>}
         <p className="mt-3 text-sm text-slate-600">
-          Choose another module{hasCalcOnly && calcOnly ? ", turn off Calc Only," : ""} or adjust your practice mode and difficulty below.
-          {" "}Restarting keeps your current filters.
+          {t(hasCalcOnly && calcOnly ? "status.chooseAnotherCalc" : "status.chooseAnother")}
+          {" "}{t("status.restartKeeps")}
         </p>
         <button type="button" onClick={onRestart} className={`${buttonStyle} mt-4 border-slate-300 bg-white text-slate-800 hover:bg-slate-100`}>
-          Restart this selection
+          {t("status.restart")}
         </button>
       </>}
     </section>
-    <p className="mb-3 text-sm text-slate-700">Selected module: {selectedModule ?? "All modules"}</p>
-    <div role="group" aria-label="Filter questions by module" className="mb-5 flex flex-wrap gap-2">
-      <button type="button" aria-pressed={selectedModule === null} onClick={() => onModuleChange(null)} className={filterStyle(selectedModule === null)}>All modules</button>
+    <p className="mb-3 text-sm text-slate-700">{t("status.selectedModule", { module: selectedModule ?? t("options.allModules") })}</p>
+    <div role="group" aria-label={t("status.filterAria")} className="mb-5 flex flex-wrap gap-2">
+      <button type="button" aria-pressed={selectedModule === null} onClick={() => onModuleChange(null)} className={filterStyle(selectedModule === null)}>{t("options.allModules")}</button>
       {modules.map(module => <button type="button" key={module.name} aria-pressed={selectedModule === module.name}
         onClick={() => onModuleChange(module.name)} className={filterStyle(selectedModule === module.name)}>{module.name}</button>)}
       {hasCalcOnly && <button type="button" aria-pressed={calcOnly} onClick={onCalcOnlyToggle} className={filterStyle(calcOnly)}>
-        {calcOnly ? "Turn off Calc Only" : "Calc Only"}
+        {calcOnly ? t("status.calcOff") : t("status.calcOnly")}
       </button>}
     </div>
     {/* These controls are also used in the dark quiz header and have white text. */}
-    {children && <section aria-label="Practice mode and settings" className="rounded-xl p-4 text-white" style={{ backgroundColor: "#0F172A" }}>{children}</section>}
+    {children && <section aria-label={t("status.settingsAria")} className="rounded-xl p-4 text-white" style={{ backgroundColor: "#0F172A" }}>{children}</section>}
   </>;
 }
