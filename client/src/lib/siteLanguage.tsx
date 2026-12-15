@@ -11,7 +11,7 @@
  * studyLocale.tsx), so an Ontario course never turns French and a Quebec
  * course never turns English.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLocation } from "wouter";
 
 export type SiteLanguage = "en" | "fr";
@@ -38,6 +38,25 @@ function initialLanguage(): SiteLanguage {
   return storedLanguage() ?? defaultSiteLanguage(window.location.pathname, navigator.languages ?? [navigator.language]);
 }
 
+// The language being rendered right now. The provider sets it before its
+// children render, so tr() can be called anywhere during render, including
+// in plain helper functions, without threading a hook through every page.
+let activeLanguage: SiteLanguage = "en";
+
+/**
+ * Pick the English or French text for the current site language. Call it while
+ * rendering, never at module load: a constant built at import time would be
+ * frozen in whichever language was active then.
+ */
+export function tr(english: string, french: string): string {
+  return activeLanguage === "fr" ? french : english;
+}
+
+/** The language being shown right now, for requests that should match it. */
+export function currentSiteLanguage(): SiteLanguage {
+  return activeLanguage;
+}
+
 type SiteLanguageValue = { language: SiteLanguage; setLanguage: (language: SiteLanguage) => void };
 
 // Outside the provider (isolated component tests) the site is English, exactly as before.
@@ -55,7 +74,10 @@ export function SiteLanguageProvider({ children, initial }: { children: ReactNod
     if (!storedLanguage() && defaultSiteLanguage(location, []) === "fr") setLanguageState("fr");
   }, [location]);
   const value = useMemo(() => ({ language, setLanguage }), [language, setLanguage]);
-  return <SiteLanguageContext.Provider value={value}>{children}</SiteLanguageContext.Provider>;
+  activeLanguage = language;
+  // Keyed by language: switching redraws every page in the new language,
+  // including text produced by tr() in components that do not read context.
+  return <SiteLanguageContext.Provider value={value}><Fragment key={language}>{children}</Fragment></SiteLanguageContext.Provider>;
 }
 
 export function useSiteLanguage(): SiteLanguageValue {

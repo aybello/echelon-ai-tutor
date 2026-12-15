@@ -1,3 +1,4 @@
+import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
@@ -191,6 +192,7 @@ export default function QuizGate({
     if (!productKey || !offer.available) return;
     createCheckout.mutate({
       productKey,
+      locale: currentSiteLanguage(),
       currency: "cad",
       province: jurisdiction,
       utmSource: "quiz-diagnostic",

@@ -35,7 +35,7 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-page" }: 
       onClick={() => {
         if (status !== "available" || inFlight.current) return;
         inFlight.current = true; setError("");
-        checkout.mutate({ productKey: courseKey, utmSource: source });
+        checkout.mutate({ productKey: courseKey, utmSource: source, locale: "fr" });
       }}>
       {pending ? "Ouverture du paiement…" : `Acheter l'accès complet · ${price}`}
     </button>

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/siteLanguage";
 import { useLogout } from "@/_core/hooks/useLogout";
 /**
  * Student Performance Dashboard
@@ -61,22 +62,22 @@ ChartJS.register(
 );
 
 /* ── Exam type labels (shared with Admin) ── */
-const EXAM_TYPE_LABELS: Record<string, string> = {
-  oit: "OIT Water", "oit-ww": "OIT Wastewater",
-  "class1-water": "Class 1 Water", "class2-water": "Class 2 Water",
-  "class3-water": "Class 3 Water", "class4-water": "Class 4 Water",
-  "class1-ww": "Class 1 WW", "class2-ww": "Class 2 WW",
-  "class3-ww": "Class 3 WW", "class4-ww": "Class 4 WW",
-  class1: "Class 1", wqa: "WQA",
-  "wpi-class1-water": "WPI I Water", "wpi-class2-water": "WPI II Water",
-  "wpi-class3-water": "WPI III Water", "wpi-class4-water": "WPI IV Water",
-  "wpi-class1-wastewater": "WPI I WW", "wpi-class2-wastewater": "WPI II WW",
-  "wpi-class3-wastewater": "WPI III WW", "wpi-class4-wastewater": "WPI IV WW",
+const EXAM_TYPE_LABELS = () : Record<string, string> => ({
+  oit: tr("OIT Water", "OIT Eau potable"), "oit-ww": tr("OIT Wastewater", "OIT Eaux usées"),
+  "class1-water": tr("Class 1 Water", "Classe 1 Eau potable"), "class2-water": tr("Class 2 Water", "Classe 2 Eau potable"),
+  "class3-water": tr("Class 3 Water", "Classe 3 Eau potable"), "class4-water": tr("Class 4 Water", "Classe 4 Eau potable"),
+  "class1-ww": tr("Class 1 WW", "Classe 1 EU"), "class2-ww": tr("Class 2 WW", "Classe 2 EU"),
+  "class3-ww": tr("Class 3 WW", "Classe 3 EU"), "class4-ww": tr("Class 4 WW", "Classe 4 EU"),
+  class1: tr("Class 1", "Classe 1"), wqa: "WQA",
+  "wpi-class1-water": tr("WPI I Water", "WPI I Eau potable"), "wpi-class2-water": tr("WPI II Water", "WPI II Eau potable"),
+  "wpi-class3-water": tr("WPI III Water", "WPI III Eau potable"), "wpi-class4-water": tr("WPI IV Water", "WPI IV Eau potable"),
+  "wpi-class1-wastewater": tr("WPI I WW", "WPI I EU"), "wpi-class2-wastewater": tr("WPI II WW", "WPI II EU"),
+  "wpi-class3-wastewater": tr("WPI III WW", "WPI III EU"), "wpi-class4-wastewater": tr("WPI IV WW", "WPI IV EU"),
   "wpi-class1-water-dist": "WPI I Dist", "wpi-class2-water-dist": "WPI II Dist",
   "wpi-class3-water-dist": "WPI III Dist", "wpi-class4-water-dist": "WPI IV Dist",
   "wpi-class1-water-coll": "WPI I Coll", "wpi-class2-water-coll": "WPI II Coll",
   "wpi-class3-water-coll": "WPI III Coll", "wpi-class4-water-coll": "WPI IV Coll",
-};
+});
 
 /* ── Colors ── */
 const BLUE = "#3B82F6";
@@ -109,8 +110,8 @@ const DASHBOARD_RESPONSIVE_STYLES = `
 
 export default function StudentDashboard() {
   usePageMeta({
-    title: "My Dashboard — Echelon Institute",
-    description: "Track your study progress, accuracy trends, and exam readiness.",
+    title: tr("My Dashboard — Echelon Institute", "Mon tableau de bord — Echelon Institute"),
+    description: tr("Track your study progress, accuracy trends, and exam readiness.", "Suivez vos progrès, l’évolution de votre taux de bonnes réponses et votre niveau de préparation à l’examen."),
     noindex: true
   });
 
@@ -169,7 +170,7 @@ export default function StudentDashboard() {
       setOtpStep("code");
       setOtpSent(true);
     } catch (e: any) {
-      setOtpError(e.message ?? "Failed to send code. Please try again.");
+      setOtpError(e.message ?? tr("Failed to send code. Please try again.", "Impossible d’envoyer le code. Veuillez réessayer."));
     }
   };
 
@@ -181,7 +182,7 @@ export default function StudentDashboard() {
       await utils.dashboardAuth.me.invalidate();
       await utils.dashboard.overview.invalidate();
     } catch (e: any) {
-      setOtpError(e.message ?? "Invalid code. Please try again.");
+      setOtpError(e.message ?? tr("Invalid code. Please try again.", "Code invalide. Veuillez réessayer."));
     }
   };
 
@@ -233,7 +234,7 @@ export default function StudentDashboard() {
       }),
       datasets: [
         {
-          label: "Quiz Questions Answered",
+          label: tr("Quiz Questions Answered", "Questions de quiz auxquelles vous avez répondu"),
           data: days.map((d) => d.total),
           backgroundColor: BLUE + "99",
           borderColor: BLUE,
@@ -241,7 +242,7 @@ export default function StudentDashboard() {
           borderRadius: 4,
         },
         {
-          label: "Correct Quiz Answers",
+          label: tr("Correct Quiz Answers", "Bonnes réponses aux quiz"),
           data: days.map((d) => d.correct),
           backgroundColor: GREEN + "99",
           borderColor: GREEN,
@@ -260,7 +261,7 @@ export default function StudentDashboard() {
       labels: top12.map((t) => t.name.length > 20 ? t.name.slice(0, 18) + "…" : t.name),
       datasets: [
         {
-          label: "Accuracy %",
+          label: tr("Accuracy %", "Bonnes réponses %"),
           data: top12.map((t) => t.accuracy),
           backgroundColor: top12.map((t) =>
             t.status === "weak" ? RED + "CC" : t.status === "strong" ? GREEN + "CC" : BLUE + "99"
@@ -308,7 +309,7 @@ export default function StudentDashboard() {
       <div className="learner-redesign learner-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
         <SiteNav currentPath="/dashboard" />
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
-          <div style={{ color: "#475569", fontSize: 16 }}>Loading your dashboard…</div>
+          <div style={{ color: "#475569", fontSize: 16 }}>{tr("Loading your dashboard…", "Chargement de votre tableau de bord…")}</div>
         </div>
       </div>
     );
@@ -321,7 +322,7 @@ export default function StudentDashboard() {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "60vh" }}>
           <div style={{ textAlign: "center", color: "#475569", fontSize: 14 }}>
             <div style={{ fontSize: 32, marginBottom: 12 }}>⏳</div>
-            Redirecting to sign in…
+            {tr("Redirecting to sign in…", "Redirection vers la page de connexion…")}
           </div>
         </div>
       </div>
@@ -356,7 +357,7 @@ export default function StudentDashboard() {
               Welcome back{displayName ? `, ${displayName.split(" ")[0]}` : ""}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, marginTop: 4, marginBottom: 0 }}>
-              Here's where you stand today.
+              {tr("Here's where you stand today.", "Voici où vous en êtes aujourd’hui.")}
             </p>
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -368,7 +369,7 @@ export default function StudentDashboard() {
               textDecoration: "none", display: "inline-block",
             }}>
               <BookOpen size={14} style={{ display: "inline", marginRight: 6, verticalAlign: -2 }} aria-hidden="true" />
-              My Courses
+              {tr("My Courses", "Mes cours")}
             </a>
             <a className="study-training-link" href="/training-hours" style={{
               background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 8,
@@ -376,49 +377,49 @@ export default function StudentDashboard() {
               textDecoration: "none", display: "inline-block",
             }}>
               <ClipboardCheck size={14} style={{ display: "inline", marginRight: 6, verticalAlign: -2 }} aria-hidden="true" />
-              My Training Hours
+              {tr("My Training Hours", "Mes heures de formation")}
             </a>
             <button
               onClick={handleDashboardLogout}
               disabled={logoutPending}
               style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "7px 14px", color: "#64748B", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
             >
-              {logoutPending ? "Signing out…" : "Log Out"}
+              {logoutPending ? tr("Signing out…", "Déconnexion en cours…") : tr("Log Out", "Se déconnecter")}
             </button>
           </div>
         </div>
 
         <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
 
-        {activation.isLoading || studyPlan.isLoading ? <div role="status" style={{ padding: 28, marginBottom: 24 }}>Finding your next study step…</div> : <StudyHomeCard
-          course={focusCourse?.displayName ?? "Your courses"}
-          title={setupNeeded ? "Build your study plan" : nextRecommendation?.title ?? (focusCourse ? "Pick up your next study session" : "Choose your course")}
-          description={setupNeeded ? "A short diagnostic can help focus your practice. If you want to get started straight away, try a Quick 10." : nextRecommendation?.description ?? "Practise, review the explanation and keep building your understanding."}
+        {activation.isLoading || studyPlan.isLoading ? <div role="status" style={{ padding: 28, marginBottom: 24 }}>{tr("Finding your next study step…", "Recherche de votre prochaine étape d’étude…")}</div> : <StudyHomeCard
+          course={focusCourse?.displayName ?? tr("Your courses", "Vos cours")}
+          title={setupNeeded ? tr("Build your study plan", "Créez votre plan d’étude") : nextRecommendation?.title ?? (focusCourse ? tr("Pick up your next study session", "Passez à votre prochaine séance d’étude") : tr("Choose your course", "Choisissez votre cours"))}
+          description={setupNeeded ? tr("A short diagnostic can help focus your practice. If you want to get started straight away, try a Quick 10.", "Un court test diagnostique peut vous aider à cibler votre pratique. Si vous voulez commencer tout de suite, essayez une série de 10 questions rapides.") : nextRecommendation?.description ?? tr("Practise, review the explanation and keep building your understanding.", "Exercez-vous, revoyez l’explication et continuez d’approfondir vos connaissances.")}
           href={setupNeeded && focusCourse ? `/activate/${encodeURIComponent(focusCourse.courseKey)}` : nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account"}
-          actionLabel={setupNeeded ? (activation.data?.status === "not_started" ? "Set up my plan" : "Continue setup") : nextRecommendation?.action ?? (focusCourse ? "Continue studying" : "Choose a course")}
+          actionLabel={setupNeeded ? (activation.data?.status === "not_started" ? tr("Set up my plan", "Configurer mon plan") : tr("Continue setup", "Poursuivre la configuration")) : nextRecommendation?.action ?? (focusCourse ? tr("Continue studying", "Continuer à étudier") : tr("Choose a course", "Choisir un cours"))}
           secondaryHref={focusCourse ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : `${focusCourse.quizPath}?mode=quick10`) : undefined}
           weeklyGoal={activation.data?.profile?.weeklyQuestionGoal}
         />}
         {hasAccess && <GamesCard courseKey={focusCourse?.courseKey} courseName={focusCourse?.shortName} />}
-        {(studyPlan.isError || activation.isError) && <p role="alert" style={{ color: "#9a3412", fontSize: 14 }}>Your personalized plan could not load. Your course is still available. <button type="button" className="workspace-text-link" onClick={() => { void studyPlan.refetch(); void activation.refetch(); }}>Retry plan</button></p>}
-        <nav className="workspace-view-tabs" aria-label="Dashboard views">
-          <button type="button" aria-pressed={dashboardView === "study"} onClick={() => setDashboardView("study")}>Study</button>
-          <button type="button" aria-pressed={dashboardView === "progress"} onClick={() => setDashboardView("progress")}>Quiz progress and tutor history</button>
+        {(studyPlan.isError || activation.isError) && <p role="alert" style={{ color: "#9a3412", fontSize: 14 }}>{tr("Your personalized plan could not load. Your course is still available.", "Impossible de charger votre plan personnalisé. Votre cours est toujours accessible.")} <button type="button" className="workspace-text-link" onClick={() => { void studyPlan.refetch(); void activation.refetch(); }}>{tr("Retry plan", "Réessayer de charger le plan")}</button></p>}
+        <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>
+          <button type="button" aria-pressed={dashboardView === "study"} onClick={() => setDashboardView("study")}>{tr("Study", "Étudier")}</button>
+          <button type="button" aria-pressed={dashboardView === "progress"} onClick={() => setDashboardView("progress")}>{tr("Quiz progress and tutor history", "Progression dans les quiz et historique du tuteur")}</button>
         </nav>
         {dashboardView === "progress" && <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.6, margin: "12px 0 20px" }}>
-          Question totals, accuracy, daily activity and recent answer sessions cover quiz answers only. Saved tutor sessions are listed separately. The study streak and profile session count may include other recorded study tools. Game observations are tracked separately and are not added to quiz accuracy or readiness.
+          {tr("Question totals, accuracy, daily activity and recent answer sessions cover quiz answers only. Saved tutor sessions are listed separately. The study streak and profile session count may include other recorded study tools. Game observations are tracked separately and are not added to quiz accuracy or readiness.", "Le nombre total de questions, le taux de bonnes réponses, l’activité quotidienne et les séances de réponses récentes portent uniquement sur les réponses aux quiz. Les séances enregistrées avec le tuteur sont présentées séparément. La série de jours d’étude consécutifs et le nombre de séances du profil peuvent inclure l’utilisation enregistrée d’autres outils d’étude. Les observations de jeu sont suivies séparément et ne sont pas prises en compte dans le taux de bonnes réponses aux quiz ni dans le niveau de préparation.")}
         </p>}
-        {dashboardView === "progress" && <section aria-label="Your progress">
+        {dashboardView === "progress" && <section aria-label={tr("Your progress", "Votre progression")}>
         {/* Top row: Readiness ring + Countdown + Key stats */}
         <div className="dashboard-metrics-grid">
 
           {/* Readiness Score */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0", gridColumn: "span 1" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>Quiz-based Readiness Estimate</div>
+            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz-based Readiness Estimate", "Estimation du niveau de préparation selon les quiz")}</div>
             {readinessScore.isLoading ? (
               <Skeleton height={80} />
             ) : !readinessScore.data ? (
-              <div style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.5 }}>Answer questions to unlock your readiness score.</div>
+              <div style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.5 }}>{tr("Answer questions to unlock your readiness score.", "Répondez à des questions pour débloquer votre score de préparation.")}</div>
             ) : (
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -443,7 +444,7 @@ export default function StudentDashboard() {
                       {readinessScore.data.label}
                     </div>
                     <div style={{ color: "#94A3B8", fontSize: 11, marginTop: 4, lineHeight: 1.4 }}>{readinessScore.data.nextAction}</div>
-                    <div title="A study benchmark, not an official exam score or a guarantee of passing." style={{ color: "#94A3B8", fontSize: 10, marginTop: 4, lineHeight: 1.4, cursor: "help" }}>Study benchmark · not an official score or guarantee.</div>
+                    <div title={tr("A study benchmark, not an official exam score or a guarantee of passing.", "Un repère d’étude, et non un score officiel à l’examen ni une garantie de réussite.")} style={{ color: "#94A3B8", fontSize: 10, marginTop: 4, lineHeight: 1.4, cursor: "help" }}>{tr("Study benchmark · not an official score or guarantee.", "Repère d’étude · ni un score officiel ni une garantie.")}</div>
                   </div>
                 </div>
               </>
@@ -452,12 +453,12 @@ export default function StudentDashboard() {
 
           {/* Exam Countdown */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0", gridColumn: "span 1" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>Exam Countdown</div>
+            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Exam Countdown", "Compte à rebours avant l’examen")}</div>
             {examCountdown.isLoading ? (
               <Skeleton height={80} />
             ) : !examCountdown.data ? (
               <div>
-                <div style={{ color: "#94A3B8", fontSize: 12, marginBottom: 10 }}>No exam date set.</div>
+                <div style={{ color: "#94A3B8", fontSize: 12, marginBottom: 10 }}>{tr("No exam date set.", "Aucune date d’examen fixée.")}</div>
                 <input
                   type="date"
                   value={inlineExamDate}
@@ -477,13 +478,13 @@ export default function StudentDashboard() {
                   disabled={!inlineExamDate || inlineDateSaving}
                   style={{ width: "100%", padding: "8px", borderRadius: 8, border: "none", background: inlineExamDate ? "#3B82F6" : "#E2E8F0", color: inlineExamDate ? "#fff" : "#94A3B8", fontSize: 12, fontWeight: 700, cursor: inlineExamDate ? "pointer" : "not-allowed", fontFamily: "inherit" }}
                 >
-                  {inlineDateSaving ? "Saving…" : "Set Exam Date"}
+                  {inlineDateSaving ? "Saving…" : tr("Set Exam Date", "Fixer la date d’examen")}
                 </button>
               </div>
             ) : (
               <>
                 <div style={{ color: "#0F172A", fontSize: 13, fontWeight: 800, marginBottom: 4 }}>
-                  {EXAM_TYPE_LABELS[examCountdown.data.examName] ?? examCountdown.data.examName}
+                  {EXAM_TYPE_LABELS()[examCountdown.data.examName] ?? examCountdown.data.examName}
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 6 }}>
                   <span style={{
@@ -492,14 +493,14 @@ export default function StudentDashboard() {
                   }}>
                     {examCountdown.data.daysUntil}
                   </span>
-                  <span style={{ color: "#94A3B8", fontSize: 12, fontWeight: 600 }}>days left</span>
+                  <span style={{ color: "#94A3B8", fontSize: 12, fontWeight: 600 }}>{tr("days left", "jours restants")}</span>
                 </div>
                 <div style={{
                   display: "inline-block", padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700,
                   background: examCountdown.data.paceStatus === "on_track" ? "#22C55E20" : examCountdown.data.paceStatus === "needs_more" ? "#F59E0B20" : "#EF444420",
                   color: examCountdown.data.paceStatus === "on_track" ? "#22C55E" : examCountdown.data.paceStatus === "needs_more" ? "#F59E0B" : "#EF4444",
                 }}>
-                  {examCountdown.data.paceStatus === "on_track" ? "On Track" : examCountdown.data.paceStatus === "needs_more" ? "Needs More" : "Falling Behind"}
+                  {examCountdown.data.paceStatus === "on_track" ? tr("On Track", "En bonne voie") : examCountdown.data.paceStatus === "needs_more" ? tr("Needs More", "Pratique supplémentaire requise") : tr("Falling Behind", "En retard")}
                 </div>
               </>
             )}
@@ -507,7 +508,7 @@ export default function StudentDashboard() {
 
           {/* Questions Answered */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>Quiz Questions Answered</div>
+            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Questions Answered", "Questions de quiz auxquelles vous avez répondu")}</div>
             {isLoading ? <Skeleton height={50} /> : (
               <>
                 <div style={{ color: "#3B82F6", fontSize: 34, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1 }}>{stats?.totalAttempts ?? 0}</div>
@@ -520,7 +521,7 @@ export default function StudentDashboard() {
 
           {/* Overall Accuracy */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>Quiz Accuracy</div>
+            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Accuracy", "Taux de bonnes réponses aux quiz")}</div>
             {isLoading ? <Skeleton height={50} /> : (
               <>
                 <div style={{
@@ -538,7 +539,7 @@ export default function StudentDashboard() {
         </div>
 
         </section>}
-        {dashboardView === "study" && <details className="study-loop-details"><summary>How your study plan works</summary>
+        {dashboardView === "study" && <details className="study-loop-details"><summary>{tr("How your study plan works", "Fonctionnement de votre plan d’étude")}</summary>
         {studyPlan.data && (() => {
           const hasDiagnostic = Boolean(activation.data?.diagnostic);
           const hasBaseline = hasDiagnostic || studyPlan.data.hasData;
@@ -548,27 +549,27 @@ export default function StudentDashboard() {
           const quizHref = focusCourse?.quizPath ?? "/account";
           const mockHref = focusCourse?.mockExamPath ?? "/account";
           const steps = [
-            { number: "01", title: "Set a baseline", detail: hasDiagnostic ? "Diagnostic complete. Your plan now uses your real topic results." : hasBaseline ? "You already have study data. A diagnostic can sharpen your starting point." : "Take the short diagnostic before choosing what to study.", href: hasBaseline ? quizHref : activationHref, action: hasDiagnostic ? "View plan" : hasBaseline ? "Continue practice" : "Take diagnostic", state: hasBaseline ? "complete" : "current" },
-            { number: "02", title: "Run a focused block", detail: studyPlan.data.totalMissed > 0 ? `${studyPlan.data.totalMissed} missed question${studyPlan.data.totalMissed === 1 ? "" : "s"} are ready for targeted review.` : "Practice the next priority topic, then review what you miss.", href: `${quizHref}?mode=${studyPlan.data.totalMissed > 0 ? "missed" : "standard"}`, action: "Practice now", state: hasBaseline && !hasMock ? "current" : hasBaseline ? "complete" : "upcoming" },
-            { number: "03", title: "Validate with a mock", detail: hasMock ? `Latest mock: ${Math.round((studyPlan.data.latestMock!.score / studyPlan.data.latestMock!.total) * 100)}%. Use it to decide what to revisit.` : "When you have enough practice data, use a timed mock to pressure-test the plan.", href: mockHref, action: hasMock ? "Retake mock" : "Start mock", state: hasMock ? "complete" : hasBaseline ? "current" : "upcoming" },
-            { number: "04", title: "Close the loop", detail: hasMock ? "Review mock misses, repeat the focused block, then validate again." : "Your next mock will create the next focused review block.", href: `${quizHref}?mode=missed`, action: "Review misses", state: hasMock ? "current" : "upcoming" },
+            { number: "01", title: tr("Set a baseline", "Établir un niveau de départ"), detail: hasDiagnostic ? tr("Diagnostic complete. Your plan now uses your real topic results.", "Test diagnostique terminé. Votre plan tient maintenant compte de vos résultats réels par sujet.") : hasBaseline ? tr("You already have study data. A diagnostic can sharpen your starting point.", "Vous avez déjà des données d’étude. Un test diagnostique peut préciser votre niveau de départ.") : tr("Take the short diagnostic before choosing what to study.", "Passez le court test diagnostique avant de choisir quoi étudier."), href: hasBaseline ? quizHref : activationHref, action: hasDiagnostic ? tr("View plan", "Voir le plan") : hasBaseline ? tr("Continue practice", "Poursuivre la pratique") : tr("Take diagnostic", "Passer le test diagnostique"), state: hasBaseline ? "complete" : "current" },
+            { number: "02", title: tr("Run a focused block", "Faire une séance ciblée"), detail: studyPlan.data.totalMissed > 0 ? `${studyPlan.data.totalMissed} missed question${studyPlan.data.totalMissed === 1 ? "" : "s"} are ready for targeted review.` : tr("Practice the next priority topic, then review what you miss.", "Exercez-vous sur le prochain sujet prioritaire, puis revoyez vos erreurs."), href: `${quizHref}?mode=${studyPlan.data.totalMissed > 0 ? "missed" : "standard"}`, action: tr("Practice now", "S’exercer maintenant"), state: hasBaseline && !hasMock ? "current" : hasBaseline ? "complete" : "upcoming" },
+            { number: "03", title: tr("Validate with a mock", "Valider avec un examen blanc"), detail: hasMock ? `Latest mock: ${Math.round((studyPlan.data.latestMock!.score / studyPlan.data.latestMock!.total) * 100)}%. Use it to decide what to revisit.` : tr("When you have enough practice data, use a timed mock to pressure-test the plan.", "Quand vous aurez assez de données de pratique, faites un examen blanc chronométré pour mettre le plan à l’épreuve sous pression."), href: mockHref, action: hasMock ? tr("Retake mock", "Refaire l’examen blanc") : tr("Start mock", "Commencer l’examen blanc"), state: hasMock ? "complete" : hasBaseline ? "current" : "upcoming" },
+            { number: "04", title: tr("Close the loop", "Boucler la boucle"), detail: hasMock ? tr("Review mock misses, repeat the focused block, then validate again.", "Revoyez vos erreurs à l’examen blanc, refaites le bloc ciblé, puis validez de nouveau.") : tr("Your next mock will create the next focused review block.", "Votre prochain examen blanc générera le prochain bloc de révision ciblée."), href: `${quizHref}?mode=missed`, action: tr("Review misses", "Revoir les erreurs"), state: hasMock ? "current" : "upcoming" },
           ] as const;
           return (
-            <section aria-label="Your repeatable study loop" style={{ background: "#F8FAFC", border: "1px solid #DCE7F5", borderRadius: 14, padding: "18px", marginBottom: 20 }}>
+            <section aria-label={tr("Your repeatable study loop", "Votre cycle d’étude à répéter")} style={{ background: "#F8FAFC", border: "1px solid #DCE7F5", borderRadius: 14, padding: "18px", marginBottom: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start", flexWrap: "wrap", marginBottom: 14 }}>
                 <div>
-                  <div style={{ color: "#0F172A", fontSize: 15, fontWeight: 850 }}>Your repeatable study loop</div>
-                  <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.5, margin: "4px 0 0" }}>Baseline → targeted practice → mock → review. Each pass gives you a clearer next block.</p>
+                  <div style={{ color: "#0F172A", fontSize: 15, fontWeight: 850 }}>{tr("Your repeatable study loop", "Votre cycle d’étude à répéter")}</div>
+                  <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.5, margin: "4px 0 0" }}>{tr("Baseline → targeted practice → mock → review. Each pass gives you a clearer next block.", "Évaluation initiale → pratique ciblée → examen blanc → révision. Chaque cycle vous aide à mieux définir votre prochain bloc d’étude.")}</p>
                 </div>
-                <span style={{ color: "#0F766E", background: "#CCFBF1", borderRadius: 999, padding: "5px 9px", fontSize: 10, fontWeight: 800 }}>Course-focused</span>
+                <span style={{ color: "#0F766E", background: "#CCFBF1", borderRadius: 999, padding: "5px 9px", fontSize: 10, fontWeight: 800 }}>{tr("Course-focused", "Axé sur le cours")}</span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
                 {steps.map((step) => {
                   const palette = step.state === "complete"
                     ? { bg: "#F0FDFA", line: "#99F6E4", accent: "#0F766E", label: "Complete" }
                     : step.state === "current"
-                      ? { bg: "#EFF6FF", line: "#BFDBFE", accent: "#1D4ED8", label: "Current step" }
-                      : { bg: "#FFFFFF", line: "#E2E8F0", accent: "#64748B", label: "Up next" };
+                      ? { bg: "#EFF6FF", line: "#BFDBFE", accent: "#1D4ED8", label: tr("Current step", "Étape actuelle") }
+                      : { bg: "#FFFFFF", line: "#E2E8F0", accent: "#64748B", label: tr("Up next", "À venir") };
                   return (
                     <div key={step.number} style={{ background: palette.bg, border: `1px solid ${palette.line}`, borderRadius: 11, padding: "13px", minHeight: 150, display: "flex", flexDirection: "column" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 9 }}>
@@ -592,28 +593,28 @@ export default function StudentDashboard() {
           background: "#fff", border: "1px solid #E2E8F0", borderRadius: 14,
           padding: "16px 18px", marginBottom: 20,
         }}>
-          <div style={{ color: "#0F172A", fontSize: 14, fontWeight: 850 }}>Did you write your official exam?</div>
+          <div style={{ color: "#0F172A", fontSize: 14, fontWeight: 850 }}>{tr("Did you write your official exam?", "Avez-vous passé votre examen officiel?")}</div>
           <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.55, margin: "5px 0 12px" }}>
             Share a pass or fail result for {resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. This helps us test whether the readiness score reflects real outcomes. You can update the result later.
           </p>
           {myExamOutcome.data && !outcomeSaved && !editingOutcome ? (
             <div style={{ color: "#0F766E", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-              <span>Saved result: {myExamOutcome.data.result === "passed" ? "Passed" : "Did not pass"} · {myExamOutcome.data.examDate ? new Date(myExamOutcome.data.examDate).toLocaleDateString("en-CA") : "date not recorded"}</span>
-              <button type="button" onClick={() => setEditingOutcome(true)} style={{ padding: "5px 9px", border: "1px solid #99F6E4", borderRadius: 7, background: "#F0FDFA", color: "#0F766E", fontSize: 11, fontWeight: 750, cursor: "pointer" }}>Update</button>
+              <span>Saved result: {myExamOutcome.data.result === "passed" ? tr("Passed", "Réussite") : tr("Did not pass", "Échec")} · {myExamOutcome.data.examDate ? new Date(myExamOutcome.data.examDate).toLocaleDateString("en-CA") : "date not recorded"}</span>
+              <button type="button" onClick={() => setEditingOutcome(true)} style={{ padding: "5px 9px", border: "1px solid #99F6E4", borderRadius: 7, background: "#F0FDFA", color: "#0F766E", fontSize: 11, fontWeight: 750, cursor: "pointer" }}>{tr("Update", "Mettre à jour")}</button>
             </div>
           ) : outcomeSaved ? (
-            <div style={{ color: "#15803D", fontSize: 12, fontWeight: 750 }}>Thank you—your official result was saved.</div>
+            <div style={{ color: "#15803D", fontSize: 12, fontWeight: 750 }}>{tr("Thank you—your official result was saved.", "Merci—votre résultat officiel a été enregistré.")}</div>
           ) : (
             <div style={{ display: "flex", gap: 8, alignItems: "end", flexWrap: "wrap" }}>
               <label style={{ color: "#475569", fontSize: 11, fontWeight: 700 }}>
-                Result
+                {tr("Result", "Résultat")}
                 <select value={outcomeResult} onChange={event => setOutcomeResult(event.target.value as "passed" | "failed")} style={{ display: "block", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8, background: "#fff" }}>
-                  <option value="passed">Passed</option>
-                  <option value="failed">Did not pass</option>
+                  <option value="passed">{tr("Passed", "Réussite")}</option>
+                  <option value="failed">{tr("Did not pass", "Échec")}</option>
                 </select>
               </label>
               <label style={{ color: "#475569", fontSize: 11, fontWeight: 700 }}>
-                Official exam date
+                {tr("Official exam date", "Date de l’examen officiel")}
                 <input type="date" max={new Date().toISOString().slice(0, 10)} value={outcomeDate} onChange={event => setOutcomeDate(event.target.value)} style={{ display: "block", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8 }} />
               </label>
               <button
@@ -626,7 +627,7 @@ export default function StudentDashboard() {
                 })}
                 style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: outcomeDate ? "#0F766E" : "#CBD5E1", color: "#fff", fontSize: 12, fontWeight: 800, cursor: outcomeDate ? "pointer" : "not-allowed" }}
               >
-                {reportExamOutcome.isPending ? "Saving…" : "Save Result"}
+                {reportExamOutcome.isPending ? "Saving…" : tr("Save Result", "Enregistrer le résultat")}
               </button>
               {reportExamOutcome.error && <span style={{ color: "#B91C1C", fontSize: 11 }}>{reportExamOutcome.error.message}</span>}
             </div>
@@ -634,7 +635,7 @@ export default function StudentDashboard() {
         </div>
 
         </>}
-        {dashboardView === "study" && <section aria-label="More study actions">
+        {dashboardView === "study" && <section aria-label={tr("More study actions", "Autres actions d’étude")}>
         {/* ═══════════════════════════════════════════════════
             MIDDLE SECTION: Action Cards
         ═══════════════════════════════════════════════════ */}
@@ -645,8 +646,8 @@ export default function StudentDashboard() {
           <a href={focusedWeakRecommendation?.actionHref ?? `${focusCourse?.quizPath ?? "/account"}?mode=standard`} style={{ textDecoration: "none" }}>
             <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", height: "100%", boxSizing: "border-box" }}>
               <AlertTriangle size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{focusedWeakRecommendation ? "Review Weak Topics" : "Focused Practice"}</div>
-              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>{focusedWeakRecommendation?.description ?? "Build your topic results with practice in this course."}</div>
+              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{focusedWeakRecommendation ? tr("Review Weak Topics", "Revoir les sujets moins bien maîtrisés") : tr("Focused Practice", "Pratique ciblée")}</div>
+              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>{focusedWeakRecommendation?.description ?? tr("Build your topic results with practice in this course.", "Exercez-vous dans ce cours pour obtenir des résultats par sujet.")}</div>
             </div>
           </a>
 
@@ -654,8 +655,8 @@ export default function StudentDashboard() {
           <a href={focusCourse?.mockExamPath ?? "/account"} style={{ textDecoration: "none" }}>
             <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
               <ClipboardCheck size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>Take Mock Exam</div>
-              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>Simulate real exam conditions and track your score.</div>
+              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Take Mock Exam", "Passer un examen blanc")}</div>
+              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>{tr("Simulate real exam conditions and track your score.", "Simulez les conditions réelles de l’examen et suivez votre score.")}</div>
             </div>
           </a>
 
@@ -663,16 +664,16 @@ export default function StudentDashboard() {
           <a href={`${focusCourse?.quizPath ?? "/account"}?mode=missed`} style={{ textDecoration: "none" }}>
             <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
               <RotateCcw size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>Review Missed</div>
+              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Review Missed", "Revoir les questions manquées")}</div>
               <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>
-                {studyPlan.data?.totalMissed ? `${studyPlan.data.totalMissed} questions to review.` : "Practice questions you got wrong."}
+                {studyPlan.data?.totalMissed ? `${studyPlan.data.totalMissed} questions to review.` : tr("Practice questions you got wrong.", "Exercez-vous avec les questions auxquelles vous avez mal répondu.")}
               </div>
             </div>
           </a>
         </div>
 
         </section>}
-        {dashboardView === "progress" && <section aria-label="Study activity and history">
+        {dashboardView === "progress" && <section aria-label={tr("Study activity and history", "Activité et historique d’étude")}>
         {/* ═══════════════════════════════════════════════════
             BOTTOM SECTION: Performance · Topics · AI Tutor · Flashcards
         ═══════════════════════════════════════════════════ */}
@@ -681,11 +682,11 @@ export default function StudentDashboard() {
         <div className="dashboard-two-column">
 
           {/* Daily Activity */}
-          <Section title={<><CalendarDays size={17} color="#2563EB" />Quiz Question Activity (Last 30 Days)</>} style={{ margin: 0 }}>
+          <Section title={<><CalendarDays size={17} color="#2563EB" />{tr("Quiz Question Activity (Last 30 Days)", "Activité liée aux questions de quiz (30 derniers jours)")}</>} style={{ margin: 0 }}>
             {dailyActivity.isLoading ? (
               <Skeleton height={200} />
             ) : (dailyActivity.data?.length ?? 0) === 0 ? (
-              <EmptyState text="No quiz answers recorded in this view. Games and other study tools are tracked separately." />
+              <EmptyState text={tr("No quiz answers recorded in this view. Games and other study tools are tracked separately.", "Aucune réponse aux questionnaires enregistrée dans cette vue. Les jeux et les autres outils d’étude font l’objet d’un suivi distinct.")} />
             ) : (
               <div style={{ height: 200 }}>
                 <Bar
@@ -704,11 +705,11 @@ export default function StudentDashboard() {
           </Section>
 
           {/* Topic Accuracy */}
-          <Section title={<><BarChart3 size={17} color="#0F766E" />Quiz Topic Accuracy</>} style={{ margin: 0 }}>
+          <Section title={<><BarChart3 size={17} color="#0F766E" />{tr("Quiz Topic Accuracy", "Taux de bonnes réponses aux quiz par sujet")}</>} style={{ margin: 0 }}>
             {topicAccuracy.isLoading ? (
               <Skeleton height={200} />
             ) : (topicAccuracy.data?.topics.length ?? 0) === 0 ? (
-              <EmptyState text="No topic data yet. Answer some quiz questions to see your strengths and weaknesses." />
+              <EmptyState text={tr("No topic data yet. Answer some quiz questions to see your strengths and weaknesses.", "Aucune donnée par sujet pour le moment. Répondez à quelques questions de questionnaire pour connaître vos forces et vos faiblesses.")} />
             ) : (
               <div style={{ height: 200 }}>
                 <Bar
@@ -732,13 +733,13 @@ export default function StudentDashboard() {
         <div className="dashboard-two-one">
 
           {/* Weak Focus Areas */}
-          <Section title={<><AlertTriangle size={17} color="#DC2626" />Focus Areas</>} style={{ margin: 0 }}>
+          <Section title={<><AlertTriangle size={17} color="#DC2626" />{tr("Focus Areas", "Sujets à prioriser")}</>} style={{ margin: 0 }}>
             {topicAccuracy.isLoading ? (
               <Skeleton height={120} />
             ) : (() => {
               const weak = (topicAccuracy.data?.topics ?? []).filter((t: any) => t.status === "weak").slice(0, 4);
               return weak.length === 0 ? (
-                <EmptyState text="No focus topics identified yet. More practice will help build a clearer picture." />
+                <EmptyState text={tr("No focus topics identified yet. More practice will help build a clearer picture.", "Aucun sujet à cibler pour le moment. Davantage de pratique permettra de mieux cerner vos besoins.")} />
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
                   {weak.map((t: any, i: number) => {
@@ -753,8 +754,8 @@ export default function StudentDashboard() {
                           <div style={{ height: "100%", width: `${acc}%`, borderRadius: 3, background: acc < 40 ? "#EF4444" : "#F59E0B" }} />
                         </div>
                         {topicPracticeCourse ? <a href={`${topicPracticeCourse.quizPath}?topic=${encodeURIComponent(t.name)}`} style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: acc < 40 ? "#EF444415" : "#F59E0B15", color: acc < 40 ? "#EF4444" : "#F59E0B", textDecoration: "none", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
-                          Practice →
-                        </a> : <span style={{ color: "#64748B", fontSize: 11 }}>Open a course dashboard from My Courses for topic practice.</span>}
+                          {tr("Practice →", "Pratiquer →")}
+                        </a> : <span style={{ color: "#64748B", fontSize: 11 }}>{tr("Open a course dashboard from My Courses for topic practice.", "Ouvrez le tableau de bord d’un cours à partir de Mes cours pour vous exercer par sujet.")}</span>}
                       </div>
                     );
                   })}
@@ -764,11 +765,11 @@ export default function StudentDashboard() {
           </Section>
 
           {/* Difficulty Split */}
-          <Section title={<><Gauge size={17} color="#7C3AED" />Quiz Difficulty Split</>} style={{ margin: 0 }}>
+          <Section title={<><Gauge size={17} color="#7C3AED" />{tr("Quiz Difficulty Split", "Répartition des quiz par niveau de difficulté")}</>} style={{ margin: 0 }}>
             {difficultyBreakdown.isLoading ? (
               <Skeleton height={120} />
             ) : (difficultyBreakdown.data?.length ?? 0) === 0 ? (
-              <EmptyState text="No data yet." />
+              <EmptyState text={tr("No data yet.", "Aucune donnée pour le moment.")} />
             ) : (
               <div style={{ height: 160 }}>
                 <Doughnut
@@ -785,17 +786,17 @@ export default function StudentDashboard() {
         </div>
 
         {/* Row 3: Course Breakdown */}
-        <Section title={<><GraduationCap size={17} color="#2563EB" />Quiz Course Breakdown</>}>
+        <Section title={<><GraduationCap size={17} color="#2563EB" />{tr("Quiz Course Breakdown", "Répartition des quiz par cours")}</>}>
           {courseBreakdown.isLoading ? (
             <Skeleton height={80} />
           ) : (courseBreakdown.data?.length ?? 0) === 0 ? (
-            <EmptyState text="No course data yet. Start a quiz to see your course breakdown." />
+            <EmptyState text={tr("No course data yet. Start a quiz to see your course breakdown.", "Aucune donnée par cours pour le moment. Commencez un questionnaire pour voir vos résultats par cours.")} />
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {courseBreakdown.data?.map((c, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   <div style={{ minWidth: 140, color: "#0F172A", fontSize: 13, fontWeight: 600 }}>
-                    {EXAM_TYPE_LABELS[c.examType] ?? c.examType}
+                    {EXAM_TYPE_LABELS()[c.examType] ?? c.examType}
                   </div>
                   <div style={{ flex: 1, height: 10, borderRadius: 5, background: "#E2E8F0", overflow: "hidden" }}>
                     <div style={{ height: "100%", width: `${c.accuracy}%`, borderRadius: 5, background: c.accuracy >= 70 ? "#22C55E" : c.accuracy >= 50 ? "#14B8A6" : "#F59E0B" }} />
@@ -814,21 +815,21 @@ export default function StudentDashboard() {
         <div className="dashboard-two-column">
 
           {/* AI Tutor Sessions */}
-          <Section title={<><TutorGuideMark size={17} color="#0F766E" />AI Tutor Sessions</>} style={{ margin: 0 }}>
+          <Section title={<><TutorGuideMark size={17} color="#0F766E" />{tr("AI Tutor Sessions", "Séances avec le Tuteur IA")}</>} style={{ margin: 0 }}>
             <p style={{ color: "#64748B", fontSize: 11, lineHeight: 1.5 }}>Latest saved sessions for this sign-in. Account and verified-email histories stay separate; unsaved conversations are not included.</p>
             {aiSessions.isLoading ? (
               <Skeleton height={120} />
             ) : aiSessions.isError ? (
-              <div role="alert" style={{ color: "#9a3412", fontSize: 12 }}>Saved tutor history could not load. <button type="button" className="workspace-text-link" onClick={() => { void aiSessions.refetch(); }}>Retry tutor history</button></div>
+              <div role="alert" style={{ color: "#9a3412", fontSize: 12 }}>{tr("Saved tutor history could not load.", "Impossible de charger l’historique enregistré du tuteur.")} <button type="button" className="workspace-text-link" onClick={() => { void aiSessions.refetch(); }}>{tr("Retry tutor history", "Réessayer de charger l’historique du tuteur")}</button></div>
             ) : (aiSessions.data?.length ?? 0) === 0 ? (
-              <EmptyState text="No saved AI tutor sessions found for this sign-in. Account and verified-email histories are separate." />
+              <EmptyState text={tr("No saved AI tutor sessions found for this sign-in. Account and verified-email histories are separate.", "Aucune séance enregistrée avec le Tuteur IA pour cette connexion. Les historiques du compte et du courriel vérifié sont distincts.")} />
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {aiSessions.data?.slice(0, 4).map((s, i) => (
                   <div key={i} style={{ padding: "10px 12px", background: "#F8FAFC", borderRadius: 10, border: "1px solid #E2E8F0" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                      <span style={{ color: "#0F172A", fontSize: 12, fontWeight: 700 }}>{EXAM_TYPE_LABELS[s.examType] ?? s.examType}</span>
-                      <span style={{ color: "#94A3B8", fontSize: 11 }}>{s.sessionStart ? new Date(s.sessionStart).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : "Date not recorded"}</span>
+                      <span style={{ color: "#0F172A", fontSize: 12, fontWeight: 700 }}>{EXAM_TYPE_LABELS()[s.examType] ?? s.examType}</span>
+                      <span style={{ color: "#94A3B8", fontSize: 11 }}>{s.sessionStart ? new Date(s.sessionStart).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : tr("Date not recorded", "Date non enregistrée")}</span>
                     </div>
                     <div style={{ color: "#64748B", fontSize: 12, lineHeight: 1.4 }}>
                       {s.summary ? (s.summary.length > 80 ? s.summary.slice(0, 77) + "…" : s.summary) : `${s.messageCount} messages`}
@@ -840,11 +841,11 @@ export default function StudentDashboard() {
           </Section>
 
           {/* Full Study Plan */}
-          <Section title={<><ClipboardCheck size={17} color="#2563EB" />Your Study Plan</>} style={{ margin: 0 }}>
+          <Section title={<><ClipboardCheck size={17} color="#2563EB" />{tr("Your Study Plan", "Votre plan d’étude")}</>} style={{ margin: 0 }}>
             {studyPlan.isLoading ? (
               <Skeleton height={120} />
             ) : !studyPlan.data || studyPlan.data.recommendations.length === 0 ? (
-              <EmptyState text="Complete some questions to get a personalized study plan." />
+              <EmptyState text={tr("Complete some questions to get a personalized study plan.", "Répondez à quelques questions pour obtenir un plan d’étude personnalisé.")} />
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {studyPlan.data.recommendations.slice(0, 4).map((rec, i) => {
@@ -858,7 +859,7 @@ export default function StudentDashboard() {
                         <div style={{ color: "#64748B", fontSize: 11, lineHeight: 1.4 }}>{rec.description}</div>
                       </div>
                       {rec.actionHref && (
-                        <a href={rec.actionHref} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>Go</a>
+                        <a href={rec.actionHref} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>{tr("Go", "Aller")}</a>
                       )}
                     </div>
                   );
@@ -881,21 +882,21 @@ export default function StudentDashboard() {
         </div>
 
         {/* Row 5: Recent Sessions */}
-        <Section title={<><Clock3 size={17} color="#475569" />Recent Quiz Answer Sessions</>}>
+        <Section title={<><Clock3 size={17} color="#475569" />{tr("Recent Quiz Answer Sessions", "Séances récentes de réponses aux quiz")}</>}>
           {recentSessions.isLoading ? (
             <Skeleton height={120} />
           ) : (recentSessions.data?.length ?? 0) === 0 ? (
-            <EmptyState text="No quiz answer sessions recorded in this view. Games and other study tools are tracked separately." />
+            <EmptyState text={tr("No quiz answer sessions recorded in this view. Games and other study tools are tracked separately.", "Aucune séance de réponses aux questionnaires enregistrée dans cette vue. Les jeux et les autres outils d’étude font l’objet d’un suivi distinct.")} />
           ) : (
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ borderBottom: "1px solid #E2E8F0" }}>
                     <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Date</th>
-                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Course</th>
+                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>{tr("Course", "Cours")}</th>
                     <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Mode</th>
                     <th style={{ textAlign: "right", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Score</th>
-                    <th style={{ textAlign: "right", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Accuracy</th>
+                    <th style={{ textAlign: "right", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>{tr("Accuracy", "Taux de bonnes réponses")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -905,7 +906,7 @@ export default function StudentDashboard() {
                         {new Date(s.startedAt).toLocaleDateString("en-CA", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td style={{ padding: "10px 12px", color: "#0F172A", fontWeight: 600 }}>
-                        {EXAM_TYPE_LABELS[s.examType] ?? s.examType}
+                        {EXAM_TYPE_LABELS()[s.examType] ?? s.examType}
                       </td>
                       <td style={{ padding: "10px 12px", color: "#94A3B8", textTransform: "capitalize" }}>
                         {s.quizMode ?? "standard"}

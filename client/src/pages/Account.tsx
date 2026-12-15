@@ -1,3 +1,4 @@
+import { tr } from "@/lib/siteLanguage";
 import { formatPurchaseAmount } from "@shared/purchaseCurrency";
 import { getAllCourses } from "@shared/courseRegistry";
 // Account.tsx — Restore Access / My Passes
@@ -26,44 +27,44 @@ const EXAM_META: Record<
   string,
   { label: string; quizPath: string; mockPath?: string; formulaPath?: string; flashcardPath?: string; color: string; bg: string; icon: string; track: string }
 > = {
-  oit: { label: "OIT Practice Pass", quizPath: "/quiz", mockPath: "/oit-mock", formulaPath: "/formulas", flashcardPath: "/oit-water-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "💧", track: "Ontario" },
-  "oit-ww": { label: "OIT Wastewater Practice Pass", quizPath: "/oit-ww", mockPath: "/oit-ww-mock", formulaPath: "/formulas-ww1", flashcardPath: "/oit-ww-flashcards", color: "#065F46", bg: "#ECFDF5", icon: "🌿", track: "Ontario" },
-  "class1-water": { label: "Class 1 Water Treatment Pass", quizPath: "/class1-water", mockPath: "/class1-water-mock", formulaPath: "/formulas-water1", flashcardPath: "/class1-water-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🚰", track: "Ontario" },
-  "class1-ww": { label: "Class 1 Wastewater Treatment Pass", quizPath: "/class1-ww", mockPath: "/class1-ww-mock", formulaPath: "/formulas-ww1", flashcardPath: "/class1-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
-  wqa: { label: "Water Quality Analyst Pass", quizPath: "/wqa", mockPath: "/wqa-mock", formulaPath: "/formulas-wqa", flashcardPath: "/wqa-flashcards", color: "#7C3AED", bg: "#F5F3FF", icon: "🔬", track: "Ontario" },
-  "class2-water": { label: "Class 2 Water Treatment Pass", quizPath: "/class2-water", mockPath: "/class2-water-mock", formulaPath: "/formulas-water2", flashcardPath: "/class2-water-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🚰", track: "Ontario" },
-  "class3-water": { label: "Class 3 Water Treatment Pass", quizPath: "/class3-water", mockPath: "/class3-water-mock", formulaPath: "/formulas-water3", flashcardPath: "/class3-water-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🚰", track: "Ontario" },
-  "class4-water": { label: "Class 4 Water Treatment Pass", quizPath: "/class4-water", mockPath: "/class4-water-mock", formulaPath: "/formulas-water4", flashcardPath: "/class4-water-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🚰", track: "Ontario" },
-  "class2-ww": { label: "Class 2 Wastewater Treatment Pass", quizPath: "/class2-ww", mockPath: "/class2-ww-mock", formulaPath: "/formulas-ww2", flashcardPath: "/class2-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
-  "class3-ww": { label: "Class 3 Wastewater Treatment Pass", quizPath: "/class3-ww", mockPath: "/class3-ww-mock", formulaPath: "/formulas-ww3", flashcardPath: "/class3-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
-  "class4-ww": { label: "Class 4 Wastewater Treatment Pass", quizPath: "/class4-ww", flashcardPath: "/class4-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
-  "class1-water-dist": { label: "Class 1 Water Distribution and Supply Pass", quizPath: "/class1-water-dist", mockPath: "/class1-water-dist-mock", flashcardPath: "/class1-water-dist-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🔧", track: "Ontario" },
-  "class2-water-dist": { label: "Class 2 Water Distribution and Supply Pass", quizPath: "/class2-water-dist", mockPath: "/class2-water-dist-mock", flashcardPath: "/class2-water-dist-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🔧", track: "Ontario" },
-  "class3-water-dist": { label: "Class 3 Water Distribution and Supply Pass", quizPath: "/class3-water-dist", mockPath: "/class3-water-dist-mock", flashcardPath: "/class3-water-dist-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🔧", track: "Ontario" },
-  "class4-water-dist": { label: "Class 4 Water Distribution and Supply Pass", quizPath: "/class4-water-dist", mockPath: "/class4-water-dist-mock", flashcardPath: "/class4-water-dist-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🔧", track: "Ontario" },
-  "class1-wastewater-coll": { label: "Class 1 Wastewater Collection Pass", quizPath: "/class1-wastewater-coll", mockPath: "/class1-wastewater-coll-mock", flashcardPath: "/class1-wastewater-coll-flashcards", color: "#065F46", bg: "#ECFDF5", icon: "🏗️", track: "Ontario" },
-  "class2-wastewater-coll": { label: "Class 2 Wastewater Collection Pass", quizPath: "/class2-wastewater-coll", mockPath: "/class2-wastewater-coll-mock", flashcardPath: "/class2-wastewater-coll-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🏗️", track: "Ontario" },
-  "class3-wastewater-coll": { label: "Class 3 Wastewater Collection Pass", quizPath: "/class3-wastewater-coll", mockPath: "/class3-wastewater-coll-mock", flashcardPath: "/class3-wastewater-coll-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🏗️", track: "Ontario" },
-  "class4-wastewater-coll": { label: "Class 4 Wastewater Collection Pass", quizPath: "/class4-wastewater-coll", mockPath: "/class4-wastewater-coll-mock", flashcardPath: "/class4-wastewater-coll-flashcards", color: "#6D28D9", bg: "#F5F3FF", icon: "🏗️", track: "Ontario" },
-  "wpi-class1-water": { label: "WPI Class I Water Treatment Pass", quizPath: "/wpi-class1-water", mockPath: "/wpi-class1-water-mock", formulaPath: "/formulas-wpi-class1", flashcardPath: "/wpi-class1-water-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🏔️", track: "WPI" },
-  "wpi-class2-water": { label: "WPI Class II Water Treatment Pass", quizPath: "/wpi-class2-water", mockPath: "/wpi-class2-water-mock", formulaPath: "/formulas-wpi-class2", flashcardPath: "/wpi-class2-water-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🏔️", track: "WPI" },
-  "wpi-class3-water": { label: "WPI Class III Water Treatment Pass", quizPath: "/wpi-class3-water", mockPath: "/wpi-class3-water-mock", formulaPath: "/formulas-wpi-class3", flashcardPath: "/wpi-class3-water-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🏔️", track: "WPI" },
-  "wpi-class4-water": { label: "WPI Class IV Water Treatment Pass", quizPath: "/wpi-class4-water", mockPath: "/wpi-class4-water-mock", formulaPath: "/formulas-wpi-class4", flashcardPath: "/wpi-class4-water-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🏔️", track: "WPI" },
-  "wpi-class1-wastewater": { label: "WPI Class I Wastewater Treatment Pass", quizPath: "/wpi-class1-wastewater", mockPath: "/wpi-class1-wastewater-mock", formulaPath: "/formulas-wpi-class1-ww", flashcardPath: "/wpi-class1-wastewater-flashcards", color: "#B45309", bg: "#FFFBEB", icon: "🌿", track: "WPI" },
-  "wpi-class2-wastewater": { label: "WPI Class II Wastewater Treatment Pass", quizPath: "/wpi-class2-wastewater", mockPath: "/wpi-class2-wastewater-mock", formulaPath: "/formulas-wpi-class2-ww", flashcardPath: "/wpi-class2-wastewater-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌿", track: "WPI" },
-  "wpi-class3-wastewater": { label: "WPI Class III Wastewater Treatment Pass", quizPath: "/wpi-class3-wastewater", mockPath: "/wpi-class3-wastewater-mock", formulaPath: "/formulas-wpi-class3-ww", flashcardPath: "/wpi-class3-wastewater-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🌿", track: "WPI" },
-  "wpi-class4-wastewater": { label: "WPI Class IV Wastewater Treatment Pass", quizPath: "/wpi-class4-wastewater", mockPath: "/wpi-class4-wastewater-mock", formulaPath: "/formulas-wpi-class4-ww", flashcardPath: "/wpi-class4-wastewater-flashcards", color: "#6D28D9", bg: "#F5F3FF", icon: "🌿", track: "WPI" },
-  "wpi-class1-water-dist": { label: "WPI Class I Water Distribution Pass", quizPath: "/wpi-class1-water-dist", mockPath: "/wpi-class1-water-dist-mock", formulaPath: "/formulas-wpi-class1", flashcardPath: "/wpi-class1-water-dist-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🔧", track: "WPI" },
-  "wpi-class2-water-dist": { label: "WPI Class II Water Distribution Pass", quizPath: "/wpi-class2-water-dist", mockPath: "/wpi-class2-water-dist-mock", formulaPath: "/formulas-wpi-class2", flashcardPath: "/wpi-class2-water-dist-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🔧", track: "WPI" },
-  "wpi-class3-water-dist": { label: "WPI Class III Water Distribution Pass", quizPath: "/wpi-class3-water-dist", mockPath: "/wpi-class3-water-dist-mock", formulaPath: "/formulas-wpi-class3", flashcardPath: "/wpi-class3-water-dist-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🔧", track: "WPI" },
-  "wpi-class4-water-dist": { label: "WPI Class IV Water Distribution Pass", quizPath: "/wpi-class4-water-dist", mockPath: "/wpi-class4-water-dist-mock", formulaPath: "/formulas-wpi-class4", flashcardPath: "/wpi-class4-water-dist-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🔧", track: "WPI" },
-  "wpi-class1-water-coll": { label: "WPI Class I Wastewater Collection Pass", quizPath: "/wpi-class1-water-coll", mockPath: "/wpi-class1-water-coll-mock", formulaPath: "/formulas-wpi-class1-ww", flashcardPath: "/wpi-class1-water-coll-flashcards", color: "#065F46", bg: "#ECFDF5", icon: "🏗️", track: "WPI" },
-  "wpi-class2-water-coll": { label: "WPI Class II Wastewater Collection Pass", quizPath: "/wpi-class2-water-coll", mockPath: "/wpi-class2-water-coll-mock", formulaPath: "/formulas-wpi-class2-ww", flashcardPath: "/wpi-class2-water-coll-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🏗️", track: "WPI" },
-  "wpi-class3-water-coll": { label: "WPI Class III Wastewater Collection Pass", quizPath: "/wpi-class3-water-coll", mockPath: "/wpi-class3-water-coll-mock", formulaPath: "/formulas-wpi-class3-ww", flashcardPath: "/wpi-class3-water-coll-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🏗️", track: "WPI" },
-  "wpi-class4-water-coll": { label: "WPI Class IV Wastewater Collection Pass", quizPath: "/wpi-class4-water-coll", mockPath: "/wpi-class4-water-coll-mock", formulaPath: "/formulas-wpi-class4-ww", flashcardPath: "/wpi-class4-water-coll-flashcards", color: "#6D28D9", bg: "#F5F3FF", icon: "🏗️", track: "WPI" },
-  "us-class1-water": { label: "US Class I Water Treatment Practice Pass", quizPath: "/us-class1-water", mockPath: "/us-class1-water-mock", formulaPath: "/formulas-us-class1", flashcardPath: "/us-class1-water-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🇺🇸", track: "US" },
-  "us-class1-water-dist": { label: "US Class I Water Distribution Practice Pass", quizPath: "/us-class1-water-dist", mockPath: "/us-class1-water-dist-mock", formulaPath: "/formulas-us-class1", flashcardPath: "/us-class1-water-dist-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🇺🇸", track: "US" },
-  "us-texas-class-d-water": { label: "Texas Class D Water Practice Pass", quizPath: "/us-texas-class-d-water", mockPath: "/us-texas-class-d-water-mock", formulaPath: "/formulas-us-texas-class-d-water", flashcardPath: "/us-texas-class-d-water-flashcards", color: "#7C3AED", bg: "#F5F3FF", icon: "⭐", track: "US" },
+  oit: { label: tr("OIT Practice Pass", "Accès à la pratique OIT"), quizPath: "/quiz", mockPath: "/oit-mock", formulaPath: "/formulas", flashcardPath: "/oit-water-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "💧", track: "Ontario" },
+  "oit-ww": { label: tr("OIT Wastewater Practice Pass", "Accès à la pratique OIT en eaux usées"), quizPath: "/oit-ww", mockPath: "/oit-ww-mock", formulaPath: "/formulas-ww1", flashcardPath: "/oit-ww-flashcards", color: "#065F46", bg: "#ECFDF5", icon: "🌿", track: "Ontario" },
+  "class1-water": { label: tr("Class 1 Water Treatment Pass", "Accès au traitement de l’eau de classe 1"), quizPath: "/class1-water", mockPath: "/class1-water-mock", formulaPath: "/formulas-water1", flashcardPath: "/class1-water-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🚰", track: "Ontario" },
+  "class1-ww": { label: tr("Class 1 Wastewater Treatment Pass", "Accès au traitement des eaux usées de classe 1"), quizPath: "/class1-ww", mockPath: "/class1-ww-mock", formulaPath: "/formulas-ww1", flashcardPath: "/class1-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
+  wqa: { label: tr("Water Quality Analyst Pass", "Accès à la préparation pour analyste de la qualité de l’eau"), quizPath: "/wqa", mockPath: "/wqa-mock", formulaPath: "/formulas-wqa", flashcardPath: "/wqa-flashcards", color: "#7C3AED", bg: "#F5F3FF", icon: "🔬", track: "Ontario" },
+  "class2-water": { label: tr("Class 2 Water Treatment Pass", "Accès au traitement de l’eau de classe 2"), quizPath: "/class2-water", mockPath: "/class2-water-mock", formulaPath: "/formulas-water2", flashcardPath: "/class2-water-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🚰", track: "Ontario" },
+  "class3-water": { label: tr("Class 3 Water Treatment Pass", "Accès au traitement de l’eau de classe 3"), quizPath: "/class3-water", mockPath: "/class3-water-mock", formulaPath: "/formulas-water3", flashcardPath: "/class3-water-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🚰", track: "Ontario" },
+  "class4-water": { label: tr("Class 4 Water Treatment Pass", "Accès au traitement de l’eau de classe 4"), quizPath: "/class4-water", mockPath: "/class4-water-mock", formulaPath: "/formulas-water4", flashcardPath: "/class4-water-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🚰", track: "Ontario" },
+  "class2-ww": { label: tr("Class 2 Wastewater Treatment Pass", "Accès au traitement des eaux usées de classe 2"), quizPath: "/class2-ww", mockPath: "/class2-ww-mock", formulaPath: "/formulas-ww2", flashcardPath: "/class2-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
+  "class3-ww": { label: tr("Class 3 Wastewater Treatment Pass", "Accès au traitement des eaux usées de classe 3"), quizPath: "/class3-ww", mockPath: "/class3-ww-mock", formulaPath: "/formulas-ww3", flashcardPath: "/class3-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
+  "class4-ww": { label: tr("Class 4 Wastewater Treatment Pass", "Accès au traitement des eaux usées de classe 4"), quizPath: "/class4-ww", flashcardPath: "/class4-ww-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌊", track: "Ontario" },
+  "class1-water-dist": { label: tr("Class 1 Water Distribution and Supply Pass", "Accès à la distribution et à l’approvisionnement en eau de classe 1"), quizPath: "/class1-water-dist", mockPath: "/class1-water-dist-mock", flashcardPath: "/class1-water-dist-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🔧", track: "Ontario" },
+  "class2-water-dist": { label: tr("Class 2 Water Distribution and Supply Pass", "Accès à la distribution et à l’approvisionnement en eau de classe 2"), quizPath: "/class2-water-dist", mockPath: "/class2-water-dist-mock", flashcardPath: "/class2-water-dist-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🔧", track: "Ontario" },
+  "class3-water-dist": { label: tr("Class 3 Water Distribution and Supply Pass", "Accès à la distribution et à l’approvisionnement en eau de classe 3"), quizPath: "/class3-water-dist", mockPath: "/class3-water-dist-mock", flashcardPath: "/class3-water-dist-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🔧", track: "Ontario" },
+  "class4-water-dist": { label: tr("Class 4 Water Distribution and Supply Pass", "Accès à la distribution et à l’approvisionnement en eau de classe 4"), quizPath: "/class4-water-dist", mockPath: "/class4-water-dist-mock", flashcardPath: "/class4-water-dist-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🔧", track: "Ontario" },
+  "class1-wastewater-coll": { label: tr("Class 1 Wastewater Collection Pass", "Accès à la collecte des eaux usées de classe 1"), quizPath: "/class1-wastewater-coll", mockPath: "/class1-wastewater-coll-mock", flashcardPath: "/class1-wastewater-coll-flashcards", color: "#065F46", bg: "#ECFDF5", icon: "🏗️", track: "Ontario" },
+  "class2-wastewater-coll": { label: tr("Class 2 Wastewater Collection Pass", "Accès à la collecte des eaux usées de classe 2"), quizPath: "/class2-wastewater-coll", mockPath: "/class2-wastewater-coll-mock", flashcardPath: "/class2-wastewater-coll-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🏗️", track: "Ontario" },
+  "class3-wastewater-coll": { label: tr("Class 3 Wastewater Collection Pass", "Accès à la collecte des eaux usées de classe 3"), quizPath: "/class3-wastewater-coll", mockPath: "/class3-wastewater-coll-mock", flashcardPath: "/class3-wastewater-coll-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🏗️", track: "Ontario" },
+  "class4-wastewater-coll": { label: tr("Class 4 Wastewater Collection Pass", "Accès à la collecte des eaux usées de classe 4"), quizPath: "/class4-wastewater-coll", mockPath: "/class4-wastewater-coll-mock", flashcardPath: "/class4-wastewater-coll-flashcards", color: "#6D28D9", bg: "#F5F3FF", icon: "🏗️", track: "Ontario" },
+  "wpi-class1-water": { label: tr("WPI Class I Water Treatment Pass", "Accès WPI au traitement de l’eau de classe I"), quizPath: "/wpi-class1-water", mockPath: "/wpi-class1-water-mock", formulaPath: "/formulas-wpi-class1", flashcardPath: "/wpi-class1-water-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🏔️", track: "WPI" },
+  "wpi-class2-water": { label: tr("WPI Class II Water Treatment Pass", "Accès WPI au traitement de l’eau de classe II"), quizPath: "/wpi-class2-water", mockPath: "/wpi-class2-water-mock", formulaPath: "/formulas-wpi-class2", flashcardPath: "/wpi-class2-water-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🏔️", track: "WPI" },
+  "wpi-class3-water": { label: tr("WPI Class III Water Treatment Pass", "Accès WPI au traitement de l’eau de classe III"), quizPath: "/wpi-class3-water", mockPath: "/wpi-class3-water-mock", formulaPath: "/formulas-wpi-class3", flashcardPath: "/wpi-class3-water-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🏔️", track: "WPI" },
+  "wpi-class4-water": { label: tr("WPI Class IV Water Treatment Pass", "Accès WPI au traitement de l’eau de classe IV"), quizPath: "/wpi-class4-water", mockPath: "/wpi-class4-water-mock", formulaPath: "/formulas-wpi-class4", flashcardPath: "/wpi-class4-water-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🏔️", track: "WPI" },
+  "wpi-class1-wastewater": { label: tr("WPI Class I Wastewater Treatment Pass", "Accès WPI au traitement des eaux usées de classe I"), quizPath: "/wpi-class1-wastewater", mockPath: "/wpi-class1-wastewater-mock", formulaPath: "/formulas-wpi-class1-ww", flashcardPath: "/wpi-class1-wastewater-flashcards", color: "#B45309", bg: "#FFFBEB", icon: "🌿", track: "WPI" },
+  "wpi-class2-wastewater": { label: tr("WPI Class II Wastewater Treatment Pass", "Accès WPI au traitement des eaux usées de classe II"), quizPath: "/wpi-class2-wastewater", mockPath: "/wpi-class2-wastewater-mock", formulaPath: "/formulas-wpi-class2-ww", flashcardPath: "/wpi-class2-wastewater-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🌿", track: "WPI" },
+  "wpi-class3-wastewater": { label: tr("WPI Class III Wastewater Treatment Pass", "Accès WPI au traitement des eaux usées de classe III"), quizPath: "/wpi-class3-wastewater", mockPath: "/wpi-class3-wastewater-mock", formulaPath: "/formulas-wpi-class3-ww", flashcardPath: "/wpi-class3-wastewater-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🌿", track: "WPI" },
+  "wpi-class4-wastewater": { label: tr("WPI Class IV Wastewater Treatment Pass", "Accès WPI au traitement des eaux usées de classe IV"), quizPath: "/wpi-class4-wastewater", mockPath: "/wpi-class4-wastewater-mock", formulaPath: "/formulas-wpi-class4-ww", flashcardPath: "/wpi-class4-wastewater-flashcards", color: "#6D28D9", bg: "#F5F3FF", icon: "🌿", track: "WPI" },
+  "wpi-class1-water-dist": { label: tr("WPI Class I Water Distribution Pass", "Accès WPI à la distribution d’eau de classe I"), quizPath: "/wpi-class1-water-dist", mockPath: "/wpi-class1-water-dist-mock", formulaPath: "/formulas-wpi-class1", flashcardPath: "/wpi-class1-water-dist-flashcards", color: "#0369A1", bg: "#F0F9FF", icon: "🔧", track: "WPI" },
+  "wpi-class2-water-dist": { label: tr("WPI Class II Water Distribution Pass", "Accès WPI à la distribution d’eau de classe II"), quizPath: "/wpi-class2-water-dist", mockPath: "/wpi-class2-water-dist-mock", formulaPath: "/formulas-wpi-class2", flashcardPath: "/wpi-class2-water-dist-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🔧", track: "WPI" },
+  "wpi-class3-water-dist": { label: tr("WPI Class III Water Distribution Pass", "Accès WPI à la distribution d’eau de classe III"), quizPath: "/wpi-class3-water-dist", mockPath: "/wpi-class3-water-dist-mock", formulaPath: "/formulas-wpi-class3", flashcardPath: "/wpi-class3-water-dist-flashcards", color: "#1E40AF", bg: "#EFF6FF", icon: "🔧", track: "WPI" },
+  "wpi-class4-water-dist": { label: tr("WPI Class IV Water Distribution Pass", "Accès WPI à la distribution d’eau de classe IV"), quizPath: "/wpi-class4-water-dist", mockPath: "/wpi-class4-water-dist-mock", formulaPath: "/formulas-wpi-class4", flashcardPath: "/wpi-class4-water-dist-flashcards", color: "#4C1D95", bg: "#F5F3FF", icon: "🔧", track: "WPI" },
+  "wpi-class1-water-coll": { label: tr("WPI Class I Wastewater Collection Pass", "Accès WPI à la collecte des eaux usées de classe I"), quizPath: "/wpi-class1-water-coll", mockPath: "/wpi-class1-water-coll-mock", formulaPath: "/formulas-wpi-class1-ww", flashcardPath: "/wpi-class1-water-coll-flashcards", color: "#065F46", bg: "#ECFDF5", icon: "🏗️", track: "WPI" },
+  "wpi-class2-water-coll": { label: tr("WPI Class II Wastewater Collection Pass", "Accès WPI à la collecte des eaux usées de classe II"), quizPath: "/wpi-class2-water-coll", mockPath: "/wpi-class2-water-coll-mock", formulaPath: "/formulas-wpi-class2-ww", flashcardPath: "/wpi-class2-water-coll-flashcards", color: "#0F766E", bg: "#F0FDFA", icon: "🏗️", track: "WPI" },
+  "wpi-class3-water-coll": { label: tr("WPI Class III Wastewater Collection Pass", "Accès WPI à la collecte des eaux usées de classe III"), quizPath: "/wpi-class3-water-coll", mockPath: "/wpi-class3-water-coll-mock", formulaPath: "/formulas-wpi-class3-ww", flashcardPath: "/wpi-class3-water-coll-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🏗️", track: "WPI" },
+  "wpi-class4-water-coll": { label: tr("WPI Class IV Wastewater Collection Pass", "Accès WPI à la collecte des eaux usées de classe IV"), quizPath: "/wpi-class4-water-coll", mockPath: "/wpi-class4-water-coll-mock", formulaPath: "/formulas-wpi-class4-ww", flashcardPath: "/wpi-class4-water-coll-flashcards", color: "#6D28D9", bg: "#F5F3FF", icon: "🏗️", track: "WPI" },
+  "us-class1-water": { label: tr("US Class I Water Treatment Practice Pass", "Accès aux exercices de traitement de l’eau de classe I aux États-Unis"), quizPath: "/us-class1-water", mockPath: "/us-class1-water-mock", formulaPath: "/formulas-us-class1", flashcardPath: "/us-class1-water-flashcards", color: "#0E7490", bg: "#ECFEFF", icon: "🇺🇸", track: "US" },
+  "us-class1-water-dist": { label: tr("US Class I Water Distribution Practice Pass", "Accès aux exercices de distribution d’eau de classe I aux États-Unis"), quizPath: "/us-class1-water-dist", mockPath: "/us-class1-water-dist-mock", formulaPath: "/formulas-us-class1", flashcardPath: "/us-class1-water-dist-flashcards", color: "#1D4ED8", bg: "#EFF6FF", icon: "🇺🇸", track: "US" },
+  "us-texas-class-d-water": { label: tr("Texas Class D Water Practice Pass", "Accès aux exercices sur l’eau de classe D au Texas"), quizPath: "/us-texas-class-d-water", mockPath: "/us-texas-class-d-water-mock", formulaPath: "/formulas-us-texas-class-d-water", flashcardPath: "/us-texas-class-d-water-flashcards", color: "#7C3AED", bg: "#F5F3FF", icon: "⭐", track: "US" },
 };
 
 // State-bank product identities use canonical registry paths after restoration.
@@ -113,8 +114,8 @@ function OtpAccessSection({ email }: { email: string }) {
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <span style={{ fontSize: 18 }}>📱</span>
         <div>
-          <p style={{ color: "#1E293B", fontWeight: 700, fontSize: 12, margin: "0 0 2px" }}>Access on another device</p>
-          <p style={{ color: "#64748B", fontSize: 11, margin: 0 }}>Use a 6-digit code sent to <strong>{email}</strong> to access your courses on mobile or another browser.</p>
+          <p style={{ color: "#1E293B", fontWeight: 700, fontSize: 12, margin: "0 0 2px" }}>{tr("Access on another device", "Accès sur un autre appareil")}</p>
+          <p style={{ color: "#64748B", fontSize: 11, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
         </div>
       </div>
       <a
@@ -126,7 +127,7 @@ function OtpAccessSection({ email }: { email: string }) {
           fontFamily: "inherit", whiteSpace: "nowrap", textDecoration: "none", display: "inline-block",
         }}
       >
-        Get Code →
+        {tr("Get Code →", "Obtenir un code →")}
       </a>
     </div>
   );
@@ -134,8 +135,8 @@ function OtpAccessSection({ email }: { email: string }) {
 
 export default function Account() {
   usePageMeta({
-    title: "My Passes — Echelon Institute",
-    description: "Sign in with your checkout or team-invitation email and verify the six-digit inbox code to view your current Echelon Institute course access on any device.",
+    title: tr("My Passes — Echelon Institute", "Mes accès — Echelon Institute"),
+    description: tr("Sign in with your checkout or team-invitation email and verify the six-digit inbox code to view your current Echelon Institute course access on any device.", "Connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe et vérifiez le code à six chiffres reçu par courriel pour consulter vos accès actuels aux cours d’Echelon Institute sur n’importe quel appareil."),
     keywords: "restore access, my passes, Echelon Institute account",
     noindex: true
   });
@@ -211,7 +212,7 @@ export default function Account() {
       if (data?.url) window.open(data.url, "_blank");
     },
     onError: (err) => {
-      toast.error("Could not open billing portal", { description: err.message });
+      toast.error(tr("Could not open billing portal", "Impossible d’ouvrir le portail de facturation"), { description: err.message });
     },
   });
 
@@ -247,7 +248,7 @@ export default function Account() {
     e.preventDefault();
     const trimmed = email.trim().toLowerCase();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setEmailError("Please enter a valid email address.");
+      setEmailError(tr("Please enter a valid email address.", "Veuillez saisir une adresse courriel valide."));
       return;
     }
     // Redirect to OTP login with email pre-filled
@@ -276,7 +277,7 @@ export default function Account() {
   if (isManager && !isPersonalBilling) {
     return (
       <div className="learner-redesign learner-account-page" style={{ fontFamily: "'Sora', sans-serif", background: "#F1F5F9", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
-        <p style={{ color: "#475569", fontWeight: 700 }}>Opening your team dashboard…</p>
+        <p style={{ color: "#475569", fontWeight: 700 }}>{tr("Opening your team dashboard…", "Ouverture du tableau de bord de votre équipe…")}</p>
       </div>
     );
   }
@@ -318,20 +319,20 @@ export default function Account() {
         <div style={{ textAlign: "center", marginBottom: 40 }}>
           <img src={LOGO_URL} alt="Echelon Institute" style={{ height: 52, width: "auto", marginBottom: 20 }} />
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
-            {isAnyAuthenticated ? (isPersonalBilling ? "Individual Billing & Passes" : "My Account") : "Restore Access"}
+            {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte")) : tr("Restore Access", "Rétablir l’accès")}
           </h1>
           <p style={{ fontSize: 15, color: "#64748B", maxWidth: 440, margin: "0 auto", lineHeight: 1.6 }}>
             {isPersonalBilling && isAnyAuthenticated
-              ? "Manage your separate individual subscription and practice passes here. Team billing and licences stay in your team dashboard; nothing is transferred."
+              ? tr("Manage your separate individual subscription and practice passes here. Team billing and licences stay in your team dashboard; nothing is transferred.", "Gérez ici votre abonnement individuel et vos accès aux exercices, séparément de ceux de votre équipe. La facturation et les licences de l’équipe restent dans votre tableau de bord d’équipe; rien n’est transféré.")
               : isAuthenticated
-              ? "View your active passes, subscriptions, and team seats. Manage your account below."
+              ? tr("View your active passes, subscriptions, and team seats. Manage your account below.", "Consultez vos accès, vos abonnements et vos places d’équipe actifs. Gérez votre compte ci-dessous.")
               : emailSession
               ? `Signed in as ${emailSession}. Your active passes are shown below.`
-              : "Sign in with your checkout or team-invitation email. Enter the six-digit code sent to that inbox to view your current access. The code verifies inbox ownership before showing paid course access."}
+              : tr("Sign in with your checkout or team-invitation email. Enter the six-digit code sent to that inbox to view your current access. The code verifies inbox ownership before showing paid course access.", "Connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe. Saisissez le code à six chiffres envoyé à cette adresse pour consulter vos accès actuels. Le code confirme que la boîte de réception vous appartient avant d’afficher vos accès aux cours payants.")}
           </p>
           {isPersonalBilling && isAnyAuthenticated && (
             <Link href="/team" style={{ display: "inline-block", marginTop: 12, color: "#1D4ED8", fontSize: 13, fontWeight: 700 }}>
-              Return to team dashboard →
+              {tr("Return to team dashboard →", "Retour au tableau de bord de l’équipe →")}
             </Link>
           )}
         </div>
@@ -343,9 +344,9 @@ export default function Account() {
         {!submittedEmail && (
           <div style={{ display: "flex", gap: 16, marginBottom: 32, justifyContent: "center", flexWrap: "wrap" }}>
             {[
-              { step: "1", label: "Enter your purchase email", icon: "✉️" },
-              { step: "2", label: "Verify the code in your inbox", icon: "🔍" },
-              { step: "3", label: "View your current passes", icon: "✅" },
+              { step: "1", label: tr("Enter your purchase email", "Saisissez l’adresse courriel utilisée pour l’achat"), icon: "✉️" },
+              { step: "2", label: tr("Verify the code in your inbox", "Vérifiez le code reçu par courriel"), icon: "🔍" },
+              { step: "3", label: tr("View your current passes", "Consultez vos accès actuels"), icon: "✅" },
             ].map(s => (
               <div key={s.step} style={{ display: "flex", alignItems: "center", gap: 10, background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: "10px 16px", flex: "1 1 160px", minWidth: 160, boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
                 <div className="step-badge" style={{ background: "#1D4ED8", color: "#fff" }}>{s.step}</div>
@@ -363,7 +364,7 @@ export default function Account() {
         <div className="account-card" style={{ padding: 28, marginBottom: 24 }}>
           <form onSubmit={handleSubmit}>
             <label htmlFor="restore-email" style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 8, letterSpacing: "0.02em" }}>
-              Checkout or team-invitation email address
+              {tr("Checkout or team-invitation email address", "Adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe")}
             </label>
             <div className="restore-form-row" style={{ display: "flex", gap: 10 }}>
               <input
@@ -395,9 +396,9 @@ export default function Account() {
                 {otpRedirecting ? (
                   <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <span style={{ display: "inline-block", width: 12, height: 12, border: "2px solid #fff", borderTopColor: "transparent", borderRadius: "50%", animation: "spin 0.7s linear infinite" }} />
-                    Redirecting…
+                    {tr("Redirecting…", "Redirection…")}
                   </span>
-                ) : "Sign In with Code →"}
+                ) : tr("Sign In with Code →", "Se connecter avec un code →")}
               </button>
             </div>
             {emailError && (
@@ -408,9 +409,9 @@ export default function Account() {
           {/* Trust signals */}
           <div style={{ display: "flex", gap: 20, marginTop: 18, flexWrap: "wrap" }}>
             {[
-              { icon: "🔒", text: "Inbox verification protects your course access" },
-              { icon: "🔢", text: "Six-digit inbox code for eligible accounts" },
-              { icon: "📱", text: "Works on any device or browser" },
+              { icon: "🔒", text: tr("Inbox verification protects your course access", "La vérification de votre boîte de réception protège votre accès aux cours") },
+              { icon: "🔢", text: tr("Six-digit inbox code for eligible accounts", "Code à six chiffres envoyé par courriel pour les comptes admissibles") },
+              { icon: "📱", text: tr("Works on any device or browser", "Fonctionne sur tout appareil ou navigateur") },
             ].map(t => (
               <div key={t.text} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ fontSize: 12 }}>{t.icon}</span>
@@ -439,7 +440,7 @@ export default function Account() {
                       <span style={{ color: "#166534" }}>{submittedEmail}</span>
                     </p>
                     <p style={{ color: "#4ADE80", fontSize: 12, margin: 0, opacity: 0.9 }}>
-                      Your access is linked to your email, so you can sign in on any device. This browser keeps you signed in until the session expires or you sign out.
+                      {tr("Your access is linked to your email, so you can sign in on any device. This browser keeps you signed in until the session expires or you sign out.", "Votre accès est lié à votre adresse courriel, ce qui vous permet de vous connecter sur n’importe quel appareil. Ce navigateur maintient votre connexion jusqu’à l’expiration de la session ou jusqu’à ce que vous vous déconnectiez.")}
                     </p>
                   </div>
                   <button
@@ -448,7 +449,7 @@ export default function Account() {
                       setCopiedEmail(true);
                       setTimeout(() => setCopiedEmail(false), 2000);
                     }}
-                    title="Copy email"
+                    title={tr("Copy email", "Copier l’adresse courriel")}
                     style={{ background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 8, padding: "4px 10px", fontSize: 11, color: "#15803D", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
                   >
                     {copiedEmail ? "Copied!" : "📋 Copy email"}
@@ -462,19 +463,19 @@ export default function Account() {
                 {personalSubscriptions.length > 0 && (
                   <div style={{ marginBottom: 24 }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      🔄 Active Individual Subscriptions
+                      {tr("🔄 Active Individual Subscriptions", "🔄 Abonnements individuels actifs")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {personalSubscriptions.map((sub) => {
                         const renewalDate = new Date(sub.currentPeriodEnd).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
                         const tierLabel = {
-                          "class1": "Class 1 All-Access",
-                          "class2": "Class 2 All-Access",
-                          "class3": "Class 3 All-Access",
-                          "class4": "Class 4 All-Access",
-                          "all-access": "All-Access Pass",
+                          "class1": tr("Class 1 All-Access", "Accès complet de classe 1"),
+                          "class2": tr("Class 2 All-Access", "Accès complet de classe 2"),
+                          "class3": tr("Class 3 All-Access", "Accès complet de classe 3"),
+                          "class4": tr("Class 4 All-Access", "Accès complet de classe 4"),
+                          "all-access": tr("All-Access Pass", "Accès complet"),
                         }[sub.tier] ?? sub.tier;
-                        const provinceLabel = sub.province === "western" ? "Western Canada (WPI)" : "Ontario";
+                        const provinceLabel = sub.province === "western" ? tr("Western Canada (WPI)", "Ouest canadien (WPI)") : "Ontario";
                         const daysLeft = Math.max(0, Math.ceil((new Date(sub.currentPeriodEnd).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
                         return (
                           <div key={sub.id} style={{ padding: "20px 24px", borderBottom: "1px solid #F1F5F9" }}>
@@ -485,7 +486,7 @@ export default function Account() {
                                   <p style={{ color: "#0F172A", fontWeight: 800, fontSize: 14, margin: "0 0 3px" }}>{tierLabel}</p>
                                   <p style={{ color: "#64748B", fontSize: 12, margin: "0 0 4px" }}>{provinceLabel}</p>
                                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                                    <span style={{ fontSize: 11, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>Active</span>
+                                    <span style={{ fontSize: 11, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>{tr("Active", "Actif")}</span>
                                     <span style={{ fontSize: 11, color: "#94A3B8" }}>Renews {renewalDate}</span>
                                     <span style={{ fontSize: 11, color: daysLeft < 30 ? "#D97706" : "#94A3B8" }}>{daysLeft} days remaining</span>
                                   </div>
@@ -502,7 +503,7 @@ export default function Account() {
                                   fontFamily: "inherit", whiteSpace: "nowrap", flexShrink: 0,
                                 }}
                               >
-                                {portalLoading ? "Opening..." : "Manage Subscription →"}
+                                {portalLoading ? "Opening..." : tr("Manage Subscription →", "Gérer l’abonnement →")}
                               </button>
                             </div>
                           </div>
@@ -510,7 +511,7 @@ export default function Account() {
                       })}
                       <div style={{ padding: "12px 24px", background: "#FAFAFA", borderTop: "1px solid #F1F5F9" }}>
                         <p style={{ fontSize: 11, color: "#94A3B8", margin: 0 }}>
-                          Your subscription unlocks all included exam types below. To cancel, update payment, or view invoices, click "Manage Subscription" above.
+                          {tr("Your subscription unlocks all included exam types below. To cancel, update payment, or view invoices, click \"Manage Subscription\" above.", "Votre abonnement vous donne accès à tous les types d’examens inclus ci-dessous. Pour annuler votre abonnement, mettre à jour votre mode de paiement ou consulter vos factures, cliquez sur \"Gérer l’abonnement\" ci-dessus.")}
                         </p>
                       </div>
                     </div>
@@ -521,7 +522,7 @@ export default function Account() {
                 {ontarioPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      🍁 Ontario Certification Passes
+                      {tr("🍁 Ontario Certification Passes", "🍁 Accès aux préparations à la certification en Ontario")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {ontarioPasses.map((examType: string) => {
@@ -536,26 +537,26 @@ export default function Account() {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>Unlimited practice · AI Tutor · Mock Exam · Flashcards</p>
+                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
                                 <Link href={meta.quizPath}>
-                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>Practice →</span>
+                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{tr("Practice →", "Pratiquer →")}</span>
                                 </Link>
                                 {meta.mockPath && (
                                   <Link href={meta.mockPath}>
-                                    <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>Mock Exam</span>
+                                    <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>{tr("Mock Exam", "Examen blanc")}</span>
                                   </Link>
                                 )}
                                 {meta.flashcardPath && (
                                   <Link href={meta.flashcardPath}>
-                                    <span className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>🃏 Flashcards</span>
+                                    <span className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>{tr("🃏 Flashcards", "🃏 Cartes mémoire")}</span>
                                   </Link>
                                 )}
                                 {meta.formulaPath && (
                                   <Link href={meta.formulaPath}>
-                                    <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>📐 Formulas</span>
+                                    <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("📐 Formulas", "📐 Formules")}</span>
                                   </Link>
                                 )}
                                 <GamesPassButton courseKey={examType} />
@@ -585,7 +586,7 @@ export default function Account() {
                 {wpiPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      🌊 WPI Certification Passes
+                      {tr("🌊 WPI Certification Passes", "🌊 Accès aux préparations à la certification WPI")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {wpiPasses.map((examType: string) => {
@@ -600,26 +601,26 @@ export default function Account() {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>Unlimited practice · AI Tutor · Mock Exam · Flashcards</p>
+                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
                                 <Link href={meta.quizPath}>
-                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>Practice →</span>
+                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{tr("Practice →", "Pratiquer →")}</span>
                                 </Link>
                                 {meta.mockPath && (
                                   <Link href={meta.mockPath}>
-                                    <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>Mock Exam</span>
+                                    <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>{tr("Mock Exam", "Examen blanc")}</span>
                                   </Link>
                                 )}
                                 {meta.flashcardPath && (
                                   <Link href={meta.flashcardPath}>
-                                    <span className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>🃏 Flashcards</span>
+                                    <span className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>{tr("🃏 Flashcards", "🃏 Cartes mémoire")}</span>
                                   </Link>
                                 )}
                                 {meta.formulaPath && (
                                   <Link href={meta.formulaPath}>
-                                    <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>📐 Formulas</span>
+                                    <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("📐 Formulas", "📐 Formules")}</span>
                                   </Link>
                                 )}
                                 <GamesPassButton courseKey={examType} />
@@ -649,7 +650,7 @@ export default function Account() {
                 {usPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      🇺🇸 US Operator Certification Passes
+                      {tr("🇺🇸 US Operator Certification Passes", "🇺🇸 Accès aux préparations à la certification des opérateurs aux États-Unis")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {usPasses.map((examType: string) => {
@@ -664,26 +665,26 @@ export default function Account() {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>Unlimited practice · AI Tutor · Mock Exam · Flashcards</p>
+                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
                                 <Link href={meta.quizPath}>
-                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>Practice →</span>
+                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{tr("Practice →", "Pratiquer →")}</span>
                                 </Link>
                                 {meta.mockPath && (
                                   <Link href={meta.mockPath}>
-                                    <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>Mock Exam</span>
+                                    <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>{tr("Mock Exam", "Examen blanc")}</span>
                                   </Link>
                                 )}
                                 {meta.flashcardPath && (
                                   <Link href={meta.flashcardPath}>
-                                    <span className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>🃏 Flashcards</span>
+                                    <span className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>{tr("🃏 Flashcards", "🃏 Cartes mémoire")}</span>
                                   </Link>
                                 )}
                                 {meta.formulaPath && (
                                   <Link href={meta.formulaPath}>
-                                    <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>📐 Formulas</span>
+                                    <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("📐 Formulas", "📐 Formules")}</span>
                                   </Link>
                                 )}
                                 <GamesPassButton courseKey={examType} />
@@ -707,7 +708,7 @@ export default function Account() {
                 {/* Unknown passes */}
                 {otherPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>Other Passes</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>{tr("Other Passes", "Autres accès")}</div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {otherPasses.map((examType: string) => (
                         <div key={examType} className="pass-row">
@@ -715,7 +716,7 @@ export default function Account() {
                             <div style={{ width: 42, height: 42, borderRadius: 10, background: "#F1F5F9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>📋</div>
                             <div>
                               <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{examType}</p>
-                              <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>Active pass</p>
+                              <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Active pass", "Accès actif")}</p>
                             </div>
                           </div>
                         </div>
@@ -728,13 +729,13 @@ export default function Account() {
                 {purchases.length > 0 && (
                   <div style={{ marginBottom: 24 }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      🧾 Purchase History
+                      {tr("🧾 Purchase History", "🧾 Historique des achats")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       <div style={{ padding: "10px 20px 6px", display: "grid", gridTemplateColumns: "1fr auto auto", gap: 12 }}>
-                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>Product</span>
+                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{tr("Product", "Produit")}</span>
                         <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>Date</span>
-                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>Amount</span>
+                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{tr("Amount", "Montant")}</span>
                       </div>
                       {purchases.map((p, i) => {
                         const meta = EXAM_META[p.productKey];
@@ -756,13 +757,13 @@ export default function Account() {
                 {/* Device note */}
                 <div style={{ textAlign: "center", padding: "16px 20px", background: "#FFFFFF", borderRadius: 12, border: "1px solid #E2E8F0" }}>
                   <p style={{ fontSize: 12, color: "#94A3B8", margin: "0 0 6px" }}>
-                    To use another device, sign in with your checkout or team-invitation email and verify a new email code.
+                    {tr("To use another device, sign in with your checkout or team-invitation email and verify a new email code.", "Pour utiliser un autre appareil, connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe et validez un nouveau code reçu par courriel.")}
                   </p>
                   <button
                     onClick={handleSwitchEmail}
                     style={{ fontSize: 11, color: "#3B82F6", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
                   >
-                    Sign out and use a different email
+                    {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
                 </div>
               </>
@@ -770,24 +771,24 @@ export default function Account() {
               /* No active access — purchase history may still exist. */
               <div className="account-card" style={{ padding: 36, textAlign: "center" }}>
                 <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#F1F5F9", border: "2px solid #E2E8F0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, margin: "0 auto 20px" }}>🔍</div>
-                <h2 style={{ color: "#0F172A", fontWeight: 800, fontSize: 18, margin: "0 0 10px" }}>{isPersonalBilling ? "No active individual passes or subscriptions" : "No active passes or subscriptions"}</h2>
+                <h2 style={{ color: "#0F172A", fontWeight: 800, fontSize: 18, margin: "0 0 10px" }}>{isPersonalBilling ? tr("No active individual passes or subscriptions", "Aucun accès ni abonnement individuel actif") : tr("No active passes or subscriptions", "Aucun accès ni abonnement actif")}</h2>
                 <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
                   {isPersonalBilling ? "No current individual course access is available for this account: " : "No current course access is available for this account: "}
                   <span style={{ color: "#334155", fontWeight: 700 }}>{submittedEmail}</span>.
                 </p>
                 <p style={{ color: "#94A3B8", fontSize: 12, margin: "0 0 28px", lineHeight: 1.6 }}>
                   {isPersonalBilling
-                    ? "Team licences and billing are separate and remain in your team dashboard. Check the email on your individual receipt if you expected a personal purchase."
-                    : "Access may have expired or become inactive. Check your Stripe receipt or team invitation to confirm the email address used."}
+                    ? tr("Team licences and billing are separate and remain in your team dashboard. Check the email on your individual receipt if you expected a personal purchase.", "Les licences et la facturation de l’équipe sont distinctes et restent dans votre tableau de bord d’équipe. Si vous vous attendiez à voir un achat personnel, vérifiez l’adresse courriel sur votre reçu individuel.")
+                    : tr("Access may have expired or become inactive. Check your Stripe receipt or team invitation to confirm the email address used.", "Votre accès a peut-être expiré ou est devenu inactif. Vérifiez votre reçu Stripe ou votre invitation à rejoindre une équipe pour confirmer l’adresse courriel utilisée.")}
                 </p>
 
                 <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "16px 20px", marginBottom: 24, textAlign: "left", border: "1px solid #E2E8F0" }}>
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#64748B", margin: "0 0 10px" }}>Common reasons:</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#64748B", margin: "0 0 10px" }}>{tr("Common reasons:", "Raisons courantes :")}</p>
                   {[
-                    "Your pass or subscription may have expired or become inactive",
-                    "You may have used a different email (e.g., work vs. personal)",
-                    "The purchase was made under a different account",
-                    "Check your Stripe receipt email for the exact address used",
+                    tr("Your pass or subscription may have expired or become inactive", "Votre accès ou votre abonnement a peut-être expiré ou est devenu inactif"),
+                    tr("You may have used a different email (e.g., work vs. personal)", "Vous avez peut-être utilisé une autre adresse courriel (p. ex., professionnelle plutôt que personnelle)"),
+                    tr("The purchase was made under a different account", "L’achat a été effectué avec un autre compte"),
+                    tr("Check your Stripe receipt email for the exact address used", "Vérifiez le courriel contenant votre reçu Stripe pour connaître l’adresse exacte utilisée"),
                   ].map((r, i) => (
                     <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                       <span style={{ color: "#F59E0B", fontSize: 12, flexShrink: 0 }}>•</span>
@@ -801,10 +802,10 @@ export default function Account() {
                     onClick={handleSwitchEmail}
                     style={{ padding: "11px 28px", borderRadius: 10, border: "none", background: "linear-gradient(135deg, #1D4ED8, #0E7490)", color: "#fff", fontSize: 13, fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}
                   >
-                    Sign out and use a different email
+                    {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
                   <Link href="/pricing">
-                    <span style={{ fontSize: 12, color: "#3B82F6", fontWeight: 600, cursor: "pointer" }}>Browse Practice Passes →</span>
+                    <span style={{ fontSize: 12, color: "#3B82F6", fontWeight: 600, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
                   </Link>
                   <a href="mailto:abello@echeloninstitute.ca?subject=Restore%20Access%20Help&body=Hi%2C%20I%20need%20help%20restoring%20access.%20My%20purchase%20email%20was%3A%20" style={{ fontSize: 12, color: "#94A3B8", fontWeight: 500 }}>
                     Still stuck? Email abello@echeloninstitute.ca
@@ -821,7 +822,7 @@ export default function Account() {
             <p style={{ color: "#94A3B8", fontSize: 13 }}>
               Don't have a pass yet?{" "}
               <Link href="/pricing">
-                <span style={{ color: "#3B82F6", fontWeight: 700, cursor: "pointer" }}>Browse Practice Passes →</span>
+                <span style={{ color: "#3B82F6", fontWeight: 700, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
               </Link>
             </p>
           </div>
@@ -852,17 +853,17 @@ export default function Account() {
             onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "none"; }}
           >
             <span style={{ fontSize: 18 }}>⭐</span>
-            Rate Echelon on Google
+            {tr("Rate Echelon on Google", "Évaluer Echelon sur Google")}
           </a>
           <p style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
-            Your review helps other operators find quality training.
+            {tr("Your review helps other operators find quality training.", "Votre avis aide d’autres opérateurs à trouver une formation de qualité.")}
           </p>
         </div>}
 
         {/* Clear device state / sign out */}
         <div style={{ marginTop: 40, borderTop: "1px solid #E2E8F0", paddingTop: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
           <p style={{ fontSize: 12, color: "#94A3B8", margin: 0, textAlign: "center" }}>
-            Using a shared or public device? Clear all saved access from this browser.
+            {tr("Using a shared or public device? Clear all saved access from this browser.", "Vous utilisez un appareil partagé ou public? Effacez tous les accès enregistrés dans ce navigateur.")}
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <button
@@ -873,7 +874,7 @@ export default function Account() {
                 cursor: "pointer", fontFamily: "inherit",
               }}
             >
-              🗑️ Clear Device State
+              {tr("🗑️ Clear Device State", "🗑️ Effacer les données d’accès de l’appareil")}
             </button>
             {isAnyAuthenticated && (
               <button
@@ -884,7 +885,7 @@ export default function Account() {
                   cursor: "pointer", fontFamily: "inherit",
                 }}
               >
-                Sign Out
+                {tr("Sign Out", "Se déconnecter")}
               </button>
             )}
           </div>

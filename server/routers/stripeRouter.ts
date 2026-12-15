@@ -113,6 +113,9 @@ export const stripeRouter = router({
       // preserves older clients while preventing geographic currency selection.
       currency: z.literal("cad").optional().default("cad"),
       province: z.enum(["ON", "BC", "AB", "SK", "MB", "NS"]).optional(),
+      // The visitor's site language. It only changes the language of Stripe's
+      // payment page and of our receipt; price, currency and access are unchanged.
+      locale: z.enum(["en", "fr"]).optional(),
       visitorId: z.string().min(16).max(128).optional(),
       analyticsContext: z.object({
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
@@ -184,6 +187,7 @@ export const stripeRouter = router({
         ],
         customer_email: userEmail,
         client_reference_id: ctx.user?.id?.toString() ?? undefined,
+        ...(input.locale === "fr" ? { locale: "fr-CA" as const } : {}),
         metadata: {
           product_key: product.key,
           product_name: product.name,
@@ -200,6 +204,7 @@ export const stripeRouter = router({
           analytics_province: input.analyticsContext?.province ?? "unknown",
           analytics_surface: input.analyticsContext?.surface ?? "unknown",
           checkout_province: requestedProvince ?? "",
+          site_locale: input.locale ?? "en",
           ...individualExamPassCheckoutMetadata(),
         },
         allow_promotion_codes: true,
