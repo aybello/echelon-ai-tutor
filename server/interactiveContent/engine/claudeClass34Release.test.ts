@@ -63,6 +63,8 @@ describe("pinned Class 3–4 Claude publication", () => {
       "client/src/components/USPageLayout.css": "213a0b1b78abd48e2cd7b271e36a64437a059a7dcb63b7308ffd2e877c43f06c",
       // Site language switch styles (EN | FR), added 2026-12-15.
       "client/src/index.css": "94344028cffcbb7d5ae971650c11a22b5eb59723501bd97021bb0b9b6da8afe6",
+      // Course finder single-level field (US one-course results), added 2026-12-15.
+      "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "61d236275966e570611aa7b2f2ea16a075d041ff2656b7a99a23c6008d5337da",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
       "client/src/pages/Landing.css": "23537714718f892d1f006dfa7a27658f5a568b6b207ca33f0db1efa1e0f86a87",

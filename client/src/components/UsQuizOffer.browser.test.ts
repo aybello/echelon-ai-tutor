@@ -77,7 +77,8 @@ describe("US in-quiz course offer", { timeout: 20000 }, () => {
       await dialog.waitFor({ state: "detached" });
       expect(await page.locator("[data-quiz-state]").innerText()).toBe("4 answered · choice B");
       expect(await page.evaluate(() => (window as any).__mounts)).toBe(1);
-      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Unlock all questions");
+      // Focus comes back once the closing animation ends.
+      await expect.poll(() => page.evaluate(() => document.activeElement?.textContent?.trim()), { timeout: 2000 }).toBe("Unlock all questions");
       expect(await page.evaluate(() => (window as any).__open)).toEqual([true, false]);
     } finally { await page.close(); }
   });
@@ -92,7 +93,8 @@ describe("US in-quiz course offer", { timeout: 20000 }, () => {
       await page.keyboard.press("Escape");
       await page.getByRole("dialog").waitFor({ state: "detached" });
       expect(await page.locator("[data-quiz-state]").innerText()).toBe("3 answered · choice B");
-      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Unlock all questions");
+      // Focus comes back once the closing animation ends.
+      await expect.poll(() => page.evaluate(() => document.activeElement?.textContent?.trim()), { timeout: 2000 }).toBe("Unlock all questions");
     } finally { await page.close(); }
   });
 
