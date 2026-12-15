@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
 import { getReleasedUSProduct } from "@shared/usCommercialRelease";
 import { getCourseByKey } from "@shared/courseRegistry";
+import "./UsCoursePurchase.css";
 
 /**
  * The course pass offer for one released US state bank.
@@ -43,7 +44,7 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
   if (owned.data?.hasAccess === true) {
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
       <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>You already have this course pass.</strong> No need to buy it again.</p>
-      <a className="us-action" href={course.quizPath}>Open {course.displayName}</a>
+      <a className="us-action us-purchase-button" href={course.quizPath}>Open {course.displayName}</a>
     </div>;
   }
 
@@ -67,7 +68,7 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
     <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
       {inclusions.map(item => <li key={item}>{item}</li>)}
     </ul>
-    <button type="button" className="us-action" disabled={status !== "available" || pending} aria-busy={pending}
+    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending} aria-busy={pending}
       style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}
       onClick={() => {
         if (status !== "available" || inFlight.current) return;
