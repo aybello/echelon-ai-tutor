@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getAllCourses } from "./courseRegistry";
+import { getAllCourses, resolveCourseKey } from "./courseRegistry";
+import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "./usCommercialRelease";
+import { getStateByCode, usCatalogueCourses, selectedUSCatalogueCourse } from "./usExamRouting";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS, QUEBEC_PRODUCTS } from "./products";
-import { availablePricingSelection, buildPricingHref, courseCatalogueHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination, signInHref } from "./funnelNavigation";
+import { availablePricingSelection, buildPricingHref, courseCatalogueHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination, signInHref, usCoursePassHref } from "./funnelNavigation";
 
 const live = new Set(ALL_PRODUCTS.map(product => product.key));
 
@@ -86,5 +88,81 @@ describe("safe sign-in continuation", () => {
       .toBe("/class3-water?mode=missed");
     expect(courseCatalogueHref(false)).toBe("/#courses");
     expect(courseCatalogueHref(true)).toBe("/us/courses");
+  });
+});
+
+// Released US state banks are sold from their own course card on the US
+// catalogue, not from /pricing. Before this, buildPricingHref returned the
+// course's quiz path, so "Unlock all questions" and "Pricing" left a learner
+// on the quiz they were already taking, with no offer in sight.
+describe("released US course pass destination", () => {
+  const released = US_COMMERCIAL_RELEASE_KEYS.filter(key => getReleasedUSProduct(key));
+  const catalogueSelection = (href: string) => {
+    const url = new URL(href, "https://echelon.invalid");
+    const state = getStateByCode(url.searchParams.get("state"));
+    const stream = url.searchParams.get("stream") ?? undefined;
+    const courses = usCatalogueCourses(state, stream);
+    return { url, selected: selectedUSCatalogueCourse(courses, url.searchParams.get("usProduct"))?.courseKey };
+  };
+
+  it("has released US banks to test", () => {
+    expect(released.length).toBeGreaterThan(10);
+  });
+
+  it.each(released)("sends %s to its own course pass, never back to the quiz", key => {
+    const course = resolveCourseKey(key)!;
+    const href = buildPricingHref(key, null, "country=US");
+    expect(href.split(/[?#]/)[0]).not.toBe(course.quizPath);
+    const { url, selected } = catalogueSelection(href);
+    expect(url.pathname).toBe("/us/courses");
+    expect(url.hash).toBe("#course-prices");
+    expect(url.searchParams.get("usProduct")).toBe(key);
+    expect(url.searchParams.get("stream")).toBe(course.track);
+    // The page that receives the link selects exactly the course that was clicked.
+    expect(selected).toBe(key);
+  });
+
+  it.each(released)("keeps %s selected whatever state the learner was browsing", key => {
+    for (const state of ["TX", "NY", "CA", "CO", "ZZ"]) {
+      const { selected } = catalogueSelection(buildPricingHref(key, null, `country=US&state=${state}`));
+      expect(selected, `${key} from state ${state}`).toBe(key);
+    }
+  });
+
+  it("keeps a matching browsing state rather than replacing it", () => {
+    const href = buildPricingHref("tx-water-c-surface", null, "country=US&state=TX");
+    expect(new URL(href, "https://echelon.invalid").searchParams.get("state")).toBe("TX");
+  });
+
+  it("never selects or sells a substitute for an unknown, unreleased or mismatched key", () => {
+    const tx = usCatalogueCourses(getStateByCode("TX"), "water-treatment");
+    expect(selectedUSCatalogueCourse(tx, "no-such-course")).toBeUndefined();
+    expect(selectedUSCatalogueCourse(tx, "ny-water-distribution")).toBeUndefined();
+    expect(selectedUSCatalogueCourse(tx, "class1-water")).toBeUndefined();
+    expect(selectedUSCatalogueCourse(tx, "")).toBeUndefined();
+    expect(selectedUSCatalogueCourse(tx, null)).toBeUndefined();
+    expect(usCoursePassHref("class1-water", "country=US")).toBeNull();
+    expect(usCoursePassHref("no-such-course", "country=US")).toBeNull();
+  });
+
+  it("returns a cancelled US checkout to the same safe course card, not the quiz", () => {
+    const origin = "https://echelon.example.test";
+    const key = "tx-water-c-surface";
+    const back = individualCheckoutCancelPath(key, `${origin}/us/practice/${key}?country=US&state=TX&next=//evil.test&session_id=x`, origin);
+    const url = new URL(back, "https://echelon.invalid");
+    expect(url.pathname).toBe("/us/courses");
+    expect(url.searchParams.get("usProduct")).toBe(key);
+    // Unrelated and nested-redirect fields never ride along.
+    expect([...url.searchParams.keys()].sort()).toEqual(["country", "state", "stream", "usProduct"]);
+    // A foreign referrer contributes nothing, and the product is still the one purchased.
+    const foreign = individualCheckoutCancelPath(key, "https://evil.example.test/?state=NY&usProduct=ny-water-distribution", origin);
+    expect(new URL(foreign, "https://echelon.invalid").searchParams.get("usProduct")).toBe(key);
+    // Missing referrer.
+    expect(new URL(individualCheckoutCancelPath(key, undefined, origin), "https://echelon.invalid").searchParams.get("usProduct")).toBe(key);
+  });
+
+  it("leaves dedicated US Class I and Canadian pricing on the existing pricing page", () => {
+    expect(buildPricingHref("us-class1-water", null, "country=US").startsWith("/pricing?")).toBe(true);
+    expect(buildPricingHref("class1-water", "ON")).toBe("/pricing?product=class1-water&province=ON");
   });
 });
