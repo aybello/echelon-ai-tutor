@@ -133,8 +133,11 @@ test("the in-quiz offer opens over the quiz and closes back to the same question
   const server: Server = { checkoutCalls: [] };
   await serve(page, server);
   await page.goto(`/us/practice/${COURSE}?country=US&state=TX`);
-  const question = page.getByText("Synthetic distribution question 1?");
-  await expect(question).toBeVisible();
+  // Questions are shuffled, so note whichever one is showing.
+  const anyQuestion = page.getByText(/^Synthetic distribution question \d\?$/);
+  await expect(anyQuestion).toBeVisible();
+  const shown = (await anyQuestion.innerText()).trim();
+  const question = page.getByText(shown, { exact: true });
   const unlock = page.getByRole("button", { name: "Unlock all questions" });
   await unlock.click();
   const dialog = page.getByRole("dialog");
