@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13-opa-v1-250",
+  "version": "2026-12-15-opa-v1-250-reviewed-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-opa-aqueduc",
   "province": "QC",
@@ -12,11 +12,11 @@
     "end": 250,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat de préposé à l'aqueduc (OPA) délivré par le ministère du Travail, de l'Emploi et de la Solidarité sociale. Les items originaux suivent les quatre éléments de qualification du Guide d'apprentissage OPA et la répartition approximative des questions publiée par le Ministère. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
+  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat de préposé à l'aqueduc (OPA) délivré par le ministère de l'Emploi et de la Solidarité sociale. Les items originaux suivent les quatre éléments de qualification du Guide d'apprentissage OPA et la répartition approximative des questions publiée par le Ministère. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "7975fb28fdff72879a8d7a5fd22eda70f39d1cf74cd374a81b9346280fa290ff",
+  "sha256": "9cd5ed69365162e8e96c50144904a2da7207a255a9384cdda4ea632cc952579d",
   "modules": {
     "Échantillonnage et prescriptions du Règlement": 25,
     "Rinçage du réseau d'aqueduc": 25,
@@ -123,8 +123,8 @@
     ],
     "answerCues": {
       "conceptualCount": 175,
-      "longestRate": 0.22857142857142856,
-      "shortestRate": 0.08,
+      "longestRate": 0.3142857142857143,
+      "shortestRate": 0.07428571428571429,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

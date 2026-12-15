@@ -2705,7 +2705,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "qc-opa-aqueduc",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
   {
       "courseKey": "qc-ord",
@@ -2724,7 +2724,7 @@ const REGISTRY: CourseEntry[] = [
       "questionBankKey": "qc-ord-distribution",
       "teamAssignable": false,
       "aliases": [],
-      "isActive": false
+      "isActive": true
   },
 ];
 

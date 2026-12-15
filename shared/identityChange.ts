@@ -30,6 +30,11 @@ export function notifyIdentityChange(): void {
  * who is signed in. Call the returned function on unmount.
  */
 export function watchIdentityChanges(onChange: () => void): () => void {
+  return watchIdentityChangeNonces(() => onChange());
+}
+
+/** Same deduplicated transport, for watchers that also sample the stored nonce. */
+export function watchIdentityChangeNonces(onChange: (nonce: string) => void): () => void {
   if (typeof window === "undefined") return () => {};
   // FIFO history covers interleaved transport deliveries without unbounded growth.
   const maxRecentNonces = 128;
@@ -41,7 +46,7 @@ export function watchIdentityChanges(onChange: () => void): () => void {
       recentNonces.delete(recentNonces.values().next().value!);
     }
     recentNonces.add(nonce);
-    onChange();
+    onChange(nonce);
   };
   const onStorage = (event: StorageEvent) => {
     if (event.key === IDENTITY_CHANGE_EVENT_KEY) receive(event.newValue);

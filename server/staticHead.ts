@@ -39,17 +39,19 @@ export function prepareAppFallback(template: string, url: string, hostname?: str
   const missing = route.kind === "not-found";
   const privatePage = route.kind === "private";
   const activityPage = route.kind === "public" && /^\/courses\/[a-z0-9-]+\/interactive$/.test(route.path);
-  const title = missing ? "Page Not Found | Echelon Institute" : "Skilled Trades Study Resources | Echelon Institute";
-  const description = missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.";
-  const canonical = !missing && !privatePage && !activityPage ? canonicalPage(hostname, { indexable: true, path: route.path })?.href : null;
+  const quebecStudyPage = route.kind === "public" && /^\/quebec\/(?:pratique|examen|cartes)\//.test(route.path);
+  const title = quebecStudyPage ? "Pratique OPA et ORD | Echelon Institute" : missing ? "Page Not Found | Echelon Institute" : "Skilled Trades Study Resources | Echelon Institute";
+  const description = quebecStudyPage ? "Questions de pratique, examen blanc et cartes de révision en français pour les certificats OPA et ORD du Québec." : missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.";
+  const canonical = !missing && !privatePage && !activityPage && !quebecStudyPage ? canonicalPage(hostname, { indexable: true, path: route.path })?.href : null;
   const head = `<meta name="description" content="${escapeHtml(description)}" />
-    <meta name="robots" content="${missing || privatePage || activityPage ? "noindex, nofollow" : "index, follow"}" />
+    <meta name="robots" content="${missing || privatePage || activityPage || quebecStudyPage ? "noindex, nofollow" : "index, follow"}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />` : ""}`;
   const body = missing
     ? brandedShell(`<h1>Page Not Found</h1><p>The page you are looking for does not exist.</p><p><a href="${isEmployerPath(route.path) ? marketingRegion(hostname, route.path) === "US" ? "/us/teams" : "/teams" : "/"}">Return home</a>.</p>`, hostname, route.path)
+    : quebecStudyPage ? `<div class="app-loading" role="status" aria-label="Chargement de la page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript est nécessaire pour ouvrir les outils d'étude. <a href="/quebec">Retour aux cours du Québec</a>.</p></noscript>`
     : `<div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`;
   const html = replaceAppRoot(replaceStaticHead(template, head, title), body);
-  return { html, status: missing ? 404 : 200 };
+  return { html: quebecStudyPage ? html.replace(/<html\b([^>]*)\blang="[^"]*"/, '<html$1lang="fr-CA"') : html, status: missing ? 404 : 200 };
 }

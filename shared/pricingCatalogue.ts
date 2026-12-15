@@ -30,7 +30,8 @@ export const CATALOGUE_VERSION = "2026-09-21";
 
 // ── Individual Exam Pass Prices (12 months, one learner) ─────────────────────
 
-export const INDIVIDUAL_PRICES_CAD: Record<string, number> = {
+// These Ontario and WPI prices also determine the bands for Teams Flex.
+const FLEX_ELIGIBLE_ANNUAL_PRICES_CAD: Record<string, number> = {
   // Ontario
   "oit":       4900,
   "oit-ww":    4900,
@@ -68,6 +69,12 @@ export const INDIVIDUAL_PRICES_CAD: Record<string, number> = {
   "wpi-class4-wastewater": 29900,
   "wpi-class4-water-dist": 29900,
   "wpi-class4-water-coll": 29900,
+};
+
+export const INDIVIDUAL_PRICES_CAD: Record<string, number> = {
+  ...FLEX_ELIGIBLE_ANNUAL_PRICES_CAD,
+  "qc-opa": 9900,
+  "qc-ord": 9900,
 };
 
 // ── Teams Flex Course Pass Prices (per pricing band) ─────────────────────────
@@ -203,7 +210,7 @@ export function calculateBlendedDiscount(totalLicences: number): number {
  * Get the Course Pass price for a given course key and term.
  */
 export function getCoursePassPrice(courseKey: string, termMonths: CoursePassTerm): number {
-  const annualPrice = INDIVIDUAL_PRICES_CAD[courseKey];
+  const annualPrice = FLEX_ELIGIBLE_ANNUAL_PRICES_CAD[courseKey];
   if (!annualPrice) throw new Error(`Unknown course key for pricing: ${courseKey}`);
 
   const bandPrices = COURSE_PASS_BAND_PRICES[annualPrice];

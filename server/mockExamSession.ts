@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ENV } from "./_core/env";
 import type { LearningIdentity } from "./_core/learningIdentity";
 import { statePracticeBank, PA_PRACTICE_MOCK } from "../shared/pennsylvaniaBanks";
+import { quebecBank, QC_PRACTICE_MOCK } from "../shared/quebecBanks";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import {
   TEXAS_CLASS_D_WATER_COURSE_KEY,
@@ -46,14 +47,23 @@ const MAX_ISSUED_SNAPSHOT_BYTES = 512_000;
 // server. Already persisted results can be retried after this window.
 export const MOCK_SUBMISSION_GRACE_MS = 5 * 60_000;
 
+const DEFAULT_MOCK_PASS_THRESHOLD = 0.7;
+
 function mockRuntimeSettingsForCourseKey(courseKey: string) {
-  if (statePracticeBank(courseKey)) return { count: PA_PRACTICE_MOCK.count, scoredCount: PA_PRACTICE_MOCK.count, duration: PA_PRACTICE_MOCK.duration };
+  if (quebecBank(courseKey)) return { ...QC_PRACTICE_MOCK, scoredCount: QC_PRACTICE_MOCK.count };
+  if (statePracticeBank(courseKey)) return { count: PA_PRACTICE_MOCK.count, scoredCount: PA_PRACTICE_MOCK.count, duration: PA_PRACTICE_MOCK.duration, passThreshold: DEFAULT_MOCK_PASS_THRESHOLD };
   const isTexasClassD = courseKey === TEXAS_CLASS_D_WATER_COURSE_KEY;
   return {
     count: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : courseKey === "wpi-class4-wastewater" ? 110 : 100,
     scoredCount: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : 100,
     duration: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS : courseKey === "oit-ww" ? 3600 : courseKey === "electrician-309a" ? 14400 : 10800,
+    passThreshold: DEFAULT_MOCK_PASS_THRESHOLD,
   };
+}
+
+/** Use the canonical course in the signed manifest, including for legacy sessions. */
+export function mockPassThreshold(courseKey: string): number {
+  return mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
 }
 
 export function mockSpecification(courseKey: string) {
@@ -252,6 +262,10 @@ export function validateMockSubmission(manifest: MockManifest, input: {
     || ids.some(id => !manifest.questionNums.includes(id))) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Every issued exam question must appear exactly once, including unanswered questions." });
   }
+  const threshold = mockPassThreshold(manifest.courseKey);
+  return {
+    passes: (correct: number, scoredCount: number) => !manifest.preview && correct / scoredCount >= threshold,
+  };
 }
 
 /** Server-side weighted sampling; question IDs/counts never come from the browser. */

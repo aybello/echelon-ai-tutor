@@ -74,6 +74,9 @@ const EXPECTED_PRICES: Record<string, number> = {
   "class2-wastewater-coll": 14900,
   "class3-wastewater-coll": 24900,
   "class4-wastewater-coll": 29900,
+  // Quebec
+  "qc-opa":                  9900,
+  "qc-ord":                  9900,
   // United States — now sold natively in USD at $129 (priceCAD mirrors the USD
   // amount; the sale currency is USD via the product's `currency` field).
   "us-class1-water":        12900,

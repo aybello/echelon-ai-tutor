@@ -17,6 +17,8 @@ import ReportErrorModal from "@/components/ReportErrorModal";
 import ScoreHistory from "@/components/ScoreHistory";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
+import { getStoredAccessToken, useQcAccess } from "@/hooks/useQcAccess";
+import { pruneQcMockDrafts, reconcileQcMockCredential } from "@/lib/qcMockDrafts";
 import { useAuth } from "@/_core/hooks/useAuth";
 import FeedbackModal from "@/components/FeedbackModal";
 import { calculateMockResultStats } from "@/lib/mockExamResultStats";
@@ -444,6 +446,8 @@ export default function MockExamShell({
     [locale],
   );
   const { user, loading: authLoading } = useAuth();
+  const isQuebec = canonicalCourse?.examFamily === "qc-state";
+  const qc = useQcAccess(productKeyProp, isQuebec, user?.id, authLoading, reconcileQcMockCredential);
   const [navigatorOpen, setNavigatorOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 769px)").matches);
   useEffect(() => {
     const media = window.matchMedia("(min-width: 769px)");
@@ -458,10 +462,8 @@ export default function MockExamShell({
         ?? undefined;
     } catch { return undefined; }
   });
-  const [storedAccessTokenForAccess] = useState<string | undefined>(() => {
-    try { return localStorage.getItem("echelon_access_token") ?? undefined; }
-    catch { return undefined; }
-  });
+  const [initialAccessToken] = useState(getStoredAccessToken);
+  const storedAccessTokenForAccess = isQuebec ? qc.accessToken : initialAccessToken;
   const { data: accessData } = trpc.stripe.checkAccess.useQuery(
     {
       examType: productKeyProp,
@@ -469,13 +471,13 @@ export default function MockExamShell({
       accessToken: storedAccessTokenForAccess,
     },
     {
-      enabled: freeQuestionLimit !== undefined,
+      enabled: !isQuebec && freeQuestionLimit !== undefined,
       staleTime: 5 * 60 * 1000,
       retry: false,
       refetchOnWindowFocus: false,
     },
   );
-  const hasPaidAccess = freeAccess || accessData?.hasAccess === true;
+  const hasPaidAccess = isQuebec ? !!qc.proof : freeAccess || accessData?.hasAccess === true;
 
   usePageMeta({
     title,
@@ -488,6 +490,7 @@ export default function MockExamShell({
     keywords: metaKeywords,
     path: currentPath,
     noindex,
+    locale,
   });
 
   // ── Stream selection state (only used when streamOptions is provided) ────────
@@ -514,15 +517,19 @@ export default function MockExamShell({
   const [legacyDraft, setLegacyDraft] = useState(false);
   const [saveError, setSaveError] = useState("");
   const startMock = trpc.exam.startMock.useMutation();
-  const startingRef = useRef(false);
+  const startingRef = useMemo(() => ({ current: false }), [qc.proof]);
   const finalTimeRef = useRef(EXAM_DURATION);
-  const recoveryKey = `echelon.mock.v1:${productKeyProp}:${user?.email ?? storedEmailForAccess ?? "guest"}`;
+  const recoveryKey = isQuebec
+    ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${qc.proof.owner}` : null
+    : `echelon.mock.v1:${productKeyProp}:${user?.email ?? storedEmailForAccess ?? "guest"}`;
   const recoveryLoaded = useRef<string | null>(null);
 
-  // Browser access email is a draft namespace, never a verified learner identity.
-  const activityActorKey = user ? `user:${user.id}` : `local:${storedEmailForAccess ?? "guest"}`;
-  const currentActorRef = useRef(activityActorKey);
-  currentActorRef.current = activityActorKey;
+  const activityActorKey = isQuebec ? qc.proof?.owner ?? ""
+    : user ? `user:${user.id}` : `local:${storedEmailForAccess ?? "guest"}`;
+  const legacyActorRef = useRef(activityActorKey);
+  legacyActorRef.current = activityActorKey;
+  const currentActorRef = isQuebec ? qc.actorRef : legacyActorRef;
+  const identityRecoveryKey = recoveryKey && `${recoveryKey}:${activityActorKey}${qc.proof ? `:${qc.proof.id}` : ""}`;
   const [activityTracking, setActivityTracking] = useState<AssessmentActivityCapability | null>(null);
   const [trackingActorKey, setTrackingActorKey] = useState("");
   const [trackingBankKey, setTrackingBankKey] = useState("");
@@ -535,9 +542,12 @@ export default function MockExamShell({
   );
   const activityItemId = (question: ExamQuestion) => `${trackingBankKey}:${question.id}`;
 
-  const [examState, setExamState] = useState<ExamState>(
+  const [draftExamState, setExamState] = useState<ExamState>(
     streamOptions && streamOptions.length > 0 ? "stream-select" : "intro"
   );
+  const examState = isQuebec && (draftExamState === "active" || draftExamState === "results")
+    && (!qc.proof || trackingActorKey !== qc.proof.owner || recoveryLoaded.current !== identityRecoveryKey)
+    ? "intro" : draftExamState;
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<ExamAnswer[]>([]);
@@ -602,7 +612,7 @@ export default function MockExamShell({
     answered >= freeQuestionLimit;
 
   const startExam = useCallback(async () => {
-    if (startingRef.current) return;
+    if (startingRef.current || !currentActorRef.current || !activityActorKey) return;
     startingRef.current = true;
     try {
       const issued = await startMock.mutateAsync({ courseKey: productKey, accessToken: storedAccessTokenForAccess });
@@ -636,9 +646,12 @@ export default function MockExamShell({
       resultSavedRef.current = false;
       setExamState("active");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : t("mock.intro.startFailed"));
+      const french = resolveCourseKey(productKey)?.examFamily === "qc-state";
+      if (!french || currentActorRef.current === activityActorKey) {
+        toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
+      }
     } finally { startingRef.current = false; }
-  }, [productKey, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey]);
+  }, [productKey, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -646,11 +659,17 @@ export default function MockExamShell({
     setExamState("results");
   }, []);
 
+  // Prune on a verdict, not on loss of proof while a refresh is in flight.
+  // This also runs on a fresh denied mount, where no previous key is known.
+  useEffect(() => {
+    if (qc.studyScope?.isCurrent()) pruneQcMockDrafts(productKeyProp, recoveryKey);
+  }, [productKeyProp, qc.studyScope, recoveryKey]);
+
   // Restore only this tab's exam for the same course and learner. No new
   // questions are selected and the wall-clock deadline survives a refresh.
   useEffect(() => {
-    const identityRecoveryKey = `${recoveryKey}:${activityActorKey}`;
-    if (authLoading || recoveryLoaded.current === identityRecoveryKey) return;
+    if (isQuebec && recoveryKey && currentActorRef.current !== activityActorKey) return;
+    if ((!isQuebec && authLoading) || recoveryLoaded.current === identityRecoveryKey) return;
     if (recoveryLoaded.current !== null) {
       // Never carry an in-memory exam or pending activity into another actor.
       setActivityTracking(null);
@@ -659,8 +678,33 @@ export default function MockExamShell({
       setScoredResult(null);
       setSessionToken("");
       setExamState(streamOptions?.length ? "stream-select" : "intro");
+      if (isQuebec) {
+        startMock.reset();
+        submitMock.reset();
+        setTrackingActorKey("");
+        setTrackingBankKey("");
+        setActivityRestored(false);
+        setActivityCompleted(false);
+        setSessionId(crypto.randomUUID());
+        setSessionExamType("");
+        setReviewToken(undefined);
+        setLegacyDraft(false);
+        setPreviewSession(false);
+        setCurrentIdx(0);
+        setFlagged([]);
+        setShowReview(false);
+        setReportModal(null);
+        setShowFeedbackModal(false);
+        setSaveError("");
+        setSaveStatus("idle");
+        resultSavedRef.current = false;
+        deadlineRef.current = null;
+        finalTimeRef.current = EXAM_DURATION;
+        setTimeLeft(EXAM_DURATION);
+      }
     }
     recoveryLoaded.current = identityRecoveryKey;
+    if (!recoveryKey) return;
     try {
       const raw = sessionStorage.getItem(recoveryKey);
       if (!raw) return;
@@ -676,6 +720,7 @@ export default function MockExamShell({
       const restoredStream = streamOptions?.find(option => option.productKey === saved.streamKey) ?? null;
       if (streamOptions?.length && !restoredStream) return;
       const legacy = saved.version === 1;
+      if (isQuebec && (legacy || saved.trackingActorKey !== activityActorKey)) return;
       if (!legacy && (typeof saved.sessionToken !== "string" || !saved.sessionToken || typeof saved.sessionExamType !== "string")) return;
       if (saved.trackingActorKey && saved.trackingActorKey !== activityActorKey) return;
       // Old drafts have no observation history. Do not issue a replacement or
@@ -712,10 +757,12 @@ export default function MockExamShell({
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ }
-  }, [recoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, isQuebec, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, startMock.reset, submitMock.reset]);
 
   useEffect(() => {
-    if (authLoading || recoveryLoaded.current !== `${recoveryKey}:${activityActorKey}` || trackingActorKey !== activityActorKey || !["active", "results"].includes(examState) || !questions.length) return;
+    if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
+      || (isQuebec && currentActorRef.current !== activityActorKey) || trackingActorKey !== activityActorKey
+      || !["active", "results"].includes(examState) || !questions.length) return;
     try {
       sessionStorage.setItem(recoveryKey, JSON.stringify({
         version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
@@ -726,7 +773,7 @@ export default function MockExamShell({
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [recoveryKey, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [recoveryKey, identityRecoveryKey, currentActorRef, isQuebec, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;
@@ -814,10 +861,12 @@ export default function MockExamShell({
   });
 
   const saveResult = () => {
+    if (isQuebec && (!trackingActorKey || trackingActorKey !== currentActorRef.current)) return;
     if (submitMock.isPending || !sessionToken || legacyDraft) return;
     setSaveStatus("saving");
     submitMock.mutate({
       sessionId, sessionToken, examType: sessionExamType, bankKey: productKey,
+      accessToken: storedAccessTokenForAccess,
       timeTakenSeconds: EXAM_DURATION - timeLeft,
       ...(stream ? { stream } : {}),
       // Every selected question is submitted, including unanswered questions.
@@ -1008,7 +1057,7 @@ export default function MockExamShell({
               </div>
 
               {/* Module distribution */}
-              <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
+              {Object.keys(moduleTargets).length > 0 && <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {Object.entries(moduleTargets).map(([mod, n]) => (
@@ -1017,11 +1066,11 @@ export default function MockExamShell({
                     </span>
                   ))}
                 </div>
-              </div>
+              </div>}
 
               <button
                 className="mes-start-button"
-                disabled={startMock.isPending}
+                disabled={startMock.isPending || !activityActorKey}
                 onClick={() => startExam()}
                 style={{ width: "100%", padding: "14px 24px", borderRadius: 14, background: `linear-gradient(135deg, ${resolvedAccent}, ${resolvedAccent2})`, color: "#fff", fontWeight: 800, fontSize: 16, border: "none", cursor: "pointer", fontFamily: "inherit" }}
               >
@@ -1059,7 +1108,7 @@ export default function MockExamShell({
             {saveStatus === "saving" && t("mock.save.saving")}
             {saveStatus === "saved" && t("mock.save.saved")}
             {saveStatus === "guest" && (legacyDraft ? t("mock.recovery.legacy") : previewSession ? t("mock.save.previewComplete") : t("mock.save.guest"))}
-            {saveStatus === "error" && <><span>{saveError || t("mock.save.failed")} {t("mock.save.answersKept")} </span>
+            {saveStatus === "error" && <><span>{locale === "fr" ? t("mock.save.failed") : saveError || t("mock.save.failed")} {t("mock.save.answersKept")} </span>
               <button onClick={saveResult}>{t("mock.save.retry")}</button></>}
           </div>
           {activitySaveError && <p role="status" style={{ color: "#92400E", fontSize: 12 }}>
@@ -1232,7 +1281,7 @@ export default function MockExamShell({
           <div style={{ background: "#fff", borderRadius: 20, padding: "36px", textAlign: "center", boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}>
             <h1 style={{ margin: "0 0 12px", color: "#0F172A", fontSize: 24 }}>{t("mock.finalizing.heading")}</h1>
             {saveStatus === "error" ? <>
-              <p style={{ color: "#B91C1C", lineHeight: 1.6 }}>{saveError || t("mock.save.failed")} {t("mock.finalizing.answersRemain")}</p>
+              <p style={{ color: "#B91C1C", lineHeight: 1.6 }}>{locale === "fr" ? t("mock.save.failed") : saveError || t("mock.save.failed")} {t("mock.finalizing.answersRemain")}</p>
               <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
                 <button onClick={saveResult} disabled={startMock.isPending} style={{ padding: "12px 20px", border: "none", borderRadius: 10, background: resolvedAccent, color: "#fff", fontWeight: 700, cursor: "pointer" }}>{t("mock.save.retry")}</button>
                 <button onClick={() => {

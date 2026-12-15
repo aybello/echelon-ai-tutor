@@ -1,0 +1,45 @@
+.qc-page .qc-hero h1 { max-width: 26ch; }
+.qc-page .qc-hero .us-lead { max-width: 68ch; font-size: clamp(1.06rem, 1.5vw, 1.25rem); }
+.qc-page .qc-hero .us-actions { margin-top: 24px; }
+
+.qc-page #qc-certificats,
+.qc-page #qc-portee { scroll-margin-top: calc(var(--us-header-height) + 16px); }
+
+.qc-page .qc-cert-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 20px;
+}
+.qc-page .qc-certificate h3 { font-size: 1.35rem; }
+.qc-page .qc-scope,
+.qc-page .qc-status { color: var(--us-muted); }
+.qc-page .qc-status { font-weight: 650; }
+
+.qc-page .qc-exam {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--us-canvas);
+}
+.qc-page .qc-exam dl { display: grid; gap: 6px; margin: 0; }
+.qc-page .qc-exam dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+.qc-page .qc-exam dt { color: var(--us-muted); }
+.qc-page .qc-exam dd { margin: 0; font-weight: 700; }
+
+.qc-page .qc-practice { margin-top: 20px; }
+.qc-page .qc-tool-links { margin: 0 0 16px; }
+.qc-page .qc-practice :is(a, button) { max-width: 100%; min-height: 44px; white-space: normal; }
+
+.qc-page .qc-limits ul { max-width: 80ch; margin: 0; padding-inline-start: 1.3rem; list-style: disc; }
+.qc-page .qc-limits li + li { margin-top: 8px; }
+
+.qc-page .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.qc-page .site-footer a:focus-visible { outline-color: #fff; }
+
+@media (max-width: 30rem) {
+  .qc-page .qc-tool-links > .us-action { flex-basis: 100%; }
+}

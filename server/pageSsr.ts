@@ -1,6 +1,6 @@
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
-import { formatProductPrice } from "../shared/products";
+import { formatProductPrice, PRODUCT_STUDY_PATHS } from "../shared/products";
 import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
@@ -39,6 +39,7 @@ import {
   REGION_SEO_PAGES,
   formatCad,
   getCoursesForRegion,
+  isQuebecLandingActive,
   type CourseSeoPage,
   type RegionSeoPage,
 } from "../shared/seoCatalog";
@@ -214,7 +215,9 @@ function buildOrganizationJsonLd(): string {
 }
 
 function buildPricingJsonLd(): string {
-  const prices = Object.values(INDIVIDUAL_PRICES_CAD);
+  const prices = Object.entries(INDIVIDUAL_PRICES_CAD)
+    .filter(([key]) => key !== "qc-opa" && key !== "qc-ord")
+    .map(([, price]) => price);
   return JSON.stringify([
     {
       "@context": "https://schema.org",
@@ -238,7 +241,7 @@ function buildPricingJsonLd(): string {
         "@type": "AggregateOffer",
         lowPrice: String(Math.min(...prices) / 100),
         highPrice: String(Math.max(...prices) / 100),
-        offerCount: String(Object.keys(INDIVIDUAL_PRICES_CAD).length),
+        offerCount: String(prices.length),
         priceCurrency: "CAD",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/pricing`,
@@ -397,7 +400,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p><a href="${SITE_URL}/wpi">Browse WPI-aligned courses</a>.</p>
 
       <h2>What Every Plan Includes</h2>
-      <p>Every paid pass includes course-specific practice questions organized by module, 400+ digital flashcards with progress tracking, study notes, timed mock exams, the AI Tutor, process guides, and score history.</p>
+      <p>Paid passes include course-specific practice questions and study tools. Question counts, flashcards, notes and other resources vary by course. See the course page for the exact included tools and practice-exam settings.</p>
 
       <h2>Team Plans for Utilities and Municipalities</h2>
       <p>Echelon offers two team models for utilities, municipalities, training organizations, and Indigenous water authorities. Both include named-operator accounts, a shared manager dashboard, progress reporting, and volume discounts.</p>
@@ -1200,18 +1203,28 @@ export function injectSeoIntoTemplate(template: string, meta: PageMeta): string 
   return html;
 }
 
-/** Staged Quebec foundation: public information, not an indexed course offer. */
+function quebecPageRelease(hostname?: string) {
+  const active = isQuebecLandingActive();
+  const root = new URL(SITE_URL).hostname;
+  const host = hostnameFromAuthority(hostname ?? root);
+  return { active, indexable: active && (host === root || host === `www.${root}`) };
+}
+
 export function injectQuebecPreparationIntoTemplate(template: string, hostname?: string): string {
+  const { active, indexable } = quebecPageRelease(hostname);
   return injectSeoIntoTemplate(template, {
     path: "/quebec",
     hostname,
-    title: "Préparation aux examens des opérateurs en eau potable du Québec",
+    title: "Préparation aux examens des opérateurs en eau potable du Québec | Echelon Institute",
     description: "Questions de pratique en français pour les certificats de qualification des opérateurs en eau potable du Québec : préposé à l'aqueduc (OPA) et réseau de distribution (ORD).",
     h1: "Préparez l'examen de qualification des opérateurs en eau potable",
-    bodyHtml: "<p>En préparation. Les banques de questions OPA et ORD sont rédigées mais ne sont pas encore révisées ni offertes à la vente.</p><h2>Les certificats couverts</h2><p>Préposé à l'aqueduc (OPA) et opérateur de réseau de distribution (ORD).</p><p>Préparation indépendante. Échelon Institute n'est pas affilié au Ministère.</p>",
+    bodyHtml: (active
+      ? `<h2 id="qc-certificats">Choisissez votre certificat</h2><ul><li><a href="${PRODUCT_STUDY_PATHS["qc-opa"].quizPath}">Préposé à l’aqueduc (OPA)</a> — ${INDIVIDUAL_PRICES_CAD["qc-opa"] / 100} $ CA</li><li><a href="${PRODUCT_STUDY_PATHS["qc-ord"].quizPath}">Réseau de distribution d’eau potable (ORD)</a> — ${INDIVIDUAL_PRICES_CAD["qc-ord"] / 100} $ CA</li></ul><p>Essayez gratuitement 15 questions de pratique par cours. Un paiement unique donne accès au seul cours choisi pendant 12 mois, pour une personne. Chaque cours propose des questions de pratique et un examen blanc en français.</p>`
+      : "<p>En préparation. La mise en ligne des deux parcours de pratique OPA et ORD n’est pas terminée.</p>")
+      + "<p>Préparation indépendante. Échelon Institute n’est pas affilié au Ministère.</p>",
   })
     .replace(/<html\b([^>]*)\blang="[^"]*"/, '<html$1lang="fr-CA"')
-    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')
+    .replace(/<meta name="robots"[^>]*>/, tag => indexable ? tag : '<meta name="robots" content="noindex, follow" />')
     .replace(/<meta property="og:locale"[^>]*>/, '<meta property="og:locale" content="fr_CA" />')
     .replace(/"inLanguage":"en-(?:CA|US)"/g, '"inLanguage":"fr-CA"');
 }
@@ -1302,12 +1315,13 @@ export function registerPageSsrRoutes(
 ): void {
   app.get("/quebec", async (req: Request, res: Response) => {
     try {
-      const seoHtml = injectQuebecPreparationIntoTemplate(getIndexHtml(isDev), hostnameFromAuthority(req.headers.host));
+      const hostname = hostnameFromAuthority(req.headers.host);
+      const seoHtml = injectQuebecPreparationIntoTemplate(getIndexHtml(isDev), hostname);
       const html = isDev && vite ? await vite.transformIndexHtml(req.originalUrl, seoHtml) : seoHtml;
       res.status(200).set({
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "no-store",
-        "X-Robots-Tag": "noindex, follow",
+        ...(quebecPageRelease(hostname).indexable ? {} : { "X-Robots-Tag": "noindex, follow" }),
         "Content-Language": "fr-CA",
       }).end(html);
     } catch {

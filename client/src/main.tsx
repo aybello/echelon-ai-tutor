@@ -2,6 +2,7 @@ import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import { startPrivacyAnalytics } from "@/lib/privacyAnalytics";
 import { enableFontStylesheet } from "@/lib/fontStylesheet";
 import { watchOtherTabLogout } from "@/lib/logout";
+import { startQcMockDraftWatcher } from "@/lib/qcMockDrafts";
 import { trpc } from "@/lib/trpc";
 import { clearLegacyQuestionCaches } from "@/lib/clearLegacyQuestionCaches";
 import { installChunkLoadRecovery } from "@/lib/chunkRecovery";
@@ -21,6 +22,7 @@ enableFontStylesheet(document);
 
 const queryClient = new QueryClient();
 watchOtherTabLogout(queryClient);
+startQcMockDraftWatcher();
 try { clearLegacyQuestionCaches(localStorage); } catch { /* storage unavailable */ }
 
 const redirectToLoginIfUnauthorized = (error: unknown) => {

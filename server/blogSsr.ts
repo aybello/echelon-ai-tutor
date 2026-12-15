@@ -20,6 +20,7 @@ import { getDb } from "./db";
 import { blogPosts } from "../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
 import { STATIC_PAGE_META } from "./pageSsr";
+import { isQuebecLandingActive } from "../shared/seoCatalog";
 
 const SITE_URL = "https://echeloninstitute.ca";
 const DEFAULT_OG_IMAGE =
@@ -336,6 +337,7 @@ export async function buildDynamicSitemap(hostname?: string): Promise<string> {
         changefreq: meta.changefreq ?? "monthly",
       })),
       ...supplementalRoutes,
+      ...(isQuebecLandingActive() ? [{ url: `${SITE_URL}/quebec`, priority: "0.8", changefreq: "monthly" }] : []),
     ].map(route => [route.url, route])
   );
   const region = siteForHostname(hostname)?.region ?? "CA";

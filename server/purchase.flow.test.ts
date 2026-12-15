@@ -230,12 +230,22 @@ describe("stripe.createCheckoutSession", () => {
       line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency, unit_amount: price }) })],
     }));
     const params = mockCreateCheckoutSession.mock.calls[0][0];
-    if (currency === "usd") expect(params.after_expiration).toBeUndefined();
+    if (currency === "usd" || key === "qc-opa" || key === "qc-ord") expect(params.after_expiration).toBeUndefined();
     else expect(params.after_expiration).toEqual({ recovery: { enabled: true, allow_promotion_codes: true } });
   });
 
   it("rechecks US availability on every new checkout instead of supplying an unguarded recovery link", async () => {
     const productKey = "tx-water-c-distribution";
+    mockGetCommercialAvailability.mockResolvedValueOnce([{ key: productKey, questionCount: 250 }]);
+    await appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey });
+    expect(mockCreateCheckoutSession.mock.calls[0][0].after_expiration).toBeUndefined();
+    mockGetCommercialAvailability.mockResolvedValueOnce([]);
+    await expect(appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey }))
+      .rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    expect(mockCreateCheckoutSession).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["qc-opa", "qc-ord"] as const)("rechecks availability on every new checkout for %s instead of supplying an unguarded recovery link", async productKey => {
     mockGetCommercialAvailability.mockResolvedValueOnce([{ key: productKey, questionCount: 250 }]);
     await appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey });
     expect(mockCreateCheckoutSession.mock.calls[0][0].after_expiration).toBeUndefined();

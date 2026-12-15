@@ -12,7 +12,7 @@ beforeAll(async () => {
       import React from 'react';
       import {createRoot} from 'react-dom/client';
       import {usePageMeta} from './client/src/hooks/usePageMeta';
-      function App(){usePageMeta({title:'Québec',description:'En préparation.',locale:'fr',noindex:true});return <p id="mounted">En préparation.</p>}
+      function App(){usePageMeta({title:'Québec',description:'En préparation.',locale:'fr',noindex:!window.location.search.includes('active=1')});return <p id="mounted">En préparation.</p>}
       createRoot(document.getElementById('root')).render(<App/>);
     ` },
     plugins: [{ name: "location-only", setup(b) {
@@ -52,6 +52,23 @@ describe("staged Quebec metadata after React mounts", () => {
       await page.waitForFunction(()=>document.title==="Québec | Echelon Institute");
       expect(await page.locator('meta[name="robots"]').getAttribute("content")).toBe("noindex, nofollow");
       expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+      await page.close();
+    });
+  }
+});
+
+
+describe("active Quebec metadata after React mounts", () => {
+  for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com", "www.echelonpass.com"]) {
+    it(`indexes the French landing only on the Canadian site: ${host}`, async () => {
+      const page = await browser.newPage();
+      await page.route("**/*", route => route.fulfill({status:200,contentType:"text/html",body:'<html lang="en"><head><title>Default</title></head><body><div id="root"></div></body></html>'}));
+      await page.goto(`https://${host}/quebec?active=1`);
+      await page.addScriptTag({content:script});
+      await page.waitForFunction(()=>document.title==="Québec | Echelon Institute");
+      expect(await page.locator('meta[name="robots"]').getAttribute("content")).toBe(host.includes("echelonpass") ? "noindex, follow" : "index, follow");
+      expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca/quebec");
+      expect(await page.locator('html').getAttribute("lang")).toBe("fr-CA");
       await page.close();
     });
   }

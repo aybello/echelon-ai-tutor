@@ -51,11 +51,13 @@ describe("owner-authorized US state practice activation", () => {
     expect(quebec.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
     expect(new Set(courses.map(course => course.courseKey)).size).toBe(137);
     for (const course of quebec) {
-      expect(course.isActive).toBe(false);
-      expect(activeKeys).not.toContain(course.courseKey);
+      expect(course.isActive).toBe(true);
+      expect(activeKeys).toContain(course.courseKey);
     }
-    expect(activeKeys).toHaveLength(135);
-    expect(activeKeys.filter(key => key !== "electrician-309a")).toHaveLength(134);
+    expect(activeKeys).toHaveLength(137);
+    const previousCohort = activeKeys.filter(key => !key.startsWith("qc-"));
+    expect(previousCohort).toHaveLength(135);
+    expect(previousCohort.filter(key => key !== "electrician-309a")).toHaveLength(134);
     for (const key of approvedKeys) {
       expect(getCourseByKey(key)).toMatchObject({ isActive: true, teamAssignable: false, aliases: [], productKey: key, questionBankKey: key });
     }

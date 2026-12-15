@@ -9,17 +9,17 @@ import { buildDynamicSitemap } from "./blogSsr";
 import { buildLlmsTxt, injectQuebecPreparationIntoTemplate, PUBLIC_SSR_CACHE_CONTROL, STATIC_PAGE_META } from "./pageSsr";
 
 describe("SEO and geographic landing-page contract", () => {
-  it("serves the staged Quebec landing in French without indexing or sales", () => {
+  it("serves active Quebec sales in French and indexes only the Canadian canonical host", () => {
     const template = fs.readFileSync(path.resolve(process.cwd(), "client/index.html"), "utf8");
     for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com"]) {
       const html = injectQuebecPreparationIntoTemplate(template, host);
       expect(html).toContain('lang="fr-CA"');
-      expect(html).toContain('name="robots" content="noindex, follow"');
-      expect(html).not.toContain('name="robots" content="index, follow"');
+      expect(html).toContain(host === "echelonpass.com" ? 'name="robots" content="noindex, follow"' : 'name="robots" content="index, follow"');
       expect(html).toContain('property="og:locale" content="fr_CA"');
       expect(html).toContain('"inLanguage":"fr-CA"');
-      expect(html).toContain("En préparation.");
-      expect(html).toContain("ni offertes à la vente");
+      expect(html).not.toContain("En préparation.");
+      expect(html).toContain("15 questions");
+      expect(html).toContain("12 mois");
       expect(html).toContain('href="https://echeloninstitute.ca/quebec"');
     }
     expect(STATIC_PAGE_META.some(meta => meta.path === "/quebec")).toBe(false);
@@ -36,7 +36,7 @@ describe("SEO and geographic landing-page contract", () => {
       INDIVIDUAL_PRODUCTS.map(product => [product.key, product])
     );
     const expected = getAllCourses().filter(
-      course => course.isActive && productByKey.has(course.productKey)
+      course => course.isActive && course.examFamily !== "qc-state" && productByKey.has(course.productKey)
     );
 
     expect(COURSE_SEO_PAGES).toHaveLength(expected.length);
@@ -169,7 +169,9 @@ describe("SEO and geographic landing-page contract", () => {
     );
 
     expect(new Set(locations).size).toBe(locations.length);
+    expect(locations.filter(url => url === "https://echeloninstitute.ca/quebec")).toHaveLength(1);
     const usSitemap = await buildDynamicSitemap("echelonpass.com");
+    expect(usSitemap).not.toContain("/quebec");
     for (const page of [...REGION_SEO_PAGES, ...COURSE_SEO_PAGES]) {
       const canonical = canonicalPage(undefined, { indexable: true, path: page.path })!;
       if (canonical.region === "CA") expect(locations).toContain(canonical.href);

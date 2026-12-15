@@ -2,9 +2,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { INDIVIDUAL_PRODUCTS } from "../../../shared/products";
+import { quebecBank } from "../../../shared/quebecBanks";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
-const standard = INDIVIDUAL_PRODUCTS.filter(product => !product.key.startsWith("us-"));
+const qcKeys = ["qc-opa", "qc-ord"];
+const standard = INDIVIDUAL_PRODUCTS.filter(product =>
+  !product.key.startsWith("us-") && !qcKeys.includes(product.key),
+);
 const pricing = read("client/src/pages/Pricing.tsx");
 
 function pricingBlock(key: string) {
@@ -20,6 +24,18 @@ describe("released standard-course question copy", () => {
       expect(product.description, product.key).toContain("1,000+");
       expect(pricingBlock(product.key), product.key).toContain('features: ["1,000+ practice questions"');
     }
+  });
+
+  it.each(qcKeys)("keeps the separate French %s offer scoped to its 250-question bank", key => {
+    const product = INDIVIDUAL_PRODUCTS.find(item => item.key === key);
+    expect(product, key).toBeDefined();
+    expect(product!.description, key).toContain("Préparation en français");
+    expect(product!.description, key).toContain("12 mois");
+    expect(product!.description, key).not.toMatch(/\b1[,\s]?000\b/);
+    expect(quebecBank(key)?.count, key).toBe(250);
+    const offer = read("client/src/pages/QuebecLanding.tsx");
+    expect(offer).toContain("{bank.count} questions de pratique");
+    expect(offer).toContain("Aperçu gratuit de 15 questions.");
   });
 
   it("leaves the separate dedicated US inventories unchanged", () => {

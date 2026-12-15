@@ -71,6 +71,8 @@ const BANKKEY_EXAMTYPE_OVERRIDES: Record<string, string> = {
   "wpi-class2-wastewater-coll": "wpi-class2-water-coll",
   "wpi-class3-wastewater-coll": "wpi-class3-water-coll",
   "wpi-class4-wastewater-coll": "wpi-class4-water-coll",
+  "qc-opa-aqueduc": "qc-opa",
+  "qc-ord-distribution": "qc-ord",
 };
 
 export function bankKeyToExamType(bankKey: string): string {

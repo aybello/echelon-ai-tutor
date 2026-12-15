@@ -1,0 +1,31 @@
+{
+  "releaseKey": "quebec-activation-20261215",
+  "sourceCommit": "8098af4692c4ade21deef91de7ec821b54e59c92",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-15",
+  "packages": [
+    {
+      "id": "opa",
+      "bankKey": "qc-opa-aqueduc",
+      "files": {
+        "config.json": "e39c5ceb73dda9ae6d63246cdd5e5401b020527e427de4f41cd2431792a7ccf8",
+        "manifest.json": "35fab100ecd2c822b7085d00868c2735283f84d32bad6b456cd8fa4b51166a2c",
+        "REVIEW-RESULT.md": "a51c93687ebbca37e90b9c963af128d1ef38bfaafbc8802f7e4ab9e31082a870",
+        "source/conceptual.txt": "a43b7cf4c3eb868cd25a8c5042c1af0c97e89fcc714f5015df981e7c5dd2eecf",
+        "source/calculations.txt": "f2060ab7cf49450496f864d497c7b58b326f78ef70182149b36beead19a3d415",
+        "questions/bank-250.json": "9cd5ed69365162e8e96c50144904a2da7207a255a9384cdda4ea632cc952579d"
+      }
+    },
+    {
+      "id": "ord",
+      "bankKey": "qc-ord-distribution",
+      "files": {
+        "config.json": "23b20e430bcfcca11b8ba4201fe2b938a13933fa4e043e78e81e07627a4f3db2",
+        "manifest.json": "e81ab911b4264ac9dcf93c5735bc5982ad4bd40ca0b4e96ba4205941e8f10d5f",
+        "REVIEW-RESULT.md": "068b940de2949085def4183791b42cd67ac893f0a010039134f6479f4f09d780",
+        "source/conceptual.txt": "7d2c68352eefcd0e3857bd35fda3e027a6eeae5c83d59f7da57f0ecf72ace985",
+        "source/calculations.txt": "6eacaeb091611c939b127928432dfdec88d9a888c9ac18147257ba58e4bff707",
+        "questions/bank-250.json": "63d6dfefb13231e5e826d59dc0499682b2e6b67e4edd338b170c1e8c155503d7"
+      }
+    }
+  ]
+}

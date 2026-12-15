@@ -6,7 +6,7 @@ La bonne réponse est indiquée sous chaque item. Voir README.md pour la portée
 
 ### 1 : Nombre minimal d'échantillons bactériologiques (easy)
 
-Un réseau de distribution dessert 850 personnes. Selon le Règlement, quel nombre minimal d'échantillons bactériologiques faut-il prélever chaque mois?
+Un système assujetti à l'article 11 du RQEP compte 850 personnes dans sa clientèle réglementaire. Quel est le minimum mensuel d'échantillons pour le contrôle des coliformes totaux et d'E. coli?
 
 - **A.** 8 échantillons par mois, soit 2 par semaine durant les 4 semaines du mois
 - **B.** 4 échantillons par mois, soit 1 par semaine selon la population desservie
@@ -15,31 +15,31 @@ Un réseau de distribution dessert 850 personnes. Selon le Règlement, quel nomb
 
 **Réponse : D. 2 échantillons par mois, avec un minimum de 7 jours entre les prélèvements**
 
-Pour 21 à 1 000 personnes, le Règlement exige 2 échantillons mensuels espacés d'au moins 7 jours, afin que les deux résultats ne décrivent pas la même journée d'exploitation.
+Le minimum est de deux échantillons par mois pour une clientèle de 21 à 1 000 personnes. Lorsque le nombre de prélèvements est inférieur à quatre, l'intervalle doit être d'au moins sept jours.
 
 ### 2 : Nombre minimal d'échantillons bactériologiques (easy)
 
-Un réseau dessert 5 000 personnes. Quel est le nombre minimal d'échantillons bactériologiques exigé chaque mois et comment les répartit-on?
+Pour un système assujetti à l'article 11 dont la clientèle réglementaire est de 5 000 personnes, quel programme respecte le minimum mensuel et sa répartition dans le temps?
 
-- **A.** 12 échantillons par mois, soit 3 par semaine
-- **B.** 8 échantillons par mois, soit 2 par semaine
-- **C.** 2 échantillons par mois, espacés de 7 jours au moins
-- **D.** 5 échantillons par mois, soit 1 par 1 000 personnes
+- **A.** 5 échantillons, à raison de 1 par tranche de 1 000 personnes
+- **B.** 8 échantillons répartis le plus également possible entre les semaines
+- **C.** 12 échantillons, tous pendant la première semaine du mois
+- **D.** 2 échantillons, espacés d'au moins 7 jours
 
-**Réponse : B. 8 échantillons par mois, soit 2 par semaine**
+**Réponse : B. 8 échantillons répartis le plus également possible entre les semaines**
 
-La tranche de 1 001 à 8 000 personnes exige 8 échantillons mensuels, répartis à raison de 2 par semaine pour que le suivi couvre tout le mois.
+La tranche de 1 001 à 8 000 personnes exige au moins huit échantillons par mois. On les répartit, dans la mesure du possible en nombre égal, sur chacune des semaines comprises dans le mois.
 
 ### 3 : Nombre minimal d'échantillons bactériologiques (medium)
 
-Un réseau dessert 35 000 personnes. Quelle règle fixe le nombre minimal d'échantillons bactériologiques mensuels?
+Pour un système assujetti à l'article 11 dont la clientèle réglementaire est de 35 000 personnes, comment détermine-t-on le minimum mensuel et sa répartition dans le temps?
 
-- **A.** 1 échantillon par 1 000 personnes, répartis également sur les semaines si possible
-- **B.** 1 échantillon par 10 000 personnes, prélevé au début de chaque semaine
-- **C.** 8 échantillons par mois, soit 2 par semaine réparties sur le mois de calendrier complet
-- **D.** 35 échantillons par mois, dont la moitié au centre du réseau d'aqueduc
+- **A.** Répartir 35 échantillons (1 par 1 000 personnes) le plus également possible entre les semaines
+- **B.** Prévoir 8 échantillons par mois et effectuer tous les prélèvements la même semaine
+- **C.** Compter 1 échantillon par 10 000 personnes et effectuer les prélèvements au début du mois
+- **D.** Prévoir 35 échantillons par mois et les prélever à intervalles obligatoires de 7 jours
 
-**Réponse : A. 1 échantillon par 1 000 personnes, répartis également sur les semaines si possible**
+**Réponse : A. Répartir 35 échantillons (1 par 1 000 personnes) le plus également possible entre les semaines**
 
 De 8 001 à 100 000 personnes, le nombre est proportionnel à la population, soit 1 échantillon par 1 000 personnes, ce qui donne 35 échantillons pour ce réseau.
 
@@ -71,7 +71,7 @@ Le contrôle bactériologique du réseau porte sur les coliformes totaux, indica
 
 ### 6 : Points de prélèvement et extrémités du réseau (easy)
 
-Un responsable prélève 10 échantillons bactériologiques par mois. Quelle exigence du Règlement vise la localisation de ces prélèvements?
+Un système alimente plusieurs bâtiments et doit prélever 10 échantillons par mois en application de l'article 11. Quelle exigence vise la localisation de ces prélèvements?
 
 - **A.** Au moins 25 % des échantillons doivent être prélevés en amont du poste de pompage
 - **B.** La totalité des échantillons doit être prélevée au centre du réseau de distribution
@@ -80,37 +80,37 @@ Un responsable prélève 10 échantillons bactériologiques par mois. Quelle exi
 
 **Réponse : D. Au moins 50 % des échantillons doivent être prélevés aux extrémités du réseau**
 
-Les extrémités sont les secteurs les plus exposés à la perte de qualité, et la moitié des prélèvements mensuels doit donc y être faite.
+Au moins 5 des 10 échantillons prescrits doivent provenir des extrémités. L'article 12 ne s'applique pas à un système qui alimente un seul bâtiment.
 
 ### 7 : Points de prélèvement et extrémités du réseau (medium)
 
-Le Règlement ne définit pas les extrémités du réseau de distribution. Comment le responsable doit-il choisir ces points de prélèvement?
+Dans un réseau alimentant plusieurs bâtiments, quel critère hydraulique aide à repérer des points de prélèvement aux extrémités?
 
-- **A.** En retenant les points où la pression mesurée est la plus élevée du réseau
-- **B.** En retenant les points situés juste en aval du poste de rechloration du réseau d'aqueduc
+- **A.** En retenant les adresses des plus gros consommateurs industriels du secteur
+- **B.** En retenant les points où la pression mesurée est la plus élevée du réseau
 - **C.** En retenant des points éloignés du point d'entrée de l'eau ou à long temps de séjour
-- **D.** En retenant les adresses des plus gros consommateurs industriels du secteur
+- **D.** En retenant les points situés juste en aval du poste de rechloration du réseau d'aqueduc
 
 **Réponse : C. En retenant des points éloignés du point d'entrée de l'eau ou à long temps de séjour**
 
-Faute de définition réglementaire, le responsable retient les points où l'eau a le plus voyagé ou séjourné, car la qualité s'y dégrade en premier.
+On examine le trajet réel de l'eau, les alimentations et les secteurs où le renouvellement est lent. La distance à vol d'oiseau ne suffit pas. Le plan d'échantillonnage et son document explicatif permettent de justifier le choix des points.
 
 ### 8 : Points de prélèvement et extrémités du réseau (hard)
 
-Pourquoi le responsable doit-il éviter de prélever la totalité de ses échantillons mensuels aux extrémités du réseau?
+Dans un réseau desservant plusieurs bâtiments, pourquoi faut-il aussi considérer les différents secteurs hydrauliques lorsqu'on établit le plan d'échantillonnage?
 
 - **A.** Parce que l'ensemble des prélèvements doit rester représentatif de la qualité de l'eau distribuée
-- **B.** Parce que les extrémités du réseau comptent pour la moitié du volume d'eau distribué
-- **C.** Parce que le laboratoire accrédité refuse les échantillons provenant des extrémités du réseau
-- **D.** Parce que la pression aux extrémités fausse la mesure du chlore résiduel libre faite sur place
+- **B.** Parce que la pression aux extrémités fausse la mesure du chlore résiduel libre faite sur place
+- **C.** Parce que les extrémités du réseau comptent pour la moitié du volume d'eau distribué
+- **D.** Parce que le laboratoire accrédité refuse les échantillons provenant des extrémités du réseau
 
 **Réponse : A. Parce que l'ensemble des prélèvements doit rester représentatif de la qualité de l'eau distribuée**
 
-L'exigence de 50 % est un minimum aux extrémités, pas une consigne de tout y prélever : le programme doit couvrir l'ensemble des secteurs desservis.
+Sous réserve des emplacements prescrits, les points doivent fournir des données représentatives de l'ensemble du réseau. Le minimum de 50 % aux extrémités pour les échantillons de l'article 11 n'impose pas un partage exact en deux moitiés.
 
 ### 9 : Points de prélèvement et extrémités du réseau (medium)
 
-À quelle fréquence et à quel endroit les échantillons de turbidité sont-ils prélevés dans un réseau de distribution?
+Pour un réseau assujetti à l'article 21 et en service toute l'année, quel est le programme minimal de prélèvement d'eau distribuée pour le contrôle de la turbidité?
 
 - **A.** 52 échantillons par an, soit 1 par semaine, aux extrémités du réseau de distribution
 - **B.** 4 échantillons par an, soit 1 par trimestre, au poste de pompage principal
@@ -119,33 +119,33 @@ L'exigence de 50 % est un minimum aux extrémités, pas une consigne de tout y p
 
 **Réponse : C. 12 échantillons par an, soit 1 par mois, au centre du réseau de distribution**
 
-La turbidité du réseau se suit à raison de 1 échantillon par mois prélevé dans la partie centrale, ce qui reflète l'eau distribuée plutôt qu'un point isolé.
+Il faut au moins un échantillon chaque mois, à un endroit représentatif situé au centre de l'installation de distribution. Cela donne un minimum de 12 pour 12 mois de service; les prélever en une seule campagne ne conviendrait pas.
 
 ### 10 : Mesures sur place et acheminement au laboratoire (easy)
 
-Dans un réseau où l'eau est chlorée, que doit faire l'opérateur à chaque prélèvement bactériologique?
+Dans un réseau chloré sans chloramination, quand et où faut-il mesurer le chlore résiduel libre lors du contrôle prévu à l'article 11?
 
 - **A.** Mesurer le chlore résiduel libre au laboratoire dans les 48 heures suivantes
 - **B.** Mesurer sur place le chlore résiduel libre au moment du prélèvement
-- **C.** Mesurer le chlore résiduel total sur place une fois le mois terminé
-- **D.** Mesurer la turbidité sur place et le chlore résiduel une fois par semaine
+- **C.** Mesurer la turbidité sur place et le chlore résiduel une fois par semaine
+- **D.** Mesurer le chlore résiduel total sur place une fois le mois terminé
 
 **Réponse : B. Mesurer sur place le chlore résiduel libre au moment du prélèvement**
 
-Le chlore résiduel libre se dégrade dans le flacon, ce qui oblige à le mesurer sur place au moment même du prélèvement pour obtenir une valeur utile.
+On mesure le résiduel sur place, dans un échantillon prélevé à cette fin, immédiatement avant ou après le prélèvement destiné au laboratoire. On n'utilise pas le flacon microbiologique susceptible de contenir du thiosulfate. Le résultat est inscrit sur le formulaire de demande d'analyse.
 
 ### 11 : Mesures sur place et acheminement au laboratoire (medium)
 
-L'eau du réseau est désinfectée aux chloramines. Quelles mesures de chlore l'opérateur doit-il effectuer et consigner à chaque prélèvement?
+Dans un réseau chloraminé, quelles mesures de chlore faut-il effectuer sur place et consigner lors de chaque échantillonnage prévu à l'article 11?
 
-- **A.** Le chlore résiduel libre mesuré en double sur place
-- **B.** Le chlore résiduel libre et la turbidité de l'échantillon
-- **C.** Le chlore résiduel total et le pH mesuré à la même heure
+- **A.** Le chlore résiduel total et le pH mesuré à la même heure
+- **B.** Le chlore résiduel libre mesuré en double sur place
+- **C.** Le chlore résiduel libre et la turbidité de l'échantillon
 - **D.** Le chlore résiduel libre et le chlore résiduel total
 
 **Réponse : D. Le chlore résiduel libre et le chlore résiduel total**
 
-Avec des chloramines, la seule mesure du chlore libre ne décrit pas le résiduel réel : les deux mesures sont nécessaires pour suivre la désinfection.
+Le responsable fait mesurer le chlore résiduel libre et le chlore résiduel total et fait inscrire les deux résultats sur le formulaire de demande d'analyse. Leur différence, total moins libre, permet d'établir la concentration de chloramines au sens de l'annexe 1.
 
 ### 12 : Mesures sur place et acheminement au laboratoire (medium)
 
@@ -162,16 +162,16 @@ Les chloramines forment la part combinée du résiduel : elles correspondent don
 
 ### 13 : Mesures sur place et acheminement au laboratoire (easy)
 
-Après avoir rempli le formulaire de demande d'analyse, que doit faire l'opérateur de ses échantillons bactériologiques?
+Au sud du 55e parallèle, après avoir rempli et signé la demande d'analyse pour le contrôle des coliformes totaux et d'E. coli, que fait le préleveur des échantillons?
 
-- **A.** Les analyser sur place avec la trousse portative de mesure du chlore résiduel libre
-- **B.** Les transmettre au laboratoire de son choix une fois la semaine terminée
+- **A.** Les transmettre au laboratoire de son choix une fois la semaine terminée
+- **B.** Les conserver au poste de pompage jusqu'à la tournée du mois suivant
 - **C.** Les transmettre à un laboratoire accrédité dans les délais prévus par la procédure
-- **D.** Les conserver au poste de pompage jusqu'à la tournée du mois suivant
+- **D.** Les analyser sur place avec la trousse portative de mesure du chlore résiduel libre
 
 **Réponse : C. Les transmettre à un laboratoire accrédité dans les délais prévus par la procédure**
 
-Seul un laboratoire accrédité peut produire un résultat reconnu, et le dépassement des délais de conservation fait rejeter l'échantillon.
+Les échantillons et le formulaire sont expédiés dans les meilleurs délais au laboratoire accrédité. Le transport se fait en glacière isolée avec un agent réfrigérant approprié, sans congélation. Les 48 heures maximales s'écoulent entre le prélèvement et l'analyse. Le responsable conserve une copie du formulaire pendant au moins cinq ans.
 
 ### 14 : Normes de qualité et interprétation des résultats (medium)
 
@@ -188,133 +188,133 @@ La norme porte sur un volume de 100 millilitres, et confondre ce volume avec le 
 
 ### 15 : Normes de qualité et interprétation des résultats (medium)
 
-Sur une période de 30 jours consécutifs, quelle proportion des échantillons doit être exempte de bactéries coliformes totales?
+Sur 30 jours consécutifs, quelle règle s'applique à la présence de coliformes totaux dans les échantillons prélevés en application de l'article 11?
 
-- **A.** Au moins 75 % des échantillons prélevés durant la période
-- **B.** Au moins 95 % des échantillons prélevés durant la période
-- **C.** La totalité des échantillons prélevés durant la période
-- **D.** Au moins 90 % des échantillons prélevés durant la période
+- **A.** Moins de 21 échantillons : 100 % exempts; 21 ou plus : au moins 95 % exempts
+- **B.** Moins de 21 échantillons : au moins 90 % exempts; 21 ou plus : au plus un positif
+- **C.** Moins de 21 échantillons : au plus deux positifs; 21 ou plus : tous exempts
+- **D.** Moins de 21 échantillons : au plus un positif; 21 ou plus : au moins 90 % exempts
 
-**Réponse : D. Au moins 90 % des échantillons prélevés durant la période**
+**Réponse : D. Moins de 21 échantillons : au plus un positif; 21 ou plus : au moins 90 % exempts**
 
-La règle du 90 % s'applique à chaque période de 30 jours consécutifs, ce qui tolère quelques résultats positifs sans tolérer une dérive du réseau.
+Le régime change à 21 échantillons, et la période est de 30 jours consécutifs, non nécessairement un mois civil. Les limites par échantillon continuent de s'appliquer, notamment le maximum de 10 coliformes totaux par 100 mL en dénombrement et l'absence d'E. coli. Une membrane comptant plus de 200 colonies atypiques compte comme positive pour la règle sur 30 jours.
 
 ### 16 : Normes de qualité et interprétation des résultats (hard)
 
 Quelle norme le Règlement fixe-t-il pour Escherichia coli dans l'eau distribuée?
 
 - **A.** L'eau peut contenir jusqu'à 1 bactérie par 100 millilitres d'eau
-- **B.** L'eau doit être exempte de cette bactérie, sans limite numérique
-- **C.** L'eau doit respecter la même limite que les coliformes totaux
-- **D.** L'eau peut contenir jusqu'à 10 bactéries par 100 millilitres d'eau
+- **B.** L'échantillon analysé doit être exempt d'E. coli
+- **C.** L'eau peut contenir jusqu'à 10 bactéries par 100 millilitres d'eau
+- **D.** L'eau doit respecter la même limite que les coliformes totaux
 
-**Réponse : B. L'eau doit être exempte de cette bactérie, sans limite numérique**
+**Réponse : B. L'échantillon analysé doit être exempt d'E. coli**
 
-E. coli est un indicateur de contamination fécale : sa seule présence rend l'eau non conforme, et le Règlement ne lui associe pas de limite chiffrée.
+La détection d'E. coli dans l'échantillon d'eau distribuée constitue une non-conformité. La tolérance prévue pour certains résultats de coliformes totaux ne s'applique pas à E. coli.
 
 ### 17 : Normes de qualité et interprétation des résultats (medium)
 
 Quel résultat de turbidité constitue un dépassement de la norme pour un échantillon mensuel prélevé au centre du réseau?
 
-- **A.** Un résultat supérieur à 0,3 UTN
-- **B.** Un résultat supérieur à 10 UTN
-- **C.** Un résultat supérieur à 1 UTN
-- **D.** Un résultat supérieur à 5 UTN
+- **A.** 5,0 UTN
+- **B.** 1,0 UTN
+- **C.** 0,3 UTN
+- **D.** 5,3 UTN
 
-**Réponse : D. Un résultat supérieur à 5 UTN**
+**Réponse : D. 5,3 UTN**
 
-La norme applicable aux échantillons prélevés dans la partie centrale du réseau est de 5 UTN, et un résultat plus élevé exige des échantillons de reprise.
+La limite applicable à cet échantillon d'eau distribuée est de 5,0 UTN inclusivement. Seul 5,3 UTN la dépasse. Les limites particulières de turbidité à la production ne sont pas les seuils de cet exercice.
 
 ### 18 : Normes de qualité et interprétation des résultats (medium)
 
-À quelle période de l'année les prélèvements de plomb et de cuivre doivent-ils être effectués dans le réseau?
+Un système assujetti au contrôle du plomb et du cuivre est en service toute l'année. Pendant quelle période doit-il effectuer les prélèvements annuels de l'article 14.1?
 
-- **A.** Entre le 1er janvier et le 1er avril de chaque année
-- **B.** Entre le 1er octobre et le 1er janvier qui suit
-- **C.** Entre le 1er juillet et le 1er octobre de chaque année
-- **D.** Entre le 1er avril et le 1er juillet de chaque année
+- **A.** Du 1er janvier au 31 mars
+- **B.** Du 1er avril au 30 juin
+- **C.** Du 1er juillet au 30 septembre
+- **D.** Du 1er octobre au 31 décembre
 
-**Réponse : C. Entre le 1er juillet et le 1er octobre de chaque année**
+**Réponse : C. Du 1er juillet au 30 septembre**
 
-La période estivale est imposée pour que les résultats soient comparables d'une année à l'autre, le nombre d'échantillons variant selon la population.
+La période prévue est le trimestre commençant le 1er juillet. Si le système n'est pas en service durant ce trimestre, une autre période de service est permise. L'article 14.1 prévoit séparément les nombres minimaux et les conditions permettant de les réduire.
 
 ### 19 : Non-conformité et échantillonnage de reprise (easy)
 
-Des bactéries E. coli sont détectées dans le réseau. Quelle mesure le responsable doit-il communiquer aux utilisateurs?
+Après détection d'E. coli dans l'eau distribuée d'un réseau municipal résidentiel, quelle est la durée minimale d'ébullition que l'avis aux utilisateurs concernés doit prescrire avant ingestion?
 
-- **A.** Faire bouillir l'eau pendant au moins dix minutes avant de la consommer
+- **A.** Filtrer l'eau avec un filtre domestique avant de la consommer
 - **B.** Faire bouillir l'eau pendant au moins une minute avant de la consommer
-- **C.** Filtrer l'eau avec un filtre domestique avant de la consommer
-- **D.** Laisser couler l'eau pendant cinq minutes avant de la consommer
+- **C.** Laisser couler l'eau pendant cinq minutes avant de la consommer
+- **D.** Faire bouillir l'eau pendant au moins dix minutes avant de la consommer
 
 **Réponse : B. Faire bouillir l'eau pendant au moins une minute avant de la consommer**
 
-L'ébullition d'au moins une minute inactive les bactéries pathogènes, et l'avis vise aussi les boissons, le lavage des aliments crus et le brossage des dents.
+Le responsable avise les utilisateurs concernés sitôt informé, sans attendre la reprise. Il faut faire bouillir l'eau au moins une minute avant de l'ingérer. L'avis vise aussi les boissons, la préparation des aliments, le lavage des fruits et légumes à manger crus, les glaçons et le brossage des dents. Les établissements de santé et de services sociaux, d'enseignement ou de détention concernés sont avisés individuellement.
 
 ### 20 : Non-conformité et échantillonnage de reprise (hard)
 
-Un réseau desservant 3 000 personnes subit un dépassement bactériologique. Combien d'échantillons de reprise faut-il prélever par jour?
+Une non-conformité microbiologique de l'eau distribuée concerne 3 000 utilisateurs. Le responsable, assujetti à l'article 39, a accès par la route à un laboratoire accrédité. Quel est le programme minimal de reprise dans le réseau?
 
 - **A.** 4 échantillons par jour, durant deux jours espacés de moins de 72 heures
 - **B.** 2 échantillons par jour, durant deux jours espacés de moins de 72 heures
-- **C.** 20 échantillons par jour, durant deux jours espacés de moins de 72 heures
-- **D.** 3 échantillons par jour, soit 1 par tranche de 1 000 personnes desservies
+- **C.** 3 échantillons par jour, soit 1 par tranche de 1 000 personnes desservies
+- **D.** 20 échantillons par jour, durant deux jours espacés de moins de 72 heures
 
 **Réponse : A. 4 échantillons par jour, durant deux jours espacés de moins de 72 heures**
 
-Pour la tranche de 501 à 5 000 personnes, la reprise est de 4 échantillons par jour, et le court intervalle évite de juger le réseau sur une seule journée.
+Pour 501 à 5 000 utilisateurs concernés, il faut au moins quatre échantillons par jour pendant deux jours séparés de moins de 72 heures, soit huit au total. Sans accès routier à un laboratoire accrédité, la reprise peut avoir lieu le même jour, avec au moins deux heures entre chaque prélèvement.
 
 ### 21 : Non-conformité et échantillonnage de reprise (hard)
 
-Que faut-il démontrer pour établir le retour à la conformité après un dépassement bactériologique?
+Pour un réseau ayant accès par la route à un laboratoire accrédité, quels résultats doivent notamment montrer les échantillons de reprise de l'eau distribuée après une non-conformité microbiologique?
 
-- **A.** L'absence de coliformes totaux lors d'un seul jour d'échantillonnage suivant les mesures correctives
-- **B.** Le maintien du chlore résiduel libre durant sept jours consécutifs après les mesures correctives
-- **C.** La conformité des résultats de turbidité sur une période de 30 jours consécutifs
-- **D.** L'absence de coliformes totaux lors de deux jours d'échantillonnage espacés de moins de 72 heures
+- **A.** L'absence de coliformes totaux dans le premier échantillon du premier jour, la mesure du chlore résiduel remplaçant cette recherche pour les suivants
+- **B.** Un chlore résiduel stable dans tous les échantillons, sans autre analyse
+- **C.** Une turbidité conforme pendant chacune des deux journées de reprise
+- **D.** L'absence de coliformes totaux dans tous les échantillons requis et la conformité pour les autres paramètres microbiologiques analysés
 
-**Réponse : D. L'absence de coliformes totaux lors de deux jours d'échantillonnage espacés de moins de 72 heures**
+**Réponse : D. L'absence de coliformes totaux dans tous les échantillons requis et la conformité pour les autres paramètres microbiologiques analysés**
 
-Deux jours rapprochés de résultats exempts démontrent que le correctif a tenu, et le responsable doit aussi déterminer l'origine probable de la contamination.
+La reprise respecte les nombres et les délais de l'article 39. Après désinfection de l'eau brute ou surchloration du réseau, le prélèvement de retour à la conformité microbiologique ne peut précéder un délai de 48 heures. Si le réseau est alimenté par un autre réseau, il faut aussi la conformité de l'eau fournie. Une contamination de l'eau brute visée aux articles 39 ou 39.1 peut imposer le maintien de l'avis jusqu'aux correctifs. Lorsque les conditions de levée sont remplies, le responsable informe les destinataires selon l'article 41.
 
 ### 22 : Compétence, supervision et déclaration du responsable (medium)
 
-Dans une installation municipale de distribution desservant au moins une résidence, qui peut prélever les échantillons réglementaires?
+Dans un réseau municipal résidentiel assujetti au chapitre V, quelle règle s'applique à la personne chargée du prélèvement d'eau à des fins d'analyse?
 
-- **A.** Le laboratoire accrédité, qui doit se déplacer pour chaque prélèvement
-- **B.** Un préposé formé par l'exploitant, même s'il n'est pas reconnu compétent
-- **C.** Une personne reconnue compétente, y compris le remplaçant de fin de semaine
-- **D.** Une personne reconnue compétente, sauf durant les périodes de vacances
+- **A.** Une formation interne suffit pour prélever sans supervision pendant un remplacement
+- **B.** Elle doit être à l'emploi du laboratoire qui analysera les échantillons, l'accréditation de ce laboratoire pour l'analyse valant aussi pour les prélèvements
+- **C.** Elle doit être reconnue compétente ou supervisée par une personne qui l'est, sauf si son employeur est un laboratoire accrédité à des fins de prélèvements
+- **D.** Elle doit être elle-même reconnue compétente dans tous les cas, même si elle ne fait que prélever sous supervision
 
-**Réponse : C. Une personne reconnue compétente, y compris le remplaçant de fin de semaine**
+**Réponse : C. Elle doit être reconnue compétente ou supervisée par une personne qui l'est, sauf si son employeur est un laboratoire accrédité à des fins de prélèvements**
 
-Le prélèvement et les mesures sur place font partie des tâches d'opération et de suivi, et cette exigence vaut aussi pour les remplacements.
+Le prélèvement fait l'objet d'une disposition particulière. L'accréditation en cause dans l'exception est celle du laboratoire à des fins de prélèvements. En revanche, les devoirs d'opération et de suivi d'une installation municipale visée desservant au moins une résidence doivent être exécutés par une personne elle-même reconnue compétente.
 
 ### 23 : Compétence, supervision et déclaration du responsable (hard)
 
-Un plombier intervient sur une pompe mise hors service par l'opérateur. Doit-il être reconnu compétent pour ce travail?
+Qui signe le formulaire réglementaire de demande d'analyse et que doit conserver le responsable du système de distribution?
 
-- **A.** Non, et il peut aussi remettre l'équipement en service après son travail
-- **B.** Non, et c'est la personne reconnue compétente qui assure la remise en service
-- **C.** Oui, parce qu'il travaille sur un équipement du réseau de distribution
-- **D.** Oui, sauf si l'exploitant consigne son intervention au rapport journalier
+- **A.** Le laboratoire le signe à la réception; le responsable conserve seulement le rapport de résultats
+- **B.** Le préleveur le signe; le responsable conserve au moins cinq ans une copie du formulaire transmis
+- **C.** Le transporteur le signe et conserve l'original pendant tout le transport
+- **D.** Le responsable le signe avant la tournée; le préleveur conserve seulement la liste des adresses
 
-**Réponse : B. Non, et c'est la personne reconnue compétente qui assure la remise en service**
+**Réponse : B. Le préleveur le signe; le responsable conserve au moins cinq ans une copie du formulaire transmis**
 
-Le métier spécialisé peut intervenir sur un équipement hors service, mais la mise hors service, la désinfection et la remise en service restent réservées.
+La personne qui prélève remplit et signe le formulaire conforme au modèle du ministre pour attester les conditions de prélèvement, de conservation et d'envoi. Le responsable garde sa copie à la disposition du ministre.
 
 ### 24 : Compétence, supervision et déclaration du responsable (medium)
 
-Le responsable remplace une seule conduite, avec interruption de service pour les usagers alimentés. Doit-il transmettre une nouvelle déclaration au Ministère?
+Une installation assujettie à l'article 10.1 est remise en service après une modification ayant nécessité une interruption. Un paramètre de la section II de l'annexe 3 a changé. Que doit faire le responsable?
 
-- **A.** Non, le remplacement d'une seule conduite n'oblige pas une nouvelle déclaration
-- **B.** Oui, avant le début des travaux puisque le service sera interrompu
-- **C.** Oui, dans les 30 jours suivant la fin des travaux de remplacement de la conduite
-- **D.** Non, mais il doit produire une déclaration dans les 12 mois suivants
+- **A.** Transmettre une nouvelle déclaration dans les 30 jours suivant la remise en service
+- **B.** Attendre la préparation du prochain bilan annuel pour déclarer le changement
+- **C.** Transmettre dans les 30 jours un relevé limité aux changements de la section I
+- **D.** Conserver le renseignement au poste sans nouvelle transmission au ministre
 
-**Réponse : A. Non, le remplacement d'une seule conduite n'oblige pas une nouvelle déclaration**
+**Réponse : A. Transmettre une nouvelle déclaration dans les 30 jours suivant la remise en service**
 
-La déclaration vise les changements durables comme la mise en service ou le changement de propriétaire, et la règle des 30 jours s'applique à ces cas.
+Dans ce cas, une nouvelle déclaration est requise. Si aucun paramètre de la section II n'est affecté, seuls les renseignements modifiés des sections I ou III doivent être communiqués, dans le même délai.
 
 ### 25 : Tournée d'inspection des installations de pompage (easy)
 
@@ -370,7 +370,7 @@ La consignation journalière crée l'historique qui permet de comparer les relev
 
 ### 29 : Pompes centrifuges, amorçage et cavitation (medium)
 
-Pourquoi faut-il amorcer une pompe centrifuge installée en puits sec avant de la démarrer?
+Une pompe centrifuge non autoamorçante est installée au-dessus du plan d'eau et son circuit d'aspiration est vide. Pourquoi faut-il l'amorcer selon la procédure du fabricant avant le démarrage?
 
 - **A.** Parce que le moteur électrique chauffe davantage lorsqu'il démarre à vide et sans charge
 - **B.** Parce que la garniture mécanique doit être lubrifiée par de l'eau chaude
@@ -385,14 +385,14 @@ Une roue qui tourne dans l'air ne crée pas la dépression nécessaire : la pomp
 
 Quel bruit trahit la cavitation d'une pompe centrifuge en service?
 
-- **A.** Un ronflement grave du moteur lorsque le débit augmente
+- **A.** Un claquement régulier dans la conduite de refoulement
 - **B.** Un bruit de gravier dans la volute, accompagné de vibrations
-- **C.** Un sifflement aigu au niveau du presse-étoupe de la pompe
-- **D.** Un claquement régulier dans la conduite de refoulement
+- **C.** Un ronflement grave du moteur lorsque le débit augmente
+- **D.** Un sifflement aigu au niveau du presse-étoupe de la pompe
 
 **Réponse : B. Un bruit de gravier dans la volute, accompagné de vibrations**
 
-Les bulles de vapeur implosent au contact de la roue, ce qui produit ce bruit caractéristique et attaque le métal de la roue et de la volute.
+Des bulles de vapeur se forment dans une zone de basse pression puis s'effondrent lorsque la pression remonte. Le bruit de gravier et les vibrations sont des indices de cavitation; l'effondrement près des surfaces peut les éroder.
 
 ### 31 : Pompes centrifuges, amorçage et cavitation (hard)
 
@@ -401,9 +401,9 @@ Quelle condition provoque la cavitation à l'aspiration d'une pompe centrifuge?
 - **A.** La pression de refoulement dépasse la pression nominale de la conduite de distribution
 - **B.** La température de l'eau pompée descend sous le point de congélation
 - **C.** La vitesse de rotation de la roue tombe sous le régime nominal
-- **D.** La pression à l'aspiration descend sous la tension de vapeur de l'eau pompée
+- **D.** En entrée de roue, la pression absolue chute sous la tension de vapeur à la température de l'eau
 
-**Réponse : D. La pression à l'aspiration descend sous la tension de vapeur de l'eau pompée**
+**Réponse : D. En entrée de roue, la pression absolue chute sous la tension de vapeur à la température de l'eau**
 
 Sous la tension de vapeur, l'eau se vaporise dans la pompe; les bulles implosent ensuite dans la zone de pression plus élevée de la roue.
 
@@ -435,16 +435,16 @@ La pompe débite là où la charge qu'elle fournit égale celle que le réseau l
 
 ### 34 : Courbes de pompe et point de fonctionnement (hard)
 
-Que se passe-t-il quand on ferme partiellement la vanne de refoulement d'une pompe centrifuge?
+Une pompe centrifuge tourne à vitesse constante sur la partie descendante de sa courbe hauteur-débit. Quel déplacement du point de fonctionnement entraîne une fermeture partielle de la vanne de refoulement?
 
-- **A.** Le débit demeure constant parce que la pompe tourne au régime nominal
-- **B.** Le débit augmente et la hauteur manométrique totale diminue le long de la courbe
-- **C.** Le débit et la hauteur manométrique totale diminuent dans la même proportion
+- **A.** Le débit et la hauteur manométrique totale diminuent dans la même proportion
+- **B.** Le débit demeure constant parce que la pompe tourne au régime nominal
+- **C.** Le débit augmente et la hauteur manométrique totale diminue le long de la courbe
 - **D.** Le débit diminue et la hauteur manométrique totale augmente le long de la courbe
 
 **Réponse : D. Le débit diminue et la hauteur manométrique totale augmente le long de la courbe**
 
-Le point de fonctionnement se déplace sur la courbe de la pompe vers la gauche : moins de débit, plus de charge, et un rendement souvent plus faible.
+La vanne augmente la résistance du circuit. Le nouveau point sur la courbe de pompe correspond à un débit plus faible et à une hauteur fournie plus élevée. L'évolution du rendement dépend du point de départ.
 
 ### 35 : Courbes de pompe et point de fonctionnement (medium)
 
@@ -474,11 +474,11 @@ Le réservoir sert de tampon : il se remplit quand la demande est faible et se v
 
 ### 37 : Réservoirs, démarrage et arrêt des pompes (medium)
 
-Quel élément maintient la pression dans un réservoir hydropneumatique?
+Dans un réservoir hydropneumatique à contact direct entre l'air et l'eau, quel élément restitue de l'énergie à l'eau entre deux démarrages de pompe?
 
-- **A.** Le variateur de vitesse qui ajuste le régime de la pompe du poste
-- **B.** La vanne autorégulatrice installée à la sortie du réservoir
-- **C.** La hauteur du réservoir par rapport au secteur desservi par le réseau
+- **A.** La vanne autorégulatrice installée à la sortie du réservoir
+- **B.** La hauteur du réservoir par rapport au secteur desservi par le réseau
+- **C.** Le variateur de vitesse qui ajuste le régime de la pompe du poste
 - **D.** Le coussin d'air comprimé au-dessus du plan d'eau du réservoir
 
 **Réponse : D. Le coussin d'air comprimé au-dessus du plan d'eau du réservoir**
@@ -526,16 +526,16 @@ Une alarme peut venir d'un capteur défaillant comme d'une baisse réelle : conf
 
 ### 41 : Variateurs de vitesse, alarmes et télémétrie (easy)
 
-Pourquoi l'exploitant fait-il tourner périodiquement la génératrice d'alimentation de secours du poste de pompage?
+Pendant une pointe de consommation, la télémétrie indique qu'un ordre de marche a été envoyé à la deuxième pompe. Quelle vérification montre le mieux qu'elle contribue réellement à l'alimentation du réseau?
 
-- **A.** Pour confirmer qu'elle démarrera et prendra la charge lors d'une panne
-- **B.** Pour maintenir la pression du réservoir hydropneumatique du poste de pompage
-- **C.** Pour vérifier le réglage de la vanne autorégulatrice du poste
-- **D.** Pour réduire la consommation d'énergie du poste de pompage
+- **A.** Comparer le retour d'état, le débit et la pression aux valeurs attendues
+- **B.** Relire la consigne de démarrage inscrite au programme d'alternance
+- **C.** Comparer les heures de marche cumulées des deux pompes la veille
+- **D.** Relever la puissance nominale indiquée sur la plaque du moteur
 
-**Réponse : A. Pour confirmer qu'elle démarrera et prendra la charge lors d'une panne**
+**Réponse : A. Comparer le retour d'état, le débit et la pression aux valeurs attendues**
 
-Une génératrice qui ne tourne pas s'encrasse et se décharge; l'essai périodique sous charge est la seule façon de confirmer qu'elle répondra.
+Un ordre de marche ne prouve pas que la pompe débite. Son état réel et la réponse hydraulique du poste permettent de vérifier que le service attendu est assuré.
 
 ### 42 : Entretien des garnitures, des paliers et suivi de l'énergie (medium)
 
@@ -567,14 +567,14 @@ Le jeu qui s'installe dans un palier usé se traduit par de la chaleur et des vi
 
 Pourquoi l'opérateur suit-il l'énergie consommée par mètre cube d'eau pompé?
 
-- **A.** Parce que ce rapport fixe la hauteur manométrique totale du poste de pompage
-- **B.** Parce qu'une hausse de ce rapport signale une perte de rendement de la pompe
-- **C.** Parce que ce rapport sert à calculer la dose de chlore au poste de rechloration
-- **D.** Parce que ce rapport détermine le nombre d'échantillons mensuels du réseau
+- **A.** Parce que ce rapport détermine le nombre d'échantillons mensuels du réseau
+- **B.** Parce que sa tendance aide à détecter une dérive à conditions hydrauliques comparables
+- **C.** Parce que ce rapport fixe la hauteur manométrique totale du poste de pompage
+- **D.** Parce que ce rapport sert à calculer la dose de chlore au poste de rechloration
 
-**Réponse : B. Parce qu'une hausse de ce rapport signale une perte de rendement de la pompe**
+**Réponse : B. Parce que sa tendance aide à détecter une dérive à conditions hydrauliques comparables**
 
-L'énergie par mètre cube rapporte la dépense au travail réellement fait : sa dérive trahit une roue usée, un encrassement ou une vanne mal réglée.
+On compare l'énergie par volume à débit, hauteur et configuration comparables. Une hausse justifie de vérifier les conditions d'exploitation, les instruments et le rendement du groupe; elle n'identifie pas à elle seule la cause.
 
 ### 45 : Rinçage conventionnel et rinçage unidirectionnel (medium)
 
@@ -594,13 +594,13 @@ Le rinçage unidirectionnel isole un tronçon par des vannes afin d'obtenir une 
 Dans quel ordre progresse-t-on lorsqu'on rince un secteur de façon unidirectionnelle?
 
 - **A.** On part de la conduite d'alimentation et on progresse vers les extrémités, tronçon par tronçon
-- **B.** On ouvre d'abord les bornes d'incendie les plus éloignées du poste de pompage
-- **C.** On rince les conduites de petit diamètre avant la conduite maîtresse du secteur
-- **D.** On part des extrémités du secteur et on remonte, tronçon par tronçon, vers la conduite d'alimentation
+- **B.** On rince les conduites de petit diamètre avant la conduite maîtresse du secteur
+- **C.** On part des extrémités du secteur et on remonte, tronçon par tronçon, vers la conduite d'alimentation
+- **D.** On ouvre d'abord les bornes d'incendie les plus éloignées du poste de pompage
 
 **Réponse : A. On part de la conduite d'alimentation et on progresse vers les extrémités, tronçon par tronçon**
 
-En progressant de l'amont vers l'aval, on rince avec de l'eau déjà nettoyée et on évite de ramener les dépôts dans un tronçon traité.
+On part d'une alimentation en eau de bonne qualité et on progresse vers l'aval. L'eau du tronçon suivant arrive ainsi par une conduite déjà rincée, ce qui évite d'y entraîner les dépôts d'un tronçon non rincé.
 
 ### 47 : Rinçage conventionnel et rinçage unidirectionnel (easy)
 
@@ -643,55 +643,55 @@ Une manoeuvre brusque crée une onde de pression qui peut fissurer un joint, dé
 
 ### 50 : Séquence des vannes et vitesse de balayage (medium)
 
-Quelle vitesse d'écoulement vise-t-on dans la conduite rincée pour décoller les dépôts?
+Dans la mise en situation de rinçage unidirectionnel du Guide ORD, quelle vitesse minimale sert de cible pour calculer le débit à atteindre dans le tronçon?
 
-- **A.** Environ 5 m/s, mesurée directement à la sortie du poste de surpression
-- **B.** La vitesse importe peu : c'est le volume total d'eau rejeté qui emporte les dépôts du réseau
+- **A.** La vitesse importe peu : c'est le volume total d'eau rejeté qui emporte les dépôts du réseau
+- **B.** Environ 0,2 m/s, soit la vitesse habituelle de l'eau en période de pointe
 - **C.** Au moins 1 m/s dans le tronçon rincé, vérifiée par la mesure du débit à la borne
-- **D.** Environ 0,2 m/s, soit la vitesse habituelle de l'eau en période de pointe
+- **D.** Environ 5 m/s, mesurée directement à la sortie du poste de surpression
 
 **Réponse : C. Au moins 1 m/s dans le tronçon rincé, vérifiée par la mesure du débit à la borne**
 
-Le guide retient une vitesse de balayage d'au moins 1 m/s, car c'est le frottement de l'eau sur la paroi qui remet les dépôts en suspension.
+L'exercice fixe une cible de 1 m/s. Le débit requis est la vitesse multipliée par la section intérieure. Sur le terrain, le programme de rinçage tient compte du réseau, du débit réellement disponible et du maintien des pressions.
 
 ### 51 : Séquence des vannes et vitesse de balayage (hard)
 
-Que se passe-t-il si on ouvre trop de bornes d'incendie en même temps lors d'un rinçage?
+Si le débit disponible est limité, quel risque présente l'ouverture simultanée de plusieurs bornes de branches différentes pendant un rinçage unidirectionnel?
 
-- **A.** La vitesse dans chaque conduite baisse et le balayage des dépôts devient inefficace
-- **B.** La vitesse augmente dans chaque conduite et les dépôts sont évacués plus vite
-- **C.** La pression monte dans le secteur et sollicite les joints des conduites anciennes du réseau
-- **D.** Le chlore résiduel libre mesuré à la borne d'incendie augmente dans le secteur
+- **A.** Le partage du débit peut rendre la vitesse insuffisante dans le tronçon à balayer
+- **B.** Chaque tronçon reçoit nécessairement le débit mesuré à l'entrée du secteur
+- **C.** La pression monte dans les branches ouvertes à mesure que le débit se partage
+- **D.** Le débit d'une seule borne suffit alors à établir la vitesse dans chaque branche
 
-**Réponse : A. La vitesse dans chaque conduite baisse et le balayage des dépôts devient inefficace**
+**Réponse : A. Le partage du débit peut rendre la vitesse insuffisante dans le tronçon à balayer**
 
-Le débit disponible se partage entre les bornes ouvertes : la vitesse tombe sous le seuil de balayage et le rinçage ne fait que diluer l'eau.
+Le partage dépend de la configuration et des pertes de charge. On suit la séquence prévue et on contrôle le débit du tronçon et la pression, plutôt que de déduire la vitesse du seul nombre de bornes ouvertes.
 
 ### 52 : Suivi de la turbidité et du chlore résiduel pendant le rinçage (easy)
 
 Quel paramètre suit-on à la borne d'incendie pour juger qu'un rinçage est terminé?
 
 - **A.** La dureté de l'eau, mesurée au début et à la fin de chaque tronçon rincé
-- **B.** Le niveau du réservoir d'eau potable alimentant le secteur en rinçage
-- **C.** La température de l'eau rejetée, comparée à celle du réseau voisin
+- **B.** La température de l'eau rejetée, comparée à celle du réseau voisin
+- **C.** Le niveau du réservoir d'eau potable alimentant le secteur en rinçage
 - **D.** La turbidité, qui doit redescendre et se stabiliser à une valeur basse et constante
 
 **Réponse : D. La turbidité, qui doit redescendre et se stabiliser à une valeur basse et constante**
 
-La turbidité mesure la matière en suspension : tant qu'elle reste élevée, des dépôts continuent de sortir et le rinçage doit se poursuivre.
+On suit la baisse et la stabilisation de la turbidité par rapport à la valeur attendue pour l'eau d'alimentation. Si elle reste élevée, on vérifie la cause et les autres critères du programme, notamment le débit, la pression et, s'il y a lieu, le fer et le chlore résiduel.
 
 ### 53 : Suivi de la turbidité et du chlore résiduel pendant le rinçage (medium)
 
-Que suggère un chlore résiduel libre très faible mesuré au bout d'un tronçon rincé?
+Dans un secteur alimenté en eau chlorée sans chloramination, que peut suggérer un chlore résiduel libre très faible au bout d'un tronçon?
 
-- **A.** Un débit de rinçage supérieur à celui qui est prévu sur la fiche de rinçage
-- **B.** Un turbidimètre portatif mal étalonné lors de la tournée de la veille
+- **A.** Une pression de service trop élevée dans la conduite maîtresse du secteur
+- **B.** Un débit de rinçage supérieur à celui qui est prévu sur la fiche de rinçage
 - **C.** Une eau stagnante et une demande en chlore élevée dans ce tronçon du réseau
-- **D.** Une pression de service trop élevée dans la conduite maîtresse du secteur
+- **D.** Un turbidimètre portatif mal étalonné lors de la tournée de la veille
 
 **Réponse : C. Une eau stagnante et une demande en chlore élevée dans ce tronçon du réseau**
 
-Le chlore se consomme au contact des dépôts et du biofilm; un résiduel bas en bout de ligne signale une eau vieille et une demande importante.
+Une eau peu renouvelée ou une consommation de chlore par les dépôts peut expliquer la mesure. On vérifie aussi la fiabilité de l'appareil et le résiduel en amont avant d'attribuer l'écart au tronçon.
 
 ### 54 : Suivi de la turbidité et du chlore résiduel pendant le rinçage (hard)
 
@@ -708,20 +708,20 @@ Le chlore libre continue de réagir et de se dissiper après le prélèvement : 
 
 ### 55 : Suivi réglementaire de la qualité de l'eau distribuée (medium)
 
-Selon le Règlement, à quelle fréquence prélève-t-on la turbidité dans le réseau de distribution?
+La turbidité de l'eau distribuée au centre du réseau passe de 0,4 à 1,1 UTN, au-dessus des valeurs habituelles du secteur. Quelle interprétation convient?
 
-- **A.** Douze échantillons par année, soit un par mois, prélevés au centre du réseau
-- **B.** Deux échantillons par mois, espacés d'au moins sept jours, au centre du réseau
-- **C.** Douze échantillons par année, prélevés aux extrémités du réseau de distribution
-- **D.** Un échantillon par 1 000 personnes desservies, prélevé chaque mois en réseau
+- **A.** La valeur reste sous 5,0 UTN, mais la hausse justifie une vérification du réseau
+- **B.** La valeur impose à elle seule un avis d'ébullition dans tout le secteur
+- **C.** La valeur dépasse la limite du réseau dès qu'elle atteint 1,0 UTN
+- **D.** La valeur établit que le filtre de l'installation de production est défaillant
 
-**Réponse : A. Douze échantillons par année, soit un par mois, prélevés au centre du réseau**
+**Réponse : A. La valeur reste sous 5,0 UTN, mais la hausse justifie une vérification du réseau**
 
-Le suivi de la turbidité en réseau est mensuel et se fait au centre du réseau, afin de suivre l'eau qui a déjà parcouru une partie des conduites.
+Une variation inhabituelle peut révéler un bris, un rinçage ou une modification de l'écoulement avant même un dépassement. On examine l'historique et les travaux; s'il existe des motifs de soupçonner une non-conformité, l'article 42 impose de prélever sans délai les échantillons nécessaires et de les faire analyser.
 
 ### 56 : Suivi réglementaire de la qualité de l'eau distribuée (easy)
 
-Où doit-on prélever la moitié des échantillons bactériologiques mensuels du réseau?
+Dans un système qui alimente plusieurs bâtiments, où doit-on prélever au moins la moitié des échantillons prescrits par l'article 11?
 
 - **A.** Au centre du réseau, à proximité immédiate du poste de rechloration
 - **B.** Aux extrémités de l'installation de distribution desservie par le réseau
@@ -730,72 +730,72 @@ Où doit-on prélever la moitié des échantillons bactériologiques mensuels du
 
 **Réponse : B. Aux extrémités de l'installation de distribution desservie par le réseau**
 
-Les extrémités sont les points les plus défavorables : l'eau y est la plus vieille, donc 50 % des échantillons mensuels doivent y être prélevés.
+Au moins 50 % des échantillons prescrits doivent provenir des extrémités du système de distribution. Il ne s'agit pas d'un partage fixe. L'article 12 ne s'applique pas au système qui alimente un seul bâtiment.
 
 ### 57 : Suivi réglementaire de la qualité de l'eau distribuée (easy)
 
-Que doit faire le responsable à chaque prélèvement lorsque l'eau du réseau est chlorée?
+Une tournée de réseau comprend un prélèvement prévu à l'article 11 dans un secteur chloré sans chloramines. Quelle mesure accompagne ce prélèvement réglementaire?
 
 - **A.** Mesurer sur place le chlore résiduel libre et consigner la valeur obtenue
 - **B.** Expédier un second échantillon au laboratoire accrédité pour le chlore total
-- **C.** Prélever un échantillon supplémentaire à l'extrémité du réseau desservi
-- **D.** Mesurer la turbidité de l'échantillon avant de l'acheminer au laboratoire
+- **C.** Mesurer la turbidité de l'échantillon avant de l'acheminer au laboratoire
+- **D.** Prélever un échantillon supplémentaire à l'extrémité du réseau desservi
 
 **Réponse : A. Mesurer sur place le chlore résiduel libre et consigner la valeur obtenue**
 
-La mesure sur place du chlore résiduel libre accompagne chaque prélèvement et documente la protection de l'eau au point d'échantillonnage.
+Le chlore résiduel libre est mesuré sur place dans un échantillon distinct prélevé à cette fin et le résultat est inscrit sur la demande d'analyse. Une lecture opérationnelle faite ailleurs pendant un rinçage ne remplace pas cette mesure.
 
 ### 58 : Eau rouge, stagnation et retour d'eau (easy)
 
-Quelle est la cause la plus fréquente de l'eau rouge signalée par un usager du réseau?
+Plusieurs usagers alimentés par une conduite de fonte signalent de l'eau rouge juste après un fort soutirage. Quelle explication est compatible avec cet événement?
 
-- **A.** Une vanne autorégulatrice réglée à une pression trop basse pour le secteur
+- **A.** Une concentration de chlore résiduel libre trop élevée à la sortie du réservoir
 - **B.** Un compteur d'eau mal installé à l'entrée de service de l'immeuble visé
 - **C.** La remise en suspension des dépôts de fer après un changement brusque de débit
-- **D.** Une concentration de chlore résiduel libre trop élevée à la sortie du réservoir
+- **D.** Une vanne autorégulatrice réglée à une pression trop basse pour le secteur
 
 **Réponse : C. La remise en suspension des dépôts de fer après un changement brusque de débit**
 
-Les dépôts de fer tapissent la paroi des conduites; une manoeuvre, un incendie ou une fuite modifie le débit et les remet en suspension.
+Une variation rapide de vitesse ou de sens d'écoulement peut remettre des dépôts de fer en suspension. On vérifie si la localisation et l'heure des plaintes correspondent au trajet de l'eau et au soutirage.
 
 ### 59 : Eau rouge, stagnation et retour d'eau (medium)
 
-Quel phénomène explique la dégradation de la qualité de l'eau aux extrémités d'un réseau?
+Quel phénomène peut dégrader la qualité de l'eau dans un bout de ligne chloré où les soutirages sont faibles?
 
-- **A.** Le diamètre des conduites, qui grossit à mesure qu'on approche des extrémités
-- **B.** La température de l'eau, qui diminue dans les conduites les plus éloignées
-- **C.** La pression de service, qui augmente au fur et à mesure qu'on s'éloigne du poste
-- **D.** L'âge élevé de l'eau, qui favorise la stagnation et la perte du chlore résiduel
+- **A.** Une diminution systématique de la température loin du poste
+- **B.** Une augmentation systématique de la pression avec la distance
+- **C.** Une augmentation systématique du diamètre vers les extrémités
+- **D.** Un long séjour à faible débit, propice à la perte de chlore résiduel
 
-**Réponse : D. L'âge élevé de l'eau, qui favorise la stagnation et la perte du chlore résiduel**
+**Réponse : D. Un long séjour à faible débit, propice à la perte de chlore résiduel**
 
-Loin du point d'alimentation, l'eau circule peu et séjourne longtemps : le chlore s'y consomme, le goût change et la couleur se dégrade.
+Lorsque peu d'eau est soutirée, l'eau peut séjourner plus longtemps dans la conduite. Le désinfectant continue alors de réagir, ce qui peut réduire le résiduel.
 
 ### 60 : Eau rouge, stagnation et retour d'eau (medium)
 
-Comment réduit-on durablement les problèmes d'eau stagnante au bout d'un cul-de-sac?
+Sans modifier le tracé du réseau, quelle mesure d'exploitation peut améliorer le renouvellement de l'eau dans un cul-de-sac peu sollicité?
 
-- **A.** Par la fermeture de la vanne d'arrêt située à l'entrée du cul-de-sac
-- **B.** Par un rinçage périodique programmé et la purge du branchement en bout de ligne
-- **C.** Par la pose d'un compteur d'eau à l'entrée de service de chaque résidence
-- **D.** Par l'augmentation du diamètre de la conduite desservant le cul-de-sac
+- **A.** Installer un compteur à l'entrée de chaque résidence
+- **B.** Planifier des purges contrôlées au point prévu en bout de ligne
+- **C.** Augmenter le diamètre de la conduite du cul-de-sac
+- **D.** Fermer la vanne d'arrêt à l'entrée du cul-de-sac
 
-**Réponse : B. Par un rinçage périodique programmé et la purge du branchement en bout de ligne**
+**Réponse : B. Planifier des purges contrôlées au point prévu en bout de ligne**
 
-Un cul-de-sac ne se renouvelle que par la consommation des usagers; seul un renouvellement forcé et répété de l'eau règle la stagnation.
+Une purge contrôlée renouvelle l'eau quand la consommation locale ne suffit pas. On adapte la fréquence aux observations et on vérifie l'effet sur la qualité et la pression.
 
 ### 61 : Eau rouge, stagnation et retour d'eau (hard)
 
-Quel risque un rinçage mal conduit crée-t-il pour les usagers du secteur voisin?
+Quel risque sanitaire une chute importante de pression pendant le rinçage présente-t-elle pour l'eau distribuée?
 
-- **A.** Une surconsommation enregistrée par les compteurs d'eau du secteur voisin
+- **A.** Une hausse de la turbidité mesurée à la sortie du poste de traitement
 - **B.** Une baisse marquée du niveau mesuré dans le réservoir du secteur voisin du rinçage
-- **C.** Une hausse de la turbidité mesurée à la sortie du poste de traitement
+- **C.** Une surconsommation enregistrée par les compteurs d'eau du secteur voisin
 - **D.** Une pression négative qui peut aspirer de l'eau non potable dans la conduite
 
 **Réponse : D. Une pression négative qui peut aspirer de l'eau non potable dans la conduite**
 
-Un soutirage trop important peut faire chuter la pression sous zéro et aspirer, par un raccordement croisé ou une fuite, de l'eau contaminée.
+Si la pression du réseau devient inférieure à celle de l'eau extérieure ou d'une installation raccordée sans protection adéquate, un contaminant peut entrer par une fuite ou un raccordement croisé. On surveille la pression pendant le soutirage.
 
 ### 62 : Avis aux usagers, déchloration et consignation (medium)
 
@@ -825,16 +825,16 @@ L'avis préalable réduit les plaintes et les dommages : l'usager prévenu laiss
 
 ### 64 : Avis aux usagers, déchloration et consignation (hard)
 
-Quels renseignements consigne-t-on à la fin d'un rinçage du réseau d'aqueduc?
+Quel relevé permet le mieux de reconstituer à la fois le secteur rincé, les manoeuvres effectuées et le contrôle de la qualité du rinçage?
 
-- **A.** Le nom des usagers ayant signalé une baisse de pression pendant le rinçage
-- **B.** Les numéros de série des appareils de mesure utilisés pendant la tournée
+- **A.** Les numéros de série des appareils de mesure utilisés pendant la tournée
+- **B.** Le volume d'eau rejeté et la durée totale de l'opération de rinçage du secteur visé
 - **C.** La date, le secteur, les vannes manoeuvrées, les débits et les résultats mesurés
-- **D.** Le volume d'eau rejeté et la durée totale de l'opération de rinçage du secteur visé
+- **D.** Le nom des usagers ayant signalé une baisse de pression pendant le rinçage
 
 **Réponse : C. La date, le secteur, les vannes manoeuvrées, les débits et les résultats mesurés**
 
-Une consignation complète permet de comparer les tournées d'une année à l'autre, de retrouver les vannes laissées fermées et de justifier les suites.
+La date, le secteur, les vannes, les débits et les résultats relient les manoeuvres à leurs effets. On consigne aussi les positions finales et, selon la feuille de tournée, la durée et le volume rejeté; ces deux dernières données seules ne documentent pas toute l'intervention.
 
 ### 65 : Vannes du réseau et vannes régulatrices de pression (easy)
 
@@ -853,18 +853,18 @@ Ces indices révèlent l'état mécanique de la vanne et préviennent la mauvais
 
 Pourquoi note-t-on le nombre de tours et la position de chaque vanne manoeuvrée?
 
-- **A.** Pour déterminer la pression de réglage de la vanne régulatrice du secteur
+- **A.** Pour calculer le volume total d'eau rejeté pendant la tournée d'inspection du secteur visé
 - **B.** Pour établir le nombre d'échantillons bactériologiques exigés pour le mois
-- **C.** Pour calculer le volume total d'eau rejeté pendant la tournée d'inspection du secteur visé
+- **C.** Pour déterminer la pression de réglage de la vanne régulatrice du secteur
 - **D.** Pour savoir si la vanne est bien ouverte et pouvoir isoler le secteur en cas de bris
 
 **Réponse : D. Pour savoir si la vanne est bien ouverte et pouvoir isoler le secteur en cas de bris**
 
-Une vanne laissée à demi fermée fausse les débits et les pressions; le registre des tours permet de confirmer sa position réelle.
+On compare les tours comptés à la course connue de la vanne et on consigne sa position finale. En cas de doute, on vérifie l'effet sur le débit ou la pression plutôt que de conclure au seul décompte des tours.
 
 ### 67 : Vannes du réseau et vannes régulatrices de pression (medium)
 
-Quel est le rôle d'une vanne régulatrice de pression dans un réseau d'aqueduc?
+Lorsque la pression en amont est suffisante, quel est le rôle d'une vanne réductrice de pression qui alimente un secteur bas du réseau?
 
 - **A.** Interrompre l'alimentation du secteur dès que la pression en amont chute
 - **B.** Évacuer l'air accumulé au point haut de la conduite maîtresse du secteur
@@ -873,7 +873,7 @@ Quel est le rôle d'une vanne régulatrice de pression dans un réseau d'aqueduc
 
 **Réponse : C. Maintenir en aval une pression stable malgré les variations de pression en amont**
 
-Elle protège les conduites et la plomberie des secteurs bas en ramenant la pression amont à une consigne tenue en aval.
+Dans sa plage de fonctionnement, la réductrice module son ouverture pour maintenir la consigne de pression en aval. Elle ne peut pas créer de pression si l'alimentation amont est insuffisante.
 
 ### 68 : Vannes du réseau et vannes régulatrices de pression (medium)
 
@@ -890,16 +890,16 @@ La résistance à la manoeuvre traduit l'usure mécanique : en forçant, on risq
 
 ### 69 : Vannes du réseau et vannes régulatrices de pression (hard)
 
-Pourquoi évite-t-on de laisser une vanne de réseau en position partiellement ouverte?
+Pourquoi évite-t-on d'utiliser durablement en étranglement une vanne d'isolement à opercule non conçue pour réguler le débit?
 
-- **A.** La mesure du chlore résiduel libre en aval de la vanne devient peu représentative
-- **B.** La vanne régulatrice située en aval se déplace vers sa position de repos
-- **C.** Le débit distribué dans le secteur dépasse la capacité du réservoir d'eau potable
+- **A.** La vanne régulatrice située en aval se déplace vers sa position de repos
+- **B.** Le débit distribué dans le secteur dépasse la capacité du réservoir d'eau potable
+- **C.** La mesure du chlore résiduel libre en aval de la vanne devient peu représentative
 - **D.** L'opercule s'érode, l'étanchéité se perd et la perte de charge devient importante
 
 **Réponse : D. L'opercule s'érode, l'étanchéité se perd et la perte de charge devient importante**
 
-L'eau passant à grande vitesse dans l'ouverture restreinte érode le siège et l'opercule, et la vanne finit par ne plus fermer étanche.
+L'écoulement rapide près de l'opercule partiellement abaissé peut éroder les surfaces d'étanchéité et créer une perte de charge importante. Pour moduler le débit, on utilise une vanne prévue pour cet usage.
 
 ### 70 : Bornes d'incendie et essais (easy)
 
@@ -929,16 +929,16 @@ Une colonne qui ne se vide pas gèle et bloque le mécanisme; la borne devient i
 
 ### 72 : Bornes d'incendie et essais (easy)
 
-Comment ouvre-t-on et ferme-t-on une borne d'incendie pendant un essai de débit?
+Pour un essai sur une borne à colonne sèche dont le fabricant prévoit l'utilisation en pleine ouverture, comment manoeuvre-t-on la borne?
 
-- **A.** À demi-ouverture, afin de limiter le volume d'eau rejeté pendant l'essai
+- **A.** Rapidement, pour obtenir tout de suite le débit maximal disponible à la borne
 - **B.** Lentement, jusqu'à la pleine ouverture, puis lentement jusqu'à la fermeture complète
-- **C.** Rapidement, pour obtenir tout de suite le débit maximal disponible à la borne
+- **C.** À demi-ouverture, afin de limiter le volume d'eau rejeté pendant l'essai
 - **D.** En alternant ouverture et fermeture pour décoller les dépôts de la colonne
 
 **Réponse : B. Lentement, jusqu'à la pleine ouverture, puis lentement jusqu'à la fermeture complète**
 
-La manoeuvre lente évite le coup de bélier et laisse le drain fonctionner; la pleine ouverture protège le siège contre l'érosion.
+La manoeuvre progressive limite le coup de bélier. Sur un modèle à drain automatique, la pleine ouverture ferme le passage de drainage en service. Après fermeture, on vérifie la vidange selon la procédure propre à la borne.
 
 ### 73 : Bornes d'incendie et essais (hard)
 
@@ -955,20 +955,20 @@ Un boyau plongé dans un réservoir ou une citerne devient un raccordement crois
 
 ### 74 : Bornes d'incendie et essais (medium)
 
-Que mesure-t-on à la sortie d'une borne d'incendie lors d'un essai de débit?
+Quelles mesures met-on en relation lors d'un essai de capacité du réseau par soutirage à une borne d'incendie?
 
-- **A.** Le nombre de tours nécessaires pour ouvrir le dispositif de la borne
-- **B.** Le niveau du réservoir et la vitesse de rotation de la pompe du secteur alimenté
-- **C.** La pression et le débit, à l'aide des appareils prévus pour ce type d'essai
-- **D.** La turbidité et la dureté de l'eau rejetée pendant la durée de l'essai
+- **A.** Le nombre de tours nécessaires pour ouvrir la borne et la durée de sa manoeuvre, en comparant les relevés de deux ouvertures successives
+- **B.** Le niveau du réservoir et la vitesse de rotation de la pompe, en comparant les relevés pris avant et pendant le soutirage à la borne
+- **C.** Le débit soutiré à la borne, la pression statique avant soutirage et la pression résiduelle pendant l'essai au point de mesure du réseau
+- **D.** La turbidité et la dureté de l'eau rejetée à la borne, en comparant les échantillons prélevés au début et à la fin du soutirage
 
-**Réponse : C. La pression et le débit, à l'aide des appareils prévus pour ce type d'essai**
+**Réponse : C. Le débit soutiré à la borne, la pression statique avant soutirage et la pression résiduelle pendant l'essai au point de mesure du réseau**
 
 L'essai sert à connaître la capacité réelle du réseau à cet endroit : la pression seule ou le débit seul ne la décrivent pas.
 
 ### 75 : Chambres de vannes et travail en espace clos (medium)
 
-Que fait-on avant de descendre dans une chambre de vannes du réseau d'aqueduc?
+Que fait-on avant de descendre dans une chambre de vannes classée comme espace clos?
 
 - **A.** On mesure le chlore résiduel libre de l'eau circulant dans la conduite visée
 - **B.** On ferme la vanne du secteur afin d'écarter le risque de retour d'eau
@@ -977,20 +977,20 @@ Que fait-on avant de descendre dans une chambre de vannes du réseau d'aqueduc?
 
 **Réponse : D. On teste l'atmosphère, on ventile la chambre et on applique la procédure d'espace clos**
 
-Le danger principal est l'atmosphère de la chambre : manque d'oxygène ou gaz accumulés tuent avant qu'on ait le temps de réagir.
+Une atmosphère dangereuse fait partie des risques à maîtriser : manque d'oxygène ou gaz accumulés tuent avant qu'on ait le temps de réagir.
 
 ### 76 : Chambres de vannes et travail en espace clos (medium)
 
-Pourquoi une chambre de vannes est-elle considérée comme un espace clos?
+Une chambre de vannes a été identifiée comme espace clos dans le programme de l'employeur. Quelle caractéristique justifie une vérification de l'atmosphère avant l'entrée?
 
-- **A.** Elle se trouve sous la chaussée et subit les vibrations de la circulation routière
+- **A.** Les vannes qui s'y trouvent sont rattachées à la conduite maîtresse du secteur
 - **B.** L'accès est restreint, la ventilation est faible et des gaz peuvent s'y accumuler
-- **C.** Les vannes qui s'y trouvent sont rattachées à la conduite maîtresse du secteur
+- **C.** Elle se trouve sous la chaussée et subit les vibrations de la circulation routière
 - **D.** L'eau qui s'y infiltre peut atteindre la tige de manoeuvre des vannes
 
 **Réponse : B. L'accès est restreint, la ventilation est faible et des gaz peuvent s'y accumuler**
 
-Un espace clos se définit par un accès difficile et une atmosphère qui peut devenir dangereuse, pas par la taille du local.
+Dans un volume mal ventilé, l'atmosphère peut être dangereuse sans signe perceptible depuis l'ouverture. On l'évalue selon la procédure d'entrée. Cette vérification ne remplace pas l'évaluation des autres dangers, notamment l'arrivée d'eau ou la présence d'équipements alimentés.
 
 ### 77 : Chambres de vannes et travail en espace clos (medium)
 
@@ -1007,16 +1007,16 @@ L'eau accumulée vient souvent d'une fuite sur l'équipement : elle corrode les 
 
 ### 78 : Chambres de vannes et travail en espace clos (easy)
 
-Quel équipement l'opérateur prévoit-il pour une entrée en espace clos?
+Avant une entrée autorisée dans une chambre classée espace clos, quelle préparation permet de maîtriser les risques et d'organiser les secours?
 
-- **A.** Un détecteur de gaz, une ventilation forcée, un harnais et un surveillant à l'extérieur
-- **B.** Une lampe de poche, un turbidimètre portatif, une clé de vanne et des gants de travail épais
-- **C.** Un analyseur de chlore résiduel portatif et une clé de manoeuvre de vanne
-- **D.** Un manomètre étalonné et le plan du réseau d'aqueduc du secteur visé
+- **A.** Appliquer la procédure d'entrée : contrôle des dangers et de l'atmosphère, ventilation et équipement adaptés, surveillance extérieure et moyens de sauvetage prévus
+- **B.** Prévoir l'outillage de réparation et convenir d'un appel téléphonique à la fin des travaux
+- **C.** Préparer un harnais et compter sur l'équipe disponible au prochain changement de quart
+- **D.** Vérifier le plan de la chambre et s'en tenir aux mesures atmosphériques de la dernière visite pour choisir la ventilation et l'équipement de protection de l'entrant
 
-**Réponse : A. Un détecteur de gaz, une ventilation forcée, un harnais et un surveillant à l'extérieur**
+**Réponse : A. Appliquer la procédure d'entrée : contrôle des dangers et de l'atmosphère, ventilation et équipement adaptés, surveillance extérieure et moyens de sauvetage prévus**
 
-Détection, ventilation, protection et surveillance forment un ensemble : le surveillant permet l'extraction rapide en cas de malaise.
+Les moyens de contrôle et de sauvetage doivent être adaptés à la chambre et prêts avant la descente. Le surveillant reste à son poste, maintient la communication et déclenche les secours prévus; il n'entre pas improviser un sauvetage.
 
 ### 79 : Réservoirs d'eau potable et instruments de niveau (easy)
 
@@ -1046,7 +1046,7 @@ Le réservoir respire par son évent; le grillage laisse passer l'air tout en bl
 
 ### 81 : Réservoirs d'eau potable et instruments de niveau (hard)
 
-Quelle conséquence un marnage trop faible du réservoir a-t-il sur la qualité de l'eau?
+Dans un réservoir exploité par cycles de remplissage et de soutirage, la fréquence des cycles reste inchangée mais le volume échangé à chaque cycle diminue. Quel effet cela peut-il avoir sur la qualité de l'eau?
 
 - **A.** L'eau y séjourne plus longtemps et le chlore résiduel libre s'y dégrade davantage
 - **B.** La pression distribuée dans le secteur devient instable en période de pointe
@@ -1055,7 +1055,7 @@ Quelle conséquence un marnage trop faible du réservoir a-t-il sur la qualité 
 
 **Réponse : A. L'eau y séjourne plus longtemps et le chlore résiduel libre s'y dégrade davantage**
 
-Un faible marnage renouvelle peu le volume entreposé : l'âge de l'eau augmente, le résiduel baisse et des goûts peuvent apparaître.
+Dans ces conditions, une plus faible fraction du stock est renouvelée par unité de temps. L'âge de l'eau peut augmenter et le chlore résiduel diminuer.
 
 ### 82 : Réservoirs d'eau potable et instruments de niveau (medium)
 
@@ -1072,7 +1072,7 @@ Le niveau pilote l'exploitation : il déclenche le pompage, signale le débordem
 
 ### 83 : Purgeurs d'air et purges du réseau (medium)
 
-À quoi sert un purgeur d'air installé au point haut d'une conduite d'aqueduc?
+À quoi sert une ventouse combinée, conçue pour l'évacuation et l'admission d'air, installée au point haut d'une conduite?
 
 - **A.** À réduire la pression distribuée dans le secteur situé en aval du point haut de la conduite
 - **B.** À évacuer l'air accumulé et à admettre l'air lors de la vidange de la conduite
@@ -1081,28 +1081,28 @@ Le niveau pilote l'exploitation : il déclenche le pompage, signale le débordem
 
 **Réponse : B. À évacuer l'air accumulé et à admettre l'air lors de la vidange de la conduite**
 
-L'air monte aux points hauts; s'il ne sort pas, il bloque l'écoulement, et s'il n'entre pas à la vidange, la conduite se met en dépression.
+Ce modèle évacue l'air accumulé et permet l'entrée d'air lors de la vidange afin de limiter la dépression. Il faut vérifier les fonctions et la capacité de l'appareil installé, plutôt que les déduire du seul mot « purgeur ».
 
 ### 84 : Purgeurs d'air et purges du réseau (hard)
 
 Quelle conséquence l'air emprisonné dans une conduite a-t-il sur l'exploitation du réseau?
 
-- **A.** Il abaisse la température de l'eau distribuée dans le secteur situé en aval
-- **B.** Il augmente le chlore résiduel libre mesuré en aval du point haut de la conduite maîtresse
-- **C.** Il accélère la corrosion de la tige de manoeuvre des vannes du secteur
-- **D.** Il réduit la section utile, augmente la perte de charge et fausse la mesure du débit
+- **A.** Il augmente le chlore résiduel libre mesuré en aval du point haut
+- **B.** Il abaisse la température de l'eau distribuée dans le secteur situé en aval
+- **C.** Il accélère l'usure des tiges de manoeuvre de toutes les vannes du secteur
+- **D.** Il peut réduire le passage, accroître les pertes de charge et fausser le débit lu
 
-**Réponse : D. Il réduit la section utile, augmente la perte de charge et fausse la mesure du débit**
+**Réponse : D. Il peut réduire le passage, accroître les pertes de charge et fausser le débit lu**
 
-Une poche d'air agit comme un étranglement : la pression chute en aval, les débitmètres se dérèglent et des coups de bélier apparaissent.
+Une accumulation d'air au point haut peut restreindre le passage de l'eau. De l'air dans la section de mesure peut aussi fausser la lecture, selon le type de débitmètre. On ne conclut pas d'emblée à un défaut d'étalonnage.
 
 ### 85 : Purgeurs d'air et purges du réseau (medium)
 
-Que vérifie-t-on sur un purgeur d'air pendant la tournée d'inspection du réseau?
+Lors de l'entretien prévu d'un purgeur d'air, après isolement et dépressurisation vérifiés selon la procédure du fabricant, quels éléments inspecte-t-on?
 
-- **A.** La teneur en fer de l'eau purgée au point bas de la conduite maîtresse
+- **A.** Le nombre de tours nécessaires pour ouvrir la vanne d'arrêt du purgeur
 - **B.** La pression statique mesurée au réservoir qui alimente ce point du réseau
-- **C.** Le nombre de tours nécessaires pour ouvrir la vanne d'arrêt du purgeur
+- **C.** La teneur en fer de l'eau purgée au point bas de la conduite maîtresse
 - **D.** L'étanchéité du flotteur, la propreté de l'orifice et l'état du corps du purgeur
 
 **Réponse : D. L'étanchéité du flotteur, la propreté de l'orifice et l'état du corps du purgeur**
@@ -1120,72 +1120,72 @@ Un orifice encrassé ou un flotteur percé rend le purgeur inopérant : il laiss
 
 **Réponse : B. À évacuer l'eau stagnante et les dépôts accumulés dans cette partie du réseau**
 
-Les dépôts et l'eau vieille s'accumulent aux points bas et aux extrémités; la purge permet de les sortir du réseau sans excavation.
+On peut trouver des dépôts aux points bas et de l'eau stagnante aux extrémités peu sollicitées; la purge permet de les sortir du réseau sans excavation.
 
 ### 87 : Compteurs, débitmètres et instruments de mesure (medium)
 
 Pourquoi compare-t-on le volume d'eau produit au volume d'eau facturé dans un réseau?
 
 - **A.** L'écart renseigne sur les pertes d'eau et oriente la recherche de fuites
-- **B.** L'écart détermine le nombre d'échantillons bactériologiques du mois
-- **C.** L'écart sert à fixer la pression de réglage des vannes régulatrices
+- **B.** L'écart sert à fixer la pression de réglage des vannes régulatrices
+- **C.** L'écart détermine le nombre d'échantillons bactériologiques du mois
 - **D.** L'écart permet d'étalonner le turbidimètre portatif utilisé pendant la tournée
 
 **Réponse : A. L'écart renseigne sur les pertes d'eau et oriente la recherche de fuites**
 
-Le bilan d'eau chiffre le volume qui se perd dans le réseau et justifie l'effort de recherche de fuites dans les secteurs les plus touchés.
+On compare des volumes correspondant au même périmètre et à la même période, en tenant compte du stockage. Du volume non facturé peut correspondre aux rinçages, à la lutte contre l'incendie ou à des erreurs de mesure. L'écart inexpliqué oriente la recherche de pertes réelles sans constituer une mesure directe des fuites.
 
 ### 88 : Compteurs, débitmètres et instruments de mesure (hard)
 
-Qu'indique un débitmètre de secteur qui affiche un débit nocturne élevé et stable?
+Dans un secteur mesuré, le débit minimal de nuit reste nettement supérieur à sa valeur habituelle après prise en compte des usages nocturnes et du remplissage des réservoirs. Quelle hypothèse mérite une vérification?
 
-- **A.** Un compteur d'usager dont la lecture a été relevée au mauvais moment
-- **B.** Un purgeur d'air bloqué au point haut de la conduite maîtresse du secteur visé
+- **A.** Un réservoir dont le niveau descend sous la consigne d'arrêt des pompes
+- **B.** Un compteur d'usager dont la lecture a été relevée au mauvais moment
 - **C.** Une fuite probable sur le réseau, car la consommation est minimale la nuit
-- **D.** Un réservoir dont le niveau descend sous la consigne d'arrêt des pompes
+- **D.** Un purgeur d'air bloqué au point haut de la conduite maîtresse du secteur visé
 
 **Réponse : C. Une fuite probable sur le réseau, car la consommation est minimale la nuit**
 
-La nuit, la demande des usagers tombe presque à zéro : ce qui continue de passer au débitmètre s'écoule par une fuite.
+Un débit nocturne excédentaire et persistant peut signaler une fuite. On vérifie le comptage et on cherche à localiser la perte; on n'attribue pas à une fuite la totalité du débit de nuit.
 
 ### 89 : Compteurs, débitmètres et instruments de mesure (medium)
 
 Pourquoi vérifie-t-on périodiquement les instruments de mesure et de contrôle du réseau?
 
-- **A.** Parce que le règlement impose un étalonnage mensuel des appareils portatifs
+- **A.** Parce que la lecture des appareils remplace la tournée d'inspection du réseau
 - **B.** Parce qu'une dérive fausse les décisions d'exploitation prises à partir des lectures
-- **C.** Parce que la lecture des appareils remplace la tournée d'inspection du réseau
-- **D.** Parce que le fabricant exige le remplacement annuel du capteur de pression
+- **C.** Parce que le fabricant exige le remplacement annuel du capteur de pression
+- **D.** Parce que le règlement impose un étalonnage mensuel des appareils portatifs
 
 **Réponse : B. Parce qu'une dérive fausse les décisions d'exploitation prises à partir des lectures**
 
-Un appareil dérivé donne une fausse assurance : l'opérateur croit l'eau conforme ou le réservoir plein alors que ce n'est pas le cas.
+Un instrument dont la mesure dérive peut indiquer un niveau ou un résiduel rassurant alors que la valeur réelle est hors de la plage d'exploitation. La vérification contre une référence aide à détecter cet écart.
 
 ### 90 : Recherche de fuites, plans et repérage (medium)
 
 Quelle méthode permet de localiser une fuite sans excaver la conduite d'aqueduc?
 
-- **A.** La mesure du chlore résiduel libre à chacune des bornes d'incendie du secteur
-- **B.** La comparaison des numéros de vannes inscrits sur le plan du réseau
-- **C.** L'écoute au sol avec un corrélateur ou un géophone, aux vannes et aux bornes
-- **D.** La lecture du niveau du réservoir pendant la période de pointe du matin
+- **A.** La mesure du chlore résiduel libre à chaque borne du secteur
+- **B.** La lecture du niveau du réservoir pendant la pointe du matin
+- **C.** L'écoute au sol au géophone ou la corrélation acoustique en deux points
+- **D.** La comparaison des numéros de vannes inscrits sur le plan
 
-**Réponse : C. L'écoute au sol avec un corrélateur ou un géophone, aux vannes et aux bornes**
+**Réponse : C. L'écoute au sol au géophone ou la corrélation acoustique en deux points**
 
-Le jet qui s'échappe fait un bruit que l'on capte sur les pièces métalliques; la corrélation situe le point de fuite avant de creuser.
+Le géophone sert à rechercher au sol le bruit transmis par la fuite. Le corrélateur compare les signaux de deux capteurs pour estimer la position de la source sur le tronçon.
 
 ### 91 : Recherche de fuites, plans et repérage (hard)
 
 Pourquoi une fuite laissée sans réparation constitue-t-elle un risque sanitaire?
 
 - **A.** Une chute de pression au point de fuite peut laisser entrer l'eau du sol environnant
-- **B.** La turbidité mesurée au centre du réseau diminue pendant la durée de la fuite
-- **C.** Le chlore résiduel libre du secteur augmente au voisinage immédiat de la fuite
+- **B.** Le chlore résiduel libre du secteur augmente au voisinage immédiat de la fuite
+- **C.** La turbidité mesurée au centre du réseau diminue pendant la durée de la fuite
 - **D.** Le débit distribué devient insuffisant pour les bornes d'incendie du secteur
 
 **Réponse : A. Une chute de pression au point de fuite peut laisser entrer l'eau du sol environnant**
 
-Une fuite est une ouverture sur l'extérieur : dès que la pression tombe, l'eau souillée du sol peut être aspirée dans la conduite.
+Le défaut dans la paroi crée un passage. Si la pression de l'eau du sol au droit du défaut devient supérieure à la pression dans la conduite, de l'eau extérieure peut y pénétrer.
 
 ### 92 : Recherche de fuites, plans et repérage (medium)
 
@@ -1198,7 +1198,7 @@ Quel indice relevé pendant une tournée oriente vers une fuite sur le réseau?
 
 **Réponse : D. Un affaissement de chaussée, une eau claire dans un regard ou un bruit continu**
 
-Ces signes traduisent un écoulement souterrain qui emporte le remblai; repérés tôt, ils évitent un bris et une contamination.
+Ces signes justifient une recherche de fuite; ils ne prouvent pas à eux seuls qu'une conduite fuit ni que le remblai est entraîné.
 
 ### 93 : Compétence et supervision pendant l'entretien du réseau (hard)
 
@@ -1215,16 +1215,16 @@ Pour les travaux d'entretien et de réparation d'une installation de distributio
 
 ### 94 : Compétence et supervision pendant l'entretien du réseau (medium)
 
-Un mécanicien doit-il être reconnu compétent pour réparer un équipement du réseau?
+Pour les travaux sur l'installation de distribution visés au troisième alinéa de l'article 44, quel document de la Commission de la construction du Québec permet aussi d'être reconnu compétent?
 
-- **A.** Oui, sauf lorsque la municipalité dessert moins de mille personnes au total
-- **B.** Oui dans tous les cas, puisqu'il intervient sur une installation de distribution d'eau potable
-- **C.** Non s'il effectue ses travaux pendant les heures normales du service des eaux
-- **D.** Non s'il intervient sur un équipement mis hors service par la personne compétente
+- **A.** Un relevé des interventions de mécanique effectuées sur des pompes hors service
+- **B.** Une attestation générale de sécurité sur les chantiers de construction
+- **C.** Une carte indiquant le nombre d'heures travaillées comme manoeuvre sur des chantiers municipaux de réparation de conduites
+- **D.** Un certificat de compétence mentionnant la réussite de la formation de manoeuvre à l'aqueduc dispensée par la Commission
 
-**Réponse : D. Non s'il intervient sur un équipement mis hors service par la personne compétente**
+**Réponse : D. Un certificat de compétence mentionnant la réussite de la formation de manoeuvre à l'aqueduc dispensée par la Commission**
 
-La personne reconnue compétente met l'équipement hors service et en assure la remise en service, avec la désinfection s'il y a lieu.
+Cette reconnaissance vise les travaux du troisième alinéa : entretien, réparation et étapes de mise en service après réfection ou extension. Elle ne constitue pas une reconnaissance générale pour tous les devoirs d'opération et de suivi.
 
 ### 95 : Préparation des travaux et localisation des infrastructures (easy)
 
@@ -1267,27 +1267,27 @@ Le journal des vannes manoeuvrées permet de retrouver une vanne restée fermée
 
 ### 98 : Préparation des travaux et localisation des infrastructures (easy)
 
-Avant d'interrompre l'alimentation en eau potable d'un secteur pour une réparation planifiée, que doit faire le responsable?
+L'opérateur prépare l'isolement planifié d'un tronçon qui entraînera une interruption de service. Quelle communication doit-il organiser selon la procédure de l'exploitant?
 
-- **A.** Augmenter la pression du réseau pour compenser la fermeture prévue des vannes
-- **B.** Attendre que les premiers appels de plaintes confirment la baisse de pression
+- **A.** Rédiger un avis d'ébullition et l'afficher aux points d'accès à l'eau du secteur
+- **B.** Augmenter la pression du réseau pour compenser la fermeture prévue des vannes
 - **C.** Aviser l'exploitant et les usagers touchés avant la fermeture des vannes
-- **D.** Rédiger un avis d'ébullition et l'afficher aux points d'accès à l'eau du secteur
+- **D.** Attendre que les premiers appels de plaintes confirment la baisse de pression
 
 **Réponse : C. Aviser l'exploitant et les usagers touchés avant la fermeture des vannes**
 
-L'avis préalable permet aux usagers de faire des réserves et évite qu'ils tirent de l'eau pendant la dépressurisation, ce qui aggraverait le risque de contamination.
+L'opérateur confirme avec l'exploitant le secteur, le moment de l'interruption et les usagers à prévenir. L'information sur une interruption de service ne tient pas lieu d'avis sanitaire si des mesures de protection sont nécessaires.
 
 ### 99 : Sécurité de l'excavation et signalisation du chantier (medium)
 
 Quelle mesure protège les travailleurs qui descendent dans une tranchée profonde pour réparer une conduite?
 
-- **A.** Vider la tranchée de son eau et attendre que les parois sèchent au soleil
-- **B.** Installer un étançonnement ou un caisson, ou taluter les parois de la tranchée
-- **C.** Déposer les déblais le long de la lèvre de la tranchée afin de retenir les parois
-- **D.** Réduire la largeur de la tranchée pour limiter la surface de paroi exposée
+- **A.** Vider la tranchée de son eau, attendre que les parois sèchent au soleil et vérifier leur aspect depuis la surface avant la descente des travailleurs
+- **B.** Installer un étançonnement ou un caisson, ou taluter les parois à la pente requise si les conditions permettant de travailler sans étançonnement sont remplies
+- **C.** Déposer les déblais le long de la lèvre de la tranchée et les tasser à la pelle mécanique afin que leur poids maintienne les parois en place
+- **D.** Réduire la largeur de la tranchée et faire descendre les travailleurs un à la fois afin de limiter la surface de paroi exposée pendant la réparation
 
-**Réponse : B. Installer un étançonnement ou un caisson, ou taluter les parois de la tranchée**
+**Réponse : B. Installer un étançonnement ou un caisson, ou taluter les parois à la pente requise si les conditions permettant de travailler sans étançonnement sont remplies**
 
 Une paroi de tranchée peut s'effondrer sans avertissement; l'étançonnement, le caisson ou le talutage sont les moyens reconnus de prévenir l'ensevelissement.
 
@@ -1319,16 +1319,16 @@ La signalisation protège à la fois les travailleurs et les usagers de la route
 
 ### 102 : Sécurité de l'excavation et signalisation du chantier (hard)
 
-Une chambre de vannes doit être inspectée avant une réparation. Pourquoi la traite-t-on comme un espace clos?
+Une chambre de vannes a été classée espace clos. Quel danger faut-il évaluer depuis l'extérieur avant d'y entrer pour préparer une réparation?
 
-- **A.** La vanne qui s'y trouve ne peut être manoeuvrée qu'à partir de la surface de la rue
+- **A.** Son accès est trop étroit pour y descendre l'outillage de réparation des conduites d'aqueduc
 - **B.** L'eau qui s'y accumule risque de contaminer le réseau d'aqueduc par la vanne
-- **C.** Son accès est trop étroit pour y descendre l'outillage de réparation des conduites d'aqueduc
+- **C.** La vanne qui s'y trouve ne peut être manoeuvrée qu'à partir de la surface de la rue
 - **D.** L'air peut y manquer d'oxygène ou contenir des gaz, ce qui exige un contrôle avant l'entrée
 
 **Réponse : D. L'air peut y manquer d'oxygène ou contenir des gaz, ce qui exige un contrôle avant l'entrée**
 
-Une chambre de vannes est un espace clos : l'atmosphère y est vérifiée et ventilée, et une surveillance est assurée depuis l'extérieur avant toute descente.
+On évalue l'atmosphère et on applique toutes les mesures de la procédure d'entrée, y compris les moyens de secours. Le contrôle des conditions et la surveillance extérieure se poursuivent pendant l'occupation selon cette procédure.
 
 ### 103 : Isolement d'une section et manoeuvre des vannes (medium)
 
@@ -1358,16 +1358,16 @@ Une conduite dépressurisée n'est plus protégée : l'eau du sol, souvent conta
 
 ### 105 : Isolement d'une section et manoeuvre des vannes (hard)
 
-Après la fermeture des vannes, la section à réparer reste sous pression. Que faut-il vérifier d'abord?
+Après les manoeuvres prévues pour isoler et dépressuriser un tronçon, l'opérateur constate que la pression se rétablit. Que doit-il vérifier avant d'autoriser l'ouverture de la conduite?
 
-- **A.** Le niveau du réservoir d'eau potable qui alimente ce secteur du réseau d'aqueduc
-- **B.** Le débit mesuré au compteur de l'immeuble le plus proche de la tranchée
-- **C.** La position réelle des vannes d'isolement et la présence d'une vanne défectueuse
-- **D.** La concentration de chlore résiduel total mesurée à l'extrémité du réseau
+- **A.** Le nombre de tours noté à la fermeture, comparé à celui qui figure sur la fiche de la dernière inspection annuelle
+- **B.** Le niveau du réservoir, sans autre vérification sur le tronçon
+- **C.** L'isolement réel : toutes les alimentations, la position et l'étanchéité des vannes, puis l'absence de pression
+- **D.** Le dernier résultat d'analyse bactériologique du secteur
 
-**Réponse : C. La position réelle des vannes d'isolement et la présence d'une vanne défectueuse**
+**Réponse : C. L'isolement réel : toutes les alimentations, la position et l'étanchéité des vannes, puis l'absence de pression**
 
-Une vanne qui ne ferme pas tout à fait laisse la section en charge; il faut la repérer et fermer la vanne suivante, sinon la réparation se fait sous écoulement.
+On ne commence pas les travaux tant que l'état sûr prévu n'est pas confirmé. Une vanne non étanche ou une autre alimentation peut remettre le tronçon en charge. Toute modification du périmètre d'isolement doit être coordonnée avec l'exploitant.
 
 ### 106 : Isolement d'une section et manoeuvre des vannes (easy)
 
@@ -1384,16 +1384,16 @@ L'air emprisonné aux points hauts empêche le remplissage et favorise les coups
 
 ### 107 : Réparation de la conduite et choix des raccords (easy)
 
-Quel dispositif permet de réparer une fissure longitudinale sur une conduite sans remplacer le tronçon complet?
+La conduite reste structurellement saine. Pour une fuite localisée, la procédure de l'exploitant autorise une réparation extérieure sans coupe, avec un accessoire compatible avec le matériau, le défaut et la pression. Quel accessoire convient?
 
-- **A.** Une sellette de branchement de service
+- **A.** Un purgeur d'air posé au point haut
 - **B.** Un collier de réparation serré sur la conduite
-- **C.** Un purgeur d'air posé au point haut
-- **D.** Un manchon de raccordement entre deux tronçons
+- **C.** Un manchon de raccordement entre deux tronçons
+- **D.** Une sellette de branchement de service
 
 **Réponse : B. Un collier de réparation serré sur la conduite**
 
-Le collier enserre la conduite et sa garniture referme la fissure; le manchon sert plutôt à raccorder deux bouts de conduite après une coupe.
+Le collier comprime une garniture sur la zone endommagée pour rétablir l'étanchéité. Si le défaut dépasse les limites d'utilisation du collier ou menace la résistance de la conduite, il faut retenir une autre méthode de réparation.
 
 ### 108 : Réparation de la conduite et choix des raccords (easy)
 
@@ -1423,16 +1423,16 @@ L'eau d'une excavation est en contact avec le sol et souvent avec les égouts; u
 
 ### 110 : Réparation de la conduite et choix des raccords (hard)
 
-Quelle précaution limite l'entrée de contaminants pendant qu'on remplace un tronçon de conduite?
+Un tronçon est isolé et l'absence de pression a été vérifiée avant son remplacement. Quelle précaution protège l'intérieur de la conduite pendant les interruptions de travail?
 
-- **A.** Abaisser la pression du réseau au minimum pendant la durée des travaux
-- **B.** Fermer les vannes voisines et vidanger la conduite principale du secteur visé
-- **C.** Garder un faible écoulement dans la conduite et obturer les bouts ouverts
-- **D.** Ouvrir la borne d'incendie voisine pour drainer la tranchée excavée
+- **A.** Compter sur le rinçage final pour éliminer toute eau de fouille entrée dans le tronçon
+- **B.** Déposer les extrémités de conduite directement sur le fond de la tranchée
+- **C.** Tenir l'eau de fouille sous les ouvertures; hors pression, poser des bouchons propres et adaptés
+- **D.** Laisser les ouvertures au niveau de l'eau de fouille pour équilibrer les pressions
 
-**Réponse : C. Garder un faible écoulement dans la conduite et obturer les bouts ouverts**
+**Réponse : C. Tenir l'eau de fouille sous les ouvertures; hors pression, poser des bouchons propres et adaptés**
 
-Un léger écoulement vers l'extérieur et des bouchons sur les bouts ouverts empêchent l'eau du sol de remonter dans la conduite pendant le remplacement.
+On empêche l'entrée d'eau de fouille, de sol et de débris sans compromettre l'isolement du tronçon. Toute intrusion doit être signalée et prise en compte dans le choix de la désinfection, du rinçage et des contrôles avant remise en service.
 
 ### 111 : Corrosion et protection cathodique (medium)
 
@@ -1501,42 +1501,42 @@ Une remise en eau lente évite le coup de bélier et empêche d'arracher les dé
 
 ### 116 : Purge, rinçage et chlore résiduel après réparation (medium)
 
-Quelle mesure sur place est faite avant de remettre en service une section réparée?
+Après le rinçage d'une section réparée dans un réseau chloré sans chloramines, quelle mesure sur place compare-t-on aux valeurs normales d'exploitation avant la remise en service?
 
-- **A.** La mesure de la pression statique au poste de pompage
+- **A.** La mesure du niveau du réservoir qui alimente le secteur
 - **B.** La mesure du chlore résiduel libre dans l'eau de la section
-- **C.** La mesure de la dureté totale à la borne d'incendie voisine
-- **D.** La mesure du niveau du réservoir qui alimente le secteur
+- **C.** La mesure de la pression statique au poste de pompage
+- **D.** La mesure de la dureté totale à la borne d'incendie voisine
 
 **Réponse : B. La mesure du chlore résiduel libre dans l'eau de la section**
 
-Le chlore résiduel libre indique si l'eau de la section est protégée; une valeur basse signale une demande en chlore et donc une contamination possible.
+On mesure le chlore résiduel libre dans la section pour vérifier le retour vers la plage normale. Un résiduel faible ou excessif mérite une vérification. Même dans la plage attendue, il ne remplace pas le contrôle bactériologique et les autres vérifications prévus pour la réparation.
 
 ### 117 : Purge, rinçage et chlore résiduel après réparation (hard)
 
 Un opérateur doute de la qualité de l'eau après une réparation. Quelle suite donne-t-il à ce doute?
 
-- **A.** Il prélève un échantillon pour analyse bactériologique et prolonge le rinçage
-- **B.** Il attend les plaintes des usagers avant de prélever un échantillon d'eau
-- **C.** Il augmente la pression du réseau pour chasser l'eau du secteur réparé
-- **D.** Il remet la section en service et inscrit son doute au journal d'exploitation du réseau
+- **A.** Prévenir le responsable, garder la section hors service et vérifier les paramètres liés au risque
+- **B.** Attendre la prochaine campagne mensuelle de prélèvements
+- **C.** Décider de la remise en service en comparant la pression mesurée à celle relevée avant la réparation
+- **D.** Consigner le doute et rétablir le service si l'eau paraît claire
 
-**Réponse : A. Il prélève un échantillon pour analyse bactériologique et prolonge le rinçage**
+**Réponse : A. Prévenir le responsable, garder la section hors service et vérifier les paramètres liés au risque**
 
-Le prélèvement avant la remise en fonction est ce qui permet de confirmer que la réparation n'a pas nui à la qualité de l'eau; le doute se lève par une analyse.
+Le risque constaté guide les prélèvements, les analyses et les correctifs; si une non-conformité de l'eau mise à la disposition des utilisateurs est soupçonnée, les vérifications de l'article 42 sont obligatoires sans délai.
 
 ### 118 : Compétence et supervision des travaux (medium)
 
-Un électricien doit intervenir sur un équipement d'une installation de distribution municipale. Qui met l'équipement hors service?
+Dans une installation municipale assujettie qui dessert au moins une résidence, qui effectue la manoeuvre d'exploitation pour retirer une pompe du service avant les travaux électriques?
 
-- **A.** Le contremaître des travaux publics de la municipalité concernée
-- **B.** La personne reconnue compétente, qui en assure aussi la remise en service
-- **C.** L'électricien lui-même, après avoir avisé le responsable du réseau d'aqueduc
-- **D.** Le laboratoire accrédité qui analyse les échantillons du réseau
+- **A.** Tout électricien du seul fait de sa qualification en électricité
+- **B.** Une personne elle-même reconnue compétente pour exploiter l'installation
+- **C.** Un préposé non reconnu compétent, sur instruction téléphonique
+- **D.** Tout entrepreneur désigné pour réparer le moteur
 
-**Réponse : B. La personne reconnue compétente, qui en assure aussi la remise en service**
+**Réponse : B. Une personne elle-même reconnue compétente pour exploiter l'installation**
 
-Le Guide d'interprétation précise que la personne reconnue compétente met l'équipement hors service et en assure la remise en service, avec désinfection s'il y a lieu.
+La manoeuvre d'exploitation relève de la personne reconnue compétente; elle ne remplace ni le contrôle des énergies ni les qualifications requises pour les travaux électriques.
 
 ### 119 : Compétence et supervision des travaux (hard)
 
@@ -1553,10 +1553,10 @@ L'article 44 permet que des personnes non reconnues compétentes exécutent ces 
 
 ### 120 : Nettoyage et désinfection avant la mise en service (easy)
 
-Quelle opération précède le remplissage d'une conduite neuve avec la solution désinfectante?
+Quelle opération préparatoire élimine les débris qui risquent de protéger les bactéries ou de consommer le désinfectant dans une conduite neuve?
 
-- **A.** L'essai de pression du tronçon raccordé au réseau existant
-- **B.** Le prélèvement bactériologique effectué aux deux extrémités du tronçon
+- **A.** Le prélèvement bactériologique effectué aux deux extrémités du tronçon
+- **B.** L'essai de pression du tronçon raccordé au réseau existant
 - **C.** Le nettoyage de l'intérieur de la conduite et un rinçage préalable
 - **D.** La pose du remblai compacté sur la totalité du tronçon neuf
 
@@ -1582,26 +1582,26 @@ L'inactivation des micro-organismes dépend du produit de la concentration et de
 Que fait-on de l'eau de désinfection avant de la rejeter au milieu récepteur?
 
 - **A.** On la déchlore avant le rejet pour protéger la vie aquatique
-- **B.** On la laisse reposer dans la tranchée jusqu'à son absorption
-- **C.** On la filtre pour en retirer les débris de pose restants
-- **D.** On la renvoie dans le réseau existant par la borne voisine
+- **B.** On la filtre pour en retirer les débris de pose restants
+- **C.** On la renvoie dans le réseau existant par la borne voisine
+- **D.** On la laisse reposer dans la tranchée jusqu'à son absorption
 
 **Réponse : A. On la déchlore avant le rejet pour protéger la vie aquatique**
 
-L'eau fortement chlorée est toxique pour les poissons et les invertébrés; la déchloration est l'étape qui rend le rejet acceptable au milieu.
+La déchloration protège la vie aquatique; avant le rejet, on vérifie le résiduel et on respecte les conditions applicables au point de rejet prévu.
 
 ### 123 : Nettoyage et désinfection avant la mise en service (hard)
 
-Dans quel ordre l'opérateur procède-t-il après le temps de contact d'une conduite neuve?
+Après le temps de contact prévu, quelle séquence protège le milieu récepteur et permet un prélèvement représentatif sur le tronçon neuf?
 
-- **A.** Déchloration du réseau existant, essai de pression, puis purge du tronçon
-- **B.** Prélèvement d'eau, purge de la solution, puis essai de pression
-- **C.** Raccordement au réseau, purge de la solution, puis déchloration
-- **D.** Purge de la solution, déchloration du rejet, puis prélèvement d'eau
+- **A.** Purger vers le milieu récepteur, prélever en aval du rejet, puis juger du besoin de déchloration d'après le résiduel mesuré
+- **B.** Échantillonner la solution concentrée, raccorder les usagers, puis rincer
+- **C.** Ouvrir le tronçon aux usagers, mesurer le résiduel, puis purger
+- **D.** Rincer à l'eau potable en déchlorant l'eau évacuée avant son rejet, vérifier le résiduel, puis prélever sur le tronçon
 
-**Réponse : D. Purge de la solution, déchloration du rejet, puis prélèvement d'eau**
+**Réponse : D. Rincer à l'eau potable en déchlorant l'eau évacuée avant son rejet, vérifier le résiduel, puis prélever sur le tronçon**
 
-On évacue d'abord la solution, on traite le rejet, puis on échantillonne une eau représentative de celle qui sera distribuée.
+Le prélèvement porte sur l'eau appelée à être distribuée, après retour aux conditions de prélèvement prévues par la procédure de mise en service.
 
 ### 124 : Essais de pression et raccordement au réseau (easy)
 
@@ -1618,16 +1618,16 @@ L'essai porte sur l'intégrité mécanique du tronçon; la qualité bactériolog
 
 ### 125 : Essais de pression et raccordement au réseau (medium)
 
-Pourquoi raccorde-t-on la conduite neuve au réseau existant après l'avoir désinfectée et rincée?
+Pourquoi maintient-on le tronçon neuf isolé du réseau en service jusqu'à l'achèvement des vérifications prévues pour sa mise en service?
 
 - **A.** Pour réduire la durée de l'interruption de service dans le secteur visé
-- **B.** Pour faciliter le compactage du remblai autour du point de raccord
+- **B.** Pour permettre l'essai de pression à la pression normale du réseau
 - **C.** Pour éviter d'introduire l'eau du tronçon neuf dans le réseau en service
-- **D.** Pour permettre l'essai de pression à la pression normale du réseau
+- **D.** Pour faciliter le compactage du remblai autour du point de raccord
 
 **Réponse : C. Pour éviter d'introduire l'eau du tronçon neuf dans le réseau en service**
 
-Tant que le tronçon neuf n'est pas propre, le relier au réseau reviendrait à envoyer son eau chez les usagers; la séquence protège le réseau en service.
+L'isolement empêche le passage d'eau du tronçon neuf vers les usagers avant que le nettoyage, la désinfection, le rinçage et les contrôles prévus soient terminés.
 
 ### 126 : Essais de pression et raccordement au réseau (hard)
 
@@ -1640,7 +1640,7 @@ Une conduite temporaire alimente des résidences pendant des travaux. Quelle exi
 
 **Réponse : D. Elle est désinfectée et vérifiée avant d'alimenter les usagers**
 
-Une conduite temporaire distribue de l'eau potable; son caractère provisoire ne change pas les précautions de désinfection et de vérification avant la mise en eau.
+Une conduite temporaire distribue de l'eau potable; son caractère provisoire ne change pas les précautions de désinfection et de vérification avant l'alimentation des usagers.
 
 ### 127 : Prélèvements avant la remise en service (medium)
 
@@ -1659,14 +1659,14 @@ L'analyse doit porter sur l'eau du tronçon qu'on veut mettre en service; un éc
 
 Pourquoi attend-on le résultat de l'analyse bactériologique avant de mettre un tronçon neuf en service?
 
-- **A.** Parce que l'analyse confirme que l'eau du tronçon est propre à la consommation
-- **B.** Parce que l'essai de pression ne peut pas se faire avant ce résultat
-- **C.** Parce que le remblai ne peut pas être compacté avant ce résultat
-- **D.** Parce que le laboratoire accrédité doit d'abord transmettre le résultat au Ministère
+- **A.** Parce qu'un résultat conforme permet de vérifier le critère bactériologique prévu pour le tronçon
+- **B.** Parce que le compactage du remblai dépend du résultat
+- **C.** Parce que le laboratoire doit obtenir l'autorisation du ministre avant le raccordement
+- **D.** Parce que l'essai de pression doit nécessairement attendre le résultat
 
-**Réponse : A. Parce que l'analyse confirme que l'eau du tronçon est propre à la consommation**
+**Réponse : A. Parce qu'un résultat conforme permet de vérifier le critère bactériologique prévu pour le tronçon**
 
-Mettre le tronçon en service avant le résultat revient à distribuer une eau dont la qualité n'est pas démontrée; le prélèvement perd alors son utilité.
+Le résultat renseigne sur les paramètres analysés dans l'eau échantillonnée; il ne remplace pas les autres conditions de mise en service.
 
 ### 129 : Supervision de la mise en service (medium)
 
@@ -1683,20 +1683,20 @@ L'article 44 vise aussi la mise en service après réfection ou extension : la s
 
 ### 130 : Alimentation électrique principale (easy)
 
-Que vérifie l'opérateur sur les indicateurs de l'alimentation électrique principale d'une station?
+Que vérifie l'opérateur sur les indicateurs accessibles d'une station alimentée en triphasé?
 
-- **A.** Le niveau du réservoir d'eau potable et l'état des pompes doseuses du poste
-- **B.** Le nombre d'heures de fonctionnement de la ventilation depuis la dernière tournée
-- **C.** La température de l'eau et la pression de refoulement affichées au tableau de commande
+- **A.** Le nombre d'heures de fonctionnement de la ventilation depuis la dernière tournée
+- **B.** La température de l'eau et la pression de refoulement affichées au tableau de commande
+- **C.** Le niveau du réservoir d'eau potable et l'état des pompes doseuses du poste
 - **D.** Les trois phases, l'ampérage et le voltage, comparés aux valeurs normales de la station
 
 **Réponse : D. Les trois phases, l'ampérage et le voltage, comparés aux valeurs normales de la station**
 
-Les indicateurs de phases, d'ampérage et de voltage sont le seul moyen de voir que la station est alimentée normalement avant qu'un moteur ne subisse le défaut.
+La présence des phases, les intensités et les tensions se comparent aux valeurs normales; une anomalie est signalée sans que l'opérateur ait à ouvrir un panneau sous tension.
 
 ### 131 : Alimentation électrique principale (hard)
 
-Un moteur de pompe chauffe, ronronne et peine à démarrer. Quelle anomalie électrique soupçonne-t-on d'abord?
+Un moteur triphasé à démarrage direct ronronne sans atteindre son régime et un indicateur de phase signale une absence de tension. Quelle anomalie soupçonne-t-on?
 
 - **A.** Une perte de phase sur l'alimentation triphasée de la station de surpression
 - **B.** Une surtension passagère causée par la foudre sur le réseau de distribution électrique
@@ -1705,33 +1705,33 @@ Un moteur de pompe chauffe, ronronne et peine à démarrer. Quelle anomalie éle
 
 **Réponse : A. Une perte de phase sur l'alimentation triphasée de la station de surpression**
 
-Privé d'une phase, un moteur triphasé tire un courant trop élevé sur les deux phases restantes: il chauffe, vibre et grille si la protection ne l'arrête pas.
+La perte d'une phase peut provoquer un fort échauffement; on applique la procédure d'arrêt et on fait vérifier l'alimentation par une personne habilitée.
 
 ### 132 : Alimentation électrique principale (medium)
 
-Lors d'une panne d'électricité prolongée, quel est le premier réflexe de l'opérateur d'un poste de rechloration?
+Le poste possède une génératrice à transfert automatique qui doit alimenter la rechloration en cas de panne. Quelle vérification d'exploitation est prioritaire lors d'une panne prolongée?
 
-- **A.** Couper l'alimentation principale au sectionneur pour protéger les moteurs du poste
+- **A.** Communiquer avec Hydro-Québec avant de regarder l'état des équipements du poste
 - **B.** Vérifier que la génératrice a pris la relève et que la rechloration se poursuit
-- **C.** Communiquer avec Hydro-Québec avant de regarder l'état des équipements du poste
+- **C.** Couper l'alimentation principale au sectionneur pour protéger les moteurs du poste
 - **D.** Diffuser un avis d'ébullition dans le secteur alimenté par le poste touché
 
 **Réponse : B. Vérifier que la génératrice a pris la relève et que la rechloration se poursuit**
 
-Sans relève, l'injection de désinfectant s'arrête et le résiduel chute dans le secteur alimenté; la première chose à confirmer est donc le transfert sur la génératrice.
+Le démarrage du moteur de la génératrice ne prouve pas que le dosage est maintenu; on confirme la prise de charge et l'injection réelle, puis on signale toute défaillance selon la procédure applicable.
 
 ### 133 : Alimentation électrique principale (medium)
 
-Avant de réparer un équipement électrique dans une station, quelle étape de sécurité s'impose?
+Avant une réparation électrique par du personnel habilité, quelle préparation empêche une remise sous tension imprévue de l'équipement?
 
-- **A.** Mettre la génératrice en marche pour maintenir le poste sous tension pendant les travaux
-- **B.** Purger le réservoir d'air comprimé qui alimente les vannes pneumatiques du poste
-- **C.** Baisser la charge du moteur au variateur de vitesse avant d'ouvrir le panneau
-- **D.** Isoler l'équipement de l'alimentation électrique principale et cadenasser le sectionneur
+- **A.** Maintenir l'alimentation auxiliaire disponible, passer en mode local et vérifier au pupitre que le démarrage à distance est bloqué
+- **B.** Ouvrir seulement le circuit de commande et vérifier le voyant d'arrêt
+- **C.** Arrêter le moteur au pupitre et bloquer sa commande logicielle
+- **D.** Appliquer la procédure de contrôle de toutes les énergies, cadenasser les points d'isolement requis et vérifier l'absence de tension
 
-**Réponse : D. Isoler l'équipement de l'alimentation électrique principale et cadenasser le sectionneur**
+**Réponse : D. Appliquer la procédure de contrôle de toutes les énergies, cadenasser les points d'isolement requis et vérifier l'absence de tension**
 
-L'isolement suivi du cadenassage empêche une remise sous tension pendant l'intervention, y compris un transfert sur la génératrice déclenché par un autre équipement.
+La vérification par le personnel habilité porte notamment sur l'alimentation principale, la relève et les énergies résiduelles; un arrêt au pupitre n'est pas un isolement.
 
 ### 134 : Génératrice d'appoint et d'urgence (medium)
 
@@ -1748,29 +1748,29 @@ Un essai à vide ne prouve pas grand-chose: beaucoup de défauts de refroidissem
 
 ### 135 : Génératrice d'appoint et d'urgence (medium)
 
-Quelle conséquence probable a une génératrice qui n'a pas été mise à l'essai depuis plusieurs mois?
+Lors d'un essai simulant une panne du réseau électrique, quel constat montre que la génératrice n'assure pas la prise de charge initiale?
 
-- **A.** Elle refuse de démarrer ou décroche dès la prise de charge lors de la vraie panne
+- **A.** Elle refuse de démarrer ou décroche dès l'application de la charge
 - **B.** Elle démarre, mais sa consommation de carburant double pendant les premières heures d'essai
-- **C.** Elle surchauffe la salle électrique et déclenche l'alarme de ventilation du poste
-- **D.** Elle fait disjoncter l'alimentation principale au retour du courant sur le réseau
+- **C.** Elle fait disjoncter l'alimentation principale au retour du courant sur le réseau
+- **D.** Elle surchauffe la salle électrique et déclenche l'alarme de ventilation du poste
 
-**Réponse : A. Elle refuse de démarrer ou décroche dès la prise de charge lors de la vraie panne**
+**Réponse : A. Elle refuse de démarrer ou décroche dès l'application de la charge**
 
-Batterie faible, carburant dégradé et contacts de transfert encrassés se découvrent au démarrage: la panne réelle est le pire moment pour constater le problème.
+L'essai vérifie la capacité de démarrer, de prendre la charge et de la soutenir; sans essai, une défaillance dans l'une de ces fonctions peut passer inaperçue.
 
 ### 136 : Génératrice d'appoint et d'urgence (easy)
 
-Que vérifie-t-on au réservoir de carburant de la génératrice au cours d'une tournée?
+Que vérifie-t-on, selon la procédure du poste, au réservoir de carburant d'une génératrice diesel?
 
 - **A.** La pression de l'air comprimé qui alimente le démarreur de la génératrice
-- **B.** La position du sectionneur de transfert installé entre les deux sources
+- **B.** Le voltage mesuré aux bornes de la génératrice pendant qu'elle est arrêtée
 - **C.** Le niveau, la présence d'eau au fond et la date du dernier plein de carburant
-- **D.** Le voltage mesuré aux bornes de la génératrice pendant qu'elle est arrêtée
+- **D.** La position du sectionneur de transfert installé entre les deux sources
 
 **Réponse : C. Le niveau, la présence d'eau au fond et la date du dernier plein de carburant**
 
-Le diesel se dégrade et accumule de l'eau de condensation par le haut du réservoir; un carburant vieilli ou chargé d'eau fait caler la génératrice sous charge.
+L'eau libre peut s'accumuler au fond du réservoir et compromettre l'alimentation du moteur; le niveau et l'historique du carburant complètent la vérification.
 
 ### 137 : Génératrice d'appoint et d'urgence (medium)
 
@@ -1787,7 +1787,7 @@ Les heures cumulées commandent les entretiens prévus au manuel du fabricant, e
 
 ### 138 : Chauffage et ventilation de la station (medium)
 
-Quelle est la première conséquence d'un arrêt du chauffage dans une station de rechloration en hiver?
+Si un arrêt du chauffage se prolonge par grand froid, quel risque menace les équipements du poste de rechloration?
 
 - **A.** La hausse de la concentration de la solution d'hypochlorite dans le réservoir
 - **B.** Le gel des conduites, des pompes doseuses et des instruments de mesure du poste
@@ -1796,20 +1796,20 @@ Quelle est la première conséquence d'un arrêt du chauffage dans une station d
 
 **Réponse : B. Le gel des conduites, des pompes doseuses et des instruments de mesure du poste**
 
-L'eau contenue dans les pompes doseuses, les tubulures et les appareils de mesure gèle avant le reste: elle casse les corps de pompe et fausse les lectures.
+Les petits volumes de liquide exposés peuvent geler et endommager les tubulures ou les instruments; le risque dépend des températures et du liquide présent.
 
 ### 139 : Chauffage et ventilation de la station (easy)
 
 Pourquoi la ventilation est-elle essentielle dans le local où l'on entrepose des produits chimiques?
 
 - **A.** Parce qu'elle abaisse l'humidité du réseau d'air comprimé alimentant les vannes
-- **B.** Parce qu'elle empêche la corrosion des panneaux électriques de la salle électrique voisine
+- **B.** Parce qu'elle maintient la température de la solution au-dessus du point de gel
 - **C.** Parce qu'elle évacue les vapeurs irritantes et limite leur accumulation dans le local
-- **D.** Parce qu'elle maintient la température de la solution au-dessus du point de gel
+- **D.** Parce qu'elle empêche la corrosion des panneaux électriques de la salle électrique voisine
 
 **Réponse : C. Parce qu'elle évacue les vapeurs irritantes et limite leur accumulation dans le local**
 
-Les vapeurs dégagées par les produits chlorés s'accumulent dans un local fermé et exposent l'opérateur dès qu'il ouvre la porte; la ventilation les évacue en continu.
+En exploitation normale, une ventilation adaptée limite l'accumulation de vapeurs; en cas de fuite soupçonnée, son fonctionnement ne prouve pas que l'entrée est sûre.
 
 ### 140 : Chauffage et ventilation de la station (easy)
 
@@ -1829,13 +1829,13 @@ Un filtre encrassé réduit le débit d'air, fait travailler le ventilateur et l
 Une chambre de vannes chauffée déclenche une alarme de basse température. Quel risque immédiat?
 
 - **A.** La perte du chlore résiduel libre dans la conduite qui traverse la chambre
-- **B.** L'arrêt de la ventilation par sécurité tant que la température reste basse
+- **B.** Le démarrage intempestif de la génératrice d'appoint du poste le plus proche
 - **C.** Le gel des instruments et de l'eau dans les appareils de mesure de la chambre
-- **D.** Le démarrage intempestif de la génératrice d'appoint du poste le plus proche
+- **D.** L'arrêt de la ventilation par sécurité tant que la température reste basse
 
 **Réponse : C. Le gel des instruments et de l'eau dans les appareils de mesure de la chambre**
 
-La conduite elle-même gèle lentement, mais les petits volumes d'eau des manomètres, des débitmètres et des prises d'échantillonnage gèlent en quelques heures.
+Les petits volumes d'eau et les prises d'instruments peuvent geler avant la conduite principale; on vérifie sans attendre le chauffage et l'état des équipements selon la procédure.
 
 ### 142 : Air comprimé et équipements pneumatiques (easy)
 
@@ -1854,27 +1854,27 @@ L'air comprimé est l'énergie de commande du poste: il ouvre et ferme les vanne
 
 Pourquoi purge-t-on le réservoir d'air du compresseur et les purgeurs du réseau d'air?
 
-- **A.** Parce que l'huile du compresseur doit être remplacée après chaque purge du réseau
+- **A.** Parce que l'air comprimé perd sa pression quand le réservoir demeure plein
 - **B.** Parce que l'eau condensée s'y accumule et gagne ensuite les vannes et les instruments
-- **C.** Parce que l'air comprimé perd sa pression quand le réservoir demeure plein
-- **D.** Parce que la pression monte au-delà du réglage du pressostat du compresseur
+- **C.** Parce que la pression monte au-delà du réglage du pressostat du compresseur
+- **D.** Parce que l'huile du compresseur doit être remplacée après chaque purge du réseau
 
 **Réponse : B. Parce que l'eau condensée s'y accumule et gagne ensuite les vannes et les instruments**
 
-En comprimant l'air, on condense l'humidité qu'il contient; cette eau corrode le réservoir et fait gripper ou geler les actionneurs pneumatiques en aval.
+Lorsque l'air comprimé refroidit, une partie de son humidité se condense; la purge évacue cette eau avant qu'elle favorise la corrosion ou perturbe les actionneurs.
 
 ### 144 : Air comprimé et équipements pneumatiques (hard)
 
-Le réseau d'air comprimé d'une station perd sa pression. Quel effet observe-t-on d'abord?
+Les vannes pneumatiques du poste ont des actionneurs à rappel par ressort vers une position de sécurité définie. Que se passe-t-il si l'air de commande vient à manquer?
 
 - **A.** Les vannes pneumatiques cessent de répondre et se placent en position de sécurité
 - **B.** Les pompes doseuses augmentent leur débit d'injection de la solution d'hypochlorite
-- **C.** La génératrice d'appoint démarre pour soutenir le compresseur du poste
-- **D.** Le chauffage du local des produits chimiques s'arrête par mesure de sécurité
+- **C.** Le chauffage du local des produits chimiques s'arrête par mesure de sécurité
+- **D.** La génératrice d'appoint démarre pour soutenir le compresseur du poste
 
 **Réponse : A. Les vannes pneumatiques cessent de répondre et se placent en position de sécurité**
 
-Les actionneurs pneumatiques n'ont plus l'énergie nécessaire pour se déplacer et retombent en position de repli, ce qui peut interrompre le débit du poste.
+Sur ces actionneurs, le ressort ramène chaque vanne vers sa position prévue, ouverte ou fermée selon sa fonction; on vérifie la position réelle et ses effets sur le service.
 
 ### 145 : Alarmes, télémétrie et consignation (medium)
 
@@ -1917,7 +1917,7 @@ Un bris survient sans préavis et la conduite reste hors service tant que la pi�
 
 ### 148 : Inventaire minimal et pièces critiques (medium)
 
-Un opérateur constate que le stock de réactifs d'analyse du chlore atteint le minimum fixé. Que fait-il?
+Le stock utilisable de réactifs d'analyse du chlore atteint le seuil de commande établi par l'exploitant. Que fait l'opérateur?
 
 - **A.** Il réduit la fréquence des mesures de chlore résiduel libre jusqu'à la prochaine commande
 - **B.** Il prépare une demande d'achat selon la procédure interne avant la rupture de stock
@@ -1926,33 +1926,33 @@ Un opérateur constate que le stock de réactifs d'analyse du chlore atteint le 
 
 **Réponse : B. Il prépare une demande d'achat selon la procédure interne avant la rupture de stock**
 
-Le seuil minimal sert précisément de signal de commande: il laisse le temps de recevoir les réactifs sans interrompre les mesures exigées à chaque prélèvement.
+Le seuil tient compte du délai de livraison afin de maintenir les contrôles d'exploitation et les mesures réglementaires applicables, notamment celles de l'article 23.
 
 ### 149 : Rotation et péremption des réactifs (easy)
 
 Que signifie assurer la rotation des stocks dans le magasin d'un réseau de distribution?
 
-- **A.** Commander les produits en petites quantités afin de réduire la valeur de l'inventaire
-- **B.** Classer les produits par fournisseur pour accélérer la vérification des bons de commande
+- **A.** Classer les produits par fournisseur pour accélérer la vérification des bons de commande
+- **B.** Répartir les produits entre plusieurs entrepôts pour limiter les pertes en cas d'incendie
 - **C.** Utiliser d'abord les produits dont la date limite d'utilisation est la plus proche
-- **D.** Répartir les produits entre plusieurs entrepôts pour limiter les pertes en cas d'incendie
+- **D.** Commander les produits en petites quantités afin de réduire la valeur de l'inventaire
 
 **Réponse : C. Utiliser d'abord les produits dont la date limite d'utilisation est la plus proche**
 
-La rotation consiste à sortir en premier les lots les plus anciens, ce qui évite de perdre des produits périmés au fond du magasin et garde les réactifs efficaces.
+Parmi les lots encore utilisables, on sort d'abord celui qui arrive le plus tôt à sa date limite, même si un autre a été reçu avant lui.
 
 ### 150 : Rotation et péremption des réactifs (medium)
 
 Quelle conséquence a l'emploi d'un réactif d'analyse dont la date limite d'utilisation est dépassée?
 
 - **A.** Un résultat faussé qui peut faire croire à tort que l'eau distribuée est conforme
-- **B.** Une surconsommation de réactif, sans effet sur la validité du résultat obtenu
-- **C.** Un refus de l'échantillon par le laboratoire accrédité dès sa réception, avec reprise exigée
-- **D.** Une réaction plus lente du réactif, qui demande un temps de contact plus long
+- **B.** Un refus de l'échantillon par le laboratoire accrédité dès sa réception, avec reprise exigée
+- **C.** Une réaction plus lente du réactif, qui demande un temps de contact plus long
+- **D.** Une surconsommation de réactif, sans effet sur la validité du résultat obtenu
 
 **Réponse : A. Un résultat faussé qui peut faire croire à tort que l'eau distribuée est conforme**
 
-Un réactif dégradé donne une lecture basse ou erratique: l'opérateur croit son résidu conforme alors que la protection du réseau n'est plus assurée.
+Le résultat n'est plus fiable et peut entraîner un mauvais ajustement; on écarte le réactif périmé et on vérifie la mesure avec un réactif valide.
 
 ### 151 : Entreposage et manutention de l'hypochlorite de sodium (medium)
 
@@ -1985,13 +1985,13 @@ Le produit est corrosif pour la peau et les yeux et éclabousse au transvidage; 
 À la réception d'une livraison d'hypochlorite de sodium, que vérifie l'opérateur avant de signer?
 
 - **A.** La quantité, la concentration et l'état des contenants par rapport au bon de commande
-- **B.** La conformité du camion de livraison aux exigences du règlement sur la qualité de l'eau
-- **C.** La date du prochain entretien de la pompe doseuse inscrite au registre du poste
-- **D.** Le résultat du dernier prélèvement bactériologique effectué dans le secteur desservi
+- **B.** Le résultat du dernier prélèvement bactériologique effectué dans le secteur desservi
+- **C.** La conformité du camion de livraison aux exigences du règlement sur la qualité de l'eau
+- **D.** La date du prochain entretien de la pompe doseuse inscrite au registre du poste
 
 **Réponse : A. La quantité, la concentration et l'état des contenants par rapport au bon de commande**
 
-La signature atteste que la livraison correspond à la commande; un contenant fissuré ou une concentration différente de celle prévue fausse ensuite tous les calculs de dose.
+On vérifie l'identité, la quantité, la teneur et l'intégrité de la livraison ainsi que la certification ANSI/NSF Standard 60 applicable au produit livré; la teneur réelle sert au calcul du dosage.
 
 ### 154 : Eau rouge et eau trouble (easy)
 
@@ -2008,12 +2008,12 @@ Savoir si la plainte touche un seul logement ou toute la rue oriente l'enquête 
 
 ### 155 : Eau rouge et eau trouble (medium)
 
-Quelle intervention sur le réseau explique le plus souvent une plainte d'eau rouge dans un secteur?
+Après plusieurs plaintes simultanées d'eau rouge dans une rue alimentée par une conduite de fonte, quel événement du journal d'exploitation appuierait l'hypothèse d'une remise en suspension de dépôts?
 
-- **A.** Une baisse du niveau du réservoir qui alimente le secteur pendant la période de pointe matinale
+- **A.** Un remplacement de compteur chez un usager situé à l'extrémité du secteur touché
 - **B.** Une manoeuvre de vanne ou un essai de borne qui a remis en suspension des dépôts de fer
-- **C.** Un remplacement de compteur chez un usager situé à l'extrémité du secteur touché
-- **D.** Une hausse de la dose de chlore au poste de rechloration situé en amont du secteur touché
+- **C.** Une hausse de la dose de chlore au poste de rechloration situé en amont du secteur touché
+- **D.** Une baisse du niveau du réservoir qui alimente le secteur pendant la période de pointe matinale
 
 **Réponse : B. Une manoeuvre de vanne ou un essai de borne qui a remis en suspension des dépôts de fer**
 
@@ -2036,57 +2036,57 @@ L'eau blanche qui s'éclaircit du bas vers le haut contient des bulles d'air qui
 
 Un usager se plaint d'une odeur de chlore marquée seulement à l'eau chaude. Que vérifie-t-on?
 
-- **A.** La plomberie privée et le chauffe-eau, car l'eau chaude concentre certaines odeurs
-- **B.** Le chlore résiduel total mesuré aux extrémités du réseau au cours du dernier mois
-- **C.** Le dosage du poste de rechloration le plus proche et son registre des sept derniers jours
-- **D.** La turbidité mensuelle prélevée au centre du réseau depuis le début de l'année
+- **A.** Comparer les robinets d'eau chaude et d'eau froide et vérifier le chauffe-eau et la plomberie privée
+- **B.** Modifier le dosage de rechloration d'après le résiduel mesuré dans l'eau chaude avant de vérifier l'eau froide
+- **C.** Consulter seulement les mesures mensuelles de chlore total aux extrémités
+- **D.** Conclure à partir des seules mesures mensuelles de turbidité
 
-**Réponse : A. La plomberie privée et le chauffe-eau, car l'eau chaude concentre certaines odeurs**
+**Réponse : A. Comparer les robinets d'eau chaude et d'eau froide et vérifier le chauffe-eau et la plomberie privée**
 
-Une odeur limitée à l'eau chaude vient du bâtiment: le chauffage libère les composés odorants et le chauffe-eau peut en produire, alors que le réseau livre la même eau aux deux robinets.
+Une odeur limitée à l'eau chaude oriente d'abord vers le bâtiment, où le chauffage peut favoriser la libération de composés odorants.
 
 ### 158 : Goût et odeur (hard)
 
-Plusieurs usagers d'un même cul-de-sac signalent un goût de renfermé. Quelle vérification vient en premier?
+Plusieurs usagers d'un cul-de-sac alimenté en eau chlorée sans chloramines signalent un goût de renfermé. Quelle vérification de terrain est la plus pertinente?
 
-- **A.** Remplacer les compteurs d'eau des résidences visées par la plainte signalée
-- **B.** Demander à chacun de faire analyser son eau par un laboratoire accrédité privé
+- **A.** Demander à chacun de faire analyser son eau par un laboratoire accrédité privé
+- **B.** Remplacer les compteurs d'eau des résidences visées par la plainte signalée
 - **C.** Mesurer le chlore résiduel libre à l'extrémité et vérifier la stagnation de l'eau
 - **D.** Augmenter la pression du secteur en démarrant la pompe de surpression de réserve du poste
 
 **Réponse : C. Mesurer le chlore résiduel libre à l'extrémité et vérifier la stagnation de l'eau**
 
-Un cul-de-sac se renouvelle lentement: un résiduel faible à l'extrémité confirme la stagnation, qui explique le goût et oriente vers un rinçage du tronçon.
+On compare le résiduel à celui de l'amont et on vérifie le renouvellement de l'eau; une valeur faible appuie l'enquête sans établir la cause.
 
 ### 159 : Pression faible et bruit dans la tuyauterie (easy)
 
-Un seul usager d'une rue se plaint d'une pression faible à ses robinets. Que vérifie-t-on d'abord?
+Après des travaux sur son branchement, un abonné observe une faible pression pendant le soutirage; les résidences voisines ne signalent aucun changement. Quelle vérification locale convient d'abord?
 
-- **A.** Le nombre d'échantillons bactériologiques prélevés dans le secteur ce mois-ci
+- **A.** Le niveau du réservoir et la pression de sortie du poste de surpression du secteur
 - **B.** Le diamètre de la conduite principale de rue indiqué sur les plans du réseau
-- **C.** Le niveau du réservoir et la pression de sortie du poste de surpression du secteur
+- **C.** Le nombre d'échantillons bactériologiques prélevés dans le secteur ce mois-ci
 - **D.** Le robinet d'arrêt de son entrée de service, qui peut être partiellement fermé
 
 **Réponse : D. Le robinet d'arrêt de son entrée de service, qui peut être partiellement fermé**
 
-Une pression faible chez un seul abonné pointe vers son branchement: un robinet d'arrêt mal rouvert après des travaux est la cause la plus fréquente.
+Un robinet d'arrêt partiellement rouvert peut limiter le débit et faire chuter la pression en aval pendant l'utilisation, sans modifier sensiblement la pression statique.
 
 ### 160 : Pression faible et bruit dans la tuyauterie (medium)
 
 Un usager entend un sifflement continu dans sa tuyauterie, même lorsque ses robinets sont fermés. Que soupçonne-t-on?
 
-- **A.** Une accumulation d'air dans la conduite que le purgeur d'air n'évacue pas
-- **B.** Un robinet d'arrêt partiellement ouvert ou une fuite dans la plomberie privée
-- **C.** Une vanne de rue restée fermée à la suite de travaux sur la conduite principale de la rue
-- **D.** Un coup de bélier causé par la fermeture rapide d'une vanne dans le secteur
+- **A.** Un coup de bélier isolé lors de la fermeture d'une vanne
+- **B.** Un débit persistant dans la plomberie : fuite ou appareil qui se remplit
+- **C.** Une poche d'air immobile au point haut du réseau de rue
+- **D.** Une vanne de rue en position fermée qui interrompt le débit dans le branchement
 
-**Réponse : B. Un robinet d'arrêt partiellement ouvert ou une fuite dans la plomberie privée**
+**Réponse : B. Un débit persistant dans la plomberie : fuite ou appareil qui se remplit**
 
-Un sifflement permanent suppose un débit permanent: l'eau passe par un passage restreint ou s'écoule par une fuite, ce qui se confirme en observant le compteur.
+Une restriction peut siffler si de l'eau la traverse; après avoir vérifié les usages connus, on observe le compteur pour rechercher un débit inexpliqué.
 
 ### 161 : Suivi, consignation et escalade (medium)
 
-Une plainte ne peut pas être corrigée sur place lors de la visite. Que prévoit la démarche de traitement des plaintes?
+Une plainte sur la qualité de l'eau ne peut être résolue sur place et l'enquête indique qu'une analyse est nécessaire. Quelle suite donne-t-on à la plainte?
 
 - **A.** Prélever un échantillon, consigner la plainte au formulaire et informer l'usager du suivi
 - **B.** Fermer la plainte au registre et demander à l'usager de rappeler si le problème se répète plus tard
@@ -2095,20 +2095,20 @@ Une plainte ne peut pas être corrigée sur place lors de la visite. Que prévoi
 
 **Réponse : A. Prélever un échantillon, consigner la plainte au formulaire et informer l'usager du suivi**
 
-Quand la situation ne se corrige pas immédiatement, le prélèvement documente l'état réel de l'eau et le formulaire conserve la trace nécessaire au suivi et à l'escalade.
+On choisit les paramètres selon la plainte, on documente les vérifications et on informe l'usager des suites; des motifs de soupçonner une non-conformité exigent un prélèvement sans délai.
 
 ### 162 : Hypochlorite de sodium (medium)
 
-L'hypochlorite de sodium livré en vrac pour la rechloration est une solution liquide. Quelle teneur en chlore disponible correspond au produit commercial le plus courant?
+Quelle donnée faut-il retenir pour convertir un besoin de chlore disponible en volume de solution d'hypochlorite de sodium?
 
-- **A.** Environ 35 % à 40 % de chlore disponible en masse
-- **B.** Environ 1 % à 2 % de chlore disponible en masse
-- **C.** Environ 65 % à 70 % de chlore disponible en masse
-- **D.** Environ 10 % à 12 % de chlore disponible en masse
+- **A.** La masse volumique de la solution, sans connaître sa teneur
+- **B.** La teneur nominale du lot précédent, sans vérifier le nouveau lot
+- **C.** Le pourcentage massique de chlore disponible figurant sur le certificat d'analyse du lot, repris tel quel en g/L
+- **D.** La teneur vérifiée du lot en chlore disponible par litre, ou sa teneur massique convertie avec la masse volumique
 
-**Réponse : D. Environ 10 % à 12 % de chlore disponible en masse**
+**Réponse : D. La teneur vérifiée du lot en chlore disponible par litre, ou sa teneur massique convertie avec la masse volumique**
 
-La solution livrée aux postes de rechloration titre environ 10 % à 12 %, bien plus que l'eau de Javel domestique; c'est cette teneur qui sert de base au calcul du volume de solution à injecter.
+Le besoin en masse divisé par la teneur en masse par litre donne le volume de solution; une teneur exprimée en pourcentage massique exige une conversion.
 
 ### 163 : Hypochlorite de sodium (easy)
 
@@ -2125,55 +2125,55 @@ L'hypochlorite de sodium se dégrade avec la chaleur, la lumière et le temps : 
 
 ### 164 : Hypochlorite de calcium (easy)
 
-L'hypochlorite de calcium employé en rechloration se présente en granules ou en pastilles. Quelle teneur en chlore disponible correspond au produit commercial courant?
+Pour un lot de granules d'hypochlorite de calcium, que représente le pourcentage massique de chlore disponible indiqué sur la fiche du produit?
 
-- **A.** Environ 90 % à 95 % de chlore disponible
-- **B.** Environ 65 % à 70 % de chlore disponible
-- **C.** Environ 25 % à 30 % de chlore disponible
-- **D.** Environ 10 % à 12 % de chlore disponible
+- **A.** Le volume de solution mère obtenu avec 100 g de granules
+- **B.** La masse de chlore disponible, en grammes, pour 100 g de produit
+- **C.** La masse de produit, en grammes, à ajouter à 100 L d'eau distribuée
+- **D.** La masse de chlore libre qui restera dans 100 L d'eau après traitement
 
-**Réponse : B. Environ 65 % à 70 % de chlore disponible**
+**Réponse : B. La masse de chlore disponible, en grammes, pour 100 g de produit**
 
-Le produit solide titre environ 65 % à 70 % de chlore disponible, et c'est ce pourcentage qu'il faut appliquer pour convertir une masse de chlore en masse de produit à peser.
+On utilise la fraction massique propre au lot pour convertir le besoin en chlore disponible en masse de granules à peser.
 
 ### 165 : Hypochlorite de calcium (hard)
 
-Quel risque particulier faut-il prévenir en entreposant de l'hypochlorite de calcium en granules dans un poste de rechloration?
+Quelle précaution d'entreposage répond au caractère oxydant de l'hypochlorite de calcium en granules?
 
-- **A.** Au contact du béton du plancher, il se change en chlorate de calcium fortement corrosif
-- **B.** Au contact d'un produit organique ou d'eau, il dégage de la chaleur et peut s'enflammer
-- **C.** Au contact d'une solution saline, il se fige en bloc et bouche la conduite d'aspiration
-- **D.** Au contact de l'air sec, il absorbe le chlore ambiant et perd sa teneur en quelques jours
+- **A.** Classer les contenants par taille et placer les plus volumineux sur les tablettes basses
+- **B.** Les garder au sec, à l'écart des matières combustibles et des produits incompatibles selon la FDS
+- **C.** Utiliser le même emplacement pour tous les produits dont l'étiquette mentionne le chlore
+- **D.** Ranger les produits d'usage fréquent près du poste de préparation pour limiter le transport des contenants
 
-**Réponse : B. Au contact d'un produit organique ou d'eau, il dégage de la chaleur et peut s'enflammer**
+**Réponse : B. Les garder au sec, à l'écart des matières combustibles et des produits incompatibles selon la FDS**
 
-C'est un oxydant puissant : mélangé à de l'huile, à un chiffon ou à de l'eau, il réagit en dégageant de la chaleur, d'où l'entreposage au sec et à l'écart des matières combustibles.
+Un oxydant peut aggraver un incendie; la séparation des incompatibles et la prévention de toute contamination du contenant sont essentielles.
 
 ### 166 : Chlore gazeux et détection des fuites (easy)
 
-Quelle propriété du chlore gazeux explique qu'une fuite se concentre au plancher du local de dosage?
+Quelle propriété du chlore gazeux peut favoriser son accumulation dans les points bas lors d'une fuite?
 
 - **A.** Il est environ deux fois plus léger que l'air ambiant
-- **B.** Il refroidit fortement l'air du local et le fait descendre au plancher
+- **B.** Il se dissout dans l'humidité de l'air et retombe en gouttes
 - **C.** Il est environ deux fois et demie plus lourd que l'air ambiant
-- **D.** Il se dissout dans l'humidité de l'air et retombe en gouttes
+- **D.** Il refroidit fortement l'air du local et le fait descendre au plancher
 
 **Réponse : C. Il est environ deux fois et demie plus lourd que l'air ambiant**
 
-Le chlore gazeux est nettement plus dense que l'air : il s'accumule au point bas, ce qui dicte la position de la prise de ventilation et celle du détecteur de fuite.
+Le chlore gazeux est plus dense que l'air, mais les mouvements d'air le dispersent; aucune hauteur dans le local ne doit être présumée sûre.
 
 ### 167 : Chlore gazeux et détection des fuites (medium)
 
-Comment vérifie-t-on sur place qu'une petite fuite de chlore gazeux se produit au raccord d'une bonbonne?
+Une fuite est soupçonnée dans le local de chlore gazeux. Quelle est la conduite immédiate de l'opérateur?
 
-- **A.** On approche un chiffon imbibé d'eau savonneuse et des bulles bleues apparaissent
-- **B.** On approche la flamme d'un briquet et la flamme prend une teinte verte
-- **C.** On approche un papier pH humide et le papier vire au bleu foncé
-- **D.** On approche un chiffon imbibé d'ammoniaque et une fumée blanche apparaît
+- **A.** Attendre la confirmation par un second instrument avant de donner l'alerte
+- **B.** Classer l'événement si le débit de dosage affiché reste normal
+- **C.** Reporter le signalement jusqu'à la prochaine tournée de vérification
+- **D.** Sortir ou rester à l'écart, alerter depuis un lieu sûr et suivre le plan d'urgence
 
-**Réponse : D. On approche un chiffon imbibé d'ammoniaque et une fumée blanche apparaît**
+**Réponse : D. Sortir ou rester à l'écart, alerter depuis un lieu sûr et suivre le plan d'urgence**
 
-L'ammoniaque réagit avec le chlore en formant un nuage blanc de chlorure d'ammonium, ce qui localise la fuite sans attendre la réaction du détecteur fixe du local.
+La recherche et la maîtrise de la fuite sont réservées aux intervenants formés, autorisés et équipés selon le plan d'urgence.
 
 ### 168 : Chlore gazeux et détection des fuites (hard)
 
@@ -2190,55 +2190,55 @@ L'évaporation du chlore liquide absorbe de la chaleur; si le débit demandé es
 
 ### 169 : Pompes doseuses et réglage du débit (medium)
 
-Sur une pompe doseuse à membrane, quels sont les deux réglages qui déterminent le débit de solution injectée?
+Sur une pompe doseuse à membrane dont la course et la cadence sont réglables, quels réglages servent à faire varier le débit?
 
 - **A.** La longueur de la course et la fréquence des coups de la membrane
-- **B.** Le diamètre du tuyau d'injection et la longueur de ce tuyau
-- **C.** La pression dans le réseau et la hauteur du réservoir de solution mère
+- **B.** La pression dans le réseau et la hauteur du réservoir de solution mère
+- **C.** Le diamètre du tuyau d'injection et la longueur de ce tuyau
 - **D.** La vitesse du moteur et la tension du ressort du clapet
 
 **Réponse : A. La longueur de la course et la fréquence des coups de la membrane**
 
-Le débit d'une pompe doseuse est le produit du volume déplacé par coup, réglé par la course, et du nombre de coups par minute : le calibrage porte sur ces deux réglages.
+La course modifie le volume déplacé par coup et la cadence le nombre de coups par minute; on vérifie le débit effectif par étalonnage dans les conditions du poste.
 
 ### 170 : Pompes doseuses et réglage du débit (medium)
 
 Une pompe doseuse d'hypochlorite tourne mais le chlore résiduel mesuré chute. Quelle vérification l'opérateur fait-il en premier au poste?
 
-- **A.** Abaisser le pH de la solution mère afin de relancer l'injection de chlore
-- **B.** Purger la pompe et ses clapets, car du gaz accumulé peut la désamorcer
-- **C.** Doubler la course de la pompe avant de chercher la cause de l'écart
-- **D.** Remplacer la membrane, car elle se perce après chaque nouvelle livraison
+- **A.** Conclure à une perte de titre à partir de la seule date de livraison
+- **B.** Vérifier le niveau de solution et le débit réellement injecté, puis confronter ces observations à une mesure fiable du résiduel
+- **C.** Attribuer l'écart au débit d'eau sans contrôler l'équipement de dosage
+- **D.** Valider le débit injecté en reportant la vitesse affichée du moteur sur la courbe de débit nominal fournie par le fabricant
 
-**Réponse : B. Purger la pompe et ses clapets, car du gaz accumulé peut la désamorcer**
+**Réponse : B. Vérifier le niveau de solution et le débit réellement injecté, puis confronter ces observations à une mesure fiable du résiduel**
 
-Le dégagement gazeux de la solution d'hypochlorite forme une poche d'air qui désamorce la pompe : la purge rétablit le débit avant toute modification du réglage.
+Si un désamorçage est confirmé, le personnel autorisé applique la procédure sécuritaire du fabricant avant de vérifier le rétablissement du débit et du résiduel.
 
 ### 171 : Sécurité, ventilation et protection individuelle (easy)
 
 Quel équipement de protection l'opérateur porte-t-il pour préparer une solution mère d'hypochlorite au poste de rechloration?
 
-- **A.** Un dossard, des bottes isolantes et des gants de cuir de manutention
-- **B.** Un harnais de sécurité, une lampe frontale et des gants antivibration
-- **C.** Un casque, des protecteurs auditifs et des gants de travail en tissu
-- **D.** Des gants, des lunettes de protection et un tablier résistant aux produits
+- **A.** Un dossard de visibilité, des bottes isolantes et des gants de cuir de manutention, choisis comme pour le déplacement des contenants fermés dans le poste
+- **B.** Un harnais de sécurité, une lampe frontale et des gants antivibration, choisis comme pour une intervention sur un équipement en hauteur dans le poste
+- **C.** Un casque de chantier, des protecteurs auditifs et des gants de travail en tissu, choisis comme pour une tournée près des équipements mécaniques du poste
+- **D.** Des gants et un tablier résistants au produit, des lunettes étanches contre les éclaboussures et, si la FDS ou la procédure l'exige, une visière en complément
 
-**Réponse : D. Des gants, des lunettes de protection et un tablier résistant aux produits**
+**Réponse : D. Des gants et un tablier résistants au produit, des lunettes étanches contre les éclaboussures et, si la FDS ou la procédure l'exige, une visière en complément**
 
 La préparation de la solution expose la peau et les yeux aux éclaboussures d'un produit corrosif; la fiche de données de sécurité prescrit gants, lunettes et tablier résistants.
 
 ### 172 : Dose, demande et temps de contact (medium)
 
-Pourquoi l'opérateur tient-il compte du temps de contact en plus de la concentration de chlore mesurée?
+À organisme, pH et température donnés, pourquoi considère-t-on le temps de contact effectif en plus de la concentration résiduelle de désinfectant?
 
-- **A.** L'effet désinfectant dépend de la somme de la concentration et de la durée mesurée
-- **B.** L'effet désinfectant dépend surtout du volume du réservoir de contact utilisé
+- **A.** L'effet désinfectant dépend surtout du volume du réservoir de contact utilisé
+- **B.** L'effet désinfectant dépend du rapport entre la durée de contact et le débit traité
 - **C.** L'effet désinfectant dépend du produit de la concentration par la durée de contact
-- **D.** L'effet désinfectant dépend du rapport entre la durée de contact et le débit traité
+- **D.** L'effet désinfectant dépend de la somme de la concentration et de la durée mesurée
 
 **Réponse : C. L'effet désinfectant dépend du produit de la concentration par la durée de contact**
 
-L'action du chlore se mesure par le CT, le produit de la concentration par le temps : une forte concentration appliquée trop brièvement ne donne pas la même inactivation.
+Le CT associe la concentration résiduelle pertinente au temps de contact effectif; l'article 8 vise la sortie de production dans les cas assujettis, non l'ajout de désinfectant dans l'installation de distribution.
 
 ### 173 : Mesure du chlore résiduel libre et total (medium)
 
@@ -2307,7 +2307,7 @@ Nombre d'échantillons = 100 + (population - 100 000) / 10 000. On remplace par 
 
 ### 178 : Nombre d'échantillons selon la population desservie (medium)
 
-Un réseau dessert 12 000 personnes, à raison de 1 échantillon bactériologique par 1 000 personnes. Au moins 50 % de ces échantillons doivent être prélevés aux extrémités du réseau. Combien d'échantillons faut-il y prélever chaque mois?
+Un système assujetti à l'article 11 dessert 12 000 personnes réparties dans plusieurs bâtiments. Sur le nombre mensuel prescrit, quel est le minimum à prélever aux extrémités?
 
 - **A.** 12 échantillons aux extrémités
 - **B.** 6 échantillons aux extrémités
@@ -2333,7 +2333,7 @@ Pourcentage = (échantillons aux extrémités / échantillons du mois) x 100. On
 
 ### 180 : Nombre d'échantillons selon la population desservie (medium)
 
-Un réseau dessert 24 000 personnes, à raison de 1 échantillon bactériologique par 1 000 personnes. Le responsable répartit également ces échantillons sur 4 semaines. Combien d'échantillons doit-il prélever chaque semaine?
+Un système assujetti dessert 24 000 personnes et doit prélever 24 échantillons bactériologiques dans ce mois de 4 semaines. Pour un planning réparti également, combien d'échantillons prévoit-on par semaine?
 
 - **A.** 4 échantillons par semaine
 - **B.** 12 échantillons par semaine
@@ -2342,11 +2342,11 @@ Un réseau dessert 24 000 personnes, à raison de 1 échantillon bactériologiqu
 
 **Réponse : C. 6 échantillons par semaine**
 
-Échantillons par semaine = (population / 1 000) / nombre de semaines. On remplace par les valeurs données : (24000 ÷ 1000) ÷ 4 = 6 échantillons par semaine. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Planning égal : échantillons par semaine = 24 échantillons mensuels / 4 semaines. On remplace par les valeurs données : (24000 ÷ 1000) ÷ 4 = 6 échantillons par semaine. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 181 : Nombre d'échantillons selon la population desservie (medium)
 
-Pour sa tournée de prélèvements, un opérateur prépare 9 flacons stériles de 250 mL pour l'analyse bactériologique et 3 bouteilles de 500 mL pour l'analyse physicochimique. Quel volume total d'eau doit-il prélever?
+Le laboratoire prévoit neuf prélèvements microbiologiques de 250 mL d'eau chacun et trois prélèvements physicochimiques de 500 mL d'eau chacun, dans des contenants adaptés. Quel est le volume total des prélèvements?
 
 - **A.** 2,25 L
 - **B.** 3,75 L
@@ -2359,7 +2359,7 @@ Volume total = (nombre de flacons x volume) + (nombre de bouteilles x volume), c
 
 ### 182 : Hauteur manométrique totale (easy)
 
-Une pompe de poste de surpression refoule l'eau contre une hauteur statique de 34 m. Les pertes de charge dans la conduite de refoulement et les accessoires totalisent 7,2 m au débit voulu. Quelle est la hauteur manométrique totale de la pompe?
+Entre deux plans d'eau à la pression atmosphérique, la dénivellation est de 34 m et les pertes de charge totales au débit voulu sont de 7,2 m. Les vitesses aux plans d'eau sont négligeables; quelle hauteur la pompe doit-elle fournir?
 
 - **A.** 26,8 m de colonne d'eau
 - **B.** 48,4 m de colonne d'eau
@@ -2372,7 +2372,7 @@ Hauteur manométrique totale = hauteur statique + pertes de charge. On remplace 
 
 ### 183 : Hauteur manométrique totale (medium)
 
-Une pompe aspire l'eau d'un puits humide dont le plan d'eau se trouve 2,5 m sous l'axe de la pompe, et elle refoule vers un réservoir situé 46 m plus haut. Les pertes de charge totales valent 6,3 m. Quelle est la hauteur manométrique totale?
+Le plan d'eau aspiré est à 2,5 m sous l'axe de la pompe et le plan d'eau de refoulement à 46 m au-dessus du même axe. Les deux surfaces sont à l'atmosphère, leurs vitesses sont négligeables et les pertes totales valent 6,3 m : quelle est la hauteur manométrique totale?
 
 - **A.** 48,5 m de colonne d'eau
 - **B.** 52,3 m de colonne d'eau
@@ -2385,7 +2385,7 @@ Hauteur manométrique totale = hauteur de refoulement + hauteur d'aspiration + p
 
 ### 184 : Hauteur manométrique totale (easy)
 
-Un poste de pompage remplit un réservoir de 180 m3 en 45 minutes, soit 0,75 heure. Quel est le débit moyen de la pompe durant cette période?
+Une seule pompe fait augmenter de 180 m³ le volume d'eau d'un réservoir en 45 minutes, sans autre entrée ni sortie. Quel est son débit moyen?
 
 - **A.** 240 m3/h
 - **B.** 135 m3/h
@@ -2398,7 +2398,7 @@ Débit = volume pompé / durée de pompage. On remplace par les valeurs données
 
 ### 185 : Hauteur manométrique totale (medium)
 
-Une pompe refoule 0,085 m3/s dans une conduite de 300 mm de diamètre, soit un rayon de 0,15 m. Quelle est la vitesse moyenne de l'eau dans cette conduite?
+Une pompe refoule 0,085 m3/s dans une conduite pleine de 300 mm de diamètre intérieur, soit un rayon de 0,15 m. Quelle est la vitesse moyenne de l'eau dans cette conduite?
 
 - **A.** 1,20 m/s
 - **B.** 2,41 m/s
@@ -2411,7 +2411,7 @@ Vitesse = débit / section de la conduite, avec section = 3,1416 x rayon x rayon
 
 ### 186 : Hauteur manométrique totale (medium)
 
-Une pompe refoule 0,055 m3/s contre une hauteur manométrique totale de 38 m. Quelle est la puissance hydraulique fournie à l'eau, sachant que le produit du poids volumique de l'eau par le débit et par la hauteur donne 9,81 x débit x hauteur?
+Une pompe refoule 0,055 m³/s sous une hauteur manométrique de 38 m. En prenant un poids volumique de l'eau de 9,81 kN/m³, quelle puissance hydraulique fournit-elle?
 
 - **A.** 14,95 kW
 - **B.** 205,04 kW
@@ -2424,7 +2424,7 @@ Puissance hydraulique = 9,81 x débit en m3/s x hauteur manométrique totale. On
 
 ### 187 : Hauteur manométrique totale (hard)
 
-Une pompe refoule 0,062 m3/s contre une hauteur manométrique totale de 41 m, avec un rendement global de 0,74. Quelle puissance le moteur doit-il fournir à l'arbre de la pompe?
+Une pompe refoule 0,062 m³/s sous 41 m de hauteur avec un rendement de pompe de 0,74, défini comme la puissance hydraulique divisée par la puissance à l'arbre. Pour une eau de poids volumique 9,81 kN/m³, quelle puissance faut-il fournir à l'arbre?
 
 - **A.** 45,54 kW
 - **B.** 33,70 kW
@@ -2489,7 +2489,7 @@ Pression = hauteur de colonne d'eau x 9,81. On remplace par les valeurs données
 
 ### 192 : Hauteur manométrique totale (hard)
 
-Un réservoir d'équilibre de 1 350 m3 doit être rempli par une pompe qui refoule 120 m3/h, alors que le secteur desservi consomme 38 m3/h pendant l'opération. Combien de temps faut-il pour remplir le réservoir?
+Il reste 1 350 m³ à ajouter au stock d'un réservoir. La pompe apporte 120 m³/h et le secteur soutire 38 m³/h, sans autre échange et à débits constants : quel est le temps de remplissage?
 
 - **A.** 16,46 h
 - **B.** 8,54 h
@@ -2498,7 +2498,7 @@ Un réservoir d'équilibre de 1 350 m3 doit être rempli par une pompe qui refou
 
 **Réponse : A. 16,46 h**
 
-Temps de remplissage = volume du réservoir / (débit pompé - consommation du secteur). On remplace par les valeurs données : 1350 ÷ (120-38) = 16,46 h. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Temps de remplissage = volume restant à remplir / (débit pompé - consommation du secteur). On remplace par les valeurs données : 1350 ÷ (120-38) = 16,46 h. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 193 : Hauteur manométrique totale (medium)
 
@@ -2515,7 +2515,7 @@ Un poste de pompage absorbe 28,5 kW pendant qu'il refoule 240 m3/h. Quelle est l
 
 ### 194 : Hauteur manométrique totale (medium)
 
-Un réservoir d'équilibre cylindrique mesure 18 m de diamètre, soit un rayon de 9 m, et la hauteur d'eau y atteint 5,2 m. Quel volume d'eau le réservoir contient-il?
+Un réservoir d'équilibre cylindrique vertical mesure 18 m de diamètre intérieur, soit un rayon de 9 m, et la hauteur d'eau y atteint 5,2 m. Quel volume d'eau le réservoir contient-il?
 
 - **A.** 5 292,9 m3
 - **B.** 2 646,5 m3
@@ -2528,7 +2528,7 @@ Volume = 3,1416 x rayon x rayon x hauteur d'eau. On remplace par les valeurs don
 
 ### 195 : Hauteur manométrique totale (hard)
 
-Au poste de pompage, la pression atmosphérique vaut 10,3 m de colonne d'eau, la hauteur d'aspiration est de 2,4 m, les pertes de charge à l'aspiration de 0,8 m et la tension de vapeur de l'eau de 0,3 m. Quel est le NPSH disponible à la pompe?
+Une pompe aspire dans un bassin ouvert dont le plan d'eau est à 2,4 m sous l'axe de la pompe, avec une vitesse négligeable à la surface. Les charges correspondant à la pression atmosphérique et à la pression de vapeur valent 10,3 m et 0,3 m, et les pertes à l'aspiration valent 0,8 m : quel est le NPSH disponible?
 
 - **A.** 7,6 m de colonne d'eau
 - **B.** 7,1 m de colonne d'eau
@@ -2537,11 +2537,11 @@ Au poste de pompage, la pression atmosphérique vaut 10,3 m de colonne d'eau, la
 
 **Réponse : D. 6,8 m de colonne d'eau**
 
-NPSH disponible = pression atmosphérique - hauteur d'aspiration - pertes de charge - tension de vapeur. On remplace par les valeurs données : 10.3-2.4-0.8-0.3 = 6,8 m de colonne d'eau. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+NPSH disponible (m) = charge atmosphérique - hauteur d'aspiration - pertes de charge - charge de vapeur. On remplace par les valeurs données : 10.3-2.4-0.8-0.3 = 6,8 m de colonne d'eau. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 196 : Hauteur manométrique totale (hard)
 
-Une pompe de surpression refoule 220 m3/h à 1 760 tours par minute. Le variateur de vitesse abaisse le régime à 1 180 tours par minute. Selon la loi de similitude, le débit varie proportionnellement à la vitesse de rotation. Quel sera le nouveau débit?
+Une pompe fournit 220 m³/h à 1 760 tr/min. À roue inchangée, quel débit théorique correspond au point homologue à 1 180 tr/min si le débit varie proportionnellement au régime?
 
 - **A.** 147,5 m3/h
 - **B.** 98,9 m3/h
@@ -2554,7 +2554,7 @@ Nouveau débit = débit initial x (nouvelle vitesse / vitesse initiale). On remp
 
 ### 197 : Volume, débit et temps de rinçage (medium)
 
-Quel est le volume d'eau contenu dans un tronçon de 200 m de conduite de 150 mm de diamètre?
+Quel est le volume d'eau contenu dans un tronçon de 200 m de conduite de 150 mm de diamètre intérieur?
 
 - **A.** 7,07 m³
 - **B.** 14,14 m³
@@ -2567,7 +2567,7 @@ Volume = 3,1416 x rayon au carré x longueur. On remplace par les valeurs donné
 
 ### 198 : Volume, débit et temps de rinçage (medium)
 
-Quel débit faut-il atteindre pour obtenir une vitesse de 1 m/s dans une conduite de 150 mm?
+Quel débit faut-il atteindre pour obtenir une vitesse de 1 m/s dans une conduite de 150 mm de diamètre intérieur?
 
 - **A.** 35,3 L/s
 - **B.** 8,8 L/s
@@ -2593,7 +2593,7 @@ Temps = volume du tronçon divisé par le débit de rinçage. On remplace par le
 
 ### 200 : Volume, débit et temps de rinçage (hard)
 
-Quelle vitesse l'eau atteint-elle dans une conduite de 200 mm parcourue par un débit de 25 L/s?
+Quelle vitesse l'eau atteint-elle dans une conduite de 200 mm de diamètre intérieur parcourue par un débit de 25 L/s?
 
 - **A.** 0,80 m/s
 - **B.** 0,20 m/s
@@ -2645,7 +2645,7 @@ Hauteur = pression en kPa divisée par 9,81. On remplace par les valeurs donnée
 
 ### 204 : Pression, volume et pertes mesurées en tournée (medium)
 
-Quel volume un réservoir cylindrique de 12 m de diamètre contient-il sous 5,5 m d'eau?
+Quel volume un réservoir cylindrique vertical de 12 m de diamètre intérieur contient-il sous 5,5 m d'eau?
 
 - **A.** 2 488,1 m³
 - **B.** 103,7 m³
@@ -2684,7 +2684,7 @@ Chute relative = (pression statique - pression résiduelle) divisée par la pres
 
 ### 207 : Excavation et remblai (easy)
 
-Une tranchée de 12 m de longueur, 1,2 m de largeur et 2,5 m de profondeur est ouverte pour réparer une conduite. Quel volume de sol faut-il excaver?
+Pour un calcul de quantités, on modélise l'excavation par un prisme rectangulaire de 12 m sur 1,2 m et de 2,5 m de profondeur. Quel volume de sol en place cela représente-t-il?
 
 - **A.** 14,4 m³
 - **B.** 18,0 m³
@@ -2697,7 +2697,7 @@ Volume = longueur x largeur x profondeur. On remplace par les valeurs données :
 
 ### 208 : Excavation et remblai (medium)
 
-Une tranchée de 10 m de longueur sur 1,5 m de largeur et 2,0 m de profondeur doit être remblayée. La conduite réparée et son lit de pose occupent 4,2 m³ du volume de la tranchée. Quel volume de remblai faut-il prévoir?
+Une tranchée rectangulaire de 10 m sur 1,5 m et de 2,0 m de profondeur contient une conduite et un lit de pose occupant ensemble 4,2 m³. Quel volume de remblai en place reste à combler, sans conversion en volume meuble?
 
 - **A.** 12,9 m³
 - **B.** 30,0 m³
@@ -2710,7 +2710,7 @@ Volume de remblai = (longueur x largeur x profondeur) - volume occupé. On rempl
 
 ### 209 : Excavation et remblai (medium)
 
-Une excavation s'est remplie de 18 m³ d'eau. La pompe de vidange utilisée débite 450 L/min. Combien de minutes faut-il pour assécher l'excavation?
+Une excavation contient 18 m³ d'eau et ne reçoit plus d'apport. Si la pompe évacue effectivement 450 L/min à débit constant, combien de minutes faut-il pour retirer ce volume?
 
 - **A.** 40 min
 - **B.** 120 min
@@ -2723,7 +2723,7 @@ Temps = volume en litres / débit. On remplace par les valeurs données : 18 × 
 
 ### 210 : Volume d'une section et purge après réparation (medium)
 
-Une section de conduite de 150 mm de diamètre et de 240 m de longueur doit être isolée pour une réparation. Quel volume d'eau contient cette section?
+Une section de conduite de 150 mm de diamètre intérieur et de 240 m de longueur doit être isolée pour une réparation. Quel volume d'eau contient cette section?
 
 - **A.** 16,96 m³
 - **B.** 113,10 m³
@@ -2749,7 +2749,7 @@ Volume = débit x temps. On remplace par les valeurs données : 22 × 14 × 60 =
 
 ### 212 : Volume d'une section et purge après réparation (medium)
 
-Il faut évacuer 3 volumes d'une section qui contient 4,24 m³ d'eau, et la borne d'incendie utilisée donne 19 L/s. Combien de minutes de purge faut-il prévoir?
+Pour cette intervention, la fiche de purge fixe un volume à évacuer égal à trois fois les 4,24 m³ du tronçon. À un débit constant de 19 L/s, quelle durée faut-il prévoir?
 
 - **A.** 33,5 min
 - **B.** 6,7 min
@@ -2775,7 +2775,7 @@ Volume = débit x 60 x 24 x nombre de jours. On remplace par les valeurs donnée
 
 ### 214 : Préparation d'une solution désinfectante (hard)
 
-Un opérateur doit obtenir 300 g de chlore libre à partir d'un hypochlorite de sodium titrant 12 % de chlore disponible. Quelle masse de produit commercial doit-il mesurer?
+Pour un exercice de préparation, il faut apporter 300 g de chlore disponible avec une solution d'hypochlorite de sodium contenant 12 % de chlore disponible en masse. Quelle masse de solution faut-il mesurer?
 
 - **A.** 36 g
 - **B.** 250 g
@@ -2788,7 +2788,7 @@ Masse de produit = masse de chlore / concentration en chlore disponible. On remp
 
 ### 215 : Volume et remplissage d'une conduite neuve (medium)
 
-Une conduite neuve de 200 mm de diamètre mesure 310 m de longueur. Quel volume d'eau faut-il pour la remplir?
+Une conduite neuve de 200 mm de diamètre intérieur mesure 310 m de longueur. Quel volume d'eau faut-il pour la remplir?
 
 - **A.** 9,74 m³
 - **B.** 194,78 m³
@@ -2801,7 +2801,7 @@ Volume = 3,1416 x rayon au carré x longueur. On remplace par les valeurs donné
 
 ### 216 : Volume et remplissage d'une conduite neuve (medium)
 
-Un opérateur prépare 9,7 m³ de solution dosée à 25 mg/L de chlore libre pour une conduite neuve. Quelle masse de chlore libre cette solution contient-elle?
+Dans cet exercice de préparation pour une conduite hors service, la dose appliquée choisie est de 25 mg/L de chlore disponible pour 9,7 m³ d'eau. Quelle masse de chlore disponible faut-il apporter?
 
 - **A.** 388,0 g
 - **B.** 242,5 g
@@ -2827,7 +2827,7 @@ Volume = débit d'appoint x durée en minutes. On remplace par les valeurs donn�
 
 ### 218 : Essai de pression et purge finale (medium)
 
-Avant la remise en service, on doit purger 3 volumes d'un tronçon neuf qui contient 9,74 m³ d'eau, à un débit de purge de 25 L/s. Quelle est la durée de la purge?
+Pour cet exercice, le plan de purge prévoit d'évacuer trois fois le volume de 9,74 m³ du tronçon neuf. À un débit constant de 25 L/s, quelle est la durée calculée?
 
 - **A.** 11,7 min
 - **B.** 58,4 min
@@ -2840,7 +2840,7 @@ Durée = (3 x volume en litres) / (débit x 60). On remplace par les valeurs don
 
 ### 219 : Autonomie de la génératrice (easy)
 
-Le réservoir de la génératrice d'un poste contient 450 L de carburant et la génératrice consomme 18 L/h sous la charge du poste. Combien d'heures peut-elle soutenir cette charge?
+La génératrice dispose de 450 L de carburant utilisable et consomme 18 L/h à charge constante. Quelle est son autonomie théorique à cette charge?
 
 - **A.** 22 h
 - **B.** 28 h
@@ -2853,7 +2853,7 @@ Autonomie = volume de carburant disponible / consommation horaire. On remplace p
 
 ### 220 : Volume du réservoir d'air du compresseur (hard)
 
-Le réservoir d'air comprimé d'une station est un cylindre vertical de 0,5 m de diamètre et de 1,4 m de hauteur. Quel volume d'air contient-il?
+Un réservoir est modélisé par un cylindre de diamètre intérieur 0,5 m et de hauteur intérieure 1,4 m, entièrement occupé par l'air. Quelle est sa capacité géométrique en litres?
 
 - **A.** 1 100 L
 - **B.** 275 L
@@ -2892,7 +2892,7 @@ Coût = durée mensuelle x nombre de mois x consommation horaire x prix du litre
 
 ### 223 : Dose, demande et chlore résiduel (easy)
 
-La demande en chlore de l'eau d'un réseau est de 1,4 mg/L et l'opérateur veut maintenir un chlore résiduel libre de 0,8 mg/L à la sortie du poste de rechloration. Quelle dose de chlore faut-il appliquer?
+Dans un exercice de dosage, le résiduel entrant est nul et le résiduel combiné est négligeable. Pour une demande de 1,4 mg/L au temps de contrôle retenu et une cible locale de 0,8 mg/L de chlore libre au même point, quelle dose faut-il ajouter?
 
 - **A.** 1,8 mg/L
 - **B.** 2,2 mg/L
@@ -2905,7 +2905,7 @@ Dose = demande en chlore + chlore résiduel. On remplace par les valeurs donnée
 
 ### 224 : Dose, demande et chlore résiduel (easy)
 
-Un poste de rechloration applique une dose de 2,5 mg/L et l'opérateur mesure 0,65 mg/L de chlore résiduel libre à la sortie. Quelle est la demande en chlore de cette eau?
+Lors d'un essai, l'eau n'a aucun résiduel initial et reçoit 2,5 mg/L de chlore. Au temps de contrôle choisi, le résiduel libre vaut 0,65 mg/L et le combiné est négligeable : quelle est la demande en chlore à cet instant?
 
 - **A.** 1,63 mg/L
 - **B.** 0,26 mg/L
@@ -2918,7 +2918,7 @@ Demande en chlore = dose - chlore résiduel. On remplace par les valeurs donnée
 
 ### 225 : Dose, demande et chlore résiduel (medium)
 
-La dose appliquée à un poste de rechloration est de 1,9 mg/L et la demande en chlore de l'eau traitée est évaluée à 1,25 mg/L. Quel chlore résiduel peut-on attendre au point de contrôle?
+Pour cet essai, le résiduel initial est nul, la dose appliquée vaut 1,9 mg/L et la demande au temps de contrôle vaut 1,25 mg/L. Quel résiduel total prévoit-on à ce moment?
 
 - **A.** 0,65 mg/L
 - **B.** 1,52 mg/L
@@ -2983,7 +2983,7 @@ Masse = débit (L/s) x 86,4 x dose / 1000. On remplace par les valeurs données 
 
 ### 230 : Masse de chlore par jour (medium)
 
-Avant sa remise en eau, un réservoir de 2 000 m3 doit être dosé à 1,25 mg/L de chlore. Quelle masse de chlore la charge complète exige-t-elle?
+Pour un bilan de masse théorique portant sur 2 000 m³ d'eau, on choisit une dose appliquée de chlore disponible de 1,25 mg/L. Quelle masse de chlore disponible cela représente-t-il?
 
 - **A.** 2,50 kg
 - **B.** 2 500,00 kg
@@ -3022,7 +3022,7 @@ Volume = (débit x dose) / concentration de la solution. On remplace par les val
 
 ### 233 : Hypochlorite de sodium - volume de solution (hard)
 
-Un poste doit injecter 4,5 kg de chlore par jour. La solution d'hypochlorite de sodium livrée titre 12 % de chlore disponible en masse et sa densité est de 1,2 kg/L. Quel volume de solution cela représente-t-il par jour?
+Il faut apporter 4,5 kg de chlore disponible par jour avec une solution titrant 12 % de chlore disponible en masse. Sa masse volumique est de 1,2 kg/L : quel volume de solution faut-il par jour?
 
 - **A.** 37,50 L/j
 - **B.** 375,00 L/j
@@ -3031,7 +3031,7 @@ Un poste doit injecter 4,5 kg de chlore par jour. La solution d'hypochlorite de 
 
 **Réponse : D. 31,25 L/j**
 
-Volume = masse de chlore / (pourcentage x densité). On remplace par les valeurs données : 4500 ÷ (0.12 × 1.2 × 1000) = 31,25 L/j. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume de solution (L/j) = masse de chlore disponible (kg/j) / (fraction massique x masse volumique (kg/L)). On remplace par les valeurs données : 4500 ÷ (0.12 × 1.2 × 1000) = 31,25 L/j. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 234 : Hypochlorite de calcium - masse de produit (medium)
 
@@ -3048,7 +3048,7 @@ Masse de produit = masse de chlore / pourcentage de chlore disponible. On rempla
 
 ### 235 : Hypochlorite de calcium - masse de produit (hard)
 
-Un réservoir de 450 m3 doit être dosé à 2,5 mg/L au moyen d'hypochlorite de calcium titrant 70 % de chlore disponible. Quelle masse de produit faut-il préparer?
+Dans cet exercice, 450 m³ d'eau doivent recevoir une dose appliquée de 2,5 mg/L de chlore disponible. Quelle masse de granules à 70 % de chlore disponible en masse représente cet apport?
 
 - **A.** 1,61 kg
 - **B.** 0,79 kg
@@ -3087,7 +3087,7 @@ Débit = volume par jour x 1000 / 1440. On remplace par les valeurs données : 9
 
 ### 238 : Pompes doseuses - réglage du débit (hard)
 
-Une pompe doseuse débite 12 L/h lorsque la course et la fréquence sont réglées à 100 %. L'opérateur laisse la course à 60 % et doit obtenir 3,6 L/h. À quel pourcentage doit-il régler la fréquence?
+À contre-pression constante, l'étalonnage permet ici de considérer le débit proportionnel au produit de la course et de la fréquence. La pompe fournit 12 L/h à 100 % des deux réglages : à 60 % de course, quelle fréquence en pourcentage donne 3,6 L/h?
 
 - **A.** 30 %
 - **B.** 60 %
@@ -3113,7 +3113,7 @@ Dose = (débit de solution x concentration) / débit d'eau. On remplace par les 
 
 ### 240 : Dilution de la solution mère (medium)
 
-L'opérateur prépare 200 L de solution à 1,5 % à partir d'une solution mère d'hypochlorite de sodium titrant 12 %. Quel volume de solution mère doit-il verser dans le bac?
+On vise un volume final de 200 L à 1,5 % à partir d'une solution mère à 12 %, les deux teneurs étant exprimées en grammes de chlore disponible par 100 mL de solution. Quel volume de solution mère faut-il mesurer?
 
 - **A.** 16,0 L
 - **B.** 25,0 L
@@ -3126,7 +3126,7 @@ C1 x V1 = C2 x V2, donc V1 = V2 x C2 / C1. On remplace par les valeurs données 
 
 ### 241 : Dilution de la solution mère (medium)
 
-Pour un rinçage, l'opérateur doit obtenir 500 L de solution à 2 % à partir d'une solution mère titrant 10 %. Quel volume de solution mère faut-il mesurer?
+Pour un calcul de préparation au poste, on vise 500 L de solution de travail à 2 % à partir d'une solution mère à 10 %, en grammes de chlore disponible par 100 mL dans les deux cas. Quel volume de solution mère faut-il mesurer?
 
 - **A.** 250 L
 - **B.** 10 L
@@ -3139,7 +3139,7 @@ V1 = V2 x C2 / C1. On remplace par les valeurs données : 500 × 2 ÷ 10 = 100 L
 
 ### 242 : Dilution de la solution mère (hard)
 
-Dans la préparation de 500 L de solution à 2 % à partir d'une solution mère titrant 10 %, quel volume d'eau faut-il ajouter à la solution mère pour compléter le bac?
+Pour obtenir 500 L à 2 % à partir d'une solution mère à 10 %, les deux teneurs sont exprimées en masse de chlore disponible par volume et les volumes sont supposés additifs. Quel volume d'eau de dilution entre dans le bilan?
 
 - **A.** 450 L
 - **B.** 2 000 L
@@ -3152,7 +3152,7 @@ Volume d'eau = V2 - (V2 x C2 / C1). On remplace par les valeurs données : 500-5
 
 ### 243 : Temps de contact (medium)
 
-Un réservoir de contact de 180 m3 est traversé par un débit de 25 m3/h. Quel temps de contact théorique cela procure-t-il, exprimé en minutes?
+Un réservoir de contact de 180 m3 est traversé par un débit de 25 m3/h. Quel temps de séjour hydraulique théorique cela procure-t-il, exprimé en minutes? Ce calcul ne démontre pas un temps de contact effectif.
 
 - **A.** 432 min
 - **B.** 7 min
@@ -3161,11 +3161,11 @@ Un réservoir de contact de 180 m3 est traversé par un débit de 25 m3/h. Quel 
 
 **Réponse : A. 432 min**
 
-Temps de contact = volume / débit, converti en minutes. On remplace par les valeurs données : 180 ÷ 25 × 60 = 432 min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Temps de séjour théorique = volume / débit, converti en minutes. On remplace par les valeurs données : 180 ÷ 25 × 60 = 432 min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 244 : Temps de contact (hard)
 
-Une réserve de désinfection de 95 m3 est alimentée à 48 L/s, soit 0,048 m3/s. Quel temps de contact théorique cela procure-t-il, exprimé en minutes?
+Une réserve de désinfection de 95 m3 est alimentée à 48 L/s, soit 0,048 m3/s. Quel temps de séjour hydraulique théorique cela procure-t-il, exprimé en minutes? Ce calcul ne démontre pas un temps de contact effectif.
 
 - **A.** 45,6 min
 - **B.** 33,0 min
@@ -3174,11 +3174,11 @@ Une réserve de désinfection de 95 m3 est alimentée à 48 L/s, soit 0,048 m3/s
 
 **Réponse : B. 33,0 min**
 
-Temps de contact = volume / débit, converti en minutes. On remplace par les valeurs données : 95 ÷ 0.048 ÷ 60 = 33,0 min. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Temps de séjour théorique = volume / débit, converti en minutes. On remplace par les valeurs données : 95 ÷ 0.048 ÷ 60 = 33,0 min. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 245 : Temps de contact (hard)
 
-Une conduite de 300 mm de diamètre et de 250 m de longueur est remplie de solution désinfectante, puis alimentée à 12 m3/h. Quel temps de contact le volume de la conduite représente-t-il, en minutes?
+Une conduite pleine de diamètre intérieur 300 mm et de longueur 250 m est parcourue par un débit constant de 12 m³/h. Quel est le temps de séjour hydraulique théorique en minutes?
 
 - **A.** 353,4 min
 - **B.** 44,2 min
@@ -3217,7 +3217,7 @@ Coût = volume quotidien x nombre de jours x prix unitaire. On remplace par les 
 
 ### 248 : Coût des produits chimiques (easy)
 
-Une municipalité emploie 4,5 kg d'hypochlorite de calcium par jour et paie ce produit 6,20 $ le kilogramme. Quel est le coût quotidien de la rechloration?
+Une municipalité consomme 4,5 kg d'hypochlorite de calcium par jour à 6,20 $ le kilogramme. Quel est le coût quotidien du produit seul?
 
 - **A.** 27,90 $ par jour
 - **B.** 0,73 $ par jour
@@ -3239,11 +3239,11 @@ Le registre d'un poste indique que 6,5 kg de chlore ont été injectés dans 2 6
 
 **Réponse : A. 2,50 mg/L**
 
-Dose = masse x 1000 / débit. On remplace par les valeurs données : 6.5 × 1000 ÷ 2600 = 2,50 mg/L. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Dose moyenne (mg/L) = masse de chlore disponible (kg) x 1 000 / volume eau (m3). On remplace par les valeurs données : 6.5 × 1000 ÷ 2600 = 2,50 mg/L. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 250 : Dosage inverse et gestion des stocks (medium)
 
-Le réservoir de solution d'un poste de rechloration contient encore 1 100 L et la consommation quotidienne est de 28 L. Combien de jours d'autonomie reste-t-il avant la prochaine livraison?
+Le poste dispose de 1 100 L de solution utilisable et en consomme 28 L par jour à rythme constant. Quelle est l'autonomie théorique, au dixième de jour près?
 
 - **A.** 3,9 jours
 - **B.** 30 800,0 jours

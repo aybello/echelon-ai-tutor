@@ -32,9 +32,12 @@ import { purchaseReadColumns, purchases, subscriptions } from "../../drizzle/sch
 import { eq, and, gt, count, isNull } from "drizzle-orm";
 import { ENV } from "../_core/env";
 import { notifyOwner } from "../_core/notification";
-import { verifyAccessTokenAndRecheckDb } from "../_core/accessService";
+import { resolveAccessForRequest, verifyAccessTokenAndRecheckDb } from "../_core/accessService";
+import { practiceIdentity } from "../practiceQuestionReceipt";
+import { resolveCourseKey } from "../../shared/courseRegistry";
 import { validateOneTimeCheckout } from "../stripe/validateOneTimeCheckout";
 import { individualExamPassCheckoutMetadata } from "../stripe/individualExamPass";
+import { individualCheckoutRecoveryOptions } from "../stripe/individualCheckoutRecovery";
 import { googleAdsPurchaseConversion } from "../stripe/googleAdsPurchase";
 import { assertIndividualPaymentSchemaReady } from "../stripe/paymentSchemaReadiness";
 import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
@@ -210,11 +213,9 @@ export const stripeRouter = router({
         // Recovery keeps a reopenable link to this exact cart and gives us the
         // email they consented to share, so an abandoned checkout becomes one
         // polite follow-up instead of a buyer we never see again.
-        // Native-USD banks must re-enter through this mutation so availability
-        // is checked again, not reopen an expired cart directly on Stripe.
-        after_expiration: currency === "usd" ? undefined : {
-          recovery: { enabled: true, allow_promotion_codes: true },
-        },
+        // Native-USD and Quebec banks must re-enter through this mutation
+        // so availability is checked again before a new checkout.
+        ...individualCheckoutRecoveryOptions(product.key, currency),
         success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${appBaseUrl}${(await import("../../shared/funnelNavigation")).individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl)}`,
       });
@@ -504,15 +505,25 @@ export const stripeRouter = router({
   /** Check if a specific exam type is unlocked for the current user (guests get hasAccess:false) */
   checkAccess: publicProcedure
     .input(z.object({ examType: z.string(), email: z.string().email().optional(), accessToken: z.string().optional() }))
-    .query(async ({ input, ctx }) => {
+    .query(async ({ input, ctx }): Promise<{ hasAccess: boolean; isOwner: boolean; recoveryOwner?: string }> => {
       assertLearnerStateAllowed(ctx);
+      const canonical = resolveCourseKey(input.examType);
+      if (canonical?.examFamily === "qc-state") {
+        const hasAccess = canonical.isActive && await resolveAccessForRequest(ctx, canonical.courseKey, {
+          accessToken: input.accessToken,
+        });
+        if (!hasAccess) return { hasAccess: false, isOwner: false };
+        const { context, owner } = await practiceIdentity(ctx, input.accessToken);
+        return {
+          hasAccess, isOwner: false,
+          ...(context.user || normalizeEmail(context.studentEmail) ? { recoveryOwner: owner } : {}),
+        };
+      }
       let { hasAccess, isOwner } = await resolveAccess(ctx.user, input.examType);
       // Fallback 1: verify signed access token + live DB re-check (PATCH 1: was JWT-only, now also re-checks DB)
       if (!hasAccess && !ctx.user && !ctx.studentEmail && input.accessToken) {
         const recheckResult = await verifyAccessTokenAndRecheckDb(input.accessToken, input.examType);
-        if (recheckResult.hasAccess) {
-          hasAccess = true;
-        }
+        if (recheckResult.hasAccess) hasAccess = true;
       }
       // Fallback 2: OTP / email-session users — ctx.studentEmail is server-verified via
       // the signed httpOnly session cookie issued after OTP login. This is safe because

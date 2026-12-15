@@ -130,12 +130,17 @@ export default function QuizGate({
     { bankKey: bankKey ?? "unknown-course" },
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
-  const offerFeatures = buildAuthoritativeOfferFeatures({
+  const offerFeatures = localeCourse?.examFamily === "qc-state" ? [
+    bankMeta.data?.totalQuestions ? `${bankMeta.data.totalQuestions} questions de pratique avec explications` : "Banque de questions de pratique avec explications",
+    "Examen de simulation de 50 questions, 3 heures, seuil de 60 %",
+    "Cartes mémoire et accès de 12 mois à ce cours",
+    "Préparation indépendante, pas une certification officielle",
+  ] : buildAuthoritativeOfferFeatures({
     courseLabel: course?.displayName ?? offer.productName,
     totalQuestions: bankMeta.data?.totalQuestions,
     suppliedFeatures: paidFeatures,
   });
-  const diagnostic = diagnosticAvailable ? buildPreviewDiagnostic(history, questionsAnswered) : null;
+  const diagnostic = diagnosticAvailable ? buildPreviewDiagnostic(history, questionsAnswered, locale) : null;
 
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
@@ -192,12 +197,12 @@ export default function QuizGate({
     createCheckout.mutate({
       productKey,
       currency: "cad",
-      province: jurisdiction,
+      province: course?.examFamily === "qc-state" ? undefined : jurisdiction,
       utmSource: "quiz-diagnostic",
       visitorId: getAnonymousAnalyticsId(),
       analyticsContext: {
         ...getMarketingAttribution(window.location.pathname),
-        province: isUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
+        province: course?.examFamily === "qc-state" ? "unknown" : isUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
         surface: "quiz-gate",
       },
     });

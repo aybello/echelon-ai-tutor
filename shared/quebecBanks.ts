@@ -1,14 +1,13 @@
 /**
  * Quebec original practice banks (French).
  *
- * Quebec's operator certificates are issued by the ministère du Travail, de
- * l'Emploi et de la Solidarité sociale, not by the bodies behind the Ontario,
+ * Quebec's operator certificates are issued by the ministère de l'Emploi et de la Solidarité sociale, not by the bodies behind the Ontario,
  * WPI or US-state exams, and its exams are written in French. These banks
  * therefore live in their own family ("qc-state") and share no question bank
  * with any other family.
  *
- * Registration here is not a commercial grant: the courses are inactive, the
- * items are unreviewed, and nothing is imported or priced.
+ * Registration here is not a commercial grant. Course activation, visible
+ * question inventory and individual checkout are checked separately.
  */
 export const QUEBEC_PRACTICE_BANKS = [
   {

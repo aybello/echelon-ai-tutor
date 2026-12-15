@@ -111,6 +111,7 @@ jobs:
           node --test scripts/qc-bank.test.mjs
           node scripts/qc-bank.mjs check opa
           node scripts/qc-bank.mjs check ord
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --test scripts/quebec-activation-release.test.mjs
       - name: Validate blog binding recovery guards
         run: node --test scripts/blogBindingRecovery.test.mjs
       - name: Verify database TLS hostname, trust and resumed-session behavior

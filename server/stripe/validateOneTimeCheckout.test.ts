@@ -205,4 +205,12 @@ describe("validateOneTimeCheckout", () => {
     expect(() => validateOneTimeCheckout({ ...cad, amount_subtotal: 12900 })).toThrow(/amount does not match/);
   });
 
+  it.each(["qc-opa", "qc-ord"])("accepts only the approved CA$99 currency and subtotal for %s", key => {
+    const metadata = { product_key: key, customer_email: "operator@example.com" };
+    const session = makeSession({ metadata, currency: "cad", amount_subtotal: 9900, amount_total: 9900 });
+    expect(validateOneTimeCheckout(session)).toMatchObject({ productKey: key, currency: "cad", amountPaidCents: 9900 });
+    expect(() => validateOneTimeCheckout({ ...session, amount_subtotal: 4900 })).toThrow(/amount does not match/);
+    expect(() => validateOneTimeCheckout({ ...session, currency: "usd" })).toThrow(/unsupported historical USD/);
+  });
+
 });

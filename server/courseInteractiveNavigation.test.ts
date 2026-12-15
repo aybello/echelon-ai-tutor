@@ -5,6 +5,7 @@ import { classifyAppRoute } from "../shared/appRoutes";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "../shared/novaScotiaPreparation";
 import { PENNSYLVANIA_BANKS, statePracticeBank } from "../shared/pennsylvaniaBanks";
+import { quebecBank } from "../shared/quebecBanks";
 import { getStateByCode } from "../shared/usExamRouting";
 
 const app = readFileSync("client/src/App.tsx", "utf8");
@@ -30,6 +31,21 @@ describe("course-specific interactive navigation", () => {
         expect(route).toContain('<UsBankQuiz key={courseKey} courseKey={bank.courseKey} />');
         const quiz = readFileSync("client/src/pages/UsBankQuiz.tsx", "utf8");
         expect(quiz.match(/<QuizShell\b([\s\S]*?)\/>/)?.[1]).toContain("examType={courseKey}");
+        expect(classifyAppRoute(course.quizPath).kind).toBe("public");
+        expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
+        continue;
+      }
+      if (course.courseKey === "qc-opa" || course.courseKey === "qc-ord") {
+        expect(quebecBank(course.courseKey)?.courseKey).toBe(course.courseKey);
+        expect(course.quizPath).toBe(`/quebec/pratique/${course.courseKey}`);
+        expect(app).toContain('<Route path={"/quebec/pratique/:courseKey"}>{() => <QcBankStudyRoute tool="practice" />}</Route>');
+        expect(app).toContain('const QcBankStudyRoute = lazy(() => import("./pages/QcBankStudyRoute"))');
+        const route = readFileSync("client/src/pages/QcBankStudyRoute.tsx", "utf8");
+        expect(route).toContain("const bank = quebecBank(courseKey);");
+        expect(route).toContain('if (tool === "practice") return <QcBankQuiz key={courseKey} courseKey={bank.courseKey} />');
+        const shellProps = route.match(/<QuizShell\b([\s\S]*?)\/>/)?.[1];
+        expect(shellProps).toContain("examType={courseKey}");
+        expect(shellProps).toContain("currentPath={course.quizPath}");
         expect(classifyAppRoute(course.quizPath).kind).toBe("public");
         expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
         continue;

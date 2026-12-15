@@ -33,13 +33,13 @@ than 20 people:
 
 - Bacteriological samples test for *bactéries coliformes totales et Escherichia coli (E. coli)*, taken
   *dans des endroits représentatifs de l'installation de distribution*.
-- **50 % des échantillons mensuels doivent être prélevés aux extrémités de cette installation.**
+- **Au moins 50 % des échantillons mensuels doivent être prélevés aux extrémités de cette installation**, sauf si elle alimente un seul bâtiment (RQEP, article 12).
 - Minimum monthly bacteriological samples by population served:
   - 21 à 1 000 personnes : **2 par mois**, avec un minimum de 7 jours entre les échantillons.
   - 1 001 à 8 000 : **8 par mois**, soit 2 par semaine.
   - 8 001 à 100 000 : **1 par 1 000 personnes**, répartis également sur les semaines si possible.
-  - 100 001 et plus : 1 par 1 000 personnes, **plus 1 par tranche de 10 000 personnes au-delà de
-    100 000** (exemple du Ministère : 101 échantillons pour 110 000 personnes).
+  - 100 001 et plus : **100 échantillons, plus 1 par tranche de 10 000 personnes au-delà de
+    100 000** (RQEP, article 11 : 101 échantillons pour 110 000 personnes).
 - Où l'eau est chlorée : *le responsable doit effectuer sur place une mesure du chlore résiduel libre
   à chaque prélèvement*. Avec des chloramines, on mesure et on consigne le chlore résiduel libre **et**
   le chlore résiduel total.
@@ -58,8 +58,7 @@ residual suggests, and about acting on it.
 - *L'eau doit être exempte de la bactérie Escherichia coli et de tout autre organisme pathogène ou
   organisme indicateur d'une contamination fécale.* Il n'y a pas de limite numérique pour E. coli.
 - Coliformes totaux : *pas plus de 10 bactéries coliformes totales par 100 millilitres* quand on
-  utilise une méthode de dénombrement, et *au moins 90 % des échantillons doivent être exempts de
-  bactéries coliformes totales pour chaque période de 30 jours consécutifs*.
+  utilise une méthode de dénombrement. Sur 30 jours consécutifs, **au moins 90 % des échantillons doivent être exempts de coliformes totaux si 21 échantillons ou plus sont prélevés**; avec moins de 21 échantillons, **un seul au plus peut être positif** (RQEP, annexe 1).
 - **Turbidité : 5 UTN.**
 - Chloramines **3,0 mg/L** (la concentration s'obtient en soustrayant le chlore résiduel libre du
   chlore résiduel total); chlorites 0,8 mg/L; chlorates 0,8 mg/L.

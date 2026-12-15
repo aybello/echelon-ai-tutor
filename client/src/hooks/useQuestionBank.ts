@@ -1,6 +1,7 @@
 /** Server-authorized, bounded study data. Paid questions are never bundled or persisted here. */
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import type { QcStudyScope } from "@/hooks/useQcAccess";
 import { resolveQuestionBankTotal } from "@shared/questionBankDisplay";
 
 export interface DBQuestion {
@@ -48,6 +49,7 @@ export function useMockExamMetadata(bankKey: string) {
 
   return {
     moduleTargets: metaQuery.data?.moduleTargets ?? null,
+    modules: metaQuery.data?.modules ?? [],
     totalQuestions: resolveQuestionBankTotal(metaQuery.data?.totalQuestions),
     isLoading,
     isFullyLoaded: metaQuery.isSuccess,
@@ -64,17 +66,25 @@ export function useQuestionBank(
   bankKey: string,
   mode: "full" | "lazy" = "full",
   previewSurface?: QuestionBankPreviewSurface,
+  qcScope?: QcStudyScope,
 ) {
   const [storedAccessToken] = useState<string | undefined>(() => {
     try { return localStorage.getItem("echelon_access_token") ?? undefined; } catch { return undefined; }
   });
   const fullQuery = trpc.quiz.getQuestions.useQuery(
-    { bankKey, accessToken: storedAccessToken, previewSurface },
-    { enabled: mode === "full", staleTime: 0, gcTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500 },
+    { bankKey, accessToken: qcScope ? qcScope.accessToken : storedAccessToken, previewSurface },
+    { enabled: mode === "full", staleTime: 0, gcTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500,
+      ...(qcScope && {
+        // Cookie buyers can have identical RPC inputs. Partition the actual query
+        // (including its in-flight promise), without adding scope fields on the wire.
+        queryKeyHashFn: () => JSON.stringify(["qc.fullBank", bankKey, previewSurface, qcScope.key]),
+        placeholderData: undefined, trpc: { abortOnUnmount: true },
+      }),
+    },
   );
   const metaQuery = trpc.quiz.getBankMeta.useQuery({ bankKey }, { staleTime: 60_000, retry: 2, retryDelay: 1500 });
   const overviewsQuery = trpc.quiz.getModuleOverviews.useQuery({ bankKey }, { staleTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500 });
-  const questions: DBQuestion[] = mode === "full" && !fullQuery.error ? fullQuery.data?.questions ?? [] : [];
+  const questions: DBQuestion[] = mode === "full" && !fullQuery.error && (!qcScope || qcScope.isCurrent()) ? fullQuery.data?.questions ?? [] : [];
   const modules = metaQuery.data?.modules ?? [];
   const isLoading = metaQuery.isLoading || (mode === "full" && fullQuery.isLoading);
   const error = fullQuery.error || metaQuery.error || overviewsQuery.error || null;
