@@ -34,7 +34,10 @@ export function usePageMeta({ title, description, keywords, path, noindex, local
     const fullTitle = title.toLowerCase().includes(BASE_TITLE.toLowerCase()) ? title : `${title} | ${BASE_TITLE}`;
     const route = classifyAppRoute(window.location.pathname);
     const blocked = noindex || route.kind !== "public" || /^\/courses\/[a-z0-9-]+\/interactive$/.test(route.path);
-    const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked, path: path ?? route.path });
+    // This public preparation page is not searchable yet, but its public links
+    // and Canadian identity must match the initial server response.
+    const stagedQuebecLanding = route.kind === "public" && route.path === "/quebec" && noindex === true;
+    const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked || stagedQuebecLanding, path: path ?? route.path });
     document.title = fullTitle;
     document.documentElement.lang = HTML_LANG[locale];
     setMeta("description", description);
@@ -50,7 +53,7 @@ export function usePageMeta({ title, description, keywords, path, noindex, local
     setMeta("twitter:title", fullTitle);
     setMeta("twitter:description", description);
     setMeta("twitter:image", OG_IMAGE);
-    setMeta("robots", blocked ? "noindex, nofollow" : "index, follow");
+    setMeta("robots", stagedQuebecLanding ? "noindex, follow" : blocked ? "noindex, nofollow" : "index, follow");
     // Server-owned page schema must not describe the previous route after SPA navigation.
     if (route.path !== initialDocumentPath) document.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
     document.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach(el => el.remove());
