@@ -41,7 +41,11 @@
 .section-notes-block h3, .section-notes-topic h3 {
   display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 16px; font-weight: 800; color: #0f172a;
 }
-.section-notes-block ul, .section-notes-block ol, .section-notes-topic ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.section-notes-block ul, .section-notes-block ol, .section-notes-topic ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+/* The site's reset removes list markers; notes need them to read as points and steps. */
+.section-notes :is(.section-notes-block, .section-notes-topic) ul, .section-notes-quick :is(.section-notes-block) ul { list-style: disc outside; }
+.section-notes :is(.section-notes-block, .section-notes-topic) ol { list-style: decimal outside; }
+.section-notes li::marker { color: #0b5fa5; font-weight: 700; }
 .section-notes-goals { background: #f0f9ff; border-color: #bae6fd; }
 .section-notes-goals h3 { color: #075985; }
 
@@ -52,7 +56,7 @@
 
 .section-notes-formulas { background: #fffbeb; border-color: #fde68a; }
 .section-notes-formulas h3 { color: #92400e; }
-.section-notes-formulas ul { list-style: none; padding: 0; gap: 10px; }
+.section-notes .section-notes-formulas ul, .section-notes-quick .section-notes-formulas ul { list-style: none; padding: 0; gap: 10px; }
 .section-notes-formulas li { display: grid; gap: 2px; }
 .section-notes-formula-name { font-size: 13px; font-weight: 800; color: #92400e; }
 .section-notes-formulas code {

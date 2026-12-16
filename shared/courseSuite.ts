@@ -91,7 +91,8 @@ export type StudyLesson = {
 /** Split "Problem. Step 1: ... Step 2: ..." into the problem and its numbered steps. */
 export function workedExampleSteps(text: string): { problem: string; steps: string[] } {
   const parts = text.split(/\s*Step \d+:\s*/);
-  return { problem: parts[0]!.trim(), steps: parts.slice(1).map(s => s.trim()).filter(Boolean) };
+  const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  return { problem: parts[0]!.trim(), steps: parts.slice(1).map(s => s.trim()).filter(Boolean).map(sentence) };
 }
 export type Flashcard = { id: string; area: string; front: string; back: string };
 // No answer, selection, explanation, ticket or receipt on the prompt contract.
