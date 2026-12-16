@@ -13,7 +13,7 @@
    },
    {
     "heading": "Certification levels",
-    "body": "Oklahoma uses four certification levels for non-supervisory personnel. The levels are commonly labeled A through D."
+    "body": "Oklahoma uses four certification classes, labeled A through D, for water and wastewater operators, including supervisors and operators in responsible charge."
    },
    {
     "heading": "Exam and study guide",
@@ -164,7 +164,7 @@
   "keyPoints": [
    {
     "heading": "Elevation and flow",
-    "body": "In a connected main at rest, a higher gauge reads less pressure because it has less elevation head. Friction causes head loss only when water flows. An elevated tank can supply pressure during a booster outage because its water surface is above the service."
+    "body": "In a connected main at rest, a higher gauge reads less pressure because more of its available head is elevation head, leaving less pressure head. Friction causes head loss only when water flows. An elevated tank can supply pressure during a booster outage because its water surface is above the service."
    },
    {
     "heading": "Pump gauges and check valves",

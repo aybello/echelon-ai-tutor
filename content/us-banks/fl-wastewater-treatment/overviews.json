@@ -132,7 +132,7 @@
    },
    {
     "heading": "Settling test and rising sludge",
-    "body": "For sludge volume index (SVI), use the volume occupied by settled sludge at the 30-minute sludge-liquid interface, reported in mL/L. If sludge settles well but later rises in clumps with bubbles and nitrate is present, denitrification in the oxygen-depleted blanket can explain it. Nitrogen gas bubbles lift the settled floc."
+    "body": "To calculate sludge volume index (SVI) in mL/g, divide the settled sludge volume at the 30-minute interface (mL/L) by the MLSS concentration (g/L). If sludge settles well but later rises in clumps with bubbles and nitrate is present, denitrification in the oxygen-depleted blanket can explain it. Nitrogen gas bubbles lift the settled floc."
    },
    {
     "heading": "Alkalinity and nitrification",

@@ -100,7 +100,7 @@ const SECTIONS: Section[] = [
           "Net flux = gross flux × (1 − backwash fraction)",
         ],
         example: "Q = 500 L/h, A = 10 m² → Flux = 500/10 = 50 LMH",
-        examTip: "Transmembrane pressure (TMP) increases as membranes foul. Gradual TMP increase = irreversible fouling requiring CIP. Sudden TMP spike = air binding or integrity breach.",
+        examTip: "Transmembrane pressure (TMP) increases as membranes foul. Gradual TMP increase = irreversible fouling requiring CIP. Sudden TMP spike = acute fouling, air binding or flow/valve restriction; an integrity breach typically causes a TMP drop and a turbidity/particle spike.",
       },
       {
         name: "Membrane Recovery",
@@ -267,7 +267,7 @@ const SECTIONS: Section[] = [
         variables: [
           "Mass of solute = chemical dissolved (g or kg)",
           "Mass of solution = total solution mass (g or kg)",
-          "For liquid: % = (mass solute / volume × SG) × 100",
+          "For liquid: % (w/w) = [mass solute (kg) / (volume solution (L) × SG)] × 100",
           "Sodium hypochlorite: typically 6–15% available chlorine",
           "Alum: typically 48% Al₂(SO₄)₃ solution",
         ],
@@ -315,7 +315,7 @@ const SECTIONS: Section[] = [
           "Target: LSI between 0 and +0.5 for corrosion control",
         ],
         example: "pH = 7.6, pHs = 8.1 → LSI = 7.6 − 8.1 = −0.5 (corrosive — adjust pH or alkalinity)",
-        examTip: "Class 4 operators must understand corrosion control for lead and copper. LSI < −0.5 requires treatment (pH adjustment, alkalinity addition, orthophosphate). The Lead and Copper Rule targets LSI near 0.",
+        examTip: "Class 4 operators must understand corrosion control for lead and copper. LSI < −0.5 requires treatment (pH adjustment, alkalinity addition, orthophosphate). In Ontario, lead control is governed by O. Reg. 170/03 Schedule 15.1; LSI near 0 is only a general stability guideline.",
       },
       {
         name: "Weir Overflow Rate",
@@ -511,7 +511,7 @@ const SECTIONS: Section[] = [
         units: "NTU (Nephelometric Turbidity Units)",
         variables: [
           "Measured at 90° to incident light beam",
-          "Ontario MAC: 1 NTU treated water (0.3 NTU for membrane systems)",
+          "Ontario filtration performance criteria: ≤ 0.3 NTU (95% of month) for conventional; ≤ 0.1 NTU (99% of month) for membranes",
           "Continuous monitoring required for surface water plants",
           "Individual filter effluent: < 0.3 NTU 95% of time",
           "Calibrate with formazin or StablCal standards",
@@ -549,7 +549,7 @@ const SECTIONS: Section[] = [
         variables: [
           "O. Reg. 170/03 minimum: 0.05 mg/L free chlorine",
           "Recommended: 0.2–0.5 mg/L throughout distribution",
-          "Maximum: 4 mg/L (aesthetic objective)",
+          "No numerical MAC or aesthetic objective for free chlorine in Ontario (US EPA MRDL is 4.0 mg/L)",
           "For chloraminated systems, apply the separate combined-chlorine and free-chlorine criteria in the governing procedure",
           "Residual must be maintained to prevent regrowth",
         ],
@@ -581,7 +581,7 @@ const SECTIONS: Section[] = [
           "Confirm positive with repeat sample and investigate source",
           "Boil water advisory may be required",
         ],
-        example: "Treated water sample: E. coli = 1 CFU/100 mL → AWQI, notify MECP immediately, issue boil water advisory, investigate",
+        example: "Treated water sample: E. coli = 1 CFU/100 mL → AWQI: notify MECP and MOH immediately, investigate (MOH may issue boil water advisory)",
         examTip: "E. coli is the primary indicator of fecal contamination. Any detection in treated water is an adverse result. Total coliform positives also require investigation but are not as immediately serious as E. coli.",
       },
       {

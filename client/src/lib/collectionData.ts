@@ -67,7 +67,7 @@ export const COLL_STEPS: CollectionStep[] = [
     shortDesc: "Sewage flows downhill by gravity",
     fullDesc: "Gravity sewer mains collect wastewater from laterals and convey it downhill to lift stations or the treatment plant. They are designed to flow partially full (typically 50–75% full at peak design flow) to allow ventilation and accommodate surges. Minimum slope ensures self-cleansing velocity to prevent solids deposition.",
     equipment: "PVC, Concrete, HDPE Pipe; Manholes; Service Connections",
-    regulation: "Design flow includes peak wet-weather flow (typically 3–5× average dry-weather flow). Manning's equation used for hydraulic design. Minimum velocity 0.6 m/s at average flow; maximum 3.0 m/s to prevent erosion.",
+    regulation: "Design flow includes peak wet-weather flow (typically 3–5× average dry-weather flow). Manning's equation used for hydraulic design. Minimum velocity 0.6 m/s when flowing full; maximum 3.0 m/s to prevent erosion.",
     keyPoints: [
       "Manning's equation: V = (1/n) × R^(2/3) × S^(1/2) — n=0.013 for concrete",
       "Design for 50–75% full at peak flow to allow ventilation",
@@ -85,7 +85,7 @@ export const COLL_STEPS: CollectionStep[] = [
     color: "#B45309",
     bg: "#FEF3C7",
     shortDesc: "Access points for inspection & maintenance",
-    fullDesc: "Manholes provide access to the sewer system for inspection, cleaning, and maintenance. They are located at every change in direction, change in pipe size, change in slope, and at regular intervals along straight runs (maximum 120m). Manholes must be gas-tight to prevent odour and must be vented to avoid explosive gas buildup.",
+    fullDesc: "Manholes provide access to the sewer system for inspection, cleaning, and maintenance. They are located at every change in direction, change in pipe size, change in slope, and at regular intervals along straight runs (maximum 120m). Manholes and the sewer system must be vented to avoid explosive gas buildup, while watertight covers are used in flood-prone areas to prevent inflow.",
     equipment: "Precast Concrete Manholes, Frames and Covers, Drop Connections",
     regulation: "Maximum spacing: 120m on straight runs. Confined space entry procedures required for all manhole entry (OHSA). Gas testing for H₂S, CH₄, O₂ required before entry. Minimum two-person crew.",
     keyPoints: [
@@ -107,7 +107,7 @@ export const COLL_STEPS: CollectionStep[] = [
     shortDesc: "Pumps sewage uphill when gravity fails",
     fullDesc: "Lift stations (pumping stations) are required when the sewer system cannot maintain gravity flow due to topography. A wet well collects incoming sewage; submersible pumps activate when the wet well reaches a set level. Duplex pump arrangements (duty + standby) provide redundancy. Emergency overflow provisions and backup power are critical.",
     equipment: "Wet Well, Submersible Pumps, Level Controls, Emergency Generator",
-    regulation: "Duplex pumps required — one duty, one standby. Emergency overflow to prevent flooding. Backup power (generator) required for all lift stations. Alarm systems with remote monitoring required under O. Reg. 170/03 equivalent.",
+    regulation: "Duplex pumps required — one duty, one standby. Emergency storage to prevent overflows (unapproved bypasses are prohibited). Backup power (e.g., generator or dual feeds) required per MECP guidelines. Alarm systems with remote monitoring required under the facility's Environmental Compliance Approval (ECA) and MECP Design Guidelines.",
     keyPoints: [
       "Wet well sized for 10–30 minutes detention at average flow",
       "Pumps cycle on/off based on high and low level floats or sensors",
@@ -147,10 +147,10 @@ export const COLL_STEPS: CollectionStep[] = [
     shortDesc: "Managing combined sewer overflows",
     fullDesc: "Combined sewer overflows (CSOs) occur in older systems where sanitary and storm sewers share the same pipe. During heavy rain, combined flow exceeds treatment plant capacity and overflows to receiving waters. CSO control programs aim to reduce overflow frequency and volume through separation, storage, and real-time control.",
     equipment: "CSO Regulators, Storage Tunnels, Real-Time Control Systems",
-    regulation: "Environment and Climate Change Canada's CSO Control Policy requires municipalities to develop and implement CSO control plans. Minimum controls include maximising flow to treatment, prohibiting dry-weather overflows, and regular inspection and maintenance.",
+    regulation: "Ontario MECP Procedure F-5-5 and Environmental Compliance Approvals require municipalities to develop Pollution Prevention and Control Plans (PPCPs), prohibit dry-weather overflows, and capture or treat wet-weather flows.",
     keyPoints: [
       "CSOs only permitted during wet weather — dry-weather overflows are prohibited",
-      "Nine minimum controls required under federal CSO policy",
+      "Pollution Prevention and Control Plan (PPCP) and wet-weather capture targets required under Ontario MECP Procedure F-5-5",
       "Real-time control (RTC) optimises system capacity during storm events",
       "Storage tunnels capture peak flows for treatment after the storm",
       "Sewer separation (sanitary from storm) is the long-term solution",

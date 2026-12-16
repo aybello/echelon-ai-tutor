@@ -177,9 +177,9 @@ const CATEGORIES: FormulaCategory[] = [
     formulas: [
       {
         name: "Chemical Feed Rate",
-        formula: "Feed Rate = (Dose × Q × ρ_w) / (C_stock × ρ_stock)",
+        formula: "Feed Rate = (Dose × Q) / C_stock",
         units: "L/h or mL/min",
-        example: "Dose = 5 mg/L, Q = 100 m³/h, C_stock = 10% (100,000 mg/L) → Feed = 0.5 L/h",
+        example: "Dose = 5 mg/L, Q = 100 m³/h (100,000 L/h), C_stock = 100,000 mg/L → Feed = 5 L/h",
         notes: "Dose = target concentration (mg/L); Q = flow (L/h); C_stock = stock solution concentration (mg/L). Always verify with grab samples and jar tests.",
       },
       {
@@ -205,9 +205,9 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Lime Softening — Carbonate Hardness Removal",
-        formula: "Lime dose = CO₂ + Ca-hardness + Mg-hardness (as CaCO₃)",
+        formula: "Lime dose = CO₂ + Ca-hardness + 2 × Mg-hardness (as CaCO₃)",
         units: "mg/L as CaCO₃",
-        example: "CO₂ = 10, Ca-hardness = 150, Mg-hardness = 50 mg/L → Lime dose ≈ 210 mg/L as CaCO₃",
+        example: "CO₂ = 10, Ca-hardness = 150, Mg-hardness = 50 mg/L → Lime dose = 260 mg/L as CaCO₃",
         notes: "Excess lime (pH > 10.5) required for Mg removal. Recarbonation with CO₂ stabilizes water after softening. Target finished water hardness: 80–120 mg/L as CaCO₃.",
       },
       {
@@ -261,10 +261,10 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Lead and Copper Rule — 90th Percentile",
-        formula: "90th percentile = value at position 0.9 × (n+1) when sorted ascending",
+        formula: "90th percentile = value at position 0.9 × n when sorted ascending",
         units: "μg/L",
-        example: "10 samples sorted: 90th percentile = 9th value. If ≤10 μg/L Pb → compliant",
-        notes: "Samples collected from first-draw at high-risk taps (lead service lines, lead solder). Action level: Pb = 10 μg/L (Health Canada). Trigger corrosion control optimization if exceeded.",
+        example: "10 samples sorted: 90th percentile = 9th value. If ≤5 μg/L Pb → compliant",
+        notes: "Samples collected from first-draw at high-risk taps. Action level/MAC: Pb = 5 μg/L (0.005 mg/L) per Health Canada. Trigger corrosion control optimization if exceeded.",
       },
     ],
   },
@@ -326,7 +326,7 @@ const CATEGORIES: FormulaCategory[] = [
         name: "Watershed Loading (Pollutant Load)",
         formula: "Load = C × Q × conversion factor",
         units: "kg/day",
-        example: "Nitrate = 5 mg/L, Q = 1 m³/s → Load = 5 mg/L × 86,400 L/day × 10⁻⁶ = 432 kg/day",
+        example: "Nitrate = 5 mg/L, Q = 1 m³/s → Load = 5 mg/L × 86,400,000 L/day × 10⁻⁶ = 432 kg/day",
         notes: "Pollutant load = concentration × flow. Used to quantify nutrient, sediment, or contaminant inputs to source water. Guides source protection priority setting.",
       },
       {
@@ -338,9 +338,9 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Dilution Factor",
-        formula: "DF = Q_river / (Q_river + Q_effluent)",
+        formula: "DF = (Q_river + Q_effluent) / Q_effluent",
         units: "dimensionless",
-        example: "River = 10 m³/s, effluent = 0.1 m³/s → DF = 10/10.1 = 0.99 (99% dilution)",
+        example: "River = 10 m³/s, effluent = 0.1 m³/s → DF = 10.1 / 0.1 = 101 (101:1 dilution)",
         notes: "Used to estimate downstream contaminant concentrations from upstream discharges. Higher dilution factor = lower risk to downstream intakes. Important for source water risk assessment.",
       },
       {
@@ -348,7 +348,7 @@ const CATEGORIES: FormulaCategory[] = [
         formula: "Chlorophyll-a (μg/L) ≈ cell count (cells/mL) × 0.001 (approximate)",
         units: "μg/L",
         example: "100,000 cells/mL → ~100 μg/L Chl-a (alert level for HAB management)",
-        notes: "WHO alert levels: Level 1 = 20,000 cells/mL (low risk); Level 2 = 100,000 cells/mL (moderate risk); Level 3 = 10M cells/mL (high risk). Trigger treatment adjustments and public advisories.",
+        notes: "WHO drinking water Alert Levels: Level 1 = 2,000 cells/mL (~1 μg/L Chl-a); Level 2 = 100,000 cells/mL (~50 μg/L Chl-a). Trigger treatment adjustments and public advisories.",
       },
     ],
   },
@@ -512,9 +512,9 @@ export default function FormulasWpiClass4() {
                   ["Filtered turbidity (95th %ile)", "≤0.3 NTU", "O. Reg. 170/03 / Prov. Regs", "No single reading >1.0 NTU"],
                   ["THM MAC (RAA)", "100 μg/L", "Health Canada GCDWQ", "Running annual average"],
                   ["HAA MAC (RAA)", "80 μg/L", "Health Canada GCDWQ", "Running annual average"],
-                  ["Lead MAC", "10 μg/L (90th %ile)", "Health Canada GCDWQ", "First-draw samples"],
+                  ["Lead MAC", "5 μg/L (0.005 mg/L)", "Health Canada GCDWQ", "Tap water / prov. protocol"],
                   ["Fluoride optimal", "0.7 mg/L", "Health Canada", "MAC = 1.5 mg/L"],
-                  ["Chlorine residual (distribution)", "≥0.05 mg/L free Cl₂", "Provincial regulations", "Minimum at all points"],
+                  ["Chlorine residual (distribution)", "≥0.1 mg/L free Cl₂ (AB/SK/MB) or ≥0.05 (ON)", "Provincial regulations", "Minimum at all distribution extremities"],
                   ["Ontario adverse-result notification", "Immediate verbal; written within 24 hours", "O. Reg. 170/03 Schedule 16", "Spills Action Centre and local MOH; owner where required"],
                   ["Baffling factor (poor)", "0.1", "CT Guidance", "Unbaffled tanks"],
                   ["Baffling factor (excellent)", "0.7–1.0", "CT Guidance", "Plug flow / serpentine"],
