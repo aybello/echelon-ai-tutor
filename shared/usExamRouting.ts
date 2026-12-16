@@ -138,6 +138,25 @@ export function independentUSPracticeCourses(state?: USStateConfig, stream?: str
     return bank && (!state || bank.stateCode === state.code) && (!stream || bank.track === stream);
   });
 }
+/**
+ * Every course the US catalogue lists for this state and stream, in page order.
+ * The catalogue page and every link into it use this one list, so a link can
+ * only ever point at a course the page will actually show.
+ */
+export function usCatalogueCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
+  const listed = state ? matchedUSCourses(state, stream) : sharedUSCourses(stream);
+  const practice = independentUSPracticeCourses(state, stream);
+  return [...new Map([...listed, ...practice].map(course => [course.courseKey, course])).values()];
+}
+/**
+ * A requested course is honoured only when this exact list contains it. An
+ * unknown, unlisted or mismatched key selects nothing: never a substitute, and
+ * never a course from another state presented as equivalent.
+ */
+export function selectedUSCatalogueCourse(courses: readonly CourseEntry[], requested: string | null | undefined): CourseEntry | undefined {
+  if (!requested) return undefined;
+  return courses.find(course => course.courseKey === requested);
+}
 /** Display context only: existing WPI product, bank and paid access identity remain unchanged. */
 export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode): string | null {
   if (!["western", "us-wpi", "us-state"].includes(course.examFamily) || !course.isActive) return null;

@@ -1,8 +1,11 @@
+import { useEffect, useRef } from "react";
 import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, usCourseHref } from "@/lib/stateConfig";
+import { usCatalogueCourses, selectedUSCatalogueCourse } from "@shared/usExamRouting";
+import type { CourseEntry } from "@shared/courseRegistry";
 
 export default function USCourses() {
   const search = useSearch();
@@ -15,8 +18,23 @@ export default function USCourses() {
   const courses = invalidState ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
   const practiceCourses = invalidState ? [] : independentUSPracticeCourses(state, stream?.key)
     .filter(course => !courses.some(matched => matched.courseKey === course.courseKey));
-  const texasClassD = state?.code === "TX" ? courses.find(course => course.courseKey === "us-texas-class-d-water") : undefined;
-  const streamCourses = courses.filter(course => course.courseKey !== "us-texas-class-d-water");
+  // The course a learner already chose (from a pricing link, the finder or a
+  // cancelled checkout) is shown once, first. It is honoured only when this
+  // exact page lists it, so an unknown or mismatched key selects nothing.
+  const selected = invalidState ? undefined
+    : selectedUSCatalogueCourse(usCatalogueCourses(state, stream?.key), query.get("usProduct"));
+  const notSelected = (course: CourseEntry) => course.courseKey !== selected?.courseKey;
+  const texasClassD = state?.code === "TX" ? courses.find(course => course.courseKey === "us-texas-class-d-water" && notSelected(course)) : undefined;
+  const streamCourses = courses.filter(course => course.courseKey !== "us-texas-class-d-water" && notSelected(course));
+  const otherPracticeCourses = practiceCourses.filter(notSelected);
+  const selectedHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // Move focus after rendering so keyboard and screen-reader users land on
+    // the course they picked rather than at the top of a long list.
+    if (!selected || !selectedHeading.current) return;
+    selectedHeading.current.focus({ preventScroll: true });
+    selectedHeading.current.scrollIntoView({ block: "start" });
+  }, [selected?.courseKey]);
   const statePrograms = state ? state.programs.filter(program => !stream || program.stream === stream.key) : [];
   const coveragePrograms = statePrograms.map(program => ({
     program,
@@ -30,6 +48,9 @@ export default function USCourses() {
   const select = (key: "state" | "stream", value: string) => {
     const next = new URLSearchParams(search);
     if (value) next.set(key, value); else next.delete(key);
+    // A changed filter makes the old selection stale; drop it rather than risk
+    // presenting a course from a different state or stream as the choice.
+    next.delete("usProduct");
     navigate(`/us/courses${next.size ? `?${next}` : ""}`);
   };
   return <USPageLayout>
@@ -53,6 +74,21 @@ export default function USCourses() {
       <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
         <h2 id="us-prices-title">Course prices and access</h2>
         <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>
+        {selected && <div className="us-card-grid" data-selected-course={selected.courseKey}>
+          <article className="us-card" data-course-key={selected.courseKey} aria-labelledby="us-selected-course">
+            <span className="us-badge">Your selected course</span>
+            <h3 id="us-selected-course" ref={selectedHeading} tabIndex={-1}>{selected.displayName}</h3>
+            <p>{selected.examFamily === "us-state" ? "Original practice in US customary units. Not an official exam blueprint. Try the free preview, or buy 12 months of access to this course." : selected.examFamily === "us-wpi"
+              ? "Written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps."
+              : "Confirm your authority's exam version and local class before choosing this course."}</p>
+            <div className="us-actions">
+              <Link href={usCourseHref(selected, "practice", state?.code)!} className="us-action">Practice Quiz</Link>
+              <Link href={usCourseHref(selected, "mock", state?.code)!} className="us-action us-action-secondary">Mock Exam</Link>
+              {selected.flashcardPath && <Link href={usCourseHref(selected, "flashcards", state?.code)!} className="us-action us-action-secondary">Flashcards</Link>}
+            </div>
+            <UsCoursePurchase courseKey={selected.courseKey} />
+          </article>
+        </div>}
       </section>
       {texasClassD && <section className="us-course-section">
         <h2>Texas Class D Water</h2>
@@ -81,10 +117,10 @@ export default function USCourses() {
           <UsCoursePurchase courseKey={course.courseKey} />
         </article>)}</div>
       </section>)}
-      {practiceCourses.length > 0 && <section className="us-course-section" data-independent-practice>
+      {otherPracticeCourses.length > 0 && <section className="us-course-section" data-independent-practice>
         <h2>{state ? `${state.name} practice banks` : "State and multi-state practice banks"}</h2>
         <p>Try 15 original practice questions. These banks are not official exam blueprints. Course passes include 12 months of access with a one-time payment.</p>
-        <div className="us-card-grid">{practiceCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
+        <div className="us-card-grid">{otherPracticeCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
           <span className="us-badge">Independent practice · free preview</span>
           <h3>{course.displayName}</h3>
           <div className="us-actions"><Link href={usCourseHref(course, "practice", state?.code)!} className="us-action">Practice Quiz</Link><Link href={usCourseHref(course, "mock", state?.code)!} className="us-action us-action-secondary">Mock Exam</Link>{course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state?.code)!} className="us-action us-action-secondary">Flashcards</Link>}</div>

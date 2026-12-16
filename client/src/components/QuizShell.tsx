@@ -29,7 +29,8 @@ import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import { StudyLocaleProvider } from "@/lib/studyLocale";
-import { buildPricingHref, funnelProvince } from "@shared/funnelNavigation";
+import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
+import UsQuizOffer from "@/components/UsQuizOffer";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { trpc } from "@/lib/trpc";
@@ -491,6 +492,9 @@ export default function QuizShell({
   // ── Timed mode countdown ───────────────────────────────────────────────────
   const [timeLeft, setTimeLeft] = useState(timedSeconds > 0 ? timedSeconds : 0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // While the course offer is open over a timed question, the clock holds
+  // still, so reading the offer never costs the learner their answer time.
+  const offerOpenRef = useRef(false);
 
   // Reset timer whenever the question changes or timed mode changes
   useEffect(() => {
@@ -505,6 +509,7 @@ export default function QuizShell({
     let remaining = timedSeconds;
     let fired = false;
     timerRef.current = setInterval(() => {
+      if (offerOpenRef.current) return;
       remaining -= 1;
       setTimeLeft(remaining > 0 ? remaining : 0);
       if (remaining <= 0 && !fired) {
@@ -793,7 +798,9 @@ export default function QuizShell({
           {isFreePreview && (
             <div className="practice-preview-banner" role="note">
               <p><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
-              <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>
+              {canonicalCourse && usCoursePassHref(canonicalCourse.courseKey, search) && !gate
+                ? <UsQuizOffer courseKey={canonicalCourse.courseKey} search={search} onOpenChange={open => { offerOpenRef.current = open; }} />
+                : <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>}
             </div>
           )}
           <div className="practice-quick-links" aria-label={t("practice.quickLinksAria")}>

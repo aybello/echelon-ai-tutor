@@ -24,6 +24,7 @@
 .practice-preview-unlock {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px;
   background: #1757b8; color: #fff; font-weight: 800; font-size: 14px; text-decoration: none;
+  border: 0; font-family: inherit; cursor: pointer;
 }
 .practice-quick-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .practice-quick-links a {

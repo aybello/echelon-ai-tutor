@@ -64,3 +64,31 @@ export function getUSFinderCourses(stateCode: string, track: string): CourseEntr
     .filter(course => course.isActive && usCourseHref(course, "practice", state.code))
     .map(course => [course.courseKey, course])).values()];
 }
+
+export type USFinderResult =
+  /** State or system not chosen yet. */
+  | { kind: "incomplete"; courses: CourseEntry[]; course?: undefined }
+  /** Nothing is offered for this state and system. No other state is substituted. */
+  | { kind: "none"; courses: CourseEntry[]; course?: undefined }
+  /** Exactly one course: it is the answer, no Level menu needed. */
+  | { kind: "single"; courses: CourseEntry[]; course: CourseEntry }
+  /** Several levels: the person picks one (or a deep link names a valid one). */
+  | { kind: "several"; courses: CourseEntry[]; course?: CourseEntry };
+
+/**
+ * Decide what the US finder shows for a state, system and requested course.
+ * A requested course only counts when it belongs to this state and system,
+ * so a stale or foreign course key never carries over.
+ */
+export function resolveUSFinder(stateCode: string, track: string, requestedCourseKey?: string | null): USFinderResult {
+  if (!getStateByCode(stateCode) || !US_STREAMS.some(item => item.key === track)) return { kind: "incomplete", courses: [] };
+  const courses = getUSFinderCourses(stateCode, track);
+  if (courses.length === 0) return { kind: "none", courses };
+  if (courses.length === 1) return { kind: "single", courses, course: courses[0] };
+  return { kind: "several", courses, course: courses.find(course => course.courseKey === requestedCourseKey) };
+}
+
+/** True when a state has no course in any system. */
+export function usStateHasNoCourses(stateCode: string): boolean {
+  return Boolean(getStateByCode(stateCode)) && US_STREAMS.every(item => getUSFinderCourses(stateCode, item.key).length === 0);
+}
