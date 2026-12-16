@@ -52,6 +52,22 @@ describe("individual checkout funnel cancellation", () => {
     }));
   });
 
+  it("shows Stripe's page in French only for a French visitor, with the same price and currency", async () => {
+    const referrer = "https://echeloninstitute.ca/pricing?product=class3-water&province=ON";
+    const canonical = ALL_PRODUCTS.find(item => item.key === "class3-water")!;
+    await caller(referrer).createCheckoutSession({ productKey: "class3-water", locale: "fr" });
+    expect(mocks.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      locale: "fr-CA",
+      line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency: "cad", unit_amount: canonical.priceCAD }) })],
+      metadata: expect.objectContaining({ product_key: "class3-water", site_locale: "fr" }),
+    }));
+    mocks.create.mockClear();
+    await caller(referrer).createCheckoutSession({ productKey: "class3-water" });
+    const english = mocks.create.mock.calls[0][0];
+    expect(english).not.toHaveProperty("locale");
+    expect(english.metadata.site_locale).toBe("en");
+  });
+
   it("fails closed for an unavailable requested product before creating any checkout", async () => {
     mocks.availability.mockResolvedValue([{ key: "oit", questionCount: 400 }]);
     await expect(caller().createCheckoutSession({ productKey: "wpi-class3-water" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });

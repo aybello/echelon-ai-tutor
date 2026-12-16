@@ -151,7 +151,7 @@ describe("practice links stay separate from purchase offers", () => {
 describe("pricing FAQ uses the implemented account sign-in flow", () => {
   it("instructs the learner to use the six-digit purchase-email code, not a magic link", () => {
     const pricing = source("client/src/pages/Pricing.tsx");
-    const start = pricing.indexOf('q: "How do I access my passes after purchase?"');
+    const start = pricing.indexOf('q: tr("How do I access my passes after purchase?"');
     expect(start).toBeGreaterThan(-1);
     const faq = pricing.slice(start, pricing.indexOf("},", start));
     expect(faq).toContain("echeloninstitute.ca/account");

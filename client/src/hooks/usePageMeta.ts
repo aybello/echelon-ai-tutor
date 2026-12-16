@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { canonicalPage, homeAlternates, hostnameFromAuthority } from "@shared/sitePolicy";
 import { classifyAppRoute } from "@shared/appRoutes";
 import { HTML_LANG, type StudyLocale } from "@shared/studyLocale";
+import { useSiteLanguage } from "@/lib/siteLanguage";
 
 interface PageMetaOptions {
   title: string;
@@ -28,8 +29,12 @@ function setMeta(name: string, content: string, property = false) {
   el.setAttribute("content", content);
 }
 
-export function usePageMeta({ title, description, keywords, path, noindex, locale = "en" }: PageMetaOptions) {
+export function usePageMeta({ title, description, keywords, path, noindex, locale: pageLocale }: PageMetaOptions) {
   const [location] = useLocation();
+  // A page whose content has a fixed language (a Quebec course) says so; every
+  // other page follows the visitor's chosen site language.
+  const { language } = useSiteLanguage();
+  const locale: StudyLocale = pageLocale ?? language;
   useEffect(() => {
     const fullTitle = title.toLowerCase().includes(BASE_TITLE.toLowerCase()) ? title : `${title} | ${BASE_TITLE}`;
     const route = classifyAppRoute(window.location.pathname);

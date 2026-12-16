@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 let browser: Browser;
 let script: string;
 beforeAll(async () => {
-  const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
+  const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import Purchase from './client/src/components/UsCoursePurchase';
@@ -16,7 +16,8 @@ beforeAll(async () => {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
         export const trpc={stripe:{
-          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error})},
+          checkAccess:{useQuery:()=>({data:{hasAccess:Boolean(window.__owned)}})},
+          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error,refetch:()=>{window.__refetches=(window.__refetches||0)+1;}})},
           createCheckoutSession:{useMutation:(options)=>({isPending:window.__pending,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
         }};` }));
     } }],
@@ -44,7 +45,7 @@ describe("US native purchase control", { timeout: 20000 }, () => {
       const buy = page.getByRole("button", { name: "Buy course pass · US$129" });
       await expect.poll(() => buy.count()).toBe(1);
       expect(await buy.isEnabled()).toBe(true);
-      expect(await page.locator("body").innerText()).toContain("12 months of course access");
+      expect(await page.locator("body").innerText()).toContain("One-time payment · 12 months of access to");
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await buy.click();
@@ -58,14 +59,45 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     { data: { products: [{ key: "tx-water-c-distribution" }] }, loading: false, error: true },
   ])("fails closed for unavailable or loading inventory", async ({ data, loading, error }) => {
     const page = await mount(390, "tx-water-c-distribution", data, loading, error);
-    try { const buy = page.getByRole("button"); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
+    try {
+      const buy = page.getByRole("button", { name: /Buy course pass/ });
+      await buy.waitFor(); expect(await buy.isDisabled()).toBe(true);
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    }
     finally { await page.close(); }
+  });
+  it("offers a retry that asks the server again when availability could not be checked", async () => {
+    const page = await mount(390, "tx-water-c-distribution", undefined, false, true);
+    try {
+      expect(await page.getByRole("alert").innerText()).toContain("We could not check whether this course is available.");
+      await page.getByRole("button", { name: "Try again" }).click();
+      expect(await page.evaluate(() => (window as any).__refetches)).toBe(1);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
   });
   it("disables repeated submission while checkout is pending", async () => {
     const page = await mount(390, "tx-water-c-distribution", { products: [{ key: "tx-water-c-distribution" }] }, false, false, true);
     try { const buy = page.getByRole("button", { name: "Opening checkout…" }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
     finally { await page.close(); }
   });
+  it("sends a learner who already owns the course to it instead of offering a second purchase", async () => {
+    const owned = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      owned.setDefaultTimeout(2500);
+      await owned.route("**/*", route => route.request().isNavigationRequest()
+        ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+      await owned.goto("https://commerce.echelon.test/us/courses");
+      await owned.evaluate(() => Object.assign(window, { __key: "tx-water-c-distribution", __availability: { products: [{ key: "tx-water-c-distribution" }] }, __loading: false, __error: false, __pending: false, __calls: [], __owned: true }));
+      await owned.addScriptTag({ content: script });
+      await owned.waitForFunction(() => Boolean((window as any).__rendered));
+      expect(await owned.locator("body").innerText()).toContain("You already have this course pass.");
+      expect(await owned.getByRole("button", { name: /Buy course pass/ }).count()).toBe(0);
+      expect(await owned.getByRole("link", { name: /^Open / }).getAttribute("href")).toBe("/us/practice/tx-water-c-distribution");
+      expect(await owned.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await owned.close(); }
+  });
+
   it("never renders a buy control for a held bank", async () => {
     const page = await mount(390, "future-us-bank", { products: [{ key: "future-us-bank" }] });
     try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }

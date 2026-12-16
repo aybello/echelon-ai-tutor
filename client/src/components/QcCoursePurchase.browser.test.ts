@@ -16,7 +16,8 @@ beforeAll(async () => {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
         export const trpc={stripe:{
-          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error})},
+          getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error,refetch(){window.__refetches=(window.__refetches||0)+1}})},
+          checkAccess:{useQuery:()=>({data:{hasAccess:Boolean(window.__owned)}})},
           createCheckoutSession:{useMutation:(options)=>({isPending:window.__pending,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
         }};` }));
     } }],
@@ -48,7 +49,8 @@ describe("Quebec French purchase control", { timeout: 20000 }, () => {
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await buy.click();
-      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "qc-opa", utmSource: "quebec-catalogue" }]);
+      // French visitors get Stripe's page and the receipt in French; price and currency stay server-side.
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "qc-opa", utmSource: "quebec-catalogue", locale: "fr" }]);
       expect(await page.getByRole("alert").innerText()).toContain("Veuillez réessayer");
     } finally { await page.close(); }
   });
@@ -58,13 +60,36 @@ describe("Quebec French purchase control", { timeout: 20000 }, () => {
     { data: { products: [{ key: "qc-opa" }] }, loading: false, error: true },
   ])("fails closed for unavailable or loading inventory", async ({ data, loading, error }) => {
     const page = await mount(390, "qc-opa", data, loading, error);
-    try { const buy = page.getByRole("button"); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
+    try { const buy = page.getByRole("button", { name: /Acheter le cours/ }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
     finally { await page.close(); }
   });
   it("disables repeated submission while checkout is pending", async () => {
     const page = await mount(390, "qc-opa", { products: [{ key: "qc-opa" }] }, false, false, true);
     try { const buy = page.getByRole("button", { name: "Ouverture du paiement…" }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
     finally { await page.close(); }
+  });
+  it("offers a retry that asks the server again when availability could not be checked", async () => {
+    const page = await mount(390, "qc-opa", undefined, false, true);
+    try {
+      await page.getByRole("button", { name: "Réessayer" }).click();
+      expect(await page.evaluate(() => (window as any).__refetches)).toBe(1);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
+  });
+  it("sends a learner who already has the course to it instead of offering it again", async () => {
+    const owned = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      owned.setDefaultTimeout(2500);
+      await owned.route("**/*", route => route.request().isNavigationRequest()
+        ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+      await owned.goto("https://commerce.echelon.test/quebec");
+      await owned.evaluate(() => Object.assign(window, { __key: "qc-opa", __availability: { products: [{ key: "qc-opa" }] }, __loading: false, __error: false, __pending: false, __calls: [], __owned: true }));
+      await owned.addScriptTag({ content: script });
+      await owned.waitForFunction(() => Boolean((window as any).__rendered));
+      expect(await owned.locator("body").innerText()).toContain("Vous avez déjà accès à ce cours.");
+      expect(await owned.getByRole("button", { name: /Acheter le cours/ }).count()).toBe(0);
+      expect(await owned.getByRole("link", { name: "Ouvrir le cours" }).getAttribute("href")).toBe("/quebec/pratique/qc-opa");
+    } finally { await owned.close(); }
   });
   it("never renders a buy control for a held bank", async () => {
     const page = await mount(390, "future-qc-bank", { products: [{ key: "future-qc-bank" }] });

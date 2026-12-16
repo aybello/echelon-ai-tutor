@@ -1,3 +1,4 @@
+import { currentSiteLanguage } from "@/lib/siteLanguage";
 // Echelon Institute — Login Page
 // Email OTP flow: enter email → receive 6-digit code → verify → redirect to dashboard
 
@@ -85,7 +86,7 @@ export default function Login() {
     e.preventDefault();
     if (!email.trim()) return;
     setError("");
-    sendOtp.mutate({ email: email.trim().toLowerCase() });
+    sendOtp.mutate({ email: email.trim().toLowerCase(), locale: currentSiteLanguage() });
   }
 
   function handleCodeChange(index: number, value: string) {
@@ -315,7 +316,7 @@ export default function Login() {
                   <span style={{ color: "#94A3B8" }}>Resend in {resendCooldown}s</span>
                 ) : (
                   <button
-                    onClick={() => { setError(""); sendOtp.mutate({ email }); }}
+                    onClick={() => { setError(""); sendOtp.mutate({ email, locale: currentSiteLanguage() }); }}
                     disabled={sendOtp.isPending}
                     style={{ background: "none", border: "none", color: "#1D4ED8", fontWeight: 600, fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}
                   >

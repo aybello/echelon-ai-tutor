@@ -207,7 +207,8 @@
 }
 
 /* The same selector tokens apply on both regional homepages. */
-.homepage-course-discovery .course-finder-fields label > span {
+.homepage-course-discovery .course-finder-fields label > span,
+.homepage-course-discovery .course-finder-fixed-level > span {
   color: var(--discovery-blue);
   font: 500 10px/1.5 "IBM Plex Mono", monospace;
   letter-spacing: .04em;
