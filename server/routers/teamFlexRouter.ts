@@ -59,7 +59,7 @@ import {
 import { buildProvisionalCoursePassOrganization } from "../teams/flexCheckoutOrganization";
 import { buildTeamFlexBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { aggregateUtcDate, resolveOrgManager } from "./orgRouter";
-import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
+import { listManagedOrganizations, managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { normalizeEmail } from "../_core/access";
 import {
   checkExtensionEligibility,
@@ -143,6 +143,11 @@ export const teamFlexRouter = router({
     return readAssessmentDetails(await flexAssessmentScope(input.orgId, input.licenceId), input);
   }),
   checkoutIdentity: publicProcedure.query(({ ctx }) => ({ managerEmail: managerEmailForContext(ctx) || null })),
+  checkoutOrganizations: publicProcedure.query(async ({ ctx }) => {
+    if (!managerEmailForContext(ctx)) return [];
+    const owned = await listManagedOrganizations(ctx, { ownerOnly: true });
+    return owned.map(({ id, name, status }) => ({ id, name, status }));
+  }),
   checkoutCoverage: publicProcedure
     .input(z.object({ orgId: z.number().int().positive().optional() }))
     .query(async ({ ctx, input }) => {

@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "../_core/context";
-const m = vi.hoisted(() => ({ resolve: vi.fn(), db: vi.fn(), stripe: vi.fn() }));
+const m = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), db: vi.fn(), stripe: vi.fn() }));
 vi.mock("../db", () => ({ getDb: m.db }));
 vi.mock("../stripe/stripe", () => ({ stripe: { checkout: { sessions: { create: m.stripe } } } }));
 vi.mock("./resolveManagerOrganization", () => ({
   managerEmailForContext: (ctx: any) => (ctx.user?.email ?? ctx.studentEmail ?? "").trim().toLowerCase(),
+  listManagedOrganizations: m.list,
   resolveManagedOrganization: m.resolve,
 }));
 import { teamFlexRouter } from "../routers/teamFlexRouter";
@@ -14,6 +15,16 @@ function caller(email: string | null = null) {
 }
 beforeEach(() => { vi.clearAllMocks(); });
 describe("read-only Flex checkout coverage", () => {
+  it("does not discover organizations for a guest", async () => {
+    expect(await caller().checkoutOrganizations()).toEqual([]);
+    expect(m.list).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
+  });
+  it("discovers only owned organizations and returns minimal picker fields", async () => {
+    m.list.mockResolvedValue([{ id: 41, name: "Synthetic utility", status: "active", managerEmail: "private@echelon.test", stripeCustomerId: "private" }]);
+    expect(await caller("manager@echelon.test").checkoutOrganizations()).toEqual([{ id: 41, name: "Synthetic utility", status: "active" }]);
+    expect(m.list).toHaveBeenCalledWith(expect.objectContaining({ studentEmail: "manager@echelon.test" }), { ownerOnly: true });
+    expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
+  });
   it("returns no organization data to a guest", async () => {
     expect(await caller().checkoutCoverage({})).toBeNull();
     expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();

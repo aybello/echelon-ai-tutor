@@ -65,6 +65,7 @@ function readSavedTeamRegion(): CanadianTeamRegion {
 
 export default function Teams() {
   const [location] = useLocation();
+  const [flexCheckoutBusy, setFlexCheckoutBusy] = useState(false);
   const [planType, setPlanType] = useState<"annual" | "flex">("annual");
   const [region, setRegion] = useState<CanadianTeamRegion>(() => readSavedTeamRegion());
   const [tier, setTier] = useState<TeamStreamTier>("all-access");
@@ -123,6 +124,7 @@ export default function Teams() {
     onError: (error) => toast.error(error.message),
   });
 
+  const planSwitchDisabled = flexCheckoutBusy;
   const volumeTier = useMemo(() => getTeamVolumeTier(seats), [seats]);
   const basePrice = getTeamBasePriceCents(region, tier);
   const annualTotal = getTeamTotalPriceCents(region, tier, seats);
@@ -179,7 +181,7 @@ export default function Teams() {
             <p>Annual plans support ongoing workforce development. Flex is for a defined exam-prep cohort.</p>
           </div>
           <div className="teams-plan-grid mt-6 grid gap-5 md:grid-cols-2">
-            <button type="button" aria-pressed={planType === "annual"} onClick={() => setPlanType("annual")} className={`teams-plan-card ${planType === "annual" ? "teams-plan-card--active" : ""} text-left transition`}>
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "annual"} onClick={() => setPlanType("annual")} className={`teams-plan-card ${planType === "annual" ? "teams-plan-card--active" : ""} text-left transition`}>
               <span className="teams-plan-icon" aria-hidden="true"><Users /></span>
               <span className="teams-plan-copy">
                 <span className="teams-plan-title">Teams Annual</span>
@@ -188,7 +190,7 @@ export default function Teams() {
                 <span className="teams-plan-action">Explore annual <ArrowRight aria-hidden="true" /></span>
               </span>
             </button>
-            <button type="button" aria-pressed={planType === "flex"} onClick={() => setPlanType("flex")} className={`teams-plan-card ${planType === "flex" ? "teams-plan-card--active" : ""} text-left transition`}>
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => setPlanType("flex")} className={`teams-plan-card ${planType === "flex" ? "teams-plan-card--active" : ""} text-left transition`}>
               <span className="teams-plan-icon" aria-hidden="true"><CalendarClock /></span>
               <span className="teams-plan-copy">
                 <span className="teams-plan-title">Teams Flex</span>
@@ -200,7 +202,7 @@ export default function Teams() {
           </div>
         </section>
 
-        {planType === "flex" ? <section className="mx-auto max-w-2xl"><FlexOrderBuilder initialRegion={region} /></section> : <section className="teams-annual-workspace grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        {planType === "flex" ? <section className="mx-auto max-w-2xl"><FlexOrderBuilder initialRegion={region} onCheckoutBusyChange={setFlexCheckoutBusy} /></section> : <section className="teams-annual-workspace grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="teams-config-panel rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/50">
             <h2 className="text-xl font-bold text-slate-900">Configure an annual plan</h2>
             <p className="mt-1 text-sm text-slate-600">One annual licence is assigned to one named operator. Licences have a five-seat minimum and renew yearly until cancelled.</p>
@@ -220,7 +222,7 @@ export default function Teams() {
               <Button onClick={startAnnualCheckout} disabled={createTeamCheckout.isPending} className="teams-checkout-button h-12 w-full bg-gradient-to-r from-blue-900 to-blue-700 text-base font-bold text-white hover:opacity-95">{createTeamCheckout.isPending ? "Opening secure checkout…" : `Start ${seats}-seat ${getTeamStreamLabel(region, tier)} plan — ${formatTeamPriceCAD(annualTotal)}/year`}</Button>
             </div>
           </div>
-          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">Annual plan includes</h3><ul className="mt-4 space-y-3">{FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">Need a specific exam only?</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Use Teams Flex to buy 3- or 6-month Course Passes for the exact operators and courses in your cohort. Retake Extensions are available once per activated Course Pass.</p><Button variant="outline" onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">Build a Flex order</Button></div></aside>
+          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">Annual plan includes</h3><ul className="mt-4 space-y-3">{FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">Need a specific exam only?</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Use Teams Flex to buy 3- or 6-month Course Passes for the exact operators and courses in your cohort. Retake Extensions are available once per activated Course Pass.</p><Button variant="outline" disabled={planSwitchDisabled} onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">Build a Flex order</Button></div></aside>
         </section>}
         <div className="mt-10 text-center text-sm text-slate-600">Training one operator? Flex Course Passes are available for a single operator with supervisor reporting. Annual plans have a five-seat minimum.</div>
 

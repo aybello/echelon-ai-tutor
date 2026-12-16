@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -106,7 +106,7 @@ function QueryFailure({ label, retry }: { label: string; retry: () => void }) {
   return <div role="alert" className="space-x-2 text-sm text-red-700"><span>{label}</span><Button type="button" size="sm" variant="outline" onClick={retry}>Retry</Button></div>;
 }
 
-export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?: CanadianTeamRegion } = {}) {
+export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChange }: { initialRegion?: CanadianTeamRegion; onCheckoutBusyChange?: (busy: boolean) => void } = {}) {
   const [province, setProvince] = useState<CanadianTeamRegion>(initialRegion);
   const [organizationName, setOrganizationName] = useState("");
   const [billingEmail, setBillingEmail] = useState("");
@@ -116,10 +116,15 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
   const [acknowledged, setAcknowledged] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const submitting = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const identity = trpc.teamFlex.checkoutIdentity.useQuery(undefined, { retry: false });
   const signedInEmail = identity.isSuccess ? identity.data.managerEmail?.trim().toLowerCase() ?? "" : "";
   const identityReady = identity.isSuccess && identity.fetchStatus === "idle";
-  const organizations = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && !!signedInEmail });
+  const organizations = trpc.teamFlex.checkoutOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && !!signedInEmail });
   const [selection, setSelection] = useState<{ email: string; id: number }>();
   const managed = organizations.data ?? [];
   const selectedOrgId = managed.length === 1 ? managed[0].id : selection?.email === signedInEmail ? managed.find(org => org.id === selection.id)?.id : undefined;
@@ -157,7 +162,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
   if (acknowledged !== null && !overlapAcknowledged) setAcknowledged(null);
 
   const createOrder = trpc.teamFlex.createOrder.useMutation({
-    onSuccess: (data) => { if (data.url) window.location.href = data.url; },
+    onSuccess: (data) => { if (mounted.current && data.url) window.location.href = data.url; },
     onError: (error) => toast.error(error.message),
   });
   const ready = identityReady && availability.isSuccess && availability.fetchStatus === "idle" && coverageReady && !regionMismatch && rowsValid && (!overlap.length || overlapAcknowledged);
@@ -181,10 +186,13 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
     const manager = signedInEmail || (sameEmail ? billingEmail : managerEmail);
     if (!manager.trim() || !manager.includes("@")) return toast.error("Enter a valid manager email.");
     submitting.current = true;
+    onCheckoutBusyChange?.(true);
     setChecking(true);
+    let orderCreated = false;
     try {
       if (signedInEmail) {
         const fresh = await coverage.refetch();
+        if (!mounted.current) return;
         if (!fresh.isSuccess || JSON.stringify(fresh.data) !== JSON.stringify(currentCoverage)) {
           setAcknowledged(null);
           toast.error("Review the current Annual coverage before checkout.");
@@ -200,11 +208,17 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
         items,
         overlapAcknowledged,
       });
+      orderCreated = true;
     } catch {
       // Mutation failures are reported by onError; read failures have an inline retry.
     } finally {
-      submitting.current = false;
-      setChecking(false);
+      if (mounted.current) {
+        setChecking(false);
+        if (!orderCreated) {
+          submitting.current = false;
+          onCheckoutBusyChange?.(false);
+        }
+      }
     }
   };
 
@@ -294,7 +308,9 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
           {checking || createOrder.isPending ? "Creating secure checkout…" : `Proceed to secure checkout — ${formatCAD(total)}`}
         </Button>
         <p className="text-center text-xs text-gray-400">Unused licences can be reassigned. Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.</p>
-      </fieldset></CardContent>
+      </fieldset>
+      {createOrder.isSuccess && !createOrder.data.url && <p role="alert" className="mt-4 text-sm text-red-700">Checkout link unavailable for order #{createOrder.data.orderId}. Do not submit again. Contact support at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with this order reference.</p>}
+      </CardContent>
     </Card>
   );
 }

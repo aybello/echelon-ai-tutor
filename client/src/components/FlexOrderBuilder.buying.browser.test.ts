@@ -30,13 +30,14 @@ beforeAll(async () => {
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
           if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?'manager@echelon.test':null};
-          if(op.path==='org.listManagedOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
-          if(op.path==='teamFlex.checkoutCoverage'){const id=op.input.orgId;return f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
+          if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
+          if(op.path==='teamFlex.checkoutOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
+          if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
           if(op.path==='stripe.getCommercialAvailability')return{products:[{key:'oit'},{key:'class1-water'}]};
           return null;
         };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
       })]});
-      createRoot(document.getElementById('root')).render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial='en'>{f.teams?<Teams/>:<FlexOrderBuilder/>}</SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+      const root=createRoot(document.getElementById('root'));window.__unmount=()=>root.unmount();root.render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial='en'>{f.teams?<Teams/>:<FlexOrderBuilder/>}</SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
     ` },
   });
   script = result.outputFiles[0].text;
@@ -50,6 +51,7 @@ async function journey(fixture: Record<string, unknown>, width: number, run: (p:
   await page.route("**/*", route => route.request().url().startsWith("https://teams.echelon.test/") ? route.fulfill({ contentType: "text/html", body: '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div></body></html>' }) : route.abort());
   try {
     await page.goto("https://teams.echelon.test/teams" + (fixture.teams ? "?request=pilot" : ""));
+    if (fixture.noDialog) await page.goto("https://teams.echelon.test/teams");
     await page.evaluate(f => { (window as any).__fixture = f; }, fixture);
     await page.addStyleTag({ content: readFileSync("client/src/styles/TeamsRedesign.css", "utf8") });
     await page.addScriptTag({ content: script });
@@ -162,4 +164,48 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       expect(await writes(p)).toEqual([]);
     });
   });
+  it("allows a signed-in new purchaser without selecting a delegated dashboard team", async () => {
+    await journey({ signed: true, organizations: [], dashboardOrganizations: [{ id: 70, name: "Delegated utility", status: "active" }], nullCoverage: true }, 390, async p => {
+      await details(p); expect(await checkout(p).isEnabled()).toBe(true); expect(await ack(p).count()).toBe(0);
+      await checkout(p).click(); await p.waitForFunction(() => (window as any).__writes.length === 1);
+      expect((await writes(p))[0].input.orgId).toBeUndefined();
+    });
+  });
+  it("locks plan switching while signed-in Flex checkout is in flight", async () => {
+    await journey({ signed: true, teams: true, noDialog: true, coverage: [] }, 1440, async p => {
+      await p.getByRole("button", { name: /^Teams Flex/ }).click(); await details(p);
+      await p.evaluate(() => { (window as any).__fixture.deferCoverage = true; });
+      await checkout(p).click(); await p.waitForFunction(() => !!(window as any).__releaseCoverage);
+      expect(await p.getByRole("button", { name: /^Teams Annual/ }).isDisabled()).toBe(true);
+      expect(await p.getByRole("button", { name: /^Teams Flex/ }).isDisabled()).toBe(true);
+      await p.evaluate(() => (window as any).__releaseCoverage());
+      await p.waitForFunction(() => (window as any).__writes.length === 1); expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("does not create an order after an abandoned preflight unmounts", async () => {
+    await journey({ signed: true, coverage: [] }, 390, async p => {
+      await details(p); await p.evaluate(() => { (window as any).__fixture.deferCoverage = true; });
+      await checkout(p).click(); await p.waitForFunction(() => !!(window as any).__releaseCoverage);
+      await p.evaluate(() => { (window as any).__unmount(); (window as any).__releaseCoverage(); });
+      await p.waitForTimeout(150); expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("shows the existing order reference instead of silently locking when the payment link is missing", async () => {
+    await journey({}, 390, async p => {
+      await details(p); await checkout(p).click(); await p.waitForFunction(() => (window as any).__writes.length === 1);
+      const alert = p.getByRole("alert"); await alert.waitFor(); expect(await alert.innerText()).toContain("91");
+      expect(await alert.innerText()).toContain("abello@echeloninstitute.ca"); expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  for (const path of ["teamFlex.checkoutIdentity", "stripe.getCommercialAvailability"]) {
+    it(`blocks ${path} failure and recovers through Retry`, async () => {
+      await journey({ fail: path }, 390, async p => {
+        await p.getByRole("alert").waitFor(); expect(await checkout(p).isDisabled()).toBe(true);
+        await p.evaluate(() => { (window as any).__fixture.fail = null; });
+        await p.getByRole("button", { name: "Retry", exact: true }).click();
+        await details(p); expect(await checkout(p).isEnabled()).toBe(true); expect(await writes(p)).toEqual([]);
+      });
+    });
+  }
 });
