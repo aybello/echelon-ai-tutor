@@ -22,15 +22,15 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
     ],
     summary: "Section A is about how you work: control every energy source before you touch anything, prove the circuit is dead, use the right access and tools, follow the current drawings, and test and document before handing over.",
     keyFacts: [
-      { label: "Test before touch", value: "Prove the tester on a known source, test the circuit, then prove the tester again" },
-      { label: "Your lock", value: "Only you apply and remove your personal lock" },
+      { label: "Test before touch", value: "Prove the tester on a known source, test the circuit, then prove the tester again. Use a rated contact tester, never a non-contact pen" },
+      { label: "Your lock", value: "Only you apply and remove your personal lock, except under a documented abandoned-lock removal procedure" },
       { label: "PPE", value: "The last line of defence, after elimination, isolation and other controls" },
       { label: "Ladder angle", value: "1 out for every 4 up (the 4-to-1 rule)" },
-      { label: "Ladder height", value: "Extend about 1 m (3 ft) above the landing" },
+      { label: "Ladder height", value: "Extend at least 900 mm (3 ft) above the landing" },
       { label: "Arc flash", value: "Use the equipment label and CSA Z462 to choose PPE and boundaries" },
     ],
     formulas: [
-      { name: "Ladder base distance", formula: "base = working height ÷ 4" },
+      { name: "Ladder base distance", formula: "base = height to the support point ÷ 4" },
     ],
     table: {
       title: "Ladder set-up (4-to-1 rule)",
@@ -45,8 +45,8 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       { heading: "Safe isolation and lockout", points: [
         "Plan the task and identify every energy source, including back-feeds, generators, UPS units, capacitors and stored mechanical energy.",
         "Notify affected people, shut down, then open the approved isolating device.",
-        "Apply your personal lock and tag, then release or block stored energy.",
-        "Verify absence of voltage with the test-before-touch sequence before starting work.",
+        "Apply your personal lock and tag, and release or block mechanical, hydraulic and pneumatic stored energy.",
+        "Verify absence of voltage with the test-before-touch sequence (phase to phase and phase to ground), then discharge capacitors and apply temporary grounds where required.",
       ] },
       { heading: "Hazard controls in order", points: [
         "Elimination first, then substitution, engineering controls, administrative controls, and PPE last.",
@@ -56,7 +56,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       { heading: "Tools and access", points: [
         "Inspect tools, cords and test equipment before use, and tag out anything damaged.",
         "Use non-conductive (fibreglass) ladders for electrical work.",
-        "Set ladders at 4 to 1, extend them above the landing, and secure them against slipping.",
+        "Set straight and extension ladders at 4 to 1, extend them at least 900 mm above the landing, and secure them; use stepladders fully open with the spreaders locked.",
         "Check the rated load of supports, anchors and lifting equipment before use.",
       ] },
       { heading: "Drawings and organizing work", points: [
@@ -70,7 +70,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
         "Document results, labels and settings, then hand over in a controlled state.",
       ] },
     ],
-    workedExample: "A fibreglass extension ladder must reach a roof edge 6 m above level ground. Step 1: base distance = 6 ÷ 4 = 1.5 m out from the wall. Step 2: the ladder must extend about 1 m above the roof edge, so it needs about 7.2 m of usable length (√(6² + 1.5²) ≈ 6.2 m to the edge, plus 1 m). Step 3: check the ladder's duty rating covers you, your tools and materials. Step 4: secure the top and the base before climbing, and keep three points of contact.",
+    workedExample: "A fibreglass extension ladder must reach a roof edge 6 m above level ground. Step 1: base distance = 6 ÷ 4 = 1.5 m out from the wall. Step 2: the ladder must extend at least 900 mm above the roof edge; allowing 1 m, it needs about 7.2 m of usable length (√(6² + 1.5²) ≈ 6.2 m to the edge, plus 1 m). Step 3: check the ladder's duty rating covers you, your tools and materials. Step 4: secure the base, or have a co-worker foot the ladder, before climbing to tie off the top; keep three points of contact.",
     mistakes: [
       "Choosing PPE before assessing the task.",
       "Skipping the second tester check after testing the circuit.",
@@ -96,13 +96,13 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       { label: "Bonding", value: "Gives fault current a low-impedance path back to the source so the protective device trips" },
       { label: "Grounding", value: "Connects the system to earth to set a reference and limit voltage from lightning or surges" },
       { label: "Class A GFCI", value: "Trips at about 5 mA of ground-fault current to protect people" },
-      { label: "Protective device", value: "Must be able to interrupt the available fault current at its location" },
+      { label: "Protective device", value: "Must be able to interrupt the available fault current at its location, unless part of an approved series-rated combination" },
     ],
     formulas: [
       { name: "Single-phase power", formula: "kVA = V × I ÷ 1000" },
-      { name: "Three-phase power", formula: "kVA = √3 × V(line) × I ÷ 1000", note: "√3 ≈ 1.732" },
+      { name: "Three-phase power", formula: "kVA = √3 × V(line) × I(line) ÷ 1000", note: "√3 ≈ 1.732" },
       { name: "Real power", formula: "kW = kVA × power factor" },
-      { name: "Transformer ratio", formula: "Vp ÷ Vs = Np ÷ Ns = Is ÷ Ip" },
+      { name: "Transformer ratio", formula: "Vp ÷ Vs = Np ÷ Ns = Is ÷ Ip", note: "Per winding. On three-phase delta-wye units the line-voltage ratio differs from the turns ratio" },
     ],
     table: {
       title: "Common supply systems in Canada",
@@ -122,7 +122,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       ] },
       { heading: "Protection devices", points: [
         "Fuses and breakers protect conductors and equipment from overload and short circuit.",
-        "The interrupting rating must exceed the available fault current at that point.",
+        "The interrupting rating must be at least equal to the available fault current at that point, unless the device is part of an approved series-rated combination.",
         "Coordination means the device nearest the fault opens first and upstream supply stays on.",
         "A GFCI protects people; ground-fault protection on large services protects equipment.",
       ] },
@@ -137,7 +137,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
         "Check polarity and phase relationships before paralleling transformers.",
       ] },
       { heading: "Generation, UPS and renewables", points: [
-        "A transfer switch must never connect a generator to the utility supply at the same time.",
+        "A standard open-transition transfer switch must never connect a generator to the utility supply at the same time. Closed-transition or parallel systems need utility approval, synchronizing and dedicated protection.",
         "Solar arrays and batteries stay live in daylight or when disconnected from the load; treat them as energized.",
         "UPS and inverter outputs can stay live after the input is isolated.",
       ] },
@@ -189,13 +189,13 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       { heading: "Raceways, cables and pulling", points: [
         "Plan the run as one system: route, bends, supports, pull points, moisture and corrosion.",
         "Keep total bends to 360° between pull points, and lubricate long pulls.",
-        "Ream and bush every cut end so insulation is not damaged during the pull.",
+        "Ream every cut end, and fit bushings or insulated-throat fittings where the code requires them, so insulation is not damaged during the pull.",
         "Support raceway and cable at the spacing the code requires, and seal runs that pass between warm and cold areas.",
       ] },
       { heading: "Bending conduit", points: [
         "Distance between offset bends = offset × the multiplier for the angle.",
         "Shallower angles need more space but are easier to pull through.",
-        "Allow for shrink: an offset shortens the run, so measure the first bend from the far end where possible."]},
+        "Allow for shrink: an offset shortens the run, so add the shrink when measuring from your fixed reference end, and trim the free end after bending."]},
       { heading: "Branch circuits and devices", points: [
         "Keep polarity: the hot to the brass screw, neutral to the silver screw, bonding to green.",
         "Three-way switching uses two travellers between the switches; four-way switches go between two three-ways.",
@@ -212,11 +212,11 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       ] },
       { heading: "Emergency lighting and cathodic protection", points: [
         "Test emergency units on battery for their full rated time and record the result.",
-        "Exit signs in Ontario use the green running-man pictogram.",
+        "New and replacement exit signs in Ontario use the green running-man pictogram; older buildings may still have red EXIT signs.",
         "Cathodic protection current must flow in the intended direction; reversing it speeds up corrosion.",
       ] },
     ],
-    workedExample: "A 120 V branch circuit feeds a 16 A load 30 m away using 12 AWG copper, about 5.2 Ω per km (0.0052 Ω/m). Step 1: Vd = 2 × 30 × 16 × 0.0052 ≈ 5.0 V. Step 2: percent drop = 5.0 ÷ 120 × 100 ≈ 4.2%, which is over the 3% branch-circuit limit. Step 3: try 10 AWG at about 3.3 Ω per km: Vd = 2 × 30 × 16 × 0.0033 ≈ 3.2 V, which is 2.6%. Step 4: use 10 AWG, and check the device terminals accept the larger conductor.",
+    workedExample: "A 120 V branch circuit feeds a 16 A load 30 m away using 12 AWG copper, about 5.2 Ω per km (0.0052 Ω/m). Step 1: Vd = 2 × 30 × 16 × 0.0052 ≈ 5.0 V. Step 2: percent drop = 5.0 ÷ 120 × 100 ≈ 4.2%, which is over the 3% branch-circuit limit. Step 3: try 10 AWG at about 3.3 Ω per km: Vd = 2 × 30 × 16 × 0.0033 ≈ 3.17 V, which is 2.6%. Step 4: use 10 AWG, and check the device terminals accept the larger conductor.",
     mistakes: [
       "Using the one-way length without doubling it for the return conductor.",
       "Putting more than 360° of bends between pull points.",
@@ -238,16 +238,16 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
     summary: "Section D is cause and effect. Separate the power circuit from the control circuit, then follow the command, permissives, interlocks, protection and feedback in order.",
     keyFacts: [
       { label: "Synchronous speed", value: "4-pole motor at 60 Hz = 1800 rpm" },
-      { label: "Reverse a three-phase motor", value: "Swap any two supply lines" },
+      { label: "Reverse a three-phase motor", value: "Swap any two motor leads on the load side of the starter (on a drive, change the direction setting or swap two output leads, not the input lines)" },
       { label: "Seal-in contact", value: "An auxiliary contact in parallel with START that keeps the coil energized" },
       { label: "Stop and overload contacts", value: "Wired in series, normally closed, so any one opens the circuit" },
       { label: "Wye-delta starting", value: "Cuts starting current and torque to about one third" },
-      { label: "Overload setting", value: "From nameplate full-load current: about 125% for a service factor of 1.15 or more, 115% otherwise" },
+      { label: "Overload setting (CEC 28-306)", value: "Not more than 125% of nameplate full-load current for a service factor of 1.15 or more (or a temperature rise of 40 °C or less), 115% otherwise; higher settings only where the code allows because the motor will not start or carry its load" },
     ],
     formulas: [
       { name: "Synchronous speed", formula: "Ns (rpm) = 120 × f ÷ P", note: "f = frequency in Hz, P = number of poles" },
       { name: "Slip", formula: "slip % = (Ns − N) ÷ Ns × 100", note: "N = actual rotor speed" },
-      { name: "Three-phase motor current", formula: "I = kW × 1000 ÷ (√3 × V × PF × efficiency)" },
+      { name: "Three-phase motor current", formula: "I = kW × 1000 ÷ (√3 × V × PF × efficiency)", note: "kW = rated output power, V = line-to-line voltage" },
     ],
     table: {
       title: "Synchronous speed at 60 Hz",
@@ -263,7 +263,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       { heading: "Starter logic", points: [
         "A three-wire circuit: STOP (normally closed) in series, START (normally open) with a seal-in contact in parallel, then the coil.",
         "The overload contact opens the coil circuit when the motor draws too much current for too long.",
-        "A two-wire control (such as a float or thermostat) restarts automatically when power returns; three-wire does not.",
+        "A two-wire control (such as a float or thermostat) restarts the motor automatically when power returns if its contact is still closed; three-wire control does not.",
       ] },
       { heading: "Reversing and interlocks", points: [
         "Forward and reverse contactors swap two lines.",
@@ -272,14 +272,14 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
       ] },
       { heading: "Motors", points: [
         "Read the nameplate: voltage, full-load current, speed, service factor, frame and code letter.",
-        "Rotor speed is always slightly below synchronous speed when the motor is producing torque.",
+        "An induction motor's rotor turns slightly below synchronous speed when producing torque; a synchronous motor runs at synchronous speed.",
         "Check rotation before coupling the motor to its load.",
       ] },
       { heading: "Variable-frequency drives", points: [
         "Enter the nameplate data before running the drive.",
         "Keep drive output cables separate from control wiring, and bond the drive and motor properly.",
         "Read the fault history before changing parameters.",
-        "A drive's DC bus can hold a dangerous charge after power is removed; wait the stated time and verify.",
+        "A drive's DC bus can hold a dangerous charge after power is removed; wait the stated time, then verify zero DC voltage with a properly rated meter.",
       ] },
       { heading: "Automated control and troubleshooting", points: [
         "Confirm sensor range, scaling, action direction, actuator response and fail-safe state as one loop.",
@@ -287,7 +287,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
         "Change one confirmed cause at a time, then run the whole sequence again.",
       ] },
     ],
-    workedExample: "A 60 Hz, 4-pole motor has a nameplate speed of 1750 rpm, a full-load current of 28 A and a service factor of 1.15. Step 1: synchronous speed = 120 × 60 ÷ 4 = 1800 rpm. Step 2: slip = (1800 − 1750) ÷ 1800 × 100 ≈ 2.8%. Step 3: with a service factor of 1.15, the overload can be set up to about 125% of full-load current: 28 × 1.25 = 35 A. Step 4: confirm rotation, then check the running current against the nameplate under load.",
+    workedExample: "A 60 Hz, 4-pole motor has a nameplate speed of 1750 rpm, a full-load current of 28 A and a service factor of 1.15. Step 1: synchronous speed = 120 × 60 ÷ 4 = 1800 rpm. Step 2: slip = (1800 − 1750) ÷ 1800 × 100 ≈ 2.8%. Step 3: with a service factor of 1.15, the overload may be set at not more than 125% of full-load current: 28 × 1.25 = 35 A. Step 4: confirm rotation, then check the running current against the nameplate under load.",
     mistakes: [
       "Wiring the seal-in contact in series instead of in parallel with START.",
       "Leaving out the interlock on a reversing starter.",
@@ -308,16 +308,16 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
     ],
     summary: "Section E follows the signal: how a condition is detected, supervised, processed, communicated and confirmed at the final device or connected system.",
     keyFacts: [
-      { label: "Supervised circuit", value: "Must tell normal, alarm and trouble apart" },
+      { label: "Supervised circuit", value: "Detects wiring faults as trouble; an alarm initiating circuit also tells normal, alarm and trouble apart" },
       { label: "End-of-line device", value: "Lets the panel see a healthy circuit; an open circuit shows trouble" },
       { label: "Battery check", value: "Open-circuit voltage alone does not prove capacity; load-test it" },
       { label: "Copper data channel", value: "100 m maximum: 90 m permanent link plus up to 10 m of cords" },
-      { label: "Twisted-pair bend radius", value: "At least 4 times the cable diameter" },
+      { label: "Twisted-pair bend radius", value: "At least 4 times the cable diameter for 4-pair UTP; follow the maker's figure for shielded or multi-pair cable" },
       { label: "Fibre safety", value: "Never look into a fibre end or connector" },
     ],
     formulas: [
       { name: "Battery capacity", formula: "Ah = (standby A × standby h) + (alarm A × alarm h)" },
-      { name: "With safety margin", formula: "required Ah = capacity × safety factor" },
+      { name: "With safety margin", formula: "required Ah = capacity × (1 + margin)", note: "A 20% margin means × 1.20" },
     ],
     table: {
       title: "Conventional initiating circuit (Class B) conditions",
@@ -344,7 +344,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
         "Keep copper channels within 100 m, keep the pair twists to the termination, and respect bend radius.",
         "Terminate to one wiring scheme (T568A or T568B) at both ends.",
         "Certify each link with a tester and keep the results.",
-        "Keep data cables away from power cables and fluorescent ballasts to reduce interference.",
+        "Keep the code-required separation or barriers between data and power cables for safety, and keep data cables away from power wiring and fluorescent ballasts to reduce interference.",
       ] },
       { heading: "Integrated and building controls", points: [
         "Work from the points list: every input, output, signal range and alarm.",
@@ -357,7 +357,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
     mistakes: [
       "Treating every change on a supervised circuit as an alarm.",
       "Approving a battery from its open-circuit voltage.",
-      "Running a copper data link past 100 m or kinking the cable.",
+      "Running a copper channel past 100 m (or a permanent link past 90 m), or kinking the cable.",
       "Mixing T568A and T568B on the same link.",
       "Replacing equipment before separating a wiring, configuration or device fault.",
     ],
