@@ -11,7 +11,7 @@
  * studyLocale.tsx), so an Ontario course never turns French and a Quebec
  * course never turns English.
  */
-import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLocation } from "wouter";
 
 export type SiteLanguage = "en" | "fr";
@@ -75,9 +75,9 @@ export function SiteLanguageProvider({ children, initial }: { children: ReactNod
   }, [location]);
   const value = useMemo(() => ({ language, setLanguage }), [language, setLanguage]);
   activeLanguage = language;
-  // Keyed by language: switching redraws every page in the new language,
-  // including text produced by tr() in components that do not read context.
-  return <SiteLanguageContext.Provider value={value}><Fragment key={language}>{children}</Fragment></SiteLanguageContext.Provider>;
+  // Consumers subscribe with useT/useSiteLanguage. Keep the page tree mounted:
+  // changing display language must not discard answers, timers or form drafts.
+  return <SiteLanguageContext.Provider value={value}>{children}</SiteLanguageContext.Provider>;
 }
 
 export function useSiteLanguage(): SiteLanguageValue {

@@ -3,7 +3,7 @@
 // Verifies the Stripe session while the signed Stripe webhook records the purchase.
 // Course access remains server-authoritative; browser storage is not an entitlement source.
 
-import { tr } from "@/lib/siteLanguage";
+import { useT } from "@/lib/siteLanguage";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -16,6 +16,7 @@ import { purchasedCourseNavigation } from "./accountAccess";
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
 export default function PurchaseSuccess() {
+  const tr = useT();
   usePageMeta({
     title: tr("Purchase Successful", "Achat réussi"),
     description: tr("Your purchase was successful. Thank you for choosing Echelon Institute.", "Votre achat a été effectué avec succès. Merci d’avoir choisi Echelon Institute."),

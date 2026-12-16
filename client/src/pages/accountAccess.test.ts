@@ -24,6 +24,12 @@ vi.mock("react", async importOriginal => ({
   },
   useEffect: vi.fn(), useLayoutEffect: vi.fn(), useRef: (initial: unknown) => ({ current: initial }),
 }));
+// This direct-invocation harness mocks React hooks. Language reactivity is tested
+// with the real provider and browser in siteLanguage.browser.test.ts.
+vi.mock("@/lib/siteLanguage", async importOriginal => ({
+  ...await importOriginal<typeof import("@/lib/siteLanguage")>(),
+  useT: () => (english: string, _french: string) => english,
+}));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: any) => React.createElement("a", props, children),
   useSearch: () => state.search,

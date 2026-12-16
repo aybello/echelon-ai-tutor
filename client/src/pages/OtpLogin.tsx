@@ -5,7 +5,7 @@
  * Step 2: Enter 6-digit code → verify → requested page, /account, or /team
  */
 
-import { tr, currentSiteLanguage } from "@/lib/siteLanguage";
+import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import LandingNav from "@/components/LandingNav";
@@ -20,6 +20,7 @@ const LOGO_URL =
 type Step = "email" | "code" | "success" | "error";
 
 export default function OtpLogin() {
+  const tr = useT();
   const queryClient = useQueryClient();
   const [step, setStep] = useState<Step>("email");
   // Pre-fill email from ?email= URL param (set by /account redirect)
