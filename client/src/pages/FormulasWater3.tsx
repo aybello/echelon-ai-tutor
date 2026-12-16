@@ -77,7 +77,7 @@ const SECTIONS: Section[] = [
         units: "mg/L",
         variables: [
           "Volume of coagulant stock = mL added to jar",
-          "Concentration of stock = mg/mL (or g/L)",
+          "Concentration of stock = mg/L",
           "Volume of sample = typically 1,000 mL (1 L)",
         ],
         example: "Add 1.5 mL of 10,000 mg/L alum to 1,000 mL sample → Dose = (1.5 × 10,000) / 1,000 = 15 mg/L",
@@ -97,16 +97,17 @@ const SECTIONS: Section[] = [
       },
       {
         name: "Fluoride Dose Calculation",
-        formula: "Volume of fluoride solution = (Target − Current) × Plant Flow / (Fluoride concentration × Purity)",
+        formula: "Volume of fluoride solution = (Target − Current) × Plant Flow / (Fluoride concentration × Purity × AFI)",
         units: "L/day",
         variables: [
           "Target = desired fluoride concentration (mg/L), typically 0.7 mg/L",
           "Current = existing fluoride in source water (mg/L)",
-          "Plant Flow = ML/day",
+          "Plant Flow = L/day (convert from ML/day)",
           "Fluoride concentration = mg/L in stock solution",
           "Purity = fraction (e.g., 0.98 for 98% pure NaF)",
+          "AFI = Available Fluoride Ion fraction (e.g., 0.4525 for NaF)"
         ],
-        example: "Target 0.7 mg/L, current 0.1 mg/L, flow 10 ML/day, 10,000 mg/L NaF stock, 98% purity → Volume = (0.7−0.1) × 10,000,000 / (10,000 × 0.98) = 612 L/day",
+        example: "Target 0.7 mg/L, current 0.1 mg/L, flow 10 ML/day, 10,000 mg/L NaF stock, 98% purity → Volume = (0.7−0.1) × 10,000,000 / (10,000 × 0.98 × 0.4525) = 1,353 L/day",
         examTip: "Fluoride calculations appear frequently at Class 3. Know the three fluoride chemicals: NaF (sodium fluoride), Na₂SiF₆ (sodium fluorosilicate), H₂SiF₆ (fluorosilicic acid).",
       },
       {
@@ -120,7 +121,7 @@ const SECTIONS: Section[] = [
           "Actual lime = lime dose (as CaCO₃) × 0.74 (converts to Ca(OH)₂)",
         ],
         example: "CO₂ = 20 mg/L, carbonate hardness = 150 mg/L as CaCO₃ → Lime = (20 × 2.27 + 150) × 0.74 = 145 mg/L Ca(OH)₂",
-        examTip: "Soda ash (Na₂CO₃) is needed for non-carbonate hardness removal: 1 mg/L NCH requires 1.06 mg/L soda ash (as CaCO₃).",
+        examTip: "Soda ash (Na₂CO₃) is needed for non-carbonate hardness removal: 1 mg/L NCH requires 1.06 mg/L soda ash (as Na₂CO₃).",
       },
       {
         name: "Filter Loading Rate",
@@ -142,7 +143,7 @@ const SECTIONS: Section[] = [
         variables: [
           "Backwash Flow = flow rate during backwash (m³/h)",
           "Filter Area = plan area of filter (m²)",
-          "Typical backwash rate: 36–60 m/h (10–15 gal/min/ft²)",
+          "Typical backwash rate: 36–60 m/h (~15–25 gal/min/ft²)",
           "Target: 20–30% bed expansion",
         ],
         example: "Backwash flow = 2,000 m³/h, filter area = 50 m² → Backwash Rate = 2,000/50 = 40 m/h",
@@ -216,12 +217,12 @@ const SECTIONS: Section[] = [
         formula: "TDS (mg/L) = (Mass of residue − Mass of dish) × 1,000,000 / Sample Volume (mL)",
         units: "mg/L",
         variables: [
-          "Mass of residue = mass of dish + dried residue (mg)",
-          "Mass of dish = tare weight (mg)",
+          "Mass of residue = mass of dish + dried residue (g)",
+          "Mass of dish = tare weight (g)",
           "Sample Volume = volume filtered (mL)",
           "Multiply by 1,000,000 to convert g/mL to mg/L",
         ],
-        example: "Dish = 50.0000 g, Dish + residue = 50.0250 g, Sample = 100 mL → TDS = (25 mg) × 1,000,000 / 100 = 250 mg/L",
+        example: "Dish = 50.0000 g, Dish + residue = 50.0250 g, Sample = 100 mL → TDS = (0.0250 g) × 1,000,000 / 100 = 250 mg/L",
         examTip: "TDS by evaporation (gravimetric) is the reference method. Conductivity-based TDS meters use a conversion factor (typically 0.5–0.7 × conductivity in μS/cm).",
       },
       {
@@ -231,11 +232,11 @@ const SECTIONS: Section[] = [
         variables: [
           "Ca (mg/L) = calcium concentration",
           "Mg (mg/L) = magnesium concentration",
-          "2.497 = conversion factor for Ca (MW CaCO₃/MW Ca × 0.5 = 100/40.08 × 1 = 2.497)",
+          "2.497 = conversion factor for Ca (MW CaCO₃ / MW Ca = 100.09 / 40.08 = 2.497)",
           "4.118 = conversion factor for Mg (100/24.31 × 1 = 4.118)",
         ],
         example: "Ca = 80 mg/L, Mg = 20 mg/L → Hardness = (2.497 × 80) + (4.118 × 20) = 199.8 + 82.4 = 282 mg/L as CaCO₃",
-        examTip: "Hardness classification: 0–75 mg/L = soft, 75–150 = moderately hard, 150–300 = hard, >300 = very hard. Ontario aesthetic objective: ≤200 mg/L as CaCO₃.",
+        examTip: "Hardness classification: 0–75 mg/L = soft, 75–150 = moderately hard, 150–300 = hard, >300 = very hard. Ontario operational guideline: 80–100 mg/L as CaCO₃.",
       },
       {
         name: "Alkalinity Titration",
@@ -469,7 +470,7 @@ const SECTIONS: Section[] = [
         variables: [
           "Weight Loss = decrease in cylinder weight (kg)",
           "Time = elapsed time (h)",
-          "Maximum withdrawal rate: 1-tonne cylinder = 18 kg/h at 20°C",
+          "Withdrawal rate depends on cylinder size, temperature and supplier limits; confirm the supplier-rated maximum for the installation",
           "Exceeding max rate causes cylinder frosting and reduced output",
         ],
         example: "Cylinder weight decreased from 450 kg to 430 kg over 2 hours → Leak Rate = 20/2 = 10 kg/h",

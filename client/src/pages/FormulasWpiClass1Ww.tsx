@@ -59,9 +59,9 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Pump Power",
-        formula: "P = (Q × ρ × g × TDH) ÷ η",
+        formula: "P = (Q × ρ × g × TDH) ÷ (1000 × η)",
         variables: [
-          { symbol: "P", meaning: "Power (W or kW)" },
+          { symbol: "P", meaning: "Power (kW)" },
           { symbol: "Q", meaning: "Flow rate (m³/s)" },
           { symbol: "ρ", meaning: "Density of water (1000 kg/m³)" },
           { symbol: "g", meaning: "Gravitational acceleration (9.81 m/s²)" },
@@ -132,7 +132,7 @@ const SECTIONS: FormulaSection[] = [
         variables: [
           { symbol: "F/M", meaning: "Food-to-microorganism ratio (kg BOD/kg MLVSS·d)" },
           { symbol: "Q", meaning: "Flow rate (m³/d)" },
-          { symbol: "BOD", meaning: "Influent BOD (mg/L or kg/m³)" },
+          { symbol: "BOD", meaning: "Influent BOD (mg/L)" },
           { symbol: "V", meaning: "Aeration tank volume (m³)" },
           { symbol: "MLVSS", meaning: "Mixed liquor volatile suspended solids (mg/L)" },
         ],
@@ -141,16 +141,18 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Sludge Retention Time (SRT / SludgeAge)",
-        formula: "SRT = (V × MLSS) ÷ (Q_w × SS_w)",
+        formula: "SRT = (V × MLSS) ÷ (Q_w × SS_w + Q_e × SS_e)",
         variables: [
           { symbol: "SRT", meaning: "Sludge retention time (days)" },
           { symbol: "V", meaning: "Aeration tank volume (m³)" },
           { symbol: "MLSS", meaning: "Mixed liquor suspended solids (mg/L)" },
           { symbol: "Q_w", meaning: "Waste activated sludge flow rate (m³/d)" },
           { symbol: "SS_w", meaning: "WAS suspended solids concentration (mg/L)" },
+          { symbol: "Q_e", meaning: "Effluent flow rate (m³/d)" },
+          { symbol: "SS_e", meaning: "Effluent suspended solids (mg/L)" },
         ],
-        example: "V = 2000 m³, MLSS = 3000 mg/L, Q_w = 200 m³/d, SS_w = 8000 mg/L → SRT = 3.75 d",
-        notes: "Nitrification requires SRT > 10 days at 15°C",
+        example: "V = 2000 m³, MLSS = 3000 mg/L, Q_w = 200 m³/d, SS_w = 8000 mg/L (assuming SS_e ≈ 0) → SRT = 3.75 d",
+        notes: "Omit Q_e × SS_e only if effluent TSS is negligible. Nitrification requires SRT > 10 days at 15°C",
       },
       {
         title: "Sludge Volume Index (SVI)",
@@ -165,7 +167,7 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Return Activated Sludge (RAS) Rate",
-        formula: "RAS% = SVI × MLSS ÷ (1000 − SVI × MLSS/1000) × 100",
+        formula: "RAS% = (SVI × MLSS ÷ 1000) ÷ (1000 − SVI × MLSS ÷ 1000) × 100",
         variables: [
           { symbol: "RAS%", meaning: "Return sludge ratio (% of influent flow)" },
           { symbol: "SVI", meaning: "Sludge volume index (mL/g)" },
@@ -175,12 +177,13 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Oxygen Demand (Theoretical)",
-        formula: "O₂ = Q × (BOD_in − BOD_out) × 1.42 × (ΔX/ΔT)",
+        formula: "O₂ = [Q × (BOD_in − BOD_out) ÷ (1000 × f)] − 1.42 × P_x",
         variables: [
           { symbol: "O₂", meaning: "Oxygen required (kg/d)" },
           { symbol: "Q", meaning: "Flow rate (m³/d)" },
-          { symbol: "BOD", meaning: "BOD concentration (mg/L = g/m³)" },
-          { symbol: "1.42", meaning: "O₂ equivalent of cell mass (kg O₂/kg VSS)" },
+          { symbol: "BOD", meaning: "BOD concentration (mg/L)" },
+          { symbol: "f", meaning: "BOD₅ to ultimate BOD factor (~0.68)" },
+          { symbol: "P_x", meaning: "Biomass wasted (kg VSS/d)" },
         ],
         notes: "Simplified: O₂ demand ≈ 1.0–1.5 kg O₂ per kg BOD removed",
       },
@@ -311,10 +314,10 @@ const SECTIONS: FormulaSection[] = [
         title: "Phosphorus Removal — Alum Dose",
         formula: "Alum dose ≈ 9.6 × P_removed",
         variables: [
-          { symbol: "Alum dose", meaning: "Alum required (mg/L as Al₂(SO₄)₃)" },
+          { symbol: "Alum dose", meaning: "Alum required (mg/L as Al₂(SO₄)₃·14H₂O)" },
           { symbol: "P_removed", meaning: "Phosphorus to be removed (mg/L as P)" },
         ],
-        notes: "Molar ratio Al:P ≈ 1.5–2.0 for reliable removal to < 1 mg/L",
+        notes: "9.6 is the 1:1 stoichiometric minimum for hydrated alum. Actual dose (Al:P = 1.5–2.0) requires ~14.4–19.2 × P_removed.",
       },
       {
         title: "Phosphorus Removal — Ferric Chloride Dose",
@@ -339,7 +342,7 @@ const SECTIONS: FormulaSection[] = [
           { symbol: "BOD", meaning: "Biochemical oxygen demand (mg/L)" },
           { symbol: "DO_initial", meaning: "Initial dissolved oxygen (mg/L)" },
           { symbol: "DO_final", meaning: "Final dissolved oxygen after 5 days (mg/L)" },
-          { symbol: "Dilution Factor", meaning: "Sample volume / Total volume" },
+          { symbol: "Dilution Factor", meaning: "Total volume / Sample volume" },
         ],
         example: "DO_i = 8.5, DO_f = 3.5, DF = 10 → BOD = (8.5−3.5) × 10 = 50 mg/L",
       },
@@ -522,7 +525,7 @@ export default function FormulasWpiClass1Ww() {
                   ["DO in aeration tank", "1.5–3.0", "mg/L", ""],
                   ["Digester SRT (mesophilic)", "15–30", "days", ""],
                   ["VS reduction (digestion)", "> 38", "%", "Class B requirement"],
-                  ["Chlorine residual (effluent)", "0.5–1.0", "mg/L", "After 30-min contact"],
+                  ["Chlorine residual (contact tank effluent)", "Site-specific", "mg/L", "Meet validated disinfection contact conditions; final discharge residual follows the applicable permit"],
                 ].map(([param, range, unit, note]) => (
                   <tr key={param} style={{ borderBottom: "1px solid #1E293B" }}>
                     <td style={{ padding: "8px 12px", color: "#CBD5E1" }}>{param}</td>

@@ -88,8 +88,8 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "Conventional AS: F:M 0.2–0.5. Extended aeration: 0.05–0.15. High F:M = dispersed growth, poor settling. Low F:M = over-aeration, pin floc.",
       },
       {
-        name: "Mixed Liquor Suspended Solids (MLSS)",
-        formula: "MLSS = (SRT × BOD_in × Q × Y) ÷ (V × (1 + kd × SRT))",
+        name: "Mixed Liquor Volatile Suspended Solids (MLVSS)",
+        formula: "MLVSS = (SRT × BOD_in × Q × Y) ÷ (V × (1 + kd × SRT))",
         units: "mg/L",
         variables: [
           { sym: "Y", desc: "Yield coefficient (kg VSS/kg BOD), typically 0.4–0.8" },
@@ -181,16 +181,16 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Denitrification — NO₃ Removal",
-        formula: "NO₃ removed = (Q_r × NO₃_r) ÷ (Q_in + Q_r)",
+        formula: "Effluent NO₃ = NO₃_nitrified ÷ (1 + Q_r/Q_in)",
         units: "mg/L",
         variables: [
+          { sym: "NO₃_nitrified", desc: "Total nitrogen nitrified (mg/L)" },
           { sym: "Q_r", desc: "Internal recycle flow rate (m³/d)" },
-          { sym: "NO₃_r", desc: "Nitrate in recycle stream (mg/L)" },
           { sym: "Q_in", desc: "Influent flow rate (m³/d)" },
         ],
         example: {
-          problem: "In a Modified Ludzack-Ettinger (MLE) process: Q_in = 10,000 m³/d, Q_r = 30,000 m³/d (3× recycle), NO₃ in aerobic effluent = 20 mg/L. What is the effluent NO₃?",
-          solution: "Recycle ratio r = Q_r/Q_in = 3\nEffluent NO₃ ≈ NO₃_aerobic ÷ (r + 1) = 20 ÷ (3 + 1) = 5 mg/L",
+          problem: "In a Modified Ludzack-Ettinger (MLE) process: Q_in = 10,000 m³/d, Q_r = 30,000 m³/d (3× recycle), total nitrogen nitrified = 20 mg/L. What is the effluent NO₃?",
+          solution: "Recycle ratio r = Q_r/Q_in = 3\nEffluent NO₃ ≈ NO₃_nitrified ÷ (r + 1) = 20 ÷ (3 + 1) = 5 mg/L",
           answer: "~5 mg/L NO₃-N in effluent",
         },
         tip: "Higher recycle ratio = lower effluent NO₃, but more pumping energy. Typical recycle: 2–4× influent flow. Carbon (BOD) is required for denitrification.",
@@ -200,7 +200,7 @@ const CATEGORIES: FormulaCategory[] = [
         formula: "Alum dose = 9.6 × TP_removed",
         units: "mg alum / mg P removed",
         variables: [
-          { sym: "9.6", desc: "Molar ratio: Al₂(SO₄)₃·18H₂O to P (approximate)" },
+          { sym: "9.6", desc: "Stoichiometric mass ratio: dry alum (Al₂(SO₄)₃·14H₂O) to P" },
           { sym: "TP_removed", desc: "Total phosphorus to be removed (mg/L)" },
         ],
         example: {
@@ -385,7 +385,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Secondary Clarifier Solids Loading Rate",
-        formula: "SLR = (Q + Q_r) × MLSS ÷ A",
+        formula: "SLR = (Q + Q_r) × MLSS ÷ (A × 1000)",
         units: "kg TSS/m²·d",
         variables: [
           { sym: "Q", desc: "Influent flow (m³/d)" },
@@ -416,7 +416,7 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "Effluent limits are set by the facility’s Environmental Compliance Approval or permit. Do not infer BOD or TSS limits from plant class alone.",
       },
       {
-        name: "Effluent Limits Reference (O. Reg. 347)",
+        name: "Effluent Limits Reference (ECA / WSER)",
         formula: "Apply the facility’s approved CBOD, TSS and nutrient limits",
         units: "mg/L",
         variables: [
@@ -429,7 +429,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Yes. The approved BOD limit is 25 mg/L.\n28 mg/L exceeds the approved limit by 3 mg/L.\nOperator must follow the facility’s corrective-action and reporting procedure.",
           answer: "Non-compliant — exceeds the approved BOD limit",
         },
-        tip: "Limits are monthly averages. Single-sample exceedances trigger investigation. Adverse conditions must be reported to the Director within 1 hour.",
+        tip: "Limits vary by ECA/WSER (monthly average, grab, geometric mean). Spills and non-compliant discharges must be reported forthwith (immediately) to the Spills Action Centre.",
       },
     ],
   },
@@ -576,14 +576,14 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Lift Station Wet Well Volume",
-        formula: "V_ww = Q_avg × t_cycle ÷ 4",
+        formula: "V_ww = Q_pump × t_cycle ÷ 4",
         units: "m³",
         variables: [
-          { sym: "Q_avg", desc: "Average inflow rate (m³/min)" },
+          { sym: "Q_pump", desc: "Pump discharge rate (m³/min)" },
           { sym: "t_cycle", desc: "Desired pump cycle time (min)" },
         ],
         example: {
-          problem: "Average inflow = 0.5 m³/min, desired cycle time = 20 min. What is the minimum wet well volume?",
+          problem: "Pump discharge rate = 0.5 m³/min, desired cycle time = 20 min. What is the minimum wet well volume?",
           solution: "V_ww = 0.5 × 20 ÷ 4 = 2.5 m³",
           answer: "2.5 m³ minimum active storage",
         },
@@ -631,7 +631,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Total Suspended Solids (TSS)",
-        formula: "TSS = (W_filter+dry − W_filter) ÷ V_sample × 1000",
+        formula: "TSS = (W_filter+dry − W_filter) ÷ V_sample × 1000000",
         units: "mg/L",
         variables: [
           { sym: "W_filter+dry", desc: "Weight of filter + dried residue (g)" },
@@ -640,7 +640,7 @@ const CATEGORIES: FormulaCategory[] = [
         ],
         example: {
           problem: "Filter weight = 0.1523 g. After filtering 100 mL and drying: 0.1589 g. What is TSS?",
-          solution: "TSS = (0.1589 − 0.1523) ÷ 100 × 1000\n= 0.0066 ÷ 100 × 1000 = 66 mg/L",
+          solution: "TSS = (0.1589 − 0.1523) ÷ 100 × 1000000\n= 0.0066 ÷ 100 × 1000000 = 66 mg/L",
           answer: "66 mg/L TSS",
         },
         tip: "Dry at 103–105°C. VSS = TSS − FSS (fixed suspended solids, ignited at 550°C). VSS/TSS ratio indicates organic fraction of sludge.",
@@ -701,7 +701,7 @@ const CATEGORIES: FormulaCategory[] = [
     formulas: [
       {
         name: "Hydrogen Sulfide (H₂S) — Key Thresholds",
-        formula: "H₂S: TLV-TWA = 1 ppm | STEL = 5 ppm | IDLH = 50 ppm",
+        formula: "H₂S: TLV-TWA = 1 ppm | STEL = 5 ppm | IDLH = 100 ppm",
         units: "ppm (parts per million by volume)",
         variables: [
           { sym: "TLV-TWA", desc: "Threshold Limit Value — Time-Weighted Average (8-hour workday)" },
@@ -710,7 +710,7 @@ const CATEGORIES: FormulaCategory[] = [
         ],
         example: {
           problem: "An operator detects 10 ppm H₂S in a manhole. What action is required?",
-          solution: "10 ppm exceeds the STEL (5 ppm) and approaches dangerous levels.\nImmediate action: do not enter, ventilate, re-test, use SCBA if entry required.\nAt 50 ppm (IDLH): immediately evacuate, no entry without full SCBA.",
+          solution: "10 ppm exceeds the STEL (5 ppm) and approaches dangerous levels.\nImmediate action: do not enter, ventilate, re-test, use SCBA if entry required.\nAt 100 ppm (IDLH): immediately evacuate, no entry without full SCBA.",
           answer: "Do not enter; ventilate and re-test before entry",
         },
         tip: "H₂S is heavier than air (sinks to low points). Olfactory fatigue at ~100 ppm — you lose the ability to smell it. Always use gas detector, never rely on smell.",
@@ -735,16 +735,16 @@ const CATEGORIES: FormulaCategory[] = [
         formula: "Test sequence: O₂ → Flammable gases → Toxic gases (H₂S, CO)",
         units: "N/A — procedural",
         variables: [
-          { sym: "O₂ safe range", desc: "19.5% – 23.5% by volume" },
-          { sym: "LEL threshold", desc: "< 10% of Lower Explosive Limit before entry" },
-          { sym: "H₂S action level", desc: "< 1 ppm (TLV-TWA) for entry without SCBA" },
+          { sym: "O₂ safe range", desc: "19.5% – 23.0% by volume" },
+          { sym: "LEL threshold", desc: "< 10% LEL for cold work (< 5% for hot work)" },
+          { sym: "H₂S action level", desc: "Site-specific entry limits and respiratory protection under the written entry plan" },
         ],
         example: {
           problem: "O₂ reading = 18.0% in a manhole. What does this indicate and what action is required?",
-          solution: "18.0% O₂ is below the safe minimum of 19.5% — oxygen-deficient atmosphere.\nDo not enter. Ventilate with forced-air blower until O₂ ≥ 19.5%.\nRe-test before entry. Entry requires continuous monitoring.",
+          solution: "18.0% O₂ is below the safe minimum of 19.5% — oxygen-deficient atmosphere.\nDo not enter. Ventilate with forced-air blower until O₂ ≥ 19.5%.\nRe-test before entry. Entry also requires the written plan, permit, attendant, rescue arrangements and continuous monitoring.",
           answer: "Oxygen-deficient — do not enter; ventilate and re-test",
         },
-        tip: "O₂ > 23.5% is oxygen-enriched (fire hazard). Always test in the order O₂ → flammable → toxic. Test at top, middle, and bottom of space.",
+        tip: "These readings alone never authorize entry. O₂ > 23.0% is oxygen-enriched (fire hazard). Always test in the order O₂ → flammable → toxic. Test at top, middle, and bottom of space.",
       },
       {
         name: "LOTO — Lockout/Tagout Energy Verification",

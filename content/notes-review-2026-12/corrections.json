@@ -1,0 +1,2102 @@
+[
+  {
+    "bankKey": "class1-wastewater-coll",
+    "module": "Operate Equipment",
+    "old": "H2S IDLH is 100 ppm — know the action levels: 1 ppm (odour threshold), 10 ppm (action level), 50 ppm (evacuate), 100 ppm (IDLH)",
+    "new": "H₂S IDLH is 100 ppm. Ontario O. Reg. 833 exposure limits are TWA 10 ppm and STEL 15 ppm; these are not universal alarm setpoints or permission to enter. Use site-specific alarms, the written confined-space entry plan and required respiratory protection. Never rely on smell.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class1-wastewater-coll",
+    "module": "Maintain Lift Stations",
+    "old": "t = V / (Qin - Qpump)",
+    "new": "t = V / Qin + V / (Qpump - Qin), for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class1-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "Wastewater collection systems in Ontario are regulated under the Ontario Water Resources Act (OWRA) and O. Reg. 129/04 (Sewage Systems).",
+    "new": "Wastewater collection systems and their operators in Ontario are regulated under the Ontario Water Resources Act (OWRA) and O. Reg. 129/04 (Licensing of Sewage Works Operators).",
+    "reason": "O. Reg. 129/04 governs the Licensing of Sewage Works Operators, not 'Sewage Systems' which falls under the Building Code."
+  },
+  {
+    "bankKey": "class1-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "Records must be retained for a minimum of 10 years.",
+    "new": "Facility logs must remain accessible for at least 2 years under O. Reg. 129/04, section 19(6). Other records and any longer retention follow the applicable ECA and record-specific requirements.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class1-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "SSO reports must be submitted within 24 hours of the event.",
+    "new": "SSOs must be reported immediately (forthwith) to the MECP Spills Action Centre and the local Medical Officer of Health, with a written follow-up report submitted as required by the ECA.",
+    "reason": "Ontario legislation requires spills and SSOs to be reported immediately (forthwith) verbally to the Spills Action Centre, followed by a written report."
+  },
+  {
+    "bankKey": "class1-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "SSOs must be reported to MECP within 24 hours — know the reporting requirements under the ECA",
+    "new": "SSOs must be reported immediately (forthwith) to the MECP Spills Action Centre and Medical Officer of Health — know the immediate notification and written follow-up requirements under the ECA",
+    "reason": "The exam tip incorrectly asserts a 24-hour reporting window which conflicts with the requirement to report an SSO immediately."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Secondary Treatment",
+    "old": "SRT (days) = Total biomass in system (kg) ÷ WAS rate (kg/day)",
+    "new": "SRT (days) = Total biomass in system (kg) ÷ [WAS rate (kg/day) + Effluent TSS rate (kg/day)]",
+    "reason": "Exams standardly include effluent suspended solids in SRT/MCRT calculations to account for total biomass leaving the system."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Solids Handling & Biosolids",
+    "old": "Class A biosolids have low pathogen levels and can be applied to any land use, including home gardens. Class B biosolids have higher pathogen levels and are restricted to agricultural land with setback requirements. Classification is based on pathogen reduction (fecal coliform limits) and vector attraction reduction (volatile solids reduction or pH adjustment).",
+    "new": "Under Ontario's O. Reg. 267/03, sewage biosolids are regulated as Category 3 Non-Agricultural Source Material (NASM) for agricultural land application under a NASM plan. They are classified by pathogen limits (CP1 or CP2) and regulated metal limits (CM1 or CM2), which govern setbacks and application restrictions.",
+    "reason": "Class A and Class B are US EPA designations; Ontario strictly uses CP1/CP2 and CM1/CM2 classifications under O. Reg. 267/03."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Solids Handling & Biosolids",
+    "old": "Class A biosolids have fewer restrictions than Class B",
+    "new": "Under O. Reg. 267/03, CP1 biosolids meet stricter pathogen standards and have fewer agricultural application restrictions than CP2 biosolids",
+    "reason": "Exam tips referencing Ontario regulations must use the correct CP1/CP2 terminology instead of US EPA classifications."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Regulations, Safety & Operations",
+    "old": "Class 1 operators can operate Class 1 and OIT-level facilities.",
+    "new": "Class 1 operators can serve as the Overall Responsible Operator (ORO) for Class 1 facilities and can work as operators in Class 2–4 facilities under an appropriately licensed ORO.",
+    "reason": "OIT is an operator licence class, not a facility classification, and the explanation of Class 1 capabilities needs correction."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Regulations, Safety & Operations",
+    "old": "The Overall Responsible Operator (ORO) is legally responsible for the plant's compliance.",
+    "new": "The Overall Responsible Operator (ORO) is responsible for the overall operation of the facility, while the owner remains legally responsible for overall ECA compliance.",
+    "reason": "Legal responsibility for overall ECA compliance rests with the facility owner/operating authority, not the ORO."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Regulations, Safety & Operations",
+    "old": "The ORO is legally responsible for the plant's compliance with its ECA",
+    "new": "The owner is legally responsible for overall ECA compliance; the ORO is responsible for overall operation of the facility",
+    "reason": "Exams specifically test the distinction between the owner's legal responsibility and the ORO's operational responsibility."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Wastewater Collection",
+    "old": "Under O. Reg. 170/03 and the Environmental Protection Act, SSOs must be reported to the MECP Spills Action Centre immediately.",
+    "new": "Under the Environmental Protection Act and the Ontario Water Resources Act, SSOs must be reported to the MECP Spills Action Centre immediately.",
+    "reason": "O. Reg. 170/03 pertains strictly to drinking water systems, not wastewater collection or SSOs."
+  },
+  {
+    "bankKey": "class1-wastewater",
+    "module": "Wastewater Collection",
+    "old": "OSHA and Ontario's O. Reg. 632/05 require atmospheric testing before confined space entry.",
+    "new": "Ontario's Occupational Health and Safety Act (OHSA) and O. Reg. 632/05 require atmospheric testing before confined space entry.",
+    "reason": "OSHA is the US occupational safety agency; Ontario operators are governed by the provincial OHSA."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "General",
+    "old": "The operator-in-charge (OIC) is responsible for the day-to-day operation of the system and must hold a certificate equal to or higher than the system classification.",
+    "new": "The Overall Responsible Operator (ORO) must hold a certificate equal to or higher than the subsystem classification, while the operator-in-charge (OIC) directs day-to-day operations and must hold at least a Class 1 certificate. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "General",
+    "old": "The OIC must hold a certificate equal to or higher than the system classification",
+    "new": "The ORO must hold a certificate equal to or higher than the subsystem classification; an OIC must hold at least a Class 1 certificate",
+    "reason": "The exam tip reinforces the same ORO/OIC confusion regarding certification requirements."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Processes",
+    "old": "Ontario's O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L at all points in the distribution system.",
+    "new": "Ontario's O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L, or a minimum combined chlorine residual of 0.25 mg/L for chloraminated systems, at all points in the distribution system.",
+    "reason": "O. Reg. 170/03 requires different minimum residuals depending on whether free chlorine or chloramination is used, making the blanket statement misleading."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Processes",
+    "old": "Ontario's O. Reg. 170/03 requires a cross-connection control program.",
+    "new": "In Ontario, cross-connection control and backflow prevention are governed by the Ontario Building Code and municipal by-laws.",
+    "reason": "O. Reg. 170/03 does not mandate a cross-connection control program; this is a function of the Ontario Building Code and municipal by-laws."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Processes",
+    "old": "Disinfection is performed using the slug method (continuous feed) or the tablet method.",
+    "new": "Disinfection is performed using the continuous-feed method, the slug method, or the tablet method.",
+    "reason": "The slug method and continuous-feed method are entirely distinct disinfection procedures under AWWA C651."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Processes",
+    "old": "Adverse results (E. coli, total coliform, or HPC above limits) require immediate notification to the local Medical Officer of Health and the Ministry of the Environment.",
+    "new": "Adverse results (such as E. coli, total coliforms, or chemical MAC exceedances) require immediate notification to the local Medical Officer of Health and the Ministry of the Environment, Conservation and Parks (MECP).",
+    "reason": "HPC does not have a regulatory limit (MAC) under O. Reg. 169/03 and its exceedance alone is not reportable as an adverse result in the same way as E. coli or total coliform."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Administration",
+    "old": "Records must be retained for a minimum of 10 years.",
+    "new": "Records must be retained for 2, 6, or 15 years depending on the record type under O. Reg. 170/03.",
+    "reason": "Ontario regulations specify 2, 6, and 15-year retention periods for various records, and 5 years for logbooks, making a blanket 10-year rule incorrect."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Administration",
+    "old": "Records must be kept for a minimum of 10 years under O. Reg. 170/03",
+    "new": "Records must be kept for 2, 6, or 15 years depending on the record type under O. Reg. 170/03",
+    "reason": "The exam tip reinforces the incorrect 10-year record retention timeframe."
+  },
+  {
+    "bankKey": "class1-water-dist",
+    "module": "Administration",
+    "old": "Operators must follow the MECP's guidance on issuing and lifting BWAs.",
+    "new": "Operators must follow the local Medical Officer of Health's directions on issuing and lifting BWAs.",
+    "reason": "In Ontario, Boil Water Advisories (BWAs) are under the authority of the local Medical Officer of Health, not the MECP."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Sources & Quality",
+    "old": "The 4-3-2-1 rule: 4 log Giardia, 3 log Cryptosporidium, 2 log virus inactivation required",
+    "new": "Surface water / GUDI treatment requirements: at least 4-log virus, 3-log Giardia, and 2-log Cryptosporidium removal/inactivation",
+    "reason": "The original text states incorrect log removal assignments and neglects that removal/inactivation can be combined."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Disinfection",
+    "old": "O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L at the point of entry to the distribution system and throughout the system.",
+    "new": "O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L at all locations in the distribution system (secondary disinfection), while the point-of-entry residual must be sufficient to meet primary disinfection CT requirements.",
+    "reason": "O. Reg. 170/03 mandates 0.05 mg/L free chlorine only for the distribution system; point-of-entry relies on CT calculation requirements, not a flat 0.05 mg/L."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Disinfection",
+    "old": "Minimum free chlorine residual at point of entry: 0.05 mg/L (O. Reg. 170/03)",
+    "new": "Minimum free chlorine residual in the distribution system: 0.05 mg/L (O. Reg. 170/03); point-of-entry residual must achieve required CT",
+    "reason": "This duplicates the error in finding 2 within the exam tips section."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Iron & Manganese Removal",
+    "old": "Ontario Drinking Water Quality Standards (O. Reg. 169/03) set aesthetic objectives (not MACs) for iron and manganese: Iron AO = 0.3 mg/L; Manganese AO = 0.05 mg/L. Exceedances cause customer complaints but are not health-based limits. However, manganese has a health-based MAC of 0.12 mg/L for infants.",
+    "new": "MECP's Technical Support Document for Ontario Drinking Water Standards, Objectives and Guidelines (not O. Reg. 169/03) sets aesthetic objectives for iron (0.3 mg/L) and manganese (0.05 mg/L). Ontario O. Reg. 169/03 does not currently establish a MAC for manganese, though Health Canada has set a national guideline MAC of 0.12 mg/L (with an AO of 0.02 mg/L).",
+    "reason": "Aesthetic Objectives (AOs) are defined in an MECP Technical Support Document, not O. Reg. 169/03, and Ontario does not have a 0.12 mg/L health-based MAC for manganese."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Iron & Manganese Removal",
+    "old": "0.12 mg/L (infants)",
+    "new": "None in O. Reg. 169/03 (Health Canada MAC: 0.12 mg/L)",
+    "reason": "Ontario's O. Reg. 169/03 lacks a health MAC for manganese; the 0.12 mg/L value is a Health Canada guideline."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Iron & Manganese Removal",
+    "old": "Iron AO = 0.3 mg/L; Manganese AO = 0.05 mg/L (O. Reg. 169/03)",
+    "new": "Iron AO = 0.3 mg/L; Manganese AO = 0.05 mg/L (MECP Technical Support Document)",
+    "reason": "This is another instance of misattributing Aesthetic Objectives to O. Reg. 169/03."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "O. Reg. 169/03 — Ontario Drinking Water Quality Standards (MACs, AOs, operational technology objectives).",
+    "new": "O. Reg. 169/03 — Ontario Drinking Water Quality Standards (legally enforceable MACs; AOs and OGs are in the MECP Technical Support Document).",
+    "reason": "O. Reg. 169/03 establishes legally enforceable standards (MACs) only, not AOs or operational guidelines."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "The Drinking Water Quality Management Standard (DWQMS) — requires a Quality Management System for licensed operators.",
+    "new": "The Drinking Water Quality Management Standard (DWQMS) — requires an accredited Quality Management System for operating authorities of municipal residential drinking water systems.",
+    "reason": "The DWQMS applies to operating authorities and their QMS implementation, not to individual licensed operators."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "Drinking water quality standards (MACs, AOs)",
+    "new": "Drinking water quality standards (legally enforceable MACs)",
+    "reason": "This table row inaccurately attributes Aesthetic Objectives to O. Reg. 169/03."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "E. coli or total coliform in treated water = immediate notification. Exceedance of a chemical MAC = notification within 24 hours.",
+    "new": "All AWQIs (microbiological, chemical MAC exceedances, and operational adverse observations) require immediate verbal notification to the MOH, MECP, and system owner, followed by written notice within 24 hours.",
+    "reason": "Under O. Reg. 170/03, all Adverse Water Quality Incidents (AWQIs), including chemical exceedances, require immediate verbal reporting."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "AWQI reporting timelines: microbiological = immediate; chemical MAC = within 24 hours",
+    "new": "AWQI reporting timelines: immediate verbal notification for all AWQIs (microbiological and chemical MAC), followed by written notice within 24 hours",
+    "reason": "Consistent with finding 10, chemical MAC exceedances require immediate verbal notification, not just within 24 hours."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "Licence class (1–4) must match or exceed the system's classification. Operators must complete continuing education (30 hours per 3-year cycle) to maintain their licence.",
+    "new": "The Overall Responsible Operator (ORO) must hold a certificate matching or exceeding the subsystem's classification (other operators may hold lower classes). Operators must complete class-specific Director-approved continuing education and on-the-job practical training every 3-year renewal cycle per O. Reg. 128/04.",
+    "reason": "Only the ORO's license needs to meet or exceed system classification, and continuing education hours vary by license class."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Quality & Regulations",
+    "old": "Operator licence class must match or exceed the system classification",
+    "new": "The Overall Responsible Operator (ORO) certificate class must match or exceed the system classification under the ordinary O. Reg. 128/04 rule; only the regulation’s specified exceptions permit a different assignment",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Distribution",
+    "old": "Under O. Reg. 170/03, adverse results in the distribution system (e.g., E. coli detected) must be reported to the local Medical Officer of Health and MECP within 1 hour of receiving the result.",
+    "new": "Under O. Reg. 170/03, adverse results in the distribution system (e.g., E. coli detected) must be reported verbally immediately to the local Medical Officer of Health, MECP, and system owner, followed by written notice within 24 hours.",
+    "reason": "O. Reg. 170/03 requires adverse results to be reported immediately, not within an hour."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Distribution",
+    "old": "Within 1 hour to MOH and MECP",
+    "new": "Immediate verbal report to MOH, MECP, and owner; written notice within 24 hours",
+    "reason": "The 'within 1 hour' rule for AWQI reporting does not exist; reporting must be immediate."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Distribution",
+    "old": "Adverse results must be reported within 1 hour - not 24 hours",
+    "new": "Adverse results require immediate verbal reporting to MOH, MECP, and owner, plus written notice within 24 hours",
+    "reason": "Adverse result reporting must be verbal and immediate, not given an hour leeway."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Distribution",
+    "old": "1.5 m below frost line",
+    "new": "Below frost line (typically ≥1.5 m total cover from ground surface)",
+    "reason": "Watermains must be buried below the frost line (typically ≥1.5 m below ground surface in total), not 1.5 m deeper than the frost line itself."
+  },
+  {
+    "bankKey": "class1-water",
+    "module": "Water Distribution",
+    "old": "50 mg/L Cl2 for 24 hours (AWWA C651)",
+    "new": "≥25 mg/L initial Cl2 with ≥10 mg/L after 24 h (continuous-feed, AWWA C651)",
+    "reason": "AWWA C651 requires 25 mg/L initial chlorine with at least 10 mg/L remaining after 24 hours, not a continuous 50 mg/L for 24 hours."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Operate Equipment",
+    "old": "Operators must understand the hydraulic implications of running different pump combinations and how each combination affects the system curve and operating point.",
+    "new": "Operators must understand the hydraulic implications of running different pump combinations and how each combination changes the combined pump curve and shifts the operating point along the system curve.",
+    "reason": "Running different pump combinations alters the combined pump curve, not the system curve (which is determined by static head and friction)."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Maintain and Restore Collection System",
+    "old": "Pipe lining eliminates root intrusion permanently.",
+    "new": "Pipe lining eliminates root intrusion through the host pipe, though lateral connections and manhole terminations must also be sealed to prevent re-entry.",
+    "reason": "Pipe lining alone does not permanently eliminate root intrusion, as roots can still enter at unlined lateral connections and manholes."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Maintain Lift Stations",
+    "old": "Automatic transfer switches (ATS) must transfer power to the generator within 10 seconds of a power failure. Generators must be tested monthly under load and serviced annually. Fuel storage must provide a minimum of 72 hours of operation at full load.",
+    "new": "An ATS transfers load after power failure and generator stabilization. Generator testing, maintenance and fuel autonomy follow the applicable standard, approved design, manufacturer instructions and site-criticality plan; do not assume one schedule applies to every installation.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Maintain Lift Stations",
+    "old": "ATS must transfer power within 10 seconds of power failure — know the testing requirements",
+    "new": "ATS transfers power after generator start and stabilization; follow the applicable generator testing and maintenance schedule",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Monitor, Evaluate and Adjust Collection System",
+    "old": "Long-term control plans (LTCPs) for CSOs must demonstrate compliance with provincial water quality objectives.",
+    "new": "Under MECP Procedure F-5-5, Pollution Prevention and Control Plans (PPCPs) for CSOs must demonstrate compliance with Provincial Water Quality Objectives.",
+    "reason": "LTCP is a US EPA term; Ontario regulations utilize Pollution Prevention and Control Plans (PPCPs) under Procedure F-5-5."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Monitor, Evaluate and Adjust Collection System",
+    "old": "LTCPs for CSOs must demonstrate compliance with provincial water quality objectives",
+    "new": "Pollution Prevention and Control Plans (PPCPs) under MECP Procedure F-5-5 govern CSO control and compliance with PWQOs",
+    "reason": "The tip incorrectly uses the US term (LTCP) instead of the correct Ontario regulatory term (PPCP)."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "Class 2 operators are responsible for supervising Class 1 operators and ensuring that all staff are properly trained and certified. Training records must be maintained and updated. Operators must be familiar with the requirements of O. Reg. 129/04 regarding operator certification.",
+    "new": "Class 2 operators may supervise Class 1 operators, while the owner or operating authority is legally responsible for ensuring all staff are properly trained and licensed. Training records must be maintained and updated. Operators must be familiar with the requirements of O. Reg. 129/04 regarding operator licensing.",
+    "reason": "O. Reg. 129/04 governs licensing (not certification), and ensuring all staff are properly licensed is the legal responsibility of the owner/operating authority."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "O. Reg. 129/04 governs operator certification for collection systems — know the classification requirements",
+    "new": "O. Reg. 129/04 governs operator licensing for wastewater systems — know the classification requirements",
+    "reason": "O. Reg. 129/04 is the licensing regulation for wastewater systems (both collection and treatment), whereas certification applies to drinking water systems in Ontario."
+  },
+  {
+    "bankKey": "class2-wastewater",
+    "module": "Treatment Process",
+    "old": "Pin floc: very small, light floc that won't settle — increase SRT.",
+    "new": "Pin floc: very small, light floc caused by old sludge — decrease SRT (increase WAS rate).",
+    "reason": "Pin floc is a symptom of old, over-oxidized sludge (high SRT), so the correct operational response is to decrease the SRT by increasing the wasting rate."
+  },
+  {
+    "bankKey": "class2-wastewater",
+    "module": "Safety & Administration",
+    "old": "O. Reg. 129/04 and ECA conditions require operators to maintain records of all sampling results, operational data, maintenance activities, and adverse events. Records must be retained for at least 5 years.",
+    "new": "O. Reg. 129/04 requires facility logs to remain accessible for at least 2 years. Monitoring and other operational records follow their applicable ECA and record-specific retention requirements, which may be longer.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-water-dist",
+    "module": "General",
+    "old": "Class 2 operators must understand the chemical and microbiological parameters regulated under O. Reg. 169/03. Key parameters include turbidity (MAC 1 NTU, target 0.1 NTU), pH (6.5-8.5), total dissolved solids (TDS), hardness, and disinfection byproducts (THMs MAC 100 ug/L, HAAs MAC 80 ug/L).",
+    "new": "Class 2 operators must understand the health-based standards (MACs) regulated under O. Reg. 169/03 as well as the objectives and guidelines in the ODWSOG. Key parameters include disinfection byproducts under O. Reg. 169/03 (THMs MAC 100 ug/L, HAAs MAC 80 ug/L), turbidity (AO 5 NTU; with O. Reg. 170/03 limits like <= 0.3 NTU for chemical filtration), pH (OG 6.5-8.5), total dissolved solids (AO 500 mg/L), and hardness (OG 80-100 mg/L).",
+    "reason": "Turbidity, pH, TDS, and hardness are not assigned MACs under O. Reg. 169/03; they fall under ODWSOG guidelines and O. Reg. 170/03 operational limits."
+  },
+  {
+    "bankKey": "class2-water-dist",
+    "module": "Support Systems",
+    "old": "The Ontario Fire Code specifies minimum fire flow rates and durations based on building occupancy and construction.",
+    "new": "The Fire Underwriters Survey (FUS) guide 'Water Supply for Public Fire Protection' specifies municipal minimum fire flow rates and durations based on building construction, occupancy, and exposure.",
+    "reason": "Municipal distribution fire flow requirements in Ontario are based on the Fire Underwriters Survey, not the Ontario Fire Code."
+  },
+  {
+    "bankKey": "class2-water-dist",
+    "module": "Processes",
+    "old": "Nitrification occurs when ammonia-oxidizing bacteria (AOB) convert ammonia to nitrite and then nitrate in chloraminated systems.",
+    "new": "Nitrification occurs in chloraminated systems as a two-step process in which ammonia-oxidizing bacteria (AOB) convert ammonia to nitrite, and nitrite-oxidizing bacteria (NOB) then convert nitrite to nitrate.",
+    "reason": "Nitrification is a two-step process requiring both ammonia-oxidizing bacteria (AOB) and nitrite-oxidizing bacteria (NOB)."
+  },
+  {
+    "bankKey": "class2-water-dist",
+    "module": "Processes",
+    "old": "Control strategies include maintaining a chloramine residual above 0.5 mg/L, flushing problem areas, and periodic breakpoint chlorination.",
+    "new": "Control strategies include maintaining a higher chloramine residual (typically 1.5 to 2.0 mg/L), minimizing free ammonia, flushing problem areas, and periodic breakpoint chlorination.",
+    "reason": "A 0.5 mg/L residual is generally insufficient to control nitrification and may confuse learners regarding operational best practices."
+  },
+  {
+    "bankKey": "class2-water-dist",
+    "module": "Administration",
+    "old": "The Operational Plan must be reviewed and updated annually and audited by a third-party accredited auditor every three years.",
+    "new": "Review, update and audit the Operational Plan at the intervals required by the current DWQMS, the accredited certification body and the operating authority’s documented audit program.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-water-dist",
+    "module": "Administration",
+    "old": "The DWQMS Operational Plan must be audited by a third-party accredited auditor every three years",
+    "new": "The DWQMS Operational Plan undergoes third-party accredited audits annually on a three-year cycle",
+    "reason": "External DWQMS audits are conducted annually (surveillance audits in years between full re-accreditation)."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Treatment Process",
+    "old": "Effluent turbidity must be ≤0.3 NTU (95th percentile) under O. Reg. 170/03.",
+    "new": "For conventional/direct chemically assisted filtration in Ontario, the treatment-credit criterion is ≤0.3 NTU in at least 95% of measurements each month. Follow the applicable disinfection procedure, approval and filter-specific conditions; reportable high-turbidity results are addressed separately in O. Reg. 170/03 Schedule 16.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Disinfection",
+    "old": "Ontario requires 4-log Giardia, 3-log Cryptosporidium, and 2-log virus inactivation.",
+    "new": "Ontario requires at least 2-log Cryptosporidium, 3-log Giardia, and 4-log virus removal or inactivation for surface water.",
+    "reason": "Ontario requires 2-log Crypto, 3-log Giardia, and 4-log virus removal/inactivation for surface water, which were incorrectly jumbled in the text."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Laboratory Analysis",
+    "old": "All measurements must be recorded and retained for at least 5 years.",
+    "new": "Under O. Reg. 170/03, operational and microbiological records must be kept for 2 years, while chemical and radiological records require 6 or 15 years.",
+    "reason": "O. Reg. 170/03 record retention times vary by parameter (2, 6, or 15 years); the 5-year rule applies to operator logbooks under O. Reg. 128/04."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Laboratory Analysis",
+    "old": "Accredited labs must be used for regulatory samples — in-house results are not acceptable for compliance",
+    "new": "Accredited labs must be used for regulated microbiological and chemical samples — operational compliance parameters can be tested in-house by certified operators",
+    "reason": "While chemical/microbiological samples require accredited labs, operational parameters like chlorine and turbidity can be legally tested in-house by certified operators."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Laboratory Analysis",
+    "old": "Chemical AWQIs (MAC exceedance) require notification within 24 hours.",
+    "new": "Reportable adverse chemical results under O. Reg. 170/03 Schedule 16 require immediate oral notification and written notice within 24 hours. Apply the parameter-specific criteria and exceptions; not every individual MAC exceedance has the same reporting rule.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Laboratory Analysis",
+    "old": "≥0.05 mg/L (POE)",
+    "new": "≥0.05 mg/L (distribution)",
+    "reason": "0.05 mg/L is the minimum free chlorine residual required throughout the distribution system, whereas POE must meet primary CT values."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Hydraulics",
+    "old": "Ontario requires a minimum residual pressure of 140 kPa (20 psi) at all service connections under normal operating conditions. Fire flow requirements may demand 275 kPa (40 psi) or higher.",
+    "new": "Ontario MECP design guidance recommends normal pressures of 350–480 kPa, not below 275 kPa; at least 140 kPa during maximum-day demand plus fire flow; and a maximum of 700 kPa. These are design guidelines, not a blanket operational requirement in O. Reg. 170/03.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Water Quality",
+    "old": "O. Reg. 169/03 sets maximum acceptable concentrations (MACs) for health-based parameters and aesthetic objectives (AOs) for taste, odour, and appearance.",
+    "new": "O. Reg. 169/03 sets maximum acceptable concentrations (MACs) for health-based parameters, while aesthetic objectives (AOs) are found in the ODWSOG.",
+    "reason": "O. Reg. 169/03 only legislates health-based MACs; Aesthetic Objectives (AOs) are found in the ODWSOG Technical Support Document."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Water Quality",
+    "old": "Key AOs: turbidity <1 NTU (treated), colour <15 TCU, iron <0.3 mg/L, manganese <0.05 mg/L.",
+    "new": "Key AOs: turbidity ≤5 NTU (distribution), colour ≤5 TCU, iron ≤0.3 mg/L, manganese ≤0.05 mg/L.",
+    "reason": "In Ontario, the Aesthetic Objective for colour is 5 TCU and for turbidity at the point of consumption is 5 NTU."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Security, Safety & Administrative",
+    "old": "O. Reg. 170/03 requires operators to maintain records of all sampling results, operational data, maintenance activities, and adverse events for at least 5 years.",
+    "new": "O. Reg. 170/03 requires operators to maintain records for 2 to 15 years depending on the parameter, while O. Reg. 128/04 requires operational logbooks be kept for 5 years.",
+    "reason": "O. Reg. 170/03 requires record retentions of 2, 6, or 15 years; 5 years applies to operational logbooks under O. Reg. 128/04."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Security, Safety & Administrative",
+    "old": "The Drinking Water Quality Management Standard (DWQMS) requires a quality management system for large municipal systems.",
+    "new": "The Drinking Water Quality Management Standard (DWQMS) requires a quality management system for all municipal residential systems.",
+    "reason": "The DWQMS is mandatory for all municipal residential drinking water systems, not just large ones."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Water Distribution",
+    "old": "First draw samples (after 6-hour stagnation) represent worst-case lead exposure.",
+    "new": "Plumbing samples (collected after a 5-minute flush and 30 to 35-minute stagnation) represent lead exposure.",
+    "reason": "Ontario community lead sampling protocol (O. Reg. 170/03) uses a 30 to 35-minute stagnation period, not the EPA's 6-hour stagnation."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Water Distribution",
+    "old": "Bacteriological sampling frequency depends on population served (e.g., 5,000 people = 4 samples/month).",
+    "new": "Bacteriological sampling frequency depends on population served (e.g., 5,000 people = 13 samples/month).",
+    "reason": "Under O. Reg. 170/03 Sched 10-2, a system serving 5,000 requires 8 base samples plus 1 per 1,000 population, equaling 13 samples/month."
+  },
+  {
+    "bankKey": "class2-water",
+    "module": "Water Distribution",
+    "old": "Adverse results (E. coli or total coliforms detected) must be reported to MOH and MECP within 1 hour.",
+    "new": "Adverse results (E. coli or total coliforms detected) must be reported immediately to the MOH and MECP.",
+    "reason": "O. Reg. 170/03 requires adverse indicators like E. coli to be reported immediately by phone, not within 1 hour."
+  },
+  {
+    "bankKey": "class3-wastewater-coll",
+    "module": "Maintain and Restore Collection System",
+    "old": "The Ontario Municipal Infrastructure Strategy requires municipalities to develop asset management plans that address all infrastructure categories.",
+    "new": "Ontario Regulation 588/17 requires municipalities to develop and update asset management plans covering all municipal infrastructure categories.",
+    "reason": "Ontario Regulation 588/17 superseded the Ontario Municipal Infrastructure Strategy as the binding legal requirement for municipal asset management plans."
+  },
+  {
+    "bankKey": "class3-wastewater-coll",
+    "module": "Monitor, Evaluate and Adjust Collection System",
+    "old": "LTCPs are required for municipalities with combined sewer systems to demonstrate compliance with provincial water quality objectives.",
+    "new": "Under MECP Procedure F-5-5, municipalities with combined sewer systems are required to develop Pollution Prevention and Control Plans (PPCPs) to demonstrate compliance with provincial water quality objectives.",
+    "reason": "In Ontario, CSO controls are governed by MECP Procedure F-5-5 through Pollution Prevention and Control Plans (PPCPs)."
+  },
+  {
+    "bankKey": "class3-wastewater-coll",
+    "module": "Monitor, Evaluate and Adjust Collection System",
+    "old": "SSO Rate = Number of SSOs / 100 km of sewer / year",
+    "new": "SSO Rate = (Number of SSOs / Total Sewer Length in km) x 100 / Number of Years",
+    "reason": "The text should provide the actual mathematical formula used to calculate the rate, rather than just stating the output units."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Treatment Process Monitoring",
+    "old": "maintain effluent quality within regulatory limits under O. Reg. 419/04 and the facility's Environmental Compliance Approval (ECA).",
+    "new": "maintain effluent quality within regulatory limits under the Ontario Water Resources Act (OWRA), federal Wastewater Systems Effluent Regulations (WSER), and the facility's Environmental Compliance Approval (ECA).",
+    "reason": "O. Reg. 419/04 governs air pollution in Ontario; wastewater effluent is regulated under the OWRA, WSER, and the facility's ECA."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Treatment Process Monitoring",
+    "old": "Pin floc (SVI < 50): very short SRT, poor settling — increase SRT.",
+    "new": "Pin floc (SVI < 50-70 mL/g): excessively long SRT (old sludge), poor settling / turbid supernatant — decrease SRT (increase WAS). Young sludge (very short SRT) causes dispersed growth or straggler floc — increase SRT.",
+    "reason": "Pin floc is an indicator of an excessively long SRT (old sludge), not a very short SRT, and requires an increase in wasting (decreasing SRT) to correct."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Treatment Process Monitoring",
+    "old": "Rising sludge = denitrification in clarifier — reduce blanket depth, increase WAS.",
+    "new": "Rising sludge = denitrification in clarifier — increase RAS rate to reduce sludge blanket depth and detention time in the clarifier (and reduce SRT/increase WAS only if unwanted nitrification is occurring).",
+    "reason": "Increasing the RAS rate is the primary, immediate physical action needed to lower the sludge blanket and prevent denitrification in a secondary clarifier."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Equipment Operation",
+    "old": "Wet well design: adequate volume to prevent short cycling (minimum 5-30 min HRT).",
+    "new": "Wet well design: adequate active volume to prevent short cycling (minimum 5-10 min pump cycle time), while keeping detention time short (typically < 30 min HRT at average flow) to prevent septicity.",
+    "reason": "A minimum 30-minute hydraulic retention time in a wet well promotes septicity and H2S production; a short pump cycle time is required, not a long HRT."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Equipment Operation",
+    "old": "NPSHa = (Atmospheric pressure minus Vapour pressure minus Suction lift minus Friction losses) in metres",
+    "new": "NPSHa (m) = Atmospheric pressure head - Vapour pressure head + Static suction head (or - Static suction lift) - Friction losses",
+    "reason": "The stated formula only works for suction lift; flooded suction installations add the static suction head rather than subtracting it."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Equipment Evaluation & Maintenance",
+    "old": "temperature monitoring (bearings less than 70 degrees C above ambient)",
+    "new": "temperature monitoring (bearing temperature rise typically < 30-40 degrees C above ambient, or max total temperature ~70-82 degrees C per manufacturer spec)",
+    "reason": "A 70 degrees C temperature rise above ambient is excessively high and would likely result in catastrophic bearing failure; absolute temperature is typically 70-80 degrees C."
+  },
+  {
+    "bankKey": "class3-wastewater",
+    "module": "Security, Safety & Admin",
+    "old": "O. Reg. 129/04 (Wastewater Systems Effluent)",
+    "new": "O. Reg. 129/04 (Licensing of Sewage Works Operators)",
+    "reason": "In Ontario, O. Reg. 129/04 regulates the Licensing of Sewage Works Operators, while Wastewater Systems Effluent Regulations are a separate federal requirement."
+  },
+  {
+    "bankKey": "class3-water-dist",
+    "module": "General",
+    "old": "The Insurance Underwriters Survey (IUS) method calculates required fire flow based on building construction and occupancy.",
+    "new": "The Fire Underwriters Survey (FUS) method calculates required fire flow based on building construction and occupancy.",
+    "reason": "In Canada, fire flow calculations are governed by the Fire Underwriters Survey (FUS), not the Insurance Underwriters Survey."
+  },
+  {
+    "bankKey": "class3-water-dist",
+    "module": "General",
+    "old": "Lead service line replacement programs are required under the Lead and Copper Rule.",
+    "new": "Lead monitoring, corrosion control plans, and lead service line replacement requirements in Ontario are governed by O. Reg. 170/03 (Schedule 15.1) and MECP directives.",
+    "reason": "The Lead and Copper Rule is a US regulation; Ontario uses O. Reg. 170/03 (Schedule 15.1) for lead monitoring and replacement provisions."
+  },
+  {
+    "bankKey": "class3-water-dist",
+    "module": "General",
+    "old": "Lead service line replacement is a regulatory requirement — know the notification and replacement procedures",
+    "new": "Lead exceedances under O. Reg. 170/03 (Schedule 15.1) trigger specific notification, corrective action, and potential corrosion control or lead service line replacement requirements — know the Ontario procedures",
+    "reason": "Blanket lead service line replacements are part of US regulations, whereas Ontario focuses on progressive corrective actions under O. Reg. 170/03."
+  },
+  {
+    "bankKey": "class3-water-dist",
+    "module": "Processes",
+    "old": "The CT concept (concentration x time) is used to verify disinfection efficacy against Giardia and Cryptosporidium.",
+    "new": "The CT concept (concentration x time) is used to verify disinfection efficacy against Giardia and viruses using chlorine, whereas Cryptosporidium requires UV or CT with stronger primary disinfectants such as ozone or chlorine dioxide (not free chlorine or chloramines).",
+    "reason": "Free chlorine is ineffective at inactivating Cryptosporidium, so implying it is verified via standard chlorine CT is misleading for distribution operators."
+  },
+  {
+    "bankKey": "class3-water-dist",
+    "module": "Administration",
+    "old": "Tabletop exercises and full-scale drills must be conducted at least annually.",
+    "new": "Emergency response plans must be tested periodically (typically at least annually) through tabletop exercises, simulations, or full-scale drills.",
+    "reason": "DWQMS Element 18 requires periodic testing of the emergency response plan but does not require both a tabletop exercise and a full-scale drill every single year."
+  },
+  {
+    "bankKey": "class3-water-dist",
+    "module": "Administration",
+    "old": "Emergency Response Plans must be tested through tabletop exercises and full-scale drills at least annually",
+    "new": "Emergency Response Plans must be tested periodically (typically annually via a tabletop exercise or drill) to verify readiness and meet DWQMS requirements",
+    "reason": "It incorrectly implies that both tabletop and full-scale drills are mandatory every year under Ontario standards."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Treatment Process",
+    "old": "Microfiltration (MF) and ultrafiltration (UF) remove turbidity, bacteria, Giardia, and viruses.",
+    "new": "MF and UF can remove turbidity, bacteria and protozoa. Virus removal depends on membrane properties, integrity and validated treatment credit; do not assume every UF system provides virus credit.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Laboratory Analysis",
+    "old": "Under O. Reg. 170/03, THM MAC is 100 µg/L and HAA MAC is 80 µg/L.",
+    "new": "Under O. Reg. 169/03, THM MAC is 100 µg/L and HAA MAC is 80 µg/L.",
+    "reason": "Ontario Maximum Acceptable Concentrations (MACs) are established under O. Reg. 169/03 (ODWQS), not O. Reg. 170/03."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Laboratory Analysis",
+    "old": "≥0.05 mg/L at POE",
+    "new": "≥0.05 mg/L in distribution",
+    "reason": "O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L throughout the distribution system, not specifically at the POE."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Security, Safety & Admin",
+    "old": "Microbiological AWQ (any E. coli or total coliform) must be reported within 24 hours.",
+    "new": "Microbiological AWQ (any E. coli or total coliform) requires immediate oral notification, followed by written notice within 24 hours.",
+    "reason": "Adverse microbiological results require immediate oral notification under O. Reg. 170/03; waiting 24 hours is a serious violation."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Security, Safety & Admin",
+    "old": "Annually (Jan 31)",
+    "new": "Feb 28 (s. 11) & Mar 31 (Sch. 22)",
+    "reason": "Under O. Reg. 170/03, the Annual Report is due Feb 28 and the Summary Report is due Mar 31, neither of which is Jan 31."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Security, Safety & Admin",
+    "old": "then toxic gases (H₂S <10 ppm, CO <35 ppm).",
+    "new": "then toxic gases against the applicable exposure limits and site-specific written entry plan. Readings alone never authorize entry; confirm the permit, attendant, ventilation, respiratory protection and rescue arrangements.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Water Distribution",
+    "old": "First draw samples (6-hr stagnation) assess worst-case lead exposure.",
+    "new": "Plumbing lead samples (30-minute stagnation after a 5-minute flush) assess lead exposure.",
+    "reason": "Ontario lead sampling under O. Reg. 170/03 Schedule 15.1 uses a 30- to 35-minute stagnation period, not the 6-hour US EPA rule."
+  },
+  {
+    "bankKey": "class3-water",
+    "module": "Water Distribution",
+    "old": "Adverse bact. result (E. coli or total coliforms): notify MOH and MECP within 1 hour.",
+    "new": "Adverse bact. result (E. coli or total coliforms): notify MOH and MECP immediately.",
+    "reason": "O. Reg. 170/03 requires immediate oral notification of adverse test results; there is no one-hour grace period specified."
+  },
+  {
+    "bankKey": "class4-wastewater-coll",
+    "module": "Maintain and Restore Collection System",
+    "old": "Asset management plans must comply with the Ontario Municipal Infrastructure Strategy requirements.",
+    "new": "Asset management plans must comply with Ontario Regulation 588/17 (Asset Management Planning for Municipal Infrastructure) under the Infrastructure for Jobs and Prosperity Act, 2015.",
+    "reason": "The Ontario Municipal Infrastructure Strategy is outdated, and O. Reg. 588/17 is the correct and current legal framework for municipal asset management in Ontario."
+  },
+  {
+    "bankKey": "class4-wastewater-coll",
+    "module": "Maintain and Restore Collection System",
+    "old": "The Ontario Municipal Infrastructure Strategy requires municipalities to develop asset management plans — know the requirements",
+    "new": "Ontario Regulation 588/17 (Asset Management Planning for Municipal Infrastructure) requires municipalities to develop asset management plans — know the requirements",
+    "reason": "Exam questions will test the current regulatory requirement, which is O. Reg. 588/17, not the outdated infrastructure strategy."
+  },
+  {
+    "bankKey": "class4-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "Class 4 operators bear ultimate responsibility for the safety, compliance, and performance of the collection system.",
+    "new": "While the owner and operating authority bear ultimate legal responsibility for the system, Class 4 operators designated as the Overall Responsible Operator (ORO) under O. Reg. 129/04 are responsible for its overall operational safety, compliance, and performance.",
+    "reason": "Under Ontario law, the owner/operating authority holds ultimate legal responsibility, while the Overall Responsible Operator (ORO) is legally responsible for overall operations."
+  },
+  {
+    "bankKey": "class4-wastewater-coll",
+    "module": "Security, Safety and Administrative Procedures",
+    "old": "Class 4 operators bear ultimate responsibility for system safety and compliance — know the legal obligations",
+    "new": "The owner and operating authority hold ultimate legal responsibility for the system, while the ORO is accountable for overall operational compliance — know the respective legal obligations",
+    "reason": "The distinction between the owner's ultimate legal responsibility and the ORO's operational responsibility is a highly testable concept in Ontario certification exams."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Laboratory Analysis & Interpretation",
+    "old": "SVI = (30-minute settled volume, mL/L) / MLSS (g/L) x 1000.",
+    "new": "SVI (mL/g) = (30-minute settled volume, mL/L) / MLSS (g/L).",
+    "reason": "When MLSS is in g/L and volume is in mL/L, dividing the two naturally yields mL/g without multiplying by 1,000, which would inflate the answer a thousandfold."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Laboratory Analysis & Interpretation",
+    "old": "Biosolids quality must meet Ontario Regulation 267/03 (Nutrient Management Act) or O. Reg. 170/09 for land application.",
+    "new": "Biosolids quality for agricultural land application in Ontario must meet Ontario Regulation 267/03 under the Nutrient Management Act, 2002.",
+    "reason": "O. Reg. 170/09 is an incorrect citation (likely confused with the Drinking Water Systems regulation, 170/03); O. Reg. 267/03 strictly governs agricultural land application of biosolids in Ontario."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Equipment Operation & Maintenance",
+    "old": "TMP across sleeve or UVT",
+    "new": "UV intensity or UVT",
+    "reason": "Transmembrane pressure (TMP) is a metric for membrane filtration, not UV disinfection sleeves, which are assessed via UV transmittance and intensity."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Advanced Treatment Process Monitoring",
+    "old": "VSR (%) = (VS in - VS out) / VS in x 100",
+    "new": "VSR (%) [Van Kleeck] = (VS_in - VS_out) / (VS_in - (VS_in x VS_out)) x 100; enter VS_in and VS_out as dry-solids fractions between 0 and 1, not percentage numbers, and use the Van Kleeck method only where its fixed-solids assumption is appropriate",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Sludge Treatment",
+    "old": "VSR (%) = (VS in - VS out) / VS in x 100",
+    "new": "VSR (%) [Van Kleeck] = (VS_in - VS_out) / (VS_in - (VS_in x VS_out)) x 100; enter VS_in and VS_out as dry-solids fractions between 0 and 1, not percentage numbers, and use the Van Kleeck method only where its fixed-solids assumption is appropriate",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Nutrient Removal",
+    "old": "Struvite control in pipes: add MgCl2 or reduce pH.",
+    "new": "Struvite control in pipes: reduce pH, add iron salts to bind phosphate, or use scale inhibitors.",
+    "reason": "Magnesium chloride is a core component of struvite, so adding it intentionally creates struvite precipitation (useful in a recovery reactor, but disastrous if added to pipes to stop scaling)."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Secondary Treatment",
+    "old": "SLR (kg TSS/m2/day) = [Flow (m3/day) x MLSS (mg/L) x 0.001] / Clarifier area (m2)",
+    "new": "SLR (kg TSS/m2/day) = [(Flow (m3/day) + RAS flow (m3/day)) x MLSS (mg/L) x 0.001] / Clarifier area (m2)",
+    "reason": "Return Activated Sludge (RAS) introduces a massive load of solids to the clarifier, so it must be added to the influent flow rate for an accurate Solids Loading Rate calculation."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Biosolids Management & Regulations",
+    "old": "Category 1 (exceptional quality, similar to US Class A): meets the most stringent pathogen and metals standards — can be used without site restrictions. Category 2 (similar to US Class B): meets less stringent standards — site restrictions, setbacks, and application timing restrictions apply. Category 3: lower quality — more restrictive application conditions.",
+    "new": "Ontario O. Reg. 267/03 regulates agricultural application of sewage biosolids as Category 3 NASM. CP1 and CP2 are pathogen categories, and CM1 and CM2 are regulated-metal categories. Schedule 6 dry-weight E. coli limits do not exceed 1,000 CFU/g total solids for CP1 or 2,000,000 CFU/g total solids for CP2; CP1 also has other pathogen limits. E. coli alone does not establish the category. Apply all sampling, NASM-plan, setback and timing requirements.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Biosolids Management & Regulations",
+    "old": "Agronomic rate (kg/ha) = Crop N requirement (kg/ha) / Biosolids N availability (fraction) / Biosolids N content (kg/tonne)",
+    "new": "Agronomic rate (tonne/ha) = Crop N requirement (kg/ha) / [Biosolids N availability (fraction) x Biosolids N content (kg/tonne)]",
+    "reason": "Dividing kg/ha by kg/tonne results in an answer with units of tonne/ha, meaning the stated unit (kg/ha) for the agronomic rate is mathematically incorrect."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Biosolids Management & Regulations",
+    "old": "Annual metals loading (kg/ha) = Application rate (tonne/ha) x Metal concentration (mg/kg) / 1,000,000",
+    "new": "Annual metals loading (kg/ha) = Application rate (tonne/ha) x Metal concentration (mg/kg) / 1,000",
+    "reason": "Multiplying tonne/ha by mg/kg produces 10^-3 kg/ha, requiring division by 1,000 to correct the units, rather than 1,000,000."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Plant Management, Safety & Administration",
+    "old": "Hydrogen sulfide (H2S): the primary toxic hazard in wastewater confined spaces — TLV-TWA = 1 ppm; TLV-C = 5 ppm; IDLH = 100 ppm. Methane (CH4): explosive hazard in digesters and wet wells — LEL = 5%, UEL = 15%. Atmospheric testing order: O2 (19.5-23.0%) → combustible gases (< 10% LEL) → H2S (< 10 ppm) → CO (< 25 ppm).",
+    "new": "H₂S: Ontario O. Reg. 833 TWA 10 ppm and STEL 15 ppm; ACGIH guidance separately gives TWA 1 ppm and STEL 5 ppm; NIOSH IDLH is 100 ppm. Never rely on smell. Methane flammable range is about 5–15% by volume in air. Test oxygen, combustible gases and then toxic gases. Ontario O. Reg. 632/05 uses O₂ 19.5–23.0%, with less than 10% LEL for cold work and less than 5% for hot work, plus other conditions. Use the written assessment, entry plan, permit, attendant and rescue arrangements; readings alone never authorize entry.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "General",
+    "old": "Class 4 exams do not include basic math questions — focus on strategic and regulatory knowledge",
+    "new": "Class 4 exams emphasize strategic, regulatory, and advanced hydraulic concepts, though distribution math and hydraulic calculations are still tested",
+    "reason": "Class 4 exams definitely include math (advanced hydraulics, basic distribution math) and advising candidates otherwise could lead to inadequate exam preparation."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "Processes",
+    "old": "Class 4 operators are responsible for the overall implementation and maintenance of the DWQMS. They must ensure that the Operational Plan is current, comprehensive, and effectively implemented.",
+    "new": "The Operating Authority's Top Management and designated QMS Representative are responsible under the DWQMS for overall implementation and maintenance of the Operational Plan; senior/Class 4 operators often support or serve in these roles depending on organizational structure.",
+    "reason": "Under the DWQMS, Top Management and the QMS Representative are assigned the explicit responsibility for QMS implementation and maintenance, not Class 4 operators generally."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "Processes",
+    "old": "DWQMS third-party audits occur every three years — the Class 4 operator is responsible for the overall DWQMS program",
+    "new": "DWQMS full third-party re-accreditation audits occur every three years with annual surveillance audits in between — Top Management and the QMS Representative of the Operating Authority are responsible for the overall DWQMS program",
+    "reason": "Re-accreditation is every three years but surveillance audits are annual; additionally, Top Management/QMS Rep is responsible for the overall DWQMS program."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "Administration",
+    "old": "Class 4 operators are the most senior certified operators and bear ultimate responsibility for the safety and compliance of the distribution system.",
+    "new": "Class 4 operators hold the highest level of operator certification and frequently serve as Overall Responsible Operators (ORO) or senior managers, while ultimate legal responsibility and the statutory standard of care under the SDWA rest with the system Owner and Operating Authority.",
+    "reason": "Ultimate legal responsibility and the statutory standard of care under the Safe Drinking Water Act lie with the system Owner and Operating Authority, not the Class 4 operator."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "Administration",
+    "old": "They must understand the requirements of the Ontario Public Service Employees Union (OPSEU) collective agreement and other labour relations matters.",
+    "new": "They must understand the requirements of applicable collective agreements (such as CUPE or other municipal bargaining agreements, where unionized) and general labour relations matters.",
+    "reason": "Most municipal water operators in Ontario are unionized under CUPE or similar municipal unions; OPSEU primarily represents provincial employees and is not a general standard for Class 4 operators."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "Administration",
+    "old": "The DWQMS requires Class 4 operators to conduct regular management reviews and ensure that the Operational Plan is effectively implemented.",
+    "new": "The DWQMS requires Top Management of the Operating Authority to conduct regular management reviews (at least annually) and, together with the QMS Representative, ensure that the Operational Plan is effectively implemented.",
+    "reason": "DWQMS Element 20 explicitly requires Top Management (not Class 4 operators by default) to conduct management reviews."
+  },
+  {
+    "bankKey": "class4-water-dist",
+    "module": "Administration",
+    "old": "Class 4 operators bear ultimate responsibility for system safety and compliance — know the legal obligations under the SDWA",
+    "new": "Understand how operational responsibility (ORO under O. Reg. 128/04) interacts with the Owner's and Operating Authority's legal obligations and statutory standard of care under the SDWA",
+    "reason": "Similar to finding 4, ultimate responsibility and the statutory standard of care belong to the Owner and Operating Authority, which is a common distractor on exams."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Treatment Process",
+    "old": "UV disinfection: inactivates Giardia and Cryptosporidium at low doses (40 mJ/cm2 for 3-log Giardia; 10 mJ/cm2 for 2-log Cryptosporidium).",
+    "new": "UV disinfection: inactivates Giardia and Cryptosporidium at low doses (11 mJ/cm2 for 3-log Giardia; 5.8 mJ/cm2 for 2-log Cryptosporidium; 40 mJ/cm2 is a common design dose achieving >4-log for both).",
+    "reason": "The stated UV doses incorrectly map high design doses to specific regulatory log inactivation requirements, which are much lower (11 and 5.8 mJ/cm2)."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Treatment Process",
+    "old": "Ozone: powerful oxidant and disinfectant; effective against Cryptosporidium (CT = 0.5 mg·min/L for 2-log at 25 degrees C).",
+    "new": "Ozone: powerful oxidant and disinfectant; effective against Cryptosporidium (CT = 4.9 mg·min/L for 2-log Cryptosporidium at 25 degrees C; ~0.48 mg·min/L for 3-log Giardia at 25 degrees C).",
+    "reason": "The ozone CT value for Cryptosporidium is off by approximately a factor of 10, incorrectly listing the Giardia CT value instead."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Equipment O&M",
+    "old": "Bearing temperature: < 70 degrees C above ambient.",
+    "new": "Bearing temperature limits and permissible rise above ambient depend on the bearing, lubricant, equipment and manufacturer instructions; trend the readings and investigate abnormal heat.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Equipment O&M",
+    "old": "Generator testing: monthly no-load test; annual load test under full plant load.",
+    "new": "Generator testing and load requirements follow the applicable current CSA standard, approved installation and manufacturer instructions; confirm the actual schedule and load for the site.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Hydraulics",
+    "old": "Specific speed (Ns) classifies pump type: low Ns (< 1000) = radial flow (high head, low flow); high Ns (> 10000) = axial flow (low head, high flow).",
+    "new": "Specific speed (Ns, in US customary units of rpm, gpm, ft) classifies pump type: low Ns (< 1000) = radial flow (high head, low flow); high Ns (> 10000) = axial flow (low head, high flow) [in SI units, divide thresholds by ~51.6].",
+    "reason": "Specific speed thresholds vary drastically depending on the unit system used, so US customary units must be explicitly stated to prevent confusion."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Regulations & Management",
+    "old": "daily sampling for microbiological parameters",
+    "new": "weekly sampling for raw and treated microbiological parameters (and population-based distribution sampling) for large municipal residential systems under Schedule 10 of O. Reg. 170/03",
+    "reason": "O. Reg. 170/03 Schedule 10 does not require daily microbiological sampling; it requires weekly sampling for large municipal residential systems."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Regulations & Management",
+    "old": "Annual summary report must be made available to the public by February 28",
+    "new": "Section 11 Annual Report must be made available to the public by February 28; Schedule 22 Summary Report must be provided to municipal council by March 31",
+    "reason": "The content incorrectly combines the Section 11 Annual Report (February 28) and Schedule 22 Summary Report (March 31) into a single deadline."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Water Quality",
+    "old": "Lead and copper rule (Ontario): if > 10% of samples exceed lead MAC (10 ug/L) or copper MAC (1 mg/L), corrosion control treatment required.",
+    "new": "Lead control (O. Reg. 170/03 Schedule 15.1): if > 10% of plumbing samples (and at least 2 samples) exceed the lead MAC (10 ug/L), a corrosion control plan is required. Copper has an Ontario Aesthetic Objective (AO) of 1 mg/L, not a MAC.",
+    "reason": "Ontario does not use the US EPA Lead and Copper Rule, and copper only has an Aesthetic Objective (AO), not a MAC."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Math & Calculations",
+    "old": "Example: if CT_required for 3-log Giardia at 10 degrees C and pH 7 = 165 mg·min/L, and CT_achieved = 180 mg·min/L, the system is compliant with 0.33 log of additional capacity.",
+    "new": "Example: if CT_required for 3-log Giardia at 10 degrees C and pH 7 = 165 mg·min/L, and CT_achieved = 180 mg·min/L, the system is compliant with 0.27 log of additional capacity (3.27 log achieved).",
+    "reason": "The log inactivation calculation contains an arithmetic error, miscalculating the additional capacity as 0.33 log instead of 0.27 log."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Math & Calculations",
+    "old": "For solutions: Feed rate (L/day) = [Dose (mg/L) x Flow (m3/day)] / [Solution concentration (mg/L)].",
+    "new": "For solutions: Feed rate (L/day) = [Dose (mg/L) x Flow (m3/day) x 1000] / [Solution concentration (mg/L)].",
+    "reason": "The formula provided lacks a necessary multiplier of 1,000 to correctly convert cubic meters per day to liters per day."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Source Water Protection",
+    "old": "WHPAs are defined around groundwater wells based on time-of-travel zones: WHPA-A (0-2 year travel time), WHPA-B (2-5 years), WHPA-C (5-25 years), WHPA-D (25-100 years).",
+    "new": "WHPAs are defined around groundwater wells as: WHPA-A (100-metre radius around the wellhead), WHPA-B (2-year travel time), WHPA-C (5-year travel time), WHPA-D (25-year travel time).",
+    "reason": "Under Ontario's Technical Rules, WHPA-A is explicitly defined as a 100-metre fixed radius, not a 0-2 year travel time zone."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Plant Management",
+    "old": "Operators must accumulate Professional Development Hours (PDHs) to maintain certification.",
+    "new": "Operators must complete required training hours / Continuing Education Units (CEUs) and on-the-job practical hours under O. Reg. 128/04 to renew certification.",
+    "reason": "Ontario operators renew certification via Continuing Education Units (CEUs) and training hours, not Professional Development Hours (PDHs)."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Advanced Treatment",
+    "old": "Nitrification in filters: Nitrosomonas oxidize ammonia to nitrate — requires DO > 2 mg/L and SRT > 10 days.",
+    "new": "Nitrification oxidizes ammonia to nitrite and then nitrate. Nitrosomonas and Nitrobacter/Nitrospira are common examples. Required oxygen and biomass retention depend on temperature, loading, pH and the treatment configuration; a suspended-growth SRT is not a universal filter requirement.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Lab Analysis",
+    "old": "Microbiological sampling: daily for large systems; weekly for small systems.",
+    "new": "Microbiological sampling: weekly (raw/treated) plus population-based distribution sampling for large municipal residential systems (Schedule 10); every two weeks for small municipal residential systems (Schedule 11).",
+    "reason": "Microbiological sampling frequency is weekly for large municipal residential systems and biweekly for small systems, not daily/weekly."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Lab Analysis",
+    "old": "Lead and copper: sampling at customer taps (first-draw samples after 6-hour stagnation).",
+    "new": "Lead sampling (O. Reg. 170/03 Schedule 15.1): sampling at customer taps after flushing for at least 5 minutes followed by a 30-minute stagnation period.",
+    "reason": "Ontario uses a 5-minute flush and 30-minute stagnation protocol for lead sampling, unlike the US EPA's 6-hour first-draw stagnation protocol."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Lab Analysis",
+    "old": "All microbiological samples must be analyzed within holding time (E. coli: 6 hours; total coliform: 24 hours).",
+    "new": "Ontario’s accepted drinking-water methods specify a maximum 48 hours for total-coliform and E. coli samples. Follow the licensed laboratory’s collection, cooling, container and delivery instructions and any shorter method-specific limit; analyze as soon as practicable.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "class4-water",
+    "module": "Safety",
+    "old": "chlorine gas (highly toxic, TLV-C = 1 ppm)",
+    "new": "chlorine gas (highly toxic; Ontario O. Reg. 833 TWA = 0.5 ppm, STEL = 1 ppm)",
+    "reason": "Chlorine gas does not have an Ontario ceiling limit of 1 ppm; its regulatory threshold is an O. Reg. 833 STEL of 1 ppm and TWA of 0.5 ppm."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment",
+    "module": "Process control",
+    "old": "For sludge volume index (SVI), use the volume occupied by settled sludge at the 30-minute sludge-liquid interface, reported in mL/L.",
+    "new": "To calculate sludge volume index (SVI) in mL/g, divide the settled sludge volume at the 30-minute interface (mL/L) by the MLSS concentration (g/L).",
+    "reason": "The original text incorrectly defines SVI using the units and definition of 30-minute settled sludge volume (SSV30) instead of the proper calculation involving MLSS."
+  },
+  {
+    "bankKey": "nc-water-distribution",
+    "module": "Backflow and cross-connection control",
+    "old": "Backsiphonage occurs when supply pressure drops below the pressure at a connection, allowing liquid to be drawn into the supply.",
+    "new": "Backsiphonage occurs when supply pressure drops below atmospheric pressure, allowing liquid to be drawn into the supply.",
+    "reason": "Backsiphonage specifically requires subatmospheric (negative) pressure in the supply; if supply pressure drops but remains positive and is overcome by a higher pressure connection, that is backpressure."
+  },
+  {
+    "bankKey": "oit-ww",
+    "module": "Secondary & Biological Treatment",
+    "old": "Food to Microorganism Ratio (F:M) = BOD_in / (MLVSS * Volume)",
+    "new": "Food to Microorganism Ratio (F:M) = (Flow * BOD_in) / (MLVSS * Aeration Volume)",
+    "reason": "The F:M ratio represents a mass-to-mass loading rate, so the numerator requires multiplying BOD concentration by flow rate."
+  },
+  {
+    "bankKey": "oit-ww",
+    "module": "Secondary & Biological Treatment",
+    "old": "Mean Cell Residence Time (MCRT) = MLVSS * Volume / (WAS + Effluent MLVSS)",
+    "new": "Mean Cell Residence Time (MCRT) = (MLSS * Aeration Volume) / ((WAS Flow * WAS Conc.) + (Effluent Flow * Effluent TSS))",
+    "reason": "MCRT requires dividing the total mass of solids by the daily mass of solids leaving the system, which requires multiplying both WAS and effluent concentrations by their respective flow rates."
+  },
+  {
+    "bankKey": "oit-ww",
+    "module": "Solids Handling & Biosolids",
+    "old": "Volatile Solids Reduction (%) = ((VS_in - VS_out) / VS_in) * 100",
+    "new": "Volatile Solids Reduction (%) = ((VS_in - VS_out) / (VS_in - (VS_in * VS_out))) * 100; enter VS_in and VS_out as dry-solids fractions between 0 and 1, not percentage numbers, and use the Van Kleeck method only where its fixed-solids assumption is appropriate",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "oit-ww",
+    "module": "Math & Calculations",
+    "old": "Lbs/day = Flow (MGD) * Concentration (mg/L) * 8.34",
+    "new": "kg/day = Flow (ML/day) * Concentration (mg/L)",
+    "reason": "Ontario certification exams use SI metric units, so providing the US customary mass loading formula with the 8.34 conversion factor is misleading and will result in calculation errors."
+  },
+  {
+    "bankKey": "oit-ww",
+    "module": "Pumping & Hydraulics",
+    "old": "Brake Horsepower (BHP) = (Q * H * SG) / (3960 * Eff)",
+    "new": "Brake Power (kW) = (Q (L/s) * H (m) * 9.81 * SG) / (1000 * Eff)",
+    "reason": "The constant 3960 is only valid for US customary units (GPM and feet), so the formula must be updated to the SI metric equivalent for an Ontario study guide."
+  },
+  {
+    "bankKey": "oit-ww",
+    "module": "Pumping & Hydraulics",
+    "old": "Water Horsepower (WHP) = (Q * H * SG) / 3960",
+    "new": "Water Power (kW) = (Q (L/s) * H (m) * 9.81 * SG) / 1000",
+    "reason": "As with BHP, the WHP formula uses a constant (3960) that only works with US customary units, requiring an update to the metric equivalent for Ontario."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Disinfection",
+    "old": "O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L at the point of entry to the distribution system.",
+    "new": "O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L (or 0.25 mg/L combined) throughout the distribution system. The point of entry residual must be high enough to achieve primary disinfection CT and maintain this minimum.",
+    "reason": "O. Reg. 170/03 requires a 0.05 mg/L free chlorine residual throughout the distribution system, not just at the point of entry."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Disinfection",
+    "old": "O. Reg. 170/03 minimum residual: 0.05 mg/L free chlorine at point of entry",
+    "new": "O. Reg. 170/03 minimum residual: 0.05 mg/L free chlorine (or 0.25 mg/L combined) throughout the distribution system",
+    "reason": "The 0.05 mg/L minimum applies throughout the distribution system."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Ontario Regulations",
+    "old": "Operators must be familiar with Schedule 23 (large municipal residential systems) and the minimum treatment requirements for surface water and groundwater sources.",
+    "new": "Operators must be familiar with the schedules applicable to large municipal residential systems (such as Schedules 1, 7, 10, and 13) and the minimum treatment requirements for surface water and groundwater sources.",
+    "reason": "Schedule 23 lists inorganic parameters, while large municipal residential systems are governed by several other schedules like 1, 7, 10, and 13."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Ontario Regulations",
+    "old": "including the requirement for licensed operators, approved equipment, and the duty to report adverse water quality incidents (AWQI) within 24 hours.",
+    "new": "including the requirement for licensed operators, approved equipment, and the duty to report adverse water quality incidents (AWQI) immediately (followed by written notice within 24 hours).",
+    "reason": "Under the SDWA, an AWQI must be reported immediately by phone/verbally, with written notice following within 24 hours."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Ontario Regulations",
+    "old": "O. Reg. 169/03 sets the maximum allowable concentrations (MACs) for microbiological, chemical, and radiological parameters. Key values: E. coli = 0 CFU/100 mL; total coliforms = 0 CFU/100 mL; turbidity ≤ 1 NTU; free chlorine residual ≥ 0.05 mg/L at point of entry.",
+    "new": "O. Reg. 169/03 sets the maximum allowable concentrations (MACs) for microbiological, chemical, and radiological parameters. Key values: E. coli = 0 CFU/100 mL; total coliforms = 0 CFU/100 mL. Turbidity limits and the 0.05 mg/L minimum free chlorine residual in distribution are regulated under O. Reg. 170/03.",
+    "reason": "O. Reg. 169/03 sets MACs, while operational standards like turbidity limits and chlorine residual (which applies throughout distribution) are in O. Reg. 170/03."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Ontario Regulations",
+    "old": "An AWQI must be reported to the local Medical Officer of Health and the Ministry within 24 hours of discovery.",
+    "new": "An AWQI must be reported immediately (verbally) to the local Medical Officer of Health and the Ministry's Spills Action Centre, followed by written notice within 24 hours.",
+    "reason": "AWQIs require immediate verbal reporting prior to the written notification within 24 hours."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Ontario Regulations",
+    "old": "AWQI must be reported within 24 hours — this is a common exam question",
+    "new": "AWQI must be reported immediately (verbally), followed by written notice within 24 hours — this is a common exam question",
+    "reason": "Exam questions test the requirement for immediate verbal notification of an AWQI, not just the 24-hour written notice."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Pumping Systems",
+    "old": "NPSH (Net Positive Suction Head) must be positive to prevent cavitation",
+    "new": "NPSHa (Available) must exceed NPSHr (Required) to prevent cavitation",
+    "reason": "Simply having a positive NPSH is insufficient; the available NPSH must be greater than the required NPSH to prevent cavitation."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Pumping Systems",
+    "old": "Power (kW) = Q (m³/s) × TDH (m) × ρg / efficiency",
+    "new": "Power (kW) = Q (m³/s) × TDH (m) × ρg ÷ (1,000 × efficiency)",
+    "reason": "Multiplying by ρ and g (using standard SI units) gives power in Watts, requiring division by 1,000 for kW."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Water Quality & Sampling",
+    "old": "≥ 0.05 mg/L at POE",
+    "new": "≥ 0.05 mg/L in distribution",
+    "reason": "The 0.05 mg/L minimum applies throughout the distribution system, not only at the POE."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Water Distribution",
+    "old": "Ontario's O. Reg. 170/03 requires a minimum residual pressure of 140 kPa (20 psi) at all service connections under normal operating conditions. Fire flow requirements typically demand 550 kPa (80 psi) or higher at hydrants.",
+    "new": "Ontario MECP design guidance recommends normal pressures of 350–480 kPa, not below 275 kPa; at least 140 kPa during maximum-day demand plus fire flow; and a maximum of 700 kPa. These are design guidelines, not a blanket operational requirement in O. Reg. 170/03.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Water Distribution",
+    "old": "Minimum residual pressure in distribution: 140 kPa (20 psi) under O. Reg. 170/03",
+    "new": "Minimum residual pressure in distribution: 140 kPa (20 psi) under fire flow conditions per MECP Design Guidelines",
+    "reason": "The 140 kPa requirement is an MECP Design Guideline during fire flow, not a normal condition standard under O. Reg. 170/03."
+  },
+  {
+    "bankKey": "oit",
+    "module": "Water Distribution",
+    "old": "After a repair, operators must disinfect the repaired section (minimum 50 mg/L chlorine for 24 hours or 25 mg/L for 72 hours per AWWA C651), flush the main, and collect two consecutive satisfactory bacteriological samples before returning the main to service.",
+    "new": "For new mains or major repairs, AWWA C651 specifies continuous disinfection (e.g., 25 mg/L for 24 hours), flushing, and two consecutive satisfactory bacteriological samples. For routine main break repairs under positive pressure, operators swab or spray repair materials with 1% hypochlorite, flush thoroughly, and verify residual before returning to service.",
+    "reason": "The stated disinfection timelines are incorrect for routine emergency repairs under positive pressure, which can be returned to service much faster using swabbing and flushing."
+  },
+  {
+    "bankKey": "ok-water-distribution",
+    "module": "Pumping and pressure",
+    "old": "In a connected main at rest, a higher gauge reads less pressure because it has less elevation head.",
+    "new": "In a connected main at rest, a higher gauge reads less pressure because more of its available head is elevation head, leaving less pressure head.",
+    "reason": "At rest in a connected main, total head is constant, so a higher gauge elevation means greater elevation head and therefore less pressure head."
+  },
+  {
+    "bankKey": "wi-wastewater-ss-basic",
+    "module": "Terminology",
+    "old": "In the anoxic condition described here, oxygen is present only in compounds such as nitrate or sulfate.",
+    "new": "In an anoxic condition, free dissolved oxygen is absent, and usable oxygen is present only in compounds such as nitrate or nitrite.",
+    "reason": "Anoxic conditions are defined by the absence of free dissolved oxygen and the presence of nitrate or nitrite, while sulfate reduction occurs under strictly anaerobic conditions."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "module": "Collection System Components",
+    "old": "Gravity sewers use slope to move sewage — minimum slope 0.5-1% to maintain self-cleaning velocity (0.6 m/s minimum).",
+    "new": "Gravity sewers use slope to move sewage — minimum slope depends on pipe diameter (e.g., 0.5-1% for small laterals, flatter for larger mains) to maintain self-cleaning velocity (0.6 m/s minimum).",
+    "reason": "Minimum slope requirements decrease as pipe diameter increases to maintain the same velocity; stating 0.5-1% as a universal minimum is technically incorrect."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "module": "Safety & Regulations",
+    "old": "LEL: explosive if >10% of lower explosive limit.",
+    "new": "100% LEL is the lower flammable boundary, not a safe operating point. Use the applicable site alarm setpoints and entry plan; Ontario confined-space cold-work conditions require less than 10% LEL and hot work less than 5%, together with the other entry requirements.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "module": "Safety & Regulations",
+    "old": "Operators must hold valid certification (EOCP in BC, AWWOA in AB).",
+    "new": "Operators must hold valid certification (EOCP in BC, AEPA in AB).",
+    "reason": "AWWOA is a professional association, whereas operator certification in Alberta is issued by Alberta Environment and Protected Areas (AEPA)."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "module": "Safety & Regulations",
+    "old": "For confined space: harness and lifeline, supplied-air respirator or SCBA if atmospheric hazards present.",
+    "new": "For confined space: harness and lifeline, SCBA or a supplied-air respirator with an escape cylinder if atmospheric hazards present.",
+    "reason": "A standard supplied-air respirator (SAR) without an auxiliary escape cylinder is unsafe and prohibited in IDLH or oxygen-deficient atmospheres."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "module": "Math & Calculations",
+    "old": "Q = A x V (flow = cross-sectional area x velocity). For a circular pipe flowing full: A = pi x d^2 / 4. Units: Q in m3/s or L/s; A in m2; V in m/s.",
+    "new": "Q = A x V (flow = cross-sectional area x velocity). For a circular pipe flowing full: A = pi x d^2 / 4. Units: Q in m3/s; A in m2; V in m/s (multiply m3/s by 1,000 for L/s).",
+    "reason": "Multiplying area in m2 by velocity in m/s directly yields flow only in m3/s, so listing L/s as a direct unit outcome of the formula is misleading without a conversion step."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "module": "Math & Calculations",
+    "old": "Average daily flow (ADF) = total daily volume / 86,400 s.",
+    "new": "Average daily flow (ADF) is total daily volume (e.g., m3/day); divide by 86,400 s/day to find average flow in m3/s.",
+    "reason": "Average Daily Flow (ADF) is typically measured in volume per day; dividing by 86,400 seconds calculates the average per-second flow rate, not the daily flow itself."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Primary & Secondary Treatment",
+    "old": "F:M = BOD_in ÷ MLVSS",
+    "new": "F:M = (BOD_in × Q) ÷ (MLVSS × V)",
+    "reason": "The F:M ratio calculates a mass loading, so it must include influent flow and aeration tank volume to be correct."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Safety, Regulations & Admin",
+    "old": "Spills to the environment must be reported to the spills action centre.",
+    "new": "Spills to the environment must be reported immediately to the appropriate provincial spill reporting authority.",
+    "reason": "The 'Spills Action Centre' is a term specific to Ontario; other provinces have their own distinct reporting authorities."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Safety, Regulations & Admin",
+    "old": "ECA (Environmental Compliance Approval) is the facility's operating permit — know your limits",
+    "new": "Your facility's provincial operating permit (e.g., Operational Certificate, EPEA Approval) specifies effluent rules — know your limits",
+    "reason": "Environmental Compliance Approval (ECA) is specific to Ontario, whereas the study content applies to Western Canadian jurisdictions as well."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Safety, Regulations & Admin",
+    "old": "H₂S: 1 ppm TLV-TWA; 10 ppm TLV-STEL; 100 ppm IDLH — never rely on smell",
+    "new": "H₂S: 1 ppm TLV-TWA; 5 ppm TLV-STEL (verify provincial OELs); 100 ppm IDLH — never rely on smell",
+    "reason": "The ACGIH lowered the STEL for hydrogen sulphide to 5 ppm, which is the standard adopted or adapted by most provincial OELs."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Safety, Regulations & Admin",
+    "old": "< 19.5% O₂ = IDLH",
+    "new": "< 19.5% O₂ = oxygen-deficient",
+    "reason": "An oxygen concentration below 19.5% defines an oxygen-deficient atmosphere, not IDLH (which occurs at much lower oxygen concentrations)."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Wastewater Collection Systems",
+    "old": "Wet well volume must provide adequate cycle time to prevent excessive pump starts (minimum 4–6 starts/hour for most pumps).",
+    "new": "Size active wet-well volume to limit pump starts according to the pump manufacturer and approved design; maximum starts per hour vary by equipment.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Wastewater Collection Systems",
+    "old": "≥ 4–6 starts/hour",
+    "new": "≤ 4–6 starts/hour",
+    "reason": "Because frequent starts cause pump damage, the start frequency must be restricted by a maximum threshold."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Laboratory & Monitoring",
+    "old": "BOD₅ test requires: dilution with seeded dilution water, incubation at 20°C for 5 days, and measurement of DO before and after. BOD₅ (mg/L) = [(DO_initial − DO_final) × Dilution Factor].",
+    "new": "BOD₅ test requires: dilution with buffered dilution water (seeded if lacking viable bacteria), incubation at 20°C for 5 days, and measurement of DO before and after. Unseeded BOD₅ (mg/L) = [(DO_initial − DO_final) × Dilution Factor].",
+    "reason": "Seed is only needed when the sample lacks sufficient microorganisms (e.g., chlorinated effluent), and using seed requires a blank correction in the formula."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Laboratory & Monitoring",
+    "old": "Typical effluent limits: total coliform <200 CFU/100 mL (geometric mean); E. coli <200 CFU/100 mL.",
+    "new": "Effluent microbiological parameters, limits, averaging methods and sampling frequencies are set by the applicable discharge permit or approval; do not substitute a universal coliform or E. coli limit.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Laboratory & Monitoring",
+    "old": "Total coliform (effluent)",
+    "new": "Fecal coliform / E. coli (effluent)",
+    "reason": "The table incorrectly pairs total coliform with the standard fecal coliform / E. coli effluent limitation."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Laboratory & Monitoring",
+    "old": "A positive E. coli result in a distribution system sample requires immediate investigation.",
+    "new": "An E. coli result exceeding permit limits in treated wastewater effluent requires immediate investigation.",
+    "reason": "Wastewater plants do not manage drinking water distribution systems, and properly treated wastewater legally contains manageable traces of E. coli."
+  },
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "module": "Solids Handling & Biosolids",
+    "old": "VSR (%) = (VS_in − VS_out) ÷ VS_in × 100",
+    "new": "VSR (%) = (VS_in − VS_out) ÷ (VS_in − (VS_in × VS_out)) × 100 (Van Kleeck); enter VS_in and VS_out as dry-solids fractions between 0 and 1, not percentage numbers, and use the Van Kleeck method only where its fixed-solids assumption is appropriate",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water-dist",
+    "module": "Distribution System Components",
+    "old": "Hydrant flow testing measures available fire flow at 140 kPa (20 psi) residual.",
+    "new": "Hydrant flow testing measures static pressure, residual pressure, and discharge flow to calculate available fire flow at 140 kPa (20 psi) residual.",
+    "reason": "Fire flow tests involve calculating the flow at a theoretical 20 psi residual, as intentionally dropping a system to 20 psi poses severe contamination risks."
+  },
+  {
+    "bankKey": "wpi-class1-water-dist",
+    "module": "Equipment Installation, O&M & Repair",
+    "old": "After disinfection, flush until residual is within 1 mg/L of system residual, then collect two consecutive days of negative bacteriological samples.",
+    "new": "After main disinfection, safely dechlorinate discharge, flush and obtain the bacteriological clearance required by the current applicable main-disinfection procedure and approval before service. Sampling timing and count depend on the procedure and repair category.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water-dist",
+    "module": "Equipment Installation, O&M & Repair",
+    "old": "Before any repair, isolate the section, dewater, and follow confined space entry procedures.",
+    "new": "Minor leaks may be repaired under positive pressure with a repair clamp to prevent contamination. For depressurized repairs, isolate the section, dewater, and follow excavation/trench safety procedures (and confined space entry procedures if entering a vault, chamber, or classified confined space).",
+    "reason": "Not all repairs require isolation and dewatering (minor leaks are often fixed under pressure to prevent backflow), and open trench excavations are generally not treated as confined spaces unless specific criteria are met."
+  },
+  {
+    "bankKey": "wpi-class1-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "RPZ assembly = highest protection for high-hazard cross-connections",
+    "new": "RPZ assembly = highest mechanical protection for high-hazard cross-connections (an air gap provides the highest overall protection)",
+    "reason": "An air gap is universally recognized as providing the absolute highest level of backflow protection; an RPZ offers the highest level of mechanical backflow protection."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Treatment Process",
+    "old": "For liquid chemicals: Feed Rate (L/d) = [Flow (m³/d) × Dose (mg/L)] ÷ [Concentration (mg/L)].",
+    "new": "For liquid chemicals: Feed Rate (L/d) = [Flow (m³/d) × Dose (mg/L) × 1,000] ÷ [Concentration (mg/L)].",
+    "reason": "The original formula lacks the 1,000 multiplier to convert cubic meters (m³) to liters (L), leading to a result off by a factor of a thousand."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Equipment O&M",
+    "old": "Chemical storage areas require secondary containment (100% of largest container volume).",
+    "new": "Chemical storage requires suitable secondary containment sized under the applicable regulation, approved design and chemical-storage plan; do not assume 110% is a universal Canadian requirement.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Equipment O&M",
+    "old": "Secondary containment for chemical storage = 100% of the largest container volume",
+    "new": "Chemical storage requires suitable secondary containment sized under the applicable regulation, approved design and chemical-storage plan; do not assume 110% is a universal Canadian requirement.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Equipment O&M",
+    "old": "VFDs reduce energy use and eliminate water hammer — know their advantages",
+    "new": "VFDs reduce energy use and minimize water hammer during controlled start/stop — know their advantages",
+    "reason": "VFDs reduce but cannot entirely eliminate water hammer, especially during rapid valve closures or power failures."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Equipment O&M",
+    "old": "Pump Power (kW) = (Q × TDH × ρg) ÷ Efficiency",
+    "new": "Pump Power (kW) = [Q (m³/s) × TDH (m) × 9.81] ÷ Efficiency (or [Q (L/s) × TDH (m) × 9.81] ÷ [1,000 × Efficiency])",
+    "reason": "The original formula would output Watts rather than kilowatts; applying 9.81 correctly scales the formula for kW when Q is in m³/s."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Laboratory Analysis",
+    "old": "Samples must be kept at 4°C and analyzed within 6 hours for P-A tests or 24 hours for MF.",
+    "new": "Keep potable microbiological samples chilled without freezing and analyze promptly within the licensed method and laboratory delivery limit. Ontario’s accepted drinking-water methods list 48 hours for E. coli and total coliform; other jurisdictions or methods may require a shorter period.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Laboratory Analysis",
+    "old": "Filtered water turbidity must typically be ≤ 1 NTU (≤ 0.3 NTU for individual filters in some jurisdictions).",
+    "new": "For conventional/direct filtration, the Canadian guideline criterion is ≤0.3 NTU in at least 95% of measurements. Follow the jurisdiction’s adopted treatment-credit and maximum-turbidity conditions; operational targets may be stricter.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Laboratory Analysis",
+    "old": "≤ 1 NTU (≤ 0.3 NTU individual filters)",
+    "new": "≤0.3 NTU in at least 95% of measurements for conventional/direct filtration; verify jurisdiction-specific maximum and treatment-credit conditions",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Laboratory Analysis",
+    "old": "Turbidity samples for individual filters must be taken within 15 minutes of backwash completion",
+    "new": "Individual filter turbidity is monitored continuously; filter-to-waste is used after backwash until turbidity meets target limits (typically within ~15 minutes)",
+    "reason": "Continuous monitoring is the standard for individual filter effluent turbidity, rather than a grab sample 15 minutes after backwashing."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Laboratory Analysis",
+    "old": "DPD method: DPD #1 = free chlorine; DPD #3 = total chlorine; difference = combined chlorine",
+    "new": "DPD method: DPD #1 = free chlorine; DPD #1 + DPD #3 (or DPD #4) = total chlorine; difference = combined chlorine",
+    "reason": "DPD #3 must be added to the DPD #1 sample to read total chlorine; it does not measure total chlorine independently."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Source Water",
+    "old": "Hardness (mg/L as CaCO₃) = [Ca²⁺ (mg/L) ÷ 40.1 + Mg²⁺ (mg/L) ÷ 24.3] × 50",
+    "new": "Hardness (mg/L as CaCO₃) = [Ca²⁺ (mg/L) ÷ 20.04 + Mg²⁺ (mg/L) ÷ 12.15] × 50 (or [Ca²⁺ ÷ 40.1 + Mg²⁺ ÷ 24.3] × 100)",
+    "reason": "The hardness calculation uses the wrong conversion factor; dividing by atomic weights yields millimoles which must then be multiplied by 100, not 50."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Safety & Admin",
+    "old": "For confined space entry: supplied-air respirator or SCBA, safety harness, and retrieval line.",
+    "new": "For confined space entry: safety harness and retrieval line (plus supplied-air respirator or SCBA if atmospheric hazards exist or ventilation cannot maintain a safe atmosphere).",
+    "reason": "An SCBA or supplied-air respirator is not universally mandatory for all confined space entries; it depends on the presence of atmospheric hazards."
+  },
+  {
+    "bankKey": "wpi-class1-water",
+    "module": "Safety & Admin",
+    "old": "Atmospheric test, permit, attendant, SCBA",
+    "new": "Written hazard assessment and entry plan, permit, calibrated atmospheric testing, ventilation, attendant, rescue and retrieval arrangements, and respiratory protection appropriate to the hazards. SCBA alone never authorizes entry.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater-coll",
+    "module": "Advanced Collection System Design",
+    "old": "minimum cover 1.2 m (frost protection)",
+    "new": "minimum cover 1.2 m for traffic loading or 1.8-2.5+ m for frost protection",
+    "reason": "In Western Canada, frost penetration depths typically require 1.8 to 2.5 meters of cover, whereas 1.2 meters is only sufficient for traffic loading in milder coastal climates."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater-coll",
+    "module": "Advanced Collection System Design",
+    "old": "Minimum Value",
+    "new": "Design Value",
+    "reason": "Labeling a column 'Minimum Value' when it contains maximum parameter limits (like 3.0 m/s maximum velocity) is contradictory and confusing."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater-coll",
+    "module": "Hydraulics & Flow Analysis",
+    "old": "Full-pipe flow, clean water",
+    "new": "Full-pipe flow, conductive liquids",
+    "reason": "Electromagnetic meters require conductive liquids rather than clean water and are universally used for raw wastewater containing suspended solids."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater-coll",
+    "module": "Hydraulics & Flow Analysis",
+    "old": "SSO reporting: typically required within 24 hours of discovery",
+    "new": "SSO reporting: immediate notification is typically required for unauthorized discharges",
+    "reason": "The 24-hour reporting window is a standard US EPA rule; Canadian environmental regulations generally mandate immediate reporting for unauthorized discharges to the environment."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater-coll",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "Event reports: SSOs (within 24 hours), spills, equipment failures.",
+    "new": "Event reports: SSOs and spills (immediate reporting), equipment failures.",
+    "reason": "Provincial and federal regulations in Western Canada require immediate notification for unauthorized environmental releases rather than allowing up to 24 hours."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Nutrient Removal",
+    "old": "Denitrification recovers 2.86 g O₂ equivalent per g NO₃⁻-N reduced (alkalinity recovery).",
+    "new": "Denitrification recovers 2.86 g O₂ equivalent per g NO₃⁻-N reduced (oxygen credit) and 3.57 g CaCO₃ of alkalinity per g NO₃⁻-N reduced (alkalinity recovery).",
+    "reason": "Denitrification recovers 2.86 mg O2/mg NO3-N as an oxygen credit and 3.57 mg CaCO3/mg NO3-N as an alkalinity credit; conflating these values will cause calculation errors."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Nutrient Removal",
+    "old": "Chemical precipitation produces additional sludge — increases sludge production by 0.3–0.5 kg/kg P removed.",
+    "new": "Chemical precipitation produces additional sludge — typically 4–8 kg of dry chemical sludge per kg P removed (from metal phosphate and metal hydroxide precipitates).",
+    "reason": "Stoichiometrically, sludge production for chemical phosphorus removal is significantly higher than 0.3-0.5 kg/kg P due to metal phosphate and hydroxide masses."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Nutrient Removal",
+    "old": "Operators must understand the nitrogen mass balance: TKN in = TN out + N in sludge.",
+    "new": "Operators must understand the nitrogen mass balance: TN in = TN out + N in sludge + N₂ gas lost via denitrification.",
+    "reason": "The nitrogen mass balance must account for nitrogen gas lost to the atmosphere during denitrification."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Secondary Treatment Processes",
+    "old": "Recirculation ratio (R = recycle flow ÷ influent flow) improves performance and prevents drying. Hydraulic loading rate (HLR) = (Q + R) ÷ Filter Area; typical 1–10 m³/m²/d.",
+    "new": "Recirculation ratio (R = recycle flow ÷ influent flow) improves performance and prevents drying. Hydraulic loading rate (HLR) = (Q + Q_recycle) ÷ Filter Area = Q(1 + R) ÷ Filter Area; typical 1–10 m³/m²/d (low/intermediate rate) up to 10–40 m³/m²/d (high rate).",
+    "reason": "The hydraulic loading rate formula incorrectly adds a volumetric flow rate (Q) to a dimensionless ratio (R), and the trickling filter HLR ranges stated omit high-rate filters."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Secondary Treatment Processes",
+    "old": "HLR (trickling filter) = (Q + R) ÷ A",
+    "new": "HLR (trickling filter) = (Q + Q_recycle) ÷ A = Q(1 + R) ÷ A",
+    "reason": "The formula incorrectly combines Q with the dimensionless recirculation ratio R."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Secondary Treatment Processes",
+    "old": "Typical HRT: facultative lagoons 5–30 days; aerobic lagoons 3–10 days.",
+    "new": "Typical HRT: facultative lagoons 30–180 days (longer with seasonal storage in cold climates); aerated lagoons 5–30 days.",
+    "reason": "Facultative lagoons require a much longer retention time (30-180+ days) compared to mechanically aerated lagoons."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Safety, Regulations & Administration",
+    "old": "Every wastewater treatment plant must operate under an Environmental Compliance Approval (ECA) or equivalent provincial permit.",
+    "new": "Every wastewater treatment plant must operate under a provincial operating permit or approval (e.g., Operational Certificate / MWR Registration in BC, EPEA Approval in Alberta, Permit to Operate in Saskatchewan, or Environment Act Licence in Manitoba).",
+    "reason": "Environmental Compliance Approval (ECA) is an Ontario-specific term and should be generalized for other provincial jurisdictions."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Safety, Regulations & Administration",
+    "old": "Any exceedance of an ECA limit must be reported to the regulatory authority within the required timeframe (typically 2–7 days for non-emergency exceedances; immediately for emergency bypasses).",
+    "new": "Report permit-limit exceedances to the required authority within the timeframe and by the channels in the applicable regulation and permit. Emergency spills and bypasses can have immediate reporting duties; do not assume a universal 5–7-day written-report allowance.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Safety, Regulations & Administration",
+    "old": "Biosolids quality must be tested at the frequency specified in the regulation — typically quarterly for Class B and annually for Class A.",
+    "new": "Biosolids quality must be tested at the frequency specified in the provincial regulation or permit, which is typically determined by annual dry tonnage produced or batch volume.",
+    "reason": "Testing frequency for biosolids is based on the dry tonnage produced or batch volume, not strictly on its Class A or B designation."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Advanced Treatment & Effluent Quality",
+    "old": "UV dose is expressed in mJ/cm² — typical doses: 40 mJ/cm² for 3-log Giardia inactivation; 40 mJ/cm² for 4-log virus inactivation.",
+    "new": "UV dose is expressed in mJ/cm² — typical UV doses (EPA UVDGM): ~11 mJ/cm² for 3-log Giardia inactivation (40 mJ/cm² is a common baseline disinfection dose), while 4-log virus inactivation (adenovirus) requires 186 mJ/cm².",
+    "reason": "A 4-log virus inactivation standard (adenovirus) requires a significantly higher UV dose (186 mJ/cm²) compared to protozoa/bacteria baseline doses."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Advanced Treatment & Effluent Quality",
+    "old": "UV dose for 4-log virus inactivation = 40 mJ/cm² (typical reuse requirement)",
+    "new": "UV dose for 4-log virus (adenovirus) inactivation = 186 mJ/cm² (40 mJ/cm² is a baseline dose for bacteria/protozoa, not 4-log virus)",
+    "reason": "4-log virus inactivation requires 186 mJ/cm², making 40 mJ/cm² dangerously low and factually incorrect for this specific standard."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "module": "Advanced Treatment & Effluent Quality",
+    "old": "Restricted agricultural reuse (food crops): BOD <30 mg/L, TSS <30 mg/L, fecal coliform <200 CFU/100 mL.",
+    "new": "Restricted agricultural reuse (non-food crops or commercially processed food crops): BOD <30 mg/L, TSS <30 mg/L, fecal coliform <200 CFU/100 mL (raw/unprocessed food crops require unrestricted reuse quality).",
+    "reason": "Raw, unprocessed food crops require unrestricted reuse water quality, whereas the listed limits apply only to non-food or commercially processed crops."
+  },
+  {
+    "bankKey": "wpi-class2-water-dist",
+    "module": "Distribution System Components",
+    "old": "hf = 10.67 x L x Q^1.852 / (C^1.852 x D^4.87).",
+    "new": "hf = 10.67 x L x Q^1.852 / (C^1.852 x D^4.87), where hf = headloss (m), L = pipe length (m), Q = flow (m^3/s), and D = internal pipe diameter (m).",
+    "reason": "The Hazen-Williams constant 10.67 is specific to SI units, so omitting the required units for the variables causes massive calculation errors if other units are used."
+  },
+  {
+    "bankKey": "wpi-class2-water-dist",
+    "module": "Equipment Installation, O&M & Repair",
+    "old": "Parallel pumps: flow adds, head stays the same. Series pumps: head adds, flow stays the same.",
+    "new": "On a combined pump curve, parallel pumps add flows at a given head and series pumps add heads at a given flow. Against a real system curve with friction loss, parallel operation increases total flow (though less than Q1 + Q2) and slightly increases head, while series operation increases both head and flow.",
+    "reason": "The original text describes a theoretical combined pump curve; against a real system curve with friction loss, parallel pumps do not double flow and series pumps do not maintain the exact same flow."
+  },
+  {
+    "bankKey": "wpi-class2-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "Control: increase chloramine dose, reduce water age, flush dead ends, or breakpoint chlorination.",
+    "new": "Control: adjust the chlorine-to-ammonia ratio or boost chlorine (to consume free ammonia), reduce water age, flush dead ends, or temporarily switch to free chlorine (breakpoint chlorination).",
+    "reason": "Simply increasing the overall chloramine dose can exacerbate nitrification by adding more free ammonia; the correct action is to boost the chlorine-to-ammonia ratio."
+  },
+  {
+    "bankKey": "wpi-class2-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "Action level: lead > 15 ug/L or copper > 1.3 mg/L in > 10% of first-draw samples triggers action.",
+    "new": "Under Health Canada's Guidelines for Canadian Drinking Water Quality (GCDWQ), the Maximum Acceptable Concentration (MAC) is 0.005 mg/L (5 ug/L) for lead and 2 mg/L for copper (Aesthetic Objective <= 1 mg/L).",
+    "reason": "The values provided are based on the US EPA Lead and Copper Rule, whereas the context requires Canadian GCDWQ standards."
+  },
+  {
+    "bankKey": "wpi-class2-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "> 1.3 mg/L in > 10% samples",
+    "new": "MAC 2 mg/L (AO <= 1 mg/L)",
+    "reason": "The 1.3 mg/L limit is a US EPA action level, which is incorrect for a Canadian regulatory context."
+  },
+  {
+    "bankKey": "wpi-class2-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "Lead action level: > 15 ug/L in > 10% of first-draw samples",
+    "new": "Health Canada GCDWQ MAC for lead: 0.005 mg/L (5 ug/L)",
+    "reason": "The 15 ug/L limit is a US EPA standard and must be corrected to the Canadian GCDWQ MAC of 5 ug/L."
+  },
+  {
+    "bankKey": "wpi-class2-water",
+    "module": "System Design & Engineering",
+    "old": "Metering pump capacity must exceed the maximum required feed rate by at least 20% to allow for turndown.",
+    "new": "Metering pump capacity should exceed the maximum required feed rate by 20–25% as a design safety margin, while keeping minimum required feed rates within the pump's turndown range.",
+    "reason": "Oversizing a pump provides a capacity safety margin, whereas turndown refers to the controllable flow range; oversizing actually decreases low-flow turndown capability."
+  },
+  {
+    "bankKey": "wpi-class2-water",
+    "module": "System Design & Engineering",
+    "old": "Completely mixed reactors (CSTRs) have the lowest T₁₀/HRT (~0.3); plug flow reactors (PFRs) approach 1.0.",
+    "new": "Completely mixed reactors (CSTRs) have the lowest T₁₀/HRT (~0.1); plug flow reactors (PFRs) approach 1.0.",
+    "reason": "The theoretical T10/HRT value for an ideal completely mixed reactor is approximately 0.1, whereas 0.3 indicates poor but existing baffling."
+  },
+  {
+    "bankKey": "wpi-class2-water",
+    "module": "Advanced Laboratory & Monitoring",
+    "old": "Lead and copper rule requires monitoring at customer taps — 90th percentile action levels: Pb = 15 µg/L; Cu = 1,300 µg/L.",
+    "new": "Tap water corrosion monitoring is guided by Health Canada GCDWQ limits: the MAC for lead (Pb) is 5 µg/L (0.005 mg/L) and the MAC for copper (Cu) is 2,000 µg/L (2 mg/L; AO ≤ 1,000 µg/L).",
+    "reason": "The content explicitly targets Western Canada (WPI-aligned), so it must use Health Canada's GCDWQ limits for lead and copper rather than US EPA rules."
+  },
+  {
+    "bankKey": "wpi-class2-water",
+    "module": "Advanced Laboratory & Monitoring",
+    "old": "≤ 15 µg/L action level",
+    "new": "≤ 5 µg/L (Health Canada MAC)",
+    "reason": "The table needs to reflect the Canadian limit of 5 µg/L, not the US EPA 15 µg/L action level."
+  },
+  {
+    "bankKey": "wpi-class2-water",
+    "module": "Advanced Laboratory & Monitoring",
+    "old": "Lead action level = 15 µg/L at 90th percentile of first-draw tap samples",
+    "new": "Lead MAC = 5 µg/L (0.005 mg/L) at the tap under Health Canada GCDWQ (note: US EPA LCR uses 15 µg/L)",
+    "reason": "The exam tip must present the correct Canadian regulatory limits since operators tested in Canada will be quizzed on the GCDWQ."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater-coll",
+    "module": "Leadership, Safety & Regulatory Management",
+    "old": "Regulator within 24 hours",
+    "new": "Regulator immediately (per permit conditions)",
+    "reason": "In many jurisdictions, particularly in Canada, environmental regulations require immediate reporting of sanitary sewer overflows or spills to the environment."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater-coll",
+    "module": "System Hydraulic Modelling",
+    "old": "Design storm return period: 2-year for local sewers, 10-year for trunk sewers (typical)",
+    "new": "Storm return periods for local, trunk and sanitary I/I design follow the municipality’s current design criteria and approved model; they are not one universal set of Canadian values.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Biological Nutrient Removal",
+    "old": "Bardenpho (5-stage, very low TN)",
+    "new": "Bardenpho (5-stage, very low TN and TP)",
+    "reason": "The 5-stage Bardenpho process includes an initial anaerobic zone specifically to achieve biological phosphorus removal alongside nitrogen removal."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Advanced Biosolids Management",
+    "old": "VS reduction (%) = (VS in − VS out) / VS in × 100.",
+    "new": "VS reduction (%) = [(VS in − VS out) / (VS in − (VS in × VS out))] × 100.",
+    "reason": "The simplified mass formula does not work for typical percentage VS lab data, which requires the Van Kleeck equation on certification exams."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Advanced Biological Treatment",
+    "old": "Control: chlorination of return sludge, selector zones, or reducing F/M ratio.",
+    "new": "Control: chlorination of return sludge, high-F/M selector zones, increasing DO, or increasing F/M ratio.",
+    "reason": "Low F/M causes filamentous bulking; reducing it further worsens the issue, whereas creating high-F/M selector zones helps correct it."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Advanced Biological Treatment",
+    "old": "Pin floc (small, dispersed floc): caused by low SRT or toxic shock — increase SRT. Straggler floc (light, fluffy): caused by high SRT or low F/M — decrease SRT.",
+    "new": "Pin floc (small, dispersed floc): caused by high SRT or low F/M — decrease SRT. Straggler floc (light, fluffy): caused by low SRT or toxic shock — increase SRT.",
+    "reason": "The conditions and solutions for pin floc and straggler floc are incorrectly reversed in the original text."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Advanced Biological Treatment",
+    "old": "SRT = MLSS × V / WAS × MLSS_WAS.",
+    "new": "SRT = (MLSS × V) / [(Q_WAS × MLSS_WAS) + (Q_eff × TSS_eff)].",
+    "reason": "The formula lacks necessary parentheses for proper algebraic calculation and incorrectly omits effluent solids losses."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Health, Safety & Environmental Management",
+    "old": "highly toxic (IDLH = 50 ppm)",
+    "new": "highly toxic (IDLH = 100 ppm)",
+    "reason": "The NIOSH Immediately Dangerous to Life or Health (IDLH) concentration for H₂S is officially 100 ppm."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Health, Safety & Environmental Management",
+    "old": "Effluent monitoring: BOD, TSS, total phosphorus, total nitrogen, and E. coli must be monitored and reported per the facility's Environmental Compliance Approval (ECA). Bypass events (untreated or partially treated discharge) must be reported immediately to the Ministry. Spill reporting: any spill that may reach a water body must be reported to the Spills Action Centre (Ontario: 1-800-268-6060).",
+    "new": "Monitor and report effluent under the applicable provincial permit or approval and, where applicable, federal WSER. Spill and bypass reporting recipients, thresholds and deadlines follow the event-specific provincial and federal requirements; do not assume every event has identical notification duties.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "Ontario ECAs specify effluent limits, monitoring requirements, and operational conditions for each wastewater treatment plant.",
+    "new": "Provincial operating approvals or permits and the federal WSER specify effluent limits, monitoring requirements, and operational conditions for each wastewater treatment plant.",
+    "reason": "Ontario ECAs are region-specific; study materials for Western Canada should reference provincial operating approvals and federal WSER limits."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Advanced Process Control & Troubleshooting",
+    "old": "Oxygen transfer rate (OTR) = α × SOTR × (β × C_sat − C_actual) / C_sat_20.",
+    "new": "Actual oxygen transfer rate (AOTR) = α × F × SOTR × 1.024^(T−20) × (β × C_sat − C_actual) / C_sat_20.",
+    "reason": "Failing to account for temperature and fouling factors leads to inaccurate actual oxygen transfer rate (AOTR) calculations."
+  },
+  {
+    "bankKey": "wpi-class3-water-dist",
+    "module": "Distribution System Components",
+    "old": "Turnover rate = volume drawn per day / tank volume — target > 3 turnovers per week.",
+    "new": "Turnover rate = (volume drawn per day × 7) / tank volume — target > 3 turnovers per week.",
+    "reason": "The original formula calculates a daily turnover rate, which mathematically mismatches the stated weekly target and will confuse learners."
+  },
+  {
+    "bankKey": "wpi-class3-water-dist",
+    "module": "Equipment Installation, O&M & Repair",
+    "old": "Spray-applied mortar lining restores structural integrity.",
+    "new": "Spray-applied mortar lining prevents internal corrosion and improves hydraulics but is non-structural.",
+    "reason": "Cement mortar lining is a non-structural rehabilitation method used for corrosion protection and hydraulic improvement, not structural restoration."
+  },
+  {
+    "bankKey": "wpi-class3-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "Laboratory QA/QC: blanks, duplicates, and spikes verify analytical accuracy.",
+    "new": "Laboratory QA/QC: blanks check for contamination, duplicates verify precision, and spikes verify analytical accuracy.",
+    "reason": "Lumping blanks, duplicates, and spikes as verifying 'accuracy' fails to distinguish between contamination, precision, and accuracy, which is a critical exam concept."
+  },
+  {
+    "bankKey": "wpi-class3-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "Chloramine conversion reduces THMs but can increase HAAs.",
+    "new": "Chloramine conversion reduces both THMs and HAAs, but can increase nitrogenous DBPs and cause nitrification.",
+    "reason": "Chloramination reduces both THMs and HAAs; its primary trade-offs are nitrification and the formation of nitrogenous DBPs like NDMA."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Advanced Treatment & Disinfection",
+    "old": "The Cl₂:NH₃ ratio must be ≤5:1 by weight to prevent dichloramine formation.",
+    "new": "Express the chlorine-to-ammonia ratio as Cl₂:NH₃-N by mass. Ratios around 3:1–5:1 commonly favour monochloramine, but pH, mixing, contact time and other conditions affect speciation; the ratio alone does not guarantee prevention of dichloramine.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Advanced Treatment & Disinfection",
+    "old": "NDMA is a chloramine DBP regulated at 9 ng/L in Ontario and BC.",
+    "new": "NDMA: Health Canada guideline MAC is 40 ng/L; Ontario O. Reg. 169/03 separately specifies 9 ng/L. Confirm the applicable provincial requirement rather than assuming one national limit is adopted everywhere.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Advanced Treatment & Disinfection",
+    "old": "UV validation: dose = mW/cm² × seconds; lamp intensity decreases with age — monitor UVT continuously",
+    "new": "UV validation: dose = mW/cm² × seconds; lamp intensity decreases with age and fouling (monitor with UV intensity sensors), and monitor UVT continuously for water quality changes",
+    "reason": "UV transmittance (UVT) monitors water quality, while UV intensity sensors are specifically used to monitor lamp aging and sleeve fouling."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Filtration & Membrane Systems",
+    "old": "Filtered water must be ≤0.1 NTU (95th percentile) per GCDWQ. Individual filter effluent must be ≤0.3 NTU at all times.",
+    "new": "Canadian conventional/direct filtration guideline: ≤0.3 NTU in at least 95% of measurements, with an operational goal of ≤0.1 NTU. Membrane guidance uses ≤0.1 NTU in at least 99% of measurements. Treatment credit, integrity and maximum-turbidity conditions depend on the applicable jurisdiction, procedure and approval.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Filtration & Membrane Systems",
+    "old": "Turbidity spikes after filter-to-waste (FTW) ripening are normal; filters should not go online until turbidity is stable.",
+    "new": "Initial turbidity spikes after backwashing during filter-to-waste (FTW) ripening are normal; filters should remain in FTW and not go online until turbidity stabilizes below target.",
+    "reason": "Turbidity spikes are expected during the filter-to-waste (FTW) ripening period after backwashing, not after FTW is complete."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Process Control & Optimization",
+    "old": "Flow-paced chemical dosing",
+    "new": "Residual/analyzer feedback adjusting a flow controller setpoint (compound-loop/trim control)",
+    "reason": "Flow-paced dosing by itself is feedforward (ratio) control; cascade control requires a primary feedback analyzer to trim the secondary loop."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Regulatory Compliance & QMS",
+    "old": "Adverse water quality incidents (AWQIs) must be reported to the local Medical Officer of Health (MOH) and the Ministry within 24 hours.",
+    "new": "Ontario reportable AWQIs require immediate oral notification to the MOH and Ministry’s Spills Action Centre, followed by written notice within 24 hours. Other provinces use their own event-specific reporting requirements.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Regulatory Compliance & QMS",
+    "old": "Alberta: AWQMS requires licensed operators and 24-hour reporting for adverse events.",
+    "new": "Alberta drinking-water operation follows the applicable EPEA approval, Potable Water Regulation and current drinking-water requirements; confirm the required safety-planning and reporting provisions for the system.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Regulatory Compliance & QMS",
+    "old": "24 h for AWQIs",
+    "new": "Ontario reportable AWQIs require immediate oral notification to the MOH and Ministry’s Spills Action Centre, followed by written notice within 24 hours. Other provinces use their own event-specific reporting requirements.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class3-water",
+    "module": "Regulatory Compliance & QMS",
+    "old": "24 h for exceedances",
+    "new": "Immediate reporting for upsets and adverse microbial results",
+    "reason": "Upsets and adverse microbial results in Saskatchewan require immediate reporting."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Advanced Process Control & Optimization",
+    "old": "SRT (days) = (MLSS × V) / (Qw × MLSS).",
+    "new": "SRT (days) = (MLSS × V) / (Qw × Xw + Qe × Xe).",
+    "reason": "Using MLSS for both the reactor and the waste stream mathematically cancels it out and ignores the much higher suspended solids concentration of the wasted sludge."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Advanced Process Control & Optimization",
+    "old": "Biogas yield ≈ 0.35 m³ CH₄/kg VS destroyed.",
+    "new": "Methane yield ≈ 0.35 m³ CH₄/kg COD destroyed (or ≈ 0.50–0.65 m³ CH₄/kg VS destroyed).",
+    "reason": "The 0.35 m³ value applies to kg of COD destroyed at standard temperature and pressure, whereas 1 kg of VS destroyed yields a higher volume of methane."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Advanced Process Control & Optimization",
+    "old": "nitrifiers have SRT > 10 days at 20°C",
+    "new": "nitrifier minimum washout SRT is ~2–3 days at 20°C (design SRT ~5–8 days at 20°C, increasing to >10 days at 10°C)",
+    "reason": "Nitrifiers grow faster at 20°C, meaning their washout SRT is much lower (2-3 days) than the 10+ days needed at colder temperatures."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Advanced Nutrient Removal & Resource Recovery",
+    "old": "Alum dose (mg/L) = (P_in − P_target) × MW_Al / MW_P × molar_ratio × (MW_alum / MW_Al).",
+    "new": "Alum dose (mg/L) = (P_in − P_target) × (molar_ratio / MW_P) × (MW_alum / 2).",
+    "reason": "The original formula overlooks that each mole of alum contains two moles of aluminum, which mathematically overestimates the required chemical dose by 100%."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Advanced Nutrient Removal & Resource Recovery",
+    "old": "Class A biosolids: vector attraction reduction + pathogen reduction; Class B: pathogen reduction only",
+    "new": "US EPA Class A and Class B biosolids involve pathogen and vector-attraction reduction, with stricter pathogen requirements for Class A. These US labels do not establish a Canadian provincial land-application category.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Regulatory Compliance, Reporting & Environmental Management",
+    "old": "In Ontario, wastewater treatment plants operate under Environmental Compliance Approvals (ECAs) issued under the Ontario Water Resources Act (OWRA).",
+    "new": "In Western Canada, wastewater treatment plants operate under provincial operating permits, approvals, or registrations (such as under BC's Environmental Management Act or Alberta's EPEA).",
+    "reason": "ECAs and the OWRA are Ontario-specific regulatory frameworks that do not apply to Western Canadian jurisdictions."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Regulatory Compliance, Reporting & Environmental Management",
+    "old": "Ministry's Spills Action Centre (SAC)",
+    "new": "provincial 24-hour environmental spill reporting centre",
+    "reason": "The Spills Action Centre (SAC) is an Ontario-only environmental reporting line."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Regulatory Compliance, Reporting & Environmental Management",
+    "old": "ECA exceedance: notify Ministry immediately; do not wait for confirmation — failure to report is an offence",
+    "new": "Report a permit or approval exceedance through the channels and within the deadlines required by the applicable provincial law and approval; emergency notification may be required before confirmatory sampling.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Emergency Response & Resilience Planning",
+    "old": "IT security, Ministry, CISA",
+    "new": "IT security, provincial regulator, CCCS",
+    "reason": "CISA is a United States agency, whereas Canada uses the Canadian Centre for Cyber Security (CCCS) for cyber incident reporting."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Health, Safety & Environmental Stewardship",
+    "old": "Ontario OHSA: employers must take every precaution reasonable in the circumstances for the protection of workers.",
+    "new": "Provincial OHS legislation: employers must ensure the health and safety of workers and take all reasonable precautions.",
+    "reason": "Citing the Ontario OHSA specifically is incorrect for a study guide targeted at Western Canadian operators."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Health, Safety & Environmental Stewardship",
+    "old": "JHSC: required for 20+ workers; monthly inspections; investigate critical injuries within 48 hours",
+    "new": "Joint health and safety committee requirements and investigation deadlines depend on the province, workplace type and worker count; check the applicable OHS law.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Health, Safety & Environmental Stewardship",
+    "old": "(Spills Action Centre)",
+    "new": "(provincial 24-hour spill reporting line)",
+    "reason": "The Spills Action Centre is an Ontario agency and does not exist in Western Canada."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Health, Safety & Environmental Stewardship",
+    "old": "H₂S (TLV-TWA 1 ppm, IDLH 50 ppm)",
+    "new": "H₂S (TLV-TWA 1 ppm, IDLH 100 ppm)",
+    "reason": "The NIOSH IDLH (Immediately Dangerous to Life or Health) standard for hydrogen sulfide is 100 ppm, not 50 ppm."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Wastewater Collection",
+    "old": "Ontario's Asset Management Planning regulation (O. Reg. 588/17)",
+    "new": "provincial municipal asset management frameworks",
+    "reason": "O. Reg. 588/17 is an Ontario-specific regulation rather than a general Western Canadian asset management framework."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Wastewater Collection",
+    "old": "Ontario's approach: demonstrate 85% annual capture or equivalent environmental performance.",
+    "new": "A Canadian combined-sewer control plan follows the applicable provincial procedure and approval, including locally specified wet-weather capture and treatment targets.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Wastewater Collection",
+    "old": "MECP can issue Director's Orders requiring CMOM implementation for non-compliant systems.",
+    "new": "Provincial regulators may require corrective operational and maintenance programs through the applicable law and approvals; US CMOM terminology is not a universal Canadian regulatory mandate.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-wastewater",
+    "module": "Wastewater Collection",
+    "old": "Infrastructure Ontario (IO) loans — low-interest, 20–30 year terms; (4) Federal/Provincial grants — ICIP, OCIF, Green Infrastructure Fund;",
+    "new": "provincial/municipal infrastructure financing subject to the lender’s current eligibility and terms; (4) Federal/Provincial grants subject to current program eligibility and availability;",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-water-dist",
+    "module": "Water Quality Monitoring & Lab",
+    "old": "0.0002 mg/L (PFOA + PFOS combined)",
+    "new": "0.00003 mg/L (Health Canada objective: sum of 25 specified PFAS)",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Advanced Process Control",
+    "old": "Flow-paced chemical dosing",
+    "new": "Compound-loop residual control",
+    "reason": "Flow-paced chemical dosing is an open-loop feedforward strategy, whereas cascade control requires one feedback controller to provide the setpoint for another."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Advanced Water Quality",
+    "old": "PFAS (PFOA, PFOS) are regulated at 70 ng/L (US EPA) and 200 ng/L (Health Canada interim MAC).",
+    "new": "Health Canada’s drinking-water objective is 30 ng/L (0.00003 mg/L) for the sum of 25 specified PFAS. This national objective is not automatically a provincial legal limit; confirm the applicable jurisdiction’s current rules.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Advanced Water Quality",
+    "old": "9 ng/L (ON, BC)",
+    "new": "40 ng/L (GCDWQ); 9 ng/L (ON)",
+    "reason": "British Columbia uses the Health Canada MAC of 40 ng/L for NDMA, whereas 9 ng/L is an Ontario-specific standard."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Advanced Water Quality",
+    "old": "PAC dose (mg/L) = target removal × initial concentration / adsorption capacity.",
+    "new": "PAC dose (mg/L) = (initial concentration − target concentration) / adsorption capacity.",
+    "reason": "The provided PAC formula is mathematically and dimensionally incorrect for determining carbon dosage via adsorption mass balance."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Emergency Response & Contingency Planning",
+    "old": "Spills Action Centre, MOH",
+    "new": "Provincial spill reporting line, health authority",
+    "reason": "The 'Spills Action Centre' is a specific Ontario provincial hotline and does not apply in Western Canadian provinces."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Plant Management & Leadership",
+    "old": "ECA + monitoring plan",
+    "new": "Operating permit + monitoring plan",
+    "reason": "An Environmental Compliance Approval (ECA) is an Ontario-specific regulatory instrument and should be replaced with generalized terminology."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "The DRO is the highest-certified operator at a facility and is legally responsible for the operation of the facility in compliance with all applicable regulations. The DRO must be on-call at all times and must be notified of any adverse water quality incidents.",
+    "new": "The operator in Direct Responsible Charge (DRC) holds a certificate at or above the facility classification and oversees operational compliance. Qualified DRC coverage (the primary DRC or a designated alternate) must be available at all times and notified of adverse events.",
+    "reason": "The Direct Responsible Charge (DRC) is the standard WPI term, and regulations allow for designated qualified alternates to share on-call duties."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "PFOA+PFOS 200 ng/L (interim)",
+    "new": "total PFAS 30 ng/L (Objective)",
+    "reason": "Health Canada replaced individual PFOS and PFOA guidelines with a 30 ng/L objective for total PFAS, rather than a combined 200 ng/L interim MAC."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "AWQIs must be reported to the local Medical Officer of Health (MOH) and the Ministry within 24 hours (Ontario O. Reg. 170/03). AWQIs include: E. coli detection, total coliform >10 CFU/100 mL, treatment failure, turbidity exceedance, or any condition that may pose a health risk.",
+    "new": "Adverse events must be reported immediately by phone to the local Health Authority and provincial regulator. Adverse events include: E. coli detection, treated water total coliform >0 CFU/100 mL, treatment failure, acute turbidity exceedance, or any condition posing a health risk.",
+    "reason": "Acute water quality incidents require immediate verbal notification across jurisdictions, not within 24 hours, and positive total coliform results trigger action in treated water."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "AWQI reporting: 24 hours to MOH and Ministry; do not wait for confirmation — report immediately",
+    "new": "Adverse reporting: report acute events immediately to the health authority and regulator; do not wait for confirmation",
+    "reason": "The tip contradicts itself and standard practices, which require immediate verbal reporting for acute hazards without waiting for confirmation."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Regulatory Compliance & Reporting",
+    "old": "Turbidity: individual filter >0.3 NTU at any time is an exceedance; 95th percentile >0.1 NTU is an exceedance",
+    "new": "Canadian conventional/direct filtration guidance: ≤0.3 NTU in at least 95% of measurements; membrane guidance: ≤0.1 NTU in at least 99%. Confirm the applicable treatment-credit, integrity and maximum-turbidity conditions.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Source Water Protection",
+    "old": "Ontario Clean Water Act (2006) requires source water protection plans for all municipal drinking water systems.",
+    "new": "Provincial drinking water legislation and frameworks guide source water protection planning for municipal drinking water systems.",
+    "reason": "The Ontario Clean Water Act is jurisdiction-specific and should be replaced with a general reference to provincial drinking water frameworks."
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "module": "Source Water Protection",
+    "old": "Cyanobacteria (blue-green algae) produce toxins (microcystins, cylindrospermopsin, anatoxin-a) that are not removed by conventional treatment.",
+    "new": "Conventional treatment can remove intact cyanobacterial cells; dissolved cyanotoxin control requires toxin-specific validated treatment such as appropriate activated carbon or oxidation. Avoid assuming cell removal alone controls dissolved toxins.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Bacteriological Testing",
+    "old": "incubate at 35 degrees C (total coliform) or 44.5 degrees C (fecal coliform/E. coli)",
+    "new": "incubate at 35 degrees C (total coliform, and E. coli on MI/Chromocult agar) or 44.5 degrees C (fecal coliform on m-FC agar)",
+    "reason": "Not all E. coli methods incubate at 44.5°C; MI agar and Chromocult use 35°C, making the original statement misleading."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Bacteriological Testing",
+    "old": "Minimum sample volume: 100 mL for drinking water. Holding time: 6 hours (refrigerated, dark). Filtration must be performed within 6 hours of collection.",
+    "new": "Use the sample bottle and volume directed by the licensed laboratory. Ontario’s accepted drinking-water methods list 48 hours maximum for total coliform and E. coli, with cooled transport and no freezing. Analyze promptly and obey any shorter licensed-method or laboratory delivery limit; non-potable methods have their own holding times.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Bacteriological Testing",
+    "old": "Presence-Absence (P-A) test (Standard Methods 9221E): 100 mL sample added to P-A broth; incubated at 35 degrees C for 48 hours; yellow = total coliform positive; fluorescence under UV = E. coli positive.",
+    "new": "Presence-Absence (P-A) test (Standard Methods 9221D): 100 mL sample added to P-A broth; incubated at 35 degrees C for 24-48 hours; yellow = presumptive total coliform positive (requires confirmation; MUG must be included for E. coli UV fluorescence).",
+    "reason": "Standard Methods 9221E is the Fecal Coliform test, P-A is 9221D, and standard P-A broth lacks MUG for E. coli fluorescence."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Bacteriological Testing",
+    "old": "Quanti-Tray/2000: quantitative MPN method using Colilert — 97 large wells + 48 small wells for MPN calculation.",
+    "new": "Quanti-Tray/2000: quantitative MPN method using Colilert — 49 large wells + 48 small wells (97 wells total) for MPN calculation.",
+    "reason": "Quanti-Tray/2000 has 49 large wells and 48 small wells, not 97 large wells."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Chemical Testing",
+    "old": "copper (MAC 1.0 mg/L)",
+    "new": "copper (AO 1.0 mg/L)",
+    "reason": "Copper has an Aesthetic Objective (AO) of 1.0 mg/L in Ontario O. Reg. 169/03, not a MAC."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Chemical Testing",
+    "old": "manganese (MAC 0.12 mg/L)",
+    "new": "manganese (Ontario AO 0.05 mg/L; Health Canada MAC 0.12 mg/L)",
+    "reason": "Manganese is an AO of 0.05 mg/L in Ontario; 0.12 mg/L is a Health Canada MAC not yet adopted in O. Reg. 169/03."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Chemical Testing",
+    "old": "Lead MAC = 0.010 mg/L (10 ug/L) — first-draw samples after 6-hour stagnation",
+    "new": "Lead MAC = 0.010 mg/L (10 ug/L) — under O. Reg. 170/03 Schedule 15.1, plumbing samples are taken after a 5-minute flush and 30-minute stagnation",
+    "reason": "Ontario community lead testing specifies a 5-minute flush and 30-minute stagnation, not a 6-hour stagnation (which is the US EPA rule)."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Disinfection",
+    "old": "Minimum residual in distribution system: 0.05 mg/L free chlorine (or equivalent combined chlorine). Maximum residual: 4.0 mg/L free chlorine (AO).",
+    "new": "Minimum residual in distribution system under O. Reg. 170/03: 0.05 mg/L free chlorine or 0.25 mg/L combined chlorine. Maximum free chlorine residual: 4.0 mg/L (US EPA MRDL; no numeric AO in Ontario O. Reg. 169/03).",
+    "reason": "Ontario O. Reg. 170/03 specifies a minimum combined chlorine residual of 0.25 mg/L, and there is no 4.0 mg/L AO for free chlorine in Ontario."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Laboratory & Sampling",
+    "old": "Key holding times: microbiological (E. coli, total coliform) = 6 hours",
+    "new": "Key holding times: drinking-water E. coli and total coliform = 48 hours under Ontario’s accepted methods, subject to the licensed laboratory’s instructions and any shorter method limit. Non-potable and wastewater samples follow their own analytical methods",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Math",
+    "old": "Geometric mean: nth root of the product of n values — used for E. coli and fecal coliform compliance (geometric mean < 200 CFU/100 mL).",
+    "new": "Geometric mean: nth root of the product of n values — used for wastewater effluent E. coli compliance (monthly geometric mean <= 200 CFU/100 mL; note drinking water E. coli MAC is 0 CFU/100 mL).",
+    "reason": "Stating E. coli compliance is < 200 CFU/100 mL without context is misleading for drinking water operators, as the drinking water limit is 0 CFU/100 mL."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Regulation",
+    "old": "Key MACs: E. coli = 0 CFU/100 mL; total coliform = 0 CFU/100 mL; turbidity = 1 NTU (filtered systems);",
+    "new": "Key MACs: E. coli = 0 CFU/100 mL; total coliform = 0 CFU/100 mL; (note: turbidity has an AO of 5 NTU at point of consumption, while > 1.0 NTU at a filter/treatment plant is an adverse reporting trigger under O. Reg. 170/03 Schedule 16);",
+    "reason": "Turbidity 1 NTU is an adverse reporting threshold under O. Reg. 170/03, not a MAC in O. Reg. 169/03 (which sets an AO of 5 NTU)."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Regulation",
+    "old": "record-keeping (minimum 5 years for most records); annual summary report (by February 28).",
+    "new": "record-keeping under O. Reg. 170/03 (2 years for operational/microbiological records; 6 years for chemical/lead/reports; 15 years for specified records; 5 years for logbooks under O. Reg. 128/04); Section 11 Annual Report due February 28 and Schedule 22 Summary Report due March 31.",
+    "reason": "O. Reg. 170/03 establishes staggered retention periods (2, 6, 15 years) rather than a uniform 5 years, and there are distinct deadlines for the Annual vs. Summary reports."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Regulation",
+    "old": "Notification timeline: E. coli or total coliform detection — notify MOH and MECP immediately; turbidity > 1 NTU — notify MECP immediately; any adverse result — notify within 24 hours if not already done.",
+    "new": "For reportable adverse results under Ontario O. Reg. 170/03 Schedule 16, notify the MOH and Ministry’s Spills Action Centre immediately by phone or in person and give written notice within 24 hours. Apply the parameter-specific reporting criteria and exceptions, including those for fluoride, THMs and HAAs.",
+    "reason": "Manual release amendment: verified units, source scope or safety wording; original proposal retained in accepted-changes.json."
+  },
+  {
+    "bankKey": "wqa",
+    "module": "Water Characteristics",
+    "old": "< 0.12 mg/L (MAC)",
+    "new": "< 0.05 mg/L (Ontario AO; Health Canada MAC 0.12 mg/L)",
+    "reason": "Manganese has an Aesthetic Objective (AO) of 0.05 mg/L in Ontario, not a MAC of 0.12 mg/L."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Maintain Lift Stations",
+    "old": "t_cycle = V_ww / (Q_pump - Q_in)",
+    "new": "t_cycle = V_ww / (Q_pump - Q_in) + V_ww / Q_in; assumes constant flow with 0 < Q_in < Q_pump and consistent units",
+    "reason": "Cycle time is pump run time plus wet-well fill time."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Maintain Lift Stations",
+    "old": "Wet well volume / net pump discharge rate",
+    "new": "Run time (volume ÷ net pump-out rate) plus fill time (volume ÷ inflow)",
+    "reason": "Matches the corrected cycle-time formula."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Evaluate and Maintain Equipment",
+    "old": "(1000 x P_motor)",
+    "new": "(1000 x P_shaft)",
+    "reason": "Pump efficiency uses shaft (brake) power; motor input power gives wire-to-water efficiency."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Evaluate and Maintain Equipment",
+    "old": "P_motor in kW",
+    "new": "ρ = 1000 kg/m3, g = 9.81 m/s², P_shaft in kW",
+    "reason": "Defines every variable in the formula."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Monitor, Evaluate and Adjust Collection System",
+    "old": "RDII = (Wet Weather Flow - Dry Weather Flow) / Rainfall Depth",
+    "new": "RDII = Wet Weather Flow - Dry Weather Flow",
+    "reason": "Dividing a flow by rainfall depth alone is not dimensionally valid."
+  },
+  {
+    "bankKey": "class2-wastewater-coll",
+    "module": "Monitor, Evaluate and Adjust Collection System",
+    "old": "Quantify I/I response per mm of rainfall",
+    "new": "RDII flow; divide the RDII volume by the rainfall volume on the sewershed to get the R-value",
+    "reason": "Gives the correct normalisation."
+  },
+  {
+    "bankKey": "class3-wastewater-coll",
+    "module": "Maintain and Restore Collection System",
+    "old": "The Ontario Municipal Infrastructure Strategy requires municipalities to develop asset management plans",
+    "new": "Ontario Regulation 588/17 requires municipalities to develop asset management plans",
+    "reason": "O. Reg. 588/17 is the current legal requirement."
+  },
+  {
+    "bankKey": "class4-wastewater",
+    "module": "Sludge Treatment",
+    "old": "Ontario Regulation 267/03 (Nutrient Management Act) regulates biosolids land application. Categories: Class A (exceptional quality) — unrestricted use; Class B — restricted use (setbacks, site restrictions, injection or incorporation required). Class A requirements: fecal coliforms < 1,000 MPN/g TS; Salmonella < 3 MPN/4g TS; vector attraction reduction. Class B requirements: fecal coliforms < 2,000,000 MPN/g TS; site restrictions apply.",
+    "new": "Ontario O. Reg. 267/03 regulates agricultural application of sewage biosolids as Category 3 NASM. CP1 and CP2 are pathogen categories, and CM1 and CM2 are regulated-metal categories. Schedule 6 dry-weight E. coli limits do not exceed 1,000 CFU/g total solids for CP1 or 2,000,000 CFU/g total solids for CP2; CP1 also has other pathogen limits. E. coli alone does not establish the category. Apply all sampling, NASM-plan, setback and timing requirements.",
+    "reason": "Ontario uses CP1/CP2 NASM categories, not US Part 503 Class A/B."
+  },
+  {
+    "bankKey": "wpi-class2-wastewater-coll",
+    "module": "Hydraulics & Flow Analysis",
+    "old": "Partial-pipe flow, suspended solids",
+    "new": "A clamp-on Doppler meter ordinarily needs a full pipe and suitable suspended reflectors; for partial flow use a validated meter appropriate to the installation.",
+    "reason": "A clamp-on Doppler meter needs a full pipe."
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "module": "Health, Safety & Environmental Management",
+    "old": "H₂S IDLH 50 ppm",
+    "new": "H₂S IDLH 100 ppm",
+    "reason": "NIOSH IDLH for hydrogen sulphide is 100 ppm."
+  }
+]

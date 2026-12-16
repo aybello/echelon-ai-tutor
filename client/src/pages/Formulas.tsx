@@ -220,7 +220,7 @@ const CATEGORIES: FormulaCategory[] = [
         units: "kg/d",
         variables: [
           { sym: "Q", desc: "Flow rate (m³/d)" },
-          { sym: "0.74", desc: "Ratio of CaO to CaCO₃ molecular weights (56/74)" },
+          { sym: "0.74", desc: "Ratio of hydrated lime Ca(OH)₂ to CaCO₃ molecular weights (74/100); use 0.56 for quicklime CaO" },
         ],
         example: {
           problem: "A plant treats 10,000 m³/d. Bicarbonate alkalinity = 200 mg/L as CaCO₃. What is the lime dose?",
@@ -279,7 +279,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "V²/2g", desc: "Velocity head (m)" },
           { sym: "z", desc: "Elevation head (m)" },
         ],
-        tip: "Total head is conserved in ideal flow. In real systems, subtract head loss (hL) from the right side.",
+        tip: "Total head is conserved in ideal flow. In real systems, add head loss (hL) to the right side (or subtract from the left).",
       },
       {
         name: "Darcy-Weisbach Head Loss",
@@ -424,7 +424,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "E = (220 − 15) ÷ 220 × 100 = 205 ÷ 220 × 100 = 93.2%",
           answer: "93.2%",
         },
-        tip: "Ontario effluent limit (Class 4 plant): BOD ≤ 10 mg/L, TSS ≤ 10 mg/L. Secondary treatment typically achieves 85–95% BOD removal.",
+        tip: "Ontario effluent limits are set site-specifically in each plant's ECA (federal baseline is 25 mg/L CBOD₅ and TSS). Secondary treatment typically achieves 85–95% BOD removal.",
       },
       {
         name: "Organic Loading Rate (OLR)",
@@ -984,7 +984,7 @@ export default function Formulas() {
                 { label: "Detention Time", f: "HRT = V ÷ Q", unit: "hours", color: "#1D4ED8" },
                 { label: "SVI", f: "SVI = (SV₃₀ × 1000) ÷ MLSS", unit: "mL/g", color: "#059669" },
                 { label: "F:M Ratio", f: "F:M = BOD × Q ÷ (V × MLVSS)", unit: "kg/kg·d", color: "#059669" },
-                { label: "Chemical Feed", f: "Feed = Q × Dose ÷ Purity", unit: "kg/d", color: "#7C3AED" },
+                { label: "Chemical Feed", f: "Feed = Q × Dose ÷ (1000 × Purity)", unit: "kg/d", color: "#7C3AED" },
                 { label: "BOD Removal", f: "E = (BOD_in − BOD_out) ÷ BOD_in × 100", unit: "%", color: "#059669" },
                 { label: "Pump Power", f: "P (kW) = ρgQH ÷ (1000η)", unit: "kW", color: "#B45309" },
                 { label: "TDH", f: "TDH = Static + Friction + Minor", unit: "m", color: "#B45309" },

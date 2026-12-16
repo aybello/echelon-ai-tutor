@@ -34,7 +34,7 @@ export const WW_STEPS: WastewaterStep[] = [
     keyPoints: [
       "Bar screens: openings 6–150 mm; protect pumps and pipes",
       "Fine screens: 1–6 mm; remove smaller fibrous material",
-      "Grit chambers sized for 2–5 min detention time at peak flow",
+      "Aerated grit chambers sized for 2–5 min detention time at peak flow (horizontal-flow ~1 min at ~0.3 m/s; vortex ~20–30 s)",
       "Grit removal prevents abrasion of pumps and accumulation in clarifiers",
     ],
     waterQuality: {
@@ -61,7 +61,7 @@ export const WW_STEPS: WastewaterStep[] = [
       "Detention time: 1.5–2.5 hours at average flow",
       "Surface overflow rate (SOR): 24–48 m³/m²/day",
       "Removes 50–70% TSS and 25–40% BOD",
-      "Primary sludge pumped to sludge handling; scum to grease trap",
+      "Primary sludge pumped to sludge handling; scum to sludge handling (e.g., digester) or scum concentrator for disposal",
     ],
     waterQuality: {
       BOD: "120–200 mg/L",
@@ -196,7 +196,7 @@ export const WW_STEPS: WastewaterStep[] = [
     waterQuality: {
       "Solids Content": "15–25% DS",
       Pathogens: "Reduced",
-      "Biogas Yield": "0.3–0.5 m³/kg VS",
+      "Biogas Yield": "Gas yield depends on the solids basis, feed and digestion conditions; distinguish cubic metres per kilogram of VS added from yield per kilogram of VS destroyed.",
       Appearance: "Dark brown cake",
     },
   },
@@ -211,7 +211,7 @@ export const WW_LABEL_INFO: Record<string, string> = {
   gritpump:    "Grit slurry is pumped from the chamber to a grit classifier/washer. The grit classifier separates grit from organic material, returning organics to the process and sending clean grit to a dumpster for disposal.",
   // Primary Clarifier
   inlet3:      "Screened and degritted wastewater enters the primary clarifier through a centre feed pipe or inlet baffle. Even distribution prevents short-circuiting and turbulence that would disturb settled sludge.",
-  scum:        "Floating material (grease, oils, fats, plastics) is skimmed from the surface by a rotating scum skimmer. Scum is collected in a scum pit and pumped to the sludge handling system or grease trap.",
+  scum:        "Floating material (grease, oils, fats, plastics) is skimmed from the surface by a rotating scum skimmer. Scum is collected in a scum pit and pumped to the sludge handling system or a scum concentrator for off-site disposal.",
   scraper2:    "A slow-rotating mechanical scraper operated at its manufacturer-specified speed continuously moves settled primary sludge along the tank floor toward the sludge hopper. Primary sludge is dense, odorous, and contains 2–6% solids.",
   hopper2:     "Primary sludge accumulates here and is periodically pumped to the sludge thickening/digestion system. Pumping frequency is controlled to maintain consistent sludge quality and prevent septic conditions.",
   weir2:       "Primary effluent overflows these weirs into a collection launder. The weir loading rate affects effluent quality — overloaded weirs cause turbulence that carries solids over. Evaluate removal using measured influent and effluent TSS and the facility design criteria.",

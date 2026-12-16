@@ -42,9 +42,11 @@ export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
   return { course, owner: adapter.owner, authority: adapter.assessment, tutor: adapter.tutor, study, driver };
 }
 
-export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite' }: {
+export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection }: {
   binding: BoundCourseSuite<A, P>; session: P; page: SuitePage; onPage: (page: SuitePage) => void; answered: number;
   flashcards?: FlashcardProgress; game?: MatchProgress; onFlashcards: (s: FlashcardProgress) => void; onGame: (s: MatchProgress) => void; notice?: ReactNode; toolPrefix?: string;
+  /** Opens practice filtered to one section, from that section's notes. */
+  onPracticeSection?: (area: string) => void;
 }) {
   const { course, study, driver: { Practice, Mock, PracticeControls } } = binding;
   const { exam } = course;
@@ -54,6 +56,8 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   const assessment = { authority: binding.authority, session, course, study, inSuite: true as const };
   const done = { value: `${answered} / ${study.practice.length}`, label: 'answered' }, sections = { value: study.lessons.length, label: 'sections' };
   const exit = () => onPage('home');
+  const practiceCounts: Record<string, number> = {};
+  for (const q of study.practice) practiceCounts[q.area] = (practiceCounts[q.area] ?? 0) + 1;
   // Each navigable tool has both its session stats and its working view. Only
   // the selected element mounts; switching tabs cannot start or resume a mock.
   const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
@@ -62,7 +66,8 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
     flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
     home: { stats: [sections, done], view: <StudyNotes lessons={study.lessons} total={study.practice.length} answered={answered} testId={`${toolPrefix}-notes`}
-      intro={`Study ${study.lessons.length} section lessons and work through ${study.practice.length} practice items. The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} items.`} /> },
+      practiceCounts={practiceCounts} onPracticeSection={onPracticeSection}
+      intro={`${study.lessons.length} sections. Open one to study its key facts, formulas and a worked example, then practise its questions. The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} questions.`} /> },
   };
   const { stats, view } = views[selected.id];
   return <CourseSuiteTutorProvider key={JSON.stringify([course.key, course.version, binding.owner])} binding={binding}>

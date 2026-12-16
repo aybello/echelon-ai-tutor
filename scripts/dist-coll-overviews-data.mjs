@@ -23,7 +23,7 @@ export const WD_OVERVIEWS_CLASS1 = {
       },
       {
         heading: "Operator Certification and Responsibilities",
-        body: "Class 1 Water Distribution operators are certified under O. Reg. 128/04. The operator-in-charge (OIC) is responsible for the day-to-day operation of the system and must hold a certificate equal to or higher than the system classification. Operators must understand the difference between the owner, operating authority, and OIC roles."
+        body: "Class 1 Water Distribution operators are certified under O. Reg. 128/04. The Overall Responsible Operator (ORO) must hold a certificate equal to or higher than the subsystem classification, while the operator-in-charge (OIC) directs day-to-day operations and must hold at least a Class 1 certificate. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. Operators must understand the difference between the owner, operating authority, and OIC roles."
       }
     ],
     formulas: [
@@ -34,7 +34,7 @@ export const WD_OVERVIEWS_CLASS1 = {
     examTips: [
       "Know the pressure conversion: 1 m head = 9.81 kPa and 1 psi = 6.895 kPa",
       "O. Reg. 170/03 is the key regulation for distribution system operation — know its sampling and reporting requirements",
-      "The OIC must hold a certificate equal to or higher than the system classification"
+      "The ORO must hold a certificate equal to or higher than the subsystem classification; an OIC must hold at least a Class 1 certificate"
     ]
   },
   "Support Systems": {
@@ -78,7 +78,7 @@ export const WD_OVERVIEWS_CLASS1 = {
     keyPoints: [
       {
         heading: "Disinfection and Chlorine Residuals",
-        body: "Ontario's O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L at all points in the distribution system. Operators must maintain adequate residuals while avoiding disinfection byproduct (DBP) formation. Chlorine residual testing is performed using the DPD colorimetric method. Booster chlorination stations may be required in large systems to maintain residuals at the extremities."
+        body: "Ontario's O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L, or a minimum combined chlorine residual of 0.25 mg/L for chloraminated systems, at all points in the distribution system. Operators must maintain adequate residuals while avoiding disinfection byproduct (DBP) formation. Chlorine residual testing is performed using the DPD colorimetric method. Booster chlorination stations may be required in large systems to maintain residuals at the extremities."
       },
       {
         heading: "Flushing Programs",
@@ -86,15 +86,15 @@ export const WD_OVERVIEWS_CLASS1 = {
       },
       {
         heading: "Cross-Connection Control",
-        body: "A cross-connection is any actual or potential connection between a potable water supply and a source of contamination. Backflow prevention devices (BFPDs) protect against backpressure and backsiphonage. Reduced pressure zone (RPZ) assemblies provide the highest level of protection and are required for high-hazard connections. Ontario's O. Reg. 170/03 requires a cross-connection control program."
+        body: "A cross-connection is any actual or potential connection between a potable water supply and a source of contamination. Backflow prevention devices (BFPDs) protect against backpressure and backsiphonage. Reduced pressure zone (RPZ) assemblies provide the highest level of protection and are required for high-hazard connections. In Ontario, cross-connection control and backflow prevention are governed by the Ontario Building Code and municipal by-laws."
       },
       {
         heading: "Main Installation and Repair",
-        body: "New water mains must be pressure tested and disinfected before being placed in service. Pressure testing requires a minimum of 1.5 times the operating pressure for at least two hours. Disinfection is performed using the slug method (continuous feed) or the tablet method. After disinfection, mains must be flushed and bacteriological samples collected before service connection."
+        body: "New water mains must be pressure tested and disinfected before being placed in service. Pressure testing requires a minimum of 1.5 times the operating pressure for at least two hours. Disinfection is performed using the continuous-feed method, the slug method, or the tablet method. After disinfection, mains must be flushed and bacteriological samples collected before service connection."
       },
       {
         heading: "Water Quality Monitoring",
-        body: "O. Reg. 170/03 specifies minimum sampling frequencies for microbiological, chemical, and physical parameters. Microbiological samples must be collected from representative locations throughout the distribution system. Adverse results (E. coli, total coliform, or HPC above limits) require immediate notification to the local Medical Officer of Health and the Ministry of the Environment."
+        body: "O. Reg. 170/03 specifies minimum sampling frequencies for microbiological, chemical, and physical parameters. Microbiological samples must be collected from representative locations throughout the distribution system. Adverse results (such as E. coli, total coliforms, or chemical MAC exceedances) require immediate notification to the local Medical Officer of Health and the Ministry of the Environment, Conservation and Parks (MECP)."
       }
     ],
     formulas: [
@@ -130,13 +130,13 @@ export const WD_OVERVIEWS_CLASS1 = {
       },
       {
         heading: "Public Communication",
-        body: "When adverse water quality results are detected, operators must notify the public through appropriate channels, which may include boil water advisories (BWAs). BWAs are issued when there is evidence of microbiological contamination or a significant risk of contamination. Operators must follow the MECP's guidance on issuing and lifting BWAs."
+        body: "When adverse water quality results are detected, operators must notify the public through appropriate channels, which may include boil water advisories (BWAs). BWAs are issued when there is evidence of microbiological contamination or a significant risk of contamination. Operators must follow the local Medical Officer of Health's directions on issuing and lifting BWAs."
       }
     ],
     formulas: [],
     examTips: [
       "Adverse results must be reported immediately to the Medical Officer of Health and MECP — know the notification chain",
-      "Records must be kept for a minimum of 10 years under O. Reg. 170/03",
+      "Records must be kept for 2, 6, or 15 years depending on the record type under O. Reg. 170/03",
       "The DWQMS Operational Plan is a living document that must be updated regularly"
     ]
   }
@@ -161,7 +161,7 @@ export const WD_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Water Quality Parameters",
-        body: "Class 2 operators must understand the chemical and microbiological parameters regulated under O. Reg. 169/03. Key parameters include turbidity (MAC 1 NTU, target 0.1 NTU), pH (6.5-8.5), total dissolved solids (TDS), hardness, and disinfection byproducts (THMs MAC 100 ug/L, HAAs MAC 80 ug/L). Operators must interpret laboratory reports and identify trends."
+        body: "Class 2 operators must understand the health-based standards (MACs) regulated under O. Reg. 169/03 as well as the objectives and guidelines in the ODWSOG. Key parameters include disinfection byproducts under O. Reg. 169/03 (THMs MAC 100 ug/L, HAAs MAC 80 ug/L), turbidity (AO 5 NTU; with O. Reg. 170/03 limits like <= 0.3 NTU for chemical filtration), pH (OG 6.5-8.5), total dissolved solids (AO 500 mg/L), and hardness (OG 80-100 mg/L). Operators must interpret laboratory reports and identify trends."
       },
       {
         heading: "Pipe Materials and Corrosion",
@@ -197,7 +197,7 @@ export const WD_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Storage Design and Operation",
-        body: "Storage volume must meet peak hour demand, fire flow requirements, and emergency storage needs. The Ontario Fire Code specifies minimum fire flow rates and durations based on building occupancy and construction. Operators must manage storage levels to balance system pressure, water age, and emergency reserves. Mixing within storage tanks is critical to prevent stratification and maintain water quality."
+        body: "Storage volume must meet peak hour demand, fire flow requirements, and emergency storage needs. The Fire Underwriters Survey (FUS) guide 'Water Supply for Public Fire Protection' specifies municipal minimum fire flow rates and durations based on building construction, occupancy, and exposure. Operators must manage storage levels to balance system pressure, water age, and emergency reserves. Mixing within storage tanks is critical to prevent stratification and maintain water quality."
       },
       {
         heading: "Pressure Reducing Valves (PRVs)",
@@ -237,7 +237,7 @@ export const WD_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Nitrification in Distribution Systems",
-        body: "Nitrification occurs when ammonia-oxidizing bacteria (AOB) convert ammonia to nitrite and then nitrate in chloraminated systems. Symptoms include loss of chloramine residual, increase in nitrite, and elevated HPC counts. Control strategies include maintaining a chloramine residual above 0.5 mg/L, flushing problem areas, and periodic breakpoint chlorination. Nitrification is a significant water quality concern in large distribution systems using chloramines."
+        body: "Nitrification occurs in chloraminated systems as a two-step process in which ammonia-oxidizing bacteria (AOB) convert ammonia to nitrite, and nitrite-oxidizing bacteria (NOB) then convert nitrite to nitrate. Symptoms include loss of chloramine residual, increase in nitrite, and elevated HPC counts. Control strategies include maintaining a higher chloramine residual (typically 1.5 to 2.0 mg/L), minimizing free ammonia, flushing problem areas, and periodic breakpoint chlorination. Nitrification is a significant water quality concern in large distribution systems using chloramines."
       }
     ],
     formulas: [
@@ -256,7 +256,7 @@ export const WD_OVERVIEWS_CLASS2 = {
     keyPoints: [
       {
         heading: "DWQMS Operational Plan",
-        body: "The DWQMS Operational Plan is a comprehensive document that describes the drinking water system, its risks, and the controls in place to manage those risks. It must include a risk assessment, operational procedures, monitoring and measurement plans, and an emergency response plan. The Operational Plan must be reviewed and updated annually and audited by a third-party accredited auditor every three years."
+        body: "The DWQMS Operational Plan is a comprehensive document that describes the drinking water system, its risks, and the controls in place to manage those risks. It must include a risk assessment, operational procedures, monitoring and measurement plans, and an emergency response plan. Review, update and audit the Operational Plan at the intervals required by the current DWQMS, the accredited certification body and the operating authority’s documented audit program."
       },
       {
         heading: "Staff Management and Training",
@@ -277,7 +277,7 @@ export const WD_OVERVIEWS_CLASS2 = {
     ],
     formulas: [],
     examTips: [
-      "The DWQMS Operational Plan must be audited by a third-party accredited auditor every three years",
+      "The DWQMS Operational Plan undergoes third-party accredited audits annually on a three-year cycle",
       "O. Reg. 128/04 governs operator certification — know the classification requirements and continuing education obligations",
       "Asset management plans must address the full lifecycle of infrastructure from installation to replacement"
     ]
@@ -299,7 +299,7 @@ export const WD_OVERVIEWS_CLASS3 = {
       },
       {
         heading: "Fire Flow Analysis",
-        body: "Fire flow analysis determines the available fire flow at any point in the distribution system. The Insurance Underwriters Survey (IUS) method calculates required fire flow based on building construction and occupancy. Operators must conduct hydrant flow tests and compare results against model predictions. Deficiencies in fire flow must be addressed through system improvements or operational changes."
+        body: "Fire flow analysis determines the available fire flow at any point in the distribution system. The Fire Underwriters Survey (FUS) method calculates required fire flow based on building construction and occupancy. Operators must conduct hydrant flow tests and compare results against model predictions. Deficiencies in fire flow must be addressed through system improvements or operational changes."
       },
       {
         heading: "Advanced Pressure Management",
@@ -307,7 +307,7 @@ export const WD_OVERVIEWS_CLASS3 = {
       },
       {
         heading: "Corrosion Control Programs",
-        body: "A comprehensive corrosion control program includes monitoring of pH, alkalinity, LSI, and corrosion byproducts (iron, lead, copper). Lead service line replacement programs are required under the Lead and Copper Rule. Orthophosphate dosing can form a protective film on lead and copper surfaces, reducing lead leaching. Operators must understand the interaction between corrosion control and disinfection efficacy."
+        body: "A comprehensive corrosion control program includes monitoring of pH, alkalinity, LSI, and corrosion byproducts (iron, lead, copper). Lead monitoring, corrosion control plans, and lead service line replacement requirements in Ontario are governed by O. Reg. 170/03 (Schedule 15.1) and MECP directives. Orthophosphate dosing can form a protective film on lead and copper surfaces, reducing lead leaching. Operators must understand the interaction between corrosion control and disinfection efficacy."
       }
     ],
     formulas: [
@@ -317,7 +317,7 @@ export const WD_OVERVIEWS_CLASS3 = {
     examTips: [
       "EPS models capture time-varying system behaviour — know the difference between steady-state and EPS modelling",
       "Fire flow testing requires measurement of static pressure, residual pressure, and pitot pressure at the hydrant",
-      "Lead service line replacement is a regulatory requirement — know the notification and replacement procedures"
+      "Lead exceedances under O. Reg. 170/03 (Schedule 15.1) trigger specific notification, corrective action, and potential corrosion control or lead service line replacement requirements — know the Ontario procedures"
     ]
   },
   "Support Systems": {
@@ -377,7 +377,7 @@ export const WD_OVERVIEWS_CLASS3 = {
       },
       {
         heading: "Disinfection Optimization",
-        body: "Disinfection optimization balances the need for adequate microbial protection with the minimization of DBP formation. The CT concept (concentration x time) is used to verify disinfection efficacy against Giardia and Cryptosporidium. Operators must understand the factors that affect CT including temperature, pH, and turbidity. Chloramine systems require careful management of the chlorine-to-ammonia ratio to prevent nitrification and DBP formation."
+        body: "Disinfection optimization balances the need for adequate microbial protection with the minimization of DBP formation. The CT concept (concentration x time) is used to verify disinfection efficacy against Giardia and viruses using chlorine, whereas Cryptosporidium requires UV or CT with stronger primary disinfectants such as ozone or chlorine dioxide (not free chlorine or chloramines). Operators must understand the factors that affect CT including temperature, pH, and turbidity. Chloramine systems require careful management of the chlorine-to-ammonia ratio to prevent nitrification and DBP formation."
       }
     ],
     formulas: [
@@ -408,7 +408,7 @@ export const WD_OVERVIEWS_CLASS3 = {
       },
       {
         heading: "Emergency Management Planning",
-        body: "Emergency Response Plans at Class 3 must address a wider range of scenarios and involve coordination with multiple agencies including the local Medical Officer of Health, MECP, police, and fire services. Plans must include mutual aid agreements with neighbouring utilities and access to emergency equipment and supplies. Tabletop exercises and full-scale drills must be conducted at least annually."
+        body: "Emergency Response Plans at Class 3 must address a wider range of scenarios and involve coordination with multiple agencies including the local Medical Officer of Health, MECP, police, and fire services. Plans must include mutual aid agreements with neighbouring utilities and access to emergency equipment and supplies. Emergency response plans must be tested periodically (typically at least annually) through tabletop exercises, simulations, or full-scale drills."
       },
       {
         heading: "Public Communication",
@@ -418,7 +418,7 @@ export const WD_OVERVIEWS_CLASS3 = {
     formulas: [],
     examTips: [
       "Full-cost accounting includes capital depreciation and environmental costs, not just operating expenses",
-      "Emergency Response Plans must be tested through tabletop exercises and full-scale drills at least annually",
+      "Emergency Response Plans must be tested periodically (typically annually via a tabletop exercise or drill) to verify readiness and meet DWQMS requirements",
       "Class 3 operators are responsible for supervising lower-class operators — know the certification requirements under O. Reg. 128/04"
     ]
   }
@@ -455,7 +455,7 @@ export const WD_OVERVIEWS_CLASS4 = {
       { name: "Reynolds Number", formula: "Re = V x D / v", description: "V = velocity, D = diameter, v = kinematic viscosity (1.007e-6 m2/s at 20°C)" }
     ],
     examTips: [
-      "Class 4 exams do not include basic math questions — focus on strategic and regulatory knowledge",
+      "Class 4 exams emphasize strategic, regulatory, and advanced hydraulic concepts, though distribution math and hydraulic calculations are still tested",
       "Technical leadership and strategic decision-making are key themes at Class 4",
       "Know the full legislative framework: SDWA, Clean Water Act, Environmental Assessment Act, and O. Reg. 128/04"
     ]
@@ -518,7 +518,7 @@ export const WD_OVERVIEWS_CLASS4 = {
       },
       {
         heading: "DWQMS Implementation",
-        body: "Class 4 operators are responsible for the overall implementation and maintenance of the DWQMS. They must ensure that the Operational Plan is current, comprehensive, and effectively implemented. Internal audits must be conducted regularly and management reviews must address all aspects of system performance. Operators must be able to respond effectively to third-party audit findings and implement corrective actions."
+        body: "The Operating Authority's Top Management and designated QMS Representative are responsible under the DWQMS for overall implementation and maintenance of the Operational Plan; senior/Class 4 operators often support or serve in these roles depending on organizational structure. Internal audits must be conducted regularly and management reviews must address all aspects of system performance. Operators must be able to respond effectively to third-party audit findings and implement corrective actions."
       }
     ],
     formulas: [
@@ -528,16 +528,16 @@ export const WD_OVERVIEWS_CLASS4 = {
     examTips: [
       "ISO 55000 is the international standard for asset management — know its key principles",
       "Risk = PoF x CoF is the foundation of risk-based asset management",
-      "DWQMS third-party audits occur every three years — the Class 4 operator is responsible for the overall DWQMS program"
+      "DWQMS full third-party re-accreditation audits occur every three years with annual surveillance audits in between — Top Management and the QMS Representative of the Operating Authority are responsible for the overall DWQMS program"
     ]
   },
   "Administration": {
     title: "Administration",
-    intro: "The Administration module at Class 4 covers senior management responsibilities including organizational management, strategic planning, financial management, regulatory leadership, and emergency management at the organizational level. Class 4 operators are the most senior certified operators and bear ultimate responsibility for the safety and compliance of the distribution system. This module accounts for approximately 10 of the 80 questions on the Class 4 exam.",
+    intro: "The Administration module at Class 4 covers senior management responsibilities including organizational management, strategic planning, financial management, regulatory leadership, and emergency management at the organizational level. Class 4 operators hold the highest level of operator certification and frequently serve as Overall Responsible Operators (ORO) or senior managers, while ultimate legal responsibility and the statutory standard of care under the SDWA rest with the system Owner and Operating Authority. This module accounts for approximately 10 of the 80 questions on the Class 4 exam.",
     keyPoints: [
       {
         heading: "Organizational Management",
-        body: "Class 4 operators must be able to manage complex organizations with multiple teams, programs, and stakeholders. Organizational management includes developing and implementing organizational structures, policies, and procedures. Operators must be able to lead change management initiatives, resolve conflicts, and build high-performing teams. They must understand the requirements of the Ontario Public Service Employees Union (OPSEU) collective agreement and other labour relations matters."
+        body: "Class 4 operators must be able to manage complex organizations with multiple teams, programs, and stakeholders. Organizational management includes developing and implementing organizational structures, policies, and procedures. Operators must be able to lead change management initiatives, resolve conflicts, and build high-performing teams. They must understand the requirements of applicable collective agreements (such as CUPE or other municipal bargaining agreements, where unionized) and general labour relations matters."
       },
       {
         heading: "Strategic Planning",
@@ -549,7 +549,7 @@ export const WD_OVERVIEWS_CLASS4 = {
       },
       {
         heading: "Regulatory Leadership and DWQMS",
-        body: "Class 4 operators provide regulatory leadership for the entire distribution system organization. They must maintain current knowledge of all applicable regulations and be able to anticipate and respond to regulatory changes. They must represent the utility in regulatory proceedings and negotiations. The DWQMS requires Class 4 operators to conduct regular management reviews and ensure that the Operational Plan is effectively implemented."
+        body: "Class 4 operators provide regulatory leadership for the entire distribution system organization. They must maintain current knowledge of all applicable regulations and be able to anticipate and respond to regulatory changes. They must represent the utility in regulatory proceedings and negotiations. The DWQMS requires Top Management of the Operating Authority to conduct regular management reviews (at least annually) and, together with the QMS Representative, ensure that the Operational Plan is effectively implemented."
       },
       {
         heading: "Emergency Management Programs",
@@ -558,7 +558,7 @@ export const WD_OVERVIEWS_CLASS4 = {
     ],
     formulas: [],
     examTips: [
-      "Class 4 operators bear ultimate responsibility for system safety and compliance — know the legal obligations under the SDWA",
+      "Understand how operational responsibility (ORO under O. Reg. 128/04) interacts with the Owner's and Operating Authority's legal obligations and statutory standard of care under the SDWA",
       "Strategic plans must be aligned with the utility's mission and vision and reviewed regularly",
       "Full-cost accounting and long-term financial planning are key responsibilities at Class 4"
     ]
@@ -598,7 +598,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
       { name: "Wet Well Volume", formula: "V = L x W x H (rectangular) or V = π x r² x H (circular)", description: "Calculate wet well volume to determine pump cycle time" }
     ],
     examTips: [
-      "H2S IDLH is 100 ppm — know the action levels: 1 ppm (odour threshold), 10 ppm (action level), 50 ppm (evacuate), 100 ppm (IDLH)",
+      "H₂S IDLH is 100 ppm. Ontario O. Reg. 833 exposure limits are TWA 10 ppm and STEL 15 ppm; these are not universal alarm setpoints or permission to enter. Use site-specific alarms, the written confined-space entry plan and required respiratory protection. Never rely on smell.",
       "Four-gas monitors test for O2, LEL (combustibles), CO, and H2S — know the alarm setpoints for each",
       "Pump start and stop levels are set to maintain wet well levels within the design range"
     ]
@@ -696,7 +696,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
       }
     ],
     formulas: [
-      { name: "Pump Cycle Time", formula: "t = V / (Qin - Qpump)", description: "V = wet well volume between start/stop levels, Qin = inflow, Qpump = pump flow" },
+      { name: "Pump Cycle Time", formula: "t = V / Qin + V / (Qpump - Qin), for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods., for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods., for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods., for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods.", description: "V = wet well volume between start/stop levels, Qin = inflow, Qpump = pump flow" },
       { name: "Force Main Velocity", formula: "V = Q / A", description: "Minimum 0.6 m/s to prevent solids deposition" }
     ],
     examTips: [
@@ -746,7 +746,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
     keyPoints: [
       {
         heading: "Regulatory Framework",
-        body: "Wastewater collection systems in Ontario are regulated under the Ontario Water Resources Act (OWRA) and O. Reg. 129/04 (Sewage Systems). The Environmental Compliance Approval (ECA) sets the conditions for system operation including effluent limits, monitoring requirements, and reporting obligations. Operators must understand the requirements of the ECA and ensure that operations comply with all conditions. Non-compliance must be reported to the MECP."
+        body: "Wastewater collection systems and their operators in Ontario are regulated under the Ontario Water Resources Act (OWRA) and O. Reg. 129/04 (Licensing of Sewage Works Operators). The Environmental Compliance Approval (ECA) sets the conditions for system operation including effluent limits, monitoring requirements, and reporting obligations. Operators must understand the requirements of the ECA and ensure that operations comply with all conditions. Non-compliance must be reported to the MECP."
       },
       {
         heading: "Confined Space Safety",
@@ -754,7 +754,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
       },
       {
         heading: "Record Keeping and Reporting",
-        body: "Operators must maintain records of all operational data, maintenance activities, SSOs, and adverse events. Records must be retained for a minimum of 10 years. Monthly and annual reports must be submitted to the MECP as required by the ECA. SSO reports must be submitted within 24 hours of the event. Accurate and complete records are essential for regulatory compliance and system management."
+        body: "Operators must maintain records of all operational data, maintenance activities, SSOs, and adverse events. Records must be retained for a minimum of 10 years. Monthly and annual reports must be submitted to the MECP as required by the ECA. SSOs must be reported immediately (forthwith) to the MECP Spills Action Centre and the local Medical Officer of Health, with a written follow-up report submitted as required by the ECA. Accurate and complete records are essential for regulatory compliance and system management."
       },
       {
         heading: "Emergency Response Procedures",
@@ -768,7 +768,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
     formulas: [],
     examTips: [
       "All manholes and wet wells are confined spaces — know the entry permit requirements under the OHSA",
-      "SSOs must be reported to MECP within 24 hours — know the reporting requirements under the ECA",
+      "SSOs must be reported immediately (forthwith) to the MECP Spills Action Centre and Medical Officer of Health — know the immediate notification and written follow-up requirements under the ECA",
       "O. Reg. 129/04 governs sewage systems in Ontario — know its key requirements for collection system operators"
     ]
   }
@@ -781,7 +781,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
     keyPoints: [
       {
         heading: "Multi-Pump Station Operations",
-        body: "Large lift stations use multiple pumps to handle varying flow conditions. Pump sequencing logic determines which pumps start first and at what wet well levels. Lead-lag configurations alternate pump duty to equalize wear. Operators must understand the hydraulic implications of running different pump combinations and how each combination affects the system curve and operating point. Variable frequency drives (VFDs) allow continuous flow control and energy optimization."
+        body: "Large lift stations use multiple pumps to handle varying flow conditions. Pump sequencing logic determines which pumps start first and at what wet well levels. Lead-lag configurations alternate pump duty to equalize wear. Operators must understand the hydraulic implications of running different pump combinations and how each combination changes the combined pump curve and shifts the operating point along the system curve. Variable frequency drives (VFDs) allow continuous flow control and energy optimization."
       },
       {
         heading: "Advanced Instrumentation and SCADA",
@@ -836,7 +836,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
       }
     ],
     formulas: [
-      { name: "Pump Efficiency", formula: "η = (Q x TDH x ρ x g) / (1000 x P_motor)", description: "η = efficiency, Q in m3/s, TDH in m, P_motor in kW" },
+      { name: "Pump Efficiency", formula: "η = (Q x TDH x ρ x g) / (1000 x P_shaft)", description: "η = efficiency, Q in m3/s, TDH in m, ρ = 1000 kg/m3, g = 9.81 m/s², P_shaft in kW" },
       { name: "MTBF", formula: "MTBF = Total Operating Time / Number of Failures", description: "Mean time between failures — higher is better" }
     ],
     examTips: [
@@ -859,7 +859,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Root Control Programs",
-        body: "Tree roots are a major cause of sewer blockages and structural damage. Root control methods include mechanical cutting, chemical treatment (copper sulfate, dichlobenil), and pipe rehabilitation. Chemical root control must be applied carefully to avoid environmental damage. Root control programs must be integrated with CCTV inspection programs to identify and prioritize problem areas. Pipe lining eliminates root intrusion permanently."
+        body: "Tree roots are a major cause of sewer blockages and structural damage. Root control methods include mechanical cutting, chemical treatment (copper sulfate, dichlobenil), and pipe rehabilitation. Chemical root control must be applied carefully to avoid environmental damage. Root control programs must be integrated with CCTV inspection programs to identify and prioritize problem areas. Pipe lining eliminates root intrusion through the host pipe, though lateral connections and manhole terminations must also be sealed to prevent re-entry."
       },
       {
         heading: "Manhole Rehabilitation",
@@ -895,7 +895,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Standby Power Systems",
-        body: "Standby generators must be sized to power all critical loads including pumps, controls, lighting, and HVAC. Automatic transfer switches (ATS) must transfer power to the generator within 10 seconds of a power failure. Generators must be tested monthly under load and serviced annually. Fuel storage must provide a minimum of 72 hours of operation at full load. Operators must have procedures for manual transfer if the ATS fails."
+        body: "Standby generators must be sized to power all critical loads including pumps, controls, lighting, and HVAC. An ATS transfers load after power failure and generator stabilization. Generator testing, maintenance and fuel autonomy follow the applicable standard, approved design, manufacturer instructions and site-criticality plan; do not assume one schedule applies to every installation. Operators must have procedures for manual transfer if the ATS fails."
       },
       {
         heading: "Force Main Condition Assessment",
@@ -904,11 +904,11 @@ export const WWC_OVERVIEWS_CLASS2 = {
     ],
     formulas: [
       { name: "Peak Wet Weather Flow", formula: "PWWF = Peaking Factor x ADWF", description: "Peaking factor typically 3-5 for older systems with I/I" },
-      { name: "Pump Cycle Time", formula: "t_cycle = V_ww / (Q_pump - Q_in)", description: "Wet well volume / net pump discharge rate" }
+      { name: "Pump Cycle Time", formula: "t_cycle = V_ww / (Q_pump - Q_in) + V_ww / Q_in", description: "Run time (volume ÷ net pump-out rate) plus fill time (volume ÷ inflow)" }
     ],
     examTips: [
       "Peak wet weather flow is typically 3-5x ADWF in older systems — know how to calculate it",
-      "ATS must transfer power within 10 seconds of power failure — know the testing requirements",
+      "ATS transfers power after generator start and stabilization; follow the applicable generator testing and maintenance schedule",
       "Cathodic protection systems protect metallic force mains — know the two types: sacrificial anode and impressed current"
     ]
   },
@@ -926,7 +926,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Wet Weather Management",
-        body: "Wet weather management programs minimize SSOs and system surcharging during rain events. Programs include real-time monitoring of wet well levels and rainfall, pre-storm preparation checklists, and emergency response protocols. Combined sewer overflow (CSO) control programs are required for systems with combined sewers. Long-term control plans (LTCPs) for CSOs must demonstrate compliance with provincial water quality objectives."
+        body: "Wet weather management programs minimize SSOs and system surcharging during rain events. Programs include real-time monitoring of wet well levels and rainfall, pre-storm preparation checklists, and emergency response protocols. Combined sewer overflow (CSO) control programs are required for systems with combined sewers. Under MECP Procedure F-5-5, Pollution Prevention and Control Plans (PPCPs) for CSOs must demonstrate compliance with Provincial Water Quality Objectives."
       },
       {
         heading: "System Performance Reporting",
@@ -938,12 +938,12 @@ export const WWC_OVERVIEWS_CLASS2 = {
       }
     ],
     formulas: [
-      { name: "Rainfall-Dependent I/I", formula: "RDII = (Wet Weather Flow - Dry Weather Flow) / Rainfall Depth", description: "Quantify I/I response per mm of rainfall" },
+      { name: "Rainfall-Dependent I/I", formula: "RDII = Wet Weather Flow - Dry Weather Flow", description: "RDII flow; divide the RDII volume by the rainfall volume on the sewershed to get the R-value" },
       { name: "SSO Volume", formula: "V_SSO = Q_overflow x t_duration", description: "Estimate SSO volume from overflow rate and duration" }
     ],
     examTips: [
       "Hydraulic models (InfoSewer, SewerGEMS) are used for capacity assessment — know the key inputs and outputs",
-      "LTCPs for CSOs must demonstrate compliance with provincial water quality objectives",
+      "Pollution Prevention and Control Plans (PPCPs) under MECP Procedure F-5-5 govern CSO control and compliance with PWQOs",
       "Rainfall-dependent I/I (RDII) is the key metric for quantifying wet weather response"
     ]
   },
@@ -961,7 +961,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Staff Supervision and Training",
-        body: "Class 2 operators are responsible for supervising Class 1 operators and ensuring that all staff are properly trained and certified. Training records must be maintained and updated. Operators must be familiar with the requirements of O. Reg. 129/04 regarding operator certification. Performance management programs include regular performance reviews, training needs assessments, and corrective action procedures for performance deficiencies."
+        body: "Class 2 operators may supervise Class 1 operators, while the owner or operating authority is legally responsible for ensuring all staff are properly trained and licensed. Training records must be maintained and updated. Operators must be familiar with the requirements of O. Reg. 129/04 regarding operator licensing. Performance management programs include regular performance reviews, training needs assessments, and corrective action procedures for performance deficiencies."
       },
       {
         heading: "Regulatory Compliance Management",
@@ -976,7 +976,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
     examTips: [
       "JHSCs are required for workplaces with 20 or more workers — know the composition and responsibilities",
       "Confined space programs must be reviewed and updated after any incident or near-miss",
-      "O. Reg. 129/04 governs operator certification for collection systems — know the classification requirements"
+      "O. Reg. 129/04 governs operator licensing for wastewater systems — know the classification requirements"
     ]
   }
 };
@@ -1058,7 +1058,7 @@ export const WWC_OVERVIEWS_CLASS3 = {
     keyPoints: [
       {
         heading: "Infrastructure Asset Management",
-        body: "Infrastructure asset management at Class 3 involves developing and implementing comprehensive programs to manage the full lifecycle of collection system assets. Programs must address asset inventory, condition assessment, risk assessment, rehabilitation and replacement planning, and financial planning. The Ontario Municipal Infrastructure Strategy requires municipalities to develop asset management plans that address all infrastructure categories. Plans must be updated regularly and integrated with financial plans."
+        body: "Infrastructure asset management at Class 3 involves developing and implementing comprehensive programs to manage the full lifecycle of collection system assets. Programs must address asset inventory, condition assessment, risk assessment, rehabilitation and replacement planning, and financial planning. Ontario Regulation 588/17 requires municipalities to develop and update asset management plans covering all municipal infrastructure categories. Plans must be updated regularly and integrated with financial plans."
       },
       {
         heading: "Complex Rehabilitation Projects",
@@ -1083,7 +1083,7 @@ export const WWC_OVERVIEWS_CLASS3 = {
     ],
     examTips: [
       "Risk-based prioritization uses Risk = PoF x CoF — know how to apply this to rehabilitation planning",
-      "The Ontario Municipal Infrastructure Strategy requires municipalities to develop asset management plans",
+      "Ontario Regulation 588/17 requires municipalities to develop asset management plans",
       "Collection system hydraulic models must be calibrated against measured flow data before use in planning"
     ]
   },
@@ -1128,7 +1128,7 @@ export const WWC_OVERVIEWS_CLASS3 = {
     keyPoints: [
       {
         heading: "Long-Term Control Plans (LTCPs) for CSOs",
-        body: "LTCPs are required for municipalities with combined sewer systems to demonstrate compliance with provincial water quality objectives. LTCPs must evaluate all feasible control alternatives including source controls, collection system controls, and treatment controls. The plan must demonstrate that the selected alternative achieves the required level of CSO control. LTCPs must be approved by the MECP and implemented on a defined schedule."
+        body: "Under MECP Procedure F-5-5, municipalities with combined sewer systems are required to develop Pollution Prevention and Control Plans (PPCPs) to demonstrate compliance with provincial water quality objectives. LTCPs must evaluate all feasible control alternatives including source controls, collection system controls, and treatment controls. The plan must demonstrate that the selected alternative achieves the required level of CSO control. LTCPs must be approved by the MECP and implemented on a defined schedule."
       },
       {
         heading: "Capacity Management Programs",
@@ -1149,7 +1149,7 @@ export const WWC_OVERVIEWS_CLASS3 = {
     ],
     formulas: [
       { name: "CSO Volume Reduction", formula: "Reduction (%) = (Baseline CSO - Current CSO) / Baseline CSO x 100", description: "Measure progress toward LTCP targets" },
-      { name: "SSO Rate", formula: "SSO Rate = Number of SSOs / 100 km of sewer / year", description: "Benchmark SSO performance against peer utilities" }
+      { name: "SSO Rate", formula: "SSO Rate = (Number of SSOs / Total Sewer Length in km) x 100 / Number of Years", description: "Benchmark SSO performance against peer utilities" }
     ],
     examTips: [
       "LTCPs must evaluate all feasible control alternatives and demonstrate compliance with provincial water quality objectives",
@@ -1270,7 +1270,7 @@ export const WWC_OVERVIEWS_CLASS4 = {
       },
       {
         heading: "Strategic Asset Management",
-        body: "Strategic asset management at Class 4 involves developing and implementing organization-wide asset management programs that optimize the lifecycle of all collection system assets. Programs must address asset inventory, condition assessment, risk assessment, rehabilitation and replacement planning, and financial planning. Asset management plans must comply with the Ontario Municipal Infrastructure Strategy requirements."
+        body: "Strategic asset management at Class 4 involves developing and implementing organization-wide asset management programs that optimize the lifecycle of all collection system assets. Programs must address asset inventory, condition assessment, risk assessment, rehabilitation and replacement planning, and financial planning. Asset management plans must comply with Ontario Regulation 588/17 (Asset Management Planning for Municipal Infrastructure) under the Infrastructure for Jobs and Prosperity Act, 2015."
       },
       {
         heading: "Capital Investment Planning",
@@ -1283,7 +1283,7 @@ export const WWC_OVERVIEWS_CLASS4 = {
     ],
     formulas: [],
     examTips: [
-      "The Ontario Municipal Infrastructure Strategy requires municipalities to develop asset management plans — know the requirements",
+      "Ontario Regulation 588/17 (Asset Management Planning for Municipal Infrastructure) requires municipalities to develop asset management plans — know the requirements",
       "Risk = PoF x CoF is the foundation of risk-based rehabilitation planning",
       "Sustainability programs must address environmental, social, and economic dimensions"
     ]
@@ -1354,7 +1354,7 @@ export const WWC_OVERVIEWS_CLASS4 = {
   },
   "Security, Safety and Administrative Procedures": {
     title: "Security, Safety and Administrative Procedures",
-    intro: "At Class 4, the Security, Safety and Administrative Procedures module covers senior management responsibilities including organizational leadership, strategic planning, regulatory leadership, and emergency management programs at the organizational level. Class 4 operators bear ultimate responsibility for the safety, compliance, and performance of the collection system. This module accounts for approximately 20% of the Class 4 exam.",
+    intro: "At Class 4, the Security, Safety and Administrative Procedures module covers senior management responsibilities including organizational leadership, strategic planning, regulatory leadership, and emergency management programs at the organizational level. While the owner and operating authority bear ultimate legal responsibility for the system, Class 4 operators designated as the Overall Responsible Operator (ORO) under O. Reg. 129/04 are responsible for its overall operational safety, compliance, and performance. This module accounts for approximately 20% of the Class 4 exam.",
     keyPoints: [
       {
         heading: "Organizational Leadership",

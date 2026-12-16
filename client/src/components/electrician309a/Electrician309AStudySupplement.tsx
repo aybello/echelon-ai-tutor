@@ -1,5 +1,7 @@
 import type { Electrician309AModuleCode } from "@shared/electrician309aBlueprint";
 import { Electrician309ADiagram, type Electrician309ADiagramId } from "./Electrician309ADiagrams";
+import { SectionNotesBody } from "@/courseSuite/SectionNotes";
+import { ELECTRICIAN_309A_NOTES } from "./electrician309aNotes";
 
 const WORKFLOWS: Record<Electrician309AModuleCode, readonly string[]> = {
   A: [
@@ -47,9 +49,21 @@ const MODULE_DIAGRAMS: Record<Electrician309AModuleCode, readonly Electrician309
   E: ["309A-D14", "309A-D15", "309A-D16"],
 };
 
-export function Electrician309AStudySupplement({ moduleCode }: { moduleCode: Electrician309AModuleCode }) {
+export function Electrician309AStudySupplement({ moduleCode, questionCount, onPractise }: {
+  moduleCode: Electrician309AModuleCode;
+  /** Practice questions available in this section, shown on the practise button. */
+  questionCount?: number;
+  /** Starts practice on this section and closes the notes. */
+  onPractise?: () => void;
+}) {
+  // The overview above already shows the summary, so the notes start at the goals.
+  const { summary: _summary, ...notes } = ELECTRICIAN_309A_NOTES[moduleCode];
   return (
     <div style={{ display: "grid", gap: 18 }}>
+      <div className="section-notes section-notes-embedded"><SectionNotesBody lesson={notes} /></div>
+      {onPractise && <button type="button" className="section-notes-primary" onClick={onPractise}>
+        Practise Section {moduleCode}{questionCount ? ` (${questionCount} questions)` : ""}
+      </button>}
       <section>
         <h3 style={{ margin: "0 0 10px", fontSize: 14, color: "#0F172A" }}>Working process</h3>
         <ol style={{ display: "grid", gap: 8, margin: 0, padding: 0, listStyle: "none" }}>

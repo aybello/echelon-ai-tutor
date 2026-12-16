@@ -67,7 +67,7 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "Effluent TSS and CBOD limits are set by the facility’s Environmental Compliance Approval or permit. Use the plant’s approved limits rather than a generic provincial value.",
       },
       {
-        name: "Per Capita BOD Loading",
+        name: "BOD Mass Loading",
         formula: "BOD Load (kg/d) = Flow (m³/d) × BOD (mg/L) × 10⁻³",
         units: "kg/d",
         variables: [
@@ -373,8 +373,8 @@ const CATEGORIES: FormulaCategory[] = [
         ],
         example: {
           problem: "A 600 mm concrete pipe (n = 0.013) flows full at S = 0.002. What is the flow?",
-          solution: "A = π(0.3)² = 0.283 m²; R = 0.3/2 = 0.15 m; Q = (1/0.013) × 0.283 × 0.15^(2/3) × 0.002^(1/2) ≈ 0.283 m³/s",
-          answer: "≈ 0.28 m³/s (280 L/s)",
+          solution: "A = π(0.3)² = 0.283 m²; R = 0.3/2 = 0.15 m; Q = (1/0.013) × 0.283 × 0.15^(2/3) × 0.002^(1/2) ≈ 0.275 m³/s",
+          answer: "≈ 0.27 m³/s (275 L/s)",
         },
         tip: "For sewer design, minimum velocity = 0.6 m/s (self-cleaning). Maximum velocity = 3 m/s (erosion limit).",
       },
@@ -414,7 +414,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Wet Well Volume (Pump Cycling)",
-        formula: "V = (Q_in × T_on) or V ≥ (Q_pump − Q_in) × T_off",
+        formula: "V = Q_in × T_off   or   V = (Q_pump − Q_in) × T_on",
         units: "m³",
         variables: [
           { sym: "Q_in", desc: "Inflow rate (m³/min)" },
@@ -424,8 +424,8 @@ const CATEGORIES: FormulaCategory[] = [
         ],
         example: {
           problem: "Inflow = 2 m³/min, pump capacity = 6 m³/min. What minimum wet well volume allows 5-min off time?",
-          solution: "V = (6 − 2) × 5 = 4 × 5",
-          answer: "20 m³",
+          solution: "V = 2 × 5",
+          answer: "10 m³",
         },
         tip: "Minimum cycle time protects pump motors. Typical minimum off time: 5–10 minutes for submersible pumps.",
       },
@@ -450,20 +450,20 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "Ontario O. Reg. 632/05 (Confined Spaces) requires atmospheric testing before and during entry. Continuous monitoring required when hazards exist.",
       },
       {
-        name: "Effluent Limits (O. Reg. 347 — Municipal)",
+        name: "Effluent Limits (OWRA — Environmental Compliance Approval)",
         formula: "Apply the facility’s approved CBOD, TSS and pH limits",
         tip: "Environmental Compliance Approvals set the enforceable effluent limits. Requirements vary by receiving water, plant design and approval conditions.",
       },
       {
-        name: "Biosolids Classification (O. Reg. 267/03)",
-        formula: "Class B: ≥ 38% VS reduction OR fecal coliform < 2×10⁶ MPN/g TS\nClass A: ≥ 38% VS reduction AND fecal coliform < 1,000 MPN/g TS",
-        tip: "Class A biosolids can be applied to agricultural land without site restrictions. Class B requires 30-day buffer from application to harvest for food crops.",
+        name: "Biosolids / NASM Standards (O. Reg. 267/03 — Ontario)",
+        formula: "Pathogen Categories: CP1 (e.g., E. coli < 1,000 CFU/g TS) & CP2\nOdour: OC1–OC3 | Metals: CM1–CM2",
+        tip: "Under O. Reg. 267/03, land application of sewage biosolids (Category 3 NASM) requires an approved NASM Plan, setback compliance, and crop-specific waiting periods.",
       },
       {
-        name: "Chlorination Safety — TLV/TWA",
-        formula: "Cl₂: TLV-TWA = 0.5 ppm | IDLH = 10 ppm\nH₂S: TLV-TWA = 1 ppm | IDLH = 50 ppm",
+        name: "Chlorination Safety — OEL/IDLH",
+        formula: "Cl₂: OEL-TWA = 0.5 ppm | IDLH = 10 ppm\nH₂S: OEL-TWA = 10 ppm | IDLH = 100 ppm",
         variables: [
-          { sym: "TLV-TWA", desc: "Threshold Limit Value — Time Weighted Average (8-hr day)" },
+          { sym: "OEL-TWA", desc: "Occupational Exposure Limit — Time Weighted Average (8-hr day)" },
           { sym: "IDLH", desc: "Immediately Dangerous to Life or Health" },
         ],
         tip: "WHMIS 2015 requires SDS for all hazardous chemicals. Chlorine gas detectors must be installed in chlorination rooms. Self-contained breathing apparatus (SCBA) required for Cl₂ IDLH response.",

@@ -46,7 +46,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "LSI = 7.8 − 7.5",
           answer: "LSI = +0.3 (slightly scale-forming)",
         },
-        tip: "LSI > 0 → scale-forming (corrosive to pipes if CaCO₃ deposits). LSI < 0 → corrosive. Target: −0.5 to +0.5 for distribution systems.",
+        tip: "LSI > 0 → scale-forming (deposits CaCO₃; may restrict flow or foul equipment). LSI < 0 → corrosive (dissolves CaCO₃). Target: −0.5 to +0.5 for distribution systems.",
       },
       {
         name: "Calcium Carbonate Precipitation Potential (CCPP)",
@@ -189,7 +189,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Alkalinity = (5.2 × 0.02 × 50,000) ÷ 100 = 5,200 ÷ 100",
           answer: "52 mg/L as CaCO₃",
         },
-        tip: "P-alkalinity (to pH 8.3) = carbonate + hydroxide. M-alkalinity (to pH 4.5) = total alkalinity. For corrosion control, target alkalinity ≥ 40 mg/L as CaCO₃.",
+        tip: "P-alkalinity (to pH 8.3) = all hydroxide + half of the carbonate alkalinity. M-alkalinity (to pH 4.5) = total alkalinity. For corrosion control, target alkalinity ≥ 40 mg/L as CaCO₃.",
       },
       {
         name: "Hardness (Total)",
@@ -204,7 +204,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Ca hardness = (60 ÷ 40.08) × 100 = 149.7; Mg hardness = (12 ÷ 24.31) × 100 = 49.4",
           answer: "≈ 199 mg/L as CaCO₃",
         },
-        tip: "Soft: < 75 mg/L. Moderate: 75–150. Hard: 150–300. Very hard: > 300 mg/L as CaCO₃. Ontario MAC for hardness: no regulatory limit, but aesthetic objective ≤ 200 mg/L.",
+        tip: "Soft: < 75 mg/L. Moderate: 75–150. Hard: 150–300. Very hard: > 300 mg/L as CaCO₃. Ontario has no MAC or Aesthetic Objective for hardness; the Ontario Operational Guideline (OG) is 80–100 mg/L as CaCO₃.",
       },
       {
         name: "Relative Percent Difference (RPD)",
@@ -332,7 +332,7 @@ const CATEGORIES: FormulaCategory[] = [
     formulas: [
       {
         name: "Specific UV Absorbance (SUVA)",
-        formula: "SUVA (L/mg·m) = [UV₂₅₄ (m⁻¹) ÷ DOC (mg/L)] × 100",
+        formula: "SUVA (L/mg·m) = [UV₂₅₄ (cm⁻¹) ÷ DOC (mg/L)] × 100",
         units: "L/mg·m",
         variables: [
           { sym: "UV₂₅₄", desc: "UV absorbance at 254 nm (cm⁻¹), multiply by 100 to convert to m⁻¹" },
@@ -426,7 +426,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Days = 500 ÷ 12",
           answer: "41.7 days",
         },
-        tip: "Ontario regulations require minimum 15-day chemical supply for critical chemicals (chlorine, coagulant). Many utilities target 30 days.",
+        tip: "MECP Design Guidelines generally recommend 30 days of chemical storage at average demand (verify any site-specific minimum inventory in the facility's DWWP/MDWL and operating procedures).",
       },
     ],
   },
@@ -440,7 +440,7 @@ const CATEGORIES: FormulaCategory[] = [
       {
         name: "Drinking Water Quality Standards (O. Reg. 169/03)",
         formula: "Key MACs: THMs ≤ 100 µg/L · HAAs ≤ 80 µg/L · Nitrate ≤ 10 mg/L · Lead ≤ 0.010 mg/L · Arsenic ≤ 0.010 mg/L · Turbidity ≤ 1 NTU",
-        tip: "MAC = Maximum Acceptable Concentration. Aesthetic objectives (AOs) are advisory, not regulatory: e.g., hardness AO ≤ 200 mg/L, iron AO ≤ 0.3 mg/L, manganese AO ≤ 0.05 mg/L.",
+        tip: "MAC = Maximum Acceptable Concentration. Aesthetic objectives (AOs) are advisory, not regulatory: e.g., hardness OG 80–100 mg/L, iron AO ≤ 0.3 mg/L, manganese AO ≤ 0.05 mg/L.",
       },
       {
         name: "Chlorine Residual Requirements (O. Reg. 170/03)",
@@ -449,13 +449,13 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Sampling Frequency (O. Reg. 170/03 Schedule 10)",
-        formula: "Microbiological: monthly minimum · More frequent for larger systems · Adverse results trigger immediate resampling",
-        tip: "Class 2 systems typically serve populations 500–2,500. Sampling frequency scales with population. Adverse E. coli result → 24-hour notification to MOE and public health unit.",
+        formula: "Schedule 10 (Large Municipal Residential): weekly raw and treated samples; ≥ 8 distribution samples/month (+ 1 per 1,000 pop. up to 100,000) · Adverse results trigger immediate resampling",
+        tip: "Class 2 systems typically serve populations 500–2,500. Sampling frequency scales with population. Adverse E. coli result → immediate verbal notification to the Medical Officer of Health and MECP (Spills Action Centre), followed by written notice within 24 hours.",
       },
       {
         name: "Operator Certification (O. Reg. 128/04)",
-        formula: "Class 2 Water Treatment: minimum Class 2 OIT certification required for operator-in-charge",
-        tip: "Operator-in-charge must hold certification equal to or higher than the facility class. Class 2 water treatment facilities require a Class 2 or higher certified operator on duty or on call.",
+        formula: "Class 2 Water Treatment: Overall Responsible Operator (ORO) must hold Class 2 or higher; Operator-in-Charge (OIC) must hold Class 1 or higher (OITs cannot be OIC)",
+        tip: "The Overall Responsible Operator (ORO) must hold certification equal to or higher than the facility class and be on duty or available/on call. An Operator-in-Charge (OIC) must hold a valid operator certificate (Class 1 or higher).",
       },
     ],
   },

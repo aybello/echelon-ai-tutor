@@ -224,7 +224,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Water Hammer Pressure Rise",
-        formula: "ΔP = ρ × a × ΔV",
+        formula: "ΔP = (ρ × a × ΔV) / 1000",
         units: "kPa",
         variables: [
           { sym: "ΔP", desc: "Pressure surge (kPa)" },
@@ -281,7 +281,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Fluoride Dose Calculation",
-        formula: "Feed rate = (Target − Background) × Q / (Stock × purity)",
+        formula: "Feed rate = (Target − Background) × Q / (Stock × purity × AFI)",
         units: "L/h",
         variables: [
           { sym: "Target", desc: "Target fluoride concentration (mg/L) — typically 0.7 mg/L" },
@@ -289,8 +289,9 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "Q", desc: "Plant flow rate (L/h)" },
           { sym: "Stock", desc: "Fluoride stock concentration (mg/L)" },
           { sym: "purity", desc: "Chemical purity fraction (e.g., 0.98 for 98% pure)" },
+          { sym: "AFI", desc: "Available fluoride ion fraction (e.g., 0.452 for NaF)" },
         ],
-        tip: "Health Canada guideline: 0.7 mg/L fluoride. Excess fluoride (>1.5 mg/L) causes dental fluorosis. Always account for background fluoride in source water.",
+        tip: "Health Canada optimal target: 0.7 mg/L. Maximum Acceptable Concentration (MAC): 1.5 mg/L (excess causes fluorosis). Always account for background fluoride in source water.",
       },
     ],
   },
@@ -331,8 +332,8 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "Typical design SLR for gravity thickeners: 15–30 kg/m²·d for alum sludge, 50–100 kg/m²·d for lime sludge.",
       },
       {
-        name: "Sludge Density Index (SDI)",
-        formula: "SDI = [1 − (t₁₅/t_initial)] × 100 / 15",
+        name: "Silt Density Index (SDI)",
+        formula: "SDI = [1 − (t_initial / t₁₅)] × 100 / 15",
         units: "% per minute",
         variables: [
           { sym: "t₁₅", desc: "Time to filter 500 mL after 15 minutes of fouling (s)" },

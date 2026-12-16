@@ -76,7 +76,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Phosphorus Removal — Luxury Uptake (EBPR)",
-        formula: "P_release = MLVSS × f_PAO × q_P",
+        formula: "P_release = (MLVSS × f_PAO × q_P × t) ÷ 1000",
         units: "mg P/L",
         variables: [
           { sym: "MLVSS", desc: "Mixed liquor volatile suspended solids (mg/L)" },
@@ -199,7 +199,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Chemical Feed — Polymer Dose",
-        formula: "Polymer Dose (kg/d) = Q_sludge × TS_feed × Dose_specific",
+        formula: "Polymer Dose (kg/d) = (Q_sludge × TS_feed × Dose_specific) ÷ 1000",
         units: "kg/d",
         variables: [
           { sym: "Q_sludge", desc: "Sludge feed flow rate (m³/d)" },
@@ -239,7 +239,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "DO_f", desc: "Final DO of diluted sample after 5 days (mg/L)" },
           { sym: "B_i", desc: "Initial DO of seed control (mg/L)" },
           { sym: "B_f", desc: "Final DO of seed control (mg/L)" },
-          { sym: "P", desc: "Fraction of seed in sample bottle" },
+          { sym: "P", desc: "Ratio of seed in diluted sample to seed in seed control" },
           { sym: "f", desc: "Decimal fraction of sample used (dilution factor)" },
         ],
         example: {
@@ -251,7 +251,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Volatile Suspended Solids (VSS)",
-        formula: "VSS = (W_dried − W_ignited) ÷ V_sample × 1000",
+        formula: "VSS = (W_dried − W_ignited) ÷ V_sample × 1,000,000",
         units: "mg/L",
         variables: [
           { sym: "W_dried", desc: "Weight of dried residue at 105°C (g)" },
@@ -275,7 +275,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Respirometry — Specific Oxygen Uptake Rate (SOUR)",
-        formula: "SOUR = OUR × 1000 ÷ MLVSS",
+        formula: "SOUR = OUR × 60 × 1000 ÷ MLVSS",
         units: "mg O₂/g VSS·h",
         variables: [
           { sym: "OUR", desc: "Oxygen uptake rate (mg/L·min)" },
@@ -303,7 +303,7 @@ const CATEGORIES: FormulaCategory[] = [
         name: "Nitrogen — TKN",
         formula: "TKN = Organic N + NH₄⁺-N",
         units: "mg/L",
-        tip: "TKN measures organic nitrogen + ammonia. Does NOT include nitrate or nitrite. TKN ÷ BOD ratio > 0.1 indicates nitrogen-limited conditions. Typical municipal wastewater TKN = 35–60 mg/L.",
+        tip: "TKN measures organic nitrogen + ammonia. Does NOT include nitrate or nitrite. TKN ÷ BOD ratio below about 0.05 (BOD:N = 100:5) indicates nitrogen-limited conditions. Typical municipal wastewater TKN = 35–60 mg/L.",
       },
     ],
   },
@@ -347,7 +347,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Land Application — Agronomic Rate",
-        formula: "Rate (kg/ha) = Crop N Requirement ÷ (TKN × Availability Factor)",
+        formula: "Rate (kg/ha) = (Crop N Requirement ÷ (TKN × Availability Factor)) × 1000",
         units: "kg dry solids/ha",
         variables: [
           { sym: "Crop N Requirement", desc: "Nitrogen uptake by crop (kg N/ha)" },
@@ -411,7 +411,7 @@ const CATEGORIES: FormulaCategory[] = [
       {
         name: "Confined Space — Atmospheric Testing Order",
         formula: "Test Order: O₂ → Flammable Gas → Toxic Gas (H₂S, CO)",
-        tip: "O₂ must be tested first: 19.5–23.0% is safe range. < 19.5% = oxygen deficient (IDLH). > 23.0% = oxygen enriched (fire hazard). H₂S IDLH = 50 ppm. LEL for methane = 5%. Never enter without continuous monitoring.",
+        tip: "O₂ must be tested first: 19.5–23.0% is safe range. < 19.5% = oxygen deficient (IDLH). > 23.0% = oxygen enriched (fire hazard). H₂S IDLH = 100 ppm. LEL for methane = 5%. Never enter without continuous monitoring.",
       },
       {
         name: "SCADA — Alarm Priority Classification",

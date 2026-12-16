@@ -49,7 +49,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Specific Oxygen Uptake Rate (SOUR)",
-        formula: "SOUR = (OUR × 1000) ÷ MLVSS",
+        formula: "SOUR = (OUR × 60 × 1000) ÷ MLVSS",
         units: "mg O₂/g VSS·h",
         variables: [
           { sym: "OUR", desc: "Oxygen uptake rate (mg/L·min)" },
@@ -78,7 +78,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Nitrification Rate (NR)",
-        formula: "NR = (TKN_in − TKN_out) × Q ÷ (V × MLVSS × 1000)",
+        formula: "NR = (TKN_in − TKN_out) × Q ÷ (V × MLVSS)",
         units: "g NH₄-N/g VSS·d",
         variables: [
           { sym: "TKN_in", desc: "Influent TKN (mg/L)" },
@@ -91,7 +91,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Denitrification Rate (DNR)",
-        formula: "DNR = (NO₃_in − NO₃_out) × Q ÷ (V_anoxic × MLVSS × 1000)",
+        formula: "DNR = (NO₃_in − NO₃_out) × Q ÷ (V_anoxic × MLVSS)",
         units: "g NO₃-N/g VSS·d",
         variables: [
           { sym: "NO₃_in", desc: "Nitrate entering anoxic zone (mg/L)" },
@@ -144,7 +144,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Chemical Phosphorus Removal (Alum Dose)",
-        formula: "Alum dose (mg/L) = Al:P molar ratio × (P_to_remove × 26.98 ÷ 30.97)",
+        formula: "Al dose (mg Al/L) = Al:P molar ratio × (P_to_remove × 26.98 ÷ 30.97)",
         units: "mg Al/L",
         variables: [
           { sym: "Al:P", desc: "Molar ratio (typically 1.5–2.5 mol Al per mol P)" },
@@ -242,7 +242,7 @@ const CATEGORIES: FormulaCategory[] = [
         name: "Alkalinity-to-VFA Ratio",
         formula: "Alk:VFA ratio = Total alkalinity (mg/L as CaCO₃) ÷ VFA (mg/L as acetic acid)",
         units: "dimensionless",
-        tip: "Healthy digester: Alk:VFA > 10. Ratio 6–10 = caution, reduce loading. Ratio < 6 = imminent souring risk. Alkalinity should be > 2,000 mg/L as CaCO₃ for stable digestion. Add lime or bicarbonate to correct.",
+        tip: "Healthy digester: VFA:Alk < 0.1–0.25 (Alk:VFA > 4–10). Caution/upset: VFA:Alk 0.3–0.5 (Alk:VFA 2.0–3.3). Imminent souring/pH drop risk: VFA:Alk > 0.5–0.8 (Alk:VFA < 1.25–2.0). Alkalinity should be > 2,000 mg/L as CaCO₃ for stable digestion. Add lime or bicarbonate to correct.",
       },
     ],
   },
@@ -259,9 +259,9 @@ const CATEGORIES: FormulaCategory[] = [
         units: "%",
         variables: [
           { sym: "TS_cake", desc: "Total solids in dewatered cake (%)" },
-          { sym: "Q_cake", desc: "Cake production rate (kg/d or m³/d)" },
+          { sym: "Q_cake", desc: "Cake production rate (kg/d or t/d)" },
           { sym: "TS_feed", desc: "Total solids in feed sludge (%)" },
-          { sym: "Q_feed", desc: "Feed sludge flow rate (kg/d or m³/d)" },
+          { sym: "Q_feed", desc: "Feed sludge flow rate (kg/d or t/d)" },
         ],
         tip: "Target solids capture: centrifuge ≥ 95%, belt press ≥ 90%. Low capture = high solids in centrate/filtrate, which recycles back to the plant head and increases loading.",
       },
