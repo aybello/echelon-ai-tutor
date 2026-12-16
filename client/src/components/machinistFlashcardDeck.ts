@@ -72,7 +72,7 @@ export const MACHINIST_FLASHCARDS = [
     "id": "B-card-6",
     "area": "B",
     "front": "What can happen if you use a coarse-thread tap drill with a fine tap, and how can you prevent the mismatch?",
-    "back": "The thread may look right but not mate correctly. Confirm the pitch on the drawing before selecting the tap and its matching drill."
+    "back": "The hole is too small for the fine tap, so the tap is overloaded and can break. Confirm the pitch on the drawing before selecting the tap and its matching drill."
   },
   {
     "id": "C-card-1",
