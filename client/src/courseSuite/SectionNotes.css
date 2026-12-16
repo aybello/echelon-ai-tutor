@@ -113,3 +113,7 @@
   .section-notes-block { padding: 12px; }
   .section-notes-summary { font-size: 16px; }
 }
+
+/* Notes placed inside another panel (for example a module overview) drop the card frame. */
+.section-notes.section-notes-embedded { width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.section-notes.section-notes-embedded .section-notes-body { margin-top: 0; }

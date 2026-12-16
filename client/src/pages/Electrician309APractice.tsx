@@ -88,9 +88,13 @@ export default function Electrician309APractice() {
     renderQuestionSupplement={(question) => isDiagramId(question.diagramId)
       ? <Electrician309ADiagram id={question.diagramId} caption={typeof question.diagramAlt === "string" ? question.diagramAlt : undefined} />
       : null}
-    renderModuleSupplement={(moduleName) => {
+    renderModuleSupplement={(moduleName, { closeNotes }) => {
       const moduleCode = moduleCodeFromLabel(moduleName);
-      return moduleCode ? <Electrician309AStudySupplement moduleCode={moduleCode} /> : null;
+      if (!moduleCode) return null;
+      const label = ELECTRICIAN_309A_MODULE_LABELS[moduleCode]!;
+      return <Electrician309AStudySupplement moduleCode={moduleCode}
+        questionCount={bank.questions.filter(q => q.module === label).length}
+        onPractise={() => { session.handleModuleChange(label); closeNotes(); }} />;
     }}
     headerExtra={<><QuizModeBar examType="electrician-309a" currentMode={session.quizMode} onModeChange={session.handleModeChange} missedCount={session.missedCount} onSettingsOpen={() => session.setSettingsOpen(true)} />{session.settingsOpen && <QuizSettingsDrawer settings={session.quizSettings} onApply={session.handleSettingsApply} onClose={() => session.setSettingsOpen(false)} totalQuestions={bank.totalQuestions} trialUnlocked />}</>}
     renderAITutor={(onDismiss) => <AITutor question={session.current as never} userAnswer={session.selected} history={session.history as never} patternMode={false} onClose={onDismiss} examType="electrician-309a" />}

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import type { DBQuestion, ModuleOverview } from "@/hooks/useQuestionBank";
 import { ELECTRICIAN_309A_MODULES } from "@shared/electrician309aBlueprint";
+import { ELECTRICIAN_309A_NOTES } from "@/components/electrician309a/electrician309aNotes";
 
 export const ELECTRICIAN_309A_MODULE_LABELS = Object.fromEntries(
   ELECTRICIAN_309A_MODULES.map((module) => [module.code, `${module.code}. ${module.title}`]),
@@ -26,7 +27,6 @@ const GUIDE_CONTENT: Record<string, Omit<ModuleOverview, "title">> = {
       { heading: "Protection", body: "A protective device must suit the protected equipment, interrupt the available fault duty, and coordinate with downstream protection where required." },
       { heading: "Conversion systems", body: "Transformer ratios, transfer sequences, inverter limits, polarity, isolation, and stored-energy conditions all affect the operating decision." },
     ],
-    formulaHint: "Three-phase apparent power: S = √3 × Vline × Iline; ideal transformer ratio: Vp/Vs = Np/Ns",
     examTips: ["Identify the system relationship before choosing a test or adjustment.", "Reject answers that bypass rating checks, phase verification, or a confirmed fault path."],
   },
   C: {
@@ -37,7 +37,6 @@ const GUIDE_CONTENT: Record<string, Omit<ModuleOverview, "title">> = {
       { heading: "Control sequence", body: "Test multi-location switching, HVAC interlocks, sensors, dimmers, and emergency transfer through their complete operating sequence." },
       { heading: "Fire and corrosion protection", body: "Restore penetrated fire separations and preserve the intended polarity of cathodic-protection current." },
     ],
-    formulaHint: "Simplified two-wire voltage drop: Vdrop = 2 × one-way length × current × conductor resistance per unit length",
     examTips: ["Read the question as a source-to-load path, not as an isolated component fact.", "When a control is involved, identify the permissive, command, output, and proof of operation."],
   },
   D: {
@@ -48,7 +47,6 @@ const GUIDE_CONTENT: Record<string, Omit<ModuleOverview, "title">> = {
       { heading: "Variable-frequency drives", body: "Use nameplate data, programmed limits, grounding, wiring separation, and fault history before changing parameters." },
       { heading: "Feedback control", body: "Confirm sensor range, scaling, action direction, actuator response, and fail-safe state as one loop." },
     ],
-    formulaHint: "Synchronous speed: Ns = 120f/P; induction-motor rotor speed is lower while producing torque",
     examTips: ["Trace the control circuit in the de-energized state before predicting operation.", "Change one confirmed cause at a time and repeat the full sequence after correction."],
   },
   E: {
@@ -66,7 +64,7 @@ const GUIDE_CONTENT: Record<string, Omit<ModuleOverview, "title">> = {
 const MODULE_OVERVIEWS = Object.fromEntries(
   ELECTRICIAN_309A_MODULES.map((module) => [
     ELECTRICIAN_309A_MODULE_LABELS[module.code],
-    { title: `${module.code}. ${module.title}`, ...GUIDE_CONTENT[module.code] } satisfies ModuleOverview,
+    { title: `${module.code}. ${module.title}`, ...GUIDE_CONTENT[module.code], intro: ELECTRICIAN_309A_NOTES[module.code].summary ?? GUIDE_CONTENT[module.code].intro } satisfies ModuleOverview,
   ]),
 ) as Record<string, ModuleOverview>;
 
