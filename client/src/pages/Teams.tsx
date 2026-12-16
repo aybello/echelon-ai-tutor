@@ -107,9 +107,9 @@ export default function Teams() {
       region,
       notes: inquiryNotes.trim(),
       website: honeypot,
-      phone: callbackPhone.trim(),
+      phone: callbackRequested ? callbackPhone.trim() : "",
       callbackRequested,
-      preferredCallbackTime: preferredCallbackTime.trim(),
+      preferredCallbackTime: callbackRequested ? preferredCallbackTime.trim() : "",
     };
     if (inquiryOpen === "quote") {
       sendInquiry.mutate({ ...common, kind: "quote", tier, seats });
@@ -184,7 +184,7 @@ export default function Teams() {
               <span className="teams-plan-copy">
                 <span className="teams-plan-title">Teams Annual</span>
                 <span className="teams-plan-description">Year-round access for a named operator across one stream or all streams. Best for workforce training programs.</span>
-                <span className="teams-plan-price">From CA$449 per operator / year · 5-seat minimum</span>
+                <span className="teams-plan-price">Single stream: CA{formatTeamPriceCAD(getTeamBasePriceCents(region, "stream-water"))} · All streams: CA{formatTeamPriceCAD(getTeamBasePriceCents(region, "all-access"))}. Both are per operator per year, with a 5-seat minimum.</span>
                 <span className="teams-plan-action">Explore annual <ArrowRight aria-hidden="true" /></span>
               </span>
             </button>
@@ -193,7 +193,7 @@ export default function Teams() {
               <span className="teams-plan-copy">
                 <span className="teams-plan-title">Teams Flex</span>
                 <span className="teams-plan-description">Course-specific licences for named operators. Combine 3- and 6-month licences in one order.</span>
-                <span className="teams-plan-price">From CA$39 per operator · one-time payment</span>
+                <span className="teams-plan-price">Ontario OIT, 3 months: CA$39 per operator · one-time payment. Prices vary by course, region and term.</span>
                 <span className="teams-plan-action">Explore Flex <ArrowRight aria-hidden="true" /></span>
               </span>
             </button>
@@ -220,7 +220,7 @@ export default function Teams() {
               <Button onClick={startAnnualCheckout} disabled={createTeamCheckout.isPending} className="teams-checkout-button h-12 w-full bg-gradient-to-r from-blue-900 to-blue-700 text-base font-bold text-white hover:opacity-95">{createTeamCheckout.isPending ? "Opening secure checkout…" : `Start ${seats}-seat ${getTeamStreamLabel(region, tier)} plan — ${formatTeamPriceCAD(annualTotal)}/year`}</Button>
             </div>
           </div>
-          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">Annual plan includes</h3><ul className="mt-4 space-y-3">{FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">Need a specific exam only?</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Use Teams Flex to buy 3- or 6-month Course Passes for the exact operators and courses in your cohort. Retake Extensions are available once per activated Course Pass.</p><Button variant="outline" onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">Build a Flex order</Button></div><p className="px-1 text-xs leading-relaxed text-slate-500">Historical customer recovery is handled separately and is not changed by any new Team or Flex order.</p></aside>
+          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">Annual plan includes</h3><ul className="mt-4 space-y-3">{FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">Need a specific exam only?</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Use Teams Flex to buy 3- or 6-month Course Passes for the exact operators and courses in your cohort. Retake Extensions are available once per activated Course Pass.</p><Button variant="outline" onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">Build a Flex order</Button></div></aside>
         </section>}
         <div className="mt-10 text-center text-sm text-slate-600">Training one operator? Flex Course Passes are available for a single operator with supervisor reporting. Annual plans have a five-seat minimum.</div>
 
@@ -261,10 +261,28 @@ export default function Teams() {
             </div> :
             <form className="mt-4 space-y-3" onSubmit={event => {event.preventDefault();requestInquiry();}}>
               <div><Label htmlFor="inquiry-organization">Organization</Label><Input id="inquiry-organization" required maxLength={200} value={organizationName} onChange={e=>setOrganizationName(e.target.value)} /></div>
+              <div>
+                <Label htmlFor="inquiry-region">Province or region</Label>
+                <Select value={region} disabled={sendInquiry.isPending} onValueChange={value => { if (isCanadianTeamRegion(value)) setRegion(value); }}>
+                  <SelectTrigger id="inquiry-region" className="mt-2"><SelectValue /></SelectTrigger>
+                  <SelectContent>{CANADIAN_TEAM_REGION_VALUES.map(teamRegion => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
               <div><Label htmlFor="inquiry-contact-name">Contact name</Label><Input id="inquiry-contact-name" required maxLength={100} value={contactName} onChange={e=>setContactName(e.target.value)} /></div>
               <div><Label htmlFor="inquiry-work-email">Work email</Label><Input id="inquiry-work-email" required type="email" maxLength={320} value={managerEmail} onChange={e=>setManagerEmail(e.target.value)} /></div>
-              <div><Label htmlFor="callback-phone">Phone for a callback (optional)</Label><Input id="callback-phone" type="tel" autoComplete="tel" maxLength={32} value={callbackPhone} onChange={e=>setCallbackPhone(e.target.value)} /></div>
-              <label className="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={callbackRequested} onChange={e=>setCallbackRequested(e.target.checked)} className="mt-1" />{MUNICIPAL_CALLBACK_NOTICE}</label>
+              <div>
+                <Label htmlFor="callback-phone">Phone for a callback</Label>
+                <Input id="callback-phone" type="tel" autoComplete="tel" disabled={!callbackRequested} required={callbackRequested} maxLength={32} value={callbackPhone} onChange={e=>setCallbackPhone(e.target.value)} />
+                {!callbackRequested && <p className="mt-1 text-xs text-slate-500">If you would like a callback, check the box below to enter your number.</p>}
+              </div>
+              <label className="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={callbackRequested} onChange={e => {
+                const checked = e.target.checked;
+                setCallbackRequested(checked);
+                if (!checked) {
+                  setCallbackPhone("");
+                  setPreferredCallbackTime("");
+                }
+              }} className="mt-1" />{MUNICIPAL_CALLBACK_NOTICE}</label>
               {callbackRequested && <div><Label htmlFor="callback-time">Preferred callback time and time zone (optional)</Label><Input id="callback-time" maxLength={120} value={preferredCallbackTime} onChange={e=>setPreferredCallbackTime(e.target.value)} placeholder="e.g. weekdays 9–11 a.m. Eastern" /></div>}
               {inquiryOpen === "quote" && <p className="rounded-lg bg-slate-50 p-3 text-sm">{seats} annual {getTeamStreamLabel(region,tier)} seats: {formatTeamPriceCAD(annualTotal)} before tax (indicative, not a formal quote).</p>}
               <div><Label htmlFor="inquiry-requirements">Requirements (optional)</Label><textarea id="inquiry-requirements" maxLength={500} rows={3} className="w-full rounded-lg border p-2" value={inquiryNotes} onChange={e=>setInquiryNotes(e.target.value)} /></div>

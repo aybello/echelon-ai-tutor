@@ -1,0 +1,165 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { build } from "esbuild";
+import { readFileSync } from "node:fs";
+let browser: Browser;
+let script: string;
+beforeAll(async () => {
+  const result = await build({
+    bundle: true, write: false, format: "iife", jsx: "automatic",
+    loader: { ".css": "empty", ".woff": "empty", ".woff2": "empty", ".ttf": "empty" },
+    define: { "import.meta.env": '{"VITE_OAUTH_PORTAL_URL":"https://unused.invalid","VITE_APP_ID":"fixture"}' },
+    alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
+    plugins: [{ name: "chrome-only", setup(b) {
+      for (const name of ["SiteNav", "SiteFooter", "TrustedOrganizations"]) {
+        b.onResolve({ filter: new RegExp(`^@/components/${name}$`) }, () => ({ path: name, namespace: "fixture" }));
+      }
+      b.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: "export default function Chrome(){return null}", loader: "jsx" }));
+    } }],
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import React from 'react';import{createRoot}from'react-dom/client';
+      import{QueryClient,QueryClientProvider}from'@tanstack/react-query';
+      import{observable}from'@trpc/server/observable';import{TRPCClientError}from'@trpc/client';
+      import{trpc}from'./client/src/lib/trpc';import{FlexOrderBuilder}from'./client/src/components/FlexOrderBuilder';
+      import Teams from './client/src/pages/Teams';import{SiteLanguageProvider}from'./client/src/lib/siteLanguage';
+      const f=window.__fixture;window.__calls=[];window.__writes=[];
+      const qc=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});window.__qc=qc;
+      const rpc=trpc.createClient({links:[()=>({op})=>observable(observer=>{
+        const run=async()=>{
+          window.__calls.push({path:op.path,input:op.input,type:op.type});
+          if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
+          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
+          if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?'manager@echelon.test':null};
+          if(op.path==='org.listManagedOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
+          if(op.path==='teamFlex.checkoutCoverage'){const id=op.input.orgId;return f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
+          if(op.path==='stripe.getCommercialAvailability')return{products:[{key:'oit'},{key:'class1-water'}]};
+          return null;
+        };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
+      })]});
+      createRoot(document.getElementById('root')).render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial='en'>{f.teams?<Teams/>:<FlexOrderBuilder/>}</SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+    ` },
+  });
+  script = result.outputFiles[0].text;
+  browser = await chromium.launch({ headless: true, ...(process.env.TEAMS_TEST_CHROMIUM ? { executablePath: process.env.TEAMS_TEST_CHROMIUM } : {}) });
+}, 30000);
+afterAll(async () => { await browser?.close(); });
+async function journey(fixture: Record<string, unknown>, width: number, run: (p: Page) => Promise<void>) {
+  const page = await browser.newPage({ viewport: { width, height: 1000 } });
+  page.setDefaultTimeout(3000);
+  const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
+  await page.route("**/*", route => route.request().url().startsWith("https://teams.echelon.test/") ? route.fulfill({ contentType: "text/html", body: '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div></body></html>' }) : route.abort());
+  try {
+    await page.goto("https://teams.echelon.test/teams" + (fixture.teams ? "?request=pilot" : ""));
+    await page.evaluate(f => { (window as any).__fixture = f; }, fixture);
+    await page.addStyleTag({ content: readFileSync("client/src/styles/TeamsRedesign.css", "utf8") });
+    await page.addScriptTag({ content: script });
+    await page.getByText(fixture.teams ? "Train your crew. Track every operator." : "Build a Teams Flex order", { exact: true }).waitFor();
+    await run(page); expect(errors).toEqual([]);
+  } catch (error) {
+    console.error("Teams browser fixture diagnostics", errors, await page.locator("body").innerText(), await page.evaluate(() => (window as any).__calls));
+    throw error;
+  } finally { await page.close(); }
+}
+async function course(page: Page, name = "OIT Water") {
+  await page.getByRole("combobox", { name: "Course for row 1", exact: true }).click();
+  await page.getByRole("option", { name, exact: true }).click();
+}
+async function details(page: Page) {
+  await page.getByLabel("Organization name", { exact: true }).fill("Synthetic utility");
+  await page.getByLabel("Billing email", { exact: true }).fill("billing@echelon.test");
+  await course(page);
+}
+const checkout = (page: Page) => page.getByRole("button", { name: /Proceed to secure checkout/ });
+const ack = (page: Page) => page.getByRole("checkbox", { name: /I understand these courses/ });
+const writes = (page: Page) => page.evaluate(() => (window as any).__writes);
+
+describe("Teams buying: real React and tRPC, synthetic transport, no production writes", { timeout: 15000 }, () => {
+  for (const width of [390, 1440]) {
+    it(`keeps blank rows out of the preview and enforces row/quantity limits at ${width}px`, async () => {
+      await journey({}, width, async p => {
+        await details(p); await p.getByLabel("Quantity for row 1", { exact: true }).fill("9");
+        const summary = () => p.getByText("Total before tax", { exact: true }).locator("..");
+        expect(await summary().innerText()).toContain("351.00");
+        await p.getByRole("button", { name: "Add another course or term" }).click();
+        expect(await summary().innerText()).toContain("351.00"); expect(await checkout(p).isDisabled()).toBe(true);
+        await p.getByLabel("Quantity for row 1", { exact: true }).fill("101");
+        expect(await p.getByLabel("Quantity for row 1", { exact: true }).inputValue()).toBe("100");
+        for (let i = 2; i < 20; i++) await p.getByRole("button", { name: "Add another course or term" }).click();
+        expect(await p.getByRole("spinbutton").count()).toBe(20);
+        expect(await p.getByRole("button", { name: "Add another course or term" }).isDisabled()).toBe(true);
+        expect(await writes(p)).toEqual([]);
+      });
+    });
+    it(`requires explicit Annual overlap acknowledgement and clears it on an edit at ${width}px`, async () => {
+      await journey({ signed: true }, width, async p => {
+        await details(p); await ack(p).waitFor();
+        expect(await p.getByText("Already included in the Annual plan: OIT Water.", { exact: true }).count()).toBe(1);
+        expect(await checkout(p).isDisabled()).toBe(true);
+        await ack(p).check(); expect(await checkout(p).isEnabled()).toBe(true);
+        await p.getByLabel("Quantity for row 1", { exact: true }).fill("2"); expect(await ack(p).isChecked()).toBe(false);
+        await p.getByLabel("Quantity for row 1", { exact: true }).fill("1"); expect(await ack(p).isChecked()).toBe(false);
+        await ack(p).check(); await checkout(p).click();
+        await p.waitForFunction(() => (window as any).__writes.length === 1);
+        expect(await writes(p)).toEqual([{ path: "teamFlex.createOrder", input: expect.objectContaining({ orgId: 7, overlapAcknowledged: true, items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }] }) }]);
+      });
+    });
+    it(`shows the region and clears withdrawn callback details at ${width}px`, async () => {
+      await journey({ teams: true }, width, async p => {
+        const dialog = p.getByRole("dialog"); await dialog.waitFor();
+        expect(await writes(p)).toEqual([]);
+        await dialog.getByRole("combobox", { name: "Province or region", exact: true }).click();
+        await p.getByRole("option", { name: "Western Canada (WPI)", exact: true }).click();
+        await dialog.getByLabel("Organization", { exact: true }).fill("Synthetic utility");
+        await dialog.getByLabel("Contact name").fill("Synthetic manager");
+        await dialog.getByLabel("Work email").fill("manager@echelon.test");
+        await dialog.getByRole("checkbox").check();
+        await dialog.getByLabel("Phone for a callback", { exact: true }).fill("4165550100");
+        await dialog.getByLabel("Preferred callback time and time zone (optional)").fill("Monday Eastern");
+        await dialog.getByRole("checkbox").uncheck();
+        expect(await dialog.getByLabel("Phone for a callback", { exact: true }).inputValue()).toBe("");
+        await dialog.getByRole("button", { name: "Submit request" }).click();
+        await p.waitForFunction(() => (window as any).__writes.length === 1);
+        expect(await writes(p)).toEqual([{ path: "municipal.request", input: expect.objectContaining({ kind: "pilot", region: "western", callbackRequested: false, phone: "", preferredCallbackTime: "" }) }]);
+      });
+    });
+  }
+  it("lets guests buy nonoverlapping courses without false acknowledgement", async () => {
+    await journey({}, 390, async p => {
+      await details(p); expect(await ack(p).count()).toBe(0); await checkout(p).click();
+      await p.waitForFunction(() => (window as any).__writes.length === 1);
+      expect((await writes(p))[0].input).toMatchObject({ managerEmail: "billing@echelon.test", overlapAcknowledged: false });
+      expect((await writes(p))[0].input.orgId).toBeUndefined();
+    });
+  });
+  it("blocks a coverage failure and recovers through its explicit retry", async () => {
+    await journey({ signed: true, fail: "teamFlex.checkoutCoverage" }, 390, async p => {
+      await details(p); expect(await checkout(p).isDisabled()).toBe(true);
+      await p.getByRole("alert").filter({ hasText: "Synthetic read failed" }).waitFor();
+      await p.evaluate(() => { (window as any).__fixture.fail = null; });
+      await p.getByRole("button", { name: "Retry", exact: true }).click();
+      await ack(p).waitFor(); expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("clears acknowledgement when the current server coverage changes", async () => {
+    await journey({ signed: true }, 1440, async p => {
+      await details(p); await ack(p).check();
+      await p.evaluate(async () => {
+        (window as any).__fixture.coverage = ["oit", "class1-water"];
+        await (window as any).__qc.invalidateQueries({ predicate: (q: any) => q.queryKey[0].join(".") === "teamFlex.checkoutCoverage" });
+      });
+      expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("requires organization selection and resets acknowledgement when switching teams", async () => {
+    await journey({ signed: true, organizations: [{ id: 7, name: "Synthetic A", status: "active" }, { id: 8, name: "Synthetic B", status: "active" }] }, 390, async p => {
+      await details(p); expect(await checkout(p).isDisabled()).toBe(true); expect(await ack(p).count()).toBe(0);
+      await p.getByRole("combobox", { name: "Existing organization" }).click(); await p.getByRole("option", { name: "Synthetic A (active)" }).click();
+      await ack(p).check();
+      await p.getByRole("combobox", { name: "Existing organization" }).click(); await p.getByRole("option", { name: "Synthetic B (active)" }).click();
+      await ack(p).waitFor(); expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
+    });
+  });
+});

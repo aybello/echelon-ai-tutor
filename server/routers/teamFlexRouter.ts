@@ -143,7 +143,21 @@ export const teamFlexRouter = router({
     return readAssessmentDetails(await flexAssessmentScope(input.orgId, input.licenceId), input);
   }),
   checkoutIdentity: publicProcedure.query(({ ctx }) => ({ managerEmail: managerEmailForContext(ctx) || null })),
-  // ─── Pricing info (public, no auth needed) ─────────────────────────────────
+  checkoutCoverage: publicProcedure
+    .input(z.object({ orgId: z.number().int().positive().optional() }))
+    .query(async ({ ctx, input }) => {
+      if (!managerEmailForContext(ctx)) {
+        if (input.orgId) throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in as the organization manager to add licences to an existing team." });
+        return null;
+      }
+      const org = await resolveManagedOrganization(ctx, { orgId: input.orgId, allowMissing: true, ownerOnly: true });
+      return org ? {
+        orgId: org.id,
+        province: org.province,
+        allowedCourseKeys: org.tier && org.province ? allowedCourseKeysForOrg(org.tier, org.province) : [],
+      } : null;
+    }),
+  // ─── Pricing info (public, no auth needed) ────────────────────────────────
   getFlexPricing: publicProcedure
     .input(z.object({ province: z.enum(["ontario", "western", "nova-scotia"]) }))
     .query(({ input }) => {

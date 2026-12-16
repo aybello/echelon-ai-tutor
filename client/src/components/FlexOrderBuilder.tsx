@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,7 +90,6 @@ const PRICES: Record<string, Record<CourseOption["band"], { three: number; six: 
 };
 
 function getItemPrice(province: CanadianTeamRegion, band: CourseOption["band"], termMonths: 3 | 6): number {
-  // Nova Scotia prepares with the shared WPI exam family, so it reads western prices.
   const price = PRICES[teamRegionExamFamily(province)][band];
   return termMonths === 3 ? price.three : price.six;
 }
@@ -99,17 +98,38 @@ function formatCAD(cents: number): string {
   return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
 }
 
+const MAX_ROWS = 20;
+const MAX_QUANTITY = 100;
+const blankRow = (): FlexItem => ({ courseKey: "", termMonths: 3, quantity: 1 });
+
+function QueryFailure({ label, retry }: { label: string; retry: () => void }) {
+  return <div role="alert" className="space-x-2 text-sm text-red-700"><span>{label}</span><Button type="button" size="sm" variant="outline" onClick={retry}>Retry</Button></div>;
+}
+
 export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?: CanadianTeamRegion } = {}) {
   const [province, setProvince] = useState<CanadianTeamRegion>(initialRegion);
   const [organizationName, setOrganizationName] = useState("");
   const [billingEmail, setBillingEmail] = useState("");
   const [managerEmail, setManagerEmail] = useState("");
   const [sameEmail, setSameEmail] = useState(true);
-  const [items, setItems] = useState<FlexItem[]>([{ courseKey: "", termMonths: 3, quantity: 1 }]);
-  const identity = trpc.teamFlex.checkoutIdentity.useQuery();
-  const signedInEmail = identity.data?.managerEmail?.trim().toLowerCase() ?? "";
-  const organizations = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !!signedInEmail });
-  const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>();
+  const [items, setItems] = useState<FlexItem[]>([blankRow()]);
+  const [acknowledged, setAcknowledged] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const submitting = useRef(false);
+  const identity = trpc.teamFlex.checkoutIdentity.useQuery(undefined, { retry: false });
+  const signedInEmail = identity.isSuccess ? identity.data.managerEmail?.trim().toLowerCase() ?? "" : "";
+  const identityReady = identity.isSuccess && identity.fetchStatus === "idle";
+  const organizations = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && !!signedInEmail });
+  const [selection, setSelection] = useState<{ email: string; id: number }>();
+  const managed = organizations.data ?? [];
+  const selectedOrgId = managed.length === 1 ? managed[0].id : selection?.email === signedInEmail ? managed.find(org => org.id === selection.id)?.id : undefined;
+  const needsSelection = managed.length > 1 && !selectedOrgId;
+  const coverageEnabled = identityReady && !!signedInEmail && organizations.isSuccess && organizations.fetchStatus === "idle" && !needsSelection;
+  const coverage = trpc.teamFlex.checkoutCoverage.useQuery({ orgId: selectedOrgId }, { enabled: coverageEnabled, retry: false, staleTime: 0 });
+  const currentCoverage = coverageEnabled && coverage.isSuccess ? coverage.data : undefined;
+  const coverageMismatch = coverageEnabled && coverage.isSuccess && selectedOrgId !== currentCoverage?.orgId;
+  const coverageReady = !signedInEmail || (coverageEnabled && coverage.isSuccess && coverage.fetchStatus === "idle" && !coverageMismatch);
+  const regionMismatch = !!currentCoverage && currentCoverage.province !== province;
   const availability = trpc.stripe.getCommercialAvailability.useQuery(undefined, { staleTime: 60_000 });
 
   const availableKeys = useMemo(
@@ -117,51 +137,75 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
     [availability.data?.products],
   );
   const courses = (province === "ontario" ? ONTARIO_COURSES : WESTERN_COURSES)
-    // Nova Scotia does not certify Class IV distribution or Class IV collection,
-    // so those courses never reach a Nova Scotia order.
     .filter((course) => province !== "nova-scotia" || isNovaScotiaCourseSupported(course.key))
-    .filter((course) => availability.isLoading || availableKeys.has(course.key));
-  const totalLicences = items.reduce((sum, item) => sum + item.quantity, 0);
-  const discount = calculateBlendedDiscount(totalLicences);
-  const lineItems = items.map((item) => {
-    const course = courses.find((candidate) => candidate.key === item.courseKey);
-    const unitPrice = course ? getItemPrice(province, course.band, item.termMonths) : 0;
-    const discountedUnitPrice = Math.round(unitPrice * (1 - discount));
-    return { ...item, unitPrice, discountedUnitPrice, lineTotal: discountedUnitPrice * item.quantity, label: course?.label ?? "" };
+    .filter((course) => availability.isSuccess && availableKeys.has(course.key));
+  const eligible = items.flatMap(item => {
+    const course = courses.find(candidate => candidate.key === item.courseKey);
+    if (!course || (item.termMonths !== 3 && item.termMonths !== 6) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_QUANTITY) return [];
+    return [{ item, course, unitPrice: getItemPrice(province, course.band, item.termMonths) }];
   });
-  const subtotal = lineItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const total = lineItems.reduce((sum, item) => sum + item.lineTotal, 0);
+  const rowsValid = items.length >= 1 && items.length <= MAX_ROWS && eligible.length === items.length;
+  const totalLicences = eligible.reduce((sum, { item }) => sum + item.quantity, 0);
+  const discount = calculateBlendedDiscount(totalLicences);
+  const subtotal = eligible.reduce((sum, { item, unitPrice }) => sum + unitPrice * item.quantity, 0);
+  const total = eligible.reduce((sum, { item, unitPrice }) => sum + Math.round(unitPrice * (1 - discount)) * item.quantity, 0);
   const discountAmount = subtotal - total;
+  const overlap = courses.filter(course => currentCoverage?.allowedCourseKeys.includes(course.key) && eligible.some(row => row.course.key === course.key));
+  const fingerprint = JSON.stringify([signedInEmail, selectedOrgId, currentCoverage, organizationName, province, items, billingEmail, sameEmail, managerEmail, overlap.map(course => course.key)]);
+  const overlapAcknowledged = overlap.length > 0 && acknowledged === fingerprint;
+  // Also discard consent when a query (rather than an input event) changes its scope.
+  if (acknowledged !== null && !overlapAcknowledged) setAcknowledged(null);
 
   const createOrder = trpc.teamFlex.createOrder.useMutation({
     onSuccess: (data) => { if (data.url) window.location.href = data.url; },
     onError: (error) => toast.error(error.message),
   });
-
-  const addItem = () => setItems((current) => [...current, { courseKey: "", termMonths: 3, quantity: 1 }]);
-  const removeItem = (index: number) => setItems((current) => current.filter((_, currentIndex) => currentIndex !== index));
+  const ready = identityReady && availability.isSuccess && availability.fetchStatus === "idle" && coverageReady && !regionMismatch && rowsValid && (!overlap.length || overlapAcknowledged);
+  const addItem = () => {
+    setAcknowledged(null);
+    setItems(current => current.length < MAX_ROWS ? [...current, blankRow()] : current);
+  };
+  const removeItem = (index: number) => {
+    setAcknowledged(null);
+    setItems(current => current.length > 1 ? current.filter((_, i) => i !== index) : current);
+  };
   const updateItem = <K extends keyof FlexItem>(index: number, field: K, value: FlexItem[K]) => {
-    setItems((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, [field]: value } : item));
+    setAcknowledged(null);
+    setItems((current) => current.map((item, i) => i === index ? { ...item, [field]: value } : item));
   };
 
-  const handleSubmit = () => {
-    if (!organizationName.trim()) return toast.error("Enter your organization name.");
+  const handleSubmit = async () => {
+    if (!ready || submitting.current || createOrder.isPending || createOrder.isSuccess) return;
+    if (organizationName.trim().length < 2) return toast.error("Enter your organization name (at least two characters).");
     if (!billingEmail.trim() || !billingEmail.includes("@")) return toast.error("Enter a valid billing email.");
     const manager = signedInEmail || (sameEmail ? billingEmail : managerEmail);
-    if (organizations.data && organizations.data.length > 1 && !selectedOrgId) return toast.error("Choose the organization receiving these licences.");
     if (!manager.trim() || !manager.includes("@")) return toast.error("Enter a valid manager email.");
-    const validItems = items.filter((item) => item.courseKey && item.quantity > 0);
-    if (validItems.length === 0) return toast.error("Add at least one released course.");
-    if (validItems.length !== items.length) return toast.error("Complete or remove every course row before checkout.");
-    createOrder.mutate({
-      organizationName: organizationName.trim(),
-      orgId: selectedOrgId,
-      managerEmail: manager.trim().toLowerCase(),
-      billingEmail: billingEmail.trim().toLowerCase(),
-      province,
-      items: validItems,
-      overlapAcknowledged: false,
-    });
+    submitting.current = true;
+    setChecking(true);
+    try {
+      if (signedInEmail) {
+        const fresh = await coverage.refetch();
+        if (!fresh.isSuccess || JSON.stringify(fresh.data) !== JSON.stringify(currentCoverage)) {
+          setAcknowledged(null);
+          toast.error("Review the current Annual coverage before checkout.");
+          return;
+        }
+      }
+      await createOrder.mutateAsync({
+        organizationName: organizationName.trim(),
+        orgId: currentCoverage?.orgId,
+        managerEmail: manager.trim().toLowerCase(),
+        billingEmail: billingEmail.trim().toLowerCase(),
+        province,
+        items,
+        overlapAcknowledged,
+      });
+    } catch {
+      // Mutation failures are reported by onError; read failures have an inline retry.
+    } finally {
+      submitting.current = false;
+      setChecking(false);
+    }
   };
 
   return (
@@ -170,65 +214,75 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
         <CardTitle className="text-xl text-gray-900">Build a Teams Flex order</CardTitle>
         <p className="text-sm text-gray-500">Buy named, course-specific licences for 3 or 6 months. You can combine both terms in one order, and add more seats later as your team grows.</p>
       </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent><fieldset disabled={checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
+        {identity.isError && <QueryFailure label="Could not verify your checkout identity." retry={() => void identity.refetch()} />}
+        {availability.isError && <QueryFailure label="Could not load released course availability." retry={() => void availability.refetch()} />}
+        {signedInEmail && organizations.isError && <QueryFailure label="Could not load your managed organizations." retry={() => void organizations.refetch()} />}
         <div className="space-y-1.5">
           <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">Organization name</Label>
-          <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => setOrganizationName(event.target.value)} placeholder="City or organization" maxLength={200} />
+          <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder="City or organization" maxLength={200} />
           <p id="flex-organization-name-hint" className="text-xs text-gray-400">For a new organization this name appears after payment. Adding licences to an existing team does not rename it.</p>
-          {!!signedInEmail && organizations.data && organizations.data.length > 1 && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : undefined} onValueChange={value => setSelectedOrgId(Number(value))}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{organizations.data.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
+          {!!signedInEmail && managed.length > 1 && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
+          {coverageEnabled && (coverage.isError || coverageMismatch) && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={() => { void organizations.refetch(); void coverage.refetch(); }} />}
+          {coverageEnabled && !coverageReady && !coverage.isError && !coverageMismatch && <p role="status" className="text-sm text-gray-500">Checking Annual coverage…</p>}
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="flex-region" className="font-medium text-gray-700">Province or region</Label>
-          <Select value={province} onValueChange={(value) => { if (!isCanadianTeamRegion(value)) return; setProvince(value); setItems([{ courseKey: "", termMonths: 3, quantity: 1 }]); }}>
+          <Select value={province} onValueChange={(value) => { if (!isCanadianTeamRegion(value)) return; setAcknowledged(null); setProvince(value); setItems([blankRow()]); }}>
             <SelectTrigger id="flex-region" aria-describedby="flex-region-hint" className="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
               {CANADIAN_TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}
             </SelectContent>
           </Select>
           <p id="flex-region-hint" className="text-xs text-gray-500">Changing the region clears the course selections in this order.</p>
+          {regionMismatch && <p role="alert" className="text-sm text-red-700">Choose the region of the selected organization.</p>}
           {province === "nova-scotia" && <p className="text-xs leading-relaxed text-gray-500">Nova Scotia operators prepare with the shared WPI exam content. Distribution and collection are certified to Class III.</p>}
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="flex-billing-email" className="font-medium text-gray-700">Billing email</Label>
-          <Input id="flex-billing-email" aria-describedby="flex-billing-email-hint" type="email" value={billingEmail} onChange={(event) => setBillingEmail(event.target.value)} placeholder="Where the invoice and receipt should go" />
+          <Input id="flex-billing-email" aria-describedby="flex-billing-email-hint" type="email" value={billingEmail} onChange={(event) => { setAcknowledged(null); setBillingEmail(event.target.value); }} placeholder="Where the invoice and receipt should go" />
           <p id="flex-billing-email-hint" className="text-xs text-gray-400">Stripe sends the receipt and paid invoice to this address.</p>
         </div>
 
         <div className="space-y-1.5">
           {signedInEmail ? <p className="text-sm text-gray-600">Manager: {signedInEmail}. Signed-in purchases remain managed by your verified account. Billing may use another email. To name a different manager, sign out and use guest procurement for a new organization; this form cannot transfer an existing team.</p> : <><label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
-            <input type="checkbox" checked={sameEmail} onChange={(event) => setSameEmail(event.target.checked)} className="rounded border-gray-300" />
+            <input type="checkbox" checked={sameEmail} onChange={(event) => { setAcknowledged(null); setSameEmail(event.target.checked); }} className="rounded border-gray-300" />
             Manager email is the same as billing email
           </label>
-          {!sameEmail && <div className="mt-2"><Label htmlFor="flex-manager-email" className="font-medium text-gray-700">Manager email</Label><Input id="flex-manager-email" aria-describedby="flex-manager-email-hint" type="email" value={managerEmail} onChange={(event) => setManagerEmail(event.target.value)} placeholder="Who will assign licences to operators" className="mt-1" /><p id="flex-manager-email-hint" className="mt-1 text-xs text-gray-400">This person manages operator licences and the team dashboard.</p></div>}
+          {!sameEmail && <div className="mt-2"><Label htmlFor="flex-manager-email" className="font-medium text-gray-700">Manager email</Label><Input id="flex-manager-email" aria-describedby="flex-manager-email-hint" type="email" value={managerEmail} onChange={(event) => { setAcknowledged(null); setManagerEmail(event.target.value); }} placeholder="Who will assign licences to operators" className="mt-1" /><p id="flex-manager-email-hint" className="mt-1 text-xs text-gray-400">This person manages operator licences and the team dashboard.</p></div>}
           </>}
         </div>
 
         <div className="space-y-3">
           <Label className="font-medium text-gray-700">Course licences</Label>
           {items.map((item, index) => {
-            const course = courses.find((candidate) => candidate.key === item.courseKey);
-            const unitPrice = course ? getItemPrice(province, course.band, item.termMonths) : 0;
+            const row = eligible.find(candidate => candidate.item === item);
             return <div key={index} className="space-y-2 rounded-lg bg-gray-50 p-3">
               <div className="flex flex-wrap items-center gap-2">
-                <Select value={item.courseKey} onValueChange={(value) => updateItem(index, "courseKey", value)}>
+                <Select value={item.courseKey} disabled={!availability.isSuccess} onValueChange={(value) => updateItem(index, "courseKey", value)}>
                   <SelectTrigger aria-label={`Course for row ${index + 1}`} className="min-w-[200px] flex-1"><SelectValue placeholder={availability.isLoading ? "Checking courses…" : "Select a released course"} /></SelectTrigger>
                   <SelectContent>{courses.map((option) => <SelectItem key={option.key} value={option.key}>{option.label}</SelectItem>)}</SelectContent>
                 </Select>
-                <Select value={String(item.termMonths)} onValueChange={(value) => updateItem(index, "termMonths", Number(value) as 3 | 6)}>
+                <Select value={String(item.termMonths)} onValueChange={(value) => { if (value === "3" || value === "6") updateItem(index, "termMonths", value === "3" ? 3 : 6); }}>
                   <SelectTrigger aria-label={`Term for row ${index + 1}`} className="w-28"><SelectValue /></SelectTrigger>
                   <SelectContent><SelectItem value="3">3 months</SelectItem><SelectItem value="6">6 months</SelectItem></SelectContent>
                 </Select>
-                <Input aria-label={`Quantity for row ${index + 1}`} type="number" min={1} max={100} className="w-16 text-center" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.max(1, Number.parseInt(event.target.value, 10) || 1))} />
+                <Input aria-label={`Quantity for row ${index + 1}`} type="number" min={1} max={MAX_QUANTITY} step={1} className="w-16 text-center" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
                 {items.length > 1 && <Button aria-label={`Remove course row ${index + 1}`} variant="ghost" size="sm" className="teams-flex-remove h-8 px-2 text-red-500" onClick={() => removeItem(index)}>Remove</Button>}
               </div>
-              {item.courseKey && <div className="flex justify-between px-1 text-xs text-gray-500"><span>{formatCAD(unitPrice)} × {item.quantity}</span><span className="font-medium text-gray-700">{formatCAD(unitPrice * item.quantity)}</span></div>}
+              {row && <div className="flex justify-between px-1 text-xs text-gray-500"><span>{formatCAD(row.unitPrice)} × {item.quantity}</span><span className="font-medium text-gray-700">{formatCAD(row.unitPrice * item.quantity)}</span></div>}
+              {!row && item.courseKey && availability.isSuccess && <p className="text-xs text-red-700">Choose a released course for this region or remove this row.</p>}
             </div>;
           })}
-          <Button variant="outline" size="sm" onClick={addItem} className="text-xs">Add another course or term</Button>
+          <Button variant="outline" size="sm" disabled={items.length >= MAX_ROWS} onClick={addItem} className="text-xs">Add another course or term</Button>
         </div>
 
+        {coverageReady && overlap.length > 0 && <div className="space-y-2 text-sm text-gray-700">
+          <p>Already included in the Annual plan: {overlap.map(course => course.label).join(", ")}.</p>
+          <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" checked={overlapAcknowledged} onChange={event => setAcknowledged(event.target.checked ? fingerprint : null)} />I understand these courses are already included in the Annual plan and want separate Flex licences.</label>
+        </div>}
         <div className="space-y-2 border-t pt-4">
           <div className="flex justify-between text-sm"><span className="text-gray-600">Subtotal ({totalLicences} licence{totalLicences === 1 ? "" : "s"})</span><span className="font-medium">{formatCAD(subtotal)}</span></div>
           {discount > 0 && <div className="flex justify-between text-sm text-green-700"><span>Graduated order discount ({(discount * 100).toFixed(1)}% effective)</span><span className="font-medium">−{formatCAD(discountAmount)}</span></div>}
@@ -236,11 +290,11 @@ export function FlexOrderBuilder({ initialRegion = "ontario" }: { initialRegion?
           {discount > 0 && <p className="text-right text-xs text-green-600">You save {formatCAD(discountAmount)} through volume pricing.</p>}
         </div>
 
-        <Button className="teams-checkout-button w-full bg-gradient-to-r from-blue-600 to-blue-500 py-3 font-semibold text-white" onClick={handleSubmit} disabled={identity.isLoading || availability.isLoading || createOrder.isPending || total === 0}>
-          {createOrder.isPending ? "Creating secure checkout…" : `Proceed to secure checkout — ${formatCAD(total)}`}
+        <Button className="teams-checkout-button w-full bg-gradient-to-r from-blue-600 to-blue-500 py-3 font-semibold text-white" onClick={handleSubmit} disabled={!ready || checking || createOrder.isPending || createOrder.isSuccess}>
+          {checking || createOrder.isPending ? "Creating secure checkout…" : `Proceed to secure checkout — ${formatCAD(total)}`}
         </Button>
         <p className="text-center text-xs text-gray-400">Unused licences can be reassigned. Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.</p>
-      </CardContent>
+      </fieldset></CardContent>
     </Card>
   );
 }
