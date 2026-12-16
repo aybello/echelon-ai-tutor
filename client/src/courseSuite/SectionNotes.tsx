@@ -80,7 +80,7 @@ export function SectionNotesBody({ lesson }: { lesson: StudyLesson }) {
     <WorkedExample lesson={lesson} />
     <Mistakes lesson={lesson} />
     <p className='section-notes-takeaway'><strong>Takeaway:</strong> {lesson.takeaway}</p>
-    {structured && <details className='section-notes-full'>
+    {structured && lesson.lesson.length > 0 && <details className='section-notes-full'>
       <summary><BookOpen size={16} aria-hidden='true' />Read the full lesson</summary>
       <div>{lesson.lesson.map((line, i) => <p key={i}>{line}</p>)}</div>
     </details>}

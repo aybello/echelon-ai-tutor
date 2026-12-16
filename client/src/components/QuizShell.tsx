@@ -166,7 +166,8 @@ export interface QuizShellProps {
 
   // Optional course-specific visuals that extend the shared question and notes surfaces.
   renderQuestionSupplement?: (question: AnyQuizQuestion) => ReactNode;
-  renderModuleSupplement?: (moduleName: string) => ReactNode;
+  /** Extra study content under a note topic; `closeNotes` closes the notes panel. */
+  renderModuleSupplement?: (moduleName: string, actions: { closeNotes: () => void }) => ReactNode;
 
   // Optional: extra content rendered inside the header (below stats/pills row)
   headerExtra?: ReactNode;
@@ -351,6 +352,20 @@ export default function QuizShell({
 
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const [studyNotesOpen, setStudyNotesOpen] = useState(false);
+  // Closing the notes also clears a ?panel=notes deep link, otherwise the next
+  // module change would reopen them.
+  const closeStudyNotes = useCallback(() => {
+    setStudyNotesOpen(false);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("panel") === "notes") {
+        url.searchParams.delete("panel");
+        window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+      }
+    } catch {
+      // Closing must still work when browser history is unavailable.
+    }
+  }, []);
   const [studyNotesModule, setStudyNotesModule] = useState<string | null>(null);
   const [studyNotesPracticeModule, setStudyNotesPracticeModule] = useState<string | null>(null);
   const bookmarkScope = useVerifiedPracticeSaveScope(examType ?? "");
@@ -1263,7 +1278,7 @@ export default function QuizShell({
       {/* ── Study Notes modal ── */}
       {studyNotesOpen && moduleOverviews && (
         <div
-          onClick={() => setStudyNotesOpen(false)}
+          onClick={closeStudyNotes}
           style={{
             position: "fixed", inset: 0, zIndex: 1000,
             background: "rgba(0,0,0,0.55)",
@@ -1296,7 +1311,7 @@ export default function QuizShell({
                 <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>{t("notes.subtitle")}</div>
               </div>
               <button
-                onClick={() => setStudyNotesOpen(false)}
+                onClick={closeStudyNotes}
                 style={{ background: "none", border: "none", color: "#fff", fontSize: 22, cursor: "pointer", lineHeight: 1, padding: 4 }}
               >✕</button>
             </div>
@@ -1308,7 +1323,7 @@ export default function QuizShell({
               overviews={moduleOverviews}
               modules={modules}
               onSelect={setStudyNotesModule}
-              renderSupplement={renderModuleSupplement}
+              renderSupplement={renderModuleSupplement ? topic => renderModuleSupplement(topic, { closeNotes: closeStudyNotes }) : undefined}
             />
           </div>
         </div>
