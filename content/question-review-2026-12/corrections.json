@@ -540,11 +540,39 @@
     "24120.0 m3/day"
    ],
    "correctIndex": 0,
-   "explanation": "Effluent flow = raw flow + recycle flow - biosolids flow - losses. Substitution: 22,500 + 1,800 - 420 - 180 = 23700.0 m3/day. Use the supplied units and assumptions, and round only the final result. This calculation does not establish a field operating limit."
+   "explanation": "Effluent flow = raw flow + recycle flow - biosolids flow - losses. Substitution: 22,500 + 1,800 - 420 - 180 = 23700.0 m3/day. Use the supplied units and assumptions, and round only the final result. This calculation does not establish a field operating limit.",
+   "steps": [
+    {
+     "l": "Relationship",
+     "c": "Effluent flow = raw flow + recycle flow - biosolids flow - losses"
+    },
+    {
+     "l": "Substitution",
+     "c": "22500 + 1800 - 420 - 180"
+    },
+    {
+     "l": "Result",
+     "c": "23700.0 m3/day"
+    }
+   ]
   },
   "set": {
    "question": "A plant receives 22,500 m3/day of raw wastewater plus 1,800 m3/day of hauled waste. Outputs other than effluent are 420 m3/day with biosolids and 180 m3/day of losses. What is the effluent flow? Round to 1 decimal place.",
-   "explanation": "Effluent flow = raw flow + hauled waste - biosolids flow - losses. Substitution: 22,500 + 1,800 - 420 - 180 = 23700.0 m3/day."
+   "explanation": "Effluent flow = raw flow + hauled waste - biosolids flow - losses. Substitution: 22,500 + 1,800 - 420 - 180 = 23700.0 m3/day.",
+   "steps": [
+    {
+     "l": "Relationship",
+     "c": "Effluent flow = raw flow + hauled waste - biosolids flow - losses"
+    },
+    {
+     "l": "Substitution",
+     "c": "22500 + 1800 - 420 - 180"
+    },
+    {
+     "l": "Result",
+     "c": "23700.0 m3/day"
+    }
+   ]
   },
   "keyChanged": false,
   "reason": "The reviewer correctly identifies a mass balance boundary error, as internal recycle flows do not add to total plant effluent. Replacing recycle flow with hauled waste mathematically validates the 23,700.0 m3/day result.",

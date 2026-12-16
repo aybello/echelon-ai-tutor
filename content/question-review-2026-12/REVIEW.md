@@ -10,7 +10,7 @@ The 12,330 Ontario, Western (WPI) and WQA questions added in November 2026 (`con
 4. **Check** — `gemini-4-hydrogen` checked each corrected question end to end (one correct option, key, arithmetic, facts, explanation). All 70 passed.
 
 ## Result
-**70 corrections, 56 of which change the marked answer.** Most wrong keys point at an obviously wrong distractor while the explanation argues for the right option; 28 consecutive WPI Class 3 Water questions (#2559–2586) are mis-keyed, which looks like a key-shift during packaging rather than 28 separate mistakes. The rest fix wording that changed the maths (for example "mixed liquor flow plus return sludge", which double-counts return flow), a superior-baffling factor (0.7), pump-trip surge order, ORO vs OIC duties, and O. Reg. 169/03 references for aesthetic objectives.
+**70 proposed corrections: 41 change the stored answer index.** The author's file marks 56 entries as `keyChanged`; the other 15 flagged entries change options or wording without changing the index. The author's review reports that most wrong keys point at an obviously wrong distractor while the explanation argues for the right option, including 28 consecutive WPI Class 3 Water questions (#2559–2586). A packaging key-shift is a hypothesis, not an established cause. Other proposals address wording that changes the maths, baffling factors, pump-trip surge order, ORO vs OIC duties and regulatory references. This repair does not independently approve those educational judgments.
 
 | Bank | Corrections |
 |---|---|
@@ -37,12 +37,24 @@ The 12,330 Ontario, Western (WPI) and WQA questions added in November 2026 (`con
 
 WPI collection items are listed under their live bank names (`wpi-classN-wastewater-coll`), matching the importer's approved alias mapping.
 
-## Applying (Manus)
+## Applying (Manus AI)
 Dry run first (writes nothing, prints a plan digest), then apply with that digest:
 
     node scripts/apply-question-corrections.mjs --file content/question-review-2026-12/corrections.json --evidence /private/question-review-2026-12.json
     node scripts/apply-question-corrections.mjs --file content/question-review-2026-12/corrections.json --evidence /private/question-review-2026-12-apply.json --apply --plan <digest>
 
-Each correction records the exact question, options, key and explanation it was reviewed against. If any live question differs, the whole run stops and nothing is written. Only `question`, `options`, `correctIndex` and `explanation` are changed; question identity (`bankKey` + `questionNum`) is kept, so learner history stays attached. Past attempts on mis-keyed questions were scored against the wrong key; this script does not rescore them.
+Each correction records the exact question, options, key and explanation it was reviewed against. A worked-step edit also requires `expected.steps` and `set.steps`, each either null or an array of `{ l, c }` string pairs. If any guarded live value differs, the whole run stops before updating any question. Only `question`, `options`, `correctIndex`, `explanation` and explicitly supplied `set.steps` may be changed. Entries without `set.steps` leave that column untouched. Question identity (`bankKey` + `questionNum`) is kept, so learner history stays attached. This script does not rescore past attempts.
 
 The release package files are left unchanged (their payload digests are part of the release evidence); `corrections.json` is the record of the change.
+
+### PR360 repair by Manus AI
+
+The correction for `class4-wastewater#2449` now guards the original worked steps and changes the relationship to `Effluent flow = raw flow + hauled waste - biosolids flow - losses`, matching its proposed question and explanation. The substitution and `23700.0 m3/day` result are unchanged. The other 69 proposals are not amended or factually approved by this repair.
+
+The schema-version-2 evidence records raw preimages, row identities, the plan digest and per-identity before/after hashes for the guarded fields. Evidence files are exclusively created with mode 0600; the file and its parent directory are synced before any UPDATE. A fresh dry-run digest is required after these repairs. Use new private evidence filenames, not an earlier receipt path.
+
+If COMMIT acknowledgement fails, the writer reports `QUESTIONS_COMMIT_OUTCOME_UNKNOWN` with mode `commit-outcome-unknown`, attempts a separate `.unknown.json` receipt, and does not issue rollback or retry. Do not rerun the apply. First perform a read-only comparison of live row identities and guarded-field hashes with the durable before/after evidence.
+
+If COMMIT was acknowledged but the `.committed.json` receipt cannot be saved, the result remains `committed` with `evidenceStatus: post-commit-write-failed`. That is an evidence warning, not permission to reapply. A rollback failure preserves the primary error and reports an unknown rollback outcome. Connection cleanup warnings cannot replace the transaction result.
+
+These are source and isolated-test repairs only. They do not authorize merge, deployment, live question changes, rescoring or the export requested in issue #359. The review methods above describe the author's earlier process, not a new independent factual review of all 70 corrections by Manus AI. The file contains 56 author `keyChanged` flags but 41 actual `correctIndex` changes; the other 15 flagged entries change options or wording without changing the stored index.
