@@ -21,6 +21,16 @@ function learner(label: string) {
 function preview(examType: string) {
   return { limit: 10, window: "lifetime" as const, scopeExamType: examType, usage: { examType, productKey: null } };
 }
+function signedSuite(examType: string) {
+  return { ...preview(examType), ledger: "signed-suite-free" as const };
+}
+const paidUsage = { examType: "class1-water", productKey: "class1-water" };
+async function seedPaid(email: string, total: number) {
+  const hash = hashAnalyticsEmail(email);
+  await pool.query("INSERT INTO product_analytics_events(eventName,emailHash,examType) VALUES ?", [
+    Array.from({ length: total }, () => ["ai_tutor_message", hash, paidUsage.examType]),
+  ]);
+}
 
 beforeAll(async () => {
   if (!enabled) return;
@@ -62,6 +72,83 @@ suite("free tutor preview uses real committed MySQL reservations", () => {
     await expect(enforceAiTutorDailyQuota(identity, { usage: { examType: "class1-water", productKey: null } })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
   });
 
+  for (const completed of [false, true]) {
+    it(`admits paid turn 100 after a ${completed ? "completed" : "pending"} signed-suite turn`, async () => {
+      const identity = learner(completed ? "suite-completed" : "suite-pending");
+      const options = signedSuite("machinist-429a");
+      const usage = { ...options.usage, extra: { quotaLedger: "other", freePreview: false, questionRef: "fixture" } };
+      await seedPaid(identity.email, 99);
+      const free = await enforceAiTutorDailyQuota(identity, { ...options, usage });
+      if (completed) await recordAiTutorUsage(free, usage);
+      // Exercise the blocked paid turn before inspecting the row's representation.
+      await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).resolves.toHaveProperty("eventId");
+      await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+      const [rows] = await pool.query<mysql.RowDataPacket[]>("SELECT eventName,metadata FROM product_analytics_events WHERE id=?", [free.eventId]);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]!.eventName).toBe("ai_tutor_message");
+      expect(JSON.parse(rows[0]!.metadata)).toMatchObject({ quotaLedger: "signed-suite-free", freePreview: true, reserved: !completed, questionRef: "fixture" });
+    });
+  }
+
+  it("keeps the ten lifetime slots per signed course available after paid turn 100", async () => {
+    const identity = learner("paid-before-suite");
+    const options = signedSuite("machinist-429a");
+    await seedPaid(identity.email, 99);
+    // Extra metadata cannot move the paid turn into the suite at either write.
+    const usage = { ...paidUsage, extra: { quotaLedger: "signed-suite-free" } };
+    const paid = await enforceAiTutorDailyQuota(identity, { usage });
+    await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    await recordAiTutorUsage(paid, usage);
+    await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    const completedIds: number[] = [];
+    for (let i = 0; i < 9; i++) {
+      const free = await enforceAiTutorDailyQuota(identity, options);
+      await recordAiTutorUsage(free, options.usage);
+      completedIds.push(free.eventId);
+    }
+    await pool.query("UPDATE product_analytics_events SET occurredAt=DATE_SUB(UTC_TIMESTAMP(), INTERVAL 2 DAY) WHERE emailHash=? AND id IN (?)", [hashAnalyticsEmail(identity.email), completedIds]);
+    const pending = await enforceAiTutorDailyQuota(identity, options);
+    await expect(enforceAiTutorDailyQuota(identity, options)).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    await expect(enforceAiTutorDailyQuota(identity, signedSuite("second-suite"))).resolves.toHaveProperty("eventId");
+    await releaseAiTutorReservation(pending);
+    await expect(enforceAiTutorDailyQuota(identity, options)).resolves.toHaveProperty("eventId");
+    await expect(enforceAiTutorDailyQuota(identity, options)).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+  });
+
+  it("still counts stored legacy preview rows toward both the legacy preview and paid quotas", async () => {
+    const identity = learner("historical-preview");
+    const hash = hashAnalyticsEmail(identity.email);
+    const options = preview("us-class1-water");
+    // 99 daily rows, but only nine legacy previews. Malformed text, SQL NULL
+    // and JSON null all count today without consuming a lifetime preview.
+    await seedPaid(identity.email, 87);
+    const historicMetadata = [
+      "{broken", null, "null",
+      ...Array.from({ length: 9 }, () => JSON.stringify({ freePreview: true, reserved: false })),
+    ];
+    await pool.query("INSERT INTO product_analytics_events(eventName,emailHash,examType,metadata) VALUES ?", [
+      historicMetadata.map(metadata => ["ai_tutor_message", hash, options.scopeExamType, metadata]),
+    ]);
+    const usage = { ...options.usage, extra: { quotaLedger: "signed-suite-free" } };
+    const last = await enforceAiTutorDailyQuota(identity, { ...options, usage });
+    await expect(enforceAiTutorDailyQuota(identity, options)).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+
+    const signed = signedSuite(options.scopeExamType);
+    const completed = await enforceAiTutorDailyQuota(identity, signed);
+    await recordAiTutorUsage(completed, signed.usage);
+    for (let i = 1; i < 10; i++) await enforceAiTutorDailyQuota(identity, signed);
+    // Refunding the pending legacy turn reopens its slot despite both pending
+    // and completed suite turns for this identity in this very same course.
+    await releaseAiTutorReservation(last);
+    await expect(enforceAiTutorDailyQuota(identity, signed)).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    const replacement = await enforceAiTutorDailyQuota(identity, { ...options, usage });
+    await recordAiTutorUsage(replacement, usage);
+    await expect(enforceAiTutorDailyQuota(identity, options)).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    await expect(enforceAiTutorDailyQuota(identity, { usage: paidUsage })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+  });
+
   it("returns a failed reply's slot and finalizes the successful reservation without adding a second charge", async () => {
     const identity = learner("refund");
     const options = preview("us-class1-water");
@@ -88,7 +175,12 @@ suite("free tutor preview uses real committed MySQL reservations", () => {
       await recordAiTutorUsage(free, { ...usage, extra: { freePreview: false } });
     }
     await expect(enforceAiTutorDailyQuota(identity, preview(usage.examType))).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
-    const [rows] = await pool.query<mysql.RowDataPacket[]>("SELECT metadata FROM product_analytics_events WHERE emailHash=?", [hashAnalyticsEmail(identity.email)]);
+    const [rows] = await pool.query<mysql.RowDataPacket[]>("SELECT eventName,metadata FROM product_analytics_events WHERE emailHash=?", [hashAnalyticsEmail(identity.email)]);
+    expect(rows).toHaveLength(20);
+    for (const row of rows) {
+      expect(row.eventName).toBe("ai_tutor_message");
+      expect(JSON.parse(row.metadata)).not.toHaveProperty("quotaLedger");
+    }
     expect(rows.filter(row => JSON.parse(row.metadata).freePreview === true)).toHaveLength(10);
   });
 

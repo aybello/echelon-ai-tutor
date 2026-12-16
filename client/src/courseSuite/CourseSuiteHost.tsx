@@ -1,0 +1,75 @@
+import type { ComponentType, ReactNode } from 'react';
+import { courseSuiteTabs, durationLabel, prepareCourseStudy, type CourseSuiteDefinition, type CourseSuiteMetadata, type CourseSuiteRegistry, type PreparedCourseStudy, type Flashcard, type StudyLesson, type SuitePage, type SuitePrompt } from '@shared/courseSuite';
+import { CourseHeading, CourseTabs, type CourseStat } from '@/components/MachinistCoursePresentation';
+import { CourseSuiteTutorProvider, type SuiteTutorSend } from './CourseSuiteTutor';
+import { FlashcardDeck, MatchGame, StudyNotes, type FlashcardProgress, type MatchProgress } from './StudyTools';
+
+export type AssessmentProps<A, P> = { authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true };
+/** Bind an existing assessment engine once, keeping its own attempt/progress contract. */
+export interface AssessmentDriver<A, P> {
+  family: CourseSuiteDefinition['family'];
+  check(authority: A, study: PreparedCourseStudy): void;
+  Practice: ComponentType<AssessmentProps<A, P>>;
+  Mock: ComponentType<AssessmentProps<A, P>>;
+  PracticeControls?: ComponentType<AssessmentProps<A, P>>;
+}
+export interface BoundCourseSuite<A, P> {
+  course: CourseSuiteDefinition; owner: string; authority: A; study: PreparedCourseStudy; tutor: SuiteTutorSend; driver: AssessmentDriver<A, P>;
+}
+type Files<T> = Readonly<Record<string, readonly T[]>>;
+export interface StudySources { practice: Files<SuitePrompt>; lessons: Files<StudyLesson>; cards: Files<Flashcard> }
+function read<T>(files: Files<T>, ref: string) {
+  if (!files || !Object.prototype.hasOwnProperty.call(files, ref)) throw new Error(`Course suite: missing study source ${ref}`);
+  return files[ref]!;
+}
+export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
+  adapter: { key: string; metadata: CourseSuiteMetadata; owner: string; assessment: A; tutor: SuiteTutorSend }, driver: AssessmentDriver<A, P>, sources: StudySources,
+): BoundCourseSuite<A, P> {
+  const course = registry.byKey(adapter.key), meta = adapter.metadata;
+  if (!adapter.owner?.trim() || meta?.key !== course.key || meta.version !== course.version || meta.authority !== course.access.authority) throw new Error('Course suite: authority or scope mismatch');
+  for (const field of ['practice', 'mock', 'lessons', 'cards'] as const) {
+    if (meta.sources?.[field] !== course.sources[field]) throw new Error(`Course suite: ${field} source mismatch`);
+  }
+  for (const field of ['questions', 'poolSize', 'durationMinutes', 'passPercent', 'pool'] as const) {
+    if (meta.exam?.[field] !== course.exam[field]) throw new Error(`Course suite: exam ${field} mismatch`);
+  }
+  // Signed-split working controls currently support English only, independently of the tab labels.
+  if (course.family === 'signed-split' && course.locale !== 'en') throw new Error(`Course suite: unsupported locale ${course.locale}; signed-split supports English only`);
+  if (driver?.family !== course.family || typeof driver.check !== 'function' || typeof driver.Practice !== 'function' || typeof driver.Mock !== 'function') throw new Error('Course suite: missing practice or mock driver');
+  if (typeof adapter.tutor !== 'function') throw new Error('Course suite: missing tutor transport');
+  const study = prepareCourseStudy(course, read(sources.practice, course.sources.practice), read(sources.lessons, course.sources.lessons), read(sources.cards, course.sources.cards));
+  driver.check(adapter.assessment, study);
+  return { course, owner: adapter.owner, authority: adapter.assessment, tutor: adapter.tutor, study, driver };
+}
+
+export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite' }: {
+  binding: BoundCourseSuite<A, P>; session: P; page: SuitePage; onPage: (page: SuitePage) => void; answered: number;
+  flashcards?: FlashcardProgress; game?: MatchProgress; onFlashcards: (s: FlashcardProgress) => void; onGame: (s: MatchProgress) => void; notice?: ReactNode; toolPrefix?: string;
+}) {
+  const { course, study, driver: { Practice, Mock, PracticeControls } } = binding;
+  const { exam } = course;
+  const tabs = courseSuiteTabs(course.locale);
+  const selected = tabs.find(t => t.id === page);
+  if (!selected) throw new Error('Course suite: unregistered study page');
+  const assessment = { authority: binding.authority, session, course, study, inSuite: true as const };
+  const done = { value: `${answered} / ${study.practice.length}`, label: 'answered' }, sections = { value: study.lessons.length, label: 'sections' };
+  const exit = () => onPage('home');
+  // Each navigable tool has both its session stats and its working view. Only
+  // the selected element mounts; switching tabs cannot start or resume a mock.
+  const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
+    practice: { stats: [done, sections], view: <Practice {...assessment} /> },
+    mock: { stats: [{ value: exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }], view: <Mock {...assessment} /> },
+    flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
+    games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
+    home: { stats: [sections, done], view: <StudyNotes lessons={study.lessons} total={study.practice.length} answered={answered} testId={`${toolPrefix}-notes`}
+      intro={`Study ${study.lessons.length} section lessons and work through ${study.practice.length} practice items. The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} items.`} /> },
+  };
+  const { stats, view } = views[selected.id];
+  return <CourseSuiteTutorProvider key={JSON.stringify([course.key, course.version, binding.owner])} binding={binding}>
+    <CourseHeading eyebrow={`${course.displayName} · ${course.access.label}`} title={selected.title} stats={stats}>
+      <CourseTabs tabs={tabs} page={page} onChange={onPage} />
+      {page === 'practice' && PracticeControls && <PracticeControls {...assessment} />}
+    </CourseHeading>
+    <div className='practice-content machinist-body'>{notice}{view}</div>
+  </CourseSuiteTutorProvider>;
+}

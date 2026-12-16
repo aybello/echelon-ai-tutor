@@ -2,7 +2,7 @@
 // Shows all individual Practice Passes
 // Stripe Checkout integration via tRPC
 
-import { tr, currentSiteLanguage } from "@/lib/siteLanguage";
+import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useMemo } from "react";
 import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine, Repeat, Ruler, Smartphone, Target, User } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
@@ -61,7 +61,7 @@ interface SubTier {
   highlight?: boolean;
 }
 
-const SUB_TIERS_ONTARIO = () : SubTier[] => [
+const SUB_TIERS_ONTARIO = (tr: ReturnType<typeof useT>) : SubTier[] => [
   { tier: "class1",     label: tr("Class 1", "Classe 1"),    price: "$99",  priceNum: 9900,  tagline: tr("OIT + Class 1 — all 4 tracks", "OIT + classe 1 — les 4 parcours"),         features: [tr("OIT Water & Wastewater", "OIT eau potable & eaux usées"), tr("Class 1 Water Treatment", "Classe 1 Traitement de l’eau potable"), tr("Class 1 Wastewater Treatment", "Classe 1 Traitement des eaux usées"), tr("Class 1 Water Distribution and Supply", "Classe 1 Distribution et approvisionnement en eau potable"), tr("Class 1 Wastewater Collection", "Classe 1 Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
   { tier: "class2",     label: tr("Class 2", "Classe 2"),    price: "$149", priceNum: 14900, tagline: tr("Class 2 — all 4 tracks", "Classe 2 — les 4 parcours"),              features: [tr("Class 2 Water Treatment", "Classe 2 Traitement de l’eau potable"), tr("Class 2 Wastewater Treatment", "Classe 2 Traitement des eaux usées"), tr("Class 2 Water Distribution and Supply", "Classe 2 Distribution et approvisionnement en eau potable"), tr("Class 2 Wastewater Collection", "Classe 2 Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
   { tier: "class3",     label: tr("Class 3", "Classe 3"),    price: "$199", priceNum: 19900, tagline: tr("Class 3 — all 4 tracks", "Classe 3 — les 4 parcours"),              features: [tr("Class 3 Water Treatment", "Classe 3 Traitement de l’eau potable"), tr("Class 3 Wastewater Treatment", "Classe 3 Traitement des eaux usées"), tr("Class 3 Water Distribution and Supply", "Classe 3 Distribution et approvisionnement en eau potable"), tr("Class 3 Wastewater Collection", "Classe 3 Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
@@ -69,7 +69,7 @@ const SUB_TIERS_ONTARIO = () : SubTier[] => [
   { tier: "all-access", label: "All-Access", price: "$349", priceNum: 34900, tagline: tr("Every Ontario exam type — all classes", "Tous les types d’examens de l’Ontario — toutes les classes"), features: [tr("All classes (1 through 4)", "Toutes les classes (1 à 4)"), tr("All 4 tracks: Water Treatment, Wastewater Treatment, Water Distribution and Supply, Wastewater Collection", "Les 4 volets : traitement de l’eau, traitement des eaux usées, distribution et approvisionnement en eau, collecte des eaux usées"), tr("WQA Exam Prep", "Préparation à l’examen WQA"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire"), tr("Unlimited attempts", "Tentatives illimitées")], badge: tr("Best Value", "Meilleur rapport qualité-prix"), highlight: true },
 ];
 
-const SUB_TIERS_WPI = () : SubTier[] => [
+const SUB_TIERS_WPI = (tr: ReturnType<typeof useT>) : SubTier[] => [
   { tier: "class1",     label: tr("Class I", "Classe I"),    price: "$149", priceNum: 14900, tagline: tr("Class I — all 4 WPI tracks", "Classe I — les 4 volets WPI"),          features: [tr("Class I Water Treatment", "Traitement de l’eau de classe I"), tr("Class I Wastewater Treatment", "Traitement des eaux usées de classe I"), tr("Class I Water Distribution", "Distribution de l’eau de classe I"), tr("Class I Wastewater Collection", "Collecte des eaux usées de classe I"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
   { tier: "class2",     label: tr("Class II", "Classe II"),   price: "$199", priceNum: 19900, tagline: tr("Class II — all 4 WPI tracks", "Classe II — les 4 volets WPI"),         features: [tr("Class II Water Treatment", "Traitement de l’eau de classe II"), tr("Class II Wastewater Treatment", "Traitement des eaux usées de classe II"), tr("Class II Water Distribution", "Distribution de l’eau de classe II"), tr("Class II Wastewater Collection", "Collecte des eaux usées de classe II"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
   { tier: "class3",     label: tr("Class III", "Classe III"),  price: "$249", priceNum: 24900, tagline: tr("Class III — all 4 WPI tracks", "Classe III — les 4 volets WPI"),        features: [tr("Class III Water Treatment", "Traitement de l’eau de classe III"), tr("Class III Wastewater Treatment", "Traitement des eaux usées de classe III"), tr("Class III Water Distribution", "Distribution de l’eau de classe III"), tr("Class III Wastewater Collection", "Collecte des eaux usées de classe III"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
@@ -136,7 +136,7 @@ const FLASHCARD_ROUTES: Record<string, string> = {
   "wpi-class4-water-coll": "/wpi-class4-water-coll-flashcards",
 };
 
-const INDIVIDUAL = () : Product[] => [
+const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
   {
     key: "oit",
     name: tr("OIT Practice Pass", "Accès aux exercices OIT"),
@@ -726,6 +726,7 @@ function CheckoutButton({
   province?: "ontario" | "western" | "nova-scotia" | "unknown";
   jurisdiction?: "ON" | "BC" | "AB" | "SK" | "MB" | "NS";
 }) {
+  const tr = useT();
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
   const createSession = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: (data) => {
@@ -808,6 +809,7 @@ function SubscriptionCheckoutButton({
   priceLabel: string;
   currency?: "cad" | "usd";
 }) {
+  const tr = useT();
   const [showModal, setShowModal] = useState(false);
   const createSubscription = trpc.stripe.createSubscriptionCheckout.useMutation({
     onSuccess: (data) => {
@@ -882,7 +884,7 @@ function SubscriptionCheckoutButton({
 }
 
 // ─── Province config for the selector ───────────────────────────────────────
-const PROVINCES = () => [
+const PROVINCES = (tr: ReturnType<typeof useT>) => [
   { code: "ON", name: "Ontario", flag: "🍁", certBody: "MOECP / OWWCO", framework: "ontario" },
   { code: "BC", name: tr("British Columbia", "Colombie-Britannique"), flag: "🏔️", certBody: "EOCP", framework: "wpi" },
   { code: "AB", name: "Alberta", flag: "🛢️", certBody: "AWWOA", framework: "wpi" },
@@ -894,7 +896,7 @@ const PROVINCES = () => [
 type ProvinceCode = ReturnType<typeof PROVINCES>[number]["code"];
 
 // Province-specific label overrides for WPI provinces
-const WPI_WATER_LABELS = () : Record<string, { shortName: string; description: string; badge?: string }> => ({
+const WPI_WATER_LABELS = (tr: ReturnType<typeof useT>) : Record<string, { shortName: string; description: string; badge?: string }> => ({
   "oit": {
     shortName: "OIT",
     description: tr("Operator-in-Training — foundation water/wastewater treatment, safety, and provincial regulations.", "Opérateur en formation — bases du traitement de l’eau/des eaux usées, sécurité et réglementation provinciale."),
@@ -1085,6 +1087,7 @@ const PRICING_STYLES = `
 // ─── Main Pricing Page ────────────────────────────────────────────────────────
 /** Seat calculator for Teams All-Access — shows graduated pricing */
 function TeamSeatCalculator() {
+  const tr = useT();
   const [seats, setSeats] = useState(10);
 
   // Delegated to the shared catalogue so this page, the Teams page and the
@@ -1190,6 +1193,7 @@ function TeamSeatCalculator() {
 }
 
 export default function Pricing() {
+  const tr = useT();
   const { region: geoRegion, isUS } = useGeoRegion();
   // The validated URL is authoritative, including reload and browser Back.
   const searchString = useSearch();
@@ -1204,7 +1208,7 @@ export default function Pricing() {
   const isUSPreparation = usStudyContext.isUS && isWpi;
   const invalidUSState = isUSPreparation && new URLSearchParams(searchString).has("state") && !usStudyContext.state;
   // BC is a legacy WPI routing default, not a US learner's certifying authority.
-  const provinceInfo = PROVINCES().find(p => p.code === selectedProvince)!;
+  const provinceInfo = PROVINCES(tr).find(p => p.code === selectedProvince)!;
   const funnelAnalytics = trpc.funnelAnalytics.track.useMutation();
   const basePricingAttribution = getMarketingAttribution("/pricing");
   const pricingAttribution = {
@@ -1283,7 +1287,7 @@ export default function Pricing() {
     if (isWpi) return key.startsWith("wpi-");
     return !key.startsWith("wpi-") && !key.startsWith("us-");
   };
-  const relevantIndividualProducts = INDIVIDUAL().filter(product =>
+  const relevantIndividualProducts = INDIVIDUAL(tr).filter(product =>
     liveProductKeys.has(product.key) && offeredInContext(product.key)
   );
   const liveQuestionTotal = relevantIndividualProducts.reduce(
@@ -1300,7 +1304,7 @@ export default function Pricing() {
     searchString, commercialAvailability.data ? liveProductKeys : undefined,
   );
   const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedIndividualKey);
-  const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI() : SUB_TIERS_ONTARIO();
+  const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
 
   return (
@@ -1343,7 +1347,7 @@ export default function Pricing() {
         <div className="province-selector">
           <div className="province-selector-label">{tr("Select Your Province", "Sélectionnez votre province")}</div>
           <div className="province-pills">
-            {PROVINCES().map(p => (
+            {PROVINCES(tr).map(p => (
               <button
                 key={p.code}
                 onClick={() => handleProvinceSelect(p.code)}
@@ -1534,7 +1538,7 @@ export default function Pricing() {
           )}
 
           {(() => {
-            const activeTiers = subProvince === "western" ? SUB_TIERS_WPI() : SUB_TIERS_ONTARIO();
+            const activeTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
             return (
               <div className="pricing-sub-grid" style={{ display: "none", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 16 }}>
                 {activeTiers.map(tier => {
@@ -1648,7 +1652,7 @@ export default function Pricing() {
                     product={selectedIndividualProduct}
                     verifiedQuestionCount={liveQuestionCounts.get(selectedIndividualProduct.key)}
                     isWpi={isWpi}
-                    wpiLabel={isWpi ? WPI_WATER_LABELS()[selectedIndividualProduct.key] : undefined}
+                    wpiLabel={isWpi ? WPI_WATER_LABELS(tr)[selectedIndividualProduct.key] : undefined}
                     isUS={isUS}
                   />
                 </div>
@@ -1689,15 +1693,15 @@ export default function Pricing() {
           </div>
           {!isWpi && (
             <div className="product-grid-5">
-              {INDIVIDUAL().filter(p => p.key === "oit" || (p.key.includes("-water") && !p.key.startsWith("wpi-"))).map(product => (
+              {INDIVIDUAL(tr).filter(p => p.key === "oit" || (p.key.includes("-water") && !p.key.startsWith("wpi-"))).map(product => (
                 <ProductCard key={product.key} product={product} isWpi={false} wpiLabel={undefined} />
               ))}
             </div>
           )}
           {isWpi && (
             <div className="product-grid-4">
-              {INDIVIDUAL().filter(p => p.key.startsWith("wpi-") && p.key.includes("-water") && !p.key.includes("-water-dist") && !p.key.includes("-water-coll")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS()[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water") && !p.key.includes("-water-dist") && !p.key.includes("-water-coll")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           )}
@@ -1711,15 +1715,15 @@ export default function Pricing() {
           </div>
           {!isWpi && (
             <div className="product-grid-5">
-              {INDIVIDUAL().filter(p => p.key.includes("-ww") && !p.key.startsWith("wpi-")).map(product => (
+              {INDIVIDUAL(tr).filter(p => p.key.includes("-ww") && !p.key.startsWith("wpi-")).map(product => (
                 <ProductCard key={product.key} product={product} isWpi={false} wpiLabel={undefined} />
               ))}
             </div>
           )}
           {isWpi && (
             <div className="product-grid-4">
-              {INDIVIDUAL().filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS()[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           )}
@@ -1733,8 +1737,8 @@ export default function Pricing() {
               <h2>{tr("🚰 Water Distribution", "🚰 Distribution d’eau potable")}</h2>
             </div>
             <div className="product-grid-4">
-              {INDIVIDUAL().filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-dist")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS()[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-dist")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           </div>
@@ -1748,8 +1752,8 @@ export default function Pricing() {
               <h2>{tr("🔩 Wastewater Collection", "🔩 Collecte des eaux usées")}</h2>
             </div>
             <div className="product-grid-4">
-              {INDIVIDUAL().filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-coll")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS()[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-coll")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           </div>
@@ -1762,7 +1766,7 @@ export default function Pricing() {
             <h2>{tr("Water Quality Analyst", "Analyste de la qualité de l’eau")}</h2>
           </div>
           <div className="product-grid-1">
-            {INDIVIDUAL().filter(p => p.key === "wqa").map(product => (
+            {INDIVIDUAL(tr).filter(p => p.key === "wqa").map(product => (
               <ProductCard key={product.key} product={product} isUS={isUS} />
             ))}
           </div>
@@ -1786,7 +1790,7 @@ export default function Pricing() {
                 <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>{tr("· 2,000+ questions across Class I–IV", "· 2,000+ questions pour les classes I–IV")}</span>
               </div>
               <div className="product-grid-4">
-                {INDIVIDUAL().filter(p => p.key.startsWith("wpi-") && p.key.includes("-water")).map(product => (
+                {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water")).map(product => (
                   <ProductCard key={product.key} product={product} isUS={isUS} />
                 ))}
               </div>
@@ -1798,7 +1802,7 @@ export default function Pricing() {
                 <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>{tr("· 2,000+ questions across Class I–IV", "· 2,000+ questions pour les classes I–IV")}</span>
               </div>
               <div className="product-grid-4">
-                {INDIVIDUAL().filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
+                {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
                   <ProductCard key={product.key} product={product} isUS={isUS} />
                 ))}
               </div>
@@ -1985,6 +1989,7 @@ function ProductCard({
   isUS?: boolean;
   verifiedQuestionCount?: number;
 }) {
+  const tr = useT();
   const searchString = useSearch();
   const jurisdiction = readCheckoutJurisdiction(searchString);
   const isUSPreparation = readUSStudyContext(searchString).isUS && product.key.startsWith("wpi-");

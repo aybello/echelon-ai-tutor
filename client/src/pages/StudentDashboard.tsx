@@ -1,4 +1,4 @@
-import { tr, currentSiteLanguage } from "@/lib/siteLanguage";
+import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useLogout } from "@/_core/hooks/useLogout";
 /**
  * Student Performance Dashboard
@@ -62,7 +62,7 @@ ChartJS.register(
 );
 
 /* ── Exam type labels (shared with Admin) ── */
-const EXAM_TYPE_LABELS = () : Record<string, string> => ({
+const EXAM_TYPE_LABELS = (tr: ReturnType<typeof useT>) : Record<string, string> => ({
   oit: tr("OIT Water", "OIT Eau potable"), "oit-ww": tr("OIT Wastewater", "OIT Eaux usées"),
   "class1-water": tr("Class 1 Water", "Classe 1 Eau potable"), "class2-water": tr("Class 2 Water", "Classe 2 Eau potable"),
   "class3-water": tr("Class 3 Water", "Classe 3 Eau potable"), "class4-water": tr("Class 4 Water", "Classe 4 Eau potable"),
@@ -109,6 +109,7 @@ const DASHBOARD_RESPONSIVE_STYLES = `
 `;
 
 export default function StudentDashboard() {
+  const tr = useT();
   usePageMeta({
     title: tr("My Dashboard — Echelon Institute", "Mon tableau de bord — Echelon Institute"),
     description: tr("Track your study progress, accuracy trends, and exam readiness.", "Suivez vos progrès, l’évolution de votre taux de bonnes réponses et votre niveau de préparation à l’examen."),
@@ -484,7 +485,7 @@ export default function StudentDashboard() {
             ) : (
               <>
                 <div style={{ color: "#0F172A", fontSize: 13, fontWeight: 800, marginBottom: 4 }}>
-                  {EXAM_TYPE_LABELS()[examCountdown.data.examName] ?? examCountdown.data.examName}
+                  {EXAM_TYPE_LABELS(tr)[examCountdown.data.examName] ?? examCountdown.data.examName}
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 6 }}>
                   <span style={{
@@ -796,7 +797,7 @@ export default function StudentDashboard() {
               {courseBreakdown.data?.map((c, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   <div style={{ minWidth: 140, color: "#0F172A", fontSize: 13, fontWeight: 600 }}>
-                    {EXAM_TYPE_LABELS()[c.examType] ?? c.examType}
+                    {EXAM_TYPE_LABELS(tr)[c.examType] ?? c.examType}
                   </div>
                   <div style={{ flex: 1, height: 10, borderRadius: 5, background: "#E2E8F0", overflow: "hidden" }}>
                     <div style={{ height: "100%", width: `${c.accuracy}%`, borderRadius: 5, background: c.accuracy >= 70 ? "#22C55E" : c.accuracy >= 50 ? "#14B8A6" : "#F59E0B" }} />
@@ -828,7 +829,7 @@ export default function StudentDashboard() {
                 {aiSessions.data?.slice(0, 4).map((s, i) => (
                   <div key={i} style={{ padding: "10px 12px", background: "#F8FAFC", borderRadius: 10, border: "1px solid #E2E8F0" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                      <span style={{ color: "#0F172A", fontSize: 12, fontWeight: 700 }}>{EXAM_TYPE_LABELS()[s.examType] ?? s.examType}</span>
+                      <span style={{ color: "#0F172A", fontSize: 12, fontWeight: 700 }}>{EXAM_TYPE_LABELS(tr)[s.examType] ?? s.examType}</span>
                       <span style={{ color: "#94A3B8", fontSize: 11 }}>{s.sessionStart ? new Date(s.sessionStart).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : tr("Date not recorded", "Date non enregistrée")}</span>
                     </div>
                     <div style={{ color: "#64748B", fontSize: 12, lineHeight: 1.4 }}>
@@ -906,7 +907,7 @@ export default function StudentDashboard() {
                         {new Date(s.startedAt).toLocaleDateString("en-CA", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td style={{ padding: "10px 12px", color: "#0F172A", fontWeight: 600 }}>
-                        {EXAM_TYPE_LABELS()[s.examType] ?? s.examType}
+                        {EXAM_TYPE_LABELS(tr)[s.examType] ?? s.examType}
                       </td>
                       <td style={{ padding: "10px 12px", color: "#94A3B8", textTransform: "capitalize" }}>
                         {s.quizMode ?? "standard"}

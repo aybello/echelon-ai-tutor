@@ -3,14 +3,14 @@ import { chromium, type Browser, type Page } from '@playwright/test';
 import { build } from 'esbuild';
 let browser: Browser; let script: string; let stylesheet: string;
 beforeAll(async () => {
- const out = await build({bundle:true,write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
+ const out = await build({bundle:true, loader: { '.woff2': 'dataurl', '.woff': 'dataurl', '.ttf': 'dataurl' },write:false,outfile:'fixture.js',format:'iife',jsx:'automatic',stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
  import {TRPCClientError} from '@trpc/client'; window.__TRPCClientError=TRPCClientError; import React from 'react'; import {createRoot} from 'react-dom/client'; import Page from './client/src/pages/Machinist429AReview'; createRoot(document.getElementById('root')).render(<Page/>);`},alias:{'@':`${process.cwd()}/client/src`},plugins:[{name:'private-fixture',setup(b){
  b.onResolve({filter:/^@\/_core\/hooks\/useAuth$/},()=>({path:'auth',namespace:'f'}));
  b.onResolve({filter:/^@\/lib\/trpc$/},()=>({path:'api',namespace:'f'}));
  b.onLoad({filter:/.*/,namespace:'f'},args=>({loader:'js',contents:args.path==='auth'?`export const useAuth=()=>({user:window.__user,loading:false});`:`
  const go=name=>({mutate:async input=>{window.__calls.push({name,input}); return await window.__rpc(name,input);}});
  const api=Object.fromEntries(['open','start','resume','finish','review','practiceAnswer'].map(n=>[n,go(n)]));const utils={client:{machinistReview:api}};export const trpc={useUtils:()=>utils};`}));
- }}]});script=out.outputFiles.find(f=>f.path.endsWith('.js'))!.text;stylesheet=out.outputFiles.find(f=>f.path.endsWith('.css'))?.text ?? '';browser=await chromium.launch({headless:true});
+ }}]});script=out.outputFiles.find(f=>f.path.endsWith('.js'))!.text;stylesheet=out.outputFiles.find(f=>f.path.endsWith('.css'))?.text ?? '';browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||process.env.CHROMIUM_PATH||undefined});
 },30000);
 afterAll(async()=>{await browser?.close();});
 async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
@@ -26,7 +26,7 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
    if(name==='open')return {owner:'1',version:'429a-2026-12-v1',practice,lessons};
    if(name==='practiceAnswer')return {id:input.id,correct:input.choice===1,key:1,explanation:'The selected reading meets the limit.',steps:['Define the tolerance.','Compare the reading.']};
    if(name==='start'||name==='resume')return active();
-   if(name==='finish'){submitted={status:'submitted',ticket:'synthetic-receipt',items:mock.map((q,i)=>({...q,selected:input.answers[i],key:1,explanation:'Synthetic mock review explanation.',steps:[]})),correct:input.answers.filter((x:any)=>x===1).length,total:135,unanswered:input.answers.filter((x:any)=>x===null).length,passed:false,breakdown:[...'ABCDEFGH'].map(area=>({area,correct:0,total:mock.filter(q=>q.area===area).length}))};return submitted;}
+   if(name==='finish'){const correct=input.answers.filter((x:any)=>x===1).length;submitted={status:'submitted',ticket:'synthetic-receipt',items:mock.map((q,i)=>({...q,selected:input.answers[i],key:1,explanation:'Synthetic mock review explanation.',steps:[]})),correct,total:135,unanswered:input.answers.filter((x:any)=>x===null).length,passed:correct*100>=135*70,breakdown:[...'ABCDEFGH'].map(area=>({area,correct:mock.filter((q,i)=>q.area===area&&input.answers[i]===1).length,total:mock.filter(q=>q.area===area).length}))};return submitted;}
    if(name==='review')return submitted;
    throw Error('Unexpected synthetic API');
   };
