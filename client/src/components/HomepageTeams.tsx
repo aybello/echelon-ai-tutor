@@ -8,7 +8,7 @@ import "./HomepageTeams.css";
 
 const cad = (cents: number) => `CA$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 2 })}`;
 
-/** Starting prices come from the live pricing catalogue, so the homepage never drifts from checkout. */
+/** Starting prices use the shared catalogue; course and term limits stay visible below. */
 export function teamPriceSummary() {
   const annualFrom = getTeamBasePriceCents("ontario", "stream-water");
   const flexFrom = Math.min(...Object.values(COURSE_PASS_BAND_PRICES).map(band => band.threeMonthCents));
@@ -34,7 +34,7 @@ export default function HomepageTeams() {
     stalled: t("Stalled", "Inactif"),
   };
   const benefits = [
-    { icon: Gauge, title: t("Know who is ready before exam day", "Sachez qui est prêt avant l'examen"), body: t("Each operator's study estimate, your team's pass rate this term and alerts when an exam date is close.", "L'estimation d'étude de chaque opérateur, le taux de réussite de l'équipe et des alertes à l'approche d'un examen.") },
+    { icon: Gauge, title: t("Know who is ready before exam day", "Sachez qui est prêt avant l'examen"), body: t("Each operator's study estimate, your team's pass rate from manager-recorded exam outcomes and alerts when an exam date is close.", "L'estimation d'étude de chaque opérateur, le taux de réussite selon les résultats d'examen consignés par le gestionnaire et des alertes à l'approche d'un examen.") },
     { icon: UserX, title: t("Catch stalled operators early", "Repérez tôt les opérateurs inactifs"), body: t("See who has stopped practising while there is still time to help.", "Voyez qui a cessé de pratiquer pendant qu'il est encore temps d'aider.") },
     { icon: FileSignature, title: t("Training-hour records you can sign", "Des heures de formation que vous pouvez signer"), body: t("Study time is recorded by the platform. Managers review it and sign a frozen record for their files.", "Le temps d'étude est enregistré par la plateforme. Le gestionnaire le révise et signe un relevé figé pour ses dossiers.") },
     { icon: Briefcase, title: t("Check knowledge when hiring", "Vérifiez les connaissances à l'embauche"), body: t("Invite applicants to a knowledge assessment. It informs your decision and never makes it.", "Invitez les candidats à une évaluation des connaissances. Elle éclaire votre décision sans jamais la prendre.") },
@@ -45,8 +45,8 @@ export default function HomepageTeams() {
       <div className="homepage-teams-inner">
         <div className="homepage-teams-copy">
           <span className="homepage-kicker">{t("For utilities and employers", "Pour les municipalités et les employeurs")}</span>
-          <h2 id="homepage-team-title">{t("Get your crew certified. Keep the proof.", "Faites certifier votre équipe. Gardez la preuve.")}</h2>
-          <p className="homepage-teams-lead">{t("One manager dashboard for every operator's exam preparation: assign licences, see who is ready and who has stalled, and sign off training-hour records when the work is done. Set-up is self-serve: buy licences online, assign your operators, and they can start practising right away.", "Un seul tableau de bord pour la préparation de tous vos opérateurs : attribuez les licences, voyez qui est prêt ou inactif, et signez les relevés d'heures de formation. L'installation est autonome : achetez les licences en ligne, attribuez-les à vos opérateurs et ils peuvent pratiquer aussitôt.")}</p>
+          <h2 id="homepage-team-title">{t("Prepare your crew for the certification exam. Keep their study records.", "Préparez votre équipe à l'examen de certification. Gardez ses relevés d'étude.")}</h2>
+          <p className="homepage-teams-lead">{t("One manager dashboard for every operator's exam preparation: assign licences, see who is ready and who has stalled, and sign off training-hour records when the work is done. Self-serve team plans cover Ontario, Western Canada and Nova Scotia. Buy supported course licences online and assign your operators. For Quebec employer training needs, email us to confirm course coverage before committing.", "Un seul tableau de bord pour la préparation de tous vos opérateurs : attribuez les licences, voyez qui est prêt ou inactif, et signez les relevés d'heures de formation. Les forfaits d'équipe en libre-service couvrent l'Ontario, l'Ouest canadien et la Nouvelle-Écosse. Achetez les licences des cours offerts en ligne et attribuez-les à vos opérateurs. Pour les employeurs du Québec, écrivez-nous pour confirmer les cours couverts avant de vous engager.")}</p>
           <ul className="homepage-teams-benefits">
             {benefits.map(({ icon: Icon, title, body }) => (
               <li key={title}><span className="homepage-teams-icon" aria-hidden="true"><Icon size={20} /></span><span><strong>{title}</strong><small>{body}</small></span></li>
@@ -84,8 +84,8 @@ export default function HomepageTeams() {
 
       <div className="homepage-teams-offer">
         <dl className="homepage-teams-plans">
-          <div><dt>{t("Teams Annual", "Équipes annuel")}</dt><dd><strong>{t(`From ${price.annualFrom}`, `À partir de ${price.annualFrom}`)}</strong> {t("per operator / year", "par opérateur / an")}</dd><dd><small>{t(`${price.minSeats}-licence minimum · up to ${price.maxDiscount}% volume discount`, `Minimum de ${price.minSeats} licences · jusqu'à ${price.maxDiscount} % de rabais sur volume`)}</small></dd></div>
-          <div><dt>{t("Teams Flex", "Équipes Flex")}</dt><dd><strong>{t(`From ${price.flexFrom}`, `À partir de ${price.flexFrom}`)}</strong> {t("per operator", "par opérateur")}</dd><dd><small>{t("3- or 6-month course licences for one exam cohort", "Licences de 3 ou 6 mois pour une cohorte d'examen")}</small></dd></div>
+          <div><dt>{t("Teams Annual", "Équipes annuel")}</dt><dd><strong>{t(`From ${price.annualFrom}`, `À partir de ${price.annualFrom}`)}</strong> {t("per operator / year for one stream", "par opérateur / an pour une filière")}</dd><dd><small>{t(`${price.minSeats}-licence minimum. Graduated pricing: ${price.maxDiscount}% off licences 50 onward, not the whole order.`, `Minimum de ${price.minSeats} licences. Tarification progressive : rabais de ${price.maxDiscount} % dès la 50e licence, pas sur toute la commande.`)}</small></dd></div>
+          <div><dt>{t("Teams Flex", "Équipes Flex")}</dt><dd><strong>{t(`From ${price.flexFrom}`, `À partir de ${price.flexFrom}`)}</strong> {t("per operator", "par opérateur")}</dd><dd><small>{t("Ontario OIT, 3-month licence. Other courses and 6-month terms vary.", "OIT Ontario, licence de 3 mois. Les prix des autres cours et des licences de 6 mois varient.")}</small></dd></div>
           <div><dt>{t("Municipalities", "Municipalités")}</dt><dd><strong>{t("Quote, PO or pilot", "Soumission, bon de commande ou projet pilote")}</strong></dd><dd><small>{t("Try it with 3 operators before you commit", "Essayez avec 3 opérateurs avant de vous engager")}</small></dd></div>
         </dl>
         <div className="homepage-teams-actions">
@@ -94,7 +94,8 @@ export default function HomepageTeams() {
           <a href="mailto:abello@echeloninstitute.ca?subject=Employer%20training%20enquiry" className="homepage-teams-email">{t("Or email us about your team", "Ou écrivez-nous au sujet de votre équipe")}</a>
         </div>
         <p className="homepage-teams-reassure">{t("Quote and pilot requests are reviewed by a person. Nothing is invoiced and no access is created until you approve.", "Les demandes de soumission et de projet pilote sont revues par une personne. Rien n'est facturé et aucun accès n'est créé sans votre approbation.")}</p>
-        {customerNames.length > 0 && <p className="homepage-teams-proof">{t("Used by operators at", "Utilisé par des opérateurs de")} {customerNames.join(" · ")}. {t("The signable training-hours record and the hiring assessments both exist because the managers who use Echelon asked for them.", "Le relevé d'heures à signer et les évaluations d'embauche existent parce que les gestionnaires qui utilisent Echelon les ont demandés.")}</p>}
+        <p className="homepage-teams-reassure">{t("Echelon provides exam preparation and study-hour records. It does not issue operator certification or award approved training credit.", "Echelon offre la préparation aux examens et des relevés d'heures d'étude. Echelon ne délivre pas de certification d'opérateur ni de crédits de formation approuvés.")}</p>
+        {customerNames.length > 0 && <p className="homepage-teams-proof">{t("Used by operators at", "Utilisé par des opérateurs de")} {customerNames.join(" · ")}. {t("Keep manager-reviewed study records and hiring assessments in the same workspace.", "Gardez les relevés d'étude révisés par le gestionnaire et les évaluations d'embauche dans le même espace.")}</p>}
       </div>
     </section>
   );
