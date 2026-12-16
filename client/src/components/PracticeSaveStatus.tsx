@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { listPendingPracticeSaves, practiceSaveRetryProblem, prunePracticeSaveAcknowledgements, removePendingPracticeSave, retryPendingPracticeSave, type PendingPracticeSave, type PracticeSaveScope } from "@/lib/practiceSaveOutbox";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { useStudyText } from "@/lib/studyLocale";
 
 const listeners = new Set<() => void>();
 const states = new Map<string, string>();
@@ -46,6 +47,7 @@ export function useStablePracticeActorKey(courseKey: string): string {
 }
 export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }) {
   const scope = useVerifiedPracticeSaveScope(courseKey ?? "");
+  const t = useStudyText();
   const activeScope = useRef<string | null>(null);
   activeScope.current = scope ? key(scope) : null;
   const mounted = useRef(true);
@@ -62,7 +64,7 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
     window.addEventListener("storage", changed);
     return () => { mounted.current = false; activeScope.current = null; listeners.delete(changed); window.removeEventListener("storage", changed); };
   }, []);
-  if (!scope) return <p role="status" className="px-4 py-2 text-xs">Local session score only until a verified account is available.</p>;
+  if (!scope) return <p role="status" className="px-4 py-2 text-xs">{t("save.localOnly")}</p>;
   let pending: PendingPracticeSave[] = [];
   let unavailable = false;
   try { pending = listPendingPracticeSaves(window.localStorage, scope); } catch { unavailable = true; }
@@ -78,27 +80,27 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
         input => mutation.mutateAsync(input), isActive);
       // Never show another learner's response in the currently active scope.
       notifyPracticeSave(originalScope, message);
-    } catch { notifyPracticeSave(originalScope, "Browser recovery storage is unavailable. No retry was sent."); }
+    } catch { notifyPracticeSave(originalScope, t("save.storageNoRetry")); }
     finally { busy.current = false; if (mounted.current) setRetrying(false); }
   }
   function dismiss(item: PendingPracticeSave) {
     if (!scope || busy.current || activeScope.current !== key(scope)) return;
     let removed = false;
     try { removed = removePendingPracticeSave(window.localStorage, item.operationId); } catch { /* show honest warning */ }
-    notifyPracticeSave(scope, removed ? "Local pending warning dismissed only. This did not save an answer or delete any server history." : "Browser storage could not dismiss this local warning.");
+    notifyPracticeSave(scope, removed ? t("save.dismissed") : t("save.dismissFailed"));
   }
   if (!pending.length && !message && !warnings.length && !unavailable) return null;
   return <div role="status" aria-live="polite" className="border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-slate-900">
     {message && <p>{message}</p>}
-    {unavailable && <p>Browser recovery storage is unavailable. Pending answers cannot be recovered here.</p>}
-    {warnings.map(([id, warning]) => <p key={id}>{warning} This answer has no durable recovery record; a later answer being saved does not confirm this one.</p>)}
-    {pending.length > 0 && <p>{pending.length} answer save{pending.length === 1 ? "" : "s"} awaiting confirmation, retained on this browser. Local score is not proof of saved progress. Nothing is retried automatically; the server rechecks your account, access and original receipt.</p>}
+    {unavailable && <p>{t("save.storageUnavailable")}</p>}
+    {warnings.map(([id, warning]) => <p key={id}>{warning} {t("save.noDurable")}</p>)}
+    {pending.length > 0 && <p>{t(pending.length === 1 ? "save.pendingOne" : "save.pendingMany", { count: pending.length })}</p>}
     {pending.map(item => {
       const problem = practiceSaveRetryProblem(item, scope);
       return <div key={item.operationId} className="mt-2">
-        <p>Question {item.questionId}: {problem ?? "The original answer can be sent again with the same retry ID."}</p>
-        <button type="button" disabled={retrying || !!problem} onClick={() => void retry(item)} className="mr-3 underline">Retry pending answer</button>
-        <button type="button" disabled={retrying} onClick={() => dismiss(item)} className="underline">Dismiss local warning only (does not save)</button>
+        <p>Question {item.questionId}: {problem ?? t("save.canResend")}</p>
+        <button type="button" disabled={retrying || !!problem} onClick={() => void retry(item)} className="mr-3 underline">{t("save.retry")}</button>
+        <button type="button" disabled={retrying} onClick={() => dismiss(item)} className="underline">{t("save.dismiss")}</button>
       </div>;
     })}
   </div>;

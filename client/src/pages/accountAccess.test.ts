@@ -24,6 +24,12 @@ vi.mock("react", async importOriginal => ({
   },
   useEffect: vi.fn(), useLayoutEffect: vi.fn(), useRef: (initial: unknown) => ({ current: initial }),
 }));
+// This direct-invocation harness mocks React hooks. Language reactivity is tested
+// with the real provider and browser in siteLanguage.browser.test.ts.
+vi.mock("@/lib/siteLanguage", async importOriginal => ({
+  ...await importOriginal<typeof import("@/lib/siteLanguage")>(),
+  useT: () => (english: string, _french: string) => english,
+}));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: any) => React.createElement("a", props, children),
   useSearch: () => state.search,
@@ -194,7 +200,7 @@ describe("verified OTP destinations and neutral inbox instructions", () => {
       let tree = render(OtpLogin);
       elements(tree).find(element => element.type === "form")!.props.onSubmit({ preventDefault: vi.fn() });
       const scope = next.endsWith("11111111-1111-4111-8111-111111111111") ? { assignmentId: "11111111-1111-4111-8111-111111111111" } : {};
-      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope });
+      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope, locale: "en" });
       state.options["emailOtp.requestOtp"].onSuccess({ sent: true });
       tree = render(OtpLogin);
       const pasteTarget = elements(tree).find(element => element.props.onPaste)!;
@@ -204,7 +210,7 @@ describe("verified OTP destinations and neutral inbox instructions", () => {
       elements(tree).find(element => element.type === "form")!.props.onSubmit({ preventDefault: vi.fn() });
       expect(state.mutations["emailOtp.verifyOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", code: "314159", ...scope });
       elements(tree).find(element => element.type === "button" && String(element.props.children).startsWith("Resend"))!.props.onClick();
-      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope });
+      expect(state.mutations["emailOtp.requestOtp"]).toHaveBeenLastCalledWith({ email: "applicant@example.test", ...scope, locale: "en" });
     },
   );
 

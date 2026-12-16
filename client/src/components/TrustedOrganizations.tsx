@@ -1,4 +1,5 @@
 import { customers } from "@/lib/trustedOrganizations";
+import { useT } from "@/lib/siteLanguage";
 import "./TrustedOrganizations.css";
 
 function OrganizationMark({ organization }: { organization: (typeof customers)[number] }) {
@@ -22,12 +23,15 @@ function OrganizationMark({ organization }: { organization: (typeof customers)[n
 }
 
 export default function TrustedOrganizations() {
+  const t = useT();
+  const heading = t("Used by operators at", "Utilisé par des opérateurs de");
+  const label = t("Customer organizations", "Organisations clientes");
   return (
-    <section className="trusted-organizations" aria-label="Customer organizations">
+    <section className="trusted-organizations" aria-label={label}>
       <div className="trusted-organizations-inner">
         <div className="trusted-organizations-customers" role="group" aria-labelledby="trusted-organizations-title">
           <div className="trusted-organizations-intro">
-            <h2 id="trusted-organizations-title" className="trusted-organizations-heading">Used by operators at</h2>
+            <h2 id="trusted-organizations-title" className="trusted-organizations-heading">{heading}</h2>
           </div>
           <div className="trusted-organizations-viewport">
             <div className="trusted-organizations-track">

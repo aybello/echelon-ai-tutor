@@ -66,30 +66,33 @@ function definitelyNotAccepted(error: unknown): boolean {
     (typeof responseCode === "number" && responseCode >= 400 && responseCode < 600);
 }
 
-async function sendOtpEmail(email: string, code: string): Promise<void> {
+async function sendOtpEmail(email: string, code: string, locale: "en" | "fr" = "en"): Promise<void> {
+  const fr = locale === "fr";
+  const L = (english: string, french: string) => fr ? french : english;
   const transporter = createTransporter();
   await transporter.sendMail({
     from: `"Echelon Institute" <${ENV.smtpUser}>`,
     to: email,
-    subject: `Your Echelon verification code: ${code}`,
+    subject: fr ? `Votre code de vérification Echelon : ${code}` : `Your Echelon verification code: ${code}`,
     html: renderEchelonEmail({
-      headingHtml: `Your Echelon verification code`,
+      headingHtml: L(`Your Echelon verification code`, `Votre code de vérification Echelon`),
       beforeHeadingHtml: `
 <div style="margin-bottom:8px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔐</div>
 `,
       bodyHtml: `
 <p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-          Enter this code to continue to your Echelon study tools. It expires in 10 minutes.
+          ${L("Enter this code to continue to your Echelon study tools. It expires in 10 minutes.", "Entrez ce code pour accéder à vos outils d'étude Echelon. Il expire dans 10 minutes.")}
         </p>
 <div style="padding:20px 24px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
 <span style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-family:'Courier New',Courier,monospace;font-size:32px;line-height:40px;letter-spacing:1px;font-weight:700;white-space:nowrap;">${code}</span>
 </div>
 `,
-      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">If you didn't request this, you can safely ignore this email.</p>
+      footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("If you didn't request this, you can safely ignore this email.", "Si vous n'avez pas fait cette demande, vous pouvez ignorer ce courriel.")}</p>
 `,
-      titleHtml: `Echelon Institute`
+      titleHtml: `Echelon Institute`,
+      lang: fr ? "fr-CA" : "en-CA",
     }),
-    text: `Your Echelon verification code is: ${code}\n\nThis code expires in 10 minutes.`,
+    text: fr ? `Votre code de vérification Echelon est : ${code}\n\nCe code expire dans 10 minutes.` : `Your Echelon verification code is: ${code}\n\nThis code expires in 10 minutes.`,
   });
 }
 
@@ -106,7 +109,7 @@ export const dashboardAuthRouter = router({
    * missing service configuration is reported, identically for every address.
    */
   sendOtp: publicProcedure
-    .input(z.object({ email: z.string().email(), assignmentId: z.string().uuid().optional() }))
+    .input(z.object({ email: z.string().email(), assignmentId: z.string().uuid().optional(), locale: z.enum(["en", "fr"]).optional() }))
     .mutation(async ({ input }) => {
       if (!ENV.smtpHost || !ENV.smtpUser || !ENV.smtpPass) {
         throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Email sign-in is temporarily unavailable. Please try again later." });
@@ -154,7 +157,7 @@ export const dashboardAuthRouter = router({
       }).$returningId();
 
       try {
-        await sendOtpEmail(email, code);
+        await sendOtpEmail(email, code, input.locale);
       } catch (err) {
         if (definitelyNotAccepted(err)) {
           // Leave a consumed marker, not a deletion: verification must never

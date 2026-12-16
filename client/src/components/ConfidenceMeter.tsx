@@ -3,6 +3,8 @@
 // "Sure" maps to value 4, "Not Sure" maps to value 1 — preserving compatibility
 // with the existing HistoryEntry confidence field and pattern detection logic.
 
+import { useStudyText } from "@/lib/studyLocale";
+
 interface Props {
   value: number | null;
   onChange: (v: number) => void;
@@ -10,6 +12,7 @@ interface Props {
 }
 
 export default function ConfidenceMeter({ value, onChange, disabled }: Props) {
+  const t = useStudyText();
   const sure    = value !== null && value >= 3;
   const notSure = value !== null && value < 3;
 
@@ -23,7 +26,7 @@ export default function ConfidenceMeter({ value, onChange, disabled }: Props) {
         whiteSpace: "nowrap",
         flexShrink: 0,
       }}>
-        Confidence (optional):
+        {t("confidence.label")}
       </span>
 
       <div style={{ display: "flex", gap: 6 }}>
@@ -46,7 +49,7 @@ export default function ConfidenceMeter({ value, onChange, disabled }: Props) {
             lineHeight: 1,
           }}
         >
-          🤔 Not Sure
+          {t("confidence.notSure")}
         </button>
 
         {/* Sure */}
@@ -68,7 +71,7 @@ export default function ConfidenceMeter({ value, onChange, disabled }: Props) {
             lineHeight: 1,
           }}
         >
-          ✓ Sure
+          {t("confidence.sure")}
         </button>
       </div>
     </div>

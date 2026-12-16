@@ -3,6 +3,7 @@
 // Verifies the Stripe session while the signed Stripe webhook records the purchase.
 // Course access remains server-authoritative; browser storage is not an entitlement source.
 
+import { useT } from "@/lib/siteLanguage";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -15,9 +16,10 @@ import { purchasedCourseNavigation } from "./accountAccess";
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
 export default function PurchaseSuccess() {
+  const tr = useT();
   usePageMeta({
-    title: "Purchase Successful",
-    description: "Your purchase was successful. Thank you for choosing Echelon Institute.",
+    title: tr("Purchase Successful", "Achat réussi"),
+    description: tr("Your purchase was successful. Thank you for choosing Echelon Institute.", "Votre achat a été effectué avec succès. Merci d’avoir choisi Echelon Institute."),
     noindex: true
   });
 
@@ -103,13 +105,13 @@ export default function PurchaseSuccess() {
   const retryButton = (
     <button type="button" onClick={retryVerification} disabled={!sessionId || verifySession.isPending}
       style={{ padding: "10px 20px", borderRadius: 8, border: "none", background: "#1D4ED8", color: "#fff", fontSize: 14, fontWeight: 700, cursor: verifySession.isPending ? "wait" : "pointer", fontFamily: "inherit" }}>
-      {verifySession.isPending ? "Checking access…" : "Check access again"}
+      {verifySession.isPending ? tr("Checking access…", "Vérification de vos accès…") : tr("Check access again", "Vérifier de nouveau vos accès")}
     </button>
   );
   const showCurrent = !requiresSignIn && purchaseCurrent === true;
   const purchasedCourse = verified && (requiresSignIn || showCurrent)
     ? purchasedCourseNavigation(purchasedProductKey) : null;
-  const courseLinks = purchasedCourse?.links ?? [{ label: "View current access in My Account", path: "/account" }];
+  const courseLinks = purchasedCourse?.links ?? [{ label: tr("View current access in My Account", "Voir vos accès actuels dans Mon compte"), path: "/account" }];
 
   return (
     <div
@@ -148,23 +150,23 @@ export default function PurchaseSuccess() {
           <>
             <div className="learner-status-glyph" aria-hidden="true">CHECK</div>
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
-              Confirming your purchase…
+              {tr("Confirming your purchase…", "Confirmation de votre achat…")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14 }}>
-              Please wait while we verify your payment.
+              {tr("Please wait while we verify your payment.", "Veuillez patienter pendant que nous vérifions votre paiement.")}
             </p>
           </>
         ) : !verified ? (
           <>
             <div style={{ fontSize: 40, marginBottom: 16 }}>!</div>
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
-              We couldn't confirm this purchase
+              {tr("We couldn't confirm this purchase", "Nous n’avons pas pu confirmer cet achat")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
-              We could not verify your payment right now. If Stripe charged your card, do not purchase again. Check again or contact us for help.
+              {tr("We could not verify your payment right now. If Stripe charged your card, do not purchase again. Check again or contact us for help.", "Nous n’avons pas pu vérifier votre paiement pour le moment. Si Stripe a débité votre carte, ne refaites pas l’achat. Relancez la vérification ou contactez-nous pour obtenir de l’aide.")}
             </p>
             {sessionId && retryButton}
-            <p><a href="mailto:abello@echeloninstitute.ca">Contact support</a></p>
+            <p><a href="mailto:abello@echeloninstitute.ca">{tr("Contact support", "Contacter le soutien")}</a></p>
           </>
         ) : (
           <>
@@ -184,18 +186,18 @@ export default function PurchaseSuccess() {
               ✓
             </div>
             <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>
-              Payment Successful!
+              {tr("Payment Successful!", "Paiement réussi!")}
             </h1>
             <p role="status" aria-live="polite" style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 8px" }}>
               {fulfillmentPending ? (
                 <>Your payment is confirmed. You do not need to purchase again. {verifySession.isPending
-                  ? "Checking whether your course access is ready…"
+                  ? tr("Checking whether your course access is ready…", "Vérification de la disponibilité de votre accès au cours…")
                   : waitingForRetry
-                    ? "Your course access is not confirmed yet. Automatic checks have paused. Check again below, or contact support if access is still unavailable."
-                    : "We are checking for your course access automatically."}</>
+                    ? tr("Your course access is not confirmed yet. Automatic checks have paused. Check again below, or contact support if access is still unavailable.", "Votre accès au cours n’est pas encore confirmé. Les vérifications automatiques sont en pause. Relancez la vérification ci-dessous ou contactez le soutien si l’accès est toujours indisponible.")
+                    : tr("We are checking for your course access automatically.", "Nous vérifions automatiquement votre accès au cours.")}</>
               ) : showCurrent ? (
                 <>
-                  Your {accessExpiresAt ? "Individual Exam Pass" : "grandfathered Practice Pass"} has been recorded for <strong>{email}</strong>.
+                  Your {accessExpiresAt ? tr("Individual Exam Pass", "Accès à un seul examen") : "grandfathered Practice Pass"} has been recorded for <strong>{email}</strong>.
                   {accessExpiresAt ? ` You have unlimited practice through ${new Date(accessExpiresAt).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })}.` : " Your original permanent-access terms remain unchanged."}
                 </>
               ) : (
@@ -207,13 +209,13 @@ export default function PurchaseSuccess() {
             {fulfillmentPending && waitingForRetry && <div style={{ margin: "16px 0" }}>{retryButton}</div>}
 
             {requiresSignIn && !fulfillmentPending && <p style={{ color: "#334155", fontSize: 14 }}>
-              Sign in with the email used at checkout and verify the six-digit inbox code to check current access. No payment is needed to check access.
+              {tr("Sign in with the email used at checkout and verify the six-digit inbox code to check current access. No payment is needed to check access.", "Connectez-vous avec l’adresse courriel utilisée lors du paiement et validez le code à six chiffres reçu par courriel pour vérifier vos accès actuels. Aucun paiement n’est requis pour vérifier vos accès.")}
             </p>}
             {/* Access email reminder */}
             {!requiresSignIn && email && (
               <div style={{ background: "#FFF7ED", border: "1.5px solid #FED7AA", borderRadius: 10, padding: "12px 16px", marginBottom: 16, textAlign: "left" }}>
-                <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: "#C2410C" }}>Use this checkout email when signing in</p>
-                <p style={{ margin: "4px 0 0", fontSize: 13, color: "#78350F" }}>Checkout email: <strong>{email}</strong></p>
+                <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: "#C2410C" }}>{tr("Use this checkout email when signing in", "Utilisez cette adresse courriel de paiement pour vous connecter")}</p>
+                <p style={{ margin: "4px 0 0", fontSize: 13, color: "#78350F" }}>{tr("Checkout email:", "Adresse courriel utilisée lors du paiement :")} <strong>{email}</strong></p>
               </div>
             )}
 
@@ -229,7 +231,7 @@ export default function PurchaseSuccess() {
               }}
             >
               <div style={{ fontSize: 12, fontWeight: 700, color: "#16A34A", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                {requiresSignIn ? "Check current access" : showCurrent && purchasedCourse ? "Your Courses" : "My Account"}
+                {requiresSignIn ? tr("Check current access", "Vérifier vos accès actuels") : showCurrent && purchasedCourse ? tr("Your Courses", "Vos cours") : tr("My Account", "Mon compte")}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {courseLinks.map(link => (
@@ -255,7 +257,7 @@ export default function PurchaseSuccess() {
                       </div>
                     </Link>
                 ))}
-                {!purchasedCourse && purchaseCurrent !== false && <p style={{ color: "#475569", fontSize: 13, margin: "8px 0 0" }}>Open your account to view current access, or contact support if your purchased course is missing.</p>}
+                {!purchasedCourse && purchaseCurrent !== false && <p style={{ color: "#475569", fontSize: 13, margin: "8px 0 0" }}>{tr("Open your account to view current access, or contact support if your purchased course is missing.", "Ouvrez votre compte pour consulter vos accès actuels ou contactez le soutien si le cours que vous avez acheté ne s’affiche pas.")}</p>}
               </div>
             </div>}
 
@@ -268,10 +270,10 @@ export default function PurchaseSuccess() {
             {!referralSubmitted ? (
               <div style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 12, padding: "16px", marginBottom: 16, textAlign: "left" }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#475569", marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                  Quick question
+                  {tr("Quick question", "Petite question")}
                 </div>
                 <p style={{ fontSize: 13, color: "#0F172A", fontWeight: 600, margin: "0 0 10px" }}>
-                  How did you hear about Echelon Institute?
+                  {tr("How did you hear about Echelon Institute?", "Comment avez-vous entendu parler d’Echelon Institute?")}
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   {["Instagram", "Facebook", "Google Search", "Word of mouth / colleague", "LinkedIn", "Other"].map(option => (
@@ -297,14 +299,15 @@ export default function PurchaseSuccess() {
                         fontFamily: "inherit",
                       }}
                     >
-                      {option}
+                      {/* The saved answer stays in English; only its label is translated. */}
+                      {({ "Google Search": tr("Google Search", "Recherche Google"), "Word of mouth / colleague": tr("Word of mouth / colleague", "Bouche-à-oreille / collègue"), "Other": tr("Other", "Autre") } as Record<string, string>)[option] ?? option}
                     </button>
                   ))}
                 </div>
               </div>
             ) : (
               <div style={{ fontSize: 13, color: "#16A34A", fontWeight: 600, marginBottom: 16 }}>
-                ✓ Thanks for letting us know!
+                {tr("✓ Thanks for letting us know!", "✓ Merci de nous l’avoir indiqué!")}
               </div>
             )}
 
@@ -326,7 +329,7 @@ export default function PurchaseSuccess() {
                       fontSize: 13, fontWeight: 800, cursor: "pointer", fontFamily: "inherit",
                     }}
                   >
-                    Continue to Study Setup
+                    {tr("Continue to Study Setup", "Passer à la configuration de vos études")}
                   </button>
                 </Link>
               )}
@@ -344,7 +347,7 @@ export default function PurchaseSuccess() {
                     fontFamily: "inherit",
                   }}
                 >
-                  Back to Home
+                  {tr("Back to Home", "Retour à l’accueil")}
                 </button>
               </Link>
               <Link href="/pricing">
@@ -361,7 +364,7 @@ export default function PurchaseSuccess() {
                     fontFamily: "inherit",
                   }}
                 >
-                  View All Courses
+                  {tr("View All Courses", "Voir tous les cours")}
                 </button>
               </Link>
             </div>

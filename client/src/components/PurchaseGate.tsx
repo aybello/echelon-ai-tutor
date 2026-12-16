@@ -1,3 +1,4 @@
+import { currentSiteLanguage } from "@/lib/siteLanguage";
 // PurchaseGate — checks if the user has purchased a specific exam type
 // If not purchased, shows a paywall overlay with a Stripe checkout CTA
 // Usage: wrap the quiz content in <PurchaseGate examType="oit" productKey="oit" productName="OIT Practice Pass" price={49} />
@@ -163,6 +164,8 @@ export default function PurchaseGate({
     if (!offer.available) return;
     createCheckout.mutate({
       productKey,
+      // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
+      locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
       currency: "cad",
       province: course?.examFamily === "qc-state" ? undefined : jurisdiction,
       utmSource: "purchase-gate",

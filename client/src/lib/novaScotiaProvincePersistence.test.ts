@@ -21,7 +21,7 @@ describe("Nova Scotia saved province", () => {
     expect(landing).toContain("if (isAuthenticated) updateProvinceMutation.mutate({ province: value })");
     expect(landing).toContain('new URLSearchParams(search).get("province")?.toLowerCase()');
     expect(landing).toContain('routeProvince === "ns" ? routeProvince : storedProvince');
-    expect(landing).toContain("<HomepageCourseDiscovery initialProvince={province} onProvinceSelected={handleProvinceSelect}");
+    expect(landing).toContain("<HomepageCourseDiscovery initialProvince={finderProvince} onProvinceSelected={handleProvinceSelect}");
     expect(landing).toContain('id="find-course"');
     const discovery = readFileSync(new URL("../components/HomepageCourseDiscovery.tsx", import.meta.url), "utf8");
     expect(discovery).toContain("<CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected}");

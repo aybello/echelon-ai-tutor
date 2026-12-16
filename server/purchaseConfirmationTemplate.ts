@@ -44,6 +44,9 @@ export function renderPurchaseConfirmationEmail(
   payload: PurchaseConfirmationPayload,
   formatting: PurchaseConfirmationFormatting,
 ): RenderedPurchaseConfirmation {
+  // Receipt language (see purchaseEmailLocale): English unless the buyer checked out in French.
+  const fr = payload.locale === "fr";
+  const L = (english: string, french: string) => fr ? french : english;
   const resolved = resolveCourseKey(payload.productKey)
     ?? getAllCourses().find(course => course.productKey === payload.productKey);
   const course = resolved?.isActive ? resolved : undefined;
@@ -59,23 +62,23 @@ export function renderPurchaseConfirmationEmail(
 
   if (course) {
     // Known products always use canonical paths, never stale queued routes.
-    addLink("Question practice", course.quizPath);
-    addLink("Timed mock exam", course.mockExamPath);
-    addLink("Course flashcards", course.flashcardPath);
+    addLink(L("Question practice", "Questions de pratique"), course.quizPath);
+    addLink(L("Timed mock exam", "Examen blanc chronométré"), course.mockExamPath);
+    addLink(L("Course flashcards", "Cartes mémoire du cours"), course.flashcardPath);
     // Same notes deep link as client/src/lib/courseNavigation.ts course tools.
     const quizUrl = internalUrl(course.quizPath, origin);
-    if (quizUrl) links.push({ label: "Course study notes", url: `${quizUrl}?panel=notes` });
-    addLink("Formula sheet", course.formulaPath);
+    if (quizUrl) links.push({ label: L("Course study notes", "Notes d'étude du cours"), url: `${quizUrl}?panel=notes` });
+    addLink(L("Formula sheet", "Aide-mémoire de formules"), course.formulaPath);
     features.push(
-      "Question practice with AI Tutor explanations.",
-      "Timed mock exams with course-specific settings.",
-      "Study notes and progress tracking for your course.",
+      L("Question practice with AI Tutor explanations.", "Questions de pratique avec explications du Tuteur IA."),
+      L("Timed mock exams with course-specific settings.", "Examens blancs chronométrés adaptés à votre cours."),
+      L("Study notes and progress tracking for your course.", "Notes d'étude et suivi de votre progression."),
     );
-    if (course.flashcardPath) features.push("Course flashcards for review.");
-    if (course.formulaPath) features.push("A course formula sheet.");
+    if (course.flashcardPath) features.push(L("Course flashcards for review.", "Cartes mémoire pour réviser."));
+    if (course.formulaPath) features.push(L("A course formula sheet.", "Un aide-mémoire de formules pour votre cours."));
     if (isInteractiveCourseEligible(course.courseKey)) {
       const url = internalUrl(`/courses/${course.courseKey}/interactive`, origin);
-      if (url) games = { label: "Also available: free interactive practice games", url };
+      if (url) games = { label: L("Also available: free interactive practice games", "Aussi offert : jeux de pratique interactifs gratuits"), url };
     }
   } else {
     // Historic products get no inferred course or optional tools. Retain supplied
@@ -87,8 +90,8 @@ export function renderPurchaseConfirmationEmail(
       ...Object.values(PRODUCT_STUDY_PATHS),
     ];
     if (pairs.some(pair => pair.quizPath === payload.quizPath && pair.mockPath === payload.mockPath)) {
-      addLink("Question practice", payload.quizPath);
-      addLink("Timed mock exam", payload.mockPath);
+      addLink(L("Question practice", "Questions de pratique"), payload.quizPath);
+      addLink(L("Timed mock exam", "Examen blanc chronométré"), payload.mockPath);
     }
   }
 
@@ -96,49 +99,51 @@ export function renderPurchaseConfirmationEmail(
   const email = escapeHtml(payload.email);
   const amount = escapeHtml(formatting.amountFormatted);
   const access = escapeHtml(formatting.accessLabel);
-  const signIn = "Sign in with the email you used at checkout, then enter the 6-digit code sent to your inbox.";
-  const payment = "One-time payment. No automatic renewal.";
-  const support = "Questions? Reply to this email or contact abello@echeloninstitute.ca.";
-  const footer = "Echelon Institute | Independent exam preparation";
-  const fallback = "Open your account to view your purchased access and available study tools.";
+  const signIn = L("Sign in with the email you used at checkout, then enter the 6-digit code sent to your inbox.", "Connectez-vous avec le courriel utilisé lors du paiement, puis entrez le code à 6 chiffres envoyé dans votre boîte de réception.");
+  const payment = L("One-time payment. No automatic renewal.", "Paiement unique. Aucun renouvellement automatique.");
+  const support = L("Questions? Reply to this email or contact abello@echeloninstitute.ca.", "Des questions? Répondez à ce courriel ou écrivez à abello@echeloninstitute.ca.");
+  const footer = L("Echelon Institute | Independent exam preparation", "Echelon Institute | Préparation indépendante aux examens");
+  const fallback = L("Open your account to view your purchased access and available study tools.", "Ouvrez votre compte pour voir votre accès et les outils d'étude offerts.");
   const linkRows = links.map(link => `<tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><td bgcolor="#FFFFFF" style="padding:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${escapeHtml(link.url)}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${escapeHtml(link.label)}</a></td></tr>`).join("\n");
   const featureHtml = features.length
-    ? `<h2 style="margin:24px 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-size:20px;line-height:28px;font-weight:700;">Your study tools</h2>
+    ? `<h2 style="margin:24px 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-size:20px;line-height:28px;font-weight:700;">${L("Your study tools", "Vos outils d'étude")}</h2>
 <ul style="margin:0 0 20px;padding-left:22px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${features.map(feature => `<li style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeHtml(feature)}</li>`).join("")}</ul>`
     : `<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${fallback}</p>`;
 
   return {
     // Header value is plain text, with controls removed to prevent line injection.
-    subject: `Your ${payload.productName.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ")} is ready | Echelon Institute`,
+    subject: fr
+      ? `Votre accès ${payload.productName.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ")} est prêt | Echelon Institute`
+      : `Your ${payload.productName.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ")} is ready | Echelon Institute`,
     text: [
-      "Purchase confirmed", "", `Your ${payload.productName} is ready.`,
-      `Amount paid: ${formatting.amountFormatted}`, payment, `${formatting.accessLabel}.`, "",
-      "Open your account: " + ACCOUNT_URL, signIn, `Checkout email: ${payload.email}`, "",
-      ...(features.length ? ["Your study tools", ...features.map(feature => `- ${feature}`), ""] : [fallback, ""]),
+      L("Purchase confirmed", "Achat confirmé"), "", fr ? `Votre accès ${payload.productName} est prêt.` : `Your ${payload.productName} is ready.`,
+      `${L("Amount paid:", "Montant payé :")} ${formatting.amountFormatted}`, payment, `${formatting.accessLabel}.`, "",
+      L("Open your account: ", "Ouvrir votre compte : ") + ACCOUNT_URL, signIn, `${L("Checkout email:", "Courriel utilisé lors du paiement :")} ${payload.email}`, "",
+      ...(features.length ? [L("Your study tools", "Vos outils d'étude"), ...features.map(feature => `- ${feature}`), ""] : [fallback, ""]),
       ...links.map(link => `${link.label}: ${link.url}`),
       ...(games ? ["", `${games.label}: ${games.url}`] : []),
       "", support, footer,
     ].join("\n"),
     html: renderEchelonEmail({
-      headingHtml: `Your study pass is ready.`,
+      headingHtml: L("Your study pass is ready.", "Votre accès est prêt."),
       beforeHeadingHtml: `
-<p style="margin:0 0 12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Purchase confirmed</p>
+<p style="margin:0 0 12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${L("Purchase confirmed", "Achat confirmé")}</p>
 `,
       bodyHtml: `
-<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Thank you for choosing Echelon Institute.</p>
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Thank you for choosing Echelon Institute.", "Merci d'avoir choisi Echelon Institute.")}</p>
 <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
 <tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><td bgcolor="#FFFFFF" style="padding:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
 <p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${productName}</p>
-<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Amount paid: <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${amount}</strong></p>
+<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Amount paid:", "Montant payé :")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${amount}</strong></p>
 <p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${payment}</p>
 <p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${access}.</p>
 </td></tr>
 </table>
-<h2 style="margin:28px 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-size:20px;line-height:28px;font-weight:700;">Start in your account</h2>
+<h2 style="margin:28px 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-size:20px;line-height:28px;font-weight:700;">${L("Start in your account", "Commencez dans votre compte")}</h2>
 <p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${signIn}</p>
-<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Checkout email: <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong></p>
+<p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Checkout email:", "Courriel utilisé lors du paiement :")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong></p>
 <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;"><tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><td bgcolor="#0F172A" style="background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-radius:6px;mso-padding-alt:14px 24px;">
-<a href="${ACCOUNT_URL}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Open your account</a>
+<a href="${ACCOUNT_URL}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Open your account", "Ouvrir votre compte")}</a>
 </td></tr></table>
           ${featureHtml}
           ${links.length ? `<table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">${linkRows}</table>` : ""}
@@ -148,7 +153,8 @@ export function renderPurchaseConfirmationEmail(
       footerHtml: `<p style="margin:0 0 12px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${support}</p>
 <p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${footer}</p>
 `,
-      titleHtml: `Purchase confirmed`
+      titleHtml: L("Purchase confirmed", "Achat confirmé"),
+      lang: fr ? "fr-CA" : "en-CA",
     }),
   };
 }

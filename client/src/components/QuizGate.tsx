@@ -1,3 +1,4 @@
+import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
@@ -196,6 +197,8 @@ export default function QuizGate({
     if (!productKey || !offer.available) return;
     createCheckout.mutate({
       productKey,
+      // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
+      locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
       currency: "cad",
       province: course?.examFamily === "qc-state" ? undefined : jurisdiction,
       utmSource: "quiz-diagnostic",
