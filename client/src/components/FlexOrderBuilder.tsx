@@ -161,6 +161,18 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   // Also discard consent when a query (rather than an input event) changes its scope.
   if (acknowledged !== null && !overlapAcknowledged) setAcknowledged(null);
 
+  // The submit-time coverage refetch may change fetchStatus without changing scope.
+  const scopeSignature = JSON.stringify([
+    fingerprint, identityReady,
+    !signedInEmail || organizations.isSuccess, !signedInEmail || organizations.fetchStatus === "idle",
+    availability.isSuccess, availability.fetchStatus === "idle", coverageEnabled,
+    !signedInEmail || coverage.isSuccess, coverageMismatch, regionMismatch, rowsValid, acknowledged,
+  ]);
+  const scope = useRef({ signature: scopeSignature, revision: 0 });
+  if (scope.current.signature !== scopeSignature) {
+    scope.current = { signature: scopeSignature, revision: scope.current.revision + 1 };
+  }
+
   const createOrder = trpc.teamFlex.createOrder.useMutation({
     onSuccess: (data) => { if (mounted.current && data.url) window.location.href = data.url; },
     onError: (error) => toast.error(error.message),
@@ -180,6 +192,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   };
 
   const handleSubmit = async () => {
+    const revision = scope.current.revision;
     if (!ready || submitting.current || createOrder.isPending || createOrder.isSuccess) return;
     if (organizationName.trim().length < 2) return toast.error("Enter your organization name (at least two characters).");
     if (!billingEmail.trim() || !billingEmail.includes("@")) return toast.error("Enter a valid billing email.");
@@ -193,7 +206,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       if (signedInEmail) {
         const fresh = await coverage.refetch();
         if (!mounted.current) return;
-        if (!fresh.isSuccess || JSON.stringify(fresh.data) !== JSON.stringify(currentCoverage)) {
+        if (scope.current.revision !== revision || !fresh.isSuccess || JSON.stringify(fresh.data) !== JSON.stringify(currentCoverage)) {
           setAcknowledged(null);
           toast.error("Review the current Annual coverage before checkout.");
           return;
@@ -294,8 +307,9 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         </div>
 
         {coverageReady && overlap.length > 0 && <div className="space-y-2 text-sm text-gray-700">
-          <p>Already included in the Annual plan: {overlap.map(course => course.label).join(", ")}.</p>
-          <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" checked={overlapAcknowledged} onChange={event => setAcknowledged(event.target.checked ? fingerprint : null)} />I understand these courses are already included in the Annual plan and want separate Flex licences.</label>
+          <p>Courses matching the organization’s recorded Annual tier: {overlap.map(course => course.label).join(", ")}.</p>
+          <p>This does not confirm current Annual access.</p>
+          <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" checked={overlapAcknowledged} onChange={event => setAcknowledged(event.target.checked ? fingerprint : null)} />I understand these courses match the recorded Annual tier and want separate Flex licences.</label>
         </div>}
         <div className="space-y-2 border-t pt-4">
           <div className="flex justify-between text-sm"><span className="text-gray-600">Subtotal ({totalLicences} licence{totalLicences === 1 ? "" : "s"})</span><span className="font-medium">{formatCAD(subtotal)}</span></div>

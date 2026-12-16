@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import { useLocation } from "wouter";
 import { Building2, CheckCircle2, Users, FileText, FlaskConical, CalendarClock, ArrowRight } from "lucide-react";
@@ -87,8 +87,28 @@ export default function Teams() {
   const [honeypot, setHoneypot] = useState("");
   const [requestReceipt, setRequestReceipt] = useState<number | null>(null);
   const [confirmedBeforeTaxCents, setConfirmedBeforeTaxCents] = useState<number | null>(null);
+  const activeRequestKey = useRef<string | null>(inquiryOpen ? requestKey : null);
+  const [quoteSnapshot, setQuoteSnapshot] = useState<{ organization: string; region: CanadianTeamRegion; tier: TeamStreamTier; seats: number } | null>(null);
+  const openInquiry = (kind: "quote" | "pilot") => {
+    const key = crypto.randomUUID();
+    activeRequestKey.current = key;
+    setRequestKey(key);
+    setInquirySaved(false);
+    setRequestReceipt(null);
+    setConfirmedBeforeTaxCents(null);
+    setQuoteSnapshot(null);
+    setInquiryOpen(kind);
+  };
+  const closeInquiry = () => {
+    activeRequestKey.current = null;
+    setInquiryOpen(null);
+  };
   const sendInquiry = trpc.municipal.request.useMutation({
-    onSuccess: data => {
+    onSuccess: (data, variables) => {
+      if (variables.requestKey !== activeRequestKey.current) return;
+      setQuoteSnapshot(variables.kind === "quote" ? {
+        organization: variables.organization, region: variables.region, tier: variables.tier, seats: variables.seats,
+      } : null);
       setRequestReceipt(data.receiptId);
       setConfirmedBeforeTaxCents(data.annualTotalBeforeTaxCents);
       setInquirySaved(true);
@@ -213,8 +233,8 @@ export default function Teams() {
               <div className="teams-price-summary rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-blue-50 p-5"><div className="flex justify-between gap-5"><span className="text-sm text-slate-600">Average per operator / year</span><span className="text-xl font-bold text-blue-700">{formatTeamPriceCAD(averageSeatPrice)}</span></div><div className="mt-3 flex justify-between gap-5 border-t border-blue-100 pt-3"><span className="text-sm font-medium text-slate-700">Total before tax ({seats} licences)</span><span className="text-xl font-bold text-slate-900">{formatTeamPriceCAD(annualTotal)}</span></div>{savings > 0 && <p className="mt-3 text-xs font-semibold text-blue-700">Blended discount: {effectiveDiscount}% · you save {formatTeamPriceCAD(savings)} against list price.</p>}</div>
 
               <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" onClick={() => {setInquirySaved(false);setRequestReceipt(null);setConfirmedBeforeTaxCents(null);setRequestKey(crypto.randomUUID());setInquiryOpen("quote");}}><FileText className="mr-2 h-4 w-4" /> Request official quote / PO</Button>
-                <Button type="button" variant="outline" onClick={() => {setInquirySaved(false);setRequestReceipt(null);setConfirmedBeforeTaxCents(null);setRequestKey(crypto.randomUUID());setInquiryOpen("pilot");}}><FlaskConical className="mr-2 h-4 w-4" /> Request 3-operator pilot</Button>
+                <Button type="button" variant="outline" onClick={() => openInquiry("quote")}><FileText className="mr-2 h-4 w-4" /> Request official quote / PO</Button>
+                <Button type="button" variant="outline" onClick={() => openInquiry("pilot")}><FlaskConical className="mr-2 h-4 w-4" /> Request 3-operator pilot</Button>
               </div>
               <p className="text-xs text-slate-500">Requests are manually reviewed. No automatic invoices or pilot entitlements are issued.</p>
               <div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Volume pricing</p>{TEAM_VOLUME_TIERS.map((band) => <div key={band.label} className={`flex justify-between rounded-lg px-3 py-2 text-sm ${band === volumeTier ? "bg-blue-50 font-semibold text-blue-950" : "text-slate-600"}`}><span>{band.label}{band.discountPct ? ` · ${band.discountPct}% off those licences` : " · list price"}</span><span>{formatTeamPriceCAD(Math.round(basePrice * (1 - band.discountPct / 100)))}/yr</span></div>)}</div>
@@ -227,7 +247,7 @@ export default function Teams() {
         <div className="mt-10 text-center text-sm text-slate-600">Training one operator? Flex Course Passes are available for a single operator with supervisor reporting. Annual plans have a five-seat minimum.</div>
 
       </main>
-      {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) setInquiryOpen(null); }}>
+      {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) closeInquiry(); }}>
         <DialogContent className="teams-redesign-dialog w-[calc(100vw-2rem)] max-w-lg max-h-[90vh] overflow-y-auto bg-white">
         <style>{`@media print {
           @page { size: A4; margin: 16mm; }
@@ -242,15 +262,15 @@ export default function Teams() {
         </DialogHeader>
           {inquirySaved ? <div className="mt-4 space-y-4">
               <p className="text-sm">Request #{requestReceipt ?? "—"} received for staff review. No access or invoice has been issued.</p>
-              {inquiryOpen === "quote" && confirmedBeforeTaxCents !== null && (
+              {inquiryOpen === "quote" && quoteSnapshot && confirmedBeforeTaxCents !== null && (
                 <div className="municipal-pricing-summary rounded-lg border border-slate-200 bg-white p-5 text-sm">
                   <div className="text-base font-bold text-slate-900">Echelon Institute — Municipal Pricing Estimate</div>
                   <p className="mt-1 text-slate-600">Request reference: #{requestReceipt} · Status: Pending review</p>
                   <div className="mt-4 space-y-1">
-                    <p>Organization: {organizationName}</p>
-                    <p>Region: {TEAM_REGION_LABELS[region]}</p>
-                    <p>Requested product: {getTeamStreamLabel(region, tier)}</p>
-                    <p>Named annual operator licences: {seats}</p>
+                    <p>Organization: {quoteSnapshot.organization}</p>
+                    <p>Region: {TEAM_REGION_LABELS[quoteSnapshot.region]}</p>
+                    <p>Requested product: {getTeamStreamLabel(quoteSnapshot.region, quoteSnapshot.tier)}</p>
+                    <p>Named annual operator licences: {quoteSnapshot.seats}</p>
                     <p className="pt-2 font-semibold">Annual amount before applicable taxes: {formatTeamPriceCAD(confirmedBeforeTaxCents)}</p>
                   </div>
                   <p className="mt-4 border-t pt-3 text-xs text-slate-600">
@@ -291,7 +311,7 @@ export default function Teams() {
               <div className="hidden" aria-hidden="true"><label htmlFor="request-website">Website (leave blank)</label><input id="request-website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e=>setHoneypot(e.target.value)} /></div>
               <Button type="submit" disabled={sendInquiry.isPending}>{sendInquiry.isPending ? "Submitting…" : "Submit request"}</Button>
             </form>}
-          <Button className="mt-3" type="button" variant="ghost" onClick={()=>setInquiryOpen(null)}>Close</Button>
+          <Button className="mt-3" type="button" variant="ghost" onClick={closeInquiry}>Close</Button>
         </DialogContent>
       </Dialog>}
       <SiteFooter />

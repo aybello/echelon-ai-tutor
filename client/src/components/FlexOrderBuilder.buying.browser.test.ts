@@ -28,7 +28,7 @@ beforeAll(async () => {
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
-          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
+          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?'manager@echelon.test':null};
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
@@ -95,7 +95,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
     it(`requires explicit Annual overlap acknowledgement and clears it on an edit at ${width}px`, async () => {
       await journey({ signed: true }, width, async p => {
         await details(p); await ack(p).waitFor();
-        expect(await p.getByText("Already included in the Annual plan: OIT Water.", { exact: true }).count()).toBe(1);
+        expect(await p.getByText("Courses matching the organization’s recorded Annual tier: OIT Water.", { exact: true }).count()).toBe(1);
         expect(await checkout(p).isDisabled()).toBe(true);
         await ack(p).check(); expect(await checkout(p).isEnabled()).toBe(true);
         await p.getByLabel("Quantity for row 1", { exact: true }).fill("2"); expect(await ack(p).isChecked()).toBe(false);
@@ -208,4 +208,53 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       });
     });
   }
+  it("does not submit stale overlap consent after a background organization read fails during preflight", async () => {
+    await journey({ signed: true }, 390, async p => {
+      await details(p); await ack(p).check();
+      await p.evaluate(() => { (window as any).__fixture.deferCoverage = true; });
+      await checkout(p).click(); await p.waitForFunction(() => !!(window as any).__releaseCoverage);
+      await p.evaluate(async () => {
+        (window as any).__fixture.fail = "teamFlex.checkoutOrganizations";
+        await (window as any).__qc.invalidateQueries({ predicate: (q: any) => q.queryKey[0].join(".") === "teamFlex.checkoutOrganizations" });
+      });
+      await p.getByRole("alert").filter({ hasText: "Could not load your managed organizations" }).waitFor();
+      await p.evaluate(() => (window as any).__releaseCoverage()); await p.waitForTimeout(150);
+      expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("does not apply a delayed inquiry receipt to a newly opened unsent quote", async () => {
+    await journey({ teams: true, noDialog: true, deferInquiry: true }, 1440, async p => {
+      await p.getByRole("button", { name: "Request official quote / PO", exact: true }).click();
+      let dialog = p.getByRole("dialog");
+      await dialog.getByLabel("Organization", { exact: true }).fill("First synthetic utility");
+      await dialog.getByLabel("Contact name").fill("Synthetic manager");
+      await dialog.getByLabel("Work email").fill("manager@echelon.test");
+      await dialog.getByRole("button", { name: "Submit request", exact: true }).click();
+      await p.waitForFunction(() => !!(window as any).__releaseInquiry);
+      await dialog.getByRole("button", { name: "Close", exact: true }).last().click();
+      await p.getByRole("button", { name: "25", exact: true }).click();
+      await p.getByRole("button", { name: "Request official quote / PO", exact: true }).click();
+      dialog = p.getByRole("dialog"); await dialog.getByLabel("Organization", { exact: true }).fill("Second synthetic utility");
+      await p.evaluate(() => (window as any).__releaseInquiry()); await p.waitForTimeout(150);
+      expect(await dialog.getByRole("button", { name: "Submit request", exact: true }).count()).toBe(1);
+      expect(await dialog.getByText(/Request #91 received/).count()).toBe(0); expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("prints the submitted quote snapshot rather than a changed pending draft", async () => {
+    await journey({ teams: true, noDialog: true, deferInquiry: true }, 390, async p => {
+      await p.getByRole("button", { name: "Request official quote / PO", exact: true }).click();
+      const dialog = p.getByRole("dialog");
+      await dialog.getByLabel("Organization", { exact: true }).fill("Submitted synthetic utility");
+      await dialog.getByLabel("Contact name").fill("Synthetic manager");
+      await dialog.getByLabel("Work email").fill("manager@echelon.test");
+      await dialog.getByRole("button", { name: "Submit request", exact: true }).click();
+      await p.waitForFunction(() => !!(window as any).__releaseInquiry);
+      await dialog.getByLabel("Organization", { exact: true }).fill("Unsubmitted changed draft");
+      await p.evaluate(() => (window as any).__releaseInquiry());
+      await dialog.getByText("Organization: Submitted synthetic utility", { exact: true }).waitFor();
+      expect(await dialog.getByText(/Unsubmitted changed draft/).count()).toBe(0);
+      expect(await dialog.getByText("Named annual operator licences: 5", { exact: true }).count()).toBe(1);
+      expect(await writes(p)).toHaveLength(1);
+    });
+  });
 });
