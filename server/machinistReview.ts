@@ -29,7 +29,15 @@ const rowSchema = z.object({
   id: text, area, pool: z.enum(['practice', 'mock']), task: z.number(), topic: text, stem: text,
   options: z.array(text).length(4), key: z.number().int().nonnegative(), explanation: text, steps: z.array(text),
 }).refine(q => q.key < q.options.length);
-const lessonSchema = z.object({ area, title: text, objectives: z.array(text).min(1), lesson: z.array(text).min(1), workedExample: text, takeaway: text });
+const lessonSchema = z.object({
+  area, title: text, objectives: z.array(text).min(1), lesson: z.array(text).min(1), workedExample: text, takeaway: text,
+  summary: text.optional(),
+  keyFacts: z.array(z.object({ label: text, value: text })).min(1).optional(),
+  formulas: z.array(z.object({ name: text, formula: text, note: text.optional() })).min(1).optional(),
+  topics: z.array(z.object({ heading: text, points: z.array(text).min(1) })).min(1).optional(),
+  table: z.object({ title: text, columns: z.array(z.string()).min(1), rows: z.array(z.array(text)).min(1) }).optional(),
+  mistakes: z.array(text).min(1).optional(),
+});
 type Row = z.infer<typeof rowSchema>;
 
 function badContent() {

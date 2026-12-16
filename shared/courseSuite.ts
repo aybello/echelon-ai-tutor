@@ -77,7 +77,22 @@ export function courseSuiteTabs(locale: CourseSuiteDefinition['locale']): readon
   ];
 }
 
-export type StudyLesson = { area: string; title: string; objectives: readonly string[]; lesson: readonly string[]; workedExample: string; takeaway: string };
+export type StudyFact = { label: string; value: string };
+export type StudyFormula = { name: string; formula: string; note?: string };
+export type StudyTopic = { heading: string; points: readonly string[] };
+export type StudyTable = { title: string; columns: readonly string[]; rows: readonly (readonly string[])[] };
+/** A section's notes. The optional study fields turn the full lesson text into
+ * notes a learner can revise from; a course without them shows the lesson text. */
+export type StudyLesson = {
+  area: string; title: string; objectives: readonly string[]; lesson: readonly string[]; workedExample: string; takeaway: string;
+  summary?: string; keyFacts?: readonly StudyFact[]; formulas?: readonly StudyFormula[]; topics?: readonly StudyTopic[];
+  table?: StudyTable; mistakes?: readonly string[];
+};
+/** Split "Problem. Step 1: ... Step 2: ..." into the problem and its numbered steps. */
+export function workedExampleSteps(text: string): { problem: string; steps: string[] } {
+  const parts = text.split(/\s*Step \d+:\s*/);
+  return { problem: parts[0]!.trim(), steps: parts.slice(1).map(s => s.trim()).filter(Boolean) };
+}
 export type Flashcard = { id: string; area: string; front: string; back: string };
 // No answer, selection, explanation, ticket or receipt on the prompt contract.
 export type SuitePrompt = { id: string; area: string; stem: string; options: readonly string[]; topic?: string; task?: string | number };
@@ -123,6 +138,18 @@ function checkPool(def: CourseSuiteDefinition, items: readonly SuitePrompt[], la
   return ids;
 }
 
+// Optional study fields may be absent, but present ones must be complete.
+function studyFieldsComplete(l: StudyLesson) {
+  const list = (a: unknown, ok: (x: any) => boolean) => a === undefined || (Array.isArray(a) && a.length > 0 && a.every(ok));
+  const table = l.table;
+  return (l.summary === undefined || nonblank(l.summary))
+    && list(l.keyFacts, f => f && nonblank(f.label) && nonblank(f.value))
+    && list(l.formulas, f => f && nonblank(f.name) && nonblank(f.formula) && (f.note === undefined || nonblank(f.note)))
+    && list(l.topics, t => t && nonblank(t.heading) && lines(t.points))
+    && list(l.mistakes, nonblank)
+    && (table === undefined || (nonblank(table.title) && Array.isArray(table.columns) && table.columns.length > 0
+      && Array.isArray(table.rows) && table.rows.length > 0 && table.rows.every(r => Array.isArray(r) && r.length === table.columns.length && r.every(nonblank))));
+}
 export function prepareCourseStudy(def: CourseSuiteDefinition, practice: readonly SuitePrompt[], lessons: readonly StudyLesson[], cards: readonly Flashcard[]) {
   checkPool(def, practice, 'practice');
   requireValue(Array.isArray(lessons) && lessons.length === def.sections.length, 'missing section lessons');
@@ -130,6 +157,7 @@ export function prepareCourseStudy(def: CourseSuiteDefinition, practice: readonl
   for (const l of lessons) {
     requireValue(l && sections.has(l.area) && !linked.has(l.area), 'duplicate or unlinked lesson');
     requireValue(nonblank(l.title) && lines(l.objectives) && lines(l.lesson) && nonblank(l.workedExample) && nonblank(l.takeaway), `incomplete lesson in ${l.area}`);
+    requireValue(studyFieldsComplete(l), `incomplete study notes in ${l.area}`);
     linked.add(l.area);
   }
   requireValue(Array.isArray(cards) && cards.length >= 2 && cards.length <= MAX_SUITE_CARDS, 'a populated authored study deck is required');

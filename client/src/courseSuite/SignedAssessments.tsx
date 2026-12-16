@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes } from 'react';
+import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
 import PracticeOptions from '@/components/PracticeOptions';
 import { TopicBadge, QuestionOptions, AnswerFeedback } from '@/components/MachinistCoursePresentation';
@@ -141,12 +142,7 @@ function Practice({ study, session: b, authority, inSuite }: Props) {
         {at + 1 < list.length ? <Button onClick={() => save({ pid: list[at + 1]!.id })}>Next Question</Button> : <Button onClick={() => save({ pid: list[0]!.id })}>Start again</Button>}
       </div>
     </div>
-    <div className='machinist-lesson'><details key={lesson.area} className='space-y-2 rounded-md border border-slate-300 p-3'>
-      <summary className='cursor-pointer font-semibold'>Lesson: {lesson.title}</summary>
-      <ul className='list-disc pl-5'>{lesson.objectives.map((line: string, i: number) => <li key={i}>{line}</li>)}</ul>
-      {lesson.lesson.map((line: string, i: number) => <p key={i}>{line}</p>)}
-      <p><strong>Worked example: </strong>{lesson.workedExample}</p><p><strong>Takeaway: </strong>{lesson.takeaway}</p>
-    </details></div>
+    <div className='machinist-lesson'><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
   </section>;
 }
 export function PracticeItem({ b, authority, q, inSuite = false }: { b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean }) {
