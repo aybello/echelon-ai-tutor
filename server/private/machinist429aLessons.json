@@ -642,7 +642,7 @@
         "heading": "Threading",
         "points": [
           "The gearbox sets how far the tool moves per revolution. On a single-start thread the tool advances one pitch per turn.",
-          "Check pitch with a screw pitch gauge, form with a centre gauge or optical comparator, pitch diameter with a thread micrometer or three wires, and fit with go/no-go thread gauges."
+          "Set the tool's 60° angle with a centre gauge. Check pitch with a screw pitch gauge, form with an optical comparator, pitch diameter with a thread micrometer or three wires, and fit with go/no-go thread gauges."
         ]
       },
       {
