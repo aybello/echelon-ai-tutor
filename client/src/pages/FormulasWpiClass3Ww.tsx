@@ -66,7 +66,7 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Internal Recycle (IR) Rate for Denitrification",
-        formula: "NO₃_eff ≈ TKN_in / (IR/Q + RAS/Q + 1) − (denitrification in anoxic)",
+        formula: "NO₃_eff ≈ NO₃_nitrified / (IR/Q + RAS/Q + 1)",
         variables: [
           "IR = internal recycle flow (m³/d)",
           "RAS = return activated sludge flow (m³/d)",
@@ -243,8 +243,8 @@ const SECTIONS: FormulaSection[] = [
         title: "Volatile Solids Reduction (VSR) — Digester",
         formula: "VSR = (VS_in − VS_out) / VS_in × 100%",
         variables: [
-          "VS_in = volatile solids entering digester (kg/d or %)",
-          "VS_out = volatile solids leaving digester (kg/d or %)",
+          "VS_in = volatile solids entering digester (mass rate, e.g., kg/d)",
+          "For %VS (as decimal), use Van Kleeck: VSR = (VS_in − VS_out) / (VS_in − VS_in × VS_out)",
           "Interpret VSR with the facility's process objective, feed characteristics and validated operating procedure",
           "Pathogen reduction, vector attraction and biosolids use requirements are set by the governing jurisdiction and approved management plan",
         ],
@@ -253,16 +253,16 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Biogas Production Rate",
-        formula: "Q_biogas = VS_destroyed × 0.75–1.12 m³ CH₄/kg VS (+ CO₂)",
+        formula: "Q_biogas = VS_destroyed × (0.75–1.12 m³ biogas/kg VS)",
         variables: [
-          "Typical biogas yield: 0.75–1.12 m³ CH₄/kg VS destroyed",
+          "Typical biogas yield: 0.75–1.12 m³ biogas/kg VS destroyed",
           "Biogas composition: 60–70% CH₄, 30–40% CO₂",
           "Energy content of CH₄: 35.8 MJ/Nm³",
           "Combined heat and power (CHP) efficiency: 30–40% electrical, 40–50% thermal",
           "Net energy recovery: typically 0.5–1.0 kWh/m³ wastewater treated",
         ],
-        example: "VS destroyed = 500 kg/d; CH₄ yield = 0.9 m³/kg VS",
-        result: "CH₄ production = 500 × 0.9 = 450 m³/d; Energy = 450 × 35.8 MJ = 16,110 MJ/d = 4,475 kWh/d",
+        example: "VS destroyed = 500 kg/d; biogas yield = 0.9 m³/kg VS (65% CH₄)",
+        result: "CH₄ = 500 × 0.9 × 0.65 = 292.5 m³/d; Energy = 292.5 × 35.8 = 10,472 MJ/d = 2,909 kWh/d",
       },
       {
         title: "Biosolids Land Application Rate (Agronomic Rate)",
@@ -281,7 +281,7 @@ const SECTIONS: FormulaSection[] = [
         variables: [
           "Cake %TS: belt press 18–25%, centrifuge 20–28%, filter press 30–45%",
           "Polymer dose: 3–8 g/kg DS (belt press), 5–15 g/kg DS (centrifuge)",
-          "Cake volume = Wet sludge volume × (1 − %TS_feed) / (1 − %TS_cake)",
+          "Cake volume ≈ Wet sludge volume × (%TS_feed / %TS_cake) × (solids recovery fraction)",
           "Volume reduction: 15% TS cake has ~5× less volume than 3% TS thickened sludge",
         ],
         example: "Feed: 10 m³/h at 3% TS; Cake: 0.4 m³/h at 22% TS",
@@ -340,7 +340,7 @@ const SECTIONS: FormulaSection[] = [
           "V_eq = maximum cumulative difference between inflow and outflow",
         ],
         example: "Peak flow = 2× average; Average flow = 500 m³/h; Peak duration = 4 hours",
-        result: "V_eq ≈ (2,000 − 500) × 4 = 6,000 m³ (approximate — use mass balance diagram for accuracy)",
+        result: "V_eq ≈ (1,000 − 500) × 4 = 2,000 m³ (approximate — use mass balance diagram for accuracy)",
       },
     ],
   },
@@ -404,25 +404,25 @@ const SECTIONS: FormulaSection[] = [
     cards: [
       {
         title: "Aeration Energy — Standard Oxygen Transfer Rate (SOTR)",
-        formula: "SOTR = AOR / (α × β × θ^(T−20) × (C_s20 − C_L) / C_s20)",
+        formula: "SOTR = AOR / (α × θ^(T−20) × (β × C_s,T − C_L) / C_s20)",
         variables: [
           "AOR = actual oxygen requirement (kg O₂/d)",
           "α = process water correction factor (0.4–0.8 for activated sludge)",
           "β = salinity-surface tension correction (0.95–0.99)",
           "θ = temperature correction factor (1.024)",
-          "C_s20 = DO saturation at 20°C (9.09 mg/L); C_L = operating DO (mg/L)",
+          "C_s20 = DO saturation at 20°C (9.09 mg/L); C_s,T = DO sat. at temp T; C_L = operating DO",
         ],
-        example: "AOR = 2,000 kg/d; α = 0.6; β = 0.97; T = 15°C; C_L = 2 mg/L; C_s20 = 9.09 mg/L",
-        result: "SOTR = 2,000 / (0.6 × 0.97 × 1.024^(15−20) × (9.09−2)/9.09) = 2,000 / (0.6 × 0.97 × 0.887 × 0.780) = 2,000 / 0.402 = 4,975 kg O₂/d",
+        example: "AOR = 2,000 kg/d; α = 0.6; β = 0.97; T = 15°C; C_L = 2 mg/L; C_s,T = 10.08 mg/L; C_s20 = 9.09 mg/L",
+        result: "SOTR = 2,000 / (0.6 × 1.024^(15−20) × (0.97×10.08 − 2)/9.09) = 2,000 / (0.6 × 0.88818 × 0.85562) = 2,000 / 0.45597 = 4,386 kg O₂/d",
       },
       {
         title: "Blower Power Requirement",
-        formula: "P = (Q_air × ρ_air × R × T₁) / (η × 29) × [(P₂/P₁)^(0.283) − 1]",
+        formula: "P = (Q_air × ρ_air × R × T₁) / (η × 28.97 × 0.283) × [(P₂/P₁)^(0.283) − 1]",
         variables: [
           "P = shaft power (kW)",
           "Q_air = air flow rate (m³/s)",
           "ρ_air = air density (1.2 kg/m³ at 20°C)",
-          "R = gas constant (8,314 J/kmol·K)",
+          "R = gas constant (8.314 kJ/kmol·K)",
           "T₁ = inlet air temperature (K)",
           "η = blower efficiency (0.70–0.85)",
           "P₂/P₁ = discharge/inlet pressure ratio",

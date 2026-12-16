@@ -1,0 +1,223 @@
+[
+  {
+    "group": 288,
+    "old": "90th percentile first draw sample",
+    "new": "Triggered when > 10% of plumbing samples (and >= 2 samples) exceed 0.01 mg/L after 5-min flush and 30-min stagnation (Schedule 15.1)",
+    "indices": [
+      288
+    ],
+    "items": [
+      "notes:class4-water"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 290,
+    "old": "A candidate who passes is initially designated an Operator in Training.",
+    "new": "A candidate who passes without the required hands-on experience is initially designated an Operator in Training.",
+    "indices": [
+      290
+    ],
+    "items": [
+      "notes:il-water-supply"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 291,
+    "old": "Remember the passing score of 70 and the initial designation of Operator in Training.",
+    "new": "Remember the passing score of 70 and that passing without hands-on experience results in an Operator in Training designation.",
+    "indices": [
+      291
+    ],
+    "items": [
+      "notes:il-water-supply"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 292,
+    "old": "Do not confuse it with 327 IAC 5-23, which governs wastewater operator certification.",
+    "new": "Do not confuse it with 327 IAC 5-22, which governs wastewater operator certification.",
+    "indices": [
+      292
+    ],
+    "items": [
+      "notes:in-water-distribution"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 293,
+    "old": "Kentucky certifies treatment and distribution separately. A Class IIB-D treatment certificate does not authorize duties that require distribution certification.",
+    "new": "Kentucky certifies distribution separately from Class III and IV treatment. However, Class I and II treatment certificates include distribution; a Class IIB-D certificate authorizes distribution duties up to Class IID.",
+    "indices": [
+      293
+    ],
+    "items": [
+      "notes:ky-water-treatment-groundwater"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 294,
+    "old": "A collection system serving fewer than 1,000 people is Class 1. Class 2 covers 1,001 through 5,000 people, inclusive.",
+    "new": "A collection system serving 1,000 or fewer people is Class 1. Class 2 covers 1,001 through 5,000 people, inclusive.",
+    "indices": [
+      294
+    ],
+    "items": [
+      "notes:la-wastewater-collection"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 295,
+    "old": "Wastewater treatment systems serving fewer than 1,000 people fall in Class 1. Class 2 covers 1,001 through 5,000 people served, including both endpoints.",
+    "new": "Wastewater treatment systems serving 1,000 or fewer people fall in Class 1. Class 2 covers 1,001 through 5,000 people served, including both endpoints.",
+    "indices": [
+      295
+    ],
+    "items": [
+      "notes:la-wastewater-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 296,
+    "old": "Michigan labels industrial wastewater credentials Levels 1 through 3, not Classes A through D.",
+    "new": "Michigan labels industrial wastewater credentials by specific treatment-process classifications, not Classes A through D.",
+    "indices": [
+      296
+    ],
+    "items": [
+      "notes:mi-wastewater-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 297,
+    "old": "Write the municipal classes from highest to lowest, then contrast them with the numbered industrial levels.",
+    "new": "Write the municipal classes from highest to lowest, then contrast them with the process-specific industrial classifications.",
+    "indices": [
+      297
+    ],
+    "items": [
+      "notes:mi-wastewater-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 299,
+    "old": "The A family applies to surface water treatment, and the B family applies to groundwater treatment.",
+    "new": "The A family applies to water treatment plants with filtration, and the B family applies to water treatment plants without filtration.",
+    "indices": [
+      299
+    ],
+    "items": [
+      "notes:ny-water-distribution"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 300,
+    "old": "Ohio certifies operators in four fields: Water Supply, Water Distribution, Water Reclamation, and Wastewater Collection.",
+    "new": "Ohio certifies operators in four fields: Water Supply, Water Distribution, Wastewater Treatment, and Wastewater Collection.",
+    "indices": [
+      300
+    ],
+    "items": [
+      "notes:oh-wastewater-collection"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 301,
+    "old": "Water Reclamation is Ohio's certification field for wastewater treatment, including plant processes such as aeration and clarification.",
+    "new": "Wastewater Treatment is Ohio's certification field for wastewater treatment, including plant processes such as aeration and clarification.",
+    "indices": [
+      301
+    ],
+    "items": [
+      "notes:oh-water-distribution"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 302,
+    "old": "Water Reclamation covers treating sewage at the plant, including work with aeration basins and final clarifiers.",
+    "new": "Wastewater Treatment covers treating sewage at the plant, including work with aeration basins and final clarifiers.",
+    "indices": [
+      302
+    ],
+    "items": [
+      "notes:oh-water-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 303,
+    "old": "Each exam has 100 scored multiple-choice questions and a time limit of 180 minutes.",
+    "new": "Standard exams (Classes I-III) have 100 scored multiple-choice questions and a time limit of 180 minutes, while Class IV requires a written facility report.",
+    "indices": [
+      303
+    ],
+    "items": [
+      "notes:oh-water-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 323,
+    "old": "Oklahoma uses four certification levels for non-supervisory personnel. The levels are commonly labeled A through D.",
+    "new": "Oklahoma uses four certification classes, labeled A through D, for water and wastewater operators, including supervisors and operators in responsible charge.",
+    "indices": [
+      323
+    ],
+    "items": [
+      "notes:ok-water-distribution"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 325,
+    "old": "Pennsylvania assigns Classes A through D based on system size and population served.",
+    "new": "Pennsylvania assigns Classes A through D based on permitted daily treatment capacity (flow rate).",
+    "indices": [
+      325
+    ],
+    "items": [
+      "notes:pa-water-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  },
+  {
+    "group": 326,
+    "old": "Use size and population clues for the letter class and treatment clues for the technology subclassification.",
+    "new": "Use permitted capacity (flow rate) clues for the letter class and treatment clues for the technology subclassification.",
+    "indices": [
+      326
+    ],
+    "items": [
+      "notes:pa-water-treatment"
+    ],
+    "releaseStatus": "deferred",
+    "reason": "Current official state certification claim or Ontario lead-trigger protocol not independently established for this release; original live/source text retained."
+  }
+]

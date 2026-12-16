@@ -136,7 +136,7 @@ const CATEGORIES: FormulaCategory[] = [
         example: {
           problem: "A pipe has a diameter of 0.3 m and water velocity of 1.2 m/s. What is Q?",
           solution: "A = π × (0.15)² = 0.0707 m²; Q = 0.0707 × 1.2",
-          answer: "0.0849 m³/s = 84.9 L/s",
+          answer: "0.0848 m³/s = 84.8 L/s",
         },
       },
       {
@@ -266,7 +266,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "pH_actual", desc: "Measured pH of water" },
           { sym: "pH_s", desc: "Saturation pH (calculated from Ca²⁺, alkalinity, TDS, temperature)" },
         ],
-        tip: "LSI > 0: scale-forming (corrosive to pipes). LSI < 0: corrosive (leaches metals). LSI = 0: balanced. Target: −0.5 to +0.5.",
+        tip: "LSI > 0: scale-forming (non-corrosive, may cause scaling). LSI < 0: corrosive (leaches metals). LSI = 0: balanced. Target: −0.5 to +0.5.",
       },
     ],
   },
@@ -324,7 +324,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Available Chlorine from Hypochlorite",
-        formula: "Cl₂ equivalent = Volume (L) × Strength (%) × Density (kg/L) × 10",
+        formula: "Cl₂ equivalent = Volume (L) × Strength (% w/w) × Density (kg/L) × 10",
         units: "g Cl₂",
         tip: "For 12% NaOCl: 1 L contains ~120 g available Cl₂ (density ≈ 1.17 kg/L). Adjust for actual product strength.",
       },
@@ -336,7 +336,7 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Lime Dose for Softening",
-        formula: "Lime dose (mg/L as CaO) = 2.5 × CO₂ + 1.85 × Ca-hardness + 1.39 × Mg-hardness",
+        formula: "Lime dose (mg/L as CaO) ≈ 1.27 × CO₂ (mg/L) + 0.56 × Ca-bicarbonate hardness (mg/L as CaCO₃) + 1.12 × Mg-hardness (mg/L as CaCO₃) + excess lime",
         tip: "Approximate formula for lime-soda softening. Actual dose depends on water chemistry. Excess lime raises pH above 11 for Mg removal.",
       },
     ],
@@ -431,7 +431,7 @@ const CATEGORIES: FormulaCategory[] = [
         units: "%",
         variables: [
           { sym: "P_hydraulic", desc: "Useful hydraulic power output (kW)" },
-          { sym: "P_input", desc: "Electrical power consumed by motor (kW)" },
+          { sym: "P_input", desc: "Mechanical/shaft power input to the pump (kW)" },
         ],
         tip: "Typical pump efficiency: 60–85%. Motor efficiency: 85–95%. Overall wire-to-water efficiency = pump η × motor η.",
       },
@@ -484,7 +484,7 @@ const CATEGORIES: FormulaCategory[] = [
         variables: [
           { sym: "[H⁺]", desc: "Hydrogen ion concentration (mol/L)" },
         ],
-        tip: "Drinking water target: pH 7.0–8.5 (Health Canada guideline). pH affects disinfection efficiency, corrosion, and coagulation.",
+        tip: "Drinking water target: pH 7.0–10.5 (Health Canada operational guideline). pH affects disinfection efficiency, corrosion, and coagulation.",
       },
       {
         name: "Temperature Effect on Chlorine",
@@ -493,8 +493,8 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Iron and Manganese Removal",
-        formula: "Oxidation: Fe²⁺ → Fe³⁺ (requires 0.14 mg/L Cl₂ per mg/L Fe²⁺)",
-        tip: "Mn²⁺ oxidation requires pH > 8.0 for chlorine, or use KMnO₄ (0.5 mg/L KMnO₄ per mg/L Mn²⁺). Greensand filtration effective for both.",
+        formula: "Oxidation: Fe²⁺ → Fe³⁺ (requires 0.64 mg/L Cl₂ per mg/L Fe²⁺, or 0.14 mg/L O₂ per mg/L Fe²⁺)",
+        tip: "Mn²⁺ oxidation by chlorine requires elevated pH (> 8.5–9.5), or use KMnO₄ (1.92 mg/L KMnO₄ per mg/L Mn²⁺). Greensand filtration is effective for both.",
       },
       {
         name: "Chlorine Residual Targets (Health Canada)",
@@ -793,7 +793,7 @@ export default function FormulasWpiClass1() {
               { label: "Giardia treatment credit", value: "Use governing source-water target" },
               { label: "Virus treatment credit", value: "Use governing source-water target" },
               { label: "Fluoride target", value: "0.7 mg/L (Health Canada)" },
-              { label: "pH range (drinking water)", value: "7.0–8.5" },
+              { label: "pH range (drinking water)", value: "7.0–10.5" },
               { label: "Alum optimal pH", value: "6.5–7.5" },
               { label: "Rapid mix G value", value: "300–1,000 s⁻¹" },
               { label: "Flocculation G value", value: "10–100 s⁻¹" },

@@ -291,7 +291,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "Demand", desc: "Chlorine consumed by reactions with organics, ammonia, metals (mg/L)" },
           { sym: "Residual", desc: "Chlorine remaining after demand is satisfied (mg/L)" },
         ],
-        tip: "O. Reg. 170/03 requires a minimum free chlorine residual of 0.05 mg/L throughout the distribution system. Most systems target 0.2 mg/L at the extremities.",
+        tip: "Under O. Reg. 170/03, systems using free chlorine for secondary disinfection must maintain a minimum free chlorine residual of 0.05 mg/L throughout the distribution system (0.25 mg/L combined chlorine if chloraminated). Most free-chlorine systems target 0.2 mg/L at the extremities.",
         example: {
           problem: "A water system adds 3.5 mg/L of chlorine. The measured residual is 0.8 mg/L. What is the chlorine demand?",
           solution: "Demand = Dose − Residual = 3.5 − 0.8 = 2.7 mg/L",
@@ -335,9 +335,9 @@ const CATEGORIES: FormulaCategory[] = [
         name: "pHs Calculation",
         formula: "pHs = (9.3 + A + B) − (C + D)",
         variables: [
-          { sym: "A", desc: "TDS factor: log₁₀(TDS) − 1 (or use lookup table)" },
+          { sym: "A", desc: "TDS factor: (log₁₀(TDS) − 1) ÷ 10 (or use lookup table)" },
           { sym: "B", desc: "Temperature factor (from lookup table; decreases with temperature)" },
-          { sym: "C", desc: "Calcium hardness factor: log₁₀(Ca hardness as CaCO₃)" },
+          { sym: "C", desc: "Calcium hardness factor: log₁₀(Ca hardness as CaCO₃) − 0.4" },
           { sym: "D", desc: "Alkalinity factor: log₁₀(Total alkalinity as CaCO₃)" },
         ],
         tip: "The WQA exam typically provides pHs or the lookup table values. Know the formula structure and that higher Ca hardness and alkalinity lower pHs (making water more scale-forming).",
@@ -378,7 +378,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "s", desc: "Standard deviation of n replicate measurements of a low-level spike" },
           { sym: "n", desc: "Number of replicates (minimum 7 per EPA MDL procedure)" },
         ],
-        tip: "MDL is the lowest concentration that can be detected with 99% confidence. For n=7 replicates, t = 3.143. The MDL must be ≤ 1/3 of the regulatory limit for the method to be valid.",
+        tip: "MDL is the lowest concentration that can be detected with 99% confidence. For n=7 replicates, t = 3.143. For regulatory compliance testing, the method's MDL/RDL must meet the sensitivity requirements specified in the applicable MECP or accredited method protocol.",
         example: {
           problem: "Seven replicates of a low-level spike give a standard deviation of 0.012 mg/L. What is the MDL? (t = 3.143)",
           solution: "MDL = 3.143 × 0.012 = 0.038 mg/L",
@@ -393,7 +393,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "X", desc: "Assigned (true) value from PT provider" },
           { sym: "σ", desc: "Standard deviation of the PT program" },
         ],
-        tip: "|Z| ≤ 2: satisfactory. 2 < |Z| ≤ 3: questionable (warning). |Z| > 3: unsatisfactory (action required). Proficiency testing is mandatory for accredited labs under O. Reg. 252/05.",
+        tip: "|Z| ≤ 2: satisfactory. 2 < |Z| ≤ 3: questionable (warning). |Z| > 3: unsatisfactory (action required). Proficiency testing is mandatory for licensed/accredited drinking-water testing labs under O. Reg. 248/03.",
         example: {
           problem: "A lab reports 1.85 mg/L for a PT sample with an assigned value of 2.00 mg/L and σ = 0.10 mg/L. What is the Z-score?",
           solution: "Z = (1.85 − 2.00) ÷ 0.10 = −0.15 ÷ 0.10 = −1.5",
@@ -409,9 +409,9 @@ const CATEGORIES: FormulaCategory[] = [
         ],
         tip: "CV expresses precision as a percentage of the mean. Lower CV = better precision. CV < 10% is generally acceptable for routine water analysis; < 5% for critical parameters.",
         example: {
-          problem: "Five replicates of a chlorine standard give: 1.02, 0.98, 1.05, 1.00, 0.95 mg/L. Mean = 1.00, s = 0.037. What is the CV?",
-          solution: "CV = (0.037 ÷ 1.00) × 100 = 3.7%",
-          answer: "CV = 3.7% — excellent precision",
+          problem: "Five replicates of a chlorine standard give: 1.02, 0.98, 1.05, 1.00, 0.95 mg/L. Mean = 1.00, s = 0.038. What is the CV?",
+          solution: "CV = (0.038 ÷ 1.00) × 100 = 3.8%",
+          answer: "CV = 3.8% — excellent precision",
         },
       },
     ],
@@ -430,7 +430,7 @@ const CATEGORIES: FormulaCategory[] = [
         variables: [
           { sym: "Nitrate (NO₃-N)", desc: "MAC = 10 mg/L as N (= 44.3 mg/L as NO₃)" },
           { sym: "Nitrite (NO₂-N)", desc: "MAC = 1.0 mg/L as N" },
-          { sym: "Fluoride", desc: "MAC = 1.5 mg/L; AO = 1.0 mg/L (optimal 0.7 mg/L)" },
+          { sym: "Fluoride", desc: "MAC = 1.5 mg/L (no AO; optimal target 0.7 mg/L where fluoridated)" },
           { sym: "Lead", desc: "MAC = 0.010 mg/L (10 µg/L)" },
           { sym: "Arsenic", desc: "MAC = 0.010 mg/L (10 µg/L)" },
           { sym: "Turbidity (treated)", desc: "Process-specific filtration criteria, alarms and adverse-result rules; consult the disinfection procedure and O. Reg. 170/03" },

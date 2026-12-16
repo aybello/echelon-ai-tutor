@@ -105,7 +105,19 @@ jobs:
       - name: Validate guarded Pennsylvania bank importer transactions
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
-          node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs scripts/us-state-activation-release.test.mjs scripts/all-banks-activation-release.test.mjs
+          node --require ./scripts/test-safety.cjs --test scripts/pennsylvania-release.test.mjs scripts/us-state-activation-release.test.mjs scripts/all-banks-activation-release.test.mjs scripts/apply-notes-corrections.test.mjs
+      - name: Validate study-note content and real guarded transactions
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --test scripts/notes-corrections-content.test.mjs
+          schema="exam_dates_test_$(node -e 'process.stdout.write(require("crypto").randomBytes(16).toString("hex"))')"
+          MYSQL_PWD=root mysql -h 127.0.0.1 -u root -e "CREATE DATABASE $schema"
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test \
+            ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE \
+            NOTES_TEST_DATABASE_URL="mysql://root:root@127.0.0.1:3306/$schema" \
+            NOTES_TEST_DATABASE_ACK=DISPOSABLE_LOCAL_ONLY \
+            node --require ./scripts/test-safety.cjs --test scripts/apply-notes-corrections.integration.test.mjs
       - name: Validate the French Quebec practice banks and their builder
         run: |
           node --test scripts/qc-bank.test.mjs

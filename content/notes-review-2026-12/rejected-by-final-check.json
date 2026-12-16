@@ -1,0 +1,128 @@
+[
+ {
+  "item": "formula:FormulasWW4.tsx",
+  "old": "\"Class A EQ biosolids: fecal coliforms < 1,000 MPN/g or Salmonella < 3 MPN/4g. Class B: fecal coliforms < 2 × 10⁶ MPN/g. Class A requires additional vector attraction reduction (VAR).\"",
+  "proposed": "\"Ontario CP1 NASM: E. coli < 1,000 CFU/g or Salmonella < 3 CFU/4g. CP2: E. coli < 2 × 10⁶ CFU/g. CP1 requires additional odour and vector attraction reduction.\"",
+  "why_rejected": "The Salmonella limit is based on MPN/4g rather than CFU/4g, and under Ontario O. Reg. 267/03 odour is categorized separately (OC1–OC3) rather than CP1 uniquely requiring additional odour and vector attraction reduction."
+ },
+ {
+  "item": "formula:FormulasWater3.tsx",
+  "old": "NPSHa = (Pa − Pv) / ρg + Zs − hf",
+  "proposed": "NPSHa = Pa − Pv + Zs − hf",
+  "why_rejected": "Removing '/ ρg' from '(Pa − Pv) / ρg' leaves pressure terms (Pa − Pv) added directly to head terms (Zs − hf), which is dimensionally invalid unless Pa and Pv are explicitly defined as heads rather than pressures."
+ },
+ {
+  "item": "formula:FormulasWater4.tsx",
+  "old": "L = 500 m, D = 0.3 m, Q = 0.05 m³/s, C = 120 → hf ≈ 2.8 m",
+  "proposed": "L = 500 m, D = 0.3 m, Q = 0.05 m³/s, C = 120 → hf ≈ 0.86 m",
+  "why_rejected": "Hazen-Williams headloss for L = 500 m, D = 0.3 m, Q = 0.05 m^3/s, C = 120 is approximately 1.03 m, not 0.86 m."
+ },
+ {
+  "item": "formula:FormulasWater4.tsx",
+  "old": "Dose (mg/L) = (V_stock × C_stock) / V_sample",
+  "proposed": "Dose (mg/L) = (V_stock × C_stock × 1,000) / V_sample",
+  "why_rejected": "The formula includes an arbitrary factor of 1,000 without specifying the required units for V_stock, C_stock, and V_sample (which is wrong if C_stock is in mg/L and both volumes share units)."
+ },
+ {
+  "item": "formula:FormulasWpiClass4.tsx",
+  "old": "D = C_applied × t / Q",
+  "proposed": "D = M_applied / Q",
+  "why_rejected": "D = M_applied / Q is dimensionally invalid unless M_applied is explicitly defined as a mass feed rate (mass/time) rather than mass applied, since mass divided by volumetric flow rate Q yields concentration multiplied by time rather than dose."
+ },
+ {
+  "item": "notes:class2-wastewater",
+  "old": "Class A biosolids: low pathogen levels (fecal coliform <1,000 MPN/g TS or equivalent), can be applied to any land use. Class B biosolids: higher pathogen levels (fecal coliform <2,000,000 MPN/g TS), restricted to agricultural land with setback requirements (30–300 m from water bodies, wells, residences).",
+  "proposed": "CP1 biosolids: low pathogen levels (E. coli <1,000 CFU/g dry weight), have fewer land application restrictions. CP2 biosolids: higher pathogen levels (E. coli <2,000,000 CFU/g dry weight), restricted to agricultural land with setback requirements (30–300 m from water bodies, wells, residences).",
+  "why_rejected": "While CP1 and CP2 E. coli limits match Ontario O. Reg. 267/03, the stated 30–300 m setback range for water bodies, wells, and residences does not match O. Reg. 267/03 NASM setback rules (e.g., 20 m for surface water, 15–100 m for wells, and 25–450 m for dwellings/residential areas)."
+ },
+ {
+  "item": "notes:class2-wastewater",
+  "old": "VS Reduction (%) = (VS in − VS out) ÷ VS in × 100",
+  "proposed": "VS Reduction (%) = [(VS in − VS out) ÷ (VS in − (VS in × VS out))] × 100",
+  "why_rejected": "The Van Kleeck formula is only valid when VS in and VS out are entered as decimal fractions rather than percentages or mass, so omitting that unit requirement makes the formula misleading and error-prone compared to mass-based VS reduction."
+ },
+ {
+  "item": "notes:class2-water",
+  "old": "at 1°C, the CT for 3-log Giardia inactivation with free chlorine is approximately 165 mg·min/L; at 25°C it is approximately 11 mg·min/L.",
+  "proposed": "at 1°C (pH 7.0), the CT for 3-log Giardia inactivation with free chlorine is approximately 187 mg·min/L; at 25°C it is approximately 35 mg·min/L.",
+  "why_rejected": "Standard CT tables start at 0.5°C rather than 1°C and depend on chlorine concentration, and at 25°C (pH 7.0) the CT for 3-log Giardia inactivation with free chlorine is approximately 22–29 mg·min/L, not 35 mg·min/L."
+ },
+ {
+  "item": "notes:class3-wastewater-coll",
+  "old": "H2S (mg/L) = k x BOD x t / (V/Q)",
+  "proposed": "H2S (mg/L) = k x BOD x t",
+  "why_rejected": "The formula H2S (mg/L) = k x BOD x t is not a standard wastewater collection equation (such as Pomeroy's sulfide generation formulas) and omits critical factors like hydraulic radius, temperature, reaeration, and pH while leaving k undefined."
+ },
+ {
+  "item": "notes:class3-water",
+  "old": "AVB/PVB = low hazard residential.",
+  "proposed": "AVB/PVB = low hazard backsiphonage only.",
+  "why_rejected": "Under CSA B64.10 and AWWA standards, AVBs and PVBs protect against backsiphonage only, but they are approved for up to severe (high) hazard applications rather than being limited to low hazard."
+ },
+ {
+  "item": "notes:class4-water",
+  "old": "Total coliform detection: investigate, resample within 24 hours.",
+  "proposed": "Total coliform detection: adverse test result — immediately notify MOH and MECP, investigate, and resample per Schedule 17/18 (within 24 hours).",
+  "why_rejected": "Schedules 17 and 18 of O. Reg. 170/03 require resampling immediately for total coliform detections rather than within 24 hours (24 hours is the deadline for written notice under Schedule 16)."
+ },
+ {
+  "item": "notes:class4-water",
+  "old": "Adverse condition reporting: Tier 1 and Tier 2 events under Schedule 7 of O. Reg. 170/03.",
+  "proposed": "Adverse result reporting: adverse test results and other problems (E. coli, total coliforms, loss of disinfection, negative pressure) must be reported immediately to the MOH and MECP under Schedule 16 of O. Reg. 170/03 (written notice within 24 hours).",
+  "why_rejected": "Schedule 16 of O. Reg. 170/03 does not list negative pressure as a prescribed Schedule 16 adverse reporting event."
+ },
+ {
+  "item": "notes:class4-water",
+  "old": "50 ppm",
+  "proposed": "100 ppm",
+  "why_rejected": "No surrounding context is provided to confirm whether 100 ppm is the correct regulatory or standard value replacing 50 ppm."
+ },
+ {
+  "item": "notes:ny-water-distribution",
+  "old": "Distinguish treating water from the system's own wells (B) from distributing purchased finished water (C).",
+  "proposed": "Distinguish treating water without filtration, such as disinfection-only wells (B), from treating with filtration (A) or distributing purchased finished water without treatment (C).",
+  "why_rejected": "In New York 10 NYCRR Subpart 5-4, distribution-only systems that distribute purchased finished water without treatment fall under Grade D rather than Grade C, which cannot be confirmed as the designation for untreated purchased-water distribution."
+ },
+ {
+  "item": "notes:oit",
+  "old": "P = ρgh",
+  "proposed": "P = ρgh / 1000",
+  "why_rejected": "Adding a division by 1000 to P = ρgh without specifying units (such as P in kPa, ρ in kg/m³, g in m/s², and h in m) makes the equation dimensionally ambiguous and less accurate than the standard formula."
+ },
+ {
+  "item": "notes:ok-wastewater-collection",
+  "old": "Oklahoma offers four certification levels for non-supervisory operators, commonly labeled A through D. When a technician changes jobs, use the new collection system's classification to determine the required level, then compare it with the technician's current certification.",
+  "proposed": "Oklahoma offers four standard certification levels, labeled A through D, for waterworks and wastewater operators based on system classification. By contrast, Wastewater Collection Technician is a single-level certification; ensure it matches the new job's duties.",
+  "why_rejected": "Cannot confirm that Oklahoma DEQ issues a standalone single-level \"Wastewater Collection Technician\" certification rather than a combined Distribution/Collection Technician credential under OAC 252:710."
+ },
+ {
+  "item": "notes:ok-wastewater-collection",
+  "old": "Use the duties to identify the certification category and the system classification to identify the required level.",
+  "proposed": "Use the duties to identify the certification category; system classifications apply to standard operators rather than single-level collection technicians.",
+  "why_rejected": "Cannot confirm the exact Oklahoma regulatory rule regarding how system classifications apply to collection technicians versus standard certified operators."
+ },
+ {
+  "item": "notes:wpi-class1-water",
+  "old": "Weir overflow rate (WOR) = Flow ÷ Weir Length; typical WOR < 250 m³/m²/d.",
+  "proposed": "Weir overflow rate (WOR) = Flow ÷ Weir Length; typical WOR < 250 m³/m/d.",
+  "why_rejected": "The unit for weir overflow rate (WOR = Flow ÷ Weir Length) should be m³/d/m (or m²/d), not m³/m²/d (which is the unit for surface overflow rate)."
+ },
+ {
+  "item": "notes:wpi-class2-water",
+  "old": "CT values for ozone are much lower than for chlorine for equivalent Giardia/Crypto inactivation (e.g., 0.5 mg·min/L for 3-log Giardia at 15°C vs. 165 mg·min/L for free chlorine).",
+  "proposed": "CT values for ozone are much lower than for chlorine for equivalent Giardia/Crypto inactivation (e.g., 0.95 mg·min/L for 3-log Giardia at 15°C vs. 56–81 mg·min/L for free chlorine at pH 7.0–8.0 and 1.0 mg/L residual).",
+  "why_rejected": "At 15°C and 1.0 mg/L free chlorine residual, the 3-log Giardia CT for pH 7.0–8.0 is 75–108 mg·min/L (56–81 mg·min/L is the 20°C range)."
+ },
+ {
+  "item": "notes:wpi-class3-wastewater",
+  "old": "Ontario ECA (Environmental Compliance Approval) categorizes biosolids by pathogen reduction and vector attraction reduction. Category A (exceptional quality): ≤1,000 MPN/g TS fecal coliforms, ≤3 MPN/4g TS Salmonella, ≤1 PFU/4g TS enteric viruses, ≤1 viable helminth ova/4g TS. Category B: higher pathogen levels, restricted application sites.",
+  "proposed": "Provincial biosolids regulations categorize biosolids by pathogen reduction and vector attraction reduction. Class A (exceptional quality): <1,000 MPN/g TS fecal coliforms (or <3 MPN/4g TS Salmonella) via PFRP. Class B: higher pathogen levels (<2,000,000 MPN/g TS fecal coliforms via PSRP), restricted application sites.",
+  "why_rejected": "NEW incorrectly attributes US EPA 40 CFR Part 503 terminology and limits (Class A/B, PFRP/PSRP, <2,000,000 MPN/g TS) to Canadian provincial biosolids regulations and conflates Class A with Exceptional Quality."
+ },
+ {
+  "item": "notes:wpi-class4-wastewater",
+  "old": "Lake Erie watershed: TP ≤ 0.1 mg/L",
+  "proposed": "sensitive Western Canadian watersheds such as the Okanagan Basin: TP ≤ 0.1 mg/L",
+  "why_rejected": "A blanket regulatory limit of TP ≤ 0.1 mg/L cannot be confirmed for the Okanagan Basin, where municipal wastewater permits commonly specify limits such as 0.25 mg/L."
+ }
+]

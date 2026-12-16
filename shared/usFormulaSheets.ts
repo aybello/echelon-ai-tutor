@@ -150,7 +150,7 @@ const WASTEWATER_COLLECTION: UsFormulaCategory[] = [
     ] },
   { id: "lift-stations", label: "Lift Stations & Pumps", icon: "⚙️", color: "#B45309", bg: "#FEF3C7",
     formulas: [
-      { name: "Wet-Well Pump-Down / Detention", formula: "Time = Wet-well Volume ÷ (Pump rate − Inflow)",
+      { name: "Wet-Well Pump-Down Time", formula: "Time = Wet-well Volume ÷ (Pump rate − Inflow)",
         example: { problem: "A 1,500 gal effective volume, pump 150 gpm, inflow 50 gpm.", solution: "1,500 ÷ (150 − 50)", answer: "15 min to draw down" } },
       { name: "Pump Capacity Check", formula: "gpm = Volume pumped (gal) ÷ Run time (min)",
         example: { problem: "With no inflow, a pump removes 1,000 gal in 8 min. Capacity?", solution: "1,000 ÷ 8", answer: "125 gpm" },

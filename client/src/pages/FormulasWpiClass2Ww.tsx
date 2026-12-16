@@ -104,7 +104,7 @@ const SECTIONS: FormulaSection[] = [
       },
       {
         title: "Chemical Phosphorus Removal — Alum Dose",
-        formula: "Alum Dose (mg/L) = Molar Ratio × P Concentration × (MW Alum ÷ MW P)",
+        formula: "Alum Dose (mg/L) = Molar Ratio × P Concentration × (MW Alum ÷ 2 ÷ MW P)",
         variables: [
           "Al₂(SO₄)₃·18H₂O MW = 666 g/mol; P MW = 31 g/mol",
           "Molar ratio Al:P ≈ 1.5–2.0 for effective removal",
@@ -148,7 +148,7 @@ const SECTIONS: FormulaSection[] = [
         variables: [
           "Typical yield: 0.75–1.0 m³ biogas per kg VS destroyed",
           "Methane content: 60–70% of biogas",
-          "Energy value: ~22 MJ/m³ methane (6.1 kWh/m³)",
+          "Energy value: ~22 MJ/m³ biogas (~6.1 kWh/m³); pure methane ≈ 35.8 MJ/m³ (~9.9 kWh/m³)",
         ],
         example: "VS Destroyed = 550 kg/d; yield = 0.85 m³/kg",
         result: "Biogas = 550 × 0.85 = 467.5 m³/d; Methane ≈ 467.5 × 0.65 = 304 m³/d",
@@ -159,7 +159,7 @@ const SECTIONS: FormulaSection[] = [
         variables: [
           "Gravity thickener SLR: 25–100 kg/m²/d (primary sludge)",
           "DAF thickener SLR: 50–150 kg/m²/d (WAS)",
-          "Hydraulic loading: 1–4 m³/m²/h (gravity thickener)",
+          "Hydraulic loading: 15–32 m³/m²/d (0.6–1.3 m³/m²/h) (gravity thickener, primary sludge)",
         ],
         example: "WAS flow = 500 m³/d; TSS = 8,000 mg/L; Area = 50 m²",
         result: "SLR = 500 × 8,000 ÷ 1,000 ÷ 50 = 80 kg/m²/d",
@@ -296,7 +296,7 @@ const SECTIONS: FormulaSection[] = [
         ],
         example: "Influent concentration = 200 mg/L; Effluent concentration = 12 mg/L",
         result: "Removal = (200 − 12) ÷ 200 × 100 = 94% for this example",
-        notes: "For Ontario context, requirements are receiving-water based and the approved site conditions govern.",
+        notes: "For Western Canada systems, effluent requirements are governed by the facility's provincial approval or permit and applicable federal Wastewater Systems Effluent Regulations (WSER).",
       },
       {
         title: "Disinfection Contact-Time Calculation",

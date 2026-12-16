@@ -96,7 +96,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "PE = 540 ÷ 0.054",
           answer: "10,000 PE",
         },
-        tip: "Ontario uses 54 g BOD/person/day as the design standard for population equivalent calculations.",
+        tip: "Ontario's MECP design guidelines use 75 g BOD/person/day for domestic wastewater population equivalent calculations.",
       },
     ],
   },
@@ -249,7 +249,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Filtration Rate = 500 ÷ (4 × 25) = 500 ÷ 100",
           answer: "5 m³/m²·h",
         },
-        tip: "Typical filtration rates: 5–15 m³/m²·h for rapid sand filters. Ontario Reg. 170/03 limits: ≤ 15 m/h for dual-media, ≤ 12 m/h for sand-only.",
+        tip: "Typical filtration rates: 5–15 m³/m²·h for rapid sand filters. Typical MECP design guidelines are ≤ 15 m/h for dual-media and ≤ 12 m/h for sand-only.",
       },
       {
         name: "Filter Run Volume",
@@ -280,7 +280,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Backwash Rate = 600 ÷ 30",
           answer: "20 m³/m²·h",
         },
-        tip: "Typical backwash rates: 36–60 m³/m²·h (10–17 m/h). Backwash should expand the bed 20–30% to release trapped solids.",
+        tip: "Typical backwash rates: 36–60 m³/m²·h (10–17 mm/s). Backwash should expand the bed 20–30% to release trapped solids.",
       },
       {
         name: "Filter Bed Expansion",
@@ -378,7 +378,7 @@ const CATEGORIES: FormulaCategory[] = [
     formulas: [
       {
         name: "Chemical Feed Rate (Solution)",
-        formula: "Feed Rate (L/d) = [Dose (mg/L) × Flow (m³/d)] ÷ [Conc (%) × 10,000]",
+        formula: "Feed Rate (m³/d) = [Dose (mg/L) × Flow (m³/d)] ÷ [Conc (%) × 10,000]",
         units: "L/d",
         variables: [
           { sym: "Dose", desc: "Target chemical dose (mg/L)" },
@@ -447,7 +447,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Cl₂ Required = 3.0 × 0.64",
           answer: "1.92 mg/L Cl₂",
         },
-        tip: "Ontario MAC for iron: 0.3 mg/L (aesthetic). Oxidized iron precipitates as Fe(OH)₃ and is removed by sedimentation and filtration.",
+        tip: "Ontario Aesthetic Objective (AO) for iron: ≤ 0.3 mg/L. Oxidized iron precipitates as Fe(OH)₃ and is removed by sedimentation and filtration.",
       },
       {
         name: "Oxidant Demand for Manganese",
@@ -462,7 +462,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Cl₂ Required = 0.5 × 1.29",
           answer: "0.645 mg/L Cl₂",
         },
-        tip: "Ontario MAC for manganese: 0.05 mg/L (health-based, 2019). Mn oxidation requires pH > 8.0 with chlorine; KMnO₄ is more effective at lower pH.",
+        tip: "Ontario Aesthetic Objective (AO) for manganese: ≤ 0.05 mg/L. Mn oxidation requires pH > 8.0 with chlorine; KMnO₄ is more effective at lower pH.",
       },
       {
         name: "KMnO₄ Dose for Manganese",
@@ -477,7 +477,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "KMnO₄ = 0.4 × 1.92",
           answer: "0.768 mg/L",
         },
-        tip: "KMnO₄ is a strong oxidant — overdosing causes pink water (MAC = 0.05 mg/L KMnO₄ in finished water). Always jar test before full-scale application.",
+        tip: "KMnO₄ is a strong oxidant — overdosing causes pink water (can exceed the AO of 0.05 mg/L for manganese). Always jar test before full-scale application.",
       },
     ],
   },
@@ -561,14 +561,14 @@ const REGULATORY_LIMITS = [
   { parameter: "Turbidity (treated)", limit: "Use the criteria assigned to the treatment process and facility", regulation: "O. Reg. 170/03" },
   { parameter: "Free Chlorine Residual", limit: "For chlorinated systems: ≥ 0.05 mg/L free chlorine; apply separate criteria for chloramination", regulation: "O. Reg. 170/03" },
   { parameter: "Fluoride", limit: "Optimal: 0.7 mg/L; MAC: 1.5 mg/L", regulation: "Health Canada / O. Reg. 169/03" },
-  { parameter: "Iron (aesthetic)", limit: "≤ 0.3 mg/L", regulation: "O. Reg. 169/03" },
-  { parameter: "Manganese (health)", limit: "≤ 0.05 mg/L", regulation: "O. Reg. 169/03" },
+  { parameter: "Iron (aesthetic)", limit: "≤ 0.3 mg/L", regulation: "ODWSOG" },
+  { parameter: "Manganese (aesthetic)", limit: "≤ 0.05 mg/L", regulation: "ODWSOG" },
   { parameter: "Nitrate", limit: "≤ 10 mg/L as N", regulation: "O. Reg. 169/03" },
-  { parameter: "pH (distribution)", limit: "6.5–8.5 (aesthetic)", regulation: "O. Reg. 169/03" },
+  { parameter: "pH (distribution)", limit: "6.5–8.5 (OG)", regulation: "ODWSOG" },
   { parameter: "Total Trihalomethanes (TTHMs)", limit: "≤ 0.10 mg/L", regulation: "O. Reg. 169/03" },
   { parameter: "Haloacetic Acids (HAAs)", limit: "≤ 0.08 mg/L", regulation: "O. Reg. 169/03" },
   { parameter: "E. coli", limit: "Not detected in any 100 mL sample", regulation: "O. Reg. 170/03" },
-  { parameter: "Total Coliforms", limit: "Not detected in ≥ 90% of samples/month", regulation: "O. Reg. 170/03" },
+  { parameter: "Total Coliforms", limit: "Not detected in any 100 mL sample", regulation: "O. Reg. 169/03 / O. Reg. 170/03" },
   { parameter: "Giardia (log removal)", limit: "Applicable surface/GUDI overall target: 3-log; confirm process credits", regulation: "O. Reg. 170/03" },
   { parameter: "Viruses (log removal)", limit: "Applicable surface/GUDI overall target: 4-log; confirm process credits", regulation: "O. Reg. 170/03" },
 ];

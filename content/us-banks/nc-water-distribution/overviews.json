@@ -224,7 +224,7 @@
   "keyPoints": [
    {
     "heading": "Two causes of backflow",
-    "body": "Backsiphonage occurs when supply pressure drops below the pressure at a connection, allowing liquid to be drawn into the supply. Backpressure occurs when pressure on the connected equipment side exceeds supply pressure and pushes liquid toward the supply."
+    "body": "Backsiphonage occurs when supply pressure drops below atmospheric pressure, allowing liquid to be drawn into the supply. Backpressure occurs when pressure on the connected equipment side exceeds supply pressure and pushes liquid toward the supply."
    },
    {
     "heading": "Cross-connections and surveys",
