@@ -44,9 +44,10 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, StudyLess
     topics: [
       { heading: "Safe isolation and lockout", points: [
         "Plan the task and identify every energy source, including back-feeds, generators, UPS units, capacitors and stored mechanical energy.",
-        "Notify affected people, shut down, then open the approved isolating device.",
-        "Apply your personal lock and tag, and release or block mechanical, hydraulic and pneumatic stored energy.",
-        "Verify absence of voltage with the test-before-touch sequence (phase to phase and phase to ground), then discharge capacitors and apply temporary grounds where required.",
+        "Notify affected people, shut down, then open the approved isolating device and check the visible break where possible.",
+        "Release stored electrical energy (such as capacitors), and release or block mechanical, hydraulic and pneumatic energy.",
+        "Apply your personal lock and tag.",
+        "Verify absence of voltage with the test-before-touch sequence on every conductor (phase to phase, phase to neutral and phase to ground), then apply temporary grounds where required.",
       ] },
       { heading: "Hazard controls in order", points: [
         "Elimination first, then substitution, engineering controls, administrative controls, and PPE last.",
