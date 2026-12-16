@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
+import { StudyNotesBook } from './SectionNotes';
 import { MAX_SUITE_CARDS, suiteItemId, type StudyLesson, type Flashcard, type MatchRound } from '@shared/courseSuite';
 
 const card = 'min-w-0 space-y-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-6';
@@ -146,19 +147,7 @@ export function MatchGame({ rounds, onExit, initialState, onStateChange, testId 
   );
 }
 
-export function StudyNotes({ lessons, answered, total, intro, testId }: { lessons: readonly StudyLesson[]; answered: number; total: number; intro: string; testId?: string }) {
-  return (
-    <section className={card} aria-labelledby='notes-heading' data-testid={testId}>
-      <h2 id='notes-heading' className='text-xl font-semibold'>Study notes</h2><p className='text-sm text-slate-700'>{intro}</p>
-      <p>{answered} / {total} practice questions answered.</p>
-      {lessons.map(lesson => <details key={lesson.area} className='rounded-md border border-slate-200 p-3'>
-        <summary className='cursor-pointer font-semibold'>Section {lesson.area}: {lesson.title}</summary>
-        <div className='space-y-3 pt-3'><h4 className='font-semibold'>Objectives</h4>
-          <ul className='list-disc pl-5'>{lesson.objectives.map((line, i) => <li key={i}>{line}</li>)}</ul>
-          {lesson.lesson.map((line, i) => <p key={i}>{line}</p>)}
-          <p><strong>Worked example: </strong>{lesson.workedExample}</p><p><strong>Takeaway: </strong>{lesson.takeaway}</p>
-        </div>
-      </details>)}
-    </section>
-  );
+/** Study notes: a list of sections, each opening as revision notes. */
+export function StudyNotes(props: Parameters<typeof StudyNotesBook>[0]) {
+  return <StudyNotesBook {...props} />;
 }

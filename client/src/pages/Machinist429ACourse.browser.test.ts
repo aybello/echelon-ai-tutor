@@ -64,7 +64,7 @@ describe('public free machinist actual React browser',()=>{
   expect(await p.locator('.practice-options summary').innerText()).toContain('Trade lesson B');
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Notes',exact:true}).click();
-  expect(await p.locator('details').count()).toBe(8);
+  expect(await p.getByTestId('machinist-notes').locator('.section-notes-card').count()).toBe(8);
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();
   await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();
   await p.getByRole('radio').first().waitFor();
@@ -260,7 +260,8 @@ describe('public free machinist study tools in Chromium',()=>{
   expect(await firstAnswer.isDisabled()).toBe(true);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await p.getByRole('button',{name:'Notes',exact:true}).click();
-  await p.getByTestId('machinist-notes').locator('summary').first().click();
+  await p.getByTestId('machinist-notes').getByRole('button').first().click();
+  await p.getByTestId('machinist-notes').getByRole('heading',{level:2}).waitFor();
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await p.evaluate(()=>(window as any).__calls.some((c:any)=>String(c.name)==='finish'))).toBe(false);
  },'none',width);},20000);

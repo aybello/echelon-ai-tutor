@@ -72,7 +72,7 @@ it('runs both assessments, notes, deck, matching and item tutor through the same
     await p.getByRole('radio').first().check(); await button('Exit to overview').click(); await button('Mock Exam').click(); await button('Resume existing attempt').click();
     expect(await p.getByRole('radio').first().isChecked()).toBe(true); await button('Finish mock…').click(); await button('Submit final answers').click();
     await p.getByText('1 / 2 · Below pass threshold', { exact: true }).waitFor(); await button('Notes').click();
-    await p.getByText('1 / 98 practice questions answered.', { exact: true }).waitFor(); await p.locator('summary').last().click(); await p.getByText('Study the units marking.', { exact: true }).waitFor();
+    await p.getByText('1 / 98 practice questions answered.', { exact: true }).waitFor(); await p.locator('.section-notes-card').last().click(); await p.getByText('Study the units marking.', { exact: true }).waitFor();
     await button('Mock Exam').click(); await button('Open submitted review').click(); await button('AI Tutor').waitFor(); expect(await p.evaluate(() => (window as any).restored)).toBe(1);
     await button('Flashcards').click(); await p.getByText('Marked to review in this tab: 0 of 2.', { exact: true }).waitFor(); await button('Reveal answer').click(); expect(await p.getByTestId('flashcard-back').innerText()).toBe('Marking for range'); await button('Review again').click();
     await button('Games').click(); for (const area of ['range', 'units']) { await button(`Find ${area}`).click(); await button(`Marking for ${area}`).click(); }
