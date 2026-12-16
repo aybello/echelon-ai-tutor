@@ -23,7 +23,7 @@
       },
       {
         "label": "Sling angle",
-        "value": "A wider angle between the legs lowers the sling's capacity"
+        "value": "Measured from the horizontal: a smaller sling angle (legs spread wider) lowers the sling's capacity"
       },
       {
         "label": "Units",
@@ -65,7 +65,7 @@
       {
         "heading": "Units and conversions",
         "points": [
-          "Confirm units before calculating. Mixed inches and millimetres give errors that look reasonable on paper.",
+          "Confirm units before calculating. Mixing inches and millimetres gives a 25.4-times error that can still slip past when the number looks plausible.",
           "Write the converted value next to the original dimension.",
           "Check that the answer's size makes sense before you use it."
         ]
@@ -82,7 +82,7 @@
         "heading": "Lifting and handling",
         "points": [
           "Know the rated capacity of every hoist, sling and shackle you use.",
-          "Sling capacity falls as the angle between the legs increases, so a light-looking load can still exceed the rating.",
+          "Sling capacity falls as the sling angle (measured from the horizontal) gets smaller, that is, as the legs spread wider, so a light-looking load can still exceed the rating.",
           "Use an agreed signal method, keep people clear of suspended loads, and set heavy parts down on supports suited to their shape."
         ]
       },
@@ -114,7 +114,7 @@
       "Surface finish is specified as a roughness average, Ra, in micrometres. A smaller Ra value means a smoother surface. Compare the finish call-out with the process that will produce it, and raise a query if the process cannot achieve it. Changing a finish requirement is a drawing decision, not a shop decision, so the query goes to the responsible person before the part is machined further.",
       "Common errors in this section include working from a superseded revision, applying a general tolerance to a critical feature, mixing units, and skipping the cleaning step before measurement. Each of these is preventable with a short check at the start of the job."
     ],
-    "workedExample": "A bushing drawing calls for an outside diameter of 25.00 mm ±0.05 mm. Step 1: upper limit = 25.00 + 0.05 = 25.05 mm. Step 2: lower limit = 25.00 − 0.05 = 24.95 mm. Step 3: total tolerance band = 25.05 − 24.95 = 0.10 mm. Step 4: a measured diameter of 25.07 mm is out of tolerance by 0.02 mm. Record and report the actual reading; rework it only if authorized. Step 5: confirm the drawing revision and the measuring datum before recording the result.",
+    "workedExample": "A bushing drawing calls for an outside diameter of 25.00 mm ±0.05 mm. Step 1: confirm the drawing revision and units before starting. Step 2: upper limit = 25.00 + 0.05 = 25.05 mm, and lower limit = 25.00 − 0.05 = 24.95 mm. Step 3: total tolerance band = 25.05 − 24.95 = 0.10 mm. Step 4: a measured diameter of 25.07 mm is out of tolerance by 0.02 mm. Record and report the actual reading; rework it only if authorized.",
     "takeaway": "Reliable machining starts with the current drawing, controlled information about the material and tolerances, suitable equipment, and clear communication when a requirement is unclear."
   },
   {
@@ -163,7 +163,7 @@
         "heading": "Layout",
         "points": [
           "Layout tools: scribe, height gauge, combination square, centre punch and dividers.",
-          "Work from the same datums as the drawing. Scribe the lines and centre-punch exactly on their intersection.",
+          "Work from the same datums as the drawing. Scribe the lines, prick-punch lightly at their intersection, check it, then enlarge the mark with a centre punch.",
           "Check the layout on a surface plate before removing material. A small layout error grows after drilling, because a hole cannot be moved back."
         ]
       },
@@ -178,7 +178,7 @@
       {
         "heading": "Hand-sawing",
         "points": [
-          "Blade pitch is given in teeth per inch (TPI).",
+          "Blade coarseness is given in teeth per inch (TPI); pitch is the tooth spacing, 25.4 ÷ TPI in millimetres.",
           "Thin sections need a finer blade; thick sections need a coarser blade so chips can clear.",
           "A 24 TPI blade (pitch about 1.06 mm) suits walls about 2–3 mm thick; thinner tube needs 32 TPI."
         ]
@@ -186,7 +186,7 @@
       {
         "heading": "Drilling at the bench",
         "points": [
-          "Clamp the part to the table, or hold it in a vice that is itself clamped or braced against a stop. Never hold the part by hand while drilling.",
+          "Clamp the part to the table, or hold it in a vice that is securely bolted or clamped to the table. Never hold the part by hand while drilling.",
           "Set the speed for the drill size and material, start on the centre-punch mark, and ease the feed just before breakthrough.",
           "Clear chips regularly, especially in deep holes, and use cutting fluid on steel."
         ]
@@ -195,7 +195,7 @@
         "heading": "Tapping",
         "points": [
           "Drill the correct tap drill size first (see the table).",
-          "Start the tap square to the surface. Back it off half a turn after every one or two turns to break the chip.",
+          "Start the tap square to the surface. With a straight-flute hand tap, back it off half a turn after every one or two turns to break the chip; forming taps make no chips.",
           "Confirm coarse or fine pitch on the drawing for both the tap and its drill. The wrong tap gives a thread that will not mate; a drill that is too small breaks the tap, and one too large leaves a weak thread.",
           "Use cutting fluid suited to the material."
         ]
@@ -269,7 +269,7 @@
       "Metric threads are described by major diameter and pitch, and the pitch can be coarse or fine. An M8 × 1.25 thread is coarse, with a tap drill of 6.75 mm; an M8 × 1.0 thread is fine, with a tap drill of 7.0 mm. Using the coarse-thread drill with a fine tap leaves the hole too small and can break the tap; using the fine-thread drill with a coarse tap leaves a shallow, weak thread. Confirm the pitch on the drawing before selecting the tap.",
       "Common errors include drilling before the layout is checked, tapping a hole that is too small or too large for the thread, forcing a fit, and reading a micrometer without checking zero. Each one is caught by a short check before the next operation."
     ],
-    "workedExample": "A hole for an M8 × 1.25 thread is to be tapped through a 10 mm steel plate. Step 1: tap drill = major diameter − pitch = 8.00 − 1.25 = 6.75 mm. Step 2: the nearest standard drill size is 6.8 mm, which gives a slightly larger minor diameter and a lower thread engagement. Step 3: confirm the drill is centred on the punch mark and the plate is clamped. Step 4: drill to depth, clear chips, then start the tap square and back it off to break the chip. Step 5: check the thread with the mating part or a gauge before assembly.",
+    "workedExample": "A hole for an M8 × 1.25 thread is to be tapped through a 10 mm steel plate. Step 1: tap drill = major diameter − pitch = 8.00 − 1.25 = 6.75 mm. Step 2: the nearest standard drill size is 6.8 mm, which gives a slightly larger minor diameter and a lower thread engagement. Step 3: confirm the drill is centred on the punch mark and the plate is clamped. Step 4: drill right through with cutting fluid, clearing chips, chamfer the hole, then start the tap square and back it off to break the chip. Step 5: check the thread with the mating part or a gauge before assembly.",
     "takeaway": "Benchwork works when the layout is accurate, the work is held securely, and each hand operation is checked against the drawing before the next one starts."
   },
   {
@@ -288,7 +288,7 @@
       },
       {
         "label": "Speed too fast",
-        "value": "Burns the blade and work-hardens the material"
+        "value": "Burns the blade and can work-harden materials such as stainless steel"
       },
       {
         "label": "Speed too slow",
@@ -296,7 +296,7 @@
       },
       {
         "label": "Too little feed",
-        "value": "The teeth rub, go dull and work-harden the material"
+        "value": "The teeth rub and go dull, and can work-harden materials such as stainless steel"
       },
       {
         "label": "Loose blade",
@@ -330,7 +330,7 @@
         "points": [
           "A coarse pitch clears chips well in thick sections but snags and chatters in thin ones.",
           "A fine pitch suits thin walls; it keeps enough teeth in contact.",
-          "Use the table to check that at least two or three teeth are in the cut."
+          "Divide the section thickness by the pitch (or use the blade chart) to check that at least two or three teeth are in the cut."
         ]
       },
       {
@@ -468,7 +468,7 @@
       {
         "heading": "Three separate requirements",
         "points": [
-          "Location depends on the layout and the clamping.",
+          "Location depends on the layout, how the hole is started (centre punch, spot drill or bushing) and the clamping.",
           "Diameter depends on the drill size, equal cutting edges and runout, or on a sizing operation such as reaming.",
           "Finish depends on sharpness, speed, feed and coolant."
         ]
@@ -476,7 +476,7 @@
       {
         "heading": "Speed and feed",
         "points": [
-          "Work out the spindle speed from the cutting speed, then check the tooling data for the drill and material.",
+          "Take the recommended cutting speed and feed from the tooling data for the drill and material, then work out the spindle speed.",
           "Feed steadily so the drill cuts all the time. Too little feed rubs and work-hardens; too much overloads and can break the drill.",
           "Peck deep holes to clear chips and let coolant reach the cutting edge."
         ]
@@ -556,7 +556,7 @@
       "When a drill point is re-ground, keep the two cutting edges equal in length and at the same angle, with a point angle of about 118 degrees for general drilling. A drill sharpened by hand without a gauge or jig usually drills oversize and off-centre. Check the point against a gauge or by drilling a test hole before using a re-ground drill on a finished part.",
       "Common errors include wrong speed for the material, a dull drill, insufficient clamping, and drilling without a centre punch mark. Each of these produces oversize holes, poor finish, drill breakage or a hole in the wrong place."
     ],
-    "workedExample": "A 10 mm high-speed steel drill is used to drill mild steel at a cutting speed of 25 m/min. Step 1: N = 1000 × V ÷ (π × D) = 1000 × 25 ÷ (π × 10) = 25000 ÷ 31.42 ≈ 796 rpm. Step 2: set the nearest lower available speed, for example 760 rpm, to avoid overspeed. Step 3: feed steadily, peck if the hole is deep, and apply cutting fluid. Step 4: check the diameter with a pin gauge or the specified plug gauge, and check the position from the datum.",
+    "workedExample": "A 10 mm high-speed steel drill is used to drill mild steel at a cutting speed of 25 m/min. Step 1: N = 1000 × V ÷ (π × D) = 1000 × 25 ÷ (π × 10) = 25000 ÷ 31.42 ≈ 796 rpm. Step 2: set the nearest lower available speed, for example 760 rpm, to avoid overspeed. Step 3: feed steadily, peck if the hole is deep, and apply cutting fluid. Step 4: check the diameter with go/no-go pin gauges or the specified plug gauge, and check the position from the datum.",
     "takeaway": "Hole location, diameter and finish each need their own control: layout and clamping for position, the right drill size with equal cutting edges for diameter, and a sharp drill, correct speed, steady feed and coolant for finish."
   },
   {
@@ -574,16 +574,16 @@
         "value": "Removing 0.20 mm radially changes the diameter by 0.40 mm (smaller when turning, larger when boring)"
       },
       {
-        "label": "Tool below centre",
-        "value": "Reduces the effective rake, can chatter or let the work climb, and leaves a nub when facing"
+        "label": "Tool below centre (turning)",
+        "value": "Reduces the effective rake, can chatter or let the work climb, and leaves a nub when facing (effects reverse when boring)"
       },
       {
-        "label": "Tool above centre",
-        "value": "Reduces front clearance, so the tool rubs the work"
+        "label": "Tool above centre (turning)",
+        "value": "Reduces front clearance, so the tool rubs the work (effects reverse when boring)"
       },
       {
-        "label": "HSS tool in steel",
-        "value": "About 30 to 40 m/min as a starting point; carbide runs faster"
+        "label": "HSS tool in mild steel",
+        "value": "About 25 to 35 m/min as a starting point; alloy, tool and stainless steels run slower, carbide faster"
       },
       {
         "label": "Single-start thread",
@@ -642,7 +642,7 @@
         "heading": "Threading",
         "points": [
           "The gearbox sets how far the tool moves per revolution. On a single-start thread the tool advances one pitch per turn.",
-          "Check pitch and form with a screw pitch gauge, pitch diameter with a thread micrometer or three wires, and fit with go/no-go thread gauges."
+          "Check pitch with a screw pitch gauge, form with a centre gauge or optical comparator, pitch diameter with a thread micrometer or three wires, and fit with go/no-go thread gauges."
         ]
       },
       {
@@ -687,7 +687,7 @@
     "lesson": [
       "A lathe produces rotational features by relating a cutting tool to a turning workpiece. Facing creates an end surface, turning controls external diameter, boring enlarges an internal diameter, and parting separates a finished piece. The drawing decides which surfaces must stay related to each other through the sequence, and the datum that locates the work decides how those relationships are kept.",
       "Workholding must suit the geometry and the accuracy. A three-jaw chuck centres round stock well, a four-jaw chuck allows independent adjustment for eccentric or irregular work, and a collet grips small bars with high concentricity. Long shafts between centres need a steady or follow rest to limit deflection, and tail-stock support must not bend the shaft.",
-      "Cutting speed sets the spindle speed. The spindle speed is N = 1000 × V ÷ (π × D), where D is the workpiece diameter in millimetres at the point being cut. High-speed steel tools in steel typically run around 30 to 40 m/min, and carbide tools run much faster. These are starting points only; confirm them against the tool supplier's data and the machine's rating.",
+      "Cutting speed sets the spindle speed. The spindle speed is N = 1000 × V ÷ (π × D), where D is the workpiece diameter in millimetres at the point being cut. High-speed steel tools in mild steel typically start around 25 to 35 m/min, alloy, tool and stainless steels run slower, and carbide tools run much faster. These are starting points only; confirm them against the tool supplier's data and the machine's rating.",
       "Feed rate per revolution and depth of cut determine the removal rate and the finish. A light finishing pass gives better surface quality than a deep roughing cut. Take roughing passes first, leave a finishing allowance, and finish with a sharp tool and a steady feed. Heavy cuts on a long slender shaft cause deflection, which shows up as taper or chatter.",
       "Radial stock removal changes the diameter by twice the radial depth of cut, because the tool removes material from both sides. A radial removal of 0.20 mm reduces the diameter by 0.40 mm. Forgetting the factor of two is a common error that leaves a part undersize.",
       "Taper comes from several causes. A tailstock offset produces a taper, but an unintended taper can also come from deflection, a worn tool, a loose workholding or a misaligned centre. Measure at more than one axial position and look at the pattern before deciding the cause. A taper that changes with cutting force points to deflection; a steady taper points to set-up.",
@@ -772,7 +772,7 @@
       {
         "heading": "Positioning errors",
         "points": [
-          "Backlash, screw wear and deflection all move the cutter away from where you expect.",
+          "Backlash is lost motion when the screw reverses (and lets a climb cut pull the table); screw wear and deflection also cause position and size errors.",
           "Approach each position from the same direction and check with a dial indicator or readout.",
           "Keep the cutter as short and rigid as the job allows."
         ]
@@ -849,7 +849,7 @@
       "A dividing head divides a circle into equal parts. On a standard 40:1 dividing head, the crank turns 40 ÷ N revolutions to advance the work by 1/N of a turn. For eight divisions, the crank turns 40 ÷ 8 = 5 revolutions for each division. Check the first division with a square or protractor before dividing the whole circle, because one wrong step spoils every division that follows.",
       "Common errors include wrong feed per tooth, climb milling on a machine with backlash, excessive cutter overhang, and re-clamping without checking the datums. Each error affects accuracy, cutter life or safety."
     ],
-    "workedExample": "A 12 mm four-flute end mill cuts a slot in aluminium at a spindle speed of 1500 rpm with a feed per tooth of 0.08 mm. Step 1: table feed f = fz × z × N = 0.08 × 4 × 1500 = 480 mm/min. Step 2: check the cutting speed: V = π × D × N ÷ 1000 = π × 12 × 1500 ÷ 1000 ≈ 56.5 m/min, which is a conservative starting point for an HSS cutter in aluminium (carbide runs much faster). Step 3: a full-width slot climb-cuts one wall and conventional-cuts the other at the same time; on a manual machine with backlash, lock the table axis not being fed, or rough with a smaller cutter and finish each wall by conventional milling. Step 4: measure the slot width at both ends and the centre to check size, and measure from the datum edge to the slot wall at both ends to check parallelism.",
+    "workedExample": "A 12 mm two-flute end mill cuts a slot in aluminium at a spindle speed of 1500 rpm with a feed per tooth of 0.08 mm. Step 1: table feed f = fz × z × N = 0.08 × 2 × 1500 = 240 mm/min. Two flutes leave room for aluminium chips in a slot. Step 2: check the cutting speed: V = π × D × N ÷ 1000 = π × 12 × 1500 ÷ 1000 ≈ 56.5 m/min, which is a conservative starting point for an HSS cutter in aluminium (carbide runs much faster). Step 3: a full-width slot climb-cuts one wall and conventional-cuts the other at the same time; on a manual machine with backlash, lock the idle axis, take light depth passes, and finish each wall separately by conventional milling. Step 4: measure the slot width at both ends and the centre to check size, and measure from the datum edge to the slot wall at both ends to check parallelism.",
     "takeaway": "Milling accuracy depends on consistent datums, suitable cutter access, feed per tooth set from the cutter data, and control of backlash and deflection."
   },
   {
@@ -913,7 +913,7 @@
       {
         "heading": "Wheel speed and marking",
         "points": [
-          "Check the wheel's marked maximum rpm and surface speed, work out the operating speed, and stay within both.",
+          "Check the wheel's marked maximum rpm (and surface speed, where marked), work out the operating speed, and never exceed a marked limit.",
           "Read the marking before mounting and confirm the wheel suits the material, the operation and the machine.",
           "A wheel with the wrong marking can look right and still fail to cut."
         ]
@@ -922,7 +922,7 @@
         "heading": "Dressing",
         "points": [
           "Dress before a precision operation and whenever the wheel loads or glazes.",
-          "A blunt dresser or one at the wrong angle leaves a wheel that does not cut. Over-dressing wastes the wheel.",
+          "A blunt dresser leaves a wheel that rubs instead of cutting. Angle a single-point diamond to trail the wheel rotation; pointing it into the rotation can catch and shatter it. Over-dressing wastes the wheel.",
           "Keep the dresser's position and feed consistent for repeatable results."
         ]
       },
@@ -930,7 +930,7 @@
         "heading": "Heat and coolant",
         "points": [
           "Excess heat burns the surface: on hardened steel it leaves tempering colours and can soften it or re-harden it into brittle, crack-prone skin. It also changes the size as the part cools.",
-          "Take light cuts and keep the work moving across the wheel.",
+          "Take light cuts, and in traverse grinding keep the work moving across the wheel without dwelling.",
           "Use coolant only on approved wet-grinding setups and follow the prescribed coolant procedure.",
           "Never apply coolant to a hot, dry wheel; thermal shock can fracture it.",
           "On a wet setup, aim the nozzle where the wheel enters the work, and keep the coolant clean and at the right concentration."
@@ -939,7 +939,9 @@
       {
         "heading": "Measuring",
         "points": [
-          "Micrometer for size; surface plate with dial indicator for parallelism; straightedge, optical flat or three-point set-up for flatness; surface-finish comparator or profilometer for finish.",
+          "Size: micrometer. Parallelism: surface plate and dial indicator.",
+          "Flatness: straightedge, optical flat, or a three-point set-up on the surface plate with a dial indicator.",
+          "Finish: surface-finish comparator or profilometer.",
           "Clean the magnetic chuck before each part. A chip under the work lifts it and distorts the grind.",
           "Check for discolouration (burn) after grinding."
         ]
@@ -1028,7 +1030,7 @@
     "formulas": [
       {
         "name": "Straight-line distance",
-        "formula": "distance = √(Δx² + Δy²), adding Δz² for a 3D move"
+        "formula": "distance = √(Δx² + Δy²), or √(Δx² + Δy² + Δz²) for a 3D move"
       },
       {
         "name": "Move time (feed per minute)",
@@ -1040,7 +1042,7 @@
         "heading": "Before running a program",
         "points": [
           "Confirm the work offsets, tool offsets, program revision and the drawing it was written from.",
-          "Check the tool numbers in the program match the tools in the magazine."
+          "Check each tool number in the program matches the tool in that turret station or tool-table pocket."
         ]
       },
       {
@@ -1055,8 +1057,8 @@
         "heading": "Offsets and compensation",
         "points": [
           "G54 to G59 store work coordinate systems, so the program can refer to a part zero set on the machine.",
-          "G43 with a tool-length offset adjusts the Z height for each tool.",
-          "G41 and G42 shift the path by the tool radius. A wrong radius makes every contour too large or too small."
+          "On a mill, G43 with the tool's length offset (for example H01) adjusts the Z height for each tool; lathes apply offsets through the T-code.",
+          "G41 and G42 shift the path by the cutter-compensation offset (radius or wear value, depending on how the program was written). A wrong value makes every contour too large or too small."
         ]
       },
       {
@@ -1072,7 +1074,7 @@
         "points": [
           "A tool in the wrong pocket, or an offset left from the previous tool, can cut the wrong feature or collide with the work.",
           "Record the program name, revision, tool list and offsets with each batch.",
-          "When a program changes, re-verify any feature the change affects."
+          "When a program changes, re-verify the changed section and everything after it that modal codes, offsets or tool calls could affect."
         ]
       }
     ],
@@ -1142,7 +1144,7 @@
       "A tool change in a CNC program usually uses an M06 code, with the tool number selected before the change. Confirm the tool number in the program matches the tool in the magazine, and confirm its offsets before the cycle starts. A tool that is loaded in the wrong pocket, or an offset left from a previous tool, can cut the wrong feature or collide with the work.",
       "Common errors include the wrong work offset, a tool length entered in the wrong units, cutter compensation left on at the end of a contour, and running a changed program without verification. Each is prevented by a check before the cut."
     ],
-    "workedExample": "A tool moves from the origin to (30, 40) in a straight line at F200 with the program in millimetres. Step 1: the straight-line distance = √(30² + 40²) = √2500 = 50 mm. Step 2: only if feed-per-minute mode is verified for this linear move does F200 mean 200 mm/min. In that case the nominal time = 50 ÷ 200 = 0.25 min, which is 15 seconds. Step 3: check that the intended work offset (here G54) is active and that the tool length offset matches the tool in the spindle. Step 4: verify the path in controller-approved simulation without machine motion before machining. Check the first part against the drawing.",
+    "workedExample": "A tool moves from the origin to (30, 40) in a straight line at F200 with the program in millimetres. Step 1: the straight-line distance = √(30² + 40²) = √2500 = 50 mm. Step 2: only if feed-per-minute mode is verified for this linear move does F200 mean 200 mm/min. In that case the nominal time = 50 ÷ 200 = 0.25 min, which is 15 seconds. Step 3: check that the intended work offset (for example G54) is active and that the tool length offset matches the tool in the spindle. Step 4: verify the path in controller-approved simulation without machine motion before machining. Check the first part against the drawing.",
     "takeaway": "CNC reliability comes from traceable geometry, verified datums and offsets, controlled program revisions, and inspection informed by the program that made the part."
   }
 ]
