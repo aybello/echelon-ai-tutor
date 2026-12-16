@@ -33,7 +33,7 @@ beforeAll(async () => {
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
-          if(op.path==='stripe.getCommercialAvailability')return{products:[{key:'oit'},{key:'class1-water'}]};
+          if(op.path==='stripe.getCommercialAvailability')return{products:(f.products||['oit','class1-water']).map(key=>({key}))};
           return null;
         };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
       })]});
@@ -255,6 +255,33 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       expect(await dialog.getByText(/Unsubmitted changed draft/).count()).toBe(0);
       expect(await dialog.getByText("Named annual operator licences: 5", { exact: true }).count()).toBe(1);
       expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("checks the current cache before mutation when availability changes and preflight resolves in the same task", async () => {
+    await journey({ signed: true }, 390, async p => {
+      await details(p); await ack(p).check();
+      await p.evaluate(() => { (window as any).__fixture.deferCoverage = true; });
+      await checkout(p).click(); await p.waitForFunction(() => !!(window as any).__releaseCoverage);
+      await p.evaluate(() => {
+        const w = window as any;
+        w.__qc.setQueriesData({ predicate: (q: any) => q.queryKey[0].join(".") === "stripe.getCommercialAvailability" }, { products: [{ key: "class1-water" }] });
+        w.__releaseCoverage();
+      });
+      await p.waitForTimeout(150); expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("invalidates overlap acknowledgement when a nonoverlapping row becomes unavailable then returns", async () => {
+    await journey({ signed: true }, 390, async p => {
+      await details(p); await p.getByRole("button", { name: "Add another course or term" }).click();
+      await p.getByRole("combobox", { name: "Course for row 2", exact: true }).click();
+      await p.getByRole("option", { name: "Class 1 Water Treatment", exact: true }).click();
+      await ack(p).check();
+      await p.evaluate(() => { const w=window as any;w.__qc.setQueriesData({ predicate: (q: any) => q.queryKey[0].join(".") === "stripe.getCommercialAvailability" }, { products: [{ key: "oit" }] }); });
+      await p.getByText("Choose a released course for this region or remove this row.", { exact: true }).waitFor();
+      expect(await ack(p).isChecked()).toBe(false);
+      await p.evaluate(() => { const w=window as any;w.__qc.setQueriesData({ predicate: (q: any) => q.queryKey[0].join(".") === "stripe.getCommercialAvailability" }, { products: [{ key: "oit" }, { key: "class1-water" }] }); });
+      await p.waitForTimeout(50); expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
     });
   });
 });

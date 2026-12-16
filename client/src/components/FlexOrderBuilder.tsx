@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { useQueryClient } from "@tanstack/react-query";
+import { getQueryKey } from "@trpc/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -107,6 +109,7 @@ function QueryFailure({ label, retry }: { label: string; retry: () => void }) {
 }
 
 export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChange }: { initialRegion?: CanadianTeamRegion; onCheckoutBusyChange?: (busy: boolean) => void } = {}) {
+  const queryClient = useQueryClient();
   const [province, setProvince] = useState<CanadianTeamRegion>(initialRegion);
   const [organizationName, setOrganizationName] = useState("");
   const [billingEmail, setBillingEmail] = useState("");
@@ -159,7 +162,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const fingerprint = JSON.stringify([signedInEmail, selectedOrgId, currentCoverage, organizationName, province, items, billingEmail, sameEmail, managerEmail, overlap.map(course => course.key)]);
   const overlapAcknowledged = overlap.length > 0 && acknowledged === fingerprint;
   // Also discard consent when a query (rather than an input event) changes its scope.
-  if (acknowledged !== null && !overlapAcknowledged) setAcknowledged(null);
+  if (acknowledged !== null && (!overlapAcknowledged || !rowsValid)) setAcknowledged(null);
 
   // The submit-time coverage refetch may change fetchStatus without changing scope.
   const scopeSignature = JSON.stringify([
@@ -211,6 +214,22 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
           toast.error("Review the current Annual coverage before checkout.");
           return;
         }
+      }
+      // Cache updates can precede the render that advances the scope revision.
+      const matchesSnapshot = (state: { status: string; fetchStatus: string; data: unknown } | undefined, expected: unknown) =>
+        state?.status === "success" && state.fetchStatus === "idle" && JSON.stringify(state.data) === JSON.stringify(expected);
+      const identityState = queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query"));
+      const availabilityState = queryClient.getQueryState<typeof availability.data>(getQueryKey(trpc.stripe.getCommercialAvailability, undefined, "query"));
+      const releasedKeys = new Set(availabilityState?.data?.products.map(product => product.key));
+      if (!matchesSnapshot(identityState, identity.data) || !matchesSnapshot(availabilityState, availability.data)
+        || !items.every(item => releasedKeys.has(item.courseKey))
+        || (signedInEmail && (
+          !matchesSnapshot(queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutOrganizations, undefined, "query")), organizations.data)
+          || !matchesSnapshot(queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutCoverage, { orgId: selectedOrgId }, "query")), currentCoverage)
+        ))) {
+        setAcknowledged(null);
+        toast.error("Review the current Annual coverage before checkout.");
+        return;
       }
       await createOrder.mutateAsync({
         organizationName: organizationName.trim(),
