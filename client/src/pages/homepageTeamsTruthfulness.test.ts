@@ -30,4 +30,14 @@ describe("homepage employer offer scope", () => {
     expect(teams).not.toContain("both exist because the managers who use Echelon asked for them");
     expect(teams).toContain("manager-recorded");
   });
+  it("keeps the employer FAQ consistent with supported team regions and human review", () => {
+    const landing = readFileSync(resolve(import.meta.dirname, "Landing.tsx"), "utf8");
+    const faq = landing.split('question={t("Can my employer pay for my training?"')[1]?.split("<FaqItem")[0] ?? "";
+    expect(faq).toContain("Ontario, Western Canada and Nova Scotia");
+    expect(faq).toContain("Quebec employers");
+    expect(faq).toContain("employeurs du Québec");
+    expect(faq).toContain("reviewed before any invoice or access is created");
+    expect(faq).not.toContain("CA$39");
+    expect(faq).not.toContain("39 $ CA");
+  });
 });
