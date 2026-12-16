@@ -43,7 +43,7 @@ async function caught(promise) { try { await promise; } catch (error) { return e
 test('MySQL test gate rejects nonlocal hosts, non-test schemas, and URL option bypasses', () => {
   for (const unsafe of [
     'mysql://test:password@production.example/q360_test_fixture',
-    'mysql://test:password@127.0.0.2/q360_test_fixture',
+    'mysql://test@127.0.0.2/q360_test_fixture',
     'mysql://test:password@[::1]/q360_test_fixture',
     'mysql://test:password@127.0.0.1/production',
     'mysql://test:password@localhost/q360_test_fixture?socketPath=/tmp/mysql.sock',
