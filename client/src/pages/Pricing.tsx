@@ -2,6 +2,7 @@
 // Shows all individual Practice Passes
 // Stripe Checkout integration via tRPC
 
+import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useMemo } from "react";
 import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine, Repeat, Ruler, Smartphone, Target, User } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
@@ -60,20 +61,20 @@ interface SubTier {
   highlight?: boolean;
 }
 
-const SUB_TIERS_ONTARIO: SubTier[] = [
-  { tier: "class1",     label: "Class 1",    price: "$99",  priceNum: 9900,  tagline: "OIT + Class 1 — all 4 tracks",         features: ["OIT Water & Wastewater", "Class 1 Water Treatment", "Class 1 Wastewater Treatment", "Class 1 Water Distribution and Supply", "Class 1 Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "class2",     label: "Class 2",    price: "$149", priceNum: 14900, tagline: "Class 2 — all 4 tracks",              features: ["Class 2 Water Treatment", "Class 2 Wastewater Treatment", "Class 2 Water Distribution and Supply", "Class 2 Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "class3",     label: "Class 3",    price: "$199", priceNum: 19900, tagline: "Class 3 — all 4 tracks",              features: ["Class 3 Water Treatment", "Class 3 Wastewater Treatment", "Class 3 Water Distribution and Supply", "Class 3 Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "class4",     label: "Class 4",    price: "$249", priceNum: 24900, tagline: "Class 4 — all 4 tracks + WQA",        features: ["Class 4 Water Treatment", "Class 4 Wastewater Treatment", "Class 4 Water Distribution and Supply", "Class 4 Wastewater Collection", "WQA Exam Prep", "AI Tutor & Flashcards"] },
-  { tier: "all-access", label: "All-Access", price: "$349", priceNum: 34900, tagline: "Every Ontario exam type — all classes", features: ["All classes (1 through 4)", "All 4 tracks: Water Treatment, Wastewater Treatment, Water Distribution and Supply, Wastewater Collection", "WQA Exam Prep", "AI Tutor & Flashcards", "Unlimited attempts"], badge: "Best Value", highlight: true },
+const SUB_TIERS_ONTARIO = (tr: ReturnType<typeof useT>) : SubTier[] => [
+  { tier: "class1",     label: tr("Class 1", "Classe 1"),    price: "$99",  priceNum: 9900,  tagline: tr("OIT + Class 1 — all 4 tracks", "OIT + classe 1 — les 4 parcours"),         features: [tr("OIT Water & Wastewater", "OIT eau potable & eaux usées"), tr("Class 1 Water Treatment", "Classe 1 Traitement de l’eau potable"), tr("Class 1 Wastewater Treatment", "Classe 1 Traitement des eaux usées"), tr("Class 1 Water Distribution and Supply", "Classe 1 Distribution et approvisionnement en eau potable"), tr("Class 1 Wastewater Collection", "Classe 1 Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "class2",     label: tr("Class 2", "Classe 2"),    price: "$149", priceNum: 14900, tagline: tr("Class 2 — all 4 tracks", "Classe 2 — les 4 parcours"),              features: [tr("Class 2 Water Treatment", "Classe 2 Traitement de l’eau potable"), tr("Class 2 Wastewater Treatment", "Classe 2 Traitement des eaux usées"), tr("Class 2 Water Distribution and Supply", "Classe 2 Distribution et approvisionnement en eau potable"), tr("Class 2 Wastewater Collection", "Classe 2 Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "class3",     label: tr("Class 3", "Classe 3"),    price: "$199", priceNum: 19900, tagline: tr("Class 3 — all 4 tracks", "Classe 3 — les 4 parcours"),              features: [tr("Class 3 Water Treatment", "Classe 3 Traitement de l’eau potable"), tr("Class 3 Wastewater Treatment", "Classe 3 Traitement des eaux usées"), tr("Class 3 Water Distribution and Supply", "Classe 3 Distribution et approvisionnement en eau potable"), tr("Class 3 Wastewater Collection", "Classe 3 Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "class4",     label: tr("Class 4", "Classe 4"),    price: "$249", priceNum: 24900, tagline: tr("Class 4 — all 4 tracks + WQA", "Classe 4 — les 4 volets + WQA"),        features: [tr("Class 4 Water Treatment", "Traitement de l’eau de classe 4"), tr("Class 4 Wastewater Treatment", "Traitement des eaux usées de classe 4"), tr("Class 4 Water Distribution and Supply", "Distribution et approvisionnement en eau de classe 4"), tr("Class 4 Wastewater Collection", "Collecte des eaux usées de classe 4"), tr("WQA Exam Prep", "Préparation à l’examen WQA"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "all-access", label: "All-Access", price: "$349", priceNum: 34900, tagline: tr("Every Ontario exam type — all classes", "Tous les types d’examens de l’Ontario — toutes les classes"), features: [tr("All classes (1 through 4)", "Toutes les classes (1 à 4)"), tr("All 4 tracks: Water Treatment, Wastewater Treatment, Water Distribution and Supply, Wastewater Collection", "Les 4 volets : traitement de l’eau, traitement des eaux usées, distribution et approvisionnement en eau, collecte des eaux usées"), tr("WQA Exam Prep", "Préparation à l’examen WQA"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire"), tr("Unlimited attempts", "Tentatives illimitées")], badge: tr("Best Value", "Meilleur rapport qualité-prix"), highlight: true },
 ];
 
-const SUB_TIERS_WPI: SubTier[] = [
-  { tier: "class1",     label: "Class I",    price: "$149", priceNum: 14900, tagline: "Class I — all 4 WPI tracks",          features: ["Class I Water Treatment", "Class I Wastewater Treatment", "Class I Water Distribution", "Class I Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "class2",     label: "Class II",   price: "$199", priceNum: 19900, tagline: "Class II — all 4 WPI tracks",         features: ["Class II Water Treatment", "Class II Wastewater Treatment", "Class II Water Distribution", "Class II Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "class3",     label: "Class III",  price: "$249", priceNum: 24900, tagline: "Class III — all 4 WPI tracks",        features: ["Class III Water Treatment", "Class III Wastewater Treatment", "Class III Water Distribution", "Class III Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "class4",     label: "Class IV",   price: "$299", priceNum: 29900, tagline: "Class IV — all 4 WPI tracks",         features: ["Class IV Water Treatment", "Class IV Wastewater Treatment", "Class IV Water Distribution", "Class IV Wastewater Collection", "AI Tutor & Flashcards"] },
-  { tier: "all-access", label: "All-Access", price: "$399", priceNum: 39900, tagline: "Every WPI exam type — all classes",   features: ["All classes (I through IV)", "Water Treatment + Wastewater Treatment", "Water Distribution + Wastewater Collection", "AI Tutor & Flashcards", "Unlimited attempts"], badge: "Best Value", highlight: true },
+const SUB_TIERS_WPI = (tr: ReturnType<typeof useT>) : SubTier[] => [
+  { tier: "class1",     label: tr("Class I", "Classe I"),    price: "$149", priceNum: 14900, tagline: tr("Class I — all 4 WPI tracks", "Classe I — les 4 volets WPI"),          features: [tr("Class I Water Treatment", "Traitement de l’eau de classe I"), tr("Class I Wastewater Treatment", "Traitement des eaux usées de classe I"), tr("Class I Water Distribution", "Distribution de l’eau de classe I"), tr("Class I Wastewater Collection", "Collecte des eaux usées de classe I"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "class2",     label: tr("Class II", "Classe II"),   price: "$199", priceNum: 19900, tagline: tr("Class II — all 4 WPI tracks", "Classe II — les 4 volets WPI"),         features: [tr("Class II Water Treatment", "Traitement de l’eau de classe II"), tr("Class II Wastewater Treatment", "Traitement des eaux usées de classe II"), tr("Class II Water Distribution", "Distribution de l’eau de classe II"), tr("Class II Wastewater Collection", "Collecte des eaux usées de classe II"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "class3",     label: tr("Class III", "Classe III"),  price: "$249", priceNum: 24900, tagline: tr("Class III — all 4 WPI tracks", "Classe III — les 4 volets WPI"),        features: [tr("Class III Water Treatment", "Traitement de l’eau de classe III"), tr("Class III Wastewater Treatment", "Traitement des eaux usées de classe III"), tr("Class III Water Distribution", "Distribution de l’eau de classe III"), tr("Class III Wastewater Collection", "Collecte des eaux usées de classe III"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "class4",     label: tr("Class IV", "Classe IV"),   price: "$299", priceNum: 29900, tagline: tr("Class IV — all 4 WPI tracks", "Classe IV — les 4 volets WPI"),         features: [tr("Class IV Water Treatment", "Traitement de l’eau de classe IV"), tr("Class IV Wastewater Treatment", "Traitement des eaux usées de classe IV"), tr("Class IV Water Distribution", "Distribution de l’eau de classe IV"), tr("Class IV Wastewater Collection", "Collecte des eaux usées de classe IV"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire")] },
+  { tier: "all-access", label: "All-Access", price: "$399", priceNum: 39900, tagline: tr("Every WPI exam type — all classes", "Tous les types d’examens WPI — toutes les classes"),   features: [tr("All classes (I through IV)", "Toutes les classes (I à IV)"), tr("Water Treatment + Wastewater Treatment", "Traitement de l’eau + Traitement des eaux usées"), tr("Water Distribution + Wastewater Collection", "Distribution de l’eau + Collecte des eaux usées"), tr("AI Tutor & Flashcards", "Tuteur IA & cartes mémoire"), tr("Unlimited attempts", "Tentatives illimitées")], badge: tr("Best Value", "Meilleur rapport qualité-prix"), highlight: true },
 ];
 
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
@@ -135,297 +136,297 @@ const FLASHCARD_ROUTES: Record<string, string> = {
   "wpi-class4-water-coll": "/wpi-class4-water-coll-flashcards",
 };
 
-const INDIVIDUAL: Product[] = [
+const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
   {
     key: "oit",
-    name: "OIT Practice Pass",
+    name: tr("OIT Practice Pass", "Accès aux exercices OIT"),
     shortName: "OIT",
-    description: "Operator-in-Training — foundation water treatment, safety, and Ontario regulations. Your first step toward a licensed career.",
+    description: tr("Operator-in-Training — foundation water treatment, safety, and Ontario regulations. Your first step toward a licensed career.", "Opérateur en formation — notions de base du traitement de l’eau, sécurité et réglementation de l’Ontario. Votre premier pas vers une carrière d’opérateur agréé."),
     priceCAD: sharedPrice("oit"),
     examTypes: ["oit"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#1D4ED8",
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-water",
-    name: "Class 1 Water Treatment",
-    shortName: "Class 1 Water",
-    description: "Coagulation, filtration, disinfection, CT values, and O. Reg. 128/04. Pass faster with Canada-specific AI explanations.",
+    name: tr("Class 1 Water Treatment", "Classe 1 Traitement de l’eau potable"),
+    shortName: tr("Class 1 Water", "Eau de classe 1"),
+    description: tr("Coagulation, filtration, disinfection, CT values, and O. Reg. 128/04. Pass faster with Canada-specific AI explanations.", "Coagulation, filtration, désinfection, valeurs CT et Règl. de l’Ont. 128/04. Réussissez plus rapidement grâce aux explications de l’IA adaptées au contexte canadien."),
     priceCAD: sharedPrice("class1-water"),
     examTypes: ["class1-water"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0369A1",
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Water1 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water1 formula sheet", "Feuille de formules Water1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-water",
-    name: "Class 2 Water Treatment",
-    shortName: "Class 2 Water",
-    description: "Advanced treatment processes, SCADA, corrosion control, membrane filtration, and process troubleshooting. Operators who pass Class 2 typically earn $70K–$90K.",
+    name: tr("Class 2 Water Treatment", "Classe 2 Traitement de l’eau potable"),
+    shortName: tr("Class 2 Water", "Eau de classe 2"),
+    description: tr("Advanced treatment processes, SCADA, corrosion control, membrane filtration, and process troubleshooting. Operators who pass Class 2 typically earn $70K–$90K.", "Procédés de traitement avancés, SCADA, contrôle de la corrosion, filtration membranaire et dépannage des procédés. Les opérateurs qui réussissent l’examen de classe 2 gagnent généralement $70K–$90K."),
     priceCAD: sharedPrice("class2-water"),
     examTypes: ["class2-water"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0E7490",
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Water2 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water2 formula sheet", "Feuille de formules Water2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-water",
-    name: "Class 3 Water Treatment",
-    shortName: "Class 3 Water",
-    description: "Application-level exam prep: LSI, CT values, membranes, lime softening, SCADA, source water, and advanced process control. Class 3 operators earn $85K–$105K.",
+    name: tr("Class 3 Water Treatment", "Classe 3 Traitement de l’eau potable"),
+    shortName: tr("Class 3 Water", "Eau de classe 3"),
+    description: tr("Application-level exam prep: LSI, CT values, membranes, lime softening, SCADA, source water, and advanced process control. Class 3 operators earn $85K–$105K.", "Préparation à l’examen axée sur la mise en application : LSI, valeurs CT, membranes, adoucissement à la chaux, SCADA, eau de source d’approvisionnement et contrôle avancé des procédés. Les opérateurs de classe 3 gagnent $85K–$105K."),
     priceCAD: sharedPrice("class3-water"),
     examTypes: ["class3-water"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0F766E",
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Water3 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water3 formula sheet", "Feuille de formules Water3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-water",
-    name: "Class 4 Water Treatment",
-    shortName: "Class 4 Water",
-    description: "Chief operator-level exam prep: full system management, regulatory leadership, strategic operations, and emergency response. Class 4 chief operators earn $100K–$130K+.",
+    name: tr("Class 4 Water Treatment", "Traitement de l’eau de classe 4"),
+    shortName: tr("Class 4 Water", "Eau de classe 4"),
+    description: tr("Chief operator-level exam prep: full system management, regulatory leadership, strategic operations, and emergency response. Class 4 chief operators earn $100K–$130K+.", "Préparation à l’examen de niveau opérateur en chef : gestion intégrale du système, leadership en matière de réglementation, exploitation stratégique et intervention d’urgence. Les opérateurs en chef de classe 4 gagnent $100K–$130K+."),
     priceCAD: sharedPrice("class4-water"),
     examTypes: ["class4-water"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#1E3A8A",
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Water4 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water4 formula sheet", "Feuille de formules Water4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "oit-ww",
-    name: "OIT Wastewater Practice Pass",
-    shortName: "OIT Wastewater",
-    description: "Operator-in-Training Wastewater — collection systems, basic treatment, safety, and Ontario regulations. Your first step toward a licensed wastewater career.",
+    name: tr("OIT Wastewater Practice Pass", "Accès aux exercices OIT sur les eaux usées"),
+    shortName: tr("OIT Wastewater", "OIT eaux usées"),
+    description: tr("Operator-in-Training Wastewater — collection systems, basic treatment, safety, and Ontario regulations. Your first step toward a licensed wastewater career.", "Exploitant en formation en eaux usées — réseaux de collecte, traitement de base, sécurité et réglementation ontarienne. Votre premier pas vers une carrière d’exploitant agréé en eaux usées."),
     priceCAD: sharedPrice("oit-ww"),
     examTypes: ["oit-ww"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0F766E",
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-ww",
-    name: "Class 1 Wastewater Treatment",
-    shortName: "Class 1 Wastewater",
-    description: "Primary and secondary treatment, activated sludge, solids handling, and Ontario regulations. Pass faster with AI-explained step-by-step solutions.",
+    name: tr("Class 1 Wastewater Treatment", "Classe 1 Traitement des eaux usées"),
+    shortName: tr("Class 1 Wastewater", "Eaux usées classe 1"),
+    description: tr("Primary and secondary treatment, activated sludge, solids handling, and Ontario regulations. Pass faster with AI-explained step-by-step solutions.", "Traitement primaire et secondaire, boues activées, gestion des solides et réglementation ontarienne. Réussissez plus rapidement grâce aux solutions expliquées étape par étape par l’IA."),
     priceCAD: sharedPrice("class1-ww"),
     examTypes: ["class1-ww"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0F766E",
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "WW1 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW1 formula sheet", "Feuille de formules WW1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-ww",
-    name: "Class 2 Wastewater Treatment",
-    shortName: "Class 2 Wastewater",
-    description: "Advanced secondary treatment, nutrient removal, biosolids management, and process troubleshooting. Operators who pass Class 2 WW typically earn $70K–$90K.",
+    name: tr("Class 2 Wastewater Treatment", "Classe 2 Traitement des eaux usées"),
+    shortName: tr("Class 2 Wastewater", "Eaux usées classe 2"),
+    description: tr("Advanced secondary treatment, nutrient removal, biosolids management, and process troubleshooting. Operators who pass Class 2 WW typically earn $70K–$90K.", "Traitement secondaire avancé, élimination des nutriments, gestion des biosolides et dépannage des procédés. Les exploitants qui réussissent l’examen de classe 2 en eaux usées gagnent généralement $70K–$90K."),
     priceCAD: sharedPrice("class2-ww"),
     examTypes: ["class2-ww"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#065F46",
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "WW2 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW2 formula sheet", "Feuille de formules WW2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-ww",
-    name: "Class 3 Wastewater Treatment",
-    shortName: "Class 3 Wastewater",
-    description: "Advanced BNR, industrial pretreatment, biosolids, and regulatory compliance. Class 3 WW operators earn $85K–$105K.",
+    name: tr("Class 3 Wastewater Treatment", "Classe 3 Traitement des eaux usées"),
+    shortName: tr("Class 3 Wastewater", "Eaux usées classe 3"),
+    description: tr("Advanced BNR, industrial pretreatment, biosolids, and regulatory compliance. Class 3 WW operators earn $85K–$105K.", "Élimination biologique avancée des nutriments, prétraitement industriel, biosolides et conformité réglementaire. Les exploitants de classe 3 en eaux usées gagnent $85K–$105K."),
     priceCAD: sharedPrice("class3-ww"),
     examTypes: ["class3-ww"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#065F46",
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "WW3 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW3 formula sheet", "Feuille de formules WW3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-ww",
-    name: "Class 4 Wastewater Treatment",
-    shortName: "Class 4 Wastewater",
-    description: "Plant superintendent level: BNR, MBR, biosolids, regulatory compliance, and emergency response. Class 4 WW superintendents earn $100K–$130K+.",
+    name: tr("Class 4 Wastewater Treatment", "Traitement des eaux usées de classe 4"),
+    shortName: tr("Class 4 Wastewater", "Eaux usées classe 4"),
+    description: tr("Plant superintendent level: BNR, MBR, biosolids, regulatory compliance, and emergency response. Class 4 WW superintendents earn $100K–$130K+.", "Niveau surintendant d’usine : élimination biologique des nutriments, bioréacteurs à membranes, biosolides, conformité réglementaire et interventions d’urgence. Les surintendants de classe 4 en eaux usées gagnent $100K–$130K+."),
     priceCAD: sharedPrice("class4-ww"),
     examTypes: ["class4-ww"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#065F46",
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "WW4 formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW4 formula sheet", "Feuille de formules WW4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-water-dist",
-    name: "Class 1 Water Distribution and Supply Practice Pass",
-    shortName: "Class 1 Distribution & Supply",
-    description: "Pipe materials, valve operation, hydrant maintenance, and pressure management. OWWCO Class 1 aligned.",
+    name: tr("Class 1 Water Distribution and Supply Practice Pass", "Accès aux exercices de distribution et d’approvisionnement en eau de classe 1"),
+    shortName: tr("Class 1 Distribution & Supply", "Distribution & approvisionnement classe 1"),
+    description: tr("Pipe materials, valve operation, hydrant maintenance, and pressure management. OWWCO Class 1 aligned.", "Matériaux des conduites, manœuvre des vannes, entretien des bornes-fontaines et gestion de la pression. Conforme aux exigences de classe 1 de l’OWWCO."),
     priceCAD: sharedPrice("class1-water-dist"),
     examTypes: ["class1-water-dist"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0369A1",
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class2-water-dist",
-    name: "Class 2 Water Distribution and Supply Practice Pass",
-    shortName: "Class 2 Distribution & Supply",
-    description: "System design, water main installation, cross-connection control, and distribution operations. OWWCO Class 2 aligned.",
+    name: tr("Class 2 Water Distribution and Supply Practice Pass", "Accès aux exercices de distribution et d’approvisionnement en eau de classe 2"),
+    shortName: tr("Class 2 Distribution & Supply", "Distribution & approvisionnement classe 2"),
+    description: tr("System design, water main installation, cross-connection control, and distribution operations. OWWCO Class 2 aligned.", "Conception des réseaux, installation de conduites principales d’eau, contrôle des raccordements croisés et exploitation des réseaux de distribution. Conforme aux exigences de classe 2 de l’OWWCO."),
     priceCAD: sharedPrice("class2-water-dist"),
     examTypes: ["class2-water-dist"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0E7490",
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class3-water-dist",
-    name: "Class 3 Water Distribution and Supply Practice Pass",
-    shortName: "Class 3 Distribution & Supply",
-    description: "Advanced hydraulics, system modelling, asset management, and distribution system planning. OWWCO Class 3 aligned.",
+    name: tr("Class 3 Water Distribution and Supply Practice Pass", "Accès aux exercices de distribution et d’approvisionnement en eau de classe 3"),
+    shortName: tr("Class 3 Distribution & Supply", "Distribution & approvisionnement classe 3"),
+    description: tr("Advanced hydraulics, system modelling, asset management, and distribution system planning. OWWCO Class 3 aligned.", "Hydraulique avancée, modélisation des réseaux, gestion des actifs et planification des réseaux de distribution. Conforme aux exigences de classe 3 de l’OWWCO."),
     priceCAD: sharedPrice("class3-water-dist"),
     examTypes: ["class3-water-dist"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#1E40AF",
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class4-water-dist",
-    name: "Class 4 Water Distribution and Supply Practice Pass",
-    shortName: "Class 4 Distribution & Supply",
-    description: "Strategic asset management, risk-based frameworks, KPIs, capital planning, and regulatory compliance. OWWCO Class 4 aligned.",
+    name: tr("Class 4 Water Distribution and Supply Practice Pass", "Accès aux exercices de distribution et d’approvisionnement en eau de classe 4"),
+    shortName: tr("Class 4 Distribution & Supply", "Distribution & approvisionnement classe 4"),
+    description: tr("Strategic asset management, risk-based frameworks, KPIs, capital planning, and regulatory compliance. OWWCO Class 4 aligned.", "Gestion stratégique des actifs, cadres fondés sur les risques, indicateurs clés de performance, planification des immobilisations et conformité réglementaire. Conforme aux exigences de classe 4 de l’OWWCO."),
     priceCAD: sharedPrice("class4-water-dist"),
     examTypes: ["class4-water-dist"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#4C1D95",
     bg: "#F5F3FF",
     border: "#C4B5FD",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class1-wastewater-coll",
-    name: "Class 1 Wastewater Collection Practice Pass",
-    shortName: "Class 1 Collection",
-    description: "Collection system basics, I/I identification, manhole inspection, and O. Reg. 129/04. OWWCO Class 1 aligned.",
+    name: tr("Class 1 Wastewater Collection Practice Pass", "Accès aux exercices de collecte des eaux usées de classe 1"),
+    shortName: tr("Class 1 Collection", "Collecte classe 1"),
+    description: tr("Collection system basics, I/I identification, manhole inspection, and O. Reg. 129/04. OWWCO Class 1 aligned.", "Notions de base des réseaux de collecte, détection des eaux d’infiltration/captage, inspection des regards et Règl. de l’Ont. 129/04. Conforme aux exigences de classe 1 de l’OWWCO."),
     priceCAD: sharedPrice("class1-wastewater-coll"),
     examTypes: ["class1-wastewater-coll"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#065F46",
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class2-wastewater-coll",
-    name: "Class 2 Wastewater Collection Practice Pass",
-    shortName: "Class 2 Collection",
-    description: "Collection system design, sewer rehabilitation, pump station operations, and CSO management. OWWCO Class 2 aligned.",
+    name: tr("Class 2 Wastewater Collection Practice Pass", "Accès aux exercices de collecte des eaux usées de classe 2"),
+    shortName: tr("Class 2 Collection", "Collecte classe 2"),
+    description: tr("Collection system design, sewer rehabilitation, pump station operations, and CSO management. OWWCO Class 2 aligned.", "Conception des réseaux de collecte, réhabilitation des égouts, exploitation des stations de pompage et gestion des débordements d’égouts unitaires. Conforme aux exigences de classe 2 de l’OWWCO."),
     priceCAD: sharedPrice("class2-wastewater-coll"),
     examTypes: ["class2-wastewater-coll"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#0F766E",
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class3-wastewater-coll",
-    name: "Class 3 Wastewater Collection Practice Pass",
-    shortName: "Class 3 Collection",
-    description: "Advanced hydraulics, CCTV inspection, force main design, and Long-Term Control Plans. OWWCO Class 3 aligned.",
+    name: tr("Class 3 Wastewater Collection Practice Pass", "Accès aux exercices de collecte des eaux usées de classe 3"),
+    shortName: tr("Class 3 Collection", "Collecte classe 3"),
+    description: tr("Advanced hydraulics, CCTV inspection, force main design, and Long-Term Control Plans. OWWCO Class 3 aligned.", "Hydraulique avancée, inspection par caméra en circuit fermé, conception des conduites de refoulement et plans de contrôle à long terme. Conforme aux exigences de classe 3 de l’OWWCO."),
     priceCAD: sharedPrice("class3-wastewater-coll"),
     examTypes: ["class3-wastewater-coll"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#1D4ED8",
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class4-wastewater-coll",
-    name: "Class 4 Wastewater Collection Practice Pass",
-    shortName: "Class 4 Collection",
-    description: "Strategic system management, lifecycle cost optimization, green infrastructure, and regulatory compliance. OWWCO Class 4 aligned.",
+    name: tr("Class 4 Wastewater Collection Practice Pass", "Accès aux exercices de collecte des eaux usées de classe 4"),
+    shortName: tr("Class 4 Collection", "Collecte classe 4"),
+    description: tr("Strategic system management, lifecycle cost optimization, green infrastructure, and regulatory compliance. OWWCO Class 4 aligned.", "Gestion stratégique des réseaux, optimisation des coûts du cycle de vie, infrastructures vertes et conformité réglementaire. Conforme aux exigences de classe 4 de l’OWWCO."),
     priceCAD: sharedPrice("class4-wastewater-coll"),
     examTypes: ["class4-wastewater-coll"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#6D28D9",
     bg: "#F5F3FF",
     border: "#C4B5FD",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "flashcards", "Ontario OWWCO"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "wqa",
-    name: "Water Quality Analyst Practice Pass",
+    name: tr("Water Quality Analyst Practice Pass", "Accès aux exercices d’analyste de la qualité de l’eau"),
     shortName: "WQA",
-    description: "Water Quality Analyst exam prep — lab procedures, sampling, analytical methods, and Ontario regulations. WQA certification opens $65K–$85K analyst roles.",
+    description: tr("Water Quality Analyst exam prep — lab procedures, sampling, analytical methods, and Ontario regulations. WQA certification opens $65K–$85K analyst roles.", "Préparation à l’examen d’analyste de la qualité de l’eau — procédures de laboratoire, échantillonnage, méthodes d’analyse et réglementation ontarienne. La certification WQA donne accès à des postes d’analyste rémunérés $65K–$85K."),
     priceCAD: sharedPrice("wqa"),
     examTypes: ["wqa"],
-    badge: "Available Now",
+    badge: tr("Available Now", "Disponible maintenant"),
     badgeColor: "#16A34A",
     color: "#B45309",
     bg: "#FFFBEB",
     border: "#FDE68A",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "Formula sheet", "AI Tutor", "flashcards", "Module study notes"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "wpi-class1-water",
-    name: "WPI Class I Water Treatment Practice Pass",
-    shortName: "WPI Class I Water",
-    description: "Treatment process, equipment O&M, lab analysis, and source water. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class I Water Treatment Practice Pass", "Accès aux exercices WPI de traitement de l’eau de classe I"),
+    shortName: tr("WPI Class I Water", "WPI eau classe I"),
+    description: tr("Treatment process, equipment O&M, lab analysis, and source water. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Procédé de traitement, exploitation et entretien des équipements, analyses de laboratoire et eau de source d’approvisionnement. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class1-water"),
     examTypes: ["wpi-class1-water"],
     badge: "WPI",
@@ -434,13 +435,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "WPI formula sheet", "AI Tutor", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WPI formula sheet", "Feuille de formules WPI"), tr("AI Tutor", "Tuteur IA"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-water",
-    name: "WPI Class II Water Treatment Practice Pass",
-    shortName: "WPI Class II Water",
-    description: "Advanced treatment, system design, lab monitoring, and source water management. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class II Water Treatment Practice Pass", "Accès aux exercices WPI de traitement de l’eau de classe II"),
+    shortName: tr("WPI Class II Water", "WPI eau classe II"),
+    description: tr("Advanced treatment, system design, lab monitoring, and source water management. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Traitement avancé, conception des réseaux, suivi en laboratoire et gestion des sources d’approvisionnement en eau. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class2-water"),
     examTypes: ["wpi-class2-water"],
     badge: "WPI",
@@ -449,13 +450,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-water",
-    name: "WPI Class III Water Treatment Practice Pass",
-    shortName: "WPI Class III Water",
-    description: "Ozone/UV disinfection, membrane filtration, advanced process control, and regulatory QMS. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class III Water Treatment Practice Pass", "Accès aux exercices WPI de traitement de l’eau de classe III"),
+    shortName: tr("WPI Class III Water", "WPI eau classe III"),
+    description: tr("Ozone/UV disinfection, membrane filtration, advanced process control, and regulatory QMS. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Désinfection à l’ozone/aux UV, filtration membranaire, contrôle avancé des procédés et système de gestion de la qualité réglementaire. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class3-water"),
     examTypes: ["wpi-class3-water"],
     badge: "WPI",
@@ -464,13 +465,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-water",
-    name: "WPI Class IV Water Treatment Practice Pass",
-    shortName: "WPI Class IV Water",
-    description: "Chief-operator level: advanced CT/disinfection, plant management, asset management, and emergency response. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class IV Water Treatment Practice Pass", "Accès aux exercices WPI de traitement de l’eau de classe IV"),
+    shortName: tr("WPI Class IV Water", "WPI eau classe IV"),
+    description: tr("Chief-operator level: advanced CT/disinfection, plant management, asset management, and emergency response. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Niveau exploitant en chef : calculs de CT/désinfection avancés, gestion d’usine, gestion des actifs et interventions d’urgence. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class4-water"),
     examTypes: ["wpi-class4-water"],
     badge: "WPI",
@@ -479,13 +480,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class1-wastewater",
-    name: "WPI Class I Wastewater Treatment Practice Pass",
-    shortName: "WPI Class I Wastewater",
-    description: "Primary & secondary treatment, solids handling, biosolids, lab monitoring, and safety. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class I Wastewater Treatment Practice Pass", "Accès aux exercices WPI de traitement des eaux usées de classe I"),
+    shortName: tr("WPI Class I Wastewater", "WPI eaux usées classe I"),
+    description: tr("Primary & secondary treatment, solids handling, biosolids, lab monitoring, and safety. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Traitement primaire & secondaire, gestion des solides, biosolides, suivi en laboratoire et sécurité. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class1-wastewater"),
     examTypes: ["wpi-class1-wastewater"],
     badge: "WPI",
@@ -494,13 +495,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-wastewater",
-    name: "WPI Class II Wastewater Treatment Practice Pass",
-    shortName: "WPI Class II Wastewater",
-    description: "Nutrient removal, biosolids management, advanced treatment, and process control. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class II Wastewater Treatment Practice Pass", "Accès aux exercices WPI de traitement des eaux usées de classe II"),
+    shortName: tr("WPI Class II Wastewater", "Eaux usées WPI de classe II"),
+    description: tr("Nutrient removal, biosolids management, advanced treatment, and process control. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Élimination des nutriments, gestion des biosolides, traitement avancé et contrôle des procédés. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class2-wastewater"),
     examTypes: ["wpi-class2-wastewater"],
     badge: "WPI",
@@ -509,13 +510,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-wastewater",
-    name: "WPI Class III Wastewater Treatment Practice Pass",
-    shortName: "WPI Class III Wastewater",
-    description: "Advanced BNR, MBR, industrial pretreatment, biosolids, and regulatory compliance. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class III Wastewater Treatment Practice Pass", "Accès aux exercices WPI de classe III en traitement des eaux usées"),
+    shortName: tr("WPI Class III Wastewater", "Eaux usées WPI de classe III"),
+    description: tr("Advanced BNR, MBR, industrial pretreatment, biosolids, and regulatory compliance. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Élimination biologique avancée des nutriments, bioréacteurs à membranes, prétraitement industriel, biosolides et conformité réglementaire. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class3-wastewater"),
     examTypes: ["wpi-class3-wastewater"],
     badge: "WPI",
@@ -524,13 +525,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-wastewater",
-    name: "WPI Class IV Wastewater Treatment Practice Pass",
-    shortName: "WPI Class IV Wastewater",
-    description: "Chief-operator level: BNR & resource recovery, plant management, regulatory compliance, and emergency response. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class IV Wastewater Treatment Practice Pass", "Accès aux exercices WPI de classe IV en traitement des eaux usées"),
+    shortName: tr("WPI Class IV Wastewater", "Eaux usées WPI de classe IV"),
+    description: tr("Chief-operator level: BNR & resource recovery, plant management, regulatory compliance, and emergency response. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Niveau opérateur en chef : élimination biologique des nutriments & récupération des ressources, gestion de l’usine, conformité réglementaire et interventions d’urgence. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class4-wastewater"),
     examTypes: ["wpi-class4-wastewater"],
     badge: "WPI",
@@ -539,13 +540,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#F5F3FF",
     border: "#C4B5FD",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class1-water-dist",
-    name: "WPI Class I Water Distribution Practice Pass",
-    shortName: "WPI Class I Distribution",
-    description: "Pipe materials, pressure & flow, chlorine residual, valve & hydrant operation. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class I Water Distribution Practice Pass", "Accès aux exercices WPI de classe I en distribution d’eau"),
+    shortName: tr("WPI Class I Distribution", "Distribution WPI de classe I"),
+    description: tr("Pipe materials, pressure & flow, chlorine residual, valve & hydrant operation. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Matériaux des conduites, pression & débit, chlore résiduel, manœuvre des vannes & des bornes d’incendie. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class1-water-dist"),
     examTypes: ["wpi-class1-water-dist"],
     badge: "WPI",
@@ -554,13 +555,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#E0F2FE",
     border: "#BAE6FD",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-water-dist",
-    name: "WPI Class II Water Distribution Practice Pass",
-    shortName: "WPI Class II Distribution",
-    description: "Hydraulic analysis, pressure zone design, water quality management, and cross-connection control. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class II Water Distribution Practice Pass", "Accès aux exercices WPI de classe II en distribution d’eau"),
+    shortName: tr("WPI Class II Distribution", "Distribution WPI de classe II"),
+    description: tr("Hydraulic analysis, pressure zone design, water quality management, and cross-connection control. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Analyse hydraulique, conception des zones de pression, gestion de la qualité de l’eau et contrôle des raccordements croisés. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class2-water-dist"),
     examTypes: ["wpi-class2-water-dist"],
     badge: "WPI",
@@ -569,13 +570,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-water-dist",
-    name: "WPI Class III Water Distribution Practice Pass",
-    shortName: "WPI Class III Distribution",
-    description: "Advanced hydraulic modelling, transmission main design, multi-zone systems, and SCADA. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class III Water Distribution Practice Pass", "Accès aux exercices WPI de classe III en distribution d’eau"),
+    shortName: tr("WPI Class III Distribution", "Distribution WPI de classe III"),
+    description: tr("Advanced hydraulic modelling, transmission main design, multi-zone systems, and SCADA. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Modélisation hydraulique avancée, conception des conduites d’adduction, réseaux multizones et SCADA. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class3-water-dist"),
     examTypes: ["wpi-class3-water-dist"],
     badge: "WPI",
@@ -584,13 +585,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-water-dist",
-    name: "WPI Class IV Water Distribution Practice Pass",
-    shortName: "WPI Class IV Distribution",
-    description: "Large-scale system management, asset management, DWQMS implementation, and regulatory compliance. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class IV Water Distribution Practice Pass", "Accès aux exercices WPI de classe IV en distribution d’eau"),
+    shortName: tr("WPI Class IV Distribution", "Distribution WPI de classe IV"),
+    description: tr("Large-scale system management, asset management, DWQMS implementation, and regulatory compliance. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Gestion de réseaux de grande envergure, gestion des actifs, mise en œuvre de la norme DWQMS et conformité réglementaire. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class4-water-dist"),
     examTypes: ["wpi-class4-water-dist"],
     badge: "WPI",
@@ -599,13 +600,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#F5F3FF",
     border: "#DDD6FE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class1-water-coll",
-    name: "WPI Class I Wastewater Collection Practice Pass",
-    shortName: "WPI Class I Collection",
-    description: "Collection system components, lift station operation, confined space safety, and basic hydraulics. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class I Wastewater Collection Practice Pass", "Accès aux exercices WPI de classe I en collecte des eaux usées"),
+    shortName: tr("WPI Class I Collection", "Collecte WPI de classe I"),
+    description: tr("Collection system components, lift station operation, confined space safety, and basic hydraulics. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Composants des réseaux de collecte, exploitation des postes de relèvement, sécurité en espace clos et notions de base en hydraulique. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class1-water-coll"),
     examTypes: ["wpi-class1-water-coll"],
     badge: "WPI",
@@ -614,13 +615,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#ECFDF5",
     border: "#A7F3D0",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-water-coll",
-    name: "WPI Class II Wastewater Collection Practice Pass",
-    shortName: "WPI Class II Collection",
-    description: "Advanced collection design, lift station operations, system rehabilitation, and hydraulics. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class II Wastewater Collection Practice Pass", "Accès aux exercices WPI de classe II en collecte des eaux usées"),
+    shortName: tr("WPI Class II Collection", "Collecte WPI de classe II"),
+    description: tr("Advanced collection design, lift station operations, system rehabilitation, and hydraulics. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Conception avancée des réseaux de collecte, exploitation des postes de relèvement, réhabilitation des réseaux et hydraulique. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class2-water-coll"),
     examTypes: ["wpi-class2-water-coll"],
     badge: "WPI",
@@ -629,13 +630,13 @@ const INDIVIDUAL: Product[] = [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-water-coll",
-    name: "WPI Class III Wastewater Collection Practice Pass",
-    shortName: "WPI Class III Collection",
-    description: "Complex system operations, SCADA, advanced pump station engineering, and hydraulic modelling. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    name: tr("WPI Class III Wastewater Collection Practice Pass", "Accès aux exercices WPI de classe III en collecte des eaux usées"),
+    shortName: tr("WPI Class III Collection", "Collecte WPI de classe III"),
+    description: tr("Complex system operations, SCADA, advanced pump station engineering, and hydraulic modelling. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Exploitation de réseaux complexes, SCADA, ingénierie avancée des stations de pompage et modélisation hydraulique. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     priceCAD: sharedPrice("wpi-class3-water-coll"),
     examTypes: ["wpi-class3-water-coll"],
     badge: "WPI",
@@ -644,12 +645,12 @@ const INDIVIDUAL: Product[] = [
     bg: "#F5F3FF",
     border: "#DDD6FE",
     available: true,
-    features: ["1,000+ practice questions", "Timed mock exam", "AI Tutor", "Score history", "BC / AB / SK / MB", "flashcards"],
+    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-water-coll",
-    name: "WPI Class IV Wastewater Collection Practice Pass",
-    shortName: "WPI Class IV Collection",
+    name: tr("WPI Class IV Wastewater Collection Practice Pass", "Accès aux exercices WPI de classe IV en collecte des eaux usées"),
+    shortName: tr("WPI Class IV Collection", "Collecte WPI de classe IV"),
     description: "1,000+ original practice questions across five reviewed Collection areas. Designed around the published WPI Class IV Collection outline. Check your current exam edition and local requirements with your certifying authority.",
     priceCAD: sharedPrice("wpi-class4-water-coll"),
     examTypes: ["wpi-class4-water-coll"],
@@ -659,27 +660,27 @@ const INDIVIDUAL: Product[] = [
     bg: "#FEF2F2",
     border: "#FECACA",
     available: true,
-    features: ["1,000+ practice questions", "100-question timed mock", "AI Tutor", "Score history", "Flashcards", "Edition-aware study guidance"],
+    features: ["1,000+ practice questions", "100-question timed mock", tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards", tr("Edition-aware study guidance", "Conseils d’étude adaptés à l’édition")],
   },
   {
     key: "us-class1-water",
-    name: "US Class I Water Treatment Practice Pass",
-    shortName: "US Class I Water",
+    name: tr("US Class I Water Treatment Practice Pass", "Accès aux exercices de classe I en traitement de l’eau aux États-Unis"),
+    shortName: tr("US Class I Water", "Eau de classe I aux États-Unis"),
     description: "200 original practice questions across five reviewed treatment areas, written in US customary units against the WPI Class 1 Water Treatment Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
     priceCAD: sharedPrice("us-class1-water"),
     examTypes: ["us-class1-water"],
-    badge: "United States",
+    badge: tr("United States", "États-Unis"),
     badgeColor: "#0E7490",
     color: "#0E7490",
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["200 treatment practice questions", "100-question timed mock", "US customary formula sheet", "AI Tutor", "Score history", "Flashcards"],
+    features: ["200 treatment practice questions", "100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
   {
     key: "us-texas-class-d-water",
-    name: "Texas Class D Water Practice Pass",
-    shortName: "Texas Class D Water",
+    name: tr("Texas Class D Water Practice Pass", "Accès aux exercices de classe D sur l’eau au Texas"),
+    shortName: tr("Texas Class D Water", "Eau de classe D au Texas"),
     description: "120 original practice questions based on the public TCEQ Class D topic scope, with worked calculation steps and state-specific study context. Confirm your current requirements with TCEQ.",
     priceCAD: sharedPrice("us-texas-class-d-water"),
     examTypes: ["us-texas-class-d-water"],
@@ -689,22 +690,22 @@ const INDIVIDUAL: Product[] = [
     bg: "#F5F3FF",
     border: "#DDD6FE",
     available: true,
-    features: ["120 Texas Class D practice questions", "Governed timed mock", "Texas-focused formula sheet", "AI Tutor", "Score history", "Flashcards"],
+    features: ["120 Texas Class D practice questions", tr("Governed timed mock", "Examen blanc chronométré et encadré"), tr("Texas-focused formula sheet", "Feuille de formules adaptée au Texas"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
   {
     key: "us-class1-water-dist",
-    name: "US Class I Water Distribution Practice Pass",
-    shortName: "US Class I Distribution",
+    name: tr("US Class I Water Distribution Practice Pass", "Accès aux exercices de classe I en distribution d’eau aux États-Unis"),
+    shortName: tr("US Class I Distribution", "Distribution de classe I aux États-Unis"),
     description: "198 original practice questions across four reviewed distribution areas, written in US customary units against the WPI Class 1 Water Distribution Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
     priceCAD: sharedPrice("us-class1-water-dist"),
     examTypes: ["us-class1-water-dist"],
-    badge: "United States",
+    badge: tr("United States", "États-Unis"),
     badgeColor: "#1D4ED8",
     color: "#1D4ED8",
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["198 distribution practice questions", "100-question timed mock", "US customary formula sheet", "AI Tutor", "Score history", "Flashcards"],
+    features: ["198 distribution practice questions", "100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
 ];
 
@@ -725,6 +726,7 @@ function CheckoutButton({
   province?: "ontario" | "western" | "nova-scotia" | "unknown";
   jurisdiction?: "ON" | "BC" | "AB" | "SK" | "MB" | "NS";
 }) {
+  const tr = useT();
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
   const createSession = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: (data) => {
@@ -734,7 +736,7 @@ function CheckoutButton({
     },
     onError: (err) => {
       console.error("[Checkout] Error:", err);
-      alert("Something went wrong. Please try again.");
+      alert(tr("Something went wrong. Please try again.", "Une erreur s’est produite. Veuillez réessayer."));
     },
   });
 
@@ -752,6 +754,7 @@ function CheckoutButton({
     });
     createSession.mutate({
       productKey,
+      locale: currentSiteLanguage(),
       currency: "cad",
       province: jurisdiction,
       visitorId: getAnonymousAnalyticsId(),
@@ -787,7 +790,7 @@ function CheckoutButton({
         ...style,
       }}
     >
-      {createSession.isPending ? "Opening secure checkout…" : disabled ? "Coming Soon" : label}
+      {createSession.isPending ? tr("Opening secure checkout…", "Ouverture de la page de paiement sécurisé…") : disabled ? tr("Coming Soon", "Bientôt disponible") : label}
     </button>
   );
 }
@@ -806,6 +809,7 @@ function SubscriptionCheckoutButton({
   priceLabel: string;
   currency?: "cad" | "usd";
 }) {
+  const tr = useT();
   const [showModal, setShowModal] = useState(false);
   const createSubscription = trpc.stripe.createSubscriptionCheckout.useMutation({
     onSuccess: (data) => {
@@ -815,7 +819,7 @@ function SubscriptionCheckoutButton({
     },
     onError: (err) => {
       console.error("[Subscription Checkout] Error:", err);
-      alert("Something went wrong. Please try again.");
+      alert(tr("Something went wrong. Please try again.", "Une erreur s’est produite. Veuillez réessayer."));
     },
   });
 
@@ -880,64 +884,64 @@ function SubscriptionCheckoutButton({
 }
 
 // ─── Province config for the selector ───────────────────────────────────────
-const PROVINCES = [
+const PROVINCES = (tr: ReturnType<typeof useT>) => [
   { code: "ON", name: "Ontario", flag: "🍁", certBody: "MOECP / OWWCO", framework: "ontario" },
-  { code: "BC", name: "British Columbia", flag: "🏔️", certBody: "EOCP", framework: "wpi" },
+  { code: "BC", name: tr("British Columbia", "Colombie-Britannique"), flag: "🏔️", certBody: "EOCP", framework: "wpi" },
   { code: "AB", name: "Alberta", flag: "🛢️", certBody: "AWWOA", framework: "wpi" },
   { code: "SK", name: "Saskatchewan", flag: "🌾", certBody: "SAHO", framework: "wpi" },
   { code: "MB", name: "Manitoba", flag: "🦬", certBody: "MWWA", framework: "wpi" },
-  { code: "NS", name: "Nova Scotia", flag: "🌊", certBody: "NSECC", framework: "wpi" },
+  { code: "NS", name: tr("Nova Scotia", "Nouvelle-Écosse"), flag: "🌊", certBody: "NSECC", framework: "wpi" },
 ] as const;
 
-type ProvinceCode = typeof PROVINCES[number]["code"];
+type ProvinceCode = ReturnType<typeof PROVINCES>[number]["code"];
 
 // Province-specific label overrides for WPI provinces
-const WPI_WATER_LABELS: Record<string, { shortName: string; description: string; badge?: string }> = {
+const WPI_WATER_LABELS = (tr: ReturnType<typeof useT>) : Record<string, { shortName: string; description: string; badge?: string }> => ({
   "oit": {
     shortName: "OIT",
-    description: "Operator-in-Training — foundation water/wastewater treatment, safety, and provincial regulations.",
+    description: tr("Operator-in-Training — foundation water/wastewater treatment, safety, and provincial regulations.", "Opérateur en formation — bases du traitement de l’eau/des eaux usées, sécurité et réglementation provinciale."),
   },
   "class1-water": {
-    shortName: "Level I / Class I",
-    description: "Treatment process, equipment O&M, lab analysis, and source water. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).",
+    shortName: tr("Level I / Class I", "Niveau I / Classe I"),
+    description: tr("Treatment process, equipment O&M, lab analysis, and source water. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB).", "Procédé de traitement, exploitation et entretien des équipements, analyses de laboratoire et eau de source d’approvisionnement. EOCP (BC), AWWOA (AB), SAHO (SK), MWWA (MB)."),
     badge: "WPI",
   },
   "class2-water": {
-    shortName: "Level II / Class II",
-    description: "WPI Class II Water Treatment — advanced treatment processes, membrane filtration, and process troubleshooting.",
+    shortName: tr("Level II / Class II", "Niveau II / Classe II"),
+    description: tr("WPI Class II Water Treatment — advanced treatment processes, membrane filtration, and process troubleshooting.", "Traitement de l’eau WPI de classe II — procédés de traitement avancés, filtration membranaire et dépannage des procédés."),
     badge: "WPI",
   },
   "class3-water": {
-    shortName: "Level III / Class III",
-    description: "WPI Class III Water Treatment — senior operator level: LSI, CT values, membranes, lime softening, and advanced process control.",
+    shortName: tr("Level III / Class III", "Niveau III / Classe III"),
+    description: tr("WPI Class III Water Treatment — senior operator level: LSI, CT values, membranes, lime softening, and advanced process control.", "Traitement de l’eau WPI de classe III — niveau opérateur principal : LSI, valeurs CT, membranes, adoucissement à la chaux et contrôle avancé des procédés."),
     badge: "WPI",
   },
   "class4-water": {
-    shortName: "Level IV / Class IV",
-    description: "WPI Class IV Water Treatment — chief operator level: full system management, regulatory leadership, and strategic operations.",
+    shortName: tr("Level IV / Class IV", "Niveau IV / Classe IV"),
+    description: tr("WPI Class IV Water Treatment — chief operator level: full system management, regulatory leadership, and strategic operations.", "Traitement de l’eau WPI de classe IV — niveau opérateur en chef : gestion complète du réseau, leadership en matière de réglementation et exploitation stratégique."),
     badge: "WPI",
   },
   "class1-ww": {
-    shortName: "Level I / Class I WW",
-    description: "WPI Class I Wastewater Treatment — collection systems, basic treatment, and provincial regulations.",
+    shortName: tr("Level I / Class I WW", "Niveau I / Classe I EU"),
+    description: tr("WPI Class I Wastewater Treatment — collection systems, basic treatment, and provincial regulations.", "Traitement des eaux usées WPI de classe I — réseaux de collecte, traitement de base et réglementation provinciale."),
     badge: "WPI",
   },
   "class2-ww": {
-    shortName: "Level II / Class II WW",
-    description: "WPI Class II Wastewater Treatment — activated sludge, nutrient removal, and advanced secondary treatment.",
+    shortName: tr("Level II / Class II WW", "Niveau II / Classe II EU"),
+    description: tr("WPI Class II Wastewater Treatment — activated sludge, nutrient removal, and advanced secondary treatment.", "Traitement des eaux usées WPI de classe II — boues activées, élimination des nutriments et traitement secondaire avancé."),
     badge: "WPI",
   },
   "class3-ww": {
-    shortName: "Level III / Class III WW",
-    description: "WPI Class III Wastewater Treatment — advanced biological treatment, BNR, and biosolids management.",
+    shortName: tr("Level III / Class III WW", "Niveau III / Classe III EU"),
+    description: tr("WPI Class III Wastewater Treatment — advanced biological treatment, BNR, and biosolids management.", "Traitement des eaux usées WPI de classe III — traitement biologique avancé, élimination biologique des nutriments (BNR) et gestion des biosolides."),
     badge: "WPI",
   },
   "class4-ww": {
-    shortName: "Level IV / Class IV WW",
-    description: "WPI Class IV Wastewater Treatment — plant superintendent level: BNR, MBR, biosolids, regulatory compliance.",
+    shortName: tr("Level IV / Class IV WW", "Niveau IV / Classe IV EU"),
+    description: tr("WPI Class IV Wastewater Treatment — plant superintendent level: BNR, MBR, biosolids, regulatory compliance.", "Traitement des eaux usées WPI de classe IV — niveau de surintendant d’usine : BNR, MBR, biosolides, conformité réglementaire."),
     badge: "WPI",
   },
-};
+});
 
 // ─── Responsive styles injected once ────────────────────────────────────────
 const PRICING_STYLES = `
@@ -1083,6 +1087,7 @@ const PRICING_STYLES = `
 // ─── Main Pricing Page ────────────────────────────────────────────────────────
 /** Seat calculator for Teams All-Access — shows graduated pricing */
 function TeamSeatCalculator() {
+  const tr = useT();
   const [seats, setSeats] = useState(10);
 
   // Delegated to the shared catalogue so this page, the Teams page and the
@@ -1096,36 +1101,36 @@ function TeamSeatCalculator() {
   return (
     <section style={{ maxWidth: 860, margin: "0 auto 52px", padding: 28, borderRadius: 18, background: "linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%)", color: "#fff" }}>
       <div style={{ textAlign: "center" }}>
-        <h2 style={{ fontSize: 25, margin: "0 0 6px", fontWeight: 900 }}>Choose Your Team Plan</h2>
+        <h2 style={{ fontSize: 25, margin: "0 0 6px", fontWeight: 900 }}>{tr("Choose Your Team Plan", "Choisissez votre forfait d’équipe")}</h2>
         <p style={{ maxWidth: 560, margin: "0 auto 20px", color: "#CBD5E1", fontSize: 14, lineHeight: 1.6 }}>
-          Choose targeted access for an upcoming exam or year-round access to the complete training library.
+          {tr("Choose targeted access for an upcoming exam or year-round access to the complete training library.", "Choisissez un accès ciblé pour un examen à venir ou un accès à toute la bibliothèque de formation à l’année.")}
         </p>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, margin: "0 auto 26px", maxWidth: 700 }}>
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(20,184,166,0.12)", border: "1px solid rgba(45,212,191,0.35)" }}>
           <div style={{ color: "#5EEAD4", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>Teams Flex</div>
-          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>One operator · one course</div>
-          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>Choose a 3- or 6-month term for each named operator. One-time payment, no five-seat minimum, from CA$39.</p>
-          <div style={{ color: "#99F6E4", fontSize: 12, fontWeight: 750, marginTop: 10 }}>Best for a specific exam or mixed certification cohort.</div>
+          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one course", "Un opérateur · un cours")}</div>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr("Choose a 3- or 6-month term for each named operator. One-time payment, no five-seat minimum, from CA$39.", "Choisissez une durée de 3 ou 6 mois pour chaque opérateur désigné. Paiement unique, sans minimum de cinq places, à partir de CA$39.")}</p>
+          <div style={{ color: "#99F6E4", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("Best for a specific exam or mixed certification cohort.", "Idéal pour un examen précis ou un groupe visant différentes certifications.")}</div>
         </div>
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(59,130,246,0.14)", border: "1px solid rgba(96,165,250,0.4)" }}>
           <div style={{ color: "#93C5FD", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>Teams Annual</div>
-          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>One operator · one stream or all streams</div>
-          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>Twelve months of stream-wide access from CA$449, or All Streams for CA$549 per operator per year. Five-seat minimum.</p>
-          <div style={{ color: "#BFDBFE", fontSize: 12, fontWeight: 750, marginTop: 10 }}>Best for ongoing workforce development.</div>
+          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one stream or all streams", "Un opérateur · une filière ou toutes les filières")}</div>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr("Twelve months of stream-wide access from CA$449, or All Streams for CA$549 per operator per year. Five-seat minimum.", "Douze mois d’accès à toute une filière à partir de CA$449, ou à toutes les filières pour CA$549 par opérateur par année. Minimum de cinq places.")}</p>
+          <div style={{ color: "#BFDBFE", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("Best for ongoing workforce development.", "Idéal pour le perfectionnement continu du personnel.")}</div>
         </div>
       </div>
 
       <div style={{ textAlign: "center", borderTop: "1px solid rgba(148,163,184,0.25)", paddingTop: 22, marginBottom: 18 }}>
-        <h3 style={{ fontSize: 20, margin: "0 0 5px", fontWeight: 850 }}>Estimate a Teams Annual All Streams plan</h3>
-        <p style={{ margin: 0, color: "#94A3B8", fontSize: 13 }}>Graduated discounts apply only to seats inside each volume band.</p>
+        <h3 style={{ fontSize: 20, margin: "0 0 5px", fontWeight: 850 }}>{tr("Estimate a Teams Annual All Streams plan", "Estimez le coût d’un forfait Teams Annual toutes filières")}</h3>
+        <p style={{ margin: 0, color: "#94A3B8", fontSize: 13 }}>{tr("Graduated discounts apply only to seats inside each volume band.", "Les rabais progressifs s’appliquent uniquement aux places comprises dans chaque tranche de volume.")}</p>
       </div>
 
       {/* Seat slider */}
       <div style={{ maxWidth: 480, margin: "0 auto 24px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-          <label style={{ fontSize: 13, color: "#94A3B8", fontWeight: 700 }}>Operators</label>
+          <label style={{ fontSize: 13, color: "#94A3B8", fontWeight: 700 }}>{tr("Operators", "Opérateurs")}</label>
           <span style={{ fontSize: 28, fontWeight: 900, color: "#fff" }}>{seats}</span>
         </div>
         <input
@@ -1145,20 +1150,20 @@ function TeamSeatCalculator() {
       {/* Pricing result */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, maxWidth: 520, margin: "0 auto 20px" }}>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
-          <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>Average Per Operator</div>
+          <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(perSeatAvg)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>/year</div>
+          <div style={{ fontSize: 11, color: "#64748B" }}>{tr("/year", "/an")}</div>
         </div>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>Total</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(totalCents)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>/year</div>
+          <div style={{ fontSize: 11, color: "#64748B" }}>{tr("/year", "/an")}</div>
         </div>
         {savings > 0 && (
           <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(34,197,94,0.12)", textAlign: "center" }}>
-            <div style={{ fontSize: 11, color: "#4ADE80", fontWeight: 700, marginBottom: 4 }}>You Save</div>
+            <div style={{ fontSize: 11, color: "#4ADE80", fontWeight: 700, marginBottom: 4 }}>{tr("You Save", "Vous économisez")}</div>
             <div style={{ fontSize: 22, fontWeight: 900, color: "#4ADE80" }}>{fmt(savings)}</div>
-            <div style={{ fontSize: 11, color: "#64748B" }}>vs. list price</div>
+            <div style={{ fontSize: 11, color: "#64748B" }}>{tr("vs. list price", "par rapport au prix courant")}</div>
           </div>
         )}
       </div>
@@ -1171,7 +1176,7 @@ function TeamSeatCalculator() {
 
       {/* Volume bands */}
       <div style={{ display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
-        {["Seats 1–9: list price", "Seats 10–24: 10% off those seats", "Seats 25–49: 15% off those seats", "Seats 50+: 20% off those seats"].map((text) => (
+        {[tr("Seats 1–9: list price", "Places 1–9 : prix courant"), tr("Seats 10–24: 10% off those seats", "Places 10–24 : 10% de rabais sur ces places"), tr("Seats 25–49: 15% off those seats", "Places 25–49 : 15% de rabais sur ces places"), tr("Seats 50+: 20% off those seats", "Places 50+ : 20% de rabais sur ces places")].map((text) => (
           <span key={text} style={{ padding: "6px 10px", borderRadius: 20, background: "rgba(255,255,255,0.08)", color: "#E2E8F0", fontSize: 11, fontWeight: 700 }}>{text}</span>
         ))}
       </div>
@@ -1179,15 +1184,16 @@ function TeamSeatCalculator() {
       {/* Course Passes note + CTA */}
       <div style={{ textAlign: "center" }}>
         <p style={{ margin: "0 0 16px", color: "#94A3B8", fontSize: 13 }}>
-          Need targeted exam prep instead? <strong style={{ color: "#E2E8F0" }}>Teams Flex Course Passes</strong> start at CA$39/operator for 3 months.
+          {tr("Need targeted exam prep instead?", "Vous cherchez plutôt une préparation ciblée à un examen?")} <strong style={{ color: "#E2E8F0" }}>{tr("Teams Flex Course Passes", "Les accès aux cours Teams Flex")}</strong> {tr("start at CA$39/operator for 3 months.", "sont offerts à partir de CA$39/opérateur pour 3 mois.")}
         </p>
-        <Link href="/teams" style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>Build a Team Plan →</Link>
+        <Link href="/teams" style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>{tr("Build a Team Plan →", "Créez un forfait d’équipe →")}</Link>
       </div>
     </section>
   );
 }
 
 export default function Pricing() {
+  const tr = useT();
   const { region: geoRegion, isUS } = useGeoRegion();
   // The validated URL is authoritative, including reload and browser Back.
   const searchString = useSearch();
@@ -1202,7 +1208,7 @@ export default function Pricing() {
   const isUSPreparation = usStudyContext.isUS && isWpi;
   const invalidUSState = isUSPreparation && new URLSearchParams(searchString).has("state") && !usStudyContext.state;
   // BC is a legacy WPI routing default, not a US learner's certifying authority.
-  const provinceInfo = PROVINCES.find(p => p.code === selectedProvince)!;
+  const provinceInfo = PROVINCES(tr).find(p => p.code === selectedProvince)!;
   const funnelAnalytics = trpc.funnelAnalytics.track.useMutation();
   const basePricingAttribution = getMarketingAttribution("/pricing");
   const pricingAttribution = {
@@ -1210,12 +1216,12 @@ export default function Pricing() {
     province: isUS ? ("unknown" as const) : basePricingAttribution.province,
   };
   usePageMeta({
-    title: "Pricing — Echelon Institute",
+    title: tr("Pricing — Echelon Institute", "Tarifs — Echelon Institute"),
     description: isUSPreparation
-      ? "US shared WPI preparation. Confirm your local exam and requirements before purchase. Individual Exam Pass prices and checkout are in CAD."
+      ? tr("US shared WPI preparation. Confirm your local exam and requirements before purchase. Individual Exam Pass prices and checkout are in CAD.", "Préparation commune aux examens WPI aux États-Unis. Vérifiez l’examen et les exigences de votre région avant l’achat. Les tarifs des accès individuels aux examens et le paiement sont en CAD.")
       : isUS
-      ? "Affordable Practice Passes for US water and wastewater operators. WPI Class I–IV, all 4 streams. Start free."
-      : "Affordable Practice Passes for every Canadian water and wastewater operator certification level. OIT, Class 1–4 Water, Class 1–4 Wastewater, and WQA.",
+      ? tr("Affordable Practice Passes for US water and wastewater operators. WPI Class I–IV, all 4 streams. Start free.", "Accès abordables à la pratique pour les opérateurs en eau potable et en eaux usées aux États-Unis. WPI de classe I–IV, les 4 filières. Commencez gratuitement.")
+      : tr("Affordable Practice Passes for every Canadian water and wastewater operator certification level. OIT, Class 1–4 Water, Class 1–4 Wastewater, and WQA.", "Accès abordables à la pratique pour tous les niveaux de certification des opérateurs en eau potable et en eaux usées au Canada. OIT, eau potable de classe 1–4, eaux usées de classe 1–4 et WQA."),
   });
 
   const derivedSubProvince: SubscriptionProvince = isWpi ? "western" : "ontario";
@@ -1245,7 +1251,7 @@ export default function Pricing() {
   const [selectedAnnualTier, setSelectedAnnualTier] = useState<SubscriptionTier | "">("");
   const [showCourseLaunchNotify, setShowCourseLaunchNotify] = useState(false);
 
-  // Active subscriptions — used to show "Your Current Plan" badge
+  // Active subscriptions — used to show tr("Your Current Plan", "Votre forfait actuel") badge
   // Works for both OAuth users (isAuthenticated) and verified email-session users (OTP login)
   const { user, isAuthenticated } = useAuth();
   const { data: mySubsData } = trpc.stripe.getMySubscriptions.useQuery(
@@ -1281,7 +1287,7 @@ export default function Pricing() {
     if (isWpi) return key.startsWith("wpi-");
     return !key.startsWith("wpi-") && !key.startsWith("us-");
   };
-  const relevantIndividualProducts = INDIVIDUAL.filter(product =>
+  const relevantIndividualProducts = INDIVIDUAL(tr).filter(product =>
     liveProductKeys.has(product.key) && offeredInContext(product.key)
   );
   const liveQuestionTotal = relevantIndividualProducts.reduce(
@@ -1289,16 +1295,16 @@ export default function Pricing() {
     0,
   );
   const liveCourseLabel = commercialAvailability.isLoading
-    ? "Checking live course availability…"
+    ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…")
     : liveQuestionTotal > 0
-      ? `${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`
-      : "No course is currently open for purchase.";
+      ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées dans ${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
+      : tr("No course is currently open for purchase.", "Aucun cours n’est actuellement offert à l’achat.");
 
   const { selectedProductKey: selectedIndividualKey } = availablePricingSelection(
     searchString, commercialAvailability.data ? liveProductKeys : undefined,
   );
   const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedIndividualKey);
-  const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI : SUB_TIERS_ONTARIO;
+  const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
 
   return (
@@ -1310,12 +1316,12 @@ export default function Pricing() {
 
       {/* ── Hero ── */}
       <div className="pricing-hero">
-        <div className="pricing-hero-badge">{isUSPreparation ? "US operator certification preparation" : isUS ? "US Water & Wastewater Operator Certification" : "Canadian Water & Wastewater Operator Certification"}</div>
-        <h1>{isUSPreparation ? <>Choose Your US Exam<br />Preparation.</> : <>Invest in Your Certification.<br />Earn It Back in Your First Paycheck.</>}</h1>
+        <div className="pricing-hero-badge">{isUSPreparation ? tr("US operator certification preparation", "Préparation à la certification des opérateurs aux États-Unis") : isUS ? tr("US Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées aux États-Unis") : tr("Canadian Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées au Canada")}</div>
+        <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("Earn It Back in Your First Paycheck.", "Récupérez votre investissement dès votre première paie.")}</>}</h1>
         {isUSPreparation ? (
-          <p>Choose dedicated Texas Class D Water preparation, a US Class I WPI-aligned course, or shared WPI preparation where it matches your exam. Every Individual Exam Pass includes 12 months of access from successful payment, unlimited practice, the AI Tutor, and step-by-step solutions. Prices and checkout are in CAD.</p>
+          <p>{tr("Choose dedicated Texas Class D Water preparation, a US Class I WPI-aligned course, or shared WPI preparation where it matches your exam. Every Individual Exam Pass includes 12 months of access from successful payment, unlimited practice, the AI Tutor, and step-by-step solutions. Prices and checkout are in CAD.", "Choisissez une préparation spécifique à l’examen Texas Class D Water, un cours américain de classe I conforme aux critères de WPI ou une préparation commune de WPI si elle correspond à votre examen. Chaque accès individuel à un examen comprend 12 mois d’accès à compter de la confirmation du paiement, des exercices illimités, le Tuteur IA et des solutions étape par étape. Les prix et le paiement sont en CAD.")}</p>
         ) : (
-          <p>Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.<br />{isUS ? "Operators who pass Class III–IV earn $80K–$120K+." : "Operators who pass Class 3–4 earn $85K–$130K+."} Your preparation costs less than one day's pay.</p>
+          <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}<br />{isUS ? tr("Operators who pass Class III–IV earn $80K–$120K+.", "Les opérateurs qui réussissent les examens de classe III–IV gagnent $80K–$120K+.") : tr("Operators who pass Class 3–4 earn $85K–$130K+.", "Les opérateurs qui réussissent les examens de classe 3–4 gagnent $85K–$130K+.")} Your preparation costs less than one day's pay.</p>
         )}
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
@@ -1323,25 +1329,25 @@ export default function Pricing() {
           borderRadius: 10, padding: "10px 18px", marginTop: 12, marginBottom: 4,
         }}>
           <span style={{ fontSize: 16 }}><Gift size={28} color="#1757B8" aria-hidden="true" /></span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? "Try 15 free practice questions before you choose a course." : "Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions."}</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? tr("Try 15 free practice questions before you choose a course.", "Essayez 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
         </div>
 
         {isUSPreparation ? (
           <div className="province-selector" style={{ marginTop: 24 }}>
-            <div className="province-selector-label">US exam preparation</div>
+            <div className="province-selector-label">{tr("US exam preparation", "Préparation aux examens américains")}</div>
             <div className="province-wpi-note" style={{ maxWidth: 640, lineHeight: 1.6, textAlign: "left" }}>
-              <strong>{usStudyContext.state ? `Study context: ${usStudyContext.state.name}` : "US study context: no valid state selected"}</strong>
-              {invalidUSState && <div role="alert">State not recognized. No state exam match is confirmed.</div>}
-              <div>Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. State context does not confirm exam fit.</div>
-              <div style={{ marginTop: 8 }}><strong>All prices and checkout charges are in Canadian dollars (CAD).</strong></div>
+              <strong>{usStudyContext.state ? `Study context: ${usStudyContext.state.name}` : tr("US study context: no valid state selected", "Contexte d’étude aux États-Unis : aucun État valide sélectionné")}</strong>
+              {invalidUSState && <div role="alert">{tr("State not recognized. No state exam match is confirmed.", "État non reconnu. Aucune correspondance avec un examen de cet État n’est confirmée.")}</div>}
+              <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. State context does not confirm exam fit.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ. Les cours américains de classe I et les cours communs de WPI vous préparent au contenu des examens normalisés, et non aux règles locales d’un État en particulier. Avant l’achat, confirmez votre examen local, votre filière, votre classe, l’édition de l’examen et votre admissibilité auprès de votre organisme de certification. L’indication de votre État ne confirme pas que la préparation convient à votre examen.")}</div>
+              <div style={{ marginTop: 8 }}><strong>{tr("All prices and checkout charges are in Canadian dollars (CAD).", "Tous les prix et les frais facturés au moment du paiement sont en dollars canadiens (CAD).")}</strong></div>
             </div>
           </div>
         ) : (
         /* Canadian province selector */
         <div className="province-selector">
-          <div className="province-selector-label">Select Your Province</div>
+          <div className="province-selector-label">{tr("Select Your Province", "Sélectionnez votre province")}</div>
           <div className="province-pills">
-            {PROVINCES.map(p => (
+            {PROVINCES(tr).map(p => (
               <button
                 key={p.code}
                 onClick={() => handleProvinceSelect(p.code)}
@@ -1368,14 +1374,14 @@ export default function Pricing() {
           </div>
           {isWpi && (
             <div className="province-wpi-note">
-              {selectedProvince === "NS" ? <>{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>Official exam guidance</a></> : <><strong>{provinceInfo.certBody}</strong> — WPI standardized exams apply. All question banks are aligned with WPI Need-to-Know Criteria.</>}
+              {selectedProvince === "NS" ? <>{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{tr("Official exam guidance", "Directives officielles sur les examens")}</a></> : <><strong>{provinceInfo.certBody}</strong> {tr("— WPI standardized exams apply. All question banks are aligned with WPI Need-to-Know Criteria.", "— Les examens normalisés de WPI s’appliquent. Toutes les banques de questions sont conformes aux critères de connaissances essentielles de WPI.")}</>}
             </div>
           )}
         </div>
         )}
         <div style={{ marginTop: 16, fontSize: 13 }}>
-          {isUSPreparation ? <Link href="/pricing?province=ON" style={{ color: "#BAE6FD" }}>Looking for Canadian preparation?</Link> : <Link href="/pricing?country=US&state=TX&product=us-texas-class-d-water" style={{ color: "#BAE6FD" }}>US preparation, including Texas Class D Water →</Link>}
-          {isUSPreparation && <p>Texas is currently an individual Exam Pass only; it cannot be assigned through Teams. <Link href="/us/states" style={{ color: "#BAE6FD" }}>Check your state’s exam route</Link>.</p>}
+          {isUSPreparation ? <Link href="/pricing?province=ON" style={{ color: "#BAE6FD" }}>{tr("Looking for Canadian preparation?", "Vous cherchez une préparation aux examens canadiens?")}</Link> : <Link href="/pricing?country=US&state=TX&product=us-texas-class-d-water" style={{ color: "#BAE6FD" }}>{tr("US preparation, including Texas Class D Water →", "Préparation aux examens américains, y compris Texas Class D Water →")}</Link>}
+          {isUSPreparation && <p>Texas is currently an individual Exam Pass only; it cannot be assigned through Teams. <Link href="/us/states" style={{ color: "#BAE6FD" }}>{tr("Check your state’s exam route", "Vérifiez le parcours d’examen de votre État")}</Link>.</p>}
         </div>
       </div>
 
@@ -1385,8 +1391,8 @@ export default function Pricing() {
         {/* ── Buyer-led pricing decision ── */}
         <section style={{ maxWidth: 860, margin: "0 auto 40px" }} aria-labelledby="pricing-path-heading">
           <div style={{ textAlign: "center", marginBottom: 18 }}>
-            <p style={{ margin: 0, fontSize: 12, color: "#64748B", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>Step 1</p>
-            <h2 id="pricing-path-heading" style={{ margin: "6px 0 0", color: "#0F172A", fontSize: 26, fontWeight: 900 }}>Who is buying access?</h2>
+            <p style={{ margin: 0, fontSize: 12, color: "#64748B", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
+            <h2 id="pricing-path-heading" style={{ margin: "6px 0 0", color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
             <button
@@ -1398,9 +1404,9 @@ export default function Pricing() {
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "individual" ? "linear-gradient(135deg, #EFF6FF, #ECFEFF)" : "#fff", border: buyerType === "individual" ? "2px solid #2563EB" : "1.5px solid #E2E8F0", boxShadow: buyerType === "individual" ? "0 10px 24px rgba(37,99,235,0.12)" : "none" }}
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><User size={28} color="#1757B8" aria-hidden="true" /></div>
-              <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>For myself</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>Choose one certification course with 12 months of individual access.</p>
-              <div style={{ marginTop: 12, color: "#2563EB", fontSize: 13, fontWeight: 800 }}>Choose an Exam Pass →</div>
+              <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For myself", "Pour moi")}</div>
+              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose one certification course with 12 months of individual access.", "Choisissez un cours de certification avec 12 mois d’accès individuel.")}</p>
+              <div style={{ marginTop: 12, color: "#2563EB", fontSize: 13, fontWeight: 800 }}>{tr("Choose an Exam Pass →", "Choisissez un accès à un examen →")}</div>
             </button>
             <button
               type="button"
@@ -1411,15 +1417,15 @@ export default function Pricing() {
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "team" ? "linear-gradient(135deg, #F0FDFA, #ECFEFF)" : "#fff", border: buyerType === "team" ? "2px solid #0D9488" : "1.5px solid #E2E8F0", boxShadow: buyerType === "team" ? "0 10px 24px rgba(13,148,136,0.12)" : "none" }}
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
-              <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>For my team</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>Build an annual stream plan or combine 3- and 6-month course-specific licences in one order.</p>
-              <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>Build a team plan →</div>
+              <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For my team", "Pour mon équipe")}</div>
+              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Build an annual stream plan or combine 3- and 6-month course-specific licences in one order.", "Créez un forfait annuel par filière ou combinez des licences de 3 et 6 mois propres à chaque cours dans une seule commande.")}</p>
+              <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
             </button>
           </div>
 
           {buyerType === "individual" && activeSubs.length > 0 && (
             <div style={{ marginTop: 20, padding: "16px 18px", background: "#F0FDF4", border: "1px solid #86EFAC", borderRadius: 12, color: "#166534", fontSize: 13 }}>
-              Your existing subscription remains active and grandfathered. <Link href="/account"><strong>Manage it in your account →</strong></Link>
+              {tr("Your existing subscription remains active and grandfathered.", "Votre abonnement actuel reste actif et conserve ses conditions d’origine.")} <Link href="/account"><strong>{tr("Manage it in your account →", "Gérez-le dans votre compte →")}</strong></Link>
             </div>
           )}
         </section>
@@ -1431,24 +1437,24 @@ export default function Pricing() {
         {/* ── Fix 13: Annual vs One-Time Comparison Table ── */}
         <div style={{ display: buyerType === "individual" && individualModel === "allAccess" ? "block" : "none", maxWidth: 760, margin: "0 auto 48px", padding: "0 4px" }}>
           <p style={{ textAlign: "center", fontSize: 15, color: "#475569", marginBottom: 20, lineHeight: 1.6 }}>
-            Choose annual all-access for multiple courses, or buy one course with a one-time payment.
+            {tr("Choose annual all-access for multiple courses, or buy one course with a one-time payment.", "Choisissez un accès intégral annuel à plusieurs cours ou achetez un seul cours en un paiement unique.")}
           </p>
           <div style={{ overflowX: "auto", borderRadius: 12, border: "1px solid #E2E8F0", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, background: "#fff" }}>
               <thead>
                 <tr style={{ background: "#F8FAFC" }}>
                   <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#0F172A", borderBottom: "1px solid #E2E8F0", width: "28%" }}></th>
-                  <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#7C3AED", borderBottom: "1px solid #E2E8F0" }}>Annual All-Access</th>
-                  <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#0047AB", borderBottom: "1px solid #E2E8F0" }}>One-Time Course Pass</th>
+                  <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#7C3AED", borderBottom: "1px solid #E2E8F0" }}>{tr("Annual All-Access", "Accès intégral annuel")}</th>
+                  <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#0047AB", borderBottom: "1px solid #E2E8F0" }}>{tr("One-Time Course Pass", "Accès à un cours avec paiement unique")}</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ["Best for", "Operators studying several streams or levels", "One specific exam"],
-                  ["Access", "Legacy plan terms", "One course for 12 months"],
-                  ["Billing", "Renews annually until cancelled", "Single payment"],
-                  ["Cancellation", "Stop renewal anytime; access continues through paid term", "Not applicable"],
-                  ["Features", "Practice, mocks, flashcards, formulas, AI Tutor", "Same features for that course"],
+                  [tr("Best for", "Idéal pour"), tr("Operators studying several streams or levels", "Opérateurs qui étudient plusieurs filières ou niveaux"), tr("One specific exam", "Un examen précis")],
+                  ["Access", tr("Legacy plan terms", "Conditions des anciens forfaits"), tr("One course for 12 months", "Un cours pendant 12 mois")],
+                  ["Billing", tr("Renews annually until cancelled", "Renouvellement annuel jusqu’à l’annulation"), tr("Single payment", "Paiement unique")],
+                  ["Cancellation", tr("Stop renewal anytime; access continues through paid term", "Annulez le renouvellement en tout temps; votre accès reste valide jusqu’à la fin de la période payée"), tr("Not applicable", "Sans objet")],
+                  ["Features", tr("Practice, mocks, flashcards, formulas, AI Tutor", "Pratique, examens blancs, cartes mémoire, formules, Tuteur IA"), tr("Same features for that course", "Mêmes fonctionnalités pour ce cours")],
                 ].map(([label, annual, oneTime], i) => (
                   <tr key={label} style={{ background: i % 2 === 0 ? "#fff" : "#F8FAFC" }}>
                     <td style={{ padding: "11px 16px", fontWeight: 600, color: "#334155", borderBottom: "1px solid #F1F5F9" }}>{label}</td>
@@ -1464,13 +1470,13 @@ export default function Pricing() {
         <div style={{ display: buyerType === "individual" && individualModel === "allAccess" ? "block" : "none", marginBottom: 56 }}>
           <div className="section-header">
             <div className="section-bar" style={{ background: "linear-gradient(180deg, #7C3AED, #4F46E5)" }} />
-            <h2>Annual All-Access Subscriptions</h2>
-            <span className="section-badge" style={{ background: "#F5F3FF", color: "#7C3AED", borderColor: "#C4B5FD" }}>New</span>
+            <h2>{tr("Annual All-Access Subscriptions", "Abonnements annuels à accès intégral")}</h2>
+            <span className="section-badge" style={{ background: "#F5F3FF", color: "#7C3AED", borderColor: "#C4B5FD" }}>{tr("New", "Nouveau")}</span>
           </div>
           <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 20px", lineHeight: 1.5 }}>
             {isUS && !isUSPreparation
-              ? "Subscribe annually and unlock every exam type for your class level. All four WPI tracks included: Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection. Prices in USD."
-              : "Legacy annual plans remain active under their original terms. New individual access is available as a 12-month Exam Pass for one selected certification course."}
+              ? tr("Subscribe annually and unlock every exam type for your class level. All four WPI tracks included: Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection. Prices in USD.", "Abonnez-vous pour un an et accédez à tous les types d’examens de votre classe. Les quatre filières WPI sont incluses : traitement de l’eau potable, traitement des eaux usées, distribution de l’eau potable et collecte des eaux usées. Prix en USD.")
+              : tr("Legacy annual plans remain active under their original terms. New individual access is available as a 12-month Exam Pass for one selected certification course.", "Les anciens forfaits annuels restent actifs selon leurs conditions d’origine. Les nouveaux accès individuels sont offerts sous forme d’accès de 12 mois à un examen pour un seul cours de certification au choix.")}
           </p>
 
           {/* Province toggle for subscriptions */}
@@ -1496,20 +1502,20 @@ export default function Pricing() {
                 border: subProvince === "western" ? "1.5px solid #A5F3FC" : "1.5px solid #E2E8F0",
               }}
             >
-              🏔️ Western Canada (WPI — BC, AB, SK, MB)
+              {tr("🏔️ Western Canada (WPI — BC, AB, SK, MB)", "🏔️ Ouest canadien (WPI — BC, AB, SK, MB)")}
             </button>
           </div>
           )}
 
           <div style={{ marginBottom: 24 }}>
-            <label htmlFor="annual-tier-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>Choose the level of all-access you need</label>
+            <label htmlFor="annual-tier-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{tr("Choose the level of all-access you need", "Choisissez le niveau d’accès intégral dont vous avez besoin")}</label>
             <select
               id="annual-tier-picker"
               value={selectedAnnualTier}
               onChange={event => setSelectedAnnualTier(event.target.value as SubscriptionTier)}
               style={{ width: "100%", padding: "13px 14px", border: "1.5px solid #C4B5FD", borderRadius: 10, fontSize: 15, color: "#0F172A", background: "#fff", fontFamily: "inherit" }}
             >
-              <option value="">Choose an annual option…</option>
+              <option value="">{tr("Choose an annual option…", "Choisissez une option annuelle…")}</option>
               {currentAnnualTiers.map(tier => <option key={tier.tier} value={tier.tier}>{tier.label} All-Access — {tier.price}/year</option>)}
             </select>
           </div>
@@ -1518,21 +1524,21 @@ export default function Pricing() {
             <div style={{ maxWidth: 520, margin: "0 auto 12px", background: selectedAnnualSubscription.highlight ? "linear-gradient(135deg, #F5F3FF, #EDE9FE)" : "#fff", border: selectedAnnualSubscription.highlight ? "2px solid #A78BFA" : "1.5px solid #E2E8F0", borderRadius: 16, padding: 24, textAlign: "left" }}>
               {selectedAnnualSubscription.badge && <div style={{ display: "inline-block", marginBottom: 10, padding: "4px 10px", borderRadius: 20, color: "#fff", background: "#7C3AED", fontSize: 10, fontWeight: 800, letterSpacing: "0.05em" }}>{selectedAnnualSubscription.badge}</div>}
               <div style={{ fontSize: 12, color: "#7C3AED", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}>{selectedAnnualSubscription.label} All-Access</div>
-              <div style={{ marginTop: 5, fontSize: 30, color: "#0F172A", fontWeight: 900 }}>{selectedAnnualSubscription.price}<span style={{ color: "#64748B", fontSize: 14, fontWeight: 600 }}>/year</span></div>
+              <div style={{ marginTop: 5, fontSize: 30, color: "#0F172A", fontWeight: 900 }}>{selectedAnnualSubscription.price}<span style={{ color: "#64748B", fontSize: 14, fontWeight: 600 }}>{tr("/year", "/an")}</span></div>
               <p style={{ margin: "8px 0 14px", color: "#475569", fontSize: 14 }}>{selectedAnnualSubscription.tagline}</p>
               <ul style={{ margin: "0 0 18px", paddingLeft: 18, color: "#334155", fontSize: 13, lineHeight: 1.8 }}>
-                <li>All included certification tracks for this level</li>
-                <li>Mock exams, flashcards, formulas, and AI Tutor</li>
+                <li>{tr("All included certification tracks for this level", "Tous les parcours de certification inclus pour ce niveau")}</li>
+                <li>{tr("Mock exams, flashcards, formulas, and AI Tutor", "Examens blancs, cartes mémoire, formules et Tuteur IA")}</li>
                 <li>Annual all-access subscription; renews yearly, cancel renewal anytime</li>
               </ul>
               <SubscriptionCheckoutButton tier={selectedAnnualSubscription.tier} province={subProvince} label={`Subscribe — ${selectedAnnualSubscription.price}/year`} priceLabel={`${selectedAnnualSubscription.price}/year`} currency={isUS ? "usd" : "cad"} />
             </div>
           ) : (
-            <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>Choose an annual option above to see one clear price and checkout option.</div>
+            <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>{tr("Choose an annual option above to see one clear price and checkout option.", "Choisissez une option annuelle ci-dessus pour voir un prix clair et une option de paiement.")}</div>
           )}
 
           {(() => {
-            const activeTiers = subProvince === "western" ? SUB_TIERS_WPI : SUB_TIERS_ONTARIO;
+            const activeTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
             return (
               <div className="pricing-sub-grid" style={{ display: "none", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 16 }}>
                 {activeTiers.map(tier => {
@@ -1561,7 +1567,7 @@ export default function Pricing() {
                           background: "#16A34A", color: "#fff", fontSize: 10, fontWeight: 800,
                           padding: "3px 12px", borderRadius: 20, letterSpacing: "0.05em", whiteSpace: "nowrap",
                         }}>
-                          ✓ Your Current Plan
+                          {tr("✓ Your Current Plan", "✓ Votre forfait actuel")}
                         </div>
                       ) : tier.badge ? (
                         <div style={{
@@ -1578,20 +1584,20 @@ export default function Pricing() {
                         </div>
                         <div style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", lineHeight: 1 }}>
                           {tier.price}
-                          <span style={{ fontSize: 13, fontWeight: 500, color: "#64748B" }}>/yr</span>
+                          <span style={{ fontSize: 13, fontWeight: 500, color: "#64748B" }}>{tr("/yr", "/an")}</span>
                         </div>
                         <div style={{ fontSize: 12, color: "#64748B", marginTop: 4 }}>{tier.tagline}</div>
                       </div>
                       <ul style={{ margin: 0, padding: "0 0 0 14px", fontSize: 12, color: "#475569", lineHeight: 1.8 }}>
                         <li style={{ color: "#334155" }}>Water Treatment &amp; Wastewater Treatment</li>
-                        <li style={{ color: "#334155" }}>{subProvince === "ontario" ? "Water Distribution and Supply" : "Water Distribution"} &amp; Wastewater Collection</li>
-                        {tier.tier === "class4" && subProvince === "ontario" && <li style={{ color: "#334155" }}>Water Quality Analyst (WQA)</li>}
-                        {tier.tier === "all-access" && <li style={{ color: "#334155" }}>All classes — OIT through Class 4</li>}
+                        <li style={{ color: "#334155" }}>{subProvince === "ontario" ? tr("Water Distribution and Supply", "Distribution et approvisionnement en eau potable") : tr("Water Distribution", "Distribution de l’eau potable")} &amp; Wastewater Collection</li>
+                        {tier.tier === "class4" && subProvince === "ontario" && <li style={{ color: "#334155" }}>{tr("Water Quality Analyst (WQA)", "Analyste de la qualité de l’eau (WQA)")}</li>}
+                        {tier.tier === "all-access" && <li style={{ color: "#334155" }}>{tr("All classes — OIT through Class 4", "Toutes les classes — OIT à la classe 4")}</li>}
                         <li style={{ color: "#7C3AED", fontWeight: 600 }}>+ AI Tutor, Flashcards &amp; Mock Exams</li>
                       </ul>
                       {isActivePlan ? (
                         <Link href="/account" style={{ display: "block", padding: "11px 0", borderRadius: 10, background: "linear-gradient(135deg, #16A34A, #15803D)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", width: "100%", marginTop: "auto", textDecoration: "none", textAlign: "center" }}>
-                          Manage Subscription →
+                          {tr("Manage Subscription →", "Gérer votre abonnement →")}
                         </Link>
                       ) : (
                        <SubscriptionCheckoutButton
@@ -1613,13 +1619,13 @@ export default function Pricing() {
         {/* ── Individual Practice Passes — collapsible ── */}
         <div style={{ display: buyerType === "individual" ? "block" : "none", marginTop: 24, marginBottom: 24 }}>
           <div style={{ padding: "18px 20px", background: "#EFF6FF", border: "1.5px solid #BFDBFE", borderRadius: 12 }}>
-            <div style={{ fontSize: 17, fontWeight: 850, color: "#0F172A" }}>Choose your Individual Exam Pass</div>
-            <p style={{ margin: "5px 0 0", color: "#475569", fontSize: 13 }}>Select a currently available course that matches your upcoming exam. One-time payment; 12 months of access from successful payment.</p>
+            <div style={{ fontSize: 17, fontWeight: 850, color: "#0F172A" }}>{tr("Choose your Individual Exam Pass", "Choisissez votre accès individuel à l’examen")}</div>
+            <p style={{ margin: "5px 0 0", color: "#475569", fontSize: 13 }}>{tr("Select a currently available course that matches your upcoming exam. One-time payment; 12 months of access from successful payment.", "Choisissez un cours actuellement offert qui correspond à votre prochain examen. Paiement unique; 12 mois d'accès à partir du paiement.")}</p>
           </div>
           {showIndividual && (
             <div style={{ marginTop: 8, padding: "4px 0" }}>
               <div style={{ margin: "20px 0 24px" }}>
-<label htmlFor="individual-course-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{isUSPreparation ? "Select your stream and class" : "Select your jurisdiction, stream, and certification level"}</label>
+<label htmlFor="individual-course-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{isUSPreparation ? tr("Select your stream and class", "Sélectionnez votre filière et votre classe") : tr("Select your jurisdiction, stream, and certification level", "Sélectionnez votre territoire de compétence, votre filière et votre niveau de certification")}</label>
                 <select
                   id="individual-course-picker"
                   value={selectedIndividualKey}
@@ -1632,12 +1638,12 @@ export default function Pricing() {
                   }}
                   style={{ width: "100%", padding: "13px 14px", border: "1.5px solid #BFDBFE", borderRadius: 10, fontSize: 15, color: "#0F172A", background: "#fff", fontFamily: "inherit" }}
                 >
-                  <option value="">Choose your Course Pass…</option>
+                  <option value="">{tr("Choose your Course Pass…", "Choisissez votre accès au cours…")}</option>
                   {relevantIndividualProducts.map(product => (
                     <option key={product.key} value={product.key}>{product.shortName} — {priceLabel(product.key, product.priceCAD)}</option>
                   ))}
                 </select>
-                <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.</p>
+                <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
               </div>
 
               {selectedIndividualProduct ? (
@@ -1646,20 +1652,20 @@ export default function Pricing() {
                     product={selectedIndividualProduct}
                     verifiedQuestionCount={liveQuestionCounts.get(selectedIndividualProduct.key)}
                     isWpi={isWpi}
-                    wpiLabel={isWpi ? WPI_WATER_LABELS[selectedIndividualProduct.key] : undefined}
+                    wpiLabel={isWpi ? WPI_WATER_LABELS(tr)[selectedIndividualProduct.key] : undefined}
                     isUS={isUS}
                   />
                 </div>
               ) : (
                 <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
-                  {commercialAvailability.isLoading ? "Checking the verified question banks available for purchase…" : commercialAvailability.isError ? "We could not check course availability. Please reload to retry." : pricingSelection.requestedProductKey ? "Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list." : "Pick an available course above to see one clear price and your checkout option."}
+                  {commercialAvailability.isLoading ? tr("Checking the verified question banks available for purchase…", "Vérification des banques de questions validées offertes à l’achat…") : commercialAvailability.isError ? tr("We could not check course availability. Please reload to retry.", "Impossible de vérifier la disponibilité des cours. Veuillez recharger la page pour réessayer.") : pricingSelection.requestedProductKey ? tr("Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list.", "Le cours demandé n’est actuellement pas offert à l’achat. Sélectionnez vous-même un autre cours ou inscrivez-vous à la liste de lancement du cours.") : tr("Pick an available course above to see one clear price and your checkout option.", "Choisissez un cours disponible ci-dessus pour voir un prix unique clairement indiqué et votre option de paiement.")}
                 </div>
               )}
 
               {!commercialAvailability.isLoading && (
                 <div style={{ marginTop: 14, padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                  <p style={{ margin: 0, color: "#475569", fontSize: 12, lineHeight: 1.5 }}>Preparing for another certification? We will only open checkout when its verified question bank is ready.</p>
-                  <button type="button" onClick={() => setShowCourseLaunchNotify(true)} style={{ border: "1px solid #BFDBFE", background: "#EFF6FF", color: "#1D4ED8", borderRadius: 9, padding: "8px 12px", cursor: "pointer", fontFamily: "inherit", fontSize: 12, fontWeight: 800 }}>Join course launch list</button>
+                  <p style={{ margin: 0, color: "#475569", fontSize: 12, lineHeight: 1.5 }}>{tr("Preparing for another certification? We will only open checkout when its verified question bank is ready.", "Vous préparez une autre certification? Nous n’activerons le paiement que lorsque la banque de questions vérifiée sera prête.")}</p>
+                  <button type="button" onClick={() => setShowCourseLaunchNotify(true)} style={{ border: "1px solid #BFDBFE", background: "#EFF6FF", color: "#1D4ED8", borderRadius: 9, padding: "8px 12px", cursor: "pointer", fontFamily: "inherit", fontSize: 12, fontWeight: 800 }}>{tr("Join course launch list", "S’inscrire à la liste de lancement des cours")}</button>
                 </div>
               )}
 
@@ -1671,7 +1677,7 @@ export default function Pricing() {
             <div className="section-header">
               <div className="section-bar" style={{ background: "linear-gradient(180deg, #DC2626, #B91C1C)" }} />
               <h2>🍁 Ontario — MOECP / OWWCO</h2>
-              <span className="section-badge" style={{ background: "#FEF2F2", color: "#B91C1C", borderColor: "#FECACA" }}>✓ Live</span>
+              <span className="section-badge" style={{ background: "#FEF2F2", color: "#B91C1C", borderColor: "#FECACA" }}>{tr("✓ Live", "✓ En ligne")}</span>
             </div>
             <p style={{ fontSize: 13, color: "#64748B", margin: 0, lineHeight: 1.5 }}>
               Ontario operator certification exams regulated by MOECP and administered by OWWCO. OIT through Class 4 Water &amp; Wastewater.
@@ -1683,19 +1689,19 @@ export default function Pricing() {
         <div style={{ marginBottom: 48 }}>
           <div className="section-header">
             <div className="section-bar" style={{ background: "linear-gradient(180deg, #1D4ED8, #0E7490)" }} />
-            <h2>Water Treatment</h2>
+            <h2>{tr("Water Treatment", "Traitement de l’eau potable")}</h2>
           </div>
           {!isWpi && (
             <div className="product-grid-5">
-              {INDIVIDUAL.filter(p => p.key === "oit" || (p.key.includes("-water") && !p.key.startsWith("wpi-"))).map(product => (
+              {INDIVIDUAL(tr).filter(p => p.key === "oit" || (p.key.includes("-water") && !p.key.startsWith("wpi-"))).map(product => (
                 <ProductCard key={product.key} product={product} isWpi={false} wpiLabel={undefined} />
               ))}
             </div>
           )}
           {isWpi && (
             <div className="product-grid-4">
-              {INDIVIDUAL.filter(p => p.key.startsWith("wpi-") && p.key.includes("-water") && !p.key.includes("-water-dist") && !p.key.includes("-water-coll")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water") && !p.key.includes("-water-dist") && !p.key.includes("-water-coll")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           )}
@@ -1705,19 +1711,19 @@ export default function Pricing() {
         <div style={{ marginBottom: 48 }}>
           <div className="section-header">
             <div className="section-bar" style={{ background: "linear-gradient(180deg, #0F766E, #065F46)" }} />
-            <h2>Wastewater Treatment</h2>
+            <h2>{tr("Wastewater Treatment", "Traitement des eaux usées")}</h2>
           </div>
           {!isWpi && (
             <div className="product-grid-5">
-              {INDIVIDUAL.filter(p => p.key.includes("-ww") && !p.key.startsWith("wpi-")).map(product => (
+              {INDIVIDUAL(tr).filter(p => p.key.includes("-ww") && !p.key.startsWith("wpi-")).map(product => (
                 <ProductCard key={product.key} product={product} isWpi={false} wpiLabel={undefined} />
               ))}
             </div>
           )}
           {isWpi && (
             <div className="product-grid-4">
-              {INDIVIDUAL.filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           )}
@@ -1728,11 +1734,11 @@ export default function Pricing() {
           <div style={{ marginBottom: 48 }}>
             <div className="section-header">
               <div className="section-bar" style={{ background: "linear-gradient(180deg, #0369A1, #0284C7)" }} />
-              <h2>🚰 Water Distribution</h2>
+              <h2>{tr("🚰 Water Distribution", "🚰 Distribution d’eau potable")}</h2>
             </div>
             <div className="product-grid-4">
-              {INDIVIDUAL.filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-dist")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-dist")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           </div>
@@ -1743,11 +1749,11 @@ export default function Pricing() {
           <div style={{ marginBottom: 48 }}>
             <div className="section-header">
               <div className="section-bar" style={{ background: "linear-gradient(180deg, #065F46, #047857)" }} />
-              <h2>🔩 Wastewater Collection</h2>
+              <h2>{tr("🔩 Wastewater Collection", "🔩 Collecte des eaux usées")}</h2>
             </div>
             <div className="product-grid-4">
-              {INDIVIDUAL.filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-coll")).map(product => (
-                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS[product.key]} />
+              {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water-coll")).map(product => (
+                <ProductCard key={product.key} product={product} isWpi={true} wpiLabel={WPI_WATER_LABELS(tr)[product.key]} />
               ))}
             </div>
           </div>
@@ -1757,10 +1763,10 @@ export default function Pricing() {
         <div style={{ marginBottom: 48 }}>
           <div className="section-header">
             <div className="section-bar" style={{ background: "linear-gradient(180deg, #B45309, #92400E)" }} />
-            <h2>Water Quality Analyst</h2>
+            <h2>{tr("Water Quality Analyst", "Analyste de la qualité de l’eau")}</h2>
           </div>
           <div className="product-grid-1">
-            {INDIVIDUAL.filter(p => p.key === "wqa").map(product => (
+            {INDIVIDUAL(tr).filter(p => p.key === "wqa").map(product => (
               <ProductCard key={product.key} product={product} isUS={isUS} />
             ))}
           </div>
@@ -1772,19 +1778,19 @@ export default function Pricing() {
             <div className="section-header">
               <div className="section-bar" style={{ background: "linear-gradient(180deg, #0E7490, #0891B2)" }} />
               <h2>🌊 WPI — BC / AB / SK / MB</h2>
-              <span className="section-badge" style={{ background: "#ECFEFF", color: "#0E7490", borderColor: "#A5F3FC" }}>✓ Live</span>
+              <span className="section-badge" style={{ background: "#ECFEFF", color: "#0E7490", borderColor: "#A5F3FC" }}>{tr("✓ Live", "✓ En ligne")}</span>
             </div>
             <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 20px", lineHeight: 1.5 }}>
-              Independent preparation aligned with published WPI Need-to-Know Criteria. Confirm your authority's current requirements.
+              {tr("Independent preparation aligned with published WPI Need-to-Know Criteria. Confirm your authority's current requirements.", "Préparation indépendante conforme aux critères de connaissances essentielles publiés par WPI. Vérifiez les exigences en vigueur auprès de votre organisme de réglementation.")}
             </p>
             {/* WPI Water row */}
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 10px", flexWrap: "wrap" }}>
-                <p style={{ fontSize: 12, fontWeight: 700, color: "#0E7490", textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>Water Treatment</p>
-                <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>· 2,000+ questions across Class I–IV</span>
+                <p style={{ fontSize: 12, fontWeight: 700, color: "#0E7490", textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{tr("Water Treatment", "Traitement de l’eau potable")}</p>
+                <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>{tr("· 2,000+ questions across Class I–IV", "· 2,000+ questions pour les classes I–IV")}</span>
               </div>
               <div className="product-grid-4">
-                {INDIVIDUAL.filter(p => p.key.startsWith("wpi-") && p.key.includes("-water")).map(product => (
+                {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water")).map(product => (
                   <ProductCard key={product.key} product={product} isUS={isUS} />
                 ))}
               </div>
@@ -1792,11 +1798,11 @@ export default function Pricing() {
             {/* WPI Wastewater row */}
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 10px", flexWrap: "wrap" }}>
-                <p style={{ fontSize: 12, fontWeight: 700, color: "#0F766E", textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>Wastewater Treatment</p>
-                <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>· 2,000+ questions across Class I–IV</span>
+                <p style={{ fontSize: 12, fontWeight: 700, color: "#0F766E", textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{tr("Wastewater Treatment", "Traitement des eaux usées")}</p>
+                <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>{tr("· 2,000+ questions across Class I–IV", "· 2,000+ questions pour les classes I–IV")}</span>
               </div>
               <div className="product-grid-4">
-                {INDIVIDUAL.filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
+                {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
                   <ProductCard key={product.key} product={product} isUS={isUS} />
                 ))}
               </div>
@@ -1824,27 +1830,27 @@ export default function Pricing() {
           }}
         >
           <h3 style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
-            Everything you need to pass — included with your Exam Pass
+            {tr("Everything you need to pass — included with your Exam Pass", "Tout pour réussir — inclus dans votre accès à l’examen")}
           </h3>
           <p style={{ color: "#64748B", fontSize: 14, margin: "0 0 8px" }}>
-            Individual Exam Passes are one-time purchases with no renewal. Grandfathered annual subscriptions continue through their paid term if renewal is cancelled.
+            {tr("Individual Exam Passes are one-time purchases with no renewal. Grandfathered annual subscriptions continue through their paid term if renewal is cancelled.", "Les accès individuels à l’examen sont des achats uniques sans renouvellement. Les abonnements annuels bénéficiant de droits acquis restent actifs jusqu’à la fin de la période payée si le renouvellement est annulé.")}
           </p>
           <p className="pricing-trust-caption" style={{ color: "#94A3B8", fontSize: 12, margin: "0 0 24px" }}>
-            {liveCourseLabel}. {isUSPreparation ? "US exam preparation with AI explanations; confirm your local exam requirements." : "Canada-specific and AI-explained."}
+            {liveCourseLabel}. {isUSPreparation ? tr("US exam preparation with AI explanations; confirm your local exam requirements.", "Préparation aux examens américains avec des explications de l’IA; vérifiez les exigences d’examen de votre région.") : tr("Canada-specific and AI-explained.", "Adapté au Canada et expliqué par l’IA.")}
           </p>
           <div className="trust-grid">
             {[
-              { icon: <LibraryBig size={28} color="#1757B8" aria-hidden="true" />, label: liveQuestionTotal > 0 ? `${liveQuestionTotal.toLocaleString("en-CA")} Verified Questions` : "Verified Question Banks" },
-              { icon: <TutorGuideMark size={24} color="#087F78" />, label: "AI Tutor Chat" },
-              { icon: <PencilLine size={28} color="#1757B8" aria-hidden="true" />, label: "Mock Practice" },
-              { icon: "🃏", label: "Course Flashcards" },
-              { icon: <BookOpen size={28} color="#1757B8" aria-hidden="true" />, label: "Study Resources" },
-              { icon: <Lightbulb size={28} color="#1757B8" aria-hidden="true" />, label: "AI Step-by-Step Explanations" },
-              { icon: <BarChart3 size={28} color="#1757B8" aria-hidden="true" />, label: "Score History" },
-              { icon: <Target size={28} color="#1757B8" aria-hidden="true" />, label: "Adaptive Difficulty" },
-              { icon: <Repeat size={28} color="#1757B8" aria-hidden="true" />, label: "Unlimited Attempts" },
-              { icon: <Ruler size={28} color="#1757B8" aria-hidden="true" />, label: "Formula Sheets" },
-              { icon: <Smartphone size={28} color="#1757B8" aria-hidden="true" />, label: "Mobile Friendly" },
+              { icon: <LibraryBig size={28} color="#1757B8" aria-hidden="true" />, label: liveQuestionTotal > 0 ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} Verified Questions`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées`) : tr("Verified Question Banks", "Banques de questions validées") },
+              { icon: <TutorGuideMark size={24} color="#087F78" />, label: tr("AI Tutor Chat", "Clavardage avec le Tuteur IA") },
+              { icon: <PencilLine size={28} color="#1757B8" aria-hidden="true" />, label: tr("Mock Practice", "Pratique avec des examens blancs") },
+              { icon: "🃏", label: tr("Course Flashcards", "Cartes mémoire du cours") },
+              { icon: <BookOpen size={28} color="#1757B8" aria-hidden="true" />, label: tr("Study Resources", "Ressources d’étude") },
+              { icon: <Lightbulb size={28} color="#1757B8" aria-hidden="true" />, label: tr("AI Step-by-Step Explanations", "Explications étape par étape de l’IA") },
+              { icon: <BarChart3 size={28} color="#1757B8" aria-hidden="true" />, label: tr("Score History", "Historique des résultats") },
+              { icon: <Target size={28} color="#1757B8" aria-hidden="true" />, label: tr("Adaptive Difficulty", "Difficulté adaptative") },
+              { icon: <Repeat size={28} color="#1757B8" aria-hidden="true" />, label: tr("Unlimited Attempts", "Tentatives illimitées") },
+              { icon: <Ruler size={28} color="#1757B8" aria-hidden="true" />, label: tr("Formula Sheets", "Fiches de formules") },
+              { icon: <Smartphone size={28} color="#1757B8" aria-hidden="true" />, label: tr("Mobile Friendly", "Adapté aux appareils mobiles") },
             ].map(f => (
               <div
                 key={f.label}
@@ -1881,10 +1887,10 @@ export default function Pricing() {
       >
         <div style={{ fontSize: 36 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
         <h3 style={{ fontSize: 22, fontWeight: 900, color: "#fff", margin: 0, lineHeight: 1.2 }}>
-          Planning team access?
+          {tr("Planning team access?", "Vous prévoyez un accès pour votre équipe?")}
         </h3>
         <p style={{ color: "#94A3B8", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
-          Individual Exam Passes provide 12 months of course-specific access. Teams Flex and Teams Annual options are available for organizations that need named operator licences.
+          {tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
         </p>
         <a
           href="/teams"
@@ -1902,48 +1908,48 @@ export default function Pricing() {
             letterSpacing: 0.2,
           }}
         >
-          View team launch details →
+          {tr("View team launch details →", "Voir les détails du lancement pour les équipes →")}
         </a>
       </div>
 
       {/* FAQ Section */}
       <div style={{ marginTop: 64, maxWidth: 720, margin: "64px auto 0" }}>
-        <h3 style={{ fontSize: 22, fontWeight: 900, color: "#0F172A", textAlign: "center", marginBottom: 8 }}>Frequently Asked Questions</h3>
-        <p style={{ color: "#64748B", fontSize: 14, textAlign: "center", marginBottom: 32 }}>Everything you need to know before purchasing.</p>
+        <h3 style={{ fontSize: 22, fontWeight: 900, color: "#0F172A", textAlign: "center", marginBottom: 8 }}>{tr("Frequently Asked Questions", "Foire aux questions")}</h3>
+        <p style={{ color: "#64748B", fontSize: 14, textAlign: "center", marginBottom: 32 }}>{tr("Everything you need to know before purchasing.", "Tout ce que vous devez savoir avant d’acheter.")}</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {[
             {
-              q: "What does an Individual Exam Pass include?",
-              a: "An Individual Exam Pass gives one learner 12 months of access to one selected certification course from successful payment. It includes practice questions, AI Tutor, mock exams, flashcards, formulas, and study resources for that course."
+              q: tr("What does an Individual Exam Pass include?", "Que comprend un accès individuel à un examen?"),
+              a: tr("An Individual Exam Pass gives one learner 12 months of access to one selected certification course from successful payment. It includes practice questions, AI Tutor, mock exams, flashcards, formulas, and study resources for that course.", "Un accès individuel à un examen donne à un apprenant accès à un seul cours de certification au choix pendant 12 mois à compter de la confirmation du paiement. Il comprend les questions de pratique, le Tuteur IA, les examens blancs, les cartes mémoire, les formules et les ressources d’étude de ce cours.")
             },
             {
-              q: "What if I need access for several operators or courses?",
-              a: "Individual Exam Passes cover one course for one learner. Teams Flex supports course-specific licences for named operators, and Teams Annual supports year-round organizational access."
+              q: tr("What if I need access for several operators or courses?", "Que faire si j’ai besoin d’un accès pour plusieurs opérateurs ou plusieurs cours?"),
+              a: tr("Individual Exam Passes cover one course for one learner. Teams Flex supports course-specific licences for named operators, and Teams Annual supports year-round organizational access.", "Chaque accès individuel à un examen couvre un cours pour un apprenant. Teams Flex offre des licences par cours pour des opérateurs désignés, et Teams Annual offre un accès à l’année pour les organisations.")
             },
             {
-              q: "How do I access my passes after purchase?",
-              a: "After checkout, you'll receive a Stripe receipt to your email. Visit echeloninstitute.ca/account and enter your purchase email to restore access on any device. Enter the six-digit verification code sent to your purchase email to sign in on that device."
+              q: tr("How do I access my passes after purchase?", "Comment retrouver mes accès après l’achat?"),
+              a: tr("After checkout, you'll receive a Stripe receipt to your email. Visit echeloninstitute.ca/account and enter your purchase email to restore access on any device. Enter the six-digit verification code sent to your purchase email to sign in on that device.", "Après le paiement, vous recevrez un reçu de Stripe par courriel. Visitez echeloninstitute.ca/account et entrez l’adresse courriel utilisée lors de l’achat pour rétablir votre accès sur n’importe quel appareil. Entrez le code de vérification à six chiffres envoyé à cette adresse courriel pour vous connecter sur cet appareil.")
             },
             {
-              q: "Can I use Echelon on my phone or tablet?",
-              a: "Yes. Echelon is fully mobile-friendly and works on any modern browser — iOS Safari, Android Chrome, or desktop. No app download required."
+              q: tr("Can I use Echelon on my phone or tablet?", "Puis-je utiliser Echelon sur mon téléphone ou ma tablette?"),
+              a: tr("Yes. Echelon is fully mobile-friendly and works on any modern browser — iOS Safari, Android Chrome, or desktop. No app download required.", "Oui. Echelon est entièrement adapté aux appareils mobiles et fonctionne sur tous les navigateurs modernes — Safari sur iOS, Chrome sur Android ou tout navigateur sur ordinateur. Aucune application à télécharger.")
             },
             {
-              q: "What is your refund policy?",
+              q: tr("What is your refund policy?", "Quelle est votre politique de remboursement?"),
               a: `${INDIVIDUAL_REFUND_SUMMARY} ${TEAM_REFUND_SUMMARY} Contact ${REFUND_CONTACT_EMAIL} with your purchase email and Stripe receipt.`
             },
             {
-              q: "How do Teams / utility plans work?",
-              a: "Teams Flex supports 3- or 6-month course-specific licences for named operators. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan."
+              q: tr("How do Teams / utility plans work?", "Comment fonctionnent les forfaits Teams / services publics?"),
+              a: tr("Teams Flex supports 3- or 6-month course-specific licences for named operators. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex offre des licences de 3 ou 6 mois par cours pour des opérateurs désignés. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
             },
             {
-              q: isUSPreparation ? "Is Echelon affiliated with WPI or my state certifying authority?" : "Is Echelon affiliated with MOECP, OWWCO, EOCP, or WPI?",
+              q: isUSPreparation ? tr("Is Echelon affiliated with WPI or my state certifying authority?", "Echelon est-il affilié à WPI ou à l’organisme de certification de mon État?") : tr("Is Echelon affiliated with MOECP, OWWCO, EOCP, or WPI?", "Echelon est-il affilié à MOECP, à OWWCO, à EOCP ou à WPI?"),
               a: isUSPreparation
-                ? "No. Echelon Institute is an independent preparation provider, not affiliated with or endorsed by WPI or your certifying authority. Our courses cover standardized exam content, not any one state's local rules. Confirm your local exam and requirements before purchase; checkout is in CAD."
-                : "No. Echelon Institute is an independent exam prep platform. We are not affiliated with, endorsed by, or the official certifying body for any provincial or national certification program. We help operators prepare — the official exams are administered by your provincial authority."
+                ? tr("No. Echelon Institute is an independent preparation provider, not affiliated with or endorsed by WPI or your certifying authority. Our courses cover standardized exam content, not any one state's local rules. Confirm your local exam and requirements before purchase; checkout is in CAD.", "Non. Echelon Institute est un fournisseur indépendant de services de préparation aux examens, sans affiliation ni approbation de la part de WPI ou de votre organisme de certification. Nos cours couvrent le contenu des examens normalisés, et non les règles locales d’un État en particulier. Vérifiez l’examen et les exigences applicables dans votre région avant l’achat; le paiement se fait en CAD.")
+                : tr("No. Echelon Institute is an independent exam prep platform. We are not affiliated with, endorsed by, or the official certifying body for any provincial or national certification program. We help operators prepare — the official exams are administered by your provincial authority.", "Non. Echelon Institute est une plateforme indépendante de préparation aux examens. Nous ne sommes affiliés à aucun programme de certification provincial ou national, ne sommes approuvés par aucun de ces programmes et ne sommes l’organisme de certification officiel d’aucun d’entre eux. Nous aidons les opérateurs à se préparer — les examens officiels sont administrés par votre autorité provinciale.")
             },
             {
-              q: "Can I cancel or get a refund?",
+              q: tr("Can I cancel or get a refund?", "Puis-je annuler ou obtenir un remboursement?"),
               a: `Individual Exam Passes are one-time purchases with 12 months of access from successful payment and no renewal to cancel. If you have a legacy annual subscription, you can cancel renewal from your account page. ${INDIVIDUAL_REFUND_SUMMARY} Contact ${REFUND_CONTACT_EMAIL}.`
             },
           ].map((item, i) => (
@@ -1951,13 +1957,13 @@ export default function Pricing() {
           ))}
         </div>
         <div style={{ textAlign: "center", marginTop: 32, padding: "20px", background: "#F8FAFC", borderRadius: 12, border: "1px solid #E2E8F0" }}>
-          <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>Still have questions?</p>
+          <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>{tr("Still have questions?", "Vous avez encore des questions?")}</p>
           <a className="pricing-support-link" href="mailto:abello@echeloninstitute.ca?subject=Pricing%20Question" style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email abello@echeloninstitute.ca →</a>
         </div>
       </div>
 
       {/* Footer */}
-      <SiteFooter note={<>Payments secured by Stripe. · <a href="/account">My Account</a> · <a href="mailto:abello@echeloninstitute.ca">Support</a></>} />
+      <SiteFooter note={<>{tr("Payments secured by Stripe. ·", "Paiements sécurisés par Stripe. ·")} <a href="/account">{tr("My Account", "Mon compte")}</a> · <a href="mailto:abello@echeloninstitute.ca">{tr("Support", "Soutien")}</a></>} />
       {showCourseLaunchNotify && (
         <NotifyModal
           courseCode="ECHELON-COURSE-RELAUNCH"
@@ -1983,6 +1989,7 @@ function ProductCard({
   isUS?: boolean;
   verifiedQuestionCount?: number;
 }) {
+  const tr = useT();
   const searchString = useSearch();
   const jurisdiction = readCheckoutJurisdiction(searchString);
   const isUSPreparation = readUSStudyContext(searchString).isUS && product.key.startsWith("wpi-");
@@ -1999,7 +2006,7 @@ function ProductCard({
   const displayFeatures = product.features?.map((feature, index) =>
     index === 0 && verifiedQuestionCount
       ? `${verifiedQuestionCount.toLocaleString("en-CA")} verified practice questions`
-      : isUSPreparation && feature === "BC / AB / SK / MB" ? "WPI standardized content" : feature,
+      : isUSPreparation && feature === "BC / AB / SK / MB" ? tr("WPI standardized content", "Contenu normalisé de WPI") : feature,
   );
 
   return (
@@ -2036,7 +2043,7 @@ function ProductCard({
             fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 6,
             letterSpacing: "0.06em", textTransform: "uppercase", flexShrink: 0,
           }}>
-            Practice Pass
+            {tr("Practice Pass", "Accès à la pratique")}
           </span>
           <span style={{ flex: 1 }} />
           {questionCount && (
@@ -2094,7 +2101,7 @@ function ProductCard({
                 marginLeft: "auto", fontSize: 11, fontWeight: 600, color: "#15803D",
                 background: "#F0FDF4", border: "1px solid #86EFAC",
                 borderRadius: 6, padding: "3px 8px", whiteSpace: "nowrap",
-              }}>15 free ✓</span>
+              }}>{tr("15 free ✓", "15 gratuites ✓")}</span>
             )}
           </div>
           <span style={{
@@ -2103,7 +2110,7 @@ function ProductCard({
             background: "#F8FAFC", border: "1px solid #E2E8F0",
             borderRadius: 20, padding: "2px 10px",
           whiteSpace: "nowrap",
-          }}>One-time payment · 12 months access</span>
+          }}>{tr("One-time payment · 12 months access", "Paiement unique · 12 mois d’accès")}</span>
         </div>
       </div>
 
@@ -2118,7 +2125,7 @@ function ProductCard({
         />
         {product.available && PRODUCT_STUDY_PATHS[product.key]?.quizPath && (
           <Link href={courseProvinceHref(PRODUCT_STUDY_PATHS[product.key].quizPath, product.key, new URLSearchParams(searchString).get("province"), searchString)} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#64748B", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
-            Try Free →
+            {tr("Try Free →", "Essayer gratuitement →")}
           </Link>
         )}
         {FLASHCARD_ROUTES[product.key] && (
@@ -2128,7 +2135,7 @@ function ProductCard({
               color: product.color, textDecoration: "none", padding: "2px 0",
               opacity: 0.75, cursor: "pointer",
             }}>
-              🃏 Preview Flashcards
+              {tr("🃏 Preview Flashcards", "🃏 Aperçu des cartes mémoire")}
             </span>
           </Link>
         )}

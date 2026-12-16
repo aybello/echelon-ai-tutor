@@ -29,7 +29,8 @@ import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import { StudyLocaleProvider } from "@/lib/studyLocale";
-import { buildPricingHref, funnelProvince } from "@shared/funnelNavigation";
+import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
+import UsQuizOffer from "@/components/UsQuizOffer";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { trpc } from "@/lib/trpc";
@@ -247,6 +248,14 @@ const DIFF_BG: Record<string, string> = {
 const DEFAULT_GRADIENT = "linear-gradient(135deg, #0369A1 0%, #0E7490 100%)";
 
 // ─── Component ───────────────────────────────────────────────────────────────
+
+
+const DIFFICULTY_KEYS = { easy: "practice.difficulty.easy", medium: "practice.difficulty.medium", hard: "practice.difficulty.hard" } as const;
+/** Difficulty badge text in the course's language; an unknown value shows as stored. */
+function difficultyLabel(value: string, t: (key: StudyStringKey) => string): string {
+  const key = DIFFICULTY_KEYS[value as keyof typeof DIFFICULTY_KEYS];
+  return key ? t(key) : value;
+}
 
 export default function QuizShell({
   currentPath,
@@ -483,6 +492,9 @@ export default function QuizShell({
   // ── Timed mode countdown ───────────────────────────────────────────────────
   const [timeLeft, setTimeLeft] = useState(timedSeconds > 0 ? timedSeconds : 0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // While the course offer is open over a timed question, the clock holds
+  // still, so reading the offer never costs the learner their answer time.
+  const offerOpenRef = useRef(false);
 
   // Reset timer whenever the question changes or timed mode changes
   useEffect(() => {
@@ -497,6 +509,7 @@ export default function QuizShell({
     let remaining = timedSeconds;
     let fired = false;
     timerRef.current = setInterval(() => {
+      if (offerOpenRef.current) return;
       remaining -= 1;
       setTimeLeft(remaining > 0 ? remaining : 0);
       if (remaining <= 0 && !fired) {
@@ -551,21 +564,22 @@ export default function QuizShell({
   // Delivery failures and genuinely empty selections are separate from a
   // completed quiz session. Normal loading stays in the quiz workspace.
   if (shouldShowPracticeQuestionStatus(questionStatus)) {
-    return <><SiteNav currentPath={currentPath} /><PracticeSaveStatus courseKey={examType} /><main className="mx-auto max-w-3xl p-6 text-slate-900">
+    return <StudyLocaleProvider locale={locale}><SiteNav currentPath={currentPath} /><PracticeSaveStatus courseKey={examType} /><main className="mx-auto max-w-3xl p-6 text-slate-900">
       <h1 className="text-xl font-bold">{courseTitle}</h1>
-      {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">🎮 Play games</Link>}
+      {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
       <PracticeQuestionStatus status={questionStatus} error={questionError} answerCount={history.length}
         modules={modules} selectedModule={selectedModule} calcOnly={calcOnly} hasCalcOnly={hasCalcOnly}
         onModuleChange={onModuleChange} onCalcOnlyToggle={onCalcOnlyToggle}
         onRetry={onRetryQuestions} onRestart={onResetSession}>
         {headerExtra}
       </PracticeQuestionStatus>
-    </main>{gate}</>;
+    </main>{gate}</StudyLocaleProvider>;
   }
 
   if (!current && history.length > 0) {
     const pct = Math.round((correctCount / history.length) * 100);
     return (
+      <StudyLocaleProvider locale={locale}>
       <div className="practice-page learning-redesign" style={{ minHeight: "100vh", background: "#F4F7FB", fontFamily: "'Sora', sans-serif" }}>
         <SiteNav currentPath={currentPath} /><PracticeSaveStatus courseKey={examType} />
         {showSessionFeedback && examType && (
@@ -586,7 +600,7 @@ export default function QuizShell({
           }} className="qs-session-card">
             <div style={{ fontSize: 52, marginBottom: 12 }}>{pct >= 70 ? "🎉" : "📚"}</div>
             <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0F172A", marginBottom: 8 }}>
-              Session Complete!
+              {t("practice.sessionComplete")}
             </h2>
             <div style={{
               fontSize: 40,
@@ -603,7 +617,7 @@ export default function QuizShell({
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
             {timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
             {timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
-            {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">🎮 Play games</Link>}
+            {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
             {/* Every learner can share an honest review, independent of quiz score. */}
             {shouldShowReviewPrompt() && (
               <a
@@ -631,7 +645,7 @@ export default function QuizShell({
                 }}
               >
                 <span style={{ fontSize: 18 }}>⭐</span>
-                Share your experience on Google
+                {t("practice.shareGoogle")}
               </a>
             )}
             <div className="qs-session-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -650,24 +664,25 @@ export default function QuizShell({
                   fontFamily: "inherit",
                 }}
               >
-                🔄 New Session
+                {t("practice.newSession")}
               </button>
               {mockExamHref && (
                 <Link href={withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search)} style={{ flex: 1, width: "100%", padding: "14px 20px", borderRadius: 12, background: "#fff", color: "#0369A1", fontWeight: 700, fontSize: 15, border: "1.5px solid #0369A1", cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
-                  📝 Mock Exam
+                  {t("practice.mockExam")}
                 </Link>
               )}
             </div>
           </div>
         </div>
       </div>
+      </StudyLocaleProvider>
     );
   }
 
   // The initial request has no prior question to keep on screen. Subsequent
   // module changes retain their current question while the next slice arrives.
   if (!current) {
-    if (questionStatus === "loading") return <QuizSkeleton />;
+    if (questionStatus === "loading") return <QuizSkeleton locale={locale} />;
     return null;
   }
 
@@ -763,7 +778,7 @@ export default function QuizShell({
       <div className="practice-screen-main">
       {/* Save warnings belong to the quiz column, not a separate workspace grid cell. */}
       <PracticeSaveStatus courseKey={examType} />
-      <section className="practice-header" aria-label="Practice session">
+      <section className="practice-header" aria-label={t("practice.sessionAria")}>
         <div className="practice-header-inner">
           <div className="practice-title-row"><div>
             <span className="workspace-eyebrow">{courseLabel}</span>
@@ -772,24 +787,26 @@ export default function QuizShell({
           </div></div>
           <div className="practice-session-stats" aria-live="polite">
             <span><strong>{confirmed ? history.length : history.length + 1}{sessionSize ? ` / ${sessionSize}` : ""}</strong> questions</span>
-            <span><strong>{correctCount}</strong> correct</span>
-            {accuracy !== null && <span><strong>{accuracy}%</strong> accuracy</span>}
+            <span><strong>{correctCount}</strong> {t("practice.statCorrect")}</span>
+            {accuracy !== null && <span><strong>{accuracy}%</strong> {t("practice.statAccuracy")}</span>}
           </div>
           {sessionSize ? (
-            <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={sessionSize} aria-valuenow={history.length} aria-label="Session progress">
+            <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={sessionSize} aria-valuenow={history.length} aria-label={t("practice.progressAria")}>
               <span style={{ width: `${progress}%` }} />
             </div>
           ) : null}
           {isFreePreview && (
             <div className="practice-preview-banner" role="note">
               <p><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
-              <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>
+              {canonicalCourse && usCoursePassHref(canonicalCourse.courseKey, search) && !gate
+                ? <UsQuizOffer courseKey={canonicalCourse.courseKey} search={search} onOpenChange={open => { offerOpenRef.current = open; }} />
+                : <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>}
             </div>
           )}
-          <div className="practice-quick-links" aria-label="Quick ways to practise">
-            {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">🎮 Play games</Link>}
-            {isQuick10Eligible(canonicalCourse?.courseKey) ? <Link href={quick10Href(canonicalCourse!.courseKey, search)}>⚡ Quick 10</Link> : onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("quick10")}>⚡ Quick 10</button>}
-            {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>🔁 Retry {missedCount} {missedCount === 1 ? "mistake" : "mistakes"}</button>}
+          <div className="practice-quick-links" aria-label={t("practice.quickLinksAria")}>
+            {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
+            {isQuick10Eligible(canonicalCourse?.courseKey) ? <Link href={quick10Href(canonicalCourse!.courseKey, search)}>{t("practice.quick10")}</Link> : onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("quick10")}>{t("practice.quick10")}</button>}
+            {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>{t(missedCount === 1 ? "practice.retryMistakeOne" : "practice.retryMistakeMany", { count: missedCount })}</button>}
           </div>
           <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
             hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
@@ -829,7 +846,7 @@ export default function QuizShell({
         </div>
       )}
       {/* ── Body ── */}
-      <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
+      <div className="practice-content" tabIndex={0} role="region" aria-label={t("practice.contentAria")}>
 
         {/* Ticket 12: Gate skeleton — when gate is active, render a blurred placeholder instead of the full quiz content.
              This prevents locked question text and answer options from being sent to the DOM. */}
@@ -901,7 +918,7 @@ export default function QuizShell({
               fontWeight: 700,
               backdropFilter: "blur(1px)",
             }}>
-              Loading your next question…
+              {t("practice.loadingNext")}
             </div>
           )}
           <div inert={isQuestionLoading} aria-busy={isQuestionLoading || undefined}>
@@ -929,7 +946,7 @@ export default function QuizShell({
                 fontSize: 10,
                 fontWeight: 700,
               }}>
-                {current.difficulty}
+                {difficultyLabel(current.difficulty, t)}
               </span>
             )}
             <span className="qs-q-counter" style={{ fontSize: 11, color: "#94A3B8", marginLeft: "auto" }}>
@@ -1005,7 +1022,7 @@ export default function QuizShell({
 
           {/* Confidence meter */}
           {selected !== null && !confirmed && (
-            <details className="practice-confidence"><summary>Optional: how sure are you?</summary>
+            <details className="practice-confidence"><summary>{t("practice.confidencePrompt")}</summary>
               <ConfidenceMeter value={confidence} onChange={onConfidenceChange} />
             </details>
           )}
@@ -1031,7 +1048,7 @@ export default function QuizShell({
                     whiteSpace: "nowrap",
                   }}
                 >
-                  ← Back to previous answer
+                  {t("practice.backToPrevious")}
                 </button>
               )}
               {!confirmed ? (
@@ -1079,11 +1096,11 @@ export default function QuizShell({
                     textOverflow: "ellipsis",
                   }}
                 >
-                  Next Question →
+                  {t("practice.nextQuestion")}
                 </button>
               )}
             </div>
-            {confirmed && current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>{showSteps ? "Hide worked solution" : "Show worked solution"}</button>}
+            {confirmed && current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}</button>}
           </div>
           </div>
         </div>
@@ -1107,7 +1124,7 @@ export default function QuizShell({
               textTransform: "uppercase",
               letterSpacing: "0.06em",
             }}>
-              {selected === correctIdx ? "✓ Correct!" : "✗ Incorrect"}
+              {selected === correctIdx ? t("practice.feedbackCorrect") : t("practice.feedbackIncorrect")}
             </div>
 
             {current.explanation ? (
@@ -1150,7 +1167,7 @@ export default function QuizShell({
                   textDecoration: "none",
                 }}
               >
-                📐 View formula sheet ↗
+                {t("practice.formulaSheet")}
               </a>
             )}
 
@@ -1179,7 +1196,7 @@ export default function QuizShell({
                   padding: 0,
                 }}
               >
-                Report an error with this question
+                {t("practice.reportError")}
               </button>
               {current?.id && (
                 <button
@@ -1275,8 +1292,8 @@ export default function QuizShell({
               color: "#fff",
             }}>
               <div>
-                <div style={{ fontSize: 16, fontWeight: 800 }}>📖 Study Notes</div>
-                <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>Select a note topic to read its overview</div>
+                <div style={{ fontSize: 16, fontWeight: 800 }}>{t("notes.title")}</div>
+                <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>{t("notes.subtitle")}</div>
               </div>
               <button
                 onClick={() => setStudyNotesOpen(false)}

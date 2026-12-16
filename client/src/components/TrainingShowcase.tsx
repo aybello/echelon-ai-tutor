@@ -1,5 +1,6 @@
 import { useRef, useState, type SyntheticEvent } from "react";
 import { TRAINING_EXAMPLES } from "@/lib/trainingExamples";
+import { useSiteLanguage, useT } from "@/lib/siteLanguage";
 import "./TrainingShowcase.css";
 
 type TrainingShowcaseProps = { compact?: boolean };
@@ -11,20 +12,22 @@ type TrainingCardProps = {
 
 function TrainingCard({ example, onPlay }: TrainingCardProps) {
   const [failed, setFailed] = useState(false);
+  const t = useT();
+  const fr = useSiteLanguage().language === "fr";
   const titleId = `training-example-${example.id}-title`;
 
   return (
     <article className="training-showcase__card" aria-labelledby={titleId}>
       <header className="training-showcase__card-header">
         <p className="training-showcase__meta">
-          {example.location} · {example.durationLabel}
+          {example.location} · {example.durationLabel}{fr ? " · narration en anglais" : ""}
         </p>
         <h3 id={titleId}>{example.title}</h3>
-        <p>{example.description}</p>
+        <p>{fr ? example.descriptionFr : example.description}</p>
       </header>
       <video
         className="training-showcase__video"
-        aria-label={`${example.title} video walkthrough`}
+        aria-label={t(`${example.title} video walkthrough`, `Visite vidéo : ${example.title}`)}
         controls
         crossOrigin="anonymous"
         playsInline
@@ -43,9 +46,9 @@ function TrainingCard({ example, onPlay }: TrainingCardProps) {
       </video>
       {failed && (
         <p className="training-showcase__status" role="status">
-          This video could not be loaded here.{" "}
-          <a href={example.videoSrc} aria-label={`Open video: ${example.title}`}>
-            Open video
+          {t("This video could not be loaded here.", "Cette vidéo n'a pas pu être chargée ici.")}{" "}
+          <a href={example.videoSrc} aria-label={t(`Open video: ${example.title}`, `Ouvrir la vidéo : ${example.title}`)}>
+            {t("Open video", "Ouvrir la vidéo")}
           </a>
         </p>
       )}
@@ -54,6 +57,7 @@ function TrainingCard({ example, onPlay }: TrainingCardProps) {
 }
 
 export default function TrainingShowcase({ compact = false }: TrainingShowcaseProps) {
+  const t = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const examples = compact
     ? TRAINING_EXAMPLES.filter(({ id }) => id === "peel-water-treatment" || id === "peel-wastewater-treatment")
@@ -74,11 +78,10 @@ export default function TrainingShowcase({ compact = false }: TrainingShowcasePr
       className={compact ? "training-showcase compact" : "training-showcase"}
     >
       <header className="training-showcase__header">
-        <p className="training-showcase__eyebrow">3D training walkthroughs</p>
-        <h2 id="training-examples-title">See the process. Understand the equipment.</h2>
+        <p className="training-showcase__eyebrow">{t("3D training walkthroughs", "Visites de formation en 3D")}</p>
+        <h2 id="training-examples-title">{t("See the process. Understand the equipment.", "Voyez le procédé. Comprenez l'équipement.")}</h2>
         <p className="training-showcase__intro">
-          Explore full-length narrated plant and equipment walkthroughs for operator learning
-          and commissioning preparation.
+          {t("Explore full-length narrated plant and equipment walkthroughs for operator learning and commissioning preparation.", "Explorez des visites complètes et commentées d'installations et d'équipement pour la formation des opérateurs et la préparation à la mise en service. Narration en anglais.")}
         </p>
       </header>
 
@@ -91,24 +94,23 @@ export default function TrainingShowcase({ compact = false }: TrainingShowcasePr
       <footer className="training-showcase__footer">
         {!compact && (
           <div className="training-showcase__audiences">
-            <p>Utility operators can trace plant process flow during onboarding.</p>
-            <p>Equipment manufacturers and commissioning teams can review how individual machines work.</p>
+            <p>{t("Utility operators can trace plant process flow during onboarding.", "Les opérateurs peuvent suivre le procédé de l'installation pendant leur intégration.")}</p>
+            <p>{t("Equipment manufacturers and commissioning teams can review how individual machines work.", "Les fabricants d'équipement et les équipes de mise en service peuvent revoir le fonctionnement de chaque machine.")}</p>
           </div>
         )}
         <p className="training-showcase__disclaimer">
-          Independent educational examples. Plant layouts and equipment are illustrative, not
-          operating procedures. Not commissioned or endorsed by the featured municipalities.
+          {t("Independent educational examples. Plant layouts and equipment are illustrative, not operating procedures. Not commissioned or endorsed by the featured municipalities.", "Exemples éducatifs indépendants. Les aménagements et l'équipement sont illustratifs et ne sont pas des procédures d'exploitation. Ni commandés ni approuvés par les municipalités présentées.")}
         </p>
         <div className="training-showcase__actions">
           <a
             className="training-showcase__cta"
             href={compact ? "/partnerships#contact" : "#contact"}
           >
-            Talk about your plant or equipment
+            {t("Talk about your plant or equipment", "Parlez-nous de votre installation ou de votre équipement")}
           </a>
           {compact && (
             <a className="training-showcase__more" href="/partnerships#training-examples">
-              See all training examples
+              {t("See all training examples", "Voir tous les exemples de formation")}
             </a>
           )}
         </div>

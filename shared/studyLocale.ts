@@ -20,6 +20,7 @@ import { TUTOR_STRINGS } from "./studyStrings/tutor";
 import { ACCESS_STRINGS } from "./studyStrings/access";
 import { MODE_BAR_STRINGS } from "./studyStrings/modeBar";
 import { SETTINGS_STRINGS } from "./studyStrings/settings";
+import { PRACTICE_STRINGS } from "./studyStrings/practice";
 
 export type { StudyLocale } from "./studyStrings/types";
 import type { StudyLocale } from "./studyStrings/types";
@@ -49,6 +50,7 @@ export const STUDY_STRINGS = {
   ...ACCESS_STRINGS,
   ...MODE_BAR_STRINGS,
   ...SETTINGS_STRINGS,
+  ...PRACTICE_STRINGS,
 } as const satisfies Record<string, Phrase>;
 
 export type StudyStringKey = keyof typeof STUDY_STRINGS;

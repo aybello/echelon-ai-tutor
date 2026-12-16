@@ -5,6 +5,7 @@
  * Step 2: Enter 6-digit code → verify → requested page, /account, or /team
  */
 
+import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import LandingNav from "@/components/LandingNav";
@@ -19,6 +20,7 @@ const LOGO_URL =
 type Step = "email" | "code" | "success" | "error";
 
 export default function OtpLogin() {
+  const tr = useT();
   const queryClient = useQueryClient();
   const [step, setStep] = useState<Step>("email");
   // Pre-fill email from ?email= URL param (set by /account redirect)
@@ -78,7 +80,7 @@ export default function OtpLogin() {
       startResendCooldown();
     },
     onError: (error) => {
-      setErrorMsg(error.message || "We couldn't send your login code. Please try again.");
+      setErrorMsg(error.message || tr("We couldn't send your login code. Please try again.", "Nous n’avons pas pu envoyer votre code de connexion. Veuillez réessayer."));
     },
   });
 
@@ -117,9 +119,9 @@ export default function OtpLogin() {
         setTimeout(() => window.location.assign(finalPath), 2500);
       } else {
         if (data.reason === "expired") {
-          setErrorMsg("This code has expired. Please request a new one.");
+          setErrorMsg(tr("This code has expired. Please request a new one.", "Ce code a expiré. Veuillez en demander un nouveau."));
         } else if (data.reason === "too_many_attempts") {
-          setErrorMsg("Too many incorrect attempts. Please request a new code.");
+          setErrorMsg(tr("Too many incorrect attempts. Please request a new code.", "Trop de tentatives incorrectes. Veuillez demander un nouveau code."));
         } else if (data.reason === "wrong_code") {
           const left = data.attemptsRemaining ?? 0;
           setAttemptsLeft(left);
@@ -127,12 +129,12 @@ export default function OtpLogin() {
           setCode(["", "", "", "", "", ""]);
           inputRefs.current[0]?.focus();
         } else {
-          setErrorMsg("Verification failed. Please try again.");
+          setErrorMsg(tr("Verification failed. Please try again.", "La vérification a échoué. Veuillez réessayer."));
         }
       }
     },
     onError: () => {
-      setErrorMsg("Something went wrong. Please try again.");
+      setErrorMsg(tr("Something went wrong. Please try again.", "Une erreur est survenue. Veuillez réessayer."));
     },
   });
 
@@ -140,7 +142,7 @@ export default function OtpLogin() {
     e.preventDefault();
     if (!email.trim()) return;
     setErrorMsg("");
-    requestOtp.mutate({ email: normalizedEmail, ...invitationScope });
+    requestOtp.mutate({ email: normalizedEmail, ...invitationScope, locale: currentSiteLanguage() });
   }
 
   function handleCodeInput(index: number, value: string) {
@@ -192,10 +194,10 @@ export default function OtpLogin() {
 
   const successDestination = otpSuccessDestination(nextParam, isManager);
   const successLabel = successDestination.startsWith("/team")
-    ? "Go to Team Dashboard →"
+    ? tr("Go to Team Dashboard →", "Accéder au tableau de bord de l’équipe →")
     : successDestination.startsWith("/account")
-      ? "Go to My Account →"
-      : "Continue →";
+      ? tr("Go to My Account →", "Accéder à mon compte →")
+      : tr("Continue →", "Continuer →");
 
   const cardStyle: React.CSSProperties = {
     background: "#fff",
@@ -258,14 +260,14 @@ export default function OtpLogin() {
             />
             <div className="learner-status-glyph" aria-hidden="true">01</div>
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
-              Sign In with a Code
+              {tr("Sign In with a Code", "Se connecter avec un code")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 28px" }}>
-              Enter the email used at checkout or invited by your team. If it matches an eligible account, we'll email a six-digit sign-in code. Verify the code to protect your course access.
+              {tr("Enter the email used at checkout or invited by your team. If it matches an eligible account, we'll email a six-digit sign-in code. Verify the code to protect your course access.", "Entrez l’adresse courriel utilisée lors du paiement ou à laquelle votre équipe a envoyé une invitation. Si elle correspond à un compte admissible, nous vous enverrons un code de connexion à six chiffres par courriel. Vérifiez le code pour protéger votre accès aux cours.")}
             </p>
             <form onSubmit={handleEmailSubmit}>
               <input
-                aria-label="Email address"
+                aria-label={tr("Email address", "Adresse courriel")}
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -293,13 +295,13 @@ export default function OtpLogin() {
                 style={{ ...btnStyle, opacity: requestOtp.isPending ? 0.7 : 1 }}
                 disabled={requestOtp.isPending}
               >
-                {requestOtp.isPending ? "Sending code…" : "Send Code →"}
+                {requestOtp.isPending ? tr("Sending code…", "Envoi du code…") : tr("Send Code →", "Envoyer le code →")}
               </button>
             </form>
             <p style={{ marginTop: 20, fontSize: 13, color: "#94A3B8" }}>
               Need help?{" "}
               <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8", textDecoration: "none", fontWeight: 600 }}>
-                Contact support
+                {tr("Contact support", "Contacter le soutien")}
               </a>
             </p>
           </div>
@@ -315,16 +317,16 @@ export default function OtpLogin() {
             />
             <div className="learner-status-glyph" aria-hidden="true">02</div>
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
-              Check Your Email
+              {tr("Check Your Email", "Vérifiez vos courriels")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 6px" }}>
-              Check your inbox for a six-digit sign-in code. Email entered:
+              {tr("Check your inbox for a six-digit sign-in code. Email entered:", "Vérifiez votre boîte de réception pour trouver votre code de connexion à six chiffres. Adresse courriel saisie :")}
             </p>
             <p style={{ color: "#0F172A", fontSize: 15, fontWeight: 700, margin: "0 0 28px" }}>
               {email}
             </p>
             <p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.6, margin: "0 0 20px" }}>
-              If no code arrives, confirm you used your checkout or team-invitation email, or <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>contact support</a>.
+              {tr("If no code arrives, confirm you used your checkout or team-invitation email, or", "Si vous ne recevez pas de code, vérifiez que vous avez utilisé l’adresse courriel du paiement ou de l’invitation de votre équipe, ou")} <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>{tr("contact support", "contactez le soutien")}</a>.
             </p>
             <form onSubmit={handleCodeSubmit}>
               {/* 6-digit code input boxes */}
@@ -376,7 +378,7 @@ export default function OtpLogin() {
                 }}
                 disabled={verifyOtp.isPending || code.join("").length < 6}
               >
-                {verifyOtp.isPending ? "Verifying…" : "Verify Code →"}
+                {verifyOtp.isPending ? "Verifying…" : tr("Verify Code →", "Vérifier le code →")}
               </button>
             </form>
             <p style={{ marginTop: 20, fontSize: 13, color: "#94A3B8" }}>
@@ -385,7 +387,7 @@ export default function OtpLogin() {
                 onClick={() => {
                   setCode(["", "", "", "", "", ""]);
                   setErrorMsg("");
-                  requestOtp.mutate({ email: normalizedEmail, ...invitationScope });
+                  requestOtp.mutate({ email: normalizedEmail, ...invitationScope, locale: currentSiteLanguage() });
                 }}
                 disabled={requestOtp.isPending || resendCooldown > 0}
                 style={{
@@ -403,7 +405,7 @@ export default function OtpLogin() {
                   ? "Sending…"
                   : resendCooldown > 0
                     ? `Resend in ${resendCooldown}s`
-                    : "Resend code"}
+                    : tr("Resend code", "Renvoyer le code")}
               </button>
             </p>
             <p style={{ marginTop: 8, fontSize: 13, color: "#94A3B8" }}>
@@ -425,7 +427,7 @@ export default function OtpLogin() {
                   fontFamily: "inherit",
                 }}
               >
-                Change email
+                {tr("Change email", "Modifier l’adresse courriel")}
               </button>
             </p>
           </div>
@@ -455,10 +457,10 @@ export default function OtpLogin() {
               ✓
             </div>
             <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>
-              You're signed in!
+              {tr("You're signed in!", "Vous êtes connecté!")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
-              Welcome back, <strong>{email}</strong>. {nextParam ? "Continuing to your requested page" : isManager ? "Opening your team dashboard" : "Opening your account and current course access"}…
+              {tr("Welcome back,", "Bon retour,")} <strong>{email}</strong>. {nextParam ? tr("Continuing to your requested page", "Redirection vers la page demandée") : isManager ? tr("Opening your team dashboard", "Ouverture du tableau de bord de votre équipe") : tr("Opening your account and current course access", "Ouverture de votre compte et de vos accès aux cours en vigueur")}…
             </p>
             <a href={successDestination} style={{ ...btnStyle, textDecoration: "none", boxSizing: "border-box" }}>
               {successLabel}
@@ -490,13 +492,13 @@ export default function OtpLogin() {
               ✕
             </div>
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
-              Something went wrong
+              {tr("Something went wrong", "Une erreur est survenue")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
-              Please try again or contact support.
+              {tr("Please try again or contact support.", "Veuillez réessayer ou contacter le soutien.")}
             </p>
             <button onClick={() => setStep("email")} style={btnStyle}>
-              Try Again →
+              {tr("Try Again →", "Réessayer →")}
             </button>
           </div>
         )}

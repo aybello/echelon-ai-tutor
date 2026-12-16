@@ -113,7 +113,9 @@ it("restores each preceding US finder selection through browser history", async 
     await page.goBack({ waitUntil: "commit" });
     expect(await page.getByLabel("1. State").inputValue()).toBe("PA");
     expect(await page.getByLabel("2. System").inputValue()).toBe("water-distribution");
-    await page.getByLabel("3. Level").selectOption("pa-class-e-water-distribution");
+    // Pennsylvania has one water distribution course, so it is shown directly with no level menu.
+    expect(await page.getByLabel("3. Level").count()).toBe(0);
+    expect(await page.locator("[data-finder-single-level]").count()).toBe(1);
     expect(await page.getByRole("link", { name: "Try this course", exact: true }).getAttribute("href")).toBe("/us/practice/pa-class-e-water-distribution?country=US&state=PA");
   });
 });
@@ -230,8 +232,8 @@ it("preserves the selected workspace course in mobile Pricing on the US domain",
   await fixture("/dashboard?course=tx-water-c-distribution", 390, async page => {
     await page.getByRole("button", {name: "Open navigation menu"}).click();
     const href = await page.locator(".echelon-mobile-pricing-link").getAttribute("href");
-    expect(href).toContain("tx-water-c-distribution");
-    expect(href).not.toContain("#course-prices");
+    // The chosen course travels to its own course pass, never back to the quiz.
+    expect(href).toBe("/us/courses?country=US&state=TX&stream=water-distribution&usProduct=tx-water-c-distribution#course-prices");
   }, "echelonpass.com");
 });
 for (const width of [390, 1440]) it(`retains state and stream through Resources at ${width}px`, async () => {

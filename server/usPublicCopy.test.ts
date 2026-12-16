@@ -225,12 +225,12 @@ describe("US landing copy and shared presentation", () => {
     expect(landing).not.toMatch(/132400|10700|58,260|US Operators Employed|Annual Job Openings|Median Annual Salary/);
     expect(landing).toContain('<HomepageCourseDiscovery defaultCountry="us" />');
     expect(landing).not.toMatch(/<form\b[^>]*action="\/us\/courses"/);
-    expect(finder).toContain('const regionLabel = isUS ? "State" : "Province"');
+    expect(finder).toContain('const regionLabel = isUS ? t("State", "État") : "Province"');
     for (const field of ["region", "track", "course"]) {
       expect(finder).toContain('id={`${id}-' + field + '`}');
     }
     expect(finder).toContain('usCourseHref(course, "practice", state?.code)');
-    expect(finder).toContain('href={quizHref}>Try this course');
+    expect(finder).toContain('href={quizHref}>{t("Try this course", "Essayer ce cours")}');
     expect(landing).toContain('href={catalogueHref(item.key)}');
     expect(landing).toContain('href="/us/courses"');
     expect(landing).toContain('href="/us/teams"');

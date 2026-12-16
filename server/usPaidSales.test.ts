@@ -120,7 +120,11 @@ describe("owner-authorized US individual paid sales", () => {
     const key = bank.courseKey;
     const course = getCourseByKey(key)!;
     const path = individualCheckoutCancelPath(key, "https://evil.test/pricing?state=TX&next=https://evil.test", "https://echelon.test");
-    expect(path.split("?")[0]).toBe(course.quizPath);
+    // A cancelled payment returns to this exact course's price card, never to another course.
+    const cancel = new URL(path, "https://echelon.test");
+    expect(cancel.pathname).toBe("/us/courses");
+    expect(cancel.searchParams.get("usProduct")).toBe(key);
+    expect(cancel.hash).toBe("#course-prices");
     expect(path).not.toContain("evil");
     expect(path).not.toContain("province=");
     const links = purchasedCourseNavigation(key)!.links.map(link => link.path);

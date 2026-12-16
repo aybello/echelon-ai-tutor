@@ -26,7 +26,7 @@ const positioning = "AI-powered exam prep for the skilled-trades workforce, star
 describe("bounded company positioning alignment", () => {
   it("keeps homepage client, default and server titles and descriptions aligned", () => {
     const title = "AI-Powered Exam Prep for Skilled Trades";
-    expect(landing).toContain(`title: "${title}"`);
+    expect(landing).toContain(`title: t("${title}"`);
     expect(home.title).toBe(`${title} | Echelon Institute`);
     expect(template).toContain(`<title>${home.title}</title>`);
     for (const value of [landing, template, home.description, websiteSchema.description]) {

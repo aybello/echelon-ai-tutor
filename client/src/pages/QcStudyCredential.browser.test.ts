@@ -199,7 +199,7 @@ describe("credential boundaries on the registered Quebec workspaces", { timeout:
     await fixture(opa.quizPath, "a", async (page, rpc) => {
       await screen(page, "Pratique TEST-a").waitFor();
       const q = page.getByTestId("practice-question"), id = () => q.getAttribute("data-question-id");
-      const progress = page.getByRole("progressbar", { name: "Session progress" });
+      const progress = page.getByRole("progressbar", { name: /Session progress|Progression de la séance/ });
       const reads = () => rpc.calls.filter(c => c.path === "quiz.getRandomQuestions");
       const starts = () => rpc.calls.filter(c => c.path === "funnelAnalytics.track" && c.input.event === "quiz_started").length;
       const first = await id();
@@ -211,7 +211,7 @@ describe("credential boundaries on the registered Quebec workspaces", { timeout:
       await answer(page, true);
       const third = await id();
       await page.locator(".qs-option").nth(1).click();
-      await page.getByRole("button", { name: /Back to previous answer/ }).click();
+      await page.getByRole("button", { name: /Back to previous answer|Revenir à la réponse précédente/ }).click();
       expect(await id()).toBe(second);
       const picked = page.locator('.qs-option[aria-pressed="true"]');
       const selection = await picked.textContent();
@@ -246,8 +246,8 @@ describe("credential boundaries on the registered Quebec workspaces", { timeout:
     await fixture(`${ord.quizPath}?module=S%C3%A9curit%C3%A9`, "a", async (page, rpc) => {
       await screen(page, "Pratique TEST-a").waitFor();
       const q = page.getByTestId("practice-question"), paidId = Number(await q.getAttribute("data-question-id"));
-      const back = page.getByRole("button", { name: /Back to previous answer/ });
-      const progress = page.getByRole("progressbar", { name: "Session progress" });
+      const back = page.getByRole("button", { name: /Back to previous answer|Revenir à la réponse précédente/ });
+      const progress = page.getByRole("progressbar", { name: /Session progress|Progression de la séance/ });
       const reads = () => rpc.calls.filter(c => c.path === "quiz.getRandomQuestions");
       const locked = rpc.hold("quiz.getRandomQuestions", "a");
       rpc.pageLocked = true;
@@ -340,7 +340,7 @@ describe("credential boundaries on the registered Quebec workspaces", { timeout:
       expect(reads()[count].input.excludeIds).toEqual([]);
       if (paid) expect(reads()[count].input.topic).toBe("fixture-single");
       refill.release(); await page.getByTestId("practice-question").filter({ hasText: stem }).waitFor();
-      expect(await page.getByRole("progressbar", { name: "Session progress" }).getAttribute("aria-valuenow")).toBe("0");
+      expect(await page.getByRole("progressbar", { name: /Session progress|Progression de la séance/ }).getAttribute("aria-valuenow")).toBe("0");
     });
   });
   it("opens the full reader only after verification, including same-tab restore and cookie-only owner changes", async () => {

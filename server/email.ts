@@ -10,6 +10,8 @@ export interface ContactEmailPayload {
   email: string;
   subject: string;
   message: string;
+  /** The visitor's site language, for the automatic reply only. */
+  locale?: "en" | "fr";
 }
 
 export interface PurchaseConfirmationPayload {
@@ -23,13 +25,21 @@ export interface PurchaseConfirmationPayload {
   quizPath: string;  // e.g. "/class1-ww"
   mockPath: string;  // e.g. "/class1-ww-mock"
   accessExpiresAt: Date | string | null;
+  /** Receipt language: the checkout's site language. Older queued receipts have none (English). */
+  locale?: "en" | "fr";
 }
 
-export function purchaseAccessLabel(accessExpiresAt: PurchaseConfirmationPayload["accessExpiresAt"]): string {
-  if (!accessExpiresAt) return "Your recorded access term is available in your account";
+/** A Quebec course's receipt is always French; otherwise the buyer's checkout language. */
+export function purchaseEmailLocale(payload: Pick<PurchaseConfirmationPayload, "locale" | "productKey">): "en" | "fr" {
+  return payload.locale === "fr" || resolveCourseKey(payload.productKey)?.examFamily === "qc-state" ? "fr" : "en";
+}
+
+export function purchaseAccessLabel(accessExpiresAt: PurchaseConfirmationPayload["accessExpiresAt"], locale: "en" | "fr" = "en"): string {
+  const unknown = locale === "fr" ? "La durée de votre accès est indiquée dans votre compte" : "Your recorded access term is available in your account";
+  if (!accessExpiresAt) return unknown;
   const expiry = accessExpiresAt instanceof Date ? accessExpiresAt : new Date(accessExpiresAt);
-  if (Number.isNaN(expiry.getTime())) return "Your recorded access term is available in your account";
-  return `Access expires ${new Intl.DateTimeFormat("en-CA", {
+  if (Number.isNaN(expiry.getTime())) return unknown;
+  return `${locale === "fr" ? "Accès valide jusqu'au" : "Access expires"} ${new Intl.DateTimeFormat(locale === "fr" ? "fr-CA" : "en-CA", {
     timeZone: "UTC",
     year: "numeric",
     month: "long",
@@ -47,7 +57,9 @@ export function purchaseAccessSummary(accessExpiresAt: PurchaseConfirmationPaylo
 export function formatPurchasePaymentAmount(
   amountCents: number,
   currency: PurchaseConfirmationPayload["paymentCurrency"] = "cad",
+  locale: "en" | "fr" = "en",
 ): string {
+  if (locale === "fr") return `${(amountCents / 100).toFixed(2).replace(".", ",")} ${currency === "usd" ? "$ US" : "$ CA"}`;
   const prefix = currency === "usd" ? "US$" : "CA$";
   return `${prefix}${(amountCents / 100).toFixed(2)}`;
 }
@@ -112,9 +124,10 @@ export async function sendPurchaseConfirmationEmail(
     throw new Error("Email service not configured");
   }
 
-  const confirmation = renderPurchaseConfirmationEmail(payload, {
-    amountFormatted: formatPurchasePaymentAmount(amountCAD, paymentCurrency),
-    accessLabel: purchaseAccessLabel(accessExpiresAt),
+  const locale = purchaseEmailLocale(payload);
+  const confirmation = renderPurchaseConfirmationEmail({ ...payload, locale }, {
+    amountFormatted: formatPurchasePaymentAmount(amountCAD, paymentCurrency, locale),
+    accessLabel: purchaseAccessLabel(accessExpiresAt, locale),
   });
   const confirmationMail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
@@ -401,38 +414,43 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
   };
 
   // ── 2. Auto-reply confirmation to the submitter ─────────────────────────
+  const fr = payload.locale === "fr";
+  const L = (english: string, french: string) => fr ? french : english;
   const autoReplyMail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
     to: `"${name}" <${email}>`,
-    subject: `We received your message — Echelon Institute`,
-    text: `Hi ${name},\n\nThank you for reaching out to Echelon Institute! We've received your message and will get back to you within 1 business day.\n\nHere's a copy of what you sent:\n\nSubject: ${subject}\n\n${message}\n\n---\nEchelon Institute\nPhone: 289-788-1885\nEmail: abello@echeloninstitute.ca\nhttps://echeloninstitute.ca`,
+    subject: L(`We received your message — Echelon Institute`, `Nous avons bien reçu votre message — Echelon Institute`),
+    text: fr
+      ? `Bonjour ${name},\n\nMerci d'avoir écrit à Echelon Institute! Nous avons bien reçu votre message et vous répondrons en un jour ouvrable.\n\nVoici une copie de votre message :\n\nSujet : ${subject}\n\n${message}\n\n---\nEchelon Institute\nTéléphone : 289-788-1885\nCourriel : abello@echeloninstitute.ca\nhttps://echeloninstitute.ca`
+      : `Hi ${name},\n\nThank you for reaching out to Echelon Institute! We've received your message and will get back to you within 1 business day.\n\nHere's a copy of what you sent:\n\nSubject: ${subject}\n\n${message}\n\n---\nEchelon Institute\nPhone: 289-788-1885\nEmail: abello@echeloninstitute.ca\nhttps://echeloninstitute.ca`,
     html: renderEchelonEmail({
-      headingHtml: `Thanks for reaching out!`,
+      headingHtml: L(`Thanks for reaching out!`, `Merci de nous avoir écrit!`),
       beforeHeadingHtml: `
 
 `,
       bodyHtml: `
-<p style="margin:8px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">We've received your message and will reply within 1 business day.</p>
+<p style="margin:8px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("We've received your message and will reply within 1 business day.", "Nous avons bien reçu votre message et vous répondrons en un jour ouvrable.")}</p>
 
 
-<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Hi <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${name}</strong>,</p>
+<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Hi", "Bonjour")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${name}</strong>,</p>
 <p style="margin:0 0 20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-            Thank you for contacting <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Echelon Institute</strong>. We've received your message and our team will get back to you as soon as possible — typically within 1 business day.
+            ${L("Thank you for contacting", "Merci d'avoir communiqué avec")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Echelon Institute</strong>. ${L("We've received your message and our team will get back to you as soon as possible — typically within 1 business day.", "Nous avons bien reçu votre message et notre équipe vous répondra dès que possible, habituellement en un jour ouvrable.")}
           </p>
 <div style="padding:16px 20px;margin-bottom:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
-<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">YOUR MESSAGE</p>
-<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Subject:</strong> ${subject}</p>
+<p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${L("YOUR MESSAGE", "VOTRE MESSAGE")}</p>
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${L("Subject:", "Sujet :")}</strong> ${subject}</p>
 <p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${message}</p>
 </div>
 `,
       footerHtml: `
 <p style="margin:0 0 4px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">📞 <a href="tel:+12897881885" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">289-788-1885</a></p>
 <p style="margin:0 0 4px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">✉️ <a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
-<p style="margin:8px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Canada's AI-powered exam prep platform for water and wastewater operators.</p>
+<p style="margin:8px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Canada's AI-powered exam prep platform for water and wastewater operators.", "La plateforme canadienne de préparation aux examens propulsée par l'IA pour les opérateurs en eau potable et en eaux usées.")}</p>
 
 
 `,
-      titleHtml: `Echelon Institute`
+      titleHtml: `Echelon Institute`,
+      lang: fr ? "fr-CA" : "en-CA",
     }),
   };
 
@@ -1041,6 +1059,8 @@ export interface OtpEmailPayload {
   email: string;
   code: string;
   expiresInMinutes: number;
+  /** The visitor's site language when they asked for the code. */
+  locale?: "en" | "fr";
 }
 
 /**
@@ -1048,6 +1068,8 @@ export interface OtpEmailPayload {
  */
 export async function sendOtpEmail(payload: OtpEmailPayload): Promise<void> {
   const { email, code, expiresInMinutes } = payload;
+  const fr = payload.locale === "fr";
+  const L = (english: string, french: string) => fr ? french : english;
 
   let transporter: Transporter;
   if (ENV.smtpHost && ENV.smtpUser && ENV.smtpPass) {
@@ -1071,45 +1093,46 @@ export async function sendOtpEmail(payload: OtpEmailPayload): Promise<void> {
   const mail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
     to: email,
-    subject: `Your Echelon Institute login code: ${displayCode}`,
+    subject: fr ? `Votre code de connexion Echelon Institute : ${displayCode}` : `Your Echelon Institute login code: ${displayCode}`,
     text: [
-      `Hi there,`,
+      L(`Hi there,`, `Bonjour,`),
       ``,
-      `Your one-time login code for Echelon Institute is:`,
+      L(`Your one-time login code for Echelon Institute is:`, `Votre code de connexion à usage unique pour Echelon Institute est :`),
       ``,
       `  ${displayCode}`,
       ``,
-      `Enter this code on the login page. It expires in ${expiresInMinutes} minutes.`,
+      L(`Enter this code on the login page. It expires in ${expiresInMinutes} minutes.`, `Entrez ce code sur la page de connexion. Il expire dans ${expiresInMinutes} minutes.`),
       ``,
-      `If you didn't request this, you can safely ignore this email.`,
+      L(`If you didn't request this, you can safely ignore this email.`, `Si vous n'avez pas fait cette demande, vous pouvez ignorer ce courriel.`),
       ``,
-      `- The Echelon Institute Team`,
+      L(`- The Echelon Institute Team`, `- L'équipe d'Echelon Institute`),
     ].join("\n"),
     html: renderEchelonEmail({
-      headingHtml: `Your Login Code`,
+      headingHtml: L(`Your Login Code`, `Votre code de connexion`),
       beforeHeadingHtml: `
 <div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔑</div>
 `,
       bodyHtml: `
-<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Enter this code to access your courses.</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Enter this code to access your courses.", "Entrez ce code pour accéder à vos cours.")}</p>
 
 <p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-              Use the code below to sign in to Echelon Institute. No password needed.
+              ${L("Use the code below to sign in to Echelon Institute. No password needed.", "Utilisez le code ci-dessous pour vous connecter à Echelon Institute. Aucun mot de passe requis.")}
             </p>
 <div style="padding:24px;margin:0 auto 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
 <span style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-family:'Courier New',Courier,monospace;font-size:32px;line-height:40px;letter-spacing:1px;font-weight:700;white-space:nowrap;">${displayCode}</span>
 </div>
 <p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-              This code expires in <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${expiresInMinutes} minutes</strong> and can only be used once.
+              ${L("This code expires in", "Ce code expire dans")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${expiresInMinutes} minutes</strong> ${L("and can only be used once.", "et ne peut être utilisé qu'une seule fois.")}
             </p>
 `,
       footerHtml: `
 <p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-                If you didn't request this code, you can safely ignore this email.
+                ${L("If you didn't request this code, you can safely ignore this email.", "Si vous n'avez pas demandé ce code, vous pouvez ignorer ce courriel.")}
               </p>
 
 `,
-      titleHtml: `Echelon Institute`
+      titleHtml: `Echelon Institute`,
+      lang: fr ? "fr-CA" : "en-CA",
     }),
   };
 
