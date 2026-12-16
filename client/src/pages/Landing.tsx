@@ -18,6 +18,7 @@ import HomepageProductDemo from "@/components/HomepageProductDemo";
 import HomepageCourseDiscovery from "@/components/HomepageCourseDiscovery";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
 import LearnerReviews from "@/components/LearnerReviews";
+import HomepageTeams from "@/components/HomepageTeams";
 import TrainingShowcase from "@/components/TrainingShowcase";
 import NationalWaitlistModal from "@/components/NationalWaitlistModal";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -312,6 +313,8 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
 
         <LearnerReviews />
 
+        <HomepageTeams />
+
         <section id="continuing-education" className="homepage-section homepage-education" aria-labelledby="homepage-education-title">
           <div className="homepage-education-copy">
             <span className="homepage-kicker"><GraduationCap size={17} aria-hidden="true" /> {t("Continuing education", "Formation continue")}</span>
@@ -329,19 +332,6 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
           </div>
         </section>
 
-        <section id="teams" className="homepage-team-section" aria-labelledby="homepage-team-title">
-          <div className="homepage-team-content">
-            <span className="homepage-kicker">{t("For utilities and employers", "Pour les municipalités et les employeurs")}</span>
-            <h2 id="homepage-team-title">{t("See who is practising. Know where to support them.", "Voyez qui pratique. Sachez où les soutenir.")}</h2>
-            <p>{t("Give each operator a structured path to their next exam. Review individual assessment sessions, results and topic gaps so training conversations start with evidence, not guesswork.", "Donnez à chaque opérateur un parcours structuré vers son prochain examen. Consultez les séances, les résultats et les sujets à revoir pour que les discussions de formation s'appuient sur des faits.")}</p>
-            <div className="homepage-employer-actions"><Link href="/teams" className="homepage-primary-button">{t("Explore team training", "Découvrir la formation d'équipe")} <ArrowRight size={17} aria-hidden="true" /></Link><a href="mailto:abello@echeloninstitute.ca?subject=Employer%20training%20enquiry" className="homepage-text-link">{t("Enquire about team training", "Nous écrire au sujet d'une équipe")} <ArrowRight size={16} aria-hidden="true" /></a></div>
-          </div>
-          <div className="homepage-team-preview" aria-label={t("Illustrative team training overview", "Aperçu illustratif de la formation d'équipe")}>
-            <div><span>{t("Team training overview", "Aperçu de la formation d'équipe")}</span><small>{t("Illustrative preview", "Aperçu illustratif")}</small></div>
-            <dl><div><dt>{t("Organize", "Organiser")}</dt><dd>{t("Assign operator licences", "Attribuer les licences")}</dd></div><div><dt>{t("Follow", "Suivre")}</dt><dd>{t("Individual assessment activity", "Activité de chaque opérateur")}</dd></div><div><dt>{t("Support", "Soutenir")}</dt><dd>{t("Results and topic gaps", "Résultats et sujets à revoir")}</dd></div></dl>
-            <p><Check size={15} aria-hidden="true" /> {t("Follow each assigned operator's preparation in one place.", "Suivez la préparation de chaque opérateur au même endroit.")}</p>
-          </div>
-        </section>
 
         <section id="faq" className="homepage-section homepage-faq-section" aria-labelledby="homepage-faq-title">
           <div className="homepage-section-heading"><span className="homepage-kicker">{t("Before you start", "Avant de commencer")}</span><h2 id="homepage-faq-title">{t("A few useful answers.", "Quelques réponses utiles.")}</h2></div>
@@ -350,6 +340,7 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
             <FaqItem question={t("How does course access work?", "Comment fonctionne l'accès aux cours?")} answer={t("For paid operator courses, an Individual Exam Pass provides 12 months of access to one selected course from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.", "Pour les cours payants, un accès individuel donne 12 mois d'accès à un cours choisi à partir du paiement, ou l'accès peut venir d'une licence d'équipe attribuée. La pratique et les examens blancs 309A de l'Ontario sont gratuits.")} />
             <FaqItem question={t("Do the questions match the real exam?", "Les questions correspondent-elles au vrai examen?")} answer={t("The question banks are designed around relevant exam blueprints and reviewed through Echelon's content-quality process. Echelon is an independent preparation provider; confirm current requirements with your certifying authority.", "Les banques de questions sont conçues selon les plans d'examen pertinents. Echelon est un fournisseur de préparation indépendant; confirmez les exigences actuelles auprès de votre organisme de certification. Au Québec, c'est le ministère du Travail, de l'Emploi et de la Solidarité sociale.")} />
             <FaqItem question={t("What is included in a course?", "Qu'est-ce qui est inclus dans un cours?")} answer={t("Echelon brings together practice questions with explanations, AI tutoring, timed mock exams, flashcards, study notes, formulas and progress tracking. Interactive learning games add another way to practise. Open your course to see its available tools; Ontario 309A currently offers free practice and mock exams. Continuing education courses offer separate self-paced non-credit pilot learning and do not award approved CEUs or regulatory recognition. The pricing page confirms paid-course inclusions and access before checkout.", "Echelon réunit des questions de pratique expliquées, le Tuteur IA, des examens blancs chronométrés, des cartes mémoire et le suivi de progression. Ouvrez votre cours pour voir ses outils. Les cours du Québec sont en français; les autres cours sont en anglais. La formation continue est offerte en anglais, sans UEC approuvées ni reconnaissance réglementaire.")} />
+            <FaqItem question={t("Can my employer pay for my training?", "Mon employeur peut-il payer ma formation?")} answer={t("Yes. Many utilities buy team licences and assign them to their operators. Send your supervisor the Team training page (echeloninstitute.ca/teams): plans start at CA$39 per operator, municipalities can pay by invoice or purchase order, and managers can request a 3-operator pilot first.", "Oui. Plusieurs municipalités achètent des licences d'équipe pour leurs opérateurs. Transmettez la page Formation d'équipe (echeloninstitute.ca/teams) à votre superviseur : les forfaits commencent à 39 $ CA par opérateur, les municipalités peuvent payer par facture ou bon de commande, et les gestionnaires peuvent d'abord demander un projet pilote de 3 opérateurs.")} />
             <FaqItem question={t("Can I get a refund?", "Puis-je obtenir un remboursement?")} answer={t(`${INDIVIDUAL_REFUND_SUMMARY} Email ${REFUND_CONTACT_EMAIL} with your purchase email and Stripe receipt.`, `Consultez notre politique de remboursement. Écrivez à ${REFUND_CONTACT_EMAIL} avec le courriel utilisé pour l'achat et votre reçu Stripe.`)} />
           </div>
         </section>

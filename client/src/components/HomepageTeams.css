@@ -1,0 +1,63 @@
+/* Homepage Teams band: what an employer gets, the real manager view (sample data), starting prices and proof. */
+.homepage-teams { padding: 84px max(20px, calc((100% - 1128px) / 2)); background: var(--home-surface); border-top: 1px solid var(--home-border); border-bottom: 1px solid var(--home-border); }
+.homepage-teams-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
+.homepage-teams-copy h2 { margin: 10px 0 0; color: var(--home-navy); font-size: clamp(30px, 4vw, 46px); letter-spacing: -.05em; line-height: 1.1; }
+.homepage-teams-lead { margin: 16px 0 0; color: var(--home-muted); font-size: 17px; line-height: 1.6; }
+.homepage-teams-benefits { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 16px; }
+.homepage-teams-benefits li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start; }
+.homepage-teams-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 8px; background: var(--home-teal-soft); color: var(--home-teal); }
+.homepage-teams-benefits strong { display: block; color: var(--home-navy); font-size: 16px; line-height: 1.35; }
+.homepage-teams-benefits small { display: block; margin-top: 3px; color: var(--home-muted); font-size: 14px; line-height: 1.5; }
+
+.homepage-teams-dashboard { margin: 0; padding: 20px; border: 1px solid #C7DAEF; border-radius: 10px; background: #fff; box-shadow: var(--home-shadow); min-width: 0; }
+.homepage-teams-dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--home-navy); font-size: 14px; }
+.homepage-teams-dash-head span { padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.homepage-teams-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.homepage-teams-stats div { padding: 10px; border: 1px solid var(--home-border); border-radius: 8px; background: #F8FBFF; }
+.homepage-teams-stats dt { color: var(--home-muted); font-size: 11px; line-height: 1.3; }
+.homepage-teams-stats dd { margin: 4px 0 0; color: var(--home-navy); font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.homepage-teams-stats dd.is-alert { color: #B91C1C; }
+.homepage-teams-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.homepage-teams-table thead th { padding: 0 8px 8px 0; color: var(--home-muted); font-size: 11px; font-weight: 600; text-align: left; white-space: nowrap; }
+.homepage-teams-table :is(th, td) { padding: 10px 8px 10px 0; border-top: 1px solid var(--home-border); vertical-align: middle; text-align: left; }
+.homepage-teams-table thead th { border-top: 0; }
+.homepage-teams-table tbody th span { display: block; color: var(--home-navy); font-weight: 700; }
+.homepage-teams-table tbody th small, .homepage-teams-table td small { display: block; color: var(--home-muted); font-size: 11px; font-weight: 400; }
+.homepage-teams-table td { color: var(--home-copy); }
+.homepage-teams-bar { display: block; width: 84px; height: 6px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+.homepage-teams-bar span { display: block; height: 100%; border-radius: 99px; background: #0b5fa5; }
+.homepage-teams-bar span[data-status="stalled"] { background: #DC2626; }
+.homepage-teams-bar span[data-status="exam"] { background: #D97706; }
+.homepage-teams-bar span[data-status="ready"] { background: #15803D; }
+.homepage-teams-chip { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; background: #E0F2FE; color: #075985; }
+.homepage-teams-chip[data-status="ready"] { background: #DCFCE7; color: #166534; }
+.homepage-teams-chip[data-status="exam"] { background: #FEF3C7; color: #92400E; }
+.homepage-teams-chip[data-status="stalled"] { background: #FEE2E2; color: #991B1B; }
+.homepage-teams-dashboard figcaption { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--home-border); color: var(--home-copy); font-size: 12px; }
+.homepage-teams-dashboard figcaption svg { color: var(--home-teal); flex: 0 0 auto; }
+
+.homepage-teams-offer { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--home-border); display: grid; gap: 22px; }
+.homepage-teams-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.homepage-teams-plans > div { padding: 16px 18px; border: 1px solid var(--home-border); border-radius: 10px; background: #fff; }
+.homepage-teams-plans dt { color: var(--home-teal); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.homepage-teams-plans dd { margin: 6px 0 0; color: var(--home-copy); font-size: 14px; }
+.homepage-teams-plans dd strong { color: var(--home-navy); font-family: Manrope, sans-serif; font-size: 20px; letter-spacing: -.02em; }
+.homepage-teams-plans dd small { color: var(--home-muted); font-size: 13px; line-height: 1.45; }
+.homepage-teams-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.homepage-teams-secondary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--home-navy); font-weight: 700; text-decoration: none; }
+.homepage-teams-secondary:hover { text-decoration: underline; }
+.homepage-teams-email { color: var(--home-muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.homepage-teams-reassure { margin: -6px 0 0; color: var(--home-muted); font-size: 13px; }
+.homepage-teams-proof { margin: 0; color: var(--home-muted); font-size: 13px; }
+
+@media (max-width: 960px) {
+  .homepage-teams-inner { grid-template-columns: 1fr; }
+  .homepage-teams-plans { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .homepage-teams { padding-block: 60px; }
+  .homepage-teams-dashboard { padding: 14px; }
+  .homepage-teams-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage-teams-table thead th:nth-child(2), .homepage-teams-table td:nth-child(2) { display: none; }
+  .homepage-teams-bar { width: 56px; }
+}

@@ -5,6 +5,7 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8"
 describe("premium homepage contracts", () => {
   const landing = read("client/src/pages/Landing.tsx");
   const css = read("client/src/pages/Landing.css");
+  const teams = read("client/src/components/HomepageTeams.tsx");
   it("shows all three pillars without overstating current trade coverage", () => {
     const hero = read("client/src/components/CoursePathHero.tsx");
     expect(hero).toContain("AI-powered exam prep for skilled trades");
@@ -23,7 +24,8 @@ describe("premium homepage contracts", () => {
     expect(landing).not.toContain('className="homepage-proof-strip"');
   });
   it("groups preparation into meaningful stages with accurate game scope", () => {
-    for (const phrase of ["More than a question bank", "01 / Understand", "02 / Practise by doing", "03 / Rehearse the exam", "AI tutor follow-up questions", "Interactive learning games", "progress tracking", "individual assessment sessions, results and topic gaps"]) expect(landing).toContain(phrase);
+    for (const phrase of ["More than a question bank", "01 / Understand", "02 / Practise by doing", "03 / Rehearse the exam", "AI tutor follow-up questions", "Interactive learning games", "progress tracking"]) expect(landing).toContain(phrase);
+    expect(teams).toContain("see who is ready and who has stalled");
     expect(landing).toContain("Water OIT and Ontario Class 1 Water also include five deeper games");
     expect(landing).toContain("Ontario 309A offers free practice and mock exams, not interactive games");
     expect(landing).toContain('href="/courses/oit/interactive"');
@@ -45,15 +47,17 @@ describe("premium homepage contracts", () => {
     expect(landing).toContain('href="/quiz" className="homepage-preview-path"');
     expect(landing).toContain('href="/oit-ww" className="homepage-preview-path"');
     expect(landing).toContain("the OIT preview adds 50 flashcards and 30 mock questions");
-    expect(landing).toContain("Employer%20training%20enquiry");
-    const employer = landing.split('<section id="teams"')[1].split("</section>")[0];
-    expect(employer).not.toMatch(/href="\/(?:pricing|quiz|oit-ww)"/);
-    expect(employer).toContain("Illustrative preview");
+    // The employer band lives in HomepageTeams: its own contact, team links only, and a clearly labelled sample.
+    expect(landing).toContain("<HomepageTeams />");
+    expect(teams).toContain("Employer%20training%20enquiry");
+    expect(teams).not.toMatch(/href="\/(?:pricing|quiz|oit-ww)"/);
+    expect(teams).toContain('"Sample data"');
   });
   it("keeps one canonical customer strip and useful existing sections", () => {
     expect(landing.match(/<TrustedOrganizations \/>/g)).toHaveLength(1);
     expect(landing).not.toContain('className="homepage-customer-proof"');
-    for (const text of ['id="courses"', 'id="tools"', 'id="teams"', 'id="faq"', "<BlogPreviewSection />", "<ContactSection />", "<HomepageProductDemo />"]) expect(landing).toContain(text);
+    expect(teams).toContain('id="teams"');
+    for (const text of ['id="courses"', 'id="tools"', 'id="faq"', "<BlogPreviewSection />", "<ContactSection />", "<HomepageProductDemo />"]) expect(landing).toContain(text);
     expect(css).toContain(".homepage-learning-stages");
     expect(css).toContain("@media (max-width: 640px)");
   });

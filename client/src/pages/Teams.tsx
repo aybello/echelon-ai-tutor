@@ -72,7 +72,10 @@ export default function Teams() {
   const [seatInput, setSeatInput] = useState("5");
   const [organizationName, setOrganizationName] = useState("");
   const [managerEmail, setManagerEmail] = useState("");
-  const [inquiryOpen, setInquiryOpen] = useState<"quote" | "pilot" | null>(null);
+  // /teams?request=pilot or ?request=quote (linked from the homepage) opens that request form directly.
+  const [inquiryOpen, setInquiryOpen] = useState<"quote" | "pilot" | null>(() => {
+    try { const request = new URLSearchParams(window.location.search).get("request"); return request === "pilot" || request === "quote" ? request : null; } catch { return null; }
+  });
   const [contactName, setContactName] = useState("");
   const [inquiryNotes, setInquiryNotes] = useState("");
   const [callbackPhone, setCallbackPhone] = useState("");

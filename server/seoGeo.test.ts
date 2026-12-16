@@ -123,8 +123,9 @@ describe("SEO and geographic landing-page contract", () => {
       path.resolve(process.cwd(), "client/src/components/HomepageProductDemo.tsx"),
       "utf8"
     );
-    expect(landing).toContain("Illustrative preview");
-    expect(landing).toContain("Illustrative team training overview");
+    const teams = fs.readFileSync(path.resolve(process.cwd(), "client/src/components/HomepageTeams.tsx"), "utf8");
+    expect(teams).toContain("Example manager dashboard with sample data");
+    expect(teams).toContain('"Sample data"');
     expect(demo).toContain("Interactive example · Water Class 1");
     expect(demo).toContain("Try it here. No account needed; this example isn’t saved.");
     expect(demo).toContain("Show worked solution");
