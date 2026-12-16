@@ -49,7 +49,11 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
   }
 
   const listed = availability.data?.products.some(item => item.key === courseKey) === true;
-  const status = availability.isLoading ? "loading" : availability.isError ? "error" : listed ? "available" : "unavailable";
+  // Inventory can resolve before identity. Do not briefly sell an already-owned
+  // pass while that independent access request is still pending or has failed.
+  const accessPending = owned.isLoading || (!owned.data && !owned.isError);
+  const status = availability.isLoading ? "loading" : availability.isError ? "error" : !listed ? "unavailable"
+    : owned.isError ? "access-error" : accessPending ? "checking-access" : "available";
   const pending = checkout.isPending || inFlight.current;
   const price = formatProductPrice(product);
   // Inclusions come from this course's own registry entry, so they are true for
@@ -79,6 +83,13 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
       {pending ? "Opening checkout…" : `Buy course pass · ${price}`}
     </button>
     {status === "loading" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking course availability…</p>}
+    {status === "checking-access" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking existing course access…</p>}
+    {status === "access-error" && <p role="alert" style={{ fontSize: 13, marginTop: 8 }}>
+      We could not check your existing course access. Please check before buying again.{" "}
+      <button type="button" className="us-text-button" onClick={() => void owned.refetch()} style={{ background: "none", border: 0, padding: 0, color: "#1D4ED8", textDecoration: "underline", cursor: "pointer", font: "inherit" }}>
+        Check access again
+      </button>
+    </p>}
     {status === "unavailable" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>This course pass is not available to buy right now. Your free preview is still open.</p>}
     {status === "error" && <p role="alert" style={{ fontSize: 13, marginTop: 8 }}>
       We could not check whether this course is available.{" "}
