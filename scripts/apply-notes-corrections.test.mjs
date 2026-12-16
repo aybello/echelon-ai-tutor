@@ -50,3 +50,32 @@ test('dry run writes nothing; apply needs the dry-run plan and then writes once'
   const done = await applyCorrections({ conn: real, corrections: [fix], apply: true, expectedPlan: receipt.plan, evidencePath: join(dir, 'apply.json') });
   assert.equal(done.mode, 'committed'); assert.equal(real.calls.filter(c => c === 'UPDATE').length, 1); assert.ok(existsSync(join(dir, 'apply.json.committed.json')));
 });
+
+test('committed update remains committed if post-commit evidence disk fails', async () => {
+  const rows = new Map([['bank-a', JSON.stringify(notes().get('bank-a'))]]);
+  const dry = await applyCorrections({ conn: fakeConn(rows), corrections: [fix], evidencePath: 'dry', persist: () => {} });
+  const conn = fakeConn(rows);
+  const result = await applyCorrections({ conn, corrections: [fix], apply: true, expectedPlan: dry.plan, evidencePath: 'apply', persist: path => {
+    if (path.endsWith('.committed.json')) throw new Error('ENOSPC');
+  } });
+  assert.equal(result.mode, 'committed');
+  assert.equal(result.evidenceStatus, 'post-commit-write-failed');
+  assert.equal(result.evidenceError, 'ENOSPC');
+  assert.ok(!conn.calls.includes('rollback'));
+  assert.ok(result.after['bank-a']);
+});
+
+test('failed COMMIT acknowledgement is explicitly uncertain and not safe to retry', async () => {
+  const rows = new Map([['bank-a', JSON.stringify(notes().get('bank-a'))]]);
+  const dry = await applyCorrections({ conn: fakeConn(rows), corrections: [fix], evidencePath: 'dry', persist: () => {} });
+  const conn = fakeConn(rows);
+  conn.commit = async () => { conn.calls.push('commit'); throw new Error('connection lost'); };
+  await assert.rejects(applyCorrections({ conn, corrections: [fix], apply: true, expectedPlan: dry.plan, evidencePath: 'apply', persist: () => {} }), error => {
+    assert.equal(error.code, 'NOTES_COMMIT_OUTCOME_UNKNOWN');
+    assert.equal(error.receipt.mode, 'commit-outcome-unknown');
+    assert.equal(error.receipt.plan, dry.plan);
+    assert.ok(error.receipt.after['bank-a']);
+    return /Do not retry/.test(error.message);
+  });
+  assert.ok(!conn.calls.includes('rollback'));
+});

@@ -23,7 +23,7 @@ export const WD_OVERVIEWS_CLASS1 = {
       },
       {
         heading: "Operator Certification and Responsibilities",
-        body: "Class 1 Water Distribution operators are certified under O. Reg. 128/04. The Overall Responsible Operator (ORO) must hold a certificate equal to or higher than the subsystem classification, while the operator-in-charge (OIC) directs day-to-day operations and must hold at least a Class 1 certificate. Operators must understand the difference between the owner, operating authority, and OIC roles."
+        body: "Class 1 Water Distribution operators are certified under O. Reg. 128/04. The Overall Responsible Operator (ORO) must hold a certificate equal to or higher than the subsystem classification, while the operator-in-charge (OIC) directs day-to-day operations and must hold at least a Class 1 certificate. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. This is the ordinary rule under O. Reg. 128/04; specified temporary and professional-engineering exceptions must be checked before assignment. Operators must understand the difference between the owner, operating authority, and OIC roles."
       }
     ],
     formulas: [
@@ -256,7 +256,7 @@ export const WD_OVERVIEWS_CLASS2 = {
     keyPoints: [
       {
         heading: "DWQMS Operational Plan",
-        body: "The DWQMS Operational Plan is a comprehensive document that describes the drinking water system, its risks, and the controls in place to manage those risks. It must include a risk assessment, operational procedures, monitoring and measurement plans, and an emergency response plan. The Operational Plan must be reviewed and updated annually, internally audited annually, and externally audited by a third-party accredited auditor annually on a three-year cycle."
+        body: "The DWQMS Operational Plan is a comprehensive document that describes the drinking water system, its risks, and the controls in place to manage those risks. It must include a risk assessment, operational procedures, monitoring and measurement plans, and an emergency response plan. Review, update and audit the Operational Plan at the intervals required by the current DWQMS, the accredited certification body and the operating authority’s documented audit program."
       },
       {
         heading: "Staff Management and Training",
@@ -598,7 +598,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
       { name: "Wet Well Volume", formula: "V = L x W x H (rectangular) or V = π x r² x H (circular)", description: "Calculate wet well volume to determine pump cycle time" }
     ],
     examTips: [
-      "H2S IDLH is 100 ppm — know the Ontario exposure limits and alarm levels: <0.01 ppm (odour threshold), 10 ppm (TWA / low alarm), 15 ppm (STEL / high alarm — evacuate without SCBA), 100 ppm (IDLH)",
+      "H₂S IDLH is 100 ppm. Ontario O. Reg. 833 exposure limits are TWA 10 ppm and STEL 15 ppm; these are not universal alarm setpoints or permission to enter. Use site-specific alarms, the written confined-space entry plan and required respiratory protection. Never rely on smell.",
       "Four-gas monitors test for O2, LEL (combustibles), CO, and H2S — know the alarm setpoints for each",
       "Pump start and stop levels are set to maintain wet well levels within the design range"
     ]
@@ -696,7 +696,7 @@ export const WWC_OVERVIEWS_CLASS1 = {
       }
     ],
     formulas: [
-      { name: "Pump Cycle Time", formula: "t = V / Qin + V / (Qpump - Qin)", description: "V = wet well volume between start/stop levels, Qin = inflow, Qpump = pump flow" },
+      { name: "Pump Cycle Time", formula: "t = V / Qin + V / (Qpump - Qin), for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods., for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods., for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods., for constant flow with 0 < Qin < Qpump, active wet-well volume V, and consistent volume/time units. This includes both filling and pumping periods.", description: "V = wet well volume between start/stop levels, Qin = inflow, Qpump = pump flow" },
       { name: "Force Main Velocity", formula: "V = Q / A", description: "Minimum 0.6 m/s to prevent solids deposition" }
     ],
     examTips: [
@@ -895,7 +895,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
       },
       {
         heading: "Standby Power Systems",
-        body: "Standby generators must be sized to power all critical loads including pumps, controls, lighting, and HVAC. Automatic transfer switches (ATS) automatically transfer load after power failure and generator stabilization. Generators must be tested monthly under load and serviced annually. Fuel storage should be sized based on site criticality and access, typically 24 to 72 hours. Operators must have procedures for manual transfer if the ATS fails."
+        body: "Standby generators must be sized to power all critical loads including pumps, controls, lighting, and HVAC. An ATS transfers load after power failure and generator stabilization. Generator testing, maintenance and fuel autonomy follow the applicable standard, approved design, manufacturer instructions and site-criticality plan; do not assume one schedule applies to every installation. Operators must have procedures for manual transfer if the ATS fails."
       },
       {
         heading: "Force Main Condition Assessment",
@@ -908,7 +908,7 @@ export const WWC_OVERVIEWS_CLASS2 = {
     ],
     examTips: [
       "Peak wet weather flow is typically 3-5x ADWF in older systems — know how to calculate it",
-      "ATS automatically transfers power after generator start and stabilization — know the monthly under-load and annual testing requirements",
+      "ATS transfers power after generator start and stabilization; follow the applicable generator testing and maintenance schedule",
       "Cathodic protection systems protect metallic force mains — know the two types: sacrificial anode and impressed current"
     ]
   },

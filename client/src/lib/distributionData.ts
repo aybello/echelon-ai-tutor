@@ -27,7 +27,7 @@ export const DIST_STEPS: DistributionStep[] = [
     shortDesc: "Treated water pressurised for distribution",
     fullDesc: "High-lift pumps at the treatment plant boost treated water to the pressures needed to deliver it throughout the distribution system. Variable-speed drives (VSDs) allow output to match demand, reducing energy use. Pumps operate in parallel or series depending on system demand.",
     equipment: "Centrifugal Pumps, Variable-Speed Drives, Pressure Gauges",
-    regulation: "MECP Design Guidelines specify a minimum of 140 kPa during maximum day demand plus fire flow (275 kPa during peak hour); typical operating range 350–550 kPa. Continuous pressure monitoring is standard practice.",
+    regulation: "Ontario MECP design guidance recommends normal pressures of 350–480 kPa, not below 275 kPa; at least 140 kPa during maximum-day demand plus fire flow; and a maximum of 700 kPa. These are design guidelines, not a blanket operational requirement in O. Reg. 170/03.",
     keyPoints: [
       "Centrifugal pumps most common — impeller converts rotation to pressure",
       "VSDs reduce energy consumption by 30–50% compared to throttle control",
@@ -67,7 +67,7 @@ export const DIST_STEPS: DistributionStep[] = [
     shortDesc: "Balances supply, demand and emergencies",
     fullDesc: "Storage facilities (elevated tanks, standpipes, ground reservoirs) serve three critical functions: equalising diurnal demand fluctuations, providing emergency supply during pump failures, and maintaining system pressure. Elevated storage provides pressure by gravity — the water height above the service area creates static head.",
     equipment: "Elevated Tanks, Standpipes, Ground-Level Reservoirs, Clearwells",
-    regulation: "MECP Design Guidelines recommend sizing storage for fire reserve, equalization (typically 25% of max day demand), and emergency storage. Turnover time must be managed to prevent chlorine decay and stagnation — typically 3–5 day maximum.",
+    regulation: "MECP design guidance sizes storage for fire reserve, equalization and emergency needs. Manage turnover to control chlorine decay and stagnation; use site-specific demand, storage and water-quality assessment rather than a universal maximum number of days.",
     keyPoints: [
       "Elevated storage provides pressure: 1 metre of height = 9.81 kPa",
       "Storage volume = fire storage + equalization storage (typically 25% of max day demand) + emergency storage",
@@ -107,7 +107,7 @@ export const DIST_STEPS: DistributionStep[] = [
     shortDesc: "Looped network delivers water to streets",
     fullDesc: "Distribution mains (typically 100mm–400mm) form the looped network that delivers water to individual streets and properties. Looped systems provide redundancy — if one main is shut down for repairs, water can reach customers via an alternate path. Dead-end mains require regular flushing to prevent stagnation.",
     equipment: "PVC, Ductile Iron, HDPE Pipe; Gate Valves, Hydrants, Curb Stops",
-    regulation: "Minimum 150mm diameter for mains serving hydrants. Valve spacing must allow isolation of short sections (typically requiring 2–4 valves). Hydrant spacing per local fire code (typically 150m maximum).",
+    regulation: "Ontario MECP design guidance generally specifies at least 150 mm diameter for mains providing fire protection, subject to stated exceptions. Valve isolation and hydrant spacing follow the approved design and local requirements.",
     keyPoints: [
       "Looped systems preferred over dead-ends for redundancy and water quality",
       "Minimum 150mm diameter for fire protection capability (mains serving hydrants)",
@@ -127,7 +127,7 @@ export const DIST_STEPS: DistributionStep[] = [
     shortDesc: "Backflow prevention protects the supply",
     fullDesc: "Cross-connection control prevents contaminated water from flowing backward into the potable supply through backflow. Backflow can occur by backpressure (downstream pressure exceeds supply pressure) or backsiphonage (negative pressure in the supply main). Backflow preventers are required at all high-hazard connections.",
     equipment: "Reduced Pressure Zone (RPZ) Assemblies, Double Check Valves, Air Gaps",
-    regulation: "The Ontario Building Code, CSA B64.10, and municipal bylaws govern cross-connection control programs. RPZ assemblies required for high-hazard connections (hospitals, industrial, irrigation with chemical injection). Annual testing by certified tester required.",
+    regulation: "Cross-connection control follows the Ontario Building Code, applicable CSA B64 standards and municipal bylaws. Select the assembly for the hazard and hydraulic conditions; testing frequency and tester qualifications follow the applicable program.",
     keyPoints: [
       "Air gap is the only 100% reliable backflow prevention method",
       "RPZ assembly: two check valves + relief valve — protects against backpressure AND backsiphonage",
@@ -189,7 +189,7 @@ export const DIST_LABEL_INFO: Record<string, string> = {
   curb_box:      "Curb stop access box at property line. Allows utility to shut off service to individual properties without entering the building.",
   // Cross-Connection
   rpz_body:      "Reduced Pressure Zone (RPZ) assembly: two independently operating check valves with a differential pressure relief valve between them. Provides protection against both backpressure and backsiphonage.",
-  check1:        "First check valve — spring-loaded to create a pressure drop (typically ≥35 kPa) into the reduced pressure zone. Closes tightly when forward flow stops or downstream pressure approaches supply pressure.",
+  check1:        "First check valve: spring-loaded to create the required pressure drop into the reduced-pressure zone. Verify the required differential against the assembly certification and current test procedure; it must close tightly when forward flow stops or downstream pressure approaches supply pressure.",
   relief_valve:  "Relief valve opens if pressure between the two check valves rises to within 14 kPa of the upstream supply pressure — ensuring intermediate zone pressure stays below supply pressure. Discharge to floor drain or safe location.",
   check2:        "Second check valve — provides backup protection. If first check valve fails, second check valve prevents backflow. Relief valve between them provides visual indication of failure.",
   air_gap:       "Physical air gap between supply outlet and flood rim of receiving vessel. The only 100% reliable backflow prevention — no mechanical parts to fail.",

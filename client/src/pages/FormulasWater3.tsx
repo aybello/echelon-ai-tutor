@@ -470,7 +470,7 @@ const SECTIONS: Section[] = [
         variables: [
           "Weight Loss = decrease in cylinder weight (kg)",
           "Time = elapsed time (h)",
-          "Maximum withdrawal rate: 1-tonne cylinder = 7.5 kg/h at 20°C",
+          "Withdrawal rate depends on cylinder size, temperature and supplier limits; confirm the supplier-rated maximum for the installation",
           "Exceeding max rate causes cylinder frosting and reduced output",
         ],
         example: "Cylinder weight decreased from 450 kg to 430 kg over 2 hours → Leak Rate = 20/2 = 10 kg/h",

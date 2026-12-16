@@ -737,14 +737,14 @@ const CATEGORIES: FormulaCategory[] = [
         variables: [
           { sym: "O₂ safe range", desc: "19.5% – 23.0% by volume" },
           { sym: "LEL threshold", desc: "< 10% LEL for cold work (< 5% for hot work)" },
-          { sym: "H₂S action level", desc: "< 1 ppm (TLV-TWA) for entry without SCBA" },
+          { sym: "H₂S action level", desc: "Site-specific entry limits and respiratory protection under the written entry plan" },
         ],
         example: {
           problem: "O₂ reading = 18.0% in a manhole. What does this indicate and what action is required?",
-          solution: "18.0% O₂ is below the safe minimum of 19.5% — oxygen-deficient atmosphere.\nDo not enter. Ventilate with forced-air blower until O₂ ≥ 19.5%.\nRe-test before entry. Entry requires continuous monitoring.",
+          solution: "18.0% O₂ is below the safe minimum of 19.5% — oxygen-deficient atmosphere.\nDo not enter. Ventilate with forced-air blower until O₂ ≥ 19.5%.\nRe-test before entry. Entry also requires the written plan, permit, attendant, rescue arrangements and continuous monitoring.",
           answer: "Oxygen-deficient — do not enter; ventilate and re-test",
         },
-        tip: "O₂ > 23.0% is oxygen-enriched (fire hazard). Always test in the order O₂ → flammable → toxic. Test at top, middle, and bottom of space.",
+        tip: "These readings alone never authorize entry. O₂ > 23.0% is oxygen-enriched (fire hazard). Always test in the order O₂ → flammable → toxic. Test at top, middle, and bottom of space.",
       },
       {
         name: "LOTO — Lockout/Tagout Energy Verification",

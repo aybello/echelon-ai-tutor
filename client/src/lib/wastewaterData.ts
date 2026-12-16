@@ -196,7 +196,7 @@ export const WW_STEPS: WastewaterStep[] = [
     waterQuality: {
       "Solids Content": "15–25% DS",
       Pathogens: "Reduced",
-      "Biogas Yield": "0.3–0.5 m³/kg VS added (0.75–1.12 m³/kg VS destroyed)",
+      "Biogas Yield": "Gas yield depends on the solids basis, feed and digestion conditions; distinguish cubic metres per kilogram of VS added from yield per kilogram of VS destroyed.",
       Appearance: "Dark brown cake",
     },
   },

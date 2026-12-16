@@ -413,7 +413,7 @@ const SECTIONS: FormulaSection[] = [
           "C_s20 = DO saturation at 20°C (9.09 mg/L); C_s,T = DO sat. at temp T; C_L = operating DO",
         ],
         example: "AOR = 2,000 kg/d; α = 0.6; β = 0.97; T = 15°C; C_L = 2 mg/L; C_s,T = 10.08 mg/L; C_s20 = 9.09 mg/L",
-        result: "SOTR = 2,000 / (0.6 × 1.024^(15−20) × (0.97×10.08 − 2)/9.09) = 2,000 / (0.6 × 0.887 × 0.855) = 2,000 / 0.455 = 4,396 kg O₂/d",
+        result: "SOTR = 2,000 / (0.6 × 1.024^(15−20) × (0.97×10.08 − 2)/9.09) = 2,000 / (0.6 × 0.88818 × 0.85562) = 2,000 / 0.45597 = 4,386 kg O₂/d",
       },
       {
         title: "Blower Power Requirement",

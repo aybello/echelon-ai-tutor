@@ -79,37 +79,57 @@ function durableJson(path, value) {
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   const fd = openSync(path, "wx", 0o600);
   try { writeFileSync(fd, JSON.stringify(value, null, 2) + "\n"); fsyncSync(fd); } finally { closeSync(fd); }
+  const directory = openSync(dirname(path), "r");
+  try { fsyncSync(directory); } finally { closeSync(directory); }
 }
 
 export async function applyCorrections({ conn, corrections, apply = false, expectedPlan, evidencePath, persist = durableJson }) {
   const banks = [...new Set(corrections.map(c => c.bankKey))].sort();
   await conn.beginTransaction();
   let committed = false;
+  let commitStarted = false;
+  let receipt;
   try {
     const current = new Map();
     const before = {};
+    const rawPreimage = {};
     for (const bankKey of banks) {
       const [rows] = await conn.execute(`SELECT overviewsJson FROM module_overviews WHERE bankKey = ?${apply ? " FOR UPDATE" : ""}`, [bankKey]);
       assert(rows.length === 1, `Expected one notes row for ${bankKey}, found ${rows.length}`);
       current.set(bankKey, JSON.parse(rows[0].overviewsJson));
       before[bankKey] = sha(rows[0].overviewsJson);
+      rawPreimage[bankKey] = rows[0].overviewsJson;
     }
     const updated = planCorrections(current, corrections);
     const plan = sha({ corrections, before });
-    const receipt = { schemaVersion: 1, mode: apply ? "prepared" : "dry-run", createdAt: new Date().toISOString(), plan, banks, correctionCount: corrections.length, before };
-    persist(evidencePath, { ...receipt, preimage: Object.fromEntries(current) });
+    const after = Object.fromEntries([...updated].map(([k, v]) => [k, sha(JSON.stringify(v))]));
+    receipt = { schemaVersion: 2, mode: apply ? "prepared" : "dry-run", createdAt: new Date().toISOString(), plan, banks, correctionCount: corrections.length, before, after };
+    persist(evidencePath, { ...receipt, rawPreimage, preimage: Object.fromEntries(current) });
     if (!apply) { await conn.rollback(); return receipt; }
     assert(expectedPlan === plan, "The live notes or corrections changed since the dry run. Run the dry run again and review it.");
     for (const [bankKey, notes] of updated) {
       const [result] = await conn.execute("UPDATE module_overviews SET overviewsJson = ? WHERE bankKey = ?", [JSON.stringify(notes), bankKey]);
       assert(result.affectedRows === 1, `Update did not apply to ${bankKey}`);
     }
+    commitStarted = true;
     await conn.commit();
     committed = true;
-    const complete = { ...receipt, mode: "committed", after: Object.fromEntries([...updated].map(([k, v]) => [k, sha(JSON.stringify(v))])) };
-    persist(`${evidencePath}.committed.json`, complete);
+    const complete = { ...receipt, mode: "committed", evidenceStatus: "persisted" };
+    try { persist(`${evidencePath}.committed.json`, complete); }
+    catch (error) {
+      // COMMIT is acknowledged. A receipt disk failure is not a retryable apply.
+      complete.evidenceStatus = "post-commit-write-failed";
+      complete.evidenceError = error.message;
+    }
     return complete;
   } catch (error) {
+    if (commitStarted && !committed) {
+      const uncertain = new Error("COMMIT acknowledgement failed. Outcome is unknown. Do not retry; compare live hashes with the durable before/after evidence.", { cause: error });
+      uncertain.code = "NOTES_COMMIT_OUTCOME_UNKNOWN";
+      uncertain.receipt = { ...receipt, mode: "commit-outcome-unknown" };
+      try { persist(`${evidencePath}.unknown.json`, uncertain.receipt); } catch { /* Prepared evidence remains durable. */ }
+      throw uncertain;
+    }
     if (!committed) await conn.rollback();
     throw error;
   }
@@ -126,10 +146,10 @@ async function main() {
   const conn = await mysql.createConnection(target.options);
   try {
     const receipt = await applyCorrections({ conn, corrections, apply, expectedPlan: arg("--plan"), evidencePath: resolve(arg("--evidence")) });
-    console.log(JSON.stringify({ target: target.description, mode: receipt.mode, plan: receipt.plan, banks: receipt.banks.length, corrections: receipt.correctionCount }));
+    console.log(JSON.stringify({ target: target.description, mode: receipt.mode, plan: receipt.plan, banks: receipt.banks.length, corrections: receipt.correctionCount, evidenceStatus: receipt.evidenceStatus, evidenceError: receipt.evidenceError }));
   } finally {
-    await conn.end();
+    await conn.end().catch(error => console.error(`Connection cleanup warning: ${error.message}`));
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error.message); process.exitCode = 1; });
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(JSON.stringify({ error: error.message, code: error.code, receipt: error.receipt })); process.exitCode = 1; });

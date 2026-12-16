@@ -525,7 +525,7 @@ export default function FormulasWpiClass1Ww() {
                   ["DO in aeration tank", "1.5–3.0", "mg/L", ""],
                   ["Digester SRT (mesophilic)", "15–30", "days", ""],
                   ["VS reduction (digestion)", "> 38", "%", "Class B requirement"],
-                  ["Chlorine residual (contact tank effluent)", "0.5–1.0", "mg/L", "After 30-min contact; final effluent after dechlorination ≤ 0.02 mg/L"],
+                  ["Chlorine residual (contact tank effluent)", "Site-specific", "mg/L", "Meet validated disinfection contact conditions; final discharge residual follows the applicable permit"],
                 ].map(([param, range, unit, note]) => (
                   <tr key={param} style={{ borderBottom: "1px solid #1E293B" }}>
                     <td style={{ padding: "8px 12px", color: "#CBD5E1" }}>{param}</td>

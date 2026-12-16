@@ -111,7 +111,7 @@ const SECTIONS: FormulaSection[] = [
         formula: "Al dose (mg/L as Al) = Al:P molar ratio × P to remove (mg/L as P) × (27/31)",
         variables: ["Al dose: Aluminum sulfate dose (mg/L as Al)", "P: Phosphorus to remove (mg/L as P)", "Molar masses: Al = 27, P = 31"],
         example: "Remove 5 mg/L P, Al:P ratio = 1.5",
-        result: "Al dose = 1.5 × 5 × (27/31) = 6.5 mg/L as Al → Alum dose = 6.5 × (594/54) = 71.5 mg/L",
+        result: "Al dose = 1.5 × 5 × (27/31) = 6.532 mg/L as Al → Alum dose = 6.532 × (594/54) ≈ 71.9 mg/L (Al₂(SO₄)₃·14H₂O basis)",
         notes: "Al:P molar ratio of 1.5–2.0 typical for effluent TP < 1 mg/L.",
       },
     ],
