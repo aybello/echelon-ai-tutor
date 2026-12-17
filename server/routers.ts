@@ -1,3 +1,5 @@
+import { equipmentContext } from "../shared/equipmentContext";
+import { equipmentCourse } from "../shared/equipmentStudy";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "./teams/attemptAttribution";
 import { issueAssessmentActivity } from "./assessmentActivity";
 import { persistedPartnershipInquiry } from "./partnershipInquiry";
@@ -980,6 +982,10 @@ export const appRouter = router({
           examType: z.string().min(1).max(64),
           // Learner-facing question identifiers are the per-bank questionNum,
           // never the questions table's internal auto-increment primary key.
+          equipment: z.object({
+            slug: z.string().min(1).max(64),
+            partId: z.string().min(1).max(64),
+          }).strict().optional(),
           questionNum: z.number().int().positive().optional(),
           selectedIndex: z.number().int().min(0).max(3).nullable().optional(),
           patternMode: z.boolean().default(false),
@@ -1005,6 +1011,12 @@ export const appRouter = router({
         const course = resolveCourseKey(input.examType);
         if (!course?.isActive) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown or inactive course." });
+        }
+        const equipment = input.equipment && equipmentContext(input.equipment);
+        if (input.equipment && (!equipment || !equipmentCourse(course.courseKey) ||
+          input.questionNum || input.selectedIndex != null || input.patternMode ||
+          input.mockSessionToken || input.mockReviewToken)) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid Equipment Lab context." });
         }
         if (input.messages[input.messages.length - 1]?.role !== "user") {
           throw new TRPCError({ code: "BAD_REQUEST", message: "The latest tutor message must come from the learner." });
@@ -1215,7 +1227,12 @@ export const appRouter = router({
           patternMode: input.patternMode,
           recentPerformance: input.recentPerformance,
           studentMemory,
-        });
+        }) + (equipment ? [
+          "", "The learner is exploring an educational Equipment Lab model.",
+          equipment.title + " / " + equipment.part.label,
+          equipment.part.function, equipment.part.operatorLens, equipment.part.examConnection,
+          "Connect this component to the learner's question and ask a short comprehension question. Treat the model as a conceptual illustration. Avoid site-specific operating instructions.",
+        ].join("\n") : "");
         return executeTutorTurn({
           identity: { userId: resolvedUserId, email: resolvedEmail, anonymousId: anonymousTutorId },
           quotaOptions: isFreePreview

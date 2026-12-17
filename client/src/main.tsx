@@ -7,7 +7,8 @@ import { trpc } from "@/lib/trpc";
 import { clearLegacyQuestionCaches } from "@/lib/clearLegacyQuestionCaches";
 import { installChunkLoadRecovery } from "@/lib/chunkRecovery";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { matchMutation, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { getMutationKey, getQueryKey } from "@trpc/react-query";
 import { TRPCClientError } from "@trpc/client";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -47,7 +48,15 @@ queryClient.getQueryCache().subscribe(event => {
   }
 });
 
+// Both direct answers and durable retries use this mutation. Refresh only
+// after the server confirms a save, including when the learner has gone back.
+const attemptKey = getMutationKey(trpc.quiz.logAttempt);
 queryClient.getMutationCache().subscribe(event => {
+  if (event.type === "updated" && event.action.type === "success" &&
+    (event.action.data as { success?: boolean } | undefined)?.success &&
+    matchMutation({ mutationKey: attemptKey, exact: true }, event.mutation)) {
+    void queryClient.invalidateQueries({queryKey: getQueryKey(trpc.dashboard)});
+  }
   if (event.type === "updated" && event.action.type === "error") {
     const error = event.mutation.state.error;
     redirectToLoginIfUnauthorized(error);

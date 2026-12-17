@@ -5,6 +5,7 @@ import { Dialog, DialogClose, DialogOverlay, DialogPortal, DialogTitle } from "@
 import { trpc } from "@/lib/trpc";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { tr, currentSiteLanguage, useT } from "@/lib/siteLanguage";
 import {
   Briefcase,
   MapPin,
@@ -22,14 +23,19 @@ import {
 } from "lucide-react";
 
 const PROVINCES = [
-  { value: null, label: "All Provinces" },
-  { value: "ON", label: "Ontario" },
-  { value: "BC", label: "British Columbia" },
-  { value: "AB", label: "Alberta" },
-  { value: "SK", label: "Saskatchewan" },
-  { value: "MB", label: "Manitoba" },
-  { value: "other", label: "Other" },
+  { value: null, label: "All Provinces", fr: "Toutes les provinces" },
+  { value: "ON", label: "Ontario", fr: "Ontario" },
+  { value: "BC", label: "British Columbia", fr: "Colombie-Britannique" },
+  { value: "AB", label: "Alberta", fr: "Alberta" },
+  { value: "SK", label: "Saskatchewan", fr: "Saskatchewan" },
+  { value: "MB", label: "Manitoba", fr: "Manitoba" },
+  { value: "other", label: "Other", fr: "Autre" },
 ] as const;
+
+function provinceName(value: Province): string {
+  const entry = PROVINCES.find(p => p.value === value);
+  return entry ? tr(entry.label, entry.fr) : "";
+}
 
 type Province = "ON" | "BC" | "AB" | "SK" | "MB" | "other" | null;
 
@@ -50,7 +56,7 @@ type Job = {
 
 function formatDate(date: Date | string | null) {
   if (!date) return "";
-  return new Date(date).toLocaleDateString("en-CA", {
+  return new Date(date).toLocaleDateString(currentSiteLanguage() === "fr" ? "fr-CA" : "en-CA", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -61,10 +67,10 @@ function timeAgo(date: Date | string | null) {
   if (!date) return "";
   const diff = Date.now() - new Date(date).getTime();
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  if (days === 0) return "Today";
-  if (days === 1) return "Yesterday";
-  if (days < 7) return `${days} days ago`;
-  if (days < 30) return `${Math.floor(days / 7)}w ago`;
+  if (days === 0) return tr("Today", "Aujourd'hui");
+  if (days === 1) return tr("Yesterday", "Hier");
+  if (days < 7) return tr(`${days} days ago`, `il y a ${days} jours`);
+  if (days < 30) return tr(`${Math.floor(days / 7)}w ago`, `il y a ${Math.floor(days / 7)} sem.`);
   return formatDate(date);
 }
 
@@ -79,7 +85,7 @@ function ProvinceBadge({ province }: { province: string | null }) {
   };
   const labels: Record<string, string> = {
     ON: "Ontario",
-    BC: "British Columbia",
+    BC: tr("British Columbia", "Colombie-Britannique"),
     AB: "Alberta",
     SK: "Saskatchewan",
     MB: "Manitoba",
@@ -119,7 +125,7 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
             {job.isFeatured ? (
               <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />
-                Featured
+                {tr("Featured", "En vedette")}
               </div>
             ) : null}
             <DialogTitle className="text-xl font-bold text-slate-900 leading-snug capitalize">
@@ -134,7 +140,7 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
           </div>
           <DialogClose
             className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-            aria-label="Close"
+            aria-label={tr("Close", "Fermer")}
           >
             <X className="w-5 h-5" />
           </DialogClose>
@@ -164,7 +170,7 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
           {job.postedAt && (
             <span className="flex items-center gap-1.5 text-sm text-slate-500">
               <Calendar className="w-4 h-4 text-slate-400" />
-              Posted {formatDate(job.postedAt)}
+              {tr("Posted", "Publié le")} {formatDate(job.postedAt)}
             </span>
           )}
         </div>
@@ -179,11 +185,10 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
             <div className="text-center py-10 text-slate-400">
               <Globe className="w-10 h-10 mx-auto mb-3 opacity-40" />
               <p className="text-sm font-medium text-slate-500">
-                Full description on the employer's site
+                {tr("Full description on the employer's site", "Description complète sur le site de l'employeur")}
               </p>
               <p className="text-xs mt-1 max-w-xs mx-auto">
-                Click "View Full Posting" below to see the complete job
-                description, requirements, and how to apply.
+                {tr("Click \"View Full Posting\" below to see the complete job description, requirements, and how to apply.", "Cliquez sur « Voir l'offre complète » ci-dessous pour lire la description, les exigences et la façon de postuler.")}
               </p>
             </div>
           )}
@@ -203,7 +208,7 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
             rel="noopener noreferrer"
             className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors w-full sm:w-auto justify-center"
           >
-            View Full Posting
+            {tr("View Full Posting", "Voir l'offre complète")}
             <ExternalLink className="w-4 h-4" />
           </a>
         </div>
@@ -229,7 +234,7 @@ function JobCard({ job, onClick }: { job: Job; onClick: (event: MouseEvent<HTMLB
         {job.isFeatured ? (
           <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />
-            Featured
+            {tr("Featured", "En vedette")}
           </div>
         ) : null}
 
@@ -278,10 +283,10 @@ function JobCard({ job, onClick }: { job: Job; onClick: (event: MouseEvent<HTMLB
 
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100">
           <span className="text-xs text-slate-400">
-            {job.sourceName ?? "Job Bank Canada"}{job.postedAt ? ` · Posted ${timeAgo(job.postedAt)}` : " · Source date unavailable"}
+            {job.sourceName ?? "Job Bank Canada"}{job.postedAt ? tr(` · Posted ${timeAgo(job.postedAt)}`, ` · Publié ${timeAgo(job.postedAt)}`) : tr(" · Source date unavailable", " · Date de la source non disponible")}
           </span>
           <span className="text-xs font-semibold text-blue-600 group-hover:text-blue-700">
-            View details →
+            {tr("View details →", "Voir les détails →")}
           </span>
         </div>
       </div>
@@ -292,10 +297,12 @@ function JobCard({ job, onClick }: { job: Job; onClick: (event: MouseEvent<HTMLB
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function Careers() {
+  const t = useT();
   usePageMeta({
-    title: "Water & Wastewater Operator Jobs in Canada | Echelon Institute",
-    description:
+    title: t("Water & Wastewater Operator Jobs in Canada | Echelon Institute", "Emplois d'opérateur en eau potable et eaux usées au Canada | Echelon Institute"),
+    description: t(
       "Browse live water and wastewater operator job postings across Canada — Ontario, BC, Alberta, Saskatchewan, and Manitoba. Updated daily from Job Bank Canada and OWWA.",
+      "Consultez les offres d'emploi d'opérateur en eau potable et en eaux usées au Canada : Ontario, Colombie-Britannique, Alberta, Saskatchewan et Manitoba. Mises à jour chaque jour à partir du Guichet-Emplois et de l'OWWA."),
     keywords:
       "water operator jobs Canada, wastewater operator jobs, water treatment operator employment, Ontario water operator jobs, BC water operator jobs, Alberta water operator jobs",
   });
@@ -340,24 +347,21 @@ export default function Careers() {
         <div className="max-w-4xl mx-auto px-4 py-12">
           <div className="flex items-center gap-2 text-blue-600 text-sm font-medium mb-3">
             <Briefcase className="w-4 h-4" />
-            <span>Operator Job Board</span>
+            <span>{t("Operator Job Board", "Emplois pour opérateurs")}</span>
           </div>
           <h1 className="text-3xl font-bold text-slate-900 mb-3">
-            Water &amp; Wastewater Operator Jobs in Canada
+            {t("Water & Wastewater Operator Jobs in Canada", "Emplois d'opérateur en eau potable et eaux usées au Canada")}
           </h1>
           <p className="text-slate-600 text-lg max-w-2xl">
-            Live job postings for certified water and wastewater operators
-            across Ontario, BC, Alberta, Saskatchewan, and Manitoba. Refreshed
-            automatically from Job Bank Canada, OWWA, and municipal employers.
+            {t("Live job postings for certified water and wastewater operators across Ontario, BC, Alberta, Saskatchewan, and Manitoba. Refreshed automatically from Job Bank Canada, OWWA, and municipal employers.", "Offres d'emploi en cours pour les opérateurs certifiés en eau potable et en eaux usées en Ontario, en Colombie-Britannique, en Alberta, en Saskatchewan et au Manitoba. Mises à jour automatiquement à partir du Guichet-Emplois, de l'OWWA et d'employeurs municipaux. Les offres sont affichées dans leur langue d'origine.")}
           </p>
           {stats && !statsError && !stats.isStale && stats.total > 0 && (
             <div className="mt-4 inline-flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-full px-4 py-1.5 text-sm text-blue-700 font-medium">
               <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-              {stats.total} active posting{stats.total !== 1 ? "s" : ""} right
-              now
+              {t(`${stats.total} active posting${stats.total !== 1 ? "s" : ""} right now`, `${stats.total} offre${stats.total !== 1 ? "s" : ""} active${stats.total !== 1 ? "s" : ""} en ce moment`)}
               {stats.lastRefreshedAt && (
                 <span className="font-normal text-blue-500">
-                  · refreshed {timeAgo(stats.lastRefreshedAt).toLowerCase()}
+                  {" "}· {t("refreshed", "mise à jour")} {timeAgo(stats.lastRefreshedAt).toLowerCase()}
                 </span>
               )}
             </div>
@@ -366,10 +370,10 @@ export default function Careers() {
             <div className="mt-4 inline-flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5 text-sm text-amber-800">
               <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
               <span>
-                {statsError ? "Refresh status is temporarily unavailable." : "The latest refresh did not verify complete source coverage or is overdue."}
-                {stats && !statsError && <> Verified sources in the latest run: {stats.refreshedSourceCount} of {stats.expectedSourceCount}.</>}
-                {" "}Retained listings are not proof of a successful refresh. Please verify availability on the employer's site.
-                {statsError && <button type="button" onClick={() => void refetchStats()} className="ml-2 font-semibold underline">Retry status</button>}
+                {statsError ? t("Refresh status is temporarily unavailable.", "L'état de la mise à jour est temporairement indisponible.") : t("The latest refresh did not verify complete source coverage or is overdue.", "La dernière mise à jour n'a pas vérifié toutes les sources ou est en retard.")}
+                {stats && !statsError && <> {t(`Verified sources in the latest run: ${stats.refreshedSourceCount} of ${stats.expectedSourceCount}.`, `Sources vérifiées lors de la dernière mise à jour : ${stats.refreshedSourceCount} sur ${stats.expectedSourceCount}.`)}</>}
+                {" "}{t("Retained listings are not proof of a successful refresh. Please verify availability on the employer's site.", "Les offres conservées ne prouvent pas que la mise à jour a réussi. Vérifiez la disponibilité sur le site de l'employeur.")}
+                {statsError && <button type="button" onClick={() => void refetchStats()} className="ml-2 font-semibold underline">{t("Retry status", "Réessayer")}</button>}
               </span>
             </div>
           )}
@@ -391,7 +395,7 @@ export default function Careers() {
                   : "bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-700"
               }`}
             >
-              {p.label}
+              {t(p.label, p.fr)}
             </button>
           ))}
         </div>
@@ -399,9 +403,9 @@ export default function Careers() {
         {/* Results count */}
         {!isLoading && total > 0 && (
           <p className="text-sm text-slate-500 mb-4">
-            Showing {jobs.length} of {total} posting{total !== 1 ? "s" : ""}
+            {t(`Showing ${jobs.length} of ${total} posting${total !== 1 ? "s" : ""}`, `${jobs.length} offre${jobs.length !== 1 ? "s" : ""} sur ${total}`)}
             {province
-              ? ` in ${PROVINCES.find(p => p.value === province)?.label}`
+              ? t(` in ${provinceName(province)}`, ` – ${provinceName(province)}`)
               : ""}
           </p>
         )}
@@ -425,9 +429,9 @@ export default function Careers() {
 
         {isError && (
           <div role="alert" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
-            <p className="font-semibold">Jobs are temporarily unavailable</p>
-            <p className="mt-1 text-sm">{jobs.length ? "Showing previously loaded postings. Availability has not been rechecked." : "We could not load postings. This is not an empty search result."}</p>
-            <button type="button" disabled={isFetching} onClick={() => void refetch()} className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{isFetching ? "Retrying..." : "Retry"}</button>
+            <p className="font-semibold">{t("Jobs are temporarily unavailable", "Les offres sont temporairement indisponibles")}</p>
+            <p className="mt-1 text-sm">{jobs.length ? t("Showing previously loaded postings. Availability has not been rechecked.", "Offres chargées précédemment. Leur disponibilité n'a pas été revérifiée.") : t("We could not load postings. This is not an empty search result.", "Nous n'avons pas pu charger les offres. Ce n'est pas un résultat de recherche vide.")}</p>
+            <button type="button" disabled={isFetching} onClick={() => void refetch()} className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{isFetching ? t("Retrying...", "Nouvel essai...") : t("Retry", "Réessayer")}</button>
           </div>
         )}
 
@@ -436,21 +440,21 @@ export default function Careers() {
           <div className="text-center py-20 text-slate-500">
             <div className="text-5xl mb-4">🔍</div>
             <p className="text-lg font-medium text-slate-700">
-              No postings found
+              {t("No postings found", "Aucune offre trouvée")}
             </p>
             <p className="text-sm mt-1 max-w-sm mx-auto">
               {stats?.isStale
-                ? "Job updates are delayed. Please check back later or visit the source job boards linked below."
+                ? t("Job updates are delayed. Please check back later or visit the source job boards linked below.", "Les mises à jour sont en retard. Revenez plus tard ou consultez les sites d'emploi indiqués ci-dessous.")
                 : province
-                  ? `No active postings in ${PROVINCES.find(p => p.value === province)?.label} right now. Try "All Provinces" or check back soon.`
-                  : "No active postings right now. New verified listings will appear automatically."}
+                  ? t(`No active postings in ${provinceName(province)} right now. Try "All Provinces" or check back soon.`, `Aucune offre active en ce moment pour ${provinceName(province)}. Essayez « Toutes les provinces » ou revenez bientôt.`)
+                  : t("No active postings right now. New verified listings will appear automatically.", "Aucune offre active en ce moment. Les nouvelles offres vérifiées s'afficheront automatiquement.")}
             </p>
             {province && (
               <button
                 onClick={() => handleProvinceChange(null)}
                 className="mt-4 text-blue-600 text-sm font-medium hover:underline"
               >
-                View all provinces
+                {t("View all provinces", "Voir toutes les provinces")}
               </button>
             )}
           </div>
@@ -481,17 +485,17 @@ export default function Careers() {
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-300 hover:text-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all bg-white"
             >
               <ChevronLeft className="w-4 h-4" />
-              Previous
+              {t("Previous", "Précédent")}
             </button>
             <span className="text-sm text-slate-500">
-              Page {page} of {totalPages}
+              {t(`Page ${page} of ${totalPages}`, `Page ${page} sur ${totalPages}`)}
             </span>
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-300 hover:text-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all bg-white"
             >
-              Next
+              {t("Next", "Suivant")}
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -502,18 +506,17 @@ export default function Careers() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="font-bold text-lg">
-                Need your certification first?
+                {t("Need your certification first?", "Vous devez d'abord obtenir votre certificat?")}
               </p>
               <p className="text-blue-100 text-sm mt-0.5">
-                Prepare for your operator exam with Echelon's AI-powered
-                practice questions.
+                {t("Prepare for your operator exam with Echelon's AI-powered practice questions.", "Préparez votre examen d'opérateur avec les questions de pratique d'Echelon, appuyées par l'IA.")}
               </p>
             </div>
             <a
-              href="/quiz"
+              href={t("/quiz", "/quebec")}
               className="shrink-0 bg-white text-blue-700 font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-blue-50 transition-colors"
             >
-              Start Free Practice
+              {t("Start Free Practice", "Voir les cours du Québec")}
             </a>
           </div>
         </div>
@@ -521,14 +524,14 @@ export default function Careers() {
         {/* Source note */}
         <p className="mt-6 text-xs text-slate-400 text-center">
           <RefreshCw className="w-3 h-3 inline mr-1 -mt-0.5" />
-          Job postings sourced from{" "}
+          {t("Job postings sourced from", "Offres provenant du")}{" "}
           <a
-            href="https://www.jobbank.gc.ca"
+            href={t("https://www.jobbank.gc.ca", "https://www.guichetemplois.gc.ca")}
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-slate-600"
           >
-            Government of Canada Job Bank
+            {t("Government of Canada Job Bank", "Guichet-Emplois du gouvernement du Canada")}
           </a>
           ,{" "}
           <a
@@ -539,8 +542,7 @@ export default function Careers() {
           >
             OWWA
           </a>
-          , and municipal employers. Echelon Institute is not affiliated with
-          any employer. Always verify postings directly.
+          {t(", and municipal employers. Echelon Institute is not affiliated with any employer. Always verify postings directly.", " et d'employeurs municipaux. Echelon Institute n'est affilié à aucun employeur. Vérifiez toujours les offres directement.")}
         </p>
       </div>
 

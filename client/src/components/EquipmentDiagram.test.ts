@@ -11,6 +11,16 @@ vi.mock("react", async importOriginal => {
 });
 
 const expectedParts: Record<string, string[]> = {
+  "belt-filter-press": ["feed","gravity","rollers","cake","filtrate"],
+  "anaerobic-digester": ["feed","tank","mixing","gas","outlet"],
+  "positive-displacement-pump": ["inlet","drive","rotor","stator","outlet"],
+  "membrane-filtration": ["inlet","housing","fibres","permeate","reject"],
+  "chemical-dosing-system": ["tank","suction","meter","injection","sample"],
+  "ozone-generator": ["supply","generator","transfer","contact","destruct"],
+  "dissolved-air-flotation": ["recycle","saturator","release","skimmer","outlet"],
+  "sludge-thickener": ["feed","blanket","rake","underflow","overflow"],
+  "air-compressor": ["intake","cylinder","cooler","receiver","outlet"],
+  "backflow-preventer": ["inlet","first","zone","second","relief"],
   "aeration-basin": ["influent-channel", "diffuser-grid", "blower", "do-probe", "mixed-liquor", "ras-line", "was-line"],
   "centrifugal-pump": ["suction", "impeller", "casing", "shaft", "motor", "discharge"],
   "rapid-gravity-filter": ["inlet", "supernatant", "media", "underdrain", "wash-trough", "outlet"],
@@ -32,7 +42,7 @@ const model = (slug: string) => EQUIPMENT_DIAGRAM_MODELS[slug];
 const getPart = (slug: string, id: string) => model(slug).parts.find(p => p.id === id)!;
 
 describe("EquipmentDiagram deterministic descriptors", () => {
-  it("covers exactly all nine units and every exact registry part ID", () => {
+  it("covers exactly all registered units and every exact registry part ID", () => {
     expect(Object.keys(EQUIPMENT_DIAGRAM_MODELS).sort()).toEqual(Object.keys(expectedParts).sort());
     for (const [slug, ids] of Object.entries(expectedParts)) {
       expect(model(slug).parts.map(p => p.id).sort()).toEqual([...ids].sort());

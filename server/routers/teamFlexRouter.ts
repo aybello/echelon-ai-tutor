@@ -318,9 +318,10 @@ export const teamFlexRouter = router({
       if (!ENV.isProduction && authority) {
         try { hostname = new URL(`http://${authority}`).hostname; } catch { /* Rejected below. */ }
       }
-      const baseUrl = checkoutOrigin(hostname, authority, ctx.req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl);
+      const baseUrl = checkoutOrigin(hostname, authority, ctx.req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl, ENV.isProduction ? ENV.appBaseUrl : undefined);
       if (!baseUrl) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
-      if (siteForHostname(hostname)?.region === "US") {
+      // Region follows the accepted public origin, which also covers requests forwarded under an internal host.
+      if (siteForHostname(new URL(baseUrl).hostname)?.region === "US") {
         throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
       }
       if (!ORGANIZATION_COMMERCE_ENABLED) {

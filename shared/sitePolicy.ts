@@ -74,13 +74,24 @@ export function canonicalPage(hostname: string | undefined, document: { indexabl
 }
 
 /** Exact authority only. Origin is a consistency check, never the authority. */
-export function checkoutOrigin(hostname: string | undefined, authority: string | undefined, origin: string | readonly string[] | undefined, localBase?: string): string | null {
+/**
+ * Production base is the deployment's configured public origin (ENV.appBaseUrl). It is used only when the raw Host
+ * is not one of our public hosts, which happens when the hosting proxy forwards requests under an internal name.
+ * Then the browser's Origin must itself be one of our public site origins, and the deployment must be configured as
+ * a public site, so preview deployments (configured with their own base) still get no checkout authority.
+ */
+export function checkoutOrigin(hostname: string | undefined, authority: string | undefined, origin: string | readonly string[] | undefined, localBase?: string, productionBase?: string): string | null {
   const site = siteForHostname(hostname);
   const host = authority?.toLowerCase();
   let expected: string | undefined;
   if (site) {
     if (host !== site.host && host !== `${site.host}:443`) return null;
     expected = site.origin;
+  } else if (productionBase !== undefined) {
+    const configured = productionBase.replace(/\/+$/, "");
+    if (!SITES.some(s => s.origin === configured)) return null;
+    if (typeof origin !== "string") return null;
+    return SITES.find(s => s.origin === origin)?.origin ?? null;
   } else if (localBase) {
     try {
       const url = new URL(localBase);

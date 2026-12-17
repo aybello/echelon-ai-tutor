@@ -178,8 +178,10 @@ for (const width of [1280, 390]) {
     await page.goto('/admin');
     if (width < 1024) await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
     const navigation = page.getByRole('navigation', { name: 'Admin sections', exact: true });
-    await navigation.locator('summary').filter({ hasText: /^Learning$/ }).click();
-    await navigation.getByRole('button', { name: 'Score history', exact: true }).click();
+    const learning = navigation.locator('details').filter({ hasText: 'Learning' });
+    await learning.locator('summary').click();
+    await learning.getByRole('button', { name: 'Learners', exact: true }).click();
+    await page.getByRole('button', { name: 'Mock exam scores', exact: true }).click();
     const history = page.getByRole('region', { name: 'Exam score history', exact: true });
     await expect(history).toBeVisible();
     await expect(history.getByRole('columnheader', { name: 'Learner', exact: true })).toBeVisible();
@@ -195,8 +197,9 @@ for (const width of [1280, 390]) {
     await expect(timestamp).toContainText(/\d+:\d+:\d+/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     if (width === 390) {
-      expect(await history.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
-      await history.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+      const tableScroll = history.locator('.admin-table-scroll');
+      expect(await tableScroll.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+      await tableScroll.evaluate(el => { el.scrollLeft = el.scrollWidth; });
     }
     await expect(history.getByRole('columnheader', { name: 'Saved at', exact: true })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`admin-score-history-${width}.png`), fullPage: true });
@@ -216,8 +219,10 @@ test('admin history reports a load error instead of an empty result', async ({ p
   await mockAdminHistory(page, 'admin', true);
   await page.goto('/admin');
   const navigation = page.getByRole('navigation', { name: 'Admin sections', exact: true });
-  await navigation.locator('summary').filter({ hasText: /^Learning$/ }).click();
-  await navigation.getByRole('button', { name: 'Score history', exact: true }).click();
+  const learning = navigation.locator('details').filter({ hasText: 'Learning' });
+  await learning.locator('summary').click();
+  await learning.getByRole('button', { name: 'Learners', exact: true }).click();
+  await page.getByRole('button', { name: 'Mock exam scores', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Score history could not be loaded');
   await expect(page.getByText('No exam results yet.', { exact: true })).toHaveCount(0);
 });

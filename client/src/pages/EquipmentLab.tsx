@@ -1,5 +1,7 @@
+import EquipmentLesson, { LessonStart, useEquipmentLesson } from "@/components/EquipmentLesson";
+import { CLARIFIER_PARTS } from "@/lib/clarifierLab";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
-import { Suspense, useCallback, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { ArrowRight, Box, Info, Monitor } from "lucide-react";
 import ClarifierLab from "@/components/ClarifierLab";
@@ -19,6 +21,13 @@ const ClarifierThreeLab = createLazyClarifierThreeLab("equipment");
 
 export default function EquipmentLab() {
   const [, navigate] = useLocation();
+  const lesson = useEquipmentLesson("circular-clarifier", "/class1-ww", CLARIFIER_PARTS);
+  const [selected, select] = useState(lesson.initialPart.id);
+  const part = CLARIFIER_PARTS.find(item => item.id === selected) ?? CLARIFIER_PARTS[0];
+  const selection = { partId: part.id, onSelectPart: select };
+  useEffect(() => {
+    if (window.location.hash === "#clarifier") document.getElementById("clarifier")?.scrollIntoView();
+  }, []);
   const [available, setAvailable] = useState(supportsWebGL2);
   const [renderMode, setRenderMode] = useState<"three" | "diagram">(available ? "three" : "diagram");
   const showFallback = useCallback(() => {
@@ -51,6 +60,7 @@ export default function EquipmentLab() {
           </div>
         </section>
 
+        <LessonStart lesson={lesson}/>
         <section className="mt-6" aria-labelledby="clarifier-heading">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -66,21 +76,22 @@ export default function EquipmentLab() {
           {!available && <p role="status" className="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-950">3D is unavailable in this browser. The interactive Diagram view is ready to use.</p>}
           {renderMode === "three" ? (
             <Suspense fallback={<div className="flex min-h-[360px] items-center justify-center rounded-xl border border-slate-300 bg-white p-8 text-sm font-semibold text-slate-600">Preparing the interactive 3D model…</div>}>
-              <ErrorBoundary onError={showFallback} fallback={<ClarifierLab onStudyLink={() => navigate("/wastewater")} />}>
-                <ClarifierThreeLab onUnavailable={showFallback} onStudyLink={() => navigate("/wastewater")} />
+              <ErrorBoundary onError={showFallback} fallback={<ClarifierLab {...selection} onStudyLink={() => navigate("/wastewater")} />}>
+                <ClarifierThreeLab {...selection} onUnavailable={showFallback} onStudyLink={() => navigate("/wastewater")} />
               </ErrorBoundary>
             </Suspense>
-          ) : <ClarifierLab onStudyLink={() => navigate("/wastewater")} />}
+          ) : <ClarifierLab {...selection} onStudyLink={() => navigate("/wastewater")} />}
         </section>
 
+        <EquipmentLesson lesson={lesson} part={part} title="Circular clarifier" />
         <section className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 py-6">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Continue learning</p>
-            <p className="mt-1 text-sm text-slate-600">Move from this conceptual model to the wastewater process guide and related Class 1 practice.</p>
+            <p className="mt-1 text-sm text-slate-600">Move from this conceptual model to the wastewater process guide and related practice.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button onClick={() => navigate("/wastewater")} className="min-h-10 rounded-md bg-slate-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Study wastewater</button>
-            <button onClick={() => navigate("/class1-ww")} className="min-h-10 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Class 1 practice</button>
+            <button onClick={() => navigate(lesson.practice)} className="min-h-10 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Course practice</button>
           </div>
         </section>
       </main>

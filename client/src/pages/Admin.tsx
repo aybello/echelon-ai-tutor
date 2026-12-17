@@ -61,8 +61,6 @@ const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
       { id: "orgs", label: "Organizations", icon: Building2 },
       { id: "managedDesk", label: "Training delivery", icon: ClipboardList },
       { id: "leads", label: "Captured leads", icon: Mail },
-      { id: "trials", label: "Trial signups", icon: Mail },
-      { id: "waitlist", label: "Waitlist", icon: ClipboardList },
     ],
   },
   {
@@ -77,7 +75,6 @@ const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
     tabs: [
       { id: "questions", label: "Question review", icon: CircleCheck },
       { id: "learners", label: "Learners", icon: UsersRound },
-      { id: "scores", label: "Score history", icon: ChartNoAxesCombined },
       { id: "examResults", label: "Exam results", icon: Award },
       { id: "feedback", label: "Feedback", icon: MessageSquare },
     ],
@@ -93,6 +90,16 @@ const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
     ],
   },
 ];
+
+/**
+ * Views that live inside another sidebar entry: Trial signups and Waitlist are
+ * views of Captured leads; Mock exam scores is a view of Learners.
+ */
+const PARENT_TAB: Partial<Record<Tab, Tab>> = { trials: "leads", waitlist: "leads", scores: "learners" };
+const SUB_VIEWS: Partial<Record<Tab, { id: Tab; label: string }[]>> = {
+  leads: [{ id: "leads", label: "All leads" }, { id: "trials", label: "Trial signups" }, { id: "waitlist", label: "Waitlist" }],
+  learners: [{ id: "learners", label: "Activity" }, { id: "scores", label: "Mock exam scores" }],
+};
 
 const EXAM_TYPE_LABELS: Record<string, string> = {
   // OIT
@@ -241,7 +248,8 @@ export default function Admin() {
   const navigationPanelRef = useRef<HTMLElement>(null);
   // Data queries
   const stats = trpc.admin.stats.useQuery(undefined, { enabled: user?.role === "admin" });
-  const kpisQ = trpc.admin.getProductKpis.useQuery(undefined, { enabled: user?.role === "admin" && activeTab === "insights" });
+  const [overviewDays, setOverviewDays] = useState<7 | 30 | 90>(30);
+  const kpisQ = trpc.admin.getProductKpis.useQuery({ days: overviewDays }, { enabled: user?.role === "admin" && activeTab === "insights" });
   const businessQ = trpc.admin.getBusinessRevenue.useQuery(undefined, { enabled: user?.role === "admin" && (activeTab === "insights" || activeTab === "revenue") });
   const ceuKpisQ = trpc.admin.getCeuKpis.useQuery(undefined, { enabled: user?.role === "admin" && activeTab === "insights" });
   const trialsQ = trpc.admin.getTrialEmails.useQuery({ limit: 200 }, { enabled: user?.role === "admin" && activeTab === "trials" });
@@ -613,8 +621,8 @@ export default function Admin() {
       label: "Checkout event ratio",
       value: formatAdminPercent(checkoutCompletionRate),
       definition: kpisQ.data?.funnel
-        ? `${kpisQ.data.funnel.checkoutCompletions} recorded completed events / ${kpisQ.data.funnel.checkoutStarts} recorded starts in the last 30 days. This is an event-count ratio, not a matched conversion cohort.`
-        : "Recorded completed checkout events divided by recorded starts in the last 30 days. This is an event-count ratio, not a matched conversion cohort.",
+        ? `${kpisQ.data.funnel.checkoutCompletions} recorded completed events / ${kpisQ.data.funnel.checkoutStarts} recorded starts in the last ${overviewDays} days. This is an event-count ratio, not a matched conversion cohort.`
+        : `Recorded completed checkout events divided by recorded starts in the last ${overviewDays} days. This is an event-count ratio, not a matched conversion cohort.`,
       action: "Inspect checkouts",
       tab: "revenue" as Tab,
     },
@@ -647,18 +655,19 @@ export default function Admin() {
     // Part of the team money sits inside purchases because of the legacy
     // backfill. Removing it from the individual side is what makes team plus
     // individual equal the headline total instead of overstating by $358.
-    { label: "Team vs individual", value: teamIndividualSplit ? `${Math.round(teamIndividualSplit.teamCAD / Math.max(teamIndividualSplit.teamCAD + teamIndividualSplit.individualCAD, 1) * 100)}% team` : "—", note: teamIndividualSplit ? `${formatAdminCurrency(teamIndividualSplit.teamCAD)} team, ${formatAdminCurrency(teamIndividualSplit.individualCAD)} individual` : "Share of money from team orders", tab: "orgs" as Tab },
-    { label: "Buyer organizations", value: businessQ.data?.buyerOrganizations ?? "—", note: businessQ.data ? `${businessQ.data.activeTeamPlans} active plans, ${businessQ.data.activeTeamSeats} seats` : "Distinct employers that have ordered", tab: "orgs" as Tab },
-    { label: "Purchase records", value: stats.data?.purchaseCount ?? "—", note: "All stored purchase records", tab: "revenue" as Tab },
-    { label: "Subscribers", value: stats.data?.subscriptionCount ?? "—", note: "Current stored subscription records", tab: "subscriptions" as Tab },
-    { label: "Captured leads", value: leadsQ.data?.uniquePeople ?? "—", note: leadsQ.data ? `${leadsQ.data.openLeads} open, ${leadsQ.data.newLast7Days} new in 7 days` : "Every email captured across the product", tab: "leads" as Tab },
-    { label: "Trial signups", value: stats.data?.trialCount ?? "—", note: "All stored trial-signup records", tab: "trials" as Tab },
-    { label: "Weekly active learners", value: kpisQ.data?.engagement?.weeklyActiveLearners ?? "—", note: "Recorded learning activity in 7 days", tab: "scores" as Tab },
-    { label: "Learning activation", value: formatAdminPercent(kpisQ.data?.commercial?.learningActivationRate), note: kpisQ.data?.commercial ? `${kpisQ.data.commercial.learningActivated} of ${kpisQ.data.commercial.accessCohortSize} new activations in 30 days` : "Newly activated learners who started learning in 30 days", tab: "scores" as Tab },
-    { label: "Team seats used", value: kpisQ.data?.teams ? `${kpisQ.data.teams.assignedSeats}/${kpisQ.data.teams.totalSeats}` : "—", note: "Current allocation across active team plans", tab: "orgs" as Tab },
-    { label: "Feedback", value: stats.data ? `${stats.data.feedbackCount} · ${stats.data.avgRating}/5` : "—", note: "All submitted learner feedback", tab: "feedback" as Tab },
+    { label: "Team vs individual", value: teamIndividualSplit ? `${Math.round(teamIndividualSplit.teamCAD / Math.max(teamIndividualSplit.teamCAD + teamIndividualSplit.individualCAD, 1) * 100)}% team` : "—", note: teamIndividualSplit ? `${formatAdminCurrency(teamIndividualSplit.teamCAD)} team, ${formatAdminCurrency(teamIndividualSplit.individualCAD)} individual` : "Share of money from team orders", period: "All time", tab: "orgs" as Tab },
+    { label: "Buyer organizations", value: businessQ.data?.buyerOrganizations ?? "—", note: businessQ.data ? `${businessQ.data.activeTeamPlans} active plans, ${businessQ.data.activeTeamSeats} seats` : "Distinct employers that have ordered", period: "All time", tab: "orgs" as Tab },
+    { label: "Purchase records", value: stats.data?.purchaseCount ?? "—", note: "All stored purchase records", period: "All time", tab: "revenue" as Tab },
+    { label: "Subscribers", value: stats.data?.subscriptionCount ?? "—", note: "Current stored subscription records", period: "Now", tab: "subscriptions" as Tab },
+    { label: "Captured leads", value: leadsQ.data?.uniquePeople ?? "—", note: leadsQ.data ? `${leadsQ.data.openLeads} open, ${leadsQ.data.newLast7Days} new in 7 days` : "Every email captured across the product", period: "All time", tab: "leads" as Tab },
+    { label: "Trial signups", value: stats.data?.trialCount ?? "—", note: "All stored trial-signup records", period: "All time", tab: "trials" as Tab },
+    { label: "Weekly active learners", value: kpisQ.data?.engagement?.weeklyActiveLearners ?? "—", note: "Recorded learning activity in 7 days", period: "Last 7 days", tab: "learners" as Tab },
+    { label: "Learning activation", value: formatAdminPercent(kpisQ.data?.commercial?.learningActivationRate), note: kpisQ.data?.commercial ? `${kpisQ.data.commercial.learningActivated} of ${kpisQ.data.commercial.accessCohortSize} new activations` : "Newly activated learners who started learning", period: `Last ${overviewDays} days`, tab: "scores" as Tab },
+    { label: "Team seats used", value: kpisQ.data?.teams ? `${kpisQ.data.teams.assignedSeats}/${kpisQ.data.teams.totalSeats}` : "—", note: "Current allocation across active team plans", period: "Now", tab: "orgs" as Tab },
+    { label: "Feedback", value: stats.data ? `${stats.data.feedbackCount} · ${stats.data.avgRating}/5` : "—", note: "All submitted learner feedback", period: "All time", tab: "feedback" as Tab },
   ];
-  const activeSection = ADMIN_NAVIGATION.flatMap(group => group.tabs).find(tab => tab.id === activeTab);
+  const activeSection = ADMIN_NAVIGATION.flatMap(group => group.tabs).find(tab => tab.id === (PARENT_TAB[activeTab] ?? activeTab));
+  const subViews = SUB_VIEWS[PARENT_TAB[activeTab] ?? activeTab];
   const activeDescription: Record<Tab, string> = {
     learners: "Verified learner sign-ins and recorded learning activity.",
     insights: "A clear view of revenue signals, learner activity and open work.",
@@ -713,7 +722,7 @@ export default function Admin() {
             {ADMIN_NAVIGATION.map(group => {
               const destinations = group.tabs.map(tab => {
                 const Icon = tab.icon;
-                return <button className="admin-sidebar-button" aria-current={activeTab === tab.id ? "page" : undefined} key={tab.id} type="button" onClick={() => selectSection(tab.id)}><Icon size={17} aria-hidden="true" /><span>{tab.label}</span></button>;
+                return <button className="admin-sidebar-button" aria-current={(PARENT_TAB[activeTab] ?? activeTab) === tab.id ? "page" : undefined} key={tab.id} type="button" onClick={() => selectSection(tab.id)}><Icon size={17} aria-hidden="true" /><span>{tab.label}</span></button>;
               });
               return group.label === "Overview" ? (
                 <section className="admin-sidebar-group" key={group.label} aria-label={group.label}>{destinations}</section>
@@ -742,6 +751,7 @@ export default function Admin() {
         {activeTab === "insights" ? (
           <header className="admin-overview-header">
             <h1 id="admin-founder-title">Overview</h1>
+            <label className="admin-period-select">Period <select value={overviewDays} onChange={event => setOverviewDays(Number(event.target.value) as 7 | 30 | 90)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>
             <button className="admin-btn admin-refresh-button" onClick={refreshActiveSection} disabled={stats.isFetching || kpisQ.isFetching}>
               {stats.isFetching || kpisQ.isFetching ? "Refreshing…" : "Refresh"}
             </button>
@@ -757,6 +767,9 @@ export default function Admin() {
           </div>
         )}
 
+        {subViews && <div className="admin-subviews" role="group" aria-label={`${activeSection?.label ?? "Section"} views`}>
+          {subViews.map(view => <button key={view.id} type="button" aria-pressed={activeTab === view.id} onClick={() => selectSection(view.id)}>{view.label}</button>)}
+        </div>}
         {activeTab === "learners" && <AdminLearnerActivity />}
         {activeTab === "insights" && (
           <>
@@ -791,11 +804,12 @@ export default function Admin() {
 
             <details className="admin-report-details">
               <summary>More business and learning metrics</summary>
-              <div className="admin-operating-heading"><h2>Operating metrics</h2><span>Mixed windows</span></div>
+              <div className="admin-operating-heading"><h2>Operating metrics</h2><span>Each card shows its own period</span></div>
               <div className="admin-operating-grid">
                 {operatingMetrics.map((metric) => (
                   <button key={metric.label} type="button" className="admin-operating-metric" onClick={() => selectSection(metric.tab)}>
                     <span>{metric.label}</span>
+                    {"period" in metric && metric.period && <em className="admin-period-tag">{metric.period}</em>}
                     <strong>{kpisQ.isLoading || stats.isLoading ? "…" : metric.value}</strong>
                     <small>{metric.note}</small>
                   </button>
@@ -865,13 +879,13 @@ export default function Admin() {
             </details>
 
             <details className="admin-report-details">
-              <summary>Product metrics · last 30 days</summary>
+              <summary>Product metrics · last {overviewDays} days</summary>
             <section className="admin-product-scorecard" aria-labelledby="product-scorecard-title">
               <div className="admin-product-scorecard-header">
                 <div>
                   <p className="admin-section-label">Product scorecard</p>
                   <h2 id="product-scorecard-title">Deeper operating signals</h2>
-                  <p>Last 30 days unless stated otherwise. A dash means the denominator or outcome sample does not exist yet.</p>
+                  <p>Last {overviewDays} days unless the card says otherwise. A dash means there is nothing to measure yet.</p>
                 </div>
                 {kpisQ.data && <span className="admin-scorecard-updated">Updated {formatDate(kpisQ.data.generatedAt)}</span>}
               </div>
@@ -880,57 +894,47 @@ export default function Admin() {
               {kpisQ.error && <div className="admin-panel-error" role="alert">Metrics could not be loaded: {kpisQ.error.message}</div>}
               {kpisQ.data && (
                 <>
-                  <div className="admin-product-metrics">
-                    {[
-                      { label: "Marketing page views", value: kpisQ.data.funnel.marketingPageViews, note: "Privacy-safe public buyer-page views" },
-                      { label: "Course choices", value: kpisQ.data.funnel.productSelections, note: `${kpisQ.data.funnel.buyerPathSelections} individual or team path selections` },
-                      { label: "Free preview exhausted", value: kpisQ.data.funnel.previewGateHits, note: `${kpisQ.data.funnel.courseBrowses} course views while browsing` },
-                      {
-                        label: "Paywall email capture",
-                        value: kpisQ.data.funnel.previewGateHits > 0
-                          ? formatAdminPercent(kpisQ.data.funnel.previewPlansRequested / kpisQ.data.funnel.previewGateHits)
-                          : "—",
-                        note: `${kpisQ.data.funnel.previewPlansRequested} study plans requested by learners who finished the free preview`,
-                      },
-                      {
-                        label: "Study plan capture",
-                        value: kpisQ.data.funnel.previewPlansOffered > 0
-                          ? formatAdminPercent(kpisQ.data.funnel.previewPlansRequested / kpisQ.data.funnel.previewPlansOffered)
-                          : "—",
-                        note: `${kpisQ.data.funnel.previewPlansRequested} of ${kpisQ.data.funnel.previewPlansOffered} learners shown the offer gave us their email`,
-                      },
-                      { label: "Checkout starts", value: kpisQ.data.funnel.checkoutStarts, note: `${kpisQ.data.funnel.checkoutCompletions} paid completions` },
-                      {
-                        label: "Team orders awaiting payment",
-                        value: kpisQ.data.teamPipeline.ordersAwaitingPayment,
-                        note: `CA$${kpisQ.data.teamPipeline.valueAwaitingPaymentCAD} unpaid of ${kpisQ.data.teamPipeline.ordersStarted} started, ${kpisQ.data.teamPipeline.ordersFollowedUp} followed up`,
-                      },
-                      {
-                        label: "Team order close rate",
-                        value: kpisQ.data.teamPipeline.ordersStarted > 0
-                          ? formatAdminPercent(kpisQ.data.teamPipeline.ordersPaid / kpisQ.data.teamPipeline.ordersStarted)
-                          : "—",
-                        note: `${kpisQ.data.teamPipeline.ordersPaid} paid of ${kpisQ.data.teamPipeline.ordersStarted} manager orders configured`,
-                      },
-                      { label: "30-day learner return", value: formatAdminPercent(kpisQ.data.engagement.thirtyDayReturnRate), note: `${kpisQ.data.engagement.thirtyDayReturners} of ${kpisQ.data.engagement.thirtyDayReturnCohort} returned` },
-                      { label: "Recorded study sessions", value: `${kpisQ.data.engagement.recordedStudySessionCompletions}/${kpisQ.data.engagement.recordedStudySessionStarts}`, note: "Completed / started sessions" },
-                      { label: "Training records", value: kpisQ.data.engagement.trainingRecordsAttested, note: `${kpisQ.data.engagement.trainingHoursExports} training-hour exports` },
-                      { label: "Time to first quiz", value: kpisQ.data.engagement.medianMinutesToFirstQuiz == null ? "—" : `${kpisQ.data.engagement.medianMinutesToFirstQuiz} min`, note: "Median after signup or activation" },
-                      { label: "Comparable quiz improvement", value: kpisQ.data.engagement.quizImprovementPercentagePoints == null ? "—" : `${kpisQ.data.engagement.quizImprovementPercentagePoints >= 0 ? "+" : ""}${kpisQ.data.engagement.quizImprovementPercentagePoints} pts`, note: `${kpisQ.data.engagement.quizImprovementSampleSize} repeat standard-quiz series with the same course and length` },
-                      { label: "Quiz completion", value: formatAdminPercent(kpisQ.data.commercial.quizCompletionRate), note: `${kpisQ.data.commercial.quizCompleters} of ${kpisQ.data.commercial.quizStarterCohortSize} identified starters` },
-                      { label: "Pricing to checkout", value: formatAdminPercent(kpisQ.data.commercial.pricingToCheckoutRate), note: `${kpisQ.data.commercial.attributedCheckouts} of ${kpisQ.data.commercial.pricingCohortSize} pricing visitors` },
-                      { label: "Team seat utilization", value: formatAdminPercent(kpisQ.data.teams.utilizationRate), note: `${kpisQ.data.teams.assignedSeats} allocated / ${kpisQ.data.teams.totalSeats} purchased` },
-                      { label: "Reported exam pass rate", value: formatAdminPercent(kpisQ.data.outcomes.passRate), note: `${kpisQ.data.outcomes.passed} passed / ${kpisQ.data.outcomes.failed} failed` },
-                      { label: "Refund rate", value: formatAdminPercent(kpisQ.data.commercial.refundRate), note: "Individual purchases created in period" },
-                      { label: "Renewals / cancellations", value: `${kpisQ.data.commercial.renewals} / ${kpisQ.data.commercial.cancellations}`, note: "Tracked lifecycle events" },
-                    ].map(metric => (
-                      <div key={metric.label} className="admin-product-metric">
+                  {(() => {
+                    const d = kpisQ.data;
+                    const pct = (part: number, whole: number) => formatAdminPercent(rateFromCounts(part, whole));
+                    const groups: { title: string; hint: string; metrics: { label: string; value: string | number; note: string }[] }[] = [
+                      { title: "Visitors to buyers", hint: "How people move from the website to paying", metrics: [
+                        { label: "Marketing page views", value: d.funnel.marketingPageViews.toLocaleString(), note: "Public buyer-page views (privacy-safe)" },
+                        { label: "Course choices", value: d.funnel.productSelections.toLocaleString(), note: `${d.funnel.buyerPathSelections.toLocaleString()} picked individual or team` },
+                        { label: "Used up the free preview", value: d.funnel.previewGateHits.toLocaleString(), note: `${d.funnel.courseBrowses.toLocaleString()} course views while browsing` },
+                        { label: "Gave email after the preview", value: pct(d.funnel.previewPlansRequested, d.funnel.previewGateHits), note: `${d.funnel.previewPlansRequested} of ${d.funnel.previewGateHits} who used up the preview` },
+                        { label: "Took the study-plan offer", value: pct(d.funnel.previewPlansRequested, d.funnel.previewPlansOffered), note: `${d.funnel.previewPlansRequested} of ${d.funnel.previewPlansOffered} shown the offer` },
+                        { label: "Pricing page to checkout", value: formatAdminPercent(d.commercial.pricingToCheckoutRate), note: `${d.commercial.attributedCheckouts} of ${d.commercial.pricingCohortSize} pricing visitors` },
+                        { label: "Checkouts started", value: d.funnel.checkoutStarts.toLocaleString(), note: `${d.funnel.checkoutCompletions} paid` },
+                      ] },
+                      { title: "Learners", hint: "Whether people study and come back", metrics: [
+                        { label: "Came back within 30 days", value: formatAdminPercent(d.engagement.thirtyDayReturnRate), note: `${d.engagement.thirtyDayReturners} of ${d.engagement.thirtyDayReturnCohort.toLocaleString()} learners` },
+                        { label: "Finished a quiz they started", value: formatAdminPercent(d.commercial.quizCompletionRate), note: `${d.commercial.quizCompleters} of ${d.commercial.quizStarterCohortSize.toLocaleString()} starters` },
+                        { label: "Study sessions finished", value: pct(d.engagement.recordedStudySessionCompletions, d.engagement.recordedStudySessionStarts), note: `${d.engagement.recordedStudySessionCompletions} of ${d.engagement.recordedStudySessionStarts} sessions` },
+                        { label: "Time to first quiz", value: d.engagement.medianMinutesToFirstQuiz == null ? "—" : `${Math.round(d.engagement.medianMinutesToFirstQuiz)} min`, note: "Median, after signup or activation" },
+                        { label: "Quiz score improvement", value: d.engagement.quizImprovementPercentagePoints == null ? "—" : `${d.engagement.quizImprovementPercentagePoints >= 0 ? "+" : ""}${Math.round(d.engagement.quizImprovementPercentagePoints * 10) / 10} pts`, note: `Across ${d.engagement.quizImprovementSampleSize} repeated quizzes of the same course and length` },
+                        { label: "Training records", value: d.engagement.trainingRecordsAttested, note: `${d.engagement.trainingHoursExports} training-hour exports` },
+                      ] },
+                      { title: "Teams", hint: "Employer orders and seat use", metrics: [
+                        { label: "Team orders closed", value: pct(d.teamPipeline.ordersPaid, d.teamPipeline.ordersStarted), note: `${d.teamPipeline.ordersPaid} paid of ${d.teamPipeline.ordersStarted} started` },
+                        { label: "Team orders awaiting payment", value: d.teamPipeline.ordersAwaitingPayment, note: `CA$${Math.round(d.teamPipeline.valueAwaitingPaymentCAD).toLocaleString()} unpaid · ${d.teamPipeline.ordersFollowedUp} followed up` },
+                        { label: "Team seats in use", value: formatAdminPercent(d.teams.utilizationRate), note: `${d.teams.assignedSeats} of ${d.teams.totalSeats} purchased seats assigned` },
+                      ] },
+                      { title: "Results and money", hint: "Exam outcomes, refunds and renewals", metrics: [
+                        { label: "Reported exam pass rate", value: formatAdminPercent(d.outcomes.passRate), note: d.outcomes.passed + d.outcomes.failed ? `${d.outcomes.passed} passed, ${d.outcomes.failed} did not` : "No results reported yet" },
+                        { label: "Refund rate", value: formatAdminPercent(d.commercial.refundRate), note: "Individual purchases made in the period" },
+                        { label: "Renewals / cancellations", value: `${d.commercial.renewals} / ${d.commercial.cancellations}`, note: "Subscription events" },
+                      ] },
+                    ];
+                    return <div className="admin-metric-groups">{groups.map(group => <section key={group.title} className="admin-metric-group" aria-label={group.title}>
+                      <h3>{group.title}<span>{group.hint}</span></h3>
+                      <div className="admin-product-metrics">{group.metrics.map(metric => <div key={metric.label} className="admin-product-metric">
                         <div>{metric.label}</div>
                         <strong>{metric.value}</strong>
                         <small>{metric.note}</small>
-                      </div>
-                    ))}
-                  </div>
+                      </div>)}</div>
+                    </section>)}</div>;
+                  })()}
                   <div className="admin-scorecard-notes">
                     <p><strong>Readiness calibration:</strong> learners who passed averaged <b>{kpisQ.data.outcomes.averageReadinessPassed ?? "—"}</b>; learners who failed averaged <b>{kpisQ.data.outcomes.averageReadinessFailed ?? "—"}</b>. Diagnostic completions: <b>{kpisQ.data.funnel.diagnosticCompletions}</b>. Mock exams completed: <b>{kpisQ.data.funnel.mockExamCompletions}</b>.</p>
                     <p><strong>Team breakdown:</strong> All-Access <b>{kpisQ.data.teams.allAccess.assignedSeats}/{kpisQ.data.teams.allAccess.totalSeats}</b> assigned; Course Pass <b>{kpisQ.data.teams.coursePass.allocatedLicences}/{kpisQ.data.teams.coursePass.totalLicences}</b> allocated and <b>{kpisQ.data.teams.coursePass.activatedLicences}</b> activated.</p>
@@ -1135,7 +1139,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                📧 Trial Email Signups
+                Trial email signups
                 {trialsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{trialsQ.data.length} total</span>}
               </div>
               {trialsQ.data && trialsQ.data.length > 0 && (
@@ -1167,7 +1171,7 @@ export default function Admin() {
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No trial signups yet.</div>
             )}
             {trialsQ.data && trialsQ.data.length > 0 && (
-              <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <div className="admin-table-scroll"><table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
                   <tr style={{ background: "rgba(0,0,0,0.03)" }}>
                     {["#", "Email", "Phone", "Course", "Follow-up", "Date"].map(h => (
@@ -1208,7 +1212,7 @@ export default function Admin() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
         )}
@@ -1218,7 +1222,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                📋 Waitlist Signups
+                Waitlist signups
                 {waitlistQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{waitlistQ.data.length} total</span>}
               </div>
               {waitlistQ.data && waitlistQ.data.length > 0 && (
@@ -1228,7 +1232,7 @@ export default function Admin() {
                     onClick={() => copyAllEmails(waitlistQ.data!.map(r => r.email))}
                     style={{ padding: "6px 14px", borderRadius: 20, border: "1px solid rgba(255,255,255,0.1)", background: "transparent", color: "#34D399", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
                   >
-                    {copiedEmail === "__all__" ? "✓ Copied!" : "📋 Copy All Emails"}
+                    {copiedEmail === "__all__" ? "✓ Copied!" : "Copy all emails"}
                   </button>
                   <button
                     className="admin-btn"
@@ -1248,7 +1252,7 @@ export default function Admin() {
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No waitlist signups yet.</div>
             )}
             {waitlistQ.data && waitlistQ.data.length > 0 && (
-              <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <div className="admin-table-scroll"><table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
                   <tr style={{ background: "rgba(0,0,0,0.03)" }}>
                     {["#", "Email", "Course", "Date"].map(h => (
@@ -1286,7 +1290,7 @@ export default function Admin() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
         )}
@@ -1297,7 +1301,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                📊 Exam Score History
+                Mock exam score history
                 {scoresQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{scoresQ.data.length} results</span>}
               </div>
               {scoresQ.data && scoresQ.data.length > 0 && (
@@ -1321,7 +1325,7 @@ export default function Admin() {
             )}
             {scoresQ.data && scoresQ.data.length > 0 && (
               <div className="admin-score-table-wrap" role="region" aria-label="Exam score history" tabIndex={0}>
-              <table className="admin-score-table" style={{ width: "100%", borderCollapse: "collapse" }}>
+              <div className="admin-table-scroll"><table className="admin-score-table" style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
                   <tr style={{ background: "rgba(0,0,0,0.03)" }}>
                     {["#", "Learner", "Exam", "Score", "Result", "Duration", "Saved at"].map(h => (
@@ -1367,7 +1371,7 @@ export default function Admin() {
                     );
                   })}
                 </tbody>
-              </table>
+              </table></div>
               </div>
             )}
           </div>
@@ -1533,7 +1537,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                🔄 Active Subscribers
+                Active subscribers
                 {subscriptionsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{subscriptionsQ.data.length} subscriber{subscriptionsQ.data.length === 1 ? "" : "s"}</span>}
               </div>
               <button
@@ -1603,7 +1607,7 @@ export default function Admin() {
             <div style={{ background: "#F8FAFC", borderRadius: 16, border: "1px solid rgba(0,0,0,0.07)", overflow: "hidden" }}>
               <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div style={{ fontSize: 13, fontWeight: 700 }}>
-                  🩺 System Health
+                  System health
                   {healthQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>Last checked: {formatDate(healthQ.data.timestamp)}</span>}
                 </div>
                 <button className="admin-btn" onClick={() => healthQ.refetch()} style={{ padding: "6px 14px", borderRadius: 20, border: "1px solid rgba(255,255,255,0.1)", background: "transparent", color: "#64748B", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>↻ Refresh</button>
@@ -1634,7 +1638,7 @@ export default function Admin() {
               <div style={{ background: "#F8FAFC", borderRadius: 16, border: "1px solid rgba(0,0,0,0.07)", overflow: "hidden" }}>
                 <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
                   <div style={{ fontSize: 13, fontWeight: 700 }}>
-                    💳 Recent Activity (Last 24h)
+                    Recent activity (last 24 hours)
                     <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{healthQ.data.recentPurchases.length} transaction(s)</span>
                   </div>
                 </div>
@@ -1687,7 +1691,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                🐛 Question Error Reports
+                Question error reports
                 {errorsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{errorsQ.data.length} open</span>}
               </div>
             </div>
@@ -1695,7 +1699,7 @@ export default function Admin() {
             {errorsQ.isError && <div role="alert" style={{ margin: 20, padding: 14, borderRadius: 10, background: "#FEF2F2", color: "#B91C1C", fontSize: 12 }}>Error reports could not be loaded: {errorsQ.error.message}. <button type="button" className="admin-text-action" onClick={() => void errorsQ.refetch()}>Try again</button></div>}
             {dismissErrorMessage && <div role="alert" style={{ margin: "0 20px 12px", padding: 12, borderRadius: 8, background: "#FEF2F2", color: "#B91C1C", fontSize: 12 }}>{dismissErrorMessage}</div>}
             {errorsQ.data && errorsQ.data.length === 0 && (
-              <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No error reports. 🎉</div>
+              <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No error reports.</div>
             )}
             {errorsQ.data && errorsQ.data.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column" }}>
@@ -1756,7 +1760,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                💬 User Feedback
+                User feedback
                 {feedbackQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{feedbackQ.data.length} entries on this page</span>}
               </div>
               {feedbackQ.data && feedbackQ.data.length > 0 && (
@@ -1955,7 +1959,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
-                🏢 Organizations
+                Organizations
                 {orgsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{orgsQ.data.length} org{orgsQ.data.length === 1 ? "" : "s"}</span>}
               </div>
             </div>
