@@ -7,7 +7,7 @@ import { useLogout } from "@/_core/hooks/useLogout";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useSearch } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import { signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
@@ -143,6 +143,11 @@ export default function StudentDashboard() {
   const [outcomeDate, setOutcomeDate] = useState("");
   const [outcomeSaved, setOutcomeSaved] = useState(false);
   const [editingOutcome, setEditingOutcome] = useState(false);
+  const [prepRating, setPrepRating] = useState<number | undefined>();
+  const [outcomeComment, setOutcomeComment] = useState("");
+  const [, navigate] = useLocation();
+  // The after-exam email links here with ?course=…&examResult=passed|failed.
+  const requestedResult = new URLSearchParams(dashboardSearch).get("examResult");
   const setExamDateMutation = trpc.examDate.set.useMutation({
     onSuccess: () => {
       setInlineDateSaving(false);
@@ -207,8 +212,23 @@ export default function StudentDashboard() {
     onSuccess: () => {
       setOutcomeSaved(true);
       utils.dashboard.myExamOutcome.invalidate({ courseKey: outcomeCourseKey });
+      utils.dashboard.pendingExamResult.invalidate();
     },
   });
+  const pendingExamResult = trpc.dashboard.pendingExamResult.useQuery(undefined, { enabled: hasAccess, retry: false });
+  useEffect(() => {
+    if (requestedResult !== "passed" && requestedResult !== "failed") return;
+    setOutcomeResult(requestedResult);
+    setEditingOutcome(true);
+    setDashboardView("progress");
+    window.setTimeout(() => document.getElementById("exam-result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  }, [requestedResult]);
+  useEffect(() => {
+    // Fill the exam date from the saved date the follow-up refers to.
+    if (!outcomeDate && pendingExamResult.data && pendingExamResult.data.courseKey === outcomeCourseKey) setOutcomeDate(pendingExamResult.data.examDate);
+  }, [pendingExamResult.data, outcomeCourseKey, outcomeDate]);
+  const openExamResult = (courseKey: string, result: "passed" | "failed") =>
+    navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
   const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const activation = trpc.activation.status.useQuery(
     selectedCourseKey ? { courseKey: selectedCourseKey } : undefined,
@@ -392,6 +412,14 @@ export default function StudentDashboard() {
 
         <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
 
+        {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
+          <h2 id="exam-followup-title" style={{ color: "#0F172A", fontSize: 16, fontWeight: 850, margin: 0 }}>{tr(`How did your ${pendingExamResult.data.courseName} exam go?`, `Comment s’est passé votre examen ${pendingExamResult.data.courseName}?`)}</h2>
+          <p style={{ color: "#475569", fontSize: 13, lineHeight: 1.55, margin: "6px 0 12px" }}>{tr("Your result helps us improve the preparation for the next operators, pass or not.", "Votre résultat nous aide à améliorer la préparation pour les prochains opérateurs, que vous ayez réussi ou non.")}</p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button type="button" onClick={() => openExamResult(pendingExamResult.data!.courseKey, "passed")} style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: "#0F766E", color: "#fff", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{tr("I passed", "J’ai réussi")}</button>
+            <button type="button" onClick={() => openExamResult(pendingExamResult.data!.courseKey, "failed")} style={{ padding: "9px 14px", border: "1.5px solid #0F172A", borderRadius: 8, background: "#fff", color: "#0F172A", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{tr("I didn't pass this time", "Je n’ai pas réussi cette fois")}</button>
+          </div>
+        </section>}
         {activation.isLoading || studyPlan.isLoading ? <div role="status" style={{ padding: 28, marginBottom: 24 }}>{tr("Finding your next study step…", "Recherche de votre prochaine étape d’étude…")}</div> : <StudyHomeCard
           course={focusCourse?.displayName ?? tr("Your courses", "Vos cours")}
           title={setupNeeded ? tr("Build your study plan", "Créez votre plan d’étude") : nextRecommendation?.title ?? (focusCourse ? tr("Pick up your next study session", "Passez à votre prochaine séance d’étude") : tr("Choose your course", "Choisissez votre cours"))}
@@ -594,9 +622,9 @@ export default function StudentDashboard() {
           background: "#fff", border: "1px solid #E2E8F0", borderRadius: 14,
           padding: "16px 18px", marginBottom: 20,
         }}>
-          <div style={{ color: "#0F172A", fontSize: 14, fontWeight: 850 }}>{tr("Did you write your official exam?", "Avez-vous passé votre examen officiel?")}</div>
+          <div id="exam-result" style={{ color: "#0F172A", fontSize: 14, fontWeight: 850, scrollMarginTop: 80 }}>{tr("Did you write your official exam?", "Avez-vous passé votre examen officiel?")}</div>
           <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.55, margin: "5px 0 12px" }}>
-            Share a pass or fail result for {resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. This helps us test whether the readiness score reflects real outcomes. You can update the result later.
+            {tr(`Share a pass or fail result for ${resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. This helps us test whether the readiness score reflects real outcomes. You can update the result later.`, `Indiquez si vous avez réussi ou non l’examen ${resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. Cela nous aide à vérifier si le score de préparation reflète les vrais résultats. Vous pourrez modifier le résultat plus tard.`)}
           </p>
           {myExamOutcome.data && !outcomeSaved && !editingOutcome ? (
             <div style={{ color: "#0F766E", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -618,6 +646,21 @@ export default function StudentDashboard() {
                 {tr("Official exam date", "Date de l’examen officiel")}
                 <input type="date" max={new Date().toISOString().slice(0, 10)} value={outcomeDate} onChange={event => setOutcomeDate(event.target.value)} style={{ display: "block", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8 }} />
               </label>
+              <label style={{ color: "#475569", fontSize: 11, fontWeight: 700 }}>
+                {tr("How well did Echelon prepare you? (optional)", "Echelon vous a-t-il bien préparé? (facultatif)")}
+                <select value={prepRating ?? ""} onChange={event => setPrepRating(event.target.value ? Number(event.target.value) : undefined)} style={{ display: "block", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8 }}>
+                  <option value="">{tr("Choose a rating", "Choisir une note")}</option>
+                  <option value="5">{tr("5 - Very well", "5 - Très bien")}</option>
+                  <option value="4">{tr("4 - Well", "4 - Bien")}</option>
+                  <option value="3">{tr("3 - Somewhat", "3 - Moyennement")}</option>
+                  <option value="2">{tr("2 - Not much", "2 - Peu")}</option>
+                  <option value="1">{tr("1 - Not at all", "1 - Pas du tout")}</option>
+                </select>
+              </label>
+              {prepRating !== undefined && <label style={{ color: "#475569", fontSize: 11, fontWeight: 700, flexBasis: "100%" }}>
+                {tr("Anything we should add or change? Topics that were on the exam, what helped most (optional)", "Que devrions-nous ajouter ou changer? Sujets vus à l’examen, ce qui vous a le plus aidé (facultatif)")}
+                <textarea value={outcomeComment} maxLength={1000} rows={3} onChange={event => setOutcomeComment(event.target.value)} style={{ display: "block", width: "100%", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8, fontFamily: "inherit", fontSize: 13, boxSizing: "border-box" }} />
+              </label>}
               <button
                 type="button"
                 disabled={!outcomeDate || reportExamOutcome.isPending}
@@ -625,10 +668,12 @@ export default function StudentDashboard() {
                   courseKey: outcomeCourseKey,
                   result: outcomeResult,
                   examDate: outcomeDate,
+                  prepRating,
+                  comment: prepRating !== undefined && outcomeComment.trim() ? outcomeComment.trim() : undefined,
                 })}
                 style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: outcomeDate ? "#0F766E" : "#CBD5E1", color: "#fff", fontSize: 12, fontWeight: 800, cursor: outcomeDate ? "pointer" : "not-allowed" }}
               >
-                {reportExamOutcome.isPending ? "Saving…" : tr("Save Result", "Enregistrer le résultat")}
+                {reportExamOutcome.isPending ? tr("Saving…", "Enregistrement…") : tr("Save Result", "Enregistrer le résultat")}
               </button>
               {reportExamOutcome.error && <span style={{ color: "#B91C1C", fontSize: 11 }}>{reportExamOutcome.error.message}</span>}
             </div>

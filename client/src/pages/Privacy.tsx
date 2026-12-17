@@ -40,7 +40,7 @@ export default function Privacy() {
             <li><strong>Phone number and callback requests:</strong> collected for purchase-related support, or optionally when you ask us to call about a municipal quote or pilot request. For a requested callback, we retain the number, preferred time, permission notice version and server acceptance time with the inquiry. A phone number does not subscribe you to promotional calls or texts.</li>
             <li><strong>Payment information:</strong> processed entirely by Stripe. Echelon never stores your credit card number, CVV, or full payment details.</li>
             <li><strong>Practice and training activity:</strong> questions answered, accuracy, confidence ratings, bookmarks, activity type, platform-recorded study duration, and session dates. Used to power your study plan, readiness score, and training-hours record.</li>
-            <li><strong>Exam date:</strong> if you choose to enter it, used to calculate your countdown and pace recommendations.</li>
+            <li><strong>Exam date:</strong> if you choose to enter it, used to calculate your countdown and pace recommendations, send study reminders before the exam, and send one or two emails afterwards asking for your result and optional feedback.</li>
             <li><strong>Device, browser, IP, and security-event information:</strong> used to secure accounts, prevent abuse, and diagnose service problems.</li>
           </ul>
         </LegalSection>
