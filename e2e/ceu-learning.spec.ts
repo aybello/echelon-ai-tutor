@@ -235,3 +235,34 @@ test("signed-in learner completes a lesson, passes the protected final and recei
     await other.close();
   }
 });
+
+test("a learner can compare CT rules, read the jar screen and identify print references", async ({ page }) => {
+  async function visit(key: string, module: number, slide: number) {
+    await page.goto("/continuing-education/ceu-" + key);
+    await page.getByRole("button", { name: "Open all lessons", exact: true }).click();
+    if (module > 1) await page.locator(".ceu-sidebar-module > button").nth(module - 1).press("Enter");
+    for (let i = 1; i < slide; i++)
+      await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
+  }
+
+  await visit("disinfection-ct", 2, 6);
+  const example = page.getByRole("figure", { name: "Read between adjacent pH entries" });
+  await expect(example).toContainText("80 ÷ 105 ≈ 0.76");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const interpolate = example.getByRole("button", { name: "Interpolate" });
+  await interpolate.press("Space");
+  await expect(interpolate).toHaveAttribute("aria-pressed", "true");
+  await expect(example).toContainText("80 ÷ 91.4 ≈ 0.88");
+  await expect(page.getByLabel("Ontario applicability")).toBeVisible();
+  expect(await example.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+
+  await visit("coagulation-filtration", 1, 5);
+  const chart = page.getByRole("img", { name: /Jar 4 has the lowest eligible mean/ });
+  await expect(chart).toBeVisible();
+  await expect(chart.locator("text").filter({ hasText: "Low pH" })).toHaveCount(2);
+
+  await visit("sludge-thickening", 1, 1);
+  const sources = page.locator(".ceu-source-strip");
+  await expect(sources.locator(".ceu-print-reference").first()).toContainText("Print reference");
+  await expect(sources.locator("a:not([href]), a[href='']")).toHaveCount(0);
+});

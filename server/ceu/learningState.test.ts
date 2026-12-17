@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { ceuExamQuestions } from "./assessment";
-import { ceuCourse } from "./catalogue";
+import { ceuCourse, ceuCurricula } from "./catalogue";
 import { exerciseFor, gradeExercise, publicExercise } from "./exerciseBank";
 import {
   learnerAction,
@@ -61,6 +61,27 @@ function completeModules(course: CeuCurriculum) {
   return r;
 }
 describe("fully self-paced CEU decisions", () => {
+  it.each(ceuCurricula)("can finish the authored slides of $key in order", course => {
+    const record = completeModules(course);
+    expect(ceuReadiness(course, record).modulesCompleted).toBe(true);
+    const exam = act(course, record, { type: "beginExam" });
+    expect(exam.assessmentDraft?.manifest).toHaveLength(course.finalAssessment.length);
+  });
+  it("still rejects skipped slides and indexes outside the selected module", () => {
+    const course = ceuCourse("ceu-sludge-thickening")!;
+    const record = newCeuRecord(course, "Example Learner", "90000064", t0);
+    const module = course.modules[2];
+    const action = { type: "slideProgress", moduleId: module.id };
+    expect(() => act(course, record, { ...action, slideIndex: 2 })).toThrow(/in order/);
+    const slideIndex = ceuModuleSlideCount(module);
+    expect(() => act(course, record, { ...action, slideIndex })).toThrow(/Unknown lesson slide/);
+    expect(() => act(course, record, {
+      type: "completeModule", moduleId: module.id, slideIndex: slideIndex - 1,
+    })).toThrow(/Reach the final/);
+    for (const value of [-1, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(learnerAction.safeParse({ ...action, slideIndex: value }).success).toBe(false);
+    }
+  });
   it("has one keyed item for every case rubric criterion in all ten courses", () => {
     for (const key of [
       "ceu-activated-sludge-troubleshooting",

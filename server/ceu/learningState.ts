@@ -10,6 +10,10 @@ import { ceuModuleSlideCount } from "../../shared/ceuSlides";
 import { exerciseFor, gradeExercise } from "./exerciseBank";
 import { ceuExamQuestions, issueCeuExam } from "./assessment";
 
+// transitionCeu checks the requested slide against the selected module's
+// actual length and the learner's progress. Long modules can exceed 21 slides.
+const slideIndex = z.number().int().nonnegative();
+
 export const learnerAction = z.discriminatedUnion("type", [
   z.object({ type: z.literal("beginExam") }),
   z.object({ type: z.literal("certificateViewed") }),
@@ -17,12 +21,12 @@ export const learnerAction = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("slideProgress"),
     moduleId: z.string().max(80),
-    slideIndex: z.number().int().min(0).max(20),
+    slideIndex,
   }),
   z.object({
     type: z.literal("completeModule"),
     moduleId: z.string().max(80),
-    slideIndex: z.number().int().min(0).max(20),
+    slideIndex,
   }),
   z.object({
     type: z.literal("draft"),

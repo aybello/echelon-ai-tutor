@@ -28,6 +28,8 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav, { ECHELON_LOGO_URL } from "@/components/SiteNav";
 import { CoursePractice, useAcademyResume } from "@/components/academy/CoursePractice";
 import { CourseCover } from "@/components/academy/CourseCover";
+import { LessonExperiment } from "@/components/academy/LessonExperiment";
+import { ModuleScope } from "@/components/academy/ModuleScope";
 import CeuLearningDiagram from "@/components/CeuLearningDiagram";
 import { observeCeuShellLayout } from "@/lib/ceuShellLayout";
 import { ceuModuleSlides } from "@shared/ceuSlides";
@@ -582,6 +584,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
               <h1>{activeSlide.title}</h1>
               {activeSlide.id === diagramSlideId && <CeuLearningDiagram module={activeModule} />}
               <LessonMarkdown text={activeSlide.body} />
+              <LessonExperiment key={activeSlide.id} slideId={activeSlide.id} />
               {course.key === "ceu-basic-safety" && activeSlide.kind === "overview" && (
                 <img className="ceu-safety-illustration" src="/manus-storage/ceu-basic-safety-cover_008a7f91.jpg" alt={`${activeModule.title}: illustrative training scene, not a work procedure`} />
               )}
@@ -603,7 +606,8 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
                 </details>
               )}
             </article>
-            <section className="ceu-source-strip"><strong>Sources for this module</strong>{course.sources.filter(source => activeModule.sourceIds.includes(source.id)).map(source => <div key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ArrowRight size={14} /></a><p>{source.section}</p><p><strong>Jurisdiction:</strong> {source.jurisdiction}</p></div>)}</section>
+            <ModuleScope sourceIds={activeModule.sourceIds} />
+            <section className="ceu-source-strip"><strong>Sources for this module</strong>{course.sources.filter(source => activeModule.sourceIds.includes(source.id)).map(source => <div key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ArrowRight size={14} /></a> : <strong className="ceu-print-reference">{source.title} <span>Print reference</span></strong>}<p>{source.section}</p><p><strong>Jurisdiction:</strong> {source.jurisdiction}</p></div>)}</section>
             <footer className="ceu-lesson-footer">
               <button type="button" className="ceu-back-button" disabled={pending || activeSlideIndex === 0} onClick={() => saveSlide(Math.max(0, activeSlideIndex - 1))}><ArrowLeft size={18} /> Back</button>
               <div className="ceu-slide-dots" aria-label={`Slide ${activeSlideIndex + 1} of ${slides.length}`}>{slides.map((slide, index) => <span key={slide.id} className={index === activeSlideIndex ? "is-active" : ""} />)}</div>
