@@ -197,8 +197,9 @@ for (const width of [1280, 390]) {
     await expect(timestamp).toContainText(/\d+:\d+:\d+/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     if (width === 390) {
-      expect(await history.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
-      await history.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+      const tableScroll = history.locator('.admin-table-scroll');
+      expect(await tableScroll.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+      await tableScroll.evaluate(el => { el.scrollLeft = el.scrollWidth; });
     }
     await expect(history.getByRole('columnheader', { name: 'Saved at', exact: true })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`admin-score-history-${width}.png`), fullPage: true });
