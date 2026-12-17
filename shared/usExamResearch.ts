@@ -1570,7 +1570,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Eight source opens were used. Evidence comes from opened authority/program documents, not search snippets, membership listings, reciprocity or test-center delivery.",
       "The drinking-water technical guidance is dated May 2014 and remains linked by the current IDEM page; its WT6 classification does not establish a currently offered sixth treatment exam.",
       "The collection program brochure is revised January 2001 and remains linked by the 2026 portal. Use it cautiously for voluntary status/class structure, not current fees, delivery or eligibility details.",
-      "Wastewater-treatment exam provenance, collection's explicit grade-to-WPI-class correspondence and IWEA's current standardized exam edition remain unverified."
+      "Wastewater-treatment exam provenance, collection's explicit grade-to-WPI-class correspondence and IWEA's current standardized exam edition remain unverified.",
+      "December 17, 2026 recheck: the IWEA collection portal and Certification Program Info document confirm ABC/WPI standardized collection exams and IWEA Classes I-IV by service population, but still do not state which WPI class each IWEA class takes. Collection shared levels stay empty."
     ],
     "name": "Indiana",
     "streams": [
@@ -2744,8 +2745,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/",
         "examSystem": "wpi-standardized",
         "localLevels": "Class I, Class II, Class III, Class IV",
-        "note": "MDEQ explicitly confirms a 2026 transition to WPI standardized wastewater examinations. Mandatory municipal/domestic treatment certification is verified. However, the opened sources do not expressly identify which WPI class exam corresponds to each Mississippi facility-based class; identical Roman numerals alone are not used as a crosswalk, so shared-level routing remains unverified.",
+        "note": "MDEQ moved to WPI standardized wastewater examinations in 2026. Its Wastewater Exams page (rechecked December 17, 2026) links WPI's Wastewater Treatment Operator Class I to IV Need-to-Know Criteria as the criteria for its exam levels, and Mississippi's local classes are Class I to IV. Following the same standard used for Wyoming and Oregon drinking water (a state exam page linking the WPI criteria for its entry level), Class I is the verified shared level. Higher classes are not mapped here because MDEQ does not state the pairing class by class.",
         "sources": [
+          {
+            "url": "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/wastewater-exams/",
+            "title": "MDEQ - Wastewater Exams (rechecked 2026-12-17)",
+            "evidence": "'In 2026, MDEQ's wastewater operator certification program transitioned to the standardized wastewater examinations developed by our testing partner, WPI.' Under 'Need-To-Know Criteria' ('These documents are developed by WPI and provide an explanation of exam content areas') it links 'Class I Need-To-Know Criteria' to 'Class IV Need-To-Know Criteria'. The Class I file is WPI's 'Need-to-Know Criteria, Wastewater Treatment Operator Class I' for the 'Wastewater Treatment Operator Class I Certification Exam'. The resources page says the criteria are 'for each exam level'."
+          },
           {
             "evidence": "'In 2026, MDEQ’s wastewater operator certification program transitioned from our existing wastewater examinations to the standardized wastewater examinations developed by our testing partner, WPI.' It links the 2025 Need-to-Know Criteria and describes criteria 'for each exam level.'",
             "title": "Wastewater Operator Resources",
@@ -2763,7 +2769,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
-        "verifiedSharedLevels": []
+        "verifiedSharedLevels": [1]
       },
       {
         "authorityName": "Mississippi Department of Environmental Quality (MDEQ), Wastewater Operator Training and Certification Program",
@@ -3149,7 +3155,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "NDEP identifies drinking-water program rules as NRS 445A.875–445A.880 and NAC 445A.617–445A.652, and wastewater-treatment rules as NAC 445A.287–445A.292; this does not prove a separately tested Nevada-regulations module.",
       "NWEA's policy page says its full policy/procedures manual is unavailable while being updated for new regulations. The opened written-exam policy adds logistics, not class correspondence.",
       "Generic WPI links, delivery arrangements, reciprocity provisions and search snippets were not used as proof of standardized exam use. No operator records were accessed.",
-      "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
+      "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate.",
+      "December 17, 2026 recheck: NDEP's wastewater page, NWEA's FAQ, certification portal and WPI/ABC exam page confirm standardized ABC exam forms for treatment and collection, but none states which WPI class each Nevada grade takes. Shared levels stay empty."
     ],
     "name": "Nevada",
     "streams": [
@@ -4211,8 +4218,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
         "examSystem": "wpi-standardized",
         "localLevels": "Grade I and Grade II explicitly confirmed for treatment; the general wastewater exam update also names Grade IV. Complete stream-specific higher-grade names remain unverified within the acquisition limit. Entry pathways include Operator-in-Training and Provisional Grade I; Small Wastewater System is a separate local route.",
-        "note": "DEQ explicitly identifies its standardized exam adoption and the May 1, 2025 exam update; its treatment preparation resources cover WPI Classes I–IV. However, the acquired text does not explicitly map each local Oregon treatment Grade to the corresponding WPI Class, so no shared levels are verified. The separate Small Wastewater System examination's standardized/customized status is unverified.",
+        "note": "DEQ adopted WPI standardized wastewater exams (May 1, 2025 update) and publishes WPI's 2025 Standardized Wastewater Treatment Operator Class I to IV Need-to-Know documents for its exams. DEQ's certification page (rechecked December 17, 2026) also says a passed standardized ABC exam earns a waiver 'from the exam at the same grade'. Following the same standard used for Oregon drinking water, Class I is the verified shared level. Higher grades are not mapped here because DEQ does not state the pairing grade by grade.",
         "sources": [
+          {
+            "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
+            "title": "Oregon DEQ - Wastewater Operator Certification (rechecked 2026-12-17)",
+            "evidence": "Reciprocity: 'If you have passed a standardized ABC exam, we can give you a waiver from the exam at the same grade.' The page links '2025 PSI Exams Need to Know Documents', which lists 'WPI Standardized Wastewater Treatment Operator Class I' to 'Class IV'."
+          },
           {
             "evidence": "States: 'DEQ has administered the Association of Boards of Certification 2019 standardized exam since Jan. 1, 2022.' Announces new exams offered May 1, 2025 and identifies 'WPI 2025 standardized exams' and their Need-to-Know criteria.",
             "title": "Wastewater Operator Certification  -  New 2025 Exam",
@@ -4230,15 +4242,20 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
-        "verifiedSharedLevels": []
+        "verifiedSharedLevels": [1]
       },
       {
         "authorityName": "Oregon Department of Environmental Quality (DEQ)  -  Wastewater Operator Certification Program",
         "authorityUrl": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
         "examSystem": "wpi-standardized",
         "localLevels": "Grade I and Grade II explicitly confirmed for collection; the general wastewater exam update also names Grade IV. Complete stream-specific higher-grade names remain unverified within the acquisition limit. Entry pathways include Operator-in-Training and Provisional Grade I.",
-        "note": "Collection has independent official support: DEQ links standardized collection resources, and its 2025 examination document lists collection Classes I–IV. DEQ's wastewater exam update establishes standardized adoption, but an explicit local collection Grade-to-WPI Class crosswalk was not acquired. Therefore no shared levels are verified; this conclusion is not inferred from drinking-water evidence.",
+        "note": "DEQ adopted WPI standardized wastewater exams (May 1, 2025 update) and publishes WPI's 2025 Standardized Wastewater Collection Operator Class I to IV Need-to-Know documents for its exams. DEQ's certification page (rechecked December 17, 2026) also says a passed standardized ABC exam earns a waiver 'from the exam at the same grade'. Following the same standard used for Oregon drinking water, Class I is the verified shared level. Higher grades are not mapped here because DEQ does not state the pairing grade by grade.",
         "sources": [
+          {
+            "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
+            "title": "Oregon DEQ - Wastewater Operator Certification (rechecked 2026-12-17)",
+            "evidence": "Reciprocity: 'If you have passed a standardized ABC exam, we can give you a waiver from the exam at the same grade.' The page links '2025 PSI Exams Need to Know Documents', which lists 'WPI Standardized Wastewater Collection Operator Class I' to 'Class IV'."
+          },
           {
             "evidence": "Addresses wastewater collection and treatment systems; explicitly describes DEQ's standardized ABC examination adoption and the WPI 2025 standardized exam update offered May 1, 2025.",
             "title": "Wastewater Operator Certification  -  New 2025 Exam",
@@ -4256,7 +4273,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
-        "verifiedSharedLevels": []
+        "verifiedSharedLevels": [1]
       }
     ]
   },
@@ -4978,7 +4995,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Eight official/state-designated source opens were used; exploration stopped at the requested cap. Wastewater local grade names and grade-to-WPI-class mapping remain unverified.",
       "Standardized WPI use is verified for the regular wastewater program, but the Small Lagoon exception's exam authorship and standardized/customized status were not explicitly established. Drinking-water exam authorship also remains ambiguous.",
       "Live sources were accessed October 4, 2026 for the requested October 3, 2026 cutoff; an archived snapshot proving that exact day's wording was not established.",
-      "October 11, 2026 update: This state has a local, customized or state-defined drinking-water exam route that is not a verified match for Echelon's standardized WPI Class I course. Shared routing remains off."
+      "October 11, 2026 update: This state has a local, customized or state-defined drinking-water exam route that is not a verified match for Echelon's standardized WPI Class I course. Shared routing remains off.",
+      "December 17, 2026 recheck: Utah Admin. Code R317-10-4 confirms collection Grades I to IV; R317-10-10 (Examination) names no exam provider or class. DWQ's exam, exam-prep and grandfather pages confirm WPI standardized wastewater and collection exams but give no grade-to-class pairing. The linked Exam Details and booklet documents on lf-public.deq.utah.gov could not be opened by automated fetch (cookie sign-in page), and documents.deq.utah.gov did not respond. Collection shared levels stay empty."
     ],
     "name": "Utah",
     "streams": [
@@ -5049,7 +5067,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Utah Department of Environmental Quality, Division of Water Quality",
         "authorityUrl": "https://deq.utah.gov/dwq/ww-opcert",
         "examSystem": "wpi-standardized",
-        "localLevels": "Current collection grade names not verified in the opened official sources.",
+        "localLevels": "Grade I to Grade IV (Utah Admin. Code R317-10-4: four levels each for collection and treatment, Grade I lowest, Grade IV highest).",
         "note": "Standardized WPI use is explicitly supported by DWQ's wastewater preparation page together with its collection-specific examination description - not by drinking-water evidence or PSI delivery. Shared levels remain empty because the opened sources did not establish local grade names and their correspondence to WPI Classes I–IV.",
         "sources": [
           {

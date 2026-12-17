@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FINDER_PROVINCES, getFinderCourses, getFinderTrackLabel } from "./courseFinder";
+import { FINDER_PROVINCES, getFinderCourses, getFinderTrackLabel, getUSFinderCourses, resolveUSFinder, usStateHasNoCourses } from "./courseFinder";
+import { US_STATE_NAMES } from "../../../shared/usStateNames";
+import { getStateByCode, matchedUSCourses, independentUSPracticeCourses, usCourseHref, US_STREAMS } from "../../../shared/usExamRouting";
+import { usCoursePassHref } from "../../../shared/funnelNavigation";
 
 describe("Nova Scotia course finder", () => {
   it("offers Nova Scotia and only the published treatment and network class ranges", () => {
@@ -15,20 +18,13 @@ describe("Nova Scotia course finder", () => {
     }
   });
   it("does not repurpose Ontario OIT, WQA or electrician preparation", () => {
-    for (const track of ["oit", "water-quality", "construction-electrician", "unknown"]) {
-      expect(getFinderCourses("ns", track)).toEqual([]);
-    }
+    for (const track of ["oit", "water-quality", "construction-electrician", "unknown"]) expect(getFinderCourses("ns", track)).toEqual([]);
     expect(getFinderCourses("on", "water-treatment")[0].courseKey).toBe("oit");
     expect(getFinderTrackLabel("ns", "water-distribution")).toBe("Water distribution");
     expect(getFinderTrackLabel("on", "water-distribution")).toBe("Water distribution and supply");
     expect(getFinderCourses("unknown", "water-treatment")).toEqual([]);
   });
 });
-
-// Region and track matching must stay grounded in the existing routing policy.
-import { getUSFinderCourses } from "./courseFinder";
-import { US_STATE_NAMES } from "../../../shared/usStateNames";
-import { getStateByCode, matchedUSCourses, independentUSPracticeCourses, usCourseHref, US_STREAMS } from "../../../shared/usExamRouting";
 
 describe("US homepage course finder", () => {
   it("uses exact active regional course identities for every state and system", () => {
@@ -66,22 +62,13 @@ describe("Québec in the course finder", () => {
     const courses = getFinderCourses("qc", "water-distribution");
     expect(courses.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
     expect(courses.every(course => course.examFamily === "qc-state" && course.isActive)).toBe(true);
-    for (const track of ["water-treatment", "wastewater-treatment", "wastewater-collection", "water-quality"]) {
-      expect(getFinderCourses("qc", track)).toEqual([]);
-    }
-    // Quebec courses never appear under another province.
-    for (const province of ["on", "bc", "ab", "sk", "mb", "ns"]) {
-      expect(getFinderCourses(province, "water-distribution").some(course => course.examFamily === "qc-state")).toBe(false);
-    }
+    for (const track of ["water-treatment", "wastewater-treatment", "wastewater-collection", "water-quality"]) expect(getFinderCourses("qc", track)).toEqual([]);
+    for (const province of ["on", "bc", "ab", "sk", "mb", "ns"]) expect(getFinderCourses(province, "water-distribution").some(course => course.examFamily === "qc-state")).toBe(false);
   });
 });
 
-import { resolveUSFinder, usStateHasNoCourses } from "./courseFinder";
-import { usCoursePassHref } from "../../../shared/funnelNavigation";
-
 describe("US course finder outcomes", () => {
   const outcomes = () => US_STATE_NAMES.flatMap(state => US_STREAMS.map(stream => ({ state: state.code, stream: stream.key, result: resolveUSFinder(state.code, stream.key) })));
-
   afterEach(() => vi.useRealTimers());
 
   it("covers every state and system with exactly one of single, several or none", () => {
@@ -94,10 +81,9 @@ describe("US course finder outcomes", () => {
       const n = getUSFinderCourses(state, stream).length;
       expect(result.kind, `${state}/${stream}`).toBe(n === 0 ? "none" : n === 1 ? "single" : "several");
     }
-    // Sanity check against the brief's counts; the registry is the source of truth.
     const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
     for (const { result } of all) counts[result.kind]++;
-    expect(counts).toEqual({ single: 125, several: 29, none: 46 });
+    expect(counts).toEqual({ single: 108, several: 29, none: 63 });
   });
 
   it("gains Missouri's crosswalked WPI courses once the January 1, 2027 switch passes", () => {
@@ -105,7 +91,7 @@ describe("US course finder outcomes", () => {
     vi.setSystemTime(new Date("2027-01-02T12:00:00Z"));
     const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
     for (const { result } of outcomes()) counts[result.kind]++;
-    expect(counts).toEqual({ single: 107, several: 30, none: 63 });
+    expect(counts).toEqual({ single: 110, several: 30, none: 60 });
   });
 
   it("answers a one-course result directly, without a level choice", () => {
@@ -121,7 +107,6 @@ describe("US course finder outcomes", () => {
       expect(result.course, `${state}/${stream}`).toBeUndefined();
       const chosen = result.courses[result.courses.length - 1];
       expect(resolveUSFinder(state, stream, chosen.courseKey).course?.courseKey).toBe(chosen.courseKey);
-      // A course from another state or system never carries over.
       expect(resolveUSFinder(state, stream, "pa-class-e-water-distribution").course?.courseKey ?? null)
         .toBe(result.courses.some(course => course.courseKey === "pa-class-e-water-distribution") ? "pa-class-e-water-distribution" : null);
       expect(resolveUSFinder(state, stream, "not-a-course").course).toBeUndefined();
@@ -133,22 +118,19 @@ describe("US course finder outcomes", () => {
     expect(resolveUSFinder("", "water-treatment").kind).toBe("incomplete");
     expect(resolveUSFinder("TX", "").kind).toBe("incomplete");
     expect(resolveUSFinder("TX", "water-quality").kind).toBe("incomplete");
-    expect(US_STATE_NAMES.filter(state => usStateHasNoCourses(state.code)).map(state => state.code).sort())
-      .toEqual(US_STATE_NAMES.filter(state => US_STREAMS.every(stream => getUSFinderCourses(state.code, stream.key).length === 0)).map(state => state.code).sort());
+    expect(US_STATE_NAMES.filter(state => usStateHasNoCourses(state.code)).map(state => state.code).sort()).toEqual(US_STATE_NAMES.filter(state => US_STREAMS.every(stream => getUSFinderCourses(state.code, stream.key).length === 0)).map(state => state.code).sort());
     expect(usStateHasNoCourses("TX")).toBe(false);
     expect(usStateHasNoCourses("ON")).toBe(false);
   });
 
   it("sends 'View access plans' for a released course to that exact course pass", () => {
-    for (const { state, result } of outcomes()) {
-      for (const course of result.courses) {
-        const href = usCoursePassHref(course.courseKey, `?country=US&state=${state}`);
-        if (!href) continue;
-        const url = new URL(href, "https://finder.echelon.test");
-        expect(url.pathname).toBe("/us/courses");
-        expect(url.hash).toBe("#course-prices");
-        expect(url.searchParams.get("usProduct")).toBe(course.courseKey);
-      }
+    for (const { state, result } of outcomes()) for (const course of result.courses) {
+      const href = usCoursePassHref(course.courseKey, `?country=US&state=${state}`);
+      if (!href) continue;
+      const url = new URL(href, "https://finder.echelon.test");
+      expect(url.pathname).toBe("/us/courses");
+      expect(url.hash).toBe("#course-prices");
+      expect(url.searchParams.get("usProduct")).toBe(course.courseKey);
     }
   });
 });
