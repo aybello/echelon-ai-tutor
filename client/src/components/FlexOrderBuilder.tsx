@@ -104,6 +104,41 @@ const MAX_ROWS = 20;
 const MAX_QUANTITY = 100;
 const blankRow = (): FlexItem => ({ courseKey: "", termMonths: 3, quantity: 1 });
 
+function useScopedRead(key: string | null, cancel: () => Promise<void>, read: () => Promise<{ isSuccess: boolean; fetchStatus: string }>) {
+  const [result, setResult] = useState<{ key: string; ok: boolean } | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
+  const latest = useRef({ key, cancel, read });
+  latest.current = { key, cancel, read };
+  const [previous, setPrevious] = useState(key);
+  if (previous !== key) {
+    setPrevious(key);
+    setResult(null);
+  }
+  useEffect(() => {
+    if (key === null) return;
+    let live = true;
+    const current = () => live && latest.current.key === key;
+    const run = async () => {
+      try {
+        // Do not join a still-pending request started under the previous identity.
+        await latest.current.cancel();
+        if (!current()) return;
+        const response = await latest.current.read();
+        if (current()) setResult({ key, ok: response.isSuccess && response.fetchStatus === "idle" });
+      } catch {
+        if (current()) setResult({ key, ok: false });
+      }
+    };
+    void run();
+    return () => { live = false; };
+  }, [key, retryCount]);
+  return {
+    ready: key === null || (result?.key === key && result.ok),
+    failed: key !== null && result?.key === key && !result.ok,
+    retry: () => { setResult(null); setRetryCount(count => count + 1); },
+  };
+}
+
 function QueryFailure({ label, retry }: { label: string; retry: () => void }) {
   return <div role="alert" className="space-x-2 text-sm text-red-700"><span>{label}</span><Button type="button" size="sm" variant="outline" onClick={retry}>Retry</Button></div>;
 }
@@ -129,20 +164,32 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const identity = trpc.teamFlex.checkoutIdentity.useQuery(undefined, { retry: false });
   const signedInEmail = identity.isSuccess ? identity.data.managerEmail?.trim().toLowerCase() ?? "" : "";
   const identityReady = identity.isSuccess && identity.fetchStatus === "idle";
-  const organizations = trpc.teamFlex.checkoutOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && !!signedInEmail });
-  const [selection, setSelection] = useState<{ email: string; id: number | null }>();
-  const managed = organizations.data ?? [];
+  const [identityScope, setIdentityScope] = useState<{ email: string; generation: number }>();
+  if (identityReady && identityScope?.email !== signedInEmail) {
+    setIdentityScope({ email: signedInEmail, generation: identityScope ? identityScope.generation + 1 : 0 });
+  }
+  const switched = !!identityScope?.generation;
+  const ownersKey = getQueryKey(trpc.teamFlex.checkoutOrganizations, undefined, "query");
+  const organizations = trpc.teamFlex.checkoutOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && !!signedInEmail && !switched });
+  const ownersRead = useScopedRead(switched && signedInEmail ? JSON.stringify(identityScope) : null,
+    () => queryClient.cancelQueries({ queryKey: ownersKey, exact: true }), () => organizations.refetch());
+  const [selection, setSelection] = useState<{ email: string; id: number | null | "new" }>();
+  const managed = ownersRead.ready ? organizations.data ?? [] : [];
   const recipient = selection?.email === signedInEmail ? selection : undefined;
   const selectedOrgId = managed.find(org => org.id === recipient?.id)?.id;
   if (identityReady && selection && !recipient) {
     setSelection(undefined);
-  } else if (identityReady && signedInEmail && organizations.isSuccess && organizations.fetchStatus === "idle") {
+  } else if (identityReady && signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle") {
     if (!recipient && managed.length === 1) setSelection({ email: signedInEmail, id: managed[0].id });
-    else if (recipient?.id != null && selectedOrgId === undefined) setSelection({ email: signedInEmail, id: null });
+    else if (recipient?.id != null && (recipient.id !== "new" || managed.length > 0) && selectedOrgId === undefined) setSelection({ email: signedInEmail, id: null });
   }
-  const needsSelection = selectedOrgId === undefined && (!!recipient || managed.length > 0);
-  const coverageEnabled = identityReady && !!signedInEmail && organizations.isSuccess && organizations.fetchStatus === "idle" && !needsSelection;
-  const coverage = trpc.teamFlex.checkoutCoverage.useQuery({ orgId: selectedOrgId }, { enabled: coverageEnabled, retry: false, staleTime: 0 });
+  const needsSelection = selectedOrgId === undefined && ((!!recipient && recipient.id !== "new") || managed.length > 0);
+  const canReadCoverage = identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && !needsSelection;
+  const manualCoverage = switched || recipient?.id === "new";
+  const coverage = trpc.teamFlex.checkoutCoverage.useQuery({ orgId: selectedOrgId }, { enabled: canReadCoverage && !manualCoverage, retry: false, staleTime: 0 });
+  const coverageRead = useScopedRead(canReadCoverage && manualCoverage ? JSON.stringify([identityScope, selectedOrgId, recipient?.id]) : null,
+    () => queryClient.cancelQueries({ queryKey: getQueryKey(trpc.teamFlex.checkoutCoverage, { orgId: selectedOrgId }, "query"), exact: true }), () => coverage.refetch());
+  const coverageEnabled = canReadCoverage && coverageRead.ready;
   const currentCoverage = coverageEnabled && coverage.isSuccess ? coverage.data : undefined;
   const coverageMismatch = coverageEnabled && coverage.isSuccess && selectedOrgId !== currentCoverage?.orgId;
   const coverageReady = !signedInEmail || (coverageEnabled && coverage.isSuccess && coverage.fetchStatus === "idle" && !coverageMismatch);
@@ -175,7 +222,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
 
   // The submit-time coverage refetch may change fetchStatus without changing scope.
   const scopeSignature = JSON.stringify([
-    fingerprint, identityReady,
+    fingerprint, identityReady, identityScope, ownersRead.ready,
     !signedInEmail || organizations.isSuccess, !signedInEmail || organizations.fetchStatus === "idle",
     availability.isSuccess, availability.fetchStatus === "idle", coverageEnabled,
     !signedInEmail || coverage.isSuccess, coverageMismatch, regionMismatch, rowsValid, acknowledged,
@@ -211,7 +258,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       if (authoritative && !changed(w.identity)) return;
     } else if (queryHash === w.ownersKey && w.signedInEmail) {
       const recipient = w.recipient;
-      if (success && recipient?.id != null && !(state.data as typeof w.owners)?.some(org => org.id === recipient.id)) {
+      if (success && typeof recipient?.id === "number" && !(state.data as typeof w.owners)?.some(org => org.id === recipient.id)) {
         setSelection(current => current?.email === recipient.email && current.id === recipient.id ? { ...recipient, id: null } : current);
       }
       if (authoritative && !changed(w.owners)) return;
@@ -318,13 +365,14 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       <CardContent><fieldset disabled={checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
         {identity.isError && <QueryFailure label="Could not verify your checkout identity." retry={() => void identity.refetch()} />}
         {availability.isError && <QueryFailure label="Could not load released course availability." retry={() => void availability.refetch()} />}
-        {signedInEmail && organizations.isError && <QueryFailure label="Could not load your managed organizations." retry={() => void organizations.refetch()} />}
+        {signedInEmail && (ownersRead.failed || (ownersRead.ready && organizations.isError)) && <QueryFailure label="Could not load your managed organizations." retry={ownersRead.failed ? ownersRead.retry : () => void organizations.refetch()} />}
         <div className="space-y-1.5">
           <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">Organization name</Label>
           <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder="City or organization" maxLength={200} />
           <p id="flex-organization-name-hint" className="text-xs text-gray-400">For a new organization this name appears after payment. Adding licences to an existing team does not rename it.</p>
-          {!!signedInEmail && organizations.isSuccess && needsSelection && !managed.length && <p role="alert" className="text-sm text-red-700">The selected recipient is no longer available. There are no managed organizations to choose from.</p>}
+          {identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && needsSelection && !managed.length && <div><p role="alert" className="text-sm text-red-700">The selected recipient is no longer available. There are no managed organizations to choose from.</p><Button type="button" variant="outline" onClick={() => { setAcknowledged(null); setSelection({ email: signedInEmail, id: "new" }); }}>Start a new organization order</Button></div>}
           {!!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
+          {coverageRead.failed && <QueryFailure label="Could not verify Annual coverage for this organization." retry={coverageRead.retry} />}
           {coverageEnabled && (coverage.isError || coverageMismatch) && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={() => { void organizations.refetch(); void coverage.refetch(); }} />}
           {coverageEnabled && !coverageReady && !coverage.isError && !coverageMismatch && <p role="status" className="text-sm text-gray-500">Checking Annual coverage…</p>}
         </div>

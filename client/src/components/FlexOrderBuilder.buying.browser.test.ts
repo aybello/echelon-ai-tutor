@@ -29,7 +29,7 @@ beforeAll(async () => {
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
           if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
-          if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?'manager@echelon.test':null};
+          if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
@@ -354,6 +354,52 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.getByRole("option", { name: "Synthetic utility (active)" }).click();
       await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
       expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("never queues an offline guest order for reconnect after unmount", async () => {
+    await journey({}, 390, async p => {
+      await details(p); await p.evaluate(() => (window as any).__online.setOnline(false));
+      await checkout(p).click(); await p.waitForTimeout(50);
+      await p.evaluate(() => { (window as any).__unmount(); (window as any).__online.setOnline(true); });
+      await p.waitForTimeout(200); expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("accepts a deliberate guest click after a completed within-task availability restoration", async () => {
+    await journey({}, 390, async p => {
+      await details(p);
+      await p.evaluate(() => {
+        const w=window as any; const filter={predicate:(q:any)=>q.queryKey[0].join(".") === "stripe.getCommercialAvailability"};
+        const original=w.__qc.getQueryCache().getAll().find((q:any)=>filter.predicate(q)).state.data;
+        w.__qc.setQueriesData(filter, {products:[]}); w.__qc.setQueriesData(filter, original);
+      });
+      await checkout(p).click(); await p.waitForFunction(() => (window as any).__writes.length === 1);
+      expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("rechecks owner discovery before showing teams after a verified account switch", async () => {
+    await journey({ signed:true, coverage:[], organizations:[{id:7,name:"Previous owner private team",status:"active"},{id:8,name:"Second previous private team",status:"active"}] },390,async p=>{
+      await details(p);
+      await p.evaluate(async()=>{
+        const w=window as any;w.__fixture.email="next@echelon.test";w.__fixture.organizations=[];w.__fixture.nullCoverage=true;
+        await w.__qc.invalidateQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});
+      });
+      await p.waitForTimeout(150);
+      expect(await p.getByRole("combobox",{name:"Existing organization"}).count()).toBe(0);
+      await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
+      await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
+      expect((await writes(p))[0].input).toMatchObject({managerEmail:"next@echelon.test"});
+      expect((await writes(p))[0].input.orgId).toBeUndefined();
+    });
+  });
+  it("requires a deliberate new-organization choice after the last selected team disappears", async () => {
+    await journey({signed:true,coverage:[]},390,async p=>{
+      await details(p);await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.organizations=[];w.__fixture.nullCoverage=true;await w.__qc.invalidateQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutOrganizations"});});
+      await expect.poll(()=>checkout(p).isDisabled()).toBe(true);
+      await p.getByRole("button",{name:"Start a new organization order",exact:true}).click();
+      await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
+      await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
+      expect((await writes(p))[0].input.orgId).toBeUndefined();
     });
   });
 });
