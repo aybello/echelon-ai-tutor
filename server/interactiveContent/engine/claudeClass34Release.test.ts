@@ -48,16 +48,13 @@ describe("pinned Class 3–4 Claude publication", () => {
     // PR #265 adds optional CEU worked-solution and source-context presentation styles.
     // PR #267 adds the authorized trust strip and compact Quinte West proof line;
     // Landing.css changes only the customer-name separator from "and " to "· ".
-    // PR #297 keeps the offline prototype compact after the full revenue-scope
-    // disclosure was added, changing desktop card whitespace only, not content.
-    // PR #335 keeps the same visible disclosure compact beside separate USD totals;
-    // only its paragraph typography and spacing change, not course content.
+    // PR #297 keeps the offline prototype compact after the full revenue-scope disclosure was added, changing desktop card whitespace only, not content.
+    // PR #335 keeps the same visible disclosure compact beside separate USD totals; only its paragraph typography and spacing change, not course content.
     // Commit 8c099ae1 aligns US discovery with the approved Echelon presentation.
-    // PR #339 moves Canada-only finder overrides into shared discovery styles
-    // so both country selectors match. No protected course content changes.
-    // PR #340 restyles the US stream tiles and footer to match the home page;
-    // presentation only, no protected course content changes.
+    // PR #339 moves Canada-only finder overrides into shared discovery styles so both country selectors match. No protected course content changes.
+    // PR #340 restyles the US stream tiles and footer to match the home page; presentation only, no protected course content changes.
     // PR #375 adds admin sub-view, period-select, grouped-metric and table-scroll styles; admin presentation only, no protected course content changes.
+    // PR #376 enlarges homepage section labels (font size only); presentation only, no protected course content changes.
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
@@ -68,7 +65,7 @@ describe("pinned Class 3–4 Claude publication", () => {
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "1fdeebd514c63c4d1e161bdab79e5f587e8020875f296671c9f5d77765177f99",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
-      "client/src/pages/Landing.css": "23537714718f892d1f006dfa7a27658f5a568b6b207ca33f0db1efa1e0f86a87",
+      "client/src/pages/Landing.css": "9be71d0b404ec64770254e7563c28ecd7b98e4960305e3c68bb46c733dc5eb7d",
       "prototypes/ui-ux-preview/preview.css": "6fed1c4753629ffb3fcd84583a73fcfb4cdb5e63be022edb787249257f92cc85",
     };
     for (const [path, hash] of Object.entries(protectedHashes)) expect(sha(path === "server/interactiveContent/engine/releaseExclusions.json" ? historicalExclusionBytes : historicalAuthoringBytes(path)), path).toBe(hash);
@@ -101,8 +98,7 @@ describe("pinned Class 3–4 Claude publication", () => {
     expect(new Set(live.map(e => e.id))).toEqual(new Set([...oldPool.map(e => e.id), ...added.map(a => a.example.id)]));
     expect(live).toHaveLength(oldPool.length + added.length);
     expect(engine.getLegacyContent(course, true).examples).toEqual(before.getLegacyContent(course, true).examples);
-    // Re-run the unchanged checker against stored artifacts plus every other accepted
-    // addition for this course, including additions accepted later in publication order.
+    // Re-run the unchanged checker against stored artifacts plus every other accepted addition for this course, including additions accepted later in publication order.
     const privateEngine = before as any;
     const manifest = privateEngine.manifest(course); const stored: any[] = [];
     for (let i = 0; i < manifest.entries.length; i += 50) stored.push(...privateEngine.examples(manifest, manifest.entries.slice(i, i + 50)));
