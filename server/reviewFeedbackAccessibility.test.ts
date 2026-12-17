@@ -48,9 +48,9 @@ describe("practice feedback styling", () => {
 });
 
 describe("Teams plan actions", () => {
-  it.each([["Explore annual", "Voir l'annuel"], ["Explore Flex", "Voir Flex"]])("exposes %s to accessibility APIs and hides only its arrow", (label, french) => {
+  it.each(["Explore annual", "Explore Flex"])("exposes %s to accessibility APIs and hides only its arrow", (label) => {
     const teams = read("client/src/pages/Teams.tsx");
-    expect(teams).toContain(`<span className="teams-plan-action">{t("${label}", "${french}")} <ArrowRight aria-hidden="true" /></span>`);
+    expect(teams).toContain(`<span className="teams-plan-action">${label} <ArrowRight aria-hidden="true" /></span>`);
     expect(teams).not.toMatch(/<span className="teams-plan-action"[^>]*aria-hidden/);
   });
 });
