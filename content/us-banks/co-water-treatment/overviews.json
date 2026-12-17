@@ -1,0 +1,341 @@
+{
+ "Colorado operator certification rules": {
+  "title": "Colorado operator certification rules",
+  "intro": "This module covers how Colorado certifies water treatment operators, from entry-level Class D to Class A, and how the small-system pathways fit in.",
+  "keyPoints": [
+   {
+    "heading": "Water treatment classes",
+    "body": "Colorado water treatment classes run from Class D (entry) to Class A (most advanced). Class T has recommended criteria from WPI's Very Small Water System material."
+   },
+   {
+    "heading": "Who certifies",
+    "body": "Colorado operators are certified under the Water and Wastewater Facility Operators Certification Board (WWFOCB). The program is administered through Colorado Certified Water Professionals (CCWP)."
+   },
+   {
+    "heading": "Exams",
+    "body": "Ordinary certificate classes use WPI standardized sequential exams. The Small Water System (Class S), Small Wastewater System and Class T exams are custom."
+   },
+   {
+    "heading": "Small-system hybrids",
+    "body": "The Small Water System hybrid covers Class D treatment and/or Class 1 distribution for systems under 3,300 persons; its study criteria are WPI Water Treatment I and Distribution I. The Small Wastewater System hybrid covers Class D treatment and/or Class 1 collection under 3,300 persons; its criteria are WPI Wastewater Treatment I and Collection I."
+   },
+   {
+    "heading": "Regulatory training",
+    "body": "Category-approved regulatory training is valid for three years and is split into a water and distribution category and a wastewater and collection category."
+   },
+   {
+    "heading": "No published crosswalk",
+    "body": "The pages reviewed confirm WPI exams but do not pair each Colorado class with a WPI class, so treat this bank as independent practice."
+   }
+  ],
+  "examTips": [
+   "Class D is entry and Class A is highest for treatment.",
+   "Class S and Class T exams are custom, not the standard WPI exams."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "Treatment starts with knowing the raw water. Surface water and groundwater carry different problems, and seasonal changes such as runoff, algae blooms and lake turnover shift what the plant must remove.",
+  "keyPoints": [
+   {
+    "heading": "Surface water versus groundwater",
+    "body": "Surface water usually carries more turbidity, organic matter and microorganisms and changes quickly with weather. Groundwater is usually clearer and steadier but can carry dissolved iron, manganese, hardness and hydrogen sulfide."
+   },
+   {
+    "heading": "Groundwater under the influence",
+    "body": "A well that responds quickly to surface events, for example with turbidity or temperature changes after rain, may be groundwater under the direct influence of surface water (GWUDI). It must then be treated like a surface source."
+   },
+   {
+    "heading": "Seasonal changes",
+    "body": "Spring runoff raises turbidity, warm weather feeds algae that cause taste and odor and raise pH, and reservoir turnover can bring low-oxygen water with dissolved iron and manganese up to the intake."
+   },
+   {
+    "heading": "Watershed and wellhead protection",
+    "body": "Protecting the source reduces what the plant has to remove. Typical measures include controlling land use near intakes and wells and responding quickly to spills upstream."
+   }
+  ],
+  "examTips": [
+   "Link a symptom to its likely source: earthy odor to algae, black water to manganese, rotten-egg odor to hydrogen sulfide.",
+   "Remember that GWUDI is treated as surface water."
+  ],
+  "formulaHint": "Pounds per day = flow (MGD) x concentration (mg/L) x 8.34."
+ },
+ "Coagulation, flocculation and sedimentation": {
+  "title": "Coagulation, flocculation and sedimentation",
+  "intro": "Most particles in raw water are too small and too stable to settle on their own. Coagulation neutralizes their charge, flocculation gently grows them into floc, and sedimentation lets the floc settle before filtration.",
+  "keyPoints": [
+   {
+    "heading": "Coagulation",
+    "body": "Coagulants such as alum or ferric salts are added at a rapid-mix point. They neutralize the negative charge on particles so the particles can stick together."
+   },
+   {
+    "heading": "Flocculation",
+    "body": "Slow, gentle mixing lets small particles collide and grow into larger floc. Mixing that is too fast breaks floc apart; too slow and particles do not meet."
+   },
+   {
+    "heading": "Jar testing",
+    "body": "Jar tests simulate the plant on a bench to choose the coagulant type and dose for the current raw water. Repeat them when raw water quality changes."
+   },
+   {
+    "heading": "Alkalinity and pH",
+    "body": "Alum and ferric coagulants consume alkalinity and lower pH. Low-alkalinity water may need lime, soda ash or caustic to keep coagulation working."
+   },
+   {
+    "heading": "Sedimentation",
+    "body": "Settled floc collects as sludge that must be removed regularly. Short-circuiting, density currents and overloading carry floc over to the filters."
+   }
+  ],
+  "examTips": [
+   "Order the steps: coagulate, flocculate, settle, filter.",
+   "If floc is small and pinpoint, check coagulant dose, pH and mixing energy first."
+  ],
+  "formulaHint": "Detention time (hours) = tank volume (gal) / flow (gal per hour)."
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "Filters remove the particles that settling missed, including many pathogens. Operators watch turbidity and head loss to decide when to backwash and to catch problems early.",
+  "keyPoints": [
+   {
+    "heading": "Media",
+    "body": "Dual-media filters use coarse anthracite over finer sand so particles are caught through the depth of the bed. Slow sand filters rely on a biological layer on the surface."
+   },
+   {
+    "heading": "Head loss and breakthrough",
+    "body": "Head loss rises as a filter collects solids. Turbidity breakthrough happens when particles start passing through the bed. Either one can end a filter run."
+   },
+   {
+    "heading": "Backwashing",
+    "body": "Backwashing reverses flow to lift and clean the bed. Filter-to-waste after backwash keeps the first, poorer-quality water out of the clearwell."
+   },
+   {
+    "heading": "Turbidity limits",
+    "body": "For conventional and direct filtration, combined filter effluent turbidity must be 0.3 NTU or less in at least 95 percent of monthly readings and must never exceed 1 NTU. Individual filters are also monitored."
+   },
+   {
+    "heading": "Membranes",
+    "body": "Membrane filters remove particles with a physical barrier. Rising transmembrane pressure shows fouling, and integrity tests check for breaks."
+   }
+  ],
+  "examTips": [
+   "Know the 0.3 NTU (95 percent) and 1 NTU combined filter effluent values.",
+   "Head loss tells you how clogged the filter is; turbidity tells you how well it is working."
+  ],
+  "formulaHint": "Filtration rate (gpm/sq ft) = flow (gpm) / filter area (sq ft)."
+ },
+ "Disinfection and CT": {
+  "title": "Disinfection and CT",
+  "intro": "Disinfection inactivates pathogens and a residual protects water in the distribution system. CT, the disinfectant concentration multiplied by contact time, is how plants show they achieved enough inactivation.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine chemistry",
+    "body": "Free chlorine exists as hypochlorous acid and hypochlorite ion. Hypochlorous acid is the stronger disinfectant and dominates at lower pH, so disinfection weakens as pH rises."
+   },
+   {
+    "heading": "CT",
+    "body": "CT equals residual concentration (mg/L) times effective contact time (minutes). Baffling raises the effective contact time in a clearwell."
+   },
+   {
+    "heading": "Log removal targets",
+    "body": "Surface water treatment requires at least 3-log (99.9 percent) Giardia and 4-log (99.99 percent) virus removal or inactivation, combined across filtration and disinfection."
+   },
+   {
+    "heading": "Other disinfectants",
+    "body": "Chloramines last longer in the system but are weaker. Ozone and UV are strong primary disinfectants but leave no residual, so chlorine or chloramine is still added."
+   },
+   {
+    "heading": "Byproducts and limits",
+    "body": "Chlorine reacts with natural organic matter to form trihalomethanes (TTHM, 0.080 mg/L) and haloacetic acids (HAA5, 0.060 mg/L). The maximum residual disinfectant level for chlorine is 4.0 mg/L."
+   }
+  ],
+  "examTips": [
+   "Higher pH means weaker free chlorine disinfection.",
+   "UV and ozone need a follow-up residual disinfectant."
+  ],
+  "formulaHint": "CT = residual (mg/L) x contact time (min). Chlorine demand = dose - residual."
+ },
+ "Corrosion control, iron, manganese and softening": {
+  "title": "Corrosion control, iron, manganese and softening",
+  "intro": "Finished water should not attack pipes or leave stains and scale. Operators adjust pH and alkalinity, feed inhibitors, and remove iron, manganese and hardness when needed.",
+  "keyPoints": [
+   {
+    "heading": "Corrosion control",
+    "body": "Raising pH and alkalinity or feeding orthophosphate inhibitors helps reduce lead and copper release from plumbing. Changes to treatment can disturb existing pipe scales."
+   },
+   {
+    "heading": "Iron and manganese",
+    "body": "Dissolved iron and manganese are oxidized (with chlorine, permanganate or aeration) into particles that are then filtered. Manganese causes black water; iron causes red-brown stains."
+   },
+   {
+    "heading": "Softening",
+    "body": "Lime softening raises pH so calcium carbonate and magnesium hydroxide precipitate. Recarbonation lowers the pH afterward to stabilize the water. Ion exchange is another option."
+   },
+   {
+    "heading": "Stability",
+    "body": "Water that is too aggressive dissolves pipe materials; water that is too scale-forming deposits calcium carbonate. Indexes such as the Langelier index estimate the tendency."
+   }
+  ],
+  "examTips": [
+   "Oxidize first, then filter, for iron and manganese.",
+   "Lime softening works by raising pH; recarbonation brings it back down."
+  ],
+  "formulaHint": "Hardness as CaCO3 (mg/L) = calcium (mg/L) x 2.5 + magnesium (mg/L) x 4.1."
+ },
+ "Pumping and hydraulics": {
+  "title": "Pumping and hydraulics",
+  "intro": "Pumps move water through the plant and into the system. Operators need to read pump conditions, recognize problems such as cavitation, and do basic flow, pressure and power calculations.",
+  "keyPoints": [
+   {
+    "heading": "Centrifugal pumps",
+    "body": "Most plant pumps are centrifugal: a spinning impeller adds energy to the water. Total dynamic head includes the static lift plus friction losses."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "Cavitation happens when pressure at the impeller eye falls low enough for vapor bubbles to form and collapse. It sounds like gravel and damages impellers."
+   },
+   {
+    "heading": "Seals and packing",
+    "body": "Packing should drip slightly to cool and lubricate. Mechanical seals should not leak. Excess leakage or heat is a maintenance warning."
+   },
+   {
+    "heading": "Pressure and head",
+    "body": "One psi equals 2.31 feet of water. Pressure gauges on suction and discharge help diagnose pump performance."
+   }
+  ],
+  "examTips": [
+   "Convert psi to feet with x 2.31 and feet to psi with x 0.433.",
+   "A noisy pump with falling output suggests cavitation or a clogged impeller."
+  ],
+  "formulaHint": "Water horsepower = flow (gpm) x head (ft) / 3,960. Brake hp = water hp / pump efficiency."
+ },
+ "Chemical feed and process control": {
+  "title": "Chemical feed and process control",
+  "intro": "Correct chemical doses depend on accurate feed rates, solution strengths and records. Operators calculate doses, calibrate feeders and handle chemicals safely.",
+  "keyPoints": [
+   {
+    "heading": "Dose calculations",
+    "body": "Dose in mg/L is converted to pounds per day with flow and the 8.34 factor. For a solution or a product that is not 100 percent pure, divide by the strength."
+   },
+   {
+    "heading": "Calibrating feeders",
+    "body": "Feeders are checked by catching or timing the actual output. Flow pacing adjusts the feed rate automatically as plant flow changes."
+   },
+   {
+    "heading": "Storage and handling",
+    "body": "Secondary containment holds spills, day tanks limit how much can be fed by mistake, and incompatible chemicals such as acids and hypochlorite must be kept apart."
+   },
+   {
+    "heading": "Records",
+    "body": "Logging feed rates, chemical use and process readings each shift helps catch problems and supports compliance reports."
+   }
+  ],
+  "examTips": [
+   "Always check whether the product strength is given as a percent or as pounds per gallon.",
+   "Never store acid near hypochlorite: mixing releases chlorine gas."
+  ],
+  "formulaHint": "Feed (lb/day) = flow (MGD) x dose (mg/L) x 8.34 / product strength (decimal)."
+ },
+ "Monitoring, regulations and reporting": {
+  "title": "Monitoring, regulations and reporting",
+  "intro": "The Safe Drinking Water Act sets national limits and monitoring rules. Operators collect required samples, keep records and report results and violations on time.",
+  "keyPoints": [
+   {
+    "heading": "MCLs and treatment techniques",
+    "body": "Maximum contaminant levels (MCLs) set enforceable limits, for example nitrate at 10 mg/L as N and arsenic at 0.010 mg/L. Some contaminants are controlled by treatment techniques instead."
+   },
+   {
+    "heading": "Coliform monitoring",
+    "body": "Total coliform and E. coli samples are taken in the distribution system under the Revised Total Coliform Rule. Positive results trigger repeat samples and assessments."
+   },
+   {
+    "heading": "Public notification",
+    "body": "Violations require public notice. Tier 1 notices for acute risks must go out within 24 hours."
+   },
+   {
+    "heading": "Records and reports",
+    "body": "Monthly operating reports, consumer confidence reports and sample records must be accurate and kept for the required time."
+   }
+  ],
+  "examTips": [
+   "Tier 1 public notice is due within 24 hours.",
+   "Know nitrate (10 mg/L), arsenic (0.010 mg/L) and fluoride (4.0 mg/L) MCLs."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "Lab results drive process decisions and compliance reports, so sampling and testing must be done correctly. Operators run routine tests and keep instruments calibrated.",
+  "keyPoints": [
+   {
+    "heading": "Sampling",
+    "body": "Use the right container, preservative and holding time for each test. Bacteriological samples are collected in sterile bottles with a dechlorinating agent and kept cool."
+   },
+   {
+    "heading": "Routine tests",
+    "body": "Common plant tests include turbidity, chlorine residual (often by DPD), pH, alkalinity, hardness and fluoride."
+   },
+   {
+    "heading": "Calibration and quality control",
+    "body": "Calibrate instruments such as turbidimeters and pH meters with standards and record the results. Duplicates and blanks check accuracy."
+   },
+   {
+    "heading": "Chain of custody",
+    "body": "Chain-of-custody records show who collected and handled a sample and when, which protects the result's validity."
+   }
+  ],
+  "examTips": [
+   "A result is only as good as the sample: check container, preservative and holding time.",
+   "Record calibrations; an uncalibrated reading cannot be trusted."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Water plants hold hazardous chemicals, confined spaces, electrical equipment and deep tanks. Safe work depends on training, protective equipment and following procedures every time.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine gas",
+    "body": "Chlorine gas is heavier than air and collects near the floor. Small leaks are found with ammonia vapor, which forms a white cloud. Large leaks need trained responders with self-contained breathing apparatus."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "Test the atmosphere for oxygen, flammable gases and toxic gases before entry, ventilate, use a permit when required and keep an attendant outside."
+   },
+   {
+    "heading": "Lockout/tagout",
+    "body": "Isolate and lock out energy sources before working on equipment so it cannot start unexpectedly."
+   },
+   {
+    "heading": "Chemical handling",
+    "body": "Read safety data sheets, wear the specified protective equipment and keep eyewash stations and showers working."
+   }
+  ],
+  "examTips": [
+   "Chlorine sinks; ammonia vapor finds leaks.",
+   "Atmosphere testing order: oxygen, flammables, then toxics."
+  ]
+ },
+ "Treatment plant operations": {
+  "title": "Treatment plant operations",
+  "intro": "Day-to-day operation ties the processes together. Operators use monitoring tools, adjust treatment to changing water and keep good records.",
+  "keyPoints": [
+   {
+    "heading": "Monitoring and control",
+    "body": "SCADA systems collect readings and let operators control equipment from a central point. Streaming current monitors help adjust coagulant dose as particle charge changes."
+   },
+   {
+    "heading": "Taste and odor",
+    "body": "Earthy and musty odors from algae compounds are often reduced with powdered activated carbon. Feed points should be kept apart from chlorine, which the carbon consumes."
+   },
+   {
+    "heading": "Residuals",
+    "body": "Spent backwash water and sedimentation sludge carry the solids the plant removed and must be handled under the applicable permit."
+   },
+   {
+    "heading": "Special processes",
+    "body": "Ozone off-gas must be destroyed because ozone is toxic to breathe. Chlorine dioxide is generated on site because it is unstable and cannot be shipped safely."
+   }
+  ],
+  "examTips": [
+   "Match the tool to the problem: carbon for taste and odor, streaming current for coagulant dose.",
+   "Treat backwash water and sludge as regulated residuals."
+  ]
+ }
+}

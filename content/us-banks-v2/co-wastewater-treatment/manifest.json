@@ -1,0 +1,84 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "co-wastewater-treatment",
+  "state": "CO",
+  "stream": "wastewater-treatment",
+  "label": "Colorado Wastewater Treatment Operator (Classes D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Colorado wastewater treatment operator certification (Classes D to A), organized by the Colorado certification framework plus general wastewater treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "91e06f75bc919a5b735a7064b64aae5485e86ab19ddff8266d26b02a5de54781",
+  "modules": {
+    "Colorado operator certification rules": 16,
+    "Wastewater characteristics": 56,
+    "Preliminary and primary treatment": 48,
+    "Activated sludge and secondary treatment": 101,
+    "Lagoons and ponds": 34,
+    "Disinfection": 30,
+    "Solids handling and digestion": 65,
+    "Pumps, equipment and maintenance": 34,
+    "Laboratory and process control": 29,
+    "Permits, regulations and reporting": 27,
+    "Safety": 26,
+    "Nutrient removal": 19,
+    "Plant operations": 15
+  },
+  "difficulty": {
+    "easy": 137,
+    "medium": 266,
+    "hard": 97
+  },
+  "topics": {
+    "Colorado certification framework": 16,
+    "Wastewater characteristics": 32,
+    "Preliminary and primary treatment": 25,
+    "Activated sludge and secondary treatment": 61,
+    "Lagoons and ponds": 23,
+    "Disinfection": 18,
+    "Solids handling and digestion": 45,
+    "Pumps, equipment and maintenance": 23,
+    "Laboratory and process control": 25,
+    "Permits, regulations and reporting": 24,
+    "Safety": 24,
+    "Nutrient removal": 19,
+    "Additional treatment topics": 9,
+    "Plant operations": 6,
+    "Loading calculations": 24,
+    "Primary treatment calculations": 23,
+    "Activated sludge calculations": 40,
+    "Lagoon calculations": 11,
+    "Disinfection calculations": 12,
+    "Solids calculations": 20,
+    "Pump calculations": 11,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.30857142857142855,
+      "shortestRate": 0.1,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -33,6 +33,17 @@ describe('targeted notes release', () => {
     expect(() => loadNotes(['missing-bank'])).toThrow();
     expect(() => loadNotes([])).toThrow();
   });
+  it('loads the French Quebec notes from their certificate folders', () => {
+    const [opa, ord] = loadNotes(['qc-opa-aqueduc', 'qc-ord-distribution']);
+    expect(opa.bankKey).toBe('qc-opa-aqueduc');
+    expect(opa.modules).toContain("Rinçage du réseau d'aqueduc");
+    expect(ord.modules).toContain('Systèmes de désinfection et rechloration');
+    for (const b of [opa, ord]) {
+      const notes = JSON.parse(b.overviewsJson);
+      expect(Object.keys(notes).sort()).toEqual(b.modules);
+      for (const [module, note] of Object.entries(notes)) expect(note.title).toBe(module);
+    }
+  });
   it('dry-run persists preimage and writes no database rows', async () => {
     const f = fixture(); const receipt = await f.run();
     expect(receipt.mode).toBe('dry-run'); expect(f.writes).toEqual([]);

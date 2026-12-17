@@ -1,0 +1,26 @@
+{
+  "id": "vt-water-treatment",
+  "bankKey": "vt-water-treatment",
+  "itemPrefix": "VT-WATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "VT",
+  "stream": "water-treatment",
+  "label": "Vermont Water Treatment Operator (Classes 2-4)",
+  "purpose": "Practice questions for Vermont water treatment operator certification (Classes 2, 3 and 4A/B/C), organized by the Vermont framework plus general water treatment practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Vermont water treatment operators preparing for Class 2, 3 or 4 exams. Classes 1A and 1B are registration-only and need no exam. No reviewed source pairs Vermont classes with a WPI class, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by Vermont DEC.",
+  "reviewIntro": "250 original practice questions (192 conceptual, 58 calculations) for Vermont water treatment operators, in US customary units. Vermont rule items use only statements from official DEC pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general drinking water treatment practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "VTDEC": [
+      "Vermont DEC Drinking Water and Groundwater Protection Division operator certification pages, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://dec.vermont.gov/water/drinking-water/public-water-system-operator-certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 58,
+  "blueprintBasis": "Vermont certification framework (DEC pages) + general drinking water treatment practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

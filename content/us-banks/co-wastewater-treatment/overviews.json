@@ -1,0 +1,361 @@
+{
+ "Colorado operator certification rules": {
+  "title": "Colorado operator certification rules",
+  "intro": "This module covers how Colorado certifies municipal and industrial wastewater treatment operators and where the small-system hybrid fits.",
+  "keyPoints": [
+   {
+    "heading": "Wastewater treatment classes",
+    "body": "Municipal wastewater treatment runs from Class D (entry) to Class A. Colorado also lists separate industrial wastewater treatment certificates, Classes D to A."
+   },
+   {
+    "heading": "Who certifies",
+    "body": "Colorado operators are certified under the Water and Wastewater Facility Operators Certification Board (WWFOCB). The program is administered through Colorado Certified Water Professionals (CCWP)."
+   },
+   {
+    "heading": "Exams",
+    "body": "Ordinary certificate classes use WPI standardized sequential exams. The Small Water System (Class S), Small Wastewater System and Class T exams are custom."
+   },
+   {
+    "heading": "Small-system hybrids",
+    "body": "The Small Water System hybrid covers Class D treatment and/or Class 1 distribution for systems under 3,300 persons; its study criteria are WPI Water Treatment I and Distribution I. The Small Wastewater System hybrid covers Class D treatment and/or Class 1 collection under 3,300 persons; its criteria are WPI Wastewater Treatment I and Collection I."
+   },
+   {
+    "heading": "Regulatory training",
+    "body": "Category-approved regulatory training is valid for three years and is split into a water and distribution category and a wastewater and collection category."
+   },
+   {
+    "heading": "No published crosswalk",
+    "body": "The pages reviewed confirm WPI exams but do not pair each Colorado class with a WPI class, so treat this bank as independent practice."
+   }
+  ],
+  "examTips": [
+   "Industrial wastewater treatment has its own D to A certificates.",
+   "The Small Wastewater System exam is custom."
+  ]
+ },
+ "Wastewater characteristics": {
+  "title": "Wastewater characteristics",
+  "intro": "Knowing what is in the wastewater, and how much, is the basis of plant control. Operators track strength, solids, nutrients and flow, and watch for unusual industrial loads.",
+  "keyPoints": [
+   {
+    "heading": "BOD and COD",
+    "body": "Biochemical oxygen demand (BOD) measures the oxygen microorganisms use to break down organic matter, usually over 5 days at 20 degrees C. COD uses a chemical oxidant and gives results in hours."
+   },
+   {
+    "heading": "Solids",
+    "body": "Total suspended solids (TSS) are the particles a filter holds back. Settleable solids settle in an Imhoff cone, and volatile solids are the organic part that burns off."
+   },
+   {
+    "heading": "Nutrients",
+    "body": "Nitrogen and phosphorus feed algae in receiving waters, so many permits limit them."
+   },
+   {
+    "heading": "Flow and I/I",
+    "body": "Inflow and infiltration add clear water during wet weather, raising flow and diluting the waste. Sudden pH or color changes can mean an industrial discharge."
+   }
+  ],
+  "examTips": [
+   "BOD is biological and slow; COD is chemical and fast.",
+   "A sudden low pH in the influent points to an industrial discharge."
+  ],
+  "formulaHint": "Loading (lb/day) = flow (MGD) x concentration (mg/L) x 8.34. Percent removal = (in - out) / in x 100."
+ },
+ "Preliminary and primary treatment": {
+  "title": "Preliminary and primary treatment",
+  "intro": "Preliminary treatment protects equipment from rags and grit. Primary clarifiers remove floating material and settleable solids before biological treatment.",
+  "keyPoints": [
+   {
+    "heading": "Screening",
+    "body": "Bar screens remove rags and large debris. Screenings are washed and compacted to reduce odor, water and disposal volume."
+   },
+   {
+    "heading": "Grit removal",
+    "body": "Grit chambers slow the flow so heavy sand and gravel settle while organic solids stay suspended. Grit wears pumps and fills tanks."
+   },
+   {
+    "heading": "Primary clarifiers",
+    "body": "Settled sludge is pumped to solids handling before it turns septic and floats. Scum is skimmed from the surface."
+   },
+   {
+    "heading": "Flow measurement and equalization",
+    "body": "Parshall flumes measure flow. Equalization basins even out flow and load to the downstream processes."
+   }
+  ],
+  "examTips": [
+   "Screens remove debris; grit chambers remove sand.",
+   "Pump primary sludge regularly so it does not go septic."
+  ],
+  "formulaHint": "Surface overflow rate (gpd/sq ft) = flow (gpd) / clarifier surface area (sq ft)."
+ },
+ "Activated sludge and secondary treatment": {
+  "title": "Activated sludge and secondary treatment",
+  "intro": "In activated sludge, microorganisms in aerated tanks consume dissolved and fine organic matter. The biomass settles in the secondary clarifier and is returned or wasted to control the process.",
+  "keyPoints": [
+   {
+    "heading": "Aeration and DO",
+    "body": "Blowers and diffusers supply oxygen and mix the tank. Dissolved oxygen is measured to keep the microorganisms working without wasting energy."
+   },
+   {
+    "heading": "RAS and WAS",
+    "body": "Return activated sludge (RAS) keeps biomass in the aeration tank. Waste activated sludge (WAS) removes excess solids and controls sludge age."
+   },
+   {
+    "heading": "Control parameters",
+    "body": "Food to microorganism ratio, mean cell residence time (sludge age), MLSS and SVI describe the process. A high SVI means poorly settling, bulky sludge."
+   },
+   {
+    "heading": "Troubleshooting",
+    "body": "White billowy foam suggests a young sludge; thick brown foam suggests filaments or old sludge. Rising sludge clumps can come from denitrification in the clarifier."
+   },
+   {
+    "heading": "Other secondary processes",
+    "body": "Trickling filters and RBCs grow a biofilm on media. Sequencing batch reactors run fill, react, settle and decant in one tank. MBRs use membranes instead of a clarifier."
+   }
+  ],
+  "examTips": [
+   "Waste more to lower sludge age; waste less to raise it.",
+   "High SVI means bulking: check filaments, DO and loading."
+  ],
+  "formulaHint": "F/M = BOD (lb/day) / MLVSS (lb). SVI = settled volume (mL/L) x 1,000 / MLSS (mg/L)."
+ },
+ "Lagoons and ponds": {
+  "title": "Lagoons and ponds",
+  "intro": "Lagoons treat wastewater with long detention, sunlight, algae and bacteria. They are simple to run but sensitive to season, loading and maintenance.",
+  "keyPoints": [
+   {
+    "heading": "Daily cycles",
+    "body": "Algae produce oxygen in daylight and use it at night, so DO is lowest at dawn. Heavy photosynthesis removes carbon dioxide and can push pH above 9."
+   },
+   {
+    "heading": "Problems",
+    "body": "Purple or pink color suggests sulfur bacteria and overloading. Duckweed blocks sunlight. Short-circuiting lets water leave before it is treated."
+   },
+   {
+    "heading": "Dikes",
+    "body": "Mow dike vegetation so it can be inspected and to discourage burrowing animals. Keep freeboard above the water line."
+   },
+   {
+    "heading": "Seasonal changes",
+    "body": "Cold weather slows bacteria. Spring and fall turnover can mix layers and release odors."
+   }
+  ],
+  "examTips": [
+   "Lowest DO is at dawn.",
+   "High afternoon pH in a lagoon usually comes from algae, not chemicals."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection reduces pathogens before effluent reaches the receiving water. Chlorine must often be removed again afterward to protect aquatic life.",
+  "keyPoints": [
+   {
+    "heading": "Chlorination",
+    "body": "Chlorine needs enough contact time in the contact tank. The residual at the end of the tank shows the dose held through the contact time."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "Sulfur dioxide or sodium bisulfite removes chlorine residual to protect fish and other aquatic life."
+   },
+   {
+    "heading": "UV",
+    "body": "UV works only if light reaches the organisms. Suspended solids shield them, and fouled sleeves reduce the dose."
+   },
+   {
+    "heading": "Indicator bacteria",
+    "body": "E. coli or fecal coliform counts show whether disinfection is working and are reported under the permit."
+   }
+  ],
+  "examTips": [
+   "Overdosing chlorine wastes chemical and can harm the stream.",
+   "UV needs clear effluent and clean sleeves."
+  ]
+ },
+ "Solids handling and digestion": {
+  "title": "Solids handling and digestion",
+  "intro": "Sludge must be thickened, stabilized and dewatered before reuse or disposal. Digesters reduce volatile solids, odors and pathogens.",
+  "keyPoints": [
+   {
+    "heading": "Anaerobic digestion",
+    "body": "Bacteria break down solids without oxygen and produce methane-rich gas. The volatile acid to alkalinity ratio should stay below about 0.25; a rising ratio warns of souring."
+   },
+   {
+    "heading": "Gas safety",
+    "body": "Digester gas is flammable and can explode. Pressure and vacuum relief protects the cover."
+   },
+   {
+    "heading": "Thickening and dewatering",
+    "body": "Gravity thickeners rely on settling; dissolved air flotation floats light sludge. Belt presses, centrifuges and drying beds remove water."
+   },
+   {
+    "heading": "Biosolids",
+    "body": "Class A biosolids have pathogens reduced below detectable levels. Vector attraction reduction limits flies, rodents and birds."
+   },
+   {
+    "heading": "Side streams",
+    "body": "Digester supernatant is high in BOD and ammonia. Struvite scale can build up in digested sludge piping."
+   }
+  ],
+  "examTips": [
+   "Rising VA/alkalinity ratio means the digester is souring: reduce feed and add alkalinity.",
+   "Methane is flammable and lighter than air."
+  ],
+  "formulaHint": "Percent volatile solids reduction = (in - out) / (in - in x out) x 100, with fractions as decimals."
+ },
+ "Pumps, equipment and maintenance": {
+  "title": "Pumps, equipment and maintenance",
+  "intro": "Plant equipment runs constantly in harsh conditions. Preventive maintenance and early warning signs keep it running and prevent permit violations.",
+  "keyPoints": [
+   {
+    "heading": "Pumps",
+    "body": "Non-clog impellers pass solids. Cavitation from low suction pressure damages impellers. A small drip from packing cools and lubricates it."
+   },
+   {
+    "heading": "Warning signs",
+    "body": "Vibration points to bearing wear, imbalance or misalignment. Rising motor amps with lower flow can mean a partly blocked or binding pump."
+   },
+   {
+    "heading": "Blowers",
+    "body": "Positive displacement blowers move a fixed volume per rotation; centrifugal blower output changes with pressure."
+   },
+   {
+    "heading": "Preventive maintenance",
+    "body": "Scheduled lubrication, inspection and records prevent breakdowns and extend equipment life. Lock out equipment before servicing."
+   }
+  ],
+  "examTips": [
+   "Vibration and heat are early warnings.",
+   "Lockout before any maintenance."
+  ]
+ },
+ "Laboratory and process control": {
+  "title": "Laboratory and process control",
+  "intro": "Lab tests guide daily process decisions and feed permit reports. Good sampling and quality control make the numbers trustworthy.",
+  "keyPoints": [
+   {
+    "heading": "Sampling",
+    "body": "Composite samples represent a whole day; flow-proportional composites take more volume when flow is higher. Keep samples cool to slow changes."
+   },
+   {
+    "heading": "BOD test",
+    "body": "Dilution water blanks check that the water itself uses little oxygen. Seed is added when a sample has too few bacteria, and chlorinated samples are dechlorinated."
+   },
+   {
+    "heading": "Solids tests",
+    "body": "Total solids are dried at 103 to 105 degrees C; volatile solids are burned off at 550 degrees C."
+   },
+   {
+    "heading": "Process tests",
+    "body": "Settleometer tests, sludge blanket depth and microscopic exams guide wasting and return rates."
+   }
+  ],
+  "examTips": [
+   "A BOD blank should use very little oxygen.",
+   "Blanket depth guides sludge pumping and prevents washout."
+  ],
+  "formulaHint": "BOD (mg/L) = (initial DO - final DO - seed correction) x 300 / sample volume (mL)."
+ },
+ "Permits, regulations and reporting": {
+  "title": "Permits, regulations and reporting",
+  "intro": "Under the Clean Water Act, discharges need an NPDES permit with limits, monitoring and reporting duties. Operators keep the plant in compliance and report problems promptly.",
+  "keyPoints": [
+   {
+    "heading": "NPDES permits",
+    "body": "The permit sets effluent limits, sampling frequency and reporting. Secondary treatment standards set baseline BOD and TSS limits."
+   },
+   {
+    "heading": "DMRs",
+    "body": "Discharge monitoring reports give effluent results to the regulator on a regular schedule."
+   },
+   {
+    "heading": "Overflows and bypasses",
+    "body": "Sanitary sewer overflows and unplanned bypasses must be reported as the permit requires and the cause corrected."
+   },
+   {
+    "heading": "Pretreatment",
+    "body": "Pretreatment programs limit what industries discharge to the sewer to protect the plant, workers and the receiving water."
+   }
+  ],
+  "examTips": [
+   "Never change a result; report it and fix the cause.",
+   "DMRs report effluent results to the regulator."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Wastewater work exposes operators to toxic gases, pathogens, deep tanks and moving equipment. Following procedures every time prevents serious injuries.",
+  "keyPoints": [
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "H2S is common in sewers and headworks and can kill at high levels. It deadens the sense of smell, so rely on gas monitors."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "Test oxygen (19.5 to 23.5 percent is acceptable), flammable gases and toxic gases before entry, ventilate, and keep an attendant outside."
+   },
+   {
+    "heading": "Infection control",
+    "body": "Wear gloves and eye protection, wash promptly and keep vaccinations current."
+   },
+   {
+    "heading": "Falls and drowning",
+    "body": "Use railings and life rings around tanks and keep walkways clear."
+   }
+  ],
+  "examTips": [
+   "Safe oxygen range: 19.5 to 23.5 percent.",
+   "Do not trust your nose for H2S."
+  ]
+ },
+ "Nutrient removal": {
+  "title": "Nutrient removal",
+  "intro": "Many permits limit ammonia, total nitrogen or phosphorus. Biological and chemical processes remove them, each with conditions operators must maintain.",
+  "keyPoints": [
+   {
+    "heading": "Nitrification",
+    "body": "Nitrifying bacteria convert ammonia to nitrate. They need enough DO, alkalinity and sludge age and grow much more slowly in cold water."
+   },
+   {
+    "heading": "Denitrification",
+    "body": "In an anoxic zone with a carbon source, bacteria use nitrate and release nitrogen gas. Internal recycle returns nitrate-rich liquor to that zone."
+   },
+   {
+    "heading": "Phosphorus removal",
+    "body": "Biological phosphorus removal uses an anaerobic zone so bacteria take up extra phosphorus later. Chemical removal uses alum or ferric salts to precipitate it."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Nitrification consumes alkalinity, so pH can drop and inhibit treatment if alkalinity runs low."
+   }
+  ],
+  "examTips": [
+   "Cold weather slows nitrification.",
+   "Denitrification needs nitrate, no DO and a carbon source."
+  ]
+ },
+ "Plant operations": {
+  "title": "Plant operations",
+  "intro": "Running a plant well means watching trends and responding early. These topics connect process control, operations and newer technologies.",
+  "keyPoints": [
+   {
+    "heading": "Clarifier control",
+    "body": "A rising sludge blanket calls for checking return and waste rates and settling before solids wash out."
+   },
+   {
+    "heading": "Upsets and reporting",
+    "body": "A drop in effluent quality after an industrial discharge suggests a toxic or strong load. Bypasses must be reported as the permit requires."
+   },
+   {
+    "heading": "Odor control",
+    "body": "Biofilters pass odorous air through moist media where microbes break down compounds such as H2S."
+   },
+   {
+    "heading": "Newer processes",
+    "body": "Membrane bioreactors separate treated water from biomass with membranes instead of a clarifier."
+   }
+  ],
+  "examTips": [
+   "Act on trends before they become violations.",
+   "Keep composite samples cold during collection."
+  ]
+ }
+}

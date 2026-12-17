@@ -1,0 +1,26 @@
+{
+  "id": "ia-water-distribution",
+  "bankKey": "ia-water-distribution",
+  "itemPrefix": "IA-WATER-DISTRIBUTION",
+  "version": "2026-12-17-v2",
+  "state": "IA",
+  "stream": "water-distribution",
+  "label": "Iowa Water Distribution Operator (Grades I-IV)",
+  "purpose": "Practice questions for Iowa water distribution operator certification (Grades I to IV), organized by Iowa Chapter 81 plus general distribution practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Iowa water distribution operators certified by Iowa DNR. Iowa links WPI and ABC study material but no official source confirms which standardized exam class matches each Iowa grade, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by Iowa DNR.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Iowa water distribution operators, in US customary units. Iowa rule items use only statements from official Iowa DNR pages and IAC Chapter 81 recorded in the repo research (retrieved 2026-10-04). Operations items come from general distribution system practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "IA81": [
+      "Iowa DNR operator certification pages and Iowa Administrative Code 567 Chapter 81, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.iowadnr.gov/environmental-protection/water-quality/certification-licensing-programs/drinking-water-wastewater-operator-certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Iowa certification framework (Iowa DNR pages, IAC 567 Chapter 81) + general distribution system practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

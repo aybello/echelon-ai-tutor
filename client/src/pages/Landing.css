@@ -89,7 +89,7 @@
 
 .homepage-preview-choice { max-width: 520px; margin-top: 18px; padding: 16px; border: 1px solid var(--home-border); border-radius: 7px; background: #fff; box-shadow: var(--home-shadow); }
 .homepage-preview-choice-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
-.homepage-preview-choice-heading .homepage-kicker { margin-bottom: 5px; font-size: 10px; }
+.homepage-preview-choice-heading .homepage-kicker { margin-bottom: 5px; font-size: 13px; }
 .homepage-preview-choice-heading strong { display: block; color: var(--home-navy); font-size: 15px; line-height: 1.4; }
 .homepage-preview-choice-heading button { padding: 4px 0; border: 0; background: none; color: var(--home-muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
 .homepage-preview-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
@@ -317,7 +317,7 @@
 .echelon-homepage .course-path-hero { display: flex; flex-direction: column; align-items: flex-start; }
 .echelon-homepage .course-path-hero h1 { max-width: 500px; font-size: clamp(44px, 4.8vw, 66px); line-height: 1.04; text-wrap: balance; }
 .echelon-homepage .course-path-intro { margin-top: 20px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; }
-.homepage-kicker { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 700; letter-spacing: .12em; }
+.homepage-kicker { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .1em; }
 .homepage-hero-actions { order: 1; margin-top: 26px; align-items: center; }
 .homepage-customer-proof { order: 4; display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-top: 22px; padding: 17px 0 0; border: 0; border-top: 1px solid #d2e3f1; border-radius: 0; background: none; box-shadow: none; }
 .homepage-customer-proof > span { color: var(--home-muted); font-size: 13px; font-weight: 400; }
@@ -438,7 +438,7 @@
   .homepage-hero { padding: 28px 20px; gap: 24px; }
   .echelon-homepage .course-path-hero h1 { max-width: 100%; font-size: clamp(32px, 8.5vw, 38px); line-height: 1.12; }
   .echelon-homepage .course-path-intro { font-size: 16px; line-height: 1.45; margin-top: 16px; }
-  .homepage-hero .homepage-kicker { font-size: 10px; letter-spacing: .08em; margin-bottom: 12px; }
+  .homepage-hero .homepage-kicker { font-size: 13px; letter-spacing: .08em; margin-bottom: 12px; }
   .homepage-hero-actions { margin-top: 20px; gap: 8px; }
   .homepage-hero .homepage-hero-note { margin-top: 10px; font-size: 13px; }
   .homepage-finder-section { padding: 28px 20px 20px; }

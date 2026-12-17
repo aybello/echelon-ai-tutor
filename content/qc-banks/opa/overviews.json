@@ -1,0 +1,344 @@
+{
+ "Gestion des stocks": {
+  "title": "Gestion des stocks",
+  "intro": "Une gestion rigoureuse des stocks en station et en réseau assure la disponibilité continue des produits de traitement et des pièces critiques. Bien contrôler les dates d'expiration et les conditions d'entreposage permet de garantir l'efficacité des interventions et de maintenir la conformité de l'eau potable.",
+  "keyPoints": [
+   {
+    "heading": "Rotation des stocks et dates d'utilisation",
+    "body": "La rotation des produits en magasin doit être basée sur les dates limites d'utilisation, et non sur le simple ordre de réception. Il faut rendre accessibles en premier les contenants dont la date de péremption est la plus rapprochée afin d'assurer une rotation efficace des stocks avant qu'ils ne soient expirés, tout en vérifiant préalablement leur état."
+   },
+   {
+    "heading": "Risques liés à l'hypochlorite périmé",
+    "body": "Utiliser un hypochlorite dont la date limite est dépassée comporte un risque majeur : la teneur réelle en chlore actif peut être inférieure à celle indiquée sur l'étiquette et utilisée pour calculer la dose. Le titre n'étant plus garanti, on ne doit jamais supposer sa concentration ou tenter de compenser le dosage au hasard."
+   },
+   {
+    "heading": "Procédure pour les produits périmés",
+    "body": "Si le préposé découvre en magasin un contenant, comme un seau d'hypochlorite, dont la date d'utilisation est dépassée, il doit immédiatement le retirer du stock utilisable. Il doit ensuite signaler la situation au responsable du magasin pour que le produit soit déclaré et son remplacement commandé."
+   },
+   {
+    "heading": "Entreposage de l'hypochlorite de sodium",
+    "body": "L'hypochlorite de sodium liquide doit être conservé dans un endroit frais, bien ventilé et à l'abri de la lumière. Il est crucial d'éviter le voisinage avec un acide, car ce mélange accidentel peut provoquer un dangereux dégagement de chlore gazeux dans le magasin."
+   },
+   {
+    "heading": "Dégradation du chlore actif",
+    "body": "L'hypochlorite de sodium perd de son efficacité avec le temps, particulièrement s'il est exposé à la chaleur et à la lumière. Plus la température d'entreposage est élevée, plus la décomposition s'accélère et la concentration réelle descend rapidement sous la valeur indiquée sur le contenant."
+   },
+   {
+    "heading": "Inventaire minimal et délai de livraison",
+    "body": "Chaque article du magasin possède un seuil d'inventaire minimal servant de signal de réapprovisionnement. Ce seuil déclenche la commande avant que l'article ne vienne à manquer, en tenant compte des délais de livraison du fournisseur pour garantir la disponibilité constante du matériel."
+   },
+   {
+    "heading": "Disponibilité des pièces critiques",
+    "body": "Il est essentiel de garder en stock des pièces critiques, comme des colliers de réparation pour les diamètres de conduite les plus courants du réseau. Cela permet de colmater un bris d'aqueduc sans attendre une livraison, ce qui limite la durée des coupures d'eau et réduit la période de risque de contamination."
+   },
+   {
+    "heading": "Contrôle à la réception des livraisons",
+    "body": "Lors de la réception de marchandises, le préposé doit vérifier l'identité du produit, la quantité livrée, l'état des contenants et les dates limites inscrites. Ces informations sont directement comparées au bon de commande et à la facture afin de statuer sur l'aptitude des produits à être mis en stock et de traiter les écarts éventuels."
+   }
+  ],
+  "examTips": [
+   "Ne tentez jamais d'ajuster une pompe doseuse au hasard pour compenser un lot d'hypochlorite périmé; retirez-le toujours du stock.",
+   "Rappelez-vous des trois ennemis qui accélèrent la perte de chlore actif de l'hypochlorite de sodium : le temps, la chaleur et la lumière.",
+   "Mémorisez la règle de sécurité absolue en magasin : un acide et de l'hypochlorite entreposés trop près l'un de l'autre risquent de générer du chlore gazeux mortel.",
+   "L'ordre de réception d'une commande ne dicte pas l'ordre d'utilisation : fiez-vous toujours à la date limite inscrite sur les contenants pour la rotation."
+  ]
+ },
+ "Échantillonnage et prescriptions du Règlement": {
+  "title": "Échantillonnage et prescriptions du Règlement",
+  "intro": "Ce module couvre les exigences réglementaires liées à l'échantillonnage de l'eau potable au Québec selon le RQEP. La maîtrise de ces notions est indispensable au travail de préposé à l'aqueduc pour garantir des prélèvements représentatifs, effectuer le suivi à la bonne fréquence et assurer la conformité sanitaire du réseau de distribution.",
+  "keyPoints": [
+   {
+    "heading": "Fréquence des échantillons bactériologiques",
+    "body": "Le nombre minimal mensuel dépend de la population. Pour 21 à 1 000 personnes, le minimum est de 2 échantillons par mois. Si moins de 4 échantillons sont prélevés, ils doivent être espacés d'au moins 7 jours. Pour 1 001 à 8 000 personnes, c'est 8 par mois. De 8 001 à 100 000 personnes, on compte 1 échantillon par 1 000 personnes (ex.: 25 pour 25 000). Au-delà de 100 000 personnes, le minimum est de 100 échantillons, plus 1 échantillon supplémentaire pour chaque tranche de 10 000 personnes excédentaires. Les prélèvements doivent être répartis aussi également que possible sur toutes les semaines du mois."
+   },
+   {
+    "heading": "Localisation et représentativité des prélèvements",
+    "body": "Les points d'échantillonnage doivent brosser un portrait représentatif de l'installation de distribution. Pour un système alimentant plusieurs bâtiments, au moins 50 % des échantillons bactériologiques mensuels prescrits doivent être prélevés aux extrémités du réseau. Cette exigence des 50 % ne s'applique toutefois pas à un système qui n'alimente qu'un seul bâtiment."
+   },
+   {
+    "heading": "Mesure du chlore résiduel au prélèvement",
+    "body": "Lors de chaque échantillonnage bactériologique d'une eau chlorée, le chlore résiduel libre doit être mesuré sur place dans un contenant distinct (le flacon de labo avec thiosulfate ne convient pas) et consigné sur la demande d'analyse. Dans le cas d'une eau chloraminée, il faut obligatoirement mesurer et consigner le chlore résiduel libre et le chlore résiduel total; la différence entre les deux établit la concentration en chloramines. Une baisse de chlore d'une tournée à l'autre doit toujours être confirmée avant d'en chercher la cause sur place et en amont."
+   },
+   {
+    "heading": "Suivi de la turbidité, du plomb et du cuivre",
+    "body": "Le contrôle courant de la turbidité d'un réseau en service à l'année exige au moins 1 échantillon par mois, prélevé en un point représentatif au centre de l'installation. La limite maximale de turbidité pour l'eau distribuée est de 5 UTN. Les prélèvements annuels pour le plomb et le cuivre, basés sur la population, doivent s'effectuer du 1er juillet au 30 septembre inclusivement. Ce nombre peut être réduit à compter de la réception par le ministre de l'avis écrit prévu si aucun dépassement pour le plomb n'est survenu depuis au moins 3 ans et si les dépassements antérieurs ont été corrigés conformément à l'article 40."
+   },
+   {
+    "heading": "Normes microbiologiques et avis d'ébullition",
+    "body": "Le dénombrement admet un maximum de 10 bactéries coliformes totales par 100 mL. Sur une période de 30 jours, si moins de 21 échantillons sont prélevés, un seul positif est toléré; si 21 ou plus sont prélevés, au moins 90 % doivent en être exempts. En cas de détection d'E. coli, le responsable doit indiquer sans délai aux usagers de faire bouillir l'eau au moins 1 minute avant de la consommer."
+   },
+   {
+    "heading": "Compétence et supervision des opérations",
+    "body": "Dans une installation assujettie, une personne prélevant de l'eau pour analyse doit être reconnue compétente ou être supervisée par une personne qui l'est, à moins d'être à l'emploi d'un laboratoire accrédité à des fins de prélèvements. De plus, les travaux tels que la réparation d'une conduite de distribution et sa mise en service après réfection requièrent obligatoirement l'exécution ou la supervision immédiate par une personne reconnue compétente."
+   }
+  ],
+  "examTips": [
+   "Pour un système alimentant plusieurs bâtiments, calculez le minimum aux extrémités en divisant par 2 le nombre mensuel d'échantillons bactériologiques prescrits, puis en arrondissant à l'entier supérieur si nécessaire.",
+   "Rappelez-vous du seuil de changement de règle pour les coliformes totaux : il se situe à 21 échantillons. À partir de ce nombre, la règle de 90 % d'échantillons exempts s'applique.",
+   "L'avis d'ébullition exigé lors de la détection d'E. coli est de 1 minute minimum. Mémorisez bien cette durée, c'est un classique d'examen.",
+   "Ne confondez pas le point de prélèvement mensuel de la turbidité (qui se fait au centre du réseau) avec l'exigence des 50 % d'échantillons bactériologiques (qui se font aux extrémités)."
+  ],
+  "formulaHint": "Échantillons/mois (8001 à 100 000 pers.) = Population ÷ 1 000; Échantillons/mois (> 100 000 pers.) = 100 + ((Population - 100 000) ÷ 10 000); Minimum d'échantillons aux extrémités = Nombre mensuel bactériologique prescrit × 0,5; Exemple de reprise : pour 12 000 utilisateurs tous concernés et un laboratoire accessible par route, (12 000 ÷ 1 000) × 2 jours = 24 échantillons. Vérifiez les conditions applicables à chaque reprise.; Total annuel d'échantillons = (Échantillons bactériologiques/mois × 12) + Échantillons annuels de turbidité"
+ },
+ "Mise en service et désinfection des conduites": {
+  "title": "Mise en service et désinfection des conduites",
+  "intro": "Ce module aborde les étapes essentielles pour la mise en service sécuritaire des conduites d'aqueduc neuves ou réparées. Ces pratiques garantissent l'élimination des contaminants introduits au chantier et protègent la santé publique, tout en assurant la protection de l'environnement lors des rejets d'eau chlorée.",
+  "keyPoints": [
+   {
+    "heading": "Nettoyage et rinçage préalable",
+    "body": "Il est impératif d'obturer les extrémités des tuyaux entreposés en tranchée pour empêcher la terre et les rongeurs d'y entrer. Avant d'introduire le désinfectant, un rinçage rigoureux doit évacuer la terre et les matières organiques, car ces débris exercent une demande en chlore et consommeraient le désinfectant avant qu'il n'agisse sur les bactéries."
+   },
+   {
+    "heading": "Préparation sécuritaire du désinfectant",
+    "body": "La méthode de préparation d'un hypochlorite doit toujours se fonder sur l'étiquette, la fiche de données de sécurité (FDS) et la procédure de l'exploitant. Pour éviter les éclaboussures chimiques, l'opérateur doit revêtir des lunettes étanches, des gants résistants et un tablier. La masse de produit requise dépendra toujours du volume d'eau à traiter et du titre en chlore actif du produit."
+   },
+   {
+    "heading": "Essais de pression et mise en eau",
+    "body": "Lorsque le devis place l'essai d'étanchéité avant la désinfection finale, cet ordre évite qu'une éventuelle réparation de joint ne recontamine la conduite désinfectée. Pour limiter le coup de bélier lors du remplissage, on doit ouvrir la vanne d'alimentation lentement et laisser le tronçon se remplir par le bas, tout en assurant l'évacuation de l'air."
+   },
+   {
+    "heading": "Réseaux temporaires et maintien de service",
+    "body": "Lors de travaux de remplacement, une conduite temporaire installée en surface assure l'alimentation des usagers du tronçon isolé. Cette installation temporaire doit impérativement être mise en service selon la procédure sanitaire en vigueur, et la protection incendie coordonnée si des bornes sont affectées."
+   },
+   {
+    "heading": "Purge et protection environnementale",
+    "body": "La procédure de rejet vers un milieu récepteur exige souvent la déchloration de l'eau de purge, car le chlore résiduel libre est toxique pour les poissons et la vie aquatique. Dans le réseau, on compare le résiduel de fin de purge avec celui de l'eau d'alimentation pour s'assurer que la solution concentrée a bien été évacuée."
+   },
+   {
+    "heading": "Échantillonnage et réception du tronçon",
+    "body": "Le prélèvement bactériologique d'un tronçon neuf s'effectue après la purge, les vérifications et le délai prévus par l'exploitant. Pour une reprise microbiologique réglementaire, attendez au moins 48 heures après la désinfection de l'eau brute ou la surchloration de l'installation de distribution. Si le laboratoire détecte des coliformes totaux, le tronçon doit être maintenu isolé pour rechercher la cause, puis les étapes de rinçage et de désinfection doivent être reprises."
+   }
+  ],
+  "examTips": [
+   "Lorsque le devis prévoit l'essai de pression avant la désinfection finale, cet ordre évite de compromettre la désinfection si une fuite doit être réparée.",
+   "Si un tronçon neuf reste ouvert toute la nuit, l'exploitant ne peut pas simplement le brancher; il faut le garder hors service, évaluer la souillure et appliquer toutes les procédures de nettoyage.",
+   "N'oubliez pas les équipements de protection individuelle obligatoires (EPI) pour la préparation du chlore : lunettes étanches, gants résistants aux produits chimiques et tablier.",
+   "En fin de purge, le retour du chlore résiduel libre dans la plage attendue au point mesuré est un indice d'évacuation de la solution concentrée; complétez-le par les autres contrôles prévus."
+  ],
+  "formulaHint": "Volume (m³) = 3,1416 x rayon au carré x longueur; Masse de chlore actif ajouté (kg) = dose ajoutée (mg/L) x volume final (m³) / 1 000; Volume de solution = masse de chlore actif / concentration de la solution; Volume de solution mère = (concentration visée x volume visé) / concentration de la solution mère; Masse de produit (poudre) = masse de chlore actif / titre du produit; Concentration (mg/L) = (volume injecté (L) x titre de la solution (g/L) x 1 000) / volume final du mélange (L); Temps (min) = volume (L) / débit (L/s) / 60; Masse théorique de thiosulfate (kg) = facteur donné pour le produit x concentration de chlore résiduel (mg/L) x volume (L) / 1 000 000; par exemple, utiliser 1,8 seulement lorsque ce facteur est donné pour le produit.; Baisse en pourcentage (%) = (concentration initiale - concentration finale) / concentration initiale x 100; Pour un devis fictif donnant le facteur 0,012 L/h par mm de diamètre et par 100 m : perte admise (L) = 0,012 x diamètre (mm) x (longueur (m) / 100) x durée (h). Utiliser le critère du devis applicable.; Hauteur de colonne d'eau (m) = pression (kPa) / 9,81; Vitesse (m/s) = débit (m³/s) / section"
+ },
+ "Préparation des travaux sur le réseau": {
+  "title": "Préparation des travaux sur le réseau",
+  "intro": "Ce module couvre les étapes essentielles précédant toute intervention sur le réseau d'aqueduc, incluant le repérage, la sécurisation du chantier et la préparation du matériel. Une planification rigoureuse permet d'assurer la sécurité des travailleurs et des usagers tout en limitant les risques de contamination de l'eau potable.",
+  "keyPoints": [
+   {
+    "heading": "Repérage et lecture des plans",
+    "body": "Avant d'excaver, demandez la localisation des réseaux souterrains aux propriétaires concernés, car les plans d'aqueduc peuvent comporter des écarts de tracé et de profondeur. Utilisez le plan pour identifier le diamètre des conduites et situer les vannes afin de préparer les manœuvres. Lors d'un repérage, un affaissement avec venue d'eau claire oriente d'abord vers une fuite d'aqueduc, qui doit être consignée au journal d'exploitation (endroit, date, indices)."
+   },
+   {
+    "heading": "Coupures d'eau et avis",
+    "body": "L'exploitant doit être prévenu avant le début des travaux si l'alimentation est interrompue. Les usagers touchés doivent recevoir un avis contenant la période et le secteur de l'interruption, idéalement planifiée hors des heures de forte consommation pour réduire les inconvénients. Le service d'incendie doit absolument être informé afin de prévoir d'autres sources d'eau, car les bornes d'incendie du secteur isolé perdront leur alimentation."
+   },
+   {
+    "heading": "Sécurité du chantier et signalisation",
+    "body": "La signalisation installée autour d'une excavation sert à protéger les travailleurs et à guider la circulation. La protection contre l'effondrement des parois doit être déterminée pour le chantier et mise en place avant l'entrée. Si l'étançonnement est prévu, il doit être installé avant l'entrée. Un accès sécuritaire, comme une échelle, est requis pour une fouille de 2,5 m de profondeur. Les déblais doivent respecter un recul prescrit, et l'atmosphère d'un espace clos (chambre de vannes) doit être vérifiée depuis l'extérieur avant l'entrée."
+   },
+   {
+    "heading": "Compétences et supervision immédiate",
+    "body": "L'opération courante et le suivi du fonctionnement exigent une personne reconnue compétente pour la catégorie d'installation concernée. Cependant, des travaux comme l'entretien, la réparation, le drainage, le rinçage, la désinfection et la mise en eau peuvent être effectués sous la supervision immédiate d'une personne qualifiée. Cela s'applique aussi aux entrepreneurs ou plombiers qui ne détiennent pas eux-mêmes le titre valide pour l'aqueduc."
+   },
+   {
+    "heading": "Préparation et désinfection du matériel",
+    "body": "Les raccords et manchons doivent être entreposés au propre et à l'abri pour éviter leur contamination. Avant d'être installés sur une conduite sous pression, les pièces et l'équipement doivent être nettoyés et désinfectés afin de ne pas introduire de contaminants vers les usagers. Lors du choix d'un collier de réparation, il est crucial de vérifier le diamètre extérieur réel et le matériau de la conduite, qui peuvent différer du simple diamètre nominal."
+   }
+  ],
+  "examTips": [
+   "La vérification de l'atmosphère d'une chambre de vannes doit absolument s'effectuer depuis l'extérieur avant toute entrée.",
+   "Dans vos avis aux usagers, concentrez-vous sur la période et le secteur visés; les détails techniques des réparations n'y ont pas leur place.",
+   "Lors des calculs de pompage, n'oubliez pas de convertir votre volume d'eau en litres (multiplier les m³ par 1000) avant de le diviser par le débit de la pompe en L/min.",
+   "Rappelez-vous qu'une supervision immédiate est suffisante pour les réparations et la désinfection, mais pas pour l'opération courante du réseau."
+  ],
+  "formulaHint": "Volume de sol en place (m³) = longueur (m) × largeur (m) × profondeur (m) ; Volume meuble livré (m³) = (volume en place total - volume occupé par la conduite/lit) × rapport meuble/compacté ; Temps de pompage (minutes) = (volume d'eau en m³ × 1000) / débit de la pompe (L/min) ; Surface latérale intérieure (m²) = 3,1416 × diamètre intérieur (m) × longueur (m) ; Hauteur en colonne d'eau (m CE) = pression (kPa) / 9,81"
+ },
+ "Tournée d'inspection et équipement du réseau": {
+  "title": "Tournée d'inspection et équipement du réseau",
+  "intro": "La tournée d'inspection est une activité fondamentale pour repérer les anomalies et assurer la pérennité du réseau d'aqueduc. Elle garantit l'opérabilité des équipements lors des urgences, protège l'eau potable contre les contaminations et permet de cibler les interventions d'entretien ou de réparation.",
+  "keyPoints": [
+   {
+    "heading": "Manoeuvre des vannes de réseau",
+    "body": "Lorsqu'une tige devient très dure à tourner, il faut cesser la manoeuvre, noter la position atteinte et signaler la vanne pour éviter un bris majeur. Manoeuvrez les vannes périodiquement pour prévenir leur grippage. Consignez toujours le numéro de la vanne, son sens de fermeture, le nombre de tours et sa position finale pour que la prochaine équipe puisse isoler le réseau correctement en cas d'urgence."
+   },
+   {
+    "heading": "Vannes autorégulatrices de pression",
+    "body": "Lorsque la pression amont est suffisante et que le débit est dans sa plage de fonctionnement, une vanne réductrice maintient une pression de consigne en aval malgré les variations de la pression amont. L'ajustement de ces vannes doit se faire par petits incréments pour éviter de créer des coups de bélier ou de remettre en suspension des dépôts de fer. Si la pression aval chute sous la consigne, lisez d'abord les manomètres amont et aval et vérifiez l'état de la vanne pilote avant d'envisager tout réglage."
+   },
+   {
+    "heading": "Bornes d'incendie et essais",
+    "body": "Pendant un essai, si l'eau sort rouillée, laissez-la couler jusqu'à éclaircissement tout en surveillant la turbidité pour éviter des plaintes d'eau brune chez les abonnés. Il est impératif de vérifier le fonctionnement du drain avant l'arrivée du gel, car une borne remplie d'eau gèlera et deviendra inutilisable. Un écoulement qui persiste au drain d'une borne fermée depuis longtemps révèle que la soupape principale n'est plus étanche."
+   },
+   {
+    "heading": "Réservoirs d'eau potable",
+    "body": "Le suivi quotidien des niveaux d'un réservoir révèle une consommation anormale, une fuite ou le défaut d'une pompe. Intervenez rapidement si le grillage d'un évent est déchiré ou si un trou d'homme ne ferme plus, car cela laisse entrer des insectes, des oiseaux ou des poussières directement dans l'eau traitée. Même vidé, un réservoir demeure un espace clos où les dangers doivent être maîtrisés avant et pendant l'entrée."
+   },
+   {
+    "heading": "Chambres de vannes et espaces clos",
+    "body": "Une chambre de vannes est souvent classée espace clos; on n'y entre que si la procédure complète (protections, ventilation, surveillance et moyens de sauvetage) est appliquée. Consignez l'état de son drainage, car une chambre qui ne se draine plus accélère la corrosion des équipements. Une vanne noyée avec un presse-étoupe submergé représente un risque de contamination pour l'eau distribuée lors d'une baisse de pression."
+   },
+   {
+    "heading": "Purgeurs d'air et compteurs de secteur",
+    "body": "L'air emprisonné à un point haut réduit la section utile d'une conduite et perturbe la mesure du débit. Un purgeur d'air installé en chambre requiert que sa vanne d'isolement soit ouverte et sa sortie dégagée. Du côté des compteurs, surveillez le débit de nuit; s'il reste élevé alors que la consommation devrait être minimale, c'est un fort indice justifiant une recherche de fuite."
+   },
+   {
+    "heading": "Signes de fuite et mise à jour des plans",
+    "body": "Un sifflement continu dans une boîte de vanne ou l'apparition répétée d'une plaque de glace hivernale au même endroit sont des indices qui justifient une recherche de fuite. Pour repérer une vanne dissimulée sous le pavage, utilisez les mesures de référence du plan combinées à un détecteur de métal. Lorsqu'une intervention révèle qu'une installation diffère du plan, corrigez ce dernier pour assurer un isolement rapide lors d'un futur bris."
+   },
+   {
+    "heading": "Compétence et supervision",
+    "body": "La réparation et la mise en service des conduites d'une installation municipale exigent des compétences précises. Si un mécanicien d'entrepreneur non qualifié pour l'aqueduc doit effectuer la réparation d'une vanne en place, il ne peut le faire que sous la supervision immédiate d'une personne reconnue compétente, et ce, même si la vanne est isolée."
+   }
+  ],
+  "examTips": [
+   "Un surveillant à l'extérieur d'un espace clos ne doit jamais y entrer si l'occupant cesse de répondre : son rôle strict est de déclencher et de coordonner le plan de sauvetage prévu.",
+   "Si l'affichage d'un niveau de réservoir est fixe malgré des variations de débit prévues, suspectez en premier lieu un capteur de niveau bloqué ou un flotteur coincé.",
+   "L'isolement physique ou le dispositif antirefoulement est la seule méthode valable pour protéger le réseau contre un retour d'eau lors du remplissage d'une citerne via une borne d'incendie.",
+   "Ne généralisez pas la position du drain pour toutes les bornes d'incendie : sur plusieurs modèles à corps sec, la position complètement ouverte provoque la fermeture des orifices de vidange."
+  ],
+  "formulaHint": "Débit (L/s) = volume en litres / temps en secondes ; Hauteur de colonne d'eau (m) = pression en kPa / 9,81 ; Volume d'un réservoir cylindrique (m³) = π × rayon² × hauteur ; Pour un modèle dont la fiche indique 3 tours par 25 mm de diamètre : nombre de tours = (diamètre de la vanne en mm / 25) × 3. Sinon, utiliser les données du fabricant. ; Volume d'une fuite (m³) = (débit en L/s × durée en secondes) / 1000"
+ },
+ "Entretien et réparation du réseau": {
+  "title": "Entretien et réparation du réseau",
+  "intro": "L'entretien et la réparation du réseau d'aqueduc sont des opérations critiques pour maintenir la pression, assurer la continuité du service et prévenir la contamination de l'eau potable. Une intervention rigoureuse et sécuritaire protège la santé publique et préserve les infrastructures face aux imprévus du terrain.",
+  "keyPoints": [
+   {
+    "heading": "Types de bris et repérage",
+    "body": "Les mouvements de sol génèrent une flexion causant des ruptures transversales sur la fonte, tandis qu'une traction circonférentielle excessive due à la pression interne favorise les fissures longitudinales. En hiver, une plaque de glace ou un affaissement localisé dans la chaussée signale souvent une fuite enfouie. Une fuite non réparée risque de laisser entrer de l'eau souillée dans le réseau lors d'une chute de pression."
+   },
+   {
+    "heading": "Isolement et manoeuvre des vannes",
+    "body": "Avant toute intervention, repérez sur le plan les vannes délimitant la section visée. Fermez-les lentement pour prévenir les coups de bélier, une onde de pression causée par un changement brusque de la vitesse de l'eau. Consignez les vannes touchées, leur position et le moment de la manoeuvre pour rétablir la configuration normale. Si une vanne refuse de fermer au complet, signalez le défaut et faites établir un nouvel isolement avec d'autres vannes."
+   },
+   {
+    "heading": "Sécurisation et assèchement de la tranchée",
+    "body": "Ne vous fiez pas uniquement à l'arrêt apparent de l'eau : confirmez l'isolement et l'absence de pression selon la procédure de maîtrise des énergies avant l'ouverture. Asséchez l'excavation pour empêcher l'eau souillée d'entrer dans la conduite et rejetez l'eau pompée vers un exutoire éloigné pour ne pas déstabiliser la paroi. Protégez l'extrémité d'une conduite ouverte avec un bouchon propre lors d'une interruption du travail."
+   },
+   {
+    "heading": "Techniques de réparation",
+    "body": "Utilisez un collier de réparation pour sceller une perforation ou une courte fissure, en serrant les boulons progressivement au couple prévu pour bien répartir la pression. Si le bris est trop étendu, remplacez la section atteinte par un tronçon neuf fixé avec des manchons de raccordement, en prenant soin d'ébavurer, nettoyer et désinfecter les extrémités coupées au préalable. Pour créer un piquage étanche de branchement de service, installez une sellette."
+   },
+   {
+    "heading": "Corrosion, enrobage et remblai",
+    "body": "La corrosion par piqûres produit des perforations ponctuelles sur la fonte. Pour protéger certaines conduites métalliques, on utilise une anode sacrificielle qui se corrode à la place de la conduite. Vérifiez la continuité électrique lorsque le plan la prescrit, sans ponter un joint conçu pour rester isolant. Entourez la conduite réparée de l'enrobage prescrit pour éviter les points durs, vérifiez l'étanchéité sous pression en sécurité, puis compactez le remblai par couches successives pour prévenir l'affaissement."
+   },
+   {
+    "heading": "Remise en service et qualité de l'eau",
+    "body": "Si une désinfection complète est requise, suivez l'ordre : nettoyage, désinfection, temps de contact, purge puis prélèvement. Remettez la conduite en eau progressivement pour laisser l'air s'échapper par le purgeur au point haut et limiter le décrochage des dépôts internes qui cause de l'eau colorée. Purgez pour chasser l'eau de désinfection, comparez le chlore résiduel libre aux limites normales d'exploitation et consignez minutieusement les étapes, mesures et prélèvements."
+   }
+  ],
+  "examTips": [
+   "Retenez qu'une vanne doit monter d'une certaine distance par tour : divisez la course totale par la course par tour pour obtenir le nombre de tours requis.",
+   "Tout outil tombé au fond d'une tranchée inondée doit être nettoyé et désinfecté avant son utilisation pour éviter de contaminer la conduite.",
+   "Rappelez-vous qu'une intervention à l'identique avec interruption de service, qui ne modifie aucun renseignement déclaré, ne nécessite pas de nouvelle déclaration au ministère.",
+   "Pour le temps d'assèchement, n'oubliez pas de soustraire la venue d'eau du sol du débit de la pompe avant de diviser le volume total."
+  ],
+  "formulaHint": "Volume de conduite cylindrique (m³) = 3,1416 x rayon² (m) x longueur (m); Volume en litres (L) = Volume en m³ x 1000; Temps de purge (min) = volume à purger (L) / débit de purge (L/s) / 60; Nombre de tours de vanne = course de la tige (mm) / course par tour (mm); Temps d'assèchement (min) = volume d'eau (L) / (débit de pompe - venue d'eau) en L/min; Volume de remblai (m³) = volume de la tranchée (m³) - volume de la conduite (m³); Volume d'eau perdu (m³) = débit (L/s) x 3600 x heures / 1000; Pression (kPa) = hauteur d'eau (m) x 9,81"
+ },
+ "Traitement des plaintes": {
+  "title": "Traitement des plaintes",
+  "intro": "Ce module vous prépare à intervenir avec méthode lors des plaintes de citoyens concernant la qualité de l'eau, la pression ou les bruits dans le réseau. Une gestion rigoureuse des plaintes est indispensable pour distinguer une anomalie liée au réseau d'aqueduc d'un problème de plomberie privée, tout en assurant la sécurité du public et le respect de la réglementation.",
+  "keyPoints": [
+   {
+    "heading": "Eau rouge ou brune",
+    "body": "Lors d'une plainte pour coloration, demandez d'abord si le problème touche l'eau froide et depuis combien de temps, afin d'orienter l'enquête vers le réseau ou la plomberie. Si la rue entière est affectée, la cause la plus probable est la remise en suspension de dépôts de fer suite à une manœuvre ou un bris. Conseillez aux citoyens d'éviter les usages alimentaires et de reporter la lessive pendant les rinçages."
+   },
+   {
+    "heading": "Localisation par comparaison visuelle",
+    "body": "Pour repérer l'origine d'une eau colorée, comparez visuellement l'eau froide du robinet touché, de l'entrée de service et d'un autre point représentatif du secteur. Si un prélèvement réglementaire est nécessaire, assurez-vous de choisir et préparer le robinet conformément à l'annexe 4."
+   },
+   {
+    "heading": "Eau trouble ou blanchâtre",
+    "body": "Une eau blanchâtre qui redevient claire du bas vers le haut du verre en quelques secondes indique la présence de fines bulles d'air, une situation fréquente après une réparation. En revanche, si la turbidité mesurée est réellement élevée chez plusieurs abonnés, il faut prélever un échantillon sans délai et aviser le responsable."
+   },
+   {
+    "heading": "Plaintes de goût et d'odeur",
+    "body": "Une plainte d'odeur de chlore exige de mesurer le chlore résiduel libre sur place et chez un voisin, car l'odeur seule ne suffit pas à prouver un problème de résiduel. Si une odeur d'œuf pourri se manifeste uniquement à l'eau chaude, orientez le citoyen vers un professionnel pour vérifier l'anode et le chauffe-eau du bâtiment."
+   },
+   {
+    "heading": "Problèmes de pression faible",
+    "body": "Pour localiser un défaut de pression, mesurez la pression à la borne d'incendie la plus proche et à l'entrée de service, en tenant compte de leur altitude. Si la pression est faible sur toute une rue après des travaux, vérifiez en priorité si une vanne de sectionnement est restée partiellement fermée. Une plainte isolée à un seul logement pointe plutôt vers une restriction interne."
+   },
+   {
+    "heading": "Bruit dans la tuyauterie",
+    "body": "Un coup sec entendu lors de la fermeture d'un appareil indique une variation brusque de pression générée par la plomberie. Si plusieurs voisins signalent un sifflement continu, vérifiez la position des vannes du secteur et écoutez les bornes d'incendie et les boîtes pour déceler une fuite ou un problème commun."
+   },
+   {
+    "heading": "Suivi et consignation des plaintes",
+    "body": "Inscrivez systématiquement les coordonnées, la nature du problème, les vérifications faites et le suivi donné au formulaire de plainte. Lorsqu'une enquête justifie une analyse en laboratoire, prélevez un échantillon, acheminez-le et informez le citoyen des résultats pour clore le dossier adéquatement."
+   }
+  ],
+  "examTips": [
+   "Associez toujours une eau blanchâtre qui s'éclaircit de bas en haut à la présence de fines bulles d'air, contrairement aux matières en suspension qui sédimentent au fond.",
+   "Une odeur d'œuf pourri limitée à l'eau chaude oriente d'abord vers le chauffe-eau ou la plomberie privée; faites vérifier cette piste par une personne compétente.",
+   "En cas de baisse de pression généralisée après des travaux sur le réseau, la réponse prioritaire est de vérifier les vannes de sectionnement restées partiellement fermées.",
+   "Une plainte pour odeur de chlore ne valide pas une non-conformité; elle exige obligatoirement une mesure du chlore résiduel libre au robinet visé et aux alentours."
+  ]
+ },
+ "Rinçage du réseau d'aqueduc": {
+  "title": "Rinçage du réseau d'aqueduc",
+  "intro": "Ce module couvre les méthodes et les procédures de rinçage du réseau de distribution d'eau potable. Une bonne maîtrise de ces notions permet au préposé d'éliminer efficacement les dépôts dans les conduites, de protéger les infrastructures contre les bris et de préserver la santé publique ainsi que les écosystèmes.",
+  "keyPoints": [
+   {
+    "heading": "Approches de rinçage",
+    "body": "Le rinçage unidirectionnel consiste à fermer des vannes pour imposer un sens d'écoulement unique. Cela permet de concentrer le débit, de créer une vitesse de balayage suffisante pour entraîner les dépôts vers la borne ouverte et de réduire le volume rejeté à résultat égal. À l'inverse, le rinçage curatif est effectué en réponse à un problème ciblé, souvent à la suite d'une plainte pour eau colorée, contrairement au rinçage programmé qui est strictement préventif."
+   },
+   {
+    "heading": "Manœuvre des vannes et des bornes d'incendie",
+    "body": "La fiche de rinçage sur plan indique l'ordre précis des vannes à manœuvrer pour déterminer le sens d'écoulement, ainsi que les bornes d'incendie à ouvrir. Les bornes doivent être ouvertes l'une après l'autre afin de conserver une vitesse de balayage adéquate dans la conduite rincée. Toute manipulation de vanne doit se faire lentement pour éviter un coup de bélier qui pourrait causer une surpression ou dépression soudaine et endommager ou décoller les joints des conduites."
+   },
+   {
+    "heading": "Gestion des risques de pression",
+    "body": "Lorsqu'un débit de rinçage trop élevé est tiré d'un secteur alimenté par une conduite de petit diamètre, cela peut créer une pression négative. Ce phénomène est dangereux, car il peut provoquer un retour d'eau dans le réseau à partir de raccordements non protégés. Il faut donc surveiller étroitement la pression du réseau selon les critères du programme."
+   },
+   {
+    "heading": "Suivi de la qualité de l'eau",
+    "body": "Selon le programme et les instruments disponibles, le préposé peut mesurer la turbidité, le taux de fer et le chlore résiduel de l'eau rincée à la borne. L'instrument de mesure doit obligatoirement avoir son étalonnage vérifié avant utilisation, car une lecture biaisée risque d'écourter ou de prolonger le rinçage inutilement. La borne peut être refermée lorsque l'eau a la clarté voulue et répond aux critères de fin de rinçage."
+   },
+   {
+    "heading": "Avis, consignation et rejets",
+    "body": "Avant un rinçage planifié, l'exploitant informe préventivement les usagers de l'opération et du risque d'eau colorée, ce qui n'est pas un avis d'ébullition. Pour un rejet vers un milieu aquatique, vérifiez les conditions de l'exutoire autorisé. Si la procédure exige d'éliminer le chlore résiduel, déchlorez l'eau et vérifiez le résultat avant le rejet. Après l'opération, le préposé consigne la date, les vannes manœuvrées, les bornes ouvertes et les mesures de qualité."
+   }
+  ],
+  "examTips": [
+   "Retenez que le but premier d'ouvrir les bornes d'incendie l'une après l'autre, et non simultanément, est de garantir une vitesse de balayage maximale dans le tronçon visé.",
+   "Ne confondez pas le message préventif de rinçage avec un avis d'ébullition : le premier sert simplement à avertir de la possibilité d'eau colorée pour que l'usager reporte sa lessive.",
+   "Dans les calculs de volume et de débit, appliquez correctement vos facteurs de conversion : multipliez par 1000 pour obtenir des litres à partir de mètres cubes, et par 60 ou 3600 selon que l'on vous demande des minutes ou des heures."
+  ],
+  "formulaHint": "Volume = 3,1416 x rayon au carré x longueur; Volume en litres = 3,1416 x rayon au carré x longueur x 1 000; Débit (m³/h) = 3,1416 x rayon au carré x vitesse x 3 600; Débit (L/min) = 3,1416 x rayon au carré x vitesse x 1 000 x 60; Débit (L/s) = 3,1416 x rayon au carré x vitesse x 1 000; Vitesse = débit en m³/s / (3,1416 x rayon au carré); Temps de rinçage = volume / débit; Volume rejeté = débit x durée / 1 000; Volume rejeté (plusieurs bornes) = nombre de bornes x durée x débit / 1 000; Débit mesuré manuellement = volume recueilli / durée de la mesure"
+ },
+ "Hydraulique appliquée au réseau d'aqueduc": {
+  "title": "Hydraulique appliquée au réseau d'aqueduc",
+  "intro": "Ce module aborde les principes de l'hydraulique essentiels pour l'opération et l'entretien d'un réseau de distribution d'eau potable. La compréhension des relations entre le débit, la pression et les pertes de charge permet aux opérateurs d'assurer un approvisionnement fiable et d'intervenir efficacement lors d'essais de bornes d'incendie ou de rinçages.",
+  "keyPoints": [
+   {
+    "heading": "Pression statique et pression dynamique",
+    "body": "La pression statique de référence est lue à une borne de mesure avant le début d'un soutirage d'essai. Cette lecture décrit l'état initial du réseau, bien que les usages ordinaires ou les pompes puissent l'influencer. Lors du soutirage, l'écoulement produit des pertes de charge dans les conduites, ce qui fait baisser la pression au point de mesure. La pression résiduelle est donc généralement plus basse que la pression statique à alimentation inchangée."
+   },
+   {
+    "heading": "Conversion des charges et pressions",
+    "body": "Une pression de 1 m de colonne d'eau correspond à environ 9,8 kPa, plus précisément 9,81 kPa par mètre pour les calculs précis sur le réseau. Ce facteur permet de convertir l'altitude d'un réservoir ou la charge d'une pompe en pression manométrique. Par exemple, pour obtenir la pression au repos, on soustrait l'altitude du point de mesure de celle du niveau d'eau, puis on multiplie la hauteur obtenue par 9,81 kPa/m."
+   },
+   {
+    "heading": "Relation entre débit, vitesse et section",
+    "body": "Le débit dans une conduite est le produit de la vitesse de l'eau par l'aire de la section d'écoulement. À débit constant, si l'on passe d'une conduite de 150 mm à 300 mm, la section devient quatre fois plus grande, ce qui fait diminuer la vitesse d'autant. Inversement, si le diamètre est réduit par l'entartrage tout en conservant un débit élevé, la vitesse augmentera, ce qui fera croître les pertes de charge."
+   },
+   {
+    "heading": "Calcul des pertes de charge",
+    "body": "Les pertes de charge peuvent s'exprimer par un gradient (par exemple en mètres de perte par 1000 m de longueur) ou se calculer en mesurant la différence de pression entre deux points. Sur un tronçon horizontal sans pompe (points amont et aval à la même altitude et de même diamètre), on soustrait la pression aval de la pression amont, puis on divise par 9,81 kPa/m pour obtenir la perte de charge en mètres; S'il y a une différence d'altitude et que la variation de charge de vitesse est négligeable, ajoutez-la au bilan : Perte de charge (m) = [(Pression amont (kPa) - Pression aval (kPa)) ÷ 9,81] + (Altitude amont (m) - Altitude aval (m)). Sinon, incluez aussi la différence de charge de vitesse. On peut ensuite rapporter cette perte de charge totale sur une distance standard de 100 m."
+   },
+   {
+    "heading": "Volumes et débits lors d'essais et rinçages",
+    "body": "Lors d'un rinçage unidirectionnel ou d'un essai de borne d'incendie, le volume total d'eau rejeté est calculé en multipliant le débit par la durée. Il est primordial d'harmoniser les unités avant le calcul. Par exemple, un débit en mètres cubes par heure doit être multiplié par 1000 puis divisé par 3600 pour obtenir des litres par seconde, ou un débit en litres par minute doit être divisé par 60."
+   },
+   {
+    "heading": "Dosage de chlore et masse de produit",
+    "body": "Pour calculer la masse quotidienne de chlore actif requise (en kg), on multiplie la dose ajoutée (en mg/L) par le volume d'eau traité (en m³), puis on divise par 1000. Si l'on utilise une solution de chlore liquide au lieu d'un produit pur, le volume quotidien de cette solution s'obtient en multipliant la masse de chlore par 1000, puis en divisant le résultat par le titre vérifié de la solution (en g/L)."
+   }
+  ],
+  "examTips": [
+   "Faites attention aux diamètres fournis en millimètres : convertissez-les en mètres pour obtenir un rayon en mètres avant de calculer la section d'écoulement avec la formule 3,1416 x rayon au carré.",
+   "Pour calculer une chute de pression en pourcentage lors d'un essai de borne d'incendie, soustrayez la pression résiduelle de la pression statique, divisez l'écart par la pression statique, et multipliez par 100.",
+   "Lorsque vous devez calculer un volume rejeté, vérifiez vos unités de temps : si le débit est en litres par seconde (L/s), assurez-vous de convertir la durée de l'essai en secondes avant de multiplier.",
+   "Mémorisez la constante de 9,81 kPa/m : elle est la clé pour naviguer entre les mètres de colonne d'eau (hauteur ou perte de charge) et les lectures de pression manométrique en kilopascals."
+  ],
+  "formulaHint": "Vitesse (m/s) = Débit (m³/s) ÷ Section (m²) ; Débit (L/s) = Vitesse (m/s) × Section (m²) × 1000 ; Section (m²) = 3,1416 × Rayon (m)² ; Pression (kPa) = Hauteur (m) × 9,81 ; Hauteur (m) = Pression (kPa) ÷ 9,81 ; À même altitude et même vitesse aux prises, avec pertes négligeables : pression de sortie (kPa) = pression d'entrée (kPa) + (charge de la pompe (m) × 9,81). ; Volume (m³) = (Débit (L/s) × Temps (s)) ÷ 1000 ; Perte de charge à altitude égale (m) = (Pression amont (kPa) - Pression aval (kPa)) ÷ 9,81 ; Avec dénivellation et différence de charge de vitesse négligeable : perte de charge (m) = ((pression amont (kPa) - pression aval (kPa)) ÷ 9,81) + (altitude amont (m) - altitude aval (m)). ; Chute de pression (%) = ((Pression statique - Pression résiduelle) ÷ Pression statique) × 100 ; Masse de chlore (kg) = (Dose (mg/L) × Volume traité (m³)) ÷ 1000 ; Volume de solution (L) = (Masse (kg) × 1000) ÷ Titre (g/L)"
+ }
+}

@@ -40,7 +40,7 @@
    },
    {
     "heading": "Design capacity and effluent",
-    "body": "Permitted design capacity identifies the highest daily flow the plant is designed and permitted to treat. It is not the plant’s actual average flow. Effluent is treated wastewater leaving the plant for disposal or reuse; an effluent quality limit does not specify flow capacity."
+    "body": "Permitted design capacity is the plant’s rated treatment flow on the basis stated in the permit, usually an average daily flow. It is not the plant’s actual average flow, and it is not the highest flow allowed on any single day. Effluent is treated wastewater leaving the plant for disposal or reuse; an effluent quality limit does not specify flow capacity."
    },
    {
     "heading": "Monitoring frequency and sample type",
@@ -489,7 +489,7 @@
    },
    {
     "heading": "Effluent residual monitoring",
-    "body": "The effluent chlorine residual helps operators assess disinfection performance. It also provides a measurement to compare with applicable residual requirements."
+    "body": "The chlorine residual at the end of the contact period, before dechlorination, helps operators assess disinfection conditions. The final effluent residual helps check dechlorination and applicable discharge requirements."
    },
    {
     "heading": "Daily chlorine feed",
@@ -581,7 +581,7 @@
    },
    {
     "heading": "Chlorine Residual",
-    "body": "Chlorine residual is the chlorine that remains in the water when it is tested. The reading helps operators assess disinfection and check whether dechlorination has removed enough residual chlorine."
+    "body": "Chlorine residual is the chlorine that remains in the water when it is tested. A reading at the end of the contact period, before dechlorination, helps assess disinfection conditions. A final effluent reading helps check whether dechlorination has removed enough residual chlorine."
    },
    {
     "heading": "Receiving Water Effects",

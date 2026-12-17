@@ -16,10 +16,10 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { getAllSubscriptionExamTypes, allowedCourseKeysForOrg } from "./stripe/subscriptionProducts";
 
 describe("Pennsylvania exact course identity and scope", () => {
-  it("preserves exactly 134 original active non-309A courses and the 38 game courses alongside Quebec", () => {
+  it("preserves exactly 154 active non-309A courses (134 original plus the 20 five-state banks) and the 38 game courses alongside Quebec", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a" && getCourseByKey(key)?.examFamily !== "qc-state");
-    expect(keys).toHaveLength(134);
-    expect(new Set(keys).size).toBe(134);
+    expect(keys).toHaveLength(154);
+    expect(new Set(keys).size).toBe(154);
     // Only the owner-authorized independent banks join the active, non-game cohort.
     expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
   });

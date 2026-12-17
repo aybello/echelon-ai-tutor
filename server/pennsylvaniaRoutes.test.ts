@@ -44,8 +44,8 @@ beforeEach(()=>{
 afterEach(() => vi.restoreAllMocks());
 describe('Independent state practice protected quiz and mock boundaries',()=>{
   it('covers every registered state bank without vacuous access cohorts',()=>{
-    expect(US_STATE_PRACTICE_BANKS).toHaveLength(96);
-    expect(activeBanks.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(96);
+    expect(US_STATE_PRACTICE_BANKS).toHaveLength(116);
+    expect(activeBanks.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(116);
     expect(activeBanks.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(0);
     expect(US_STATE_PRACTICE_BANKS.every(bank => getCourseByKey(bank.courseKey))).toBe(true);
   });

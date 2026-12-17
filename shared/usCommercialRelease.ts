@@ -42,6 +42,27 @@ export const US_COMMERCIAL_RELEASE_KEYS = [
   "tx-water-b",
   "tx-water-c",
   "ut-water-distribution-d1",
+  // Owner-authorized December 17 release: the five previously uncovered states (CO, IA, MS, MO, VT).
+  "co-water-treatment",
+  "co-water-distribution",
+  "co-wastewater-treatment",
+  "co-wastewater-collection",
+  "ia-water-treatment",
+  "ia-water-distribution",
+  "ia-wastewater-treatment",
+  "ia-wastewater-collection",
+  "ms-water-treatment",
+  "ms-water-distribution",
+  "ms-wastewater-treatment",
+  "ms-wastewater-collection",
+  "mo-water-treatment",
+  "mo-water-distribution",
+  "mo-wastewater-treatment",
+  "mo-wastewater-collection",
+  "vt-water-treatment",
+  "vt-water-distribution",
+  "vt-wastewater-treatment",
+  "vt-wastewater-collection",
 ] as const;
 const released = new Set<string>(US_COMMERCIAL_RELEASE_KEYS);
 

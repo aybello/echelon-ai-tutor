@@ -1,0 +1,94 @@
+@Échantillonnage selon le Règlement|RQEP|Conversions et comparaisons aux normes
+Un résultat d'arsenic est de 7 µg/L. À combien de mg/L cela correspond-il?|mg/L = µg/L / 1 000|7/1000|mg/L|3|7, 0.07, 0.7|e
+Un résultat d'uranium est de 0,026 mg/L. À combien de µg/L cela correspond-il?|µg/L = mg/L x 1 000|0.026*1000|µg/L|0|2.6, 260, 0.03|e
+Un résultat de nitrates et nitrites est de 12,4 mg/L (en N). De combien dépasse-t-il la norme de 10,0 mg/L?|Dépassement = résultat - norme|12.4-10.0|mg/L|1|22.4, 10, 1.24|m
+Un résultat de manganèse est de 0,18 mg/L. Combien de fois dépasse-t-il la norme de 0,12 mg/L?|Rapport = résultat / norme|0.18/0.12|fois|2|0.67, 0.06, 2.16|m
+Un résultat d'arsenic est de 0,008 mg/L. Quel pourcentage de la norme de 0,010 mg/L représente-t-il?|Pourcentage = résultat / norme x 100|0.008/0.010*100|%|0|125, 8, 0.8|m
+Un résultat de fluorures est de 1,2 mg/L. Quel pourcentage de la norme de 1,50 mg/L représente-t-il?|Pourcentage = résultat / norme x 100|1.2/1.50*100|%|0|125, 1.8, 30|m
+@Échantillonnage selon le Règlement|RQEP|Reprises et règle des 90 %
+Lors d'une reprise dans un réseau de 380 personnes, combien d'échantillons faut-il au total sur les deux jours?|Total = 2 par jour x 2 jours|2*2|échantillons|0|2, 8, 38|m
+Lors d'une reprise dans un réseau de 3 200 personnes, combien d'échantillons faut-il au total sur les deux jours?|Total = 4 par jour x 2 jours|4*2|échantillons|0|4, 16, 32|m
+Lors d'une reprise dans un réseau de 7 000 personnes, combien d'échantillons faut-il par jour, à raison de 1 par 1 000 personnes?|Échantillons par jour = population / 1 000|7000/1000|échantillons par jour|0|14, 4, 70|h
+Sur 30 jours, un réseau a prélevé 50 échantillons. Combien au plus peuvent contenir des coliformes totaux?|Positifs permis = nombre x 0,10|50*0.10|échantillons|0|1, 45, 10|h
+@Échantillonnage selon le Règlement|GUIDEOUCA|Mélange de puits et tendances
+Deux puits alimentent le réseau à débit égal. L'un donne 14 mg/L de nitrates (en N) et l'autre 4 mg/L. Quelle concentration théorique aura le mélange?|Concentration = (C1 x Q1 + C2 x Q2) / (Q1 + Q2)|(14*1+4*1)/(1+1)|mg/L|1|18, 10, 14|h
+Un puits A (6 L/s) donne 16 µg/L d'arsenic et un puits B (10 L/s) en donne 4 µg/L. Quelle concentration théorique a le mélange?|Concentration = (CA x QA + CB x QB) / (QA + QB)|(16*6+4*10)/(6+10)|µg/L|1|10, 20, 6.3|h
+Les nitrates d'un puits sont passés de 5,6 mg/L à 7,0 mg/L en un an. De quel pourcentage ont-ils augmenté?|Hausse (%) = (nouveau - ancien) / ancien x 100|(7.0-5.6)/5.6*100|%|0|20, 140, 1|m
+Si les nitrates augmentent de 0,9 mg/L par an à partir de 7,3 mg/L, combien d'années avant d'atteindre 10,0 mg/L?|Années = (norme - valeur actuelle) / hausse annuelle|(10.0-7.3)/0.9|années|0|11, 8, 2|h
+@Échantillonnage selon le Règlement|GUIDEOUCA|Délais et logistique
+Un échantillon est prélevé à 8 h 15 et arrive au laboratoire à 15 h 45 le même jour. Combien d'heures se sont écoulées?|Durée = heure d'arrivée - heure de prélèvement|15.75-8.25|h|1|24, 7.3, 8.3|e
+Un préposé doit prélever 6 échantillons et chaque prélèvement prend 25 minutes, déplacement compris. Combien d'heures faut-il prévoir?|Durée (h) = nombre x minutes / 60|6*25/60|h|1|150, 4.2, 31|e
+Une glacière doit rester sous 10 °C. Elle passe de 4 °C à 7 °C en 2 heures. À ce rythme, combien d'heures au total depuis le départ avant d'atteindre 10 °C?|Durée totale = (10 - 4) / hausse par heure|(10-4)/((7-4)/2)|h|0|2, 6, 3|h
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Niveaux et rabattement
+Le niveau statique d'un puits est à 6,8 m et le niveau dynamique à 13,1 m sous le repère. Quel est le rabattement?|Rabattement = niveau dynamique - niveau statique|13.1-6.8|m|1|19.9, 6.8, 13.1|e
+Le repère d'un puits est à 0,45 m au-dessus du sol. La sonde lit 9,35 m jusqu'à l'eau. À quelle profondeur sous le sol se trouve l'eau?|Profondeur = lecture - hauteur du repère|9.35-0.45|m|2|9.8, 9.35, 0.45|m
+Un puits a un rabattement de 4,2 m à 7 L/s. Quelle est sa capacité spécifique?|Capacité spécifique = débit / rabattement|7/4.2|L/s par m|2|29.4, 0.6, 2.8|m
+Un puits a une capacité spécifique de 2,4 L/s par m. Quel rabattement aura-t-il à 9 L/s?|Rabattement = débit / capacité spécifique|9/2.4|m|2|21.6, 0.27, 11.4|m
+La capacité spécifique d'un puits est passée de 3,0 à 2,1 L/s par m. De quel pourcentage a-t-elle baissé?|Baisse (%) = (ancienne - nouvelle) / ancienne x 100|(3.0-2.1)/3.0*100|%|0|43, 70, 9|h
+La pompe est installée à 32 m sous le repère et le niveau dynamique est à 27,5 m. Quelle hauteur d'eau reste au-dessus de la pompe?|Hauteur au-dessus de la pompe = profondeur de la pompe - niveau dynamique|32-27.5|m|1|59.5, 27.5, 32|m
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Volume d'eau dans le puits
+Un puits de 150 mm de diamètre contient 22 m d'eau. Quel volume d'eau contient-il, en litres?|Volume (L) = 3,1416 x rayon² x hauteur x 1 000|3.1416*0.075*0.075*22*1000|L|0|1555, 97, 2.2|h
+Un puits de 200 mm de diamètre contient 18 m d'eau. Quel volume d'eau contient-il, en m³?|Volume (m³) = 3,1416 x rayon² x hauteur|3.1416*0.1*0.1*18|m³|2|2.26, 0.04, 11.31|m
+Un puits de surface de 1,2 m de diamètre contient 3,5 m d'eau. Quel volume d'eau contient-il?|Volume (m³) = 3,1416 x rayon² x hauteur|3.1416*0.6*0.6*3.5|m³|2|15.83, 1.26, 13.19|m
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Production et heures de marche
+Une pompe de puits débite 6,5 L/s pendant 11 heures. Quel volume a-t-elle produit?|Volume (m³) = débit x heures x 3 600 / 1 000|6.5*11*3600/1000|m³|0|72, 2574, 23|e
+Le réseau consomme 310 m³ par jour et la pompe débite 5 L/s. Combien d'heures de pompage par jour faut-il?|Temps (h) = volume x 1 000 / débit / 3 600|310*1000/5/3600|h|1|62, 1.6, 6.2|m
+Le compteur d'un puits passe de 128 446 m³ à 131 314 m³ en 30 jours. Quelle est la production moyenne par jour?|Production (m³/j) = (lecture finale - lecture initiale) / jours|(131314-128446)/30|m³/j|1|2868, 4377.1, 956|m
+Le compteur indique 2 868 m³ produits en 30 jours. Quel est le débit moyen en L/s?|Débit (L/s) = volume x 1 000 / (jours x 86 400)|2868*1000/(30*86400)|L/s|2|95.6, 11.06, 33.19|h
+Les heures de marche d'une pompe passent de 9 214 h à 9 352 h en un mois. La pompe débite 6 L/s. Quel volume a-t-elle pompé?|Volume (m³) = heures x 3 600 x débit / 1 000|(9352-9214)*3600*6/1000|m³|0|828, 138, 49680|h
+Deux puits pompent 4,5 L/s et 6,0 L/s pendant 14 heures. Quel volume total produisent-ils?|Volume (m³) = (débit 1 + débit 2) x heures x 3 600 / 1 000|(4.5+6.0)*14*3600/1000|m³|0|147, 227, 302|m
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Pressostat et réservoir
+Un pressostat démarre la pompe à 280 kPa et l'arrête à 420 kPa. Quel est l'écart de pression?|Écart = pression d'arrêt - pression de démarrage|420-280|kPa|0|700, 1.5, 280|e
+Une pression de 420 kPa correspond à quelle hauteur d'eau?|Hauteur (m) = pression / 9,81|420/9.81|m|1|4120, 42, 4.2|e
+Une pompe démarre 9 fois par heure, chaque cycle durant 2,5 minutes de marche. Combien de minutes de marche par heure cela représente-t-il?|Marche (min/h) = cycles x durée|9*2.5|min|1|3.6, 11.5, 6.5|m
+Un réservoir hydropneumatique fournit 60 L utiles par cycle. La consommation est de 0,5 L/s. Combien de secondes la pompe reste-t-elle arrêtée entre deux démarrages?|Temps d'arrêt (s) = volume utile / consommation|60/0.5|s|0|30, 60, 1200|m
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Pompes et électricité
+Une pompe de puits fournit 6 L/s sur une hauteur totale de 48 m. Quelle puissance hydraulique fournit-elle?|Puissance (kW) = débit (m³/s) x hauteur x 9,81|0.006*48*9.81|kW|2|2825, 0.29, 28.25|m
+Une pompe fournit 2,8 kW à l'eau et son moteur consomme 4,3 kW. Quel est son rendement global?|Rendement (%) = puissance fournie / consommée x 100|2.8/4.3*100|%|0|154, 7, 35|m
+Une pompe doit fournir 5 L/s sur 55 m avec un rendement global de 60 %. Quelle puissance électrique consomme-t-elle?|Puissance (kW) = débit (m³/s) x hauteur x 9,81 / rendement|0.005*55*9.81/0.60|kW|2|2.7, 1.62, 275|h
+Une pompe de 3,7 kW fonctionne 10 h par jour. Quelle énergie consomme-t-elle en 30 jours?|Énergie (kWh) = puissance x heures par jour x jours|3.7*10*30|kWh|0|111, 37, 3700|m
+L'intensité normale d'une pompe est de 12,0 A. Elle mesure aujourd'hui 13,8 A. De quel pourcentage a-t-elle augmenté?|Hausse (%) = (actuelle - normale) / normale x 100|(13.8-12.0)/12.0*100|%|0|1.8, 87, 115|h
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Réservoir d'eau brute
+Un réservoir cylindrique d'eau brute de 5 m de diamètre voit son niveau monter de 1,2 m. Quel volume a été ajouté?|Volume = 3,1416 x rayon² x hausse|3.1416*2.5*2.5*1.2|m³|1|94.2, 7.5, 5.9|m
+Un réservoir de 80 m³ se remplit à 6 L/s sans consommation. Combien de minutes faut-il pour le remplir?|Temps (min) = volume x 1 000 / débit / 60|80*1000/6/60|min|0|13333, 8, 3.7|m
+Un réservoir de 80 m³ alimente le réseau à 3,5 L/s sans réalimentation. Combien d'heures avant qu'il soit vide?|Temps (h) = volume x 1 000 / débit / 3 600|80*1000/3.5/3600|h|1|22857, 0.1, 380.9|h
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Consommation par usager
+Un réseau produit 260 m³/j pour 850 personnes. Quelle est la consommation moyenne par personne en L/j?|Consommation (L/personne/j) = volume (m³/j) x 1 000 / personnes|260*1000/850|L/personne/j|0|3, 221, 0.3|m
+La consommation monte à 410 L par personne par jour en été pour 850 personnes. Quel volume faut-il produire par jour?|Volume (m³/j) = L/personne/j x personnes / 1 000|410*850/1000|m³/j|1|348500, 0.5, 2.1|m
+@Captage et pompage d'eau souterraine|GUIDEOUCA|Pression et hauteur
+Le niveau dynamique est à 24 m sous le sol et le réservoir est 9 m au-dessus du sol. Quelle hauteur géométrique la pompe doit-elle vaincre, sans les pertes?|Hauteur = profondeur du niveau dynamique + hauteur du réservoir|24+9|m|0|15, 216, 9|m
+@Pompage de l'eau potable dans le réseau|GUIDEOUCA|Pression et hauteur
+Une pression de 380 kPa correspond à quelle hauteur d'eau?|Hauteur (m) = pression / 9,81|380/9.81|m|1|3728, 38, 3.9|e
+Une maison est 14 m plus haut que le poste de pompage. La pression au poste est de 450 kPa. Quelle pression statique théorique a la maison?|Pression = pression au poste - dénivelé x 9,81|450-14*9.81|kPa|0|587, 436, 46|m
+La pression de refoulement est de 480 kPa et l'aspiration de 20 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(480-20)/9.81|m|1|50.9, 46, 460|m
+Il faut 280 kPa à une maison située 18 m plus haut que le poste. Quelle pression minimale faut-il au poste, sans les pertes?|Pression au poste = pression voulue + dénivelé x 9,81|280+18*9.81|kPa|0|103, 298, 2747|h
+@Pompage de l'eau potable dans le réseau|GUIDEOUCA|Débits et volumes
+Un compteur de poste indique 315 m³ en 24 heures. Quel est le débit moyen en L/s?|Débit (L/s) = volume x 1 000 / 86 400|315*1000/86400|L/s|2|13.13, 0.36, 315|m
+Une pompe débite 4,2 L/s. Combien de mètres cubes fournit-elle en 8 heures?|Volume (m³) = débit x heures x 3 600 / 1 000|4.2*8*3600/1000|m³|1|34, 33.6, 1209.6|e
+Le débit minimal de nuit est de 1,8 L/s et la consommation légitime estimée de 0,6 L/s. Quel volume de fuites estime-t-on par jour?|Fuites (m³/j) = (débit de nuit - consommation légitime) x 86,4|(1.8-0.6)*86.4|m³/j|1|155.5, 51.8, 1.2|h
+La production est de 320 m³/j et la consommation facturée de 268 m³/j. Quel pourcentage de l'eau produite n'est pas facturé?|Non facturé (%) = (production - facturé) / production x 100|(320-268)/320*100|%|1|19.4, 83.8, 52|m
+Une conduite de 100 mm transporte 6 L/s. Quelle est la vitesse de l'eau?|Vitesse (m/s) = débit (m³/s) / (3,1416 x rayon²)|0.006/(3.1416*0.05*0.05)|m/s|2|0.19, 7.64, 3.06|m
+Une conduite de 150 mm mesure 650 m. Quel volume d'eau contient-elle?|Volume (m³) = 3,1416 x rayon² x longueur|3.1416*0.075*0.075*650|m³|1|45.9, 46, 3.8|h
+@Pompage de l'eau potable dans le réseau|GUIDEOUCA|Puissance et rendement
+Une pompe fournit 4 L/s sur 45 m. Quelle puissance hydraulique fournit-elle?|Puissance (kW) = débit (m³/s) x hauteur x 9,81|0.004*45*9.81|kW|2|1765.8, 0.18, 17.66|m
+Une pompe fournit 1,8 kW à l'eau et consomme 2,9 kW. Quel est son rendement?|Rendement (%) = fournie / consommée x 100|1.8/2.9*100|%|0|161, 5, 38|m
+Une pompe doit fournir 3,5 L/s sur 50 m avec un rendement de 58 %. Quelle puissance électrique faut-il?|Puissance (kW) = débit x hauteur x 9,81 / rendement|0.0035*50*9.81/0.58|kW|2|1.72, 1.0, 296|h
+Un moteur de 2,2 kW fonctionne 9 h par jour. Quelle énergie consomme-t-il en 31 jours?|Énergie (kWh) = puissance x heures x jours|2.2*9*31|kWh|0|6138, 20, 68|m
+@Pompage de l'eau potable dans le réseau|GUIDEOUCA|Lois d'affinité
+Une pompe débite 9 L/s à 3 450 tr/min. Quel débit théorique donne-t-elle à 2 900 tr/min?|Nouveau débit = débit x (nouvelle vitesse / vitesse initiale)|9*2900/3450|L/s|1|10.7, 6.4, 9|h
+Une pompe fournit 52 m à 3 450 tr/min. Quelle hauteur théorique fournit-elle à 3 000 tr/min?|Nouvelle hauteur = hauteur x (nouvelle vitesse / vitesse initiale)²|52*(3000/3450)*(3000/3450)|m|1|45.2, 68.8, 34.2|h
+@Pompage de l'eau potable dans le réseau|GUIDEOUCA|Réservoir hydropneumatique
+Un pressostat démarre à 300 kPa et arrête à 450 kPa. Quel est l'écart en mètres d'eau?|Écart (m) = (arrêt - démarrage) / 9,81|(450-300)/9.81|m|1|150, 76.5, 1.5|m
+Un réservoir donne 80 L utiles par cycle. La consommation est de 0,4 L/s et la pompe débite 1,2 L/s. Combien de secondes dure la marche de la pompe pour remplir ce volume?|Marche (s) = volume / (débit pompe - consommation)|80/(1.2-0.4)|s|0|67, 200, 50|h
+Avec la même consommation de 0,4 L/s, combien de secondes la pompe reste-t-elle arrêtée pendant que le réservoir fournit ses 80 L?|Arrêt (s) = volume / consommation|80/0.4|s|0|100, 32, 67|m
+Combien de cycles par heure fait la pompe si la marche dure 100 s et l'arrêt 200 s?|Cycles par heure = 3 600 / (marche + arrêt)|3600/(100+200)|cycles par heure|0|36, 18, 300|m
+@Pompage de l'eau potable dans le réseau|GUIDEOUCA|Consommation
+Un réseau dessert 320 logements qui consomment en moyenne 0,9 m³ par jour chacun. Quelle production faut-il par jour?|Production (m³/j) = logements x consommation par logement|320*0.9|m³/j|0|356, 3.6, 2880|e
+La consommation de pointe horaire est 2,5 fois la moyenne. La moyenne est de 3,3 L/s. Quel est le débit de pointe?|Débit de pointe = moyenne x facteur|3.3*2.5|L/s|2|1.32, 5.8, 0.83|m
+Une fuite perd 0,3 L/s. Quel volume perd-elle en 30 jours?|Volume (m³) = débit x 86 400 x jours / 1 000|0.3*86400*30/1000|m³|0|26, 9, 777600|m
+La consommation de nuit passe de 0,5 L/s à 1,4 L/s sans changement d'usage. Quel volume supplémentaire est perdu en 8 heures?|Volume (m³) = (nouveau - ancien) x heures x 3 600 / 1 000|(1.4-0.5)*8*3600/1000|m³|1|40.3, 14.4, 2.5|h
+@Systèmes de service|GUIDEOUCA|Génératrice et énergie
+Une génératrice consomme 9 L/h et son réservoir contient 380 L. Combien d'heures peut-elle fonctionner?|Autonomie (h) = volume / consommation|380/9|h|1|3420, 0.02, 371|e
+Une génératrice doit fonctionner 60 heures. Elle consomme 11 L/h et contient 420 L. Combien de litres faut-il ajouter?|Ajout = consommation x durée - volume présent|11*60-420|L|0|660, 1080, 5|h
+Un chauffage d'abri de 1,5 kW fonctionne 14 heures par jour pendant 31 jours. Quelle énergie consomme-t-il?|Énergie (kWh) = puissance x heures x jours|1.5*14*31|kWh|0|46, 21, 651000|m
+Un moteur consomme 11,5 A par phase sous 600 V en triphasé, avec un facteur de 0,85. Quelle puissance absorbe-t-il approximativement en kW?|Puissance (kW) = 1,732 x tension x courant x facteur / 1 000|1.732*600*11.5*0.85/1000|kW|1|5.9, 6900, 11.9|h

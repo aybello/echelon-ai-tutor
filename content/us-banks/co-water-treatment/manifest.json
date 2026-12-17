@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "co-water-treatment",
+  "state": "CO",
+  "stream": "water-treatment",
+  "label": "Colorado Water Treatment Operator (Classes D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Colorado water treatment operator certification (Classes D, C, B and A), organized by the Colorado certification framework plus general operator practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "8e46eab11d6fb0641f0fd5f397f7a6599b9ceae5729135dc3b61fa9667d0061f",
+  "modules": {
+    "Colorado operator certification rules": 16,
+    "Source water and water quality": 20,
+    "Coagulation, flocculation and sedimentation": 25,
+    "Filtration": 23,
+    "Disinfection and CT": 34,
+    "Corrosion control, iron, manganese and softening": 20,
+    "Pumping and hydraulics": 25,
+    "Chemical feed and process control": 22,
+    "Monitoring, regulations and reporting": 22,
+    "Laboratory": 16,
+    "Safety": 18,
+    "Treatment plant operations": 9
+  },
+  "difficulty": {
+    "easy": 57,
+    "medium": 130,
+    "hard": 63
+  },
+  "topics": {
+    "Colorado certification framework": 16,
+    "Source water and water quality": 16,
+    "Coagulation, flocculation and sedimentation": 17,
+    "Filtration": 16,
+    "Disinfection and CT": 23,
+    "Corrosion control, iron, manganese and softening": 16,
+    "Pumping and hydraulics": 16,
+    "Chemical feed and process control": 13,
+    "Monitoring, regulations and reporting": 20,
+    "Laboratory": 14,
+    "Safety": 16,
+    "Additional operations topics": 9,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 8,
+    "Filtration calculations": 7,
+    "Disinfection calculations": 11,
+    "Corrosion and softening calculations": 4,
+    "Pumping and hydraulics calculations": 9,
+    "Chemical feed calculations": 9,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      62,
+      63,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.20833333333333334,
+      "shortestRate": 0.078125,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ia-wastewater-treatment",
+  "state": "IA",
+  "stream": "wastewater-treatment",
+  "label": "Iowa Wastewater Treatment Operator (Grades I-IV)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Iowa wastewater treatment operator certification (Grades I to IV, with Chapter 81 lagoon and onsite grades), organized by Iowa Chapter 81 plus general wastewater practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "3fc4590ad06e8c4d9ee2511070c9bbba4ae6538cbed09e20644ed3668b7f83a8",
+  "modules": {
+    "Iowa operator certification rules": 12,
+    "Wastewater characteristics": 56,
+    "Preliminary and primary treatment": 50,
+    "Activated sludge and secondary treatment": 102,
+    "Lagoons and ponds": 34,
+    "Disinfection": 30,
+    "Solids handling and digestion": 66,
+    "Pumps, equipment and maintenance": 34,
+    "Laboratory and process control": 29,
+    "Permits, regulations and reporting": 26,
+    "Safety": 27,
+    "Nutrient removal": 19,
+    "Plant operations": 15
+  },
+  "difficulty": {
+    "easy": 134,
+    "medium": 268,
+    "hard": 98
+  },
+  "topics": {
+    "Iowa certification framework": 12,
+    "Wastewater characteristics": 32,
+    "Preliminary and primary treatment": 27,
+    "Activated sludge and secondary treatment": 62,
+    "Lagoons and ponds": 23,
+    "Disinfection": 18,
+    "Solids handling and digestion": 46,
+    "Pumps, equipment and maintenance": 23,
+    "Laboratory and process control": 25,
+    "Permits, regulations and reporting": 23,
+    "Safety": 25,
+    "Nutrient removal": 19,
+    "Additional treatment topics": 9,
+    "Plant operations": 6,
+    "Loading calculations": 24,
+    "Primary treatment calculations": 23,
+    "Activated sludge calculations": 40,
+    "Lagoon calculations": 11,
+    "Disinfection calculations": 12,
+    "Solids calculations": 20,
+    "Pump calculations": 11,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.28285714285714286,
+      "shortestRate": 0.10857142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

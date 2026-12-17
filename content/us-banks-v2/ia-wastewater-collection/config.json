@@ -1,0 +1,30 @@
+{
+  "id": "ia-wastewater-collection",
+  "bankKey": "ia-wastewater-collection",
+  "itemPrefix": "IA-WASTEWATER-COLLECTION",
+  "version": "2026-12-17-v2",
+  "state": "IA",
+  "stream": "wastewater-collection",
+  "label": "Iowa Wastewater Collection Operator (IAWEA Grades 1-4)",
+  "purpose": "Practice questions for the voluntary IAWEA collection system operator certification (Grades 1 to 4), organized by the IAWEA program plus general collection practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Iowa collection operators taking the voluntary IAWEA credential. IAWEA links an ABC collection guide but does not state which standardized class matches each IAWEA grade, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by IAWEA or Iowa DNR.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Iowa wastewater collection operators, in US customary units. IAWEA program items use only statements from the IAWEA collection page recorded in the repo research (retrieved 2026-10-04). Operations items come from general collection system practice, the federal Clean Water Act and OSHA safety rules. A local content package, not a production import.",
+  "sources": {
+    "IAWEA": [
+      "IAWEA Voluntary Collection System Operator Certification Program page, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.iawea.org/collection-systems-2/"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and CMOM guidance; general collection system concepts",
+      "https://www.epa.gov/npdes"
+    ],
+    "OSHA": [
+      "OSHA 29 CFR 1910.146 permit-required confined spaces and 29 CFR 1926 Subpart P excavations",
+      "https://www.osha.gov/confined-spaces"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "IAWEA voluntary collection program page + general collection system practice, the federal Clean Water Act and OSHA safety rules; no published per-topic weights."
+}
