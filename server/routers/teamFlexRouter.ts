@@ -59,7 +59,7 @@ import {
 import { buildProvisionalCoursePassOrganization } from "../teams/flexCheckoutOrganization";
 import { buildTeamFlexBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { aggregateUtcDate, resolveOrgManager } from "./orgRouter";
-import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
+import { listManagedOrganizations, managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { normalizeEmail } from "../_core/access";
 import {
   checkExtensionEligibility,
@@ -143,7 +143,30 @@ export const teamFlexRouter = router({
     return readAssessmentDetails(await flexAssessmentScope(input.orgId, input.licenceId), input);
   }),
   checkoutIdentity: publicProcedure.query(({ ctx }) => ({ managerEmail: managerEmailForContext(ctx) || null })),
-  // ─── Pricing info (public, no auth needed) ─────────────────────────────────
+  checkoutOrganizations: publicProcedure.input(z.object({ expectedManagerEmail: z.string().email().optional() }).optional()).query(async ({ ctx, input }) => {
+    const managerEmail = managerEmailForContext(ctx);
+    if (input?.expectedManagerEmail !== undefined && normalizeEmail(input.expectedManagerEmail) !== managerEmail) {
+      throw new TRPCError({ code: "UNAUTHORIZED", message: "Checkout identity changed. Review your order again." });
+    }
+    if (!managerEmail) return [];
+    const owned = await listManagedOrganizations(ctx, { ownerOnly: true });
+    return owned.map(({ id, name, status }) => ({ id, name, status }));
+  }),
+  checkoutCoverage: publicProcedure
+    .input(z.object({ orgId: z.number().int().positive().optional() }))
+    .query(async ({ ctx, input }) => {
+      if (!managerEmailForContext(ctx)) {
+        if (input.orgId) throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in as the organization manager to add licences to an existing team." });
+        return null;
+      }
+      const org = await resolveManagedOrganization(ctx, { orgId: input.orgId, allowMissing: true, ownerOnly: true });
+      return org ? {
+        orgId: org.id,
+        province: org.province,
+        allowedCourseKeys: org.tier && org.province ? allowedCourseKeysForOrg(org.tier, org.province) : [],
+      } : null;
+    }),
+  // ─── Pricing info (public, no auth needed) ────────────────────────────────
   getFlexPricing: publicProcedure
     .input(z.object({ province: z.enum(["ontario", "western", "nova-scotia"]) }))
     .query(({ input }) => {
@@ -276,6 +299,8 @@ export const teamFlexRouter = router({
     .input(z.object({
       organizationName: z.string().trim().min(2).max(200),
       orgId: z.number().int().positive().optional(),
+      expectNewOrganization: z.boolean().optional(),
+      expectVerifiedManager: z.boolean().optional(),
       managerEmail: z.string().email().optional(),
       billingEmail: z.string().email().optional(),
       province: z.enum(["ontario", "western", "nova-scotia"]),
@@ -285,6 +310,7 @@ export const teamFlexRouter = router({
         quantity: z.number().int().min(1).max(100),
       })).min(1).max(20),
       overlapAcknowledged: z.boolean().default(false),
+      acknowledgedOverlapCourseKeys: z.array(z.string().min(1)).max(20).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const authority = ctx.req.headers.host;
@@ -305,15 +331,21 @@ export const teamFlexRouter = router({
       }
 
       const ctxEmail = managerEmailForContext(ctx);
+      if (input.expectVerifiedManager !== undefined && input.expectVerifiedManager !== Boolean(ctxEmail)) {
+        throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in again and review your order before checkout." });
+      }
       const namedManager = normalizeEmail(input.managerEmail);
       if (ctxEmail && namedManager && namedManager !== ctxEmail) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Signed-in checkout must use your verified email as manager. To buy for a different manager, sign out and use guest procurement checkout. Existing organization ownership cannot be transferred here." });
+        throw new TRPCError({ code: input.expectVerifiedManager ? "UNAUTHORIZED" : "BAD_REQUEST", message: "Signed-in checkout must use your verified email as manager. To buy for a different manager, sign out and use guest procurement checkout. Existing organization ownership cannot be transferred here." });
       }
       if (!ctxEmail && input.orgId) throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in as the organization manager to add licences to an existing team." });
       const purchaserUserId = ctx.user?.id ?? null;
       const managerEmail = ctxEmail || namedManager;
       if (!managerEmail) throw new TRPCError({ code: "BAD_REQUEST", message: "Please provide your manager email address." });
       const ownedOrganization = ctxEmail ? await resolveManagedOrganization(ctx, { orgId: input.orgId, allowMissing: true, ownerOnly: true }) : null;
+      if (input.expectNewOrganization && ownedOrganization != null) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The order recipient has changed. Review your organizations before checkout." });
+      }
       const orgId = ownedOrganization?.id ?? null;
       const billingEmail = normalizeEmail(input.billingEmail ?? managerEmail);
 
@@ -334,15 +366,20 @@ export const teamFlexRouter = router({
 
       // ── Check Annual overlap ────────────────────────────────────────────────
       const [org] = orgId ? await db.select().from(organizations).where(eq(organizations.id, orgId)).limit(1) : [];
-      if (org?.tier && org?.province) {
-        const annualCourses = allowedCourseKeysForOrg(org.tier, org.province);
-        const overlapping = normalizedItems.filter(item => annualCourses.includes(item.courseKey));
-        if (overlapping.length > 0 && !input.overlapAcknowledged) {
-          throw new TRPCError({
-            code: "BAD_REQUEST",
-            message: `Overlap detected: ${overlapping.map(i => i.courseKey).join(", ")} are already covered by your Annual plan. Acknowledge to proceed.`,
-          });
+      const annualCourses = org?.tier && org.province ? allowedCourseKeysForOrg(org.tier, org.province) : [];
+      const overlapping = normalizedItems.filter(item => annualCourses.includes(item.courseKey));
+      if (input.acknowledgedOverlapCourseKeys !== undefined) {
+        const actual = Array.from(new Set(overlapping.map(item => item.courseKey))).sort();
+        const reviewed = Array.from(new Set(input.acknowledgedOverlapCourseKeys)).sort();
+        if (actual.length !== reviewed.length || actual.some((key, index) => key !== reviewed[index])) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Annual coverage has changed. Review coverage before checkout." });
         }
+      }
+      if (overlapping.length > 0 && !input.overlapAcknowledged) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: `Overlap detected: ${overlapping.map(i => i.courseKey).join(", ")} are already covered by your Annual plan. Acknowledge to proceed.`,
+        });
       }
 
       // ── Validate items and calculate pricing (server-side only) ─────────────

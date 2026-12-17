@@ -10,7 +10,7 @@ import helmet from "helmet";
 import { scheduledSecretMatches, allowsUnauthenticatedScheduledRequest } from "./scheduledAuth";
 import { createServer } from "http";
 import net from "net";
-import { createExpressMiddleware } from "@trpc/server/adapters/express";
+import { createAppTrpcMiddleware } from "./trpcMiddleware";
 import { registerOAuthRoutes } from "./oauth";
 import { registerStorageProxy } from "./storageProxy";
 import { sdk, type AuthenticatedUser } from "./sdk";
@@ -129,10 +129,7 @@ async function startServer() {
   // tRPC API
   app.use(
     "/api/trpc",
-    createExpressMiddleware({
-      router: appRouter,
-      createContext,
-    })
+    createAppTrpcMiddleware({ router: appRouter, createContext })
   );
 
   // ── Health endpoint ────────────────────────────────────────────────────────

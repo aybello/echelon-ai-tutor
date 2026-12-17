@@ -1,0 +1,67 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createTRPCUntypedClient, httpBatchLink } from "@trpc/client";
+import { initTRPC } from "@trpc/server";
+import express from "express";
+import type { Server } from "node:http";
+import superjson from "superjson";
+import { createAppTrpcLinks } from "./trpcLinks";
+import { createAppTrpcMiddleware } from "../../../server/_core/trpcMiddleware";
+
+let server: Server | undefined;
+afterEach(async () => {
+  vi.unstubAllGlobals();
+  if (server) await new Promise<void>((resolve, reject) => server!.close(error => error ? reject(error) : resolve()));
+  server = undefined;
+});
+
+async function fixture() {
+  const t = initTRPC.create({ transformer: superjson });
+  const router = t.router({
+    teamFlex: t.router({ checkoutOrganizations: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, rows: [] })) }),
+    ordinary: t.procedure.query(() => "ordinary result"),
+    save: t.procedure.mutation(() => "saved result"),
+  });
+  const app = express();
+  app.use(express.json());
+  app.use("/api/trpc", createAppTrpcMiddleware({ router, createContext: () => ({}) }));
+  server = await new Promise<Server>(resolve => { const listening = app.listen(0, "127.0.0.1", () => resolve(listening)); });
+  const address = server.address();
+  if (!address || typeof address === "string") throw new Error("Missing isolated HTTP address");
+  const origin = `http://127.0.0.1:${address.port}`;
+  const originalFetch = globalThis.fetch;
+  const requests: { url: string; method: string; body: string | null; credentials?: RequestCredentials; activity: string | null }[] = [];
+  vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = new URL(String(input), origin).href;
+    requests.push({ url, method: init?.method ?? "GET", body: typeof init?.body === "string" ? init.body : null, credentials: init?.credentials, activity: new Headers(init?.headers).get("x-echelon-activity") });
+    return originalFetch(url, init);
+  });
+  const client = createTRPCUntypedClient({ links: createAppTrpcLinks() });
+  return { client, requests, origin };
+}
+
+describe("application tRPC owner-read transport privacy", () => {
+  it("sends expected manager identity only in the body through the real HTTP link and Express adapter", async () => {
+    const { client, requests } = await fixture();
+    const input = { expectedManagerEmail: "manager@echelon.test" };
+    await expect(client.query("teamFlex.checkoutOrganizations", input)).resolves.toEqual({ input, rows: [] });
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("POST");
+    expect(decodeURIComponent(requests[0].url)).not.toContain(input.expectedManagerEmail);
+    expect(requests[0].url).not.toContain("input=");
+    expect(requests[0].body).toContain(input.expectedManagerEmail);
+    expect(requests[0].credentials).toBe("include");
+    expect(requests[0].activity).toBeTruthy();
+  });
+
+  it("preserves ordinary query and mutation methods and does not enable POST for unrelated reads", async () => {
+    const { client, requests, origin } = await fixture();
+    await expect(client.query("ordinary")).resolves.toBe("ordinary result");
+    await expect(client.mutation("save")).resolves.toBe("saved result");
+    expect(requests.map(request => request.method)).toEqual(["GET", "POST"]);
+    const forced = createTRPCUntypedClient({ links: [httpBatchLink({ url: `${origin}/api/trpc`, transformer: superjson, methodOverride: "POST" })] });
+    await expect(forced.query("ordinary")).rejects.toMatchObject({ data: { code: "METHOD_NOT_SUPPORTED" } });
+    const legacy = createTRPCUntypedClient({ links: [httpBatchLink({ url: `${origin}/api/trpc`, transformer: superjson })] });
+    await expect(legacy.query("teamFlex.checkoutOrganizations")).resolves.toMatchObject({ rows: [] });
+    expect(requests.at(-1)?.method).toBe("GET");
+  });
+});

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import { useLocation } from "wouter";
 import { Building2, CheckCircle2, Users, FileText, FlaskConical, CalendarClock, ArrowRight } from "lucide-react";
@@ -65,6 +65,7 @@ function readSavedTeamRegion(): CanadianTeamRegion {
 
 export default function Teams() {
   const [location] = useLocation();
+  const [flexCheckoutBusy, setFlexCheckoutBusy] = useState(false);
   const [planType, setPlanType] = useState<"annual" | "flex">("annual");
   const [region, setRegion] = useState<CanadianTeamRegion>(() => readSavedTeamRegion());
   const [tier, setTier] = useState<TeamStreamTier>("all-access");
@@ -86,8 +87,31 @@ export default function Teams() {
   const [honeypot, setHoneypot] = useState("");
   const [requestReceipt, setRequestReceipt] = useState<number | null>(null);
   const [confirmedBeforeTaxCents, setConfirmedBeforeTaxCents] = useState<number | null>(null);
+  const activeRequestKey = useRef<string | null>(inquiryOpen ? requestKey : null);
+  const [quoteSnapshot, setQuoteSnapshot] = useState<{ organization: string; region: CanadianTeamRegion; tier: TeamStreamTier; seats: number } | null>(null);
+  const openInquiry = (kind: "quote" | "pilot") => {
+    const key = crypto.randomUUID();
+    activeRequestKey.current = key;
+    setRequestKey(key);
+    setCallbackRequested(false);
+    setCallbackPhone("");
+    setPreferredCallbackTime("");
+    setInquirySaved(false);
+    setRequestReceipt(null);
+    setConfirmedBeforeTaxCents(null);
+    setQuoteSnapshot(null);
+    setInquiryOpen(kind);
+  };
+  const closeInquiry = () => {
+    activeRequestKey.current = null;
+    setInquiryOpen(null);
+  };
   const sendInquiry = trpc.municipal.request.useMutation({
-    onSuccess: data => {
+    onSuccess: (data, variables) => {
+      if (variables.requestKey !== activeRequestKey.current) return;
+      setQuoteSnapshot(variables.kind === "quote" ? {
+        organization: variables.organization, region: variables.region, tier: variables.tier, seats: variables.seats,
+      } : null);
       setRequestReceipt(data.receiptId);
       setConfirmedBeforeTaxCents(data.annualTotalBeforeTaxCents);
       setInquirySaved(true);
@@ -107,9 +131,9 @@ export default function Teams() {
       region,
       notes: inquiryNotes.trim(),
       website: honeypot,
-      phone: callbackPhone.trim(),
+      phone: callbackRequested ? callbackPhone.trim() : "",
       callbackRequested,
-      preferredCallbackTime: preferredCallbackTime.trim(),
+      preferredCallbackTime: callbackRequested ? preferredCallbackTime.trim() : "",
     };
     if (inquiryOpen === "quote") {
       sendInquiry.mutate({ ...common, kind: "quote", tier, seats });
@@ -123,6 +147,7 @@ export default function Teams() {
     onError: (error) => toast.error(error.message),
   });
 
+  const planSwitchDisabled = flexCheckoutBusy;
   const volumeTier = useMemo(() => getTeamVolumeTier(seats), [seats]);
   const basePrice = getTeamBasePriceCents(region, tier);
   const annualTotal = getTeamTotalPriceCents(region, tier, seats);
@@ -179,28 +204,28 @@ export default function Teams() {
             <p>Annual plans support ongoing workforce development. Flex is for a defined exam-prep cohort.</p>
           </div>
           <div className="teams-plan-grid mt-6 grid gap-5 md:grid-cols-2">
-            <button type="button" aria-pressed={planType === "annual"} onClick={() => setPlanType("annual")} className={`teams-plan-card ${planType === "annual" ? "teams-plan-card--active" : ""} text-left transition`}>
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "annual"} onClick={() => setPlanType("annual")} className={`teams-plan-card ${planType === "annual" ? "teams-plan-card--active" : ""} text-left transition`}>
               <span className="teams-plan-icon" aria-hidden="true"><Users /></span>
               <span className="teams-plan-copy">
                 <span className="teams-plan-title">Teams Annual</span>
                 <span className="teams-plan-description">Year-round access for a named operator across one stream or all streams. Best for workforce training programs.</span>
-                <span className="teams-plan-price">From CA$449 per operator / year · 5-seat minimum</span>
+                <span className="teams-plan-price">Single stream: CA{formatTeamPriceCAD(getTeamBasePriceCents(region, "stream-water"))} · All streams: CA{formatTeamPriceCAD(getTeamBasePriceCents(region, "all-access"))}. Both are per operator per year, with a 5-seat minimum.</span>
                 <span className="teams-plan-action">Explore annual <ArrowRight aria-hidden="true" /></span>
               </span>
             </button>
-            <button type="button" aria-pressed={planType === "flex"} onClick={() => setPlanType("flex")} className={`teams-plan-card ${planType === "flex" ? "teams-plan-card--active" : ""} text-left transition`}>
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => setPlanType("flex")} className={`teams-plan-card ${planType === "flex" ? "teams-plan-card--active" : ""} text-left transition`}>
               <span className="teams-plan-icon" aria-hidden="true"><CalendarClock /></span>
               <span className="teams-plan-copy">
                 <span className="teams-plan-title">Teams Flex</span>
                 <span className="teams-plan-description">Course-specific licences for named operators. Combine 3- and 6-month licences in one order.</span>
-                <span className="teams-plan-price">From CA$39 per operator · one-time payment</span>
+                <span className="teams-plan-price">Ontario OIT, 3 months: CA$39 per operator · one-time payment. Prices vary by course, region and term.</span>
                 <span className="teams-plan-action">Explore Flex <ArrowRight aria-hidden="true" /></span>
               </span>
             </button>
           </div>
         </section>
 
-        {planType === "flex" ? <section className="mx-auto max-w-2xl"><FlexOrderBuilder initialRegion={region} /></section> : <section className="teams-annual-workspace grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        {planType === "flex" ? <section className="mx-auto max-w-2xl"><FlexOrderBuilder initialRegion={region} onCheckoutBusyChange={setFlexCheckoutBusy} /></section> : <section className="teams-annual-workspace grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="teams-config-panel rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/50">
             <h2 className="text-xl font-bold text-slate-900">Configure an annual plan</h2>
             <p className="mt-1 text-sm text-slate-600">One annual licence is assigned to one named operator. Licences have a five-seat minimum and renew yearly until cancelled.</p>
@@ -211,8 +236,8 @@ export default function Teams() {
               <div className="teams-price-summary rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-blue-50 p-5"><div className="flex justify-between gap-5"><span className="text-sm text-slate-600">Average per operator / year</span><span className="text-xl font-bold text-blue-700">{formatTeamPriceCAD(averageSeatPrice)}</span></div><div className="mt-3 flex justify-between gap-5 border-t border-blue-100 pt-3"><span className="text-sm font-medium text-slate-700">Total before tax ({seats} licences)</span><span className="text-xl font-bold text-slate-900">{formatTeamPriceCAD(annualTotal)}</span></div>{savings > 0 && <p className="mt-3 text-xs font-semibold text-blue-700">Blended discount: {effectiveDiscount}% · you save {formatTeamPriceCAD(savings)} against list price.</p>}</div>
 
               <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" onClick={() => {setInquirySaved(false);setRequestReceipt(null);setConfirmedBeforeTaxCents(null);setRequestKey(crypto.randomUUID());setInquiryOpen("quote");}}><FileText className="mr-2 h-4 w-4" /> Request official quote / PO</Button>
-                <Button type="button" variant="outline" onClick={() => {setInquirySaved(false);setRequestReceipt(null);setConfirmedBeforeTaxCents(null);setRequestKey(crypto.randomUUID());setInquiryOpen("pilot");}}><FlaskConical className="mr-2 h-4 w-4" /> Request 3-operator pilot</Button>
+                <Button type="button" variant="outline" onClick={() => openInquiry("quote")}><FileText className="mr-2 h-4 w-4" /> Request official quote / PO</Button>
+                <Button type="button" variant="outline" onClick={() => openInquiry("pilot")}><FlaskConical className="mr-2 h-4 w-4" /> Request 3-operator pilot</Button>
               </div>
               <p className="text-xs text-slate-500">Requests are manually reviewed. No automatic invoices or pilot entitlements are issued.</p>
               <div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Volume pricing</p>{TEAM_VOLUME_TIERS.map((band) => <div key={band.label} className={`flex justify-between rounded-lg px-3 py-2 text-sm ${band === volumeTier ? "bg-blue-50 font-semibold text-blue-950" : "text-slate-600"}`}><span>{band.label}{band.discountPct ? ` · ${band.discountPct}% off those licences` : " · list price"}</span><span>{formatTeamPriceCAD(Math.round(basePrice * (1 - band.discountPct / 100)))}/yr</span></div>)}</div>
@@ -220,12 +245,12 @@ export default function Teams() {
               <Button onClick={startAnnualCheckout} disabled={createTeamCheckout.isPending} className="teams-checkout-button h-12 w-full bg-gradient-to-r from-blue-900 to-blue-700 text-base font-bold text-white hover:opacity-95">{createTeamCheckout.isPending ? "Opening secure checkout…" : `Start ${seats}-seat ${getTeamStreamLabel(region, tier)} plan — ${formatTeamPriceCAD(annualTotal)}/year`}</Button>
             </div>
           </div>
-          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">Annual plan includes</h3><ul className="mt-4 space-y-3">{FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">Need a specific exam only?</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Use Teams Flex to buy 3- or 6-month Course Passes for the exact operators and courses in your cohort. Retake Extensions are available once per activated Course Pass.</p><Button variant="outline" onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">Build a Flex order</Button></div><p className="px-1 text-xs leading-relaxed text-slate-500">Historical customer recovery is handled separately and is not changed by any new Team or Flex order.</p></aside>
+          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">Annual plan includes</h3><ul className="mt-4 space-y-3">{FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">Need a specific exam only?</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Use Teams Flex to buy 3- or 6-month Course Passes for the exact operators and courses in your cohort. Retake Extensions are available once per activated Course Pass.</p><Button variant="outline" disabled={planSwitchDisabled} onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">Build a Flex order</Button></div></aside>
         </section>}
         <div className="mt-10 text-center text-sm text-slate-600">Training one operator? Flex Course Passes are available for a single operator with supervisor reporting. Annual plans have a five-seat minimum.</div>
 
       </main>
-      {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) setInquiryOpen(null); }}>
+      {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) closeInquiry(); }}>
         <DialogContent className="teams-redesign-dialog w-[calc(100vw-2rem)] max-w-lg max-h-[90vh] overflow-y-auto bg-white">
         <style>{`@media print {
           @page { size: A4; margin: 16mm; }
@@ -240,15 +265,15 @@ export default function Teams() {
         </DialogHeader>
           {inquirySaved ? <div className="mt-4 space-y-4">
               <p className="text-sm">Request #{requestReceipt ?? "—"} received for staff review. No access or invoice has been issued.</p>
-              {inquiryOpen === "quote" && confirmedBeforeTaxCents !== null && (
+              {inquiryOpen === "quote" && quoteSnapshot && confirmedBeforeTaxCents !== null && (
                 <div className="municipal-pricing-summary rounded-lg border border-slate-200 bg-white p-5 text-sm">
                   <div className="text-base font-bold text-slate-900">Echelon Institute — Municipal Pricing Estimate</div>
                   <p className="mt-1 text-slate-600">Request reference: #{requestReceipt} · Status: Pending review</p>
                   <div className="mt-4 space-y-1">
-                    <p>Organization: {organizationName}</p>
-                    <p>Region: {TEAM_REGION_LABELS[region]}</p>
-                    <p>Requested product: {getTeamStreamLabel(region, tier)}</p>
-                    <p>Named annual operator licences: {seats}</p>
+                    <p>Organization: {quoteSnapshot.organization}</p>
+                    <p>Region: {TEAM_REGION_LABELS[quoteSnapshot.region]}</p>
+                    <p>Requested product: {getTeamStreamLabel(quoteSnapshot.region, quoteSnapshot.tier)}</p>
+                    <p>Named annual operator licences: {quoteSnapshot.seats}</p>
                     <p className="pt-2 font-semibold">Annual amount before applicable taxes: {formatTeamPriceCAD(confirmedBeforeTaxCents)}</p>
                   </div>
                   <p className="mt-4 border-t pt-3 text-xs text-slate-600">
@@ -261,17 +286,35 @@ export default function Teams() {
             </div> :
             <form className="mt-4 space-y-3" onSubmit={event => {event.preventDefault();requestInquiry();}}>
               <div><Label htmlFor="inquiry-organization">Organization</Label><Input id="inquiry-organization" required maxLength={200} value={organizationName} onChange={e=>setOrganizationName(e.target.value)} /></div>
+              <div>
+                <Label htmlFor="inquiry-region">Province or region</Label>
+                <Select value={region} disabled={sendInquiry.isPending} onValueChange={value => { if (isCanadianTeamRegion(value)) setRegion(value); }}>
+                  <SelectTrigger id="inquiry-region" className="mt-2"><SelectValue /></SelectTrigger>
+                  <SelectContent>{CANADIAN_TEAM_REGION_VALUES.map(teamRegion => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
               <div><Label htmlFor="inquiry-contact-name">Contact name</Label><Input id="inquiry-contact-name" required maxLength={100} value={contactName} onChange={e=>setContactName(e.target.value)} /></div>
               <div><Label htmlFor="inquiry-work-email">Work email</Label><Input id="inquiry-work-email" required type="email" maxLength={320} value={managerEmail} onChange={e=>setManagerEmail(e.target.value)} /></div>
-              <div><Label htmlFor="callback-phone">Phone for a callback (optional)</Label><Input id="callback-phone" type="tel" autoComplete="tel" maxLength={32} value={callbackPhone} onChange={e=>setCallbackPhone(e.target.value)} /></div>
-              <label className="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={callbackRequested} onChange={e=>setCallbackRequested(e.target.checked)} className="mt-1" />{MUNICIPAL_CALLBACK_NOTICE}</label>
+              <div>
+                <Label htmlFor="callback-phone">Phone for a callback</Label>
+                <Input id="callback-phone" type="tel" autoComplete="tel" disabled={!callbackRequested} required={callbackRequested} maxLength={32} value={callbackPhone} onChange={e=>setCallbackPhone(e.target.value)} />
+                {!callbackRequested && <p className="mt-1 text-xs text-slate-500">If you would like a callback, check the box below to enter your number.</p>}
+              </div>
+              <label className="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={callbackRequested} onChange={e => {
+                const checked = e.target.checked;
+                setCallbackRequested(checked);
+                if (!checked) {
+                  setCallbackPhone("");
+                  setPreferredCallbackTime("");
+                }
+              }} className="mt-1" />{MUNICIPAL_CALLBACK_NOTICE}</label>
               {callbackRequested && <div><Label htmlFor="callback-time">Preferred callback time and time zone (optional)</Label><Input id="callback-time" maxLength={120} value={preferredCallbackTime} onChange={e=>setPreferredCallbackTime(e.target.value)} placeholder="e.g. weekdays 9–11 a.m. Eastern" /></div>}
               {inquiryOpen === "quote" && <p className="rounded-lg bg-slate-50 p-3 text-sm">{seats} annual {getTeamStreamLabel(region,tier)} seats: {formatTeamPriceCAD(annualTotal)} before tax (indicative, not a formal quote).</p>}
               <div><Label htmlFor="inquiry-requirements">Requirements (optional)</Label><textarea id="inquiry-requirements" maxLength={500} rows={3} className="w-full rounded-lg border p-2" value={inquiryNotes} onChange={e=>setInquiryNotes(e.target.value)} /></div>
               <div className="hidden" aria-hidden="true"><label htmlFor="request-website">Website (leave blank)</label><input id="request-website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e=>setHoneypot(e.target.value)} /></div>
               <Button type="submit" disabled={sendInquiry.isPending}>{sendInquiry.isPending ? "Submitting…" : "Submit request"}</Button>
             </form>}
-          <Button className="mt-3" type="button" variant="ghost" onClick={()=>setInquiryOpen(null)}>Close</Button>
+          <Button className="mt-3" type="button" variant="ghost" onClick={closeInquiry}>Close</Button>
         </DialogContent>
       </Dialog>}
       <SiteFooter />
