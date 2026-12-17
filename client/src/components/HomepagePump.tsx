@@ -209,13 +209,14 @@ export default function HomepagePump({ active }: { active: boolean }) {
 
   return (
     <div className="pump-preview">
-      <div className="pump-preview__stage" ref={stage} data-pump-state={showFallback ? "unavailable" : showModel ? "ready" : "loading"}>
+      <div className="pump-preview__stage" ref={stage} data-pump-state={showFallback ? "unavailable" : showModel ? "ready" : "loading"} data-pump-motion={showModel && active && inView && !paused ? "running" : "paused"}>
         <h2>{t("Centrifugal pump", "Pompe centrifuge")}</h2>
         {showModel && (
           <button
             type="button"
             className="pump-preview__motion"
             onClick={() => setPaused(value => !value)}
+            title={paused ? t("Resume rotation", "Reprendre la rotation") : t("Pause rotation to inspect a part", "Suspendre la rotation pour examiner une pièce")}
             aria-label={
               paused
                 ? t("Play animation", "Lire l’animation")

@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import type { Group } from "three";
 import { Pump } from "./equipment/Pump";
 import { EquipmentStudioFinish, type SceneProps } from "./equipment/SceneParts";
 
@@ -13,8 +14,9 @@ interface PumpProps extends SceneProps {
 function FittedPump({ onReady, onLost, ...props }: PumpProps) {
   const { camera, size, gl, invalidate } = useThree();
   const firstFrame = useRef(false);
+  const turntable = useRef<Group>(null);
   useLayoutEffect(() => {
-    camera.zoom = Math.min(size.width / 7.65, size.height / 4.65);
+    camera.zoom = Math.min(size.width / 8.15, size.height / 5.05);
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);
@@ -27,7 +29,10 @@ function FittedPump({ onReady, onLost, ...props }: PumpProps) {
 
   // Fiber renders after its frame callbacks. The microtask runs after that first
   // draw, rather than reporting readiness just because the component mounted.
-  useFrame(() => {
+  useFrame((_, dt) => {
+    if (turntable.current && props.animate) {
+      turntable.current.rotation.y = (turntable.current.rotation.y + Math.min(dt, 0.06) * 0.18) % (Math.PI * 2);
+    }
     if (firstFrame.current) return;
     firstFrame.current = true;
     queueMicrotask(onReady);
@@ -35,7 +40,11 @@ function FittedPump({ onReady, onLost, ...props }: PumpProps) {
 
   return (
     <group position={[-0.08, 0.2, 0]}>
-      <EquipmentStudioFinish><Pump {...props} /></EquipmentStudioFinish>
+      <group ref={turntable} name="homepage-pump-turntable" position={[0.35, 0, 0]}>
+        <group position={[-0.35, 0, 0]}>
+          <EquipmentStudioFinish><Pump {...props} /></EquipmentStudioFinish>
+        </group>
+      </group>
     </group>
   );
 }

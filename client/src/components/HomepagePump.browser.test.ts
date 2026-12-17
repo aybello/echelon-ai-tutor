@@ -86,3 +86,33 @@ it("shows a selectable diagram only when WebGL is genuinely unsupported", async 
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 }, 30000);
+
+it("rotates the pump body, pauses at the current angle and stops offscreen", async () => {
+  const { context, page, errors } = await render(1440);
+  try {
+    await page.waitForSelector('[data-pump-state="ready"]', { timeout: 20000 });
+    const stage = page.locator(".pump-preview__stage");
+    expect(await stage.getAttribute("data-pump-motion")).toBe("paused");
+    const box = (await page.locator("canvas").boundingBox())!;
+    // This right-hand region contains the motor and skid, not the impeller.
+    // Its real rendered pixels must move too when the whole pump rotates.
+    const clip = { x: box.x + box.width * 0.58, y: box.y + box.height * 0.28, width: box.width * 0.25, height: box.height * 0.5 };
+    const before = await page.screenshot({ clip });
+    await page.getByRole("button", { name: "Play animation", exact: true }).click();
+    await page.waitForSelector('[data-pump-motion="running"]');
+    await page.waitForTimeout(700);
+    await page.getByRole("button", { name: "Pause animation", exact: true }).click();
+    await page.waitForSelector('[data-pump-motion="paused"]');
+    await page.waitForTimeout(150);
+    const paused = await page.screenshot({ clip });
+    expect(paused.equals(before)).toBe(false);
+    await page.waitForTimeout(250);
+    expect((await page.screenshot({ clip })).equals(paused)).toBe(true);
+    await page.getByRole("button", { name: "Play animation", exact: true }).click();
+    await page.evaluate(() => { document.body.style.minHeight = "2400px"; window.scrollTo(0, 1500); });
+    await page.waitForSelector('[data-pump-motion="paused"]');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForSelector('[data-pump-motion="running"]');
+    expect(errors).toEqual([]);
+  } finally { await context.close(); }
+}, 30000);

@@ -110,6 +110,8 @@ If a dispatched purchase has an unknown outcome, keep this form locked and show 
 
 Father requested a consistent initial centrifugal-pump presentation, plant tours left open and a clearer equipment-build-up support offer. He also requested an upgraded pump appearance. Improve the homepage pump's three-quarter framing, studio lighting, metal and painted materials, cutaway clarity and grounding, while preserving the existing educational geometry and responsive performance. Keep this visual treatment scoped to the homepage rather than restyling other equipment scenes.
 
+Father additionally requested that the pump rotate. Turn the whole model slowly around its centre, not only its impeller. Keep the entire assembly framed throughout the rotation. The existing pause/play control stops and resumes both rotation and machinery animation without snapping back. Reduced-motion preferences and offscreen or inactive tabs prevent automatic movement. Do not intercept phone scrolling to add camera controls.
+
 On WebGL-capable browsers, begin loading the existing 3D pump when its active hero becomes visible. Show a neutral loading state until the first rendered scene is ready, not the flat pump drawing followed by a different 3D view. Keep the selectable drawing only when WebGL is unsupported or the 3D layer fails. Preserve reduced-motion behavior, offscreen pausing, fixed stage dimensions, part selection and browser fallback.
 
 The homepage's existing narrated plant-tour section starts expanded, with both approved Peel examples visible. Keep user-controlled native playback, no autoplay or full-video preloading, captions and the existing educational/not-endorsed notice. Existing anchor links and the Partnerships page remain intact.
