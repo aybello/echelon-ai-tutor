@@ -2835,7 +2835,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
-        "verifiedSharedLevels": []
+        "verifiedSharedLevels": [],
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's official crosswalk maps Drinking Water D to WPI Water Treatment Class I, so the Class I course is linked. Other Missouri drinking water grades are not yet mapped here."}
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
@@ -2856,7 +2857,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
-        "verifiedSharedLevels": []
+        "verifiedSharedLevels": [],
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [2], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR maps Distribution System 1 to WPI Water Distribution Class II (not Class I), so the Class II course is linked. Other Missouri distribution levels are not yet mapped here."}
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
@@ -2872,7 +2874,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
-        "verifiedSharedLevels": []
+        "verifiedSharedLevels": [],
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1, 2, 3, 4], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4, so those courses are linked."}
       },
       {
         "authorityName": "Missouri Water Environment Association (MWEA), Collection Systems Committee  -  voluntary certification",

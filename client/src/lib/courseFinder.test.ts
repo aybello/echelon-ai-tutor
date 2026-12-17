@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { FINDER_PROVINCES, getFinderCourses, getFinderTrackLabel } from "./courseFinder";
 
 describe("Nova Scotia course finder", () => {
@@ -82,7 +82,12 @@ import { usCoursePassHref } from "../../../shared/funnelNavigation";
 describe("US course finder outcomes", () => {
   const outcomes = () => US_STATE_NAMES.flatMap(state => US_STREAMS.map(stream => ({ state: state.code, stream: stream.key, result: resolveUSFinder(state.code, stream.key) })));
 
+  afterEach(() => vi.useRealTimers());
+
   it("covers every state and system with exactly one of single, several or none", () => {
+    // Pinned before Missouri's January 1, 2027 WPI switch so the counts do not move with the clock.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-17T12:00:00Z"));
     const all = outcomes();
     expect(all).toHaveLength(US_STATE_NAMES.length * US_STREAMS.length);
     for (const { state, stream, result } of all) {
@@ -93,6 +98,14 @@ describe("US course finder outcomes", () => {
     const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
     for (const { result } of all) counts[result.kind]++;
     expect(counts).toEqual({ single: 105, several: 29, none: 66 });
+  });
+
+  it("gains Missouri's crosswalked WPI courses once the January 1, 2027 switch passes", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-02T12:00:00Z"));
+    const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
+    for (const { result } of outcomes()) counts[result.kind]++;
+    expect(counts).toEqual({ single: 107, several: 30, none: 63 });
   });
 
   it("answers a one-course result directly, without a level choice", () => {
