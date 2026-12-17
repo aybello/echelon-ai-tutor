@@ -274,8 +274,9 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     const { queryHash, state } = event.query;
     const w = latest.current;
     const submitted = submittedCoverage.current;
+    const code = (state.error as typeof coverage.error)?.data?.code;
     if (submitted && submitted.hash === queryHash && event.type === "updated" && state.status === "error"
-      && (state.error as typeof coverage.error)?.data?.code === "UNAUTHORIZED" && submitted.rejection !== state.error) {
+      && (code === "UNAUTHORIZED" || code === "FORBIDDEN") && submitted.rejection !== state.error) {
       submitted.rejection = state.error;
       submitted.identityUpdatesAtRejection = queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query"))?.dataUpdateCount ?? 0;
       setCoverageRejections(count => count + 1);
@@ -332,7 +333,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       dispatched.current = true;
     },
     onSuccess: (data) => { if (data.url && isSubmittedBuyer()) window.location.href = data.url; },
-    onError: async (error) => {
+    onError: (error) => {
       scope.current.revision++;
       setAcknowledged(null);
       const code = error.data?.code;
@@ -340,7 +341,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       dispatched.current = false;
       submittedCoverage.current = null;
       if (code === "BAD_REQUEST") {
-        await availability.refetch();
+        void availability.refetch();
       } else if (code === "UNAUTHORIZED") {
         void identity.refetch();
         ownersRead.retry();

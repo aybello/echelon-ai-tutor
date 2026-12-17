@@ -33,8 +33,8 @@ beforeAll(async () => {
           if(op.path==='teamFlex.checkoutIdentity'){if(f.deferIdentity)await new Promise(resolve=>{window.__releaseIdentity=()=>resolve();});return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};}
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations'){if(op.input?.expectedManagerEmail&&op.input.expectedManagerEmail!==(f.signed?(f.email||'manager@echelon.test'):''))throw TRPCClientError.from({error:{message:'Checkout identity changed',code:-32001,data:{code:'UNAUTHORIZED'}}});const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
-          if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;if(!f.signed&&id)throw TRPCClientError.from({error:{message:'Sign in as the organization manager to add licences to an existing team.',code:-32001,data:{code:'UNAUTHORIZED'}}});return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
-          if(op.path==='stripe.getCommercialAvailability')return{products:(f.products||['oit','class1-water']).map(key=>({key}))};
+          if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;if(!f.signed&&id)throw TRPCClientError.from({error:{message:'Sign in as the organization manager to add licences to an existing team.',code:-32001,data:{code:'UNAUTHORIZED'}}});const owned=f.organizations||[{id:7}];if(f.signed&&id&&!owned.some(row=>row.id===id))throw TRPCClientError.from({error:{message:'You do not manage this organization.',code:-32003,data:{code:'FORBIDDEN'}}});return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
+          if(op.path==='stripe.getCommercialAvailability'){if(f.deferAvailability)await new Promise(resolve=>{window.__releaseAvailability=()=>resolve();});return{products:(f.products||['oit','class1-water']).map(key=>({key}))};}
           return null;
         };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
       })]});
@@ -593,6 +593,67 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.waitForFunction(()=>!!(window as any).__releaseIdentity);
       await p.evaluate(()=>{const w=window as any;w.__fixture.signed=true;w.__fixture.deferIdentity=false;w.__releaseIdentity();});
       await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).waitFor();expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
+    });
+  });
+
+  for (const changedBuyer of [false, true]) for (const orderUrl of [null, "https://checkout.echelon.test/session-a"]) {
+    it(`withholds FORBIDDEN coverage-first checkout until buyer verification: ${changedBuyer ? "changed" : "same"} buyer, ${orderUrl ? "URL" : "reference"}`, async () => {
+      await journey({signed:true,coverage:[],deferOrder:true,orderUrl},390,async p=>{
+        const navigations:string[]=[];
+        p.on("request",r=>{if(r.url().startsWith("https://checkout.echelon.test/"))navigations.push(r.url());});
+        await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+        await p.evaluate(async changed=>{
+          const w=window as any;w.__fixture.organizations=[];w.__fixture.deferIdentity=true;
+          if(changed)w.__fixture.email="next@echelon.test";
+          await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutCoverage"});
+          w.__releaseOrder();
+        },changedBuyer);
+        await p.waitForTimeout(150);
+        expect(navigations).toEqual([]);
+        expect(await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).count()).toBe(0);
+        expect(await p.getByText(/order #91/).count()).toBe(0);
+        await p.waitForFunction(()=>!!(window as any).__releaseIdentity);
+        await p.evaluate(changed=>{
+          const w=window as any;w.__fixture.deferIdentity=false;
+          if(!changed)w.__fixture.organizations=[{id:7,name:"Synthetic utility",status:"active"}];
+          w.__releaseIdentity();
+        },changedBuyer);
+        await p.getByText(new RegExp(changedBuyer?"Manager: next@echelon.test":"Manager: manager@echelon.test")).waitFor();
+        if(changedBuyer){
+          expect(await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).count()).toBe(0);
+          expect(await p.getByText(/order #91/).count()).toBe(0);
+        }else if(orderUrl){
+          const link=p.getByRole("link",{name:"Continue to secure checkout",exact:true});await link.waitFor();expect(await link.getAttribute("href")).toBe(orderUrl);
+        }else await p.getByText(/Checkout link unavailable for order #91/).waitFor();
+        expect(navigations).toEqual([]);expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
+      });
+    });
+  }
+  for (const offline of [false, true]) it(`unlocks rejected order editing while availability is ${offline ? "offline-paused" : "deferred"}`, async () => {
+    await journey({teams:true,noDialog:true,unavailableOrder:true,deferOrder:true},390,async p=>{
+      await p.getByRole("button",{name:/^Teams Flex/}).click();await details(p);await checkout(p).click();
+      await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(paused=>{const w=window as any;if(paused)w.__online.setOnline(false);else w.__fixture.deferAvailability=true;w.__releaseOrder();},offline);
+      await p.waitForFunction(paused=>{const w=window as any;return paused?w.__qc.getQueryCache().getAll().some((q:any)=>q.queryKey[0].join(".")==="stripe.getCommercialAvailability"&&q.state.fetchStatus==="paused"):!!w.__releaseAvailability;},offline);
+      await expect.poll(()=>p.getByLabel("Organization name",{exact:true}).isEnabled()).toBe(true);
+      expect(await p.getByRole("button",{name:/^Teams Annual/}).isEnabled()).toBe(true);
+      expect(await checkout(p).isDisabled()).toBe(true);
+      await p.getByLabel("Quantity for row 1",{exact:true}).fill("2");
+      await p.evaluate(paused=>{const w=window as any;w.__fixture.unavailableOrder=false;if(paused)w.__online.setOnline(true);else{w.__fixture.deferAvailability=false;w.__releaseAvailability();}},offline);
+      await expect.poll(()=>checkout(p).isEnabled()).toBe(true);expect(await writes(p)).toHaveLength(1);
+      await p.getByRole("button",{name:/^Teams Annual/}).click();expect(await p.getByText("Build a Teams Flex order",{exact:true}).count()).toBe(0);
+      expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("keeps a failed rejection availability refresh retryable without a second order",async()=>{
+    await journey({unavailableOrder:true,deferOrder:true},390,async p=>{
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(()=>{const w=window as any;w.__fixture.fail="stripe.getCommercialAvailability";w.__releaseOrder();});
+      const alert=p.getByRole("alert").filter({hasText:"Could not load released course availability."});await alert.waitFor();
+      expect(await alert.getByRole("button",{name:"Retry",exact:true}).isEnabled()).toBe(true);
+      expect(await checkout(p).isDisabled()).toBe(true);
+      await p.evaluate(()=>(window as any).__fixture.fail=null);await alert.getByRole("button",{name:"Retry",exact:true}).click();
+      await expect.poll(()=>checkout(p).isEnabled()).toBe(true);expect(await writes(p)).toHaveLength(1);
     });
   });
 
