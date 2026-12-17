@@ -10,7 +10,7 @@ export default function PracticeOptions({ modules, moduleLabels, selectedModule,
 }) {
   const id = useId();
   const t = useStudyText();
-  return <details className="practice-options">
+  return <details className="practice-options" data-filtered={Boolean(selectedModule || calcOnly) || undefined}>
     <summary><SlidersHorizontal size={16} /><strong>{t("options.title")}</strong><span>{selectedModule ? moduleLabels?.[selectedModule] ?? selectedModule : t("options.allModules")}{calcOnly ? ` · ${t("options.calcOnly")}` : ""}</span><ChevronDown size={16} /></summary>
     <div className="practice-options-body">
       {modules.length > 0 && <label htmlFor={id}>Module<select aria-label="Module" id={id} value={selectedModule ?? ""} onChange={event => onModuleChange(event.target.value || null)}>

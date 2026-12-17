@@ -62,9 +62,9 @@ function labelsInOrder(html: string, labels: string[]) {
 }
 
 const homeLabels = ["Courses", "Continuing education", "Teams", "US", "Resources"];
-const otherLabels = ["Courses", "Teams", "Partnerships", "Jobs", "Blog", "US", "Resources"];
 
-describe("homepage-only reduced navigation", () => {
+
+describe("shared Canadian navigation", () => {
   it.each(["/", "/?source=homepage"])("uses the approved desktop hierarchy on %s", (path) => {
     const links = desktop(render(path));
     labelsInOrder(links, homeLabels);
@@ -72,9 +72,9 @@ describe("homepage-only reduced navigation", () => {
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(links).not.toContain(`href="${href}"`);
   });
 
-  it("keeps full Canadian public navigation and regional or employer-specific headers", () => {
+  it("shares the Canadian hierarchy and keeps regional and employer-specific headers", () => {
     for (const path of ["/about", "/jobs", "/blog", "/continuing-education"]) {
-      labelsInOrder(desktop(render(path)), otherLabels);
+      labelsInOrder(desktop(render(path)), homeLabels);
     }
     for (const path of ["/teams", "/partnerships", "/us/teams"]) {
       const html = render(path);
@@ -89,20 +89,23 @@ describe("homepage-only reduced navigation", () => {
     expect(us).toContain('href="https://echelonpass.com/"');
   });
 
-  it("does not reduce an explicitly requested learning header even at the root", () => {
+  it("uses My courses for an explicitly requested learning header", () => {
     const links = desktop(render("/", { variant: "learning" }));
-    labelsInOrder(links, ["My courses", ...otherLabels.slice(1)]);
-    expect(links).not.toContain('href="/continuing-education"');
+    labelsInOrder(links, ["My courses", ...homeLabels.slice(1)]);
+    expect(links).toContain('href="/continuing-education"');
   });
 
-  it("retains Courses and Resources destinations and groups Blog only on the homepage", () => {
+  it("keeps the same destinations throughout the Canadian site", () => {
     state.openMenus = true;
     const home = desktop(render());
     for (const item of [...COURSE_LINKS, ...RESOURCE_LINKS]) expect(home).toContain(`href="${item.href}"`);
     const homeResources = home.split('aria-label="Resource options">')[1];
     expect(homeResources).toContain('href="/blog" class="echelon-resource-link"');
     const otherResources = desktop(render("/about")).split('aria-label="Resource options">')[1];
-    expect(otherResources).not.toContain('href="/blog"');
+    for (const href of ["/jobs", "/blog", "/partnerships"]) {
+      expect(otherResources).toContain(`href="${href}"`);
+      expect(homeResources).toContain(`href="${href}"`);
+    }
   });
 
   it("keeps exported global links unchanged for existing pages and consumers", () => {
@@ -124,16 +127,16 @@ describe("homepage-only reduced navigation", () => {
     expect(primary).toContain('href="/continuing-education"');
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(primary).not.toContain(`href="${href}"`);
     const resources = menu.split("<span>Resources</span>")[1].split('<div class="echelon-mobile-actions">')[0];
-    for (const item of RESOURCE_LINKS) expect(resources).toContain(`href="${item.href}"`);
+    for (const item of RESOURCE_LINKS.filter(item => item.href !== "/continuing-education")) expect(resources).toContain(`href="${item.href}"`);
     expect(resources).toContain('href="/blog"');
     for (const item of COURSE_LINKS) expect(menu).toContain(`href="${item.href}"`);
   });
 
-  it("preserves the full mobile primary navigation away from home", () => {
+  it("keeps mobile primary navigation consistent away from home", () => {
     state.openMenus = true;
     const primary = mobile(render("/about")).split('<div class="echelon-mobile-links">')[1].split('<div class="echelon-mobile-resources">')[0];
-    labelsInOrder(primary, otherLabels.slice(0, -1));
-    expect(primary).not.toContain('href="/continuing-education"');
+    labelsInOrder(primary, homeLabels.slice(0, -1));
+    expect(primary).toContain('href="/continuing-education"');
   });
 });
 
@@ -166,11 +169,12 @@ describe("homepage account presentation without identity changes", () => {
     expect(render()).toContain('href="/admin" class="echelon-dashboard-link echelon-admin-link" aria-label="Admin dashboard"');
   });
 
-  it("preserves signed-out dashboard actions and return destinations on other pages", () => {
+  it("shows signed-out dashboard actions only in workspaces and preserves sign-in return destinations", () => {
     state.openMenus = true;
     state.search = "tab=overview";
     const html = render("/about");
-    expect(html).toContain('href="/dashboard"');
+    expect(html).not.toContain('href="/dashboard"');
+    expect(render("/quiz")).toContain('href="/dashboard?course=oit');
     expect(html).toContain('href="/account?next=%2Fabout%3Ftab%3Doverview"');
   });
 

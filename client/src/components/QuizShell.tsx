@@ -38,6 +38,7 @@ import { trpc } from "@/lib/trpc";
 import PracticeQuestionStatus from "@/components/PracticeQuestionStatus";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import PracticeSaveStatus, { useVerifiedPracticeSaveScope } from "@/components/PracticeSaveStatus";
+import { useIsMobile } from "@/hooks/useMobile";
 import PracticeOptions from "@/components/PracticeOptions";
 import { getPracticeGuidePath } from "@/lib/practiceResources";
 import { getCourseInteractiveHref, getCourseWorkspaceTabs } from "@/lib/courseNavigation";
@@ -318,6 +319,7 @@ export default function QuizShell({
   // cannot be flipped into French and a Quebec course cannot quietly appear in
   // English because of a device setting.
   const locale = localeForCourse(canonicalCourse);
+  const mobile = useIsMobile();
   const t = useCallback(
     (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
     [locale],
@@ -637,7 +639,7 @@ export default function QuizShell({
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
             {timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
             {timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
-            {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
+        {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
             {/* Every learner can share an honest review, independent of quiz score. */}
             {shouldShowReviewPrompt() && (
               <a
@@ -722,6 +724,14 @@ export default function QuizShell({
 
   const showSessionRail = !(tutorOpen && renderAITutor) && !gate && (
     missedCount > 0 || (history as Array<{ module?: string }>).some(answer => answer.module?.trim())
+  );
+
+  const shortcuts = (
+    <div className="practice-quick-links" aria-label={t("practice.quickLinksAria")}>
+      {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
+      {isQuick10Eligible(canonicalCourse?.courseKey) ? <Link href={quick10Href(canonicalCourse!.courseKey, search)}>{t("practice.quick10")}</Link> : onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("quick10")}>{t("practice.quick10")}</button>}
+      {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>{t(missedCount === 1 ? "practice.retryMistakeOne" : "practice.retryMistakeMany", { count: missedCount })}</button>}
+    </div>
   );
 
   return (
@@ -824,14 +834,10 @@ export default function QuizShell({
                 : <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>}
             </div>
           )}
-          <div className="practice-quick-links" aria-label={t("practice.quickLinksAria")}>
-            {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
-            {isQuick10Eligible(canonicalCourse?.courseKey) ? <Link href={quick10Href(canonicalCourse!.courseKey, search)}>{t("practice.quick10")}</Link> : onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("quick10")}>{t("practice.quick10")}</button>}
-            {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>{t(missedCount === 1 ? "practice.retryMistakeOne" : "practice.retryMistakeMany", { count: missedCount })}</button>}
-          </div>
+          {!mobile && shortcuts}
           <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
             hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
-            {headerExtra}
+            {mobile ? <>{shortcuts}{headerExtra}</> : headerExtra}
           </PracticeOptions>
         </div>
       </section>

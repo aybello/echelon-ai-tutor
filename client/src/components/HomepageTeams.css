@@ -1,7 +1,14 @@
 /* Homepage Teams band: what an employer gets, the real manager view (sample data), starting prices and proof. */
-.homepage-teams { padding: 84px max(20px, calc((100% - 1128px) / 2)); background: var(--home-surface); border-top: 1px solid var(--home-border); border-bottom: 1px solid var(--home-border); }
+.homepage-teams { padding: 44px max(20px, calc((100% - 1128px) / 2)); background: var(--home-surface); border-top: 1px solid var(--home-border); border-bottom: 1px solid var(--home-border); }
 .homepage-teams-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
-.homepage-teams-copy h2 { margin: 10px 0 0; color: var(--home-navy); font-size: clamp(30px, 4vw, 46px); letter-spacing: -.05em; line-height: 1.1; }
+.homepage-teams-summary { display: flex; justify-content: space-between; align-items: center; gap: 24px 44px; margin-bottom: 20px; }
+.homepage-teams-summary h2 { margin: 0; color: var(--home-navy); font-size: clamp(26px, 3vw, 36px); letter-spacing: -.045em; line-height: 1.18; }
+.homepage-teams-summary .homepage-primary-button { flex-shrink: 0; }
+.homepage-teams-summary .homepage-kicker { margin-bottom: 10px; }
+.homepage-teams .homepage-teams-inner { padding: 20px; }
+.homepage-teams .homepage-teams-offer { margin-top: 0; padding: 20px; }
+@media (max-width: 820px) { .homepage-teams-summary { display: grid; gap: 16px; justify-items: start; } }
+@media (max-width: 560px) { .homepage-teams .homepage-teams-inner, .homepage-teams .homepage-teams-offer { padding: 12px; } }
 .homepage-teams-lead { margin: 16px 0 0; color: var(--home-muted); font-size: 17px; line-height: 1.6; }
 .homepage-teams-benefits { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 16px; }
 .homepage-teams-benefits li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -55,7 +62,7 @@
   .homepage-teams-plans { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .homepage-teams { padding-block: 60px; }
+  .homepage-teams { padding-block: 32px; }
   .homepage-teams-dashboard { padding: 14px; }
   .homepage-teams-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .homepage-teams-table thead th:nth-child(2), .homepage-teams-table td:nth-child(2) { display: none; }

@@ -1,0 +1,104 @@
+.homepage-showcase {
+  --demo-line: #d5e2f1;
+  --demo-blue: var(--echelon-blue, #1757b8);
+  --demo-ink: #0d223d;
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #cbddec;
+  box-shadow: 0 24px 54px -18px rgb(27 73 129 / 22%), 0 3px 6px rgb(34 73 114 / 4%);
+  background: #fff;
+  color: var(--demo-ink);
+  font: 16px/1.45 "Source Sans 3", system-ui, sans-serif;
+  container-type: inline-size;
+}
+.homepage-showcase [hidden] { display: none; }
+.homepage-showcase :is(a, button):focus-visible { outline: 3px solid var(--demo-blue); outline-offset: -3px; }
+.showcase-tabs { display: grid; grid-template-columns: 1.12fr 1fr 1fr; padding: 0 10px; border-bottom: 1px solid var(--demo-line); }
+.showcase-tabs button {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 55px;
+  color: #445a73; font-size: 15px; font-weight: 650; cursor: pointer;
+  border: 0; background: transparent; border-radius: 0;
+}
+.showcase-tabs button:hover { background: #f1f7ff; }
+.showcase-tabs [aria-selected="true"] { color: var(--demo-blue); box-shadow: inset 0 -3px var(--demo-blue); font-weight: 750; }
+.homepage-showcase .homepage-product-demo { box-shadow: none; border: none; border-radius: 0; }
+.homepage-showcase .homepage-product-demo__topbar { min-height: 48px; }
+.homepage-showcase .homepage-product-demo__brand img { min-height: 0; width: 24px; height: 24px; }
+.pump-preview__stage {
+  position: relative; isolation: isolate;
+  height: clamp(218px, 53cqw, 335px);
+  background: radial-gradient(ellipse at 50% 36%, #fff 0%, #f2f8fe 64%, #ebf3fc);
+  border-bottom: 1px solid var(--demo-line);
+}
+.pump-preview__stage::before {
+  position: absolute; inset: 0; content: ""; z-index: -1;
+  background-image: radial-gradient(#aec7df 0.8px, transparent 0.95px); background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse at center, transparent 20%, #0009);
+}
+.pump-preview__stage::after {
+  position: absolute; content: ""; z-index: -1; inset: 72% 18% 13%;
+  background: #25436f38; border-radius: 50%; transform: rotate(-11deg); filter: blur(12px);
+}
+.pump-preview__canvas, .pump-diagram { position: absolute; inset: 4% 0 6%; width: 100%; height: 90%; cursor: pointer; }
+.pump-diagram { padding: 28px; }
+.pump-diagram g[data-selected="true"] { fill: #21b9bb; stroke: #095762; }
+.homepage-showcase .pump-preview__stage h2 {
+  position: absolute; z-index: 1; top: 16px; left: 22px; margin: 0;
+  color: var(--demo-ink); font: 750 16px/1.2 Manrope, system-ui, sans-serif;
+  letter-spacing: -.03em; pointer-events: none;
+}
+.pump-preview__stage p {
+  position: absolute; bottom: 10px; inset-inline: 8px; color: #455c76;
+  font-size: 13px; text-align: center; pointer-events: none; margin: 0;
+}
+.homepage-showcase :is(.pump-preview__motion, .pump-preview__step button) {
+  display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0;
+  background: #fff; border: 1px solid #bfd1e7; color: #164679; border-radius: 50%; cursor: pointer;
+}
+.homepage-showcase .pump-preview__motion { position: absolute; z-index: 1; top: 10px; right: 14px; }
+.homepage-showcase :is(.pump-preview__motion,.pump-preview__step button):hover { color: var(--demo-blue); border-color: var(--demo-blue); background: #f0f6ff; }
+.pump-preview__inspector { padding: 18px 24px 12px; }
+.pump-preview__row { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.pump-preview__row strong { font: 800 21px/1.25 Manrope, sans-serif; letter-spacing: -.035em; }
+.pump-preview__counter { white-space: nowrap; margin-left: 12px; font: 500 12px "IBM Plex Mono", monospace; color: #526981; }
+.pump-preview__row p { font-size: 16px; line-height: 1.4; min-height: 2.8em; margin: 5px 0 0; color: #334761; }
+.pump-preview__step { display: flex; gap: 6px; }
+.homepage-showcase .showcase-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 42px; color: var(--demo-blue);
+  background: transparent; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.homepage-showcase .showcase-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tutor-example { padding: 24px 26px 14px; }
+.homepage-showcase .tutor-example h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0; color: var(--demo-ink); font-weight: 750; font-size: 18px; }
+.tutor-example h2 svg { color: var(--demo-blue); }
+.tutor-example h2 span { margin-left: auto; font: 600 13px "Source Sans 3", sans-serif; color: #506781; }
+.tutor-example p { padding: 13px 18px; line-height: 1.5; }
+.tutor-example .tutor-example__question { margin: 22px 0 14px auto; width: fit-content; max-width: 90%; border-radius: 16px 16px 3px 16px; background: var(--demo-blue); color: #fff; }
+.tutor-example .tutor-example__answer { margin: 0 3% 16px 0; border-radius: 16px 16px 16px 3px; background: #eef5fc; color: var(--demo-ink); }
+.tutor-example__choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.tutor-example__choices button {
+  border: 1px solid #b6cce5; border-radius: 12px; color: var(--demo-blue);
+  background: white; padding: 8px 13px; min-height: 42px; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.tutor-example__choices button:hover { background: #f1f7ff; border-color: var(--demo-blue); }
+@container (max-width: 440px) {
+  .showcase-tabs { padding: 0 4px; }
+  .showcase-tabs button { gap: 5px; font-size: 14px; min-height: 48px; }
+  .showcase-tabs svg { width: 16px; }
+  .homepage-showcase .pump-preview__stage h2 { top: 13px; left: 14px; font-size: 14px; }
+  .pump-preview__stage p { bottom: 7px; font-size: 12px; }
+  .pump-preview__canvas { inset: 9% 0 10%; height: 81%; }
+  .pump-preview__inspector, .tutor-example { padding: 14px 16px 7px; }
+  .pump-preview__row { position: relative; display: block; }
+  .pump-preview__row strong { display: block; padding-right: 96px; font-size: 18px; }
+  .pump-preview__counter { display: block; margin: 4px 0 0; font-size: 11px; }
+  .pump-preview__step { position: absolute; top: 0; right: 0; }
+  .pump-preview__row p { font-size: 15px; }
+  .tutor-example p { font-size: 15px; padding: 12px; }
+}
+@container (max-width: 325px) {
+  .showcase-tabs svg { display: none; }
+  .showcase-tabs button { font-size: 13px; }
+}

@@ -185,3 +185,30 @@ for (const width of [320, 390, 1280]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("homepage pump honors reduced motion and preserves the selected part if WebGL is lost", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const demo = page.locator(".homepage-showcase");
+  const canvas = demo.locator("canvas");
+  const play = demo.getByRole("button", { name: "Play animation" });
+  await play.click();
+  await demo.getByRole("button", { name: "Pause animation" }).click();
+  await expect(play).toBeVisible();
+
+  // The motor sits behind the coupling on the right of the fixed cutaway.
+  const point = await canvas.evaluate(node => ({ x: node.clientWidth * 0.71, y: node.clientHeight * 0.37 }));
+  await canvas.click({ position: point });
+  const lab = demo.getByRole("link", { name: "Open in Equipment Lab" });
+  await expect(lab).toHaveAttribute("href", "/equipment-lab/centrifugal-pump?part=motor");
+  await canvas.evaluate(node => {
+    const context = (node as HTMLCanvasElement).getContext("webgl2");
+    const extension = context?.getExtension("WEBGL_lose_context");
+    if (!extension) throw new Error("Context loss extension unavailable in test browser");
+    extension.loseContext();
+  });
+  await expect(demo.locator('.pump-diagram [data-part="motor"]')).toHaveAttribute("data-selected", "true");
+  await lab.click();
+  await expect(page.getByRole("heading", { name: "Electric motor", exact: true })).toBeVisible();
+});

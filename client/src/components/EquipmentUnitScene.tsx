@@ -13,7 +13,6 @@ import {
   SAND,
   TRIM,
   PI,
-  TAU,
   ZERO,
   X,
   Z,
@@ -35,15 +34,11 @@ import {
   Tank,
   Water,
   Arrow,
-  Spinning,
   Skid,
 } from "./equipment/SceneParts";
 import { EQUIPMENT_TANK_PORTS } from "../lib/equipmentTankGeometry";
 import { createPRVBodyGeometry, PRV_BODY } from "../lib/equipmentValveGeometry";
-import {
-  createPumpVoluteGeometry,
-  PUMP_DISCHARGE,
-} from "../lib/equipmentPumpGeometry";
+import { Pump } from "./equipment/Pump";
 import {
   createGritFloorShape,
   createGritHopperGeometry,
@@ -60,122 +55,6 @@ import { Flotation } from "./equipment/Flotation";
 import { Thickener } from "./equipment/Thickener";
 import { Compressor } from "./equipment/Compressor";
 import { Backflow } from "./equipment/Backflow";
-function Pump(s: SceneProps) {
-  const cut = section(s),
-    volute = useMemo(createPumpVoluteGeometry, []),
-    p = PUMP_DISCHARGE;
-  const wheel = (
-    <>
-      <Cylinder r={0.69} h={0.08} rot={X} color={DARK} />
-      <Cylinder at={[-0.08, 0, 0]} r={0.105} h={0.14} rot={X} />
-      {seq(7).map(i => (
-        <group key={i} rotation={[(i * TAU) / 7, 0, 0]}>
-          <Tube
-            points={[
-              [-0.1, 0.22, 0],
-              [-0.1, 0.42, 0.09],
-              [-0.1, 0.59, 0.24],
-            ]}
-            r={0.063}
-          />
-        </group>
-      ))}
-    </>
-  );
-  return (
-    <>
-      <Skid x={0.35} l={6.4} w={2.15} />
-      <Part scene={s} id="suction" offset={[-1.1, 0, 0]}>
-        <Nozzle at={[-2.35, -0.1, 0]} r={0.29} h={2.6} sign={-1} />
-        <Flange at={[-1.1, -0.1, 0]} r={0.38} bore={0.24} />
-        <Arrow a={[-3.32, 0.29, 0]} b={[-1.45, 0.29, 0]} s={s} />
-      </Part>
-      <Part scene={s} id="casing" offset={[0.1, 0.55, -0.8]}>
-        <Fabrication geometry={volute} name="pump-ported-volute" />
-        <Shell at={[-1.035, -0.1, 0]} r={1.09} t={0.85} h={0.1} cut={cut} />
-        <Shell
-          at={[-0.385, -0.1, 0]}
-          r={1.1}
-          t={0.93}
-          h={0.09}
-          cut={cut}
-          color={STEEL}
-        />
-        <Box at={[-0.7, -1.22, 0]} size={[0.95, 0.32, 1.42]} color={STEEL} />
-      </Part>
-      <Part scene={s} id="impeller" offset={[-0.96, 0.25, 0.35]}>
-        <group position={[-0.78, -0.1, 0]}>
-          {s.animate && s.view !== "exploded" ? (
-            <Spinning>{wheel}</Spinning>
-          ) : (
-            wheel
-          )}
-        </group>
-        {!cut && (
-          <group position={[-0.7, 0, 1.01]} rotation={[0.2, 0, 0]}>
-            <Cylinder r={0.21} h={0.12} rot={Z} color={TRIM} />
-            <Cylinder
-              at={[0, 0, 0.075]}
-              r={0.09}
-              h={0.07}
-              n={6}
-              rot={Z}
-              color={LIGHT}
-            />
-          </group>
-        )}
-      </Part>
-      <Part scene={s} id="shaft" offset={[0.55, 0.75, 0.6]}>
-        <Cylinder
-          at={[0.51, -0.1, 0]}
-          r={0.096}
-          h={2.6}
-          rot={X}
-          color={LIGHT}
-        />
-        <Cylinder at={[0.49, -0.1, 0]} r={0.25} h={0.68} rot={X} />
-        <Box at={[0.49, -0.82, 0]} size={[0.56, 1.08, 0.54]} />
-        <Box at={[0.49, -1.33, 0]} size={[0.84, 0.13, 1.4]} />
-        {[1.28, 1.5].map(x => (
-          <Cylinder
-            key={x}
-            at={[x, -0.1, 0]}
-            r={0.215}
-            h={0.2}
-            rot={X}
-            color={TRIM}
-          />
-        ))}
-      </Part>
-      <Part scene={s} id="motor" offset={[1.15, 0, 0]}>
-        <Cylinder at={[2.55, -0.1, 0]} r={0.55} h={1.67} rot={X} />
-        {seq(12).map(i => (
-          <group
-            key={i}
-            position={[2.52, -0.1, 0]}
-            rotation={[(i * PI) / 6, 0, 0]}
-          >
-            <Box at={[0, 0.55, 0]} size={[1.28, 0.12, 0.056]} color={LIGHT} />
-          </group>
-        ))}
-        <Cylinder at={[3.42, -0.1, 0]} r={0.58} h={0.25} rot={X} color={TRIM} />
-        <Box at={[2.48, 0.53, 0]} size={[0.56, 0.31, 0.48]} color={DARK} />
-        {[2.04, 3.04].map(x => (
-          <Box key={x} at={[x, -0.97, 0]} size={[0.32, 0.78, 1.38]} />
-        ))}
-      </Part>
-      <Part scene={s} id="discharge" offset={[0.7, 0.75, 0]}>
-        <group
-          position={[p.x, (p.bottom + p.top) / 2, p.z]}
-          rotation={[0, 0, PI / 2]}
-        >
-          <Nozzle at={ZERO} r={p.radius} h={p.top - p.bottom} sign={1} />
-        </group>
-        <Arrow a={[-0.25, 1.06, p.z]} b={[-0.25, 1.65, p.z]} s={s} />
-      </Part>
-    </>
-  );
-}
 function GravityFilter(s: SceneProps) {
   const spec = EQUIPMENT_TANK_PORTS.filter;
   return (
