@@ -1,0 +1,26 @@
+{
+  "id": "ia-water-treatment",
+  "bankKey": "ia-water-treatment",
+  "itemPrefix": "IA-WATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "IA",
+  "stream": "water-treatment",
+  "label": "Iowa Water Treatment Operator (Grades I-IV)",
+  "purpose": "Practice questions for Iowa water treatment operator certification (Grades I to IV), organized by Iowa Chapter 81 plus general water treatment practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Iowa water treatment operators certified by Iowa DNR. Iowa links WPI and ABC study material but no official source confirms which standardized exam class matches each Iowa grade, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by Iowa DNR.",
+  "reviewIntro": "250 original practice questions (192 conceptual, 58 calculations) for Iowa water treatment operators, in US customary units. Iowa rule items use only statements from official Iowa DNR pages and IAC Chapter 81 recorded in the repo research (retrieved 2026-10-04). Operations items come from general drinking water treatment practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "IA81": [
+      "Iowa DNR operator certification pages and Iowa Administrative Code 567 Chapter 81, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.iowadnr.gov/environmental-protection/water-quality/certification-licensing-programs/drinking-water-wastewater-operator-certification"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 58,
+  "blueprintBasis": "Iowa certification framework (Iowa DNR pages, IAC 567 Chapter 81) + general drinking water treatment practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "co-water-distribution",
+  "state": "CO",
+  "stream": "water-distribution",
+  "label": "Colorado Water Distribution Operator (Classes 1-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Colorado water distribution operator certification (Classes 1 to 4), organized by the Colorado certification framework plus general distribution practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "de6997ef63ff4ac6ce8720fac2684610aa8fea949f33acc723a6f9ac504b1a31",
+  "modules": {
+    "Colorado operator certification rules": 17,
+    "Distribution system components and storage": 63,
+    "Valves and hydrants": 51,
+    "Main installation, repair and disinfection": 68,
+    "Pumping, pressure and hydraulics": 64,
+    "Cross-connection control": 32,
+    "Water quality in the distribution system": 49,
+    "Meters and services": 50,
+    "Monitoring and regulations": 37,
+    "Safety": 37,
+    "Distribution operations": 32
+  },
+  "difficulty": {
+    "easy": 165,
+    "medium": 260,
+    "hard": 75
+  },
+  "topics": {
+    "Colorado certification framework": 17,
+    "Distribution system components and storage": 38,
+    "Valves and hydrants": 34,
+    "Main installation, repair and disinfection": 39,
+    "Pumping, pressure and hydraulics": 32,
+    "Cross-connection control": 29,
+    "Water quality in the distribution system": 34,
+    "Meters and services": 29,
+    "Monitoring and regulations": 33,
+    "Safety": 33,
+    "Additional distribution topics": 10,
+    "Distribution operations": 22,
+    "Storage calculations": 25,
+    "Hydrant and valve calculations": 17,
+    "Main disinfection and pipe calculations": 29,
+    "Pumping and pressure calculations": 32,
+    "Cross-connection calculations": 3,
+    "Water quality calculations": 15,
+    "Meter and service calculations": 21,
+    "Monitoring calculations": 4,
+    "Safety calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.29714285714285715,
+      "shortestRate": 0.14857142857142858,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

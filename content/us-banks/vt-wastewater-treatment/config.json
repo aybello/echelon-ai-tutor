@@ -1,0 +1,26 @@
+{
+  "id": "vt-wastewater-treatment",
+  "bankKey": "vt-wastewater-treatment",
+  "itemPrefix": "VT-WASTEWATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "VT",
+  "stream": "wastewater-treatment",
+  "label": "Vermont Wastewater Treatment Operator (Domestic I-V)",
+  "purpose": "Practice questions for Vermont pollution abatement facility operator licensing (Domestic I to V), organized by the OPR rules plus general wastewater practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Vermont wastewater operators licensed by OPR. The rules pair license grades with Grade 1 to 5 exams, but no reviewed source shows a WPI class match for any grade, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by OPR or DEC.",
+  "reviewIntro": "250 original practice questions (189 conceptual, 61 calculations) for Vermont pollution abatement facility operators, in US customary units. Vermont rule items use only statements from official OPR pages and rules recorded in the repo research (retrieved 2026-10-04). Operations items come from general wastewater treatment practice and the federal Clean Water Act. A local content package, not a production import.",
+  "sources": {
+    "VTOPR": [
+      "Vermont OPR Pollution Abatement Facility Operators pages and administrative rules, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://sos.vermont.gov/pollution-abatement-facility-operators/"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 61,
+  "blueprintBasis": "Vermont licensing framework (OPR pages and rules) + general wastewater treatment practice and the federal Clean Water Act; no published per-topic weights."
+}

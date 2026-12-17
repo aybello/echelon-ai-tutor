@@ -1,0 +1,90 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mo-wastewater-collection",
+  "state": "MO",
+  "stream": "wastewater-collection",
+  "label": "Missouri Wastewater Collection Operator (MWEA A-D)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the voluntary MWEA collection systems certification (levels A to D), organized by the MWEA program and outline plus general collection practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "59704106e28468fbe8f171f8b322138ebcbf07d8f060b437e345a9192d71f596",
+  "modules": {
+    "Missouri collection certification": 8,
+    "Collection system basics": 143,
+    "Pipe materials and construction": 34,
+    "Inspection and maintenance": 43,
+    "Inflow and infiltration": 48,
+    "Lift stations": 91,
+    "Odor and corrosion control": 34,
+    "Safety": 31,
+    "Regulations and programs": 34,
+    "Rehabilitation": 18,
+    "Collection operations": 16
+  },
+  "difficulty": {
+    "easy": 226,
+    "medium": 239,
+    "hard": 35
+  },
+  "topics": {
+    "MWEA voluntary program": 8,
+    "System types and components": 34,
+    "Hydraulics and design": 22,
+    "Materials and installation": 25,
+    "Cleaning": 19,
+    "Inspection and assessment": 18,
+    "Sources and control": 20,
+    "Operation and maintenance": 29,
+    "Hydrogen sulfide": 14,
+    "Collection system safety": 24,
+    "SSOs and CMOM": 17,
+    "Repair and renewal": 18,
+    "Wastewater characteristics": 9,
+    "Roots and easements": 6,
+    "Customer service and emergencies": 7,
+    "Pumps and motors": 16,
+    "Records and mapping": 7,
+    "Capacity": 8,
+    "Testing and inspection": 9,
+    "Ventilation and odor": 7,
+    "Hazards in the field": 7,
+    "Program management": 10,
+    "Additional collection topics": 9,
+    "Collection operations": 7,
+    "Slope and grade": 22,
+    "Velocity and flow": 27,
+    "Pipe and structure volumes": 14,
+    "Wet well and pumping": 26,
+    "Pumps and power": 20,
+    "Flow estimates": 20,
+    "Chemical dosing": 13,
+    "Detention time": 8
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2857142857142857,
+      "shortestRate": 0.12285714285714286,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

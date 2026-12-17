@@ -1,0 +1,82 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "vt-water-treatment",
+  "state": "VT",
+  "stream": "water-treatment",
+  "label": "Vermont Water Treatment Operator (Classes 2-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Vermont water treatment operator certification (Classes 2, 3 and 4A/B/C), organized by the Vermont framework plus general water treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "ea2fd21f939d1a0499644214196fa40aa06f0fbfded6c7649a8f62fa5e45e752",
+  "modules": {
+    "Vermont operator certification rules": 10,
+    "Source water and water quality": 38,
+    "Coagulation, flocculation and sedimentation": 60,
+    "Filtration": 53,
+    "Disinfection and CT": 65,
+    "Corrosion control, iron, manganese and softening": 43,
+    "Pumping and hydraulics": 57,
+    "Chemical feed and process control": 62,
+    "Monitoring, regulations and reporting": 35,
+    "Laboratory": 28,
+    "Safety": 29,
+    "Treatment plant operations": 20
+  },
+  "difficulty": {
+    "easy": 135,
+    "medium": 266,
+    "hard": 99
+  },
+  "topics": {
+    "Vermont certification framework": 10,
+    "Source water and water quality": 34,
+    "Coagulation, flocculation and sedimentation": 36,
+    "Filtration": 32,
+    "Disinfection and CT": 41,
+    "Corrosion control, iron, manganese and softening": 33,
+    "Pumping and hydraulics": 30,
+    "Chemical feed and process control": 28,
+    "Monitoring, regulations and reporting": 33,
+    "Laboratory": 26,
+    "Safety": 27,
+    "Additional operations topics": 9,
+    "Treatment plant operations": 11,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 24,
+    "Filtration calculations": 21,
+    "Disinfection calculations": 24,
+    "Corrosion and softening calculations": 10,
+    "Pumping and hydraulics calculations": 27,
+    "Chemical feed calculations": 34,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.26285714285714284,
+      "shortestRate": 0.07428571428571429,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
