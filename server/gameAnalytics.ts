@@ -115,3 +115,84 @@ export async function readGameActivity(days: 7 | 30): Promise<GameActivitySummar
     popularModes: modes.map(row => ({ key: String(row.k), rounds: Number(row.n) })),
     firstTrackedAt: first?.firstTrackedAt ? new Date(first.firstTrackedAt as string | Date).toISOString() : null };
 }
+
+export type GamePlayerRow = {
+  /** Opaque, stable within this report; never the stored hash. */
+  key: string;
+  kind: "identified" | "anonymous";
+  /** Matched account or verified email; null when not signed in or not matched. */
+  name: string | null;
+  email: string | null;
+  selection: { userId: number } | { email: string } | null;
+  daysPlayed: number;
+  questionsAnswered: number;
+  roundsStarted: number;
+  lastPlayedAt: string;
+  courses: string[];
+  returning: boolean;
+};
+
+type RawPlayer = { player: string; kind: string; days: number; answers: number; rounds: number; last: Date | string; courses: string | null };
+type Candidate = { hash: string; name: string | null; email: string | null; selection: { userId: number } | { email: string } };
+
+/** Pure: shape per-player rows and attach the matched identity. Returning players first, then most recent. */
+export function shapeGamePlayers(raw: RawPlayer[], candidates: Map<string, Candidate>): GamePlayerRow[] {
+  return raw.map((row, index) => {
+    const match = row.kind === "identified" ? candidates.get(row.player) : undefined;
+    const days = Number(row.days ?? 0);
+    return {
+      key: `p${index}`,
+      kind: row.kind === "identified" ? "identified" as const : "anonymous" as const,
+      name: match?.name ?? null, email: match?.email ?? null, selection: match?.selection ?? null,
+      daysPlayed: days, questionsAnswered: Number(row.answers ?? 0), roundsStarted: Number(row.rounds ?? 0),
+      lastPlayedAt: new Date(row.last).toISOString(),
+      courses: [...new Set((row.courses ?? "").split(",").map(value => value.trim()).filter(Boolean))].sort(),
+      returning: days >= 2,
+    };
+  }).sort((a, b) => Number(b.returning) - Number(a.returning) || b.lastPlayedAt.localeCompare(a.lastPlayedAt));
+}
+
+/**
+ * Per-player game activity for the admin. Identified players are matched back
+ * to their account or verified email by recomputing the same keyed hash for
+ * known learners (the hash itself is never shown); signed-out browsers stay
+ * anonymous.
+ */
+export async function readGamePlayers(days: 7 | 30): Promise<{ players: GamePlayerRow[]; unmatchedIdentified: number }> {
+  const db = await getDb();
+  if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Game analytics unavailable." });
+  const since = new Date(Date.now() - days * 86400000);
+  const raw = rowsOf(await db.execute(sql`SELECT anonymousHash AS player,
+      MAX(JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.playerKind'))) AS kind,
+      COUNT(DISTINCT JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.utcDay'))) AS days,
+      COUNT(DISTINCT JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.eventId'))) AS answers,
+      COUNT(DISTINCT JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.roundId'))) AS rounds,
+      MAX(occurredAt) AS last,
+      GROUP_CONCAT(DISTINCT productKey) AS courses
+    FROM product_analytics_events WHERE eventName = 'game_answered' AND occurredAt >= ${since} AND occurredAt <= NOW()
+    GROUP BY anonymousHash ORDER BY last DESC LIMIT 1000`)) as unknown as RawPlayer[];
+  const wanted = new Set(raw.filter(row => row.kind === "identified").map(row => row.player));
+  const candidates = new Map<string, Candidate>();
+  if (wanted.size) {
+    const accounts = rowsOf(await db.execute(sql`SELECT id, name, email FROM users`));
+    for (const account of accounts) {
+      const id = Number(account.id);
+      const found = gamePlayerHashForSelection({ userId: id });
+      if (wanted.has(found)) candidates.set(found, { hash: found, name: (account.name as string | null)?.trim() || null, email: (account.email as string | null) ?? null, selection: { userId: id } });
+    }
+    if ([...wanted].some(player => !candidates.has(player))) {
+      // Email-only learners (no account): verified emails seen in learning records.
+      const emails = rowsOf(await db.execute(sql`SELECT DISTINCT LOWER(studentEmail) AS email FROM question_attempts WHERE studentEmail IS NOT NULL AND userId IS NULL
+        UNION SELECT DISTINCT LOWER(studentEmail) FROM learning_activity_sessions WHERE userId IS NULL
+        UNION SELECT DISTINCT LOWER(email) FROM purchases WHERE email IS NOT NULL`));
+      for (const row of emails) {
+        const email = String(row.email ?? "").trim();
+        if (!email) continue;
+        const found = gamePlayerHashForSelection({ email });
+        if (wanted.has(found) && !candidates.has(found)) candidates.set(found, { hash: found, name: null, email, selection: { email } });
+      }
+    }
+  }
+  const players = shapeGamePlayers(raw, candidates);
+  return { players, unmatchedIdentified: players.filter(row => row.kind === "identified" && !row.selection).length };
+}

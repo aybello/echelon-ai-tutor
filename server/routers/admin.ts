@@ -1,7 +1,7 @@
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { listRecentLearners, readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
 import { adminAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
-import { readGameActivity } from "../gameAnalytics";
+import { readGameActivity, readGamePlayers } from "../gameAnalytics";
 import { validateApprovalSteps } from "../questionApproval";
 import { TRPCError } from "@trpc/server";
 import { purchaseEmailOutbox } from "../../drizzle/schema";
@@ -76,6 +76,8 @@ export const adminRouter = router({
   learnerCohortComparison: adminProcedure.input(z.object({ learner: learnerSelection, days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readLearnerCohortComparison(input.learner, input.days)),
   learnerAssessments: adminProcedure.input(z.object({ learner: learnerSelection, days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readAssessmentSessions(adminAssessmentScope(input.learner), input.days)),
   learnerAssessmentDetails: adminProcedure.input(learnerAssessmentDetailInput.extend({ learner: learnerSelection }).strict()).query(({ input }) => readAssessmentDetails(adminAssessmentScope(input.learner), input)),
+  /** Who played course games in the window; signed-in players matched to their account or verified email. */
+  gamePlayers: adminProcedure.input(z.object({ days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readGamePlayers(input.days)),
   gameActivity: adminProcedure.input(z.object({ days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readGameActivity(input.days)),
   getCeuKpis: adminProcedure.query(async () => {
     const db = await getDb();
@@ -240,14 +242,19 @@ export const adminRouter = router({
     .query(({ input }) => readExamResultsReport(input.days, OWNER_EMAIL)),
 
   /** Owner-facing product, conversion, team-usage, and outcome signals. */
-  getProductKpis: adminProcedure.query(async () => {
+  getProductKpis: adminProcedure
+    .input(z.object({ days: z.union([z.literal(7), z.literal(30), z.literal(90)]) }).strict().optional())
+    .query(async ({ input }) => {
+    const periodDays = input?.days ?? 30;
     const db = await getDb();
     if (!db) throw new Error("Database unavailable");
 
     const now = new Date();
-    const since30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    // The reporting period (30 days unless the overview asks for 7 or 90).
+    const since30 = new Date(now.getTime() - periodDays * 24 * 60 * 60 * 1000);
     const since7 = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    const since60 = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
+    // Retention needs 30 extra days of history before the period starts.
+    const since60 = new Date(now.getTime() - (periodDays + 30) * 24 * 60 * 60 * 1000);
 
     const [events, retentionEvents, exactTrainingEventCounts, outcomes, recentPurchases, [seatCapacity], [assignedSeats], [coursePassSeats]] = await Promise.all([
       getAllProductKpiJourneyEvents(db, since30),
@@ -379,7 +386,7 @@ export const adminRouter = router({
     };
 
     return {
-      periodDays: 30,
+      periodDays,
       generatedAt: now,
       funnel: {
         marketingPageViews: eventCount("marketing_page_viewed"),
