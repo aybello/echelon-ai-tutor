@@ -67,7 +67,7 @@ export default function EquipmentLesson({
           Explore with your tutor
         </p>
         <h2 className="mt-2 text-xl font-semibold" style={{ color: "white" }}>
-          {part.label}
+          Study {part.label}
         </h2>
         <p className="mt-3 text-sm leading-6 text-slate-200">
           {part.examConnection}
