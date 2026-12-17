@@ -22,6 +22,20 @@ describe("regional site policy", () => {
     expect(checkoutOrigin("localhost", "localhost:3000", undefined, "http://localhost:3000")).toBe("http://localhost:3000");
     expect(checkoutOrigin("evil.test", "evil.test", undefined, "https://evil.test")).toBeNull();
   });
+  it("accepts a public browser origin when production forwards requests under an internal host", () => {
+    const internal = "app-123.internal.example";
+    expect(checkoutOrigin(internal, internal, "https://echeloninstitute.ca", undefined, "https://echeloninstitute.ca")).toBe("https://echeloninstitute.ca");
+    expect(checkoutOrigin(internal, internal, "https://echelonpass.com", undefined, "https://echeloninstitute.ca/")).toBe("https://echelonpass.com");
+    expect(checkoutOrigin(internal, internal, "https://www.echeloninstitute.ca", undefined, "https://echeloninstitute.ca")).toBe("https://www.echeloninstitute.ca");
+    // A foreign, missing, null or repeated Origin is still refused.
+    for (const origin of ["https://evil.test", "null", "http://echeloninstitute.ca", undefined, ["https://echeloninstitute.ca"]] as const) {
+      expect(checkoutOrigin(internal, internal, origin, undefined, "https://echeloninstitute.ca")).toBeNull();
+    }
+    // A deployment not configured as a public site (for example a preview) gets no authority.
+    expect(checkoutOrigin("preview.manus.computer", "preview.manus.computer", "https://echelonpass.com", undefined, "https://preview.manus.computer")).toBeNull();
+    // A request on a public host keeps the strict host and origin match.
+    expect(checkoutOrigin("echelonpass.com", "echelonpass.com", "https://echeloninstitute.ca", undefined, "https://echeloninstitute.ca")).toBeNull();
+  });
   it("selects presentation separately from canonical ownership", () => {
     expect(marketingRegion("echelonpass.com", "/formulas")).toBe("US");
     expect(marketingRegion("preview.test", "/")).toBe("CA");
