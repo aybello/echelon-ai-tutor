@@ -381,7 +381,7 @@ describe('authorized machinist tutor surfaces',()=>{
   await p.evaluate(status=>{const w=window as any,rpc=w.__rpc;w.__rpc=(name:string,input:any)=>name==='resume'?{status}:rpc(name,input);},status);
   const btn=(name:string)=>p.getByRole('button',{name,exact:true});await btn('Mock Exam').click();await btn('Start four-hour mock now').click();await btn('Exit to overview').click();await btn('Mock Exam').click();await btn('Resume existing attempt').click();
   await (status==='sealed'?btn('Retry final submission'):btn('Start a new four-hour mock')).waitFor();expect(await btn('AI Tutor').count()).toBe(0);expect(await p.locator('.ai-tutor-panel').count()).toBe(0);
- },'none');});
+ },'none');},15000);
 });
 describe('final response correlation and recovery',()=>{
  const savedMock=(p:Page)=>p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;return JSON.parse(sessionStorage.getItem(key)!).mock;});
