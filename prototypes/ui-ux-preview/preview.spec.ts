@@ -538,7 +538,7 @@ test("formula and account screens retain their original functions and approved r
   await expect(page.locator(".account-page")).toHaveCSS("color", "rgb(0, 0, 0)");
 });
 
-test("admin keeps all eighteen destinations in five native navigation sections", async ({page}) => {
+test("admin keeps all fifteen sidebar destinations in five native navigation sections", async ({page}) => {
   await page.setViewportSize({width:1280,height:844});
   await page.goto("/#/admin");
   const navigation = page.getByRole("navigation", {name:"Admin sections"});
