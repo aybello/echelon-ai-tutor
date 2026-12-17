@@ -208,10 +208,12 @@ describe("HomepageCourseDiscovery actual render", () => {
       expect(await page.getByLabel("3. Level").count()).toBe(0);
       expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
       expect(await page.getByRole("link", { name: "View access plans" }).count()).toBe(0);
-      // A state with no course at all hides the system menu too.
+      // Since the December 17 release every state has at least one course, so
+      // Colorado (formerly the no-course example) now offers its system menu.
       await page.getByLabel("1. State").selectOption("CO");
-      expect(await page.getByLabel("2. System").count()).toBe(0);
-      expect(await page.locator("[data-finder-none]").innerText()).toContain("We do not have a course for Colorado yet.");
+      expect(await page.getByLabel("2. System").count()).toBe(1);
+      await page.getByLabel("2. System").selectOption("water-treatment");
+      expect(await page.locator("[data-finder-none]").count()).toBe(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     } finally { await page.close(); }
   });

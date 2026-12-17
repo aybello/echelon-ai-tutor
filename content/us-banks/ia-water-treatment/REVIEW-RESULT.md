@@ -29,4 +29,4 @@
 - **No human subject-matter review yet.** The author and reviewer are both AI models. A human expert review is recommended before sale.
 - This is independent practice, not a matched exam course. Iowa links WPI and ABC study material but no official source confirms which standardized exam class matches each Iowa grade, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by Iowa DNR.
 - No per-topic exam weights are published, so module sizes are chosen for coverage. No passing score is stated in items.
-- Not imported, activated, priced or published. Not wired into the app: adding it to the state practice list would put it in the owner-authorized sales cohort, which needs the owner's go-ahead and a content import first.
+- Owner-authorized for sale on 2026-12-17: registered as an active course, listed on its state page, priced in USD and added to the commercial release list. It is not imported into the production question database yet, and checkout only sells a bank once its live questions are present.

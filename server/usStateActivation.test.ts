@@ -29,6 +29,9 @@ const NEW_BANK_COUNTS = {
   "ut-water-distribution-d1": 250,
 } as const;
 const approvedKeys = [...release.bankKeys, ...Object.keys(NEW_BANK_COUNTS)];
+// Owner-authorized December 17 release: practice banks for the five previously uncovered states.
+const FIVE_STATE_KEYS = ["co", "ia", "ms", "mo", "vt"].flatMap(state =>
+  ["water-treatment", "water-distribution", "wastewater-treatment", "wastewater-collection"].map(stream => `${state}-${stream}`));
 
 describe("owner-authorized US state practice activation", () => {
   it("preserves the original 78 additions and activates exactly the final 15 approved banks", () => {
@@ -37,34 +40,39 @@ describe("owner-authorized US state practice activation", () => {
     expect(Object.keys(NEW_BANK_COUNTS)).toHaveLength(15);
     expect(new Set(approvedKeys).size).toBe(93);
     expect(US_STATE_PRACTICE_BANKS.map(bank => bank.courseKey).sort()).toEqual([
-      ...approvedKeys, "fl-water-distribution-l3", "pa-class-e-water-distribution", "pa-wastewater-collection-e4",
+      ...approvedKeys, ...FIVE_STATE_KEYS, "fl-water-distribution-l3", "pa-class-e-water-distribution", "pa-wastewater-collection-e4",
     ].sort());
     for (const [key, count] of Object.entries(NEW_BANK_COUNTS)) {
       expect(US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key)).toMatchObject({ count });
     }
-    expect(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(96);
+    expect(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(116);
     expect(US_STATE_PRACTICE_BANKS.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(0);
     const courses = getAllCourses();
     const quebec = courses.filter(course => course.examFamily === "qc-state");
     const activeKeys = getAllActiveCourseKeys();
-    expect(courses.filter(course => course.examFamily !== "qc-state")).toHaveLength(135);
+    expect(courses.filter(course => course.examFamily !== "qc-state")).toHaveLength(155);
     expect(quebec.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
-    expect(new Set(courses.map(course => course.courseKey)).size).toBe(137);
+    expect(new Set(courses.map(course => course.courseKey)).size).toBe(157);
     for (const course of quebec) {
       expect(course.isActive).toBe(true);
       expect(activeKeys).toContain(course.courseKey);
     }
-    expect(activeKeys).toHaveLength(137);
+    expect(activeKeys).toHaveLength(157);
     const previousCohort = activeKeys.filter(key => !key.startsWith("qc-"));
-    expect(previousCohort).toHaveLength(135);
-    expect(previousCohort.filter(key => key !== "electrician-309a")).toHaveLength(134);
+    expect(previousCohort).toHaveLength(155);
+    expect(previousCohort.filter(key => key !== "electrician-309a")).toHaveLength(154);
     for (const key of approvedKeys) {
       expect(getCourseByKey(key)).toMatchObject({ isActive: true, teamAssignable: false, aliases: [], productKey: key, questionBankKey: key });
     }
   });
   it("lists every activated bank without inventing state adoption for the four ABC banks", () => {
     const global = independentUSPracticeCourses().map(course => course.courseKey);
-    expect(global).toHaveLength(96);
+    expect(global).toHaveLength(116);
+    for (const key of FIVE_STATE_KEYS) {
+      const bank = US_STATE_PRACTICE_BANKS.find(item => item.courseKey === key)!;
+      expect(bank).toMatchObject({ count: 250 });
+      expect(independentUSPracticeCourses(getStateByCode(bank.stateCode)).map(course => course.courseKey)).toContain(key);
+    }
     for (const key of approvedKeys) expect(global).toContain(key);
     for (const key of approvedKeys) {
       const bank = US_STATE_PRACTICE_BANKS.find(item => item.courseKey === key)!;
