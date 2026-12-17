@@ -38,7 +38,7 @@ beforeAll(async () => {
           return null;
         };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
       })]});
-      function Route(){const[show,setShow]=React.useState(true);window.__hideRoute=()=>setShow(false);window.__showRoute=()=>setShow(true);return show?(f.teams?<Teams/>:<FlexOrderBuilder/>):<p>Other route</p>;}const root=createRoot(document.getElementById('root'));window.__unmount=()=>root.unmount();root.render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial='en'><Route/></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+      function Route(){const[show,setShow]=React.useState(true);window.__hideRoute=()=>setShow(false);window.__showRoute=()=>setShow(true);return show?(f.teams?<Teams/>:<FlexOrderBuilder/>):<p>Other route</p>;}const root=createRoot(document.getElementById('root'));window.__unmount=()=>root.unmount();root.render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial={f.language || 'en'}><Route/></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
     ` },
   });
   script = result.outputFiles[0].text;
@@ -56,7 +56,8 @@ async function journey(fixture: Record<string, unknown>, width: number, run: (p:
     await page.evaluate(f => { (window as any).__fixture = f; }, fixture);
     await page.addStyleTag({ content: readFileSync("client/src/styles/TeamsRedesign.css", "utf8") });
     await page.addScriptTag({ content: script });
-    await page.getByText(fixture.teams ? "Train your crew. Track every operator." : "Build a Teams Flex order", { exact: true }).waitFor();
+    if (fixture.language === "fr" && !fixture.teams) await page.getByLabel("Nom de l'organisation", { exact: true }).waitFor();
+    else await page.getByText(fixture.teams ? "Train your crew. Track every operator." : "Build a Teams Flex order", { exact: true }).waitFor();
     await run(page); expect(errors).toEqual([]);
   } catch (error) {
     console.error("Teams browser fixture diagnostics", errors, await page.locator("body").innerText(), await page.evaluate(() => (window as any).__calls));
@@ -77,6 +78,21 @@ const ack = (page: Page) => page.getByRole("checkbox", { name: /I understand the
 const writes = (page: Page) => page.evaluate(() => (window as any).__writes);
 
 describe("Teams buying: real React and tRPC, synthetic transport, no production writes", { timeout: 15000 }, () => {
+  it("keeps French Flex controls, quantities and checkout display aligned without an order", async () => {
+    for (const width of [390, 1440]) await journey({ language: "fr" }, width, async p => {
+      await p.getByLabel("Nom de l'organisation", { exact: true }).fill("Synthetic utility");
+      await p.getByLabel("Courriel de facturation", { exact: true }).fill("billing@echelon.test");
+      await p.getByRole("combobox", { name: "Cours, ligne 1", exact: true }).click();
+      await p.getByRole("option", { name: "OIT eau potable", exact: true }).click();
+      await p.getByLabel("Quantité, ligne 1", { exact: true }).fill("101");
+      expect(await p.getByLabel("Quantité, ligne 1", { exact: true }).inputValue()).toBe("100");
+      await p.getByText("Total avant taxes", { exact: true }).waitFor();
+      await p.getByRole("button", { name: /Passer au paiement sécurisé/ }).waitFor();
+      expect(await writes(p)).toEqual([]);
+      expect(await p.getByRole("link", { name: /individual|individuel/i }).count()).toBe(0);
+    });
+  });
+
   for (const width of [390, 1440]) {
     it(`keeps blank rows out of the preview and enforces row/quantity limits at ${width}px`, async () => {
       await journey({}, width, async p => {

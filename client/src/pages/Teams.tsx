@@ -281,11 +281,11 @@ export default function Teams() {
                   <div className="text-base font-bold text-slate-900">{t("Echelon Institute — Municipal Pricing Estimate", "Echelon Institute — Estimation de prix municipale")}</div>
                   <p className="mt-1 text-slate-600">{t(`Request reference: #${requestReceipt} · Status: Pending review`, `Référence de la demande : no ${requestReceipt} · Statut : en attente d'examen`)}</p>
                   <div className="mt-4 space-y-1">
-                    <p>{t("Organization", "Organisation")} : {quoteSnapshot.organization}</p>
-                    <p>{t("Region", "Région")} : {frLabel(TEAM_REGION_LABELS[quoteSnapshot.region])}</p>
-                    <p>{t("Requested product", "Produit demandé")} : {frLabel(getTeamStreamLabel(quoteSnapshot.region, quoteSnapshot.tier))}</p>
-                    <p>{t("Named annual operator licences", "Licences annuelles nominatives")} : {quoteSnapshot.seats}</p>
-                    <p className="pt-2 font-semibold">{t("Annual amount before applicable taxes", "Montant annuel avant taxes applicables")} : {money(confirmedBeforeTaxCents)}</p>
+                    <p>{t("Organization:", "Organisation :")} {quoteSnapshot.organization}</p>
+                    <p>{t("Region:", "Région :")} {frLabel(TEAM_REGION_LABELS[quoteSnapshot.region])}</p>
+                    <p>{t("Requested product:", "Produit demandé :")} {frLabel(getTeamStreamLabel(quoteSnapshot.region, quoteSnapshot.tier))}</p>
+                    <p>{t("Named annual operator licences:", "Licences annuelles nominatives :")} {quoteSnapshot.seats}</p>
+                    <p className="pt-2 font-semibold">{t("Annual amount before applicable taxes:", "Montant annuel avant taxes applicables :")} {money(confirmedBeforeTaxCents)}</p>
                   </div>
                   <p className="mt-4 border-t pt-3 text-xs text-slate-600">
                     {t("For budgeting only. This is NOT a signed or binding quotation, purchase order, invoice, proof of payment, or promise of entitlement. Taxes, procurement terms, and payment method require confirmation from Echelon Institute.", "Pour la planification budgétaire seulement. Ce document N'EST PAS une soumission signée ou ferme, un bon de commande, une facture, une preuve de paiement ni une promesse d'accès. Les taxes, les conditions d'achat et le mode de paiement doivent être confirmés par Echelon Institute.")}
