@@ -2,7 +2,7 @@ import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useParams } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
-import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, independentUSPracticeCourses, usCourseHref, usProgramLabel } from "@/lib/stateConfig";
+import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, independentUSPracticeCourses, usCourseHref, usProgramLabel, resolveUSProgram } from "@/lib/stateConfig";
 
 export default function USStatePage() {
   const params = useParams<{ slug: string }>();
@@ -18,7 +18,7 @@ export default function USStatePage() {
     <main className="us-main">
       <div className="us-notice"><h2>Confirm your exact exam</h2><p>Local grade names may not match WPI class numbers. Your authority sets eligibility, rules, exam dates, passing requirements and calculator policies. A WPI course is not a state-approved licence or a guarantee of complete exam coverage.</p></div>
       {US_STREAMS.map(stream => {
-        const program = state.programs.find(item => item.stream === stream.key)!;
+        const program = resolveUSProgram(state.programs.find(item => item.stream === stream.key)!);
         const coverage = getUSProgramCoverage(program);
         const courses = matchedUSCourses(state, stream.key).filter(course => course.courseKey !== "us-texas-class-d-water");
         const practiceCourses = independentUSPracticeCourses(state, stream.key)
