@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { CirclePlay, Eye, Layers3, RotateCcw, Waves } from "lucide-react";
-import { CLARIFIER_PARTS, CLARIFIER_STAGES, ClarifierView } from "@/lib/clarifierLab";
+import { CLARIFIER_PARTS, CLARIFIER_STAGES, CLARIFIER_STAGE_PARTS, ClarifierView } from "@/lib/clarifierLab";
 
 const VIEW_OPTIONS: { id: ClarifierView; label: string; icon: typeof Eye }[] = [
   { id: "isometric", label: "3D view", icon: Eye },
@@ -10,11 +10,15 @@ const VIEW_OPTIONS: { id: ClarifierView; label: string; icon: typeof Eye }[] = [
 ];
 
 interface ClarifierLabProps {
+  partId?: string;
+  onSelectPart?: (id: string) => void;
   onStudyLink?: () => void;
 }
 
-export default function ClarifierLab({ onStudyLink }: ClarifierLabProps) {
-  const [activePart, setActivePart] = useState("feedwell");
+export default function ClarifierLab({ onStudyLink, partId, onSelectPart }: ClarifierLabProps) {
+  const [localPart, setLocalPart] = useState("feedwell");
+  const activePart = partId ?? localPart;
+  const setActivePart = onSelectPart ?? setLocalPart;
   const [activeStage, setActiveStage] = useState("distribute");
   const [view, setView] = useState<ClarifierView>("isometric");
   const [waterVisible, setWaterVisible] = useState(true);
@@ -256,7 +260,7 @@ export default function ClarifierLab({ onStudyLink }: ClarifierLabProps) {
           {CLARIFIER_STAGES.map((stage) => {
             const selected = activeStage === stage.id;
             return (
-              <button key={stage.id} onClick={() => setActiveStage(stage.id)} aria-pressed={selected}
+              <button key={stage.id} onClick={() => { setActiveStage(stage.id); setActivePart(CLARIFIER_STAGE_PARTS[stage.id]); }} aria-pressed={selected}
                 className={`rounded-2xl border p-4 text-left transition-all ${selected ? "border-slate-900 bg-slate-900 text-white shadow-lg shadow-slate-900/15" : "border-slate-200 bg-slate-50 text-slate-700 hover:-translate-y-0.5 hover:border-slate-400"}`}>
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-black" style={{ background: selected ? "rgba(255,255,255,.18)" : `${stage.accent}20`, color: selected ? "#fff" : stage.accent }}>{stage.step}</span>
                 <p className="mt-4 text-sm font-black">{stage.title}</p>

@@ -27,6 +27,8 @@ import {
 } from "@/lib/clarifierLab";
 
 type ThreeClarifierProps = {
+  partId?: ClarifierPartId;
+  onSelectPart?: (id: ClarifierPartId) => void;
   onStudyLink?: () => void;
   onUnavailable?: () => void;
 };
@@ -219,6 +221,8 @@ function RendererHealth({
 
 export default function EquipmentClarifierThreeLab({
   onStudyLink,
+  partId,
+  onSelectPart,
   onUnavailable,
 }: ThreeClarifierProps) {
   const startupTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -235,7 +239,9 @@ export default function EquipmentClarifierThreeLab({
       startupTimer.current = setTimeout(() => onUnavailable?.(), 15_000);
     return () => clearTimeout(startupTimer.current);
   }, [onUnavailable]);
-  const [activePart, setActivePart] = useState<ClarifierPartId>("feedwell");
+  const [localPart, setLocalPart] = useState<ClarifierPartId>("feedwell");
+  const activePart = partId ?? localPart;
+  const setActivePart = onSelectPart ?? setLocalPart;
   const [activeStage, setActiveStage] = useState<ClarifierStageId | null>(null);
   const [view, setView] = useState<ClarifierView>("cutaway");
   const [waterVisible, setWaterVisible] = useState(true);
