@@ -143,8 +143,12 @@ export const teamFlexRouter = router({
     return readAssessmentDetails(await flexAssessmentScope(input.orgId, input.licenceId), input);
   }),
   checkoutIdentity: publicProcedure.query(({ ctx }) => ({ managerEmail: managerEmailForContext(ctx) || null })),
-  checkoutOrganizations: publicProcedure.query(async ({ ctx }) => {
-    if (!managerEmailForContext(ctx)) return [];
+  checkoutOrganizations: publicProcedure.input(z.object({ expectedManagerEmail: z.string().email().optional() }).optional()).query(async ({ ctx, input }) => {
+    const managerEmail = managerEmailForContext(ctx);
+    if (input?.expectedManagerEmail !== undefined && normalizeEmail(input.expectedManagerEmail) !== managerEmail) {
+      throw new TRPCError({ code: "UNAUTHORIZED", message: "Checkout identity changed. Review your order again." });
+    }
+    if (!managerEmail) return [];
     const owned = await listManagedOrganizations(ctx, { ownerOnly: true });
     return owned.map(({ id, name, status }) => ({ id, name, status }));
   }),
@@ -332,7 +336,7 @@ export const teamFlexRouter = router({
       }
       const namedManager = normalizeEmail(input.managerEmail);
       if (ctxEmail && namedManager && namedManager !== ctxEmail) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Signed-in checkout must use your verified email as manager. To buy for a different manager, sign out and use guest procurement checkout. Existing organization ownership cannot be transferred here." });
+        throw new TRPCError({ code: input.expectVerifiedManager ? "UNAUTHORIZED" : "BAD_REQUEST", message: "Signed-in checkout must use your verified email as manager. To buy for a different manager, sign out and use guest procurement checkout. Existing organization ownership cannot be transferred here." });
       }
       if (!ctxEmail && input.orgId) throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in as the organization manager to add licences to an existing team." });
       const purchaserUserId = ctx.user?.id ?? null;

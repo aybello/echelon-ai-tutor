@@ -176,12 +176,22 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     setIdentityScope({ email: signedInEmail, generation: identityScope ? identityScope.generation + 1 : 0 });
   }
   const ownerScope = signedInEmail && identityScope?.email === signedInEmail ? JSON.stringify(identityScope) : null;
-  const ownersKey = getQueryKey(trpc.teamFlex.checkoutOrganizations, undefined, "query");
+  const ownerInput = signedInEmail ? { expectedManagerEmail: signedInEmail } : undefined;
+  const ownersKey = getQueryKey(trpc.teamFlex.checkoutOrganizations, ownerInput, "query");
   const ownersRead = useScopedRead(ownerScope,
     () => queryClient.cancelQueries({ queryKey: ownersKey, exact: true }), () => organizations.refetch());
-  const organizations = trpc.teamFlex.checkoutOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && ownerScope !== null && ownersRead.ready });
+  const organizations = trpc.teamFlex.checkoutOrganizations.useQuery(ownerInput, { retry: false, enabled: identityReady && ownerScope !== null && ownersRead.ready });
+  const lastOwnerIdentityError = useRef<string | null>(null);
+  const refreshIdentity = identity.refetch;
+  useEffect(() => {
+    if (!identityReady || !ownerScope || organizations.error?.data?.code !== "UNAUTHORIZED") return;
+    const failure = JSON.stringify([ownerScope, organizations.errorUpdatedAt]);
+    if (lastOwnerIdentityError.current === failure) return;
+    lastOwnerIdentityError.current = failure;
+    void refreshIdentity();
+  }, [identityReady, ownerScope, organizations.error, organizations.errorUpdatedAt, refreshIdentity]);
   const [selection, setSelection] = useState<{ email: string; id?: number | null | "new" }>();
-  const managed = ownerScope !== null && ownersRead.ready ? organizations.data ?? [] : [];
+  const managed = identityReady && ownerScope !== null && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" ? organizations.data : [];
   const recipient = selection?.email === signedInEmail ? selection : undefined;
   const selectedOrg = managed.find(org => org.id === recipient?.id);
   const selectedOrgId = selectedOrg?.id;
@@ -245,7 +255,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   // Cache notifications are synchronous, even when React batches two changes into one render.
   const watched = {
     identityKey: hashKey(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query")),
-    ownersKey: hashKey(getQueryKey(trpc.teamFlex.checkoutOrganizations, undefined, "query")),
+    ownersKey: hashKey(ownersKey),
     availabilityKey: hashKey(getQueryKey(trpc.stripe.getCommercialAvailability, undefined, "query")),
     coverageKey: hashKey(getQueryKey(trpc.teamFlex.checkoutCoverage, { orgId: selectedOrgId }, "query")),
     identity: identity.data, owners: organizations.data, coverage: currentCoverage,
@@ -284,13 +294,23 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const renderedRevision = scope.current.revision;
 
   const canDispatchOrder = () => mounted.current && onlineManager.isOnline() && navigator.onLine !== false;
+  const submittedBuyer = useRef<typeof identityScope>(undefined);
+  const liveBuyer = useRef({ identityReady, identityScope });
+  liveBuyer.current = { identityReady, identityScope };
+  const isSubmittedBuyer = () => {
+    const buyer = submittedBuyer.current;
+    const live = liveBuyer.current;
+    if (!mounted.current || !buyer || !live.identityReady || live.identityScope?.generation !== buyer.generation || live.identityScope.email !== buyer.email) return false;
+    const cached = queryClient.getQueryState<typeof identity.data>(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query"));
+    return cached?.status === "success" && cached.fetchStatus === "idle" && !!cached.data && (cached.data.managerEmail?.trim().toLowerCase() ?? "") === buyer.email;
+  };
   const createOrder = trpc.teamFlex.createOrder.useMutation({
     networkMode: "always",
     retry: false,
     onMutate: () => {
       if (!canDispatchOrder()) throw new Error("Reconnect and review your order before checkout.");
     },
-    onSuccess: (data) => { if (mounted.current && data.url) window.location.href = data.url; },
+    onSuccess: (data) => { if (data.url && isSubmittedBuyer()) window.location.href = data.url; },
     onError: (error) => {
       scope.current.revision++;
       setAcknowledged(null);
@@ -349,7 +369,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       if (!matchesSnapshot(identityState, identity.data) || !matchesSnapshot(availabilityState, availability.data)
         || !items.every(item => releasedKeys.has(item.courseKey))
         || (signedInEmail && (
-          !matchesSnapshot(queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutOrganizations, undefined, "query")), organizations.data)
+          !matchesSnapshot(queryClient.getQueryState(ownersKey), organizations.data)
           || !matchesSnapshot(queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutCoverage, { orgId: selectedOrgId }, "query")), currentCoverage)
         ))) {
         setAcknowledged(null);
@@ -362,6 +382,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         return;
       }
       writing.current = true;
+      submittedBuyer.current = identityScope;
       await createOrder.mutateAsync({
         organizationName: organizationName.trim(),
         orgId: currentCoverage?.orgId,
@@ -487,7 +508,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         setChecking(false);
         onCheckoutBusyChange?.(false);
       }}>Cancel checkout check</Button>}
-      {createOrder.isSuccess && !createOrder.data.url && <p role="alert" className="mt-4 text-sm text-red-700">Checkout link unavailable for order #{createOrder.data.orderId}. Do not submit again. Contact support at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with this order reference.</p>}
+      {createOrder.isSuccess && (!isSubmittedBuyer() ? <p role="alert" className="mt-4 text-sm text-red-700">Do not submit again. Contact support for help with checkout.</p> : !createOrder.data.url && <p role="alert" className="mt-4 text-sm text-red-700">Checkout link unavailable for order #{createOrder.data.orderId}. Do not submit again. Contact support at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with this order reference.</p>)}
       </CardContent>
     </Card>
   );

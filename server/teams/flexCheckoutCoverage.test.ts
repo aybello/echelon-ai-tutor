@@ -55,6 +55,15 @@ describe("read-only Flex checkout coverage", () => {
 });
 
 describe("Flex reviewed new-recipient boundary", () => {
+  it("rejects changed verified buyer with an identity-refresh error before writes", async () => {
+    await expect(caller("next@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
+  });
+  it("rejects owner discovery for a different displayed manager before reading names", async () => {
+    m.list.mockResolvedValue([{ id: 8, name: "Next private team", status: "active" }]);
+    await expect((caller("next@echelon.test").checkoutOrganizations as any)({ expectedManagerEmail: "manager@echelon.test" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    expect(m.list).not.toHaveBeenCalled();
+  });
   it("rejects an expired verified session before treating reviewed checkout as guest procurement", async () => {
     m.db.mockResolvedValue(null);
     await expect(caller().createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], ...{ expectVerifiedManager: true } })).rejects.toMatchObject({ code: "UNAUTHORIZED" });

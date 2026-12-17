@@ -28,10 +28,10 @@ beforeAll(async () => {
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
-          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
+          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='teamFlex.createOrder'&&f.deferOrder)await new Promise(resolve=>{window.__releaseOrder=()=>resolve();});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:f.orderUrl||null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity'){if(f.deferIdentity)await new Promise(resolve=>{window.__releaseIdentity=()=>resolve();});return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};}
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
-          if(op.path==='teamFlex.checkoutOrganizations'){const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
+          if(op.path==='teamFlex.checkoutOrganizations'){if(op.input?.expectedManagerEmail&&op.input.expectedManagerEmail!==(f.signed?(f.email||'manager@echelon.test'):''))throw TRPCClientError.from({error:{message:'Checkout identity changed',code:-32001,data:{code:'UNAUTHORIZED'}}});const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
           if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
           if(op.path==='stripe.getCommercialAvailability')return{products:(f.products||['oit','class1-water']).map(key=>({key}))};
           return null;
@@ -345,7 +345,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await details(p); await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
       await p.evaluate(() => {
         const w=window as any; const filter={predicate:(q:any)=>q.queryKey[0].join(".") === "teamFlex.checkoutOrganizations"};
-        const original=w.__qc.getQueryCache().getAll().find((q:any)=>filter.predicate(q)).state.data;
+        const original=w.__qc.getQueryCache().getAll().find((q:any)=>filter.predicate(q) && q.state.status === "success").state.data;
         w.__qc.setQueriesData(filter, []); w.__qc.setQueriesData(filter, original);
       });
       await expect.poll(() => checkout(p).isDisabled()).toBe(true);
@@ -492,6 +492,24 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       expect(await d.getByRole("checkbox").isChecked()).toBe(false);expect(await d.getByLabel("Phone for a callback",{exact:true}).inputValue()).toBe("");
       await d.getByLabel("Organization",{exact:true}).fill("Next utility");await d.getByLabel("Contact name").fill("Next manager");await d.getByLabel("Work email").fill("next@echelon.test");await d.getByRole("button",{name:"Submit request",exact:true}).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
       expect((await writes(p))[0].input).toMatchObject({callbackRequested:false,phone:"",preferredCallbackTime:""});
+    });
+  });
+
+  it("withholds owner-first account data until identity is rediscovered", async () => {
+    await journey({signed:true},390,async p=>{
+      await details(p);await ack(p).waitFor();
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.email="next@echelon.test";w.__fixture.organizations=[{id:8,name:"Next private team A",status:"active"},{id:9,name:"Next private team B",status:"active"}];w.__fixture.deferIdentity=true;await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutOrganizations"});});
+      await p.waitForTimeout(100);expect(await p.getByRole("combobox",{name:"Existing organization"}).count()).toBe(0);expect(await writes(p)).toEqual([]);
+      await p.waitForFunction(()=>!!(window as any).__releaseIdentity);await p.evaluate(()=>{const w=window as any;w.__fixture.deferIdentity=false;w.__releaseIdentity();});await p.getByText(/Manager: next@echelon.test/).waitFor();await p.getByRole("combobox",{name:"Existing organization"}).waitFor();
+    });
+  });
+  for(const orderUrl of [null,"https://checkout.echelon.test/session-a"])it(`does not reveal a previous buyer success after account change: ${orderUrl?"redirect":"reference"}`,async()=>{
+    await journey({signed:true,coverage:[],deferOrder:true,orderUrl},390,async p=>{
+      const navigations:string[]=[];p.on("request",r=>{if(r.url().startsWith("https://checkout.echelon.test/"))navigations.push(r.url());});
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.email="next@echelon.test";w.__fixture.organizations=[];w.__fixture.nullCoverage=true;await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});});
+      await p.getByText(/Manager: next@echelon.test/).waitFor();await p.evaluate(()=>(window as any).__releaseOrder());await p.waitForTimeout(150);
+      expect(navigations).toEqual([]);expect(await p.getByText(/order #91/).count()).toBe(0);expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
     });
   });
 
