@@ -36,6 +36,16 @@ export default function AdminLearnerActivity() {
   const [days, setDays] = useState<7 | 30>(7);
   const { refresh, isRefreshing } = useLearnerActivityRefresh();
   const learners = trpc.admin.learnerSearch.useQuery({ query: search }, { enabled: search.length >= 3, retry: false });
+  const [listDays, setListDays] = useState<7 | 30 | 90>(30);
+  const [listFilter, setListFilter] = useState("");
+  const recent = trpc.admin.recentLearners.useQuery({ days: listDays }, { retry: false });
+  const filterText = listFilter.trim().toLowerCase();
+  const recentRows = (recent.data?.learners ?? []).filter(row => !filterText || `${row.name ?? ""} ${row.email ?? ""}`.toLowerCase().includes(filterText));
+  const openLearner = (learner: LearnerOption) => {
+    setSelected(learner);
+    window.setTimeout(() => document.getElementById("learner-detail")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  };
+  const minutes = (seconds: number) => seconds >= 60 ? `${Math.round(seconds / 60).toLocaleString()} min` : seconds > 0 ? "<1 min" : "—";
   const activity = trpc.admin.learnerActivity.useQuery({ learner: selected?.selection ?? { userId: 1 }, days }, { enabled: selected !== null, retry: false });
   const comparison = trpc.admin.learnerCohortComparison.useQuery({ learner: selected?.selection ?? { userId: 1 }, days }, { enabled: selected !== null, retry: false });
   const metrics = activity.data?.metrics ?? { signIns: 0, practiceRuns: 0, mockExams: 0, tutorSessions: 0, gameAnswers: 0, gameRoundsCompleted: 0, courses: [] as string[] };
@@ -47,6 +57,39 @@ export default function AdminLearnerActivity() {
     <p>Find an account by name or email prefix, or use an exact verified email. Email-only records are searched within the last 30 days. Hash-only sign-ins and observed assessment sessions require an exact email, not a prefix.</p>
     <p style={{ fontSize: 13 }}>Refresh re-reads the current search, timeline, observed assessment sessions and any open recorded-actions page. Only saved records are available; timestamps are not a live presence indicator.</p>
     <button type="button" className={button} disabled={isRefreshing} onClick={() => void refresh()}>{isRefreshing ? "Refreshing…" : "Refresh learner activity"}</button>
+    <section aria-labelledby="recent-learners-title" style={{ margin: "20px 0" }}>
+      <h3 id="recent-learners-title" style={{ marginBottom: 6 }}>Everyone active</h3>
+      <p style={{ fontSize: 13, marginTop: 0 }}>Every learner with recorded questions, study sessions or mock exams in the window, most recent first. Select a learner to open their full timeline below.</p>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "end", marginBottom: 10 }}>
+        <label htmlFor="recent-learners-window">Window <select id="recent-learners-window" value={listDays} onChange={event => setListDays(Number(event.target.value) as 7 | 30 | 90)} className="admin-input"><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>
+        <label htmlFor="recent-learners-filter">Filter this list <input id="recent-learners-filter" value={listFilter} onChange={event => setListFilter(event.target.value)} placeholder="Name or email" className="admin-input" /></label>
+        <button type="button" className={button} disabled={recent.isFetching} onClick={() => void recent.refetch()}>{recent.isFetching ? "Refreshing…" : "Refresh list"}</button>
+      </div>
+      {recent.isLoading && <p role="status">Loading learners…</p>}
+      {recent.isError && <p role="alert">The learner list could not load. <button type="button" className={button} onClick={() => void recent.refetch()}>Retry</button></p>}
+      {recent.data && <>
+        <p style={{ fontSize: 13 }}>{recent.data.total.toLocaleString()} active learner{recent.data.total === 1 ? "" : "s"}{recent.data.total > recent.data.learners.length ? `, showing the ${recent.data.learners.length} most recent` : ""}{filterText ? ` · ${recentRows.length} match the filter` : ""}.</p>
+        {!recentRows.length ? <p>No learner activity recorded in this window.</p> : <div style={{ overflowX: "auto", maxHeight: 520, overflowY: "auto", border: "1px solid var(--border, #e2e8f0)", borderRadius: 10 }}>
+          <table aria-label="Active learners" style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+            <thead style={{ position: "sticky", top: 0, background: "#F8FAFC" }}><tr>
+              {["Learner", "Last active", "Questions", "Mock exams", "Study time", "Courses", ""].map(label => <th key={label} style={{ textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #e2e8f0", whiteSpace: "nowrap" }}>{label}</th>)}
+            </tr></thead>
+            <tbody>
+              {recentRows.map(row => <tr key={row.key} style={{ background: selected?.key === row.key ? "#EFF6FF" : undefined }}>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}><strong>{row.name ?? row.email ?? "Account learner"}</strong>{row.name && row.email && <div style={{ fontSize: 12, color: "#64748b" }}>{row.email}</div>}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5", whiteSpace: "nowrap" }}>{date(row.lastActiveAt)}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}>{row.questionsAnswered.toLocaleString()}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}>{row.mockExams}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5", whiteSpace: "nowrap" }}>{minutes(row.studySeconds)}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}>{row.courses.map(course => getCourseByKey(course)?.shortName ?? course).join(", ") || "—"}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}><button type="button" className={button} aria-pressed={selected?.key === row.key} onClick={() => openLearner(row)}>View activity</button></td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>}
+      </>}
+    </section>
+    <h3 style={{ marginBottom: 6 }}>Find a specific learner</h3>
     <form onSubmit={event => { event.preventDefault(); setSelected(null); setSearch(draft.trim()); }} style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "16px 0" }}>
       <label htmlFor="learner-search">Name or email <input id="learner-search" value={draft} onChange={event => setDraft(event.target.value)} minLength={3} maxLength={320} required placeholder="At least 3 characters" className="admin-input" /></label>
       <button type="submit" className={button} disabled={draft.trim().length < 3}>Search learners</button>
@@ -63,7 +106,7 @@ export default function AdminLearnerActivity() {
       </ul>
     </div>}
     <p style={{ fontSize: 13, lineHeight: 1.6 }}>{LEARNER_ACTIVITY_COVERAGE}</p>
-    {!selected ? <p>Select a learner to see recorded activity.</p> : <div>
+    {!selected ? <p>Select a learner to see recorded activity.</p> : <div id="learner-detail" style={{ scrollMarginTop: 80 }}>
       <h3>{selected.name ?? selected.email ?? "Account learner"}</h3>
       <label htmlFor="learner-window">History window </label>
       <select id="learner-window" value={days} onChange={event => setDays(Number(event.target.value) as 7 | 30)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option></select>

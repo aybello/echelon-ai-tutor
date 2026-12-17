@@ -1,6 +1,10 @@
 import { renderEchelonEmail } from "../emailDesign";
 import { and, eq } from "drizzle-orm";
-import { EXAM_REMINDER_INTERVALS, normalizeExamDateKey, parseReminderHistory, recordExamReminder } from "../examDateRecords";
+import { EXAM_FOLLOWUP_INTERVALS, EXAM_FOLLOWUP_MAX_DAYS_AFTER, EXAM_REMINDER_INTERVALS, normalizeExamDateKey, parseReminderHistory, recordExamReminder } from "../examDateRecords";
+import { examOutcomes } from "../../drizzle/schema";
+import { resolveCourseKey } from "../../shared/courseRegistry";
+import { localeForCourse } from "../../shared/studyLocale";
+import { renderExamFollowupEmail } from "./examFollowupEmail";
 import type { Database } from "../stripe/eventLedger";
 import { deliverOnce, workKey } from "./durableWork";
 /**
@@ -158,13 +162,48 @@ export async function runExamReminders(assertOwned: () => Promise<void> = async 
     await assertOwned();
     const days = getDaysUntil(row.examDate);
 
-    // Skip exams that are today or already past: the last reminder is the
-    // 1-day message, and a "tomorrow" email on exam morning would be wrong.
-    if (days < 1) continue;
+    // Exam day itself gets nothing: the last reminder is the 1-day message,
+    // and the "how did it go?" follow-up waits until the day after.
+    if (days === 0) continue;
+    if (days < 0 && days < -EXAM_FOLLOWUP_MAX_DAYS_AFTER) continue;
 
     let alreadySent: number[];
     try { alreadySent = parseReminderHistory(row.remindersSent); }
     catch { errors.push(`Invalid reminder history for exam date ${row.id}`); continue; }
+
+    if (days < 0) {
+      const pending = EXAM_FOLLOWUP_INTERVALS.filter(interval => days <= interval && !alreadySent.includes(interval));
+      if (pending.length === 0) continue;
+      const course = resolveCourseKey(row.productKey);
+      if (!course) continue;
+      try {
+        await assertOwned();
+        // A recorded result (by the learner or their manager) ends the follow-ups.
+        const [outcome] = await db.select({ id: examOutcomes.id }).from(examOutcomes)
+          .where(and(eq(examOutcomes.memberEmail, row.email.trim().toLowerCase()), eq(examOutcomes.courseKey, course.courseKey)))
+          .limit(1);
+        if (outcome) continue;
+        const email = renderExamFollowupEmail({
+          courseKey: course.courseKey,
+          courseName: course.shortName,
+          examDate: row.examDate,
+          isReminder: !pending.includes(-1) || alreadySent.includes(-1),
+          locale: localeForCourse(course),
+        });
+        const delivered = await deliverCurrentExamReminder(db, row, [...pending], () => transporter!.sendMail({
+          from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
+          to: row.email,
+          subject: email.subject,
+          html: email.html,
+        }));
+        if (delivered) sent++;
+      } catch (err) {
+        const msg = `Failed to send exam follow-up for exam date ${row.id}: ${(err as Error).message}`;
+        errors.push(msg);
+        console.error(`[ExamReminder] ${msg}`);
+      }
+      continue;
+    }
 
     // A reminder window is due once days-until reaches the interval. Catch-up:
     // if a run was missed (scheduler outage, exam date added mid-window), send

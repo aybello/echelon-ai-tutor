@@ -28,6 +28,7 @@ vi.mock("@/lib/trpc", () => {
   return { trpc: { useUtils: () => h.utils, admin: {
     learnerSearch: endpoint("learnerSearch"), learnerActivity: endpoint("learnerActivity"), learnerCohortComparison: endpoint("learnerCohortComparison"),
     learnerAssessments: endpoint("learnerAssessments"), learnerAssessmentDetails: endpoint("learnerAssessmentDetails"),
+    recentLearners: endpoint("recentLearners"),
   } } };
 });
 import { trpc } from "@/lib/trpc";

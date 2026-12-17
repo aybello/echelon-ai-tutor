@@ -177,3 +177,68 @@ export async function readLearnerCohortComparison(selection: LearnerSelection, d
   const average = (field: keyof CohortBucket) => cohortSize ? Math.round(comparison.reduce((sum, item) => sum + item[field], 0) / cohortSize * 10) / 10 : 0;
   return { cohortSize, excludedSelectedLearner: buckets.has(selectedKey), scope: "identified learners with supported activity records", average: { practiceRuns: average("practiceRuns"), mockExams: average("mockExams"), tutorSessions: average("tutorSessions"), gameAnswers: null, gameRoundsCompleted: null } };
 }
+
+export type RecentLearnerRow = LearnerOption & {
+  lastActiveAt: Date;
+  questionsAnswered: number;
+  mockExams: number;
+  studySeconds: number;
+  courses: string[];
+};
+
+type ActivityPart = { userId: number | null; email: string | null; at: Date; answers?: number; mocks?: number; seconds?: number; courses?: string | null };
+
+/** Merge per-source rows into one row per learner (account first, else verified email). Pure for testing. */
+export function mergeRecentLearners(rows: ActivityPart[], accounts: Map<number, { name: string | null; email: string | null }>, limit: number): { learners: RecentLearnerRow[]; total: number } {
+  const merged = new Map<string, RecentLearnerRow>();
+  for (const row of rows) {
+    const email = row.email ? normalize(row.email) : null;
+    const key = row.userId ? `user:${row.userId}` : email ? `email:${email}` : null;
+    if (!key) continue;
+    let entry = merged.get(key);
+    if (!entry) {
+      const account = row.userId ? accounts.get(row.userId) : undefined;
+      entry = {
+        key, selection: row.userId ? { userId: row.userId } : { email: email! },
+        name: account?.name?.trim() || null, email: account?.email ?? email,
+        lastActiveAt: row.at, questionsAnswered: 0, mockExams: 0, studySeconds: 0, courses: [],
+      };
+      merged.set(key, entry);
+    }
+    if (row.at > entry.lastActiveAt) entry.lastActiveAt = row.at;
+    entry.questionsAnswered += Number(row.answers ?? 0);
+    entry.mockExams += Number(row.mocks ?? 0);
+    entry.studySeconds += Number(row.seconds ?? 0);
+    for (const course of (row.courses ?? "").split(",").map(value => value.trim()).filter(Boolean))
+      if (!entry.courses.includes(course)) entry.courses.push(course);
+  }
+  const sorted = [...merged.values()].sort((a, b) => b.lastActiveAt.getTime() - a.lastActiveAt.getTime() || a.key.localeCompare(b.key));
+  for (const entry of sorted) entry.courses.sort();
+  return { learners: sorted.slice(0, limit), total: sorted.length };
+}
+
+/**
+ * Everyone with recorded learning activity in the window, most recent first,
+ * with simple totals, so the admin can browse without searching.
+ */
+export async function listRecentLearners(days: 7 | 30 | 90, limit = 300) {
+  const db = await database();
+  const since = new Date(Date.now() - days * 86400000);
+  const email = (column: typeof attempts.studentEmail | typeof study.studentEmail | typeof exams.studentEmail) => sql<string | null>`lower(${column})`;
+  const [answerRows, studyRows, mockRows] = await Promise.all([
+    db.select({ userId: attempts.userId, email: email(attempts.studentEmail), at: sql<Date>`max(${attempts.createdAt})`, answers: sql<number>`count(*)`, courses: sql<string>`group_concat(distinct ${attempts.examType})` })
+      .from(attempts).where(gte(attempts.createdAt, since)).groupBy(attempts.userId, sql`lower(${attempts.studentEmail})`).limit(20000),
+    db.select({ userId: study.userId, email: email(study.studentEmail), at: sql<Date>`max(${study.lastHeartbeatAt})`, seconds: sql<number>`sum(${study.activeSeconds})`, courses: sql<string>`group_concat(distinct ${study.courseKey})` })
+      .from(study).where(gte(study.startedAt, since)).groupBy(study.userId, sql`lower(${study.studentEmail})`).limit(20000),
+    db.select({ userId: exams.userId, email: email(exams.studentEmail), at: sql<Date>`max(${exams.createdAt})`, mocks: sql<number>`count(*)`, courses: sql<string>`group_concat(distinct ${exams.examType})` })
+      .from(exams).where(gte(exams.createdAt, since)).groupBy(exams.userId, sql`lower(${exams.studentEmail})`).limit(20000),
+  ]);
+  const rows: ActivityPart[] = [...answerRows, ...studyRows, ...mockRows].map(row => ({ ...row, at: new Date(row.at) }));
+  const ids = [...new Set(rows.map(row => row.userId).filter((id): id is number => typeof id === "number"))];
+  const accounts = new Map<number, { name: string | null; email: string | null }>();
+  for (let index = 0; index < ids.length; index += 500) {
+    const found = await db.select({ id: users.id, name: users.name, email: users.email }).from(users).where(inArray(users.id, ids.slice(index, index + 500)));
+    for (const account of found) accounts.set(account.id, { name: account.name, email: account.email });
+  }
+  return { ...mergeRecentLearners(rows, accounts, limit), since };
+}
