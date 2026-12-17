@@ -1,0 +1,89 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "vt-wastewater-collection",
+  "state": "VT",
+  "stream": "wastewater-collection",
+  "label": "Vermont Wastewater Collection Operator (NEWEA voluntary)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the voluntary NEWEA collection system certification used by Vermont operators, plus general collection practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 63,
+  "sha256": "2845a60fc2ae297787634c48dd394e68681d32df3eba41616622f5826f4472d1",
+  "modules": {
+    "Vermont collection certification": 7,
+    "Collection system basics": 69,
+    "Pipe materials and construction": 20,
+    "Inspection and maintenance": 23,
+    "Inflow and infiltration": 20,
+    "Lift stations": 42,
+    "Odor and corrosion control": 15,
+    "Safety": 17,
+    "Regulations and programs": 20,
+    "Rehabilitation": 8,
+    "Collection operations": 9
+  },
+  "difficulty": {
+    "easy": 109,
+    "medium": 125,
+    "hard": 16
+  },
+  "topics": {
+    "NEWEA voluntary program": 7,
+    "System types and components": 19,
+    "Hydraulics and design": 11,
+    "Materials and installation": 15,
+    "Cleaning": 10,
+    "Inspection and assessment": 10,
+    "Sources and control": 9,
+    "Operation and maintenance": 14,
+    "Hydrogen sulfide": 5,
+    "Collection system safety": 13,
+    "SSOs and CMOM": 9,
+    "Repair and renewal": 8,
+    "Wastewater characteristics": 6,
+    "Roots and easements": 3,
+    "Customer service and emergencies": 5,
+    "Pumps and motors": 8,
+    "Records and mapping": 4,
+    "Capacity": 3,
+    "Testing and inspection": 5,
+    "Ventilation and odor": 4,
+    "Hazards in the field": 4,
+    "Program management": 6,
+    "Additional collection topics": 9,
+    "Slope and grade": 7,
+    "Velocity and flow": 12,
+    "Pipe and structure volumes": 8,
+    "Wet well and pumping": 12,
+    "Pumps and power": 8,
+    "Flow estimates": 8,
+    "Chemical dosing": 6,
+    "Detention time": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 63,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 187,
+      "longestRate": 0.3048128342245989,
+      "shortestRate": 0.06417112299465241,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

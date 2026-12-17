@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "vt-water-treatment",
+  "state": "VT",
+  "stream": "water-treatment",
+  "label": "Vermont Water Treatment Operator (Classes 2-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Vermont water treatment operator certification (Classes 2, 3 and 4A/B/C), organized by the Vermont framework plus general water treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "6bea62d05e54b89f0e6bbb100afc5e1dfc59d4652f9cf75c9d3c33e8566e39d0",
+  "modules": {
+    "Vermont operator certification rules": 10,
+    "Source water and water quality": 21,
+    "Coagulation, flocculation and sedimentation": 25,
+    "Filtration": 25,
+    "Disinfection and CT": 35,
+    "Corrosion control, iron, manganese and softening": 20,
+    "Pumping and hydraulics": 25,
+    "Chemical feed and process control": 23,
+    "Monitoring, regulations and reporting": 23,
+    "Laboratory": 16,
+    "Safety": 18,
+    "Treatment plant operations": 9
+  },
+  "difficulty": {
+    "easy": 54,
+    "medium": 133,
+    "hard": 63
+  },
+  "topics": {
+    "Vermont certification framework": 10,
+    "Source water and water quality": 17,
+    "Coagulation, flocculation and sedimentation": 17,
+    "Filtration": 18,
+    "Disinfection and CT": 24,
+    "Corrosion control, iron, manganese and softening": 16,
+    "Pumping and hydraulics": 16,
+    "Chemical feed and process control": 14,
+    "Monitoring, regulations and reporting": 21,
+    "Laboratory": 14,
+    "Safety": 16,
+    "Additional operations topics": 9,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 8,
+    "Filtration calculations": 7,
+    "Disinfection calculations": 11,
+    "Corrosion and softening calculations": 4,
+    "Pumping and hydraulics calculations": 9,
+    "Chemical feed calculations": 9,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.22916666666666666,
+      "shortestRate": 0.0625,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
