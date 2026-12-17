@@ -55,6 +55,11 @@ describe("read-only Flex checkout coverage", () => {
 });
 
 describe("Flex reviewed new-recipient boundary", () => {
+  it("rejects an expired verified session before treating reviewed checkout as guest procurement", async () => {
+    m.db.mockResolvedValue(null);
+    await expect(caller().createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], ...{ expectVerifiedManager: true } })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
+  });
   it("rejects a newly resolved existing team before database or Stripe writes", async () => {
     m.resolve.mockResolvedValue({ id: 41, province: "ontario", tier: "course-pass" });
     m.db.mockResolvedValue(null);

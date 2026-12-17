@@ -28,7 +28,7 @@ beforeAll(async () => {
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
-          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
+          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity'){if(f.deferIdentity)await new Promise(resolve=>{window.__releaseIdentity=()=>resolve();});return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};}
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations'){const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
@@ -405,9 +405,13 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       });
       await p.waitForTimeout(150);
       expect(await p.getByRole("combobox",{name:"Existing organization"}).count()).toBe(0);
+      expect(await p.getByLabel("Billing email",{exact:true}).inputValue()).toBe("");
+      expect(await p.getByLabel("Organization name",{exact:true}).inputValue()).toBe("");
+      await p.getByLabel("Billing email",{exact:true}).fill("next-billing@echelon.test");
+      await p.getByLabel("Organization name",{exact:true}).fill("Next utility");
       await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
       await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
-      expect((await writes(p))[0].input).toMatchObject({managerEmail:"next@echelon.test"});
+      expect((await writes(p))[0].input).toMatchObject({managerEmail:"next@echelon.test",billingEmail:"next-billing@echelon.test",organizationName:"Next utility"});
       expect((await writes(p))[0].input.orgId).toBeUndefined(); expect((await writes(p))[0].input.expectNewOrganization).toBe(true);
     });
   });
@@ -470,6 +474,24 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
     await journey({signed:true,coverage:[]},390,async p=>{
       await details(p);await p.getByLabel("Organization name",{exact:true}).fill("Different draft utility");
       await p.getByText("Licences will be added to Synthetic utility.",{exact:true}).waitFor();expect(await writes(p)).toEqual([]);
+    });
+  });
+
+  it("requires renewed consent after writer rejects overlap despite unchanged subsequent coverage", async () => {
+    await journey({signed:true,rejectOrder:true},390,async p=>{
+      await details(p);await ack(p).check();await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);await p.waitForTimeout(150);
+      expect(await ack(p).isChecked()).toBe(false);expect(await checkout(p).isDisabled()).toBe(true);
+      await p.evaluate(()=>(window as any).__fixture.rejectOrder=false);await ack(p).check();await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===2);
+    });
+  });
+  it("starts a newly opened pilot without a previous quote callback opt-in", async () => {
+    await journey({teams:true,noDialog:true},390,async p=>{
+      await p.getByRole("button",{name:"Request official quote / PO",exact:true}).click();let d=p.getByRole("dialog");
+      await d.getByRole("checkbox").check();await d.getByLabel("Phone for a callback",{exact:true}).fill("4165550100");await d.getByLabel("Preferred callback time and time zone (optional)").fill("Monday Eastern");await d.getByRole("button",{name:"Close",exact:true}).last().click();
+      await p.getByRole("button",{name:"Request 3-operator pilot",exact:true}).click();d=p.getByRole("dialog");
+      expect(await d.getByRole("checkbox").isChecked()).toBe(false);expect(await d.getByLabel("Phone for a callback",{exact:true}).inputValue()).toBe("");
+      await d.getByLabel("Organization",{exact:true}).fill("Next utility");await d.getByLabel("Contact name").fill("Next manager");await d.getByLabel("Work email").fill("next@echelon.test");await d.getByRole("button",{name:"Submit request",exact:true}).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
+      expect((await writes(p))[0].input).toMatchObject({callbackRequested:false,phone:"",preferredCallbackTime:""});
     });
   });
 

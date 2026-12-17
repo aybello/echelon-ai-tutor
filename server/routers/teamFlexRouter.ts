@@ -296,6 +296,7 @@ export const teamFlexRouter = router({
       organizationName: z.string().trim().min(2).max(200),
       orgId: z.number().int().positive().optional(),
       expectNewOrganization: z.boolean().optional(),
+      expectVerifiedManager: z.boolean().optional(),
       managerEmail: z.string().email().optional(),
       billingEmail: z.string().email().optional(),
       province: z.enum(["ontario", "western", "nova-scotia"]),
@@ -326,6 +327,9 @@ export const teamFlexRouter = router({
       }
 
       const ctxEmail = managerEmailForContext(ctx);
+      if (input.expectVerifiedManager && !ctxEmail) {
+        throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in again and review your order before checkout." });
+      }
       const namedManager = normalizeEmail(input.managerEmail);
       if (ctxEmail && namedManager && namedManager !== ctxEmail) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Signed-in checkout must use your verified email as manager. To buy for a different manager, sign out and use guest procurement checkout. Existing organization ownership cannot be transferred here." });

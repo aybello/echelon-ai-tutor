@@ -166,6 +166,13 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const identityReady = identity.isSuccess && identity.fetchStatus === "idle";
   const [identityScope, setIdentityScope] = useState<{ email: string; generation: number }>();
   if (identityReady && identityScope?.email !== signedInEmail) {
+    if (identityScope) {
+      setOrganizationName("");
+      setBillingEmail("");
+      setManagerEmail("");
+      setSameEmail(true);
+      setAcknowledged(null);
+    }
     setIdentityScope({ email: signedInEmail, generation: identityScope ? identityScope.generation + 1 : 0 });
   }
   const ownerScope = signedInEmail && identityScope?.email === signedInEmail ? JSON.stringify(identityScope) : null;
@@ -284,7 +291,17 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       if (!canDispatchOrder()) throw new Error("Reconnect and review your order before checkout.");
     },
     onSuccess: (data) => { if (mounted.current && data.url) window.location.href = data.url; },
-    onError: (error) => toast.error(error.message),
+    onError: (error) => {
+      scope.current.revision++;
+      setAcknowledged(null);
+      if (error.data?.code === "UNAUTHORIZED") {
+        void identity.refetch();
+        ownersRead.retry();
+      } else if (error.data?.code === "PRECONDITION_FAILED") {
+        ownersRead.retry();
+      }
+      toast.error(error.message);
+    },
   });
   const ready = identityReady && availability.isSuccess && availability.fetchStatus === "idle" && coverageReady && !regionMismatch && rowsValid && (!overlap.length || overlapAcknowledged);
   const addItem = () => {
@@ -349,6 +366,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         organizationName: organizationName.trim(),
         orgId: currentCoverage?.orgId,
         expectNewOrganization: currentCoverage?.orgId == null,
+        expectVerifiedManager: !!signedInEmail,
         managerEmail: manager.trim().toLowerCase(),
         billingEmail: billingEmail.trim().toLowerCase(),
         province,

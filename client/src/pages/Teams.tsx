@@ -93,6 +93,9 @@ export default function Teams() {
     const key = crypto.randomUUID();
     activeRequestKey.current = key;
     setRequestKey(key);
+    setCallbackRequested(false);
+    setCallbackPhone("");
+    setPreferredCallbackTime("");
     setInquirySaved(false);
     setRequestReceipt(null);
     setConfirmedBeforeTaxCents(null);
