@@ -204,10 +204,19 @@ test("the pump remains selectable without WebGL and a small phone can open secon
   await expect(demo.locator("canvas")).toHaveCount(0);
   for (const panel of [".homepage-tours", "#teams details", "#contact details"]) {
     const details = page.locator(panel);
+    const initiallyOpen = panel === ".homepage-tours";
+    await expect(details).toHaveJSProperty("open", initiallyOpen);
+    // Plant tours are deliberately open on entry. Verify the native close
+    // control before testing the same open interaction as other disclosures.
+    if (initiallyOpen) {
+      await details.locator("summary").first().click();
+      await expect(details).not.toHaveAttribute("open", "");
+    }
     await details.locator("summary").first().click();
     await expect(details).toHaveAttribute("open","");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await details.locator("summary").first().click();
+    await expect(details).not.toHaveAttribute("open", "");
   }
   await demo.getByRole("link", {name:"Open in Equipment Lab"}).click();
   await expect(page.getByRole("heading", {name:"Electric motor", exact:true})).toBeVisible();
