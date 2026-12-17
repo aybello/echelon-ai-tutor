@@ -1,5 +1,5 @@
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
-import { readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
+import { listRecentLearners, readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
 import { adminAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
 import { readGameActivity } from "../gameAnalytics";
 import { validateApprovalSteps } from "../questionApproval";
@@ -69,6 +69,8 @@ const learnerSelection = z.union([
   z.object({ email: z.string().trim().toLowerCase().email().max(320) }).strict(),
 ]);
 export const adminRouter = router({
+  /** Everyone with recorded learning activity in the window, newest first (no search needed). */
+  recentLearners: adminProcedure.input(z.object({ days: z.union([z.literal(7), z.literal(30), z.literal(90)]) }).strict()).query(({ input }) => listRecentLearners(input.days)),
   learnerSearch: adminProcedure.input(z.object({ query: z.string().trim().min(3).max(320) }).strict()).query(({ input }) => searchLearners(input.query)),
   learnerActivity: adminProcedure.input(z.object({ learner: learnerSelection, days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readLearnerActivity(input.learner, input.days)),
   learnerCohortComparison: adminProcedure.input(z.object({ learner: learnerSelection, days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readLearnerCohortComparison(input.learner, input.days)),
