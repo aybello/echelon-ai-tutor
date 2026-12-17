@@ -39,11 +39,13 @@ import {
   TriangleAlert,
   UsersRound,
   X,
+  Award,
 } from "lucide-react";
+import ExamResultsReport from "@/components/admin/ExamResultsReport";
 import type { LucideIcon } from "lucide-react";
 import "./admin.css";
 
-type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer" | "managedDesk";
+type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer" | "managedDesk" | "examResults";
 type ReviewStatus = "unreviewed" | "in_review" | "approved" | "rejected";
 
 type AdminNavigationGroup = {
@@ -76,6 +78,7 @@ const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
       { id: "questions", label: "Question review", icon: CircleCheck },
       { id: "learners", label: "Learners", icon: UsersRound },
       { id: "scores", label: "Score history", icon: ChartNoAxesCombined },
+      { id: "examResults", label: "Exam results", icon: Award },
       { id: "feedback", label: "Feedback", icon: MessageSquare },
     ],
   },
@@ -424,6 +427,7 @@ export default function Admin() {
     if (activeTab === "waitlist") waitlistQ.refetch();
     if (activeTab === "errors") errorsQ.refetch();
     if (activeTab === "scores") scoresQ.refetch();
+    if (activeTab === "examResults") void utils.admin.examResultsReport.invalidate();
     if (activeTab === "revenue") { purchasesQ.refetch(); businessQ.refetch(); }
     if (activeTab === "subscriptions") subscriptionsQ.refetch();
     if (activeTab === "health") healthQ.refetch();
@@ -663,6 +667,7 @@ export default function Admin() {
     waitlist: "Review people waiting for future course availability.",
     questions: "Review learner-visible questions against their source material.",
     scores: "Review learner performance and study outcomes across courses.",
+    examResults: "Official exam pass rates, after-exam follow-up emails and what learners said.",
     feedback: "Read learner ratings and resolve submitted feedback.",
     changelog: "Document product changes and customer-facing release notes.",
     managedDesk: "Manage assigned training support and review supervisor briefs.",
@@ -1285,6 +1290,7 @@ export default function Admin() {
         )}
 
         {/* ── SCORE HISTORY TAB ── */}
+        {activeTab === "examResults" && <ExamResultsReport enabled={user?.role === "admin"} />}
         {activeTab === "scores" && (
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>

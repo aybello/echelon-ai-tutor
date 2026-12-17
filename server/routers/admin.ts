@@ -32,6 +32,7 @@ import {
 } from "../customerRecoveryEvidence";
 import { getDb } from "../db";
 import { adminProcedure, router } from "../_core/trpc";
+import { readExamResultsReport } from "../examResultsReport";
 import {
   getDataExplorerDataset,
   publicDataExplorerCatalog,
@@ -231,6 +232,11 @@ export const adminRouter = router({
       .where(and(eq(purchaseEmailOutbox.id, input.id), eq(purchaseEmailOutbox.status, "failed")));
     return { queued: result.affectedRows === 1 };
   }),
+  /** Exam results: pass rates, after-exam follow-up reach and post-exam feedback. */
+  examResultsReport: adminProcedure
+    .input(z.object({ days: z.union([z.literal(30), z.literal(90), z.literal(365), z.literal(0)]) }).strict())
+    .query(({ input }) => readExamResultsReport(input.days, OWNER_EMAIL)),
+
   /** Owner-facing product, conversion, team-usage, and outcome signals. */
   getProductKpis: adminProcedure.query(async () => {
     const db = await getDb();
