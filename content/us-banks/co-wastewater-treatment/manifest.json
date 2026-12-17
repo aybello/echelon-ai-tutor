@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "co-wastewater-treatment",
+  "state": "CO",
+  "stream": "wastewater-treatment",
+  "label": "Colorado Wastewater Treatment Operator (Classes D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Colorado wastewater treatment operator certification (Classes D to A), organized by the Colorado certification framework plus general wastewater treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 61,
+  "sha256": "c7fc72ae58c4cf5902117d4510e2c0b8bc680da851b2b32d05e5e86046ac38ba",
+  "modules": {
+    "Colorado operator certification rules": 16,
+    "Wastewater characteristics": 29,
+    "Preliminary and primary treatment": 25,
+    "Activated sludge and secondary treatment": 47,
+    "Lagoons and ponds": 19,
+    "Disinfection": 15,
+    "Solids handling and digestion": 30,
+    "Pumps, equipment and maintenance": 15,
+    "Laboratory and process control": 15,
+    "Permits, regulations and reporting": 15,
+    "Safety": 16,
+    "Nutrient removal": 8
+  },
+  "difficulty": {
+    "easy": 75,
+    "medium": 127,
+    "hard": 48
+  },
+  "topics": {
+    "Colorado certification framework": 16,
+    "Wastewater characteristics": 20,
+    "Preliminary and primary treatment": 16,
+    "Activated sludge and secondary treatment": 35,
+    "Lagoons and ponds": 15,
+    "Disinfection": 10,
+    "Solids handling and digestion": 22,
+    "Pumps, equipment and maintenance": 10,
+    "Laboratory and process control": 11,
+    "Permits, regulations and reporting": 12,
+    "Safety": 14,
+    "Nutrient removal": 8,
+    "Loading calculations": 9,
+    "Primary treatment calculations": 9,
+    "Activated sludge calculations": 12,
+    "Lagoon calculations": 4,
+    "Disinfection calculations": 5,
+    "Solids calculations": 8,
+    "Pump calculations": 5,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 61,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 189,
+      "longestRate": 0.2275132275132275,
+      "shortestRate": 0.037037037037037035,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
