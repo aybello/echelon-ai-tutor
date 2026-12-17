@@ -136,7 +136,7 @@ test("offline preview embeds and loads the approved Echelon font families withou
 test("real homepage keeps the approved light technical design and both free OIT entry points on a phone", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto("/#/homepage");
-  const heroTitle = page.getByRole("heading", {name:"Learn the material. Build skills that last.", level:1, exact:true});
+  const heroTitle = page.getByRole("heading", {name:"See how it works. Master the exam.", level:1, exact:true});
   await expect(heroTitle).toBeVisible();
   await expect(heroTitle).toHaveCSS("font-family", /Manrope/);
   await expect.poll(() => page.locator(".echelon-brand img").evaluate((image: HTMLImageElement) => image.naturalWidth > 0)).toBe(true);
@@ -163,6 +163,82 @@ test("real homepage keeps the approved light technical design and both free OIT 
   await page.screenshot({path:"test-results/ui-workspace/homepage-mobile.png",fullPage:true});
 });
 
+test("the homepage keeps pump selection and answer state across keyboard-accessible examples", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/#/homepage");
+  const demo = page.locator(".homepage-showcase");
+  const tabs = demo.getByRole("tab");
+  await expect(tabs).toHaveText(["Equipment", "Practice", "AI Tutor"]);
+  await demo.getByRole("button", {name:"Next part"}).click();
+  await expect(demo.getByRole("link", {name:"Open in Equipment Lab"})).toHaveAttribute("href", /^#?\/equipment-lab\/centrifugal-pump\?part=casing$/);
+  await tabs.first().press("ArrowRight");
+  await expect(tabs.nth(1)).toBeFocused();
+  await demo.getByRole("textbox").fill("2160");
+  await demo.getByRole("button", {name:"Check answer"}).click();
+  await expect(demo.getByRole("status")).toContainText("Correct.");
+  await tabs.nth(1).press("End");
+  await expect(tabs.last()).toBeFocused();
+  await expect(demo.getByText("Sample conversation")).toBeVisible();
+  await demo.getByRole("button", {name:"What causes the pressure to drop?"}).click();
+  await expect(demo.getByText(/Imagine a clogged strainer/)).toBeVisible();
+  await demo.getByRole("button", {name:"See the pump"}).click();
+  await expect(tabs.first()).toBeFocused();
+  await expect(demo.getByText("Volute casing")).toBeVisible();
+  await tabs.first().press("ArrowRight");
+  await expect(demo.getByRole("textbox")).toHaveValue("2160");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("the pump remains selectable without WebGL and a small phone can open secondary content", async ({page}) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, name: string, ...args: unknown[]) {
+      return name === "webgl2" ? null : Reflect.apply(original, this, [name, ...args]);
+    } as typeof original;
+  });
+  await page.setViewportSize({width:320,height:720});
+  await page.goto("/#/homepage");
+  const demo = page.locator(".homepage-showcase");
+  await demo.locator('.pump-diagram [data-part="motor"] rect').click({position:{x:14,y:4}});
+  await expect(demo.getByText("Motor", {exact:true})).toBeVisible();
+  await expect(demo.locator("canvas")).toHaveCount(0);
+  for (const panel of [".homepage-tours", "#teams details", "#contact details"]) {
+    const details = page.locator(panel);
+    await details.locator("summary").first().click();
+    await expect(details).toHaveAttribute("open","");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await details.locator("summary").first().click();
+  }
+  await demo.getByRole("link", {name:"Open in Equipment Lab"}).click();
+  await expect(page.getByRole("heading", {name:"Electric motor", exact:true})).toBeVisible();
+  await expect(page.locator("#lab-check")).toContainText("Study Electric motor");
+});
+
+test("the exam blueprint heading has high contrast on the OIT course page", async ({page}) => {
+  await page.goto("/#/courses/oit");
+  const title = page.getByRole("heading", {name:"Use the exam blueprint as the source of truth"});
+  await expect(title).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
+test("phone practice keeps the question first and opens secondary actions on demand", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/#/class1-water");
+  const question = page.getByTestId("practice-question");
+  await expect(question).toBeVisible();
+  const options = page.locator(".practice-options");
+  await expect(options.locator(".practice-quick-links")).toBeHidden();
+  const answer = page.locator(".qs-question-card button[aria-pressed]").first();
+  await answer.click();
+  await options.locator("summary").click();
+  await expect(options.locator(".practice-quick-links")).toBeVisible();
+  await options.locator("summary").click();
+  await expect(answer).toHaveAttribute("aria-pressed","true");
+  await page.setViewportSize({width:1280,height:844});
+  await expect(page.locator(".practice-header-inner > .practice-quick-links")).toBeVisible();
+  await expect(page.locator(".practice-quick-links")).toHaveCount(1);
+  await expect(answer).toHaveAttribute("aria-pressed","true");
+});
+
 test("Jobs and Blog are reachable from the homepage and learning desktop navigation", async ({page}) => {
   await page.setViewportSize({width:1280,height:844});
   await page.goto("/#/homepage");
@@ -174,8 +250,9 @@ test("Jobs and Blog are reachable from the homepage and learning desktop navigat
   await expect(blog).toBeVisible();
   await expect(blog).toHaveAttribute("href", /^#?\/blog$/);
   await page.goto("/#/class1-water");
+  await page.getByRole("button", {name:"Resources", exact:true}).click();
   for (const {label, href} of [{label:"Jobs", href:/^#?\/jobs$/}, {label:"Blog", href:/^#?\/blog$/}]) {
-    const link = page.locator(".echelon-desktop-links").getByRole("link", {name:label, exact:true});
+    const link = page.locator("#echelon-resources-menu").getByRole("link", {name: new RegExp("^" + label + "\\b")});
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", href);
   }

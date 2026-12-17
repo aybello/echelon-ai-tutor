@@ -8,11 +8,13 @@ describe("premium homepage contracts", () => {
   const teams = read("client/src/components/HomepageTeams.tsx");
   it("shows all three pillars without overstating current trade coverage", () => {
     const hero = read("client/src/components/CoursePathHero.tsx");
-    expect(hero).toContain("AI-powered exam prep for skilled trades");
-    expect(hero).toContain("AI-powered exam prep, interactive learning and continuing education");
-    expect(hero).toContain("water and wastewater courses in Canada and the United States");
-    expect(hero).toContain("Learn the material.");
-    expect(hero).toContain("Build skills that last.");
+    expect(hero).toContain("Exam prep for skilled trades");
+    expect(hero).toContain("Explore equipment in 3D, practise exam questions");
+    expect(hero).toContain("AI Tutor");
+    expect(landing).toContain('href="/continuing-education"');
+    expect(landing).toContain("starting with water and wastewater. Canadian courses and supported US preparation");
+    expect(hero).toContain("See how it works.");
+    expect(hero).toContain("Master the exam.");
     expect(landing).not.toContain("guaranteed pass");
   });
   it("puts course discovery ahead of feature explanations and keeps its attribution", () => {

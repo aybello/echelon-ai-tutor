@@ -21,8 +21,9 @@ describe("approved blue homepage presentation", () => {
     expect(demo).toContain("25 L/s");
     expect(demo).toContain("86.4");
     expect(landing).not.toContain("echelon-blue-hero_b6e705fa.webp");
-    expect(hero).toContain("Learn the material.");
-    expect(hero).toContain("AI-powered exam prep, interactive learning and continuing education");
+    expect(hero).toContain("See how it works.");
+    expect(hero).toContain("Explore equipment in 3D");
+    expect(landing).toContain("<HomepageShowcase>");
     expect(css).toContain("--home-teal: #1757B8");
     expect(css).toContain("--home-canvas: #F4F8FD");
     expect(css).toMatch(/@media \(max-width: 820px\)\s*\{(?:(?!\n\})[\s\S])*?\.homepage-hero\s*\{[^}]*grid-template-columns:\s*1fr/);

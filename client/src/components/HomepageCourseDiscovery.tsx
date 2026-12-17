@@ -1,4 +1,5 @@
 import { useId, type KeyboardEvent } from "react";
+import { ArrowUpRight, Cog, Droplets, Zap } from "lucide-react";
 import { useLocation, useSearch } from "wouter";
 import type { ExamFamily } from "@shared/courseRegistry";
 import CourseFinder from "./CourseFinder";
@@ -66,7 +67,6 @@ export default function HomepageCourseDiscovery({
   return (
     <div className="homepage-course-discovery">
       <h2 className="homepage-course-discovery__title">{t("Find your course", "Trouvez votre cours")}</h2>
-      <p className="homepage-course-discovery__intro">{country === "canada" ? t("Choose where you write your exam. Our 35 standard Ontario and WPI course banks each include 1,000+ practice questions. Other course totals vary.", "Choisissez où vous passez votre examen. Nos 35 banques de cours de l'Ontario et WPI comptent chacune plus de 1 000 questions (en anglais). Au Québec, les cours sont en français. Les totaux varient selon le cours.") : t("Choose where you write your exam, your system and your level.", "Choisissez où vous passez votre examen, votre domaine et votre niveau.")}</p>
       <div
         className="homepage-course-discovery__countries"
         role="tablist"
@@ -98,18 +98,30 @@ export default function HomepageCourseDiscovery({
         hidden={country !== "canada"}
         tabIndex={0}
       >
-        {country === "canada" && <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />}
-        <div className="homepage-course-discovery__trade">
-          <div><strong>{t("Ontario 429A / Red Seal Machinist", "Machiniste 429A / Sceau rouge (Ontario)")}</strong><p>{t("Eight lessons, 115 practice questions and a separate 135-question, four-hour mock.", "Huit leçons, 115 questions de pratique et un examen blanc distinct de 135 questions, en quatre heures. En anglais.")}</p></div>
-          <a href="/machinist-429a">{t("Free machinist course", "Cours de machiniste gratuit")} <span aria-hidden="true">→</span></a>
-        </div>
-        <div className="homepage-course-discovery__trade">
-          <div>
-            <strong>{t("Ontario 309A electrician", "Électricien 309A (Ontario)")}</strong>
-            <p>{t("A different trade? Explore free practice and mock exams.", "Un autre métier? Découvrez la pratique et les examens blancs gratuits. En anglais.")}</p>
+        <div className="homepage-course-discovery__paths">
+          <div className="homepage-course-discovery__water">
+            <Droplets size={22} aria-hidden="true" />
+            <div><strong>{t("Water & wastewater", "Eau potable et eaux usées")}</strong>
+              <span>{t("Find an operator course below", "Choisissez un cours ci-dessous")}</span>
+            </div>
           </div>
-          <a href="/electrician-309a">{t("Free 309A practice & mock exams", "Pratique et examens blancs 309A gratuits")} <span aria-hidden="true">→</span></a>
+          <a className="homepage-course-discovery__trade" href="/electrician-309a">
+            <Zap size={21} aria-hidden="true" />
+            <div><strong>{t("Electrician", "Électricien")}</strong>
+              <span>{t("Ontario 309A · Free", "Ontario 309A · Gratuit (anglais)")}</span>
+            </div>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a className="homepage-course-discovery__trade" href="/machinist-429a">
+            <Cog size={22} aria-hidden="true" />
+            <div><strong>{t("Machinist", "Machiniste")}</strong>
+              <span>{t("Ontario 429A · Free", "Ontario 429A · Gratuit (anglais)")}</span>
+            </div>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
+        {country === "canada" && <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />}
+        <p className="homepage-course-discovery__intro">{t("Our 35 standard Ontario and WPI course banks each include 1,000+ practice questions. Other course totals vary.", "Nos 35 banques de l’Ontario et WPI comprennent chacune plus de 1 000 questions en anglais. Les cours du Québec sont en français. Les totaux varient selon le cours.")}</p>
       </div>
 
       <div
@@ -120,6 +132,7 @@ export default function HomepageCourseDiscovery({
         hidden={country !== "us"}
         tabIndex={0}
       >
+        <p className="homepage-course-discovery__intro">{t("Choose where you write your operator exam, your system and your level.", "Choisissez où vous passez votre examen, votre domaine et votre niveau.")}</p>
         {country === "us" && <CourseFinder country="us" />}
       </div>
 

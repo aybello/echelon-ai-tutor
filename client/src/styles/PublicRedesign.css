@@ -369,7 +369,8 @@
 /* Search-first SEO routes share a clear course catalogue and disclosure panel. */
 .public-redesign-seo { background: var(--public-subtle) !important; }
 .public-redesign-seo .rounded-2xl,
-.public-redesign-seo .rounded-xl { border-radius: 8px !important; }
+.public-redesign-seo .rounded-xl { border-radius: var(--echelon-radius-card) !important; }
+.public-redesign-seo a.rounded-xl { border-radius: var(--echelon-radius-control) !important; }
 .public-redesign-seo .bg-slate-950,
 .public-redesign-seo .from-slate-950 { background: var(--public-deep-navy) !important; }
 .public-redesign-seo .border-slate-200 { border-color: var(--public-border) !important; }
