@@ -173,25 +173,28 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const ownersRead = useScopedRead(ownerScope,
     () => queryClient.cancelQueries({ queryKey: ownersKey, exact: true }), () => organizations.refetch());
   const organizations = trpc.teamFlex.checkoutOrganizations.useQuery(undefined, { retry: false, enabled: identityReady && ownerScope !== null && ownersRead.ready });
-  const [selection, setSelection] = useState<{ email: string; id: number | null | "new" }>();
+  const [selection, setSelection] = useState<{ email: string; id?: number | null | "new" }>();
   const managed = ownerScope !== null && ownersRead.ready ? organizations.data ?? [] : [];
   const recipient = selection?.email === signedInEmail ? selection : undefined;
   const selectedOrgId = managed.find(org => org.id === recipient?.id)?.id;
   if (identityReady && selection && !recipient) {
     setSelection(undefined);
   } else if (identityReady && signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle") {
-    if (!recipient && managed.length === 1) setSelection({ email: signedInEmail, id: managed[0].id });
+    if (!recipient) setSelection({ email: signedInEmail, id: managed.length === 1 ? managed[0].id : managed.length ? null : undefined });
     else if (recipient?.id != null && (recipient.id !== "new" || managed.length > 0) && selectedOrgId === undefined) setSelection({ email: signedInEmail, id: null });
   }
-  const needsSelection = selectedOrgId === undefined && ((!!recipient && recipient.id !== "new") || managed.length > 0);
+  const needsSelection = selectedOrgId === undefined && (recipient?.id === null || typeof recipient?.id === "number" || managed.length > 0);
   const canReadCoverage = identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && !needsSelection;
-  const coverageRead = useScopedRead(canReadCoverage && ownerScope !== null ? JSON.stringify([identityScope, selectedOrgId, recipient?.id]) : null,
+  const coverageRead = useScopedRead(canReadCoverage && ownerScope !== null ? JSON.stringify([identityScope, selectedOrgId]) : null,
     () => queryClient.cancelQueries({ queryKey: getQueryKey(trpc.teamFlex.checkoutCoverage, { orgId: selectedOrgId }, "query"), exact: true }), () => coverage.refetch());
   const coverageEnabled = canReadCoverage && ownerScope !== null && coverageRead.ready;
   const coverage = trpc.teamFlex.checkoutCoverage.useQuery({ orgId: selectedOrgId }, { enabled: coverageEnabled, retry: false, staleTime: 0 });
   const currentCoverage = coverageEnabled && coverage.isSuccess ? coverage.data : undefined;
   const coverageMismatch = coverageEnabled && coverage.isSuccess && selectedOrgId !== currentCoverage?.orgId;
   const coverageReady = !signedInEmail || (coverageEnabled && coverage.isSuccess && coverage.fetchStatus === "idle" && !coverageMismatch);
+  if (coverageEnabled && coverageReady && currentCoverage === null && recipient && recipient.id === undefined) {
+    setSelection({ email: signedInEmail, id: "new" });
+  }
   const regionMismatch = !!currentCoverage && currentCoverage.province !== province;
   const availability = trpc.stripe.getCommercialAvailability.useQuery(undefined, { staleTime: 60_000 });
 
@@ -381,8 +384,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
           <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder="City or organization" maxLength={200} />
           <p id="flex-organization-name-hint" className="text-xs text-gray-400">For a new organization this name appears after payment. Adding licences to an existing team does not rename it.</p>
           {identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && needsSelection && !managed.length && <div><p role="alert" className="text-sm text-red-700">The selected recipient is no longer available. There are no managed organizations to choose from.</p><Button type="button" variant="outline" onClick={() => { setAcknowledged(null); setSelection({ email: signedInEmail, id: "new" }); }}>Start a new organization order</Button></div>}
-          {!!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
-          {coverageRead.failed && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={coverageRead.retry} />}
+          {identityReady && !!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
+          {coverageRead.failed && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={ownersRead.retry} />}
           {coverageEnabled && (coverage.isError || coverageMismatch) && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={() => { void organizations.refetch(); void coverage.refetch(); }} />}
           {coverageEnabled && !coverageReady && !coverage.isError && !coverageMismatch && <p role="status" className="text-sm text-gray-500">Checking Annual coverage…</p>}
         </div>
@@ -407,7 +410,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         </div>
 
         <div className="space-y-1.5">
-          {signedInEmail ? <p className="text-sm text-gray-600">Manager: {signedInEmail}. Signed-in purchases remain managed by your verified account. Billing may use another email. To name a different manager, sign out and use guest procurement for a new organization; this form cannot transfer an existing team.</p> : <><label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
+          {!identityReady ? <p role="status" className="text-sm text-gray-500">{identity.isError ? "Checkout identity unavailable." : "Verifying checkout identity…"}</p> : signedInEmail ? <p className="text-sm text-gray-600">Manager: {signedInEmail}. Signed-in purchases remain managed by your verified account. Billing may use another email. To name a different manager, sign out and use guest procurement for a new organization; this form cannot transfer an existing team.</p> : <><label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
             <input type="checkbox" checked={sameEmail} onChange={(event) => { setAcknowledged(null); setSameEmail(event.target.checked); }} className="rounded border-gray-300" />
             Manager email is the same as billing email
           </label>

@@ -29,7 +29,7 @@ beforeAll(async () => {
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
           if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
-          if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};
+          if(op.path==='teamFlex.checkoutIdentity'){if(f.deferIdentity)await new Promise(resolve=>{window.__releaseIdentity=()=>resolve();});return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};}
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations'){const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
           if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
@@ -428,6 +428,33 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await checkout(p).click();await p.waitForTimeout(80);expect(await writes(p)).toEqual([]);
       await p.evaluate(()=>(window as any).__online.setOnline(true));await p.waitForTimeout(150);expect(await writes(p)).toEqual([]);
       await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);expect(await writes(p)).toHaveLength(1);
+    });
+  });
+
+  it("pins confirmed new-recipient intent when one owned team appears before checkout", async () => {
+    await journey({signed:true,organizations:[],nullCoverage:true,coverage:[]},390,async p=>{
+      await details(p);await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.organizations=[{id:8,name:"Newly available existing team",status:"active"}];w.__fixture.nullCoverage=false;await w.__qc.invalidateQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutOrganizations"});});
+      await p.waitForTimeout(200);expect(await checkout(p).isDisabled()).toBe(true);expect(await writes(p)).toEqual([]);
+      await p.getByRole("combobox",{name:"Existing organization"}).click();await p.getByRole("option",{name:"Newly available existing team (active)"}).click();
+      await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);expect((await writes(p))[0].input.orgId).toBe(8);
+    });
+  });
+  it("hides prior identity-specific controls while verified identity refresh is pending", async () => {
+    await journey({signed:true,organizations:[{id:7,name:"Previous private A",status:"active"},{id:8,name:"Previous private B",status:"active"}]},390,async p=>{
+      await p.getByRole("combobox",{name:"Existing organization"}).waitFor();
+      await p.evaluate(()=>{const w=window as any;w.__fixture.email="next@echelon.test";w.__fixture.deferIdentity=true;void w.__qc.invalidateQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});});
+      await p.waitForFunction(()=>!!(window as any).__releaseIdentity);await p.waitForTimeout(50);
+      expect(await p.getByText(/Manager: manager@echelon.test/).count()).toBe(0);expect(await p.getByRole("combobox",{name:"Existing organization"}).count()).toBe(0);
+      expect(await p.getByRole("checkbox",{name:"Manager email is the same as billing email"}).count()).toBe(0);expect(await checkout(p).isDisabled()).toBe(true);expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("refreshes owner discovery on failed scoped coverage retry after the final team disappears", async () => {
+    await journey({signed:true,coverage:[],fail:"teamFlex.checkoutCoverage"},390,async p=>{
+      await p.getByRole("alert").filter({hasText:"Synthetic read failed"}).waitFor();
+      await p.evaluate(()=>{const w=window as any;w.__fixture.organizations=[];w.__fixture.nullCoverage=true;w.__fixture.fail=null;});
+      await p.getByRole("button",{name:"Retry",exact:true}).click();
+      await p.getByRole("button",{name:"Start a new organization order",exact:true}).waitFor();expect(await checkout(p).isDisabled()).toBe(true);expect(await writes(p)).toEqual([]);
     });
   });
 
