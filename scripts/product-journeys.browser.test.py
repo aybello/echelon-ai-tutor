@@ -35,8 +35,11 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         self.audit = module.Audit(SimpleNamespace(base_url=ORIGIN, output_dir=self.output.name,
             timeout_ms=1200, route_timeout_seconds=10, journey_timeout_seconds=15))
         self.playwright = await async_playwright().start()
+        # This suite verifies offline transport and native site navigation.
+        # Use Chromium's genuine unsupported-WebGL mode, not a mocked canvas;
+        # the pump's separate browser suite verifies real WebGL and rotating pixels.
         self.browser = await self.playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH", "/usr/bin/chromium"),
-            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-webgl"])
         expect.set_options(timeout=1200)
         self.blocked = []
         self.calls = {}
