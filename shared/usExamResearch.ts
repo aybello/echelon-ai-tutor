@@ -4996,7 +4996,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Standardized WPI use is verified for the regular wastewater program, but the Small Lagoon exception's exam authorship and standardized/customized status were not explicitly established. Drinking-water exam authorship also remains ambiguous.",
       "Live sources were accessed October 4, 2026 for the requested October 3, 2026 cutoff; an archived snapshot proving that exact day's wording was not established.",
       "October 11, 2026 update: This state has a local, customized or state-defined drinking-water exam route that is not a verified match for Echelon's standardized WPI Class I course. Shared routing remains off.",
-      "December 17, 2026 recheck: DWQ's exam, exam-prep and grandfather pages confirm WPI standardized wastewater and collection exams but name no collection grades and no grade-to-class pairing. The linked Exam Details and booklet documents on lf-public.deq.utah.gov could not be opened by automated fetch (cookie sign-in page). Collection shared levels stay empty."
+      "December 17, 2026 recheck: Utah Admin. Code R317-10-4 confirms collection Grades I to IV; R317-10-10 (Examination) names no exam provider or class. DWQ's exam, exam-prep and grandfather pages confirm WPI standardized wastewater and collection exams but give no grade-to-class pairing. The linked Exam Details and booklet documents on lf-public.deq.utah.gov could not be opened by automated fetch (cookie sign-in page), and documents.deq.utah.gov did not respond. Collection shared levels stay empty."
     ],
     "name": "Utah",
     "streams": [
@@ -5067,7 +5067,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Utah Department of Environmental Quality, Division of Water Quality",
         "authorityUrl": "https://deq.utah.gov/dwq/ww-opcert",
         "examSystem": "wpi-standardized",
-        "localLevels": "Current collection grade names not verified in the opened official sources.",
+        "localLevels": "Grade I to Grade IV (Utah Admin. Code R317-10-4: four levels each for collection and treatment, Grade I lowest, Grade IV highest).",
         "note": "Standardized WPI use is explicitly supported by DWQ's wastewater preparation page together with its collection-specific examination description - not by drinking-water evidence or PSI delivery. Shared levels remain empty because the opened sources did not establish local grade names and their correspondence to WPI Classes I–IV.",
         "sources": [
           {
