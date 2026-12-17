@@ -1,0 +1,32 @@
+@Échantillonnage selon le Règlement|RQEP|Nombre d'échantillons
+Un réseau dessert 130 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques selon l'article 11?|Minimum = 100 + (population - 100 000) / 10 000|100+(130000-100000)/10000|échantillons par mois|0|130, 13, 100|h
+Un réseau qui alimente plusieurs bâtiments prélève 8 échantillons par mois. Combien doivent au minimum provenir des extrémités?|Extrémités = 50 % du nombre mensuel prescrit|8*0.5|échantillons|0|2, 8, 6|e
+Pendant une reprise, 3 800 personnes sont desservies. Combien d'échantillons de reprise faut-il au total sur les deux jours, à 4 par jour?|Total = échantillons par jour x 2 jours|4*2|échantillons|0|4, 16, 38|m
+Pendant une reprise, 9 000 personnes sont desservies. À raison de 1 échantillon par 1 000 personnes par jour, combien faut-il d'échantillons au total sur les deux jours?|Total = (population / 1 000) x 2 jours|9000/1000*2|échantillons|0|9, 36, 20|m
+Un réseau a prélevé 30 échantillons en 30 jours. Combien au minimum doivent être exempts de coliformes totaux selon la règle des 90 %?|Échantillons exempts = nombre prélevé x 0,90|30*0.90|échantillons|0|3, 29, 30|h
+@Captage et pompage d'eau souterraine|GUIDEOTUND|Niveaux et rendement
+Le niveau statique d'un puits est à 8,6 m sous le repère et le niveau dynamique à 15,3 m. Quel est le rabattement?|Rabattement = niveau dynamique - niveau statique|15.3-8.6|m|1|23.9, 8.6, 15.3|e
+Un puits a un rabattement de 5,5 m en pompant 11 L/s. Quelle est sa capacité spécifique?|Capacité spécifique = débit / rabattement|11/5.5|L/s par m|1|60.5, 0.5, 5.5|m
+Un puits a une capacité spécifique de 1,8 L/s par m. Quel débit donnerait-il avec un rabattement de 7 m?|Débit (L/s) = capacité spécifique x rabattement|1.8*7|L/s|1|3.9, 0.3, 8.8|m
+Le repère de mesure est à 0,6 m au-dessus du sol. La sonde lit 14,2 m entre le repère et l'eau. À quelle profondeur sous le sol se trouve l'eau?|Profondeur sous le sol = lecture - hauteur du repère|14.2-0.6|m|1|14.8, 14.2, 8.5|h
+@Captage et pompage d'eau souterraine|GUIDEOTUND|Production
+Un puits pompe 16 L/s pendant 9 heures. Quel volume a-t-il produit?|Volume (m³) = débit (L/s) x temps (s) / 1 000|16*9*3600/1000|m³|0|144, 9600, 1440|e
+Le réseau a besoin de 980 m³ par jour. Un puits fournit 13 L/s. Combien d'heures de pompage par jour faut-il?|Temps (h) = volume (m³) x 1 000 / débit (L/s) / 3 600|980*1000/13/3600|h|1|75.4, 12.7, 3.5|m
+Deux puits produisent respectivement 9 L/s et 14 L/s. Ils pompent ensemble pendant 12 heures. Quel volume total produisent-ils?|Volume (m³) = (débit 1 + débit 2) x temps (s) / 1 000|(9+14)*12*3600/1000|m³|0|276, 605, 1987|m
+Les heures de marche d'une pompe de puits passent de 18 412 h à 18 630 h en un mois. Elle pompe 12 L/s. Quel volume a-t-elle produit ce mois-là?|Volume (m³) = heures x 3 600 x débit (L/s) / 1 000|(18630-18412)*3600*12/1000|m³|0|2616, 218, 805|h
+@Pompage de l'eau potable dans le réseau|GUIDEOTUND|Pression et hauteur
+La pression de refoulement d'une pompe est de 590 kPa et la pression d'aspiration de 70 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(590-70)/9.81|m|1|67.3, 60.1, 520|m
+Un réservoir surélevé a son niveau d'eau à 41 m au-dessus d'un usager. Quelle pression statique théorique a l'usager?|Pression (kPa) = hauteur (m) x 9,81|41*9.81|kPa|0|4, 41, 451|e
+Il faut maintenir 350 kPa à un point situé 12 m plus haut que le poste. Quelle pression faut-il au minimum au poste, sans tenir compte des pertes?|Pression au poste = pression voulue + dénivelé (m) x 9,81|350+12*9.81|kPa|0|232, 362, 4410|h
+@Pompage de l'eau potable dans le réseau|GUIDEOTUND|Puissance, rendement et énergie
+Une pompe débite 0,035 m³/s sur une hauteur de 58 m. Quelle puissance hydraulique fournit-elle?|Puissance (kW) = débit (m³/s) x hauteur (m) x 9,81|0.035*58*9.81|kW|1|2, 199.1, 0.2|m
+Le moteur d'une pompe consomme 30 kW et l'eau reçoit 21 kW. Quel est le rendement global?|Rendement (%) = puissance fournie / puissance consommée x 100|21/30*100|%|0|143, 9, 51|e
+Une pompe doit fournir 45 L/s sur 40 m avec un rendement global de 75 %. Quelle puissance électrique faut-il?|Puissance (kW) = débit (m³/s) x hauteur x 9,81 / rendement|0.045*40*9.81/0.75|kW|1|17.7, 13.2, 1800|h
+Un poste consomme 6 200 kWh pour pomper 41 000 m³ dans le mois. Quelle énergie faut-il par mètre cube?|Énergie (kWh/m³) = énergie (kWh) / volume (m³)|6200/41000|kWh/m³|3|6.613, 1.512, 0.661|m
+@Pompage de l'eau potable dans le réseau|GUIDEOTUND|Lois d'affinité
+Une pompe débite 52 L/s à 1 760 tr/min. On la fait tourner à 1 500 tr/min. Quel débit théorique donnera-t-elle?|Nouveau débit = débit initial x (nouvelle vitesse / vitesse initiale)|52*1500/1760|L/s|1|61, 37.8, 50.5|h
+Une pompe absorbe 18 kW à 1 780 tr/min. Quelle puissance théorique absorbera-t-elle à 1 600 tr/min?|Nouvelle puissance = puissance initiale x (nouvelle vitesse / vitesse initiale)³|18*(1600/1780)*(1600/1780)*(1600/1780)|kW|1|16.2, 14.5, 24.8|h
+@Pompage de l'eau potable dans le réseau|GUIDEOTUND|Réservoirs
+Un réservoir cylindrique de 9 m de diamètre voit son niveau baisser de 2,2 m en une heure sans alimentation. Quel débit moyen a quitté le réservoir, en L/s?|Débit (L/s) = 3,1416 x rayon² x baisse (m) x 1 000 / 3 600|3.1416*4.5*4.5*2.2*1000/3600|L/s|1|140, 155.5, 9.9|h
+Un réservoir de 600 m³ est rempli à 35 L/s pendant que le réseau en tire 20 L/s. Combien d'heures pour passer de vide à plein?|Temps (h) = volume (m³) x 1 000 / (entrée - sortie) / 3 600|600*1000/(35-20)/3600|h|1|4.8, 3, 8.3|m
+Un réservoir rectangulaire mesure 12 m sur 8 m. Son niveau monte de 0,75 m. Quel volume d'eau a été ajouté?|Volume (m³) = longueur x largeur x hausse du niveau|12*8*0.75|m³|0|96, 20, 128|e
