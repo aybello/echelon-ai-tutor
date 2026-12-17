@@ -3,7 +3,7 @@ import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
-import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, usCourseHref } from "@/lib/stateConfig";
+import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, usCourseHref, resolveUSProgram } from "@/lib/stateConfig";
 import { usCatalogueCourses, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 
@@ -35,7 +35,7 @@ export default function USCourses() {
     selectedHeading.current.focus({ preventScroll: true });
     selectedHeading.current.scrollIntoView({ block: "start" });
   }, [selected?.courseKey]);
-  const statePrograms = state ? state.programs.filter(program => !stream || program.stream === stream.key) : [];
+  const statePrograms = state ? state.programs.filter(program => !stream || program.stream === stream.key).map(program => resolveUSProgram(program)) : [];
   const coveragePrograms = statePrograms.map(program => ({
     program,
     streamLabel: US_STREAMS.find(item => item.key === program.stream)?.label ?? program.stream,

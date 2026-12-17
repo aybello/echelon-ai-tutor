@@ -126,3 +126,32 @@ describe("source-backed US exam routing", () => {
     expect(usCourseHref(course,"practice")).toBeNull();
   });
 });
+
+describe("Missouri's announced January 1, 2027 WPI switch", () => {
+  const missouri = getStateBySlug("missouri")!;
+  const before = new Date("2026-12-31T23:59:00-06:00");
+  const after = new Date("2027-01-01T00:00:00-06:00");
+  const levels = (stream: string, now: Date) => matchedUSCourses(missouri, stream, now).map(course => `${course.track}:${course.classLevel}`).sort();
+
+  it("links no shared WPI course before the switch", () => {
+    for (const stream of ["water-treatment", "water-distribution", "wastewater-treatment"]) {
+      expect(matchedUSCourses(missouri, stream, before)).toHaveLength(0);
+    }
+    const raw = missouri.programs.find(item => item.stream === "water-treatment")!;
+    expect(getUSProgramCoverage(raw, before).hasSharedCourse).toBe(false);
+  });
+
+  it("links only the crosswalked WPI classes from midnight Central time", () => {
+    expect(levels("water-treatment", after)).toEqual(["water-treatment:1"]);
+    expect(levels("water-distribution", after)).toEqual(["water-distribution:2"]);
+    expect(levels("wastewater-treatment", after)).toEqual(["wastewater-treatment:1", "wastewater-treatment:2", "wastewater-treatment:3", "wastewater-treatment:4"]);
+    expect(matchedUSCourses(missouri, "wastewater-collection", after)).toHaveLength(0);
+    const raw = missouri.programs.find(item => item.stream === "water-treatment")!;
+    expect(getUSProgramCoverage(raw, after)).toMatchObject({ kind: "wpi-direct", hasSharedCourse: true });
+  });
+
+  it("ignores a scheduled change with an unreadable date", () => {
+    const evidence = program({ examSystem: "unverified", verifiedSharedLevels: [], scheduledChange: { effectiveFrom: "not a date", examSystem: "wpi-standardized", verifiedSharedLevels: [1], note: "x" } });
+    expect(isSharedProgram(evidence, after)).toBe(false);
+  });
+});
