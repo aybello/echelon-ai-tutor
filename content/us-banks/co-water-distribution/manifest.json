@@ -1,0 +1,76 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "co-water-distribution",
+  "state": "CO",
+  "stream": "water-distribution",
+  "label": "Colorado Water Distribution Operator (Classes 1-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Colorado water distribution operator certification (Classes 1 to 4), organized by the Colorado certification framework plus general distribution practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 60,
+  "sha256": "edfd0327fe2dc70337fad0bc4c860f1213cfc5d2e3c00e92686ec43ad3daeff3",
+  "modules": {
+    "Colorado operator certification rules": 17,
+    "Distribution system components and storage": 29,
+    "Valves and hydrants": 25,
+    "Main installation, repair and disinfection": 31,
+    "Pumping, pressure and hydraulics": 29,
+    "Cross-connection control": 19,
+    "Water quality in the distribution system": 29,
+    "Meters and services": 21,
+    "Monitoring and regulations": 24,
+    "Safety": 26
+  },
+  "difficulty": {
+    "easy": 66,
+    "medium": 132,
+    "hard": 52
+  },
+  "topics": {
+    "Colorado certification framework": 17,
+    "Distribution system components and storage": 22,
+    "Valves and hydrants": 17,
+    "Main installation, repair and disinfection": 22,
+    "Pumping, pressure and hydraulics": 18,
+    "Cross-connection control": 16,
+    "Water quality in the distribution system": 22,
+    "Meters and services": 14,
+    "Monitoring and regulations": 20,
+    "Safety": 22,
+    "Storage calculations": 7,
+    "Hydrant and valve calculations": 8,
+    "Main disinfection and pipe calculations": 9,
+    "Pumping and pressure calculations": 11,
+    "Cross-connection calculations": 3,
+    "Water quality calculations": 7,
+    "Meter and service calculations": 7,
+    "Monitoring calculations": 4,
+    "Safety calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 60,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 190,
+      "longestRate": 0.3,
+      "shortestRate": 0.021052631578947368,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
