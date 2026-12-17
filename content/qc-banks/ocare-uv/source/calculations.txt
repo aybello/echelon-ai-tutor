@@ -1,0 +1,62 @@
+@Aspects réglementaires|RQEP|Délais et normes
+Une installation est mise en service le 4 mars. À quel jour de l'année, au plus tard, la déclaration doit-elle être transmise, si le 4 mars est le 63e jour?|Jour limite = jour de mise en service + 30|63+30|jour de l'année|0|33, 70, 63|m
+Un résultat de plomb est de 0,008 mg/L. De combien dépasse-t-il la norme de 0,005 mg/L?|Dépassement = résultat - norme|0.008-0.005|mg/L|3|0.013, 0.005, 0.030|m
+@Prélèvements d'échantillons|RQEP|Nombres d'échantillons
+Un réseau de 5 600 personnes alimente plusieurs bâtiments. Combien d'échantillons mensuels doivent au minimum provenir des extrémités?|Extrémités = 8 x 50 %|8*0.5|échantillons|0|8, 2, 28|m
+Un réseau dessert 760 personnes. Combien d'échantillons bactériologiques faut-il au minimum sur 12 mois?|Total = 2 par mois x 12 mois|2*12|échantillons|0|12, 48, 760|e
+Combien d'échantillons de turbidité faut-il pour un réseau en service toute l'année pendant 3 ans?|Total = 12 par an x années|12*3|échantillons|0|4, 15, 360|e
+Un réseau dessert 3 400 personnes. Combien d'échantillons bactériologiques faut-il au minimum par année?|Total = 8 par mois x 12 mois|8*12|échantillons|0|34, 24, 408|m
+Le chlore total mesuré est de 1,4 mg/L et le chlore libre de 0,3 mg/L. Quelle est la concentration de chloramines?|Chloramines = total - libre|1.4-0.3|mg/L|1|1.7, 0.3, 1.4|e
+Un échantillon est prélevé à 9 h 30 et arrive au laboratoire à 15 h 15. Combien d'heures se sont écoulées?|Durée (h) = (minutes d'arrivée - minutes de prélèvement) / 60|(15*60+15-(9*60+30))/60|h|2|6.15, 24.75, 5.45|m
+Un résultat d'arsenic est de 12 µg/L. À combien de mg/L cela correspond-il?|mg/L = µg/L / 1 000|12/1000|mg/L|3|0.120, 1.200, 12.000|m
+Un résultat de manganèse est de 0,09 mg/L. Quel pourcentage de la norme de 0,12 mg/L représente-t-il?|Pourcentage = résultat / norme x 100|0.09/0.12*100|%|0|133, 3, 9|m
+Sur 30 jours, 30 échantillons ont été prélevés. Combien au moins doivent être exempts de coliformes totaux?|Exempts = nombre x 0,90|30*0.90|échantillons|0|3, 30, 21|h
+Un réseau de 12 personnes est sous la limite de 21 personnes. Combien de personnes manque-t-il pour atteindre le premier palier du tableau d'échantillonnage?|Écart = 21 - population|21-12|personnes|0|33, 12, 21|h
+@Situations hors normes|RQEP|Reprise et règle des 90 %
+Pour un réseau de 2 800 personnes, combien d'échantillons de reprise faut-il au total sur les deux jours?|Total = 4 par jour x 2 jours|4*2|échantillons|0|4, 16, 28|e
+Pour un réseau de 9 000 personnes, combien d'échantillons de reprise faut-il par jour, à 1 par 1 000 personnes?|Échantillons par jour = population / 1 000|9000/1000|échantillons par jour|0|18, 4, 90|m
+Pour un réseau de 26 000 personnes, combien d'échantillons de reprise faut-il au total sur deux jours, à 20 par jour?|Total = 20 x 2 jours|20*2|échantillons|0|20, 52, 26|m
+Sur 30 jours, 40 échantillons ont été prélevés. Combien au plus peuvent contenir des coliformes totaux?|Positifs permis = nombre x 0,10|40*0.10|échantillons|0|1, 36, 10|m
+@Situations hors normes|RQEP|Dépassements
+Un résultat de nitrates et nitrites est de 11,6 mg/L (en N). De combien dépasse-t-il la norme de 10,0 mg/L?|Dépassement = résultat - norme|11.6-10.0|mg/L|1|21.6, 10, 1.16|e
+Un résultat de THM est de 104 µg/L. Quel pourcentage de la norme de 80 µg/L représente-t-il?|Pourcentage = résultat / norme x 100|104/80*100|%|0|77, 24, 184|m
+Un résultat de turbidité est de 7,5 UTN. Combien de fois la norme de 5 UTN cela représente-t-il?|Rapport = résultat / norme|7.5/5|fois|1|0.7, 2.5, 37.5|m
+Un appareil UV est conçu pour 45 L/min. Le débit mesuré est de 54 L/min. De quel pourcentage dépasse-t-on le débit nominal?|Dépassement (%) = (mesuré - nominal) / nominal x 100|(54-45)/45*100|%|0|17, 120, 9|h
+@Installations de captage|FICHEOCAREUV|Niveaux et rendement
+Le niveau statique d'un puits est à 5,4 m et le niveau dynamique à 11,9 m. Quel est le rabattement?|Rabattement = dynamique - statique|11.9-5.4|m|1|17.3, 5.4, 11.9|e
+Un puits pompe 3 L/s avec un rabattement de 4 m. Quelle est sa capacité spécifique?|Capacité spécifique = débit / rabattement|3/4|L/s par m|2|12, 1.33, 7|m
+Le repère d'un puits est 0,5 m au-dessus du sol. La sonde lit 7,3 m. À quelle profondeur sous le sol se trouve l'eau?|Profondeur = lecture - hauteur du repère|7.3-0.5|m|1|7.8, 7.3, 0.5|m
+La pompe est à 26 m sous le repère et le niveau dynamique à 21,5 m. Quelle hauteur d'eau reste au-dessus de la pompe?|Hauteur = profondeur de la pompe - niveau dynamique|26-21.5|m|1|47.5, 21.5, 26|m
+@Installations de captage|FICHEOCAREUV|Volumes et débits
+Un puits de 150 mm de diamètre contient 18 m d'eau. Quel volume contient-il, en litres?|Volume (L) = 3,1416 x rayon² x hauteur x 1 000|3.1416*0.075*0.075*18*1000|L|0|1272, 254, 3.2|h
+Une pompe débite 2,5 L/s pendant 6 heures. Quel volume produit-elle?|Volume (m³) = débit x heures x 3 600 / 1 000|2.5*6*3600/1000|m³|0|15, 9, 540|e
+Un petit réseau consomme 45 m³ par jour. La pompe débite 2 L/s. Combien d'heures par jour la pompe doit-elle fonctionner?|Heures = volume x 1 000 / débit / 3 600|45*1000/2/3600|h|2|22.5, 81, 0.16|m
+Une source captée donne 0,6 L/s. Quel volume fournit-elle par jour?|Volume (m³/j) = débit x 86 400 / 1 000|0.6*86400/1000|m³/j|1|518.4, 0.6, 14.4|m
+@Installations de captage|FICHEOCAREUV|Pression
+Un pressostat démarre la pompe à 210 kPa et l'arrête à 350 kPa. Quel est l'écart de pression?|Écart = arrêt - démarrage|350-210|kPa|0|560, 1.67, 210|e
+Une pression de 350 kPa correspond à quelle hauteur d'eau?|Hauteur (m) = pression / 9,81|350/9.81|m|1|3433.5, 35, 3.6|e
+@Principaux traitements domestiques|FICHEOCAREUV|Appareils
+Une lampe UV a une durée de vie de 9 000 heures et fonctionne en continu. Combien de jours dure-t-elle?|Jours = heures / 24|9000/24|j|0|216000, 9, 750|m
+Un appareil UV fournit une intensité de 8 mW/cm² et l'eau y reste exposée 5 s. Quelle dose reçoit-elle?|Dose (mJ/cm²) = intensité (mW/cm²) x temps (s)|8*5|mJ/cm²|0|13, 1.6, 400|m
+@Réseau de distribution d'eau potable|FICHEOCAREUV|Volumes et vitesses
+Quel volume d'eau contiennent 220 m de conduite de 100 mm de diamètre intérieur, en litres?|Volume (L) = 3,1416 x rayon² x longueur x 1 000|3.1416*0.05*0.05*220*1000|L|0|6912, 173, 22|m
+Une conduite de 150 mm mesure 340 m. Quel volume contient-elle, en m³?|Volume (m³) = 3,1416 x rayon² x longueur|3.1416*0.075*0.075*340|m³|1|24, 0.6, 25.5|m
+Une conduite de 100 mm transporte 3 L/s. Quelle est la vitesse de l'eau?|Vitesse (m/s) = débit (m³/s) / (3,1416 x rayon²)|0.003/(3.1416*0.05*0.05)|m/s|2|0.1, 3.82, 1.53|h
+Pour rincer 6 m³ de conduite trois fois avec un débit de 5 L/s, combien de minutes faut-il?|Temps (min) = volume total x 1 000 / débit / 60|6*3*1000/5/60|min|0|20, 3600, 360|m
+Un robinet de rinçage coule à 4 L/s pendant 25 minutes. Quel volume a été utilisé?|Volume (m³) = débit x minutes x 60 / 1 000|4*25*60/1000|m³|1|100, 0.1, 6000|e
+@Réseau de distribution d'eau potable|FICHEOCAREUV|Pression
+Une pression de 300 kPa correspond à quelle hauteur d'eau?|Hauteur (m) = pression / 9,81|300/9.81|m|1|2943, 30, 3.1|e
+Un réservoir est 28 m au-dessus d'un bâtiment. Quelle pression statique théorique a le bâtiment?|Pression (kPa) = hauteur x 9,81|28*9.81|kPa|0|3, 28, 2747|e
+La pression statique est de 380 kPa et la pression pendant un rinçage de 290 kPa. Quelle est la chute en pourcentage?|Chute (%) = (statique - résiduelle) / statique x 100|(380-290)/380*100|%|1|31, 76.3, 90|m
+Un bâtiment est 9 m plus haut que la pompe. La pression à la pompe est de 340 kPa. Quelle pression statique théorique a le bâtiment?|Pression = pression à la pompe - dénivelé x 9,81|340-9*9.81|kPa|0|428, 331, 35|h
+@Réseau de distribution d'eau potable|FICHEOCAREUV|Consommation et fuites
+Un réseau dessert 45 résidences qui consomment 0,8 m³ par jour chacune. Quelle production faut-il par jour?|Production = résidences x consommation|45*0.8|m³/j|0|56, 4, 360|e
+La production est de 48 m³/j et la consommation mesurée de 39 m³/j. Quel pourcentage de l'eau produite est perdu?|Pertes (%) = (production - consommation) / production x 100|(48-39)/48*100|%|1|23.1, 81.3, 9|m
+Une fuite perd 0,15 L/s. Quel volume perd-elle en 30 jours?|Volume (m³) = débit x 86 400 x jours / 1 000|0.15*86400*30/1000|m³|0|13, 4.5, 38880|m
+Le débit de nuit est de 0,4 L/s, dont 0,1 L/s de consommation légitime. Quel volume de fuites estime-t-on par jour?|Fuites (m³/j) = (débit de nuit - légitime) x 86,4|(0.4-0.1)*86.4|m³/j|1|34.6, 8.6, 0.3|h
+Une famille de 4 personnes consomme 220 L par personne par jour. Quel volume consomme-t-elle par mois de 30 jours?|Volume (m³) = personnes x L/j x jours / 1 000|4*220*30/1000|m³|1|6.6, 0.9, 880|m
+@Réseau de distribution d'eau potable|FICHEOCAREUV|Réservoir sous pression
+Un pressostat démarre à 280 kPa et arrête à 420 kPa. Quel est l'écart en mètres d'eau?|Écart (m) = (arrêt - démarrage) / 9,81|(420-280)/9.81|m|1|140, 71.4, 1.4|m
+Un réservoir sous pression fournit 75 L utiles par cycle. La consommation est de 0,25 L/s. Combien de secondes la pompe reste-t-elle arrêtée?|Arrêt (s) = volume / consommation|75/0.25|s|0|19, 75, 3000|m
+Une pompe démarre 12 fois par heure. Combien de démarrages fait-elle en une journée?|Démarrages = par heure x 24|12*24|démarrages|0|36, 2, 144|e
+Un réservoir à surface libre de 3 m de diamètre voit son niveau monter de 0,9 m. Quel volume a été ajouté?|Volume = 3,1416 x rayon² x hausse|3.1416*1.5*1.5*0.9|m³|2|25.45, 2.12, 8.48|h
