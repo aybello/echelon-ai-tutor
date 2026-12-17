@@ -14,6 +14,8 @@ vi.mock("react", async original => ({
   useRef: (initial: any) => { const i = h.cursor++; return h.state[i] ??= { current: initial }; },
   useEffect: vi.fn(),
   useMemo: (fn: any) => fn(),
+  useContext: () => ({ language: "en", setLanguage: vi.fn() }),
+  useCallback: (fn: any) => fn,
 }));
 vi.mock("@tanstack/react-query", async original => ({
   ...await original<typeof import("@tanstack/react-query")>(),
