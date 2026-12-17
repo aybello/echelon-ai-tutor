@@ -22,6 +22,12 @@ export interface USProgramEvidence {
   sources: { url: string; title: string; evidence: string }[];
   /** State-specific course keys approved for this exact local program only. */
   directCourseKeys?: string[];
+  /**
+   * An officially announced, dated change to this program. From `effectiveFrom`
+   * (an ISO timestamp) it replaces the exam system, shared levels and note, with
+   * no code change or deploy. Before that moment it has no effect at all.
+   */
+  scheduledChange?: { effectiveFrom: string; examSystem: USExamSystem; verifiedSharedLevels: number[]; note: string };
 }
 export interface USStateResearch {
   code: string;
@@ -50,6 +56,15 @@ export interface USProgramCoverage {
   hasSharedCourse: boolean;
 }
 export const US_RESEARCH_CHECKED_DATE = "2026-10-11";
+/** The program as it stands at `now`: a scheduled change applies only once its date has passed. */
+export function resolveUSProgram(program: USProgramEvidence, now: Date = new Date()): USProgramEvidence {
+  const change = program.scheduledChange;
+  if (!change) return program;
+  const from = Date.parse(change.effectiveFrom);
+  if (!Number.isFinite(from) || now.getTime() < from) return program;
+  const { scheduledChange: _applied, ...rest } = program;
+  return { ...rest, examSystem: change.examSystem, verifiedSharedLevels: change.verifiedSharedLevels, note: change.note };
+}
 export const US_STATE_CONFIGS = Object.fromEntries(US_STATE_NAMES.map(identity => {
   const research = US_EXAM_RESEARCH.find(item => item.code === identity.code);
   const programs = US_STREAMS.map(({ key }): USProgramEvidence => research?.streams.find(program => program.stream === key) ?? {
@@ -66,7 +81,8 @@ export function getStateByCode(code?: string | null): USStateConfig | undefined 
   const identity = usStateIdentity(code);
   return identity ? US_STATE_CONFIGS[identity.code] : undefined;
 }
-export function isSharedProgram(program: USProgramEvidence): boolean {
+export function isSharedProgram(evidence: USProgramEvidence, now?: Date): boolean {
+  const program = resolveUSProgram(evidence, now);
   return ["wpi-standardized", "mixed"].includes(program.examSystem) && program.sources.length > 0 && program.verifiedSharedLevels.some(level => Number.isInteger(level) && level >= 1 && level <= 4);
 }
 /**
@@ -74,7 +90,8 @@ export function isSharedProgram(program: USProgramEvidence): boolean {
  * In particular, a WPI mention, membership, provider, or generic ABC reference
  * never creates a shared-course match on its own.
  */
-export function getUSProgramCoverage(program: USProgramEvidence): USProgramCoverage {
+export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): USProgramCoverage {
+  const program = resolveUSProgram(evidence, now);
   if (program.examSystem === "wpi-standardized" && isSharedProgram(program)) {
     return {
       kind: "wpi-direct",
@@ -126,9 +143,10 @@ export function directUSStateCourses(state: USStateConfig, stream?: string): Cou
       program.stream === stream && (program.directCourseKeys ?? []).includes(course.courseKey),
     ));
 }
-export function matchedUSCourses(state: USStateConfig, stream?: string): CourseEntry[] {
+export function matchedUSCourses(state: USStateConfig, stream?: string, now?: Date): CourseEntry[] {
   const direct = directUSStateCourses(state, stream);
-  const shared = sharedUSCourses(stream).filter(course => state.programs.some(program => program.stream === course.track && isSharedProgram(program) && program.verifiedSharedLevels.includes(course.classLevel)));
+  const programs = state.programs.map(program => resolveUSProgram(program, now));
+  const shared = sharedUSCourses(stream).filter(course => programs.some(program => program.stream === course.track && isSharedProgram(program) && program.verifiedSharedLevels.includes(course.classLevel)));
   return [...new Map([...direct, ...shared].map(course => [course.courseKey, course])).values()];
 }
 /** Independent practice is not a verified state exam match or a commercial grant. */
@@ -143,8 +161,8 @@ export function independentUSPracticeCourses(state?: USStateConfig, stream?: str
  * The catalogue page and every link into it use this one list, so a link can
  * only ever point at a course the page will actually show.
  */
-export function usCatalogueCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
-  const listed = state ? matchedUSCourses(state, stream) : sharedUSCourses(stream);
+export function usCatalogueCourses(state?: USStateConfig, stream?: string, now?: Date): CourseEntry[] {
+  const listed = state ? matchedUSCourses(state, stream, now) : sharedUSCourses(stream);
   const practice = independentUSPracticeCourses(state, stream);
   return [...new Map([...listed, ...practice].map(course => [course.courseKey, course])).values()];
 }
@@ -167,7 +185,8 @@ export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "f
   if (state) query.set("state", state);
   return `${path}?${query}`;
 }
-export function usProgramLabel(program: USProgramEvidence): string {
+export function usProgramLabel(evidence: USProgramEvidence, now?: Date): string {
+  const program = resolveUSProgram(evidence, now);
   const coverage = getUSProgramCoverage(program);
   if (coverage.kind === "wpi-direct") return "WPI Direct";
   if (coverage.kind === "state-with-wpi-component") return "State program + WPI component";
