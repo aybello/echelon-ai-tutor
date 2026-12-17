@@ -775,7 +775,7 @@ FOG solidifies in sewers and causes blockages.
 
 What is a grease interceptor?
 
-- **A.** A chemical sold to dissolve grease in the sewer
+- **A.** A chemical sold to dissolve grease once it reaches the sewer
 - **B.** A screen that removes rags and grease at the treatment plant
 - **C.** A device that traps fats and oils before they enter the sewer
 - **D.** A pump that moves grease out of a manhole
@@ -791,7 +791,7 @@ Why are chemical root control treatments used carefully?
 - **A.** They add too much oxygen to the sewage
 - **B.** They make the pipe slope steeper over time as the roots die back
 - **C.** They can harm plants, workers and the treatment process if misused
-- **D.** They raise the flow velocity too much
+- **D.** They raise the flow velocity too much for the sewer to handle safely
 
 **Answer: C. They can harm plants, workers and the treatment process if misused**
 
@@ -817,7 +817,7 @@ What is a hot spot in a sewer maintenance program?
 - **A.** A section needing frequent cleaning because of repeated problems
 - **B.** A manhole where the cover is warm to touch after a hot day
 - **C.** A lift station with a broken heater
-- **D.** A place where sewage is very hot from industry
+- **D.** A place where sewage arrives very hot from an industrial user
 
 **Answer: A. A section needing frequent cleaning because of repeated problems**
 
@@ -853,7 +853,7 @@ Cleaning first gives a clearer view of the pipe.
 
 What does a sag in a sewer pipe cause?
 
-- **A.** A high spot that dries out the pipe
+- **A.** A high spot where the pipe dries out
 - **B.** A joint that rotates when flow passes
 - **C.** A low spot where water and solids collect
 - **D.** A leak that lets air into the pipe
@@ -869,7 +869,7 @@ What is smoke testing used for?
 - **A.** Finding sources of inflow such as roof drains and broken pipes
 - **B.** Testing a worker's breathing apparatus
 - **C.** Disinfecting the inside of a sewer main
-- **D.** Measuring how fast the flow moves through the sewer section
+- **D.** Measuring how fast the flow moves through each sewer section
 
 **Answer: A. Finding sources of inflow such as roof drains and broken pipes**
 
@@ -894,7 +894,7 @@ What is dye testing used for?
 
 - **A.** Finding the age of a sewer pipe
 - **B.** Confirming whether a drain is connected to the sewer
-- **C.** Coloring pipes so they are easy to see
+- **C.** Coloring the pipes so they are easier to see on camera
 - **D.** Measuring the chlorine residual in the sewer flow
 
 **Answer: B. Confirming whether a drain is connected to the sewer**
@@ -908,7 +908,7 @@ What is manhole inspection used to find?
 - **A.** Cracks, infiltration, corrosion and damaged frames
 - **B.** The number of homes connected to the sewer line
 - **C.** The pressure in the water main nearby
-- **D.** The color of the sewage at peak flow
+- **D.** The color of the sewage at peak flow in the morning
 
 **Answer: A. Cracks, infiltration, corrosion and damaged frames**
 
@@ -919,7 +919,7 @@ Manhole inspections find structural problems and I/I sources.
 What is a standard defect coding system such as NASSCO PACP used for?
 
 - **A.** Setting the chlorine dose at the plant
-- **B.** Pricing a new sewer construction job
+- **B.** Pricing a new sewer construction contract
 - **C.** Naming streets for sewer maps
 - **D.** Rating pipe defects in a consistent way
 
@@ -945,7 +945,7 @@ Flow monitoring shows wet-weather response and capacity.
 What is the purpose of a sewer system map or GIS?
 
 - **A.** To record the weather each day
-- **B.** To show customers where to pay their monthly sewer bills
+- **B.** To show customers where to pay their monthly sewer and water bills
 - **C.** To locate pipes, manholes and assets for operation and maintenance
 - **D.** To plan bus routes through the town
 
@@ -985,7 +985,7 @@ Why is excessive inflow and infiltration a problem?
 
 - **A.** It removes grease from the sewer walls
 - **B.** It uses capacity and can cause overflows and higher costs
-- **C.** It improves treatment by diluting the sewage
+- **C.** It improves treatment by diluting the sewage before it arrives
 - **D.** It lowers the plant's pumping costs a great deal
 
 **Answer: B. It uses capacity and can cause overflows and higher costs**
@@ -1075,7 +1075,7 @@ The wet well collects incoming flow for the pumps.
 What controls the start and stop of most lift station pumps?
 
 - **A.** A rain gauge mounted on the station roof
-- **B.** A timer set by the customer billing office
+- **B.** A timer set by the customer billing office for each pump
 - **C.** The operator turning the pumps on by hand once each hour
 - **D.** Level sensors such as floats or transducers in the wet well
 
@@ -1126,7 +1126,7 @@ Backup power keeps pumps operating in outages.
 
 What is short cycling of a lift station pump?
 
-- **A.** Running for many hours without stopping at all
+- **A.** Running for many hours without stopping once
 - **B.** Pumping in the reverse direction
 - **C.** Starting and stopping too often in a short time
 - **D.** Running at half speed all day
@@ -1178,7 +1178,7 @@ Drawdown timing with known wet well area gives pumping rate.
 
 Why are run-time hours recorded for lift station pumps?
 
-- **A.** To bill customers for their monthly sewer use
+- **A.** To bill customers for their monthly sewer use and fees
 - **B.** To record the weather each day
 - **C.** To track wear, estimate flows and plan maintenance
 - **D.** To set the chlorine dose at the plant
@@ -1218,7 +1218,7 @@ Air release valves vent gas that collects at high points.
 What is a common sign of water hammer in a force main?
 
 - **A.** A steady and quiet flow at all times
-- **B.** Clear water at the discharge manhole
+- **B.** Clear water flowing out at the discharge manhole
 - **C.** A slow drop in the wet well level over several days
 - **D.** Loud banging and pressure surges when pumps start or stop
 

@@ -765,7 +765,7 @@ What is a grease interceptor?
 - **A.** A pump that moves grease out of a manhole
 - **B.** A device that traps fats and oils before they enter the sewer
 - **C.** A screen that removes rags and grease at the treatment plant
-- **D.** A chemical sold to dissolve grease in the sewer
+- **D.** A chemical sold to dissolve grease once it reaches the sewer
 
 **Answer: B. A device that traps fats and oils before they enter the sewer**
 
@@ -776,7 +776,7 @@ Interceptors separate FOG at the source.
 Why are chemical root control treatments used carefully?
 
 - **A.** They can harm plants, workers and the treatment process if misused
-- **B.** They raise the flow velocity too much
+- **B.** They raise the flow velocity too much for the sewer to handle safely
 - **C.** They add too much oxygen to the sewage
 - **D.** They make the pipe slope steeper over time as the roots die back
 
@@ -803,7 +803,7 @@ What is a hot spot in a sewer maintenance program?
 
 - **A.** A lift station with a broken heater
 - **B.** A section needing frequent cleaning because of repeated problems
-- **C.** A place where sewage is very hot from industry
+- **C.** A place where sewage arrives very hot from an industrial user
 - **D.** A manhole where the cover is warm to touch after a hot day
 
 **Answer: B. A section needing frequent cleaning because of repeated problems**
@@ -841,7 +841,7 @@ Cleaning first gives a clearer view of the pipe.
 What does a sag in a sewer pipe cause?
 
 - **A.** A low spot where water and solids collect
-- **B.** A high spot that dries out the pipe
+- **B.** A high spot where the pipe dries out
 - **C.** A leak that lets air into the pipe
 - **D.** A joint that rotates when flow passes
 
@@ -853,7 +853,7 @@ Sags hold water and solids and can cause blockages.
 
 What is smoke testing used for?
 
-- **A.** Measuring how fast the flow moves through the sewer section
+- **A.** Measuring how fast the flow moves through each sewer section
 - **B.** Testing a worker's breathing apparatus
 - **C.** Finding sources of inflow such as roof drains and broken pipes
 - **D.** Disinfecting the inside of a sewer main
@@ -879,7 +879,7 @@ Notice prevents alarm when smoke appears at homes.
 
 What is dye testing used for?
 
-- **A.** Coloring pipes so they are easy to see
+- **A.** Coloring the pipes so they are easier to see on camera
 - **B.** Finding the age of a sewer pipe
 - **C.** Measuring the chlorine residual in the sewer flow
 - **D.** Confirming whether a drain is connected to the sewer
@@ -893,7 +893,7 @@ Dye in a downspout or fixture shows whether it reaches the sewer.
 What is manhole inspection used to find?
 
 - **A.** Cracks, infiltration, corrosion and damaged frames
-- **B.** The color of the sewage at peak flow
+- **B.** The color of the sewage at peak flow in the morning
 - **C.** The number of homes connected to the sewer line
 - **D.** The pressure in the water main nearby
 
@@ -906,7 +906,7 @@ Manhole inspections find structural problems and I/I sources.
 What is a standard defect coding system such as NASSCO PACP used for?
 
 - **A.** Naming streets for sewer maps
-- **B.** Pricing a new sewer construction job
+- **B.** Pricing a new sewer construction contract
 - **C.** Setting the chlorine dose at the plant
 - **D.** Rating pipe defects in a consistent way
 
@@ -934,7 +934,7 @@ What is the purpose of a sewer system map or GIS?
 - **A.** To record the weather each day
 - **B.** To locate pipes, manholes and assets for operation and maintenance
 - **C.** To plan bus routes through the town
-- **D.** To show customers where to pay their monthly sewer bills
+- **D.** To show customers where to pay their monthly sewer and water bills
 
 **Answer: B. To locate pipes, manholes and assets for operation and maintenance**
 
@@ -971,7 +971,7 @@ Inflow comes from roof drains, sump pumps, area drains and covers.
 Which is an example of an inflow source?
 
 - **A.** A leaking joint in a deep sewer
-- **B.** A cracked pipe below the groundwater table
+- **B.** A cracked pipe sitting below the groundwater table
 - **C.** A sump pump connected to the sanitary sewer
 - **D.** A root hole in an old clay pipe
 
@@ -983,7 +983,7 @@ Sump pumps and downspouts are direct inflow sources.
 
 Why is excessive inflow and infiltration a problem?
 
-- **A.** It improves treatment by diluting the sewage
+- **A.** It improves treatment by diluting the sewage before it arrives
 - **B.** It removes grease from the sewer walls
 - **C.** It lowers the plant's pumping costs a great deal
 - **D.** It uses capacity and can cause overflows and higher costs
@@ -1076,7 +1076,7 @@ What controls the start and stop of most lift station pumps?
 
 - **A.** The operator turning the pumps on by hand once each hour
 - **B.** Level sensors such as floats or transducers in the wet well
-- **C.** A timer set by the customer billing office
+- **C.** A timer set by the customer billing office for each pump
 - **D.** A rain gauge mounted on the station roof
 
 **Answer: B. Level sensors such as floats or transducers in the wet well**
@@ -1126,7 +1126,7 @@ Backup power keeps pumps operating in outages.
 
 What is short cycling of a lift station pump?
 
-- **A.** Running for many hours without stopping at all
+- **A.** Running for many hours without stopping once
 - **B.** Starting and stopping too often in a short time
 - **C.** Running at half speed all day
 - **D.** Pumping in the reverse direction
@@ -1179,7 +1179,7 @@ Drawdown timing with known wet well area gives pumping rate.
 Why are run-time hours recorded for lift station pumps?
 
 - **A.** To record the weather each day
-- **B.** To bill customers for their monthly sewer use
+- **B.** To bill customers for their monthly sewer use and fees
 - **C.** To track wear, estimate flows and plan maintenance
 - **D.** To set the chlorine dose at the plant
 
@@ -1219,7 +1219,7 @@ What is a common sign of water hammer in a force main?
 
 - **A.** A slow drop in the wet well level over several days
 - **B.** Loud banging and pressure surges when pumps start or stop
-- **C.** Clear water at the discharge manhole
+- **C.** Clear water flowing out at the discharge manhole
 - **D.** A steady and quiet flow at all times
 
 **Answer: B. Loud banging and pressure surges when pumps start or stop**

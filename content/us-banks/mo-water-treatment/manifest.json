@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mo-water-treatment",
+  "state": "MO",
+  "stream": "water-treatment",
+  "label": "Missouri Water Treatment Operator (Drinking Water D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Missouri drinking water treatment certification (Drinking Water D to A), organized by the MoDNR framework plus general water treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "55dcd1fe02a6bd797dd1e42f0f592d8b456f9e65c5dab890201d6178d7cfebfe",
+  "modules": {
+    "Missouri operator certification rules": 9,
+    "Source water and water quality": 21,
+    "Coagulation, flocculation and sedimentation": 26,
+    "Filtration": 24,
+    "Disinfection and CT": 35,
+    "Corrosion control, iron, manganese and softening": 21,
+    "Pumping and hydraulics": 25,
+    "Chemical feed and process control": 23,
+    "Monitoring, regulations and reporting": 22,
+    "Laboratory": 17,
+    "Safety": 18,
+    "Treatment plant operations": 9
+  },
+  "difficulty": {
+    "easy": 57,
+    "medium": 131,
+    "hard": 62
+  },
+  "topics": {
+    "Missouri certification framework": 9,
+    "Source water and water quality": 17,
+    "Coagulation, flocculation and sedimentation": 18,
+    "Filtration": 17,
+    "Disinfection and CT": 24,
+    "Corrosion control, iron, manganese and softening": 17,
+    "Pumping and hydraulics": 16,
+    "Chemical feed and process control": 14,
+    "Monitoring, regulations and reporting": 20,
+    "Laboratory": 15,
+    "Safety": 16,
+    "Additional operations topics": 9,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 8,
+    "Filtration calculations": 7,
+    "Disinfection calculations": 11,
+    "Corrosion and softening calculations": 4,
+    "Pumping and hydraulics calculations": 9,
+    "Chemical feed calculations": 9,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      62,
+      63,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.22395833333333334,
+      "shortestRate": 0.07291666666666667,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 63,
-  "sha256": "446da5559c468ac8905a6747325651d1a2da06dc0527f50cc455736447a58112",
+  "sha256": "031cb0f18d03ed75e35f0790121b18e3b4a6685bdb00d44c1f88dcaa9ab79ab0",
   "modules": {
     "Mississippi collection certification": 8,
     "Collection system basics": 69,
@@ -79,7 +79,7 @@
     ],
     "answerCues": {
       "conceptualCount": 187,
-      "longestRate": 0.3422459893048128,
+      "longestRate": 0.3048128342245989,
       "shortestRate": 0.06417112299465241,
       "longTells": [],
       "shortTells": [],

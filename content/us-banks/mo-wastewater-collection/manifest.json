@@ -1,0 +1,89 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mo-wastewater-collection",
+  "state": "MO",
+  "stream": "wastewater-collection",
+  "label": "Missouri Wastewater Collection Operator (MWEA A-D)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the voluntary MWEA collection systems certification (levels A to D), organized by the MWEA program and outline plus general collection practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 63,
+  "sha256": "002d8412f760d894d7129c01b8aeda5955cbddd3c61d6a52e3fa71d36dc5eb37",
+  "modules": {
+    "Missouri collection certification": 8,
+    "Collection system basics": 69,
+    "Pipe materials and construction": 20,
+    "Inspection and maintenance": 23,
+    "Inflow and infiltration": 20,
+    "Lift stations": 42,
+    "Odor and corrosion control": 15,
+    "Safety": 17,
+    "Regulations and programs": 19,
+    "Rehabilitation": 8,
+    "Collection operations": 9
+  },
+  "difficulty": {
+    "easy": 108,
+    "medium": 125,
+    "hard": 17
+  },
+  "topics": {
+    "MWEA voluntary program": 8,
+    "System types and components": 19,
+    "Hydraulics and design": 11,
+    "Materials and installation": 15,
+    "Cleaning": 10,
+    "Inspection and assessment": 10,
+    "Sources and control": 8,
+    "Operation and maintenance": 14,
+    "Hydrogen sulfide": 6,
+    "Collection system safety": 13,
+    "SSOs and CMOM": 8,
+    "Repair and renewal": 8,
+    "Wastewater characteristics": 6,
+    "Roots and easements": 3,
+    "Customer service and emergencies": 5,
+    "Pumps and motors": 8,
+    "Records and mapping": 4,
+    "Capacity": 4,
+    "Testing and inspection": 5,
+    "Ventilation and odor": 3,
+    "Hazards in the field": 4,
+    "Program management": 6,
+    "Additional collection topics": 9,
+    "Slope and grade": 7,
+    "Velocity and flow": 12,
+    "Pipe and structure volumes": 8,
+    "Wet well and pumping": 12,
+    "Pumps and power": 8,
+    "Flow estimates": 8,
+    "Chemical dosing": 6,
+    "Detention time": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 63,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 187,
+      "longestRate": 0.3155080213903743,
+      "shortestRate": 0.06951871657754011,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 63,
-  "sha256": "20f2b297f3adcb01fe37072d3b921439d5b1050f5db77cd4203d8e316bfcf4b7",
+  "sha256": "0db426a02aec6533c5ee59a09ab45e7bcfde79c52713e76d493ddf9e2b37c6c7",
   "modules": {
     "Iowa collection certification": 7,
     "Collection system basics": 69,
@@ -79,7 +79,7 @@
     ],
     "answerCues": {
       "conceptualCount": 187,
-      "longestRate": 0.33689839572192515,
+      "longestRate": 0.29411764705882354,
       "shortestRate": 0.06417112299465241,
       "longTells": [],
       "shortTells": [],

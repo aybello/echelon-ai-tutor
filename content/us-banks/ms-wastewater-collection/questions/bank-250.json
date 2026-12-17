@@ -1840,12 +1840,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "A chemical sold to dissolve grease in the sewer",
+      "A chemical sold to dissolve grease once it reaches the sewer",
       "A screen that removes rags and grease at the treatment plant",
       "A device that traps fats and oils before they enter the sewer",
       "A pump that moves grease out of a manhole"
     ],
-    "optionA": "A chemical sold to dissolve grease in the sewer",
+    "optionA": "A chemical sold to dissolve grease once it reaches the sewer",
     "optionB": "A screen that removes rags and grease at the treatment plant",
     "optionC": "A device that traps fats and oils before they enter the sewer",
     "optionD": "A pump that moves grease out of a manhole",
@@ -1874,12 +1874,12 @@
       "They add too much oxygen to the sewage",
       "They make the pipe slope steeper over time as the roots die back",
       "They can harm plants, workers and the treatment process if misused",
-      "They raise the flow velocity too much"
+      "They raise the flow velocity too much for the sewer to handle safely"
     ],
     "optionA": "They add too much oxygen to the sewage",
     "optionB": "They make the pipe slope steeper over time as the roots die back",
     "optionC": "They can harm plants, workers and the treatment process if misused",
-    "optionD": "They raise the flow velocity too much",
+    "optionD": "They raise the flow velocity too much for the sewer to handle safely",
     "correctIndex": 2,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -1936,12 +1936,12 @@
       "A section needing frequent cleaning because of repeated problems",
       "A manhole where the cover is warm to touch after a hot day",
       "A lift station with a broken heater",
-      "A place where sewage is very hot from industry"
+      "A place where sewage arrives very hot from an industrial user"
     ],
     "optionA": "A section needing frequent cleaning because of repeated problems",
     "optionB": "A manhole where the cover is warm to touch after a hot day",
     "optionC": "A lift station with a broken heater",
-    "optionD": "A place where sewage is very hot from industry",
+    "optionD": "A place where sewage arrives very hot from an industrial user",
     "correctIndex": 0,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -2026,12 +2026,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "A high spot that dries out the pipe",
+      "A high spot where the pipe dries out",
       "A joint that rotates when flow passes",
       "A low spot where water and solids collect",
       "A leak that lets air into the pipe"
     ],
-    "optionA": "A high spot that dries out the pipe",
+    "optionA": "A high spot where the pipe dries out",
     "optionB": "A joint that rotates when flow passes",
     "optionC": "A low spot where water and solids collect",
     "optionD": "A leak that lets air into the pipe",
@@ -2060,12 +2060,12 @@
       "Finding sources of inflow such as roof drains and broken pipes",
       "Testing a worker's breathing apparatus",
       "Disinfecting the inside of a sewer main",
-      "Measuring how fast the flow moves through the sewer section"
+      "Measuring how fast the flow moves through each sewer section"
     ],
     "optionA": "Finding sources of inflow such as roof drains and broken pipes",
     "optionB": "Testing a worker's breathing apparatus",
     "optionC": "Disinfecting the inside of a sewer main",
-    "optionD": "Measuring how fast the flow moves through the sewer section",
+    "optionD": "Measuring how fast the flow moves through each sewer section",
     "correctIndex": 0,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -2121,12 +2121,12 @@
     "options": [
       "Finding the age of a sewer pipe",
       "Confirming whether a drain is connected to the sewer",
-      "Coloring pipes so they are easy to see",
+      "Coloring the pipes so they are easier to see on camera",
       "Measuring the chlorine residual in the sewer flow"
     ],
     "optionA": "Finding the age of a sewer pipe",
     "optionB": "Confirming whether a drain is connected to the sewer",
-    "optionC": "Coloring pipes so they are easy to see",
+    "optionC": "Coloring the pipes so they are easier to see on camera",
     "optionD": "Measuring the chlorine residual in the sewer flow",
     "correctIndex": 1,
     "difficulty": "medium",
@@ -2153,12 +2153,12 @@
       "Cracks, infiltration, corrosion and damaged frames",
       "The number of homes connected to the sewer line",
       "The pressure in the water main nearby",
-      "The color of the sewage at peak flow"
+      "The color of the sewage at peak flow in the morning"
     ],
     "optionA": "Cracks, infiltration, corrosion and damaged frames",
     "optionB": "The number of homes connected to the sewer line",
     "optionC": "The pressure in the water main nearby",
-    "optionD": "The color of the sewage at peak flow",
+    "optionD": "The color of the sewage at peak flow in the morning",
     "correctIndex": 0,
     "difficulty": "easy",
     "cognitiveLevel": "recall",
@@ -2182,12 +2182,12 @@
     "formula": "",
     "options": [
       "Setting the chlorine dose at the plant",
-      "Pricing a new sewer construction job",
+      "Pricing a new sewer construction contract",
       "Naming streets for sewer maps",
       "Rating pipe defects in a consistent way"
     ],
     "optionA": "Setting the chlorine dose at the plant",
-    "optionB": "Pricing a new sewer construction job",
+    "optionB": "Pricing a new sewer construction contract",
     "optionC": "Naming streets for sewer maps",
     "optionD": "Rating pipe defects in a consistent way",
     "correctIndex": 3,
@@ -2244,12 +2244,12 @@
     "formula": "",
     "options": [
       "To record the weather each day",
-      "To show customers where to pay their monthly sewer bills",
+      "To show customers where to pay their monthly sewer and water bills",
       "To locate pipes, manholes and assets for operation and maintenance",
       "To plan bus routes through the town"
     ],
     "optionA": "To record the weather each day",
-    "optionB": "To show customers where to pay their monthly sewer bills",
+    "optionB": "To show customers where to pay their monthly sewer and water bills",
     "optionC": "To locate pipes, manholes and assets for operation and maintenance",
     "optionD": "To plan bus routes through the town",
     "correctIndex": 2,
@@ -2338,12 +2338,12 @@
     "options": [
       "It removes grease from the sewer walls",
       "It uses capacity and can cause overflows and higher costs",
-      "It improves treatment by diluting the sewage",
+      "It improves treatment by diluting the sewage before it arrives",
       "It lowers the plant's pumping costs a great deal"
     ],
     "optionA": "It removes grease from the sewer walls",
     "optionB": "It uses capacity and can cause overflows and higher costs",
-    "optionC": "It improves treatment by diluting the sewage",
+    "optionC": "It improves treatment by diluting the sewage before it arrives",
     "optionD": "It lowers the plant's pumping costs a great deal",
     "correctIndex": 1,
     "difficulty": "easy",
@@ -2554,12 +2554,12 @@
     "formula": "",
     "options": [
       "A rain gauge mounted on the station roof",
-      "A timer set by the customer billing office",
+      "A timer set by the customer billing office for each pump",
       "The operator turning the pumps on by hand once each hour",
       "Level sensors such as floats or transducers in the wet well"
     ],
     "optionA": "A rain gauge mounted on the station roof",
-    "optionB": "A timer set by the customer billing office",
+    "optionB": "A timer set by the customer billing office for each pump",
     "optionC": "The operator turning the pumps on by hand once each hour",
     "optionD": "Level sensors such as floats or transducers in the wet well",
     "correctIndex": 3,
@@ -2677,12 +2677,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "Running for many hours without stopping at all",
+      "Running for many hours without stopping once",
       "Pumping in the reverse direction",
       "Starting and stopping too often in a short time",
       "Running at half speed all day"
     ],
-    "optionA": "Running for many hours without stopping at all",
+    "optionA": "Running for many hours without stopping once",
     "optionB": "Pumping in the reverse direction",
     "optionC": "Starting and stopping too often in a short time",
     "optionD": "Running at half speed all day",
@@ -2801,12 +2801,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "To bill customers for their monthly sewer use",
+      "To bill customers for their monthly sewer use and fees",
       "To record the weather each day",
       "To track wear, estimate flows and plan maintenance",
       "To set the chlorine dose at the plant"
     ],
-    "optionA": "To bill customers for their monthly sewer use",
+    "optionA": "To bill customers for their monthly sewer use and fees",
     "optionB": "To record the weather each day",
     "optionC": "To track wear, estimate flows and plan maintenance",
     "optionD": "To set the chlorine dose at the plant",
@@ -2895,12 +2895,12 @@
     "formula": "",
     "options": [
       "A steady and quiet flow at all times",
-      "Clear water at the discharge manhole",
+      "Clear water flowing out at the discharge manhole",
       "A slow drop in the wet well level over several days",
       "Loud banging and pressure surges when pumps start or stop"
     ],
     "optionA": "A steady and quiet flow at all times",
-    "optionB": "Clear water at the discharge manhole",
+    "optionB": "Clear water flowing out at the discharge manhole",
     "optionC": "A slow drop in the wet well level over several days",
     "optionD": "Loud banging and pressure surges when pumps start or stop",
     "correctIndex": 3,
