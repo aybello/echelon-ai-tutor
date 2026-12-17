@@ -25,7 +25,7 @@ function sourceFor(filename: string) {
 
 describe("mock exam presentation integrity", () => {
   it("keeps answer keys and explanations out of every mock page before a signed submission", () => {
-    expect(mockFiles.length).toBe(40);
+    expect(mockFiles.length).toBe(41);
     expect(shellSource).not.toMatch(/\bquestionPool\b/);
     expect(uiPreviewSource).not.toMatch(/\bquestionPool\s*=/);
 

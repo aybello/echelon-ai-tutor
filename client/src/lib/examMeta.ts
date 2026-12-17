@@ -9,6 +9,7 @@ export const EXAM_LABELS: Record<string, string> = {
   "class1-water": "Class 1 Water Treatment",
   "class1-ww": "Class 1 Wastewater Treatment",
   "class1-water-dist": "Class 1 Water Distribution and Supply",
+  "limited-surface-water": "Limited System Surface Water",
   "class1-wastewater-coll": "Class 1 Wastewater Collection",
   "class2-water": "Class 2 Water Treatment",
   "class2-ww": "Class 2 Wastewater Treatment",
@@ -49,11 +50,11 @@ type SubscriptionTier = "class1" | "class2" | "class3" | "class4" | "all-access"
 type SubscriptionProvince = "ontario" | "western";
 
 const ONTARIO_BY_TIER: Record<SubscriptionTier, string[]> = {
-  "class1":     ["oit", "oit-ww", "class1-water", "class1-ww", "class1-water-dist", "class1-wastewater-coll"],
+  "class1":     ["oit", "oit-ww", "class1-water", "class1-ww", "class1-water-dist", "class1-wastewater-coll", "limited-surface-water"],
   "class2":     ["class2-water", "class2-ww", "class2-water-dist", "class2-wastewater-coll"],
   "class3":     ["class3-water", "class3-ww", "class3-water-dist", "class3-wastewater-coll"],
   "class4":     ["class4-water", "class4-ww", "class4-water-dist", "class4-wastewater-coll", "wqa"],
-  "all-access": ["oit","oit-ww","class1-water","class1-ww","class1-water-dist","class1-wastewater-coll","class2-water","class2-ww","class2-water-dist","class2-wastewater-coll","class3-water","class3-ww","class3-water-dist","class3-wastewater-coll","class4-water","class4-ww","class4-water-dist","class4-wastewater-coll","wqa"],
+  "all-access": ["oit","oit-ww","class1-water","class1-ww","class1-water-dist","class1-wastewater-coll","class2-water","class2-ww","class2-water-dist","class2-wastewater-coll","class3-water","class3-ww","class3-water-dist","class3-wastewater-coll","class4-water","class4-ww","class4-water-dist","class4-wastewater-coll","wqa","limited-surface-water"],
 };
 
 const WESTERN_BY_TIER: Record<SubscriptionTier, string[]> = {

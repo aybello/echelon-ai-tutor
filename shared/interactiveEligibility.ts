@@ -5,7 +5,9 @@ export function isInteractiveCourseEligible(courseKey: string): boolean {
   const course = getCourseByKey(courseKey);
   const independentStateBank =
     (course?.examFamily === "us-state" && course.quizPath === `/us/practice/${courseKey}`) ||
-    course?.examFamily === "qc-state";
+    course?.examFamily === "qc-state" ||
+    // Ontario Limited System Surface Water has no reviewed interactive game release yet.
+    courseKey === "limited-surface-water";
   return !!course?.isActive && courseKey !== "electrician-309a" && !independentStateBank;
 }
 

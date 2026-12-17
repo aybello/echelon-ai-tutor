@@ -15,12 +15,16 @@ const same = (a, b) => digest(a) === digest(b);
 
 // Quebec banks keep their source under content/qc-banks/<certificate>; notes there are written in French.
 export const QUEBEC_SOURCE_DIRS = Object.freeze({ "qc-opa-aqueduc": "opa", "qc-ord-distribution": "ord" });
+// Ontario banks built with the same tooling keep their source under content/on-banks/<bankKey>.
+export const ONTARIO_SOURCE_KEYS = Object.freeze(["limited-surface-water"]);
 
 export function loadNotes(bankKeys, sourceRoot = root) {
   assert(bankKeys.length > 0 && new Set(bankKeys).size === bankKeys.length, "Select distinct bank keys");
   return [...bankKeys].sort().map(bankKey => {
     assert(/^[a-z0-9-]+$/.test(bankKey), "Invalid bank key");
-    const dir = QUEBEC_SOURCE_DIRS[bankKey] ? resolve(sourceRoot, "content/qc-banks", QUEBEC_SOURCE_DIRS[bankKey]) : resolve(sourceRoot, "content/us-banks", bankKey);
+    const dir = QUEBEC_SOURCE_DIRS[bankKey] ? resolve(sourceRoot, "content/qc-banks", QUEBEC_SOURCE_DIRS[bankKey])
+      : ONTARIO_SOURCE_KEYS.includes(bankKey) ? resolve(sourceRoot, "content/on-banks", bankKey)
+      : resolve(sourceRoot, "content/us-banks", bankKey);
     const bytes = readFileSync(resolve(dir, "overviews.json"));
     const notes = JSON.parse(bytes);
     const manifest = JSON.parse(readFileSync(resolve(dir, "manifest.json"), "utf8"));

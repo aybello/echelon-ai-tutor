@@ -118,6 +118,7 @@ const EXAM_TYPE_LABELS: Record<string, string> = {
   "class4-ww": "Class 4 Wastewater",
   // Ontario Class 1–4 Water Distribution
   "class1-water-dist": "Class 1 Distribution & Supply",
+  "limited-surface-water": "Limited Surface Water",
   "class2-water-dist": "Class 2 Distribution & Supply",
   "class3-water-dist": "Class 3 Distribution & Supply",
   "class4-water-dist": "Class 4 Distribution & Supply",
@@ -166,6 +167,7 @@ const EXAM_TYPE_COLORS: Record<string, { bg: string; color: string }> = {
   "class3-ww": { bg: "#CCFBF1", color: "#0F766E" },
   "class4-ww": { bg: "#CCFBF1", color: "#0F766E" },
   "class1-water-dist": { bg: "#E0F2FE", color: "#0369A1" },
+  "limited-surface-water": { bg: "#E0F2FE", color: "#0369A1" },
   "class2-water-dist": { bg: "#E0F2FE", color: "#0369A1" },
   "class3-water-dist": { bg: "#E0F2FE", color: "#0369A1" },
   "class4-water-dist": { bg: "#E0F2FE", color: "#0369A1" },

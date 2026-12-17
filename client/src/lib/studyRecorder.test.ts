@@ -33,6 +33,39 @@ function fixture() {
   return { recorder, start, write, status, tick, total: () => total };
 }
 describe("study recording delivery", () => {
+  it("reports recording after start without claiming positive saved time", async () => {
+    const f = fixture();
+    f.recorder.interact();
+    await settle();
+    expect(f.status.mock.calls.at(-1)).toEqual(["recording", 0]);
+    expect(f.total()).toBe(0);
+    f.tick(1);
+    // The hook's one-second tick accumulates time; only a flush persists it.
+    expect(f.total()).toBe(0);
+    await f.recorder.flush();
+    expect(f.total()).toBe(1);
+  });
+  it("does not report a heartbeat saved before its acknowledgement", async () => {
+    const f = fixture();
+    f.recorder.interact();
+    await settle();
+    f.tick(5);
+    const original = f.write.getMockImplementation()!;
+    let acknowledge!: () => void;
+    const acknowledgement = new Promise<void>(resolve => { acknowledge = resolve; });
+    f.write.mockImplementationOnce(async (...args) => {
+      await acknowledgement;
+      return original(...args);
+    });
+    const saving = f.recorder.flush();
+    await settle();
+    expect(f.status.mock.calls.at(-1)).toEqual(["saving", 5]);
+    expect(f.total()).toBe(0);
+    acknowledge();
+    await saving;
+    expect(f.status.mock.calls.at(-1)).toEqual(["recording", 0]);
+    expect(f.total()).toBe(5);
+  });
   it("retries an initial failure with the same session and original interaction time", async () => {
     const f = fixture();
     f.start.mockRejectedValueOnce(new Error("offline"));

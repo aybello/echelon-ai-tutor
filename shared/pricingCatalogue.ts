@@ -35,6 +35,7 @@ const FLEX_ELIGIBLE_ANNUAL_PRICES_CAD: Record<string, number> = {
   // Ontario
   "oit":       4900,
   "oit-ww":    4900,
+  "limited-surface-water": 4900,
   "class1-water": 9900,
   "class1-ww": 9900,
   "class1-water-dist": 9900,

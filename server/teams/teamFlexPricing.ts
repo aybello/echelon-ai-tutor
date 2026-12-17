@@ -57,7 +57,8 @@ export function getCourseKeyPricingBand(courseKey: string): {
   pricingBand: string;
   courseLevel: number | null;
 } {
-  if (courseKey === "oit" || courseKey === "oit-ww") {
+  // Limited System Surface Water is priced like OIT (CA$49 individual pass).
+  if (courseKey === "oit" || courseKey === "oit-ww" || courseKey === "limited-surface-water") {
     return { examFamily: "ontario", pricingBand: "oit", courseLevel: null };
   }
   if (courseKey === "wqa") {

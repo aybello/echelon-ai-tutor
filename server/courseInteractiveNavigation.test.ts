@@ -35,6 +35,12 @@ describe("course-specific interactive navigation", () => {
         expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
         continue;
       }
+      if (course.courseKey === "limited-surface-water") {
+        // Its drills come from its own bank on a dedicated page, not the trusted interactive engine.
+        expect(app).toContain('<Route path={"/limited-surface-water-games"} component={LimitedSurfaceWaterGames} />');
+        expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
+        continue;
+      }
       if (course.courseKey === "qc-opa" || course.courseKey === "qc-ord") {
         expect(quebecBank(course.courseKey)?.courseKey).toBe(course.courseKey);
         expect(course.quizPath).toBe(`/quebec/pratique/${course.courseKey}`);
