@@ -18,11 +18,11 @@ beforeAll(async () => {
     } }],
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';import{createRoot}from'react-dom/client';
-      import{QueryClient,QueryClientProvider}from'@tanstack/react-query';
+      import{QueryClient,QueryClientProvider,onlineManager}from'@tanstack/react-query';
       import{observable}from'@trpc/server/observable';import{TRPCClientError}from'@trpc/client';
       import{trpc}from'./client/src/lib/trpc';import{FlexOrderBuilder}from'./client/src/components/FlexOrderBuilder';
       import Teams from './client/src/pages/Teams';import{SiteLanguageProvider}from'./client/src/lib/siteLanguage';
-      const f=window.__fixture;window.__calls=[];window.__writes=[];
+      const f=window.__fixture;window.__calls=[];window.__writes=[];window.__online=onlineManager;
       const qc=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});window.__qc=qc;
       const rpc=trpc.createClient({links:[()=>({op})=>observable(observer=>{
         const run=async()=>{
@@ -150,7 +150,8 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
         (window as any).__fixture.coverage = ["oit", "class1-water"];
         await (window as any).__qc.invalidateQueries({ predicate: (q: any) => q.queryKey[0].join(".") === "teamFlex.checkoutCoverage" });
       });
-      expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
+      await expect.poll(() => ack(p).isChecked()).toBe(false);
+      expect(await checkout(p).isDisabled()).toBe(true);
       expect(await writes(p)).toEqual([]);
     });
   });
@@ -281,6 +282,77 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       expect(await ack(p).isChecked()).toBe(false);
       await p.evaluate(() => { const w=window as any;w.__qc.setQueriesData({ predicate: (q: any) => q.queryKey[0].join(".") === "stripe.getCommercialAvailability" }, { products: [{ key: "oit" }, { key: "class1-water" }] }); });
       await p.waitForTimeout(50); expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("does not silently redirect an explicitly selected recipient after an owner list refresh", async () => {
+    await journey({ signed: true, coverage: [], organizations: [{ id: 7, name: "Synthetic A", status: "active" }, { id: 8, name: "Synthetic B", status: "active" }] }, 390, async p => {
+      await details(p);
+      await p.getByRole("combobox", { name: "Existing organization" }).click();
+      await p.getByRole("option", { name: "Synthetic A (active)" }).click();
+      await checkout(p).waitFor(); await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
+      await p.evaluate(async () => {
+        const w = window as any; w.__fixture.organizations = [{ id: 8, name: "Synthetic B", status: "active" }];
+        await w.__qc.invalidateQueries({ predicate: (q: any) => q.queryKey[0].join(".") === "teamFlex.checkoutOrganizations" });
+      });
+      await p.waitForTimeout(100);
+      expect(await checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
+      await p.getByRole("combobox", { name: "Existing organization" }).click();
+      await p.getByRole("option", { name: "Synthetic B (active)" }).click();
+      await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
+      await checkout(p).click(); await p.waitForFunction(() => (window as any).__writes.length === 1);
+      expect((await writes(p))[0].input.orgId).toBe(8);
+    });
+  });
+  it("invalidates consent when a selected course disappears and returns within one task", async () => {
+    await journey({ signed: true }, 390, async p => {
+      await details(p); await p.getByRole("button", { name: "Add another course or term" }).click();
+      await p.getByRole("combobox", { name: "Course for row 2", exact: true }).click();
+      await p.getByRole("option", { name: "Class 1 Water Treatment", exact: true }).click();
+      await ack(p).check();
+      await p.evaluate(() => { (window as any).__fixture.deferCoverage = true; });
+      await checkout(p).click(); await p.waitForFunction(() => !!(window as any).__releaseCoverage);
+      await p.evaluate(() => {
+        const w=window as any; const filter={predicate:(q:any)=>q.queryKey[0].join(".") === "stripe.getCommercialAvailability"};
+        w.__qc.setQueriesData(filter, { products: [{ key: "oit" }] });
+        w.__qc.setQueriesData(filter, { products: [{ key: "oit" }, { key: "class1-water" }] });
+        w.__releaseCoverage();
+      });
+      await p.waitForTimeout(150); expect(await writes(p)).toEqual([]);
+      expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
+    });
+  });
+  it("allows cancelling an offline-paused preflight without a write after reconnect", async () => {
+    await journey({ signed: true, teams: true, noDialog: true, coverage: [] }, 390, async p => {
+      await p.getByRole("button", { name: /^Teams Flex/ }).click(); await details(p);
+      await p.evaluate(() => (window as any).__online.setOnline(false));
+      await checkout(p).click();
+      await p.waitForFunction(() => (window as any).__qc.getQueryCache().getAll().some((q:any) => q.queryKey[0].join(".") === "teamFlex.checkoutCoverage" && q.state.fetchStatus === "paused"));
+      await p.getByRole("button", { name: "Cancel checkout check", exact: true }).click();
+      expect(await p.getByLabel("Organization name", { exact: true }).isEnabled()).toBe(true);
+      expect(await p.getByRole("button", { name: /^Teams Annual/ }).isEnabled()).toBe(true);
+      await p.evaluate(() => (window as any).__online.setOnline(true));
+      await p.waitForTimeout(200); expect(await writes(p)).toEqual([]);
+      await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
+      await checkout(p).click(); await p.waitForFunction(() => (window as any).__writes.length === 1);
+      expect(await writes(p)).toHaveLength(1);
+      expect(await p.getByRole("button", { name: "Cancel checkout check", exact: true }).count()).toBe(0);
+    });
+  });
+  it("requires explicit recipient confirmation after removal and restoration within one task", async () => {
+    await journey({ signed: true, coverage: [] }, 390, async p => {
+      await details(p); await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
+      await p.evaluate(() => {
+        const w=window as any; const filter={predicate:(q:any)=>q.queryKey[0].join(".") === "teamFlex.checkoutOrganizations"};
+        const original=w.__qc.getQueryCache().getAll().find((q:any)=>filter.predicate(q)).state.data;
+        w.__qc.setQueriesData(filter, []); w.__qc.setQueriesData(filter, original);
+      });
+      await expect.poll(() => checkout(p).isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([]);
+      await p.getByRole("combobox", { name: "Existing organization" }).click();
+      await p.getByRole("option", { name: "Synthetic utility (active)" }).click();
+      await p.waitForFunction(() => !(document.querySelector(".teams-checkout-button") as HTMLButtonElement)?.disabled);
       expect(await writes(p)).toEqual([]);
     });
   });

@@ -15,7 +15,14 @@ vi.mock("react", async original => ({
   useEffect: vi.fn(),
   useMemo: (fn: any) => fn(),
 }));
-vi.mock("@tanstack/react-query", () => ({ useQueryClient: () => ({ getQueryState: vi.fn() }) }));
+vi.mock("@tanstack/react-query", async original => ({
+  ...await original<typeof import("@tanstack/react-query")>(),
+  useQueryClient: () => ({ getQueryState: vi.fn() }),
+}));
+vi.mock("@trpc/react-query", async original => ({
+  ...await original<typeof import("@trpc/react-query")>(),
+  getQueryKey: () => ["callback-fixture"],
+}));
 vi.mock("wouter", () => ({ useLocation: () => ["/teams", vi.fn()], Link: "a" }));
 vi.mock("@/components/SiteNav", () => ({ default: "nav" }));
 vi.mock("@/components/SiteFooter", () => ({ default: "footer" }));
