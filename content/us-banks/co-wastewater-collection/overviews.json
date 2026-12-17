@@ -1,0 +1,319 @@
+{
+ "Colorado operator certification rules": {
+  "title": "Colorado operator certification rules",
+  "intro": "This module covers how Colorado certifies wastewater collection operators, Classes 1 to 4, and where the small-system hybrid fits.",
+  "keyPoints": [
+   {
+    "heading": "Collection classes",
+    "body": "Collection classes run from Class 1 (entry) to Class 4 (most advanced)."
+   },
+   {
+    "heading": "Who certifies",
+    "body": "Colorado operators are certified under the Water and Wastewater Facility Operators Certification Board (WWFOCB). The program is administered through Colorado Certified Water Professionals (CCWP)."
+   },
+   {
+    "heading": "Exams",
+    "body": "Ordinary certificate classes use WPI standardized sequential exams. The Small Water System (Class S), Small Wastewater System and Class T exams are custom."
+   },
+   {
+    "heading": "Small-system hybrids",
+    "body": "The Small Water System hybrid covers Class D treatment and/or Class 1 distribution for systems under 3,300 persons; its study criteria are WPI Water Treatment I and Distribution I. The Small Wastewater System hybrid covers Class D treatment and/or Class 1 collection under 3,300 persons; its criteria are WPI Wastewater Treatment I and Collection I."
+   },
+   {
+    "heading": "Regulatory training",
+    "body": "Category-approved regulatory training is valid for three years and is split into a water and distribution category and a wastewater and collection category."
+   },
+   {
+    "heading": "No published crosswalk",
+    "body": "The pages reviewed confirm WPI exams but do not pair each Colorado class with a WPI class, so treat this bank as independent practice."
+   }
+  ],
+  "examTips": [
+   "Collection uses numbers (1 to 4).",
+   "The small-system hybrid pairs Class D treatment with Class 1 collection."
+  ]
+ },
+ "Collection system basics": {
+  "title": "Collection system basics",
+  "intro": "A collection system carries wastewater from homes and businesses to the treatment plant, mostly by gravity. Knowing the parts, the hydraulics and the basic math helps operators keep flow moving and prevent overflows.",
+  "keyPoints": [
+   {
+    "heading": "System parts",
+    "body": "Service laterals connect buildings to mains. Trunk sewers collect from mains, and interceptors carry flow to the plant. Force mains carry pumped flow under pressure from lift stations."
+   },
+   {
+    "heading": "Sanitary and combined sewers",
+    "body": "Sanitary sewers carry wastewater only. Combined sewers also carry stormwater, and combined sewer overflows (CSOs) discharge mixed flow during wet weather at permitted outfalls."
+   },
+   {
+    "heading": "Grade and velocity",
+    "body": "Slope keeps gravity flow moving. A velocity of about 2 ft/s keeps solids suspended; lower velocity lets solids settle and turn septic."
+   },
+   {
+    "heading": "Manholes",
+    "body": "Manholes give access for inspection and cleaning. The invert is the lowest inside point of the pipe and the crown is the top."
+   },
+   {
+    "heading": "Flow patterns",
+    "body": "Residential flow is lowest overnight and peaks in the morning and evening. Smaller systems have higher peaking factors."
+   }
+  ],
+  "examTips": [
+   "Slope % = drop / length x 100.",
+   "About 2 ft/s is the self-cleaning velocity to remember."
+  ],
+  "formulaHint": "Q (cfs) = 0.785 x D (ft) x D (ft) x V (ft/s). gpm = cfs x 448.8."
+ },
+ "Pipe materials and construction": {
+  "title": "Pipe materials and construction",
+  "intro": "Pipe material, bedding and testing decide how long a sewer lasts. Construction also brings serious trench hazards.",
+  "keyPoints": [
+   {
+    "heading": "Materials",
+    "body": "PVC and vitrified clay resist chemical attack. Unlined concrete is vulnerable to sulfuric acid formed from hydrogen sulfide above the flow line."
+   },
+   {
+    "heading": "Bedding and backfill",
+    "body": "Bedding supports the pipe and spreads loads; compacted backfill prevents settlement. Flexible pipe gets a deflection (mandrel) test."
+   },
+   {
+    "heading": "Testing",
+    "body": "Low-pressure air tests check joints, vacuum tests check manholes, and a camera inspection finds defects before the utility accepts a new sewer."
+   },
+   {
+    "heading": "Trench safety",
+    "body": "Trenches 5 feet deep or more need shoring, shielding or sloping. Keep spoil at least 2 feet from the edge and a ladder within 25 feet of travel in trenches 4 feet deep or more."
+   },
+   {
+    "heading": "Separation",
+    "body": "Sewers are kept about 10 feet horizontally from water mains to protect drinking water."
+   }
+  ],
+  "examTips": [
+   "Five feet deep: protective system required.",
+   "H2S attacks concrete at the crown, not the invert."
+  ]
+ },
+ "Inspection and maintenance": {
+  "title": "Inspection and maintenance",
+  "intro": "Regular cleaning and inspection prevent blockages and overflows. Records show where problems repeat so crews can target them.",
+  "keyPoints": [
+   {
+    "heading": "Cleaning methods",
+    "body": "Hydraulic jetters use rear-facing nozzles that pull the hose and push debris back to the manhole for removal. Bucket machines pull heavy debris and rodders cut roots."
+   },
+   {
+    "heading": "Grease and roots",
+    "body": "Fats, oils and grease solidify and block sewers; grease interceptors catch them at the source. Roots enter through cracks and loose joints."
+   },
+   {
+    "heading": "CCTV inspection",
+    "body": "Clean the line first so debris does not hide defects. Standard coding such as PACP rates defects consistently."
+   },
+   {
+    "heading": "Smoke and dye testing",
+    "body": "Smoke testing finds inflow sources and illegal connections; notify residents and the fire department first. Dye testing confirms whether a drain connects to the sewer."
+   },
+   {
+    "heading": "Hot spots",
+    "body": "Lines that need frequent cleaning go on a hot-spot schedule based on maintenance records."
+   }
+  ],
+  "examTips": [
+   "Catch debris at the downstream manhole.",
+   "Clean before you film."
+  ]
+ },
+ "Inflow and infiltration": {
+  "title": "Inflow and infiltration",
+  "intro": "Clear water entering the sewer uses capacity meant for wastewater and can cause overflows. Finding and removing it is a core collection system task.",
+  "keyPoints": [
+   {
+    "heading": "Infiltration",
+    "body": "Groundwater seeps in through cracks, joints and manholes. It shows up as high flow during low-use night hours."
+   },
+   {
+    "heading": "Inflow",
+    "body": "Stormwater enters through direct connections such as roof drains, sump pumps and flooded manhole covers. It shows up as a rapid spike soon after rain starts."
+   },
+   {
+    "heading": "Reduction",
+    "body": "Lining or replacing defective pipe, sealing joints and disconnecting downspouts and sump pumps reduce I/I."
+   },
+   {
+    "heading": "Capacity",
+    "body": "Flow monitoring and capacity assessments find pipes and pumps too small for wet-weather peaks. Storage can even out peaks."
+   }
+  ],
+  "examTips": [
+   "Night flow points to infiltration; storm spikes point to inflow.",
+   "I/I = wet weather flow - dry weather flow."
+  ],
+  "formulaHint": "Peaking factor = peak flow / average flow. Infiltration (gpd/in-mi) = gpd / (diameter in inches x miles)."
+ },
+ "Lift stations": {
+  "title": "Lift stations",
+  "intro": "Lift stations pump wastewater where gravity cannot carry it. A failure can cause an overflow within hours, so operators check them often and respond quickly to alarms.",
+  "keyPoints": [
+   {
+    "heading": "Wet well and controls",
+    "body": "The wet well collects flow, and level controls such as floats or transducers start and stop the pumps. Grease mats can foul the controls."
+   },
+   {
+    "heading": "Pumps",
+    "body": "Submersible and dry-pit pumps use non-clog impellers. Alternating pumps evens out wear. Check valves stop flow running back."
+   },
+   {
+    "heading": "Alarms and power",
+    "body": "A high-level alarm warns of a coming overflow. Standby generators keep pumps running during power outages."
+   },
+   {
+    "heading": "Performance checks",
+    "body": "Drawdown tests time the level drop to estimate pump rate. Run hours, amps and vibration show changes in pump condition."
+   },
+   {
+    "heading": "Force mains",
+    "body": "Air release valves vent gas at high points. Closing valves or stopping pumps suddenly causes water hammer."
+   }
+  ],
+  "examTips": [
+   "Pump rate = inflow + drawdown rate.",
+   "High-level alarm: find out why inflow exceeds pumping."
+  ],
+  "formulaHint": "Pump rate (gpm) = wet well area (sq ft) x level drop (ft) x 7.48 / minutes."
+ },
+ "Odor and corrosion control": {
+  "title": "Odor and corrosion control",
+  "intro": "Hydrogen sulfide causes odors, corrodes concrete and metal and endangers workers. Controlling septic conditions controls the problem at its source.",
+  "keyPoints": [
+   {
+    "heading": "How H2S forms",
+    "body": "Sulfate-reducing bacteria make hydrogen sulfide in septic conditions with no dissolved oxygen, especially in warm sewage, slow flow and long force mains."
+   },
+   {
+    "heading": "Corrosion",
+    "body": "Bacteria on moist surfaces turn H2S into sulfuric acid, which attacks concrete at the crown and in manholes."
+   },
+   {
+    "heading": "Control methods",
+    "body": "Iron salts, hydrogen peroxide and air or oxygen injection reduce sulfide. Carbon filters remove odors from vented air."
+   },
+   {
+    "heading": "Turbulence",
+    "body": "Drops and turbulence release dissolved H2S into the air, so odors are often worst at drop manholes and force main discharges."
+   }
+  ],
+  "examTips": [
+   "Warm, slow, septic flow means more H2S.",
+   "Turbulence releases H2S; it does not destroy it."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Sewers and lift stations combine toxic gases, low oxygen, traffic and moving equipment. Most collection system deaths involve confined spaces, often including would-be rescuers.",
+  "keyPoints": [
+   {
+    "heading": "Permit-required confined spaces",
+    "body": "Test oxygen first, then flammable gases, then toxic gases. Ventilate continuously and keep a trained attendant outside."
+   },
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "H2S is immediately dangerous to life and health at 100 ppm and deadens the sense of smell at high levels."
+   },
+   {
+    "heading": "Rescue",
+    "body": "Use a tripod, winch and full-body harness for non-entry rescue. Untrained rescuers who enter often become victims."
+   },
+   {
+    "heading": "Traffic and equipment",
+    "body": "Set up MUTCD traffic control before working in the street. Lock out pumps before maintenance, and never point a pressurized jetter nozzle out of the pipe."
+   },
+   {
+    "heading": "Hygiene",
+    "body": "Wash hands before eating and keep vaccinations current to avoid infections from sewage."
+   }
+  ],
+  "examTips": [
+   "Test order: oxygen, flammables, toxics.",
+   "Bump test gas monitors before use."
+  ]
+ },
+ "Regulations and programs": {
+  "title": "Regulations and programs",
+  "intro": "Collection systems are managed under the Clean Water Act. Programs such as CMOM, FOG control and pretreatment reduce overflows and protect the plant.",
+  "keyPoints": [
+   {
+    "heading": "Sanitary sewer overflows",
+    "body": "An SSO is a release of untreated sewage. Crews stop and contain it, clean up, then report it as required and correct the cause."
+   },
+   {
+    "heading": "CMOM",
+    "body": "Capacity, Management, Operation and Maintenance programs aim to reduce overflows through good management, training and records."
+   },
+   {
+    "heading": "FOG and pretreatment",
+    "body": "FOG programs control grease at food service establishments. Pretreatment limits what industries may discharge."
+   },
+   {
+    "heading": "Ordinances and records",
+    "body": "Sewer use ordinances set local discharge rules. Complaint and work-order records show patterns for planning maintenance."
+   }
+  ],
+  "examTips": [
+   "Stop and contain an SSO first, then report.",
+   "CMOM: Capacity, Management, Operation and Maintenance."
+  ]
+ },
+ "Rehabilitation": {
+  "title": "Rehabilitation",
+  "intro": "Aging sewers can often be renewed without digging up the street. Choosing the right method depends on the pipe's condition and what needs to change.",
+  "keyPoints": [
+   {
+    "heading": "Trenchless lining",
+    "body": "Cured-in-place pipe (CIPP) forms a new pipe inside the old one. Service laterals are reopened afterward from inside."
+   },
+   {
+    "heading": "Pipe bursting",
+    "body": "Pipe bursting breaks the old pipe while pulling a new one into its place."
+   },
+   {
+    "heading": "Point repairs and grouting",
+    "body": "Point repairs fix a single defect. Chemical grouting seals leaking joints to stop infiltration."
+   },
+   {
+    "heading": "When to dig",
+    "body": "Open-cut replacement is needed when a pipe has collapsed or its grade must change. Asset management ranks repairs by condition and risk."
+   }
+  ],
+  "examTips": [
+   "Reinstate laterals after lining.",
+   "Trenchless methods cannot fix a sag."
+  ]
+ },
+ "Collection operations": {
+  "title": "Collection operations",
+  "intro": "Daily operations depend on routines: inspections, scheduled visits, records and proper disposal of what crews remove.",
+  "keyPoints": [
+   {
+    "heading": "Routine inspections",
+    "body": "Check manhole frames and covers; loose or broken covers are traffic and inflow hazards. Visit lift stations on a set schedule."
+   },
+   {
+    "heading": "Reading the system",
+    "body": "Water standing higher than normal in a manhole suggests a downstream blockage. A sudden drop in flow at a downstream meter suggests a blockage or diversion upstream."
+   },
+   {
+    "heading": "After the work",
+    "body": "Confirm roots are gone with a camera after cutting. Dispose of removed grease and debris properly, not back into the sewer. Re-inspect overflow sites after cleanup."
+   },
+   {
+    "heading": "Records",
+    "body": "A computerized maintenance management system schedules work and keeps asset history."
+   }
+  ],
+  "examTips": [
+   "A surcharged manhole points downstream for the blockage.",
+   "Never return removed debris to the sewer."
+  ]
+ }
+}

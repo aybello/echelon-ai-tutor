@@ -57,6 +57,7 @@ describe("pinned Class 3–4 Claude publication", () => {
     // so both country selectors match. No protected course content changes.
     // PR #340 restyles the US stream tiles and footer to match the home page;
     // presentation only, no protected course content changes.
+    // The larger-section-labels change enlarges homepage section labels (font size only); presentation only, no protected course content changes.
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
@@ -67,7 +68,7 @@ describe("pinned Class 3–4 Claude publication", () => {
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "61d236275966e570611aa7b2f2ea16a075d041ff2656b7a99a23c6008d5337da",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
-      "client/src/pages/Landing.css": "23537714718f892d1f006dfa7a27658f5a568b6b207ca33f0db1efa1e0f86a87",
+      "client/src/pages/Landing.css": "9be71d0b404ec64770254e7563c28ecd7b98e4960305e3c68bb46c733dc5eb7d",
       "prototypes/ui-ux-preview/preview.css": "6fed1c4753629ffb3fcd84583a73fcfb4cdb5e63be022edb787249257f92cc85",
     };
     for (const [path, hash] of Object.entries(protectedHashes)) expect(sha(path === "server/interactiveContent/engine/releaseExclusions.json" ? historicalExclusionBytes : historicalAuthoringBytes(path)), path).toBe(hash);

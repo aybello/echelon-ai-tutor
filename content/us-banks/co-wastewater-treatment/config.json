@@ -1,0 +1,26 @@
+{
+  "id": "co-wastewater-treatment",
+  "bankKey": "co-wastewater-treatment",
+  "itemPrefix": "CO-WASTEWATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "CO",
+  "stream": "wastewater-treatment",
+  "label": "Colorado Wastewater Treatment Operator (Classes D-A)",
+  "purpose": "Practice questions for Colorado wastewater treatment operator certification (Classes D to A), organized by the Colorado certification framework plus general wastewater treatment practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Colorado wastewater treatment operators. Colorado states that ordinary certificate classes use WPI standardized sequential exams, with custom exceptions such as the Small Wastewater System exam. Colorado does not publish a class-by-class crosswalk to WPI levels, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by the WWFOCB, CCWP or CDPHE.",
+  "reviewIntro": "250 original practice questions (189 conceptual, 61 calculations) for Colorado wastewater treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general wastewater treatment practice and the federal Clean Water Act. A local content package, not a production import.",
+  "sources": {
+    "CO100": [
+      "CDPHE / CCWP operator certification pages (which certificate, need-to-know criteria, general requirements, WWFOCB), as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://cdphe.colorado.gov/wwfocb"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 61,
+  "blueprintBasis": "Colorado certification framework (CDPHE/CCWP pages) + general wastewater treatment practice and the federal Clean Water Act; no published per-topic weights."
+}

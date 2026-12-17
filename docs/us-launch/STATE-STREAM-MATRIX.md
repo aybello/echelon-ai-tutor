@@ -18,6 +18,7 @@ Every US state operator-certification program, covered across up to four **strea
 - `built` — practice bank authored, reviewed, and wired **inactive** in the registry (not priced, not activated, not published).
 - `in-review` — generated and building clean; planted-error review in progress.
 - `planned` — source/blueprint in hand, not yet generated.
+- `local bank` — bank authored and passing the repo checks in `content/us-banks/`, but not yet human-reviewed; the CO/IA/MS/MO/VT banks are wired and owner-authorized for sale, pending the production import.
 - `not-offered` — the state issues no separate license for this stream (documented reason).
 - `—` — not yet started.
 
@@ -50,11 +51,11 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | New Jersey (NJ) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NJDEP licenses T/W/S/C via PSI on ABC Need-to-Know content (N.J.A.C. 7:10A training separate). Shared `abc-*`; NJ training/rules are a later supplement. |
 | Virginia (VA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPOR Class 1–4 map to ABC national exam (accepts ABC exam scores). Shared `abc-*`; VA class mapping is a later supplement. |
 | Massachusetts (MA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Wastewater = ABC exams via AMP (257 CMR 2.00); DW = standardized WPI Need-to-Know (post-2025, 236 CMR 4). Shared `abc-*`. No separate MA collection license — collection sits within wastewater grades. |
-| Colorado (CO) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | CDPHE/CCWP administers ABC standardized exams; separate treatment (A–D) & distribution (1–4); collection 1–4; Class S small-system hybrid. Shared `abc-*`. |
+| Colorado (CO) | local bank | local bank | local bank | local bank | 2026-12-17: `co-water-treatment`, `co-water-distribution`, `co-wastewater-treatment`, `co-wastewater-collection` built (CDPHE/CCWP facts + shared general pools). WPI exams confirmed but no class crosswalk, so independent practice. owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 | Tennessee (TN) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Fleming Training Center / PSI exams, ABC-based references (transitioning to TN formula manuals 2025; question base still ABC). Shared `abc-*`; revisit if TN moves to a distinct bank. |
 | Indiana (IN) | built | built | built | not-offered | **Effectively complete.** WT grades + DSS/DSM/DSL distribution (327 IAC 8-12); municipal wastewater I-SP…IV (327 IAC 5-23). No separate IN collection license (classified within the treatment facility). |
 | Georgia (GA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Ga. Board of Examiners (Ga. Comp. R. 750); exams via PSI on ABC/WPI Need-to-Know (water, distribution, wastewater, collection). Shared `abc-*`. |
-| Missouri (MO) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MoDNR A/B/C/D exams map to ABC Need-to-Know (100 + 10 pretest); separate distribution 1–3. Shared `abc-*`. |
+| Missouri (MO) | local bank | local bank | local bank | local bank | 2026-12-17: `mo-water-treatment` (D-A), `mo-water-distribution` (System 1-3), `mo-wastewater-treatment` (D-A), `mo-wastewater-collection` (MWEA voluntary A-D) built. WPI exams start 2027-01-01 (DW D = WPI WT I; Distribution 1 = WPI WD II). owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 | Maryland (MD) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDE Board of Waterworks & Waste Systems Operators; computer exams coordinated through ABC. Shared `abc-*`. |
 | New York (NY) | built | built | shared:ABC | shared:ABC | **Complete.** DW treatment + distribution built (NYSDOH 10 NYCRR Subpart 5-4); wastewater treatment + collection = ABC national exam (NYSDEC/NYWEA) → shared `abc-*`. |
 | Minnesota (MN) | built | built | built | built | **4/4.** `mn-water-supply` is a combined MDH Class A–E cert (covers WT+WD); MPCA wastewater facility Class A–D + Type S collection (Minn. R. 9400). |
@@ -64,15 +65,15 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Alabama (AL) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | All ADEM exams are WPI/ABC standardized national exams via PSI (70% pass). Shared `abc-*`. |
 | Oregon (OR) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DEQ wastewater = ABC/WPI standardized (SWWS + I–IV); drinking water (OHA) standardized. Shared `abc-*`. |
 | Connecticut (CT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | DPH water = ABC/WPI standardized (PSI); DEEP wastewater Class I–IV computer exams ABC/AMP. Shared `abc-*`. |
-| Iowa (IA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Iowa DNR; ABC Model Standards conformance, remote-proctored ABC/AMP exams (567-81). Shared `abc-*`. |
+| Iowa (IA) | local bank | local bank | local bank | local bank | 2026-12-17: `ia-water-treatment`, `ia-water-distribution`, `ia-wastewater-treatment` (IAC 567 Ch. 81 grades incl. IL and W), `ia-wastewater-collection` (IAWEA voluntary 1-4) built. No WPI class match confirmed. owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 | New Hampshire (NH) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | NHDES / NEIWPCC; WPI-based computer exams via PSI. Shared `abc-*`. |
 | Maine (ME) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MEDEP / NEIWPCC; customized exams in conjunction with WPI, via PSI. Shared `abc-*`. |
-| Mississippi (MS) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDEQ wastewater moved to WPI/ABC standardized exams (2026); MSDH water via PSI (300+ centers). Shared `abc-*`. |
+| Mississippi (MS) | local bank | local bank | local bank | local bank | 2026-12-17: `ms-water-treatment` (MSDH D-A, Bureau-written exams), `ms-water-distribution` (Class E), `ms-wastewater-treatment` (MDEQ I-IV, WPI from 2026, no crosswalk), `ms-wastewater-collection` (voluntary I-C/II-C) built. owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 
 | Nevada (NV) | shared:ABC | shared:ABC | shared:ABC | not-offered | NDEP/NWEA standardized exams Grades I–IV (ABC, with state-specific module); DW split treatment/distribution. No separate NV collection exam. Shared `abc-*`. |
 | Idaho (ID) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | IDOPL Board of DW & WW Professionals (IDAPA 24.05.01); applications require ABC Testing scores (Class III+). Shared `abc-*`. |
 
-| Vermont (VT) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | VT DEC drinking water = ABC/PSI computer exams; wastewater uses WEF/ABC materials. Shared `abc-*`. |
+| Vermont (VT) | local bank | local bank | local bank | local bank | 2026-12-17: `vt-water-treatment` (Classes 2-4; 1A/1B are registration-only), `vt-water-distribution` (Class D, customized WPI), `vt-wastewater-treatment` (OPR Domestic I-V), `vt-wastewater-collection` (NEWEA voluntary) built. owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 | Hawaii (HI) | shared:ABC | shared:ABC | shared:ABC | not-offered | HI DOH Board of Certification ABC exams (HAR Title 11 Ch 61, grades 1–4); SDWB water via PSI/ABC. No separate HI collection cert. Shared `abc-*`. |
 | South Dakota (SD) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | SD DANR exams supplied by ABC/WPI via PSI (ARSD 74:21). Shared `abc-*`. |
 | Wyoming (WY) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | WY DEQ ABC/WPI standardized exams via ABC/PSI (water treatment, distribution, wastewater treatment, collection, well, small system). Shared `abc-*`. |

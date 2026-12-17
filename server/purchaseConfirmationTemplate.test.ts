@@ -106,9 +106,12 @@ describe("renderPurchaseConfirmationEmail", () => {
     expectLinkParity(result);
   });
 
-  it("does not advertise games or formulas for independent state banks without those capabilities", () => {
+  it("advertises the formula sheet but not interactive games for an independent state bank", () => {
+    // pa-class-e-water-distribution gained its formula sheet on 2026-12-17; state
+    // banks are not in the interactive games cohort, so no games link is offered.
     const result = render({ productKey: "pa-class-e-water-distribution" });
-    expect(result.text).not.toMatch(/games|formula sheet/i);
+    expect(result.text).not.toMatch(/games/i);
+    expect(result.text).toMatch(/formula sheet/i);
     expectLinkParity(result, "https://echelonpass.com");
   });
 

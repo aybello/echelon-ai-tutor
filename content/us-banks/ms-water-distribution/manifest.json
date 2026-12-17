@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ms-water-distribution",
+  "state": "MS",
+  "stream": "water-distribution",
+  "label": "Mississippi Water Distribution Operator (Class E)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Mississippi Class E (distribution-only and purchased-water) operator certification, organized by the Mississippi certification framework plus general distribution practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 60,
+  "sha256": "040993e07a070e29eda40e1db829b79aa63dff43f765493792bdde140400d110",
+  "modules": {
+    "Mississippi operator certification rules": 7,
+    "Distribution system components and storage": 29,
+    "Valves and hydrants": 25,
+    "Main installation, repair and disinfection": 31,
+    "Pumping, pressure and hydraulics": 29,
+    "Cross-connection control": 19,
+    "Water quality in the distribution system": 29,
+    "Meters and services": 21,
+    "Monitoring and regulations": 24,
+    "Safety": 26,
+    "Distribution operations": 10
+  },
+  "difficulty": {
+    "easy": 63,
+    "medium": 135,
+    "hard": 52
+  },
+  "topics": {
+    "Mississippi certification framework": 7,
+    "Distribution system components and storage": 22,
+    "Valves and hydrants": 17,
+    "Main installation, repair and disinfection": 22,
+    "Pumping, pressure and hydraulics": 18,
+    "Cross-connection control": 16,
+    "Water quality in the distribution system": 22,
+    "Meters and services": 14,
+    "Monitoring and regulations": 20,
+    "Safety": 22,
+    "Additional distribution topics": 10,
+    "Storage calculations": 7,
+    "Hydrant and valve calculations": 8,
+    "Main disinfection and pipe calculations": 9,
+    "Pumping and pressure calculations": 11,
+    "Cross-connection calculations": 3,
+    "Water quality calculations": 7,
+    "Meter and service calculations": 7,
+    "Monitoring calculations": 4,
+    "Safety calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 60,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 190,
+      "longestRate": 0.33157894736842103,
+      "shortestRate": 0.031578947368421054,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

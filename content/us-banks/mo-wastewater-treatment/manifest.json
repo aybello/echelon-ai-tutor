@@ -1,0 +1,83 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mo-wastewater-treatment",
+  "state": "MO",
+  "stream": "wastewater-treatment",
+  "label": "Missouri Wastewater Treatment Operator (Wastewater D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Missouri wastewater treatment certification (Wastewater D to A), organized by the MoDNR framework plus general wastewater practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 61,
+  "sha256": "34fe9ef245882e80ebe630a8fd1b1d0a7b8219c9cf38df4a90a9ac3c574be761",
+  "modules": {
+    "Missouri operator certification rules": 9,
+    "Wastewater characteristics": 29,
+    "Preliminary and primary treatment": 25,
+    "Activated sludge and secondary treatment": 46,
+    "Lagoons and ponds": 19,
+    "Disinfection": 15,
+    "Solids handling and digestion": 30,
+    "Pumps, equipment and maintenance": 15,
+    "Laboratory and process control": 15,
+    "Permits, regulations and reporting": 15,
+    "Safety": 15,
+    "Nutrient removal": 8,
+    "Plant operations": 9
+  },
+  "difficulty": {
+    "easy": 73,
+    "medium": 130,
+    "hard": 47
+  },
+  "topics": {
+    "Missouri certification framework": 9,
+    "Wastewater characteristics": 20,
+    "Preliminary and primary treatment": 16,
+    "Activated sludge and secondary treatment": 34,
+    "Lagoons and ponds": 15,
+    "Disinfection": 10,
+    "Solids handling and digestion": 22,
+    "Pumps, equipment and maintenance": 10,
+    "Laboratory and process control": 11,
+    "Permits, regulations and reporting": 12,
+    "Safety": 13,
+    "Nutrient removal": 8,
+    "Additional treatment topics": 9,
+    "Loading calculations": 9,
+    "Primary treatment calculations": 9,
+    "Activated sludge calculations": 12,
+    "Lagoon calculations": 4,
+    "Disinfection calculations": 5,
+    "Solids calculations": 8,
+    "Pump calculations": 5,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 61,
+    "answerPositions": [
+      62,
+      62,
+      63,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 189,
+      "longestRate": 0.19576719576719576,
+      "shortestRate": 0.031746031746031744,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

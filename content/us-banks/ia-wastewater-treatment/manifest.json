@@ -1,0 +1,83 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ia-wastewater-treatment",
+  "state": "IA",
+  "stream": "wastewater-treatment",
+  "label": "Iowa Wastewater Treatment Operator (Grades I-IV)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Iowa wastewater treatment operator certification (Grades I to IV, with Chapter 81 lagoon and onsite grades), organized by Iowa Chapter 81 plus general wastewater practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 61,
+  "sha256": "296855634f5793630f44b499fc9ec575644354e760ec2239994201f55187ba3d",
+  "modules": {
+    "Iowa operator certification rules": 12,
+    "Wastewater characteristics": 29,
+    "Preliminary and primary treatment": 24,
+    "Activated sludge and secondary treatment": 45,
+    "Lagoons and ponds": 19,
+    "Disinfection": 15,
+    "Solids handling and digestion": 29,
+    "Pumps, equipment and maintenance": 15,
+    "Laboratory and process control": 15,
+    "Permits, regulations and reporting": 14,
+    "Safety": 16,
+    "Nutrient removal": 8,
+    "Plant operations": 9
+  },
+  "difficulty": {
+    "easy": 70,
+    "medium": 132,
+    "hard": 48
+  },
+  "topics": {
+    "Iowa certification framework": 12,
+    "Wastewater characteristics": 20,
+    "Preliminary and primary treatment": 15,
+    "Activated sludge and secondary treatment": 33,
+    "Lagoons and ponds": 15,
+    "Disinfection": 10,
+    "Solids handling and digestion": 21,
+    "Pumps, equipment and maintenance": 10,
+    "Laboratory and process control": 11,
+    "Permits, regulations and reporting": 11,
+    "Safety": 14,
+    "Nutrient removal": 8,
+    "Additional treatment topics": 9,
+    "Loading calculations": 9,
+    "Primary treatment calculations": 9,
+    "Activated sludge calculations": 12,
+    "Lagoon calculations": 4,
+    "Disinfection calculations": 5,
+    "Solids calculations": 8,
+    "Pump calculations": 5,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 61,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 189,
+      "longestRate": 0.20634920634920634,
+      "shortestRate": 0.031746031746031744,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

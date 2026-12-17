@@ -351,8 +351,21 @@ export async function sendSubscriptionRenewalEmail(
  * Sends a contact form submission to the Echelon Institute inbox
  * AND sends an auto-reply confirmation to the submitter.
  */
+/** Visitor-supplied text goes into HTML emails; escape it so a crafted message cannot inject markup. */
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
 export async function sendContactEmail(payload: ContactEmailPayload): Promise<void> {
   const { name, email, subject, message } = payload;
+  // Escaped copies for every HTML body; the plain-text bodies keep the raw values.
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeSubject = escapeHtml(subject);
+  const safeMessage = escapeHtml(message);
+  // Address headers: quotes or line breaks in a display name would corrupt the header.
+  const headerName = name.replace(/["\r\n\\]+/g, " ").replace(/\s+/g, " ").trim() || "Website visitor";
+  const headerSubject = subject.replace(/[\r\n]+/g, " ");
 
   let transporter: Transporter;
 
@@ -375,8 +388,8 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
   const notificationMail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
     to: "abello@echeloninstitute.ca",
-    replyTo: `"${name}" <${email}>`,
-    subject: `[Contact Form] ${subject}`,
+    replyTo: `"${headerName}" <${email}>`,
+    subject: `[Contact Form] ${headerSubject}`,
     text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
     html: renderEchelonEmail({
       headingHtml: `New Contact Form Submission`,
@@ -390,23 +403,23 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
 <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
 <tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
 <td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Name</strong></td>
-<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${name}</td>
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${safeName}</td>
 </tr>
 <tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
 <td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Email</strong></td>
-<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:${email}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${email}</a></td>
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:${safeEmail}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${safeEmail}</a></td>
 </tr>
 <tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
 <td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Subject</strong></td>
-<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${subject}</td>
+<td bgcolor="#FFFFFF" style="padding:8px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${safeSubject}</td>
 </tr>
 </table>
 <div style="margin-top:16px;padding:16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
 <p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">MESSAGE</p>
-<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${message}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${safeMessage}</p>
 </div>
 `,
-      footerHtml: `<p style="margin:16px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Reply directly to this email to respond to ${name}.</p>
+      footerHtml: `<p style="margin:16px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Reply directly to this email to respond to ${safeName}.</p>
 
 `,
       titleHtml: `Echelon Institute`
@@ -418,7 +431,7 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
   const L = (english: string, french: string) => fr ? french : english;
   const autoReplyMail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
-    to: `"${name}" <${email}>`,
+    to: `"${headerName}" <${email}>`,
     subject: L(`We received your message — Echelon Institute`, `Nous avons bien reçu votre message — Echelon Institute`),
     text: fr
       ? `Bonjour ${name},\n\nMerci d'avoir écrit à Echelon Institute! Nous avons bien reçu votre message et vous répondrons en un jour ouvrable.\n\nVoici une copie de votre message :\n\nSujet : ${subject}\n\n${message}\n\n---\nEchelon Institute\nTéléphone : 289-788-1885\nCourriel : abello@echeloninstitute.ca\nhttps://echeloninstitute.ca`
@@ -432,14 +445,14 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
 <p style="margin:8px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("We've received your message and will reply within 1 business day.", "Nous avons bien reçu votre message et vous répondrons en un jour ouvrable.")}</p>
 
 
-<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Hi", "Bonjour")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${name}</strong>,</p>
+<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Hi", "Bonjour")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${safeName}</strong>,</p>
 <p style="margin:0 0 20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
             ${L("Thank you for contacting", "Merci d'avoir communiqué avec")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Echelon Institute</strong>. ${L("We've received your message and our team will get back to you as soon as possible — typically within 1 business day.", "Nous avons bien reçu votre message et notre équipe vous répondra dès que possible, habituellement en un jour ouvrable.")}
           </p>
 <div style="padding:16px 20px;margin-bottom:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
 <p style="margin:0 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${L("YOUR MESSAGE", "VOTRE MESSAGE")}</p>
-<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${L("Subject:", "Sujet :")}</strong> ${subject}</p>
-<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${message}</p>
+<p style="margin:0 0 6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${L("Subject:", "Sujet :")}</strong> ${safeSubject}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;white-space:pre-wrap;">${safeMessage}</p>
 </div>
 `,
       footerHtml: `

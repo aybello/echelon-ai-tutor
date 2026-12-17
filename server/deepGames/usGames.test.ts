@@ -20,7 +20,7 @@ const usGameBanks = getAllCourses()
 
 describe("US deep-game packages", () => {
   it("has game packages for the US bank fleet", () => {
-    expect(usGameBanks.length).toBe(93);
+    expect(usGameBanks.length).toBe(116); // every US state bank, including the December 17 five-state banks
   });
 
   it.each(usGameBanks)("%s validates and covers all 5 modes", (courseKey) => {

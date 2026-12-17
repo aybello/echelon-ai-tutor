@@ -97,7 +97,7 @@ describe("US course finder outcomes", () => {
     // Sanity check against the brief's counts; the registry is the source of truth.
     const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
     for (const { result } of all) counts[result.kind]++;
-    expect(counts).toEqual({ single: 105, several: 29, none: 66 });
+    expect(counts).toEqual({ single: 125, several: 29, none: 46 });
   });
 
   it("gains Missouri's crosswalked WPI courses once the January 1, 2027 switch passes", () => {

@@ -1,0 +1,30 @@
+{
+  "id": "vt-wastewater-collection",
+  "bankKey": "vt-wastewater-collection",
+  "itemPrefix": "VT-WASTEWATER-COLLECTION",
+  "version": "2026-12-17-v2",
+  "state": "VT",
+  "stream": "wastewater-collection",
+  "label": "Vermont Wastewater Collection Operator (NEWEA voluntary)",
+  "purpose": "Practice questions for the voluntary NEWEA collection system certification used by Vermont operators, plus general collection practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Vermont collection operators taking NEWEA's voluntary certification. NEWEA's page does not identify a WPI exam or class match, and its current grade labels were not verified, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by NEWEA.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Vermont collection operators, in US customary units. NEWEA program items use only statements from NEWEA's Vermont page recorded in the repo research (retrieved 2026-10-04). Operations items come from general collection system practice, the federal Clean Water Act and OSHA safety rules. A local content package, not a production import.",
+  "sources": {
+    "NEWEA": [
+      "NEWEA Vermont resources page (collection certification statement), as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.newea.org/careers/professional-development/resources-vermont/"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and CMOM guidance; general collection system concepts",
+      "https://www.epa.gov/npdes"
+    ],
+    "OSHA": [
+      "OSHA 29 CFR 1910.146 permit-required confined spaces and 29 CFR 1926 Subpart P excavations",
+      "https://www.osha.gov/confined-spaces"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "NEWEA Vermont collection program statement + general collection system practice, the federal Clean Water Act and OSHA safety rules; no published per-topic weights."
+}

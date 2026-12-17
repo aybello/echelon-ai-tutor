@@ -151,7 +151,7 @@
    }
   ],
   "examTips": [
-   "For a volume-representative composite, look for a trigger based on flow volume, not elapsed time.",
+   "For a volume-representative composite, use equal sample volumes at equal flow-volume increments, or vary sample volume with flow at fixed time intervals.",
    "Match the failed check to what it tests: a method blank checks for contamination, while a pH buffer check verifies instrument readings.",
    "For TSS, subtract the dry filter tare, check the unit conversions, and round only the final result."
   ],
@@ -258,7 +258,7 @@
   "keyPoints": [
    {
     "heading": "Discharge resistance and parallel pumps",
-    "body": "With wet-well and receiving basin levels unchanged, a restriction downstream of the pressure tap can raise the measured discharge pressure while reducing flow. In a shared force main, the extra flow from a second pump increases friction head, so each pump delivers less than it would alone and total flow is less than double."
+    "body": "With wet-well and receiving basin levels unchanged, a restriction downstream of the pressure tap can raise the measured discharge pressure while reducing flow. For two identical pumps in a shared force main, the extra flow from the second pump increases friction head, so each pump typically delivers less than it would alone and total flow is less than double the single-pump flow."
    },
    {
     "heading": "Suction head and cavitation",
@@ -342,7 +342,7 @@
    "Use the location of solids buildup to distinguish a collector problem from a withdrawal problem.",
    "Subtract effluent TSS from influent TSS before converting to pounds per day, and round only the final result."
   ],
-  "formulaHint": "TSS removed (lb/day) = flow (MGD) × [influent TSS − effluent TSS] (mg/L) × 8.34."
+  "formulaHint": "TSS removed (lb/day) = 8.34 × [(influent flow, MGD × influent TSS, mg/L) − (effluent flow, MGD × effluent TSS, mg/L)]. If the flows are equal, subtract the concentrations first."
  },
  "Ponds": {
   "title": "Ponds",
