@@ -461,7 +461,7 @@ test("formula and account screens retain their original functions and approved r
   await expect(page.locator(".account-page")).toHaveCSS("color", "rgb(0, 0, 0)");
 });
 
-test("admin keeps all seventeen destinations in five native navigation sections", async ({page}) => {
+test("admin keeps all fifteen sidebar destinations in five native navigation sections", async ({page}) => {
   await page.setViewportSize({width:1280,height:844});
   await page.goto("/#/admin");
   const navigation = page.getByRole("navigation", {name:"Admin sections"});
@@ -469,11 +469,11 @@ test("admin keeps all seventeen destinations in five native navigation sections"
   await expect(navigation.locator(":scope > .admin-sidebar-group")).toHaveCount(5);
   await expect(navigation.locator("details")).toHaveCount(4);
   await expect(navigation.locator("details[open]")).toHaveCount(0);
-  await expect(navigation.locator(".admin-sidebar-button")).toHaveCount(17);
+  await expect(navigation.locator(".admin-sidebar-button")).toHaveCount(15);
   const groups = [
-    ["Customers", ["Organizations", "Training delivery", "Captured leads", "Trial signups", "Waitlist"]],
+    ["Customers", ["Organizations", "Training delivery", "Captured leads"]],
     ["Sales", ["Sales & purchases", "Subscriptions"]],
-    ["Learning", ["Learners", "Question review", "Score history", "Feedback"]],
+    ["Learning", ["Question review", "Learners", "Exam results", "Feedback"]],
     ["More tools", ["System health", "Error reports", "Recovery review", "Data explorer", "Changelog"]],
   ] as const;
   for (const [group, destinations] of groups) {
