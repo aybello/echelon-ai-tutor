@@ -4,7 +4,7 @@ import type { Socket } from "node:net";
 import { Duplex } from "node:stream";
 import express from "express";
 import { initTRPC } from "@trpc/server";
-import { createExpressMiddleware } from "@trpc/server/adapters/express";
+import { createAppTrpcMiddleware } from "./trpcMiddleware";
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { databaseCutoverWriteFreeze } from "./databaseCutover";
@@ -66,7 +66,7 @@ function appWithStack() {
   app.use(databaseCutoverWriteFreeze());
   app.use(express.json({ limit: "1mb" }));
   app.use("/api/trpc", trpcRateLimitDispatcher);
-  app.use("/api/trpc", createExpressMiddleware({ router }));
+  app.use("/api/trpc", createAppTrpcMiddleware({ router }));
   app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
     res.status(err.status ?? 500).send("parser error");
   });
@@ -83,7 +83,7 @@ describe("interactive getContent response caching", () => {
     const source = readFileSync(new URL("./index.ts", import.meta.url), "utf8");
     const marker = source.indexOf('app.use("/api/trpc", interactiveContentNoStore)');
     expect(marker).toBeGreaterThan(0);
-    for (const later of ["app.use(databaseCutoverWriteFreeze())", 'registerStripeWebhook(app)', 'app.use(express.json(', 'app.use("/api/trpc", trpcRateLimitDispatcher)', "createExpressMiddleware({"]) {
+    for (const later of ["app.use(databaseCutoverWriteFreeze())", 'registerStripeWebhook(app)', 'app.use(express.json(', 'app.use("/api/trpc", trpcRateLimitDispatcher)', "createAppTrpcMiddleware({"]) {
       expect(source.indexOf(later)).toBeGreaterThan(marker);
     }
   });
