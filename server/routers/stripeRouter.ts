@@ -62,7 +62,7 @@ function requestCheckoutOrigin(req: { hostname?: string; headers: { host?: strin
   if (!ENV.isProduction && authority) {
     try { hostname = new URL(`http://${authority}`).hostname; } catch { /* Rejected below. */ }
   }
-  const base = checkoutOrigin(hostname, authority, req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl);
+  const base = checkoutOrigin(hostname, authority, req.headers.origin, ENV.isProduction ? undefined : ENV.appBaseUrl, ENV.isProduction ? ENV.appBaseUrl : undefined);
   if (!base) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
   return base;
 }
