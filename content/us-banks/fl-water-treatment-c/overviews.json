@@ -41,7 +41,7 @@
    },
    {
     "heading": "Iron Oxidation and Deposits",
-    "body": "Oxygen converts dissolved ferrous iron into insoluble ferric compounds that can be removed as particles. Oxidized iron and manganese can also form crusty deposits on trays and nozzles, creating a need for routine cleaning."
+    "body": "Oxygen converts dissolved ferrous iron to ferric iron, which at a suitable pH can form particles that can be removed. Oxidized iron and manganese can also form crusty deposits on trays and nozzles, creating a need for routine cleaning."
    },
    {
     "heading": "Droplet Size and Transfer Rate",
@@ -216,7 +216,7 @@
    },
    {
     "heading": "Calcium carbonate saturation",
-    "body": "A negative Langelier saturation index means the water is undersaturated with calcium carbonate. It tends to dissolve calcium carbonate scale rather than deposit it, leaving metal surfaces less protected."
+    "body": "A negative Langelier saturation index means the water is undersaturated with calcium carbonate. It tends to dissolve calcium carbonate scale rather than deposit it. The index does not directly measure metal corrosion or lead and copper release."
    },
    {
     "heading": "Corrosion control methods",
@@ -336,7 +336,7 @@
   "keyPoints": [
    {
     "heading": "Iron Form and Filterability",
-    "body": "Dissolved ferrous iron passes through a particle filter. Oxidation converts it to ferric particles that the filter can capture."
+    "body": "Dissolved ferrous iron passes through a particle filter. Oxidation converts it to ferric iron, which at a suitable pH commonly forms particles that the filter can capture."
    },
    {
     "heading": "Manganese Oxidation",
@@ -495,7 +495,7 @@
   "keyPoints": [
    {
     "heading": "Primary standards",
-    "body": "Primary standards protect public health by limiting contaminant levels in drinking water. A maximum contaminant level is an upper limit, not a treatment target."
+    "body": "Primary standards protect public health through contaminant limits or required treatment techniques. A maximum contaminant level is an upper limit, not a treatment target."
    },
    {
     "heading": "Secondary standards",

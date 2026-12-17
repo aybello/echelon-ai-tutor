@@ -13,7 +13,7 @@
    },
    {
     "heading": "Secondary treatment",
-    "body": "Secondary treatment follows primary settling and relies on microorganisms. They consume much of the dissolved organic matter that physical settling leaves behind."
+    "body": "Secondary treatment often follows primary settling and relies on microorganisms. Some plants use secondary treatment without primary settling. Microorganisms consume much of the dissolved organic matter in the wastewater."
    },
    {
     "heading": "Tertiary treatment",
@@ -124,7 +124,7 @@
    "At a constant dose, expect feed rate to rise and fall with flow.",
    "Match the chemical to the goal: coagulation, sludge dewatering, or raising pH."
   ],
-  "formulaHint": "Chemical feed rate (lb/day) = dose (mg/L) × flow (million gal/day) × 8.34."
+  "formulaHint": "Active chemical feed rate (lb/day) = active chemical dose (mg/L) × flow (million gal/day) × 8.34. For a product that is less than 100% active, divide the active chemical feed rate by the fraction active to find the product feed rate."
  },
  "Pumps, hydraulics and maintenance": {
   "title": "Pumps, hydraulics and maintenance",

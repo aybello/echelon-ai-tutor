@@ -329,7 +329,7 @@
    },
    {
     "heading": "Sludge concentration",
-    "body": "Sludge concentration tells the operator how much of the pumped volume is solids versus water. That distinction matters for digester solids loading and the volume of sludge to pump and handle."
+    "body": "Sludge concentration tells the operator how much solids mass is present in a given volume or weight of sludge. That distinction matters for digester solids loading and the volume of sludge to pump and handle."
    },
    {
     "heading": "Surface overflow rate",
@@ -465,7 +465,7 @@
    }
   ],
   "examTips": [
-   "When a reading is unexpected, verify it before changing a control output.",
+   "During a nonemergency process check, verify an unexpected reading before changing a control output. In an emergency, follow the site's emergency procedure.",
    "Distinguish the process target from the alarm threshold and the controller output.",
    "For an average, keep the original precision until the final rounding step."
   ],
@@ -485,7 +485,7 @@
    },
    {
     "heading": "Demand curve and breakpoint",
-    "body": "A chlorine demand curve plots residual against dose for a given wastewater. At the breakpoint, chlorine demand has been satisfied and additional chlorine begins to build a free chlorine residual."
+    "body": "A chlorine demand curve plots residual against dose for a given wastewater. Beyond the breakpoint, additional chlorine appears mainly as free chlorine residual. Chlorine can continue reacting, so demand and residual are measured at a specified contact time."
    },
    {
     "heading": "Chlorine gas and hypochlorite",
@@ -577,7 +577,7 @@
    },
    {
     "heading": "Temperature and dissolved oxygen",
-    "body": "Warmer water can hold less dissolved oxygen, and higher temperatures can increase biological oxygen demand. Together, these effects can stress aquatic life."
+    "body": "Warmer water can hold less dissolved oxygen, and higher temperatures increase the rate at which organisms consume oxygen (BOD exertion). Together, these effects can stress aquatic life."
    },
    {
     "heading": "Discharge changes",

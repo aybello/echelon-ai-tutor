@@ -101,7 +101,7 @@
    },
    {
     "heading": "Flushing discharge and clarity",
-    "body": "Choose a discharge location where water can drain without causing erosion, flooding, or harm to streams. Do not route discharged water back into the main. Discharge that turns clear and stays clear is a better sign that loose material has been removed than steady pressure or customer feedback."
+    "body": "Choose a discharge location where water can drain without causing erosion or flooding, and dechlorinate the discharge to prevent harm to streams. Do not route discharged water back into the main. Discharge that turns clear and stays clear is a better sign that loose material has been removed than steady pressure or customer feedback."
    },
    {
     "heading": "Temporary water service",
@@ -157,7 +157,7 @@
   "keyPoints": [
    {
     "heading": "Maximum contaminant levels",
-    "body": "A maximum contaminant level (MCL) is an enforceable upper limit on a contaminant in delivered drinking water. It protects health by limiting consumer exposure and is distinct from a lab detection limit or a non-enforceable health goal."
+    "body": "A maximum contaminant level (MCL) is an enforceable upper limit on a contaminant in delivered drinking water. A primary MCL protects health by limiting consumer exposure; a secondary MCL addresses aesthetic or other non-health-related characteristics. An MCL is distinct from a lab detection limit or a non-enforceable health goal."
    },
    {
     "heading": "First-draw lead and copper samples",
@@ -169,7 +169,7 @@
    },
    {
     "heading": "Bacteriological sample integrity",
-    "body": "A sterile bottle and a clean cap interior help prevent outside bacteria from causing a false positive. Sodium thiosulfate in the bottle neutralizes residual chlorine so it does not continue killing bacteria after collection and make the result appear lower than it was at the tap."
+    "body": "A sterile bottle and a sterile cap interior help prevent outside bacteria from causing a false positive. Sodium thiosulfate in the bottle neutralizes residual chlorine so it does not continue killing bacteria after collection and make the result appear lower than it was at the tap."
    }
   ],
   "examTips": [
