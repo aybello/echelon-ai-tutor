@@ -28,6 +28,7 @@ interface Props {
   onClose: () => void;
   examType: string;
   adapter?: TutorAdapter;
+  equipment?: { slug: string; partId: string; label: string; title: string; introduction: string };
 }
 function normalizeHistory(history: HistoryEntry[]) {
   return (history as any[]).map(h => ({ questionId: h.questionId ?? h.q?.id ?? 0, module: h.module ?? h.q?.module ?? 'Unknown', correct: h.correct, confidence: h.confidence ?? 3 }));
@@ -51,6 +52,7 @@ function AccountTutor(props: Props) {
     messages, examType, ...readTutorStudyLocale(examType, typeof window === 'undefined' ? '' : window.location.search),
     questionNum: question?.id && question.id > 0 ? question.id : undefined,
     selectedIndex: userAnswer, patternMode,
+    ...(props.equipment && { equipment: {slug: props.equipment.slug, partId: props.equipment.partId} }),
     recentPerformance: normalizeHistory(history).slice(-6).map(entry => ({ module: entry.module, correct: entry.correct === true, confidence: typeof entry.confidence === 'number' ? entry.confidence : null })),
     accessToken,
   });
@@ -59,9 +61,9 @@ function AccountTutor(props: Props) {
   };
   return <TutorDrawer {...props} send={send} save={save} />;
 }
-function TutorDrawer({ question, userAnswer, history, patternMode, onClose, examType, adapter, send, save }: Props & { send: Send; save?: (messages: TutorDisplayMessage[]) => void }) {
+function TutorDrawer({ question, userAnswer, history, patternMode, onClose, examType, adapter, equipment, send, save }: Props & { send: Send; save?: (messages: TutorDisplayMessage[]) => void }) {
   const placement = useContext(TutorPanelPlacement);
-  const covering = !!adapter && placement !== 'workspace';
+  const covering = !!(adapter || equipment) && placement !== 'workspace';
   const panelRef = useRef<HTMLElement>(null);
   const contextLocale = useStudyLocale();
   const canonicalCourse = adapter ? null : resolveCourseKey(examType ?? '');
@@ -70,7 +72,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   const correctIdx: number | undefined = (question as any)?.correctIndex ?? (question as any)?.correctAnswer ?? (question as any)?.correct ?? undefined;
   const [messages, setMessages] = useState<TutorDisplayMessage[]>(() => adapter ? [{ role: 'assistant', content: adapter.introduction }] : []);
   useLearningActivitySession({ courseKey: examType, activityType: 'ai_tutor', enabled: !adapter,
-    topic: (question as any)?.module ?? (question as any)?.topic ?? null, unitsCompleted: messages.filter(message => message.role === 'user').length });
+    topic: equipment?.title ?? (question as any)?.module ?? (question as any)?.topic ?? null, unitsCompleted: messages.filter(message => message.role === 'user').length });
   const [input, setInput] = useState('');
   const [draftError, setDraftError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -118,7 +120,9 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   useEffect(() => {
     if (adapter) return;
     let initMsg: string;
-    if (patternMode) {
+    if (equipment) {
+      initMsg = equipment.title + " · " + equipment.label + "\n\n" + equipment.introduction;
+    } else if (patternMode) {
       const byModule: Record<string, { wrong: number; total: number }> = {};
       normalizeHistory(history).forEach(h => {
         if (!byModule[h.module]) byModule[h.module] = { wrong: 0, total: 0 };
@@ -169,7 +173,12 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
     }
   };
 
-  const QUICK = patternMode
+  const QUICK = equipment ? [
+    equipment.slug === "centrifugal-pump" && equipment.partId === "suction"
+      ? "Why can low inlet pressure cause cavitation?"
+      : "How does this part affect the next step?",
+    "What would an operator notice?", "Give me a practice question.",
+  ] : patternMode
     ? [t('tutor.quick.thoughtProcess'), t('tutor.quick.missingConcept'), t('tutor.quick.simplestExplanation'), t('tutor.quick.workedExample')]
     : [t('tutor.quick.fullCalculation'), t('tutor.quick.whyWrong'), t('tutor.quick.similarQuestion'), t('tutor.quick.onTheJob')];
   const headerGradient = patternMode ? 'linear-gradient(135deg, #B45309, #92400E)' : 'linear-gradient(135deg, #1D4ED8, #1757B8)';

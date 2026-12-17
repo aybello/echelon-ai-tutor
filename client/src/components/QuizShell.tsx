@@ -31,6 +31,7 @@ import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLo
 import { StudyLocaleProvider } from "@/lib/studyLocale";
 import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
 import UsQuizOffer from "@/components/UsQuizOffer";
+import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { trpc } from "@/lib/trpc";
@@ -321,6 +322,10 @@ export default function QuizShell({
     (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
     [locale],
   );
+  const labCourse = equipmentCourse(canonicalCourse?.courseKey);
+  const labParams = new URLSearchParams(search);
+  const labPlan = labCourse && labParams.has("fromLab") && planLink(labCourse.courseKey, labParams.get("topic"), search);
+  const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
@@ -793,6 +798,7 @@ export default function QuizShell({
       <div className="practice-screen-main">
       {/* Save warnings belong to the quiz column, not a separate workspace grid cell. */}
       <PracticeSaveStatus courseKey={examType} />
+      {labPlan && <Link href={labPlan} className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-teal-800 underline">← Back to my study plan</Link>}
       <section className="practice-header" aria-label={t("practice.sessionAria")}>
         <div className="practice-header-inner">
           <div className="practice-title-row"><div>
@@ -1196,7 +1202,7 @@ export default function QuizShell({
               {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
               <button type="button" onClick={onTutorOpen}>{t("quiz.askTutor")}</button>
               {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
-              {getPracticeGuidePath(currentPath) && /clarif|sediment/i.test(current.module ?? "") && <a href="/equipment-lab">{t("guide.equipment")}</a>}
+              {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10 }}>
               <button

@@ -1,3 +1,5 @@
+import { lessonLink } from "../../shared/equipmentStudy";
+import { equipmentContext } from "../../shared/equipmentContext";
 /**
  * Dashboard Router — Student performance analytics
  * Supports two auth paths:
@@ -729,7 +731,9 @@ export const dashboardRouter = router({
     )).orderBy(desc(examResults.createdAt)).limit(1);
 
     type RecType = "weak_topic" | "missed_review" | "low_confidence" | "bookmarked" | "mock_exam" | "start_practicing";
-    const recommendations: Array<{ type: RecType; title: string; description: string; action: string; actionHref: string; priority: number }> = [];
+    const recommendations: Array<{ type: RecType; title: string; description: string; action: string; actionHref: string; priority: number;
+      lesson?: { href: string; title: string; part: string; topic: string; correct: number; total: number };
+    }> = [];
 
     if (totalAttempts === 0) {
       const activationPath = focusedCourseKey ? `/activate/${focusedCourseKey}` : quizBase;
@@ -744,7 +748,10 @@ export const dashboardRouter = router({
       for (const weak of weakWithData) {
         const acc = Math.round((weak.correct / weak.total) * 100);
         const topicParam = encodeURIComponent(weak.topic);
-        recommendations.push({ type: "weak_topic", title: `Practice: ${weak.topic}`, description: `Your accuracy on ${weak.topic} is ${acc}%. Focus here to improve your score.`, action: "Practice this topic", actionHref: `${quizBase}?topic=${topicParam}`, priority: 2 });
+        const link = lessonLink(focusedCourse?.courseKey, weak.topic);
+        const context = link && equipmentContext(link);
+        const lesson = link && context ? { href: link.href, title: context.title, part: context.part.label, ...weak } : undefined;
+        recommendations.push({ type: "weak_topic", ...(lesson && { lesson }), title: `Practice: ${weak.topic}`, description: `Your accuracy on ${weak.topic} is ${acc}%. Focus here to improve your score.`, action: "Practice this topic", actionHref: `${quizBase}?topic=${topicParam}`, priority: 2 });
       }
       if (totalMissed > 0) recommendations.push({ type: "missed_review", title: "Review Missed Questions", description: `You have ${totalMissed} missed question${totalMissed === 1 ? "" : "s"} to review.`, action: "Review missed", actionHref: `${quizBase}?mode=missed`, priority: 3 });
       if (totalLowConf > 0) recommendations.push({ type: "low_confidence", title: "Review Low-Confidence Questions", description: `You marked ${totalLowConf} question${totalLowConf === 1 ? "" : "s"} as low-confidence.`, action: "Review low-confidence", actionHref: `${quizBase}?mode=low-confidence`, priority: 4 });

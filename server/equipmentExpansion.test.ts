@@ -10,15 +10,15 @@ const result = (id: string) => findEquipment(id)!.formulas[0].worked.result;
 const number = (text: string) => Number(text.match(/-?\d+(?:\.\d+)?/)![0]);
 
 describe("Equipment library expansion", () => {
-  it("retains both old units and adds eight units with unique module numbers", () => {
-    expect(EQUIPMENT_REGISTRY).toHaveLength(9);
+  it("provides twenty units with unique module numbers", () => {
+    expect(EQUIPMENT_REGISTRY).toHaveLength(19);
     const items = equipmentCatalogue();
-    expect(items).toHaveLength(10);
+    expect(items).toHaveLength(20);
     expect(items[0].id).toBe("circular-clarifier");
     expect(findEquipment("aeration-basin")).toBeDefined();
     for (const id of newIds) expect(findEquipment(id)).toBeDefined();
-    expect(new Set(items.map(item => item.moduleNumber)).size).toBe(10);
-    expect(new Set(items.map(item => item.id)).size).toBe(10);
+    expect(new Set(items.map(item => item.moduleNumber)).size).toBe(20);
+    expect(new Set(items.map(item => item.id)).size).toBe(20);
   });
   it("searches title, summary and related topics and combines search with category", () => {
     const items = equipmentCatalogue();
@@ -29,13 +29,13 @@ describe("Equipment library expansion", () => {
     }
     expect(filterEquipmentCatalogue(items, "feedwell").map(item => item.id)).toEqual(["circular-clarifier"]);
     expect(filterEquipmentCatalogue(items, "scraper arms").map(item => item.id)).toEqual(["circular-clarifier"]);
-    expect(filterEquipmentCatalogue(items, "", "water-treatment")).toHaveLength(3);
-    expect(filterEquipmentCatalogue(items, "", "wastewater-treatment")).toHaveLength(4);
-    expect(filterEquipmentCatalogue(items, "", "water-distribution")).toHaveLength(2);
-    expect(filterEquipmentCatalogue(items, "", "wastewater-collection")).toHaveLength(1);
+    expect(filterEquipmentCatalogue(items, "", "water-treatment")).toHaveLength(8);
+    expect(filterEquipmentCatalogue(items, "", "wastewater-treatment")).toHaveLength(7);
+    expect(filterEquipmentCatalogue(items, "", "water-distribution")).toHaveLength(3);
+    expect(filterEquipmentCatalogue(items, "", "wastewater-collection")).toHaveLength(2);
     expect(filterEquipmentCatalogue(items, "pilot", "water-treatment")).toEqual([]);
     expect(filterEquipmentCatalogue(items, "no equipment matches xyz")).toEqual([]);
-    expect(filterEquipmentCatalogue(items, " \t ")).toHaveLength(10);
+    expect(filterEquipmentCatalogue(items, " \t ")).toHaveLength(20);
   });
   it("has real guide/practice routes and nonempty unique component IDs", () => {
     for (const unit of EQUIPMENT_REGISTRY) {
@@ -48,7 +48,7 @@ describe("Equipment library expansion", () => {
     expect(app).toContain("<EquipmentDetail key={unit.id} equipment={unit} />");
   });
   it("makes every addition indexable with reviewed technical sources and metric-only wording", () => {
-    expect(equipmentRoutes()).toHaveLength(9);
+    expect(equipmentRoutes()).toHaveLength(19);
     for (const id of newIds) {
       const unit = findEquipment(id)!;
       expect(unit.sources!.length).toBeGreaterThanOrEqual(2);

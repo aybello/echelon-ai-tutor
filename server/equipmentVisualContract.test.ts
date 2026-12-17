@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { EQUIPMENT_REGISTRY } from "../shared/equipmentRegistry";
 import { EQUIPMENT_DIAGRAM_MODELS } from "../client/src/lib/equipmentDiagramModels";
 
-const scene = readFileSync(new URL("../client/src/components/EquipmentUnitScene.tsx", import.meta.url), "utf8");
+const sceneFile = (name: string) => readFileSync(new URL("../client/src/components/"+name+".tsx",import.meta.url),"utf8");
+const dispatcher = sceneFile("EquipmentUnitScene");
+const scene = dispatcher + sceneFile("equipment/SceneParts") + sceneFile("equipment/ProcessParts");
 const stage = readFileSync(new URL("../client/src/components/EquipmentThreeStage.tsx", import.meta.url), "utf8");
 const detail = readFileSync(new URL("../client/src/pages/EquipmentDetail.tsx", import.meta.url), "utf8");
 const hub = readFileSync(new URL("../client/src/pages/EquipmentLab.tsx", import.meta.url), "utf8");
@@ -18,10 +20,13 @@ describe("Equipment visual contracts", () => {
       expect(model.flows.length).toBeGreaterThan(0);
     }
   });
-  it("dispatches all eight new units and maps their part IDs into 3D", () => {
+  it("dispatches all non-aeration units and maps their part IDs into 3D", () => {
     for (const unit of EQUIPMENT_REGISTRY.filter(item => item.slug !== "aeration-basin")) {
       expect(scene).toContain(`case "${unit.slug}"`);
-      for (const part of unit.parts) expect(scene, `${unit.slug}/${part.id}`).toContain(`"${part.id}"`);
+      const name = dispatcher.split('case "' + unit.slug + '":')[1]?.match(/return <(\w+)/)?.[1];
+      expect(name).toBeTruthy();
+      const model = dispatcher.includes('from "./equipment/'+name+'"') ? sceneFile("equipment/"+name) : dispatcher;
+      for (const part of unit.parts) expect(model, `${unit.slug}/${part.id}`).toContain(`"${part.id}"`);
     }
     expect(stage).toContain("<EquipmentUnitScene equipment={equipment}");
     expect(stage).toContain("<EquipmentAerationScene");

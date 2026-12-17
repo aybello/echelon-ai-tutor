@@ -11,6 +11,7 @@ import { useSearch } from "wouter";
 import { signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
+import { withUSStudyContext } from "@shared/usStudyContext";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
@@ -336,6 +337,9 @@ export default function StudentDashboard() {
   // Topic totals are scoped only by selectedCourseKey, not the primary study
   // focus. Never attach an all-course topic aggregate to one course's quiz.
   const topicPracticeCourse = selectedCourseKey ? resolveCourseKey(selectedCourseKey) : undefined;
+  const reviewTopic = new URLSearchParams(dashboardSearch).get("reviewTopic");
+  const reviewed = selectedCourseKey && topicAccuracy.data?.topics.find(row => row.name === reviewTopic);
+  const lesson = studyPlan.data?.recommendations.find(item => item.lesson)?.lesson;
   const nextRecommendation = studyPlan.data?.recommendations?.[0];
   const focusedWeakRecommendation = studyPlan.data?.recommendations.find(recommendation => recommendation.type === "weak_topic");
   const setupNeeded = Boolean(focusCourse && activation.data && activation.data.status !== "completed");
@@ -401,6 +405,21 @@ export default function StudentDashboard() {
           secondaryHref={focusCourse ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : `${focusCourse.quizPath}?mode=quick10`) : undefined}
           weeklyGoal={activation.data?.profile?.weeklyQuestionGoal}
         />}
+        {hasAccess && reviewed && (
+          <p className="mb-5 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-950" role="status">
+            <strong>{reviewed.name}</strong> · {reviewed.correct} of {reviewed.total} saved answers correct ({reviewed.accuracy}%) in {focusCourse?.shortName}.
+          </p>
+        )}
+        {hasAccess && !setupNeeded && lesson && (
+          <section aria-label="Recommended equipment lesson" className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
+            <div className="min-w-0 flex-1 basis-64">
+              <p className="text-xs font-bold uppercase tracking-wider text-teal-800">Equipment Lab · 5 min</p>
+              <h2 className="mt-1 text-lg font-bold text-slate-900">{lesson.title} · {lesson.part}</h2>
+              <p className="mt-1 text-sm leading-6 text-slate-600">You answered {lesson.correct} of {lesson.total} correctly in {lesson.topic}. Inspect the highlighted part, try a quick check and practise this topic.</p>
+            </div>
+            <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={withUSStudyContext(lesson.href, studyPlan.data?.examType, dashboardSearch)}>Open 3D lesson →</a>
+          </section>
+        )}
         {hasAccess && <GamesCard courseKey={focusCourse?.courseKey} courseName={focusCourse?.shortName} />}
         {(studyPlan.isError || activation.isError) && <p role="alert" style={{ color: "#9a3412", fontSize: 14 }}>{tr("Your personalized plan could not load. Your course is still available.", "Impossible de charger votre plan personnalisé. Votre cours est toujours accessible.")} <button type="button" className="workspace-text-link" onClick={() => { void studyPlan.refetch(); void activation.refetch(); }}>{tr("Retry plan", "Réessayer de charger le plan")}</button></p>}
         <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>
@@ -858,6 +877,7 @@ export default function StudentDashboard() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ color: "#0F172A", fontSize: 12, fontWeight: 700, marginBottom: 2 }}>{rec.title}</div>
                         <div style={{ color: "#64748B", fontSize: 11, lineHeight: 1.4 }}>{rec.description}</div>
+                        {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={withUSStudyContext(rec.lesson.href, studyPlan.data?.examType, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
                       </div>
                       {rec.actionHref && (
                         <a href={rec.actionHref} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>{tr("Go", "Aller")}</a>

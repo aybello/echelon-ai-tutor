@@ -156,6 +156,116 @@ export const EQUIPMENT_DIAGRAM_MODELS: Readonly<Record<string, EquipmentDiagramM
     flows: [flow("M151 238H275", "inlet", "diaphragm"), flow("M301 238H314V243H380V238H399", "diaphragm", "outlet"), flow("M434 238H568", "diaphragm", "outlet"), flow("M190 203V151H206", "inlet", "strainer", "pilot"), flow("M245 151H318", "strainer", "diaphragm", "pilot"), flow("M347 171H335V151H428", "diaphragm", "pilot", "pilot"), flow("M479 151H529V227", "pilot", "outlet", "pilot")],
     notes: [{ x: 362, y: 314, text: "Restricted feed → cover • Cover bleed → pilot → outlet" }],
   },
+  "belt-filter-press": {
+    description:"Sludge drains through the lower belt, then travels between two porous belts around pressure rolls. Liquid drops into the tray while cake leaves on the right.",
+    base:[R(166,271,372,12,"concrete")],
+    parts:[
+      part("feed",[191,135],"left",[118,144],[P("M148 101H228L203 159H174Z","steel"),R(171,118,35,16,"sludge")]),
+      part("gravity",[264,168],"top",[247,27],[P("M178 177L350 160","none","teal",7),P("M184 167L345 151","none","sludge",7),...[219,252,285].map(x=>E(x,208,4,7,"water"))]),
+      part("rollers",[406,172],"top",[431,27],[...[E(337,188,27,27),E(389,144,23,23),E(435,184,20,20),E(480,151,16,16)],P("M268 121L484 115L512 154M269 127L341 152Q366 154 374 166Q391 183 414 163Q435 145 459 164L502 179","none","teal",6),P("M175 177L169 239H481L502 179","none","steel",6)]),
+      part("cake",[539,201],"right",[602,207],[P("M499 178L565 229","none","steel",12),P("M507 172L571 220","none","sludge",8)]),
+      part("filtrate",[298,259],"bottom",[296,351],[R(180,250,291,13,"water"),...pipe("M298 262V300")]),
+    ],
+    flows:[flow("M220 147L317 138","feed","rollers","sludge"),flow("M264 187V235","gravity","filtrate"),flow("M514 153L565 191","rollers","cake","sludge")],
+  },
+  "anaerobic-digester":{
+    description:"Covered digester with submerged feed, an external recirculation loop, a separate overhead gas line and a low digestate outlet.",
+    base:[],
+    parts:[
+      part("tank",[354,214],"bottom",[354,351],[P("M240 149H478V260L388 296H328L240 260Z","concrete"),P("M251 173H467V254L383 285H334L251 254Z","sludge")]),
+      part("feed",[188,188],"left",[118,181],pipe("M141 188H283","sludge")),
+      part("gas",[361,121],"top",[366,27],[P("M240 149Q355 74 478 149Z","teal"),...pipe("M362 122V91H516","air")]),
+      part("mixing",[212,255],"bottom",[191,351],[...pipe("M276 254H190V212H272","sludge"),E(190,234,15,15,"steel")]),
+      part("outlet",[513,251],"right",[602,261],pipe("M415 251H574","sludge")),
+    ],flows:[flow("M148 188H275","feed","tank","sludge"),flow("M388 91H502","tank","gas","air"),flow("M194 212H267","mixing","tank","sludge"),flow("M461 251H563","tank","outlet","sludge")],
+  },
+  "positive-displacement-pump":{
+    description:"The drive turns a helical rotor in a fixed stator. Liquid enters from above and travels through successive cavities to the right.",
+    base:[R(145,263,415,17,"concrete"),R(178,224,35,39),R(428,227,22,36)],
+    parts:[
+      part("inlet",[278,123],"top",[253,27],[R(243,166,83,75,"water"),...pipe("M278 94V187")]),
+      part("drive",[187,202],"left",[118,193],[R(146,169,91,63),R(233,196,96,12),...[161,177,193,209].map(x=>R(x,173,4,55,"ink"))]),
+      part("outlet",[546,204],"right",[602,201],pipe("M498 203H579")),
+      part("stator",[431,164],"top",[442,27],[R(313,161,195,83,"steel"),R(318,175,185,54,"water")]),
+      part("rotor",[365,214],"bottom",[365,351],[P("M302 202Q327 157 353 202T403 202T453 202T503 202","none","sludge",16)]),
+    ],flows:[flow("M278 97V174","inlet","rotor"),flow("M338 184H390","rotor","stator"),flow("M511 203H573","stator","outlet")],
+  },
+  "membrane-filtration":{
+    description:"Feed enters the shell. Permeate moves inside hollow fibres to a separate top header. Retained material leaves through the side port.",
+    base:[],
+    parts:[
+      part("housing",[298,188],"top",[224,27],[R(264,122,177,160),R(275,139,155,135,"water")]),
+      part("inlet",[196,253],"left",[118,244],pipe("M141 253H291")),
+      part("fibres",[363,226],"bottom",[365,351],[...[313,337,361,385,409].map(x=>R(x,128,10,130,"white"))]),
+      part("permeate",[368,113],"top",[413,27],[R(265,99,176,36,"teal"),...pipe("M441 115H562")]),
+      part("reject",[514,179],"right",[602,184],pipe("M426 179H575","media")),
+    ],flows:[flow("M148 253H273","inlet","housing"),flow("M342 232V141","fibres","permeate"),flow("M459 115H556","permeate","product"),flow("M447 179H565","housing","reject","sludge")],
+  },
+  "chemical-dosing-system":{
+    description:"A metered solution leaves the day tank and joins the process main at the injection point. Sampling occurs farther downstream.",
+    base:[R(139,260,158,13,"concrete")],
+    parts:[
+      part("tank",[193,163],"left",[118,160],[R(143,116,107,143),R(150,159,93,94,"media"),R(167,105,61,12,"ink")]),
+      part("suction",[279,226],"bottom",[245,351],pipe("M241 229H315V187","media")),
+      part("meter",[316,161],"top",[307,27],[E(315,164,31,31,"teal"),P("M302 148L335 164L302 179Z","white"),...pipe("M347 164H417V195","media")]),
+      part("injection",[417,214],"bottom",[436,351],[R(339,215,237,42,"water"),R(409,190,16,48,"media")]),
+      part("sample",[526,159],"right",[602,152],[...pipe("M517 214V155H560V181"),R(502,176,30,11,"teal")]),
+    ],flows:[flow("M257 229H310V198","suction","meter"),flow("M353 164H417V202","meter","injection"),flow("M431 235H558","injection","sample")],
+  },
+  "ozone-generator":{
+    description:"Prepared gas passes through the generator into a submerged diffuser. Off-gas leaves the covered water contactor through a dedicated destruction unit.",
+    base:[R(141,274,413,13,"concrete")],
+    parts:[
+      part("supply",[172,196],"left",[118,190],[R(146,142,46,130,"air"),R(155,123,27,20),...pipe("M170 128V114H225V162","air")]),
+      part("generator",[265,196],"bottom",[254,351],[R(213,148,97,125),R(228,161,68,28,"teal"),...[230,249,268,287].map(x=>R(x,202,8,54,"white"))]),
+      part("contact",[443,173],"top",[360,27],[...tank(375,118,127,155),R(385,128,107,26,"white"),...pipe("M481 235H561")]),
+      part("transfer",[347,241],"bottom",[396,351],[...pipe("M307 206H347V245H464","air"),...[404,427,450].flatMap(x=>[E(x,212,5,5,"white"),E(x+7,188,3,3,"white")])]),
+      part("destruct",[547,146],"right",[602,135],[...pipe("M443 138V96H547V133","air"),R(522,128,50,61,"teal"),R(524,153,46,8,"white")]),
+    ],flows:[flow("M170 118H224V144","supply","generator","air"),flow("M319 206H347V245H413","generator","transfer","air"),flow("M444 132V96H547V123","contact","destruct","air"),flow("M503 235H556","contact","water-outlet")],
+  },
+  "dissolved-air-flotation":{
+    description:"A side loop recycles clarified water through the saturator. Released bubbles lift floc into the surface skimmer path. Clarified water leaves beneath the float.",
+    base:[...tank(254,134,250,128),P("M352 252L366 171M466 126V215","none","ink",5),...pipe("M233 150H310")],
+    parts:[
+      part("saturator",[177,186],"left",[118,181],[R(144,123,65,145,"steel"),R(154,139,45,109,"water")]),
+      part("release",[312,204],"top",[267,27],[...pipe("M208 230H325","air"),...[290,312,334].flatMap(x=>[E(x,206,6,6,"white"),E(x+4,187,4,4,"white"),E(x,171,3,3,"white")])]),
+      part("skimmer",[404,130],"top",[465,27],[R(305,145,153,15,"sludge"),R(286,115,205,10,"steel"),...[327,401,452].map(x=>R(x,125,9,33,"teal"))]),
+      part("outlet",[528,230],"right",[602,233],pipe("M459 234H573")),
+      part("recycle",[372,290],"bottom",[369,351],pipe("M524 234V290H177V265")),
+    ],flows:[flow("M493 290H193V269","recycle","saturator"),flow("M219 230H304","saturator","release"),flow("M348 218V165","release","skimmer","air"),flow("M478 234H565","outlet","product")],
+  },
+  "sludge-thickener":{
+    description:"Slurry enters at the centre. Settled solids compress and move to a bottom draw-off. Displaced liquid spills over the rim.",
+    base:[P("M199 122V237L349 286H372L520 237V122","water","steel",8)],
+    parts:[
+      part("blanket",[248,219],"left",[118,230],[P("M205 201H514V234L370 282H352L205 234Z","sludge")]),
+      part("feed",[326,145],"top",[261,27],[...pipe("M142 123H334V158","sludge"),P("M319 113V181M399 113V181","none","ink",6)]),
+      part("rake",[420,251],"bottom",[473,351],[R(338,91,44,24,"teal"),R(354,114,12,149),P("M230 222L360 261L490 222","none","steel",7)]),
+      part("underflow",[358,292],"bottom",[283,351],pipe("M360 269V309H447","sludge")),
+      part("overflow",[546,150],"right",[602,150],[R(491,119,40,36),...pipe("M502 135H518V157H575")]),
+    ],flows:[flow("M174 123H333V173","feed","blanket","sludge"),flow("M235 239L330 270","blanket","underflow","sludge"),flow("M395 141H489","feed","overflow")],
+  },
+  "air-compressor":{
+    description:"Air passes the intake filter and compression head, loses heat in the aftercooler and enters a receiver. The service connection supplies downstream air treatment.",
+    base:[R(225,270,57,21),R(423,270,57,21)],
+    parts:[
+      part("intake",[184,122],"left",[118,125],[R(147,105,70,38,"media"),...pipe("M216 123H280","air")]),
+      part("cylinder",[315,147],"top",[296,27],[R(271,102,88,99),R(282,117,66,67,"white"),R(285,155,59,17,"teal"),R(310,171,10,30,"ink")]),
+      part("cooler",[430,146],"top",[460,27],[...pipe("M358 122H434V210","air"),...[128,142,156,170,184].map(y=>R(405,y,58,5))]),
+      part("receiver",[356,244],"bottom",[360,351],[P("M203 204H489A37 37 0 0 1 489 278H203A37 37 0 0 1 203 204Z","water"),E(474,217,16,16,"white"),P("M474 217L482 208")]),
+      part("outlet",[553,239],"right",[602,239],pipe("M517 239H578","air")),
+    ],flows:[flow("M218 123H274","intake","cylinder","air"),flow("M368 122H434V202","cylinder","receiver","air"),flow("M530 239H574","receiver","outlet","air")],
+  },
+  "backflow-preventer":{
+    description:"Normal forward flow crosses two spring-loaded checks. Supply and intermediate zone pressures act on a separate relief mechanism. The relief path is closed in this view.",
+    base:[R(157,153,407,64,"water")],
+    parts:[
+      part("inlet",[182,182],"left",[118,183],[R(144,146,16,77),...pipe("M195 150V98H328V255","water")]),
+      part("zone",[364,186],"top",[364,27],[R(321,151,86,71,"water"),R(346,215,36,33,"water")]),
+      ...["first","second"].map((id,i)=>{const x=249+i*181;return part(id,[x+18,166],"top",[x+(i?78:-57),27],[R(x,153,9,18),R(x,198,9,19),R(x+21,162,11,46,"teal"),P("M"+(x+32)+" 185l9 -13 10 26 10 -26 10 26 8 -13")])}),
+      part("relief",[360,266],"bottom",[360,351],[R(318,242,86,26),R(341,269,39,31,"white"),R(336,260,50,11,"teal")]),
+    ],flows:[flow("M175 184H259","inlet","first"),flow("M323 184H409","first","zone"),flow("M508 184H557","second","downstream")],
+  },
 };
 
 /** Short perimeter labels wrap without clipping or changing the registry's wording. */

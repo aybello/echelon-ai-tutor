@@ -113,6 +113,10 @@ describe("dashboard unresolved course destinations", () => {
     const result = await dashboardRouter.createCaller(context(null, email)).studyPlan({ examType: "class1-wastewater" });
     expect(result?.examType).toBe("class1-ww");
     expect(result?.recommendations[0].actionHref).toBe("/class1-ww?topic=Pumps%20%26%20Flow");
+    expect(result?.recommendations[0].lesson).toMatchObject({
+      title: "Centrifugal pump", part: "Suction inlet", topic: "Pumps & Flow", correct: 1, total: 5,
+      href: "/equipment-lab/centrifugal-pump?course=class1-ww&topic=Pumps+%26+Flow&part=suction",
+    });
   });
 
   it("rejects an explicit unknown study course without querying analytics", async () => {

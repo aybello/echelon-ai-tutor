@@ -11,6 +11,7 @@
  * plant's own SOPs and the provincial authority always govern real actions.
  */
 
+import { EQUIPMENT_PROCESSES } from "./equipmentProcesses";
 import { EQUIPMENT_ADDITIONS } from "./equipmentAdditions";
 
 export type EquipmentView = "isometric" | "top" | "cutaway" | "exploded";
@@ -101,7 +102,7 @@ export interface EquipmentDefinition {
   stream: EquipmentStream;
   accent: string;
   /** Which 3D scene renders this unit. "clarifier" is the shipped scene. */
-  sceneId: "clarifier" | "aeration-basin" | "centrifugal-pump" | "rapid-gravity-filter" | "chlorine-contact-tank" | "uv-reactor" | "bar-screen" | "grit-chamber" | "lift-station" | "pressure-reducing-valve";
+  sceneId: "clarifier" | "aeration-basin" | "centrifugal-pump" | "rapid-gravity-filter" | "chlorine-contact-tank" | "uv-reactor" | "bar-screen" | "grit-chamber" | "lift-station" | "pressure-reducing-valve" | "belt-filter-press" | "anaerobic-digester" | "positive-displacement-pump" | "membrane-filtration" | "chemical-dosing-system" | "ozone-generator" | "dissolved-air-flotation" | "sludge-thickener" | "air-compressor" | "backflow-preventer";
   /** Courses where this equipment is examinable, for internal linking. */
   relatedTopics: string[];
   /** Route of the matching process guide. */
@@ -543,7 +544,7 @@ const AERATION_BASIN: EquipmentDefinition = {
  * Registry
  * ──────────────────────────────────────────────────────────────────────────── */
 
-export const EQUIPMENT_REGISTRY: readonly EquipmentDefinition[] = [AERATION_BASIN, ...EQUIPMENT_ADDITIONS];
+export const EQUIPMENT_REGISTRY: readonly EquipmentDefinition[] = [AERATION_BASIN, ...EQUIPMENT_ADDITIONS, ...EQUIPMENT_PROCESSES];
 
 export function findEquipment(slug: string): EquipmentDefinition | undefined {
   return EQUIPMENT_REGISTRY.find(item => item.slug === slug);
