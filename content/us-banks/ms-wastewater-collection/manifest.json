@@ -1,0 +1,89 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ms-wastewater-collection",
+  "state": "MS",
+  "stream": "wastewater-collection",
+  "label": "Mississippi Wastewater Collection Operator (Classes I-C and II-C)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Mississippi voluntary collection-only certification (Classes I-C and II-C), organized by the MDEQ framework plus general collection practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 63,
+  "sha256": "446da5559c468ac8905a6747325651d1a2da06dc0527f50cc455736447a58112",
+  "modules": {
+    "Mississippi collection certification": 8,
+    "Collection system basics": 69,
+    "Pipe materials and construction": 20,
+    "Inspection and maintenance": 23,
+    "Inflow and infiltration": 20,
+    "Lift stations": 42,
+    "Odor and corrosion control": 15,
+    "Safety": 17,
+    "Regulations and programs": 19,
+    "Rehabilitation": 8,
+    "Collection operations": 9
+  },
+  "difficulty": {
+    "easy": 107,
+    "medium": 127,
+    "hard": 16
+  },
+  "topics": {
+    "Mississippi collection classes": 8,
+    "System types and components": 19,
+    "Hydraulics and design": 11,
+    "Materials and installation": 15,
+    "Cleaning": 10,
+    "Inspection and assessment": 10,
+    "Sources and control": 8,
+    "Operation and maintenance": 14,
+    "Hydrogen sulfide": 6,
+    "Collection system safety": 13,
+    "SSOs and CMOM": 8,
+    "Repair and renewal": 8,
+    "Wastewater characteristics": 6,
+    "Roots and easements": 3,
+    "Customer service and emergencies": 5,
+    "Pumps and motors": 8,
+    "Records and mapping": 4,
+    "Capacity": 4,
+    "Testing and inspection": 5,
+    "Ventilation and odor": 3,
+    "Hazards in the field": 4,
+    "Program management": 6,
+    "Additional collection topics": 9,
+    "Slope and grade": 7,
+    "Velocity and flow": 12,
+    "Pipe and structure volumes": 8,
+    "Wet well and pumping": 12,
+    "Pumps and power": 8,
+    "Flow estimates": 8,
+    "Chemical dosing": 6,
+    "Detention time": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 63,
+    "answerPositions": [
+      63,
+      62,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 187,
+      "longestRate": 0.3422459893048128,
+      "shortestRate": 0.06417112299465241,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
