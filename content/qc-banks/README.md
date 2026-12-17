@@ -8,6 +8,7 @@ Ces banques contiennent des questions de pratique originales pour les certificat
 |---|---|---|---|
 | `opa/` | Préposé à l'aqueduc (OPA) | 25 à 35 questions, 3 h, 60 % | 250 questions, dont 75 calculs |
 | `ord/` | Réseau de distribution d'eau potable (ORD) | 30 à 40 questions, 3 h, 60 % | 250 questions, dont 75 calculs |
+| `otufd/` | Traitement d'eau souterraine avec filtration et réseau de distribution (OTUFD) | 45 à 55 questions, 3 h, 60 % | 250 questions, dont 75 calculs (candidat, non activé) |
 
 L'examen blanc d'entraînement Echelon comporte 50 questions, une durée de 3 heures et un seuil de réussite de 60 %. Ces paramètres de pratique sont distincts de ceux des examens officiels. Les modules et leur répartition sont décrits dans chaque `MODULES.md`.
 
