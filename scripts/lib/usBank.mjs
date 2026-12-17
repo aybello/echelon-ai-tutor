@@ -5,6 +5,7 @@
 // source/conceptual.txt   @Module|SOURCE|Topic   (section header, applies to the rows below it)
 //                         question|correct answer|wrong 1|wrong 2|wrong 3|explanation|level      (level e, m or h; optional, default e)
 // source/calculations.txt @Module|SOURCE|Topic
+// source/addendum-conceptual.txt, source/addendum-calculations.txt (optional): same formats, numbered after all other rows
 //                         question|formula|expression|unit|decimal places|wrong values, comma separated|level   (level optional, default m)
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -41,7 +42,9 @@ export function parseSources(config, sourceFiles) {
   const read = file => sourceFiles !== undefined
     ? String(sourceFiles[file] ?? '').split(/\r?\n/)
     : existsSync(`${banksRoot}${config.id}/source/${file}`) ? readFileSync(`${banksRoot}${config.id}/source/${file}`, 'utf8').split(/\r?\n/) : [];
-  for (const [file, calc] of [['conceptual.txt', false], ['calculations.txt', true]]) {
+  // Optional addendum files are read last, so questions added to a bank that is already imported are numbered
+  // after every existing question and never renumber them.
+  for (const [file, calc] of [['conceptual.txt', false], ['calculations.txt', true], ['addendum-conceptual.txt', false], ['addendum-calculations.txt', true]]) {
     let module, source, topic;
     read(file).forEach((line, n) => {
       if (!line.trim() || line.startsWith('#')) return;
