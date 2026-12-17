@@ -24,6 +24,7 @@ beforeAll(async () => {
       import Teams from './client/src/pages/Teams';import{SiteLanguageProvider}from'./client/src/lib/siteLanguage';
       const f=window.__fixture;window.__calls=[];window.__writes=[];window.__online=onlineManager;
       const qc=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});window.__qc=qc;
+      window.__ownerUnauthorized=()=>{const q=qc.getQueryCache().getAll().find(q=>q.queryKey[0].join('.')==='teamFlex.checkoutOrganizations'&&q.state.status==='success');q?.setState({status:'error',fetchStatus:'idle',errorUpdatedAt:Date.now(),error:TRPCClientError.from({error:{message:'Checkout identity changed',code:-32001,data:{code:'UNAUTHORIZED'}}})});};
       const rpc=trpc.createClient({links:[()=>({op})=>observable(observer=>{
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
@@ -527,6 +528,43 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       expect(await checkout(p).isDisabled()).toBe(true);expect(await writes(p)).toHaveLength(1);
       await p.evaluate(()=>{const w=window as any;w.__fixture.deferIdentity=true;void w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});});
       await p.getByRole("alert").filter({hasText:"Do not submit again"}).waitFor();expect(await link.count()).toBe(0);
+    });
+  });
+
+  for (const changedBuyer of [false, true]) it(`recovers identity read after successful checkout without another write: ${changedBuyer ? "changed" : "same"} buyer`, async () => {
+    await journey({signed:true,coverage:[],deferOrder:true,orderUrl:"https://checkout.echelon.test/session-a"},390,async p=>{
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.fail="teamFlex.checkoutIdentity";await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});w.__releaseOrder();});
+      await p.getByRole("alert").filter({hasText:"Do not submit again"}).waitFor();
+      const retry=p.getByRole("alert").filter({hasText:"Could not verify your checkout identity."}).getByRole("button",{name:"Retry",exact:true});
+      expect(await retry.isEnabled()).toBe(true);
+      await p.evaluate(changed=>{const w=window as any;w.__fixture.fail=null;if(changed){w.__fixture.email="next@echelon.test";w.__fixture.organizations=[];w.__fixture.nullCoverage=true;}},changedBuyer);
+      await retry.click();await p.getByText(new RegExp(changedBuyer ? "Manager: next@echelon.test" : "Manager: manager@echelon.test")).waitFor();
+      const link=p.getByRole("link",{name:"Continue to secure checkout",exact:true});
+      if(changedBuyer)expect(await link.count()).toBe(0);else{await link.waitFor();expect(await link.getAttribute("href")).toBe("https://checkout.echelon.test/session-a");}
+      expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
+    });
+  });
+  it("withholds successful payment after synchronous owner-identity rejection before React effects", async () => {
+    await journey({signed:true,coverage:[],deferOrder:true,orderUrl:"https://checkout.echelon.test/session-a"},390,async p=>{
+      const navigations:string[]=[];p.on("request",r=>{if(r.url().startsWith("https://checkout.echelon.test/"))navigations.push(r.url());});
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(()=>{const w=window as any;w.__fixture.email="next@echelon.test";w.__fixture.deferIdentity=true;w.__ownerUnauthorized();w.__releaseOrder();});
+      await p.waitForTimeout(150);expect(navigations).toEqual([]);
+      expect(await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).count()).toBe(0);expect(await p.getByText(/order #91/).count()).toBe(0);expect(await writes(p)).toHaveLength(1);
+    });
+  });
+
+  it("recovers the existing payment after owner discovery retries for the same buyer", async () => {
+    await journey({signed:true,coverage:[],deferOrder:true,orderUrl:"https://checkout.echelon.test/session-a"},390,async p=>{
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.fail="teamFlex.checkoutOrganizations";await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutOrganizations"});w.__releaseOrder();});
+      await p.getByRole("alert").filter({hasText:"Do not submit again"}).waitFor();
+      const retry=p.getByRole("alert").filter({hasText:"Could not load your managed organizations."}).getByRole("button",{name:"Retry",exact:true});
+      expect(await retry.isEnabled()).toBe(true);expect(await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).count()).toBe(0);
+      await p.evaluate(()=>(window as any).__fixture.fail=null);await retry.click();
+      const link=p.getByRole("link",{name:"Continue to secure checkout",exact:true});await link.waitFor();
+      expect(await link.getAttribute("href")).toBe("https://checkout.echelon.test/session-a");expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
     });
   });
 

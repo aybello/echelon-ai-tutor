@@ -55,6 +55,21 @@ describe("read-only Flex checkout coverage", () => {
 });
 
 describe("Flex reviewed new-recipient boundary", () => {
+  it.each([
+    { email: null, expected: false },
+    { email: "manager@echelon.test", expected: true },
+    { email: null, expected: undefined },
+    { email: "manager@echelon.test", expected: undefined },
+  ])("preserves matching or legacy buyer expectation $expected for $email", async ({ email, expected }) => {
+    m.resolve.mockResolvedValue(null); m.db.mockResolvedValue(null);
+    await expect(caller(email).createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: expected })).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    expect(m.resolve).toHaveBeenCalledTimes(email ? 1 : 0); expect(m.db).toHaveBeenCalledOnce(); expect(m.stripe).not.toHaveBeenCalled();
+  });
+  it("rejects a guest-reviewed purchase after the same email becomes verified before any resolution or write", async () => {
+    m.resolve.mockResolvedValue(null); m.db.mockResolvedValue(null);
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: false, expectNewOrganization: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
+  });
   it("rejects changed verified buyer with an identity-refresh error before writes", async () => {
     await expect(caller("next@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();

@@ -331,7 +331,7 @@ export const teamFlexRouter = router({
       }
 
       const ctxEmail = managerEmailForContext(ctx);
-      if (input.expectVerifiedManager && !ctxEmail) {
+      if (input.expectVerifiedManager !== undefined && input.expectVerifiedManager !== Boolean(ctxEmail)) {
         throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in again and review your order before checkout." });
       }
       const namedManager = normalizeEmail(input.managerEmail);

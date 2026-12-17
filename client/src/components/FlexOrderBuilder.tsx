@@ -295,12 +295,17 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
 
   const canDispatchOrder = () => mounted.current && onlineManager.isOnline() && navigator.onLine !== false;
   const submittedBuyer = useRef<typeof identityScope>(undefined);
-  const liveBuyer = useRef({ identityReady, identityScope });
-  liveBuyer.current = { identityReady, identityScope };
+  const ownersReady = ownerScope !== null && ownersRead.ready;
+  const liveBuyer = useRef({ identityReady, identityScope, ownersReady });
+  liveBuyer.current = { identityReady, identityScope, ownersReady };
   const isSubmittedBuyer = () => {
     const buyer = submittedBuyer.current;
     const live = liveBuyer.current;
     if (!mounted.current || !buyer || !live.identityReady || live.identityScope?.generation !== buyer.generation || live.identityScope.email !== buyer.email) return false;
+    if (buyer.email) {
+      const ownerState = queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutOrganizations, { expectedManagerEmail: buyer.email }, "query"));
+      if (!live.ownersReady || ownerState?.status !== "success" || ownerState.fetchStatus !== "idle") return false;
+    }
     const cached = queryClient.getQueryState<typeof identity.data>(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query"));
     return cached?.status === "success" && cached.fetchStatus === "idle" && !!cached.data && (cached.data.managerEmail?.trim().toLowerCase() ?? "") === buyer.email;
   };
@@ -416,10 +421,11 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         <CardTitle className="text-xl text-gray-900">Build a Teams Flex order</CardTitle>
         <p className="text-sm text-gray-500">Buy named, course-specific licences for 3 or 6 months. You can combine both terms in one order, and add more seats later as your team grows.</p>
       </CardHeader>
-      <CardContent><fieldset disabled={checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
+      <CardContent>
         {identity.isError && <QueryFailure label="Could not verify your checkout identity." retry={() => void identity.refetch()} />}
-        {availability.isError && <QueryFailure label="Could not load released course availability." retry={() => void availability.refetch()} />}
         {signedInEmail && (ownersRead.failed || (ownersRead.ready && organizations.isError)) && <QueryFailure label="Could not load your managed organizations." retry={ownersRead.failed ? ownersRead.retry : () => void organizations.refetch()} />}
+      <fieldset disabled={checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
+        {availability.isError && <QueryFailure label="Could not load released course availability." retry={() => void availability.refetch()} />}
         <div className="space-y-1.5">
           <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">Organization name</Label>
           <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder="City or organization" maxLength={200} />
