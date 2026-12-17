@@ -5,9 +5,10 @@ for (const width of [390, 1440]) {
   for (const selection of [
     { entry: "/", country: "Canada", region: "on", track: "water-treatment", courseKey: "class1-water", search: "?province=ON" },
     { entry: "/", country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
+    { entry: "/", country: "United States", region: "TX", track: "water-treatment", courseKey: "tx-water-c", search: "?country=US&state=TX" },
     { entry: "/us", country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
   ]) {
-    test(`${selection.country} from ${selection.entry} uses the same homepage-to-quiz flow at ${width}px`, async ({ page }) => {
+    test(`${selection.country} (${selection.region}) from ${selection.entry} uses the same homepage-to-quiz flow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       const course = getCourseByKey(selection.courseKey)!;
       const banks: string[] = [];
@@ -46,8 +47,19 @@ for (const width of [390, 1440]) {
       await finder.getByRole("tab", { name: selection.country, exact: true }).click();
       await finder.getByLabel(selection.country === "Canada" ? "1. Province" : "1. State").selectOption(selection.region);
       await finder.getByLabel("2. System").selectOption(selection.track);
-      await finder.getByLabel("3. Level").selectOption(selection.courseKey);
-      await expect(finder.getByRole("combobox")).toHaveCount(3);
+      // California has a single eligible level. Ontario and Texas require a choice.
+      const fixedLevel = selection.region === "CA";
+      const level = finder.getByLabel("3. Level");
+      if (!fixedLevel) await level.selectOption(selection.courseKey);
+      const expectSelectedLevel = async () => {
+        await expect(finder.getByRole("combobox")).toHaveCount(fixedLevel ? 2 : 3);
+        if (fixedLevel) {
+          await expect(finder.locator("[data-finder-single-level]")).toHaveText(course.displayName);
+        } else {
+          await expect(level).toHaveValue(selection.courseKey);
+        }
+      };
+      await expectSelectedLevel();
       const start = finder.getByRole("link", { name: "Try this course", exact: true });
       await expect(start).toHaveAttribute("href", course.quizPath + selection.search);
       await finder.screenshot({ path: `${test.info().outputDir}/selected-finder.png` });
@@ -60,10 +72,10 @@ for (const width of [390, 1440]) {
       expect(errors).toEqual([]);
       await page.goBack();
       await expect(finder.getByRole("tab", { name: selection.country, exact: true })).toHaveAttribute("aria-selected", "true");
-      await expect(finder.getByLabel("3. Level")).toHaveValue(selection.courseKey);
+      await expectSelectedLevel();
       await page.reload();
       await expect(finder.getByRole("tab", { name: selection.country, exact: true })).toHaveAttribute("aria-selected", "true");
-      await expect(finder.getByLabel("3. Level")).toHaveValue(selection.courseKey);
+      await expectSelectedLevel();
     });
   }
 }
