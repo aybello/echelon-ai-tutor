@@ -1,0 +1,6 @@
+@Échantillonnage selon le Règlement|RQEP|Nombre d'échantillons
+Un réseau d'eau souterraine filtrée dessert 18 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?|Échantillons par mois = population desservie / 1 000|18000/1000|échantillons par mois|0|8, 36, 180|e
+Un réseau qui alimente plusieurs bâtiments doit prélever 24 échantillons bactériologiques par mois. Combien doivent au minimum provenir des extrémités?|Minimum aux extrémités = 50 % du nombre prescrit|24*0.5|échantillons|0|6, 24, 18|m
+Lors d'un dépassement bactériologique, 13 000 personnes sont desservies. Combien d'échantillons de reprise faut-il chaque jour, à raison de 1 par 1 000 personnes?|Échantillons par jour = population / 1 000|13000/1000|échantillons par jour|0|26, 4, 20|h
+Dans un réseau chloraminé, le chlore résiduel total mesuré est de 1,6 mg/L et le chlore résiduel libre de 0,2 mg/L. Quelle est la concentration de chloramines?|Chloramines = chlore résiduel total - chlore résiduel libre|1.6-0.2|mg/L|1|1.8, 1.6, 0.2|m
+Sur 30 jours consécutifs, un réseau a prélevé 40 échantillons. Combien d'échantillons au plus peuvent contenir des coliformes totaux en respectant la règle des 90 %?|Échantillons positifs permis = nombre d'échantillons x (1 - 0,90)|40*(1-0.90)|échantillons|0|1, 10, 36|h

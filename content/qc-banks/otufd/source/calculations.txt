@@ -1,0 +1,30 @@
+@Échantillonnage selon le Règlement|RQEP|Nombre d'échantillons
+Un réseau d'eau souterraine filtrée dessert 18 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?|Échantillons par mois = population desservie / 1 000|18000/1000|échantillons par mois|0|8, 36, 180|e
+Un réseau qui alimente plusieurs bâtiments doit prélever 24 échantillons bactériologiques par mois. Combien doivent au minimum provenir des extrémités?|Minimum aux extrémités = 50 % du nombre prescrit|24*0.5|échantillons|0|6, 24, 18|m
+Lors d'un dépassement bactériologique, 13 000 personnes sont desservies. Combien d'échantillons de reprise faut-il chaque jour, à raison de 1 par 1 000 personnes?|Échantillons par jour = population / 1 000|13000/1000|échantillons par jour|0|26, 4, 20|h
+Dans un réseau chloraminé, le chlore résiduel total mesuré est de 1,6 mg/L et le chlore résiduel libre de 0,2 mg/L. Quelle est la concentration de chloramines?|Chloramines = chlore résiduel total - chlore résiduel libre|1.6-0.2|mg/L|1|1.8, 1.6, 0.2|m
+Sur 30 jours consécutifs, un réseau a prélevé 40 échantillons. Combien d'échantillons au plus peuvent contenir des coliformes totaux en respectant la règle des 90 %?|Échantillons positifs permis = nombre d'échantillons x (1 - 0,90)|40*(1-0.90)|échantillons|0|1, 10, 36|h
+@Captage et pompage d'eau souterraine|GUIDEOTUFD|Rabattement et capacité spécifique
+Le niveau statique d'un puits est à 12,4 m sous le sol et le niveau dynamique à 19,1 m sous le sol. Quel est le rabattement?|Rabattement = niveau dynamique - niveau statique|19.1-12.4|m|1|31.5, 12.4, 5.7|e
+Un puits pompe 9 L/s avec un rabattement de 6 m. Quelle est sa capacité spécifique?|Capacité spécifique = débit / rabattement|9/6|L/s par m|2|54, 0.67, 3|m
+Un puits avait une capacité spécifique de 2,0 L/s par m à sa mise en service. Aujourd'hui, il pompe 10 L/s avec un rabattement de 8 m. De quel pourcentage la capacité spécifique a-t-elle baissé?|Baisse (%) = (valeur initiale - valeur actuelle) / valeur initiale x 100|(2.0-10/8)/2.0*100|%|1|62.5, 25, 80|h
+@Captage et pompage d'eau souterraine|GUIDEOTUFD|Débits et volumes pompés
+Une pompe de puits débite 14 L/s. Quel volume pompe-t-elle en 6 heures de marche?|Volume (m³) = débit (L/s) x temps (s) / 1 000|14*6*3600/1000|m³|0|84, 504, 3024|e
+Le compteur d'un puits indique 48 215 m³ hier à 8 h et 48 947 m³ aujourd'hui à 8 h. Quel débit moyen en L/s le puits a-t-il fourni?|Débit (L/s) = volume (m³) x 1 000 / 86 400 s|(48947-48215)*1000/86400|L/s|2|732, 30.5, 0.51|m
+Le réseau consomme 1 150 m³ par jour et une pompe de puits produit 18 L/s. Combien d'heures par jour cette pompe doit-elle fonctionner?|Temps (h) = volume requis (m³) x 1 000 / débit (L/s) / 3 600|1150*1000/18/3600|h|1|63.9, 4.4, 11.5|m
+@Captage et pompage d'eau souterraine|GUIDEOTUFD|Réservoir d'eau brute
+Un réservoir d'eau brute cylindrique mesure 6 m de diamètre. Le niveau monte de 1,5 m. Quel volume d'eau a été ajouté?|Volume = 3,1416 x rayon² x hausse du niveau|3.1416*3*3*1.5|m³|1|10.6, 169.6, 28.3|m
+Un réservoir d'eau brute de 220 m³ est vide et se remplit à 25 L/s pendant qu'on n'en tire pas d'eau. Combien de minutes faut-il pour le remplir?|Temps (min) = volume (m³) x 1 000 / débit (L/s) / 60|220*1000/25/60|min|1|8.8, 528, 2.4|h
+@Filtration et lavage des filtres|GUIDEOTUFD|Taux de filtration
+Un filtre de 4 m sur 5 m traite 120 m³/h. Quel est son taux de filtration?|Taux de filtration (m/h) = débit (m³/h) / surface (m²)|120/(4*5)|m/h|1|24, 2.4, 600|e
+Une station dispose de deux filtres de 12 m² chacun. Le débit total traité est de 25 L/s. Quel est le taux de filtration?|Taux (m/h) = débit (L/s) x 3,6 / surface totale (m²)|25*3.6/(2*12)|m/h|2|7.5, 1.04, 2.08|m
+Un filtre circulaire de 3,2 m de diamètre fonctionne à 10 m/h. Quel débit traite-t-il?|Débit (m³/h) = taux (m/h) x 3,1416 x rayon²|10*3.1416*1.6*1.6|m³/h|1|100.5, 321.7, 32|m
+@Filtration et lavage des filtres|GUIDEOTUFD|Lavage
+Un filtre de 18 m² est lavé à un taux de 40 m/h pendant 8 minutes. Quel volume d'eau de lavage est utilisé?|Volume (m³) = taux (m/h) x surface (m²) x durée (h)|40*18*8/60|m³|0|5760, 720, 12|m
+Un lavage utilise 85 m³ d'eau. Le filtre a produit 2 600 m³ d'eau filtrée pendant son cycle. Quel pourcentage de la production a servi au lavage?|Eau de lavage (%) = volume de lavage / volume filtré x 100|85/2600*100|%|2|30.59, 0.03, 32.69|h
+Un filtre de 15 m² reçoit de l'eau de lavage à 270 m³/h. Quel est le taux de lavage?|Taux de lavage (m/h) = débit (m³/h) / surface (m²)|270/15|m/h|0|4050, 0, 255|m
+Le lit d'un filtre mesure 0,90 m au repos et 1,17 m pendant le lavage. Quelle est l'expansion du lit?|Expansion (%) = (hauteur en lavage - hauteur au repos) / hauteur au repos x 100|(1.17-0.90)/0.90*100|%|0|23, 77, 130|h
+@Filtration et lavage des filtres|GUIDEOTUFD|Durée de cycle et perte de charge
+Un filtre a été lavé à 6 h 00 et atteint sa perte de charge limite à 21 h 30 le même jour. Quelle est la durée du cycle?|Durée du cycle (h) = heure de fin - heure de début|21.5-6|h|1|27.5, 21.5, 16|e
+La pression mesurée au-dessus du média d'un filtre correspond à 3,1 m d'eau et celle sous le média à 1,4 m d'eau. Quelle est la perte de charge?|Perte de charge (m) = charge en amont - charge en aval|3.1-1.4|m|1|4.5, 3.1, 0.7|e
+Une perte de charge de 2,2 m d'eau correspond à combien de kilopascals?|Pression (kPa) = hauteur d'eau (m) x 9,81|2.2*9.81|kPa|1|0.2, 4.5, 2.2|m

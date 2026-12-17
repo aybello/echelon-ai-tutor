@@ -1,0 +1,11 @@
+@Captage et pompage d'eau souterraine|GUIDEOTUFD|Rabattement et capacité spécifique
+Le niveau statique d'un puits est à 12,4 m sous le sol et le niveau dynamique à 19,1 m sous le sol. Quel est le rabattement?|Rabattement = niveau dynamique - niveau statique|19.1-12.4|m|1|31.5, 12.4, 5.7|e
+Un puits pompe 9 L/s avec un rabattement de 6 m. Quelle est sa capacité spécifique?|Capacité spécifique = débit / rabattement|9/6|L/s par m|2|54, 0.67, 3|m
+Un puits avait une capacité spécifique de 2,0 L/s par m à sa mise en service. Aujourd'hui, il pompe 10 L/s avec un rabattement de 8 m. De quel pourcentage la capacité spécifique a-t-elle baissé?|Baisse (%) = (valeur initiale - valeur actuelle) / valeur initiale x 100|(2.0-10/8)/2.0*100|%|1|62.5, 25, 80|h
+@Captage et pompage d'eau souterraine|GUIDEOTUFD|Débits et volumes pompés
+Une pompe de puits débite 14 L/s. Quel volume pompe-t-elle en 6 heures de marche?|Volume (m³) = débit (L/s) x temps (s) / 1 000|14*6*3600/1000|m³|0|84, 504, 3024|e
+Le compteur d'un puits indique 48 215 m³ hier à 8 h et 48 947 m³ aujourd'hui à 8 h. Quel débit moyen en L/s le puits a-t-il fourni?|Débit (L/s) = volume (m³) x 1 000 / 86 400 s|(48947-48215)*1000/86400|L/s|2|732, 30.5, 0.51|m
+Le réseau consomme 1 150 m³ par jour et une pompe de puits produit 18 L/s. Combien d'heures par jour cette pompe doit-elle fonctionner?|Temps (h) = volume requis (m³) x 1 000 / débit (L/s) / 3 600|1150*1000/18/3600|h|1|63.9, 4.4, 11.5|m
+@Captage et pompage d'eau souterraine|GUIDEOTUFD|Réservoir d'eau brute
+Un réservoir d'eau brute cylindrique mesure 6 m de diamètre. Le niveau monte de 1,5 m. Quel volume d'eau a été ajouté?|Volume = 3,1416 x rayon² x hausse du niveau|3.1416*3*3*1.5|m³|1|10.6, 169.6, 28.3|m
+Un réservoir d'eau brute de 220 m³ est vide et se remplit à 25 L/s pendant qu'on n'en tire pas d'eau. Combien de minutes faut-il pour le remplir?|Temps (min) = volume (m³) x 1 000 / débit (L/s) / 60|220*1000/25/60|min|1|8.8, 528, 2.4|h
