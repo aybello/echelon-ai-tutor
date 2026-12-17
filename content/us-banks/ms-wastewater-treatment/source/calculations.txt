@@ -51,7 +51,7 @@ Volatile acids are 180 mg/L and alkalinity is 2,400 mg/L. What is the VA/alkalin
 A belt press receives 4,200 lb/day of dry solids. Polymer is fed at 12 lb per dry ton. How many pounds of polymer per day?|Polymer = dry tons x lb per ton|4200/2000*12|lb/day|1|2.5,50.4,12.6|m
 Dewatered cake is 22% solids and weighs 18,000 lb. How many pounds of dry solids does it contain?|Dry solids = wet weight x percent / 100|18000*22/100|lb|0|7920,1980,4950|m
 Sludge is thickened from 1.0% to 4.0% solids. By what factor does its volume shrink?|Factor = final percent / starting percent|4.0/1.0|times|0|40,8,2|e
-A digester produces 9,000 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?|cu ft per lb = gas / lb destroyed|9000/1500|cu ft/lb|0|1,12,3|h
+A digester produces 22,500 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?|cu ft per lb = gas / lb destroyed|22500/1500|cu ft/lb|0|30,7.5,1.5|h
 @Pumps, equipment and maintenance|EPACWA|Pump calculations
 A lift station wet well is 10 ft by 8 ft. The level rises 2 ft in 4 minutes with the pumps off. What is the inflow?|gpm = L x W x rise x 7.48 / minutes|10*8*2*7.48/4|gpm|0|2992,30,598|m
 A pump delivers 700 gpm against 60 ft of head. What is the water horsepower?|Water hp = gpm x head / 3,960|700*60/3960|hp|1|1.1,21.2,5.3|e
@@ -62,7 +62,7 @@ A gauge on a force main reads 26 psi. How many feet of head is that?|Feet = psi 
 A total solids dish weighs 42.320 g empty, 92.320 g with wet sludge and 44.570 g dried. What is the percent total solids?|Percent = (dry - dish) / (wet - dish) x 100|(44.570-42.320)/(92.320-42.320)*100|%|1|45.0,0.5,9.0|m
 A dried sludge residue of 2.250 g leaves 0.720 g after ignition at 550 C. What is the percent volatile solids?|Percent = (dry - ash) / dry x 100|(2.250-0.720)/2.250*100|%|1|6.8,136.0,34.0|h
 A composite sampler takes 120 mL per 0.1 MG of flow. The daily flow is 2.4 MGD. How many mL are collected?|mL = (flow / 0.1) x 120|2.4/0.1*120|mL|0|5760,1440,3600|e
-A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L depletion with 10 mL in 300 mL. What is the BOD after the blank correction?|BOD = (depletion - blank) x 300 / mL|(4.8-0.3)*300/10|mg/L|0|1350,14,270|h
+A sample bottle shows 4.8 mg/L DO depletion with 10 mL of sample in a 300 mL bottle. The seed correction is 0.3 mg/L. What is the BOD?|BOD = (depletion - seed correction) x 300 / mL|(4.8-0.3)*300/10|mg/L|0|1350,14,270|h
 @Permits, regulations and reporting|EPACWA|Permit calculations
 Weekly effluent BOD results are 14, 18, 22 and 16 mg/L. What is the monthly average?|Average = sum / number|(14+18+22+16)/4|mg/L|1|35.0,8.8,21.9|m
 The effluent BOD limit is 30 mg/L and the flow is 1.8 MGD. What is the maximum allowed BOD load?|lb/day = MGD x mg/L x 8.34|1.8*30*8.34|lb/day|0|4504,45,901|e

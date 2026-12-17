@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 63,
-  "sha256": "2845a60fc2ae297787634c48dd394e68681d32df3eba41616622f5826f4472d1",
+  "sha256": "dd29cc04bfd574ad89d486a1baf9b7062ca65cb56fc177e98426c7e9c03e87d2",
   "modules": {
     "Vermont collection certification": 7,
     "Collection system basics": 69,
@@ -79,7 +79,7 @@
     ],
     "answerCues": {
       "conceptualCount": 187,
-      "longestRate": 0.3048128342245989,
+      "longestRate": 0.3155080213903743,
       "shortestRate": 0.06417112299465241,
       "longTells": [],
       "shortTells": [],

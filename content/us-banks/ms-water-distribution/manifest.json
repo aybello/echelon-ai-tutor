@@ -14,14 +14,14 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 60,
-  "sha256": "9736269c559d68496e5763b192dbaf907e53a7c13b605431fd050512b8dbfee2",
+  "sha256": "040993e07a070e29eda40e1db829b79aa63dff43f765493792bdde140400d110",
   "modules": {
-    "Mississippi operator certification rules": 8,
+    "Mississippi operator certification rules": 7,
     "Distribution system components and storage": 29,
     "Valves and hydrants": 25,
     "Main installation, repair and disinfection": 31,
     "Pumping, pressure and hydraulics": 29,
-    "Cross-connection control": 18,
+    "Cross-connection control": 19,
     "Water quality in the distribution system": 29,
     "Meters and services": 21,
     "Monitoring and regulations": 24,
@@ -29,17 +29,17 @@
     "Distribution operations": 10
   },
   "difficulty": {
-    "easy": 67,
+    "easy": 63,
     "medium": 135,
-    "hard": 48
+    "hard": 52
   },
   "topics": {
-    "Mississippi certification framework": 8,
+    "Mississippi certification framework": 7,
     "Distribution system components and storage": 22,
     "Valves and hydrants": 17,
     "Main installation, repair and disinfection": 22,
     "Pumping, pressure and hydraulics": 18,
-    "Cross-connection control": 15,
+    "Cross-connection control": 16,
     "Water quality in the distribution system": 22,
     "Meters and services": 14,
     "Monitoring and regulations": 20,
@@ -68,8 +68,8 @@
     ],
     "answerCues": {
       "conceptualCount": 190,
-      "longestRate": 0.30526315789473685,
-      "shortestRate": 0.03684210526315789,
+      "longestRate": 0.33157894736842103,
+      "shortestRate": 0.031578947368421054,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

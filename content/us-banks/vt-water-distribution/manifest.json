@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 60,
-  "sha256": "8cb606558d9aa949da96796b0ea7038ab70a14f55e7c5310692a3122b9e1c1f3",
+  "sha256": "84a88a5144a2ac201646146edf42d6f999c04ed29c2b098e3064ead746703b57",
   "modules": {
     "Vermont operator certification rules": 8,
     "Distribution system components and storage": 29,
@@ -29,9 +29,9 @@
     "Distribution operations": 10
   },
   "difficulty": {
-    "easy": 66,
-    "medium": 135,
-    "hard": 49
+    "easy": 62,
+    "medium": 136,
+    "hard": 52
   },
   "topics": {
     "Vermont certification framework": 8,
@@ -68,8 +68,8 @@
     ],
     "answerCues": {
       "conceptualCount": 190,
-      "longestRate": 0.3105263157894737,
-      "shortestRate": 0.031578947368421054,
+      "longestRate": 0.3368421052631579,
+      "shortestRate": 0.02631578947368421,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

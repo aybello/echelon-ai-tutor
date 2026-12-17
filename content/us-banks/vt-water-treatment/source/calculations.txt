@@ -43,9 +43,9 @@ A pump delivers 800 gpm against a total head of 150 ft. What is the water horsep
 A pump delivers 30.3 water horsepower and the pump efficiency is 75%. What is the brake horsepower?|Brake hp = water hp / pump efficiency|30.3/0.75|hp|1|22.7,30.3,75.0|m
 Water flows through a 12-inch pipe at 1,000 gpm. What is the velocity?|Velocity (ft/s) = cfs / area; cfs = gpm / 448.8|1000/448.8/(0.785*1*1)|ft/s|2|0.35,1.27,4.77|h
 A pump runs 18 hours a day at 600 gpm. How many million gallons does it pump per day?|MGD = gpm x minutes / 1,000,000|600*18*60/1000000|MGD|3|0.864,10.800,0.432|m
-A 50 hp motor runs 20 hours a day. One hp equals 0.746 kW. How many kilowatt-hours does it use?|kWh = hp x 0.746 x hours|50*0.746*20|kWh|0|1000,37,1340|m
+A 50 hp motor runs at full load for 20 hours. One hp equals 0.746 kW. How many kilowatt-hours does it use in that time?|kWh = hp x 0.746 x hours|50*0.746*20|kWh|0|1000,37,1340|m
 A tank 40 ft in diameter drops 3 ft in level. How many gallons were used?|Gallons = 0.785 x D x D x drop x 7.48|0.785*40*40*3*7.48|gal|0|3768,1256,6400|m
-A pipeline is 2,500 ft long and 8 inches in diameter. How many gallons does it hold?|Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*2500*7.48|gal|0|6527,1308,9792|h
+A pipeline is 2,500 ft long and 8 inches in diameter. How many gallons does it hold?|Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*2500*7.48|gal|0|9792,26096,1308|h
 @Chemical feed and process control|EPASDWA|Chemical feed calculations
 A feed pump delivers 450 mL in 2 minutes during calibration. What is the feed rate in mL per minute?|Rate = volume / time|450/2|mL/min|0|900,452,448|e
 A pump feeds 225 mL/min of solution. How many gallons per day is that? (3,785 mL per gallon)|gal/day = mL/min x 1,440 / 3,785|225*1440/3785|gal/day|1|324000.0,0.2,59.4|m
@@ -53,7 +53,7 @@ How many pounds of 25% caustic soda solution contain 400 lb of sodium hydroxide?
 A plant uses 3,600 lb of alum in 30 days. What is the average daily use?|Daily use = total / days|3600/30|lb/day|0|108000,90,150|e
 A chemical costs $0.42 per pound and the plant uses 520 lb per day. What is the cost for 30 days?|Cost = lb/day x days x price|520*30*0.42|$|0|218,1238,15600|m
 A plant adds fluoride to raise the level from 0.2 mg/L to 0.7 mg/L. What dose must the fluoride compound deliver as fluoride ion?|Dose needed = target - natural level|0.7-0.2|mg/L|1|0.9,0.7,0.2|m
-Fluorosilicic acid supplies 0.79 lb of fluoride per gallon of product. A plant needs 12 lb of fluoride per day. How many gallons of product per day?|Gallons = lb fluoride / lb fluoride per gallon|12/0.79|gal/day|1|9.5,12.8,0.1|h
+A 23 percent fluorosilicic acid product supplies about 1.8 lb of fluoride per gallon. A plant needs 12 lb of fluoride per day. How many gallons of product per day?|Gallons = lb fluoride / lb fluoride per gallon|12/1.8|gal/day|1|15.2,21.6,3.3|h
 A day tank holds 55 gallons and the feed rate is 2.2 gallons per hour. How many hours will a full tank last?|Hours = volume / rate|55/2.2|hr|0|121,57,53|m
 A 0.5% polymer solution is made in a 200-gallon tank. How many pounds of dry polymer are needed? (8.34 lb/gal)|Pounds = gallons x 8.34 x percent / 100|200*8.34*0.5/100|lb|2|0.83,100.00,1668.00|h
 @Monitoring, regulations and reporting|EPASDWA|Monitoring calculations

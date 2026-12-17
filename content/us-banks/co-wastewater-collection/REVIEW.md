@@ -1,6 +1,6 @@
 # Colorado Wastewater Collection Operator (Classes 1-4): 250-question review
 
-250 original practice questions (187 conceptual, 63 calculations) for Colorado wastewater collection operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04); operations items come from general collection system practice, the federal Clean Water Act and OSHA safety rules. A local content package, not a production import.
+250 original practice questions (187 conceptual, 63 calculations) for Colorado wastewater collection operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general collection system practice, the federal Clean Water Act and OSHA safety rules. A local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -152,17 +152,17 @@ CDPHE separates regulatory training for water/distribution and wastewater/collec
 Why is this Colorado collection bank labelled independent practice?
 
 - **A.** Colorado writes a new exam for every applicant
-- **B.** No official Colorado-to-WPI class match is published
+- **B.** Reviewed pages pair no Colorado class with WPI
 - **C.** Colorado does not certify collection operators
 - **D.** Colorado uses only oral exams for collection
 
-**Answer: B. No official Colorado-to-WPI class match is published**
+**Answer: B. Reviewed pages pair no Colorado class with WPI**
 
 Official pages confirm WPI exams but do not pair each class with a WPI class.
 
 ### 13: Colorado certification framework (hard)
 
-A small Colorado town under 3,300 people runs a lagoon and its own sewers. Which certificate is designed for this?
+A Colorado system serving fewer than 3,300 people has a Class D wastewater treatment facility and a Class 1 collection system. Which certificate is described as covering both?
 
 - **A.** The Small Water System Class S
 - **B.** The industrial Class A certificate
@@ -303,176 +303,163 @@ What is the invert of a sewer pipe?
 
 The invert is the bottom inside of the pipe or channel.
 
-### 24: System types and components (easy)
-
-What is the crown of a sewer pipe?
-
-- **A.** The base slab under a manhole
-- **B.** The top inside surface of the pipe
-- **C.** The bottom inside of the flow channel
-- **D.** The bell end of a pipe section
-
-**Answer: B. The top inside surface of the pipe**
-
-The crown is the top of the pipe interior.
-
-### 25: System types and components (medium)
+### 24: System types and components (medium)
 
 What is a manhole bench?
 
-- **A.** The step built into the manhole wall
-- **B.** The concrete ring that holds the cover
-- **C.** The sloped shelf beside the flow channel in a manhole
-- **D.** The pipe that enters at the top of the manhole cone section
+- **A.** The pipe that enters at the top of the manhole cone section
+- **B.** The sloped shelf beside the flow channel in a manhole
+- **C.** The step built into the manhole wall
+- **D.** The concrete ring that holds the cover
 
-**Answer: C. The sloped shelf beside the flow channel in a manhole**
+**Answer: B. The sloped shelf beside the flow channel in a manhole**
 
 Benches slope toward the channel so solids do not collect.
 
-### 26: System types and components (medium)
+### 25: System types and components (medium)
 
 What is a drop manhole used for?
 
-- **A.** To bring an incoming sewer down to a much lower outlet
-- **B.** To store flow during wet weather events
-- **C.** To collect grit before the flow reaches the treatment plant
-- **D.** To add air to the wastewater flow
+- **A.** To store flow during wet weather events
+- **B.** To add air to the wastewater flow
+- **C.** To bring an incoming sewer down to a much lower outlet
+- **D.** To collect grit before the flow reaches the treatment plant
 
-**Answer: A. To bring an incoming sewer down to a much lower outlet**
+**Answer: C. To bring an incoming sewer down to a much lower outlet**
 
 Drop connections lower flow without damaging the manhole.
 
-### 27: System types and components (easy)
+### 26: System types and components (easy)
 
 What is a cleanout on a service line?
 
-- **A.** A meter that measures the sewage flow rate
-- **B.** An access fitting used to clear blockages in the line
-- **C.** A trap that keeps sewer gas from backing up into the home
-- **D.** A valve that shuts off water to the house
+- **A.** An access fitting used to clear blockages in the line
+- **B.** A valve that shuts off water to the house
+- **C.** A meter that measures the sewage flow rate
+- **D.** A trap that keeps sewer gas from backing up into the home
 
-**Answer: B. An access fitting used to clear blockages in the line**
+**Answer: A. An access fitting used to clear blockages in the line**
 
 Cleanouts allow rodding and inspection of laterals.
 
-### 28: System types and components (medium)
+### 27: System types and components (medium)
 
 What is a siphon (depressed sewer) used for?
 
 - **A.** To divert stormwater into the sanitary sewer
-- **B.** To lift flow over a hill without using any pumps
+- **B.** To carry flow under an obstacle such as a river
 - **C.** To add oxygen to flow in long pipes
-- **D.** To carry flow under an obstacle such as a river
+- **D.** To lift flow over a hill without using any pumps
 
-**Answer: D. To carry flow under an obstacle such as a river**
+**Answer: B. To carry flow under an obstacle such as a river**
 
 Inverted siphons run under obstructions and need regular cleaning.
 
-### 29: System types and components (hard)
+### 28: System types and components (hard)
 
 Why do inverted siphons often use more than one barrel?
 
-- **A.** To reduce the number of manholes needed
+- **A.** To store sewage in the spare barrel during pump station repairs
 - **B.** To let stormwater bypass the plant at night
-- **C.** To store sewage in the spare barrel during pump station repairs
+- **C.** To reduce the number of manholes needed
 - **D.** To keep self-cleaning velocity at low and high flows
 
 **Answer: D. To keep self-cleaning velocity at low and high flows**
 
 Multiple barrels keep velocities up across the range of flows.
 
-### 30: System types and components (medium)
+### 29: System types and components (medium)
 
 What is a vacuum sewer system?
 
-- **A.** A system that moves sewage using negative pressure
-- **B.** A storm system that drains into ponds
-- **C.** A gravity system laid on a very flat slope
-- **D.** A system that pumps air into each lateral to push sewage
+- **A.** A system that pumps air into each lateral to push sewage
+- **B.** A gravity system laid on a very flat slope
+- **C.** A storm system that drains into ponds
+- **D.** A system that moves sewage using negative pressure
 
-**Answer: A. A system that moves sewage using negative pressure**
+**Answer: D. A system that moves sewage using negative pressure**
 
 Vacuum systems use central vacuum stations to draw flow.
 
-### 31: System types and components (medium)
+### 30: System types and components (medium)
 
 What is a grinder pump system?
 
-- **A.** Large pumps that grind sludge at the plant before it is digested
-- **B.** Small pumps at each building that grind and pump sewage
-- **C.** Pumps that grind roots out of main sewers
+- **A.** Small pumps at each building that grind and pump sewage
+- **B.** Pumps that grind roots out of main sewers
+- **C.** Large pumps that grind sludge at the plant before it is digested
 - **D.** Pumps that grind ice in winter manholes
 
-**Answer: B. Small pumps at each building that grind and pump sewage**
+**Answer: A. Small pumps at each building that grind and pump sewage**
 
 Grinder pumps feed small-diameter pressure sewers.
 
-### 32: System types and components (hard)
+### 31: System types and components (hard)
 
 What is a STEP system?
 
-- **A.** A sewer trench excavation permit
-- **B.** A storm and treatment equalization plan
-- **C.** A septic tank effluent pumping system
-- **D.** A sludge thickening and extraction process
+- **A.** A storm and treatment equalization plan
+- **B.** A septic tank effluent pumping system
+- **C.** A sludge thickening and extraction process
+- **D.** A sewer trench excavation permit
 
-**Answer: C. A septic tank effluent pumping system**
+**Answer: B. A septic tank effluent pumping system**
 
 STEP systems pump settled effluent from on-lot septic tanks.
 
-### 33: Hydraulics and design (medium)
+### 32: Hydraulics and design (medium)
 
 What minimum velocity is commonly used to keep solids moving in gravity sewers?
 
 - **A.** About 20 feet per second
-- **B.** About 2 feet per second
-- **C.** About 0.2 feet per second
+- **B.** About 0.2 feet per second
+- **C.** About 2 feet per second
 - **D.** About 50 feet per second
 
-**Answer: B. About 2 feet per second**
+**Answer: C. About 2 feet per second**
 
 A self-cleansing velocity of about 2 ft/s is a common design target.
 
-### 34: Hydraulics and design (easy)
+### 33: Hydraulics and design (easy)
 
 What happens when flow velocity in a sewer is too low?
 
-- **A.** Solids settle and can cause odors and blockages
-- **B.** The pipe wears out faster from scouring by fast-moving grit
-- **C.** The flow becomes pressurized and leaks
+- **A.** The flow becomes pressurized and leaks
+- **B.** Solids settle and can cause odors and blockages
+- **C.** The pipe wears out faster from scouring by fast-moving grit
 - **D.** The sewage cools down and freezes solid
 
-**Answer: A. Solids settle and can cause odors and blockages**
+**Answer: B. Solids settle and can cause odors and blockages**
 
 Low velocity lets solids deposit, leading to septic conditions and blockages.
 
-### 35: Hydraulics and design (medium)
+### 34: Hydraulics and design (medium)
 
 What can happen when velocity in a sewer is very high?
 
-- **A.** Solids settle in a thick layer quickly
-- **B.** Hydrogen sulfide stops forming in the pipe
-- **C.** The pipe fills with stagnant water
-- **D.** Grit can erode the pipe and structures
+- **A.** Grit can erode the pipe and structures
+- **B.** Solids settle in a thick layer quickly
+- **C.** Hydrogen sulfide stops forming in the pipe
+- **D.** The pipe fills with stagnant water
 
-**Answer: D. Grit can erode the pipe and structures**
+**Answer: A. Grit can erode the pipe and structures**
 
 Very high velocities can scour and erode pipe surfaces.
 
-### 36: Hydraulics and design (medium)
+### 35: Hydraulics and design (medium)
 
 Why are sewers usually designed to flow partly full?
 
-- **A.** To let groundwater enter the pipe freely
-- **B.** To keep the sewage from moving too fast
-- **C.** To leave room for peaks and allow ventilation
-- **D.** To keep the pipe pressurized so the flow moves faster
+- **A.** To keep the pipe pressurized so the flow moves faster
+- **B.** To let groundwater enter the pipe freely
+- **C.** To keep the sewage from moving too fast
+- **D.** To leave room for peaks and allow ventilation
 
-**Answer: C. To leave room for peaks and allow ventilation**
+**Answer: D. To leave room for peaks and allow ventilation**
 
 Partial flow leaves capacity for peaks and keeps air above the flow.
 
-### 37: Hydraulics and design (easy)
+### 36: Hydraulics and design (easy)
 
 What does pipe slope describe?
 
@@ -485,155 +472,142 @@ What does pipe slope describe?
 
 Slope is vertical drop divided by horizontal length.
 
-### 38: Hydraulics and design (medium)
+### 37: Hydraulics and design (medium)
 
 A sewer drops 1.2 feet over 300 feet. What is its slope as a percent?
 
-- **A.** 4 percent
-- **B.** 0.4 percent
-- **C.** 0.04 percent
-- **D.** 2.5 percent
+- **A.** 0.04 percent
+- **B.** 2.5 percent
+- **C.** 0.4 percent
+- **D.** 4 percent
 
-**Answer: B. 0.4 percent**
+**Answer: C. 0.4 percent**
 
 Slope = 1.2 / 300 x 100 = 0.4 percent.
 
-### 39: Hydraulics and design (medium)
+### 38: Hydraulics and design (medium)
 
 What is surcharging in a gravity sewer?
 
-- **A.** Flow above the pipe crown so the sewer runs under pressure
-- **B.** A fee charged for connecting a new home
-- **C.** Flow that is below the normal low-flow level in the early morning
+- **A.** Flow that is below the normal low-flow level in the early morning
+- **B.** Flow above the pipe crown so the sewer runs under pressure
+- **C.** A fee charged for connecting a new home
 - **D.** Air entering the sewer through a vent
 
-**Answer: A. Flow above the pipe crown so the sewer runs under pressure**
+**Answer: B. Flow above the pipe crown so the sewer runs under pressure**
 
 Surcharging occurs when flow exceeds pipe capacity and rises in manholes.
 
-### 40: Hydraulics and design (hard)
+### 39: Hydraulics and design (hard)
 
 What is the hydraulic grade line in a gravity sewer flowing partly full?
 
-- **A.** The bottom of the trench
+- **A.** The water surface in the pipe
 - **B.** The ground surface above the pipe
 - **C.** The top of the pipe crown
-- **D.** The water surface in the pipe
+- **D.** The bottom of the trench
 
-**Answer: D. The water surface in the pipe**
+**Answer: A. The water surface in the pipe**
 
 For open-channel flow, the HGL is the water surface.
 
-### 41: Hydraulics and design (medium)
+### 40: Hydraulics and design (medium)
 
 What is peak flow compared with average flow in a small collection system?
 
 - **A.** Peak flow is about one tenth of average flow
-- **B.** Peak flow is usually several times the average
-- **C.** Peak flow equals the minimum night flow
-- **D.** Peak flow is usually less than the average flow
+- **B.** Peak flow equals the minimum night flow
+- **C.** Peak flow is usually less than the average flow
+- **D.** Peak flow is usually several times the average
 
-**Answer: B. Peak flow is usually several times the average**
+**Answer: D. Peak flow is usually several times the average**
 
 Smaller systems have higher peaking factors.
 
-### 42: Hydraulics and design (easy)
+### 41: Hydraulics and design (easy)
 
 When does the lowest flow in a residential sewer usually occur?
 
-- **A.** Early morning hours, often 2 a.m. to 6 a.m.
-- **B.** Early evening hours, often 5 p.m. to 7 p.m.
-- **C.** Late morning, from 9 a.m. to noon
-- **D.** Midday, from noon to 2 p.m.
+- **A.** Midday, from noon to 2 p.m.
+- **B.** Early morning hours, often 2 a.m. to 6 a.m.
+- **C.** Early evening hours, often 5 p.m. to 7 p.m.
+- **D.** Late morning, from 9 a.m. to noon
 
-**Answer: A. Early morning hours, often 2 a.m. to 6 a.m.**
+**Answer: B. Early morning hours, often 2 a.m. to 6 a.m.**
 
 Minimum flow occurs overnight when water use is low.
 
-### 43: Hydraulics and design (medium)
+### 42: Hydraulics and design (medium)
 
 Why should a sewer not change size from larger to smaller going downstream?
 
-- **A.** It would make cleaning crews work faster
-- **B.** It would raise the flow velocity too little
-- **C.** It would restrict flow and cause backups
+- **A.** It would restrict flow and cause backups
+- **B.** It would make cleaning crews work faster
+- **C.** It would raise the flow velocity too little
 - **D.** It would reduce infiltration from groundwater
 
-**Answer: C. It would restrict flow and cause backups**
+**Answer: A. It would restrict flow and cause backups**
 
 Pipe size should not decrease downstream.
 
-### 44: Hydraulics and design (hard)
-
-Why do designers match the crowns of pipes of different sizes at a manhole?
-
-- **A.** To make the manhole cover easier to lift
-- **B.** To keep groundwater from entering through the manhole joints
-- **C.** To reduce the number of pipe sections
-- **D.** To prevent backwater in the smaller incoming pipe
-
-**Answer: D. To prevent backwater in the smaller incoming pipe**
-
-Matching crowns keeps the larger pipe from backing up the smaller one.
-
-### 45: Materials and installation (easy)
+### 43: Materials and installation (easy)
 
 Which pipe material is common for new gravity sewers and resists corrosion?
 
-- **A.** PVC plastic
-- **B.** Galvanized steel
-- **C.** Unlined cast iron
-- **D.** Clay brick masonry
+- **A.** Clay brick masonry
+- **B.** Unlined cast iron
+- **C.** PVC plastic
+- **D.** Galvanized steel
 
-**Answer: A. PVC plastic**
+**Answer: C. PVC plastic**
 
 PVC is widely used and resists sulfide corrosion.
 
-### 46: Materials and installation (medium)
+### 44: Materials and installation (medium)
 
 Why is vitrified clay pipe still used for some sewers?
 
-- **A.** It needs fewer joints than any plastic pipe
-- **B.** It resists chemical attack and corrosion
-- **C.** It is lighter than plastic pipe
-- **D.** It bends easily around sharp corners
+- **A.** It bends easily around sharp corners
+- **B.** It is lighter than plastic pipe
+- **C.** It needs fewer joints than any plastic pipe
+- **D.** It resists chemical attack and corrosion
 
-**Answer: B. It resists chemical attack and corrosion**
+**Answer: D. It resists chemical attack and corrosion**
 
 Vitrified clay resists acids but is brittle.
 
-### 47: Materials and installation (medium)
+### 45: Materials and installation (medium)
 
 Which sewer pipe is most at risk from hydrogen sulfide corrosion above the flow line?
 
-- **A.** PVC plastic pipe
-- **B.** HDPE plastic pipe
-- **C.** Unlined concrete pipe
-- **D.** Lined ductile iron pipe
+- **A.** Unlined concrete pipe
+- **B.** Lined ductile iron pipe
+- **C.** PVC plastic pipe
+- **D.** HDPE plastic pipe
 
-**Answer: C. Unlined concrete pipe**
+**Answer: A. Unlined concrete pipe**
 
 Sulfuric acid formed from H2S attacks unlined concrete at the crown.
 
-### 48: Materials and installation (easy)
+### 46: Materials and installation (easy)
 
 What is pipe bedding?
 
-- **A.** Asphalt laid over the trench after the backfill is compacted
-- **B.** Fabric wrapped around the outside of a manhole
+- **A.** Fabric wrapped around the outside of a manhole
+- **B.** Material placed under and around the pipe for support
 - **C.** Grout used to seal manhole covers
-- **D.** Material placed under and around the pipe for support
+- **D.** Asphalt laid over the trench after the backfill is compacted
 
-**Answer: D. Material placed under and around the pipe for support**
+**Answer: B. Material placed under and around the pipe for support**
 
 Bedding supports the pipe and spreads loads.
 
-### 49: Materials and installation (easy)
+### 47: Materials and installation (easy)
 
 Why is compaction of backfill important?
 
-- **A.** To add oxygen to the surrounding soil
-- **B.** To speed up flow in the sewer pipe
+- **A.** To speed up flow in the sewer pipe
+- **B.** To add oxygen to the surrounding soil
 - **C.** To prevent settlement and pipe damage
 - **D.** To make the trench easier to dig again
 
@@ -641,324 +615,311 @@ Why is compaction of backfill important?
 
 Proper compaction prevents surface settlement and pipe deflection.
 
-### 50: Materials and installation (medium)
+### 48: Materials and installation (medium)
 
 What is the purpose of a deflection test on flexible pipe?
 
-- **A.** To check that the pipe has not been crushed out of round
+- **A.** To measure the flow velocity in the pipe before it is accepted
 - **B.** To detect hydrogen sulfide in the air
-- **C.** To measure the flow velocity in the pipe before it is accepted
-- **D.** To find the slope of a sewer section
+- **C.** To find the slope of a sewer section
+- **D.** To check that the pipe has not been crushed out of round
 
-**Answer: A. To check that the pipe has not been crushed out of round**
+**Answer: D. To check that the pipe has not been crushed out of round**
 
 A mandrel test checks flexible pipe deflection after installation.
 
-### 51: Materials and installation (medium)
+### 49: Materials and installation (medium)
 
 What does a low-pressure air test on a new sewer check?
 
 - **A.** Whether the pipe is the right color and size
-- **B.** Whether the manhole is deep enough
-- **C.** Whether the slope is correct
-- **D.** Whether the joints and pipe are tight
+- **B.** Whether the slope is correct
+- **C.** Whether the joints and pipe are tight
+- **D.** Whether the manhole is deep enough
 
-**Answer: D. Whether the joints and pipe are tight**
+**Answer: C. Whether the joints and pipe are tight**
 
 Air tests check new sewers for leaks.
 
-### 52: Materials and installation (easy)
+### 50: Materials and installation (easy)
 
 What is a wye fitting used for in sewers?
 
-- **A.** Capping the end of an abandoned sewer
-- **B.** Connecting a lateral to the main at an angle
-- **C.** Venting gases out of a lift station
-- **D.** Joining two water mains together at a fire hydrant
+- **A.** Connecting a lateral to the main at an angle
+- **B.** Venting gases out of a lift station
+- **C.** Joining two water mains together at a fire hydrant
+- **D.** Capping the end of an abandoned sewer
 
-**Answer: B. Connecting a lateral to the main at an angle**
+**Answer: A. Connecting a lateral to the main at an angle**
 
 Wyes connect side sewers to mains.
 
-### 53: Materials and installation (easy)
+### 51: Materials and installation (easy)
 
 What is the danger of a trench deeper than 5 feet without protection?
 
 - **A.** The flow in nearby sewers can reverse
-- **B.** A cave-in can bury and kill workers
-- **C.** The soil may become too dry to compact
-- **D.** The pipe may float out of the trench
+- **B.** The soil may become too dry to compact
+- **C.** The pipe may float out of the trench
+- **D.** A cave-in can bury and kill workers
 
-**Answer: B. A cave-in can bury and kill workers**
+**Answer: D. A cave-in can bury and kill workers**
 
 OSHA requires protective systems for trenches 5 feet deep or more.
 
-### 54: Materials and installation (easy)
+### 52: Materials and installation (easy)
 
 Which of these is a trench protective system?
 
-- **A.** Shoring, shielding or sloping
-- **B.** Pumping, flushing or rodding
+- **A.** Pumping, flushing or rodding
+- **B.** Shoring, shielding or sloping
 - **C.** Painting, coating or lining
 - **D.** Fencing, signage and work lights
 
-**Answer: A. Shoring, shielding or sloping**
+**Answer: B. Shoring, shielding or sloping**
 
 Protective systems include sloping, shoring and trench boxes.
 
-### 55: Materials and installation (medium)
+### 53: Materials and installation (medium)
 
 How far from the trench edge should spoil piles be kept at minimum?
 
-- **A.** Right at the trench edge
-- **B.** At least 2 inches
-- **C.** At least 2 feet
-- **D.** At least 6 inches
+- **A.** At least 6 inches
+- **B.** At least 2 feet
+- **C.** Right at the trench edge
+- **D.** At least 2 inches
 
-**Answer: C. At least 2 feet**
+**Answer: B. At least 2 feet**
 
 OSHA requires spoil and equipment at least 2 feet from the edge.
 
-### 56: Materials and installation (medium)
+### 54: Materials and installation (medium)
 
 Within what distance of workers must a ladder be in a trench 4 feet or deeper?
 
-- **A.** 100 feet of lateral travel
+- **A.** 25 feet of lateral travel
 - **B.** 250 feet of lateral travel
 - **C.** 500 feet of lateral travel
-- **D.** 25 feet of lateral travel
+- **D.** 100 feet of lateral travel
 
-**Answer: D. 25 feet of lateral travel**
+**Answer: A. 25 feet of lateral travel**
 
 OSHA requires a means of egress within 25 feet in trenches 4 feet deep or more.
 
-### 57: Materials and installation (medium)
+### 55: Materials and installation (medium)
 
 Who must inspect a trench daily and after rain?
 
-- **A.** The traffic flagger
+- **A.** A passing inspector
 - **B.** A new laborer
 - **C.** A competent person
-- **D.** A passing inspector
+- **D.** The traffic flagger
 
 **Answer: C. A competent person**
 
 OSHA requires a competent person to inspect excavations.
 
-### 58: Materials and installation (easy)
+### 56: Materials and installation (easy)
 
 Why is separation between water mains and sewers required?
 
-- **A.** To protect drinking water from sewage contamination
+- **A.** To keep sewer pipes cooler in summer
 - **B.** To make digging trenches less expensive for contractors
 - **C.** To keep the two pipe types different colors
-- **D.** To keep sewer pipes cooler in summer
+- **D.** To protect drinking water from sewage contamination
 
-**Answer: A. To protect drinking water from sewage contamination**
+**Answer: D. To protect drinking water from sewage contamination**
 
 Separation reduces risk of contaminating water mains.
 
-### 59: Materials and installation (medium)
+### 57: Materials and installation (medium)
 
 What separation is commonly required between parallel water mains and sewers?
 
-- **A.** About 1 foot horizontal
-- **B.** About 100 feet horizontal
-- **C.** About 50 feet horizontal
-- **D.** About 10 feet horizontal
+- **A.** About 50 feet horizontal
+- **B.** About 1 foot horizontal
+- **C.** About 10 feet horizontal
+- **D.** About 100 feet horizontal
 
-**Answer: D. About 10 feet horizontal**
+**Answer: C. About 10 feet horizontal**
 
 Ten feet horizontal separation is the common standard.
 
-### 60: Cleaning (easy)
+### 58: Cleaning (easy)
 
 What is hydraulic jet cleaning?
 
-- **A.** Pouring chemicals into the manhole only
-- **B.** Cleaning a sewer with a high-pressure water nozzle
-- **C.** Cutting roots with a rotating saw blade
+- **A.** Cleaning a sewer with a high-pressure water nozzle
+- **B.** Cutting roots with a rotating saw blade
+- **C.** Pouring chemicals into the manhole only
 - **D.** Pulling a bucket through the sewer with a winch cable
 
-**Answer: B. Cleaning a sewer with a high-pressure water nozzle**
+**Answer: A. Cleaning a sewer with a high-pressure water nozzle**
 
 Jetters use high-pressure water to scour and remove debris.
 
-### 61: Cleaning (medium)
+### 59: Cleaning (medium)
 
 When jetting a sewer, which way do the nozzle jets point?
 
-- **A.** Straight up toward the crown of the pipe
-- **B.** Backward, to pull the hose and push debris downstream to the manhole
-- **C.** Forward, so the nozzle drills through blockages ahead of it and pushes them on
-- **D.** Straight down into the pipe invert
+- **A.** Forward, so the nozzle drills through blockages ahead of it and pushes them on
+- **B.** Straight down into the pipe invert
+- **C.** Straight up toward the crown of the pipe
+- **D.** Backward, to pull the hose and push debris downstream to the manhole
 
-**Answer: B. Backward, to pull the hose and push debris downstream to the manhole**
+**Answer: D. Backward, to pull the hose and push debris downstream to the manhole**
 
 Rear-facing jets propel the nozzle and flush debris back.
 
-### 62: Cleaning (medium)
+### 60: Cleaning (medium)
 
 Why should debris be caught at the downstream manhole during cleaning?
 
-- **A.** So the pipe slope can be measured easily
-- **B.** So the jetter can reuse the water it collected from the manhole
-- **C.** So the manhole stays filled with water
-- **D.** So it does not move on and block the sewer further down
+- **A.** So the manhole stays filled with water
+- **B.** So it does not move on and block the sewer further down
+- **C.** So the pipe slope can be measured easily
+- **D.** So the jetter can reuse the water it collected from the manhole
 
-**Answer: D. So it does not move on and block the sewer further down**
+**Answer: B. So it does not move on and block the sewer further down**
 
 Debris must be removed to avoid downstream blockages.
 
-### 63: Cleaning (medium)
+### 61: Cleaning (medium)
 
 What is a bucket machine used for?
 
-- **A.** Pulling heavy debris and grit out of a sewer
-- **B.** Measuring the flow depth in the pipe
-- **C.** Testing the air quality inside a confined space
-- **D.** Lifting manhole covers from the street
+- **A.** Testing the air quality inside a confined space
+- **B.** Pulling heavy debris and grit out of a sewer
+- **C.** Lifting manhole covers from the street
+- **D.** Measuring the flow depth in the pipe
 
-**Answer: A. Pulling heavy debris and grit out of a sewer**
+**Answer: B. Pulling heavy debris and grit out of a sewer**
 
 Bucket machines drag buckets through the line to remove material.
 
-### 64: Cleaning (easy)
-
-What is mechanical rodding used for?
-
-- **A.** Testing the pipe for air leaks
-- **B.** Lining the pipe with new material
-- **C.** Clearing blockages and cutting roots
-- **D.** Painting the inside of the pipe walls
-
-**Answer: C. Clearing blockages and cutting roots**
-
-Power rodders drive cutting tools through the sewer.
-
-### 65: Cleaning (easy)
+### 62: Cleaning (easy)
 
 What is a common cause of sewer blockages from restaurants?
 
-- **A.** Clean rainwater runoff
-- **B.** Fats, oils and grease
+- **A.** Chlorinated tap water
+- **B.** Clean rainwater runoff
 - **C.** Warm dishwasher steam
-- **D.** Chlorinated tap water
+- **D.** Fats, oils and grease
 
-**Answer: B. Fats, oils and grease**
+**Answer: D. Fats, oils and grease**
 
 FOG solidifies in sewers and causes blockages.
 
-### 66: Cleaning (easy)
+### 63: Cleaning (easy)
 
 What is a grease interceptor?
 
-- **A.** A chemical sold to dissolve grease in the sewer
-- **B.** A screen that removes rags and grease at the treatment plant
-- **C.** A pump that moves grease out of a manhole
-- **D.** A device that traps fats and oils before they enter the sewer
+- **A.** A device that traps fats and oils before they enter the sewer
+- **B.** A pump that moves grease out of a manhole
+- **C.** A screen that removes rags and grease at the treatment plant
+- **D.** A chemical sold to dissolve grease once it reaches the sewer
 
-**Answer: D. A device that traps fats and oils before they enter the sewer**
+**Answer: A. A device that traps fats and oils before they enter the sewer**
 
 Interceptors separate FOG at the source.
 
-### 67: Cleaning (medium)
+### 64: Cleaning (medium)
 
 Why are chemical root control treatments used carefully?
 
-- **A.** They add too much oxygen to the sewage
-- **B.** They make the pipe slope steeper over time as the roots die back
+- **A.** They raise the flow velocity too much for the sewer to handle safely
+- **B.** They add too much oxygen to the sewage
 - **C.** They can harm plants, workers and the treatment process if misused
-- **D.** They raise the flow velocity too much
+- **D.** They make the pipe slope steeper over time as the roots die back
 
 **Answer: C. They can harm plants, workers and the treatment process if misused**
 
 Herbicides must follow the label and protect workers and the plant.
 
-### 68: Cleaning (medium)
+### 65: Cleaning (medium)
 
 Why should flushing and cleaning schedules be based on records?
 
-- **A.** Problem lines can be cleaned more often and others less
-- **B.** Every line must be cleaned on the same fixed yearly cycle
-- **C.** Records make cleaning crews work more slowly
-- **D.** Schedules should depend on the weather only
+- **A.** Every line must be cleaned on the same fixed yearly cycle
+- **B.** Problem lines can be cleaned more often and others less
+- **C.** Schedules should depend on the weather only
+- **D.** Records make cleaning crews work more slowly
 
-**Answer: A. Problem lines can be cleaned more often and others less**
+**Answer: B. Problem lines can be cleaned more often and others less**
 
 Data-driven maintenance targets recurring problem areas.
 
-### 69: Cleaning (medium)
+### 66: Cleaning (medium)
 
 What is a hot spot in a sewer maintenance program?
 
 - **A.** A manhole where the cover is warm to touch after a hot day
 - **B.** A lift station with a broken heater
-- **C.** A place where sewage is very hot from industry
+- **C.** A place where sewage arrives very hot from an industrial user
 - **D.** A section needing frequent cleaning because of repeated problems
 
 **Answer: D. A section needing frequent cleaning because of repeated problems**
 
 Hot spots are lines placed on a frequent cleaning schedule.
 
-### 70: Inspection and assessment (easy)
+### 67: Inspection and assessment (easy)
 
 What is CCTV inspection of a sewer?
 
-- **A.** Running a remote camera through the pipe to record its condition
+- **A.** Testing the air quality with a camera sensor
 - **B.** Watching a lift station with a security camera
-- **C.** Testing the air quality with a camera sensor
+- **C.** Running a remote camera through the pipe to record its condition
 - **D.** Measuring the flow rate with a television signal sent down the pipe
 
-**Answer: A. Running a remote camera through the pipe to record its condition**
+**Answer: C. Running a remote camera through the pipe to record its condition**
 
 CCTV crawlers record defects such as cracks, roots and sags.
 
-### 71: Inspection and assessment (medium)
+### 68: Inspection and assessment (medium)
 
 Why is the sewer usually cleaned before CCTV inspection?
 
-- **A.** So the flow stops for the full day
-- **B.** So the pipe slope can be changed easily
-- **C.** So debris does not hide defects in the pipe
-- **D.** So the camera lens does not get too cold inside
+- **A.** So debris does not hide defects in the pipe
+- **B.** So the camera lens does not get too cold inside
+- **C.** So the flow stops for the full day
+- **D.** So the pipe slope can be changed easily
 
-**Answer: C. So debris does not hide defects in the pipe**
+**Answer: A. So debris does not hide defects in the pipe**
 
 Cleaning first gives a clearer view of the pipe.
 
-### 72: Inspection and assessment (easy)
+### 69: Inspection and assessment (easy)
 
 What does a sag in a sewer pipe cause?
 
-- **A.** A high spot that dries out the pipe
-- **B.** A low spot where water and solids collect
-- **C.** A leak that lets air into the pipe
-- **D.** A joint that rotates when flow passes
+- **A.** A high spot where the pipe dries out
+- **B.** A leak that lets air into the pipe
+- **C.** A joint that rotates when flow passes
+- **D.** A low spot where water and solids collect
 
-**Answer: B. A low spot where water and solids collect**
+**Answer: D. A low spot where water and solids collect**
 
 Sags hold water and solids and can cause blockages.
 
-### 73: Inspection and assessment (medium)
+### 70: Inspection and assessment (medium)
 
 What is smoke testing used for?
 
-- **A.** Measuring how fast the flow moves through the sewer section
-- **B.** Disinfecting the inside of a sewer main
+- **A.** Finding sources of inflow such as roof drains and broken pipes
+- **B.** Measuring how fast the flow moves through each sewer section
 - **C.** Testing a worker's breathing apparatus
-- **D.** Finding sources of inflow such as roof drains and broken pipes
+- **D.** Disinfecting the inside of a sewer main
 
-**Answer: D. Finding sources of inflow such as roof drains and broken pipes**
+**Answer: A. Finding sources of inflow such as roof drains and broken pipes**
 
 Smoke blown into sewers exits at defects and illegal connections.
 
-### 74: Inspection and assessment (medium)
+### 71: Inspection and assessment (medium)
 
 Before a smoke test, who should be notified?
 
-- **A.** The pipe manufacturer
-- **B.** The state highway office
+- **A.** The state highway office
+- **B.** The pipe manufacturer
 - **C.** Residents and the fire department
 - **D.** The plant laboratory and its staff
 
@@ -966,176 +927,163 @@ Before a smoke test, who should be notified?
 
 Notice prevents alarm when smoke appears at homes.
 
-### 75: Inspection and assessment (medium)
+### 72: Inspection and assessment (medium)
 
 What is dye testing used for?
 
-- **A.** Finding the age of a sewer pipe
+- **A.** Measuring the chlorine residual in the sewer flow
 - **B.** Confirming whether a drain is connected to the sewer
-- **C.** Coloring pipes so they are easy to see
-- **D.** Measuring the chlorine residual in the sewer flow
+- **C.** Coloring the pipes so they are easier to see on camera
+- **D.** Finding the age of a sewer pipe
 
 **Answer: B. Confirming whether a drain is connected to the sewer**
 
 Dye in a downspout or fixture shows whether it reaches the sewer.
 
-### 76: Inspection and assessment (easy)
+### 73: Inspection and assessment (easy)
 
 What is manhole inspection used to find?
 
-- **A.** Cracks, infiltration, corrosion and damaged frames
-- **B.** The color of the sewage at peak flow
+- **A.** The color of the sewage at peak flow in the morning
+- **B.** The number of homes connected to the sewer line
 - **C.** The pressure in the water main nearby
-- **D.** The number of homes connected to the sewer line
+- **D.** Cracks, infiltration, corrosion and damaged frames
 
-**Answer: A. Cracks, infiltration, corrosion and damaged frames**
+**Answer: D. Cracks, infiltration, corrosion and damaged frames**
 
 Manhole inspections find structural problems and I/I sources.
 
-### 77: Inspection and assessment (medium)
+### 74: Inspection and assessment (medium)
 
 What is a standard defect coding system such as NASSCO PACP used for?
 
-- **A.** Pricing a new sewer construction job
-- **B.** Setting the chlorine dose at the plant
+- **A.** Setting the chlorine dose at the plant
+- **B.** Naming streets for sewer maps
 - **C.** Rating pipe defects in a consistent way
-- **D.** Naming streets for sewer maps
+- **D.** Pricing a new sewer construction contract
 
 **Answer: C. Rating pipe defects in a consistent way**
 
 PACP gives consistent condition coding for CCTV inspections.
 
-### 78: Inspection and assessment (medium)
+### 75: Inspection and assessment (medium)
 
 What does a flow meter in a sewer help a utility find?
 
 - **A.** The names of customers on the line
-- **B.** The age of every pipe in the collection system
-- **C.** The color of the wastewater at night
-- **D.** Inflow and infiltration and capacity problems
+- **B.** Inflow and infiltration and capacity problems
+- **C.** The age of every pipe in the collection system
+- **D.** The color of the wastewater at night
 
-**Answer: D. Inflow and infiltration and capacity problems**
+**Answer: B. Inflow and infiltration and capacity problems**
 
 Flow monitoring shows wet-weather response and capacity.
 
-### 79: Inspection and assessment (easy)
+### 76: Inspection and assessment (easy)
 
 What is the purpose of a sewer system map or GIS?
 
 - **A.** To locate pipes, manholes and assets for operation and maintenance
-- **B.** To plan bus routes through the town
+- **B.** To show customers where to pay their monthly sewer and water bills
 - **C.** To record the weather each day
-- **D.** To show customers where to pay their monthly sewer bills
+- **D.** To plan bus routes through the town
 
 **Answer: A. To locate pipes, manholes and assets for operation and maintenance**
 
 Maps and GIS support maintenance and emergency response.
 
-### 80: Sources and control (easy)
+### 77: Sources and control (easy)
 
 What is infiltration?
 
-- **A.** Air entering the sewer through vents
-- **B.** Groundwater entering the sewer through defects
-- **C.** Sewage leaving the pipe through cracks
-- **D.** Stormwater entering through roof drains and sump pumps
+- **A.** Stormwater entering through roof drains and sump pumps
+- **B.** Air entering the sewer through vents
+- **C.** Groundwater entering the sewer through defects
+- **D.** Sewage leaving the pipe through cracks
 
-**Answer: B. Groundwater entering the sewer through defects**
+**Answer: C. Groundwater entering the sewer through defects**
 
 Infiltration seeps in through cracks, joints and manholes.
 
-### 81: Sources and control (easy)
+### 78: Sources and control (easy)
 
 What is inflow?
 
 - **A.** Treated effluent returned to the sewer
-- **B.** Groundwater seeping in slowly through joints and cracks
-- **C.** Sewage pumped into a force main
+- **B.** Sewage pumped into a force main
+- **C.** Groundwater seeping in slowly through joints and cracks
 - **D.** Stormwater entering through direct connections
 
 **Answer: D. Stormwater entering through direct connections**
 
 Inflow comes from roof drains, sump pumps, area drains and covers.
 
-### 82: Sources and control (medium)
+### 79: Sources and control (medium)
 
 Which is an example of an inflow source?
 
 - **A.** A sump pump connected to the sanitary sewer
-- **B.** A root hole in an old clay pipe
-- **C.** A cracked pipe below the groundwater table
-- **D.** A leaking joint in a deep sewer
+- **B.** A leaking joint in a deep sewer
+- **C.** A root hole in an old clay pipe
+- **D.** A cracked pipe sitting below the groundwater table
 
 **Answer: A. A sump pump connected to the sanitary sewer**
 
 Sump pumps and downspouts are direct inflow sources.
 
-### 83: Sources and control (easy)
+### 80: Sources and control (easy)
 
 Why is excessive inflow and infiltration a problem?
 
-- **A.** It lowers the plant's pumping costs a great deal
-- **B.** It removes grease from the sewer walls
-- **C.** It uses capacity and can cause overflows and higher costs
-- **D.** It improves treatment by diluting the sewage
+- **A.** It removes grease from the sewer walls
+- **B.** It uses capacity and can cause overflows and higher costs
+- **C.** It lowers the plant's pumping costs a great deal
+- **D.** It improves treatment by diluting the sewage before it arrives
 
-**Answer: C. It uses capacity and can cause overflows and higher costs**
+**Answer: B. It uses capacity and can cause overflows and higher costs**
 
 I/I consumes capacity at pipes, pumps and the plant.
 
-### 84: Sources and control (hard)
+### 81: Sources and control (hard)
 
 How can infiltration be recognized in flow data?
 
 - **A.** Flow that drops each time it rains
-- **B.** High flow during low-use night hours
+- **B.** Low flow during heavy rain events
 - **C.** Equal flow every hour of the day and night
-- **D.** Low flow during heavy rain events
+- **D.** High flow during low-use night hours
 
-**Answer: B. High flow during low-use night hours**
+**Answer: D. High flow during low-use night hours**
 
 High night flow suggests groundwater infiltration.
 
-### 85: Sources and control (medium)
-
-How does inflow typically show up in flow data?
-
-- **A.** A slow rise over several dry weeks
-- **B.** No change at all during storms
-- **C.** A steady drop during heavy rain
-- **D.** A rapid flow spike soon after rain starts
-
-**Answer: D. A rapid flow spike soon after rain starts**
-
-Inflow responds quickly to rainfall.
-
-### 86: Sources and control (medium)
+### 82: Sources and control (medium)
 
 What is a common way to reduce infiltration in old sewers?
 
 - **A.** Lining or replacing defective pipe and sealing joints
-- **B.** Adding more manholes along the line
-- **C.** Opening manhole covers during rain
-- **D.** Raising the speed of the lift station pumps downstream
+- **B.** Opening manhole covers during rain
+- **C.** Raising the speed of the lift station pumps downstream
+- **D.** Adding more manholes along the line
 
 **Answer: A. Lining or replacing defective pipe and sealing joints**
 
 Rehabilitation seals defects that let groundwater in.
 
-### 87: Sources and control (easy)
+### 83: Sources and control (easy)
 
 Why might a utility disconnect roof downspouts from the sanitary sewer?
 
-- **A.** To lower the groundwater table under homes
-- **B.** To increase the flow to the treatment plant for dilution
+- **A.** To increase the flow to the treatment plant for dilution
+- **B.** To lower the groundwater table under homes
 - **C.** To remove a direct source of stormwater inflow
-- **D.** To increase the flow to the treatment plant
+- **D.** To raise the sewer velocity during dry nights
 
 **Answer: C. To remove a direct source of stormwater inflow**
 
 Downspout disconnection is a common inflow reduction step.
 
-### 88: Sources and control (medium)
+### 84: Sources and control (medium)
 
 What are manhole cover holes a possible source of?
 
@@ -1148,623 +1096,597 @@ What are manhole cover holes a possible source of?
 
 Covers in flooded areas let surface water in.
 
-### 89: Operation and maintenance (easy)
+### 85: Operation and maintenance (easy)
 
 What is a wet well in a lift station?
 
-- **A.** The tank that stores diesel fuel for the standby generator
-- **B.** The pipe that carries flow away under pressure
-- **C.** The room where the electrical panels are kept
+- **A.** The room where the electrical panels are kept
+- **B.** The tank that stores diesel fuel for the standby generator
+- **C.** The pipe that carries flow away under pressure
 - **D.** The chamber that receives flow and holds it for pumping
 
 **Answer: D. The chamber that receives flow and holds it for pumping**
 
 The wet well collects incoming flow for the pumps.
 
-### 90: Operation and maintenance (easy)
+### 86: Operation and maintenance (easy)
 
 What controls the start and stop of most lift station pumps?
 
 - **A.** Level sensors such as floats or transducers in the wet well
-- **B.** A timer set by the customer billing office
+- **B.** The operator turning the pumps on by hand once each hour
 - **C.** A rain gauge mounted on the station roof
-- **D.** The operator turning the pumps on by hand once each hour
+- **D.** A timer set by the customer billing office for each pump
 
 **Answer: A. Level sensors such as floats or transducers in the wet well**
 
 Level controls cycle pumps based on wet well level.
 
-### 91: Operation and maintenance (medium)
+### 87: Operation and maintenance (medium)
 
 Why are duty pumps alternated in a lift station?
 
 - **A.** To reduce the size of the force main needed
-- **B.** To even out wear and confirm each pump works
-- **C.** To raise the flow rate above design capacity
-- **D.** To lower the wet well below the pump intake level
+- **B.** To lower the wet well below the pump intake level
+- **C.** To even out wear and confirm each pump works
+- **D.** To raise the flow rate above design capacity
 
-**Answer: B. To even out wear and confirm each pump works**
+**Answer: C. To even out wear and confirm each pump works**
 
 Alternation spreads run hours and reveals problems.
 
-### 92: Operation and maintenance (easy)
+### 88: Operation and maintenance (easy)
 
 What does a high-level alarm in a wet well warn of?
 
-- **A.** The force main has drained overnight
-- **B.** The pumps are running too efficiently
-- **C.** Flow is rising toward an overflow
-- **D.** The generator fuel tank is full
+- **A.** The generator fuel tank is full
+- **B.** Flow is rising toward an overflow
+- **C.** The force main has drained overnight
+- **D.** The pumps are running too efficiently
 
-**Answer: C. Flow is rising toward an overflow**
+**Answer: B. Flow is rising toward an overflow**
 
 High level means inflow exceeds pumping or pumps failed.
 
-### 93: Operation and maintenance (easy)
+### 89: Operation and maintenance (easy)
 
 Why is a standby generator or backup power important at lift stations?
 
-- **A.** To heat the wet well and the dry well during winter storms
-- **B.** To keep pumping during power outages and prevent overflows
-- **C.** To reduce electricity bills during the day
-- **D.** To run the station lights only at night
+- **A.** To run the station lights only at night
+- **B.** To reduce electricity bills during the day
+- **C.** To heat the wet well and the dry well during winter storms
+- **D.** To keep pumping during power outages and prevent overflows
 
-**Answer: B. To keep pumping during power outages and prevent overflows**
+**Answer: D. To keep pumping during power outages and prevent overflows**
 
 Backup power keeps pumps operating in outages.
 
-### 94: Operation and maintenance (medium)
+### 90: Operation and maintenance (medium)
 
 What is short cycling of a lift station pump?
 
-- **A.** Running at half speed all day
-- **B.** Running for many hours without stopping at all
-- **C.** Starting and stopping too often in a short time
+- **A.** Starting and stopping too often in a short time
+- **B.** Running for many hours without stopping once
+- **C.** Running at half speed all day
 - **D.** Pumping in the reverse direction
 
-**Answer: C. Starting and stopping too often in a short time**
+**Answer: A. Starting and stopping too often in a short time**
 
 Frequent starts overheat motors and wear controls.
 
-### 95: Operation and maintenance (medium)
+### 91: Operation and maintenance (medium)
 
 What might cause a pump to run but move little or no flow?
 
-- **A.** A clogged impeller or an air-locked pump
-- **B.** A float set at the correct level
+- **A.** A generator that is fully fueled
+- **B.** A clogged impeller or an air-locked pump
 - **C.** A wet well that is filled to the normal level
-- **D.** A generator that is fully fueled
+- **D.** A float set at the correct level
 
-**Answer: A. A clogged impeller or an air-locked pump**
+**Answer: B. A clogged impeller or an air-locked pump**
 
 Clogs, air binding or worn parts reduce pumping.
 
-### 96: Operation and maintenance (easy)
+### 92: Operation and maintenance (easy)
 
 What is a check valve in a lift station for?
 
-- **A.** To control the pump speed during peak hours
-- **B.** To measure the pressure in the force main
-- **C.** To add air to the force main for odor control at night
-- **D.** To stop flow from running back into the wet well
+- **A.** To add air to the force main for odor control at night
+- **B.** To control the pump speed during peak hours
+- **C.** To stop flow from running back into the wet well
+- **D.** To measure the pressure in the force main
 
-**Answer: D. To stop flow from running back into the wet well**
+**Answer: C. To stop flow from running back into the wet well**
 
 Check valves prevent backflow when pumps stop.
 
-### 97: Operation and maintenance (medium)
+### 93: Operation and maintenance (medium)
 
 What is a drawdown test at a lift station?
 
-- **A.** Checking the force main with dye
-- **B.** Lowering the wet well so crews can clean the floor
-- **C.** Timing the level drop to estimate pump flow
-- **D.** Testing the generator with a load bank
+- **A.** Lowering the wet well so crews can clean the floor
+- **B.** Timing the level drop to estimate pump flow
+- **C.** Testing the generator with a load bank
+- **D.** Checking the force main with dye
 
-**Answer: C. Timing the level drop to estimate pump flow**
+**Answer: B. Timing the level drop to estimate pump flow**
 
 Drawdown timing with known wet well area gives pumping rate.
 
-### 98: Operation and maintenance (medium)
+### 94: Operation and maintenance (medium)
 
 Why are run-time hours recorded for lift station pumps?
 
-- **A.** To bill customers for their monthly sewer use
-- **B.** To set the chlorine dose at the plant
-- **C.** To record the weather each day
-- **D.** To track wear, estimate flows and plan maintenance
+- **A.** To record the weather each day
+- **B.** To bill customers for their monthly sewer use and fees
+- **C.** To track wear, estimate flows and plan maintenance
+- **D.** To set the chlorine dose at the plant
 
-**Answer: D. To track wear, estimate flows and plan maintenance**
+**Answer: C. To track wear, estimate flows and plan maintenance**
 
 Run hours help spot changes in pump performance.
 
-### 99: Operation and maintenance (medium)
+### 95: Operation and maintenance (medium)
 
 What is the danger of grease buildup in a wet well?
 
 - **A.** It can foul floats and level sensors and cause failures
 - **B.** It makes the wet well walls stronger
-- **C.** It lowers hydrogen sulfide in the station
-- **D.** It improves the pump efficiency over time by sealing gaps
+- **C.** It improves the pump efficiency over time by sealing gaps
+- **D.** It lowers hydrogen sulfide in the station
 
 **Answer: A. It can foul floats and level sensors and cause failures**
 
 Grease mats can cause control failures and overflows.
 
-### 100: Operation and maintenance (medium)
+### 96: Operation and maintenance (medium)
 
 What is an air release valve on a force main for?
 
 - **A.** To add oxygen to the sewage in the main
-- **B.** To let trapped air and gas escape at high points
+- **B.** To drain the force main during repairs
 - **C.** To let stormwater into the force main to flush it
-- **D.** To drain the force main during repairs
+- **D.** To let trapped air and gas escape at high points
 
-**Answer: B. To let trapped air and gas escape at high points**
+**Answer: D. To let trapped air and gas escape at high points**
 
 Air release valves vent gas that collects at high points.
 
-### 101: Operation and maintenance (hard)
+### 97: Operation and maintenance (hard)
 
 What is a common sign of water hammer in a force main?
 
-- **A.** A slow drop in the wet well level over several days
-- **B.** A steady and quiet flow at all times
-- **C.** Clear water at the discharge manhole
-- **D.** Loud banging and pressure surges when pumps start or stop
+- **A.** A steady and quiet flow at all times
+- **B.** A slow drop in the wet well level over several days
+- **C.** Loud banging and pressure surges when pumps start or stop
+- **D.** Clear water flowing out at the discharge manhole
 
-**Answer: D. Loud banging and pressure surges when pumps start or stop**
+**Answer: C. Loud banging and pressure surges when pumps start or stop**
 
 Sudden velocity changes cause pressure surges.
 
-### 102: Operation and maintenance (medium)
+### 98: Operation and maintenance (medium)
 
 What is a bypass pumping setup used for?
 
-- **A.** Filling a new pipe for a pressure test
-- **B.** Pumping water into homes during a power outage
-- **C.** Moving flow around a section being repaired
-- **D.** Draining a stormwater pond into the river
+- **A.** Pumping water into homes during a power outage
+- **B.** Filling a new pipe for a pressure test
+- **C.** Draining a stormwater pond into the river
+- **D.** Moving flow around a section being repaired
 
-**Answer: C. Moving flow around a section being repaired**
+**Answer: D. Moving flow around a section being repaired**
 
 Bypass pumping keeps service while a sewer is repaired.
 
-### 103: Hydrogen sulfide (medium)
+### 99: Hydrogen sulfide (medium)
 
 Under what conditions does hydrogen sulfide form in sewers?
 
 - **A.** Septic conditions with no dissolved oxygen
 - **B.** Fast flow in a well-ventilated pipe
-- **C.** Cold water with plenty of dissolved oxygen
-- **D.** Treated effluent with high chlorine
+- **C.** Treated effluent with high chlorine
+- **D.** Cold water with plenty of dissolved oxygen
 
 **Answer: A. Septic conditions with no dissolved oxygen**
 
 Sulfate-reducing bacteria make H2S in anaerobic conditions.
 
-### 104: Hydrogen sulfide (medium)
+### 100: Hydrogen sulfide (medium)
 
 How does hydrogen sulfide damage concrete sewers?
 
-- **A.** It dissolves PVC joints in the line
+- **A.** It freezes in the pipe and cracks the concrete wall
 - **B.** Bacteria turn it into sulfuric acid on the crown
-- **C.** It freezes in the pipe and cracks the concrete wall
+- **C.** It dissolves PVC joints in the line
 - **D.** It adds weight that crushes the pipe
 
 **Answer: B. Bacteria turn it into sulfuric acid on the crown**
 
 Sulfuric acid forms on moist surfaces above the flow.
 
-### 105: Hydrogen sulfide (medium)
-
-Why do long force mains often cause odor problems at their discharge?
-
-- **A.** The force main collects too much rainfall
-- **B.** The pumps add chlorine to the sewage
-- **C.** The flow cools down too much in the main during the winter
-- **D.** Sewage turns septic while held without oxygen in the main
-
-**Answer: D. Sewage turns septic while held without oxygen in the main**
-
-Long detention in force mains produces sulfides.
-
-### 106: Hydrogen sulfide (medium)
+### 101: Hydrogen sulfide (medium)
 
 Which is a common chemical used to control sewer odors?
 
-- **A.** Sodium chloride or table sugar solution
-- **B.** Ferric chloride or hydrogen peroxide
-- **C.** Sodium chloride or table sugar
-- **D.** Fresh water or ice cubes
+- **A.** Baking soda or white vinegar
+- **B.** Fresh water or ice cubes
+- **C.** Sodium chloride or table sugar solution
+- **D.** Ferric chloride or hydrogen peroxide
 
-**Answer: B. Ferric chloride or hydrogen peroxide**
+**Answer: D. Ferric chloride or hydrogen peroxide**
 
 Iron salts and oxidants control sulfide formation.
 
-### 107: Hydrogen sulfide (hard)
+### 102: Hydrogen sulfide (hard)
 
 How can air injection help in a force main?
 
-- **A.** It keeps oxygen in the sewage so sulfides form less
-- **B.** It makes the flow move uphill by itself
-- **C.** It strips grease from the pipe walls
-- **D.** It cools the sewage so the pumps can run faster
+- **A.** It strips grease from the pipe walls
+- **B.** It cools the sewage so the pumps can run faster
+- **C.** It keeps oxygen in the sewage so sulfides form less
+- **D.** It makes the flow move uphill by itself
 
-**Answer: A. It keeps oxygen in the sewage so sulfides form less**
+**Answer: C. It keeps oxygen in the sewage so sulfides form less**
 
 Adding air or oxygen limits septic conditions.
 
-### 108: Hydrogen sulfide (hard)
+### 103: Hydrogen sulfide (hard)
 
 Why can turbulence at drop structures increase odors?
 
-- **A.** It adds sulfate to the sewage flow
+- **A.** It releases dissolved hydrogen sulfide into the air
 - **B.** It lowers the temperature of the sewage in the drop
-- **C.** It releases dissolved hydrogen sulfide into the air
+- **C.** It adds sulfate to the sewage flow
 - **D.** It turns hydrogen sulfide into methane
 
-**Answer: C. It releases dissolved hydrogen sulfide into the air**
+**Answer: A. It releases dissolved hydrogen sulfide into the air**
 
 Turbulence strips H2S from solution.
 
-### 109: Collection system safety (easy)
+### 104: Collection system safety (easy)
 
 Why is a sewer manhole treated as a permit-required confined space?
 
-- **A.** It is a public area open to all visitors
-- **B.** It is safe once the cover has been off for a minute
-- **C.** It is too large for a person to fall into easily
-- **D.** It can hold toxic gases, low oxygen and engulfment hazards
+- **A.** It is safe once the cover has been off for a minute
+- **B.** It can hold toxic gases, low oxygen and engulfment hazards
+- **C.** It is a public area open to all visitors
+- **D.** It is too large for a person to fall into easily
 
-**Answer: D. It can hold toxic gases, low oxygen and engulfment hazards**
+**Answer: B. It can hold toxic gases, low oxygen and engulfment hazards**
 
 Manholes can contain hazardous atmospheres.
 
-### 110: Collection system safety (hard)
+### 105: Collection system safety (hard)
 
 What order should atmospheric testing follow before entry?
 
-- **A.** Oxygen, then flammable gases, then toxic gases
-- **B.** Temperature, then humidity, then oxygen
-- **C.** Flammable gases only, then entry
-- **D.** Toxic gases, then oxygen, then temperature
+- **A.** Temperature, then humidity, then oxygen
+- **B.** Flammable gases only, then entry
+- **C.** Toxic gases, then oxygen, then temperature
+- **D.** Oxygen, then flammable gases, then toxic gases
 
-**Answer: A. Oxygen, then flammable gases, then toxic gases**
+**Answer: D. Oxygen, then flammable gases, then toxic gases**
 
 Oxygen is tested first because sensors need it to read correctly.
 
-### 111: Collection system safety (medium)
+### 106: Collection system safety (medium)
 
 Why must a gas monitor be bump tested?
 
-- **A.** To lower the alarm set points for the shift
+- **A.** To charge the battery during the day
 - **B.** To confirm the sensors respond before use
-- **C.** To charge the battery during the day
+- **C.** To lower the alarm set points for the shift
 - **D.** To clean the outside of the monitor
 
 **Answer: B. To confirm the sensors respond before use**
 
 Bump tests confirm the meter detects gas.
 
-### 112: Collection system safety (hard)
+### 107: Collection system safety (hard)
 
 At what level is hydrogen sulfide considered immediately dangerous to life and health?
 
-- **A.** 0.1 ppm
-- **B.** 1 ppm
-- **C.** 100 ppm
-- **D.** 10,000 ppm
+- **A.** 100 ppm
+- **B.** 0.1 ppm
+- **C.** 10,000 ppm
+- **D.** 1 ppm
 
-**Answer: C. 100 ppm**
+**Answer: A. 100 ppm**
 
 NIOSH lists the H2S IDLH as 100 ppm.
 
-### 113: Collection system safety (medium)
+### 108: Collection system safety (medium)
 
 Why is the sense of smell unreliable for hydrogen sulfide?
 
-- **A.** It smells like fresh cut grass
+- **A.** It has a strong scent at all levels
 - **B.** It can be seen as a yellow cloud
 - **C.** High levels can deaden the sense of smell
-- **D.** It has a strong scent at all levels
+- **D.** It smells like fresh cut grass
 
 **Answer: C. High levels can deaden the sense of smell**
 
 Olfactory fatigue occurs at higher concentrations.
 
-### 114: Collection system safety (medium)
+### 109: Collection system safety (medium)
 
 What is the lower explosive limit (LEL)?
 
 - **A.** The lowest oxygen level that is safe to breathe
-- **B.** The lowest flow in the sewer pipe
-- **C.** The lowest temperature in the sewer
+- **B.** The lowest temperature in the sewer
+- **C.** The lowest flow in the sewer pipe
 - **D.** The lowest gas concentration that can ignite
 
 **Answer: D. The lowest gas concentration that can ignite**
 
 Below the LEL, the gas mixture is too lean to burn.
 
-### 115: Collection system safety (easy)
+### 110: Collection system safety (easy)
 
 Why is forced-air ventilation used before and during manhole entry?
 
 - **A.** To dilute and remove hazardous gases
-- **B.** To dry the manhole walls for painting
-- **C.** To push sewage downstream faster
+- **B.** To push sewage downstream faster
+- **C.** To dry the manhole walls for painting
 - **D.** To cool down the sewage in the pipe
 
 **Answer: A. To dilute and remove hazardous gases**
 
 Continuous ventilation helps keep the atmosphere safe.
 
-### 116: Collection system safety (medium)
+### 111: Collection system safety (medium)
 
 What equipment is typically used for non-entry rescue from a manhole?
 
-- **A.** A shovel, a bucket and a flashlight
+- **A.** A ladder, rope and hard hat
 - **B.** A tripod, winch and full-body harness
-- **C.** A ladder, rope and hard hat
+- **C.** A shovel, a bucket and a flashlight
 - **D.** A jetter hose and nozzle
 
 **Answer: B. A tripod, winch and full-body harness**
 
 Retrieval systems let attendants rescue without entering.
 
-### 117: Collection system safety (medium)
+### 112: Collection system safety (medium)
 
 Why should an attendant not enter a space to rescue a collapsed worker without proper equipment?
 
 - **A.** The entrant will recover without help
-- **B.** Many confined space deaths are would-be rescuers
-- **C.** Rescuers do not need training if they move fast
+- **B.** Rescuers do not need training if they move fast
+- **C.** Many confined space deaths are would-be rescuers
 - **D.** The attendant must leave the site first
 
-**Answer: B. Many confined space deaths are would-be rescuers**
+**Answer: C. Many confined space deaths are would-be rescuers**
 
 Untrained rescuers often become victims too.
 
-### 118: Collection system safety (medium)
+### 113: Collection system safety (medium)
 
 What should be set up before working in a street manhole?
 
-- **A.** A permit from the post office
-- **B.** A tent over the whole intersection
-- **C.** A fence around the entire block
-- **D.** Traffic control following the MUTCD
+- **A.** A tent over the whole intersection
+- **B.** A permit from the post office
+- **C.** Traffic control following the MUTCD
+- **D.** A fence around the entire block
 
-**Answer: D. Traffic control following the MUTCD**
+**Answer: C. Traffic control following the MUTCD**
 
 Work zones need signs and devices per the MUTCD.
 
-### 119: Collection system safety (easy)
+### 114: Collection system safety (easy)
 
 Why should workers wash hands before eating after sewer work?
 
-- **A.** To avoid ingesting pathogens from sewage
+- **A.** To remove the smell from their clothes
 - **B.** To keep their tools clean and dry
 - **C.** To cool down after the shift ends
-- **D.** To remove the smell from their clothes
+- **D.** To avoid ingesting pathogens from sewage
 
-**Answer: A. To avoid ingesting pathogens from sewage**
+**Answer: D. To avoid ingesting pathogens from sewage**
 
 Good hygiene prevents illness from sewage exposure.
 
-### 120: Collection system safety (medium)
+### 115: Collection system safety (medium)
 
 What hazard do jetter hoses and nozzles present?
 
-- **A.** They add toxic gas to the manhole air
-- **B.** They cool the pipe and cause cracks
-- **C.** High-pressure water can injure workers
-- **D.** They make the sewer flow backward
+- **A.** High-pressure water can injure workers
+- **B.** They make the sewer flow backward
+- **C.** They cool the pipe and cause cracks
+- **D.** They add toxic gas to the manhole air
 
-**Answer: C. High-pressure water can injure workers**
+**Answer: A. High-pressure water can injure workers**
 
 Never point a nozzle out of the pipe while pressurized.
 
-### 121: Collection system safety (easy)
+### 116: Collection system safety (easy)
 
 Why must a lift station be locked out before pump maintenance?
 
-- **A.** To keep the level controls from starting the pump
-- **B.** To stop flow from entering the wet well during work
-- **C.** To lower the station's electric bill
+- **A.** To lower the station's electric bill
+- **B.** To keep the level controls from starting the pump
+- **C.** To stop flow from entering the wet well during work
 - **D.** To keep the station doors closed at night
 
-**Answer: A. To keep the level controls from starting the pump**
+**Answer: B. To keep the level controls from starting the pump**
 
 Level controls can start pumps without warning.
 
-### 122: SSOs and CMOM (easy)
+### 117: SSOs and CMOM (easy)
 
 What is a sanitary sewer overflow (SSO)?
 
 - **A.** A leak from a drinking water tank
 - **B.** A release of untreated sewage from a sanitary sewer
-- **C.** A planned flushing of a hydrant
-- **D.** A permitted discharge from the plant outfall to the river
+- **C.** A permitted discharge from the plant outfall to the river
+- **D.** A planned flushing of a hydrant
 
 **Answer: B. A release of untreated sewage from a sanitary sewer**
 
 SSOs are untreated sewage releases.
 
-### 123: SSOs and CMOM (easy)
+### 118: SSOs and CMOM (easy)
 
 Which is a common cause of SSOs?
 
-- **A.** Customers using less water at night
-- **B.** Too much chlorine in the sewer
-- **C.** Pipes that are too large and too clean
+- **A.** Pipes that are too large and too clean
+- **B.** Customers using less water at night
+- **C.** Too much chlorine in the sewer
 - **D.** Blockages from grease, roots and debris
 
 **Answer: D. Blockages from grease, roots and debris**
 
 Blockages and wet weather are leading SSO causes.
 
-### 124: SSOs and CMOM (easy)
+### 119: SSOs and CMOM (easy)
 
 What should a crew do first when an SSO is found?
 
-- **A.** Wait for the rain to stop before acting
+- **A.** Stop the overflow and contain the sewage
 - **B.** Report it only at the end of the month
-- **C.** Stop the overflow and contain the sewage
+- **C.** Wait for the rain to stop before acting
 - **D.** Finish the day's scheduled cleaning first
 
-**Answer: C. Stop the overflow and contain the sewage**
+**Answer: A. Stop the overflow and contain the sewage**
 
 Stop and contain, then clean up and report.
 
-### 125: SSOs and CMOM (medium)
-
-What does CMOM stand for?
-
-- **A.** Construction, Materials, Orders and Mains
-- **B.** Collection, Meters, Odor and Manholes
-- **C.** Capacity, Management, Operation and Maintenance
-- **D.** Cleaning, Mapping, Overflow and Monitoring
-
-**Answer: C. Capacity, Management, Operation and Maintenance**
-
-CMOM is EPA's framework for managing collection systems.
-
-### 126: SSOs and CMOM (medium)
+### 120: SSOs and CMOM (medium)
 
 What is the main goal of a CMOM program?
 
 - **A.** To raise sewer rates by a set amount each year
-- **B.** To reduce overflows by managing the system well
-- **C.** To stop new connections in the town
+- **B.** To stop new connections in the town
+- **C.** To reduce overflows by managing the system well
 - **D.** To replace the oldest pipes at once
 
-**Answer: B. To reduce overflows by managing the system well**
+**Answer: C. To reduce overflows by managing the system well**
 
 CMOM aims to prevent SSOs through good management.
 
-### 127: SSOs and CMOM (easy)
+### 121: SSOs and CMOM (easy)
 
 Why do collection systems keep records of complaints and work orders?
 
 - **A.** To find patterns and plan maintenance
-- **B.** To set drinking water rates
-- **C.** To decide which streets to repave next
+- **B.** To decide which streets to repave next
+- **C.** To set drinking water rates
 - **D.** To count trees along the streets
 
 **Answer: A. To find patterns and plan maintenance**
 
 Records reveal recurring problems.
 
-### 128: SSOs and CMOM (easy)
+### 122: SSOs and CMOM (easy)
 
 What is a FOG program?
 
 - **A.** A program for filming old sewer pipes
-- **B.** A program for reducing fog near the treatment plant lagoons
+- **B.** A program to control fats, oils and grease at the source
 - **C.** A program for flushing old gravity mains
-- **D.** A program to control fats, oils and grease at the source
+- **D.** A program for reducing fog near the treatment plant lagoons
 
-**Answer: D. A program to control fats, oils and grease at the source**
+**Answer: B. A program to control fats, oils and grease at the source**
 
 FOG programs inspect food service establishments and interceptors.
 
-### 129: SSOs and CMOM (medium)
+### 123: SSOs and CMOM (medium)
 
 What is an industrial pretreatment program meant to protect?
 
-- **A.** The appearance of the treatment plant site and its buildings
-- **B.** The trees along the sewer easements
-- **C.** The sewer, the plant and workers from harmful discharges
-- **D.** The rates that homes pay for water
+- **A.** The trees along the sewer easements
+- **B.** The appearance of the treatment plant site and its buildings
+- **C.** The rates that homes pay for water
+- **D.** The sewer, the plant and workers from harmful discharges
 
-**Answer: C. The sewer, the plant and workers from harmful discharges**
+**Answer: D. The sewer, the plant and workers from harmful discharges**
 
 Pretreatment limits keep harmful wastes out of the system.
 
-### 130: SSOs and CMOM (easy)
+### 124: SSOs and CMOM (easy)
 
 Why are illegal connections such as sump pumps a concern?
 
-- **A.** They lower the flow in the sewer too much
-- **B.** They improve the sewer's cleaning velocity
-- **C.** They remove grit from the sewer pipe
-- **D.** They add stormwater that uses sewer capacity
+- **A.** They improve the sewer's cleaning velocity
+- **B.** They remove grit from the sewer pipe
+- **C.** They add stormwater that uses sewer capacity
+- **D.** They lower the flow in the sewer too much
 
-**Answer: D. They add stormwater that uses sewer capacity**
+**Answer: C. They add stormwater that uses sewer capacity**
 
 Illegal inflow sources can trigger overflows.
 
-### 131: Repair and renewal (medium)
+### 125: Repair and renewal (medium)
 
 What is cured-in-place pipe (CIPP)?
 
-- **A.** A resin-soaked liner cured inside the old pipe
-- **B.** A plastic sleeve slid over the outside of a pipe
-- **C.** A steel band clamped over a broken joint
-- **D.** A new concrete pipe poured in an open trench
+- **A.** A steel band clamped over a broken joint
+- **B.** A new concrete pipe poured in an open trench
+- **C.** A resin-soaked liner cured inside the old pipe
+- **D.** A plastic sleeve slid over the outside of a pipe
 
-**Answer: A. A resin-soaked liner cured inside the old pipe**
+**Answer: C. A resin-soaked liner cured inside the old pipe**
 
 CIPP forms a new pipe inside the host pipe without digging.
 
-### 132: Repair and renewal (medium)
+### 126: Repair and renewal (medium)
 
 What is pipe bursting?
 
 - **A.** Flushing the old pipe with high-pressure water before relining it
 - **B.** Breaking the old pipe while pulling a new one through its path
-- **C.** Sealing joints from inside with grout
-- **D.** Lining the manhole walls with epoxy
+- **C.** Lining the manhole walls with epoxy
+- **D.** Sealing joints from inside with grout
 
 **Answer: B. Breaking the old pipe while pulling a new one through its path**
 
 Pipe bursting replaces pipe of the same or larger size.
 
-### 133: Repair and renewal (medium)
+### 127: Repair and renewal (medium)
 
 What is chemical grouting used for in sewers?
 
 - **A.** Sealing leaking joints to stop infiltration
-- **B.** Cutting roots from inside the pipe
-- **C.** Raising the slope of a sagging pipe
-- **D.** Cleaning grease from the pipe walls with a jet
+- **B.** Raising the slope of a sagging pipe
+- **C.** Cleaning grease from the pipe walls with a jet
+- **D.** Cutting roots from inside the pipe
 
 **Answer: A. Sealing leaking joints to stop infiltration**
 
 Grout is injected at joints to stop leaks.
 
-### 134: Repair and renewal (medium)
+### 128: Repair and renewal (medium)
 
 What must be done after lining a sewer with CIPP?
 
-- **A.** Close the downstream manhole for a year
+- **A.** Fill the liner with sand to hold it
 - **B.** Dig up each house connection by hand and reconnect
-- **C.** Reopen the service laterals from inside the pipe
-- **D.** Fill the liner with sand to hold it
+- **C.** Close the downstream manhole for a year
+- **D.** Reopen the service laterals from inside the pipe
 
-**Answer: C. Reopen the service laterals from inside the pipe**
+**Answer: D. Reopen the service laterals from inside the pipe**
 
 Laterals are reinstated with a robotic cutter.
 
-### 135: Repair and renewal (hard)
+### 129: Repair and renewal (hard)
 
 Why is open-cut replacement sometimes chosen over trenchless repair?
 
-- **A.** When traffic must not be disturbed at all
-- **B.** When the pipe is badly collapsed or the grade must change
-- **C.** When the street was just repaved last week
-- **D.** When the pipe has a single small joint leak near a manhole
+- **A.** When the pipe has a single small joint leak near a manhole
+- **B.** When the street was just repaved last week
+- **C.** When the pipe is badly collapsed or the grade must change
+- **D.** When traffic must not be disturbed at all
 
-**Answer: B. When the pipe is badly collapsed or the grade must change**
+**Answer: C. When the pipe is badly collapsed or the grade must change**
 
 Trenchless methods cannot correct major sags or collapses.
 
-### 136: Repair and renewal (easy)
+### 130: Repair and renewal (easy)
 
 What is a point repair?
 
-- **A.** Lining every manhole on a street
-- **B.** Replacing the full length of a sewer line
+- **A.** Replacing the full length of a sewer line
+- **B.** Lining every manhole on a street
 - **C.** Raising all the manhole frames
 - **D.** Fixing a short section of pipe at one defect
 
@@ -1772,51 +1694,51 @@ What is a point repair?
 
 Point repairs fix localized defects.
 
-### 137: Repair and renewal (medium)
+### 131: Repair and renewal (medium)
 
 Why are manholes rehabilitated with liners or coatings?
 
-- **A.** To make the covers easier to lift
-- **B.** To lower the depth of the manhole
-- **C.** To change the direction of the flow
-- **D.** To stop corrosion and infiltration
+- **A.** To stop corrosion and infiltration
+- **B.** To change the direction of the flow
+- **C.** To lower the depth of the manhole
+- **D.** To make the covers easier to lift
 
-**Answer: D. To stop corrosion and infiltration**
+**Answer: A. To stop corrosion and infiltration**
 
 Coatings protect against H2S corrosion and leaks.
 
-### 138: Repair and renewal (medium)
+### 132: Repair and renewal (medium)
 
 How does asset management help a collection system?
 
-- **A.** It ranks repairs by condition and risk to spend money wisely
-- **B.** It replaces pipes on a fixed schedule based on age
-- **C.** It tracks the newest pipes in the system
-- **D.** It delays maintenance until pipes fail in service
+- **A.** It replaces pipes on a fixed schedule based on age
+- **B.** It ranks repairs by condition and risk to spend money wisely
+- **C.** It delays maintenance until pipes fail in service
+- **D.** It tracks the newest pipes in the system
 
-**Answer: A. It ranks repairs by condition and risk to spend money wisely**
+**Answer: B. It ranks repairs by condition and risk to spend money wisely**
 
 Asset management uses condition and consequence of failure.
 
-### 139: Wastewater characteristics (easy)
+### 133: Wastewater characteristics (easy)
 
 What is the typical color of fresh domestic wastewater?
 
-- **A.** Clear blue
-- **B.** Gray
-- **C.** Bright green
-- **D.** Deep red
+- **A.** Gray
+- **B.** Clear blue
+- **C.** Deep red
+- **D.** Bright green
 
-**Answer: B. Gray**
+**Answer: A. Gray**
 
 Fresh sewage is gray; septic sewage turns black.
 
-### 140: Wastewater characteristics (easy)
+### 134: Wastewater characteristics (easy)
 
 What does black, odorous sewage usually indicate?
 
-- **A.** Very fresh and well-aerated sewage
-- **B.** Heavy rainfall diluting the flow
+- **A.** Heavy rainfall diluting the flow
+- **B.** Very fresh and well-aerated sewage
 - **C.** Septic conditions with no oxygen
 - **D.** Too much chlorine in the sewer
 
@@ -1824,38 +1746,38 @@ What does black, odorous sewage usually indicate?
 
 Septic sewage turns dark and smells of H2S.
 
-### 141: Wastewater characteristics (medium)
+### 135: Wastewater characteristics (medium)
 
 Why does sewage temperature matter in collection systems?
 
-- **A.** Warmer sewage turns septic faster
-- **B.** Colder sewage creates more sulfide
+- **A.** Temperature changes the pipe slope
+- **B.** Warmer sewage turns septic faster
 - **C.** Warm sewage freezes in the manholes
-- **D.** Temperature changes the pipe slope
+- **D.** Colder sewage creates more sulfide
 
-**Answer: A. Warmer sewage turns septic faster**
+**Answer: B. Warmer sewage turns septic faster**
 
 Biological activity speeds up with temperature.
 
-### 142: Wastewater characteristics (medium)
+### 136: Wastewater characteristics (medium)
 
 Why can sudden flows of very low pH wastewater be a problem in sewers?
 
-- **A.** They reduce the amount of rainfall inflow
+- **A.** They improve the sewage color and the odor
 - **B.** They make the flow move faster downhill
-- **C.** They can corrode pipes and harm the plant
-- **D.** They improve the sewage color and the odor
+- **C.** They reduce the amount of rainfall inflow
+- **D.** They can corrode pipes and harm the plant
 
-**Answer: C. They can corrode pipes and harm the plant**
+**Answer: D. They can corrode pipes and harm the plant**
 
 Acidic discharges damage infrastructure and treatment.
 
-### 143: Wastewater characteristics (easy)
+### 137: Wastewater characteristics (easy)
 
 Why are flammable liquids discharged to sewers dangerous?
 
-- **A.** They raise the pH of the sewage
-- **B.** They make the pipes freeze in winter
+- **A.** They make the pipes freeze in winter
+- **B.** They raise the pH of the sewage
 - **C.** They thicken the grease in the line
 - **D.** Vapors can collect and explode
 
@@ -1863,194 +1785,181 @@ Why are flammable liquids discharged to sewers dangerous?
 
 Gasoline and solvents create explosive atmospheres.
 
-### 144: Wastewater characteristics (easy)
+### 138: Wastewater characteristics (easy)
 
 What are flushable wipes known for in collection systems?
 
-- **A.** Lowering the odor in lift stations
-- **B.** Tangling with rags to clog pumps
-- **C.** Dissolving quickly like toilet paper
+- **A.** Tangling with rags to clog pumps
+- **B.** Dissolving quickly like toilet paper
+- **C.** Lowering the odor in lift stations
 - **D.** Cleaning the inside of sewer pipes
 
-**Answer: B. Tangling with rags to clog pumps**
+**Answer: A. Tangling with rags to clog pumps**
 
 Wipes do not break down and cause pump clogs.
 
-### 145: Roots and easements (easy)
+### 139: Roots and easements (easy)
 
 How do roots enter sewer pipes?
 
 - **A.** Through the pump discharge valves
-- **B.** Through solid pipe walls without any defects
-- **C.** Through the manhole cover openings only
-- **D.** Through cracks and loose joints seeking water
+- **B.** Through cracks and loose joints seeking water
+- **C.** Through solid pipe walls without any defects
+- **D.** Through the manhole cover openings only
 
-**Answer: D. Through cracks and loose joints seeking water**
+**Answer: B. Through cracks and loose joints seeking water**
 
 Roots grow toward moisture at defects.
 
-### 146: Roots and easements (easy)
+### 140: Roots and easements (medium)
 
-Why is keeping easements clear important?
+Why are buried or paved-over manholes a problem for a collection system?
 
-- **A.** Easements are used for parking trucks
-- **B.** Crews need access to manholes and pipes
-- **C.** Easements must be paved over every few years
-- **D.** Clear easements lower sewer flow rates
+- **A.** They raise the flow in the sewer at night
+- **B.** They add inflow during dry weather
+- **C.** They delay cleaning and emergency response
+- **D.** They lower hydrogen sulfide in the sewer
 
-**Answer: B. Crews need access to manholes and pipes**
+**Answer: C. They delay cleaning and emergency response**
 
-Access is needed for maintenance and emergencies.
+Crews cannot reach the sewer quickly when a manhole cannot be found.
 
-### 147: Roots and easements (medium)
-
-What is a manhole that is buried or paved over called?
-
-- **A.** A drop manhole structure
-- **B.** A cleanout
-- **C.** A lost or buried manhole
-- **D.** An inverted sewer siphon
-
-**Answer: C. A lost or buried manhole**
-
-Buried manholes delay maintenance and emergency response.
-
-### 148: Customer service and emergencies (medium)
+### 141: Customer service and emergencies (medium)
 
 What should a crew check first when a customer reports a sewer backup?
 
 - **A.** Whether the public main is flowing or blocked
 - **B.** Whether the customer's water bill is paid up
-- **C.** Whether the street needs repaving soon
-- **D.** Whether the water meter is reading right
+- **C.** Whether the water meter is reading right
+- **D.** Whether the street needs repaving soon
 
 **Answer: A. Whether the public main is flowing or blocked**
 
 A flowing main suggests the blockage is in the private lateral.
 
-### 149: Customer service and emergencies (medium)
+### 142: Customer service and emergencies (medium)
 
 What device helps protect a basement from public sewer backups?
 
-- **A.** A sump pump connected to the sanitary sewer
-- **B.** A backwater valve on the building sewer
-- **C.** A water softener in the basement
-- **D.** A floor drain without a trap
+- **A.** A floor drain without a trap
+- **B.** A water softener in the basement
+- **C.** A backwater valve on the building sewer
+- **D.** A sump pump connected to the sanitary sewer
 
-**Answer: B. A backwater valve on the building sewer**
+**Answer: C. A backwater valve on the building sewer**
 
 Backwater valves close when the sewer surcharges.
 
-### 150: Customer service and emergencies (easy)
+### 143: Customer service and emergencies (easy)
 
 Why should crews document every emergency call-out?
 
-- **A.** To support records, claims and future planning
-- **B.** To count the number of manholes on the route
+- **A.** To count the number of manholes on the route
+- **B.** To decide what color to paint trucks
 - **C.** To schedule staff vacation days
-- **D.** To decide what color to paint trucks
+- **D.** To support records, claims and future planning
 
-**Answer: A. To support records, claims and future planning**
+**Answer: D. To support records, claims and future planning**
 
 Documentation supports reporting and analysis.
 
-### 151: Customer service and emergencies (medium)
+### 144: Customer service and emergencies (medium)
 
 After an SSO cleanup, what is commonly done to the affected area?
 
 - **A.** Spray the area with diesel fuel
-- **B.** Leave the area for rain to wash it off later
-- **C.** Remove solids and disinfect as appropriate
+- **B.** Remove solids and disinfect as appropriate
+- **C.** Leave the area for rain to wash it off later
 - **D.** Cover the area with fresh paint
 
-**Answer: C. Remove solids and disinfect as appropriate**
+**Answer: B. Remove solids and disinfect as appropriate**
 
 Cleanup includes solids removal and disinfection where needed.
 
-### 152: Customer service and emergencies (easy)
+### 145: Customer service and emergencies (easy)
 
 Why are emergency response plans needed for lift stations?
 
-- **A.** To decide the station's paint colors next year
-- **B.** To set the hours that crews take lunch
-- **C.** To list the trees around the station
+- **A.** To list the trees around the station
+- **B.** To decide the station's paint colors next year
+- **C.** To set the hours that crews take lunch
 - **D.** To restore pumping quickly and limit overflows
 
 **Answer: D. To restore pumping quickly and limit overflows**
 
 Plans cover power loss, pump failure and bypass.
 
-### 153: Pumps and motors (easy)
+### 146: Pumps and motors (easy)
 
 What does a centrifugal pump use to move wastewater?
 
-- **A.** A spinning impeller
-- **B.** A vacuum diaphragm
+- **A.** A vacuum diaphragm
+- **B.** A spinning impeller
 - **C.** A moving piston
 - **D.** A rotating screw belt
 
-**Answer: A. A spinning impeller**
+**Answer: B. A spinning impeller**
 
 Centrifugal pumps use an impeller to add energy.
 
-### 154: Pumps and motors (medium)
+### 147: Pumps and motors (medium)
 
 Why are non-clog impellers used in sewage pumps?
 
-- **A.** They spin faster than any other impeller type
+- **A.** They need no power to start pumping
 - **B.** They add oxygen to the wastewater flow
 - **C.** They pass solids with less chance of plugging
-- **D.** They need no power to start pumping
+- **D.** They spin faster than any other impeller type
 
 **Answer: C. They pass solids with less chance of plugging**
 
 Non-clog impellers have wide passages for solids.
 
-### 155: Pumps and motors (hard)
+### 148: Pumps and motors (hard)
 
 What does an increase in motor amps with lower flow often show?
 
-- **A.** The pump is running at its best point
-- **B.** The pump may be partly blocked or binding
+- **A.** The pump may be binding or mechanically damaged
+- **B.** The pump is running at its best point
 - **C.** The wet well level is in the normal range
 - **D.** The force main has no flow at all
 
-**Answer: B. The pump may be partly blocked or binding**
+**Answer: A. The pump may be binding or mechanically damaged**
 
 Rising amps can signal mechanical problems or obstructions.
 
-### 156: Pumps and motors (easy)
+### 149: Pumps and motors (easy)
 
 What is a submersible pump?
 
-- **A.** A pump powered by water pressure
-- **B.** A pump placed in a dry room beside the wet well, out of the water
-- **C.** A pump that is only used during floods
-- **D.** A pump and motor designed to run underwater in the wet well
+- **A.** A pump that is only used during floods
+- **B.** A pump and motor designed to run underwater in the wet well
+- **C.** A pump placed in a dry room beside the wet well, out of the water
+- **D.** A pump powered by water pressure
 
-**Answer: D. A pump and motor designed to run underwater in the wet well**
+**Answer: B. A pump and motor designed to run underwater in the wet well**
 
 Submersible units sit in the wet well and are lifted by rails.
 
-### 157: Pumps and motors (medium)
+### 150: Pumps and motors (medium)
 
 What is the purpose of a mechanical seal on a pump shaft?
 
-- **A.** To cool the motor in summer
-- **B.** To measure the speed of the pump
-- **C.** To hold the impeller tightly to the motor shaft
-- **D.** To keep liquid from leaking along the shaft
+- **A.** To keep liquid from leaking along the shaft
+- **B.** To cool the motor in summer
+- **C.** To measure the speed of the pump
+- **D.** To hold the impeller tightly to the motor shaft
 
-**Answer: D. To keep liquid from leaking along the shaft**
+**Answer: A. To keep liquid from leaking along the shaft**
 
 Seals stop leakage where the shaft passes through the casing.
 
-### 158: Pumps and motors (hard)
+### 151: Pumps and motors (hard)
 
 What is total dynamic head?
 
-- **A.** The depth of water in the wet well when the lead pump starts
-- **B.** The height of the station building
+- **A.** The height of the station building
+- **B.** The depth of water in the wet well when the lead pump starts
 - **C.** The total energy the pump must add, including lift and friction
 - **D.** The diameter of the pump discharge pipe
 
@@ -2058,20 +1967,20 @@ What is total dynamic head?
 
 TDH includes static lift plus friction and velocity losses.
 
-### 159: Pumps and motors (medium)
+### 152: Pumps and motors (medium)
 
 What does a variable frequency drive (VFD) do?
 
-- **A.** Cleans the impeller while it runs
-- **B.** Changes motor speed to match flow
-- **C.** Changes the pump into a vacuum pump
-- **D.** Measures the depth of the wet well
+- **A.** Changes the pump into a vacuum pump
+- **B.** Measures the depth of the wet well
+- **C.** Cleans the impeller while it runs
+- **D.** Changes motor speed to match flow
 
-**Answer: B. Changes motor speed to match flow**
+**Answer: D. Changes motor speed to match flow**
 
 VFDs adjust pump speed to inflow.
 
-### 160: Pumps and motors (easy)
+### 153: Pumps and motors (easy)
 
 Why should pump vibration be monitored?
 
@@ -2084,137 +1993,124 @@ Why should pump vibration be monitored?
 
 Vibration trends reveal mechanical problems.
 
-### 161: Records and mapping (easy)
+### 154: Records and mapping (easy)
 
 What does an as-built drawing show?
 
-- **A.** The rainfall data for the service area
-- **B.** How the sewer was actually built, including location and depth
-- **C.** The customer billing records for the line
-- **D.** What the sewer was planned to look like years before it was built
+- **A.** What the sewer was planned to look like years before it was built
+- **B.** The customer billing records for the line
+- **C.** How the sewer was actually built, including location and depth
+- **D.** The rainfall data for the service area
 
-**Answer: B. How the sewer was actually built, including location and depth**
+**Answer: C. How the sewer was actually built, including location and depth**
 
 As-builts record the installed condition.
 
-### 162: Records and mapping (easy)
+### 155: Records and mapping (easy)
 
 Why are manhole numbering systems used?
 
-- **A.** To identify each structure for maps and work orders
-- **B.** To show the age of each manhole and its cover
+- **A.** To show the age of each manhole and its cover
+- **B.** To identify each structure for maps and work orders
 - **C.** To set the depth of each manhole
 - **D.** To tell customers which day to pay
 
-**Answer: A. To identify each structure for maps and work orders**
+**Answer: B. To identify each structure for maps and work orders**
 
 Unique IDs link field work to records.
 
-### 163: Records and mapping (medium)
+### 156: Records and mapping (medium)
 
 Why is invert elevation recorded at each manhole?
 
-- **A.** To plan the tree trimming schedule
-- **B.** To set the water pressure for the area
-- **C.** To find the color of the manhole cover
+- **A.** To set the water pressure for the area
+- **B.** To find the color of the manhole cover
+- **C.** To plan the tree trimming schedule
 - **D.** To calculate slope and plan connections
 
 **Answer: D. To calculate slope and plan connections**
 
 Invert elevations define pipe grades.
 
-### 164: Records and mapping (easy)
+### 157: Records and mapping (easy)
 
 What does a sewer service area map help plan?
 
 - **A.** Which parks get new benches
 - **B.** Which homes get mail delivery
-- **C.** Which areas drain to which lift stations and plants
-- **D.** Which streets get snow removal first in winter
+- **C.** Which streets get snow removal first in winter
+- **D.** Which areas drain to which lift stations and plants
 
-**Answer: C. Which areas drain to which lift stations and plants**
+**Answer: D. Which areas drain to which lift stations and plants**
 
 Service area maps show how flows are routed.
 
-### 165: Capacity (medium)
+### 158: Capacity (medium)
 
 What is a sewer capacity assessment used for?
 
-- **A.** Finding pipes and pumps too small for peak flows
-- **B.** Setting the color of new pipes
-- **C.** Counting the number of customers only
-- **D.** Measuring the strength of the sewage in each basin
+- **A.** Measuring the strength of the sewage in each basin
+- **B.** Counting the number of customers only
+- **C.** Finding pipes and pumps too small for peak flows
+- **D.** Setting the color of new pipes
 
-**Answer: A. Finding pipes and pumps too small for peak flows**
+**Answer: C. Finding pipes and pumps too small for peak flows**
 
 Capacity assessments identify bottlenecks.
 
-### 166: Capacity (medium)
-
-Why might a utility limit new connections in an area?
-
-- **A.** The area has too many trees nearby
-- **B.** The pipes there are a newer color and type
-- **C.** The streets there are too wide
-- **D.** The sewers there lack capacity for more flow
-
-**Answer: D. The sewers there lack capacity for more flow**
-
-Capacity limits protect against overflows.
-
-### 167: Capacity (medium)
+### 159: Capacity (medium)
 
 What is wet weather peak flow?
 
-- **A.** The average flow over a full year
-- **B.** The lowest flow during a dry night in summer
-- **C.** The highest flow during storms, including I/I
-- **D.** The flow from one home on a dry day
+- **A.** The flow from one home on a dry day
+- **B.** The highest flow during storms, including I/I
+- **C.** The lowest flow during a dry night in summer
+- **D.** The average flow over a full year
 
-**Answer: C. The highest flow during storms, including I/I**
+**Answer: B. The highest flow during storms, including I/I**
 
 Wet weather peaks include rainfall-derived I/I.
 
-### 168: Capacity (medium)
+### 160: Capacity (medium)
 
 How can flow equalization help a collection system?
 
-- **A.** By adding more inflow during storms
-- **B.** By storing peak flow and releasing it later
-- **C.** By lowering the slope of the sewers
-- **D.** By reducing the number of manholes
+- **A.** By storing peak flow and releasing it later
+- **B.** By reducing the number of manholes
+- **C.** By adding more inflow during storms
+- **D.** By lowering the slope of the sewers
 
-**Answer: B. By storing peak flow and releasing it later**
+**Answer: A. By storing peak flow and releasing it later**
 
 Storage evens out peaks to avoid overflows.
 
-### 169: Testing and inspection (medium)
+### 161: Testing and inspection (medium)
 
 What does a manhole vacuum test check?
 
-- **A.** Whether the pipe slope is correct
+- **A.** Whether the manhole is deep enough
 - **B.** Whether the manhole is watertight
-- **C.** Whether the manhole is deep enough
+- **C.** Whether the pipe slope is correct
 - **D.** Whether the manhole cover is level
 
 **Answer: B. Whether the manhole is watertight**
 
 Vacuum tests check new manholes for leaks.
 
-### 170: Testing and inspection (medium)
+### 162: Testing and inspection (medium)
 
 Why is a new sewer inspected by camera before acceptance?
 
 - **A.** To find defects before the utility takes ownership
-- **B.** To set the rate customers will pay
+- **B.** To decide the color of the manhole covers
 - **C.** To count the number of homes that are connected
-- **D.** To decide the color of the manhole covers
+- **D.** To set the rate customers will pay
 
 **Answer: A. To find defects before the utility takes ownership**
 
 Acceptance inspections catch construction defects.
 
-### 171: Testing and inspection (hard)
+### 163: Testing and inspection (hard)
 
 What is infiltration testing on a new sewer below groundwater?
 
@@ -2227,213 +2123,317 @@ What is infiltration testing on a new sewer below groundwater?
 
 Leakage limits are set in project specifications.
 
-### 172: Testing and inspection (medium)
+### 164: Testing and inspection (medium)
 
 Why is laser alignment used when laying sewer pipe?
 
-- **A.** To heat the pipe joints together
-- **B.** To light the trench at night
+- **A.** To light the trench at night
+- **B.** To cut the pipe to the correct length
 - **C.** To hold the correct line and grade
-- **D.** To cut the pipe to the correct length
+- **D.** To heat the pipe joints together
 
 **Answer: C. To hold the correct line and grade**
 
 Lasers guide pipe to the design slope.
 
-### 173: Testing and inspection (medium)
+### 165: Testing and inspection (medium)
 
 What is the purpose of tracer wire on a plastic force main?
 
-- **A.** To carry power to the lift station
-- **B.** To heat the plastic pipe in cold weather
+- **A.** To let crews locate the buried pipe later
+- **B.** To carry power to the lift station
 - **C.** To measure the flow in the main
-- **D.** To let crews locate the buried pipe later
+- **D.** To heat the plastic pipe in cold weather
 
-**Answer: D. To let crews locate the buried pipe later**
+**Answer: A. To let crews locate the buried pipe later**
 
 Plastic pipe cannot be found with a metal locator alone.
 
-### 174: Ventilation and odor (medium)
+### 166: Ventilation and odor (medium)
 
 What is the purpose of a vent on a sewer system?
 
-- **A.** To let air move so gases do not build up
+- **A.** To let stormwater enter the sewer
 - **B.** To let crews see into the pipe
 - **C.** To measure the sewage temperature
-- **D.** To let stormwater enter the sewer
+- **D.** To let air move so gases do not build up
 
-**Answer: A. To let air move so gases do not build up**
+**Answer: D. To let air move so gases do not build up**
 
 Ventilation limits gas buildup and pressure changes.
 
-### 175: Ventilation and odor (medium)
+### 167: Ventilation and odor (medium)
 
 Why do odor complaints often rise in hot, dry weather?
 
 - **A.** Cold air pushes the gas out of the manholes
-- **B.** Customers use more water in summer
+- **B.** Rain adds more sulfide to the sewers
 - **C.** Low flows and warm sewage favor sulfide formation
-- **D.** Rain adds more sulfide to the sewers
+- **D.** Customers use more water in summer
 
 **Answer: C. Low flows and warm sewage favor sulfide formation**
 
 Warm temperatures and slow flow promote septic conditions.
 
-### 176: Ventilation and odor (medium)
+### 168: Ventilation and odor (medium)
 
 What is a carbon filter at a lift station used for?
 
-- **A.** Filtering rags before the pumps
+- **A.** Removing grit from the incoming flow
 - **B.** Removing odorous gases from vented air
-- **C.** Cleaning the pump impellers
-- **D.** Removing grit from the incoming flow
+- **C.** Filtering rags before the pumps
+- **D.** Cleaning the pump impellers
 
 **Answer: B. Removing odorous gases from vented air**
 
 Activated carbon adsorbs H2S and other odors.
 
-### 177: Ventilation and odor (medium)
+### 169: Ventilation and odor (medium)
 
 Why can a dry trap in a building let sewer gas in?
 
-- **A.** The trap has too much water in it
-- **B.** The vent pipe is too tall
+- **A.** The vent pipe is too tall
+- **B.** The water seal that blocks gas has evaporated
 - **C.** The building sewer slope is too steep
-- **D.** The water seal that blocks gas has evaporated
+- **D.** The trap has too much water in it
 
-**Answer: D. The water seal that blocks gas has evaporated**
+**Answer: B. The water seal that blocks gas has evaporated**
 
 Traps rely on a water seal to block gas.
 
-### 178: Hazards in the field (easy)
+### 170: Hazards in the field (easy)
 
 What is a key hazard when lifting manhole covers?
 
 - **A.** Back injuries and crushed fingers or feet
-- **B.** Electric shock from the cover
-- **C.** Loss of hearing from the cover
+- **B.** Loss of hearing from the cover
+- **C.** Electric shock from the cover
 - **D.** Burns from the cold metal of the cover
 
 **Answer: A. Back injuries and crushed fingers or feet**
 
 Use proper hooks and lifting technique.
 
-### 179: Hazards in the field (easy)
+### 171: Hazards in the field (easy)
 
 Why should an open manhole never be left unattended without barriers?
 
-- **A.** The cover will rust too quickly
-- **B.** People or vehicles could fall in
+- **A.** Gas will stop leaving the sewer
+- **B.** The cover will rust too quickly
 - **C.** Sewage will flow out of it at once
-- **D.** Gas will stop leaving the sewer
+- **D.** People or vehicles could fall in
 
-**Answer: B. People or vehicles could fall in**
+**Answer: D. People or vehicles could fall in**
 
 Open manholes are fall and traffic hazards.
 
-### 180: Hazards in the field (medium)
+### 172: Hazards in the field (medium)
 
 What is the danger of carbon monoxide near manholes?
 
-- **A.** It raises the oxygen level too high
+- **A.** It makes the sewage turn septic
 - **B.** It is easy to smell and avoid
 - **C.** Engine exhaust can be drawn into the space
-- **D.** It makes the sewage turn septic
+- **D.** It raises the oxygen level too high
 
 **Answer: C. Engine exhaust can be drawn into the space**
 
 Place generators and engines downwind and away from openings.
 
-### 181: Hazards in the field (hard)
+### 173: Hazards in the field (hard)
 
 Which gas is lighter than air and can collect near the top of a space?
 
-- **A.** Methane
+- **A.** Gasoline vapor
 - **B.** Hydrogen sulfide
-- **C.** Gasoline vapor
-- **D.** Carbon dioxide
+- **C.** Carbon dioxide
+- **D.** Methane
 
-**Answer: A. Methane**
+**Answer: D. Methane**
 
 Methane is lighter than air; H2S and gasoline vapors are heavier.
 
-### 182: Program management (easy)
+### 174: Program management (easy)
 
 What is a preventive maintenance program in a collection system?
 
-- **A.** Work done during emergencies
-- **B.** Cleaning that is done once each decade
-- **C.** Repairs done after customers complain about backups
-- **D.** Planned cleaning and inspection before failures happen
+- **A.** Planned cleaning and inspection before failures happen
+- **B.** Work done during emergencies
+- **C.** Cleaning that is done once each decade
+- **D.** Repairs done after customers complain about backups
 
-**Answer: D. Planned cleaning and inspection before failures happen**
+**Answer: A. Planned cleaning and inspection before failures happen**
 
 Preventive maintenance reduces emergencies and overflows.
 
-### 183: Program management (medium)
+### 175: Program management (medium)
 
 Why do utilities track overflow volume and cause?
 
-- **A.** To plan bus routes in the town
-- **B.** To set the water rate for each home
+- **A.** To decide when to paint trucks
+- **B.** To plan bus routes in the town
 - **C.** To report as required and prevent repeats
-- **D.** To decide when to paint trucks
+- **D.** To set the water rate for each home
 
 **Answer: C. To report as required and prevent repeats**
 
 Records show trends and support corrective action.
 
-### 184: Program management (medium)
+### 176: Program management (medium)
 
 What is a sewer use ordinance?
 
-- **A.** A state rule for drinking water testing at the tap
+- **A.** A federal rule for highway drainage
 - **B.** Local rules on what may be discharged to the sewer
-- **C.** A federal rule for highway drainage
-- **D.** A private agreement between two homeowners
+- **C.** A private agreement between two homeowners
+- **D.** A state rule for drinking water testing at the tap
 
 **Answer: B. Local rules on what may be discharged to the sewer**
 
 Ordinances set discharge limits and connection rules.
 
-### 185: Program management (easy)
+### 177: Program management (easy)
 
 Why should new lateral connections be inspected?
 
-- **A.** To prevent leaks, inflow and poor connections
+- **A.** To check the color of the new pipe
 - **B.** To measure the customer's water use
-- **C.** To check the color of the new pipe
-- **D.** To approve the homeowner's landscaping
+- **C.** To approve the homeowner's landscaping
+- **D.** To prevent leaks, inflow and poor connections
 
-**Answer: A. To prevent leaks, inflow and poor connections**
+**Answer: D. To prevent leaks, inflow and poor connections**
 
 Inspections keep defects and illegal inflow out.
 
-### 186: Program management (medium)
-
-What does an overflow emergency response plan describe?
-
-- **A.** Which parks have sewer access
-- **B.** Which streets get new signs this year
-- **C.** Who responds, how to contain and how to report
-- **D.** Which trucks are washed each week
-
-**Answer: C. Who responds, how to contain and how to report**
-
-ERPs guide fast, consistent SSO response.
-
-### 187: Program management (easy)
+### 178: Program management (easy)
 
 Why is staff training part of a CMOM program?
 
-- **A.** Training replaces the need for safety equipment
-- **B.** Training is only for office staff
-- **C.** Training lets crews skip safety rules
-- **D.** Trained crews operate and maintain the system safely
+- **A.** Trained crews operate and maintain the system safely
+- **B.** Training lets crews skip safety rules
+- **C.** Training is only for office staff
+- **D.** Training replaces the need for safety equipment
 
-**Answer: D. Trained crews operate and maintain the system safely**
+**Answer: A. Trained crews operate and maintain the system safely**
 
 CMOM includes training as a key element.
+
+### 179: Additional collection topics (easy)
+
+Why should crews inspect a manhole frame and cover during routine work?
+
+- **A.** Covers record the number of homes upstream
+- **B.** Loose or broken covers are a traffic and inflow hazard
+- **C.** Covers show the slope of the sewer below them
+- **D.** Covers measure the depth of flow in the pipe
+
+**Answer: B. Loose or broken covers are a traffic and inflow hazard**
+
+Damaged covers cause safety and inflow problems.
+
+### 180: Additional collection topics (medium)
+
+What does a sudden drop in flow at a downstream meter suggest?
+
+- **A.** More customers using water at night
+- **B.** A lift station pumping more flow
+- **C.** A blockage or diversion upstream
+- **D.** A rise in groundwater infiltration
+
+**Answer: C. A blockage or diversion upstream**
+
+Missing flow can mean a blockage or overflow upstream.
+
+### 181: Additional collection topics (medium)
+
+Why are root cutters followed by a camera check?
+
+- **A.** To confirm the roots were removed and see pipe damage
+- **B.** To measure the flow velocity after cutting
+- **C.** To check the manhole cover for cracks
+- **D.** To test the air in the manhole before entry
+
+**Answer: A. To confirm the roots were removed and see pipe damage**
+
+Post-cleaning CCTV confirms results.
+
+### 182: Additional collection topics (easy)
+
+What should be done with grease and debris removed from sewers?
+
+- **A.** Spread it on the street for rain to wash away
+- **B.** Store it in the lift station wet well
+- **C.** Rinse it down the next manhole downstream
+- **D.** Dispose of it properly, not back into the sewer
+
+**Answer: D. Dispose of it properly, not back into the sewer**
+
+Removed material must be handled and disposed of properly.
+
+### 183: Additional collection topics (medium)
+
+When does flow in a residential sewer usually peak on weekdays?
+
+- **A.** Late at night, after midnight each day
+- **B.** Between 2 a.m. and 4 a.m. each night
+- **C.** Morning and early evening, when people are home
+- **D.** During midday, when most people are at work
+
+**Answer: C. Morning and early evening, when people are home**
+
+Residential flow follows water use, which peaks in the morning and evening.
+
+### 184: Additional collection topics (easy)
+
+What is a benefit of a computerized maintenance management system?
+
+- **A.** It replaces the need for field crews
+- **B.** It schedules work and keeps asset history
+- **C.** It sets the slope of new sewer pipes
+- **D.** It removes grease from sewer lines
+
+**Answer: B. It schedules work and keeps asset history**
+
+CMMS tracks work orders and asset records.
+
+### 185: Additional collection topics (easy)
+
+Why should a lift station be visited on a set schedule?
+
+- **A.** To catch problems before they cause overflows
+- **B.** To raise the wet well level for storage
+- **C.** To change the pump speed for each season
+- **D.** To reset the alarms so they stay quiet
+
+**Answer: A. To catch problems before they cause overflows**
+
+Regular checks find faults early.
+
+### 186: Additional collection topics (medium)
+
+What is a sign that a gravity sewer may be partly blocked?
+
+- **A.** Clear water flowing in the channel at night
+- **B.** Fast flow passing a manhole during the day
+- **C.** Water standing higher than normal in a manhole
+- **D.** Dry pipe at the manhole outlet in the morning
+
+**Answer: C. Water standing higher than normal in a manhole**
+
+A surcharged manhole suggests a downstream blockage.
+
+### 187: Additional collection topics (medium)
+
+Why should overflow sites be inspected after the cleanup is finished?
+
+- **A.** To measure the slope of the street nearby
+- **B.** To count the number of trees in the area
+- **C.** To check the color of the nearby houses
+- **D.** To confirm the area is clean and the cause is fixed
+
+**Answer: D. To confirm the area is clean and the cause is fixed**
+
+Follow-up confirms corrective actions worked.
 
 ### 188: Slope and grade (easy)
 

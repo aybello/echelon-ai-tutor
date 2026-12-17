@@ -84,12 +84,12 @@ The current state exam stays in force until the transition date.
 
 ### 7: Missouri certification framework (easy)
 
-What are Missouri's drinking water treatment grades, from entry to highest?
+How does Missouri label its drinking water treatment grades?
 
 - **A.** D, C, B and A
-- **B.** I-C and II-C
+- **B.** 1, 2, 3 and 4
 - **C.** IL, I, II and III
-- **D.** 1, 2, 3 and 4
+- **D.** A, B, C and S
 
 **Answer: A. D, C, B and A**
 
@@ -2383,31 +2383,31 @@ Why is a sample for metals analysis usually preserved with acid?
 
 Acid keeps metals in solution so they do not stick to the bottle walls before the lab analyzes them.
 
-### 184: Additional operations topics (easy)
+### 184: Additional operations topics (medium)
 
-What is the main reason for a jar test?
+What does a SCADA system do at a water treatment plant?
 
-- **A.** To check the pH probe calibration against a buffer daily
-- **B.** To choose the best coagulant dose for current raw water
-- **C.** To measure the chlorine residual leaving the clearwell each hour
-- **D.** To test the filter backwash pumps for wear and noise
+- **A.** Replaces the need for a certified operator on site
+- **B.** Monitors and controls equipment from a central point
+- **C.** Disinfects the water as it leaves the clearwell
+- **D.** Measures each filter's media depth by hand
 
-**Answer: B. To choose the best coagulant dose for current raw water**
+**Answer: B. Monitors and controls equipment from a central point**
 
-Jar tests simulate coagulation to set the dose.
+SCADA collects plant data and lets operators control equipment remotely.
 
-### 185: Additional operations topics (medium)
+### 185: Additional operations topics (hard)
 
-Why is filter-to-waste used after a backwash?
+What does a streaming current monitor help an operator control?
 
-- **A.** To raise the water level in the backwash storage tank
-- **B.** To keep early, turbid filtrate out of the clearwell
-- **C.** To cool the filter underdrain after hot backwash water
-- **D.** To add chlorine to the filter media before restart
+- **A.** Filter backwash rate, by tracking the bed depth
+- **B.** Coagulant dose, by tracking particle charge
+- **C.** Chlorine dose, by tracking the water temperature
+- **D.** Fluoride dose, by tracking the water hardness
 
-**Answer: B. To keep early, turbid filtrate out of the clearwell**
+**Answer: B. Coagulant dose, by tracking particle charge**
 
-Initial filtrate after backwash can carry particles.
+Streaming current reflects the charge on particles after coagulant is added.
 
 ### 186: Additional operations topics (medium)
 
@@ -2424,42 +2424,42 @@ Alkalinity buffers pH and supports coagulant reactions.
 
 ### 187: Additional operations topics (hard)
 
-What is a common sign of short-circuiting in a sedimentation basin?
+What does rising transmembrane pressure on a membrane unit usually show?
 
-- **A.** Clear water at the weirs during every season
-- **B.** A thick sludge blanket that compacts on the floor
-- **C.** Floc carrying over to the filters despite low flow
-- **D.** Chlorine residual rising at the clearwell outlet
+- **A.** The feed water temperature has risen sharply today
+- **B.** The membranes are producing cleaner water than usual
+- **C.** The membranes are fouling and need cleaning
+- **D.** The chlorine residual in the permeate has dropped
 
-**Answer: C. Floc carrying over to the filters despite low flow**
+**Answer: C. The membranes are fouling and need cleaning**
 
-Short-circuiting reduces detention time and settling.
+At constant flux, transmembrane pressure rises as membranes foul.
 
 ### 188: Additional operations topics (medium)
 
-Why is turbidity tracked on each individual filter?
+Which treatment is commonly used to reduce earthy or musty taste and odor?
 
-- **A.** To set the coagulant feed rate for the rake drive
-- **B.** To measure the temperature of the raw water
-- **C.** To estimate the plant's monthly power use
-- **D.** To find a single filter that is failing early
+- **A.** Raising the free chlorine residual
+- **B.** Adding more fluoride to the clearwell
+- **C.** Lowering the filter backwash rate
+- **D.** Powdered activated carbon feed
 
-**Answer: D. To find a single filter that is failing early**
+**Answer: D. Powdered activated carbon feed**
 
-Individual filter monitoring catches problem filters.
+Activated carbon adsorbs geosmin and MIB, which cause earthy and musty odors.
 
 ### 189: Additional operations topics (medium)
 
-What is the purpose of a clearwell baffle?
+Why is spent filter backwash water usually settled or recovered before discharge?
 
-- **A.** To store backwash water for the next cycle
-- **B.** To lengthen the contact path and improve CT
-- **C.** To hold back sludge from reaching the pumps
-- **D.** To raise the pH before water leaves the plant
+- **A.** It raises the raw water temperature too much
+- **B.** It carries solids that must be handled under a permit
+- **C.** It contains too little chlorine to be reused anywhere
+- **D.** It is needed to cool the high-service pump motors
 
-**Answer: B. To lengthen the contact path and improve CT**
+**Answer: B. It carries solids that must be handled under a permit**
 
-Baffles reduce short-circuiting and raise effective contact time.
+Spent backwash carries the solids removed by the filters and is regulated.
 
 ### 190: Additional operations topics (hard)
 
@@ -2487,18 +2487,18 @@ Why do operators keep a daily operating log?
 
 Logs document plant conditions and decisions.
 
-### 192: Additional operations topics (medium)
+### 192: Additional operations topics (hard)
 
-What does a rising headloss across a filter usually show?
+Why is chlorine dioxide generated on site rather than shipped?
 
-- **A.** Solids are building up in the media bed
-- **B.** The clearwell level is too high for the pumps
-- **C.** The filter media has washed out of the filter box
-- **D.** The raw water turbidity has dropped to zero
+- **A.** It is unstable, so storing or shipping it is unsafe
+- **B.** It freezes solid during normal shipping
+- **C.** It is too expensive to buy from a supplier
+- **D.** It must be mixed with fluoride before shipping
 
-**Answer: A. Solids are building up in the media bed**
+**Answer: A. It is unstable, so storing or shipping it is unsafe**
 
-Headloss rises as the filter collects particles.
+Chlorine dioxide gas is unstable, so it is made on site from sodium chlorite.
 
 ### 193: Source water calculations (medium)
 
@@ -2996,7 +2996,7 @@ MGD = gpm x minutes / 1,000,000. Substitute the stated values: 600 × 18 × 60 �
 
 ### 231: Pumping and hydraulics calculations (medium)
 
-A 50 hp motor runs 20 hours a day. One hp equals 0.746 kW. How many kilowatt-hours does it use?
+A 50 hp motor runs at full load for 20 hours. One hp equals 0.746 kW. How many kilowatt-hours does it use in that time?
 
 - **A.** 37 kWh
 - **B.** 1,340 kWh
@@ -3025,9 +3025,9 @@ Gallons = 0.785 x D x D x drop x 7.48. Substitute the stated values: 0.785 × 40
 A pipeline is 2,500 ft long and 8 inches in diameter. How many gallons does it hold?
 
 - **A.** 6,524 gal
-- **B.** 9,792 gal
-- **C.** 1,308 gal
-- **D.** 6,527 gal
+- **B.** 1,308 gal
+- **C.** 26,096 gal
+- **D.** 9,792 gal
 
 **Answer: A. 6,524 gal**
 
@@ -3113,16 +3113,16 @@ Dose needed = target - natural level. Substitute the stated values: 0.7-0.2 = 0.
 
 ### 240: Chemical feed calculations (hard)
 
-Fluorosilicic acid supplies 0.79 lb of fluoride per gallon of product. A plant needs 12 lb of fluoride per day. How many gallons of product per day?
+A 23 percent fluorosilicic acid product supplies about 1.8 lb of fluoride per gallon. A plant needs 12 lb of fluoride per day. How many gallons of product per day?
 
-- **A.** 15.2 gal/day
-- **B.** 12.8 gal/day
-- **C.** 0.1 gal/day
-- **D.** 9.5 gal/day
+- **A.** 6.7 gal/day
+- **B.** 21.6 gal/day
+- **C.** 3.3 gal/day
+- **D.** 15.2 gal/day
 
-**Answer: A. 15.2 gal/day**
+**Answer: A. 6.7 gal/day**
 
-Gallons = lb fluoride / lb fluoride per gallon. Substitute the stated values: 12 ÷ 0.79 = 15.2 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = lb fluoride / lb fluoride per gallon. Substitute the stated values: 12 ÷ 1.8 = 6.7 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 241: Chemical feed calculations (medium)
 

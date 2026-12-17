@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 58,
-  "sha256": "55dcd1fe02a6bd797dd1e42f0f592d8b456f9e65c5dab890201d6178d7cfebfe",
+  "sha256": "45db9cd3f0eb9a0594da3408fef1f4fca4311352bba56030692be70b8ecd56a3",
   "modules": {
     "Missouri operator certification rules": 9,
     "Source water and water quality": 21,
@@ -30,9 +30,9 @@
     "Treatment plant operations": 9
   },
   "difficulty": {
-    "easy": 57,
-    "medium": 131,
-    "hard": 62
+    "easy": 56,
+    "medium": 130,
+    "hard": 64
   },
   "topics": {
     "Missouri certification framework": 9,
@@ -71,8 +71,8 @@
     ],
     "answerCues": {
       "conceptualCount": 192,
-      "longestRate": 0.22395833333333334,
-      "shortestRate": 0.07291666666666667,
+      "longestRate": 0.22916666666666666,
+      "shortestRate": 0.08333333333333333,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

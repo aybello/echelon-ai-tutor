@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 61,
-  "sha256": "c629225c23ae944319e213d35f4b496d47a8ead837dc38a9b92d9a3ce0afc663",
+  "sha256": "34fe9ef245882e80ebe630a8fd1b1d0a7b8219c9cf38df4a90a9ac3c574be761",
   "modules": {
     "Missouri operator certification rules": 9,
     "Wastewater characteristics": 29,
@@ -31,9 +31,9 @@
     "Plant operations": 9
   },
   "difficulty": {
-    "easy": 75,
+    "easy": 73,
     "medium": 130,
-    "hard": 45
+    "hard": 47
   },
   "topics": {
     "Missouri certification framework": 9,
@@ -73,7 +73,7 @@
     ],
     "answerCues": {
       "conceptualCount": 189,
-      "longestRate": 0.18518518518518517,
+      "longestRate": 0.19576719576719576,
       "shortestRate": 0.031746031746031744,
       "longTells": [],
       "shortTells": [],

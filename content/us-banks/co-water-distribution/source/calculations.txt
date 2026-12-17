@@ -1,6 +1,6 @@
 # Colorado Water Distribution Operator (Classes 1-4). Calculations; the builder recomputes each answer from its expression.
 @Distribution system components and storage|EPASDWA|Storage calculations
-A cylindrical tank is 50 ft in diameter and 30 ft high. How many gallons does it hold when full?|Gallons = 0.785 x D x D x H x 7.48|0.785*50*50*30*7.48|gal|0|58875,440355,1761|m
+A cylindrical tank is 50 ft in diameter and 30 ft high. How many gallons does it hold when full?|Gallons = 0.785 x D x D x H x 7.48|0.785*50*50*30*7.48|gal|0|1761540,1761,58875|m
 A tank is 60 ft in diameter. The level drops 4.5 ft overnight. How many gallons were used?|Gallons = 0.785 x D x D x drop x 7.48|0.785*60*60*4.5*7.48|gal|0|12717,9512,3532|m
 A rectangular reservoir is 100 ft by 80 ft and 15 ft deep. How many million gallons does it hold?|MG = L x W x D x 7.48 / 1,000,000|100*80*15*7.48/1000000|MG|2|0.12,8.98,120.00|m
 A 0.5 MG tank receives 200 gpm and supplies 550 gpm. How many hours until it drains from full?|Hours = gallons / (outflow - inflow) / 60|500000/(550-200)/60|hr|1|15.2,1428.6,10.6|h
@@ -38,7 +38,7 @@ A customer is 210 ft below a tank's water level. What is the static pressure?|ps
 @Cross-connection control|EPASDWA|Cross-connection calculations
 An air gap must be at least twice the supply pipe diameter. What is the minimum gap for a 0.75-inch supply?|Gap = 2 x diameter|2*0.75|in|2|0.38,0.75,2.75|e
 A utility has 1,250 backflow assemblies and 1,040 were tested this year. What percent were tested?|Percent = tested / total x 100|1040/1250*100|%|1|120.2,1.2,8.3|m
-An RP assembly relief valve should open before the differential falls below 2 psi. A test shows 1.4 psi below. How far below the 2 psi threshold is it?|Difference = 2 - reading|2-1.4|psi|1|3.4,1.4,1.0|h
+An RP assembly relief valve must open while the differential is still at least 2.0 psi. On test it opens at 1.4 psi. How far below the 2.0 psi minimum is it?|Difference = 2 - reading|2-1.4|psi|1|3.4,1.4,1.0|h
 @Water quality in the distribution system|EPASDWA|Water quality calculations
 A tank of 750,000 gallons is dosed to raise residual by 1.0 mg/L. How many pounds of chlorine are needed?|Pounds = MG x mg/L x 8.34|0.75*1.0*8.34|lb|2|0.75,8.34,62.55|m
 A 12-inch main must be flushed at 5 ft/s. How many gpm is needed? (gpm = ft/s x area x 448.8)|gpm = velocity x 0.785 x D x D x 448.8|5*0.785*1*1*448.8|gpm|0|881,4488,3925|h
@@ -58,7 +58,7 @@ A system has 3,400 meters and replaces 6% each year. How many meters are replace
 @Monitoring and regulations|EPASDWA|Monitoring calculations
 A system collected 40 routine coliform samples, and 3 were total coliform positive. What percent were positive?|Percent = positive / total x 100|3/40*100|%|1|13.3,0.1,30.0|m
 Quarterly HAA5 results at a site are 0.048, 0.066, 0.071 and 0.052 mg/L. What is the locational running annual average?|LRAA = sum / 4|(0.048+0.066+0.071+0.052)/4|mg/L|3|0.071,0.237,0.048|h
-Ten lead samples sorted from lowest to highest have 0.004, 0.006, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016 and 0.021 mg/L. The 90th percentile is the ninth value. What is it?|90th percentile = ninth highest of ten sorted values|0.016|mg/L|3|0.021,0.014,0.011|h
+Ten lead samples sorted from lowest to highest have 0.004, 0.006, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016 and 0.021 mg/L. What is the 90th percentile lead level?|90th percentile of ten samples = the ninth value counting up from the lowest|0.016|mg/L|3|0.021,0.014,0.011|h
 A system breaks 18 mains a year on 120 miles of main. What is the break rate per 100 miles?|Rate = breaks / miles x 100|18/120*100|breaks/100 mi|1|0.2,6.7,1.5|m
 @Safety|EPASDWA|Safety calculations
 A trench is 8 ft deep in Type C soil with a 1.5 to 1 slope. How far back must each wall be sloped?|Distance = depth x 1.5|8*1.5|ft|0|5,8,16|m
@@ -68,6 +68,6 @@ A 1-ton chlorine container holds 2,000 lb. At 45 lb per day, how many days will 
 @Valves and hydrants|EPASDWA|Hydrant and valve calculations
 Static pressure is 72 psi and residual pressure falls to 54 psi during a hydrant test. What percent drop is that?|Percent drop = (static - residual) / static x 100|(72-54)/72*100|%|1|33.3,75.0,18.0|m
 @Main installation, repair and disinfection|EPASDWA|Main disinfection and pipe calculations
-A repair isolates 450 ft of 16-inch main. How many gallons must be drained? |Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(16/12)*(16/12)*450*7.48|gal|0|2350,4700,627|m
+A repair isolates 450 ft of 16-inch main. How many gallons must be drained? |Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(16/12)*(16/12)*450*7.48|gal|0|627,2350,9395|m
 @Pumping, pressure and hydraulics|EPASDWA|Pumping and pressure calculations
 Two identical pumps in parallel each deliver 650 gpm at the system head. About how much flow do they deliver together at that head?|Total = pump 1 + pump 2|650+650|gpm|0|650,325,2600|m

@@ -34,14 +34,14 @@ MoDNR lists Wastewater A, B, C and D exam descriptions.
 
 Which Missouri wastewater grade is the entry level?
 
-- **A.** Distribution System 1
-- **B.** Wastewater A
+- **A.** Wastewater B
+- **B.** Wastewater C
 - **C.** Wastewater D
-- **D.** Drinking Water A
+- **D.** Wastewater A
 
 **Answer: C. Wastewater D**
 
-Wastewater D is the entry grade.
+MoDNR's January 2027 table pairs Wastewater D with Class 1, the lowest class.
 
 ### 4: Missouri certification framework (medium)
 
@@ -920,7 +920,7 @@ What should an operator check first when effluent turbidity rises?
 
 - **A.** The influent flow meter calibration date on file
 - **B.** Clarifier blanket level and sludge settling
-- **C.** The influent flow meter calibration date
+- **C.** The chlorine supplier delivery schedule
 - **D.** The color of the plant buildings
 
 **Answer: B. Clarifier blanket level and sludge settling**
@@ -1076,7 +1076,7 @@ What causes a lagoon pH above 9 on sunny afternoons?
 
 - **A.** Sludge turning septic
 - **B.** Industrial acid discharges in the sewers
-- **C.** Industrial acid discharges
+- **C.** Rainwater entering at night
 - **D.** Algae removing carbon dioxide
 
 **Answer: D. Algae removing carbon dioxide**
@@ -1174,18 +1174,18 @@ What does ammonia in effluent do to chlorine disinfection?
 
 Ammonia combines with chlorine to form chloramines.
 
-### 91: Disinfection (easy)
+### 91: Disinfection (medium)
 
-How is disinfection success commonly checked in effluent?
+Why is the chlorine residual checked at the end of the contact tank?
 
-- **A.** By measuring hardness
-- **B.** By counting algae cells
-- **C.** By measuring the effluent color and odor daily
-- **D.** By indicator bacteria tests such as E. coli
+- **A.** To check the pH of the raw sewage
+- **B.** To measure the BOD of the final effluent
+- **C.** To set the influent flow rate for the day
+- **D.** To confirm the dose held through the contact time
 
-**Answer: D. By indicator bacteria tests such as E. coli**
+**Answer: D. To confirm the dose held through the contact time**
 
-Indicator organism counts show whether disinfection worked.
+The residual at the outlet shows enough disinfectant remained for the full contact time.
 
 ### 92: Disinfection (medium)
 
@@ -1276,7 +1276,7 @@ What is a healthy volatile acid to alkalinity ratio for a digester?
 
 **Answer: D. Below about 0.25**
 
-Between 2 and 4 most days
+A volatile acid to alkalinity ratio below about 0.25 shows a stable digester; a rising ratio warns of souring.
 
 ### 99: Solids handling and digestion (hard)
 
@@ -2260,7 +2260,7 @@ What is the purpose of a digester cover's pressure and vacuum relief?
 - **A.** To add oxygen to the digester contents
 - **B.** To protect the cover from too much pressure or vacuum
 - **C.** To drain the supernatant layer on a timer each day
-- **D.** To add oxygen to the digester
+- **D.** To measure the sludge depth in the tank
 
 **Answer: B. To protect the cover from too much pressure or vacuum**
 
@@ -2344,18 +2344,18 @@ Why are lagoon cells often operated in series?
 
 Series cells give extra detention and better effluent quality.
 
-### 181: Additional treatment topics (medium)
+### 181: Additional treatment topics (hard)
 
-What does a rising sludge blanket in a secondary clarifier usually call for?
+What does a membrane bioreactor (MBR) use in place of a secondary clarifier?
 
-- **A.** Raising the chlorine dose at the contact tank
-- **B.** Turning off the grit chamber air supply
-- **C.** Lowering the influent screen bar spacing
-- **D.** Checking return and waste rates and settling
+- **A.** A deep lagoon that settles the biomass over several days
+- **B.** A chlorine contact tank that settles the floc
+- **C.** A sand filter that is backwashed with raw sewage
+- **D.** Membranes that separate the treated water from the biomass
 
-**Answer: D. Checking return and waste rates and settling**
+**Answer: D. Membranes that separate the treated water from the biomass**
 
-Blanket depth is managed with RAS, WAS and settling checks.
+MBRs filter mixed liquor through membranes instead of settling it.
 
 ### 182: Additional treatment topics (easy)
 
@@ -2370,18 +2370,18 @@ Why is dissolved oxygen measured in the aeration basin?
 
 DO control supports treatment and saves energy.
 
-### 183: Additional treatment topics (easy)
+### 183: Additional treatment topics (medium)
 
-What is the main purpose of a grit chamber?
+How does a biofilter control odors at a treatment plant?
 
-- **A.** To remove heavy inorganic particles that wear equipment
-- **B.** To settle fine organic solids for the digesters
-- **C.** To add oxygen to the flow ahead of the clarifier
-- **D.** To mix chemicals into the flow for phosphorus
+- **A.** Microbes on moist media break down odorous gases
+- **B.** Chlorine is sprayed into the air above the tanks
+- **C.** Fans push the odors high into the atmosphere
+- **D.** Sand traps odorous gases and stores them for disposal
 
-**Answer: A. To remove heavy inorganic particles that wear equipment**
+**Answer: A. Microbes on moist media break down odorous gases**
 
-Grit removal protects pumps and tanks.
+Odorous air passes through moist media where microbes oxidize compounds such as H2S.
 
 ### 184: Additional treatment topics (medium)
 
@@ -2435,18 +2435,18 @@ Why is scum removed from clarifier surfaces?
 
 Scum removal prevents floatables from leaving.
 
-### 188: Additional treatment topics (medium)
+### 188: Additional treatment topics (hard)
 
-What does an increase in effluent ammonia during cold months often reflect?
+What is struvite, and where does it often cause problems?
 
-- **A.** Less flow entering the treatment plant
-- **B.** Faster nitrification at lower temperatures
-- **C.** Slower nitrification at lower temperatures
-- **D.** More dissolved oxygen in the basin
+- **A.** A type of grit that settles in the headworks channel
+- **B.** A filament that causes bulking in aeration basins
+- **C.** A hard mineral scale that builds up in digested sludge piping
+- **D.** A gas that forms in the primary clarifier at night
 
-**Answer: C. Slower nitrification at lower temperatures**
+**Answer: C. A hard mineral scale that builds up in digested sludge piping**
 
-Nitrifiers slow in cold water.
+Struvite (magnesium ammonium phosphate) scales pipes and pumps in digester and dewatering systems.
 
 ### 189: Additional treatment topics (medium)
 
@@ -3061,16 +3061,16 @@ Factor = final percent / starting percent. Substitute the stated values: 4.0 ÷ 
 
 ### 236: Solids calculations (hard)
 
-A digester produces 9,000 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?
+A digester produces 22,500 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?
 
-- **A.** 1 cu ft/lb
-- **B.** 12 cu ft/lb
-- **C.** 3 cu ft/lb
-- **D.** 6 cu ft/lb
+- **A.** 30 cu ft/lb
+- **B.** 8 cu ft/lb
+- **C.** 2 cu ft/lb
+- **D.** 15 cu ft/lb
 
-**Answer: D. 6 cu ft/lb**
+**Answer: D. 15 cu ft/lb**
 
-cu ft per lb = gas / lb destroyed. Substitute the stated values: 9000 ÷ 1500 = 6 cu ft/lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+cu ft per lb = gas / lb destroyed. Substitute the stated values: 22500 ÷ 1500 = 15 cu ft/lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 237: Pump calculations (medium)
 
@@ -3178,7 +3178,7 @@ mL = (flow / 0.1) x 120. Substitute the stated values: 2.4 ÷ 0.1 × 120 = 2,880
 
 ### 245: Laboratory calculations (hard)
 
-A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L depletion with 10 mL in 300 mL. What is the BOD after the blank correction?
+A sample bottle shows 4.8 mg/L DO depletion with 10 mL of sample in a 300 mL bottle. The seed correction is 0.3 mg/L. What is the BOD?
 
 - **A.** 270 mg/L
 - **B.** 1,350 mg/L
@@ -3187,7 +3187,7 @@ A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L d
 
 **Answer: D. 135 mg/L**
 
-BOD = (depletion - blank) x 300 / mL. Substitute the stated values: (4.8-0.3) × 300 ÷ 10 = 135 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+BOD = (depletion - seed correction) x 300 / mL. Substitute the stated values: (4.8-0.3) × 300 ÷ 10 = 135 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 246: Permit calculations (medium)
 

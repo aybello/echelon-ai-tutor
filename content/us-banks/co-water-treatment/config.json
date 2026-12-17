@@ -8,7 +8,7 @@
   "label": "Colorado Water Treatment Operator (Classes D-A)",
   "purpose": "Practice questions for Colorado water treatment operator certification (Classes D, C, B and A), organized by the Colorado certification framework plus general operator practice. Not an official exam or answer key.",
   "scope": "Practice bank for Colorado water treatment operators. Colorado states that ordinary certificate classes use WPI standardized sequential exams, with custom Class S and Class T exams. Colorado does not publish a class-by-class crosswalk to WPI levels, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by the WWFOCB, CCWP or CDPHE.",
-  "reviewIntro": "250 original practice questions (192 conceptual, 58 calculations) for Colorado water treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04); operations items come from general drinking water practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "reviewIntro": "250 original practice questions (192 conceptual, 58 calculations) for Colorado water treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general drinking water treatment practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
   "sources": {
     "CO100": [
       "CDPHE / CCWP operator certification pages (which certificate, need-to-know criteria, general requirements, WWFOCB), as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
@@ -22,5 +22,5 @@
   "startNumber": 1,
   "count": 250,
   "calcCount": 58,
-  "blueprintBasis": "Colorado certification framework (CDPHE/CCWP pages) + general drinking water treatment practice + federal SDWA; no published per-topic weights."
+  "blueprintBasis": "Colorado certification framework (CDPHE/CCWP pages) + general drinking water treatment practice and the federal Safe Drinking Water Act; no published per-topic weights."
 }

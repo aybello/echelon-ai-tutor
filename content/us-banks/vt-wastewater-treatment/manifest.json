@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 61,
-  "sha256": "6c06dc651faeb4ac1a712ba014bd658bc12b07f2afdbbffd671a1f1fee37a694",
+  "sha256": "084d33b78858f9d56e5c21d68d262353e59062608659127fc8d5e1e30fba6d71",
   "modules": {
     "Vermont operator licensing rules": 11,
     "Wastewater characteristics": 29,
@@ -31,9 +31,9 @@
     "Plant operations": 9
   },
   "difficulty": {
-    "easy": 73,
+    "easy": 71,
     "medium": 131,
-    "hard": 46
+    "hard": 48
   },
   "topics": {
     "Vermont licensing framework": 11,
@@ -73,8 +73,8 @@
     ],
     "answerCues": {
       "conceptualCount": 189,
-      "longestRate": 0.20634920634920634,
-      "shortestRate": 0.037037037037037035,
+      "longestRate": 0.21164021164021163,
+      "shortestRate": 0.042328042328042326,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

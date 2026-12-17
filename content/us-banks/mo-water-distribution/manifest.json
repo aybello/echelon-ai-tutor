@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 60,
-  "sha256": "985ce450096299c7e43162eff5b366f5b1fc52e1114385670db33c384319dd12",
+  "sha256": "6aa451ccff12d4a58288b38a2e1863f926a343d269883fd06a3f9c8f63fc6911",
   "modules": {
     "Missouri operator certification rules": 9,
     "Distribution system components and storage": 29,
@@ -29,9 +29,9 @@
     "Distribution operations": 10
   },
   "difficulty": {
-    "easy": 67,
-    "medium": 131,
-    "hard": 52
+    "easy": 63,
+    "medium": 132,
+    "hard": 55
   },
   "topics": {
     "Missouri certification framework": 9,
@@ -68,8 +68,8 @@
     ],
     "answerCues": {
       "conceptualCount": 190,
-      "longestRate": 0.3,
-      "shortestRate": 0.031578947368421054,
+      "longestRate": 0.3263157894736842,
+      "shortestRate": 0.02631578947368421,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

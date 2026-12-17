@@ -113,11 +113,11 @@ DNR links WPI and ABC preparation resources.
 Why is this Iowa distribution bank labelled independent practice?
 
 - **A.** Iowa writes a new exam for each applicant
-- **B.** No official source matches Iowa grades to a WPI class
+- **B.** No reviewed source pairs Iowa grades with WPI
 - **C.** Iowa does not certify distribution operators
 - **D.** Iowa uses oral interviews for every grade
 
-**Answer: B. No official source matches Iowa grades to a WPI class**
+**Answer: B. No reviewed source pairs Iowa grades with WPI**
 
 Iowa links WPI and ABC material but does not confirm a WPI class match.
 
@@ -1538,18 +1538,18 @@ What is the typical cause of a black water complaint in a system?
 
 Oxidized manganese forms dark deposits that flow changes can loosen.
 
-### 119: Water quality in the distribution system (medium)
+### 119: Water quality in the distribution system (hard)
 
-Why should flushing water be dechlorinated when it reaches a stream?
+What is pipe bursting?
 
-- **A.** Chlorine harms aquatic life
-- **B.** Chlorine raises the stream's hardness
-- **C.** Chlorine raises the stream temperature
-- **D.** Chlorine makes the stream cloudy
+- **A.** Breaking an old main while pulling a new pipe into its place
+- **B.** Pressure testing a new main until the pipe wall fails
+- **C.** Cutting a main open to add a new valve
+- **D.** Flushing a main hard enough to remove scale
 
-**Answer: A. Chlorine harms aquatic life**
+**Answer: A. Breaking an old main while pulling a new pipe into its place**
 
-Discharges to waterways need dechlorination to protect fish.
+Pipe bursting replaces a main with little digging.
 
 ### 120: Water quality in the distribution system (hard)
 
@@ -1579,16 +1579,16 @@ Metal coupons placed in the water show how fast pipe material corrodes.
 
 ### 122: Water quality in the distribution system (hard)
 
-Why might customers notice a stronger chlorine taste after a conversion to free chlorine burn?
+A chloraminated system's customers notice a stronger chlorine taste for a few weeks each spring. What is the most likely reason?
 
-- **A.** The utility briefly switched to free chlorine
-- **B.** The pipes were replaced
-- **C.** The water became harder after the change
-- **D.** The meters were changed
+- **A.** The utility temporarily switched to free chlorine to control nitrification
+- **B.** The meters were replaced and now read water use more accurately
+- **C.** The water became harder after the treatment plant changed its source
+- **D.** New pipe was installed and released extra minerals into the water
 
-**Answer: A. The utility briefly switched to free chlorine**
+**Answer: A. The utility temporarily switched to free chlorine to control nitrification**
 
-Periodic free chlorine burns in chloraminated systems control nitrification and can change taste.
+Many chloraminated systems switch to free chlorine for a short period to control nitrification.
 
 ### 123: Water quality in the distribution system (easy)
 
@@ -1738,7 +1738,7 @@ Federal rules require service line inventories to identify lead.
 What does an AMI system do?
 
 - **A.** Reads meters remotely and gives frequent usage data
-- **B.** Shuts off water for nonpayment without a crew visit
+- **B.** Recalibrates every meter in the field each month
 - **C.** Tests backflow assemblies
 - **D.** Measures chlorine in each home
 
@@ -2071,18 +2071,18 @@ What does a cross-connection control program include?
 
 A program identifies hazards and makes sure protection is in place and tested.
 
-### 160: Safety (easy)
+### 160: Safety (medium)
 
-What should be done before digging near a water main?
+In utility locating, what is the tolerance zone?
 
-- **A.** Start digging by hand at once
-- **B.** Pump out the groundwater
-- **C.** Shut off all nearby power
-- **D.** Call for utility locates
+- **A.** The depth at which a new water main must be buried
+- **B.** The area a hydrant can serve with fire flow
+- **C.** The distance a crew truck must park from the open trench
+- **D.** The strip beside a marked line where careful digging is needed
 
-**Answer: D. Call for utility locates**
+**Answer: D. The strip beside a marked line where careful digging is needed**
 
-Locates help prevent hitting gas, electric and communication lines.
+Within the tolerance zone, crews hand dig or use careful methods to expose the facility.
 
 ### 161: Safety (medium)
 
@@ -2177,16 +2177,16 @@ Isolating energy prevents injury while working on equipment.
 
 ### 168: Safety (medium)
 
-What PPE is needed when cutting ductile iron or asbestos cement pipe?
+What is required when cutting asbestos cement pipe?
 
 - **A.** A life jacket and a throw rope
-- **B.** Eye protection, gloves and dust control as required
-- **C.** A rain coat, rubber boots and a hard hat for the trench
-- **D.** Hearing protection and a reflective vest
+- **B.** Wet cutting methods and respiratory protection as required
+- **C.** A rain coat and rubber boots for the wet trench
+- **D.** A welding hood and a leather apron
 
-**Answer: B. Eye protection, gloves and dust control as required**
+**Answer: B. Wet cutting methods and respiratory protection as required**
 
-Cutting creates flying particles and, for AC pipe, regulated dust.
+Cutting can release harmful dust, so eye, hand and respiratory or dust controls are needed as required.
 
 ### 169: Safety (medium)
 
@@ -2344,44 +2344,44 @@ What should crews do before leaving an open excavation overnight?
 
 An unguarded hole is a serious hazard to pedestrians and vehicles.
 
-### 181: Additional distribution topics (medium)
+### 181: Additional distribution topics (hard)
 
-Why is water age a concern in storage tanks?
+What is foam pigging used for in a water main?
 
-- **A.** Older water can lose residual and form byproducts
-- **B.** Older water improves the taste for customers
-- **C.** Older water lowers the tank's overflow elevation
-- **D.** Older water raises system pressure at high points
+- **A.** Scraping sediment and buildup from the inside of the pipe
+- **B.** Locating buried valves along the length of the main
+- **C.** Adding chlorine to a new service line before use
+- **D.** Measuring the pressure at each hydrant on the street
 
-**Answer: A. Older water can lose residual and form byproducts**
+**Answer: A. Scraping sediment and buildup from the inside of the pipe**
 
-Long detention reduces disinfectant residual and quality.
+A foam pig is pushed through the main by water pressure to clean the pipe wall.
 
 ### 182: Additional distribution topics (medium)
 
-What does unidirectional flushing aim to do?
+What does a hydropneumatic tank use to hold system pressure?
 
-- **A.** Fill storage tanks faster during peak demand hours
-- **B.** Lower the system pressure for meter changes
-- **C.** Test each hydrant's paint and cap condition
-- **D.** Move water in one direction at high velocity to scour mains
+- **A.** A float that opens the pump discharge valve
+- **B.** A chemical that makes the water heavier
+- **C.** An elevated water level high above the town
+- **D.** A cushion of compressed air above the water
 
-**Answer: D. Move water in one direction at high velocity to scour mains**
+**Answer: D. A cushion of compressed air above the water**
 
-UDF uses valve closures to get scouring velocity.
+Compressed air in the tank keeps pressure up between pump starts.
 
-### 183: Additional distribution topics (easy)
+### 183: Additional distribution topics (medium)
 
-Why should valves be exercised regularly?
+How do acoustic leak detection devices find leaks?
 
-- **A.** So hydrants can be painted without shutting water
-- **B.** So they work when needed and their location is confirmed
-- **C.** So the system pressure rises in the morning hours
-- **D.** So the chlorine residual stays high in dead ends
+- **A.** They count the turns on nearby main valves
+- **B.** They listen for the sound of water escaping the pipe
+- **C.** They measure chlorine loss along the main
+- **D.** They detect heat from water leaving the pipe
 
-**Answer: B. So they work when needed and their location is confirmed**
+**Answer: B. They listen for the sound of water escaping the pipe**
 
-Exercising finds broken or buried valves before emergencies.
+Escaping water makes noise that travels along the pipe and through the soil.
 
 ### 184: Additional distribution topics (easy)
 
@@ -2409,79 +2409,79 @@ Why is pressure kept at or above a minimum during main breaks and repairs?
 
 Low pressure can let contaminants enter the system.
 
-### 186: Additional distribution topics (medium)
+### 186: Additional distribution topics (hard)
 
-What does a pressure logger on a hydrant help find?
+What is cathodic protection used for on metallic mains?
 
-- **A.** The depth of the main below the street
-- **B.** The color of the water at the outlet
-- **C.** Pressure drops and surges over time
-- **D.** The age of the hydrant and its parts
+- **A.** Measuring the flow rate through the main
+- **B.** Raising the chlorine residual in the main
+- **C.** Slowing external corrosion of the pipe
+- **D.** Lowering the water pressure in the zone
 
-**Answer: C. Pressure drops and surges over time**
+**Answer: C. Slowing external corrosion of the pipe**
 
-Loggers record transient and long-term pressure data.
+Sacrificial anodes or impressed current reduce external corrosion.
 
 ### 187: Additional distribution topics (hard)
 
-What is the purpose of a corrosion coupon or pipe loop study?
+Why is a dielectric union used where copper meets galvanized steel?
 
-- **A.** To set the size of new services for homes
-- **B.** To check how deep frost goes in the winter
-- **C.** To measure the flow rate at each customer meter
-- **D.** To see how water quality affects pipe materials over time
+- **A.** To filter sediment out of the service line
+- **B.** To stop backflow from the home into the main
+- **C.** To raise the water pressure inside the home
+- **D.** To prevent galvanic corrosion between the two metals
 
-**Answer: D. To see how water quality affects pipe materials over time**
+**Answer: D. To prevent galvanic corrosion between the two metals**
 
-Coupons and loops show corrosion behavior.
+Insulating dissimilar metals from each other stops galvanic corrosion.
 
-### 188: Additional distribution topics (easy)
+### 188: Additional distribution topics (medium)
 
-Why should a new main be pressure tested before service?
+What is a blow-off on a dead-end main used for?
 
-- **A.** To measure the chlorine demand of the old main
-- **B.** To confirm the joints and fittings do not leak
-- **C.** To flush sediment from the storage tank
-- **D.** To raise the system pressure in nearby zones
+- **A.** Adding fluoride at the end of the main
+- **B.** Flushing water out of the end of the main
+- **C.** Lowering pressure for a lower zone
+- **D.** Releasing air at the top of a hill
 
-**Answer: B. To confirm the joints and fittings do not leak**
+**Answer: B. Flushing water out of the end of the main**
 
-Pressure and leakage tests confirm the installation.
+A blow-off lets crews flush a dead end that has no hydrant.
 
 ### 189: Additional distribution topics (medium)
 
-What is the main purpose of a service line inventory?
+What is a tapping saddle used for?
 
-- **A.** To list each customer's monthly water use
-- **B.** To record the paint color of each hydrant
-- **C.** To track the hours that crews work on calls
-- **D.** To identify materials such as lead in each service
+- **A.** Joining two pipe ends of different sizes
+- **B.** Holding a hydrant upright in soft ground
+- **C.** Closing off a main at a dead end
+- **D.** Supporting a service or branch tap on a main
 
-**Answer: D. To identify materials such as lead in each service**
+**Answer: D. Supporting a service or branch tap on a main**
 
-Inventories identify lead and unknown service lines.
+The saddle clamps around the main and supports the tapped outlet.
 
-### 190: Additional distribution topics (easy)
+### 190: Additional distribution topics (medium)
 
-Why are dead-end mains a water quality concern?
+How are HDPE water mains usually joined?
 
-- **A.** Water moves too fast and erodes the pipe
-- **B.** Water pressure rises above the safe limit
-- **C.** Water stagnates and residual can drop
-- **D.** Water temperature falls below freezing
+- **A.** By push-on joints with rubber gaskets only
+- **B.** By threaded couplings and pipe dope
+- **C.** By heat fusion of the pipe ends
+- **D.** By lead and oakum packed into a bell
 
-**Answer: C. Water stagnates and residual can drop**
+**Answer: C. By heat fusion of the pipe ends**
 
-Dead ends have low flow and need flushing.
+HDPE pipe is commonly butt-fused or electrofused into a continuous main.
 
 ### 191: Storage calculations (medium)
 
 A cylindrical tank is 50 ft in diameter and 30 ft high. How many gallons does it hold when full?
 
 - **A.** 440,385 gal
-- **B.** 440,355 gal
-- **C.** 1,761 gal
-- **D.** 58,875 gal
+- **B.** 1,761 gal
+- **C.** 58,875 gal
+- **D.** 1,761,540 gal
 
 **Answer: A. 440,385 gal**
 
@@ -2918,7 +2918,7 @@ Percent = tested / total x 100. Substitute the stated values: 1040 ÷ 1250 × 10
 
 ### 225: Cross-connection calculations (hard)
 
-An RP assembly relief valve should open before the differential falls below 2 psi. A test shows 1.4 psi below. How far below the 2 psi threshold is it?
+An RP assembly relief valve must open while the differential is still at least 2.0 psi. On test it opens at 1.4 psi. How far below the 2.0 psi minimum is it?
 
 - **A.** 0.6 psi
 - **B.** 1.4 psi
@@ -3139,7 +3139,7 @@ LRAA = sum / 4. Substitute the stated values: (0.048+0.066+0.071+0.052) ÷ 4 = 0
 
 ### 242: Monitoring calculations (hard)
 
-Ten lead samples sorted from lowest to highest have 0.004, 0.006, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016 and 0.021 mg/L. The 90th percentile is the ninth value. What is it?
+Ten lead samples sorted from lowest to highest have 0.004, 0.006, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016 and 0.021 mg/L. What is the 90th percentile lead level?
 
 - **A.** 0.016 mg/L
 - **B.** 0.021 mg/L
@@ -3148,7 +3148,7 @@ Ten lead samples sorted from lowest to highest have 0.004, 0.006, 0.006, 0.008, 
 
 **Answer: A. 0.016 mg/L**
 
-90th percentile = ninth highest of ten sorted values. Substitute the stated values: 0.016 = 0.016 mg/L. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+90th percentile of ten samples = the ninth value counting up from the lowest. Substitute the stated values: 0.016 = 0.016 mg/L. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 243: Monitoring calculations (medium)
 
@@ -3232,10 +3232,10 @@ Percent drop = (static - residual) / static x 100. Substitute the stated values:
 
 A repair isolates 450 ft of 16-inch main. How many gallons must be drained?
 
-- **A.** 4,700 gal
+- **A.** 2,350 gal
 - **B.** 4,697 gal
-- **C.** 627 gal
-- **D.** 2,350 gal
+- **C.** 9,395 gal
+- **D.** 627 gal
 
 **Answer: B. 4,697 gal**
 

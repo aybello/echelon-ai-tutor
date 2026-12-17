@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 60,
-  "sha256": "95c6bd2bab33007648d7eb112daa01403c52f33e8ea7d45dfcecf8d05d96838f",
+  "sha256": "43d0624143a77a8674799c621174b0a5290e21528fd6b6de2e89f91a70d1a25f",
   "modules": {
     "Iowa operator certification rules": 10,
     "Distribution system components and storage": 29,
@@ -29,9 +29,9 @@
     "Distribution operations": 10
   },
   "difficulty": {
-    "easy": 67,
-    "medium": 136,
-    "hard": 47
+    "easy": 63,
+    "medium": 137,
+    "hard": 50
   },
   "topics": {
     "Iowa certification framework": 10,
@@ -68,8 +68,8 @@
     ],
     "answerCues": {
       "conceptualCount": 190,
-      "longestRate": 0.3157894736842105,
-      "shortestRate": 0.03684210526315789,
+      "longestRate": 0.34210526315789475,
+      "shortestRate": 0.031578947368421054,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

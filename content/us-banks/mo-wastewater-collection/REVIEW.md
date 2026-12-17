@@ -1038,7 +1038,7 @@ Why might a utility disconnect roof downspouts from the sanitary sewer?
 - **A.** To lower the groundwater table under homes
 - **B.** To increase the flow to the treatment plant for dilution
 - **C.** To remove a direct source of stormwater inflow
-- **D.** To increase the flow to the treatment plant
+- **D.** To raise the sewer velocity during dry nights
 
 **Answer: C. To remove a direct source of stormwater inflow**
 
@@ -1285,7 +1285,7 @@ Which is a common chemical used to control sewer odors?
 - **A.** Ferric chloride or hydrogen peroxide
 - **B.** Fresh water or ice cubes
 - **C.** Sodium chloride or table sugar solution
-- **D.** Sodium chloride or table sugar
+- **D.** Baking soda or white vinegar
 
 **Answer: A. Ferric chloride or hydrogen peroxide**
 
@@ -1800,16 +1800,16 @@ Access is needed for maintenance and emergencies.
 
 ### 139: Roots and easements (medium)
 
-What is a manhole that is buried or paved over called?
+Why are buried or paved-over manholes a problem for a collection system?
 
-- **A.** A drop manhole structure
-- **B.** A cleanout
-- **C.** A lost or buried manhole
-- **D.** An inverted sewer siphon
+- **A.** They add inflow during dry weather
+- **B.** They lower hydrogen sulfide in the sewer
+- **C.** They delay cleaning and emergency response
+- **D.** They raise the flow in the sewer at night
 
-**Answer: C. A lost or buried manhole**
+**Answer: C. They delay cleaning and emergency response**
 
-Buried manholes delay maintenance and emergency response.
+Crews cannot reach the sewer quickly when a manhole cannot be found.
 
 ### 140: Customer service and emergencies (medium)
 
@@ -1909,9 +1909,9 @@ What does an increase in motor amps with lower flow often show?
 - **A.** The force main has no flow at all
 - **B.** The wet well level is in the normal range
 - **C.** The pump is running at its best point
-- **D.** The pump may be partly blocked or binding
+- **D.** The pump may be binding or mechanically damaged
 
-**Answer: D. The pump may be partly blocked or binding**
+**Answer: D. The pump may be binding or mechanically damaged**
 
 Rising amps can signal mechanical problems or obstructions.
 
@@ -2372,16 +2372,16 @@ Removed material must be handled and disposed of properly.
 
 ### 183: Additional collection topics (medium)
 
-Why is sewer flow often higher on weekend mornings?
+When does flow in a residential sewer usually peak on weekdays?
 
-- **A.** Lift stations run at higher speed
-- **B.** Water use peaks when people are home
-- **C.** Industrial users discharge more
-- **D.** Groundwater rises on weekends
+- **A.** During midday, when most people are at work
+- **B.** Morning and early evening, when people are home
+- **C.** Late at night, after midnight each day
+- **D.** Between 2 a.m. and 4 a.m. each night
 
-**Answer: B. Water use peaks when people are home**
+**Answer: B. Morning and early evening, when people are home**
 
-Residential use patterns shift on weekends.
+Residential flow follows water use, which peaks in the morning and evening.
 
 ### 184: Additional collection topics (easy)
 

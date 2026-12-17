@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 58,
-  "sha256": "6bea62d05e54b89f0e6bbb100afc5e1dfc59d4652f9cf75c9d3c33e8566e39d0",
+  "sha256": "b0dc992604fcd02d03acba6f850b64a29b072c1b43ec6753ab3d48e77355cab7",
   "modules": {
     "Vermont operator certification rules": 10,
     "Source water and water quality": 21,
@@ -30,9 +30,9 @@
     "Treatment plant operations": 9
   },
   "difficulty": {
-    "easy": 54,
-    "medium": 133,
-    "hard": 63
+    "easy": 53,
+    "medium": 132,
+    "hard": 65
   },
   "topics": {
     "Vermont certification framework": 10,
@@ -72,7 +72,7 @@
     "answerCues": {
       "conceptualCount": 192,
       "longestRate": 0.22916666666666666,
-      "shortestRate": 0.0625,
+      "shortestRate": 0.078125,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

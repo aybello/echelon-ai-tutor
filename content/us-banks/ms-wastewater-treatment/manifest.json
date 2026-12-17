@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 61,
-  "sha256": "11b54ff5a3a72890cc2c14196da274b2ec7fb1bd93a537df0e91130f24d4804a",
+  "sha256": "7750bea1de663471a2e4487ca0955722628ab59973f1d19e6c5343182b56466f",
   "modules": {
     "Mississippi operator certification rules": 10,
     "Wastewater characteristics": 29,
@@ -31,9 +31,9 @@
     "Plant operations": 9
   },
   "difficulty": {
-    "easy": 73,
+    "easy": 71,
     "medium": 133,
-    "hard": 44
+    "hard": 46
   },
   "topics": {
     "Mississippi certification framework": 10,
@@ -73,8 +73,8 @@
     ],
     "answerCues": {
       "conceptualCount": 189,
-      "longestRate": 0.19576719576719576,
-      "shortestRate": 0.037037037037037035,
+      "longestRate": 0.20105820105820105,
+      "shortestRate": 0.042328042328042326,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

@@ -14,7 +14,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 58,
-  "sha256": "f52b9e66c90161901af45d7b3bd33c0cc952dabf3ef5b3a4df858100fcadf62b",
+  "sha256": "32e1282836a5f138c98e8fbd980ebe2177ad4a91f5ff5793fce73cd71c65d91d",
   "modules": {
     "Iowa operator certification rules": 12,
     "Source water and water quality": 21,
@@ -30,9 +30,9 @@
     "Treatment plant operations": 9
   },
   "difficulty": {
-    "easy": 56,
-    "medium": 131,
-    "hard": 63
+    "easy": 55,
+    "medium": 130,
+    "hard": 65
   },
   "topics": {
     "Iowa certification framework": 12,
@@ -72,7 +72,7 @@
     "answerCues": {
       "conceptualCount": 192,
       "longestRate": 0.22916666666666666,
-      "shortestRate": 0.07291666666666667,
+      "shortestRate": 0.08333333333333333,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

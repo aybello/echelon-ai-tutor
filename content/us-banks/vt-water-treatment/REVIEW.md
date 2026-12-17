@@ -58,7 +58,7 @@ Vermont's structure separates groundwater Class 2 from advanced Class 3.
 
 ### 5: Vermont certification framework (medium)
 
-Which Vermont class covers groundwater systems with advanced treatment?
+Which Vermont class is the advanced-treatment class, as distinct from groundwater Class 2?
 
 - **A.** Class 3
 - **B.** Class 1A
@@ -67,7 +67,7 @@ Which Vermont class covers groundwater systems with advanced treatment?
 
 **Answer: A. Class 3**
 
-Class 3 is the advanced-treatment groundwater class.
+The research distinguishes groundwater Class 2 from advanced-treatment Class 3.
 
 ### 6: Vermont certification framework (medium)
 
@@ -113,11 +113,11 @@ Registration-only classes have no examination.
 Why is this Vermont treatment bank labelled independent practice?
 
 - **A.** Vermont lets each town write its own exam
-- **B.** No source pairs Classes 2 to 4 with a WPI class
+- **B.** Reviewed sources pair no class with WPI
 - **C.** Vermont uses oral interviews for every class
 - **D.** Vermont does not certify treatment operators
 
-**Answer: B. No source pairs Classes 2 to 4 with a WPI class**
+**Answer: B. Reviewed sources pair no class with WPI**
 
 Vermont's class exams are not matched to a WPI class in the reviewed sources.
 
@@ -2383,31 +2383,31 @@ Why is a sample for metals analysis usually preserved with acid?
 
 Acid keeps metals in solution so they do not stick to the bottle walls before the lab analyzes them.
 
-### 184: Additional operations topics (easy)
+### 184: Additional operations topics (medium)
 
-What is the main reason for a jar test?
+What does a SCADA system do at a water treatment plant?
 
-- **A.** To check the pH probe calibration against a buffer daily
-- **B.** To measure the chlorine residual leaving the clearwell each hour
-- **C.** To test the filter backwash pumps for wear and noise
-- **D.** To choose the best coagulant dose for current raw water
+- **A.** Replaces the need for a certified operator on site
+- **B.** Disinfects the water as it leaves the clearwell
+- **C.** Measures each filter's media depth by hand
+- **D.** Monitors and controls equipment from a central point
 
-**Answer: D. To choose the best coagulant dose for current raw water**
+**Answer: D. Monitors and controls equipment from a central point**
 
-Jar tests simulate coagulation to set the dose.
+SCADA collects plant data and lets operators control equipment remotely.
 
-### 185: Additional operations topics (medium)
+### 185: Additional operations topics (hard)
 
-Why is filter-to-waste used after a backwash?
+What does a streaming current monitor help an operator control?
 
-- **A.** To raise the water level in the backwash storage tank
-- **B.** To cool the filter underdrain after hot backwash water
-- **C.** To add chlorine to the filter media before restart
-- **D.** To keep early, turbid filtrate out of the clearwell
+- **A.** Filter backwash rate, by tracking the bed depth
+- **B.** Chlorine dose, by tracking the water temperature
+- **C.** Fluoride dose, by tracking the water hardness
+- **D.** Coagulant dose, by tracking particle charge
 
-**Answer: D. To keep early, turbid filtrate out of the clearwell**
+**Answer: D. Coagulant dose, by tracking particle charge**
 
-Initial filtrate after backwash can carry particles.
+Streaming current reflects the charge on particles after coagulant is added.
 
 ### 186: Additional operations topics (medium)
 
@@ -2424,42 +2424,42 @@ Alkalinity buffers pH and supports coagulant reactions.
 
 ### 187: Additional operations topics (hard)
 
-What is a common sign of short-circuiting in a sedimentation basin?
+What does rising transmembrane pressure on a membrane unit usually show?
 
-- **A.** Chlorine residual rising at the clearwell outlet
-- **B.** Floc carrying over to the filters despite low flow
-- **C.** Clear water at the weirs during every season
-- **D.** A thick sludge blanket that compacts on the floor
+- **A.** The chlorine residual in the permeate has dropped
+- **B.** The membranes are fouling and need cleaning
+- **C.** The feed water temperature has risen sharply today
+- **D.** The membranes are producing cleaner water than usual
 
-**Answer: B. Floc carrying over to the filters despite low flow**
+**Answer: B. The membranes are fouling and need cleaning**
 
-Short-circuiting reduces detention time and settling.
+At constant flux, transmembrane pressure rises as membranes foul.
 
 ### 188: Additional operations topics (medium)
 
-Why is turbidity tracked on each individual filter?
+Which treatment is commonly used to reduce earthy or musty taste and odor?
 
-- **A.** To estimate the plant's monthly power use
-- **B.** To measure the temperature of the raw water
-- **C.** To find a single filter that is failing early
-- **D.** To set the coagulant feed rate for the rake drive
+- **A.** Lowering the filter backwash rate
+- **B.** Adding more fluoride to the clearwell
+- **C.** Powdered activated carbon feed
+- **D.** Raising the free chlorine residual
 
-**Answer: C. To find a single filter that is failing early**
+**Answer: C. Powdered activated carbon feed**
 
-Individual filter monitoring catches problem filters.
+Activated carbon adsorbs geosmin and MIB, which cause earthy and musty odors.
 
 ### 189: Additional operations topics (medium)
 
-What is the purpose of a clearwell baffle?
+Why is spent filter backwash water usually settled or recovered before discharge?
 
-- **A.** To hold back sludge from reaching the pumps
-- **B.** To lengthen the contact path and improve CT
-- **C.** To store backwash water for the next cycle
-- **D.** To raise the pH before water leaves the plant
+- **A.** It contains too little chlorine to be reused anywhere
+- **B.** It carries solids that must be handled under a permit
+- **C.** It raises the raw water temperature too much
+- **D.** It is needed to cool the high-service pump motors
 
-**Answer: B. To lengthen the contact path and improve CT**
+**Answer: B. It carries solids that must be handled under a permit**
 
-Baffles reduce short-circuiting and raise effective contact time.
+Spent backwash carries the solids removed by the filters and is regulated.
 
 ### 190: Additional operations topics (hard)
 
@@ -2487,18 +2487,18 @@ Why do operators keep a daily operating log?
 
 Logs document plant conditions and decisions.
 
-### 192: Additional operations topics (medium)
+### 192: Additional operations topics (hard)
 
-What does a rising headloss across a filter usually show?
+Why is chlorine dioxide generated on site rather than shipped?
 
-- **A.** The filter media has washed out of the filter box
-- **B.** The raw water turbidity has dropped to zero
-- **C.** The clearwell level is too high for the pumps
-- **D.** Solids are building up in the media bed
+- **A.** It is too expensive to buy from a supplier
+- **B.** It must be mixed with fluoride before shipping
+- **C.** It freezes solid during normal shipping
+- **D.** It is unstable, so storing or shipping it is unsafe
 
-**Answer: D. Solids are building up in the media bed**
+**Answer: D. It is unstable, so storing or shipping it is unsafe**
 
-Headloss rises as the filter collects particles.
+Chlorine dioxide gas is unstable, so it is made on site from sodium chlorite.
 
 ### 193: Source water calculations (medium)
 
@@ -2996,7 +2996,7 @@ MGD = gpm x minutes / 1,000,000. Substitute the stated values: 600 × 18 × 60 �
 
 ### 231: Pumping and hydraulics calculations (medium)
 
-A 50 hp motor runs 20 hours a day. One hp equals 0.746 kW. How many kilowatt-hours does it use?
+A 50 hp motor runs at full load for 20 hours. One hp equals 0.746 kW. How many kilowatt-hours does it use in that time?
 
 - **A.** 37 kWh
 - **B.** 1,000 kWh
@@ -3024,10 +3024,10 @@ Gallons = 0.785 x D x D x drop x 7.48. Substitute the stated values: 0.785 × 40
 
 A pipeline is 2,500 ft long and 8 inches in diameter. How many gallons does it hold?
 
-- **A.** 1,308 gal
-- **B.** 6,527 gal
+- **A.** 26,096 gal
+- **B.** 9,792 gal
 - **C.** 6,524 gal
-- **D.** 9,792 gal
+- **D.** 1,308 gal
 
 **Answer: C. 6,524 gal**
 
@@ -3113,16 +3113,16 @@ Dose needed = target - natural level. Substitute the stated values: 0.7-0.2 = 0.
 
 ### 240: Chemical feed calculations (hard)
 
-Fluorosilicic acid supplies 0.79 lb of fluoride per gallon of product. A plant needs 12 lb of fluoride per day. How many gallons of product per day?
+A 23 percent fluorosilicic acid product supplies about 1.8 lb of fluoride per gallon. A plant needs 12 lb of fluoride per day. How many gallons of product per day?
 
-- **A.** 15.2 gal/day
-- **B.** 0.1 gal/day
-- **C.** 9.5 gal/day
-- **D.** 12.8 gal/day
+- **A.** 6.7 gal/day
+- **B.** 3.3 gal/day
+- **C.** 15.2 gal/day
+- **D.** 21.6 gal/day
 
-**Answer: A. 15.2 gal/day**
+**Answer: A. 6.7 gal/day**
 
-Gallons = lb fluoride / lb fluoride per gallon. Substitute the stated values: 12 ÷ 0.79 = 15.2 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = lb fluoride / lb fluoride per gallon. Substitute the stated values: 12 ÷ 1.8 = 6.7 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 241: Chemical feed calculations (medium)
 

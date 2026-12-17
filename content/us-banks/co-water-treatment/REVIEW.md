@@ -1,6 +1,6 @@
 # Colorado Water Treatment Operator (Classes D-A): 250-question review
 
-250 original practice questions (192 conceptual, 58 calculations) for Colorado water treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04); operations items come from general drinking water practice and the federal Safe Drinking Water Act. A local content package, not a production import.
+250 original practice questions (192 conceptual, 58 calculations) for Colorado water treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general drinking water treatment practice and the federal Safe Drinking Water Act. A local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -204,11 +204,11 @@ CDPHE describes separate category-approved regulatory training needs for water/d
 Why does this bank call itself independent practice for Colorado rather than a matched exam course?
 
 - **A.** Colorado writes a new exam for every applicant
-- **B.** Colorado does not publish a class-by-class crosswalk to WPI levels
+- **B.** Reviewed pages pair no Colorado class with WPI
 - **C.** Colorado does not certify water treatment operators
 - **D.** Colorado bars operators from using any outside practice questions
 
-**Answer: B. Colorado does not publish a class-by-class crosswalk to WPI levels**
+**Answer: B. Reviewed pages pair no Colorado class with WPI**
 
 Colorado states that ordinary classes use WPI exams, but the official pages reviewed do not pair each Colorado class with a WPI class number.
 
@@ -344,465 +344,439 @@ E. coli comes from the gut of warm-blooded animals, so its presence indicates po
 
 ### 27: Source water and water quality (hard)
 
-Why are groundwater wells under the direct influence of surface water treated like surface water?
-
-- **A.** They have higher natural fluoride levels
-- **B.** They draw from deeper aquifers than ordinary wells do
-- **C.** They can carry surface pathogens such as Giardia
-- **D.** They contain more hardness than other wells
-
-**Answer: C. They can carry surface pathogens such as Giardia**
-
-A well influenced by surface water can carry the same pathogens as surface water and needs equivalent filtration and disinfection.
-
-### 28: Source water and water quality (hard)
-
 Which raw water condition makes iron and manganese removal harder?
 
 - **A.** Water with low turbidity and color
-- **B.** Water with a neutral pH near 7.5
-- **C.** Water that is cold, clear and well aerated in winter
-- **D.** Iron and manganese bound with organic matter
+- **B.** Water that is cold, clear and well aerated in winter
+- **C.** Iron and manganese bound with organic matter
+- **D.** Water with a neutral pH near 7.5
 
-**Answer: D. Iron and manganese bound with organic matter**
+**Answer: C. Iron and manganese bound with organic matter**
 
 Organic complexes keep iron and manganese in solution and resist ordinary oxidation.
 
-### 29: Source water and water quality (hard)
+### 28: Source water and water quality (hard)
 
 Raw water pH rises during an afternoon algae bloom. What causes this?
 
-- **A.** Wind mixes calcium from the shoreline into the surface layer
+- **A.** Sunlight breaks down the alkalinity
 - **B.** Algae add carbonic acid to the water
-- **C.** Sunlight breaks down the alkalinity
+- **C.** Wind mixes calcium from the shoreline into the surface layer
 - **D.** Algae remove carbon dioxide during photosynthesis
 
 **Answer: D. Algae remove carbon dioxide during photosynthesis**
 
 Photosynthesis consumes carbon dioxide, which lowers carbonic acid and raises pH.
 
-### 30: Source water and water quality (medium)
+### 29: Source water and water quality (medium)
 
 Which unit is used to report true color in water?
 
-- **A.** Color units (platinum-cobalt)
-- **B.** Milligrams per liter as CaCO3
-- **C.** Nephelometric turbidity units
-- **D.** Threshold odor numbers
+- **A.** Threshold odor numbers
+- **B.** Nephelometric turbidity units
+- **C.** Milligrams per liter as CaCO3
+- **D.** Color units (platinum-cobalt)
 
-**Answer: A. Color units (platinum-cobalt)**
+**Answer: D. Color units (platinum-cobalt)**
 
 Color is reported in color units based on the platinum-cobalt standard.
 
-### 31: Source water and water quality (medium)
+### 30: Source water and water quality (medium)
 
 Why is total organic carbon monitored in surface water plants?
 
-- **A.** Organic carbon replaces the need for coagulant at the plant
+- **A.** Organic matter forms disinfection byproducts with chlorine
 - **B.** Organic carbon lowers the turbidity reading
-- **C.** Organic matter forms disinfection byproducts with chlorine
-- **D.** Organic carbon raises the water's hardness
+- **C.** Organic carbon raises the water's hardness
+- **D.** Organic carbon replaces the need for coagulant at the plant
 
-**Answer: C. Organic matter forms disinfection byproducts with chlorine**
+**Answer: A. Organic matter forms disinfection byproducts with chlorine**
 
 Natural organic matter reacts with chlorine to form trihalomethanes and haloacetic acids.
 
-### 32: Source water and water quality (medium)
+### 31: Source water and water quality (medium)
 
 Which seasonal event often causes rapid swings in raw water quality on a Colorado river?
 
-- **A.** Ice cover on the reservoir
-- **B.** Snowmelt runoff in spring
-- **C.** A steady winter baseflow
-- **D.** Low summer demand at night
+- **A.** Low summer demand at night
+- **B.** Ice cover on the reservoir
+- **C.** Snowmelt runoff in spring
+- **D.** A steady winter baseflow
 
-**Answer: B. Snowmelt runoff in spring**
+**Answer: C. Snowmelt runoff in spring**
 
 Spring snowmelt raises flow and carries sediment, changing turbidity and organic load quickly.
 
-### 33: Source water and water quality (medium)
+### 32: Source water and water quality (medium)
 
 What is the main reason for multiple intake levels in a reservoir?
 
-- **A.** To raise the pressure at the plant inlet
+- **A.** To keep fish away from the treatment plant
 - **B.** To draw water from the layer of best quality
-- **C.** To keep fish away from the treatment plant
+- **C.** To raise the pressure at the plant inlet
 - **D.** To measure the reservoir volume each day
 
 **Answer: B. To draw water from the layer of best quality**
 
 Selective withdrawal lets the operator avoid layers with algae, high turbidity or dissolved metals.
 
-### 34: Coagulation, flocculation and sedimentation (easy)
+### 33: Coagulation, flocculation and sedimentation (easy)
 
 What is the purpose of coagulation?
 
-- **A.** To add fluoride for dental health
-- **B.** To kill bacteria before the water enters the filter
-- **C.** To neutralize particle charges so particles can clump
+- **A.** To kill bacteria before the water enters the filter
+- **B.** To neutralize particle charges so particles can clump
+- **C.** To add fluoride for dental health
 - **D.** To remove dissolved salts from the water
 
-**Answer: C. To neutralize particle charges so particles can clump**
+**Answer: B. To neutralize particle charges so particles can clump**
 
 Coagulants neutralize the negative charges on particles so they can come together.
 
-### 35: Coagulation, flocculation and sedimentation (easy)
+### 34: Coagulation, flocculation and sedimentation (easy)
 
 What is the purpose of flocculation?
 
-- **A.** To gently mix so small particles form larger floc
-- **B.** To strain particles through sand and anthracite
-- **C.** To rapidly mix chemicals in a few seconds
-- **D.** To settle floc at the bottom of a basin
+- **A.** To settle floc at the bottom of a basin
+- **B.** To rapidly mix chemicals in a few seconds
+- **C.** To gently mix so small particles form larger floc
+- **D.** To strain particles through sand and anthracite
 
-**Answer: A. To gently mix so small particles form larger floc**
+**Answer: C. To gently mix so small particles form larger floc**
 
 Flocculation uses slow mixing to grow small particles into settleable floc.
 
-### 36: Coagulation, flocculation and sedimentation (medium)
+### 35: Coagulation, flocculation and sedimentation (medium)
 
 Why is rapid mixing used at the point where coagulant is added?
 
-- **A.** To settle heavy particles before the basin
+- **A.** To disperse the coagulant evenly in seconds
 - **B.** To aerate the water and remove gases
 - **C.** To break up floc that has already formed
-- **D.** To disperse the coagulant evenly in seconds
+- **D.** To settle heavy particles before the basin
 
-**Answer: D. To disperse the coagulant evenly in seconds**
+**Answer: A. To disperse the coagulant evenly in seconds**
 
 Coagulant reacts quickly, so it must be dispersed through the water almost immediately.
 
-### 37: Coagulation, flocculation and sedimentation (medium)
+### 36: Coagulation, flocculation and sedimentation (medium)
 
 What can happen if flocculator paddles turn too fast?
 
-- **A.** The floc can shear into small pieces
+- **A.** The coagulant can turn into a gas
 - **B.** The basin can overflow at low flow
 - **C.** The floc can grow too large to settle
-- **D.** The coagulant can turn into a gas
+- **D.** The floc can shear into small pieces
 
-**Answer: A. The floc can shear into small pieces**
+**Answer: D. The floc can shear into small pieces**
 
 Too much energy breaks floc apart, and small pieces settle poorly.
 
-### 38: Coagulation, flocculation and sedimentation (easy)
+### 37: Coagulation, flocculation and sedimentation (easy)
 
 Which test is used to find the best coagulant dose?
 
-- **A.** A coliform test
-- **B.** A jar test
-- **C.** A hardness titration
+- **A.** A jar test
+- **B.** A hardness titration
+- **C.** A coliform test
 - **D.** A chlorine demand test
 
-**Answer: B. A jar test**
+**Answer: A. A jar test**
 
 Jar tests simulate coagulation, flocculation and settling at different doses to find the best one.
 
-### 39: Coagulation, flocculation and sedimentation (medium)
+### 38: Coagulation, flocculation and sedimentation (medium)
 
 In a jar test, which result usually indicates the best dose?
 
 - **A.** The highest chemical dose that was tested
-- **B.** The jar with the fastest color change
-- **C.** The jar with the most foam on top
-- **D.** The lowest settled turbidity with good floc
+- **B.** The lowest settled turbidity with good floc
+- **C.** The jar with the fastest color change
+- **D.** The jar with the most foam on top
 
-**Answer: D. The lowest settled turbidity with good floc**
+**Answer: B. The lowest settled turbidity with good floc**
 
 The best dose gives clear settled water and well-formed floc without overdosing.
 
-### 40: Coagulation, flocculation and sedimentation (easy)
+### 39: Coagulation, flocculation and sedimentation (easy)
 
 Which coagulant is aluminum sulfate?
 
-- **A.** Soda ash
-- **B.** Lime
-- **C.** Alum
-- **D.** Ferric chloride
+- **A.** Ferric chloride
+- **B.** Soda ash
+- **C.** Lime
+- **D.** Alum
 
-**Answer: C. Alum**
+**Answer: D. Alum**
 
 Alum is aluminum sulfate, one of the most common coagulants.
 
-### 41: Coagulation, flocculation and sedimentation (medium)
+### 40: Coagulation, flocculation and sedimentation (medium)
 
 What is the role of a polymer coagulant aid?
 
 - **A.** To remove hardness from the water
-- **B.** To strengthen and enlarge the floc
-- **C.** To raise the pH of the water
-- **D.** To disinfect the floc before settling
+- **B.** To disinfect the floc before settling
+- **C.** To strengthen and enlarge the floc
+- **D.** To raise the pH of the water
 
-**Answer: B. To strengthen and enlarge the floc**
+**Answer: C. To strengthen and enlarge the floc**
 
 Polymers bridge particles together, making floc larger and tougher.
 
-### 42: Coagulation, flocculation and sedimentation (hard)
+### 41: Coagulation, flocculation and sedimentation (hard)
 
 Floc is small and pinpoint and carries over to the filters. Which change is a reasonable first check?
 
 - **A.** Stop sludge removal from the basin
-- **B.** Stop the flocculators and let the basin rest overnight
-- **C.** Increase the filter loading rate
-- **D.** Review the coagulant dose and mixing intensity
+- **B.** Review the coagulant dose and mixing intensity
+- **C.** Stop the flocculators and let the basin rest overnight
+- **D.** Increase the filter loading rate
 
-**Answer: D. Review the coagulant dose and mixing intensity**
+**Answer: B. Review the coagulant dose and mixing intensity**
 
 Pinpoint floc usually points to dose, pH or mixing problems, which a jar test and mixing check can confirm.
 
-### 43: Coagulation, flocculation and sedimentation (medium)
+### 42: Coagulation, flocculation and sedimentation (medium)
 
 Why must settled sludge be removed regularly from sedimentation basins?
 
 - **A.** Sludge cools the water and slows filtration
-- **B.** Sludge raises the chlorine residual above the target range
-- **C.** Built-up sludge reduces settling and can turn septic
-- **D.** Sludge adds fluoride to the finished water
+- **B.** Sludge adds fluoride to the finished water
+- **C.** Sludge raises the chlorine residual above the target range
+- **D.** Built-up sludge reduces settling and can turn septic
 
-**Answer: C. Built-up sludge reduces settling and can turn septic**
+**Answer: D. Built-up sludge reduces settling and can turn septic**
 
 Accumulated sludge shortens detention time, can be carried out, and can release tastes and odors.
 
-### 44: Coagulation, flocculation and sedimentation (medium)
+### 43: Coagulation, flocculation and sedimentation (medium)
 
 What does surface overflow rate describe in a sedimentation basin?
 
-- **A.** Flow per unit of basin surface area
-- **B.** Water depth per hour of detention
-- **C.** Flow per unit of filter bed depth
-- **D.** Chemical dose per unit of flow
+- **A.** Water depth per hour of detention
+- **B.** Chemical dose per unit of flow
+- **C.** Flow per unit of basin surface area
+- **D.** Flow per unit of filter bed depth
 
-**Answer: A. Flow per unit of basin surface area**
+**Answer: C. Flow per unit of basin surface area**
 
 Surface overflow rate, in gallons per day per square foot, affects how well particles settle.
 
-### 45: Coagulation, flocculation and sedimentation (medium)
+### 44: Coagulation, flocculation and sedimentation (medium)
 
 What is the advantage of tube or plate settlers in a basin?
 
-- **A.** They replace the need for coagulation
+- **A.** They add settling area in a smaller footprint
 - **B.** They raise the water temperature for settling
-- **C.** They add settling area in a smaller footprint
-- **D.** They remove dissolved iron without oxidation
+- **C.** They remove dissolved iron without oxidation
+- **D.** They replace the need for coagulation
 
-**Answer: C. They add settling area in a smaller footprint**
+**Answer: A. They add settling area in a smaller footprint**
 
 Inclined tubes or plates shorten the distance particles must settle and add effective area.
 
-### 46: Coagulation, flocculation and sedimentation (medium)
+### 45: Coagulation, flocculation and sedimentation (medium)
 
 How does cold winter water affect coagulation and settling?
 
-- **A.** It raises alkalinity in the basin
-- **B.** It slows the reactions and settling
-- **C.** It removes the need for jar tests
+- **A.** It removes the need for jar tests
+- **B.** It raises alkalinity in the basin
+- **C.** It slows the reactions and settling
 - **D.** It speeds up floc formation greatly
 
-**Answer: B. It slows the reactions and settling**
+**Answer: C. It slows the reactions and settling**
 
 Cold water is more viscous and slows chemical reactions, so floc forms and settles more slowly.
 
-### 47: Coagulation, flocculation and sedimentation (hard)
-
-What is enhanced coagulation designed to remove along with particles?
-
-- **A.** Dissolved oxygen
-- **B.** Calcium hardness
-- **C.** Fluoride added at the plant
-- **D.** Total organic carbon
-
-**Answer: D. Total organic carbon**
-
-Enhanced coagulation is used to remove more natural organic matter, which reduces disinfection byproducts.
-
-### 48: Coagulation, flocculation and sedimentation (hard)
+### 46: Coagulation, flocculation and sedimentation (hard)
 
 What is short-circuiting in a sedimentation basin?
 
-- **A.** Water reaching the outlet faster than the design time
-- **B.** Electrical failure of the sludge collector drive and motor
-- **C.** Floc settling before the basin inlet
-- **D.** Sludge flowing back into the flocculators
+- **A.** Floc settling before the basin inlet
+- **B.** Water reaching the outlet faster than the design time
+- **C.** Sludge flowing back into the flocculators
+- **D.** Electrical failure of the sludge collector drive and motor
 
-**Answer: A. Water reaching the outlet faster than the design time**
+**Answer: B. Water reaching the outlet faster than the design time**
 
 Short-circuiting reduces actual detention time, which lets particles escape before they settle.
 
-### 49: Coagulation, flocculation and sedimentation (hard)
+### 47: Coagulation, flocculation and sedimentation (hard)
 
 Which coagulant usually works over a wider pH range than alum?
 
-- **A.** Sodium bicarbonate
-- **B.** Potassium permanganate
-- **C.** Calcium hypochlorite
+- **A.** Potassium permanganate
+- **B.** Calcium hypochlorite
+- **C.** Sodium bicarbonate
 - **D.** Ferric chloride
 
 **Answer: D. Ferric chloride**
 
 Iron salts such as ferric chloride work across a broader pH range than alum.
 
-### 50: Coagulation, flocculation and sedimentation (hard)
+### 48: Coagulation, flocculation and sedimentation (hard)
 
 Why is a dye or tracer test sometimes run on a basin?
 
-- **A.** To check the filter media depth after backwashing
-- **B.** To measure the actual detention time
-- **C.** To find the coagulant dose
-- **D.** To test chlorine residual
+- **A.** To measure the actual detention time
+- **B.** To find the coagulant dose
+- **C.** To test chlorine residual
+- **D.** To check the filter media depth after backwashing
 
-**Answer: B. To measure the actual detention time**
+**Answer: A. To measure the actual detention time**
 
 A tracer test shows how long water really stays in a basin, which matters for settling and CT.
 
-### 51: Coagulation, flocculation and sedimentation (hard)
+### 49: Coagulation, flocculation and sedimentation (hard)
 
 What does ballasted flocculation add to help floc settle faster?
 
-- **A.** Fine sand or microsand
+- **A.** Granular activated carbon
 - **B.** Powdered lime
 - **C.** Sodium hypochlorite
-- **D.** Granular activated carbon
+- **D.** Fine sand or microsand
 
-**Answer: A. Fine sand or microsand**
+**Answer: D. Fine sand or microsand**
 
 Ballasted systems attach floc to microsand so it settles much faster.
 
-### 52: Filtration (easy)
+### 50: Filtration (easy)
 
 What is the main purpose of rapid sand filtration in a conventional plant?
 
 - **A.** To add oxygen to the water
-- **B.** To kill viruses in the clearwell
-- **C.** To remove remaining floc and particles
-- **D.** To soften the water before storage
+- **B.** To remove remaining floc and particles
+- **C.** To soften the water before storage
+- **D.** To kill viruses in the clearwell
 
-**Answer: C. To remove remaining floc and particles**
+**Answer: B. To remove remaining floc and particles**
 
 Filters remove particles and floc that did not settle, including pathogens attached to them.
 
-### 53: Filtration (medium)
+### 51: Filtration (medium)
 
 Which filter media layout is used in a typical dual-media filter?
 
-- **A.** Sand over gravel only
-- **B.** Gravel over anthracite
-- **C.** Garnet over anthracite
-- **D.** Anthracite over sand
+- **A.** Anthracite over sand
+- **B.** Garnet over anthracite
+- **C.** Gravel over anthracite
+- **D.** Sand over gravel only
 
-**Answer: D. Anthracite over sand**
+**Answer: A. Anthracite over sand**
 
 Dual-media filters place coarser, lighter anthracite above finer, heavier sand.
 
-### 54: Filtration (medium)
+### 52: Filtration (medium)
 
 What does head loss across a filter indicate?
 
-- **A.** How deep the clearwell is
-- **B.** How much chlorine the filter removed
+- **A.** How fast the backwash water drains
+- **B.** How deep the clearwell is
 - **C.** How much the filter has clogged
-- **D.** How fast the backwash water drains
+- **D.** How much chlorine the filter removed
 
 **Answer: C. How much the filter has clogged**
 
 Head loss rises as particles fill the media, which signals the need to backwash.
 
-### 55: Filtration (medium)
+### 53: Filtration (medium)
 
 Which condition usually tells an operator to backwash a filter?
 
-- **A.** High head loss or rising effluent turbidity
-- **B.** A drop in raw water temperature
+- **A.** A drop in raw water temperature
+- **B.** A change in the coagulant supplier or delivery schedule
 - **C.** A rise in finished water pH
-- **D.** A change in the coagulant supplier or delivery schedule
+- **D.** High head loss or rising effluent turbidity
 
-**Answer: A. High head loss or rising effluent turbidity**
+**Answer: D. High head loss or rising effluent turbidity**
 
 Filters are backwashed on head loss, effluent turbidity or run time limits.
 
-### 56: Filtration (medium)
+### 54: Filtration (medium)
 
 What is turbidity breakthrough?
 
 - **A.** A sudden drop in head loss after backwash
-- **B.** Particles passing through the filter into the effluent
-- **C.** Sand washing out of the filter during a high-rate backwash
-- **D.** Air bubbles forming at the start of backwash
+- **B.** Air bubbles forming at the start of backwash
+- **C.** Particles passing through the filter into the effluent
+- **D.** Sand washing out of the filter during a high-rate backwash
 
-**Answer: B. Particles passing through the filter into the effluent**
+**Answer: C. Particles passing through the filter into the effluent**
 
 Breakthrough is when the filter can no longer hold particles and effluent turbidity rises.
 
-### 57: Filtration (hard)
+### 55: Filtration (hard)
 
 What does air binding in a filter cause?
 
-- **A.** The underdrain fills with sludge
-- **B.** Air pockets block flow through the media
-- **C.** The filter produces too much backwash water
-- **D.** The filter media dissolves into the water
+- **A.** Air pockets block flow through the media
+- **B.** The filter media dissolves into the water
+- **C.** The underdrain fills with sludge
+- **D.** The filter produces too much backwash water
 
-**Answer: B. Air pockets block flow through the media**
+**Answer: A. Air pockets block flow through the media**
 
 Air released in the bed blocks pores, raises head loss and can disturb the media.
 
-### 58: Filtration (medium)
+### 56: Filtration (medium)
 
 Why is filter-to-waste used after backwash?
 
 - **A.** To add coagulant to the filter bed
-- **B.** To recycle the used backwash water back to the head of the plant
-- **C.** To discard the first water while the filter ripens
-- **D.** To measure media depth after cleaning
+- **B.** To discard the first water while the filter ripens
+- **C.** To measure media depth after cleaning
+- **D.** To recycle the used backwash water back to the head of the plant
 
-**Answer: C. To discard the first water while the filter ripens**
+**Answer: B. To discard the first water while the filter ripens**
 
 The first water after backwash often has higher turbidity, so it is wasted until the filter ripens.
 
-### 59: Filtration (medium)
+### 57: Filtration (medium)
 
 What are mudballs in a filter?
 
-- **A.** Clumps of media and floc that are not removed by backwash
-- **B.** Foam that collects on the filter surface
-- **C.** Gravel layers placed at the filter bottom
-- **D.** Clay particles added to the media to improve filtration of fine floc
+- **A.** Foam that collects on the filter surface
+- **B.** Clumps of media and floc that are not removed by backwash
+- **C.** Clay particles added to the media to improve filtration of fine floc
+- **D.** Gravel layers placed at the filter bottom
 
-**Answer: A. Clumps of media and floc that are not removed by backwash**
+**Answer: B. Clumps of media and floc that are not removed by backwash**
 
 Mudballs form when backwash is inadequate. They reduce filter area and performance.
 
-### 60: Filtration (medium)
+### 58: Filtration (medium)
 
 What does surface wash or air scour add to backwashing?
 
-- **A.** A slower flow to save water
-- **B.** A layer of new sand each time
-- **C.** Extra chlorine to disinfect the media
-- **D.** Extra agitation to clean the media
+- **A.** A layer of new sand each time
+- **B.** Extra chlorine to disinfect the media
+- **C.** Extra agitation to clean the media
+- **D.** A slower flow to save water
 
-**Answer: D. Extra agitation to clean the media**
+**Answer: C. Extra agitation to clean the media**
 
 Surface wash or air scour breaks up deposits that water backwash alone may not remove.
 
-### 61: Filtration (hard)
+### 59: Filtration (hard)
 
 Under the federal surface water rules, combined filter effluent turbidity for conventional plants must not exceed which value in any sample?
 
 - **A.** 1 NTU
-- **B.** 0.1 NTU
-- **C.** 5 NTU
-- **D.** 10 NTU
+- **B.** 10 NTU
+- **C.** 0.1 NTU
+- **D.** 5 NTU
 
 **Answer: A. 1 NTU**
 
 Combined filter effluent must be 0.3 NTU or less in at least 95 percent of monthly samples and never above 1 NTU.
 
-### 62: Filtration (medium)
+### 60: Filtration (medium)
 
 What does a turbidimeter on each filter allow the operator to do?
 
-- **A.** Record the backwash rate for each filter
-- **B.** Calculate the separate chlorine dose needed for each filter cell
+- **A.** Calculate the separate chlorine dose needed for each filter cell
+- **B.** Record the backwash rate for each filter
 - **C.** Measure the hardness leaving each filter
 - **D.** Spot a problem filter before it affects combined effluent
 
@@ -810,254 +784,241 @@ What does a turbidimeter on each filter allow the operator to do?
 
 Individual filter turbidity monitoring shows which filter is performing poorly.
 
-### 63: Filtration (hard)
+### 61: Filtration (hard)
 
 What is a slow sand filter's main treatment layer?
 
-- **A.** A membrane cartridge in the inlet
-- **B.** The biological schmutzdecke on the sand surface
+- **A.** The biological schmutzdecke on the sand surface
+- **B.** A thick layer of anthracite coal
 - **C.** A deep bed of granular activated carbon placed over the gravel
-- **D.** A thick layer of anthracite coal
+- **D.** A membrane cartridge in the inlet
 
-**Answer: B. The biological schmutzdecke on the sand surface**
+**Answer: A. The biological schmutzdecke on the sand surface**
 
 Slow sand filters rely on a biological layer called the schmutzdecke on top of the sand.
 
-### 64: Filtration (medium)
+### 62: Filtration (medium)
 
 Which type of filtration uses a pressure-driven barrier with very small pores?
 
-- **A.** Slow sand filtration
-- **B.** Rapid sand filtration
-- **C.** Membrane filtration
-- **D.** Diatomaceous earth filtration
+- **A.** Diatomaceous earth filtration
+- **B.** Slow sand filtration
+- **C.** Rapid sand filtration
+- **D.** Membrane filtration
 
-**Answer: C. Membrane filtration**
+**Answer: D. Membrane filtration**
 
 Microfiltration and ultrafiltration membranes physically strain particles and pathogens.
 
-### 65: Filtration (hard)
+### 63: Filtration (hard)
 
 What does a membrane integrity test check?
 
-- **A.** Whether the membrane removes hardness
-- **B.** Whether the feed pump is the right size
-- **C.** Whether the backwash supply water carries enough chlorine to disinfect
-- **D.** Whether the membrane has breaks that let pathogens pass
+- **A.** Whether the backwash supply water carries enough chlorine to disinfect
+- **B.** Whether the membrane has breaks that let pathogens pass
+- **C.** Whether the feed pump is the right size
+- **D.** Whether the membrane removes hardness
 
-**Answer: D. Whether the membrane has breaks that let pathogens pass**
+**Answer: B. Whether the membrane has breaks that let pathogens pass**
 
 Integrity tests, such as pressure decay tests, confirm the barrier has no leaks.
 
-### 66: Filtration (hard)
+### 64: Filtration (hard)
 
 Why should filtration rate changes be made gradually?
 
-- **A.** Gradual changes raise the chlorine residual
+- **A.** Sudden changes cool the filter media
 - **B.** Gradual changes save coagulant in the basin
 - **C.** Sudden surges can push particles through the bed
-- **D.** Sudden changes cool the filter media
+- **D.** Gradual changes raise the chlorine residual
 
 **Answer: C. Sudden surges can push particles through the bed**
 
 Rapid rate increases can dislodge captured particles and cause a turbidity spike.
 
-### 67: Filtration (medium)
+### 65: Filtration (medium)
 
 What is the purpose of the filter underdrain?
 
-- **A.** To hold the clearwell chlorine
-- **B.** To collect filtered water and spread backwash water
+- **A.** To add coagulant below the media where it mixes with the filtered water
+- **B.** To hold the clearwell chlorine
 - **C.** To remove sludge from the basin
-- **D.** To add coagulant below the media where it mixes with the filtered water
+- **D.** To collect filtered water and spread backwash water
 
-**Answer: B. To collect filtered water and spread backwash water**
+**Answer: D. To collect filtered water and spread backwash water**
 
 The underdrain supports the media, collects filtered water and distributes backwash flow.
 
-### 68: Filtration (medium)
-
-What is the expansion of filter media during backwash?
-
-- **A.** The rise of the bed as water lifts the grains
-- **B.** The loss of media into the clearwell
-- **C.** The crushing of sand under high pressure
-- **D.** The growth of mudballs in the media
-
-**Answer: A. The rise of the bed as water lifts the grains**
-
-Backwash lifts and separates the grains so trapped particles can be washed out.
-
-### 69: Disinfection and CT (easy)
+### 66: Disinfection and CT (easy)
 
 What does the CT value combine?
 
-- **A.** Turbidity and temperature
-- **B.** Disinfectant residual concentration and contact time
-- **C.** Coagulant dose and the settling time in the basin before filtration
-- **D.** Flow rate and pipe diameter
+- **A.** Flow rate and pipe diameter
+- **B.** Coagulant dose and the settling time in the basin before filtration
+- **C.** Disinfectant residual concentration and contact time
+- **D.** Turbidity and temperature
 
-**Answer: B. Disinfectant residual concentration and contact time**
+**Answer: C. Disinfectant residual concentration and contact time**
 
 CT is the residual disinfectant concentration in mg/L multiplied by the contact time in minutes.
 
-### 70: Disinfection and CT (medium)
+### 67: Disinfection and CT (medium)
 
 How does colder water affect the CT needed to inactivate Giardia with free chlorine?
 
-- **A.** A lower CT is needed
-- **B.** CT no longer applies
-- **C.** The CT stays the same
-- **D.** A higher CT is needed
+- **A.** The CT stays the same
+- **B.** A higher CT is needed
+- **C.** CT no longer applies
+- **D.** A lower CT is needed
 
-**Answer: D. A higher CT is needed**
+**Answer: B. A higher CT is needed**
 
 Disinfection is slower in cold water, so the required CT rises as temperature falls.
 
-### 71: Disinfection and CT (medium)
+### 68: Disinfection and CT (medium)
 
 How does higher pH affect free chlorine disinfection?
 
-- **A.** It has no effect on chlorine strength
-- **B.** It turns chlorine into chloramine
-- **C.** It shifts chlorine toward weaker hypochlorite ion
-- **D.** It shifts chlorine toward stronger hypochlorous acid
+- **A.** It shifts chlorine toward weaker hypochlorite ion
+- **B.** It shifts chlorine toward stronger hypochlorous acid
+- **C.** It turns chlorine into chloramine
+- **D.** It has no effect on chlorine strength
 
-**Answer: C. It shifts chlorine toward weaker hypochlorite ion**
+**Answer: A. It shifts chlorine toward weaker hypochlorite ion**
 
 Above about pH 7.5, more chlorine exists as hypochlorite ion, which is a weaker disinfectant than hypochlorous acid.
 
-### 72: Disinfection and CT (medium)
+### 69: Disinfection and CT (medium)
 
 Which form of free chlorine is the stronger disinfectant?
 
-- **A.** Hypochlorous acid
-- **B.** Monochloramine
-- **C.** Chlorine dioxide gas residue
-- **D.** Hypochlorite ion
+- **A.** Monochloramine
+- **B.** Hypochlorous acid
+- **C.** Hypochlorite ion
+- **D.** Chlorine dioxide gas residue
 
-**Answer: A. Hypochlorous acid**
+**Answer: B. Hypochlorous acid**
 
 Hypochlorous acid (HOCl) is much more effective than the hypochlorite ion (OCl-).
 
-### 73: Disinfection and CT (easy)
+### 70: Disinfection and CT (easy)
 
 What is chlorine demand?
 
-- **A.** The chlorine a customer can taste
-- **B.** The chlorine used up by reactions with substances in the water
-- **C.** The chlorine needed for one day of storage
-- **D.** The chlorine left over in the water after all the reactions have finished
+- **A.** The chlorine left over in the water after all the reactions have finished
+- **B.** The chlorine needed for one day of storage
+- **C.** The chlorine a customer can taste
+- **D.** The chlorine used up by reactions with substances in the water
 
-**Answer: B. The chlorine used up by reactions with substances in the water**
+**Answer: D. The chlorine used up by reactions with substances in the water**
 
 Demand is the dose minus the residual, the amount consumed by iron, organics, ammonia and other substances.
 
-### 74: Disinfection and CT (hard)
+### 71: Disinfection and CT (hard)
 
 What is breakpoint chlorination?
 
 - **A.** Switching from gas chlorine to liquid chlorine
-- **B.** Stopping chlorination as soon as the combined residual reaches zero in the tank
-- **C.** Adding ammonia after chlorine to form chloramine
-- **D.** Adding chlorine past the point where combined residual is destroyed
+- **B.** Adding ammonia after chlorine to form chloramine
+- **C.** Adding chlorine past the point where combined residual is destroyed
+- **D.** Stopping chlorination as soon as the combined residual reaches zero in the tank
 
-**Answer: D. Adding chlorine past the point where combined residual is destroyed**
+**Answer: C. Adding chlorine past the point where combined residual is destroyed**
 
 Beyond the breakpoint, added chlorine shows up as free residual because ammonia compounds have been oxidized.
 
-### 75: Disinfection and CT (easy)
+### 72: Disinfection and CT (easy)
 
 Which disinfectant is formed by combining chlorine and ammonia?
 
 - **A.** Chloramine
-- **B.** Chlorine dioxide
+- **B.** Ozone
 - **C.** Hypochlorous acid
-- **D.** Ozone
+- **D.** Chlorine dioxide
 
 **Answer: A. Chloramine**
 
 Chlorine and ammonia combine to form chloramines, mostly monochloramine at the right ratio.
 
-### 76: Disinfection and CT (medium)
+### 73: Disinfection and CT (medium)
 
 Why do some utilities use chloramine in the distribution system?
 
 - **A.** It removes iron and manganese from mains
-- **B.** It disinfects much faster than free chlorine in short pipe runs
-- **C.** It lasts longer and forms fewer regulated byproducts
-- **D.** It raises the pH of the water sharply
+- **B.** It lasts longer and forms fewer regulated byproducts
+- **C.** It raises the pH of the water sharply
+- **D.** It disinfects much faster than free chlorine in short pipe runs
 
-**Answer: C. It lasts longer and forms fewer regulated byproducts**
+**Answer: B. It lasts longer and forms fewer regulated byproducts**
 
 Chloramine is more stable in long pipe networks and forms fewer trihalomethanes than free chlorine.
 
-### 77: Disinfection and CT (medium)
+### 74: Disinfection and CT (medium)
 
 Which group of customers needs to be told when a utility switches to chloramine?
 
-- **A.** Customers with water softeners only
-- **B.** Kidney dialysis patients and fish owners
+- **A.** Customers with private wells nearby
+- **B.** Customers with water softeners only
 - **C.** Businesses that use bottled water
-- **D.** Customers with private wells nearby
+- **D.** Kidney dialysis patients and fish owners
 
-**Answer: B. Kidney dialysis patients and fish owners**
+**Answer: D. Kidney dialysis patients and fish owners**
 
 Chloramine must be removed for dialysis water and is toxic to fish, so these users need notice.
 
-### 78: Disinfection and CT (medium)
+### 75: Disinfection and CT (medium)
 
 What is the main health concern with disinfection byproducts such as trihalomethanes?
 
-- **A.** They cause immediate stomach illness after a single glass
-- **B.** They make water cloudy
-- **C.** They raise water hardness
-- **D.** Long-term exposure may increase cancer risk
+- **A.** Long-term exposure may increase cancer risk
+- **B.** They cause immediate stomach illness after a single glass
+- **C.** They make water cloudy
+- **D.** They raise water hardness
 
-**Answer: D. Long-term exposure may increase cancer risk**
+**Answer: A. Long-term exposure may increase cancer risk**
 
 THMs and haloacetic acids are regulated because long-term exposure may raise cancer risk.
 
-### 79: Disinfection and CT (hard)
+### 76: Disinfection and CT (hard)
 
 Which approach reduces trihalomethane formation at a surface water plant?
 
-- **A.** Remove organic matter before chlorination
-- **B.** Lengthen contact time before filtration
-- **C.** Add chlorine earlier at the intake
-- **D.** Raise the pH before chlorination
+- **A.** Raise the pH before chlorination
+- **B.** Add chlorine earlier at the intake
+- **C.** Remove organic matter before chlorination
+- **D.** Lengthen contact time before filtration
 
-**Answer: A. Remove organic matter before chlorination**
+**Answer: C. Remove organic matter before chlorination**
 
 Removing precursors before chlorine contact lowers THM formation.
 
-### 80: Disinfection and CT (medium)
+### 77: Disinfection and CT (medium)
 
 What is a key advantage of ultraviolet disinfection?
 
-- **A.** It removes turbidity from the water
-- **B.** It softens the water as it passes
-- **C.** It inactivates Cryptosporidium at practical doses
-- **D.** It leaves a lasting residual in the mains for several days
+- **A.** It leaves a lasting residual in the mains for several days
+- **B.** It inactivates Cryptosporidium at practical doses
+- **C.** It softens the water as it passes
+- **D.** It removes turbidity from the water
 
-**Answer: C. It inactivates Cryptosporidium at practical doses**
+**Answer: B. It inactivates Cryptosporidium at practical doses**
 
 UV is effective against Cryptosporidium and Giardia but leaves no residual.
 
-### 81: Disinfection and CT (medium)
+### 78: Disinfection and CT (medium)
 
 Why must a chlorine residual be maintained after UV disinfection?
 
-- **A.** UV raises bacteria counts in storage
-- **B.** UV needs chlorine to operate the lamps
-- **C.** UV leaves no residual to protect the distribution system
-- **D.** UV turns the chlorine already in the water into a much stronger form
+- **A.** UV turns the chlorine already in the water into a much stronger form
+- **B.** UV raises bacteria counts in storage
+- **C.** UV needs chlorine to operate the lamps
+- **D.** UV leaves no residual to protect the distribution system
 
-**Answer: C. UV leaves no residual to protect the distribution system**
+**Answer: D. UV leaves no residual to protect the distribution system**
 
 UV disinfects only at the reactor, so a residual disinfectant protects water in the system.
 
-### 82: Disinfection and CT (hard)
+### 79: Disinfection and CT (hard)
 
 Which factor most reduces the effectiveness of UV disinfection?
 
@@ -1070,189 +1031,176 @@ Which factor most reduces the effectiveness of UV disinfection?
 
 Particles and dissolved compounds that absorb UV shield microorganisms from the light.
 
-### 83: Disinfection and CT (medium)
+### 80: Disinfection and CT (medium)
 
 Ozone is a strong disinfectant. What is one drawback?
 
-- **A.** It adds hardness to the water
-- **B.** It leaves no lasting residual
-- **C.** It forms chloramines in the mains
-- **D.** It raises turbidity after filtration
+- **A.** It raises turbidity after filtration
+- **B.** It adds hardness to the water
+- **C.** It leaves no lasting residual
+- **D.** It forms chloramines in the mains
 
-**Answer: B. It leaves no lasting residual**
+**Answer: C. It leaves no lasting residual**
 
 Ozone decays quickly, so a secondary disinfectant is still needed.
 
-### 84: Disinfection and CT (medium)
+### 81: Disinfection and CT (medium)
 
 What does a baffled clearwell improve?
 
-- **A.** The coagulant mixing energy at the rapid mix
+- **A.** The raw water temperature
 - **B.** The filter backwash rate
-- **C.** The raw water temperature
-- **D.** The effective contact time for disinfection
+- **C.** The effective contact time for disinfection
+- **D.** The coagulant mixing energy at the rapid mix
 
-**Answer: D. The effective contact time for disinfection**
+**Answer: C. The effective contact time for disinfection**
 
 Baffles reduce short-circuiting so more of the volume provides contact time.
 
-### 85: Disinfection and CT (hard)
+### 82: Disinfection and CT (hard)
 
 What does a baffling factor of 0.1 indicate about a tank?
 
-- **A.** A tank with ideal plug-flow contact time
-- **B.** Very poor baffling with heavy short-circuiting
+- **A.** Very poor baffling with heavy short-circuiting
+- **B.** A tank with ideal plug-flow contact time
 - **C.** Excellent plug-flow baffling
 - **D.** A tank with no volume
 
-**Answer: B. Very poor baffling with heavy short-circuiting**
+**Answer: A. Very poor baffling with heavy short-circuiting**
 
 A baffling factor near 0.1 means little of the tank volume counts toward contact time.
 
-### 86: Disinfection and CT (medium)
+### 83: Disinfection and CT (medium)
 
 What does log inactivation describe?
 
-- **A.** The number of hours of contact time
-- **B.** The chlorine dose in pounds per day
-- **C.** The percentage of organisms inactivated on a log scale
-- **D.** The amount of turbidity removed by the filters each day
+- **A.** The amount of turbidity removed by the filters each day
+- **B.** The percentage of organisms inactivated on a log scale
+- **C.** The number of hours of contact time
+- **D.** The chlorine dose in pounds per day
 
-**Answer: C. The percentage of organisms inactivated on a log scale**
+**Answer: B. The percentage of organisms inactivated on a log scale**
 
 Each log is a tenfold reduction. A 3-log inactivation means 99.9 percent.
 
-### 87: Disinfection and CT (medium)
+### 84: Disinfection and CT (medium)
 
 A 3-log removal or inactivation equals what percentage?
 
-- **A.** 99.9 percent
+- **A.** 99 percent
 - **B.** 99.99 percent
-- **C.** 99 percent
-- **D.** 90 percent
+- **C.** 90 percent
+- **D.** 99.9 percent
 
-**Answer: A. 99.9 percent**
+**Answer: D. 99.9 percent**
 
 Each log is a factor of ten: 1-log is 90 percent, 2-log is 99 percent and 3-log is 99.9 percent.
 
-### 88: Disinfection and CT (hard)
-
-What is the federal maximum residual disinfectant level for chlorine?
-
-- **A.** 10 mg/L as Cl2
-- **B.** 0.2 mg/L as Cl2
-- **C.** 1.0 mg/L as Cl2
-- **D.** 4.0 mg/L as Cl2
-
-**Answer: D. 4.0 mg/L as Cl2**
-
-The MRDL for chlorine and chloramine is 4.0 mg/L, measured as Cl2.
-
-### 89: Disinfection and CT (hard)
+### 85: Disinfection and CT (hard)
 
 What is the minimum disinfectant residual required at the entry point to the distribution system under federal surface water rules?
 
-- **A.** 1.0 mg/L
-- **B.** 0.02 mg/L
-- **C.** 0.2 mg/L
-- **D.** 4.0 mg/L
+- **A.** 0.02 mg/L
+- **B.** 0.2 mg/L
+- **C.** 4.0 mg/L
+- **D.** 1.0 mg/L
 
-**Answer: C. 0.2 mg/L**
+**Answer: B. 0.2 mg/L**
 
 Federal rules require at least 0.2 mg/L residual disinfectant entering the distribution system.
 
-### 90: Disinfection and CT (medium)
+### 86: Disinfection and CT (medium)
 
 Why should a chlorinator be checked for a stable residual after a large flow change?
 
-- **A.** The feed may not track the new flow
-- **B.** The chlorinator shuts down at low flow
-- **C.** The chlorine changes color at high flow
-- **D.** The residual rises when flow increases
+- **A.** The chlorine changes color at high flow
+- **B.** The residual rises when flow increases
+- **C.** The feed may not track the new flow
+- **D.** The chlorinator shuts down at low flow
 
-**Answer: A. The feed may not track the new flow**
+**Answer: C. The feed may not track the new flow**
 
 A dose that is not flow-paced can leave too little or too much residual after a flow change.
 
-### 91: Disinfection and CT (hard)
+### 87: Disinfection and CT (hard)
 
 Which disinfectant generates chlorite as a byproduct?
 
-- **A.** Ozone
+- **A.** Chlorine dioxide
 - **B.** Ultraviolet light
 - **C.** Free chlorine
-- **D.** Chlorine dioxide
+- **D.** Ozone
 
-**Answer: D. Chlorine dioxide**
+**Answer: A. Chlorine dioxide**
 
 Chlorine dioxide breaks down to chlorite, which is regulated in drinking water.
 
-### 92: Disinfection and CT (hard)
+### 88: Disinfection and CT (hard)
 
 Ozone can form which regulated byproduct when bromide is present?
 
-- **A.** Nitrate
-- **B.** Bromate
-- **C.** Chlorite
-- **D.** Chloroform
+- **A.** Chloroform
+- **B.** Chlorite
+- **C.** Nitrate
+- **D.** Bromate
 
-**Answer: B. Bromate**
+**Answer: D. Bromate**
 
 Ozone reacts with bromide to form bromate, a regulated byproduct.
 
-### 93: Corrosion control, iron, manganese and softening (medium)
+### 89: Corrosion control, iron, manganese and softening (medium)
 
 Why do utilities adjust pH and alkalinity in finished water?
 
 - **A.** To lower the chlorine demand at the intake
-- **B.** To raise the turbidity for testing
+- **B.** To make the water taste salty
 - **C.** To reduce corrosion of pipes and plumbing
-- **D.** To make the water taste salty
+- **D.** To raise the turbidity for testing
 
 **Answer: C. To reduce corrosion of pipes and plumbing**
 
 Stable pH and alkalinity reduce corrosion and the release of lead and copper.
 
-### 94: Corrosion control, iron, manganese and softening (medium)
+### 90: Corrosion control, iron, manganese and softening (medium)
 
 What is the purpose of adding orthophosphate to finished water?
 
-- **A.** To increase the hardness of the water
-- **B.** To disinfect the water in storage
+- **A.** To form a protective film inside pipes
+- **B.** To increase the hardness of the water
 - **C.** To remove iron from the source water
-- **D.** To form a protective film inside pipes
+- **D.** To disinfect the water in storage
 
-**Answer: D. To form a protective film inside pipes**
+**Answer: A. To form a protective film inside pipes**
 
 Orthophosphate forms a scale that limits corrosion and lead release.
 
-### 95: Corrosion control, iron, manganese and softening (medium)
+### 91: Corrosion control, iron, manganese and softening (medium)
 
 Why are lead and copper sampled at customer taps instead of at the plant?
 
-- **A.** Lead and copper mostly come from household plumbing
+- **A.** Plant water does not contain any metals
 - **B.** Taps are easier to reach than the plant
 - **C.** The plant has no approved method for measuring metals in water
-- **D.** Plant water does not contain any metals
+- **D.** Lead and copper mostly come from household plumbing
 
-**Answer: A. Lead and copper mostly come from household plumbing**
+**Answer: D. Lead and copper mostly come from household plumbing**
 
 Lead and copper usually enter water from service lines, solder and fixtures, so tap samples show exposure.
 
-### 96: Corrosion control, iron, manganese and softening (hard)
+### 92: Corrosion control, iron, manganese and softening (hard)
 
 What does the Langelier Saturation Index estimate?
 
-- **A.** The amount of free chlorine left in a storage tank after a day
+- **A.** The age of water in the system
 - **B.** Whether water tends to deposit or dissolve calcium carbonate
-- **C.** The turbidity of filtered water
-- **D.** The age of water in the system
+- **C.** The amount of free chlorine left in a storage tank after a day
+- **D.** The turbidity of filtered water
 
 **Answer: B. Whether water tends to deposit or dissolve calcium carbonate**
 
 A positive LSI suggests scale-forming water. A negative LSI suggests corrosive water.
 
-### 97: Corrosion control, iron, manganese and softening (easy)
+### 93: Corrosion control, iron, manganese and softening (easy)
 
 What causes red water complaints in a distribution system?
 
@@ -1265,72 +1213,72 @@ What causes red water complaints in a distribution system?
 
 Iron oxidizes and gives water a red or rusty color.
 
-### 98: Corrosion control, iron, manganese and softening (easy)
+### 94: Corrosion control, iron, manganese and softening (easy)
 
 What color staining is typical of manganese?
 
-- **A.** Bright green staining
-- **B.** White chalky deposits
-- **C.** Red rust staining
+- **A.** White chalky deposits
+- **B.** Red rust staining
+- **C.** Bright green staining
 - **D.** Black or brown staining
 
 **Answer: D. Black or brown staining**
 
 Oxidized manganese forms dark brown to black deposits on fixtures and laundry.
 
-### 99: Corrosion control, iron, manganese and softening (medium)
+### 95: Corrosion control, iron, manganese and softening (medium)
 
 Which chemical is commonly used to oxidize manganese before filtration?
 
 - **A.** Potassium permanganate
-- **B.** Sodium fluoride
-- **C.** Aluminum sulfate
+- **B.** Aluminum sulfate
+- **C.** Sodium fluoride
 - **D.** Calcium carbonate slurry
 
 **Answer: A. Potassium permanganate**
 
 Permanganate oxidizes manganese and iron so they can be removed by filtration.
 
-### 100: Corrosion control, iron, manganese and softening (medium)
+### 96: Corrosion control, iron, manganese and softening (medium)
 
 An overdose of potassium permanganate can give finished water what color?
 
-- **A.** Blue
+- **A.** Green
 - **B.** Pink
-- **C.** Green
-- **D.** Yellow
+- **C.** Yellow
+- **D.** Blue
 
 **Answer: B. Pink**
 
 Excess permanganate turns water pink, which customers notice.
 
-### 101: Corrosion control, iron, manganese and softening (hard)
+### 97: Corrosion control, iron, manganese and softening (hard)
 
 What does greensand filtration rely on to remove iron and manganese?
 
 - **A.** A membrane with very small pores
-- **B.** A media coating that oxidizes and adsorbs them
-- **C.** A softening resin that removes calcium
-- **D.** A biological layer of algae that grows on top of the sand
+- **B.** A biological layer of algae that grows on top of the sand
+- **C.** A media coating that oxidizes and adsorbs them
+- **D.** A softening resin that removes calcium
 
-**Answer: B. A media coating that oxidizes and adsorbs them**
+**Answer: C. A media coating that oxidizes and adsorbs them**
 
 Manganese greensand has an oxide coating that oxidizes and holds iron and manganese.
 
-### 102: Corrosion control, iron, manganese and softening (easy)
+### 98: Corrosion control, iron, manganese and softening (easy)
 
 What causes water hardness?
 
-- **A.** Chloride and sulfate
-- **B.** Iron and manganese
-- **C.** Calcium and magnesium
-- **D.** Sodium and potassium
+- **A.** Sodium and potassium
+- **B.** Chloride and sulfate
+- **C.** Iron and manganese
+- **D.** Calcium and magnesium
 
-**Answer: C. Calcium and magnesium**
+**Answer: D. Calcium and magnesium**
 
 Hardness is mainly the calcium and magnesium content of water.
 
-### 103: Corrosion control, iron, manganese and softening (medium)
+### 99: Corrosion control, iron, manganese and softening (medium)
 
 What is lime softening's basic principle?
 
@@ -1343,293 +1291,280 @@ What is lime softening's basic principle?
 
 Lime raises pH so calcium carbonate and magnesium hydroxide precipitate.
 
-### 104: Corrosion control, iron, manganese and softening (hard)
+### 100: Corrosion control, iron, manganese and softening (hard)
 
 Why is recarbonation used after lime softening?
 
 - **A.** To increase the turbidity of the water
-- **B.** To add more hardness to the water
-- **C.** To remove chlorine before storage
-- **D.** To lower pH and stabilize the water
+- **B.** To lower pH and stabilize the water
+- **C.** To add more hardness to the water
+- **D.** To remove chlorine before storage
 
-**Answer: D. To lower pH and stabilize the water**
+**Answer: B. To lower pH and stabilize the water**
 
 Carbon dioxide lowers the high pH left by softening and prevents scale in filters and pipes.
 
-### 105: Corrosion control, iron, manganese and softening (medium)
+### 101: Corrosion control, iron, manganese and softening (medium)
 
 What does an ion exchange softener swap for calcium and magnesium?
 
-- **A.** Chloride or sulfate
-- **B.** Fluoride or nitrate
-- **C.** Sodium or potassium
-- **D.** Iron or manganese
+- **A.** Iron or manganese
+- **B.** Sodium or potassium
+- **C.** Fluoride or nitrate
+- **D.** Chloride or sulfate
 
-**Answer: C. Sodium or potassium**
+**Answer: B. Sodium or potassium**
 
 Cation exchange resins release sodium or potassium as they capture hardness ions.
 
-### 106: Corrosion control, iron, manganese and softening (medium)
+### 102: Corrosion control, iron, manganese and softening (medium)
 
 What is the purpose of regenerating an ion exchange softener with brine?
 
-- **A.** To restore the resin's exchange capacity
-- **B.** To lower the water temperature before the softener bed
-- **C.** To disinfect the resin bed
-- **D.** To remove sand from the resin
+- **A.** To lower the water temperature before the softener bed
+- **B.** To remove sand from the resin
+- **C.** To restore the resin's exchange capacity
+- **D.** To disinfect the resin bed
 
-**Answer: A. To restore the resin's exchange capacity**
+**Answer: C. To restore the resin's exchange capacity**
 
 Brine pushes captured hardness off the resin and reloads it with sodium.
 
-### 107: Corrosion control, iron, manganese and softening (hard)
+### 103: Corrosion control, iron, manganese and softening (hard)
 
 Which complaint often follows very aggressive, low-alkalinity water?
 
-- **A.** Cloudy water from air
+- **A.** Blue-green stains from copper
 - **B.** White scale on faucets
 - **C.** Black stains from manganese
-- **D.** Blue-green stains from copper
+- **D.** Cloudy water from air
 
-**Answer: D. Blue-green stains from copper**
+**Answer: A. Blue-green stains from copper**
 
 Corrosive water dissolves copper plumbing, leaving blue-green stains.
 
-### 108: Corrosion control, iron, manganese and softening (hard)
+### 104: Corrosion control, iron, manganese and softening (hard)
 
 What does sequestering iron with polyphosphate do?
 
-- **A.** Removes the iron from the water before storage
-- **B.** Keeps iron dissolved so it does not stain
-- **C.** Settles iron at the bottom of tanks
-- **D.** Turns iron into a gas
+- **A.** Settles iron at the bottom of tanks
+- **B.** Removes the iron from the water before storage
+- **C.** Turns iron into a gas
+- **D.** Keeps iron dissolved so it does not stain
 
-**Answer: B. Keeps iron dissolved so it does not stain**
+**Answer: D. Keeps iron dissolved so it does not stain**
 
 Polyphosphate holds iron in solution to prevent color, but it does not remove it.
 
-### 109: Corrosion control, iron, manganese and softening (hard)
-
-Why should corrosion control changes be made carefully in older systems?
-
-- **A.** Corrosion control chemicals have little effect on old scale layers
-- **B.** Changing water chemistry can loosen scale and release metals
-- **C.** Older systems have no lead or copper
-- **D.** Older pipes need no pH adjustment
-
-**Answer: B. Changing water chemistry can loosen scale and release metals**
-
-A sudden change in chemistry can destabilize existing scale and raise lead or iron release.
-
-### 110: Pumping and hydraulics (easy)
+### 105: Pumping and hydraulics (easy)
 
 What type of pump is most common in water treatment plants?
 
-- **A.** Centrifugal pump
-- **B.** Diaphragm pump
-- **C.** Screw pump
-- **D.** Piston pump
+- **A.** Piston pump
+- **B.** Screw pump
+- **C.** Centrifugal pump
+- **D.** Diaphragm pump
 
-**Answer: A. Centrifugal pump**
+**Answer: C. Centrifugal pump**
 
 Centrifugal pumps handle large flows efficiently and are the plant workhorse.
 
-### 111: Pumping and hydraulics (medium)
+### 106: Pumping and hydraulics (medium)
 
 What is cavitation in a pump?
 
-- **A.** Air leaking into the motor windings and cooling fan
+- **A.** Vapor bubbles forming and collapsing in the pump
 - **B.** Oil mixing with the pumped water
-- **C.** Water freezing in the impeller
-- **D.** Vapor bubbles forming and collapsing in the pump
+- **C.** Air leaking into the motor windings and cooling fan
+- **D.** Water freezing in the impeller
 
-**Answer: D. Vapor bubbles forming and collapsing in the pump**
+**Answer: A. Vapor bubbles forming and collapsing in the pump**
 
 Low suction pressure lets water vaporize. The bubbles collapse violently and damage the impeller.
 
-### 112: Pumping and hydraulics (medium)
+### 107: Pumping and hydraulics (medium)
 
 Which sound is a classic sign of cavitation?
 
 - **A.** A soft clicking from the valve
-- **B.** A high squeal from the belt
-- **C.** A noise like gravel passing through the pump
-- **D.** A steady low hum from the motor and the coupling
+- **B.** A steady low hum from the motor and the coupling
+- **C.** A high squeal from the belt
+- **D.** A noise like gravel passing through the pump
 
-**Answer: C. A noise like gravel passing through the pump**
+**Answer: D. A noise like gravel passing through the pump**
 
 Collapsing vapor bubbles make a crackling, gravel-like noise.
 
-### 113: Pumping and hydraulics (hard)
+### 108: Pumping and hydraulics (hard)
 
 What does net positive suction head available need to exceed to prevent cavitation?
 
-- **A.** The net positive suction head required by the pump
-- **B.** The pump shutoff head
-- **C.** The motor horsepower rating
-- **D.** The total discharge head of the system at the design flow
+- **A.** The total discharge head of the system at the design flow
+- **B.** The net positive suction head required by the pump
+- **C.** The pump shutoff head
+- **D.** The motor horsepower rating
 
-**Answer: A. The net positive suction head required by the pump**
+**Answer: B. The net positive suction head required by the pump**
 
 NPSH available must exceed NPSH required, or the pump will cavitate.
 
-### 114: Pumping and hydraulics (medium)
+### 109: Pumping and hydraulics (medium)
 
 Why should a centrifugal pump not run long with its discharge valve closed?
 
-- **A.** The motor speed rises above its rating
+- **A.** The pump starts pumping backward
 - **B.** The water heats up and can damage the pump
-- **C.** The pump starts pumping backward
+- **C.** The motor speed rises above its rating
 - **D.** The suction line collapses at once
 
 **Answer: B. The water heats up and can damage the pump**
 
 With no flow, energy goes into heating the trapped water, which can damage seals and bearings.
 
-### 115: Pumping and hydraulics (medium)
+### 110: Pumping and hydraulics (medium)
 
 What does a pump curve show?
 
-- **A.** How chlorine demand changes with time
+- **A.** How head and flow relate for that pump
 - **B.** How water temperature affects turbidity
 - **C.** How much sludge a basin holds
-- **D.** How head and flow relate for that pump
+- **D.** How chlorine demand changes with time
 
-**Answer: D. How head and flow relate for that pump**
+**Answer: A. How head and flow relate for that pump**
 
 A pump curve plots head against flow, often with efficiency and power.
 
-### 116: Pumping and hydraulics (easy)
+### 111: Pumping and hydraulics (easy)
 
 What is the purpose of a check valve on a pump discharge?
 
-- **A.** To measure the flow rate from the pump
-- **B.** To raise the pump discharge pressure
-- **C.** To stop backflow when the pump stops
-- **D.** To control the motor speed
+- **A.** To raise the pump discharge pressure
+- **B.** To control the motor speed
+- **C.** To measure the flow rate from the pump
+- **D.** To stop backflow when the pump stops
 
-**Answer: C. To stop backflow when the pump stops**
+**Answer: D. To stop backflow when the pump stops**
 
 A check valve lets water flow one way and closes when the pump stops.
 
-### 117: Pumping and hydraulics (medium)
+### 112: Pumping and hydraulics (medium)
 
 What is water hammer?
 
-- **A.** A pressure surge from a sudden change in flow
-- **B.** A slow drop in tank level
-- **C.** A slow leak in a pump suction line that draws in air
-- **D.** A rattling motor bearing
+- **A.** A slow drop in tank level
+- **B.** A rattling motor bearing
+- **C.** A pressure surge from a sudden change in flow
+- **D.** A slow leak in a pump suction line that draws in air
 
-**Answer: A. A pressure surge from a sudden change in flow**
+**Answer: C. A pressure surge from a sudden change in flow**
 
 Closing a valve or stopping a pump quickly sends a pressure wave through the pipe.
 
-### 118: Pumping and hydraulics (medium)
+### 113: Pumping and hydraulics (medium)
 
 What is static head?
 
-- **A.** The pressure measured at the pump discharge when it runs
-- **B.** The pressure loss from pipe friction
-- **C.** The speed of water in the pipe
-- **D.** The vertical height the water must be lifted
+- **A.** The vertical height the water must be lifted
+- **B.** The speed of water in the pipe
+- **C.** The pressure measured at the pump discharge when it runs
+- **D.** The pressure loss from pipe friction
 
-**Answer: D. The vertical height the water must be lifted**
+**Answer: A. The vertical height the water must be lifted**
 
 Static head is the elevation difference between water surfaces, without flow losses.
 
-### 119: Pumping and hydraulics (hard)
+### 114: Pumping and hydraulics (hard)
 
 Two identical pumps are run in parallel. What mainly increases?
 
-- **A.** Motor voltage
+- **A.** Head at zero flow
 - **B.** Flow
-- **C.** Head at zero flow
-- **D.** Pipe diameter
+- **C.** Pipe diameter
+- **D.** Motor voltage
 
 **Answer: B. Flow**
 
 Parallel pumps add flow at about the same head. Series pumps add head.
 
-### 120: Pumping and hydraulics (medium)
+### 115: Pumping and hydraulics (medium)
 
 What does a variable frequency drive change on a pump?
 
 - **A.** The impeller diameter
-- **B.** The suction lift
-- **C.** The motor speed
-- **D.** The pipe diameter
+- **B.** The pipe diameter
+- **C.** The suction lift
+- **D.** The motor speed
 
-**Answer: C. The motor speed**
+**Answer: D. The motor speed**
 
 A VFD adjusts motor speed so the pump matches demand.
 
-### 121: Pumping and hydraulics (easy)
+### 116: Pumping and hydraulics (easy)
 
 What is the purpose of packing or a mechanical seal on a pump?
 
 - **A.** To cool the motor windings
-- **B.** To limit leakage where the shaft passes through the casing
-- **C.** To filter the pumped water
-- **D.** To keep the impeller balanced on the shaft at full motor speed
+- **B.** To keep the impeller balanced on the shaft at full motor speed
+- **C.** To limit leakage where the shaft passes through the casing
+- **D.** To filter the pumped water
 
-**Answer: B. To limit leakage where the shaft passes through the casing**
+**Answer: C. To limit leakage where the shaft passes through the casing**
 
 Packing or seals control leakage around the rotating shaft.
 
-### 122: Pumping and hydraulics (medium)
+### 117: Pumping and hydraulics (medium)
 
 Why is a small, steady drip allowed from pump packing?
 
-- **A.** It drains air from the casing
-- **B.** It shows the pump is cavitating
-- **C.** It cools and lubricates the packing
-- **D.** It measures the flow rate
+- **A.** It cools and lubricates the packing
+- **B.** It measures the flow rate
+- **C.** It shows the pump is cavitating
+- **D.** It drains air from the casing
 
-**Answer: C. It cools and lubricates the packing**
+**Answer: A. It cools and lubricates the packing**
 
 Packing needs a little leakage for cooling and lubrication. A seal is designed not to drip.
 
-### 123: Pumping and hydraulics (medium)
+### 118: Pumping and hydraulics (medium)
 
 What does friction loss in a pipe depend on?
 
 - **A.** The chlorine residual and the pH of the water
-- **B.** The pump motor voltage
-- **C.** The color of the pipe coating
+- **B.** The color of the pipe coating
+- **C.** The pump motor voltage
 - **D.** Flow velocity, pipe length and roughness
 
 **Answer: D. Flow velocity, pipe length and roughness**
 
 Friction loss rises with velocity, length and pipe roughness.
 
-### 124: Pumping and hydraulics (easy)
+### 119: Pumping and hydraulics (easy)
 
 What is priming a pump?
 
-- **A.** Filling the pump and suction line with water before starting
-- **B.** Testing the motor insulation
-- **C.** Painting the pump casing
-- **D.** Adding fresh oil to the pump bearings and checking the seal flush
+- **A.** Painting the pump casing
+- **B.** Filling the pump and suction line with water before starting
+- **C.** Adding fresh oil to the pump bearings and checking the seal flush
+- **D.** Testing the motor insulation
 
-**Answer: A. Filling the pump and suction line with water before starting**
+**Answer: B. Filling the pump and suction line with water before starting**
 
 Most centrifugal pumps cannot move air and must be filled with water before starting.
 
-### 125: Pumping and hydraulics (medium)
+### 120: Pumping and hydraulics (medium)
 
 Why are motor amp readings logged on large pumps?
 
-- **A.** Amps replace flow metering
-- **B.** Amps measure the water temperature
-- **C.** Amps show the chlorine residual
-- **D.** Changes can reveal wear or blockage
+- **A.** Amps show the chlorine residual
+- **B.** Amps replace flow metering
+- **C.** Changes can reveal wear or blockage
+- **D.** Amps measure the water temperature
 
-**Answer: D. Changes can reveal wear or blockage**
+**Answer: C. Changes can reveal wear or blockage**
 
 A rise or drop in amps compared with normal can signal clogging, wear or a valve problem.
 
-### 126: Chemical feed and process control (easy)
+### 121: Chemical feed and process control (easy)
 
 What does a chemical feed pump calibration check confirm?
 
@@ -1642,64 +1577,51 @@ What does a chemical feed pump calibration check confirm?
 
 Calibration compares actual delivered volume with the setting, often with a calibration cylinder.
 
-### 127: Chemical feed and process control (medium)
+### 122: Chemical feed and process control (medium)
 
 Why is a day tank used for liquid chemicals?
 
-- **A.** To dilute the chemical to a weaker strength
-- **B.** To store backwash water for reuse
+- **A.** To heat the chemical before feeding
+- **B.** To dilute the chemical to a weaker strength
 - **C.** To limit how much chemical can be fed by mistake
-- **D.** To heat the chemical before feeding
+- **D.** To store backwash water for reuse
 
 **Answer: C. To limit how much chemical can be fed by mistake**
 
 A day tank holds about one day of supply, limiting the damage from a runaway feed.
 
-### 128: Chemical feed and process control (medium)
+### 123: Chemical feed and process control (medium)
 
 What does flow-paced chemical feed do?
 
-- **A.** Changes the feed rate as plant flow changes
-- **B.** Keeps the feed rate fixed at all flows
-- **C.** Feeds chemical only at night
-- **D.** Stops the feed when the residual is high
+- **A.** Stops the feed when the residual is high
+- **B.** Feeds chemical only at night
+- **C.** Keeps the feed rate fixed at all flows
+- **D.** Changes the feed rate as plant flow changes
 
-**Answer: A. Changes the feed rate as plant flow changes**
+**Answer: D. Changes the feed rate as plant flow changes**
 
 Flow pacing keeps the dose steady by matching feed to flow.
 
-### 129: Chemical feed and process control (easy)
+### 124: Chemical feed and process control (easy)
 
 Why must chemical deliveries be checked before unloading?
 
-- **A.** To test the driver's safety training
-- **B.** To measure the truck's weight on the scale for accurate billing
-- **C.** To confirm the right chemical goes into the right tank
-- **D.** To speed up the unloading process
+- **A.** To confirm the right chemical goes into the right tank
+- **B.** To test the driver's safety training
+- **C.** To speed up the unloading process
+- **D.** To measure the truck's weight on the scale for accurate billing
 
-**Answer: C. To confirm the right chemical goes into the right tank**
+**Answer: A. To confirm the right chemical goes into the right tank**
 
 Unloading into the wrong tank can cause dangerous reactions or wrong dosing.
 
-### 130: Chemical feed and process control (easy)
-
-Which document lists the hazards and handling rules for a chemical?
-
-- **A.** The jar test record
-- **B.** The safety data sheet
-- **C.** The monthly operating report
-- **D.** The pump curve sheet
-
-**Answer: B. The safety data sheet**
-
-A safety data sheet (SDS) describes hazards, handling, storage and first aid.
-
-### 131: Chemical feed and process control (medium)
+### 125: Chemical feed and process control (medium)
 
 What is the purpose of a fluoride feed check against the target dose?
 
-- **A.** To raise hardness in the finished water
-- **B.** To kill bacteria in the clearwell
+- **A.** To kill bacteria in the clearwell
+- **B.** To raise hardness in the finished water
 - **C.** To remove natural fluoride from the source water before treatment
 - **D.** To keep fluoride in the beneficial range without overfeed
 
@@ -1707,142 +1629,142 @@ What is the purpose of a fluoride feed check against the target dose?
 
 Fluoride feed is controlled closely because overfeed is a health concern.
 
-### 132: Chemical feed and process control (medium)
+### 126: Chemical feed and process control (medium)
 
 Why is sodium hypochlorite stored out of heat and sunlight?
 
-- **A.** It loses strength faster when warm or exposed to light
-- **B.** It freezes at room temperature
-- **C.** It slowly turns into chlorine gas when it is kept in the dark
-- **D.** It becomes explosive in shade
+- **A.** It freezes at room temperature
+- **B.** It loses strength faster when warm or exposed to light
+- **C.** It becomes explosive in shade
+- **D.** It slowly turns into chlorine gas when it is kept in the dark
 
-**Answer: A. It loses strength faster when warm or exposed to light**
+**Answer: B. It loses strength faster when warm or exposed to light**
 
 Hypochlorite decomposes faster with heat and light, lowering its strength and forming chlorate.
 
-### 133: Chemical feed and process control (medium)
+### 127: Chemical feed and process control (medium)
 
 What can happen if acid and hypochlorite are mixed?
 
 - **A.** The solution turns into lime
-- **B.** Chlorine gas is released
-- **C.** The solution becomes inert water
-- **D.** The solution forms solid alum
+- **B.** The solution forms solid alum
+- **C.** Chlorine gas is released
+- **D.** The solution becomes inert water
 
-**Answer: B. Chlorine gas is released**
+**Answer: C. Chlorine gas is released**
 
 Acid releases chlorine gas from hypochlorite, a serious hazard.
 
-### 134: Chemical feed and process control (easy)
+### 128: Chemical feed and process control (easy)
 
 Why is secondary containment built around chemical tanks?
 
-- **A.** To mix the chemicals before feeding
-- **B.** To weigh the chemicals each day
-- **C.** To hold spills if a tank leaks
-- **D.** To heat the chemicals in winter
+- **A.** To hold spills if a tank leaks
+- **B.** To heat the chemicals in winter
+- **C.** To weigh the chemicals each day
+- **D.** To mix the chemicals before feeding
 
-**Answer: C. To hold spills if a tank leaks**
+**Answer: A. To hold spills if a tank leaks**
 
 Containment keeps spilled chemicals from reaching drains or mixing with other chemicals.
 
-### 135: Chemical feed and process control (medium)
+### 129: Chemical feed and process control (medium)
 
 A chlorine residual analyzer drifts upward while dose is unchanged. What should the operator do first?
 
-- **A.** Verify the analyzer with a grab sample
-- **B.** Ignore the reading until next week
-- **C.** Cut the chlorine feed in half
+- **A.** Ignore the reading until next week
+- **B.** Cut the chlorine feed in half
+- **C.** Verify the analyzer with a grab sample
 - **D.** Raise the coagulant dose
 
-**Answer: A. Verify the analyzer with a grab sample**
+**Answer: C. Verify the analyzer with a grab sample**
 
 Confirm the instrument with a manual test before changing the process.
 
-### 136: Chemical feed and process control (easy)
+### 130: Chemical feed and process control (easy)
 
 What is the purpose of a jar test after a raw water change?
 
-- **A.** To calibrate the turbidimeters
-- **B.** To check fluoride in finished water
-- **C.** To measure chlorine demand in storage
-- **D.** To reset coagulant dose for new conditions
+- **A.** To check fluoride in finished water
+- **B.** To reset coagulant dose for new conditions
+- **C.** To calibrate the turbidimeters
+- **D.** To measure chlorine demand in storage
 
-**Answer: D. To reset coagulant dose for new conditions**
+**Answer: B. To reset coagulant dose for new conditions**
 
 Raw water changes alter coagulant demand. Jar tests guide the new dose.
 
-### 137: Chemical feed and process control (hard)
+### 131: Chemical feed and process control (hard)
 
 What does an anti-siphon valve on a chemical feed line prevent?
 
-- **A.** The tank overflowing during delivery
-- **B.** The pump overheating at low flow
-- **C.** Chemical being drawn into the line when pressure drops
-- **D.** Water flowing back into the chemical day tank from the main
+- **A.** The pump overheating at low flow
+- **B.** The tank overflowing during delivery
+- **C.** Water flowing back into the chemical day tank from the main
+- **D.** Chemical being drawn into the line when pressure drops
 
-**Answer: C. Chemical being drawn into the line when pressure drops**
+**Answer: D. Chemical being drawn into the line when pressure drops**
 
 An anti-siphon valve stops uncontrolled chemical flow when downstream pressure falls.
 
-### 138: Chemical feed and process control (easy)
+### 132: Chemical feed and process control (easy)
 
 Why should feed rates be recorded at each shift?
 
 - **A.** To track usage and spot feed problems early
-- **B.** To calculate the operator's overtime pay for that shift
-- **C.** To measure the clearwell level
-- **D.** To set the plant's water rates
+- **B.** To set the plant's water rates
+- **C.** To calculate the operator's overtime pay for that shift
+- **D.** To measure the clearwell level
 
 **Answer: A. To track usage and spot feed problems early**
 
 Daily usage records reveal pump failures, leaks or overfeeds.
 
-### 139: Chemical feed and process control (medium)
+### 133: Chemical feed and process control (medium)
 
 Which chemical is commonly used to raise pH in finished water?
 
-- **A.** Ferric chloride
-- **B.** Sulfuric acid
-- **C.** Alum
-- **D.** Sodium hydroxide
+- **A.** Sulfuric acid
+- **B.** Sodium hydroxide
+- **C.** Ferric chloride
+- **D.** Alum
 
-**Answer: D. Sodium hydroxide**
+**Answer: B. Sodium hydroxide**
 
 Caustic soda (sodium hydroxide) raises pH for corrosion control.
 
-### 140: Monitoring, regulations and reporting (easy)
+### 134: Monitoring, regulations and reporting (easy)
 
 Which federal law sets national standards for public drinking water?
 
 - **A.** The Clean Air Act
-- **B.** The Safe Drinking Water Act
-- **C.** The Clean Water Act
-- **D.** The Resource Conservation and Recovery Act
+- **B.** The Resource Conservation and Recovery Act
+- **C.** The Safe Drinking Water Act
+- **D.** The Clean Water Act
 
-**Answer: B. The Safe Drinking Water Act**
+**Answer: C. The Safe Drinking Water Act**
 
 The Safe Drinking Water Act authorizes EPA to set drinking water standards.
 
-### 141: Monitoring, regulations and reporting (easy)
+### 135: Monitoring, regulations and reporting (easy)
 
 What is a maximum contaminant level?
 
 - **A.** The highest level of a contaminant allowed in drinking water
-- **B.** The level at which a pump shuts off
-- **C.** The level that causes a taste complaint
-- **D.** The highest level detected in the system during the last calendar year
+- **B.** The level that causes a taste complaint
+- **C.** The highest level detected in the system during the last calendar year
+- **D.** The level at which a pump shuts off
 
 **Answer: A. The highest level of a contaminant allowed in drinking water**
 
 An MCL is the enforceable limit for a contaminant in drinking water.
 
-### 142: Monitoring, regulations and reporting (medium)
+### 136: Monitoring, regulations and reporting (medium)
 
 What is a maximum contaminant level goal?
 
-- **A.** The level allowed for one day only
-- **B.** The enforceable limit that the state sets for each contaminant
+- **A.** The enforceable limit that the state sets for each contaminant
+- **B.** The level allowed for one day only
 - **C.** The average level found in a state
 - **D.** A non-enforceable health goal with no expected risk
 
@@ -1850,254 +1772,241 @@ What is a maximum contaminant level goal?
 
 An MCLG is a health-based goal. The MCL is set as close to it as feasible.
 
-### 143: Monitoring, regulations and reporting (medium)
+### 137: Monitoring, regulations and reporting (medium)
 
 What is the federal MCL for nitrate measured as nitrogen?
 
-- **A.** 1 mg/L
-- **B.** 10 mg/L
-- **C.** 50 mg/L
-- **D.** 0.1 mg/L
+- **A.** 0.1 mg/L
+- **B.** 50 mg/L
+- **C.** 10 mg/L
+- **D.** 1 mg/L
 
-**Answer: B. 10 mg/L**
+**Answer: C. 10 mg/L**
 
 Nitrate's MCL is 10 mg/L as nitrogen because higher levels endanger infants.
 
-### 144: Monitoring, regulations and reporting (medium)
+### 138: Monitoring, regulations and reporting (medium)
 
 Why is nitrate especially dangerous for infants?
 
-- **A.** It raises infant body temperature
+- **A.** It can cause methemoglobinemia, or blue baby syndrome
 - **B.** It causes tooth decay in infants
-- **C.** It can cause methemoglobinemia, or blue baby syndrome
+- **C.** It raises infant body temperature
 - **D.** It makes infant formula too salty for a baby to digest well
 
-**Answer: C. It can cause methemoglobinemia, or blue baby syndrome**
+**Answer: A. It can cause methemoglobinemia, or blue baby syndrome**
 
 Nitrate reduces the blood's ability to carry oxygen in infants.
 
-### 145: Monitoring, regulations and reporting (hard)
+### 139: Monitoring, regulations and reporting (hard)
 
 What is the federal MCL for total trihalomethanes?
 
-- **A.** 8.0 mg/L
+- **A.** 0.800 mg/L
 - **B.** 0.010 mg/L
-- **C.** 0.800 mg/L
+- **C.** 8.0 mg/L
 - **D.** 0.080 mg/L
 
 **Answer: D. 0.080 mg/L**
 
 Total THMs are limited to 0.080 mg/L as a locational running annual average.
 
-### 146: Monitoring, regulations and reporting (hard)
+### 140: Monitoring, regulations and reporting (hard)
 
 What is the federal MCL for the five haloacetic acids?
 
 - **A.** 0.006 mg/L
-- **B.** 0.080 mg/L
-- **C.** 0.060 mg/L
+- **B.** 0.060 mg/L
+- **C.** 0.080 mg/L
 - **D.** 0.600 mg/L
 
-**Answer: C. 0.060 mg/L**
+**Answer: B. 0.060 mg/L**
 
 HAA5 is limited to 0.060 mg/L as a locational running annual average.
 
-### 147: Monitoring, regulations and reporting (hard)
+### 141: Monitoring, regulations and reporting (hard)
 
 What is the federal MCL for arsenic?
 
-- **A.** 0.001 mg/L
-- **B.** 0.010 mg/L
-- **C.** 0.050 mg/L
-- **D.** 0.100 mg/L
+- **A.** 0.010 mg/L
+- **B.** 0.100 mg/L
+- **C.** 0.001 mg/L
+- **D.** 0.050 mg/L
 
-**Answer: B. 0.010 mg/L**
+**Answer: A. 0.010 mg/L**
 
 The arsenic MCL is 0.010 mg/L, or 10 micrograms per liter.
 
-### 148: Monitoring, regulations and reporting (hard)
+### 142: Monitoring, regulations and reporting (hard)
 
 What is the federal enforceable limit for fluoride?
 
-- **A.** 4.0 mg/L
-- **B.** 0.4 mg/L
-- **C.** 1.0 mg/L
-- **D.** 10 mg/L
+- **A.** 10 mg/L
+- **B.** 1.0 mg/L
+- **C.** 0.4 mg/L
+- **D.** 4.0 mg/L
 
-**Answer: A. 4.0 mg/L**
+**Answer: D. 4.0 mg/L**
 
 The fluoride MCL is 4.0 mg/L. A secondary standard of 2.0 mg/L addresses tooth staining.
 
-### 149: Monitoring, regulations and reporting (hard)
+### 143: Monitoring, regulations and reporting (hard)
 
 What does a locational running annual average use?
 
 - **A.** The highest single sample in a year
 - **B.** The average of four quarters at each monitoring site
-- **C.** The lowest result at each site
-- **D.** The average of all monitoring sites together for one month
+- **C.** The average of all monitoring sites together for one month
+- **D.** The lowest result at each site
 
 **Answer: B. The average of four quarters at each monitoring site**
 
 Disinfection byproduct compliance uses a running annual average calculated at each location.
 
-### 150: Monitoring, regulations and reporting (hard)
-
-What does a Tier 1 public notice require?
-
-- **A.** Notice only to the state agency
-- **B.** Notice within one year of the violation
-- **C.** Notice in the annual water quality report
-- **D.** Notice as soon as possible, within 24 hours
-
-**Answer: D. Notice as soon as possible, within 24 hours**
-
-Tier 1 covers situations with immediate health risk and requires notice within 24 hours.
-
-### 151: Monitoring, regulations and reporting (easy)
+### 144: Monitoring, regulations and reporting (easy)
 
 What is a consumer confidence report?
 
-- **A.** A monthly report of chemical purchases
-- **B.** A record of operator training hours
+- **A.** A list of customer complaints
+- **B.** A monthly report of chemical purchases
 - **C.** An annual water quality report to customers
-- **D.** A list of customer complaints
+- **D.** A record of operator training hours
 
 **Answer: C. An annual water quality report to customers**
 
 Community water systems must give customers an annual report on water quality.
 
-### 152: Monitoring, regulations and reporting (easy)
+### 145: Monitoring, regulations and reporting (easy)
 
 Why are records of turbidity and residuals kept?
 
-- **A.** To show compliance and track process performance
-- **B.** To schedule pump replacement
+- **A.** To schedule pump replacement
+- **B.** To calculate customer bills
 - **C.** To measure employee attendance and overtime at the plant
-- **D.** To calculate customer bills
+- **D.** To show compliance and track process performance
 
-**Answer: A. To show compliance and track process performance**
+**Answer: D. To show compliance and track process performance**
 
 Operating records prove compliance and help spot trends.
 
-### 153: Monitoring, regulations and reporting (medium)
+### 146: Monitoring, regulations and reporting (medium)
 
 Which contaminant group does the Surface Water Treatment Rule mainly address?
 
 - **A.** Radioactive minerals from rocks
 - **B.** Industrial solvents and degreasers discharged from factories
-- **C.** Pesticides from farm runoff
-- **D.** Microbial pathogens such as Giardia and viruses
+- **C.** Microbial pathogens such as Giardia and viruses
+- **D.** Pesticides from farm runoff
 
-**Answer: D. Microbial pathogens such as Giardia and viruses**
+**Answer: C. Microbial pathogens such as Giardia and viruses**
 
 The SWTR requires filtration and disinfection to control pathogens.
 
-### 154: Monitoring, regulations and reporting (hard)
+### 147: Monitoring, regulations and reporting (hard)
 
 Under the federal surface water rules, how much Giardia removal and inactivation is required?
 
-- **A.** 3-log
-- **B.** 6-log
+- **A.** 6-log
+- **B.** 3-log
 - **C.** 1-log
 - **D.** 0.5-log
 
-**Answer: A. 3-log**
+**Answer: B. 3-log**
 
 The Surface Water Treatment Rule requires at least 99.9 percent (3-log) removal and inactivation of Giardia.
 
-### 155: Monitoring, regulations and reporting (hard)
+### 148: Monitoring, regulations and reporting (hard)
 
 Under the federal surface water rules, how much virus removal and inactivation is required?
 
-- **A.** 1-log
-- **B.** 4-log
+- **A.** 4-log
+- **B.** 3-log
 - **C.** 2-log
-- **D.** 3-log
+- **D.** 1-log
 
-**Answer: B. 4-log**
+**Answer: A. 4-log**
 
 The Surface Water Treatment Rule requires at least 99.99 percent (4-log) removal and inactivation of viruses.
 
-### 156: Monitoring, regulations and reporting (easy)
+### 149: Monitoring, regulations and reporting (easy)
 
 What does a boil water advisory tell customers?
 
-- **A.** To drink only hot water from the tap
-- **B.** To add bleach to all their water
-- **C.** To boil water before drinking because it may be unsafe
-- **D.** To stop using tap water for drinking and bathing until further notice
+- **A.** To stop using tap water for drinking and bathing until further notice
+- **B.** To boil water before drinking because it may be unsafe
+- **C.** To drink only hot water from the tap
+- **D.** To add bleach to all their water
 
-**Answer: C. To boil water before drinking because it may be unsafe**
+**Answer: B. To boil water before drinking because it may be unsafe**
 
 A boil advisory warns of possible microbial contamination and tells customers to boil drinking water.
 
-### 157: Monitoring, regulations and reporting (easy)
+### 150: Monitoring, regulations and reporting (easy)
 
 Which rule addresses lead and copper in drinking water?
 
 - **A.** The Arsenic Rule
-- **B.** The Lead and Copper Rule
-- **C.** The Ground Water Rule
-- **D.** The Total Coliform Rule
+- **B.** The Ground Water Rule
+- **C.** The Total Coliform Rule
+- **D.** The Lead and Copper Rule
 
-**Answer: B. The Lead and Copper Rule**
+**Answer: D. The Lead and Copper Rule**
 
 The Lead and Copper Rule requires corrosion control and tap sampling.
 
-### 158: Monitoring, regulations and reporting (hard)
+### 151: Monitoring, regulations and reporting (hard)
 
 What is the main purpose of the Revised Total Coliform Rule?
 
-- **A.** To find and fix pathways for microbial contamination
+- **A.** To limit the chlorine residual held in storage tanks and towers
 - **B.** To set limits for hardness
-- **C.** To regulate pump efficiency
-- **D.** To limit the chlorine residual held in storage tanks and towers
+- **C.** To find and fix pathways for microbial contamination
+- **D.** To regulate pump efficiency
 
-**Answer: A. To find and fix pathways for microbial contamination**
+**Answer: C. To find and fix pathways for microbial contamination**
 
 The RTCR uses coliform monitoring to trigger assessments and correct sanitary defects.
 
-### 159: Monitoring, regulations and reporting (medium)
+### 152: Monitoring, regulations and reporting (medium)
 
 Why are sample sites chosen in advance for a coliform sampling plan?
 
-- **A.** To avoid sampling dead ends
-- **B.** To use the cleanest taps in the newest buildings
-- **C.** To save on laboratory costs
-- **D.** To represent the whole system consistently
+- **A.** To represent the whole system consistently
+- **B.** To save on laboratory costs
+- **C.** To avoid sampling dead ends
+- **D.** To use the cleanest taps in the newest buildings
 
-**Answer: D. To represent the whole system consistently**
+**Answer: A. To represent the whole system consistently**
 
 A written plan picks representative sites so results reflect the whole system.
 
-### 160: Monitoring, regulations and reporting (easy)
+### 153: Monitoring, regulations and reporting (easy)
 
 What should an operator do if an emergency could affect water safety?
 
 - **A.** Keep the event out of the records until the cause is fully known
-- **B.** Shut off water to the entire town
-- **C.** Follow the emergency response plan and notify the required parties
-- **D.** Wait for the next routine sample
+- **B.** Wait for the next routine sample
+- **C.** Shut off water to the entire town
+- **D.** Follow the emergency response plan and notify the required parties
 
-**Answer: C. Follow the emergency response plan and notify the required parties**
+**Answer: D. Follow the emergency response plan and notify the required parties**
 
 Emergency plans set out steps and notifications so the response is fast and correct.
 
-### 161: Laboratory (easy)
+### 154: Laboratory (easy)
 
 Why must a bacteriological sample be collected in a sterile bottle?
 
-- **A.** To preserve the chlorine residual
-- **B.** To keep the water cold during transport
-- **C.** To avoid contaminating the sample
+- **A.** To avoid contaminating the sample
+- **B.** To preserve the chlorine residual
+- **C.** To keep the water cold during transport
 - **D.** To prevent the water from freezing
 
-**Answer: C. To avoid contaminating the sample**
+**Answer: A. To avoid contaminating the sample**
 
 Any contamination from the bottle would produce a false positive result.
 
-### 162: Laboratory (medium)
+### 155: Laboratory (medium)
 
 What is sodium thiosulfate in a coliform bottle for?
 
@@ -2110,142 +2019,129 @@ What is sodium thiosulfate in a coliform bottle for?
 
 Thiosulfate stops chlorine from killing bacteria after collection.
 
-### 163: Laboratory (medium)
+### 156: Laboratory (medium)
 
 Why should a tap run before collecting a bacteriological sample?
 
-- **A.** To add air to the sample
-- **B.** To heat the sample water to room temperature first
-- **C.** To clean the sample bottle
-- **D.** To flush water standing in the service line
+- **A.** To clean the sample bottle
+- **B.** To add air to the sample
+- **C.** To flush water standing in the service line
+- **D.** To heat the sample water to room temperature first
 
-**Answer: D. To flush water standing in the service line**
+**Answer: C. To flush water standing in the service line**
 
 Flushing gives a sample that represents water in the main.
 
-### 164: Laboratory (medium)
+### 157: Laboratory (medium)
 
 Which method is commonly used to measure free chlorine in the field?
 
-- **A.** DPD colorimetric test
-- **B.** Jar test
-- **C.** Membrane filter test
-- **D.** Titration for hardness
+- **A.** Titration for hardness
+- **B.** DPD colorimetric test
+- **C.** Jar test
+- **D.** Membrane filter test
 
-**Answer: A. DPD colorimetric test**
+**Answer: B. DPD colorimetric test**
 
 DPD reacts with chlorine to produce a pink color measured by a colorimeter.
 
-### 165: Laboratory (hard)
+### 158: Laboratory (hard)
 
 What is the holding time concern for bacteriological samples?
 
-- **A.** They must be frozen solid before they are shipped for analysis
-- **B.** They can be held for a month
-- **C.** They must reach the lab quickly, usually within 30 hours
-- **D.** They must be heated before shipping
+- **A.** They must reach the lab quickly, usually within 30 hours
+- **B.** They must be frozen solid before they are shipped for analysis
+- **C.** They must be heated before shipping
+- **D.** They can be held for a month
 
-**Answer: C. They must reach the lab quickly, usually within 30 hours**
+**Answer: A. They must reach the lab quickly, usually within 30 hours**
 
 Samples must be analyzed soon after collection or the results are invalid.
 
-### 166: Laboratory (medium)
+### 159: Laboratory (medium)
 
 Why is a turbidimeter calibrated with primary standards?
 
-- **A.** To heat the sample cell
+- **A.** To remove chlorine from the sample
 - **B.** To raise the turbidity of the sample
-- **C.** To remove chlorine from the sample
+- **C.** To heat the sample cell
 - **D.** To make sure readings are accurate
 
 **Answer: D. To make sure readings are accurate**
 
 Calibration against known standards keeps readings reliable for compliance.
 
-### 167: Laboratory (medium)
+### 160: Laboratory (medium)
 
 What does a scratched or dirty sample cell do to a turbidity reading?
 
 - **A.** It has no effect on the reading
-- **B.** It makes the reading falsely high
-- **C.** It converts the reading to color units
+- **B.** It converts the reading to color units
+- **C.** It makes the reading falsely high
 - **D.** It makes the reading falsely low
 
-**Answer: B. It makes the reading falsely high**
+**Answer: C. It makes the reading falsely high**
 
 Scratches and smudges scatter light and inflate the reading.
 
-### 168: Laboratory (easy)
+### 161: Laboratory (easy)
 
 How is pH meter accuracy checked?
 
-- **A.** With buffer solutions of known pH
-- **B.** With a turbidity standard
-- **C.** With a chlorine standard
-- **D.** With distilled water and a clean beaker
+- **A.** With a chlorine standard
+- **B.** With distilled water and a clean beaker
+- **C.** With buffer solutions of known pH
+- **D.** With a turbidity standard
 
-**Answer: A. With buffer solutions of known pH**
+**Answer: C. With buffer solutions of known pH**
 
 pH meters are calibrated with standard buffers, often pH 4, 7 and 10.
 
-### 169: Laboratory (medium)
+### 162: Laboratory (medium)
 
 Why are duplicate samples analyzed in a lab?
 
-- **A.** To replace the need for calibration
-- **B.** To double the result for reporting
-- **C.** To check the precision of the method
-- **D.** To save on reagent costs
+- **A.** To save on reagent costs
+- **B.** To check the precision of the method
+- **C.** To double the result for reporting
+- **D.** To replace the need for calibration
 
-**Answer: C. To check the precision of the method**
+**Answer: B. To check the precision of the method**
 
 Duplicates show whether results are repeatable.
 
-### 170: Laboratory (medium)
+### 163: Laboratory (medium)
 
 What does a chain of custody form record?
 
-- **A.** The operator's certification class
-- **B.** The weather during sampling
-- **C.** The chemical dose at the plant
+- **A.** The weather during sampling
+- **B.** The chemical dose at the plant
+- **C.** The operator's certification class
 - **D.** Who handled a sample and when
 
 **Answer: D. Who handled a sample and when**
 
 Chain of custody documents every transfer of a compliance sample.
 
-### 171: Laboratory (medium)
-
-Which test measures the total dissolved minerals in water quickly by conductivity?
-
-- **A.** Total dissolved solids estimate
-- **B.** Langelier index
-- **C.** Jar test
-- **D.** Coliform presence-absence test
-
-**Answer: A. Total dissolved solids estimate**
-
-Conductivity rises with dissolved ions, giving a fast TDS estimate.
-
-### 172: Laboratory (easy)
+### 164: Laboratory (easy)
 
 Why should a reagent's expiration date be checked?
 
-- **A.** Expired reagents are stronger
-- **B.** Expired reagents can give wrong results
-- **C.** Expiration dates show the sample site
+- **A.** Expired reagents can give wrong results
+- **B.** Expiration dates show the sample site
+- **C.** Expired reagents are stronger
 - **D.** Reagents stay the same strength for many years
 
-**Answer: B. Expired reagents can give wrong results**
+**Answer: A. Expired reagents can give wrong results**
 
 Old reagents can degrade and produce inaccurate readings.
 
-### 173: Laboratory (medium)
+### 165: Laboratory (medium)
 
 What is a blank sample used for?
 
-- **A.** To raise the detection limit of the instrument for low readings
-- **B.** To replace a missing sample
+- **A.** To replace a missing sample
+- **B.** To raise the detection limit of the instrument for low readings
 - **C.** To zero the instrument or detect contamination
 - **D.** To store extra reagent
 
@@ -2253,252 +2149,356 @@ What is a blank sample used for?
 
 A blank contains no analyte and shows background readings or contamination.
 
-### 174: Laboratory (easy)
+### 166: Laboratory (easy)
 
 What is the purpose of a grab sample?
 
-- **A.** To average the water quality over a full day of operation
-- **B.** To show water quality at one place and time
+- **A.** To calibrate an analyzer
+- **B.** To average the water quality over a full day of operation
 - **C.** To measure flow in a pipe
-- **D.** To calibrate an analyzer
+- **D.** To show water quality at one place and time
 
-**Answer: B. To show water quality at one place and time**
+**Answer: D. To show water quality at one place and time**
 
 A grab sample is a single sample collected at one moment.
 
-### 175: Safety (easy)
+### 167: Safety (easy)
 
 What is the main hazard of a chlorine gas leak?
 
-- **A.** Skin sunburn
-- **B.** Electric shock from wet panels
-- **C.** Hearing damage
-- **D.** Severe respiratory injury
+- **A.** Hearing damage
+- **B.** Severe respiratory injury
+- **C.** Skin sunburn
+- **D.** Electric shock from wet panels
 
-**Answer: D. Severe respiratory injury**
+**Answer: B. Severe respiratory injury**
 
 Chlorine gas attacks the lungs and airways.
 
-### 176: Safety (medium)
+### 168: Safety (medium)
 
 Where does chlorine gas collect if it leaks indoors?
 
 - **A.** Near the floor, because it is heavier than air
-- **B.** Near the ceiling, because it is lighter than air
-- **C.** Outside the building at once
-- **D.** Evenly through the room
+- **B.** Outside the building at once
+- **C.** Evenly through the room
+- **D.** Near the ceiling, because it is lighter than air
 
 **Answer: A. Near the floor, because it is heavier than air**
 
 Chlorine is about 2.5 times heavier than air and settles in low areas.
 
-### 177: Safety (medium)
+### 169: Safety (medium)
 
 Which test finds small chlorine gas leaks at fittings?
 
-- **A.** A soap and water test that forms foam bubbles at the leak
-- **B.** An ammonia vapor test that forms a white cloud
-- **C.** A turbidity test that reads high
-- **D.** A DPD test that turns pink
+- **A.** A DPD test that turns pink
+- **B.** A soap and water test that forms foam bubbles at the leak
+- **C.** An ammonia vapor test that forms a white cloud
+- **D.** A turbidity test that reads high
 
-**Answer: B. An ammonia vapor test that forms a white cloud**
+**Answer: C. An ammonia vapor test that forms a white cloud**
 
 Ammonia vapor reacts with chlorine to form a visible white cloud at a leak.
 
-### 178: Safety (easy)
+### 170: Safety (easy)
 
 What does SCBA stand for?
 
-- **A.** Standard chemical barrier apron
+- **A.** Supplied chlorine bypass assembly
 - **B.** Safety confined boundary alarm
-- **C.** Supplied chlorine bypass assembly
+- **C.** Standard chemical barrier apron
 - **D.** Self-contained breathing apparatus
 
 **Answer: D. Self-contained breathing apparatus**
 
 SCBA provides breathing air in atmospheres that are toxic or low in oxygen.
 
-### 179: Safety (medium)
+### 171: Safety (medium)
 
 What must be done before entering a permit-required confined space?
 
 - **A.** Test the atmosphere and follow the permit
 - **B.** Open the hatch and wait one minute for fresh air to enter
-- **C.** Enter quickly and leave quickly
-- **D.** Send in one worker alone
+- **C.** Send in one worker alone
+- **D.** Enter quickly and leave quickly
 
 **Answer: A. Test the atmosphere and follow the permit**
 
 Permit spaces need atmospheric testing, ventilation, an attendant and rescue planning.
 
-### 180: Safety (medium)
+### 172: Safety (medium)
 
 Which atmospheric hazards are tested before confined space entry?
 
-- **A.** Light level, dust and pressure
-- **B.** Humidity, temperature and noise inside the space
-- **C.** Oxygen, flammable gases and toxic gases
+- **A.** Humidity, temperature and noise inside the space
+- **B.** Oxygen, flammable gases and toxic gases
+- **C.** Light level, dust and pressure
 - **D.** Wind speed, rain and fog
 
-**Answer: C. Oxygen, flammable gases and toxic gases**
+**Answer: B. Oxygen, flammable gases and toxic gases**
 
 Testing covers oxygen level, flammable gases and toxic gases such as hydrogen sulfide.
 
-### 181: Safety (easy)
+### 173: Safety (easy)
 
 What is the purpose of lockout/tagout?
 
-- **A.** To tag equipment for replacement
-- **B.** To keep equipment from starting during maintenance
-- **C.** To record who used a tool
-- **D.** To lock the chemical storage room at night against theft
+- **A.** To record who used a tool
+- **B.** To lock the chemical storage room at night against theft
+- **C.** To keep equipment from starting during maintenance
+- **D.** To tag equipment for replacement
 
-**Answer: B. To keep equipment from starting during maintenance**
+**Answer: C. To keep equipment from starting during maintenance**
 
 Lockout/tagout isolates energy sources so equipment cannot start while being serviced.
 
-### 182: Safety (easy)
+### 174: Safety (easy)
 
 Why should an eyewash station be near chemical feed areas?
 
 - **A.** To wash hands before lunch
-- **B.** To clean chemical spills on the floor
-- **C.** To cool pumps in summer
-- **D.** To rinse chemicals from the eyes at once
+- **B.** To rinse chemicals from the eyes at once
+- **C.** To clean chemical spills on the floor
+- **D.** To cool pumps in summer
 
-**Answer: D. To rinse chemicals from the eyes at once**
+**Answer: B. To rinse chemicals from the eyes at once**
 
 Immediate flushing reduces eye injury from chemical splashes.
 
-### 183: Safety (medium)
+### 175: Safety (medium)
 
 What is the safest response to an unknown chemical spill?
 
-- **A.** Leave the area and follow the spill response plan
-- **B.** Neutralize it with any available chemical from the storeroom shelf
-- **C.** Cover it and keep working
-- **D.** Wash it into the nearest drain
+- **A.** Cover it and keep working
+- **B.** Wash it into the nearest drain
+- **C.** Neutralize it with any available chemical from the storeroom shelf
+- **D.** Leave the area and follow the spill response plan
 
-**Answer: A. Leave the area and follow the spill response plan**
+**Answer: D. Leave the area and follow the spill response plan**
 
 Unknown spills need trained response and the right protective equipment.
 
-### 184: Safety (hard)
+### 176: Safety (hard)
 
 Why is ozone generator area air monitored?
 
-- **A.** Ozone reduces water turbidity
-- **B.** Ozone sets off fire sprinklers
-- **C.** Ozone gas is toxic to breathe
-- **D.** Ozone raises the room temperature
+- **A.** Ozone gas is toxic to breathe
+- **B.** Ozone raises the room temperature
+- **C.** Ozone sets off fire sprinklers
+- **D.** Ozone reduces water turbidity
 
-**Answer: C. Ozone gas is toxic to breathe**
+**Answer: A. Ozone gas is toxic to breathe**
 
 Ozone leaks can injure the lungs, so ambient monitors and alarms are used.
 
-### 185: Safety (medium)
+### 177: Safety (medium)
 
 Which PPE is needed when handling caustic soda?
 
-- **A.** Chemical goggles, face shield, gloves and apron
-- **B.** Hearing protection, a hard hat and a reflective safety vest
-- **C.** A dust mask and cotton gloves
-- **D.** A reflective vest and boots
+- **A.** A dust mask and cotton gloves
+- **B.** Chemical goggles, face shield, gloves and apron
+- **C.** A reflective vest and boots
+- **D.** Hearing protection, a hard hat and a reflective safety vest
 
-**Answer: A. Chemical goggles, face shield, gloves and apron**
+**Answer: B. Chemical goggles, face shield, gloves and apron**
 
 Caustic causes severe burns to skin and eyes, so splash protection is needed.
 
-### 186: Safety (medium)
+### 178: Safety (medium)
 
 What should be done with a chlorine cylinder that is not in use?
 
-- **A.** Leave the valve open for venting
-- **B.** Lay it on its side near the door so it can be moved quickly
-- **C.** Store it next to ammonia drums
+- **A.** Lay it on its side near the door so it can be moved quickly
+- **B.** Store it next to ammonia drums
+- **C.** Leave the valve open for venting
 - **D.** Keep the valve cap on and secure it upright
 
 **Answer: D. Keep the valve cap on and secure it upright**
 
 Cylinders are capped, chained upright and kept away from incompatible chemicals.
 
-### 187: Safety (medium)
+### 179: Safety (medium)
 
 Why is trench shoring needed for deep excavations near the plant?
 
-- **A.** To support the pipe after backfill
-- **B.** To keep rainwater and runoff out of the open trench
-- **C.** To prevent cave-ins that can bury workers
+- **A.** To prevent cave-ins that can bury workers
+- **B.** To support the pipe after backfill
+- **C.** To keep rainwater and runoff out of the open trench
 - **D.** To mark the trench for traffic
 
-**Answer: C. To prevent cave-ins that can bury workers**
+**Answer: A. To prevent cave-ins that can bury workers**
 
 Cave-ins can kill. Trenches deeper than 5 feet generally need protective systems.
 
-### 188: Safety (hard)
+### 180: Safety (hard)
 
 What hazard does hydrogen sulfide pose in a well house or vault?
 
-- **A.** It raises the oxygen level
-- **B.** It is toxic and can deaden the sense of smell
-- **C.** It makes the well water taste slightly sweet to customers
-- **D.** It is harmless at any level
+- **A.** It makes the well water taste slightly sweet to customers
+- **B.** It is harmless at any level
+- **C.** It is toxic and can deaden the sense of smell
+- **D.** It raises the oxygen level
 
-**Answer: B. It is toxic and can deaden the sense of smell**
+**Answer: C. It is toxic and can deaden the sense of smell**
 
 H2S is toxic, and at higher levels it paralyzes the sense of smell, so workers may not notice it.
 
-### 189: Safety (medium)
+### 181: Safety (medium)
 
 Why must electrical panels in a wet plant area be kept closed?
 
-- **A.** To reduce shock and arc flash hazards
-- **B.** To prevent chemical theft from the panel cabinet
-- **C.** To lower the motor speed
-- **D.** To keep the panel cooler
+- **A.** To lower the motor speed
+- **B.** To reduce shock and arc flash hazards
+- **C.** To keep the panel cooler
+- **D.** To prevent chemical theft from the panel cabinet
 
-**Answer: A. To reduce shock and arc flash hazards**
+**Answer: B. To reduce shock and arc flash hazards**
 
 Open panels expose workers to live parts and arc flash.
 
-### 190: Safety (medium)
+### 182: Safety (medium)
 
 Who should respond to a large chlorine leak inside a building?
 
-- **A.** A visitor with a flashlight
-- **B.** Trained responders with proper breathing protection
-- **C.** The first customer who reports it
-- **D.** Any available staff member wearing a disposable dust mask
+- **A.** Any available staff member wearing a disposable dust mask
+- **B.** The first customer who reports it
+- **C.** A visitor with a flashlight
+- **D.** Trained responders with proper breathing protection
 
-**Answer: B. Trained responders with proper breathing protection**
+**Answer: D. Trained responders with proper breathing protection**
 
 Large leaks need trained responders using SCBA and the emergency plan.
 
-### 191: Filtration (hard)
-
-Why is a filter inspected by digging small holes in the media after backwash?
-
-- **A.** To measure the chlorine residual in the sand
-- **B.** To add new anthracite to the low spots
-- **C.** To test the underdrain pipes for corrosion
-- **D.** To check media depth, mudballs and mixing of layers
-
-**Answer: D. To check media depth, mudballs and mixing of layers**
-
-Core samples or small excavations show whether backwash is keeping the bed clean and the layers in place.
-
-### 192: Laboratory (medium)
+### 183: Laboratory (medium)
 
 Why is a sample for metals analysis usually preserved with acid?
 
-- **A.** To remove the chlorine from the sample
-- **B.** To kill coliform bacteria in the bottle
-- **C.** To keep the metals dissolved until analysis
-- **D.** To raise the pH so metals settle out
+- **A.** To keep the metals dissolved until analysis
+- **B.** To raise the pH so metals settle out
+- **C.** To remove the chlorine from the sample
+- **D.** To kill coliform bacteria in the bottle
 
-**Answer: C. To keep the metals dissolved until analysis**
+**Answer: A. To keep the metals dissolved until analysis**
 
 Acid keeps metals in solution so they do not stick to the bottle walls before the lab analyzes them.
+
+### 184: Additional operations topics (medium)
+
+What does a SCADA system do at a water treatment plant?
+
+- **A.** Measures each filter's media depth by hand
+- **B.** Replaces the need for a certified operator on site
+- **C.** Monitors and controls equipment from a central point
+- **D.** Disinfects the water as it leaves the clearwell
+
+**Answer: C. Monitors and controls equipment from a central point**
+
+SCADA collects plant data and lets operators control equipment remotely.
+
+### 185: Additional operations topics (hard)
+
+What does a streaming current monitor help an operator control?
+
+- **A.** Coagulant dose, by tracking particle charge
+- **B.** Filter backwash rate, by tracking the bed depth
+- **C.** Fluoride dose, by tracking the water hardness
+- **D.** Chlorine dose, by tracking the water temperature
+
+**Answer: A. Coagulant dose, by tracking particle charge**
+
+Streaming current reflects the charge on particles after coagulant is added.
+
+### 186: Additional operations topics (medium)
+
+What does a sudden drop in raw water alkalinity most affect?
+
+- **A.** The color of the plant's chemical storage tanks
+- **B.** The pressure in the distribution mains downtown
+- **C.** The speed of the high-service pumps at night
+- **D.** Coagulation and pH stability during treatment
+
+**Answer: D. Coagulation and pH stability during treatment**
+
+Alkalinity buffers pH and supports coagulant reactions.
+
+### 187: Additional operations topics (hard)
+
+What does rising transmembrane pressure on a membrane unit usually show?
+
+- **A.** The chlorine residual in the permeate has dropped
+- **B.** The membranes are producing cleaner water than usual
+- **C.** The membranes are fouling and need cleaning
+- **D.** The feed water temperature has risen sharply today
+
+**Answer: C. The membranes are fouling and need cleaning**
+
+At constant flux, transmembrane pressure rises as membranes foul.
+
+### 188: Additional operations topics (medium)
+
+Which treatment is commonly used to reduce earthy or musty taste and odor?
+
+- **A.** Lowering the filter backwash rate
+- **B.** Powdered activated carbon feed
+- **C.** Adding more fluoride to the clearwell
+- **D.** Raising the free chlorine residual
+
+**Answer: B. Powdered activated carbon feed**
+
+Activated carbon adsorbs geosmin and MIB, which cause earthy and musty odors.
+
+### 189: Additional operations topics (medium)
+
+Why is spent filter backwash water usually settled or recovered before discharge?
+
+- **A.** It carries solids that must be handled under a permit
+- **B.** It raises the raw water temperature too much
+- **C.** It is needed to cool the high-service pump motors
+- **D.** It contains too little chlorine to be reused anywhere
+
+**Answer: A. It carries solids that must be handled under a permit**
+
+Spent backwash carries the solids removed by the filters and is regulated.
+
+### 190: Additional operations topics (hard)
+
+What can happen if powdered activated carbon is fed with chlorine at the same point?
+
+- **A.** The chlorine and carbon form a thick floc blanket
+- **B.** The carbon consumes chlorine and both work less well
+- **C.** The chlorine turns the carbon into a filter aid
+- **D.** The carbon raises the pH above the treatment target
+
+**Answer: B. The carbon consumes chlorine and both work less well**
+
+PAC reacts with chlorine, so feed points are separated.
+
+### 191: Additional operations topics (easy)
+
+Why do operators keep a daily operating log?
+
+- **A.** To track the hours staff spend on lunch breaks
+- **B.** To store copies of the monthly utility invoices
+- **C.** To list the visitors who tour the plant each year
+- **D.** To record readings, changes and events for review
+
+**Answer: D. To record readings, changes and events for review**
+
+Logs document plant conditions and decisions.
+
+### 192: Additional operations topics (hard)
+
+Why is chlorine dioxide generated on site rather than shipped?
+
+- **A.** It freezes solid during normal shipping
+- **B.** It is too expensive to buy from a supplier
+- **C.** It is unstable, so storing or shipping it is unsafe
+- **D.** It must be mixed with fluoride before shipping
+
+**Answer: C. It is unstable, so storing or shipping it is unsafe**
+
+Chlorine dioxide gas is unstable, so it is made on site from sodium chlorite.
 
 ### 193: Source water calculations (medium)
 
@@ -2996,7 +2996,7 @@ MGD = gpm x minutes / 1,000,000. Substitute the stated values: 600 × 18 × 60 �
 
 ### 231: Pumping and hydraulics calculations (medium)
 
-A 50 hp motor runs 20 hours a day. One hp equals 0.746 kW. How many kilowatt-hours does it use?
+A 50 hp motor runs at full load for 20 hours. One hp equals 0.746 kW. How many kilowatt-hours does it use in that time?
 
 - **A.** 1,340 kWh
 - **B.** 37 kWh
@@ -3024,10 +3024,10 @@ Gallons = 0.785 x D x D x drop x 7.48. Substitute the stated values: 0.785 × 40
 
 A pipeline is 2,500 ft long and 8 inches in diameter. How many gallons does it hold?
 
-- **A.** 6,527 gal
+- **A.** 9,792 gal
 - **B.** 6,524 gal
-- **C.** 1,308 gal
-- **D.** 9,792 gal
+- **C.** 26,096 gal
+- **D.** 1,308 gal
 
 **Answer: B. 6,524 gal**
 
@@ -3113,16 +3113,16 @@ Dose needed = target - natural level. Substitute the stated values: 0.7-0.2 = 0.
 
 ### 240: Chemical feed calculations (hard)
 
-Fluorosilicic acid supplies 0.79 lb of fluoride per gallon of product. A plant needs 12 lb of fluoride per day. How many gallons of product per day?
+A 23 percent fluorosilicic acid product supplies about 1.8 lb of fluoride per gallon. A plant needs 12 lb of fluoride per day. How many gallons of product per day?
 
-- **A.** 12.8 gal/day
-- **B.** 15.2 gal/day
-- **C.** 9.5 gal/day
-- **D.** 0.1 gal/day
+- **A.** 21.6 gal/day
+- **B.** 6.7 gal/day
+- **C.** 15.2 gal/day
+- **D.** 3.3 gal/day
 
-**Answer: B. 15.2 gal/day**
+**Answer: B. 6.7 gal/day**
 
-Gallons = lb fluoride / lb fluoride per gallon. Substitute the stated values: 12 ÷ 0.79 = 15.2 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = lb fluoride / lb fluoride per gallon. Substitute the stated values: 12 ÷ 1.8 = 6.7 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 241: Chemical feed calculations (medium)
 

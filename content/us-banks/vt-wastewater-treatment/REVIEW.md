@@ -22,13 +22,13 @@ OPR manages these operator licenses.
 Since what date has OPR managed all pollution abatement facility operator licenses?
 
 - **A.** January 1, 2017
-- **B.** January 1, 2027
-- **C.** July 1, 2029
-- **D.** October 3, 2026
+- **B.** July 1, 2017
+- **C.** January 1, 2016
+- **D.** January 1, 2015
 
 **Answer: A. January 1, 2017**
 
-OPR states it has managed these licenses since January 1, 2017.
+DEC states that OPR has managed all these licenses since January 1, 2017.
 
 ### 3: Vermont licensing framework (medium)
 
@@ -128,9 +128,9 @@ Why should Vermont Domestic V not be studied as WPI Class IV?
 - **A.** WPI writes only Class I exams
 - **B.** Domestic V is a drinking water license
 - **C.** Vermont has no Grade 5 exam
-- **D.** No source pairs Domestic V with a WPI class
+- **D.** Reviewed sources pair it with no WPI class
 
-**Answer: D. No source pairs Domestic V with a WPI class**
+**Answer: D. Reviewed sources pair it with no WPI class**
 
 The research warns against collapsing Domestic V into WPI Class IV.
 
@@ -138,12 +138,12 @@ The research warns against collapsing Domestic V into WPI Class IV.
 
 Why is this Vermont wastewater bank labelled independent practice?
 
-- **A.** No source shows a WPI class match for any grade
+- **A.** Reviewed sources show no WPI match
 - **B.** Vermont uses oral interviews for every grade
 - **C.** Vermont lets each town write its own exam
 - **D.** Vermont does not license wastewater operators
 
-**Answer: A. No source shows a WPI class match for any grade**
+**Answer: A. Reviewed sources show no WPI match**
 
 Exam administration by PSI/AMP does not show standardized WPI content.
 
@@ -945,7 +945,7 @@ Without air, microbes run out of oxygen and treatment fails.
 What should an operator check first when effluent turbidity rises?
 
 - **A.** Clarifier blanket level and sludge settling
-- **B.** The influent flow meter calibration date
+- **B.** The chlorine supplier delivery schedule
 - **C.** The color of the plant buildings
 - **D.** The influent flow meter calibration date on file
 
@@ -1088,7 +1088,7 @@ A damaged liner lets wastewater seep into soil and groundwater.
 What causes a lagoon pH above 9 on sunny afternoons?
 
 - **A.** Industrial acid discharges in the sewers
-- **B.** Industrial acid discharges
+- **B.** Rainwater entering at night
 - **C.** Sludge turning septic
 - **D.** Algae removing carbon dioxide
 
@@ -1187,18 +1187,18 @@ What does ammonia in effluent do to chlorine disinfection?
 
 Ammonia combines with chlorine to form chloramines.
 
-### 92: Disinfection (easy)
+### 92: Disinfection (medium)
 
-How is disinfection success commonly checked in effluent?
+Why is the chlorine residual checked at the end of the contact tank?
 
-- **A.** By counting algae cells
-- **B.** By measuring the effluent color and odor daily
-- **C.** By measuring hardness
-- **D.** By indicator bacteria tests such as E. coli
+- **A.** To measure the BOD of the final effluent
+- **B.** To set the influent flow rate for the day
+- **C.** To check the pH of the raw sewage
+- **D.** To confirm the dose held through the contact time
 
-**Answer: D. By indicator bacteria tests such as E. coli**
+**Answer: D. To confirm the dose held through the contact time**
 
-Indicator organism counts show whether disinfection worked.
+The residual at the outlet shows enough disinfectant remained for the full contact time.
 
 ### 93: Disinfection (medium)
 
@@ -1289,7 +1289,7 @@ What is a healthy volatile acid to alkalinity ratio for a digester?
 
 **Answer: B. Below about 0.25**
 
-Between 2 and 4 most days
+A volatile acid to alkalinity ratio below about 0.25 shows a stable digester; a rising ratio warns of souring.
 
 ### 100: Solids handling and digestion (hard)
 
@@ -2257,7 +2257,7 @@ DAF attaches fine bubbles to solids so they float to the surface.
 
 What is the purpose of a digester cover's pressure and vacuum relief?
 
-- **A.** To add oxygen to the digester
+- **A.** To measure the sludge depth in the tank
 - **B.** To add oxygen to the digester contents
 - **C.** To protect the cover from too much pressure or vacuum
 - **D.** To drain the supernatant layer on a timer each day
@@ -2344,18 +2344,18 @@ Why are lagoon cells often operated in series?
 
 Series cells give extra detention and better effluent quality.
 
-### 181: Additional treatment topics (medium)
+### 181: Additional treatment topics (hard)
 
-What does a rising sludge blanket in a secondary clarifier usually call for?
+What does a membrane bioreactor (MBR) use in place of a secondary clarifier?
 
-- **A.** Lowering the influent screen bar spacing
-- **B.** Checking return and waste rates and settling
-- **C.** Raising the chlorine dose at the contact tank
-- **D.** Turning off the grit chamber air supply
+- **A.** A sand filter that is backwashed with raw sewage
+- **B.** Membranes that separate the treated water from the biomass
+- **C.** A deep lagoon that settles the biomass over several days
+- **D.** A chlorine contact tank that settles the floc
 
-**Answer: B. Checking return and waste rates and settling**
+**Answer: B. Membranes that separate the treated water from the biomass**
 
-Blanket depth is managed with RAS, WAS and settling checks.
+MBRs filter mixed liquor through membranes instead of settling it.
 
 ### 182: Additional treatment topics (easy)
 
@@ -2370,18 +2370,18 @@ Why is dissolved oxygen measured in the aeration basin?
 
 DO control supports treatment and saves energy.
 
-### 183: Additional treatment topics (easy)
+### 183: Additional treatment topics (medium)
 
-What is the main purpose of a grit chamber?
+How does a biofilter control odors at a treatment plant?
 
-- **A.** To remove heavy inorganic particles that wear equipment
-- **B.** To mix chemicals into the flow for phosphorus
-- **C.** To add oxygen to the flow ahead of the clarifier
-- **D.** To settle fine organic solids for the digesters
+- **A.** Microbes on moist media break down odorous gases
+- **B.** Sand traps odorous gases and stores them for disposal
+- **C.** Fans push the odors high into the atmosphere
+- **D.** Chlorine is sprayed into the air above the tanks
 
-**Answer: A. To remove heavy inorganic particles that wear equipment**
+**Answer: A. Microbes on moist media break down odorous gases**
 
-Grit removal protects pumps and tanks.
+Odorous air passes through moist media where microbes oxidize compounds such as H2S.
 
 ### 184: Additional treatment topics (medium)
 
@@ -2435,18 +2435,18 @@ Why is scum removed from clarifier surfaces?
 
 Scum removal prevents floatables from leaving.
 
-### 188: Additional treatment topics (medium)
+### 188: Additional treatment topics (hard)
 
-What does an increase in effluent ammonia during cold months often reflect?
+What is struvite, and where does it often cause problems?
 
-- **A.** Faster nitrification at lower temperatures
-- **B.** Less flow entering the treatment plant
-- **C.** More dissolved oxygen in the basin
-- **D.** Slower nitrification at lower temperatures
+- **A.** A filament that causes bulking in aeration basins
+- **B.** A type of grit that settles in the headworks channel
+- **C.** A gas that forms in the primary clarifier at night
+- **D.** A hard mineral scale that builds up in digested sludge piping
 
-**Answer: D. Slower nitrification at lower temperatures**
+**Answer: D. A hard mineral scale that builds up in digested sludge piping**
 
-Nitrifiers slow in cold water.
+Struvite (magnesium ammonium phosphate) scales pipes and pumps in digester and dewatering systems.
 
 ### 189: Additional treatment topics (medium)
 
@@ -3061,16 +3061,16 @@ Factor = final percent / starting percent. Substitute the stated values: 4.0 ÷ 
 
 ### 236: Solids calculations (hard)
 
-A digester produces 9,000 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?
+A digester produces 22,500 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?
 
-- **A.** 1 cu ft/lb
-- **B.** 12 cu ft/lb
-- **C.** 6 cu ft/lb
-- **D.** 3 cu ft/lb
+- **A.** 30 cu ft/lb
+- **B.** 8 cu ft/lb
+- **C.** 15 cu ft/lb
+- **D.** 2 cu ft/lb
 
-**Answer: C. 6 cu ft/lb**
+**Answer: C. 15 cu ft/lb**
 
-cu ft per lb = gas / lb destroyed. Substitute the stated values: 9000 ÷ 1500 = 6 cu ft/lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+cu ft per lb = gas / lb destroyed. Substitute the stated values: 22500 ÷ 1500 = 15 cu ft/lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 237: Pump calculations (medium)
 
@@ -3178,7 +3178,7 @@ mL = (flow / 0.1) x 120. Substitute the stated values: 2.4 ÷ 0.1 × 120 = 2,880
 
 ### 245: Laboratory calculations (hard)
 
-A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L depletion with 10 mL in 300 mL. What is the BOD after the blank correction?
+A sample bottle shows 4.8 mg/L DO depletion with 10 mL of sample in a 300 mL bottle. The seed correction is 0.3 mg/L. What is the BOD?
 
 - **A.** 14 mg/L
 - **B.** 135 mg/L
@@ -3187,7 +3187,7 @@ A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L d
 
 **Answer: B. 135 mg/L**
 
-BOD = (depletion - blank) x 300 / mL. Substitute the stated values: (4.8-0.3) × 300 ÷ 10 = 135 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+BOD = (depletion - seed correction) x 300 / mL. Substitute the stated values: (4.8-0.3) × 300 ÷ 10 = 135 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 246: Permit calculations (medium)
 

@@ -71,16 +71,16 @@ Exams are held by NEWEA's Collection Systems Certification Committee.
 
 ### 6: NEWEA voluntary program (hard)
 
-Can a Vermont wastewater treatment license stand in for collection certification?
+How does collection certification relate to Vermont's OPR wastewater treatment licensing?
 
-- **A.** No, because Vermont has no sewers
-- **B.** No, collection is a separate voluntary program
-- **C.** Yes, after five years of service
-- **D.** Yes, any Domestic license includes it
+- **A.** It is a mandatory OPR license for all sewer crews
+- **B.** It is a separate voluntary program run through NEWEA
+- **C.** It replaces the Domestic I license after five years
+- **D.** It is included in every Domestic treatment license
 
-**Answer: B. No, collection is a separate voluntary program**
+**Answer: B. It is a separate voluntary program run through NEWEA**
 
-Collection certification is separate from OPR treatment licensing.
+NEWEA describes collection certification as a separate voluntary program.
 
 ### 7: NEWEA voluntary program (hard)
 
@@ -1036,7 +1036,7 @@ Rehabilitation seals defects that let groundwater in.
 Why might a utility disconnect roof downspouts from the sanitary sewer?
 
 - **A.** To increase the flow to the treatment plant for dilution
-- **B.** To increase the flow to the treatment plant
+- **B.** To raise the sewer velocity during dry nights
 - **C.** To lower the groundwater table under homes
 - **D.** To remove a direct source of stormwater inflow
 
@@ -1269,7 +1269,7 @@ Sulfuric acid forms on moist surfaces above the flow.
 
 Which is a common chemical used to control sewer odors?
 
-- **A.** Sodium chloride or table sugar
+- **A.** Baking soda or white vinegar
 - **B.** Ferric chloride or hydrogen peroxide
 - **C.** Fresh water or ice cubes
 - **D.** Sodium chloride or table sugar solution
@@ -1800,16 +1800,16 @@ Access is needed for maintenance and emergencies.
 
 ### 139: Roots and easements (medium)
 
-What is a manhole that is buried or paved over called?
+Why are buried or paved-over manholes a problem for a collection system?
 
-- **A.** A drop manhole structure
-- **B.** A lost or buried manhole
-- **C.** An inverted sewer siphon
-- **D.** A cleanout
+- **A.** They add inflow during dry weather
+- **B.** They delay cleaning and emergency response
+- **C.** They raise the flow in the sewer at night
+- **D.** They lower hydrogen sulfide in the sewer
 
-**Answer: B. A lost or buried manhole**
+**Answer: B. They delay cleaning and emergency response**
 
-Buried manholes delay maintenance and emergency response.
+Crews cannot reach the sewer quickly when a manhole cannot be found.
 
 ### 140: Customer service and emergencies (medium)
 
@@ -1908,10 +1908,10 @@ What does an increase in motor amps with lower flow often show?
 
 - **A.** The force main has no flow at all
 - **B.** The pump is running at its best point
-- **C.** The pump may be partly blocked or binding
+- **C.** The pump may be binding or mechanically damaged
 - **D.** The wet well level is in the normal range
 
-**Answer: C. The pump may be partly blocked or binding**
+**Answer: C. The pump may be binding or mechanically damaged**
 
 Rising amps can signal mechanical problems or obstructions.
 
@@ -2372,16 +2372,16 @@ Removed material must be handled and disposed of properly.
 
 ### 183: Additional collection topics (medium)
 
-Why is sewer flow often higher on weekend mornings?
+When does flow in a residential sewer usually peak on weekdays?
 
-- **A.** Industrial users discharge more
-- **B.** Water use peaks when people are home
-- **C.** Lift stations run at higher speed
-- **D.** Groundwater rises on weekends
+- **A.** Late at night, after midnight each day
+- **B.** Morning and early evening, when people are home
+- **C.** During midday, when most people are at work
+- **D.** Between 2 a.m. and 4 a.m. each night
 
-**Answer: B. Water use peaks when people are home**
+**Answer: B. Morning and early evening, when people are home**
 
-Residential use patterns shift on weekends.
+Residential flow follows water use, which peaks in the morning and evening.
 
 ### 184: Additional collection topics (easy)
 

@@ -1,6 +1,6 @@
 # Colorado Wastewater Treatment Operator (Classes D-A): 250-question review
 
-250 original practice questions (189 conceptual, 61 calculations) for Colorado wastewater treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04); operations items come from general wastewater practice and the federal Clean Water Act. A local content package, not a production import.
+250 original practice questions (189 conceptual, 61 calculations) for Colorado wastewater treatment operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general wastewater treatment practice and the federal Clean Water Act. A local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -191,11 +191,11 @@ The WWFOCB covers water treatment, distribution, wastewater treatment and collec
 Why is this Colorado wastewater bank labelled independent practice?
 
 - **A.** Colorado does not certify wastewater operators
-- **B.** No official Colorado-to-WPI class match is published
+- **B.** Reviewed pages pair no Colorado class with WPI
 - **C.** Colorado writes a new exam for every applicant
 - **D.** Colorado uses only oral exams for wastewater
 
-**Answer: B. No official Colorado-to-WPI class match is published**
+**Answer: B. Reviewed pages pair no Colorado class with WPI**
 
 Official pages confirm WPI exams but do not pair each class with a WPI class.
 
@@ -342,85 +342,72 @@ Which nutrients in effluent can cause algae blooms in receiving waters?
 
 Excess nitrogen and phosphorus feed algae growth.
 
-### 27: Wastewater characteristics (easy)
-
-What does pH measure in wastewater?
-
-- **A.** How much ammonia is present
-- **B.** How much oxygen is dissolved in it
-- **C.** How acidic or basic the water is
-- **D.** How many solids will settle
-
-**Answer: C. How acidic or basic the water is**
-
-pH runs from 0 to 14. Most treatment works best near neutral.
-
-### 28: Wastewater characteristics (medium)
+### 27: Wastewater characteristics (medium)
 
 What is a sudden low pH in the influent likely to indicate?
 
-- **A.** An industrial acid discharge
-- **B.** A rise in rainfall
-- **C.** A normal daily flow change at the plant
-- **D.** A drop in water temperature
+- **A.** A drop in water temperature
+- **B.** A normal daily flow change at the plant
+- **C.** An industrial acid discharge
+- **D.** A rise in rainfall
 
-**Answer: A. An industrial acid discharge**
+**Answer: C. An industrial acid discharge**
 
 A sharp pH drop often points to an illegal or accidental industrial discharge.
 
-### 29: Wastewater characteristics (medium)
+### 28: Wastewater characteristics (medium)
 
 What is a pretreatment program designed to control?
 
 - **A.** Industrial discharges that could harm the plant or permit
-- **B.** Residential water use by households across the town
-- **C.** Chlorine use at the plant
+- **B.** Chlorine use at the plant
+- **C.** Residential water use by households across the town
 - **D.** Stormwater flows from streets
 
 **Answer: A. Industrial discharges that could harm the plant or permit**
 
 Pretreatment limits what industries discharge into the sewer.
 
-### 30: Wastewater characteristics (easy)
+### 29: Wastewater characteristics (easy)
 
 Why are fats, oils and grease a problem in sewers?
 
-- **A.** They dilute toxic chemicals
+- **A.** They harden and block pipes
 - **B.** They add oxygen to the sewage
-- **C.** They lower the BOD sharply
-- **D.** They harden and block pipes
+- **C.** They dilute toxic chemicals
+- **D.** They lower the BOD sharply
 
-**Answer: D. They harden and block pipes**
+**Answer: A. They harden and block pipes**
 
 FOG cools and builds up, causing blockages and overflows.
 
-### 31: Wastewater characteristics (easy)
+### 30: Wastewater characteristics (easy)
 
 What does dissolved oxygen measure?
 
-- **A.** Oxygen needed to oxidize all organics chemically in a lab test
-- **B.** Oxygen available in the water for aquatic life and bacteria
+- **A.** Oxygen in the air above the tanks
+- **B.** Oxygen needed to oxidize all organics chemically in a lab test
 - **C.** Oxygen bound in the sludge solids
-- **D.** Oxygen in the air above the tanks
+- **D.** Oxygen available in the water for aquatic life and bacteria
 
-**Answer: B. Oxygen available in the water for aquatic life and bacteria**
+**Answer: D. Oxygen available in the water for aquatic life and bacteria**
 
 DO is the free oxygen dissolved in water.
 
-### 32: Wastewater characteristics (medium)
+### 31: Wastewater characteristics (medium)
 
 What does a high ammonia level in effluent harm?
 
-- **A.** The laboratory reagents
-- **B.** The plant's electrical system
-- **C.** Fish and other aquatic life
-- **D.** The clarifier mechanisms
+- **A.** The plant's electrical system
+- **B.** Fish and other aquatic life
+- **C.** The clarifier mechanisms
+- **D.** The laboratory reagents
 
-**Answer: C. Fish and other aquatic life**
+**Answer: B. Fish and other aquatic life**
 
 Ammonia is toxic to fish and uses oxygen as it is nitrified in the stream.
 
-### 33: Wastewater characteristics (medium)
+### 32: Wastewater characteristics (medium)
 
 What does fecal coliform or E. coli monitoring in effluent show?
 
@@ -433,51 +420,51 @@ What does fecal coliform or E. coli monitoring in effluent show?
 
 Indicator bacteria show disinfection effectiveness.
 
-### 34: Wastewater characteristics (medium)
+### 33: Wastewater characteristics (medium)
 
 Why is a composite sample used for BOD and TSS reporting?
 
-- **A.** It is collected at one instant in time from the channel
-- **B.** It represents quality over a full day of flow
-- **C.** It is required for pH testing
+- **A.** It is required for pH testing
+- **B.** It is collected at one instant in time from the channel
+- **C.** It represents quality over a full day of flow
 - **D.** It is easier to take than a grab sample
 
-**Answer: B. It represents quality over a full day of flow**
+**Answer: C. It represents quality over a full day of flow**
 
 Composite samples combine portions taken over time, often flow-proportioned.
 
-### 35: Preliminary and primary treatment (easy)
+### 34: Preliminary and primary treatment (easy)
 
 What is the purpose of a bar screen at the headworks?
 
-- **A.** To remove rags and large debris
-- **B.** To remove dissolved organic matter
+- **A.** To remove dissolved organic matter
+- **B.** To remove rags and large debris
 - **C.** To disinfect the influent stream
 - **D.** To add oxygen to the incoming flow
 
-**Answer: A. To remove rags and large debris**
+**Answer: B. To remove rags and large debris**
 
 Screens protect pumps and equipment from rags and large objects.
 
-### 36: Preliminary and primary treatment (easy)
+### 35: Preliminary and primary treatment (easy)
 
 What does a grit chamber remove?
 
-- **A.** Fine organic solids that stay suspended
+- **A.** Sand, gravel and other heavy inorganic particles
 - **B.** Fats and oils that float on the surface
-- **C.** Dissolved nitrogen and phosphorus from household detergents
-- **D.** Sand, gravel and other heavy inorganic particles
+- **C.** Fine organic solids that stay suspended
+- **D.** Dissolved nitrogen and phosphorus from household detergents
 
-**Answer: D. Sand, gravel and other heavy inorganic particles**
+**Answer: A. Sand, gravel and other heavy inorganic particles**
 
 Grit chambers slow the flow so heavy grit settles while organics stay suspended.
 
-### 37: Preliminary and primary treatment (medium)
+### 36: Preliminary and primary treatment (medium)
 
 Why is grit removed early in the plant?
 
-- **A.** It adds BOD to the flow
-- **B.** It kills the treatment bacteria
+- **A.** It kills the treatment bacteria
+- **B.** It adds BOD to the flow
 - **C.** It raises the effluent pH
 - **D.** It wears pumps and fills tanks
 
@@ -485,272 +472,259 @@ Why is grit removed early in the plant?
 
 Grit is abrasive and does not break down in treatment.
 
-### 38: Preliminary and primary treatment (hard)
+### 37: Preliminary and primary treatment (hard)
 
 What velocity is commonly maintained in a channel-type grit chamber?
 
-- **A.** About 1 foot per second
-- **B.** About 0.01 foot per second
-- **C.** About 25 feet per second
-- **D.** About 10 feet per second
+- **A.** About 10 feet per second
+- **B.** About 25 feet per second
+- **C.** About 0.01 foot per second
+- **D.** About 1 foot per second
 
-**Answer: A. About 1 foot per second**
+**Answer: D. About 1 foot per second**
 
 Around 1 ft/s lets grit settle while keeping organics moving.
 
-### 39: Preliminary and primary treatment (easy)
+### 38: Preliminary and primary treatment (easy)
 
 What does a primary clarifier remove?
 
-- **A.** Dissolved metals and salts
+- **A.** Settleable solids and floating scum
 - **B.** Pathogens such as viruses
-- **C.** Settleable solids and floating scum
+- **C.** Dissolved metals and salts
 - **D.** Dissolved ammonia and nitrate in the flow
 
-**Answer: C. Settleable solids and floating scum**
+**Answer: A. Settleable solids and floating scum**
 
 Primary clarifiers settle solids and skim floatables.
 
-### 40: Preliminary and primary treatment (medium)
+### 39: Preliminary and primary treatment (medium)
 
 About how much BOD is typically removed in primary clarification?
 
 - **A.** About 75 to 85 percent
-- **B.** About 25 to 35 percent
-- **C.** About 1 to 2 percent
+- **B.** About 1 to 2 percent
+- **C.** About 25 to 35 percent
 - **D.** About 90 to 95 percent
 
-**Answer: B. About 25 to 35 percent**
+**Answer: C. About 25 to 35 percent**
 
 Primary treatment removes roughly a third of BOD and about half of TSS.
 
-### 41: Preliminary and primary treatment (hard)
+### 40: Preliminary and primary treatment (hard)
 
 About how much TSS is typically removed in primary clarification?
 
-- **A.** About 95 to 99 percent
+- **A.** About 20 to 25 percent
 - **B.** About 50 to 65 percent
-- **C.** About 5 to 10 percent
-- **D.** About 20 to 25 percent
+- **C.** About 95 to 99 percent
+- **D.** About 5 to 10 percent
 
 **Answer: B. About 50 to 65 percent**
 
 Well-run primary clarifiers remove about half or more of suspended solids.
 
-### 42: Preliminary and primary treatment (medium)
+### 41: Preliminary and primary treatment (medium)
 
 Why is primary sludge pumped regularly?
 
 - **A.** To add oxygen to the clarifier
-- **B.** To dilute the influent flow
-- **C.** To keep it from going septic and floating
-- **D.** To raise the clarifier water level above the weirs
+- **B.** To keep it from going septic and floating
+- **C.** To raise the clarifier water level above the weirs
+- **D.** To dilute the influent flow
 
-**Answer: C. To keep it from going septic and floating**
+**Answer: B. To keep it from going septic and floating**
 
 Sludge left too long turns septic, gasses and rises.
 
-### 43: Preliminary and primary treatment (medium)
+### 42: Preliminary and primary treatment (medium)
 
 What does a comminutor do?
 
-- **A.** Grinds solids into smaller pieces in the flow
-- **B.** Measures flow through a flume
-- **C.** Adds chemicals for odor control
+- **A.** Measures flow through a flume
+- **B.** Adds chemicals for odor control
+- **C.** Grinds solids into smaller pieces in the flow
 - **D.** Removes grit from the channel bottom with an air lift
 
-**Answer: A. Grinds solids into smaller pieces in the flow**
+**Answer: C. Grinds solids into smaller pieces in the flow**
 
 Comminutors shred solids so they pass downstream.
 
-### 44: Preliminary and primary treatment (medium)
+### 43: Preliminary and primary treatment (medium)
 
 What device is often used to measure influent flow in an open channel?
 
-- **A.** A rotameter
-- **B.** A turbidimeter
-- **C.** A pitot tube gauge
-- **D.** A Parshall flume
+- **A.** A Parshall flume
+- **B.** A rotameter
+- **C.** A turbidimeter
+- **D.** A pitot tube gauge
 
-**Answer: D. A Parshall flume**
+**Answer: A. A Parshall flume**
 
 Parshall flumes measure open-channel flow from the depth of water.
 
-### 45: Preliminary and primary treatment (medium)
+### 44: Preliminary and primary treatment (medium)
 
 What is the purpose of flow equalization?
 
 - **A.** To disinfect the influent stream
-- **B.** To remove all the grit from the influent before screening
-- **C.** To thicken the waste sludge
+- **B.** To thicken the waste sludge
+- **C.** To remove all the grit from the influent before screening
 - **D.** To even out flow and load to the treatment processes
 
 **Answer: D. To even out flow and load to the treatment processes**
 
 Equalization basins store peaks and release flow more evenly.
 
-### 46: Preliminary and primary treatment (easy)
+### 45: Preliminary and primary treatment (easy)
 
 What does the scum collected from primary clarifiers mainly contain?
 
-- **A.** Chlorine and dechlorination chemicals
-- **B.** Grease, oil and floating material
-- **C.** Activated sludge organisms
-- **D.** Sand and gravel from the street
+- **A.** Activated sludge organisms
+- **B.** Sand and gravel from the street
+- **C.** Chlorine and dechlorination chemicals
+- **D.** Grease, oil and floating material
 
-**Answer: B. Grease, oil and floating material**
+**Answer: D. Grease, oil and floating material**
 
 Floatables are skimmed and sent to solids handling.
 
-### 47: Preliminary and primary treatment (medium)
-
-What happens if a primary clarifier's detention time is too short?
-
-- **A.** Fewer solids settle and more load goes downstream
-- **B.** The scum layer disappears
-- **C.** The effluent becomes septic
-- **D.** More solids settle and the primary sludge thickens
-
-**Answer: A. Fewer solids settle and more load goes downstream**
-
-Too little time means poor settling and higher load on secondary treatment.
-
-### 48: Preliminary and primary treatment (medium)
+### 46: Preliminary and primary treatment (medium)
 
 Why are screenings washed and compacted?
 
-- **A.** To add them back to the influent
-- **B.** To turn them into fertilizer on site
-- **C.** To reduce odor, water content and disposal volume
+- **A.** To turn them into fertilizer on site
+- **B.** To reduce odor, water content and disposal volume
+- **C.** To add them back to the influent
 - **D.** To return them to the plant headworks for further treatment
 
-**Answer: C. To reduce odor, water content and disposal volume**
+**Answer: B. To reduce odor, water content and disposal volume**
 
 Washing returns organics to the flow; compaction lowers weight and volume.
 
-### 49: Preliminary and primary treatment (easy)
+### 47: Preliminary and primary treatment (easy)
 
 What is the main hazard of hydrogen sulfide at the headworks?
 
-- **A.** It is harmless to workers above low concentrations
-- **B.** It is toxic and can kill at high concentrations
+- **A.** It is toxic and can kill at high concentrations
+- **B.** It makes the air colder
 - **C.** It adds oxygen to the air
-- **D.** It makes the air colder
+- **D.** It is harmless to workers above low concentrations
 
-**Answer: B. It is toxic and can kill at high concentrations**
+**Answer: A. It is toxic and can kill at high concentrations**
 
 H2S is deadly at high levels and dulls the sense of smell.
 
-### 50: Preliminary and primary treatment (medium)
+### 48: Preliminary and primary treatment (medium)
 
 What does a high-water alarm in a wet well usually signal?
 
-- **A.** Inflow is exceeding pump capacity or a pump failed
-- **B.** The influent is too clean
-- **C.** The pumps are running too fast for the wet well size
-- **D.** The screens are working normally
+- **A.** The influent is too clean
+- **B.** The screens are working normally
+- **C.** Inflow is exceeding pump capacity or a pump failed
+- **D.** The pumps are running too fast for the wet well size
 
-**Answer: A. Inflow is exceeding pump capacity or a pump failed**
+**Answer: C. Inflow is exceeding pump capacity or a pump failed**
 
 Rising levels mean pumps cannot keep up or have stopped.
 
-### 51: Activated sludge and secondary treatment (easy)
+### 49: Activated sludge and secondary treatment (easy)
 
 What is the purpose of the aeration basin in activated sludge?
 
-- **A.** To disinfect the final effluent
-- **B.** To remove grit from the influent
-- **C.** To settle solids before biological treatment begins downstream
-- **D.** To supply oxygen and mix microorganisms with wastewater
+- **A.** To settle solids before biological treatment begins downstream
+- **B.** To supply oxygen and mix microorganisms with wastewater
+- **C.** To disinfect the final effluent
+- **D.** To remove grit from the influent
 
-**Answer: D. To supply oxygen and mix microorganisms with wastewater**
+**Answer: B. To supply oxygen and mix microorganisms with wastewater**
 
 Aeration provides oxygen so microbes can consume organic matter.
 
-### 52: Activated sludge and secondary treatment (easy)
+### 50: Activated sludge and secondary treatment (easy)
 
 What is return activated sludge?
 
-- **A.** Sludge pumped from primary clarifiers to the anaerobic digester for stabilization
+- **A.** Settled sludge pumped from the secondary clarifier back to aeration
 - **B.** Scum removed from the clarifier surface
-- **C.** Settled sludge pumped from the secondary clarifier back to aeration
+- **C.** Sludge pumped from primary clarifiers to the anaerobic digester for stabilization
 - **D.** Sludge hauled off site for disposal
 
-**Answer: C. Settled sludge pumped from the secondary clarifier back to aeration**
+**Answer: A. Settled sludge pumped from the secondary clarifier back to aeration**
 
 RAS keeps enough microorganisms in the aeration basin.
 
-### 53: Activated sludge and secondary treatment (medium)
+### 51: Activated sludge and secondary treatment (medium)
 
 What is the purpose of wasting activated sludge?
 
-- **A.** To control the sludge age and solids inventory
+- **A.** To dilute the influent load
 - **B.** To disinfect the clarifier effluent
-- **C.** To dilute the influent load
-- **D.** To raise the dissolved oxygen in the aeration basin quickly
+- **C.** To raise the dissolved oxygen in the aeration basin quickly
+- **D.** To control the sludge age and solids inventory
 
-**Answer: A. To control the sludge age and solids inventory**
+**Answer: D. To control the sludge age and solids inventory**
 
 Wasting removes excess solids and sets the mean cell residence time.
 
-### 54: Activated sludge and secondary treatment (easy)
+### 52: Activated sludge and secondary treatment (easy)
 
 What does MLSS stand for?
 
-- **A.** Measured liquid sludge sample
-- **B.** Main line sewer system
+- **A.** Main line sewer system
+- **B.** Minimum load settling speed
 - **C.** Mixed liquor suspended solids
-- **D.** Minimum load settling speed
+- **D.** Measured liquid sludge sample
 
 **Answer: C. Mixed liquor suspended solids**
 
 MLSS is the concentration of solids in the aeration basin.
 
-### 55: Activated sludge and secondary treatment (medium)
+### 53: Activated sludge and secondary treatment (medium)
 
 What does the sludge volume index describe?
 
-- **A.** How much sludge is wasted per day
-- **B.** How well activated sludge settles
+- **A.** How well activated sludge settles
+- **B.** How fast the sludge digests
 - **C.** How much oxygen the sludge needs
-- **D.** How fast the sludge digests
+- **D.** How much sludge is wasted per day
 
-**Answer: B. How well activated sludge settles**
+**Answer: A. How well activated sludge settles**
 
 SVI is the settled volume per gram of solids. High SVI means poor settling.
 
-### 56: Activated sludge and secondary treatment (medium)
+### 54: Activated sludge and secondary treatment (medium)
 
 A settleometer shows the sludge settles very slowly and stays fluffy. What is a likely cause?
 
-- **A.** Too much chlorine in the RAS
-- **B.** Very cold influent water
-- **C.** Excess grit in the basin
-- **D.** Filamentous bulking
+- **A.** Very cold influent water
+- **B.** Excess grit in the basin
+- **C.** Filamentous bulking
+- **D.** Too much chlorine in the RAS
 
-**Answer: D. Filamentous bulking**
+**Answer: C. Filamentous bulking**
 
 Filamentous organisms keep floc from compacting.
 
-### 57: Activated sludge and secondary treatment (hard)
+### 55: Activated sludge and secondary treatment (hard)
 
 What does a dark brown, thick foam on the aeration basin often indicate?
 
-- **A.** Nocardia-type filaments or an old sludge age
-- **B.** A young sludge with low solids and high food supply
-- **C.** A chlorine overdose in the basin
-- **D.** Normal operation at startup
+- **A.** A young sludge with low solids and high food supply
+- **B.** Nocardia-type filaments or an old sludge age
+- **C.** Normal operation at startup
+- **D.** A chlorine overdose in the basin
 
-**Answer: A. Nocardia-type filaments or an old sludge age**
+**Answer: B. Nocardia-type filaments or an old sludge age**
 
 Thick brown foam is often linked to filaments and high sludge age.
 
-### 58: Activated sludge and secondary treatment (hard)
+### 56: Activated sludge and secondary treatment (hard)
 
 What does white, billowy foam on an aeration basin often indicate?
 
-- **A.** Excess grit in the basin
-- **B.** A failed blower that stopped
+- **A.** A failed blower that stopped
+- **B.** Excess grit in the basin
 - **C.** An old sludge with high solids and a long sludge age
 - **D.** A young sludge or low solids inventory
 
@@ -758,722 +732,683 @@ What does white, billowy foam on an aeration basin often indicate?
 
 Crisp white foam is typical of young sludge or startup.
 
-### 59: Activated sludge and secondary treatment (medium)
+### 57: Activated sludge and secondary treatment (medium)
 
 What dissolved oxygen level is commonly targeted in aeration basins?
 
-- **A.** About 8 to 10 mg/L
-- **B.** About 0.01 mg/L
-- **C.** About 1.5 to 3 mg/L
-- **D.** About 20 to 30 mg/L
+- **A.** About 1.5 to 3 mg/L
+- **B.** About 8 to 10 mg/L
+- **C.** About 20 to 30 mg/L
+- **D.** About 0.01 mg/L
 
-**Answer: C. About 1.5 to 3 mg/L**
+**Answer: A. About 1.5 to 3 mg/L**
 
 Most plants keep DO near 2 mg/L to balance treatment and energy.
 
-### 60: Activated sludge and secondary treatment (medium)
+### 58: Activated sludge and secondary treatment (medium)
 
 What is the food-to-microorganism ratio?
 
 - **A.** Flow compared with basin volume
-- **B.** BOD load compared with the mass of microorganisms
+- **B.** Sludge wasted compared with sludge returned
 - **C.** Oxygen supplied compared with oxygen used by the biomass
-- **D.** Sludge wasted compared with sludge returned
+- **D.** BOD load compared with the mass of microorganisms
 
-**Answer: B. BOD load compared with the mass of microorganisms**
+**Answer: D. BOD load compared with the mass of microorganisms**
 
 F/M compares the food entering with the biomass available.
 
-### 61: Activated sludge and secondary treatment (medium)
+### 59: Activated sludge and secondary treatment (medium)
 
 What does mean cell residence time describe?
 
-- **A.** The time between pump starts
-- **B.** The average time solids stay in the system
-- **C.** The time water stays in the secondary clarifier
-- **D.** The time to run a BOD test
+- **A.** The time water stays in the secondary clarifier
+- **B.** The time to run a BOD test
+- **C.** The average time solids stay in the system
+- **D.** The time between pump starts
 
-**Answer: B. The average time solids stay in the system**
+**Answer: C. The average time solids stay in the system**
 
 MCRT, or sludge age, is solids inventory divided by solids leaving the system.
 
-### 62: Activated sludge and secondary treatment (hard)
+### 60: Activated sludge and secondary treatment (hard)
 
 What happens to settling if the sludge age is far too young?
 
-- **A.** Floc stays dispersed and effluent turns cloudy
-- **B.** Sludge becomes black and septic
+- **A.** Filaments grow until the floc bulks badly
+- **B.** Floc stays dispersed and effluent turns cloudy
 - **C.** Floc becomes dense and settles quickly
-- **D.** Filaments grow until the floc bulks badly
+- **D.** Sludge becomes black and septic
 
-**Answer: A. Floc stays dispersed and effluent turns cloudy**
+**Answer: B. Floc stays dispersed and effluent turns cloudy**
 
 Young sludge lacks good floc and leaves turbid effluent.
 
-### 63: Activated sludge and secondary treatment (hard)
+### 61: Activated sludge and secondary treatment (hard)
 
 Which microorganisms seen under the microscope suggest a stable, well-treated sludge?
 
-- **A.** Large numbers of free-swimming bacteria
-- **B.** Mostly amoebae and flagellates
-- **C.** Long filaments extending from floc
-- **D.** Stalked ciliates and rotifers
+- **A.** Long filaments extending from floc
+- **B.** Stalked ciliates and rotifers
+- **C.** Large numbers of free-swimming bacteria
+- **D.** Mostly amoebae and flagellates
 
-**Answer: D. Stalked ciliates and rotifers**
+**Answer: B. Stalked ciliates and rotifers**
 
 Stalked ciliates and rotifers are common in mature, healthy sludge.
 
-### 64: Activated sludge and secondary treatment (easy)
+### 62: Activated sludge and secondary treatment (easy)
 
 What is the purpose of the secondary clarifier?
 
-- **A.** To thicken sludge for hauling
+- **A.** To settle biological floc and return it to the system
 - **B.** To add chlorine to the effluent
-- **C.** To settle biological floc and return it to the system
-- **D.** To remove grit before aeration so the blowers are protected
+- **C.** To remove grit before aeration so the blowers are protected
+- **D.** To thicken sludge for hauling
 
-**Answer: C. To settle biological floc and return it to the system**
+**Answer: A. To settle biological floc and return it to the system**
 
 Secondary clarifiers separate mixed liquor solids from treated water.
 
-### 65: Activated sludge and secondary treatment (medium)
+### 63: Activated sludge and secondary treatment (medium)
 
 What does a rising sludge blanket in the secondary clarifier risk?
 
-- **A.** Solids washing out over the weirs
+- **A.** Too much dissolved oxygen in the effluent
 - **B.** The effluent becoming too clear
 - **C.** The RAS pump running dry
-- **D.** Too much dissolved oxygen in the effluent
+- **D.** Solids washing out over the weirs
 
-**Answer: A. Solids washing out over the weirs**
+**Answer: D. Solids washing out over the weirs**
 
 A high blanket can spill solids into the effluent.
 
-### 66: Activated sludge and secondary treatment (hard)
+### 64: Activated sludge and secondary treatment (hard)
 
 What causes clumps of sludge to float in a secondary clarifier with gas bubbles?
 
-- **A.** Too much grit settling in the clarifier
+- **A.** Very high pH in the effluent
 - **B.** Excess chlorine in the influent
-- **C.** Very high pH in the effluent
-- **D.** Denitrification releasing nitrogen gas
+- **C.** Denitrification releasing nitrogen gas
+- **D.** Too much grit settling in the clarifier
 
-**Answer: D. Denitrification releasing nitrogen gas**
+**Answer: C. Denitrification releasing nitrogen gas**
 
 Nitrate converted to nitrogen gas lifts sludge in clarifiers.
 
-### 67: Activated sludge and secondary treatment (medium)
-
-What is a trickling filter?
-
-- **A.** A sand filter that removes fine solids before discharge
-- **B.** A clarifier with chemical feed
-- **C.** A bed of media where a biofilm treats wastewater
-- **D.** A screen that removes rags
-
-**Answer: C. A bed of media where a biofilm treats wastewater**
-
-Wastewater trickles over media covered with microbial growth.
-
-### 68: Activated sludge and secondary treatment (medium)
+### 65: Activated sludge and secondary treatment (medium)
 
 What is recirculation used for in a trickling filter?
 
-- **A.** To cool the filter in summer
-- **B.** To keep media wet and dilute strong waste
-- **C.** To add chlorine to the filter media between doses
-- **D.** To remove grit from the media
+- **A.** To keep media wet and dilute strong waste
+- **B.** To remove grit from the media
+- **C.** To cool the filter in summer
+- **D.** To add chlorine to the filter media between doses
 
-**Answer: B. To keep media wet and dilute strong waste**
+**Answer: A. To keep media wet and dilute strong waste**
 
 Recirculation evens loading and keeps the biofilm active.
 
-### 69: Activated sludge and secondary treatment (medium)
+### 66: Activated sludge and secondary treatment (medium)
 
 What is sloughing on a trickling filter?
 
-- **A.** Water ponding on the surface
-- **B.** Biofilm falling off the media
+- **A.** Media breaking into small stones
+- **B.** Water ponding on the surface
 - **C.** Flies breeding in the media
-- **D.** Media breaking into small stones
+- **D.** Biofilm falling off the media
 
-**Answer: B. Biofilm falling off the media**
+**Answer: D. Biofilm falling off the media**
 
 Biofilm grows and sloughs off, then settles in the clarifier.
 
-### 70: Activated sludge and secondary treatment (hard)
+### 67: Activated sludge and secondary treatment (hard)
 
 What does ponding on a trickling filter suggest?
 
 - **A.** Too little organic load reaching the filter
-- **B.** Normal performance in summer
+- **B.** Very cold water in the filter
 - **C.** Media plugged with excess growth or debris
-- **D.** Very cold water in the filter
+- **D.** Normal performance in summer
 
 **Answer: C. Media plugged with excess growth or debris**
 
 Ponding shows plugged voids that block air and water flow.
 
-### 71: Activated sludge and secondary treatment (hard)
+### 68: Activated sludge and secondary treatment (hard)
 
 What is the main advantage of a rotating biological contactor?
 
-- **A.** Low energy use with a fixed biofilm
-- **B.** No need for clarification afterward
-- **C.** It removes all phosphorus
-- **D.** It needs no maintenance
+- **A.** It needs no maintenance
+- **B.** Low energy use with a fixed biofilm
+- **C.** No need for clarification afterward
+- **D.** It removes all phosphorus
 
-**Answer: A. Low energy use with a fixed biofilm**
+**Answer: B. Low energy use with a fixed biofilm**
 
 RBCs rotate media through wastewater and air using little power.
 
-### 72: Activated sludge and secondary treatment (medium)
+### 69: Activated sludge and secondary treatment (medium)
 
 What is a sequencing batch reactor?
 
 - **A.** A digester that treats sludge in batches
-- **B.** A series of clarifiers run in a row to settle solids in stages
+- **B.** One tank that fills, aerates, settles and decants in cycles
 - **C.** A filter that backwashes in sequence
-- **D.** One tank that fills, aerates, settles and decants in cycles
+- **D.** A series of clarifiers run in a row to settle solids in stages
 
-**Answer: D. One tank that fills, aerates, settles and decants in cycles**
+**Answer: B. One tank that fills, aerates, settles and decants in cycles**
 
 SBRs do all steps in one tank over timed cycles.
 
-### 73: Activated sludge and secondary treatment (medium)
+### 70: Activated sludge and secondary treatment (medium)
 
 What is an oxidation ditch?
 
-- **A.** An extended aeration process in a racetrack-shaped channel
-- **B.** A ditch that carries stormwater around the plant during heavy rain
-- **C.** A lagoon used only for sludge storage
-- **D.** A chlorine contact channel
+- **A.** A ditch that carries stormwater around the plant during heavy rain
+- **B.** A chlorine contact channel
+- **C.** An extended aeration process in a racetrack-shaped channel
+- **D.** A lagoon used only for sludge storage
 
-**Answer: A. An extended aeration process in a racetrack-shaped channel**
+**Answer: C. An extended aeration process in a racetrack-shaped channel**
 
 Oxidation ditches use long sludge age in a looped channel.
 
-### 74: Activated sludge and secondary treatment (hard)
+### 71: Activated sludge and secondary treatment (hard)
 
 Why might a plant add alkalinity during nitrification?
 
-- **A.** Nitrification raises the pH too high for the bacteria
-- **B.** Alkalinity kills filaments
-- **C.** Nitrification consumes alkalinity and can drop pH
-- **D.** Alkalinity removes phosphorus
+- **A.** Nitrification consumes alkalinity and can drop pH
+- **B.** Nitrification raises the pH too high for the bacteria
+- **C.** Alkalinity removes phosphorus
+- **D.** Alkalinity kills filaments
 
-**Answer: C. Nitrification consumes alkalinity and can drop pH**
+**Answer: A. Nitrification consumes alkalinity and can drop pH**
 
 Nitrifiers use about 7.1 mg/L alkalinity per mg/L ammonia nitrogen oxidized.
 
-### 75: Activated sludge and secondary treatment (medium)
+### 72: Activated sludge and secondary treatment (medium)
 
 What do nitrifying bacteria convert ammonia into?
 
-- **A.** Nitrogen gas directly
-- **B.** Nitrite and then nitrate
+- **A.** Phosphate and sulfate
+- **B.** Nitrogen gas directly
 - **C.** Methane and carbon dioxide
-- **D.** Phosphate and sulfate
+- **D.** Nitrite and then nitrate
 
-**Answer: B. Nitrite and then nitrate**
+**Answer: D. Nitrite and then nitrate**
 
 Nitrification converts ammonia to nitrite, then nitrate.
 
-### 76: Activated sludge and secondary treatment (hard)
+### 73: Activated sludge and secondary treatment (hard)
 
 What does denitrification require?
 
-- **A.** High pH and bright sunlight
+- **A.** An anoxic zone with a carbon source
 - **B.** High dissolved oxygen and no food for bacteria
 - **C.** Strong chlorine contact
-- **D.** An anoxic zone with a carbon source
+- **D.** High pH and bright sunlight
 
-**Answer: D. An anoxic zone with a carbon source**
+**Answer: A. An anoxic zone with a carbon source**
 
 Denitrifiers use nitrate instead of oxygen when DO is very low and carbon is available.
 
-### 77: Activated sludge and secondary treatment (medium)
+### 74: Activated sludge and secondary treatment (medium)
 
 How is phosphorus commonly removed chemically?
 
-- **A.** By adding lime to raise hardness only
-- **B.** By adding alum or ferric salts to precipitate it
-- **C.** By adding chlorine to oxidize it into a harmless gas
+- **A.** By adding chlorine to oxidize it into a harmless gas
+- **B.** By adding lime to raise hardness only
+- **C.** By adding alum or ferric salts to precipitate it
 - **D.** By aerating it into the air
 
-**Answer: B. By adding alum or ferric salts to precipitate it**
+**Answer: C. By adding alum or ferric salts to precipitate it**
 
 Metal salts form solids with phosphate that settle out.
 
-### 78: Activated sludge and secondary treatment (medium)
+### 75: Activated sludge and secondary treatment (medium)
 
 What happens when an aeration blower fails for several hours?
 
-- **A.** DO drops and the sludge can turn septic
-- **B.** The basin water temperature rises sharply
-- **C.** The effluent becomes clearer
-- **D.** The sludge settles faster and better
+- **A.** The sludge settles faster and better
+- **B.** DO drops and the sludge can turn septic
+- **C.** The basin water temperature rises sharply
+- **D.** The effluent becomes clearer
 
-**Answer: A. DO drops and the sludge can turn septic**
+**Answer: B. DO drops and the sludge can turn septic**
 
 Without air, microbes run out of oxygen and treatment fails.
 
-### 79: Activated sludge and secondary treatment (medium)
+### 76: Activated sludge and secondary treatment (medium)
 
 What should an operator check first when effluent turbidity rises?
 
-- **A.** The color of the plant buildings
-- **B.** The influent flow meter calibration date
-- **C.** The influent flow meter calibration date on file
+- **A.** The influent flow meter calibration date on file
+- **B.** The color of the plant buildings
+- **C.** The chlorine supplier delivery schedule
 - **D.** Clarifier blanket level and sludge settling
 
 **Answer: D. Clarifier blanket level and sludge settling**
 
 Solids carryover is the usual cause of cloudy effluent.
 
-### 80: Lagoons and ponds (medium)
+### 77: Lagoons and ponds (medium)
 
 What provides most of the oxygen in a facultative lagoon?
 
 - **A.** Wind blowing across the dike
-- **B.** Mechanical blowers running all day
-- **C.** Algae through photosynthesis
+- **B.** Algae through photosynthesis
+- **C.** Mechanical blowers running all day
 - **D.** Chlorine added at the inlet
 
-**Answer: C. Algae through photosynthesis**
+**Answer: B. Algae through photosynthesis**
 
 Algae release oxygen that bacteria use in the upper layer.
 
-### 81: Lagoons and ponds (medium)
+### 78: Lagoons and ponds (medium)
 
 Why does lagoon dissolved oxygen drop at night?
 
-- **A.** Night air removes oxygen from the pond water
-- **B.** Temperatures rise at night
-- **C.** Bacteria stop working at night
-- **D.** Algae use oxygen when there is no light
+- **A.** Algae use oxygen when there is no light
+- **B.** Bacteria stop working at night
+- **C.** Temperatures rise at night
+- **D.** Night air removes oxygen from the pond water
 
-**Answer: D. Algae use oxygen when there is no light**
+**Answer: A. Algae use oxygen when there is no light**
 
 Without sunlight, algae respire and consume oxygen.
 
-### 82: Lagoons and ponds (medium)
+### 79: Lagoons and ponds (medium)
 
 What is the bottom layer of a facultative lagoon?
 
-- **A.** An anaerobic sludge layer
+- **A.** A layer of clean sand
 - **B.** A layer of floating algae
 - **C.** A layer of chlorine
-- **D.** A layer of clean sand
+- **D.** An anaerobic sludge layer
 
-**Answer: A. An anaerobic sludge layer**
+**Answer: D. An anaerobic sludge layer**
 
 Solids settle and break down without oxygen at the bottom.
 
-### 83: Lagoons and ponds (easy)
+### 80: Lagoons and ponds (easy)
 
 Why is lagoon dike vegetation kept mowed?
 
-- **A.** To raise the lagoon temperature during the cold months of winter
-- **B.** To allow inspection and discourage burrowing animals
-- **C.** To feed the algae in the water
-- **D.** To lower the water level
+- **A.** To lower the water level
+- **B.** To raise the lagoon temperature during the cold months of winter
+- **C.** To allow inspection and discourage burrowing animals
+- **D.** To feed the algae in the water
 
-**Answer: B. To allow inspection and discourage burrowing animals**
+**Answer: C. To allow inspection and discourage burrowing animals**
 
 Short grass helps spot leaks and erosion and deters burrowing animals.
 
-### 84: Lagoons and ponds (hard)
+### 81: Lagoons and ponds (hard)
 
 What does a sudden change to a red or pink lagoon color often indicate?
 
-- **A.** Normal spring turnover
-- **B.** A healthy algae population in warm weather
-- **C.** Purple sulfur bacteria and overloading
-- **D.** Good oxygen levels
+- **A.** A healthy algae population in warm weather
+- **B.** Good oxygen levels
+- **C.** Normal spring turnover
+- **D.** Purple sulfur bacteria and overloading
 
-**Answer: C. Purple sulfur bacteria and overloading**
+**Answer: D. Purple sulfur bacteria and overloading**
 
 Pink or red color often means anaerobic conditions from overloading.
 
-### 85: Lagoons and ponds (medium)
+### 82: Lagoons and ponds (medium)
 
 What is spring turnover in a lagoon?
 
-- **A.** The start of ice cover
-- **B.** A drop in water level from seepage and drainage
-- **C.** Mixing of layers that can release odors
-- **D.** A change in pump direction
+- **A.** Mixing of layers that can release odors
+- **B.** The start of ice cover
+- **C.** A change in pump direction
+- **D.** A drop in water level from seepage and drainage
 
-**Answer: C. Mixing of layers that can release odors**
+**Answer: A. Mixing of layers that can release odors**
 
 As ice melts and water warms, layers mix and can bring up odors.
 
-### 86: Lagoons and ponds (medium)
+### 83: Lagoons and ponds (medium)
 
 Why is short-circuiting a concern in lagoons?
 
-- **A.** Water picks up too much oxygen
-- **B.** Water stays too long in the cell and freezes over
+- **A.** Water stays too long in the cell and freezes over
+- **B.** Water leaves before receiving full treatment
 - **C.** Water evaporates too quickly
-- **D.** Water leaves before receiving full treatment
+- **D.** Water picks up too much oxygen
 
-**Answer: D. Water leaves before receiving full treatment**
+**Answer: B. Water leaves before receiving full treatment**
 
 Short-circuiting reduces effective detention time.
 
-### 87: Lagoons and ponds (medium)
-
-What is the purpose of a lagoon's freeboard?
-
-- **A.** Depth for sludge to collect
-- **B.** Extra depth above the water to prevent overtopping
-- **C.** An area for boats to launch
-- **D.** Space for floating aerators to sit when the pond is drained down
-
-**Answer: B. Extra depth above the water to prevent overtopping**
-
-Freeboard protects the dike from waves and overflow.
-
-### 88: Lagoons and ponds (hard)
+### 84: Lagoons and ponds (hard)
 
 Why is duckweed a concern on lagoon surfaces?
 
-- **A.** It blocks sunlight and reduces oxygen production
-- **B.** It removes all nutrients
-- **C.** It raises the water temperature
-- **D.** It adds too much oxygen to the water column below
+- **A.** It raises the water temperature
+- **B.** It adds too much oxygen to the water column below
+- **C.** It blocks sunlight and reduces oxygen production
+- **D.** It removes all nutrients
 
-**Answer: A. It blocks sunlight and reduces oxygen production**
+**Answer: C. It blocks sunlight and reduces oxygen production**
 
 A duckweed mat shades algae and lowers DO.
 
-### 89: Lagoons and ponds (hard)
+### 85: Lagoons and ponds (hard)
 
 What is a common way to remove ammonia from lagoon effluent in cold climates?
 
-- **A.** Longer detention or added aeration and nitrification steps
-- **B.** Adding salt to the inlet
-- **C.** Adding more algae in winter to restart the treatment
-- **D.** Draining the lagoon each month
+- **A.** Draining the lagoon each month
+- **B.** Adding more algae in winter to restart the treatment
+- **C.** Longer detention or added aeration and nitrification steps
+- **D.** Adding salt to the inlet
 
-**Answer: A. Longer detention or added aeration and nitrification steps**
+**Answer: C. Longer detention or added aeration and nitrification steps**
 
 Cold weather slows nitrification, so extra time or aeration helps.
 
-### 90: Lagoons and ponds (medium)
+### 86: Lagoons and ponds (medium)
 
 Why must lagoon liners be protected from damage?
 
-- **A.** Liners add oxygen to the water at night
-- **B.** Liners keep algae alive
-- **C.** Leaks can contaminate groundwater
-- **D.** Liners measure the water level
+- **A.** Liners measure the water level
+- **B.** Liners add oxygen to the water at night
+- **C.** Liners keep algae alive
+- **D.** Leaks can contaminate groundwater
 
-**Answer: C. Leaks can contaminate groundwater**
+**Answer: D. Leaks can contaminate groundwater**
 
 A damaged liner lets wastewater seep into soil and groundwater.
 
-### 91: Lagoons and ponds (hard)
+### 87: Lagoons and ponds (hard)
 
 What causes a lagoon pH above 9 on sunny afternoons?
 
-- **A.** Sludge turning septic
-- **B.** Industrial acid discharges in the sewers
-- **C.** Industrial acid discharges
-- **D.** Algae removing carbon dioxide
+- **A.** Industrial acid discharges in the sewers
+- **B.** Algae removing carbon dioxide
+- **C.** Sludge turning septic
+- **D.** Rainwater entering at night
 
-**Answer: D. Algae removing carbon dioxide**
+**Answer: B. Algae removing carbon dioxide**
 
 Heavy photosynthesis consumes CO2 and raises pH.
 
-### 92: Disinfection (easy)
+### 88: Disinfection (easy)
 
 Why is wastewater effluent disinfected?
 
-- **A.** To remove nutrients from the effluent
-- **B.** To reduce pathogens before discharge
-- **C.** To raise the dissolved oxygen
-- **D.** To settle remaining solids
+- **A.** To reduce pathogens before discharge
+- **B.** To raise the dissolved oxygen
+- **C.** To settle remaining solids
+- **D.** To remove nutrients from the effluent
 
-**Answer: B. To reduce pathogens before discharge**
+**Answer: A. To reduce pathogens before discharge**
 
 Disinfection protects people who contact the receiving water.
 
-### 93: Disinfection (easy)
+### 89: Disinfection (easy)
 
 What is chlorine contact time?
 
 - **A.** The time effluent spends in contact with chlorine before discharge
-- **B.** The time chlorine cylinders are stored at the plant before they are connected
-- **C.** The time it takes to deliver chlorine
-- **D.** The time between chlorinator repairs
+- **B.** The time between chlorinator repairs
+- **C.** The time chlorine cylinders are stored at the plant before they are connected
+- **D.** The time it takes to deliver chlorine
 
 **Answer: A. The time effluent spends in contact with chlorine before discharge**
 
 Enough contact time is needed for chlorine to kill pathogens.
 
-### 94: Disinfection (easy)
+### 90: Disinfection (easy)
 
 Why is dechlorination used after chlorine disinfection?
 
-- **A.** To add oxygen to the effluent
-- **B.** To raise the bacteria count before testing
+- **A.** To raise the bacteria count before testing
+- **B.** To lower the effluent pH
 - **C.** To protect aquatic life from chlorine residual
-- **D.** To lower the effluent pH
+- **D.** To add oxygen to the effluent
 
 **Answer: C. To protect aquatic life from chlorine residual**
 
 Residual chlorine is toxic to fish, so many permits require removal.
 
-### 95: Disinfection (medium)
+### 91: Disinfection (medium)
 
 Which chemical is commonly used for dechlorination?
 
-- **A.** Sodium hypochlorite or chlorine gas
-- **B.** Lime or caustic soda
-- **C.** Ferric chloride or alum
+- **A.** Lime or caustic soda
+- **B.** Ferric chloride or alum
+- **C.** Sodium hypochlorite or chlorine gas
 - **D.** Sulfur dioxide or sodium bisulfite
 
 **Answer: D. Sulfur dioxide or sodium bisulfite**
 
 Sulfur compounds react quickly with chlorine to remove it.
 
-### 96: Disinfection (medium)
+### 92: Disinfection (medium)
 
 What reduces the effectiveness of UV disinfection in wastewater?
 
 - **A.** Low chlorine residual in the final effluent
 - **B.** Suspended solids that shield organisms
-- **C.** Cool water temperatures
-- **D.** High dissolved oxygen
+- **C.** High dissolved oxygen
+- **D.** Cool water temperatures
 
 **Answer: B. Suspended solids that shield organisms**
 
 Particles block UV light and protect bacteria.
 
-### 97: Disinfection (medium)
+### 93: Disinfection (medium)
 
 Why must UV lamp sleeves be cleaned?
 
 - **A.** Fouling blocks UV light from reaching the water
 - **B.** Cleaning the sleeves raises the effluent pH above limits
-- **C.** Cleaning lowers the lamp voltage
-- **D.** Fouling adds chlorine to the water
+- **C.** Fouling adds chlorine to the water
+- **D.** Cleaning lowers the lamp voltage
 
 **Answer: A. Fouling blocks UV light from reaching the water**
 
 Coatings on sleeves cut UV intensity.
 
-### 98: Disinfection (hard)
+### 94: Disinfection (hard)
 
 What does ammonia in effluent do to chlorine disinfection?
 
-- **A.** It turns chlorine into stronger forms
-- **B.** It forms weaker combined chlorine
-- **C.** It removes all the chlorine at once
+- **A.** It removes all the chlorine at once
+- **B.** It turns chlorine into stronger forms
+- **C.** It forms weaker combined chlorine
 - **D.** It has no effect on chlorine
 
-**Answer: B. It forms weaker combined chlorine**
+**Answer: C. It forms weaker combined chlorine**
 
 Ammonia combines with chlorine to form chloramines.
 
-### 99: Disinfection (easy)
+### 95: Disinfection (medium)
 
-How is disinfection success commonly checked in effluent?
+Why is the chlorine residual checked at the end of the contact tank?
 
-- **A.** By measuring hardness
-- **B.** By counting algae cells
-- **C.** By indicator bacteria tests such as E. coli
-- **D.** By measuring the effluent color and odor daily
+- **A.** To set the influent flow rate for the day
+- **B.** To check the pH of the raw sewage
+- **C.** To measure the BOD of the final effluent
+- **D.** To confirm the dose held through the contact time
 
-**Answer: C. By indicator bacteria tests such as E. coli**
+**Answer: D. To confirm the dose held through the contact time**
 
-Indicator organism counts show whether disinfection worked.
+The residual at the outlet shows enough disinfectant remained for the full contact time.
 
-### 100: Disinfection (medium)
+### 96: Disinfection (medium)
 
 Why is chlorine overdosing a problem in wastewater plants?
 
-- **A.** It lowers the plant's flow
-- **B.** It improves disinfection too much for the permit
+- **A.** It improves disinfection too much for the permit
+- **B.** It wastes chemicals and harms the receiving stream
 - **C.** It raises the BOD of effluent
-- **D.** It wastes chemicals and harms the receiving stream
+- **D.** It lowers the plant's flow
 
-**Answer: D. It wastes chemicals and harms the receiving stream**
+**Answer: B. It wastes chemicals and harms the receiving stream**
 
 Excess chlorine costs money and can violate residual limits.
 
-### 101: Disinfection (easy)
+### 97: Disinfection (easy)
 
 What is the main safety hazard of chlorine gas in a contact building?
 
-- **A.** It explodes when mixed with water
-- **B.** It is toxic and heavier than air
-- **C.** It is lighter than air and harmless
-- **D.** It is odorless and colorless
+- **A.** It is toxic and heavier than air
+- **B.** It is lighter than air and harmless
+- **C.** It is odorless and colorless
+- **D.** It explodes when mixed with water
 
-**Answer: B. It is toxic and heavier than air**
+**Answer: A. It is toxic and heavier than air**
 
 Chlorine gas collects low and damages the lungs.
 
-### 102: Solids handling and digestion (easy)
+### 98: Solids handling and digestion (easy)
 
 What is the purpose of anaerobic digestion?
 
-- **A.** To remove grit from the influent
-- **B.** To add oxygen to the sludge before it is thickened
-- **C.** To stabilize sludge and reduce volatile solids
+- **A.** To add oxygen to the sludge before it is thickened
+- **B.** To stabilize sludge and reduce volatile solids
+- **C.** To remove grit from the influent
 - **D.** To disinfect the final effluent
 
-**Answer: C. To stabilize sludge and reduce volatile solids**
+**Answer: B. To stabilize sludge and reduce volatile solids**
 
 Anaerobic bacteria break down organics without oxygen, producing gas.
 
-### 103: Solids handling and digestion (easy)
+### 99: Solids handling and digestion (easy)
 
 Which gas is the main product of anaerobic digestion?
 
-- **A.** Chlorine
+- **A.** Ozone
 - **B.** Oxygen
-- **C.** Ozone
-- **D.** Methane
+- **C.** Methane
+- **D.** Chlorine
 
-**Answer: D. Methane**
+**Answer: C. Methane**
 
 Digester gas is mostly methane with carbon dioxide.
 
-### 104: Solids handling and digestion (medium)
+### 100: Solids handling and digestion (medium)
 
 What is the normal temperature range for mesophilic digestion?
 
-- **A.** About 95 to 100 degrees Fahrenheit
-- **B.** About 60 to 65 degrees Fahrenheit
-- **C.** About 180 to 200 degrees Fahrenheit
-- **D.** About 32 to 40 degrees Fahrenheit
+- **A.** About 180 to 200 degrees Fahrenheit
+- **B.** About 32 to 40 degrees Fahrenheit
+- **C.** About 60 to 65 degrees Fahrenheit
+- **D.** About 95 to 100 degrees Fahrenheit
 
-**Answer: A. About 95 to 100 degrees Fahrenheit**
+**Answer: D. About 95 to 100 degrees Fahrenheit**
 
 Mesophilic digesters run near 95 to 100 F (35 to 38 C).
 
-### 105: Solids handling and digestion (medium)
+### 101: Solids handling and digestion (medium)
 
 What does the volatile acid to alkalinity ratio show in a digester?
 
-- **A.** How much grit has settled
-- **B.** How fast sludge is pumped in
-- **C.** Whether the digester is stable or souring
-- **D.** How much gas is stored in the cover at any moment
+- **A.** How fast sludge is pumped in
+- **B.** Whether the digester is stable or souring
+- **C.** How much gas is stored in the cover at any moment
+- **D.** How much grit has settled
 
-**Answer: C. Whether the digester is stable or souring**
+**Answer: B. Whether the digester is stable or souring**
 
 A rising ratio warns of an upset before pH drops.
 
-### 106: Solids handling and digestion (hard)
+### 102: Solids handling and digestion (hard)
 
 What is a healthy volatile acid to alkalinity ratio for a digester?
 
-- **A.** Below about 0.25
-- **B.** Between 2 and 4
-- **C.** Above about 0.8
+- **A.** Between 2 and 4
+- **B.** Above about 0.8
+- **C.** Below about 0.25
 - **D.** Exactly 5.0
 
-**Answer: A. Below about 0.25**
+**Answer: C. Below about 0.25**
 
-Between 2 and 4 most days
+A volatile acid to alkalinity ratio below about 0.25 shows a stable digester; a rising ratio warns of souring.
 
-### 107: Solids handling and digestion (hard)
+### 103: Solids handling and digestion (hard)
 
 What should be done if a digester begins to sour?
 
 - **A.** Feed more raw sludge quickly to restart gas
-- **B.** Reduce feed and add alkalinity as needed
-- **C.** Stop all heating
-- **D.** Add chlorine to the digester
+- **B.** Stop all heating
+- **C.** Add chlorine to the digester
+- **D.** Reduce feed and add alkalinity as needed
 
-**Answer: B. Reduce feed and add alkalinity as needed**
+**Answer: D. Reduce feed and add alkalinity as needed**
 
 Cutting feed and adding alkalinity lets methane formers recover.
 
-### 108: Solids handling and digestion (easy)
-
-Why is digester gas a safety hazard?
-
-- **A.** It is odorless and harmless
-- **B.** It is heavier than water and sinks to the floor
-- **C.** It contains chlorine gas
-- **D.** Methane is flammable and can explode
-
-**Answer: D. Methane is flammable and can explode**
-
-Methane mixed with air forms explosive mixtures.
-
-### 109: Solids handling and digestion (medium)
+### 104: Solids handling and digestion (medium)
 
 What is the purpose of sludge thickening?
 
-- **A.** To add water to sludge so it pumps through pipes
-- **B.** To disinfect the sludge
-- **C.** To reduce water content and volume before treatment
-- **D.** To raise the sludge temperature
+- **A.** To reduce water content and volume before treatment
+- **B.** To raise the sludge temperature
+- **C.** To disinfect the sludge
+- **D.** To add water to sludge so it pumps through pipes
 
-**Answer: C. To reduce water content and volume before treatment**
+**Answer: A. To reduce water content and volume before treatment**
 
 Thickening cuts the volume sent to digesters or dewatering.
 
-### 110: Solids handling and digestion (medium)
+### 105: Solids handling and digestion (medium)
 
 What does a belt filter press do?
 
 - **A.** Measures flow in the effluent
-- **B.** Screens rags from the influent channel
-- **C.** Aerates the mixed liquor
-- **D.** Squeezes water from conditioned sludge
+- **B.** Aerates the mixed liquor
+- **C.** Squeezes water from conditioned sludge
+- **D.** Screens rags from the influent channel
 
-**Answer: D. Squeezes water from conditioned sludge**
+**Answer: C. Squeezes water from conditioned sludge**
 
 Belt presses dewater sludge between moving belts.
 
-### 111: Solids handling and digestion (medium)
+### 106: Solids handling and digestion (medium)
 
 Why is polymer added before dewatering?
 
 - **A.** To help solids clump and release water
-- **B.** To disinfect the sludge before land use
-- **C.** To add nutrients for land use
+- **B.** To add nutrients for land use
+- **C.** To disinfect the sludge before land use
 - **D.** To raise the sludge pH
 
 **Answer: A. To help solids clump and release water**
 
 Polymer conditions sludge so water separates more easily.
 
-### 112: Solids handling and digestion (medium)
+### 107: Solids handling and digestion (medium)
 
 What is aerobic digestion?
 
-- **A.** Burning sludge in a furnace
+- **A.** Stabilizing sludge with no oxygen in a closed heated tank
 - **B.** Stabilizing sludge with air in an open tank
-- **C.** Stabilizing sludge with no oxygen in a closed heated tank
+- **C.** Burning sludge in a furnace
 - **D.** Drying sludge on sand beds
 
 **Answer: B. Stabilizing sludge with air in an open tank**
 
 Aerobic digesters supply air to bacteria that break down sludge.
 
-### 113: Solids handling and digestion (hard)
+### 108: Solids handling and digestion (hard)
 
 What federal rule covers the use and disposal of sewage sludge?
 
-- **A.** 40 CFR Part 503
+- **A.** 29 CFR Part 1910
 - **B.** 40 CFR Part 141
 - **C.** 40 CFR Part 136 only
-- **D.** 29 CFR Part 1910
+- **D.** 40 CFR Part 503
 
-**Answer: A. 40 CFR Part 503**
+**Answer: D. 40 CFR Part 503**
 
 Part 503 sets standards for biosolids land application and disposal.
 
-### 114: Solids handling and digestion (hard)
+### 109: Solids handling and digestion (hard)
 
 What does Class A biosolids mean?
 
@@ -1486,280 +1421,267 @@ What does Class A biosolids mean?
 
 Class A biosolids meet strict pathogen reduction and have fewer use limits.
 
-### 115: Solids handling and digestion (hard)
+### 110: Solids handling and digestion (hard)
 
 Why are vector attraction reduction measures required for biosolids?
 
 - **A.** To speed up land application
-- **B.** To make the biosolids heavier
-- **C.** To raise the biosolids' nutrient value for crops
+- **B.** To raise the biosolids' nutrient value for crops
+- **C.** To make the biosolids heavier
 - **D.** To limit flies, rodents and birds that spread disease
 
 **Answer: D. To limit flies, rodents and birds that spread disease**
 
 Vectors can carry pathogens from biosolids.
 
-### 116: Solids handling and digestion (medium)
+### 111: Solids handling and digestion (medium)
 
 What does a drop in digester gas production often signal?
 
-- **A.** A full digester cover
-- **B.** An upset in the digestion process
-- **C.** A normal winter change in the digester
-- **D.** Too much mixing
+- **A.** An upset in the digestion process
+- **B.** A normal winter change in the digester
+- **C.** Too much mixing
+- **D.** A full digester cover
 
-**Answer: B. An upset in the digestion process**
+**Answer: A. An upset in the digestion process**
 
 Lower gas output can mean toxicity, overload or temperature problems.
 
-### 117: Solids handling and digestion (medium)
+### 112: Solids handling and digestion (medium)
 
 Why are digesters mixed?
 
 - **A.** To cool the digester
 - **B.** To keep contents uniform and avoid scum and dead zones
-- **C.** To separate the gas from the sludge
-- **D.** To add oxygen to the sludge so methane forms faster
+- **C.** To add oxygen to the sludge so methane forms faster
+- **D.** To separate the gas from the sludge
 
 **Answer: B. To keep contents uniform and avoid scum and dead zones**
 
 Mixing spreads heat and food and prevents layering.
 
-### 118: Solids handling and digestion (medium)
+### 113: Solids handling and digestion (medium)
 
 What is supernatant in a digester?
 
-- **A.** The scum on the surface
+- **A.** The liquid layer that separates above the sludge
 - **B.** The gas collected under the floating digester cover
-- **C.** The liquid layer that separates above the sludge
-- **D.** The grit in the bottom of the tank
+- **C.** The grit in the bottom of the tank
+- **D.** The scum on the surface
 
-**Answer: C. The liquid layer that separates above the sludge**
+**Answer: A. The liquid layer that separates above the sludge**
 
 Supernatant is returned to the plant for treatment.
 
-### 119: Solids handling and digestion (hard)
+### 114: Solids handling and digestion (hard)
 
 Why should digester supernatant be returned slowly?
 
-- **A.** It contains chlorine that kills bacteria
-- **B.** It is too cold for the plant
-- **C.** It is very clean and dilutes the influent flow to the plant
-- **D.** It is high in BOD and ammonia and can upset treatment
+- **A.** It is very clean and dilutes the influent flow to the plant
+- **B.** It contains chlorine that kills bacteria
+- **C.** It is high in BOD and ammonia and can upset treatment
+- **D.** It is too cold for the plant
 
-**Answer: D. It is high in BOD and ammonia and can upset treatment**
+**Answer: C. It is high in BOD and ammonia and can upset treatment**
 
 Strong supernatant adds load to the liquid stream.
 
-### 120: Pumps, equipment and maintenance (easy)
+### 115: Pumps, equipment and maintenance (easy)
 
 Why are non-clog pumps used for raw wastewater?
 
-- **A.** They pass solids and rags with less plugging
-- **B.** They need no maintenance
+- **A.** They need no maintenance
+- **B.** They pump only clear water
 - **C.** They add oxygen to the flow as it is pumped
-- **D.** They pump only clear water
+- **D.** They pass solids and rags with less plugging
 
-**Answer: A. They pass solids and rags with less plugging**
+**Answer: D. They pass solids and rags with less plugging**
 
 Non-clog impellers have wide passages for solids.
 
-### 121: Pumps, equipment and maintenance (medium)
+### 116: Pumps, equipment and maintenance (medium)
 
 What is cavitation in a wastewater pump?
 
-- **A.** Rags wrapping around the pump shaft and the impeller
-- **B.** Air drawn in through the seals
-- **C.** Grit wearing the pump casing
-- **D.** Vapor bubbles collapsing and damaging the impeller
+- **A.** Grit wearing the pump casing
+- **B.** Vapor bubbles collapsing and damaging the impeller
+- **C.** Rags wrapping around the pump shaft and the impeller
+- **D.** Air drawn in through the seals
 
-**Answer: D. Vapor bubbles collapsing and damaging the impeller**
+**Answer: B. Vapor bubbles collapsing and damaging the impeller**
 
 Low suction pressure causes vapor bubbles that collapse violently.
 
-### 122: Pumps, equipment and maintenance (medium)
+### 117: Pumps, equipment and maintenance (medium)
 
 What does a progressive cavity pump commonly move?
 
-- **A.** Clean drinking water only
+- **A.** Chlorine gas
 - **B.** Thick sludge
-- **C.** Chlorine gas
-- **D.** Air for aeration
+- **C.** Air for aeration
+- **D.** Clean drinking water only
 
 **Answer: B. Thick sludge**
 
 Progressive cavity pumps handle viscous sludge well.
 
-### 123: Pumps, equipment and maintenance (easy)
+### 118: Pumps, equipment and maintenance (easy)
 
 Why is preventive maintenance scheduled on plant equipment?
 
-- **A.** To replace operators with machines
+- **A.** To lower the effluent quality
 - **B.** To increase the plant's rated flow capacity each year
 - **C.** To prevent breakdowns and extend equipment life
-- **D.** To lower the effluent quality
+- **D.** To replace operators with machines
 
 **Answer: C. To prevent breakdowns and extend equipment life**
 
 Planned maintenance costs less than emergency repairs.
 
-### 124: Pumps, equipment and maintenance (medium)
+### 119: Pumps, equipment and maintenance (medium)
 
 What does a vibration increase on a pump usually point to?
 
-- **A.** Bearing wear, imbalance or misalignment
-- **B.** Lower power use
+- **A.** Lower power use
+- **B.** Normal operation after a recent startup
 - **C.** Better pump efficiency than before
-- **D.** Normal operation after a recent startup
+- **D.** Bearing wear, imbalance or misalignment
 
-**Answer: A. Bearing wear, imbalance or misalignment**
+**Answer: D. Bearing wear, imbalance or misalignment**
 
 Rising vibration signals mechanical problems.
 
-### 125: Pumps, equipment and maintenance (medium)
+### 120: Pumps, equipment and maintenance (medium)
 
 Why are blower air filters changed regularly?
 
-- **A.** Filters control the effluent pH
-- **B.** Filters add oxygen to the basin
-- **C.** Dirty filters raise pressure loss and energy use
-- **D.** Clean filters raise the dissolved oxygen too high
+- **A.** Dirty filters raise pressure loss and energy use
+- **B.** Filters control the effluent pH
+- **C.** Clean filters raise the dissolved oxygen too high
+- **D.** Filters add oxygen to the basin
 
-**Answer: C. Dirty filters raise pressure loss and energy use**
+**Answer: A. Dirty filters raise pressure loss and energy use**
 
 Clogged filters strain blowers and cut air delivery.
 
-### 126: Pumps, equipment and maintenance (hard)
+### 121: Pumps, equipment and maintenance (hard)
 
 What is a positive displacement blower?
 
-- **A.** A blower that moves a fixed volume per rotation
+- **A.** A blower that changes volume as the discharge pressure changes
 - **B.** A blower that uses water to move air
 - **C.** A fan that runs only at night
-- **D.** A blower that changes volume as the discharge pressure changes
+- **D.** A blower that moves a fixed volume per rotation
 
-**Answer: A. A blower that moves a fixed volume per rotation**
+**Answer: D. A blower that moves a fixed volume per rotation**
 
 PD blowers deliver nearly constant volume regardless of pressure.
 
-### 127: Pumps, equipment and maintenance (easy)
+### 122: Pumps, equipment and maintenance (easy)
 
 What does lockout/tagout prevent?
 
-- **A.** Gas from leaving the digester
-- **B.** Chemicals being stored outside
-- **C.** Workers leaving tools behind in the plant work areas
-- **D.** Equipment starting while it is being serviced
+- **A.** Workers leaving tools behind in the plant work areas
+- **B.** Equipment starting while it is being serviced
+- **C.** Chemicals being stored outside
+- **D.** Gas from leaving the digester
 
-**Answer: D. Equipment starting while it is being serviced**
+**Answer: B. Equipment starting while it is being serviced**
 
 Isolating energy protects workers during maintenance.
 
-### 128: Pumps, equipment and maintenance (medium)
-
-Why should a pump's packing drip slowly?
-
-- **A.** It lets air into the pump
-- **B.** It cools and lubricates the packing
-- **C.** It measures the flow rate
-- **D.** It shows that the pump is starting to cavitate
-
-**Answer: B. It cools and lubricates the packing**
-
-A small steady drip is normal for packed pumps.
-
-### 129: Pumps, equipment and maintenance (medium)
+### 123: Pumps, equipment and maintenance (medium)
 
 What does an increase in motor amps on a raw sewage pump suggest?
 
-- **A.** The pump is running dry with no liquid in the casing
-- **B.** The motor is cooler than normal
+- **A.** The flow has stopped
+- **B.** The pump is running dry with no liquid in the casing
 - **C.** The impeller may be partly clogged or binding
-- **D.** The flow has stopped
+- **D.** The motor is cooler than normal
 
 **Answer: C. The impeller may be partly clogged or binding**
 
 Rags and binding increase load on the motor.
 
-### 130: Laboratory and process control (easy)
+### 124: Laboratory and process control (easy)
 
 Why is a settleometer test run on mixed liquor?
 
-- **A.** To measure chlorine residual
+- **A.** To see how sludge settles in 30 minutes
 - **B.** To count coliform bacteria
 - **C.** To measure BOD over five days of incubation
-- **D.** To see how sludge settles in 30 minutes
+- **D.** To measure chlorine residual
 
-**Answer: D. To see how sludge settles in 30 minutes**
+**Answer: A. To see how sludge settles in 30 minutes**
 
 The settled volume after 30 minutes guides wasting and RAS decisions.
 
-### 131: Laboratory and process control (medium)
+### 125: Laboratory and process control (medium)
 
 Why must BOD dilution water be checked with a blank?
 
-- **A.** To add bacteria to the sample
-- **B.** To confirm the water does not use much oxygen itself
-- **C.** To lower the sample pH
+- **A.** To lower the sample pH
+- **B.** To add bacteria to the sample
+- **C.** To confirm the water does not use much oxygen itself
 - **D.** To raise the BOD reading so results look consistent
 
-**Answer: B. To confirm the water does not use much oxygen itself**
+**Answer: C. To confirm the water does not use much oxygen itself**
 
 A blank shows the dilution water is clean.
 
-### 132: Laboratory and process control (hard)
+### 126: Laboratory and process control (hard)
 
 What is the purpose of seed in a BOD test on effluent?
 
 - **A.** To add bacteria when the sample has too few
-- **B.** To remove chlorine from the sample
+- **B.** To speed up the test so it finishes in one day
 - **C.** To raise the dissolved oxygen
-- **D.** To speed up the test so it finishes in one day
+- **D.** To remove chlorine from the sample
 
 **Answer: A. To add bacteria when the sample has too few**
 
 Disinfected or industrial samples may need seed microorganisms.
 
-### 133: Laboratory and process control (medium)
+### 127: Laboratory and process control (medium)
 
 Why must chlorinated samples be dechlorinated before BOD testing?
 
-- **A.** Chlorine kills the bacteria the test relies on
+- **A.** Chlorine lowers the sample temperature
 - **B.** Chlorine changes the sample color
-- **C.** Chlorine lowers the sample temperature
-- **D.** Chlorine raises the BOD reading above the true value
+- **C.** Chlorine raises the BOD reading above the true value
+- **D.** Chlorine kills the bacteria the test relies on
 
-**Answer: A. Chlorine kills the bacteria the test relies on**
+**Answer: D. Chlorine kills the bacteria the test relies on**
 
 Residual chlorine would stop the biological oxygen demand.
 
-### 134: Laboratory and process control (medium)
+### 128: Laboratory and process control (medium)
 
 What is the purpose of a total solids test on sludge?
 
 - **A.** To count pathogens in sludge
-- **B.** To measure the sludge pH
-- **C.** To find the percent dry solids
+- **B.** To find the percent dry solids
+- **C.** To measure the sludge pH
 - **D.** To find the BOD strength of the sludge
 
-**Answer: C. To find the percent dry solids**
+**Answer: B. To find the percent dry solids**
 
 Percent solids is used for pumping, dewatering and loading calculations.
 
-### 135: Laboratory and process control (medium)
+### 129: Laboratory and process control (medium)
 
 What does volatile solids measure?
 
-- **A.** The metals in the sludge
-- **B.** The organic portion of solids burned off at 550 C
-- **C.** The water that evaporates from the sample in the oven at 103 C
+- **A.** The water that evaporates from the sample in the oven at 103 C
+- **B.** The metals in the sludge
+- **C.** The organic portion of solids burned off at 550 C
 - **D.** The grit that stays after burning
 
-**Answer: B. The organic portion of solids burned off at 550 C**
+**Answer: C. The organic portion of solids burned off at 550 C**
 
 Volatile solids estimate the organic fraction.
 
-### 136: Laboratory and process control (medium)
+### 130: Laboratory and process control (medium)
 
 What is the purpose of a chain of custody for compliance samples?
 
@@ -1772,103 +1694,103 @@ What is the purpose of a chain of custody for compliance samples?
 
 Chain of custody supports the legal validity of results.
 
-### 137: Laboratory and process control (easy)
+### 131: Laboratory and process control (easy)
 
 Why is the DO meter calibrated before use?
 
-- **A.** To make sure readings are accurate
-- **B.** To remove chlorine from the probe
-- **C.** To lower the BOD result
+- **A.** To lower the BOD result
+- **B.** To make sure readings are accurate
+- **C.** To remove chlorine from the probe
 - **D.** To raise the DO in the sample before the reading
 
-**Answer: A. To make sure readings are accurate**
+**Answer: B. To make sure readings are accurate**
 
 Calibration keeps DO readings reliable for BOD and process control.
 
-### 138: Laboratory and process control (medium)
+### 132: Laboratory and process control (medium)
 
 What does a 24-hour flow-proportional composite sample do?
 
-- **A.** Takes one sample at noon
-- **B.** Takes samples only at night
-- **C.** Takes more volume when the flow is higher
-- **D.** Takes an equal volume every hour of the day
+- **A.** Takes more volume when the flow is higher
+- **B.** Takes an equal volume every hour of the day
+- **C.** Takes one sample at noon
+- **D.** Takes samples only at night
 
-**Answer: C. Takes more volume when the flow is higher**
+**Answer: A. Takes more volume when the flow is higher**
 
 Flow-proportional sampling represents the true daily load.
 
-### 139: Laboratory and process control (easy)
+### 133: Laboratory and process control (easy)
 
 Why is sludge blanket depth measured in clarifiers?
 
-- **A.** To check the chlorine residual
-- **B.** To measure the effluent temperature for the monthly report
+- **A.** To avoid solids washout and guide sludge pumping
+- **B.** To check the chlorine residual
 - **C.** To set the influent flow
-- **D.** To avoid solids washout and guide sludge pumping
+- **D.** To measure the effluent temperature for the monthly report
 
-**Answer: D. To avoid solids washout and guide sludge pumping**
+**Answer: A. To avoid solids washout and guide sludge pumping**
 
 Blanket depth shows whether solids are building up.
 
-### 140: Laboratory and process control (hard)
+### 134: Laboratory and process control (hard)
 
 What is the holding time limit commonly used for BOD samples?
 
 - **A.** About 10 minutes
-- **B.** About 48 hours with cooling
-- **C.** About one year
+- **B.** About one year
+- **C.** About 48 hours with cooling
 - **D.** About one month in a refrigerator
 
-**Answer: B. About 48 hours with cooling**
+**Answer: C. About 48 hours with cooling**
 
 BOD samples must be cooled and analyzed within about 48 hours.
 
-### 141: Permits, regulations and reporting (easy)
+### 135: Permits, regulations and reporting (easy)
 
 Which federal law regulates discharges of wastewater to surface waters?
 
-- **A.** The Clean Water Act
-- **B.** The Safe Drinking Water Act
-- **C.** The Toxic Substances Control Act
+- **A.** The Toxic Substances Control Act
+- **B.** The Clean Water Act
+- **C.** The Safe Drinking Water Act
 - **D.** The Clean Air Act
 
-**Answer: A. The Clean Water Act**
+**Answer: B. The Clean Water Act**
 
 The Clean Water Act sets the permit system for discharges.
 
-### 142: Permits, regulations and reporting (easy)
+### 136: Permits, regulations and reporting (easy)
 
 What is an NPDES permit?
 
-- **A.** A permit to build a new water tower for storage
+- **A.** A permit to sell biosolids in stores
 - **B.** A permit to drill a water well
-- **C.** A permit to sell biosolids in stores
+- **C.** A permit to build a new water tower for storage
 - **D.** A permit that sets limits for discharges to surface water
 
 **Answer: D. A permit that sets limits for discharges to surface water**
 
 The National Pollutant Discharge Elimination System permit sets effluent limits.
 
-### 143: Permits, regulations and reporting (medium)
+### 137: Permits, regulations and reporting (medium)
 
 What are the federal secondary treatment limits for BOD5 as a 30-day average?
 
-- **A.** 0.3 mg/L
-- **B.** 30 mg/L
-- **C.** 3 mg/L
-- **D.** 300 mg/L
+- **A.** 30 mg/L
+- **B.** 0.3 mg/L
+- **C.** 300 mg/L
+- **D.** 3 mg/L
 
-**Answer: B. 30 mg/L**
+**Answer: A. 30 mg/L**
 
 Secondary treatment requires 30 mg/L BOD5 and TSS as 30-day averages.
 
-### 144: Permits, regulations and reporting (medium)
+### 138: Permits, regulations and reporting (medium)
 
 What minimum percent removal of BOD5 and TSS is required by federal secondary treatment rules?
 
-- **A.** 25 percent
-- **B.** 99 percent
+- **A.** 99 percent
+- **B.** 25 percent
 - **C.** 85 percent
 - **D.** 50 percent
 
@@ -1876,150 +1798,137 @@ What minimum percent removal of BOD5 and TSS is required by federal secondary tr
 
 Secondary treatment requires at least 85 percent removal on a 30-day average.
 
-### 145: Permits, regulations and reporting (medium)
+### 139: Permits, regulations and reporting (medium)
 
 What pH range is required by federal secondary treatment rules unless otherwise allowed?
 
-- **A.** 2.0 to 3.0
-- **B.** 6.0 to 9.0
-- **C.** 10.0 to 12.0
-- **D.** 4.0 to 5.0
+- **A.** 10.0 to 12.0
+- **B.** 4.0 to 5.0
+- **C.** 2.0 to 3.0
+- **D.** 6.0 to 9.0
 
-**Answer: B. 6.0 to 9.0**
+**Answer: D. 6.0 to 9.0**
 
 Effluent pH must be between 6.0 and 9.0.
 
-### 146: Permits, regulations and reporting (easy)
+### 140: Permits, regulations and reporting (easy)
 
 What is a discharge monitoring report?
 
-- **A.** A budget for the next year
-- **B.** A report of customer complaints about odors and noise
-- **C.** A regular report of effluent results to the regulator
-- **D.** A list of plant equipment
+- **A.** A list of plant equipment
+- **B.** A regular report of effluent results to the regulator
+- **C.** A budget for the next year
+- **D.** A report of customer complaints about odors and noise
 
-**Answer: C. A regular report of effluent results to the regulator**
+**Answer: B. A regular report of effluent results to the regulator**
 
 DMRs report monitoring data required by the permit.
 
-### 147: Permits, regulations and reporting (easy)
+### 141: Permits, regulations and reporting (easy)
 
 What is a sanitary sewer overflow?
 
 - **A.** An untreated sewage release from the collection system
-- **B.** A storm drain that carries rainwater
-- **C.** A normal discharge of treated effluent through the permitted outfall
-- **D.** A water main break on a street
+- **B.** A normal discharge of treated effluent through the permitted outfall
+- **C.** A water main break on a street
+- **D.** A storm drain that carries rainwater
 
 **Answer: A. An untreated sewage release from the collection system**
 
 SSOs release raw sewage and must be reported.
 
-### 148: Permits, regulations and reporting (medium)
-
-What should an operator do after a permit violation is discovered?
-
-- **A.** Stop all sampling
-- **B.** Wait to see if it happens again next month
-- **C.** Change the sample results
-- **D.** Report it as required and correct the cause
-
-**Answer: D. Report it as required and correct the cause**
-
-Permits require timely reporting and corrective action.
-
-### 149: Permits, regulations and reporting (easy)
+### 142: Permits, regulations and reporting (easy)
 
 Why are lab records kept for several years?
 
-- **A.** They replace the plant's maps
-- **B.** They support permit compliance and inspections
-- **C.** They are needed to set the sewer use rates
-- **D.** They are used to train new pumps
+- **A.** They are needed to set the sewer use rates
+- **B.** They replace the plant's maps
+- **C.** They are used to train new pumps
+- **D.** They support permit compliance and inspections
 
-**Answer: B. They support permit compliance and inspections**
+**Answer: D. They support permit compliance and inspections**
 
 Records must be retained for regulatory review.
 
-### 150: Permits, regulations and reporting (medium)
+### 143: Permits, regulations and reporting (medium)
 
 What does an industrial pretreatment permit limit?
 
-- **A.** What the plant can discharge to the river below the outfall
-- **B.** What a hauler can charge
-- **C.** What an industry can discharge into the sewer
+- **A.** What a hauler can charge
+- **B.** What an industry can discharge into the sewer
+- **C.** What the plant can discharge to the river below the outfall
 - **D.** What a home can use in water
 
-**Answer: C. What an industry can discharge into the sewer**
+**Answer: B. What an industry can discharge into the sewer**
 
 Pretreatment permits protect the plant and its permit.
 
-### 151: Permits, regulations and reporting (hard)
+### 144: Permits, regulations and reporting (hard)
 
 What is a mixing zone in a discharge permit?
 
 - **A.** A room for mixing lab reagents
-- **B.** A tank where treatment chemicals are mixed before feeding
-- **C.** A zone in the aeration basin
-- **D.** An area where effluent mixes with the receiving water
+- **B.** A zone in the aeration basin
+- **C.** An area where effluent mixes with the receiving water
+- **D.** A tank where treatment chemicals are mixed before feeding
 
-**Answer: D. An area where effluent mixes with the receiving water**
+**Answer: C. An area where effluent mixes with the receiving water**
 
 Some permits allow limited dilution in a defined mixing zone.
 
-### 152: Permits, regulations and reporting (hard)
+### 145: Permits, regulations and reporting (hard)
 
 Why do permits often limit ammonia in summer more strictly?
 
-- **A.** Warmer water makes ammonia more toxic to fish
-- **B.** Fish need more ammonia in summer
-- **C.** Ammonia evaporates in winter
+- **A.** Ammonia evaporates in winter
+- **B.** Warmer water makes ammonia more toxic to fish
+- **C.** Fish need more ammonia in summer
 - **D.** Cold water raises ammonia toxicity to fish
 
-**Answer: A. Warmer water makes ammonia more toxic to fish**
+**Answer: B. Warmer water makes ammonia more toxic to fish**
 
 Ammonia toxicity rises with temperature and pH.
 
-### 153: Safety (easy)
+### 146: Safety (easy)
 
 Which gas is the most common deadly hazard in sewers and wet wells?
 
-- **A.** Hydrogen sulfide
+- **A.** Argon gas leak
 - **B.** Nitrous oxide
-- **C.** Helium vapor
-- **D.** Argon gas leak
+- **C.** Hydrogen sulfide
+- **D.** Helium vapor
 
-**Answer: A. Hydrogen sulfide**
+**Answer: C. Hydrogen sulfide**
 
 H2S is toxic and common in collection systems and headworks.
 
-### 154: Safety (easy)
+### 147: Safety (easy)
 
 What must be done before entering a permit-required confined space?
 
-- **A.** Send one worker in without help
-- **B.** Enter quickly while holding your breath to limit any exposure
-- **C.** Test the atmosphere and follow the permit procedures
-- **D.** Open the hatch and wait one minute
+- **A.** Test the atmosphere and follow the permit procedures
+- **B.** Open the hatch and wait one minute
+- **C.** Enter quickly while holding your breath to limit any exposure
+- **D.** Send one worker in without help
 
-**Answer: C. Test the atmosphere and follow the permit procedures**
+**Answer: A. Test the atmosphere and follow the permit procedures**
 
 Testing, ventilation, an attendant and rescue plans are required.
 
-### 155: Safety (hard)
+### 148: Safety (hard)
 
 In what order are gases usually tested before confined space entry?
 
-- **A.** Flammables, then oxygen only
+- **A.** Toxics only
 - **B.** Toxics, then oxygen, then flammables
-- **C.** Toxics only
+- **C.** Flammables, then oxygen only
 - **D.** Oxygen, then flammables, then toxics
 
 **Answer: D. Oxygen, then flammables, then toxics**
 
 Oxygen is checked first because low oxygen affects other readings.
 
-### 156: Safety (medium)
+### 149: Safety (medium)
 
 What oxygen range is considered safe for confined space entry?
 
@@ -2032,111 +1941,111 @@ What oxygen range is considered safe for confined space entry?
 
 Below 19.5 percent is oxygen deficient; above 23.5 percent raises fire risk.
 
-### 157: Safety (easy)
+### 150: Safety (easy)
 
 Why must an attendant stay outside during a confined space entry?
 
-- **A.** To monitor entrants and call for rescue
+- **A.** To keep the entry hatch locked during the entry
 - **B.** To hand tools to passersby
-- **C.** To keep the entry hatch locked during the entry
+- **C.** To monitor entrants and call for rescue
 - **D.** To fill out the paperwork later
 
-**Answer: A. To monitor entrants and call for rescue**
+**Answer: C. To monitor entrants and call for rescue**
 
 The attendant watches conditions and summons help without entering.
 
-### 158: Safety (easy)
+### 151: Safety (easy)
 
 What PPE is needed when working with raw sewage?
 
-- **A.** Hearing protection and a reflective vest
-- **B.** Gloves, eye protection and good hygiene
-- **C.** A hard hat and steel-toe boots
-- **D.** A dust mask and sunglasses
+- **A.** A hard hat and steel-toe boots
+- **B.** A dust mask and sunglasses
+- **C.** Hearing protection and a reflective vest
+- **D.** Gloves, eye protection and good hygiene
 
-**Answer: B. Gloves, eye protection and good hygiene**
+**Answer: D. Gloves, eye protection and good hygiene**
 
 Sewage contains pathogens; protection and handwashing prevent infection.
 
-### 159: Safety (medium)
+### 152: Safety (medium)
 
 Why should workers be vaccinated for hepatitis and tetanus as advised?
 
-- **A.** Vaccines replace the need for gloves when handling sludge
-- **B.** Vaccines prevent falls
-- **C.** Vaccines protect against chlorine gas
-- **D.** Sewage exposure can transmit infections
+- **A.** Sewage exposure can transmit infections
+- **B.** Vaccines protect against chlorine gas
+- **C.** Vaccines prevent falls
+- **D.** Vaccines replace the need for gloves when handling sludge
 
-**Answer: D. Sewage exposure can transmit infections**
+**Answer: A. Sewage exposure can transmit infections**
 
 Health authorities advise vaccines for wastewater workers.
 
-### 160: Safety (medium)
+### 153: Safety (medium)
 
 What is the main fall hazard at clarifiers and basins?
 
-- **A.** Falling from the control room chair
-- **B.** Slipping on the office stairs
-- **C.** Falling into deep water from walkways
-- **D.** Tripping on the lab floor
+- **A.** Falling into deep water from walkways
+- **B.** Falling from the control room chair
+- **C.** Tripping on the lab floor
+- **D.** Slipping on the office stairs
 
-**Answer: C. Falling into deep water from walkways**
+**Answer: A. Falling into deep water from walkways**
 
 Open tanks are drowning hazards; guardrails and life rings are needed.
 
-### 161: Safety (easy)
+### 154: Safety (easy)
 
 What does a gas monitor alarm in a lift station mean?
 
-- **A.** Keep working and ignore the alarm until the end of the task
-- **B.** Leave the area and ventilate before re-entry
-- **C.** Turn off the monitor
-- **D.** Open a water tap to clear the gas
+- **A.** Open a water tap to clear the gas
+- **B.** Keep working and ignore the alarm until the end of the task
+- **C.** Leave the area and ventilate before re-entry
+- **D.** Turn off the monitor
 
-**Answer: B. Leave the area and ventilate before re-entry**
+**Answer: C. Leave the area and ventilate before re-entry**
 
 Alarms warn of dangerous atmospheres that require immediate action.
 
-### 162: Safety (medium)
+### 155: Safety (medium)
 
 Why should digester areas be free of ignition sources?
 
-- **A.** Methane can ignite or explode
+- **A.** Sparks add oxygen to the gas
 - **B.** Digesters need light to work
-- **C.** Sparks add oxygen to the gas
-- **D.** Heat kills the digester bacteria
+- **C.** Heat kills the digester bacteria
+- **D.** Methane can ignite or explode
 
-**Answer: A. Methane can ignite or explode**
+**Answer: D. Methane can ignite or explode**
 
 Flammable gas requires spark-free equipment and no smoking.
 
-### 163: Safety (easy)
+### 156: Safety (easy)
 
 What is the purpose of lockout/tagout on a clarifier drive?
 
-- **A.** To track the hours it has run for warranty records
-- **B.** To lock the clarifier at night
-- **C.** To tag it for painting
-- **D.** To keep it from starting while someone is working on it
+- **A.** To lock the clarifier at night
+- **B.** To keep it from starting while someone is working on it
+- **C.** To track the hours it has run for warranty records
+- **D.** To tag it for painting
 
-**Answer: D. To keep it from starting while someone is working on it**
+**Answer: B. To keep it from starting while someone is working on it**
 
 Isolating the drive prevents crushing injuries.
 
-### 164: Safety (easy)
+### 157: Safety (easy)
 
 Why should chemical containers be labeled?
 
-- **A.** So they look neater on the shelf
-- **B.** So inventory counts go faster
-- **C.** So workers know the contents and hazards
-- **D.** So they can be reused for other chemicals
+- **A.** So workers know the contents and hazards
+- **B.** So they can be reused for other chemicals
+- **C.** So they look neater on the shelf
+- **D.** So inventory counts go faster
 
-**Answer: C. So workers know the contents and hazards**
+**Answer: A. So workers know the contents and hazards**
 
 Labels prevent mixing errors and support safe handling.
 
-### 165: Safety (easy)
+### 158: Safety (easy)
 
 What should be done after skin contact with sewage?
 
@@ -2149,77 +2058,64 @@ What should be done after skin contact with sewage?
 
 Prompt washing reduces infection risk.
 
-### 166: Safety (medium)
+### 159: Safety (medium)
 
 Why is a tripod and retrieval line used for confined space entry?
 
-- **A.** To allow non-entry rescue
+- **A.** To lower tools into the space
 - **B.** To support the manhole cover
-- **C.** To lower tools into the space
-- **D.** To measure the depth of the space
+- **C.** To measure the depth of the space
+- **D.** To allow non-entry rescue
 
-**Answer: A. To allow non-entry rescue**
+**Answer: D. To allow non-entry rescue**
 
 Retrieval systems let the attendant pull out an entrant without entering.
 
-### 167: Nutrient removal (medium)
+### 160: Nutrient removal (medium)
 
 What is the purpose of an anoxic zone ahead of aeration?
 
-- **A.** To cool the mixed liquor in summer
-- **B.** To add chlorine before biological treatment
+- **A.** To settle grit before the aeration basin so the diffusers last longer
+- **B.** To cool the mixed liquor in summer
 - **C.** To let bacteria use nitrate and remove nitrogen as gas
-- **D.** To settle grit before the aeration basin so the diffusers last longer
+- **D.** To add chlorine before biological treatment
 
 **Answer: C. To let bacteria use nitrate and remove nitrogen as gas**
 
 Denitrifying bacteria use nitrate instead of oxygen in the anoxic zone.
 
-### 168: Nutrient removal (hard)
-
-What is internal mixed liquor recycle used for in nitrogen removal?
-
-- **A.** Sending scum to the digester
-- **B.** Pumping effluent to the river
-- **C.** Returning settled grit to the headworks channel
-- **D.** Returning nitrate-rich liquor to the anoxic zone
-
-**Answer: D. Returning nitrate-rich liquor to the anoxic zone**
-
-The recycle carries nitrate back for denitrification.
-
-### 169: Nutrient removal (hard)
+### 161: Nutrient removal (hard)
 
 What does enhanced biological phosphorus removal rely on?
 
-- **A.** Bacteria that take up extra phosphorus after an anaerobic zone
-- **B.** Adding chlorine to precipitate phosphorus in the final clarifier effluent
+- **A.** Adding chlorine to precipitate phosphorus in the final clarifier effluent
+- **B.** Bacteria that take up extra phosphorus after an anaerobic zone
 - **C.** Aerating sludge in the digester only
 - **D.** Filtering effluent through activated carbon
 
-**Answer: A. Bacteria that take up extra phosphorus after an anaerobic zone**
+**Answer: B. Bacteria that take up extra phosphorus after an anaerobic zone**
 
 Phosphorus-accumulating organisms release phosphorus anaerobically and take up more aerobically.
 
-### 170: Nutrient removal (hard)
+### 162: Nutrient removal (hard)
 
 Why can a digester return stream raise effluent phosphorus at a biological removal plant?
 
-- **A.** Digesters remove all phosphorus from sludge
-- **B.** Phosphorus released in digestion comes back to the liquid stream
-- **C.** Digesters add oxygen that removes phosphorus from the liquid
-- **D.** Digesters convert phosphorus to nitrogen gas
+- **A.** Phosphorus released in digestion comes back to the liquid stream
+- **B.** Digesters add oxygen that removes phosphorus from the liquid
+- **C.** Digesters convert phosphorus to nitrogen gas
+- **D.** Digesters remove all phosphorus from sludge
 
-**Answer: B. Phosphorus released in digestion comes back to the liquid stream**
+**Answer: A. Phosphorus released in digestion comes back to the liquid stream**
 
 Anaerobic conditions release stored phosphorus into the return liquid.
 
-### 171: Nutrient removal (medium)
+### 163: Nutrient removal (medium)
 
 What does nitrification need to proceed well?
 
-- **A.** No oxygen and a low pH
-- **B.** High chlorine levels and a short sludge age in the basin
+- **A.** High chlorine levels and a short sludge age in the basin
+- **B.** No oxygen and a low pH
 - **C.** Large amounts of grit in the basin
 - **D.** Enough DO, alkalinity, sludge age and warm enough water
 
@@ -2227,7 +2123,7 @@ What does nitrification need to proceed well?
 
 Nitrifiers grow slowly and are sensitive to DO, pH and temperature.
 
-### 172: Nutrient removal (medium)
+### 164: Nutrient removal (medium)
 
 Why is cold weather a challenge for nitrification?
 
@@ -2240,98 +2136,98 @@ Why is cold weather a challenge for nitrification?
 
 Lower temperatures slow nitrifier growth, so longer sludge age is needed.
 
-### 173: Nutrient removal (hard)
+### 165: Nutrient removal (hard)
 
 What carbon source might a plant add to support denitrification?
 
-- **A.** Ferric chloride or alum
+- **A.** Lime or caustic soda
 - **B.** Methanol or another readily used organic
-- **C.** Lime or caustic soda
+- **C.** Ferric chloride or alum
 - **D.** Chlorine gas or sodium hypochlorite
 
 **Answer: B. Methanol or another readily used organic**
 
 Denitrifiers need organic carbon; methanol is a common supplement.
 
-### 174: Nutrient removal (medium)
+### 166: Nutrient removal (medium)
 
 What happens to effluent pH if nitrification consumes too much alkalinity?
 
-- **A.** It becomes perfectly neutral
-- **B.** It rises well above 9
-- **C.** It stays exactly the same
-- **D.** It can drop and inhibit treatment
+- **A.** It can drop and inhibit treatment
+- **B.** It becomes perfectly neutral
+- **C.** It rises well above 9
+- **D.** It stays exactly the same
 
-**Answer: D. It can drop and inhibit treatment**
+**Answer: A. It can drop and inhibit treatment**
 
 Nitrification makes acid; low alkalinity lets pH fall.
 
-### 175: Activated sludge and secondary treatment (medium)
+### 167: Activated sludge and secondary treatment (medium)
 
 What does a rising MLSS with constant wasting usually mean?
 
-- **A.** More solids are being grown than removed
+- **A.** The RAS pump has failed
 - **B.** The aeration basin is draining
-- **C.** The plant is losing solids over the weirs
-- **D.** The RAS pump has failed
+- **C.** More solids are being grown than removed
+- **D.** The plant is losing solids over the weirs
 
-**Answer: A. More solids are being grown than removed**
+**Answer: C. More solids are being grown than removed**
 
 If wasting stays the same while MLSS climbs, the inventory is growing.
 
-### 176: Activated sludge and secondary treatment (hard)
+### 168: Activated sludge and secondary treatment (hard)
 
 What is the effect of increasing the RAS rate too much?
 
-- **A.** It improves settling at every flow rate
-- **B.** It lowers the MLSS in the aeration basin quickly
-- **C.** It can raise the clarifier load and stir the blanket
-- **D.** It stops nitrification at once
+- **A.** It lowers the MLSS in the aeration basin quickly
+- **B.** It stops nitrification at once
+- **C.** It improves settling at every flow rate
+- **D.** It can raise the clarifier load and stir the blanket
 
-**Answer: C. It can raise the clarifier load and stir the blanket**
+**Answer: D. It can raise the clarifier load and stir the blanket**
 
 High RAS flow adds hydraulic load and can disturb settling.
 
-### 177: Activated sludge and secondary treatment (medium)
+### 169: Activated sludge and secondary treatment (medium)
 
 Why are diffusers in an aeration basin cleaned or replaced?
 
 - **A.** Fouling raises pressure and lowers oxygen transfer
-- **B.** Diffusers control the effluent pH
-- **C.** Clean diffusers add chlorine to the basin and slow transfer
-- **D.** Fouled diffusers improve mixing
+- **B.** Clean diffusers add chlorine to the basin and slow transfer
+- **C.** Fouled diffusers improve mixing
+- **D.** Diffusers control the effluent pH
 
 **Answer: A. Fouling raises pressure and lowers oxygen transfer**
 
 Fouled fine-bubble diffusers waste energy and deliver less oxygen.
 
-### 178: Activated sludge and secondary treatment (medium)
+### 170: Activated sludge and secondary treatment (medium)
 
 What does a sudden rise in effluent ammonia at a nitrifying plant suggest?
 
 - **A.** The flow meter is reading high
-- **B.** The chlorine dose is too low
+- **B.** Nitrification has been inhibited or overloaded
 - **C.** The plant is working better than normal this week
-- **D.** Nitrification has been inhibited or overloaded
+- **D.** The chlorine dose is too low
 
-**Answer: D. Nitrification has been inhibited or overloaded**
+**Answer: B. Nitrification has been inhibited or overloaded**
 
 Toxic loads, low DO or low alkalinity can stop nitrification.
 
-### 179: Activated sludge and secondary treatment (medium)
+### 171: Activated sludge and secondary treatment (medium)
 
 What does a microscopic exam of mixed liquor help an operator judge?
 
-- **A.** The hardness of the effluent
-- **B.** Floc structure, filaments and organism types
-- **C.** The flow rate through the plant
-- **D.** The chlorine residual in the aeration basin
+- **A.** The flow rate through the plant
+- **B.** The chlorine residual in the aeration basin
+- **C.** The hardness of the effluent
+- **D.** Floc structure, filaments and organism types
 
-**Answer: B. Floc structure, filaments and organism types**
+**Answer: D. Floc structure, filaments and organism types**
 
 Microscopy shows sludge health and early bulking.
 
-### 180: Activated sludge and secondary treatment (hard)
+### 172: Activated sludge and secondary treatment (hard)
 
 Why is a step-feed configuration used in some activated sludge plants?
 
@@ -2344,20 +2240,20 @@ Why is a step-feed configuration used in some activated sludge plants?
 
 Step feed distributes BOD and helps handle high flows.
 
-### 181: Solids handling and digestion (medium)
+### 173: Solids handling and digestion (medium)
 
 What does a gravity thickener rely on to concentrate sludge?
 
-- **A.** Settling and compaction under its own weight
-- **B.** Polymer and a rotating drum screen
-- **C.** Air bubbles that float the solids to the top
-- **D.** High pressure squeezing
+- **A.** High pressure squeezing
+- **B.** Settling and compaction under its own weight
+- **C.** Polymer and a rotating drum screen
+- **D.** Air bubbles that float the solids to the top
 
-**Answer: A. Settling and compaction under its own weight**
+**Answer: B. Settling and compaction under its own weight**
 
 Gravity thickeners let sludge settle and compact over time.
 
-### 182: Solids handling and digestion (medium)
+### 174: Solids handling and digestion (medium)
 
 What is dissolved air flotation used for in solids handling?
 
@@ -2370,59 +2266,59 @@ What is dissolved air flotation used for in solids handling?
 
 DAF attaches fine bubbles to solids so they float to the surface.
 
-### 183: Solids handling and digestion (hard)
+### 175: Solids handling and digestion (hard)
 
 What is the purpose of a digester cover's pressure and vacuum relief?
 
-- **A.** To drain the supernatant layer on a timer each day
-- **B.** To protect the cover from too much pressure or vacuum
-- **C.** To add oxygen to the digester
-- **D.** To add oxygen to the digester contents
+- **A.** To protect the cover from too much pressure or vacuum
+- **B.** To add oxygen to the digester contents
+- **C.** To measure the sludge depth in the tank
+- **D.** To drain the supernatant layer on a timer each day
 
-**Answer: B. To protect the cover from too much pressure or vacuum**
+**Answer: A. To protect the cover from too much pressure or vacuum**
 
 Relief valves protect the structure during gas changes.
 
-### 184: Solids handling and digestion (easy)
+### 176: Solids handling and digestion (easy)
 
 Why are drying beds used at small plants?
 
-- **A.** To store grit before hauling
-- **B.** To digest sludge without heat in a covered tank
+- **A.** To digest sludge without heat in a covered tank
+- **B.** To disinfect the final effluent
 - **C.** To dewater sludge using drainage and evaporation
-- **D.** To disinfect the final effluent
+- **D.** To store grit before hauling
 
 **Answer: C. To dewater sludge using drainage and evaporation**
 
 Sand drying beds are a simple, low-cost dewatering method.
 
-### 185: Wastewater characteristics (medium)
+### 177: Wastewater characteristics (medium)
 
 What are the main forms of nitrogen tracked in wastewater?
 
-- **A.** Sulfate, sulfide and sulfite
-- **B.** Chlorine, chloride, chlorite and chlorate
-- **C.** Organic nitrogen, ammonia, nitrite and nitrate
+- **A.** Organic nitrogen, ammonia, nitrite and nitrate
+- **B.** Sulfate, sulfide and sulfite
+- **C.** Chlorine, chloride, chlorite and chlorate
 - **D.** Calcium, magnesium and sodium
 
-**Answer: C. Organic nitrogen, ammonia, nitrite and nitrate**
+**Answer: A. Organic nitrogen, ammonia, nitrite and nitrate**
 
 Total nitrogen includes organic, ammonia, nitrite and nitrate forms.
 
-### 186: Wastewater characteristics (easy)
+### 178: Wastewater characteristics (easy)
 
 Why does influent temperature matter to biological treatment?
 
-- **A.** Temperature has no effect on bacteria
-- **B.** Warm water stops all treatment in summer months
-- **C.** Cold water speeds up all treatment
+- **A.** Cold water speeds up all treatment
+- **B.** Temperature has no effect on bacteria
+- **C.** Warm water stops all treatment in summer months
 - **D.** Bacterial activity slows in cold water
 
 **Answer: D. Bacterial activity slows in cold water**
 
 Biological rates drop as temperature falls.
 
-### 187: Lagoons and ponds (medium)
+### 179: Lagoons and ponds (medium)
 
 Why are aerated lagoons used instead of facultative lagoons at some sites?
 
@@ -2435,31 +2331,135 @@ Why are aerated lagoons used instead of facultative lagoons at some sites?
 
 Mechanical aeration supplies oxygen so smaller basins can treat more load.
 
-### 188: Lagoons and ponds (medium)
-
-Why is lagoon sludge depth measured periodically?
-
-- **A.** To know when sludge must be removed
-- **B.** To count the algae
-- **C.** To measure the dike height
-- **D.** To set the chlorine dose at the lagoon outlet
-
-**Answer: A. To know when sludge must be removed**
-
-Accumulated sludge reduces volume and treatment.
-
-### 189: Lagoons and ponds (medium)
+### 180: Lagoons and ponds (medium)
 
 Why are lagoon cells often operated in series?
 
 - **A.** To pump water back to the town for reuse
 - **B.** To keep the water warmer through the winter months
-- **C.** To raise the lagoon pH
-- **D.** To improve treatment and settle algae before discharge
+- **C.** To improve treatment and settle algae before discharge
+- **D.** To raise the lagoon pH
 
-**Answer: D. To improve treatment and settle algae before discharge**
+**Answer: C. To improve treatment and settle algae before discharge**
 
 Series cells give extra detention and better effluent quality.
+
+### 181: Additional treatment topics (hard)
+
+What does a membrane bioreactor (MBR) use in place of a secondary clarifier?
+
+- **A.** Membranes that separate the treated water from the biomass
+- **B.** A sand filter that is backwashed with raw sewage
+- **C.** A deep lagoon that settles the biomass over several days
+- **D.** A chlorine contact tank that settles the floc
+
+**Answer: A. Membranes that separate the treated water from the biomass**
+
+MBRs filter mixed liquor through membranes instead of settling it.
+
+### 182: Additional treatment topics (easy)
+
+Why is dissolved oxygen measured in the aeration basin?
+
+- **A.** To check the calibration of the flow meter
+- **B.** To set the dose of chlorine at the outfall
+- **C.** To measure the solids in the digester feed
+- **D.** To keep enough oxygen for the microorganisms
+
+**Answer: D. To keep enough oxygen for the microorganisms**
+
+DO control supports treatment and saves energy.
+
+### 183: Additional treatment topics (medium)
+
+How does a biofilter control odors at a treatment plant?
+
+- **A.** Sand traps odorous gases and stores them for disposal
+- **B.** Microbes on moist media break down odorous gases
+- **C.** Chlorine is sprayed into the air above the tanks
+- **D.** Fans push the odors high into the atmosphere
+
+**Answer: B. Microbes on moist media break down odorous gases**
+
+Odorous air passes through moist media where microbes oxidize compounds such as H2S.
+
+### 184: Additional treatment topics (medium)
+
+Why is waste activated sludge flow recorded daily?
+
+- **A.** To estimate rainfall entering the collection system
+- **B.** To set the chlorine dose for the final effluent
+- **C.** To control sludge age and track solids removed
+- **D.** To bill industrial users for their discharges
+
+**Answer: C. To control sludge age and track solids removed**
+
+WAS records support solids inventory control.
+
+### 185: Additional treatment topics (medium)
+
+What does a sudden drop in effluent quality after an industrial discharge suggest?
+
+- **A.** The lab used a new brand of sample bottles
+- **B.** The plant received less flow than normal
+- **C.** A toxic or high-strength load upset the biology
+- **D.** The clarifier weirs were cleaned that morning
+
+**Answer: C. A toxic or high-strength load upset the biology**
+
+Toxic slugs can inhibit the biomass.
+
+### 186: Additional treatment topics (medium)
+
+Why should a plant notify the regulator promptly about a bypass?
+
+- **A.** Bypasses improve the effluent BOD results
+- **B.** Bypasses lower the plant's monthly power bill
+- **C.** The regulator sets the plant's staffing hours
+- **D.** Permits require reporting of unplanned discharges
+
+**Answer: D. Permits require reporting of unplanned discharges**
+
+NPDES permits set bypass reporting duties.
+
+### 187: Additional treatment topics (easy)
+
+Why is scum removed from clarifier surfaces?
+
+- **A.** To add nutrients to the aeration basin
+- **B.** To keep floating solids out of the effluent
+- **C.** To lower the temperature of the clarifier
+- **D.** To raise the dissolved oxygen in the effluent
+
+**Answer: B. To keep floating solids out of the effluent**
+
+Scum removal prevents floatables from leaving.
+
+### 188: Additional treatment topics (hard)
+
+What is struvite, and where does it often cause problems?
+
+- **A.** A hard mineral scale that builds up in digested sludge piping
+- **B.** A type of grit that settles in the headworks channel
+- **C.** A gas that forms in the primary clarifier at night
+- **D.** A filament that causes bulking in aeration basins
+
+**Answer: A. A hard mineral scale that builds up in digested sludge piping**
+
+Struvite (magnesium ammonium phosphate) scales pipes and pumps in digester and dewatering systems.
+
+### 189: Additional treatment topics (medium)
+
+Why are composite samples refrigerated during collection?
+
+- **A.** To raise the sample's dissolved oxygen level
+- **B.** To kill the coliform bacteria in the sample
+- **C.** To keep the sample from changing color
+- **D.** To slow biological changes before analysis
+
+**Answer: D. To slow biological changes before analysis**
+
+Cooling preserves sample quality.
 
 ### 190: Loading calculations (medium)
 
@@ -3061,16 +3061,16 @@ Factor = final percent / starting percent. Substitute the stated values: 4.0 ÷ 
 
 ### 236: Solids calculations (hard)
 
-A digester produces 9,000 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?
+A digester produces 22,500 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?
 
-- **A.** 3 cu ft/lb
-- **B.** 1 cu ft/lb
-- **C.** 12 cu ft/lb
-- **D.** 6 cu ft/lb
+- **A.** 2 cu ft/lb
+- **B.** 30 cu ft/lb
+- **C.** 8 cu ft/lb
+- **D.** 15 cu ft/lb
 
-**Answer: D. 6 cu ft/lb**
+**Answer: D. 15 cu ft/lb**
 
-cu ft per lb = gas / lb destroyed. Substitute the stated values: 9000 ÷ 1500 = 6 cu ft/lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+cu ft per lb = gas / lb destroyed. Substitute the stated values: 22500 ÷ 1500 = 15 cu ft/lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 237: Pump calculations (medium)
 
@@ -3178,7 +3178,7 @@ mL = (flow / 0.1) x 120. Substitute the stated values: 2.4 ÷ 0.1 × 120 = 2,880
 
 ### 245: Laboratory calculations (hard)
 
-A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L depletion with 10 mL in 300 mL. What is the BOD after the blank correction?
+A sample bottle shows 4.8 mg/L DO depletion with 10 mL of sample in a 300 mL bottle. The seed correction is 0.3 mg/L. What is the BOD?
 
 - **A.** 14 mg/L
 - **B.** 270 mg/L
@@ -3187,7 +3187,7 @@ A seeded BOD blank shows 0.3 mg/L DO depletion. A sample bottle shows 4.8 mg/L d
 
 **Answer: C. 135 mg/L**
 
-BOD = (depletion - blank) x 300 / mL. Substitute the stated values: (4.8-0.3) × 300 ÷ 10 = 135 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+BOD = (depletion - seed correction) x 300 / mL. Substitute the stated values: (4.8-0.3) × 300 ÷ 10 = 135 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 246: Permit calculations (medium)
 

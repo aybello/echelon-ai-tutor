@@ -88,10 +88,10 @@ Why is this Iowa collection bank labelled independent practice?
 
 - **A.** IAWEA uses oral interviews for every grade
 - **B.** IAWEA writes a new exam for each person
-- **C.** No source maps IAWEA grades to a WPI class
+- **C.** Reviewed IAWEA sources map no WPI class
 - **D.** Iowa has no collection operator credential
 
-**Answer: C. No source maps IAWEA grades to a WPI class**
+**Answer: C. Reviewed IAWEA sources map no WPI class**
 
 IAWEA links an ABC guide but does not state a WPI class correspondence.
 
@@ -1036,7 +1036,7 @@ Rehabilitation seals defects that let groundwater in.
 Why might a utility disconnect roof downspouts from the sanitary sewer?
 
 - **A.** To lower the groundwater table under homes
-- **B.** To increase the flow to the treatment plant
+- **B.** To raise the sewer velocity during dry nights
 - **C.** To increase the flow to the treatment plant for dilution
 - **D.** To remove a direct source of stormwater inflow
 
@@ -1272,7 +1272,7 @@ Which is a common chemical used to control sewer odors?
 - **A.** Sodium chloride or table sugar solution
 - **B.** Fresh water or ice cubes
 - **C.** Ferric chloride or hydrogen peroxide
-- **D.** Sodium chloride or table sugar
+- **D.** Baking soda or white vinegar
 
 **Answer: C. Ferric chloride or hydrogen peroxide**
 
@@ -1800,16 +1800,16 @@ Access is needed for maintenance and emergencies.
 
 ### 139: Roots and easements (medium)
 
-What is a manhole that is buried or paved over called?
+Why are buried or paved-over manholes a problem for a collection system?
 
-- **A.** An inverted sewer siphon
-- **B.** A lost or buried manhole
-- **C.** A drop manhole structure
-- **D.** A cleanout
+- **A.** They raise the flow in the sewer at night
+- **B.** They delay cleaning and emergency response
+- **C.** They add inflow during dry weather
+- **D.** They lower hydrogen sulfide in the sewer
 
-**Answer: B. A lost or buried manhole**
+**Answer: B. They delay cleaning and emergency response**
 
-Buried manholes delay maintenance and emergency response.
+Crews cannot reach the sewer quickly when a manhole cannot be found.
 
 ### 140: Customer service and emergencies (medium)
 
@@ -1906,12 +1906,12 @@ Non-clog impellers have wide passages for solids.
 
 What does an increase in motor amps with lower flow often show?
 
-- **A.** The pump may be partly blocked or binding
+- **A.** The pump may be binding or mechanically damaged
 - **B.** The pump is running at its best point
 - **C.** The force main has no flow at all
 - **D.** The wet well level is in the normal range
 
-**Answer: A. The pump may be partly blocked or binding**
+**Answer: A. The pump may be binding or mechanically damaged**
 
 Rising amps can signal mechanical problems or obstructions.
 
@@ -2372,16 +2372,16 @@ Removed material must be handled and disposed of properly.
 
 ### 183: Additional collection topics (medium)
 
-Why is sewer flow often higher on weekend mornings?
+When does flow in a residential sewer usually peak on weekdays?
 
-- **A.** Lift stations run at higher speed
-- **B.** Industrial users discharge more
-- **C.** Groundwater rises on weekends
-- **D.** Water use peaks when people are home
+- **A.** During midday, when most people are at work
+- **B.** Late at night, after midnight each day
+- **C.** Between 2 a.m. and 4 a.m. each night
+- **D.** Morning and early evening, when people are home
 
-**Answer: D. Water use peaks when people are home**
+**Answer: D. Morning and early evening, when people are home**
 
-Residential use patterns shift on weekends.
+Residential flow follows water use, which peaks in the morning and evening.
 
 ### 184: Additional collection topics (easy)
 
