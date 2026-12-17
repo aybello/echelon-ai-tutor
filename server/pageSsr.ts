@@ -62,6 +62,7 @@ import {
   EQUIPMENT_REGISTRY,
   type EquipmentDefinition,
 } from "../shared/equipmentRegistry";
+import { equipmentChecks } from "../shared/equipmentChecks";
 import { getStudyUtilityPageMeta } from "./studyUtilityPageMeta";
 
 const SITE_URL = "https://echeloninstitute.ca";
@@ -947,12 +948,19 @@ function buildEquipmentPageMeta(unit: EquipmentDefinition): PageMeta {
     )
     .join("");
 
+  const process = `<h2>Follow the process</h2><ol>${unit.stages.map(stage =>
+    `<li><strong>${escapeHtml(stage.title)}</strong> ${escapeHtml(stage.description)}</li>`
+  ).join("")}</ol>`;
+  const check = equipmentChecks[unit.slug];
+  const selfCheck = check ? `<h2>Quick check</h2><p>${escapeHtml(check.question)}</p><ol>${check.choices.map(choice =>
+    `<li>${escapeHtml(choice)}</li>`).join("")}</ol><details><summary>Check your answer</summary><p>${escapeHtml(check.choices[check.answer])}. ${escapeHtml(check.explanation)}</p></details>` : "";
+
   const components = `<h2>Main components</h2><ul>${unit.parts
     .map(
       part =>
         `<li><strong>${escapeHtml(part.label)}.</strong> ${escapeHtml(
           part.function
-        )} ${escapeHtml(part.examConnection)}</li>`
+        )} ${escapeHtml(part.operatorLens)} ${escapeHtml(part.examConnection)}</li>`
     )
     .join("")}</ul>`;
 
@@ -961,6 +969,7 @@ function buildEquipmentPageMeta(unit: EquipmentDefinition): PageMeta {
       formula =>
         `<h3>${escapeHtml(formula.name)}</h3>` +
         `<p>${escapeHtml(formula.expression)}</p>` +
+        `<dl>${formula.terms.map(term => `<dt>${escapeHtml(term.symbol)}</dt><dd>${escapeHtml(term.meaning)} (${escapeHtml(term.units)})</dd>`).join("")}</dl>` +
         `<p>${escapeHtml(formula.worked.scenario)}</p>` +
         `<p>${escapeHtml(formula.worked.substitution)}</p>` +
         `<p>${escapeHtml(formula.worked.result)}</p>` +
@@ -1004,7 +1013,7 @@ function buildEquipmentPageMeta(unit: EquipmentDefinition): PageMeta {
     changefreq: "monthly",
     priority: "0.7",
     jsonLd,
-    bodyHtml: `<p>${escapeHtml(unit.summary)}</p>${sections}${components}${calculations}${symptoms}${faqHtml}
+    bodyHtml: `<p>${escapeHtml(unit.summary)}</p>${sections}${process}${components}${selfCheck}${calculations}${symptoms}${faqHtml}
       <p>Calculations are presented in metric first. ${unit.formulas.some(formula => formula.workedUs) ? "US unit versions are available for selected examples." : "Worked examples on this module use metric units."} This is a generalized learning illustration, not manufacturer drawings or a site-specific procedure. Your plant's own procedures and your provincial authority's requirements always govern.</p>
       ${unit.sources?.length ? `<h2>Technical reading</h2><ul>${unit.sources.map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a>. ${escapeHtml(source.supports)}. Source checked ${escapeHtml(source.reviewedAt)}.</li>`).join("")}</ul>` : ""}
       <p><a href="${SITE_URL}${unit.guideRoute}">Open the related process guide</a> or <a href="${SITE_URL}${unit.practiceRoute}">work through practice questions</a>.</p>`,

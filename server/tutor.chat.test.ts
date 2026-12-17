@@ -116,6 +116,33 @@ describe("tutor.chat", () => {
     arrangeDatabase();
   });
 
+  it("grounds an equipment lesson in the canonical component and keeps tutor quotas", async () => {
+    await appRouter.createCaller(createPaidContext()).tutor.chat({
+      examType: "class1-water-dist",
+      equipment: { slug: "centrifugal-pump", partId: "suction" },
+      messages: [{ role: "user", content: "Why does it cavitate?" }],
+    });
+    const prompt = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+    expect(prompt).toContain("Centrifugal pump / Suction inlet");
+    expect(prompt).toContain("vapour pressure");
+    expect(mocks.enforceAiTutorDailyQuota).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    { equipment: { slug: "centrifugal-pump", partId: "bogus" } },
+    { equipment: { slug: "bogus", partId: "inlet" } },
+    { equipment: { slug: "centrifugal-pump", partId: "suction" }, questionNum: 42 },
+    { equipment: { slug: "centrifugal-pump", partId: "suction" }, mockReviewToken: "token" },
+    { equipment: { slug: "centrifugal-pump", partId: "suction" }, examType: "electrician-309a" },
+  ])("rejects invalid or mixed lesson contexts before charging the learner", async input => {
+    await expect(appRouter.createCaller(createPaidContext()).tutor.chat({
+      examType: "class1-water-dist", ...input,
+      messages: [{ role: "user", content: "Explain this." }],
+    })).rejects.toMatchObject({code:"BAD_REQUEST"});
+    expect(mocks.enforceAiTutorDailyQuota).not.toHaveBeenCalled();
+    expect(mocks.invokeLLM).not.toHaveBeenCalled();
+  });
+
   it("uses a server-owned policy and canonical database question for a paid learner", async () => {
     const caller = appRouter.createCaller(createPaidContext());
     const result = await caller.tutor.chat({

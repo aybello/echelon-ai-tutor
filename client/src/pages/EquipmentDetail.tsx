@@ -1,3 +1,4 @@
+import EquipmentLesson, { LessonStart, useEquipmentLesson } from "@/components/EquipmentLesson";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
 import { Suspense, lazy, useCallback, useState } from "react";
 import { useLocation } from "wouter";
@@ -56,7 +57,8 @@ export default function EquipmentDetail({
 
   const [aboutOpen, setAboutOpen] = useState(false);
   const [view, setView] = useState<EquipmentView>("cutaway");
-  const [activePart, setActivePart] = useState(equipment.parts[0].id);
+  const lesson = useEquipmentLesson(equipment.slug, equipment.practiceRoute, equipment.parts);
+  const [activePart, setActivePart] = useState(lesson.initialPart.id);
   const [lens, setLens] = useState<Lens>("operator");
   const [flowing, setFlowing] = useState(true);
   const [units, setUnits] = useState<Units>("metric");
@@ -123,6 +125,7 @@ export default function EquipmentDetail({
           </div>
         </section>
 
+        <LessonStart lesson={lesson}/>
         {/* ── Model + inspector ───────────────────────────────────── */}
         <section className="mt-6" aria-labelledby="equipment-heading">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -329,6 +332,7 @@ export default function EquipmentDetail({
           </div>
         </section>
 
+        <EquipmentLesson lesson={lesson} part={part} title={equipment.shortTitle} />
         {/* ── Worked calculations ─────────────────────────────────── */}
         <section className="mt-10" aria-labelledby="calculations-heading">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -536,7 +540,7 @@ export default function EquipmentDetail({
               Open the process guide
             </button>
             <button
-              onClick={() => navigate(equipment.practiceRoute)}
+              onClick={() => navigate(lesson.practice)}
               className="min-h-10 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               Practice questions
