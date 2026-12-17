@@ -198,6 +198,36 @@ export const US_STATE_USD_PRICE_CENTS: Record<StatePracticeCourseKey, number> = 
 
   // Arkansas
   "ar-wastewater-treatment": S,                    // Wastewater Treatment Operator (no sub-level)
+
+  // Colorado (independent practice; range banks priced at entry level)
+  "co-water-treatment": E,
+  "co-water-distribution": E,
+  "co-wastewater-treatment": E,
+  "co-wastewater-collection": E,
+
+  // Iowa (independent practice; range banks priced at entry level)
+  "ia-water-treatment": E,
+  "ia-water-distribution": E,
+  "ia-wastewater-treatment": E,
+  "ia-wastewater-collection": E,
+
+  // Mississippi (independent practice; range banks priced at entry level)
+  "ms-water-treatment": E,
+  "ms-water-distribution": E,
+  "ms-wastewater-treatment": E,
+  "ms-wastewater-collection": E,
+
+  // Missouri (independent practice; range banks priced at entry level)
+  "mo-water-treatment": E,
+  "mo-water-distribution": E,
+  "mo-wastewater-treatment": E,
+  "mo-wastewater-collection": E,
+
+  // Vermont (independent practice; range banks priced at entry level)
+  "vt-water-treatment": S,
+  "vt-water-distribution": E,
+  "vt-wastewater-treatment": E,
+  "vt-wastewater-collection": S,
 };
 
 /** USD price (cents) for a state bank, or undefined if the key is unknown. */

@@ -1,0 +1,82 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ms-water-treatment",
+  "state": "MS",
+  "stream": "water-treatment",
+  "label": "Mississippi Water Treatment Operator (Classes D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Mississippi water treatment operator certification (Classes D to A), organized by the Mississippi certification framework plus general water treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "1a20f4a800b436d0468bf106391ccdbce662f53a44928fbf93ef6139f047be67",
+  "modules": {
+    "Mississippi operator certification rules": 10,
+    "Source water and water quality": 38,
+    "Coagulation, flocculation and sedimentation": 60,
+    "Filtration": 53,
+    "Disinfection and CT": 65,
+    "Corrosion control, iron, manganese and softening": 43,
+    "Pumping and hydraulics": 57,
+    "Chemical feed and process control": 62,
+    "Monitoring, regulations and reporting": 35,
+    "Laboratory": 28,
+    "Safety": 29,
+    "Treatment plant operations": 20
+  },
+  "difficulty": {
+    "easy": 137,
+    "medium": 264,
+    "hard": 99
+  },
+  "topics": {
+    "Mississippi certification framework": 10,
+    "Source water and water quality": 34,
+    "Coagulation, flocculation and sedimentation": 36,
+    "Filtration": 32,
+    "Disinfection and CT": 41,
+    "Corrosion control, iron, manganese and softening": 33,
+    "Pumping and hydraulics": 30,
+    "Chemical feed and process control": 28,
+    "Monitoring, regulations and reporting": 33,
+    "Laboratory": 26,
+    "Safety": 27,
+    "Additional operations topics": 9,
+    "Treatment plant operations": 11,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 24,
+    "Filtration calculations": 21,
+    "Disinfection calculations": 24,
+    "Corrosion and softening calculations": 10,
+    "Pumping and hydraulics calculations": 27,
+    "Chemical feed calculations": 34,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.26,
+      "shortestRate": 0.07714285714285714,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

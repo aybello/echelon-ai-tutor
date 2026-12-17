@@ -1,0 +1,30 @@
+{
+  "id": "ms-wastewater-collection",
+  "bankKey": "ms-wastewater-collection",
+  "itemPrefix": "MS-WASTEWATER-COLLECTION",
+  "version": "2026-12-17-v1",
+  "state": "MS",
+  "stream": "wastewater-collection",
+  "label": "Mississippi Wastewater Collection Operator (Classes I-C and II-C)",
+  "purpose": "Practice questions for Mississippi voluntary collection-only certification (Classes I-C and II-C), organized by the MDEQ framework plus general collection practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Mississippi collection operators. MDEQ's collection classes are voluntary and have not been mapped to a WPI collection class, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by MDEQ.",
+  "reviewIntro": "250 original practice questions (187 conceptual, 63 calculations) for Mississippi collection operators, in US customary units. Mississippi rule items use only statements from official MDEQ pages and rules recorded in the repo research (retrieved 2026-10-04). Operations items come from general collection system practice, the federal Clean Water Act and OSHA safety rules. A local content package, not a production import.",
+  "sources": {
+    "MDEQ": [
+      "MDEQ Wastewater Operator Training and Certification Program pages and regulation, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and CMOM guidance; general collection system concepts",
+      "https://www.epa.gov/npdes"
+    ],
+    "OSHA": [
+      "OSHA 29 CFR 1910.146 permit-required confined spaces and 29 CFR 1926 Subpart P excavations",
+      "https://www.osha.gov/confined-spaces"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 63,
+  "blueprintBasis": "Mississippi certification framework (MDEQ pages and regulation) + general collection system practice, the federal Clean Water Act and OSHA safety rules; no published per-topic weights."
+}

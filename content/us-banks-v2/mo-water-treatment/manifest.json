@@ -1,0 +1,82 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mo-water-treatment",
+  "state": "MO",
+  "stream": "water-treatment",
+  "label": "Missouri Water Treatment Operator (Drinking Water D-A)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Missouri drinking water treatment certification (Drinking Water D to A), organized by the MoDNR framework plus general water treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "804336f2cdcf5edc019a724bb32bb3e8dd43c54d1f2a8c0c294487e6f361bd1b",
+  "modules": {
+    "Missouri operator certification rules": 9,
+    "Source water and water quality": 39,
+    "Coagulation, flocculation and sedimentation": 60,
+    "Filtration": 55,
+    "Disinfection and CT": 64,
+    "Corrosion control, iron, manganese and softening": 43,
+    "Pumping and hydraulics": 57,
+    "Chemical feed and process control": 62,
+    "Monitoring, regulations and reporting": 36,
+    "Laboratory": 28,
+    "Safety": 27,
+    "Treatment plant operations": 20
+  },
+  "difficulty": {
+    "easy": 138,
+    "medium": 263,
+    "hard": 99
+  },
+  "topics": {
+    "Missouri certification framework": 9,
+    "Source water and water quality": 35,
+    "Coagulation, flocculation and sedimentation": 36,
+    "Filtration": 34,
+    "Disinfection and CT": 40,
+    "Corrosion control, iron, manganese and softening": 33,
+    "Pumping and hydraulics": 30,
+    "Chemical feed and process control": 28,
+    "Monitoring, regulations and reporting": 34,
+    "Laboratory": 26,
+    "Safety": 25,
+    "Additional operations topics": 9,
+    "Treatment plant operations": 11,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 24,
+    "Filtration calculations": 21,
+    "Disinfection calculations": 24,
+    "Corrosion and softening calculations": 10,
+    "Pumping and hydraulics calculations": 27,
+    "Chemical feed calculations": 34,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.26,
+      "shortestRate": 0.07714285714285714,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

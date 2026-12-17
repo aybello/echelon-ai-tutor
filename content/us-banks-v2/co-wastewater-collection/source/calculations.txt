@@ -1,0 +1,167 @@
+# Colorado Wastewater Collection Operator (Classes 1-4). Calculations; the builder recomputes each answer from its expression.
+@Collection system basics|EPACWA|Slope and grade
+A sewer drops 2.4 feet over 400 feet. What is the slope in percent?|Slope % = drop / length x 100|2.4/400*100|%|2|0.06,1.20,0.30|e
+A sewer drops 0.9 feet over 250 feet. What is the slope in percent?|Slope % = drop / length x 100|0.9/250*100|%|2|0.72,0.18,0.45|e
+A sewer has a slope of 0.5 percent. How many feet does it drop over 360 feet?|Drop = slope / 100 x length|0.5/100*360|ft|2|18.00,0.18,3.60|e
+A sewer has a slope of 0.8 percent. How many feet does it drop over 275 feet?|Drop = slope / 100 x length|0.8/100*275|ft|2|0.22,4.40,1.10|e
+The upstream invert is 512.40 ft and the downstream invert is 510.90 ft. The manholes are 300 ft apart. What is the slope in ft/ft?|Slope = (upstream - downstream) / length|(512.40-510.90)/300|ft/ft|3|0.010,0.003,0.006|m
+The upstream invert is 845.20 ft and the slope is 0.006 ft/ft. What is the downstream invert 350 ft away?|Down invert = up invert - slope x length|845.20-0.006*350|ft|2|8431.00,84.31,1686.20|m
+A manhole rim is at 622.50 ft and the invert is at 611.30 ft. How deep is the manhole?|Depth = rim - invert|622.50-611.30|ft|2|1.12,22.40,5.60|m
+@Collection system basics|EPACWA|Velocity and flow
+A float travels 300 feet between manholes in 150 seconds. What is the velocity?|Velocity = distance / time|300/150|ft/s|1|20.0,0.2,4.0|e
+Dye travels 420 feet in 3 minutes. What is the velocity in ft/s?|Velocity = distance / (minutes x 60)|420/(3*60)|ft/s|2|0.23,4.67,1.17|e
+A 12-inch pipe flows full at 2.5 ft/s. What is the flow in cfs?|Q = 0.785 x D^2 x V|0.785*1**2*2.5|cfs|2|3.93,0.98,2.45|m
+A 15-inch pipe flows full at 2.2 ft/s. What is the flow in cfs?|Q = 0.785 x D^2 x V|0.785*1.25**2*2.2|cfs|2|26.98,0.27,5.40|m
+An 8-inch pipe flows full at 2.0 ft/s. What is the flow in gpm?|Q (gpm) = 0.785 x D^2 x V x 7.48 x 60|0.785*(8/12)**2*2.0*7.48*60|gpm|0|31,626,157|m
+A 10-inch pipe flows full at 2.4 ft/s. What is the flow in gpm?|Q (gpm) = 0.785 x D^2 x V x 7.48 x 60|0.785*(10/12)**2*2.4*7.48*60|gpm|0|1174,294,734|m
+A flow of 1.5 cfs moves through an 18-inch pipe flowing full. What is the velocity?|V = Q / (0.785 x D^2)|1.5/(0.785*1.5**2)|ft/s|2|8.49,0.08,1.70|m
+A flow of 0.8 cfs moves through a 12-inch pipe flowing full. What is the velocity?|V = Q / (0.785 x D^2)|0.8/(0.785*1**2)|ft/s|2|0.10,2.04,0.51|m
+Convert 1.2 cfs to gallons per minute.|gpm = cfs x 448.8|1.2*448.8|gpm|0|1077,269,673|e
+Convert 650 gpm to MGD.|MGD = gpm x 1440 / 1,000,000|650*1440/1000000|MGD|3|9.360,0.094,1.872|m
+Convert 0.75 MGD to gpm.|gpm = MGD x 1,000,000 / 1440|0.75*1000000/1440|gpm|0|52,1042,260|m
+Convert 2.2 MGD to cfs.|cfs = MGD x 1.547|2.2*1.547|cfs|2|6.81,1.70,4.25|e
+@Collection system basics|EPACWA|Pipe and structure volumes
+How many gallons does 400 feet of 8-inch pipe hold when full?|Gal = 0.785 x D^2 x L x 7.48|0.785*(8/12)**2*400*7.48|gal|0|104,2088,522|m
+How many gallons does 250 feet of 12-inch pipe hold when full?|Gal = 0.785 x D^2 x L x 7.48|0.785*1**2*250*7.48|gal|0|2936,734,1835|m
+How many gallons does 600 feet of 15-inch pipe hold when full?|Gal = 0.785 x D^2 x L x 7.48|0.785*1.25**2*600*7.48|gal|0|55048,550,11010|m
+How many cubic feet does 300 feet of 18-inch pipe hold when full?|ft3 = 0.785 x D^2 x L|0.785*1.5**2*300|ft3|0|53,1060,265|m
+A 4-foot diameter manhole holds water 9 feet deep. How many gallons is that?|Gal = 0.785 x D^2 x depth x 7.48|0.785*4**2*9*7.48|gal|0|1691,423,1057|m
+A 5-foot diameter manhole holds water 6 feet deep. How many gallons is that?|Gal = 0.785 x D^2 x depth x 7.48|0.785*5**2*6*7.48|gal|0|8808,88,1762|m
+A trench is 3 feet wide, 8 feet deep and 120 feet long. How many cubic yards of soil are removed?|yd3 = W x D x L / 27|3*8*120/27|yd3|1|10.7,213.3,53.3|e
+A trench is 4 feet wide, 10 feet deep and 90 feet long. How many cubic yards of soil are removed?|yd3 = W x D x L / 27|4*10*90/27|yd3|1|266.7,66.7,166.7|e
+@Lift stations|EPACWA|Wet well and pumping
+A wet well is 10 feet by 8 feet. How many gallons are in each foot of depth?|Gal/ft = L x W x 7.48|10*8*7.48|gal|0|60,1197,299|e
+A round wet well is 8 feet in diameter. How many gallons are in each foot of depth?|Gal/ft = 0.785 x D^2 x 7.48|0.785*8**2*7.48|gal|0|752,188,470|m
+A 10 ft by 8 ft wet well drops 2.5 feet in 5 minutes with no inflow. What is the pump rate in gpm?|gpm = L x W x drop x 7.48 / min|10*8*2.5*7.48/5|gpm|0|2992,30,598|m
+An 8-ft diameter wet well drops 3 feet in 6 minutes with no inflow. What is the pump rate in gpm?|gpm = 0.785 x D^2 x drop x 7.48 / min|0.785*8**2*3*7.48/6|gpm|0|19,376,94|m
+A 12 ft by 10 ft wet well rises 1.5 feet in 4 minutes with the pumps off. What is the inflow in gpm?|gpm = L x W x rise x 7.48 / min|12*10*1.5*7.48/4|gpm|0|673,168,421|m
+A 10-ft diameter wet well rises 2 feet in 5 minutes with the pumps off. What is the inflow in gpm?|gpm = 0.785 x D^2 x rise x 7.48 / min|0.785*10**2*2*7.48/5|gpm|0|2349,23,470|m
+Inflow is 300 gpm. During pumping the wet well level falls at a rate equal to 450 gpm. What is the pump's actual rate?|Pump rate = inflow + drawdown rate|300+450|gpm|0|75,1500,375|e
+A wet well holds 2,400 gallons between pump on and off levels. Inflow is 200 gpm. How many minutes does it take to fill?|Minutes = volume / inflow|2400/200|min|0|24,6,15|e
+A wet well holds 3,000 gallons between levels. The pump moves 750 gpm and inflow is 250 gpm. How many minutes does a pump cycle take to empty it?|Minutes = volume / (pump - inflow)|3000/(750-250)|min|0|60,1,12|m
+A pump runs 6.5 hours a day at 400 gpm. How many gallons does it pump per day?|Gal = hours x 60 x gpm|6.5*60*400|gal|0|15600,312000,78000|e
+A pump runs 9 hours a day at 550 gpm. How many gallons does it pump per day?|Gal = hours x 60 x gpm|9*60*550|gal|0|594000,148500,371250|e
+A lift station pumps 432,000 gallons in a day. What is the average flow in gpm?|gpm = gal / 1440|432000/1440|gpm|0|3000,30,600|e
+@Lift stations|EPACWA|Pumps and power
+A pump moves 500 gpm against 40 feet of total head. What is the water horsepower?|WHP = gpm x head / 3960|500*40/3960|hp|2|10.10,2.53,6.31|e
+A pump moves 800 gpm against 55 feet of total head. What is the water horsepower?|WHP = gpm x head / 3960|800*55/3960|hp|2|111.11,1.11,22.22|e
+Water horsepower is 8.0 and the pump is 70 percent efficient. What is the brake horsepower?|BHP = WHP / efficiency|8.0/0.70|hp|2|1.14,22.86,5.71|e
+Brake horsepower is 12 and the motor is 90 percent efficient. What is the motor horsepower?|MHP = BHP / efficiency|12/0.90|hp|2|26.67,6.67,16.67|e
+A motor draws 15 kW for 7 hours a day. How many kWh does it use per day?|kWh = kW x hours|15*7|kWh|0|1050,10,210|e
+A 20-hp motor runs 10 hours. How many kWh does it use? (1 hp = 0.746 kW)|kWh = hp x 0.746 x hours|20*0.746*10|kWh|1|14.9,298.4,74.6|e
+A lift station has 18 feet of static head and 7 feet of friction loss. What is the total dynamic head?|TDH = static + friction|18+7|ft|0|50,12,31|e
+A gauge reads 22 psi on a force main. What is the pressure in feet of head?|ft = psi x 2.31|22*2.31|ft|1|508.2,5.1,101.6|e
+@Inflow and infiltration|EPACWA|Flow estimates
+A town has 4,200 people using 100 gallons per person per day. What is the average daily flow?|Flow = people x gpcd|4200*100|gpd|0|840000,210000,525000|e
+A subdivision has 350 homes at 3 people each using 80 gpcd. What is the daily flow in gallons?|Flow = homes x people x gpcd|350*3*80|gpd|0|840000,8400,168000|e
+Dry weather flow is 0.9 MGD and wet weather flow is 2.7 MGD. What is the peaking ratio?|Ratio = wet / dry|2.7/0.9|ratio|1|0.3,6.0,1.5|e
+Average flow is 1.2 MGD and peak flow is 4.2 MGD. What is the peaking factor?|Peaking factor = peak / average|4.2/1.2|ratio|1|7.0,1.8,4.4|e
+Wet weather flow is 3.1 MGD and dry weather flow is 1.4 MGD. How much is rainfall-derived inflow and infiltration?|I/I = wet - dry|3.1-1.4|MGD|1|17.0,0.2,3.4|e
+Night flow is 180 gpm and estimated night sanitary use is 60 gpm. What is the estimated infiltration in gpm?|Infiltration = night flow - sanitary use|180-60|gpm|0|12,240,60|e
+Infiltration is 0.25 MGD in 12 miles of sewer. What is the infiltration in gallons per day per mile?|gpd/mi = MGD x 1,000,000 / miles|0.25*1000000/12|gpd/mi|0|41667,10417,26042|m
+A sewer section has 1,500 gpd of infiltration over 2,000 feet of 8-inch pipe. What is gpd per inch-diameter per mile?|gpd/in-mi = gpd / (diameter x miles)|1500/(8*2000/5280)|gpd/in-mi|0|4950,50,990|m
+@Odor and corrosion control|EPACWA|Chemical dosing
+A force main carries 0.6 MGD. How many pounds per day of chemical are needed for a 15 mg/L dose?|lb/day = MGD x mg/L x 8.34|0.6*15*8.34|lb/day|1|150.1,37.5,93.8|e
+A force main carries 1.1 MGD. How many pounds per day of chemical are needed for a 20 mg/L dose?|lb/day = MGD x mg/L x 8.34|1.1*20*8.34|lb/day|1|1834.8,18.3,367.0|e
+A solution is 40 percent ferric chloride and 80 lb/day of pure chemical is needed. How many lb/day of solution is that?|Solution lb = pure lb / (percent / 100)|80/0.40|lb/day|0|20,400,100|e
+A product weighs 11.2 lb/gal. How many gallons per day is 168 lb/day of product?|gal/day = lb/day / lb per gal|168/11.2|gal/day|1|30.0,7.5,18.8|e
+A feed pump delivers 45 gallons per day. How many gallons per hour is that?|gal/hr = gal/day / 24|45/24|gal/hr|2|18.75,0.19,3.75|e
+A storage tank holds 1,500 gallons of chemical and the feed rate is 40 gallons per day. How many days will it last?|Days = volume / feed rate|1500/40|days|1|3.8,75.0,18.8|e
+@Collection system basics|EPACWA|Detention time
+A force main is 2,400 feet of 8-inch pipe and carries 300 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(8/12)**2*2400*7.48/300|min|1|208.8,2.1,41.8|m
+A 12-inch force main is 5,000 feet long and carries 600 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*1**2*5000*7.48/600|min|1|4.9,97.9,24.5|m
+@Collection system basics|EPACWA|Slope and grade
+A manhole rim is at 705 ft and the invert is at 699.9 ft. How deep is the manhole?|Depth = rim - invert|705.0-699.9|ft|2|0.51,10.20,2.55|e
+A manhole rim is at 630.5 ft and the invert is at 621.3 ft. How deep is the manhole?|Depth = rim - invert|630.5-621.3|ft|2|18.40,4.60,11.50|e
+A manhole rim is at 884.5 ft and the invert is at 875.2 ft. How deep is the manhole?|Depth = rim - invert|884.5-875.2|ft|2|93.00,0.93,18.60|e
+A sewer drops 3.8 ft over 220 ft. What is the slope in percent?|Slope % = drop / length x 100|3.8/220*100|%|2|1.55,98.27,1.38|e
+A manhole rim is at 526 ft and the invert is at 514.3 ft. How deep is the manhole?|Depth = rim - invert|526.0-514.3|ft|2|23.40,5.85,14.63|e
+A manhole rim is at 625 ft and the invert is at 615 ft. How deep is the manhole?|Depth = rim - invert|625.0-615.0|ft|2|100.00,1.00,20.00|e
+A sewer drops 2.7 ft over 530 ft. What is the slope in percent?|Slope % = drop / length x 100|2.7/530*100|%|2|0.46,99.49,0.41|e
+A manhole rim is at 518.5 ft and the invert is at 508 ft. How deep is the manhole?|Depth = rim - invert|518.5-508.0|ft|2|21.00,5.25,13.12|e
+A sewer drops 1.1 ft over 410 ft. What is the slope in percent?|Slope % = drop / length x 100|1.1/410*100|%|2|0.24,99.73,0.21|e
+A sewer drops 3 ft over 220 ft. What is the slope in percent?|Slope % = drop / length x 100|3.0/220*100|%|2|1.23,98.64,1.09|e
+A sewer drops 1.5 ft over 440 ft. What is the slope in percent?|Slope % = drop / length x 100|1.5/440*100|%|2|0.31,99.66,0.27|e
+A manhole rim is at 768.5 ft and the invert is at 756.7 ft. How deep is the manhole?|Depth = rim - invert|768.5-756.7|ft|2|118.00,1.18,23.60|e
+A manhole rim is at 691.5 ft and the invert is at 684.4 ft. How deep is the manhole?|Depth = rim - invert|691.5-684.4|ft|2|0.71,14.20,3.55|e
+A sewer drops 2.8 ft over 280 ft. What is the slope in percent?|Slope % = drop / length x 100|2.8/280*100|%|2|0.90,99.00,0.80|e
+A sewer drops 3.8 ft over 250 ft. What is the slope in percent?|Slope % = drop / length x 100|3.8/250*100|%|2|1.37,98.48,1.22|e
+@Collection system basics|EPACWA|Velocity and flow
+A 18-inch sewer flows full at 1.8 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(18/12)*(18/12)*1.8*448.8|gpm|0|2854,713,1784|m
+A 8-inch sewer flows full at 2.6 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(8/12)*(8/12)*2.6*448.8|gpm|0|4071,41,814|m
+Dye travels 190 ft between manholes in 145 seconds. What is the velocity?|V = distance / time|190/145|ft/s|2|0.13,2.62,0.66|e
+A 15-inch sewer flows full at 3.2 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(15/12)*(15/12)*3.2*448.8|gpm|0|3523,881,2202|m
+A 15-inch sewer flows full at 1.6 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(15/12)*(15/12)*1.6*448.8|gpm|0|8808,88,1762|m
+A 15-inch sewer flows full at 3.1 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(15/12)*(15/12)*3.1*448.8|gpm|0|171,3413,853|m
+Dye travels 330 ft between manholes in 255 seconds. What is the velocity?|V = distance / time|330/255|ft/s|2|2.59,0.65,1.62|e
+Dye travels 490 ft between manholes in 110 seconds. What is the velocity?|V = distance / time|490/110|ft/s|2|44.55,0.45,8.91|e
+Dye travels 280 ft between manholes in 60 seconds. What is the velocity?|V = distance / time|280/60|ft/s|2|0.47,9.33,2.33|e
+A 10-inch sewer flows full at 3.5 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(10/12)*(10/12)*3.5*448.8|gpm|0|1713,428,1070|m
+A 8-inch sewer flows full at 2.1 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(8/12)*(8/12)*2.1*448.8|gpm|0|3288,33,658|m
+A 12-inch sewer flows full at 1.7 ft/s. What is the flow in gpm?|gpm = 0.785 x D(ft) x D(ft) x V x 448.8|0.785*(12/12)*(12/12)*1.7*448.8|gpm|0|60,1198,299|m
+Dye travels 170 ft between manholes in 210 seconds. What is the velocity?|V = distance / time|170/210|ft/s|2|1.62,0.40,1.01|e
+Dye travels 500 ft between manholes in 260 seconds. What is the velocity?|V = distance / time|500/260|ft/s|2|19.23,0.19,3.85|e
+Dye travels 480 ft between manholes in 245 seconds. What is the velocity?|V = distance / time|480/245|ft/s|2|0.20,3.92,0.98|e
+@Collection system basics|EPACWA|Pipe and structure volumes
+How many gallons does 450 ft of 12-inch sewer hold when full?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(12/12)*(12/12)*450*7.48|gal|0|26423,264,5285|m
+How many gallons does 750 ft of 8-inch sewer hold when full?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*750*7.48|gal|0|196,3915,979|m
+How many gallons does 225 ft of 15-inch sewer hold when full?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(15/12)*(15/12)*225*7.48|gal|0|4129,1032,2580|m
+How many gallons does 1,400 ft of 15-inch sewer hold when full?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(15/12)*(15/12)*1400*7.48|gal|0|128446,1284,25689|m
+How many gallons does 950 ft of 8-inch sewer hold when full?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*950*7.48|gal|0|248,4958,1240|m
+How many gallons does 475 ft of 18-inch sewer hold when full?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(18/12)*(18/12)*475*7.48|gal|0|12551,3138,7844|m
+@Lift stations|EPACWA|Wet well and pumping
+A 8 ft by 7 ft wet well drops 1.5 ft in 3 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|8*7*1.5*7.48/3|gpm|0|21,419,105|m
+A 12 ft diameter wet well rises 0.5 ft in 9 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*12*12*0.5*7.48/9|gpm|0|94,23,59|m
+A 14 ft by 7 ft wet well drops 3 ft in 8 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|14*7*3.0*7.48/8|gpm|0|2749,27,550|m
+A 9 ft diameter wet well rises 0.5 ft in 8 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*9*9*0.5*7.48/8|gpm|0|3,59,15|m
+A 9 ft by 12 ft wet well drops 4 ft in 5 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|9*12*4.0*7.48/5|gpm|0|1293,323,808|m
+A 12 ft by 10 ft wet well drops 1 ft in 5 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|12*10*1.0*7.48/5|gpm|0|1795,18,359|m
+A 7 ft diameter wet well rises 1 ft in 2 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*7*7*1.0*7.48/2|gpm|0|14,288,72|m
+A 11 ft by 6 ft wet well drops 3.5 ft in 8 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|11*6*3.5*7.48/8|gpm|0|432,108,270|m
+A 8 ft diameter wet well rises 3 ft in 7 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*8*8*3.0*7.48/7|gpm|0|1611,16,322|m
+A 8 ft by 10 ft wet well drops 4 ft in 6 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|8*10*4.0*7.48/6|gpm|0|40,798,199|m
+A 6 ft diameter wet well rises 3 ft in 6 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*6*6*3.0*7.48/6|gpm|0|211,53,132|m
+A 14 ft diameter wet well rises 1.5 ft in 3 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*14*14*1.5*7.48/3|gpm|0|5754,58,1151|m
+A 8 ft diameter wet well rises 2 ft in 10 minutes with the pumps off. What is the inflow?|gpm = 0.785 x D x D x rise x 7.48 / min|0.785*8*8*2.0*7.48/10|gpm|0|8,150,38|m
+A 8 ft by 9 ft wet well drops 1 ft in 2 minutes with no inflow. What is the pump rate?|gpm = L x W x drop x 7.48 / min|8*9*1.0*7.48/2|gpm|0|539,135,337|m
+@Lift stations|EPACWA|Pumps and power
+A lift station pump moves 425 gpm against 65 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|425*65/3960|hp|2|0.70,13.95,3.49|e
+A lift station pump moves 1,225 gpm against 110 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|1225*110/3960|hp|2|68.06,17.01,42.53|m
+A lift station pump moves 1,100 gpm against 110 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|1100*110/3960|hp|2|305.56,3.06,61.11|m
+A lift station pump moves 525 gpm against 65 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|525*65/3960|hp|2|0.86,17.23,4.31|e
+A pump runs 9.5 hours a day at 400 gpm. How many gallons does it pump per day?|gal = hours x 60 x gpm|9.5*60*400|gal|0|456000,114000,285000|e
+A pump runs 3.5 hours a day at 250 gpm. How many gallons does it pump per day?|gal = hours x 60 x gpm|3.5*60*250|gal|0|525000,5250,105000|e
+A lift station pump moves 150 gpm against 20 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|150*20/3960|hp|2|0.08,1.52,0.38|e
+A lift station pump moves 1,275 gpm against 90 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|1275*90/3960|hp|2|57.95,14.49,36.22|m
+A pump runs 4 hours a day at 150 gpm. How many gallons does it pump per day?|gal = hours x 60 x gpm|4.0*60*150|gal|0|360000,3600,72000|e
+A lift station pump moves 1,325 gpm against 105 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|1325*105/3960|hp|2|3.51,70.27,17.57|m
+A lift station pump moves 675 gpm against 45 ft of total head. What is the water horsepower?|WHP = gpm x head / 3,960|675*45/3960|hp|2|15.34,3.84,9.59|e
+A pump runs 11.5 hours a day at 950 gpm. How many gallons does it pump per day?|gal = hours x 60 x gpm|11.5*60*950|gal|0|6555000,65550,1311000|e
+@Inflow and infiltration|EPACWA|Flow estimates
+A neighborhood has 330 homes with 3 people each using 70 gallons per person per day. What is the daily flow?|gpd = homes x people x gpcd|330*3.0*70|gpd|0|138600,34650,86625|e
+Average dry weather flow is 2.9 MGD. On a storm day the average flow is 4.8 MGD. How much of the storm-day flow is rainfall-derived I/I?|I/I = storm-day average flow - average dry weather flow|4.8-2.9|MGD|2|19.00,0.19,3.80|e
+A neighborhood has 370 homes with 3.5 people each using 105 gallons per person per day. What is the daily flow?|gpd = homes x people x gpcd|370*3.5*105|gpd|0|13598,271950,67988|e
+Average dry weather flow is 0.4 MGD. On a storm day the average flow is 3.5 MGD. How much of the storm-day flow is rainfall-derived I/I?|I/I = storm-day average flow - average dry weather flow|3.5-0.4|MGD|2|6.20,1.55,3.88|e
+Average dry weather flow is 2.25 MGD. On a storm day the average flow is 3.45 MGD. How much of the storm-day flow is rainfall-derived I/I?|I/I = storm-day average flow - average dry weather flow|3.45-2.25|MGD|2|12.00,0.12,2.40|e
+Average dry weather flow is 2.15 MGD. On a storm day the average flow is 3.4 MGD. How much of the storm-day flow is rainfall-derived I/I?|I/I = storm-day average flow - average dry weather flow|3.4-2.15|MGD|2|0.12,2.50,0.62|e
+Average dry weather flow is 3.1 MGD. On a storm day the average flow is 4.15 MGD. How much of the storm-day flow is rainfall-derived I/I?|I/I = storm-day average flow - average dry weather flow|4.15-3.1|MGD|2|2.10,0.53,1.31|e
+Average dry weather flow is 2.35 MGD. On a storm day the average flow is 5.45 MGD. How much of the storm-day flow is rainfall-derived I/I?|I/I = storm-day average flow - average dry weather flow|5.45-2.35|MGD|2|31.00,0.31,6.20|e
+A neighborhood has 610 homes with 3.5 people each using 80 gallons per person per day. What is the daily flow?|gpd = homes x people x gpcd|610*3.5*80|gpd|0|17080,341600,85400|e
+A neighborhood has 450 homes with 2.5 people each using 65 gallons per person per day. What is the daily flow?|gpd = homes x people x gpcd|450*2.5*65|gpd|0|146250,36562,91406|e
+A neighborhood has 570 homes with 3.5 people each using 80 gallons per person per day. What is the daily flow?|gpd = homes x people x gpcd|570*3.5*80|gpd|0|1596000,15960,319200|e
+A neighborhood has 320 homes with 3 people each using 90 gallons per person per day. What is the daily flow?|gpd = homes x people x gpcd|320*3.0*90|gpd|0|8640,172800,43200|e
+@Odor and corrosion control|EPACWA|Chemical dosing
+A force main carries 0.6 MGD. How many pounds per day of chemical are needed for a 26 mg/L dose?|lb/day = MGD x mg/L x 8.34|0.6*26*8.34|lb/day|1|1301.0,13.0,260.2|e
+A force main carries 2.15 MGD. How many pounds per day of chemical are needed for a 40 mg/L dose?|lb/day = MGD x mg/L x 8.34|2.15*40*8.34|lb/day|1|71.7,1434.5,358.6|m
+A force main carries 2.25 MGD. How many pounds per day of chemical are needed for a 39 mg/L dose?|lb/day = MGD x mg/L x 8.34|2.25*39*8.34|lb/day|1|1463.7,365.9,914.8|m
+A force main carries 0.9 MGD. How many pounds per day of chemical are needed for a 29 mg/L dose?|lb/day = MGD x mg/L x 8.34|0.9*29*8.34|lb/day|1|2176.7,21.8,435.3|e
+A force main carries 1.15 MGD. How many pounds per day of chemical are needed for a 39 mg/L dose?|lb/day = MGD x mg/L x 8.34|1.15*39*8.34|lb/day|1|37.4,748.1,187.0|m
+A force main carries 1.45 MGD. How many pounds per day of chemical are needed for a 18 mg/L dose?|lb/day = MGD x mg/L x 8.34|1.45*18*8.34|lb/day|1|435.3,108.8,272.1|m
+A force main carries 1.9 MGD. How many pounds per day of chemical are needed for a 29 mg/L dose?|lb/day = MGD x mg/L x 8.34|1.9*29*8.34|lb/day|1|4595.3,46.0,919.1|e
+@Collection system basics|EPACWA|Detention time
+A 10-inch force main is 5,400 ft long and carries 925 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(10/12)*(10/12)*5400*7.48/925|min|1|47.6,11.9,29.8|m
+A 16-inch force main is 2,600 ft long and carries 2,350 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(16/12)*(16/12)*2600*7.48/2350|min|1|115.5,1.2,23.1|m
+A 16-inch force main is 3,500 ft long and carries 1,875 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(16/12)*(16/12)*3500*7.48/1875|min|1|1.9,39.0,9.7|m
+A 6-inch force main is 4,900 ft long and carries 425 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(6/12)*(6/12)*4900*7.48/425|min|1|33.8,8.5,21.2|m
+A 8-inch force main is 3,200 ft long and carries 625 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(8/12)*(8/12)*3200*7.48/625|min|1|133.6,1.3,26.7|m
+A 10-inch force main is 1,400 ft long and carries 1,150 gpm. What is the detention time in minutes?|DT = pipe gal / gpm|0.785*(10/12)*(10/12)*1400*7.48/1150|min|1|0.5,9.9,2.5|m

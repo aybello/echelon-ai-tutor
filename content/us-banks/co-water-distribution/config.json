@@ -1,0 +1,26 @@
+{
+  "id": "co-water-distribution",
+  "bankKey": "co-water-distribution",
+  "itemPrefix": "CO-WATER-DISTRIBUTION",
+  "version": "2026-12-17-v1",
+  "state": "CO",
+  "stream": "water-distribution",
+  "label": "Colorado Water Distribution Operator (Classes 1-4)",
+  "purpose": "Practice questions for Colorado water distribution operator certification (Classes 1 to 4), organized by the Colorado certification framework plus general distribution practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Colorado water distribution operators. Colorado states that ordinary certificate classes use WPI standardized sequential exams, with custom Class S and Class T exams. Colorado does not publish a class-by-class crosswalk to WPI levels, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by the WWFOCB, CCWP or CDPHE.",
+  "reviewIntro": "250 original practice questions (190 conceptual, 60 calculations) for Colorado distribution operators, in US customary units. Colorado rule items use only statements from official CDPHE/CCWP pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general distribution system practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "CO100": [
+      "CDPHE / CCWP operator certification pages (which certificate, need-to-know criteria, general requirements, WWFOCB), as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://cdphe.colorado.gov/wwfocb"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 60,
+  "blueprintBasis": "Colorado certification framework (CDPHE/CCWP pages) + general distribution system practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

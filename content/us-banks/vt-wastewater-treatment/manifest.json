@@ -1,0 +1,83 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "vt-wastewater-treatment",
+  "state": "VT",
+  "stream": "wastewater-treatment",
+  "label": "Vermont Wastewater Treatment Operator (Domestic I-V)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Vermont pollution abatement facility operator licensing (Domestic I to V), organized by the OPR rules plus general wastewater practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 61,
+  "sha256": "084d33b78858f9d56e5c21d68d262353e59062608659127fc8d5e1e30fba6d71",
+  "modules": {
+    "Vermont operator licensing rules": 11,
+    "Wastewater characteristics": 29,
+    "Preliminary and primary treatment": 24,
+    "Activated sludge and secondary treatment": 46,
+    "Lagoons and ponds": 18,
+    "Disinfection": 15,
+    "Solids handling and digestion": 30,
+    "Pumps, equipment and maintenance": 15,
+    "Laboratory and process control": 14,
+    "Permits, regulations and reporting": 15,
+    "Safety": 16,
+    "Nutrient removal": 8,
+    "Plant operations": 9
+  },
+  "difficulty": {
+    "easy": 71,
+    "medium": 131,
+    "hard": 48
+  },
+  "topics": {
+    "Vermont licensing framework": 11,
+    "Wastewater characteristics": 20,
+    "Preliminary and primary treatment": 15,
+    "Activated sludge and secondary treatment": 34,
+    "Lagoons and ponds": 14,
+    "Disinfection": 10,
+    "Solids handling and digestion": 22,
+    "Pumps, equipment and maintenance": 10,
+    "Laboratory and process control": 10,
+    "Permits, regulations and reporting": 12,
+    "Safety": 14,
+    "Nutrient removal": 8,
+    "Additional treatment topics": 9,
+    "Loading calculations": 9,
+    "Primary treatment calculations": 9,
+    "Activated sludge calculations": 12,
+    "Lagoon calculations": 4,
+    "Disinfection calculations": 5,
+    "Solids calculations": 8,
+    "Pump calculations": 5,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 61,
+    "answerPositions": [
+      62,
+      63,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 189,
+      "longestRate": 0.21164021164021163,
+      "shortestRate": 0.042328042328042326,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

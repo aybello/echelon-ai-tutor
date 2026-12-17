@@ -1,0 +1,47 @@
+{
+ "Échantillonnage selon le Règlement": {"title": "Échantillonnage selon le Règlement", "intro": "Dans un captage sans traitement, l'eau va directement du puits aux usagers. L'échantillonnage est la principale façon de détecter une contamination; il doit être fait avec rigueur et comparé aux normes du Règlement.",
+  "keyPoints": [
+   {"heading": "Bien prélever", "body": "On laisse couler le robinet au moins cinq minutes, on vérifie l'absence d'adoucisseur ou de filtre, on retire l'aérateur et on évite les robinets qui fuient. On ouvre le flacon stérile au dernier moment, sans toucher le goulot, et on le remplit au trait."},
+   {"heading": "Conserver et transporter", "body": "Glacière avec agent réfrigérant, sans congélation; formulaire du laboratoire accrédité rempli avec le lieu, la date, l'heure et l'identification. Un échantillon hors délai peut être refusé : on planifie selon l'horaire du laboratoire."},
+   {"heading": "Normes", "body": "Aucun E. coli; coliformes totaux au plus 10 par 100 mL en dénombrement. Arsenic 0,010, uranium 0,020, fluorures 1,50, baryum 1,0, cuivre 1,0, sélénium 0,010, bore 5,0, manganèse 0,12, cadmium 0,005, mercure 0,001 mg/L; nitrates et nitrites 10,0 mg/L en azote."},
+   {"heading": "Non-conformité", "body": "Avec E. coli : avis immédiat de faire bouillir l'eau au moins une minute. Le laboratoire avise le responsable, le ministère, la santé publique et le MAPAQ en cas de contamination fécale. Reprise sur deux jours espacés de moins de 72 heures; retour à la conformité après deux jours sans coliformes totaux et recherche de la cause."},
+   {"heading": "Compétence et suivi", "body": "Les prélèvements sont faits par une personne reconnue compétente ou sous sa supervision, y compris le remplaçant de fin de semaine. On compare les résultats aux résultats antérieurs pour repérer une hausse lente, comme celle des nitrates."}
+  ],
+  "examTips": ["Eau trouble après la pluie + coliformes = infiltration d'eau de surface.", "Arsenic et uranium peuvent être d'origine naturelle."],
+  "formulaHint": "mg/L = µg/L / 1 000 ; rapport à la norme = résultat / norme ; mélange = (C1 x Q1 + C2 x Q2) / (Q1 + Q2)"},
+ "Captage et pompage d'eau souterraine": {"title": "Captage et pompage d'eau souterraine", "intro": "L'ouvrage de captage et sa protection sont la seule barrière d'un système sans traitement. L'opérateur inspecte l'ouvrage, protège la ressource et fait fonctionner les pompes sans surexploiter le puits.",
+  "keyPoints": [
+   {"heading": "Aquifère", "body": "La nappe se recharge par la pluie et la fonte, surtout au printemps et à l'automne. Une couche d'argile protège un aquifère captif; un puits de surface ou une source captée est plus vulnérable."},
+   {"heading": "Ouvrage", "body": "Le scellement empêche l'eau de surface de suivre le tubage. Le tubage dépasse le sol, le terrain s'éloigne en pente, le couvercle est étanche et l'évent est grillagé. Un puits abandonné doit être obturé selon les règles."},
+   {"heading": "Protection de la ressource", "body": "Les aires de protection encadrent les activités à risque : épandage, hydrocarbures, installations septiques. On ne range ni produits chimiques ni carburant dans l'abri."},
+   {"heading": "Rendement", "body": "Un rabattement qui augmente au même débit signale un colmatage ou une nappe plus basse. Les cônes de rabattement de puits trop proches se chevauchent. Un puits qui pompe du sable a une crépine inadaptée ou a été mal développé."},
+   {"heading": "Pompes et réservoirs", "body": "La pompe submersible est refroidie par l'eau. Le clapet garde la colonne pleine. Le pressostat règle la marche; un réservoir engorgé multiplie les démarrages. Après des travaux, une personne reconnue compétente remet l'installation en service, avec rinçage et vérification au besoin."}
+  ],
+  "examTips": ["Hauteur d'eau au-dessus de la pompe = profondeur de la pompe - niveau dynamique.", "Sécheresse : réduire le pompage, pas l'augmenter."],
+  "formulaHint": "Rabattement = dynamique - statique ; capacité spécifique = débit / rabattement ; volume (L) = 3,1416 x r² x h x 1 000"},
+ "Pompage de l'eau potable dans le réseau": {"title": "Pompage de l'eau potable dans le réseau", "intro": "Dans un petit réseau, une pompe et un réservoir hydropneumatique maintiennent la pression. L'opérateur surveille les instruments, protège le réseau contre les variations de pression et entretient les pompes.",
+  "keyPoints": [
+   {"heading": "Fonctionnement", "body": "On compare les pressions et le débit aux valeurs de référence. Une pompe qui tourne sans faire monter la pression a une vanne fermée ou est désamorcée; un bruit de gravier signale la cavitation."},
+   {"heading": "Pression et qualité", "body": "Une pression trop basse favorise le refoulement; trop haute, elle augmente fuites et bris. Un dispositif antirefoulement protège le réseau contre les bâtiments à risque. Les vannes se ferment lentement pour éviter le coup de bélier."},
+   {"heading": "Entretien", "body": "On lubrifie selon le fabricant, on inspecte les garnitures, on alterne les pompes et on garde une relève prête. On cadenasse, isole et vide la pompe avant de la démonter."},
+   {"heading": "Urgences", "body": "Lors d'une panne sans relève, on avise le responsable. Après une longue interruption, on vérifie la qualité de l'eau. Les usagers sensibles sont identifiés dans le plan d'urgence."}
+  ],
+  "examTips": ["Cycles par heure = 3 600 / (marche + arrêt).", "Débit de nuit en hausse = fuites probables."],
+  "formulaHint": "Hauteur = pression / 9,81 ; puissance = Q x H x 9,81 / rendement ; fuites (m³/j) = L/s x 86,4"},
+ "Systèmes de service": {"title": "Systèmes de service", "intro": "L'alimentation électrique, la génératrice, le chauffage, la ventilation, l'air comprimé et les alarmes permettent au poste de fonctionner en tout temps.",
+  "keyPoints": [
+   {"heading": "Électricité", "body": "On vérifie les phases, l'ampérage et la tension. La perte d'une phase fait surchauffer un moteur triphasé. On isole et cadenasse avant toute réparation."},
+   {"heading": "Génératrice", "body": "On connaît les équipements branchés dessus, on simule une panne selon la procédure, on vérifie le type et le niveau de carburant et on l'essaie en charge."},
+   {"heading": "Abri", "body": "Chauffage, alarme de basse température et ventilation protègent contre le gel et la corrosion. Aucun carburant n'est entreposé dans l'abri du puits."},
+   {"heading": "Alarmes", "body": "Les alarmes atteignent un opérateur en dehors des heures de travail et sont essayées de bout en bout selon un calendrier."}
+  ],
+  "examTips": ["Carburant à ajouter = consommation x durée - volume présent.", "Feu électrique : extincteur adapté, pas d'eau."],
+  "formulaHint": "Autonomie (h) = L / (L/h) ; énergie (kWh) = kW x h ; P (kW) ≈ 1,732 x V x A x facteur / 1 000"},
+ "Gestion des stocks": {"title": "Gestion des stocks", "intro": "Le préposé détermine ses besoins, commande à temps et vérifie le matériel reçu pour que les pièces essentielles soient disponibles lors d'une panne.",
+  "keyPoints": [
+   {"heading": "Besoins", "body": "La liste comprend équipements, pièces essentielles et instruments. On garde en réserve pressostat, clapet, pièces de pompe, flacons et glacières."},
+   {"heading": "Commandes", "body": "Une demande d'achat précise le produit, la quantité, la description et le motif. Le stock minimal couvre le délai de livraison."},
+   {"heading": "Réception", "body": "On vérifie la quantité et la qualité selon le bon de commande, on signale tout écart, on assure la rotation des stocks et on consigne les pièces utilisées."}
+  ],
+  "examTips": ["Pièce non conforme = refus ou écart signalé.", "Rotation : les plus anciens articles d'abord."]}
+}

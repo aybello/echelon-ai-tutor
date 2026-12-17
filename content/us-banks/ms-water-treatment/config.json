@@ -1,0 +1,26 @@
+{
+  "id": "ms-water-treatment",
+  "bankKey": "ms-water-treatment",
+  "itemPrefix": "MS-WATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "MS",
+  "stream": "water-treatment",
+  "label": "Mississippi Water Treatment Operator (Classes D-A)",
+  "purpose": "Practice questions for Mississippi water treatment operator certification (Classes D to A), organized by the Mississippi certification framework plus general water treatment practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Mississippi water treatment operators. The MSDH Bureau of Public Water Supply prepares its own written exams and no WPI class equivalence is published, so this bank is independent practice for the general knowledge those exams draw on, not a copy of the state exam. Not affiliated with or endorsed by MSDH.",
+  "reviewIntro": "250 original practice questions (192 conceptual, 58 calculations) for Mississippi water treatment operators, in US customary units. Mississippi rule items use only statements from official MSDH pages and rules recorded in the repo research (retrieved 2026-10-04). Operations items come from general drinking water treatment practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "MSDH": [
+      "MSDH Bureau of Public Water Supply operator certification pages and rules, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://msdh.ms.gov/msdhsite/index.cfm/30,23247,76,138,html"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 58,
+  "blueprintBasis": "Mississippi certification framework (MSDH pages and rules) + general drinking water treatment practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

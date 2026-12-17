@@ -44,7 +44,7 @@
    },
    {
     "heading": "Laboratory holding time",
-    "body": "The test method sets the maximum time allowed between sample collection and laboratory delivery. Delays or freezing can change the sample and make the result less representative of the water at collection."
+    "body": "The test method sets the maximum holding time between sample collection and analysis. Deliver the sample early enough for the laboratory to begin the test within that limit. Delays or freezing can change the sample and make the result less representative of the water at collection."
    },
    {
     "heading": "Cross-connections",

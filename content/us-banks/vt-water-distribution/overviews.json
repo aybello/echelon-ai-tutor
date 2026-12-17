@@ -1,0 +1,295 @@
+{
+ "Vermont operator certification rules": {
+  "title": "Vermont operator certification rules",
+  "intro": "This module covers Vermont's Distribution Class D credential and its customized WPI exam.",
+  "keyPoints": [
+   {
+    "heading": "Who certifies",
+    "body": "DEC's Drinking Water and Groundwater Protection Division certifies distribution operators."
+   },
+   {
+    "heading": "Class D",
+    "body": "Vermont's local distribution credential is Class D; there is no local distribution Class I exam."
+   },
+   {
+    "heading": "Customized exam",
+    "body": "Vermont uses a customized WPI exam for Class D because standardized exams do not match its requirements."
+   },
+   {
+    "heading": "Deadline",
+    "body": "The recorded implementation deadline for Class D is July 1, 2029."
+   }
+  ],
+  "examTips": [
+   "Class D uses a customized WPI exam.",
+   "There is no Vermont distribution Class I exam."
+  ]
+ },
+ "Distribution system components and storage": {
+  "title": "Distribution system components and storage",
+  "intro": "A distribution system moves treated water from the plant to customers while keeping it safe and under pressure. Storage tanks balance demand, hold fire reserves and keep pressure steady.",
+  "keyPoints": [
+   {
+    "heading": "System layouts",
+    "body": "Looped (gridded) systems feed each point from more than one direction, which keeps pressure up and limits outages. Branched systems with dead ends are simpler but let water stagnate."
+   },
+   {
+    "heading": "Storage",
+    "body": "Elevated tanks and standpipes provide pressure by height and hold reserves for peak demand and fire flow. Only the water high enough above customers gives useful pressure."
+   },
+   {
+    "heading": "Water age",
+    "body": "Storage that does not turn over lets water age, lose disinfectant residual and form byproducts. Cycling tank levels and mixing help."
+   },
+   {
+    "heading": "Tank sanitary protection",
+    "body": "Vents and overflows must be screened, hatches locked and tanks inspected so birds, insects and runoff cannot contaminate stored water."
+   }
+  ],
+  "examTips": [
+   "Looped systems mean better pressure and fewer dead ends.",
+   "Old water in tanks means low residual: turn the water over."
+  ],
+  "formulaHint": "Tank volume (gal) = 0.785 x diameter (ft) x diameter (ft) x height (ft) x 7.48."
+ },
+ "Valves and hydrants": {
+  "title": "Valves and hydrants",
+  "intro": "Valves let crews isolate sections for repairs, and hydrants provide fire flow and a way to flush mains. Both must work when needed, so they are inspected and exercised on a schedule.",
+  "keyPoints": [
+   {
+    "heading": "Isolation valves",
+    "body": "Gate and butterfly valves isolate sections. Exercising them confirms they turn fully, records their location and catches broken stems before an emergency."
+   },
+   {
+    "heading": "Operating slowly",
+    "body": "Close large valves and hydrants slowly. Fast closure causes water hammer, a pressure surge that can break pipes."
+   },
+   {
+    "heading": "Dry-barrel hydrants",
+    "body": "In cold climates the main valve sits below frost depth and the barrel drains after use. A barrel that holds water can freeze."
+   },
+   {
+    "heading": "Flow testing",
+    "body": "A hydrant flow test measures static and residual pressure at one hydrant while another flows, to estimate available fire flow. Bonnet colors show the hydrant's flow class."
+   }
+  ],
+  "examTips": [
+   "Slow valve and hydrant operation prevents water hammer.",
+   "Residual pressure is read at a nearby hydrant while another hydrant flows."
+  ]
+ },
+ "Main installation, repair and disinfection": {
+  "title": "Main installation, repair and disinfection",
+  "intro": "New and repaired mains can introduce contamination and leaks. Correct installation, pressure testing, disinfection and bacteriological sampling protect the system.",
+  "keyPoints": [
+   {
+    "heading": "Installation",
+    "body": "Pipe needs proper bedding, compacted backfill, thrust restraint at bends and tees, and separation from sewers. Keep pipe ends capped so dirt and animals stay out."
+   },
+   {
+    "heading": "Testing",
+    "body": "Pressure and leakage tests confirm joints and fittings are tight before the main goes into service."
+   },
+   {
+    "heading": "Disinfection",
+    "body": "AWWA C651 methods disinfect new and repaired mains, followed by flushing and bacteriological samples before service. Highly chlorinated flushing water is dechlorinated before discharge."
+   },
+   {
+    "heading": "Trench safety",
+    "body": "Trenches 5 feet deep or more need a protective system such as shoring, shielding or sloping, and a competent person must inspect them."
+   }
+  ],
+  "examTips": [
+   "Test, disinfect, flush, sample, then put the main in service.",
+   "Dechlorinate flushing water to protect streams."
+  ],
+  "formulaHint": "Pipe volume (gal) = 0.785 x diameter (ft) x diameter (ft) x length (ft) x 7.48."
+ },
+ "Pumping, pressure and hydraulics": {
+  "title": "Pumping, pressure and hydraulics",
+  "intro": "System pressure must stay high enough to serve customers and protect against backflow but not so high that it breaks pipes. Pumps, tanks and pressure-reducing valves keep it in range.",
+  "keyPoints": [
+   {
+    "heading": "Pressure targets",
+    "body": "Systems typically aim to keep at least 20 psi everywhere under all conditions, including fire flow, to protect against backsiphonage."
+   },
+   {
+    "heading": "Head and pressure",
+    "body": "One psi equals 2.31 feet of water. Elevation differences change pressure: customers on hills see less, customers in valleys see more."
+   },
+   {
+    "heading": "Friction loss",
+    "body": "Friction loss rises with flow velocity and with older, rougher pipe. Tuberculated mains carry less water at the same pressure."
+   },
+   {
+    "heading": "Pressure zones",
+    "body": "Pressure-reducing valves hold a lower set pressure in a lower zone, and booster stations raise pressure for higher zones."
+   }
+  ],
+  "examTips": [
+   "Below 20 psi, contamination risk rises.",
+   "Convert psi to feet of head with x 2.31."
+  ],
+  "formulaHint": "Pressure (psi) = height (ft) x 0.433. Water hp = gpm x head (ft) / 3,960."
+ },
+ "Cross-connection control": {
+  "title": "Cross-connection control",
+  "intro": "A cross-connection is any link between drinking water and a possible contaminant. Backflow prevention stops contaminated water from being drawn or pushed into the system.",
+  "keyPoints": [
+   {
+    "heading": "Backsiphonage and backpressure",
+    "body": "Backsiphonage happens when supply pressure drops, for example during a main break or heavy hydrant use. Backpressure happens when a customer's system pressure exceeds supply pressure."
+   },
+   {
+    "heading": "Levels of protection",
+    "body": "An air gap gives the highest protection. Reduced pressure principle (RP) assemblies protect high-hazard connections; double check assemblies suit lower hazards."
+   },
+   {
+    "heading": "Vacuum breakers",
+    "body": "Atmospheric vacuum breakers stop backsiphonage only and cannot be under continuous pressure."
+   },
+   {
+    "heading": "Testing programs",
+    "body": "Testable assemblies are tested at least once a year, and utilities keep records to track compliance."
+   }
+  ],
+  "examTips": [
+   "Air gap is the best protection.",
+   "High hazard calls for an RP assembly or an air gap."
+  ]
+ },
+ "Water quality in the distribution system": {
+  "title": "Water quality in the distribution system",
+  "intro": "Water can change after it leaves the plant. Operators maintain a disinfectant residual, flush mains and respond to complaints about color, taste and odor.",
+  "keyPoints": [
+   {
+    "heading": "Residual",
+    "body": "A detectable disinfectant residual throughout the system shows protection is maintained. Falling residual points to old water, demand from deposits or contamination."
+   },
+   {
+    "heading": "Flushing",
+    "body": "Conventional flushing turns water over. Unidirectional flushing closes valves to drive water one way at scouring velocity and cleans mains better."
+   },
+   {
+    "heading": "Discolored water",
+    "body": "Red or brown water usually comes from disturbed iron deposits after a flow change. Black water points to manganese."
+   },
+   {
+    "heading": "Nitrification",
+    "body": "In chloraminated systems, nitrifying bacteria can consume residual and raise nitrite. Some utilities switch temporarily to free chlorine to control it."
+   }
+  ],
+  "examTips": [
+   "Dead ends and low-use areas need flushing.",
+   "Red water after a fire flow or main break is usually stirred-up iron."
+  ]
+ },
+ "Meters and services": {
+  "title": "Meters and services",
+  "intro": "Services connect customers to the main, and meters measure what they use. Accurate meters and well-installed services protect revenue and help find leaks.",
+  "keyPoints": [
+   {
+    "heading": "Service components",
+    "body": "A corporation stop connects the service to the main, a curb stop near the property line shuts off one customer, and a meter records use."
+   },
+   {
+    "heading": "Meter types",
+    "body": "Positive displacement meters are common for homes. Compound and turbine meters handle larger and more variable flows."
+   },
+   {
+    "heading": "Accuracy",
+    "body": "Worn meters usually under-register, especially at low flows, so meter testing and replacement programs matter."
+   },
+   {
+    "heading": "AMI",
+    "body": "Advanced metering infrastructure reads meters remotely and gives frequent use data that helps find leaks and unusual use."
+   }
+  ],
+  "examTips": [
+   "Corporation stop at the main; curb stop near the property line.",
+   "Old meters read low, not high."
+  ]
+ },
+ "Monitoring and regulations": {
+  "title": "Monitoring and regulations",
+  "intro": "Distribution sampling shows whether water stays safe on the way to the tap. Key federal rules cover coliform bacteria, lead and copper, and disinfection byproducts.",
+  "keyPoints": [
+   {
+    "heading": "Coliform sampling",
+    "body": "Routine total coliform samples follow a sampling plan. A positive result triggers repeat samples, and some results trigger Level 1 or Level 2 assessments."
+   },
+   {
+    "heading": "Lead and copper",
+    "body": "Samples from customer taps are ranked, and the 90th percentile value is compared with the action level. Service line inventories identify lead and unknown lines."
+   },
+   {
+    "heading": "Disinfection byproducts",
+    "body": "TTHM (0.080 mg/L) and HAA5 (0.060 mg/L) compliance is based on locational running annual averages at monitoring sites."
+   },
+   {
+    "heading": "Records",
+    "body": "Sample locations, chain of custody and results must be kept and reported on time."
+   }
+  ],
+  "examTips": [
+   "The 90th percentile is found by ranking results from lowest to highest.",
+   "Know TTHM 0.080 and HAA5 0.060 mg/L."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Distribution crews work in streets, trenches and vaults. Traffic control, trench protection, confined space procedures and safe handling of chemicals and pipe protect workers and the public.",
+  "keyPoints": [
+   {
+    "heading": "Work zones",
+    "body": "Set up traffic control with signs and devices that follow the MUTCD before working in the street."
+   },
+   {
+    "heading": "Trenches",
+    "body": "Trenches 5 feet or deeper need protection, spoil must be kept at least 2 feet from the edge, and a ladder is needed within 25 feet of travel in trenches 4 feet deep or more."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "Vaults and meter pits can hold low oxygen or toxic gas. Test before entry and keep an attendant outside."
+   },
+   {
+    "heading": "Asbestos cement pipe",
+    "body": "Cutting AC pipe can release asbestos fibers. Use wet cutting methods and respiratory protection as required."
+   },
+   {
+    "heading": "Locates",
+    "body": "Call for utility locates before digging and dig carefully within the tolerance zone beside marked lines."
+   }
+  ],
+  "examTips": [
+   "Five feet deep means protective system required.",
+   "Locate before you dig."
+  ]
+ },
+ "Distribution operations": {
+  "title": "Distribution operations",
+  "intro": "Everyday distribution work uses specialized tools and fittings. Knowing what each does helps crews keep mains clean, find leaks and make sound connections.",
+  "keyPoints": [
+   {
+    "heading": "Cleaning and leak finding",
+    "body": "Foam pigging scrapes deposits from the pipe wall. Acoustic devices find leaks by listening for escaping water."
+   },
+   {
+    "heading": "Fittings and joints",
+    "body": "Tapping saddles support service taps on a main. HDPE pipe is joined by heat fusion. Dielectric unions prevent galvanic corrosion where dissimilar metals meet."
+   },
+   {
+    "heading": "Dead ends and pressure",
+    "body": "Blow-offs flush dead ends that have no hydrant. Hydropneumatic tanks use a cushion of compressed air to hold pressure between pump starts."
+   },
+   {
+    "heading": "Rehabilitation and protection",
+    "body": "Pipe bursting replaces an old main with little digging, and cathodic protection slows external corrosion of metal pipe."
+   }
+  ],
+  "examTips": [
+   "Match each tool to its job: pig cleans, acoustic finds leaks, saddle supports taps.",
+   "Galvanic corrosion needs dissimilar metals; a dielectric union separates them."
+  ]
+ }
+}

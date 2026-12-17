@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ia-water-distribution",
+  "state": "IA",
+  "stream": "water-distribution",
+  "label": "Iowa Water Distribution Operator (Grades I-IV)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Iowa water distribution operator certification (Grades I to IV), organized by Iowa Chapter 81 plus general distribution practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "6e60f4981a58c7fdee6ffc32041a876594e90257e87bd7c02d53ff6b7a9998fd",
+  "modules": {
+    "Iowa operator certification rules": 10,
+    "Distribution system components and storage": 66,
+    "Valves and hydrants": 51,
+    "Main installation, repair and disinfection": 69,
+    "Pumping, pressure and hydraulics": 64,
+    "Cross-connection control": 32,
+    "Water quality in the distribution system": 50,
+    "Meters and services": 50,
+    "Monitoring and regulations": 38,
+    "Safety": 39,
+    "Distribution operations": 31
+  },
+  "difficulty": {
+    "easy": 166,
+    "medium": 262,
+    "hard": 72
+  },
+  "topics": {
+    "Iowa certification framework": 10,
+    "Distribution system components and storage": 41,
+    "Valves and hydrants": 34,
+    "Main installation, repair and disinfection": 40,
+    "Pumping, pressure and hydraulics": 32,
+    "Cross-connection control": 29,
+    "Water quality in the distribution system": 35,
+    "Meters and services": 29,
+    "Monitoring and regulations": 34,
+    "Safety": 35,
+    "Additional distribution topics": 9,
+    "Distribution operations": 22,
+    "Storage calculations": 25,
+    "Hydrant and valve calculations": 17,
+    "Main disinfection and pipe calculations": 29,
+    "Pumping and pressure calculations": 32,
+    "Cross-connection calculations": 3,
+    "Water quality calculations": 15,
+    "Meter and service calculations": 21,
+    "Monitoring calculations": 4,
+    "Safety calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.3057142857142857,
+      "shortestRate": 0.1457142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "mo-wastewater-treatment",
+  "bankKey": "mo-wastewater-treatment",
+  "itemPrefix": "MO-WASTEWATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "MO",
+  "stream": "wastewater-treatment",
+  "label": "Missouri Wastewater Treatment Operator (Wastewater D-A)",
+  "purpose": "Practice questions for Missouri wastewater treatment certification (Wastewater D to A), organized by the MoDNR framework plus general wastewater practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Missouri wastewater treatment operators. MoDNR's January 2027 table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4. Until then the current Missouri exam applies, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by MoDNR.",
+  "reviewIntro": "250 original practice questions (189 conceptual, 61 calculations) for Missouri wastewater treatment operators, in US customary units. Missouri rule items use only statements from official MoDNR pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general wastewater treatment practice and the federal Clean Water Act. A local content package, not a production import.",
+  "sources": {
+    "MODNR": [
+      "MoDNR Operator Certification Unit pages, exam descriptions and January 2027 crosswalk, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 61,
+  "blueprintBasis": "Missouri certification framework (MoDNR pages) + general wastewater treatment practice and the federal Clean Water Act; no published per-topic weights."
+}
