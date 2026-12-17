@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "../_core/context";
-const m = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), db: vi.fn(), stripe: vi.fn() }));
-vi.mock("../commercialAvailability", () => ({ ORGANIZATION_COMMERCE_ENABLED: true, getCommercialAvailability: vi.fn() }));
+const m = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), db: vi.fn(), stripe: vi.fn(), availability: vi.fn() }));
+vi.mock("../commercialAvailability", () => ({ ORGANIZATION_COMMERCE_ENABLED: true, getCommercialAvailability: m.availability }));
 vi.mock("../_core/env", () => ({ ENV: { appBaseUrl: "https://echeloninstitute.ca", isProduction: false } }));
 vi.mock("../db", () => ({ getDb: m.db }));
 vi.mock("../stripe/stripe", () => ({ stripe: { checkout: { sessions: { create: m.stripe } } } }));
@@ -71,4 +71,28 @@ describe("Flex reviewed new-recipient boundary", () => {
     expect(m.db).toHaveBeenCalledOnce(); expect(m.stripe).not.toHaveBeenCalled();
   });
 
+});
+
+describe("Flex reviewed overlap snapshot", () => {
+  it("rejects newly overlapping keys before a transaction when the tier changed after review", async () => {
+    m.resolve.mockResolvedValue({id:41,province:"ontario",tier:"all-access"});m.availability.mockResolvedValue([{key:"oit"},{key:"class1-ww"}]);
+    const db={select:vi.fn(),from:vi.fn(),where:vi.fn(),limit:vi.fn().mockResolvedValue([{id:41,province:"ontario",tier:"all-access"}]),transaction:vi.fn()};db.select.mockReturnValue(db);db.from.mockReturnValue(db);db.where.mockReturnValue(db);m.db.mockResolvedValue(db);
+    await expect(caller("manager@echelon.test").createOrder({organizationName:"Synthetic utility",managerEmail:"manager@echelon.test",orgId:41,province:"ontario",items:[{courseKey:"oit",termMonths:3,quantity:1},{courseKey:"class1-ww",termMonths:3,quantity:1}],overlapAcknowledged:true,...{acknowledgedOverlapCourseKeys:["oit"]}})).rejects.toMatchObject({code:"PRECONDITION_FAILED",message:expect.stringMatching(/coverage.*changed/i)});
+    expect(db.transaction).not.toHaveBeenCalled();expect(m.stripe).not.toHaveBeenCalled();
+  });
+  it.each([
+    { tier: "all-access", reviewed: [], reachesTransaction: false },
+    { tier: "course-pass", reviewed: ["oit"], reachesTransaction: false },
+    { tier: "all-access", reviewed: ["class1-ww", "oit", "oit"], reachesTransaction: true },
+    { tier: "course-pass", reviewed: [], reachesTransaction: true },
+    { tier: "all-access", reviewed: undefined, reachesTransaction: true },
+  ])("checks the reviewed set for tier $tier and keys $reviewed", async ({ tier, reviewed, reachesTransaction }) => {
+    m.resolve.mockResolvedValue({ id: 41, province: "ontario", tier });
+    m.availability.mockResolvedValue([{ key: "oit" }, { key: "class1-ww" }]);
+    const db = { select: vi.fn(), from: vi.fn(), where: vi.fn(), limit: vi.fn().mockResolvedValue([{ id: 41, province: "ontario", tier }]), transaction: vi.fn().mockRejectedValue(new Error("Synthetic transaction boundary, no writes")) };
+    db.select.mockReturnValue(db); db.from.mockReturnValue(db); db.where.mockReturnValue(db); m.db.mockResolvedValue(db);
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", orgId: 41, province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }, { courseKey: "class1-ww", termMonths: 3, quantity: 1 }], overlapAcknowledged: true, acknowledgedOverlapCourseKeys: reviewed })).rejects.toMatchObject({ code: reachesTransaction ? "INTERNAL_SERVER_ERROR" : "PRECONDITION_FAILED" });
+    expect(db.transaction).toHaveBeenCalledTimes(reachesTransaction ? 1 : 0);
+    expect(m.stripe).not.toHaveBeenCalled();
+  });
 });

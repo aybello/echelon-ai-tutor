@@ -458,4 +458,19 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
     });
   });
 
+  it("invalidates pending checkout during a same-data availability fetch completed within one task", async () => {
+    await journey({signed:true},390,async p=>{
+      await details(p);await ack(p).check();await p.evaluate(()=>(window as any).__fixture.deferCoverage=true);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseCoverage);
+      await p.evaluate(async()=>{const w=window as any;await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="stripe.getCommercialAvailability"});w.__releaseCoverage();});
+      await p.waitForTimeout(150);expect(await writes(p)).toEqual([]);expect(await ack(p).isChecked()).toBe(false);
+      await p.evaluate(()=>(window as any).__fixture.deferCoverage=false);await ack(p).check();await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
+    });
+  });
+  it("names the sole existing licence recipient independently of the editable organization name", async () => {
+    await journey({signed:true,coverage:[]},390,async p=>{
+      await details(p);await p.getByLabel("Organization name",{exact:true}).fill("Different draft utility");
+      await p.getByText("Licences will be added to Synthetic utility.",{exact:true}).waitFor();expect(await writes(p)).toEqual([]);
+    });
+  });
+
 });

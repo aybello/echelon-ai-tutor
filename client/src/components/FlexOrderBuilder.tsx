@@ -176,7 +176,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const [selection, setSelection] = useState<{ email: string; id?: number | null | "new" }>();
   const managed = ownerScope !== null && ownersRead.ready ? organizations.data ?? [] : [];
   const recipient = selection?.email === signedInEmail ? selection : undefined;
-  const selectedOrgId = managed.find(org => org.id === recipient?.id)?.id;
+  const selectedOrg = managed.find(org => org.id === recipient?.id);
+  const selectedOrgId = selectedOrg?.id;
   if (identityReady && selection && !recipient) {
     setSelection(undefined);
   } else if (identityReady && signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle") {
@@ -266,7 +267,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       if (authoritative && !changed(w.owners)) return;
     } else if (queryHash === w.availabilityKey) {
       const products = (state.data as typeof availability.data)?.products;
-      if (success && w.items.every(item => !item.courseKey || products?.some(product => product.key === item.courseKey))) return;
+      if (authoritative && w.items.every(item => !item.courseKey || products?.some(product => product.key === item.courseKey))) return;
     } else if (queryHash === w.coverageKey && w.coverageEnabled) {
       if (success && !changed(w.coverage)) return; // Ignore our own same-data refetch.
     } else return;
@@ -353,6 +354,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         province,
         items,
         overlapAcknowledged,
+        acknowledgedOverlapCourseKeys: Array.from(new Set(overlap.map(course => course.key))).sort(),
       });
       orderCreated = true;
     } catch {
@@ -383,6 +385,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
           <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">Organization name</Label>
           <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder="City or organization" maxLength={200} />
           <p id="flex-organization-name-hint" className="text-xs text-gray-400">For a new organization this name appears after payment. Adding licences to an existing team does not rename it.</p>
+          {identityReady && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && selectedOrg && <p className="text-sm text-gray-700">Licences will be added to {selectedOrg.name}.</p>}
           {identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && needsSelection && !managed.length && <div><p role="alert" className="text-sm text-red-700">The selected recipient is no longer available. There are no managed organizations to choose from.</p><Button type="button" variant="outline" onClick={() => { setAcknowledged(null); setSelection({ email: signedInEmail, id: "new" }); }}>Start a new organization order</Button></div>}
           {identityReady && !!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
           {coverageRead.failed && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={ownersRead.retry} />}

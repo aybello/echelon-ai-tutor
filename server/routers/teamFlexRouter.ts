@@ -305,6 +305,7 @@ export const teamFlexRouter = router({
         quantity: z.number().int().min(1).max(100),
       })).min(1).max(20),
       overlapAcknowledged: z.boolean().default(false),
+      acknowledgedOverlapCourseKeys: z.array(z.string().min(1)).max(20).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const authority = ctx.req.headers.host;
@@ -357,15 +358,20 @@ export const teamFlexRouter = router({
 
       // ── Check Annual overlap ────────────────────────────────────────────────
       const [org] = orgId ? await db.select().from(organizations).where(eq(organizations.id, orgId)).limit(1) : [];
-      if (org?.tier && org?.province) {
-        const annualCourses = allowedCourseKeysForOrg(org.tier, org.province);
-        const overlapping = normalizedItems.filter(item => annualCourses.includes(item.courseKey));
-        if (overlapping.length > 0 && !input.overlapAcknowledged) {
-          throw new TRPCError({
-            code: "BAD_REQUEST",
-            message: `Overlap detected: ${overlapping.map(i => i.courseKey).join(", ")} are already covered by your Annual plan. Acknowledge to proceed.`,
-          });
+      const annualCourses = org?.tier && org.province ? allowedCourseKeysForOrg(org.tier, org.province) : [];
+      const overlapping = normalizedItems.filter(item => annualCourses.includes(item.courseKey));
+      if (input.acknowledgedOverlapCourseKeys !== undefined) {
+        const actual = Array.from(new Set(overlapping.map(item => item.courseKey))).sort();
+        const reviewed = Array.from(new Set(input.acknowledgedOverlapCourseKeys)).sort();
+        if (actual.length !== reviewed.length || actual.some((key, index) => key !== reviewed[index])) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Annual coverage has changed. Review coverage before checkout." });
         }
+      }
+      if (overlapping.length > 0 && !input.overlapAcknowledged) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: `Overlap detected: ${overlapping.map(i => i.courseKey).join(", ")} are already covered by your Annual plan. Acknowledge to proceed.`,
+        });
       }
 
       // ── Validate items and calculate pricing (server-side only) ─────────────
