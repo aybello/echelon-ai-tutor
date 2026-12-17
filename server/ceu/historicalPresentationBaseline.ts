@@ -8,6 +8,7 @@ export function historicalCeuPresentationSource(path: string, source: string): s
     // Reconstruct only the exact previous player labels and button styling.
     // The authored content, server grading and historical hashes stay pinned.
     const academyEdits = [
+      ['<CourseCover courseKey={course.key} variant="overview" />', '{getCeuCourseByKey(course.key)?.cover && <img className="ceu-overview-cover" src={getCeuCourseByKey(course.key)!.cover!.src} alt={getCeuCourseByKey(course.key)!.cover!.alt} />}'],
       ["Preview this course", "Open course inspection"],
       ["Explore all lessons for free. Sign in to save your place, take the final exam and earn a non-credit pilot certificate.", "Browse every lesson slide and sample question without an account. Sign in only to save progress, submit a graded final exam and receive a non-credit pilot certificate."],
       ["className=\"ceu-primary-button\" onClick={() => setView(\"lesson\")}>Open all lessons", "className=\"ceu-secondary-button\" onClick={() => setView(\"lesson\")}>Open all lessons"],
@@ -20,6 +21,7 @@ export function historicalCeuPresentationSource(path: string, source: string): s
       source = source.replace(current, previous);
     }
     additions = [
+      'import { CourseCover } from "@/components/academy/CourseCover";\n',
       "import { CoursePractice, useAcademyResume } from \"@/components/academy/CoursePractice\";\n",
       "  useAcademyResume(\n    course && identity.data?.signedIn && !identity.isFetching && !recordQuery.isFetching && !recordQuery.isError ? record : null,\n    allModulesComplete, setView, setSubmittedAttemptId\n  );\n",
       "            <CoursePractice courseKey={course.key} moduleIds={course.modules.map(module => module.id)} />\n\n",

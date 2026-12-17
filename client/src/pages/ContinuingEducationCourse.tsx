@@ -27,6 +27,7 @@ import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav, { ECHELON_LOGO_URL } from "@/components/SiteNav";
 import { CoursePractice, useAcademyResume } from "@/components/academy/CoursePractice";
+import { CourseCover } from "@/components/academy/CourseCover";
 import CeuLearningDiagram from "@/components/CeuLearningDiagram";
 import { observeCeuShellLayout } from "@/lib/ceuShellLayout";
 import { ceuModuleSlides } from "@shared/ceuSlides";
@@ -546,7 +547,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
           </section>
 
           <aside className="ceu-overview-side">
-            {getCeuCourseByKey(course.key)?.cover && <img className="ceu-overview-cover" src={getCeuCourseByKey(course.key)!.cover!.src} alt={getCeuCourseByKey(course.key)!.cover!.alt} />}
+            <CourseCover courseKey={course.key} variant="overview" />
             <section className="ceu-info-card"><h2>How this course works</h2><ol><li><b>1</b><span>Work through the lesson slides at your own pace.</span></li><li><b>2</b><span>Use optional quick checks to reinforce the ideas.</span></li><li><b>3</b><span>Pass the final exam with 80% or higher.</span></li><li><b>4</b><span>Download your non-credit pilot certificate after you pass.</span></li></ol></section>
             <section className="ceu-info-card"><h2>What you will be able to do</h2><ul>{course.modules.flatMap(module => module.objectives).slice(0, 5).map(objective => <li key={objective}><Check size={17} />{objective}</li>)}</ul></section>
             <section className="ceu-reminder-card"><CircleCheck size={20} /><span>{record ? "Check the saving status before you leave." : "Sign in and start a learning record to save your place."}</span></section>

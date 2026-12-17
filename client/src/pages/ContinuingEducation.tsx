@@ -27,6 +27,7 @@ import {
   type AcademyProgress,
 } from "@shared/ceuAcademy";
 import AcademyHero from "@/components/academy/AcademyHero";
+import { CourseCover } from "@/components/academy/CourseCover";
 import {
   LearningRow,
   MyLearning,
@@ -277,17 +278,7 @@ function CourseCard({
     : t("Open course", "Ouvrir le cours");
   return (
     <article className="academy-card">
-      {course.cover && (
-        <img
-          className="ceu-course-cover"
-          src={course.cover.src}
-          alt={course.cover.alt}
-          width={1600}
-          height={1067}
-          loading="lazy"
-          decoding="async"
-        />
-      )}
+      <CourseCover courseKey={course.key} variant="card" />
       <div>
         <p className="academy-tag" data-path={coursePath(course)}>
           {index && <span>{String(index).padStart(2, "0")} · </span>}
@@ -330,43 +321,29 @@ function Scenarios() {
         )}
       </p>
       <div className="academy-grid">
-        {scenarios.map(s => {
-          const course = CEU_COURSES.find(
-            course => course.key === s.courseKey
-          )!;
-          return (
-            <article className="academy-card" key={s.id}>
-              <img
-                src={
-                  s.id === "pumping"
-                    ? CEU_COURSES.find(
-                        c => c.key === "ceu-collection-wet-weather"
-                      )?.cover?.src
-                    : course.cover?.src
-                }
-                alt=""
-              />
-              <div>
-                <p className="academy-tag">{s.location}</p>
-                <h3>{s.title}</h3>
-                <p>{s.observation}</p>
-                <div className="academy-actions">
-                  <Link
-                    href={scenarioUrl(s)}
-                    aria-label={
-                      t("Try the scenario", "Essayer le scénario") +
-                      " · " +
-                      s.location
-                    }
-                  >
-                    {t("Try the scenario", "Essayer le scénario")}
-                    <ArrowRight size={16} />
-                  </Link>
-                </div>
+        {scenarios.map(s => (
+          <article className="academy-card" key={s.id}>
+            <CourseCover courseKey={s.courseKey} variant="scenario" />
+            <div>
+              <p className="academy-tag">{s.location}</p>
+              <h3>{s.title}</h3>
+              <p>{s.observation}</p>
+              <div className="academy-actions">
+                <Link
+                  href={scenarioUrl(s)}
+                  aria-label={
+                    t("Try the scenario", "Essayer le scénario") +
+                    " · " +
+                    s.location
+                  }
+                >
+                  {t("Try the scenario", "Essayer le scénario")}
+                  <ArrowRight size={16} />
+                </Link>
               </div>
-            </article>
-          );
-        })}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

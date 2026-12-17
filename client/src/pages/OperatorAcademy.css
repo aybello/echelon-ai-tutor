@@ -716,7 +716,7 @@ body:has(.academy-outline[open]) {
     margin-top: 16px;
   }
   .academy-card > img {
-    aspect-ratio: 2.85;
+    aspect-ratio: 2.15;
   }
   .academy-card > div {
     padding: 15px 16px 8px;

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import { EquipmentStudy } from "@/components/academy/EquipmentStudy";
+import { CourseCover } from "@/components/academy/CourseCover";
 import { scenarios, type Scenario } from "@/components/academy/scenarios";
 import { getCeuCourseByKey } from "@shared/ceuCourses";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -103,15 +104,7 @@ function Shift({ scenario: s }: { scenario: Scenario }) {
             {stage === 0 && (
               <>
                 <div className="shift-scene">
-                  <img
-                    src={
-                      s.id === "pumping"
-                        ? getCeuCourseByKey("ceu-collection-wet-weather")?.cover
-                            ?.src
-                        : course.cover?.src
-                    }
-                    alt=""
-                  />
+                  <CourseCover courseKey={course.key} variant="scenario" />
                   <div>
                     <strong>
                       <Radio size={16} /> Shift report

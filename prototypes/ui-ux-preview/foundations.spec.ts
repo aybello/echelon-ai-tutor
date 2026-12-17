@@ -76,12 +76,43 @@ test("catalog has all registered courses and working cover images", async ({ pag
   for (const course of CEU_COURSES) {
     await expect(page.getByRole("heading", { name: course.title, exact: true })).toBeVisible();
   }
-  await expect(page.locator(".ceu-course-cover")).toHaveCount(CEU_COURSES.filter(course => course.cover).length);
+  await expect(page.locator(".ceu-course-cover")).toHaveCount(CEU_COURSES.length);
+  const sources = new Set<string>();
   for (const image of await page.locator(".ceu-course-cover").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    await expect(image).toHaveAttribute("alt", /\S/);
+    sources.add(await image.evaluate((element: HTMLImageElement) => element.currentSrc));
+  }
+  expect(sources.size).toBe(CEU_COURSES.length);
+  // The original managed artwork for these courses is a title card or illustration.
+  for (const topic of [
+    "water-treatment-concepts", "wastewater-treatment-concepts", "sludge-thickening",
+    "sludge-digestion", "sludge-dewatering", "lift-stations", "effluent-filtration",
+    "reverse-osmosis", "lime-softening", "fluoride", "chloramines",
+  ]) {
+    const course = CEU_COURSES.find(item => item.key === "ceu-" + topic)!;
+    const card = page.locator(".academy-card").filter({ has: page.getByRole("heading", { name: course.title, exact: true }) });
+    const src = await card.locator("img").getAttribute("src");
+    expect(src).toContain("/" + topic + ".webp");
   }
   await page.screenshot({ path: "test-results/ui-workspace/foundation-catalog.png", fullPage: true });
+});
+
+test("mobile course overview uses its photo and recovers if the photo is unavailable", async ({page}) => {
+  const course = CEU_COURSES.find(item => item.key === "ceu-lift-stations")!;
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/#/continuing-education/" + course.key + "?previewAnonymous=1");
+  const photo = page.locator(".ceu-overview-cover");
+  await expect(photo).toHaveAttribute("src", /lift-stations\.webp/);
+  await expect(photo).toHaveAttribute("alt", /Pumps and discharge pipes/);
+  await photo.evaluate((image: HTMLImageElement) => image.decode());
+  const photoUrl = await photo.evaluate((image: HTMLImageElement) => image.currentSrc);
+  await page.route(photoUrl, route => route.abort());
+  await page.reload();
+  await expect(photo).toHaveAttribute("src", course.cover!.src);
+  await expect(photo).toHaveAttribute("alt", course.cover!.alt);
+  await photo.evaluate((image: HTMLImageElement) => image.decode());
 });
 
 test("academy search, paths, outlines and a visitor's record work on a phone",async ({page})=>{

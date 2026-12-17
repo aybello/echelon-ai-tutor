@@ -30,6 +30,8 @@ Keep marking guides, private question banks, database exports, operator IDs and 
 
 Deploy the API and web client from the same revision. The academy uses the existing CEU tables and adds the authenticated `ceu.myLearning` query. This change requires no schema migration. Keep the existing managed media available.
 
+The web build includes 11 AI-generated illustrative photographs of water and wastewater operations. These replace nine title cards and two illustrations in the Academy. They depict fictional equipment and settings. The original managed artwork remains available as a fallback. No separate image upload is needed.
+
 1. Open `/continuing-education` anonymously at phone width. Search for “solids retention”, open an outline, then clear the filters. Check the non-credit wording.
 2. Visit `/continuing-education-demo?scenario=filter`, repeat with `solids` and `pumping`, and verify feedback, inspection, handover and the related course link. Test one run with WebGL disabled.
 3. In staging, use two disposable accounts. Save a lesson, reopen it from My learning, and confirm that the second account cannot see it. Resume a draft exam from My learning and verify the selected answer. Check the passing certificate, print view and non-credit wording.
