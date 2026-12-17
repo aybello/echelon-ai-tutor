@@ -1,0 +1,30 @@
+{
+  "id": "ost",
+  "bankKey": "qc-ost-eau-surface",
+  "itemPrefix": "QC-OST",
+  "version": "2026-12-17-ost-v1-250-candidate",
+  "province": "QC",
+  "certificate": "OST",
+  "stream": "water-treatment",
+  "locale": "fr-CA",
+  "label": "Traitement complet d'eau de surface (OST) - Qualification obligatoire du Québec",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 75,
+  "purpose": "Questions de pratique en français pour l'examen de qualification du certificat OST délivré par le ministère de l'Emploi et de la Solidarité sociale. Les items originaux suivent les éléments de qualification du Guide d'apprentissage OST. Ce n'est pas l'examen officiel ni un document du Ministère, et Échelon n'est ni affilié au Ministère ni approuvé par lui.",
+  "reviewIntro": "250 questions de pratique originales : 175 questions conceptuelles et 75 calculs, en unités métriques. La répartition suit les pourcentages publiés par le Ministère pour l'examen OST (contrôle de la station, échantillonnage et plaintes 20 %, dosage de réactifs chimiques 14 %, coagulation, floculation et décantation 16 %, filtration et lavage 14 %, désinfection et gestion des stocks 20 %, approvisionnement, pompage et systèmes de service 16 %). Les modules reprennent les éléments de qualification du Guide d'apprentissage. Examen réel : de 45 à 55 questions, 3 heures, note de passage 60 %. Cette banque est un volume d'entraînement, pas une reproduction de l'examen. Il s'agit d'un ensemble de contenu local, non d'une preuve d'importation en production.",
+  "sources": {
+    "GUIDEOST": [
+      "Emploi-Québec, Guide d'apprentissage - Traitement complet d'eau de surface (OST)",
+      "https://cdn-contenu.quebec.ca/cdn-contenu/emploi/Qualification_professionnelle/GUIAPP_traitement_complet_eau_surface.pdf"
+    ],
+    "FICHEOST": [
+      "Québec.ca, Certificat OST - conditions, formation obligatoire et examen de qualification",
+      "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/traitement-complet-eau-surface"
+    ],
+    "RQEP": [
+      "LégisQuébec, Règlement sur la qualité de l'eau potable, Q-2, r. 40",
+      "https://www.legisquebec.gouv.qc.ca/fr/document/rc/Q-2,%20r.%2040"
+    ]
+  }
+}

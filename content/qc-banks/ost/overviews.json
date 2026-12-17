@@ -1,0 +1,96 @@
+{
+ "Échantillonnage selon le Règlement": {"title": "Échantillonnage selon le Règlement", "intro": "Ce module couvre les prélèvements de la station et du réseau, les paramètres consignés au registre officiel, les normes du Règlement et la conduite à tenir lors d'un dépassement.",
+  "keyPoints": [
+   {"heading": "À la station", "body": "Les points de prélèvement en continu sont placés dans un écoulement représentatif, avec une ligne courte. Le registre officiel reçoit le chlore résiduel, le pH, la température, le débit d'eau traitée et la turbidité selon la fréquence prévue."},
+   {"heading": "Dans le réseau", "body": "Le minimum mensuel est de 8 échantillons de 1 001 à 8 000 personnes et de 1 par 1 000 personnes de 8 001 à 100 000. Au moins 50 % sont prélevés aux extrémités. Le chlore libre se mesure sur place à chaque prélèvement."},
+   {"heading": "Normes", "body": "Turbidité de l'eau distribuée : 5 UTN, à distinguer des critères plus sévères à la sortie des filtres. Trihalométhanes totaux : 80 µg/L. Avec 21 échantillons ou plus sur 30 jours, au moins 90 % doivent être exempts de coliformes totaux."},
+   {"heading": "Dépassements", "body": "E. coli ou coliformes fécaux : avis immédiat de faire bouillir l'eau au moins une minute, y compris pour se brosser les dents. Reprise bactériologique selon la population (1 par 1 000 personnes par jour de 5 001 à 20 000). Turbidité : 1 échantillon par jour pendant deux jours. THM et plomb : démontrer au ministère l'efficacité des mesures."},
+   {"heading": "Contrôle du procédé", "body": "On suit l'eau brute, l'eau décantée et l'eau filtrée. Après une pluie ou une fonte, on mesure plus souvent et on ajuste la coagulation par essai de jarres."}
+  ],
+  "examTips": ["5 UTN dans le réseau n'est pas un critère de filtration.", "La température entre dans le calcul de la désinfection : consignez-la."],
+  "formulaHint": "Échantillons (8 001 à 100 000) = population / 1 000 ; extrémités = 50 % ; positifs permis = nombre x 0,10"},
+ "Contrôle de l'opération de la station": {"title": "Contrôle de l'opération de la station", "intro": "L'opérateur recueille et interprète les indicateurs de la station pour régler la production, prévenir la dégradation de l'eau et planifier l'entretien.",
+  "keyPoints": [
+   {"heading": "Régler la production", "body": "On tient compte de la demande prévue, du volume en réserve, de la qualité de l'eau et des saisons. Les changements de débit se font graduellement pour ne pas perturber la décantation et les filtres."},
+   {"heading": "Registres et rapports", "body": "Le rapport journalier est compilé en rapports mensuels et annuels. Une erreur au registre officiel se corrige de façon visible, avec date, raison et initiales."},
+   {"heading": "Indicateurs", "body": "Les tendances historiques révèlent les dérives lentes. Un réservoir qui baisse malgré une production normale signale une forte demande ou un bris. Des crédits d'enlèvement aux membranes exigent un suivi d'intégrité."}
+  ],
+  "examTips": ["Rotation de l'équipement = répartir l'usure et vérifier la disponibilité.", "Autonomie (h) = volume utile / consommation x 24."],
+  "formulaHint": "Volume (m³/j) = débit (L/s) x 86,4 ; autonomie (h) = volume (m³) / consommation (m³/j) x 24"},
+ "Traitement des plaintes": {"title": "Traitement des plaintes", "intro": "Les plaintes signalent souvent un changement de la source, un problème de traitement ou un problème local de plomberie.",
+  "keyPoints": [
+   {"heading": "Goûts et aspect", "body": "Un goût de terre ou de moisi en fin d'été vient souvent des algues. Des dépôts blancs dans la bouilloire sont du calcaire. Une eau bleutée à l'eau chaude signale la corrosion du cuivre."},
+   {"heading": "Lien avec la station", "body": "On compare les plaintes aux données de la station. Une eau trouble chez plusieurs usagers après une hausse de turbidité exige de vérifier les filtres en priorité."},
+   {"heading": "Santé et suivi", "body": "Des cas de maladie groupés sont transmis sans délai au responsable. On consigne l'adresse et l'heure, puis on rappelle l'usager après la correction."}
+  ],
+  "examTips": ["Plainte + alarme de turbidité = situation à traiter comme liée.", "Goût de chlore avec résiduel normal : expliquer et conseiller."]},
+ "Dosage de réactifs chimiques": {"title": "Dosage de réactifs chimiques", "intro": "Une station d'eau de surface dose plusieurs réactifs : coagulant, polymère, chaux ou soude, charbon actif et désinfectant. Le bon réglage dépend des essais de jarres et d'un dosage asservi au débit.",
+  "keyPoints": [
+   {"heading": "Rôle des réactifs", "body": "Le sulfate d'aluminium coagule et consomme l'alcalinité, ce qui abaisse le pH. Le polymère grossit le floc. La chaux ou la soude ajustent le pH et l'alcalinité. Le charbon actif en poudre adsorbe les goûts et les odeurs."},
+   {"heading": "Dosage", "body": "On vérifie les pompes à la colonne d'étalonnage, on asservit le dosage au débit, on injecte le coagulant dans une zone de forte agitation et on respecte le temps de maturation du polymère."},
+   {"heading": "Ajustements", "body": "L'essai de jarres compare la taille du floc, sa décantation et la turbidité de l'eau décantée. L'eau froide ralentit les réactions. Un surdosage peut restabiliser les particules et laisser de l'aluminium résiduel."},
+   {"heading": "Sécurité", "body": "On contrôle la poussière de chaux, on sépare les acides des hypochlorites, on vérifie le réservoir de destination avant de dépoter et on nettoie les déversements de polymère, très glissants."}
+  ],
+  "examTips": ["Alun liquide : kg sec par litre = densité x fraction.", "Ajuster la dose par étapes après un essai de jarres."],
+  "formulaHint": "Masse (kg/j) = dose x débit (m³/j) / 1 000 ; dose (mg/L) = masse (kg) x 1 000 / volume (m³) ; jarre : dose = mL x g/L / L"},
+ "Coagulation, floculation et décantation": {"title": "Coagulation, floculation et décantation", "intro": "La coagulation déstabilise les particules, la floculation les rassemble et la décantation retire la majorité des flocs avant les filtres.",
+  "keyPoints": [
+   {"heading": "Principes", "body": "Les colloïdes sont minuscules et chargés. Le coagulant neutralise ces charges. On mélange rapidement, puis on agite lentement : une agitation trop forte brise les flocs. Le pH réel de l'eau coagulée guide le réglage."},
+   {"heading": "Décanteurs", "body": "Lamellaire : grande surface dans un petit volume. Floc lesté : le microsable alourdit le floc et est récupéré par hydrocyclone. Lit de boues pulsé : le lit capte les fines particules. La recirculation des boues aide la floculation."},
+   {"heading": "Suivi", "body": "Un floc fin signale une dose ou un pH inadéquats; une hausse soudaine de l'eau décantée avec une eau brute stable suggère une pompe doseuse arrêtée. La couleur et l'absorbance UV suivent la matière organique."},
+   {"heading": "Boues", "body": "On purge régulièrement pour éviter la fermentation et les remontées, sans trop amincir le lit de boues. Les boues et eaux de lavage vont vers un traitement ou un rejet autorisé."},
+   {"heading": "Saisons", "body": "La crue demande des essais de jarres fréquents. L'eau d'automne, claire mais colorée, exige une coagulation bien ajustée; une eau très peu turbide forme un floc léger."}
+  ],
+  "examTips": ["Charge superficielle = débit / surface.", "Flocs en surface par temps chaud : boues retenues trop longtemps."],
+  "formulaHint": "Temps de séjour = volume / débit ; charge (m/h) = débit (m³/h) / surface (m²) ; rendement (%) = (entrée - sortie) / entrée x 100"},
+ "Filtration et lavage des filtres": {"title": "Filtration et lavage des filtres", "intro": "La filtration retient les flocs fins et une partie des parasites résistants au chlore. Elle peut être granulaire ou membranaire.",
+  "keyPoints": [
+   {"heading": "Filtration granulaire", "body": "La turbidité de chaque filtre est l'indicateur principal. On remet un filtre en service graduellement et on peut rejeter le premier filtrat. Une perte de charge négative libère de l'air dans le média."},
+   {"heading": "Lavage", "body": "Détassage à l'air, puis rinçage à contre-courant avec de l'eau traitée. On vérifie l'expansion : de l'anthracite dans les goulottes signale un débit trop fort. On lave les filtres à tour de rôle."},
+   {"heading": "Membranes", "body": "L'ultrafiltration retient les particules à la surface de pores très fins. Une hausse de la pression transmembranaire signale un encrassement; le nettoyage acide ou caustique rétablit la perméabilité. Une préfiltration protège les fibres."},
+   {"heading": "Intégrité", "body": "Avec des crédits d'enlèvement, l'intégrité est suivie, par exemple par un essai de maintien de pression : une chute trop rapide signale une brèche."}
+  ],
+  "examTips": ["Colmatage rapide : vérifier d'abord la coagulation et la décantation.", "Cratères dans le média : buselures ou plancher endommagés."],
+  "formulaHint": "Taux (m/h) = débit / surface ; débit (L/s) = taux x surface / 3,6 ; flux (L/h/m²) = m³/h x 1 000 / m² ; PTM = entrée - perméat"},
+ "Systèmes de désinfection": {"title": "Systèmes de désinfection", "intro": "La désinfection complète la filtration. L'opérateur vérifie le CT en conditions défavorables, gère le chlore et les UV, et limite les sous-produits.",
+  "keyPoints": [
+   {"heading": "CT", "body": "Le CT utilise le résiduel à la sortie du réservoir de contact et le temps effectif au débit de pointe. L'eau froide exige un CT plus élevé. Les chicanes réduisent les courts-circuits."},
+   {"heading": "Chlore et pH", "body": "L'acide hypochloreux est la forme la plus efficace; il diminue quand le pH monte. On désinfecte avant la remontée finale du pH et on évite de chlorer une eau brute très colorée."},
+   {"heading": "UV", "body": "Les UV altèrent l'ADN des micro-organismes mais ne laissent pas de résiduel. La transmittance de l'eau et la propreté des gaines de quartz déterminent la dose reçue."},
+   {"heading": "Chlore gazeux et hypochlorite", "body": "Détecteur et ventilation avant d'entrer. Une bonbonne qui givre fournit un débit trop élevé. L'hypochlorite vieilli forme des chlorates (norme 0,8 mg/L)."},
+   {"heading": "Sous-produits", "body": "THM 80 µg/L, acides haloacétiques 60 µg/L, chloramines 3,0 mg/L. Retirer la matière organique avant la chloration est la meilleure stratégie."}
+  ],
+  "examTips": ["CT insuffisant : augmenter le résiduel ou réduire le débit.", "Chloramines = total - libre."],
+  "formulaHint": "CT = C x T ; T effectif = volume x facteur / débit ; dose UV (mJ/cm²) = mW/cm² x s ; masse (kg/j) = dose x m³/j / 1 000"},
+ "Gestion des stocks": {"title": "Gestion des stocks", "intro": "Les stocks doivent suivre les saisons, surtout pour le coagulant, et protéger la qualité des produits entreposés.",
+  "keyPoints": [
+   {"heading": "Prévoir", "body": "Le seuil de commande couvre la consommation pendant le délai de livraison, plus une réserve. On prévoit plus de coagulant pour la crue printanière et on consigne la consommation quotidienne."},
+   {"heading": "Qualité des produits", "body": "On vérifie le certificat d'analyse des livraisons. L'hypochlorite se commande en quantités modérées. Le charbon actif reste au sec et loin des sources d'ignition; un polymère humide est isolé."},
+   {"heading": "Pièces critiques", "body": "Lampes UV, modules de membranes et autres pièces critiques sont gardés en stock pour éviter un long arrêt."}
+  ],
+  "examTips": ["Consommation anormale = dosage à vérifier.", "Concentration différente de la commande = doses faussées."]},
+ "Approvisionnement et pompage de l'eau brute": {"title": "Approvisionnement et pompage de l'eau brute", "intro": "La qualité et la disponibilité de l'eau brute conditionnent toute la filière. L'opérateur protège la prise d'eau et adapte la production aux changements de la source.",
+  "keyPoints": [
+   {"heading": "Prise d'eau", "body": "La grille se bouche de débris, d'algues ou de frasil en hiver. Les moules zébrées colonisent conduites et pompes. Plusieurs niveaux de captage permettent de choisir la meilleure couche d'eau."},
+   {"heading": "Source", "body": "Crue, algues et renversement des lacs changent l'eau brute. Les cyanobactéries peuvent produire des microcystines (norme 1,5 µg/L). Lors d'un déversement en amont, on applique le plan d'urgence."},
+   {"heading": "Pompage", "body": "On surveille le niveau du puits d'aspiration et on garde un débit stable. Une pompe qui vibre et consomme plus sans débit supplémentaire est probablement encrassée."}
+  ],
+  "examTips": ["Eau brute dégradée : réduire le débit donne du temps aux procédés.", "Eau brute - eau traitée = lavages et purges."],
+  "formulaHint": "Volume (m³) = L/s x 86,4 ; vitesse = débit / section ; puissance = Q x H x 9,81 / rendement"},
+ "Pompage de l'eau potable dans le réseau": {"title": "Pompage de l'eau potable dans le réseau", "intro": "Les pompes de distribution aspirent dans le réservoir d'eau traitée et maintiennent la pression du réseau.",
+  "keyPoints": [
+   {"heading": "Réservoir d'eau traitée", "body": "Il fournit le temps de contact et une réserve. Un niveau trop bas réduit le CT disponible."},
+   {"heading": "Commande", "body": "Un variateur accélère les pompes quand la demande fait baisser la pression. On alterne les pompes identiques et on limite le coup de bélier avec des clapets à fermeture contrôlée."},
+   {"heading": "Problèmes", "body": "Une pompe qui démarre sans faire monter la pression : vanne fermée, pompe désamorcée ou rotation inversée."}
+  ],
+  "examTips": ["Débit proportionnel à la vitesse.", "Hauteur = (refoulement - aspiration) / 9,81."],
+  "formulaHint": "Puissance (kW) = Q (m³/s) x H x 9,81 ; temps (h) = volume disponible / demande"},
+ "Systèmes de service": {"title": "Systèmes de service", "intro": "L'alimentation d'urgence, la ventilation, le laboratoire et l'automatisation permettent à la station de fonctionner en toute circonstance.",
+  "keyPoints": [
+   {"heading": "Énergie", "body": "La génératrice alimente en priorité les charges essentielles identifiées, comme la désinfection et les pompes."},
+   {"heading": "Bâtiment", "body": "La salle des réactifs a une ventilation distincte. Le laboratoire est gardé à température stable pour des analyses fiables."},
+   {"heading": "Automatisation", "body": "En cas de perte de communication, on vérifie le poste sur place et on passe en manuel. On sauvegarde les automates, on limite l'accès à distance et on teste les alarmes critiques."}
+  ],
+  "examTips": ["Utilisation de la génératrice (%) = charge / capacité x 100.", "Accès à distance non contrôlé = risque pour l'eau potable."],
+  "formulaHint": "Autonomie (h) = carburant (L) / consommation (L/h)"}
+}
