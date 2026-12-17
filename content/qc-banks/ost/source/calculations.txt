@@ -1,0 +1,47 @@
+@Échantillonnage selon le Règlement|RQEP|Calculs d'échantillonnage
+Un réseau dessert 54 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?|Échantillons par mois = population / 1 000|54000/1000|échantillons par mois|0|8, 540, 27|e
+Un réseau doit prélever 54 échantillons par mois. Combien doivent au minimum provenir des extrémités?|Extrémités = 50 % du nombre mensuel prescrit|54*0.5|échantillons|0|54, 13, 108|e
+Lors d'une reprise, 16 000 personnes sont desservies. À 1 échantillon par 1 000 personnes par jour, combien faut-il d'échantillons sur les deux jours?|Total = population / 1 000 x 2 jours|16000/1000*2|échantillons|0|16, 20, 64|m
+Un réseau dessert 120 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?|Minimum = 100 + (population - 100 000) / 10 000|100+(120000-100000)/10000|échantillons par mois|0|120, 12, 150|h
+Sur 30 jours, un réseau a prélevé 60 échantillons. Combien au plus peuvent contenir des coliformes totaux selon la règle des 90 %?|Positifs permis = nombre prélevé x 0,10|60*0.10|échantillons|0|1, 54, 10|m
+@Contrôle de l'opération de la station|GUIDEOST|Production et réserve
+Une station produit 145 L/s. Quel volume produit-elle par jour?|Volume (m³/j) = débit (L/s) x 86 400 / 1 000|145*86400/1000|m³/j|0|1450, 522, 12528000|e
+La consommation est de 9 800 m³/j et le réservoir d'eau traitée contient 2 450 m³ utiles. Combien d'heures de consommation moyenne le réservoir couvre-t-il sans production?|Autonomie (h) = volume (m³) / consommation (m³/j) x 24|2450/9800*24|h|1|0.3, 4, 96|m
+Une station a produit 3 120 000 m³ dans l'année. Quelle est sa production moyenne par jour?|Production moyenne (m³/j) = volume annuel / 365|3120000/365|m³/j|0|260000, 312, 1140|m
+@Dosage de réactifs chimiques|GUIDEOST|Masse et dose de réactifs
+Une station traite 12 000 m³/j avec une dose d'alun de 28 mg/L. Quelle masse d'alun faut-il par jour?|Masse (kg/j) = dose (mg/L) x débit (m³/j) / 1 000|28*12000/1000|kg/j|0|33600, 3.4, 428|m
+Une station traite 9 500 m³/j avec une dose de polymère de 0,25 mg/L. Quelle masse de polymère faut-il par jour?|Masse (kg/j) = dose (mg/L) x débit (m³/j) / 1 000|0.25*9500/1000|kg/j|2|23.75, 0.24, 38|m
+Une station traite 150 L/s avec une dose de coagulant de 32 mg/L. Quelle masse de coagulant faut-il par jour?|Masse (kg/j) = dose x débit (L/s) x 86 400 / 1 000 000|32*150*86400/1000000|kg/j|0|4800, 41, 4147|h
+On a utilisé 380 kg d'alun pour traiter 14 600 m³. Quelle dose moyenne a été appliquée?|Dose (mg/L) = masse (kg) x 1 000 / volume (m³)|380*1000/14600|mg/L|1|38.4, 2.6, 5548|m
+@Dosage de réactifs chimiques|GUIDEOST|Solutions liquides
+L'alun liquide livré contient 48 % de produit sec en masse et a une densité de 1,33 kg/L. Combien de kg de produit sec contient 1 L?|Produit sec (kg/L) = densité x fraction|1.33*0.48|kg/L|3|2.771, 0.361, 0.48|h
+Il faut 420 kg/j de produit sec d'alun. La solution contient 0,64 kg de produit sec par litre. Quel volume de solution faut-il par jour?|Volume (L/j) = masse requise / concentration (kg/L)|420/0.64|L/j|0|269, 420, 1640|m
+Il faut 656 L/j de solution de coagulant. À quel débit faut-il régler la pompe en mL/min?|Débit (mL/min) = volume (L/j) x 1 000 / 1 440|656*1000/1440|mL/min|0|27, 1440, 9446|m
+Il faut 5,5 kg/j de polymère sec, préparé en solution à 0,25 %. Quel volume de solution faut-il par jour?|Volume (L/j) = masse (kg/j) / (concentration (%) / 100) (1 L = 1 kg)|5.5/(0.25/100)|L/j|0|22, 13750, 1375|h
+@Dosage de réactifs chimiques|GUIDEOST|Étalonnage
+La colonne d'étalonnage d'une pompe de coagulant baisse de 540 mL en 1 minute. Quel est le débit de la pompe en L/h?|Débit (L/h) = volume (mL) / temps (min) x 60 / 1 000|540/1*60/1000|L/h|1|540, 9, 3.2|e
+Une pompe doseuse débite 40 L/h à 100 % de course. Quel débit théorique donne-t-elle à 35 % de course?|Débit = débit à 100 % x course / 100|40*35/100|L/h|0|114, 75, 5|e
+@Dosage de réactifs chimiques|GUIDEOST|Essais de jarres
+Dans un essai de jarres, on ajoute 2,4 mL d'une solution d'alun à 10 g/L dans 1 L d'eau. Quelle dose cela représente-t-il?|Dose (mg/L) = volume (mL) x concentration (g/L) / volume de la jarre (L)|2.4*10/1|mg/L|0|240, 2, 4|m
+L'essai de jarres indique 26 mg/L comme meilleure dose. La station traite 11 000 m³/j. Quelle masse d'alun faut-il par jour?|Masse (kg/j) = dose x débit (m³/j) / 1 000|26*11000/1000|kg/j|0|28600, 2.4, 423|m
+@Dosage de réactifs chimiques|GUIDEOST|Chaux et alcalinité
+Une station traite 8 000 m³/j avec une dose de chaux de 12 mg/L. La chaux contient 90 % de produit actif. Quelle masse de chaux commerciale faut-il?|Masse commerciale = dose x débit / 1 000 / fraction active|12*8000/1000/0.90|kg/j|1|86.4, 96, 10.8|h
+Une station consomme 2,1 t de chaux par mois de 30 jours. Combien de kilogrammes utilise-t-elle par jour en moyenne?|Masse (kg/j) = masse mensuelle (kg) / 30|2100/30|kg/j|0|63000, 7, 21|e
+Un silo de chaux contient 6 800 kg. La station en utilise 85 kg par jour. Combien de jours d'autonomie reste-t-il?|Autonomie (j) = masse (kg) / consommation (kg/j)|6800/85|j|0|578000, 8, 0.01|e
+@Coagulation, floculation et décantation|GUIDEOST|Temps de séjour
+Un floculateur de 360 m³ reçoit 900 m³/h. Quel est son temps de séjour en minutes?|Temps (min) = volume (m³) / débit (m³/h) x 60|360/900*60|min|0|150, 0.4, 2.5|m
+Un décanteur de 1 800 m³ traite 450 m³/h. Quel est son temps de séjour en heures?|Temps (h) = volume (m³) / débit (m³/h)|1800/450|h|1|0.3, 240, 8|e
+Un bassin de floculation de 12 m sur 6 m et 4 m de profondeur traite 0,12 m³/s. Quel est son temps de séjour en minutes?|Temps (min) = longueur x largeur x profondeur / débit (m³/s) / 60|12*6*4/0.12/60|min|0|2400, 4, 480|h
+@Coagulation, floculation et décantation|GUIDEOST|Charge superficielle
+Un décanteur de 20 m sur 10 m traite 500 m³/h. Quelle est sa charge superficielle?|Charge superficielle (m/h) = débit (m³/h) / surface (m²)|500/(20*10)|m/h|1|0.4, 25, 100|m
+Un décanteur circulaire de 18 m de diamètre traite 380 m³/h. Quelle est sa charge superficielle?|Charge (m/h) = débit / (3,1416 x rayon²)|380/(3.1416*9*9)|m/h|2|0.37, 6.72, 21.1|h
+Un décanteur de 160 m² doit fonctionner à 2,5 m/h au maximum. Quel débit maximal peut-il traiter?|Débit (m³/h) = charge x surface|2.5*160|m³/h|0|64, 160, 1600|m
+@Coagulation, floculation et décantation|GUIDEOST|Rendement d'enlèvement
+La turbidité de l'eau brute est de 24 UTN et celle de l'eau décantée de 1,8 UTN. Quel est le rendement d'enlèvement?|Rendement (%) = (entrée - sortie) / entrée x 100|(24-1.8)/24*100|%|1|7.5, 22.2, 9.25|m
+La couleur de l'eau brute est de 45 UCV et celle de l'eau décantée de 9 UCV. Quel pourcentage de la couleur a été retiré?|Rendement (%) = (entrée - sortie) / entrée x 100|(45-9)/45*100|%|0|20, 36, 500|e
+@Coagulation, floculation et décantation|GUIDEOST|Boues
+Un décanteur est purgé 6 fois par jour pendant 4 minutes à 12 L/s. Quel volume de boues est purgé par jour?|Volume (m³/j) = purges x durée (s) x débit (L/s) / 1 000|6*4*60*12/1000|m³/j|1|288, 0.3, 4.8|m
+Une boue purgée contient 1,5 % de solides. Quelle masse de solides contient 18 m³ de cette boue (1 m³ = 1 000 kg)?|Solides (kg) = volume (m³) x 1 000 x fraction de solides|18*1000*0.015|kg|0|1200, 27000, 18|h
+Une station traite 10 000 m³/j. L'eau brute contient 15 mg/L de solides en suspension retirés à 90 %. Quelle masse de solides est retirée par jour?|Masse (kg/j) = débit x concentration x rendement / 1 000|10000*15*0.90/1000|kg/j|0|150, 15, 1667|h
+@Coagulation, floculation et décantation|GUIDEOST|Microsable
+Un décanteur à floc lesté perd 2,5 g de microsable par mètre cube traité. La station traite 14 000 m³/j. Quelle masse de microsable faut-il ajouter par jour?|Masse (kg/j) = perte (g/m³) x débit (m³/j) / 1 000|2.5*14000/1000|kg/j|0|5600, 350, 3|m
