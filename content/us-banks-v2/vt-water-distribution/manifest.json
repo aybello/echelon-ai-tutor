@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "vt-water-distribution",
+  "state": "VT",
+  "stream": "water-distribution",
+  "label": "Vermont Water Distribution Operator (Class D)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Vermont Distribution Class D certification, organized by the Vermont framework plus general distribution practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "735928c1628f18cca23177e0380a4b7c5b56e1f836a24dbe24b3df879387c2f7",
+  "modules": {
+    "Vermont operator certification rules": 8,
+    "Distribution system components and storage": 66,
+    "Valves and hydrants": 51,
+    "Main installation, repair and disinfection": 69,
+    "Pumping, pressure and hydraulics": 65,
+    "Cross-connection control": 33,
+    "Water quality in the distribution system": 50,
+    "Meters and services": 51,
+    "Monitoring and regulations": 37,
+    "Safety": 39,
+    "Distribution operations": 31
+  },
+  "difficulty": {
+    "easy": 164,
+    "medium": 264,
+    "hard": 72
+  },
+  "topics": {
+    "Vermont certification framework": 8,
+    "Distribution system components and storage": 41,
+    "Valves and hydrants": 34,
+    "Main installation, repair and disinfection": 40,
+    "Pumping, pressure and hydraulics": 33,
+    "Cross-connection control": 30,
+    "Water quality in the distribution system": 35,
+    "Meters and services": 30,
+    "Monitoring and regulations": 33,
+    "Safety": 35,
+    "Additional distribution topics": 9,
+    "Distribution operations": 22,
+    "Storage calculations": 25,
+    "Hydrant and valve calculations": 17,
+    "Main disinfection and pipe calculations": 29,
+    "Pumping and pressure calculations": 32,
+    "Cross-connection calculations": 3,
+    "Water quality calculations": 15,
+    "Meter and service calculations": 21,
+    "Monitoring calculations": 4,
+    "Safety calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.31142857142857144,
+      "shortestRate": 0.1457142857142857,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

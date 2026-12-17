@@ -1,0 +1,26 @@
+{
+  "id": "ia-wastewater-treatment",
+  "bankKey": "ia-wastewater-treatment",
+  "itemPrefix": "IA-WASTEWATER-TREATMENT",
+  "version": "2026-12-17-v2",
+  "state": "IA",
+  "stream": "wastewater-treatment",
+  "label": "Iowa Wastewater Treatment Operator (Grades I-IV)",
+  "purpose": "Practice questions for Iowa wastewater treatment operator certification (Grades I to IV, with Chapter 81 lagoon and onsite grades), organized by Iowa Chapter 81 plus general wastewater practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Iowa wastewater treatment and lagoon operators certified by Iowa DNR. Iowa links WPI and ABC study material but no official source confirms which standardized exam class matches each Iowa grade, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by Iowa DNR.",
+  "reviewIntro": "500 original practice questions (350 conceptual, 150 calculations) for Iowa wastewater treatment and lagoon operators, in US customary units. Iowa rule items use only statements from official Iowa DNR pages and IAC Chapter 81 recorded in the repo research (retrieved 2026-10-04). Operations items come from general wastewater treatment practice and the federal Clean Water Act. A local content package, not a production import.",
+  "sources": {
+    "IA81": [
+      "Iowa DNR operator certification pages and Iowa Administrative Code 567 Chapter 81, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.iowadnr.gov/environmental-protection/water-quality/certification-licensing-programs/drinking-water-wastewater-operator-certification"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "blueprintBasis": "Iowa certification framework (Iowa DNR pages, IAC 567 Chapter 81) + general wastewater treatment practice and the federal Clean Water Act; no published per-topic weights."
+}

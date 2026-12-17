@@ -1,0 +1,26 @@
+{
+  "id": "mo-water-treatment",
+  "bankKey": "mo-water-treatment",
+  "itemPrefix": "MO-WATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "MO",
+  "stream": "water-treatment",
+  "label": "Missouri Water Treatment Operator (Drinking Water D-A)",
+  "purpose": "Practice questions for Missouri drinking water treatment certification (Drinking Water D to A), organized by the MoDNR framework plus general water treatment practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Missouri drinking water treatment operators. MoDNR has announced WPI standardized exams from January 1, 2027, with Drinking Water D mapped to WPI Water Treatment Class I. Until then the current Missouri exam applies, so this bank is independent practice, not a matched exam course. Not affiliated with or endorsed by MoDNR.",
+  "reviewIntro": "250 original practice questions (192 conceptual, 58 calculations) for Missouri drinking water treatment operators, in US customary units. Missouri rule items use only statements from official MoDNR pages recorded in the repo research (retrieved 2026-10-04). Operations items come from general drinking water treatment practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "MODNR": [
+      "MoDNR Operator Certification Unit pages, exam descriptions and January 2027 crosswalk, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 58,
+  "blueprintBasis": "Missouri certification framework (MoDNR pages) + general drinking water treatment practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

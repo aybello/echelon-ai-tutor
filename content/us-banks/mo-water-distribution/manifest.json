@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "mo-water-distribution",
+  "state": "MO",
+  "stream": "water-distribution",
+  "label": "Missouri Water Distribution Operator (Distribution System 1-3)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Missouri distribution certification (Distribution System 1 to 3), organized by the MoDNR framework plus general distribution practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 60,
+  "sha256": "6aa451ccff12d4a58288b38a2e1863f926a343d269883fd06a3f9c8f63fc6911",
+  "modules": {
+    "Missouri operator certification rules": 9,
+    "Distribution system components and storage": 29,
+    "Valves and hydrants": 25,
+    "Main installation, repair and disinfection": 30,
+    "Pumping, pressure and hydraulics": 29,
+    "Cross-connection control": 19,
+    "Water quality in the distribution system": 29,
+    "Meters and services": 21,
+    "Monitoring and regulations": 23,
+    "Safety": 26,
+    "Distribution operations": 10
+  },
+  "difficulty": {
+    "easy": 63,
+    "medium": 132,
+    "hard": 55
+  },
+  "topics": {
+    "Missouri certification framework": 9,
+    "Distribution system components and storage": 22,
+    "Valves and hydrants": 17,
+    "Main installation, repair and disinfection": 21,
+    "Pumping, pressure and hydraulics": 18,
+    "Cross-connection control": 16,
+    "Water quality in the distribution system": 22,
+    "Meters and services": 14,
+    "Monitoring and regulations": 19,
+    "Safety": 22,
+    "Additional distribution topics": 10,
+    "Storage calculations": 7,
+    "Hydrant and valve calculations": 8,
+    "Main disinfection and pipe calculations": 9,
+    "Pumping and pressure calculations": 11,
+    "Cross-connection calculations": 3,
+    "Water quality calculations": 7,
+    "Meter and service calculations": 7,
+    "Monitoring calculations": 4,
+    "Safety calculations": 4
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 60,
+    "answerPositions": [
+      63,
+      62,
+      63,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 190,
+      "longestRate": 0.3263157894736842,
+      "shortestRate": 0.02631578947368421,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

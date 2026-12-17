@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ia-water-treatment",
+  "state": "IA",
+  "stream": "water-treatment",
+  "label": "Iowa Water Treatment Operator (Grades I-IV)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Iowa water treatment operator certification (Grades I to IV), organized by Iowa Chapter 81 plus general water treatment practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 58,
+  "sha256": "32e1282836a5f138c98e8fbd980ebe2177ad4a91f5ff5793fce73cd71c65d91d",
+  "modules": {
+    "Iowa operator certification rules": 12,
+    "Source water and water quality": 21,
+    "Coagulation, flocculation and sedimentation": 25,
+    "Filtration": 25,
+    "Disinfection and CT": 34,
+    "Corrosion control, iron, manganese and softening": 20,
+    "Pumping and hydraulics": 25,
+    "Chemical feed and process control": 23,
+    "Monitoring, regulations and reporting": 22,
+    "Laboratory": 17,
+    "Safety": 17,
+    "Treatment plant operations": 9
+  },
+  "difficulty": {
+    "easy": 55,
+    "medium": 130,
+    "hard": 65
+  },
+  "topics": {
+    "Iowa certification framework": 12,
+    "Source water and water quality": 17,
+    "Coagulation, flocculation and sedimentation": 17,
+    "Filtration": 18,
+    "Disinfection and CT": 23,
+    "Corrosion control, iron, manganese and softening": 16,
+    "Pumping and hydraulics": 16,
+    "Chemical feed and process control": 14,
+    "Monitoring, regulations and reporting": 20,
+    "Laboratory": 15,
+    "Safety": 15,
+    "Additional operations topics": 9,
+    "Source water calculations": 4,
+    "Coagulation and sedimentation calculations": 8,
+    "Filtration calculations": 7,
+    "Disinfection calculations": 11,
+    "Corrosion and softening calculations": 4,
+    "Pumping and hydraulics calculations": 9,
+    "Chemical feed calculations": 9,
+    "Monitoring calculations": 2,
+    "Laboratory calculations": 2,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 58,
+    "answerPositions": [
+      63,
+      63,
+      62,
+      62
+    ],
+    "answerCues": {
+      "conceptualCount": 192,
+      "longestRate": 0.22916666666666666,
+      "shortestRate": 0.08333333333333333,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

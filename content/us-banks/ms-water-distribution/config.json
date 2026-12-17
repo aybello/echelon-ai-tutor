@@ -1,0 +1,26 @@
+{
+  "id": "ms-water-distribution",
+  "bankKey": "ms-water-distribution",
+  "itemPrefix": "MS-WATER-DISTRIBUTION",
+  "version": "2026-12-17-v1",
+  "state": "MS",
+  "stream": "water-distribution",
+  "label": "Mississippi Water Distribution Operator (Class E)",
+  "purpose": "Practice questions for Mississippi Class E (distribution-only and purchased-water) operator certification, organized by the Mississippi certification framework plus general distribution practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Mississippi Class E operators. The MSDH Bureau of Public Water Supply prepares its own written exams and no WPI class equivalence is published, so this bank is independent practice, not a copy of the state exam. Not affiliated with or endorsed by MSDH.",
+  "reviewIntro": "250 original practice questions (190 conceptual, 60 calculations) for Mississippi distribution-only operators, in US customary units. Mississippi rule items use only statements from official MSDH pages and rules recorded in the repo research (retrieved 2026-10-04). Operations items come from general distribution system practice and the federal Safe Drinking Water Act. A local content package, not a production import.",
+  "sources": {
+    "MSDH": [
+      "MSDH Bureau of Public Water Supply operator certification pages and rules, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://msdh.ms.gov/msdhsite/index.cfm/30,23247,76,138,html"
+    ],
+    "EPASDWA": [
+      "US EPA Safe Drinking Water Act, 40 CFR Part 141; general drinking water concepts",
+      "https://www.epa.gov/sdwa"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 60,
+  "blueprintBasis": "Mississippi certification framework (MSDH pages and rules) + general distribution system practice and the federal Safe Drinking Water Act; no published per-topic weights."
+}

@@ -1,0 +1,168 @@
+# Iowa Wastewater Treatment Operator (Grades I-IV, IL and W). Calculations; the builder recomputes each answer from its expression.
+@Wastewater characteristics|EPACWA|Loading calculations
+A plant receives 2.8 MGD with an influent BOD of 210 mg/L. What is the BOD load?|lb/day = MGD x mg/L x 8.34|2.8*210*8.34|lb/day|0|490,9808,2452|m
+A plant receives 1.6 MGD with influent TSS of 240 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|1.6*240*8.34|lb/day|0|6405,1601,4003|m
+Influent BOD is 220 mg/L and effluent BOD is 12 mg/L. What is the percent removal?|Percent = (in - out) / in x 100|(220-12)/220*100|%|1|945.5,9.5,189.1|m
+Influent TSS is 260 mg/L and effluent TSS is 18 mg/L. What is the percent removal?|Percent = (in - out) / in x 100|(260-18)/260*100|%|1|9.3,186.2,46.5|m
+A town of 9,500 people produces 0.17 lb BOD per person per day. What is the BOD load?|Load = people x lb per person|9500*0.17|lb/day|0|3230,808,2019|e
+A town's wastewater flow is 1.14 MGD for 9,500 people. What is the flow per person?|gpcd = gallons per day / people|1140000/9500|gpcd|0|1200,12,240|m
+A flow of 950 gpm equals how many MGD?|MGD = gpm x 1,440 / 1,000,000|950*1440/1000000|MGD|3|0.137,2.736,0.684|m
+A BOD bottle starts at 8.4 mg/L DO and ends at 3.9 mg/L after 5 days. The sample was 6 mL in a 300 mL bottle. What is the BOD?|BOD = (initial - final) x 300 / sample mL|(8.4-3.9)*300/6|mg/L|0|450,112,281|m
+A TSS filter weighs 1.5320 g before and 1.5458 g after filtering 100 mL. What is the TSS in mg/L?|TSS = (after - before) x 1,000,000 / mL|(1.5458-1.5320)*1000000/100|mg/L|0|1380,14,276|m
+@Preliminary and primary treatment|EPACWA|Primary treatment calculations
+A primary clarifier is 70 ft in diameter. What is its surface area?|Area = 0.785 x D x D|0.785*70*70|sq ft|0|7693,1923,4808|e
+A primary clarifier with 3,850 sq ft receives 2.9 MGD. What is the surface overflow rate?|gpd/sq ft = gallons per day / area|2900000/3850|gpd/sq ft|0|7532,75,1506|m
+A clarifier holds 230,000 gallons and the flow is 2.3 MGD. What is the detention time?|Hours = volume / flow per day x 24|230000/2300000*24|hr|1|0.2,4.8,1.2|m
+A circular clarifier is 60 ft in diameter. What is the weir length around its edge?|Weir length = 3.1416 x D|3.1416*60|ft|0|377,94,236|e
+A clarifier with 188 ft of weir receives 2.0 MGD. What is the weir overflow rate?|gpd/ft = gallons per day / weir length|2000000/188|gpd/ft|0|106383,1064,21277|e
+A grit channel is 3 ft wide with 1.5 ft of water and carries 4.5 cfs. What is the velocity?|Velocity = cfs / (width x depth)|4.5/(3*1.5)|ft/s|2|0.10,2.00,0.50|e
+Primary sludge at 4.5% solids is pumped at 9,000 gal/day. How many pounds of dry solids is that?|lb = gallons x 8.34 x percent / 100|9000*8.34*4.5/100|lb/day|0|6755,1689,4222|m
+Primary influent BOD is 200 mg/L and primary effluent BOD is 135 mg/L. What is the percent removal?|Percent = (in - out) / in x 100|(200-135)/200*100|%|1|325.0,3.2,65.0|m
+A plant collects 3.2 cubic feet of grit per MG and treats 2.5 MGD. How much grit is collected daily?|cu ft/day = rate x MGD|3.2*2.5|cu ft/day|1|0.8,16.0,4.0|e
+@Activated sludge and secondary treatment|EPACWA|Activated sludge calculations
+An aeration basin holds 0.75 MG with MLSS of 2,800 mg/L. How many pounds of solids are under aeration?|lb = MG x mg/L x 8.34|0.75*2800*8.34|lb|0|175140,1751,35028|m
+A settleometer shows 280 mL settled in 30 minutes. MLSS is 2,600 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|280*1000/2600|mL/g|0|11,215,54|h
+The BOD load to aeration is 3,900 lb/day and MLVSS under aeration is 14,000 lb. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|3900/14000|lb/lb/day|2|0.56,0.14,0.35|h
+Solids under aeration are 17,500 lb. Wasting is 1,300 lb/day and effluent loss is 120 lb/day. What is the MCRT?|MCRT = solids in system / solids leaving per day|17500/(1300+120)|days|1|123.2,1.2,24.6|h
+An aeration basin holds 0.9 MG and the flow is 2.7 MGD. What is the hydraulic detention time?|Hours = MG / MGD x 24|0.9/2.7*24|hr|1|0.8,16.0,4.0|e
+The RAS flow is 1.4 MGD and the influent flow is 3.5 MGD. What is the RAS ratio as a percent?|Percent = RAS / influent x 100|1.4/3.5*100|%|0|80,20,50|e
+Waste activated sludge is 7,800 mg/L. How many pounds of solids are in 25,000 gal/day of WAS?|lb/day = MG x mg/L x 8.34|0.025*7800*8.34|lb/day|0|16263,163,3253|m
+A plant must waste 1,500 lb/day of solids. WAS concentration is 8,200 mg/L. How many gallons per day must be wasted?|gal/day = lb / (mg/L x 8.34) x 1,000,000|1500/(8200*8.34)*1000000|gal/day|0|2193,43867,10967|m
+An aeration basin is 120 ft long, 40 ft wide and 15 ft deep. What is the volume in MG?|MG = L x W x D x 7.48 / 1,000,000|120*40*15*7.48/1000000|MG|3|1.077,0.269,0.673|m
+Ammonia nitrogen falls by 22 mg/L during nitrification. At 7.14 mg/L alkalinity per mg/L, how much alkalinity is used?|Alkalinity = ammonia removed x 7.14|22*7.14|mg/L|0|1571,16,314|e
+A trickling filter is 80 ft in diameter and receives 1.3 MGD. What is the hydraulic loading?|gpd/sq ft = gallons per day / (0.785 x D x D)|1300000/(0.785*80*80)|gpd/sq ft|1|25.9,517.5,129.4|m
+A trickling filter of 50,000 cubic feet receives 720 lb/day BOD. What is the organic loading per 1,000 cubic feet?|lb/1,000 cu ft/day = lb / (volume / 1,000)|720/(50000/1000)|lb/1000 cu ft/day|1|28.8,7.2,18.0|m
+@Lagoons and ponds|EPACWA|Lagoon calculations
+A lagoon is 600 ft by 400 ft. How many acres is it? (43,560 sq ft per acre)|Acres = area / 43,560|600*400/43560|acres|2|0.55,11.02,2.75|m
+A 5.5-acre lagoon receives 170 lb/day BOD. What is the organic loading?|lb/acre/day = lb / acres|170/5.5|lb/acre/day|1|61.8,15.5,38.6|e
+A lagoon holds 28 MG and receives 0.35 MGD. What is the detention time?|Days = volume / flow|28/0.35|days|0|800,8,160|e
+A lagoon of 7 acres loses 0.25 inches of depth to evaporation in a day. How many gallons is that? (27,154 gal per acre-inch)|Gallons = acres x inches x 27,154|7*0.25*27154|gal|0|4752,95039,23760|m
+@Disinfection|EPACWA|Disinfection calculations
+A plant treats 2.2 MGD with a chlorine dose of 6.5 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|2.2*6.5*8.34|lb/day|0|1193,12,239|m
+The chlorine dose is 8.0 mg/L and the residual is 1.2 mg/L. What is the chlorine demand?|Demand = dose - residual|8.0-1.2|mg/L|1|0.7,13.6,3.4|e
+A contact chamber holds 30,000 gallons and the peak flow is 1,500 gpm. What is the contact time?|Minutes = gallons / gpm|30000/1500|min|0|40,10,25|e
+A plant needs 120 lb/day of chlorine supplied as 12.5% hypochlorite. How many pounds of solution are needed?|lb solution = lb chlorine / 0.125|120/0.125|lb/day|0|9600,96,1920|e
+Effluent residual is 0.9 mg/L at 2.0 MGD. Sulfur dioxide is fed at 1.0 lb per lb of chlorine. How many pounds per day of SO2 are needed?|lb = MGD x mg/L x 8.34 x 1.0|2.0*0.9*8.34*1.0|lb/day|1|1.5,30.0,7.5|m
+@Solids handling and digestion|EPACWA|Solids calculations
+A digester receives 6,500 gal/day of sludge at 5% solids. How many pounds of dry solids is that?|lb = gallons x 8.34 x percent / 100|6500*8.34*5/100|lb/day|0|27105,271,5421|m
+Sludge is 72% volatile solids before digestion and 50% after. What is the volatile solids reduction? (Van Kleeck)|Reduction = (in - out) / (in - in x out) x 100|(0.72-0.50)/(0.72-0.72*0.50)*100|%|1|6.1,122.2,30.6|h
+A digester holds 0.45 MG and receives 15,000 gal/day of sludge. What is the detention time?|Days = volume / daily feed|450000/15000|days|0|60,15,38|m
+Volatile acids are 180 mg/L and alkalinity is 2,400 mg/L. What is the VA/alkalinity ratio?|Ratio = VA / alkalinity|180/2400|ratio|3|0.750,0.007,0.150|e
+A belt press receives 4,200 lb/day of dry solids. Polymer is fed at 12 lb per dry ton. How many pounds of polymer per day?|Polymer = dry tons x lb per ton|4200/2000*12|lb/day|1|2.5,50.4,12.6|m
+Dewatered cake is 22% solids and weighs 18,000 lb. How many pounds of dry solids does it contain?|Dry solids = wet weight x percent / 100|18000*22/100|lb|0|7920,1980,4950|m
+Sludge is thickened from 1.0% to 4.0% solids. By what factor does its volume shrink?|Factor = final percent / starting percent|4.0/1.0|times|0|40,8,2|e
+A digester produces 22,500 cubic feet of gas per day from 1,500 lb of volatile solids destroyed. What is the gas yield?|cu ft per lb = gas / lb destroyed|22500/1500|cu ft/lb|0|30,7.5,1.5|h
+@Pumps, equipment and maintenance|EPACWA|Pump calculations
+A lift station wet well is 10 ft by 8 ft. The level rises 2 ft in 4 minutes with the pumps off. What is the inflow?|gpm = L x W x rise x 7.48 / minutes|10*8*2*7.48/4|gpm|0|2992,30,598|m
+A pump delivers 700 gpm against 60 ft of head. What is the water horsepower?|Water hp = gpm x head / 3,960|700*60/3960|hp|1|1.1,21.2,5.3|e
+A pump requires 10.6 water hp and is 70% efficient. What is the brake horsepower?|Brake hp = water hp / efficiency|10.6/0.70|hp|1|30.3,7.6,18.9|e
+A 25 hp motor runs 16 hours a day at $0.12 per kWh. What is the daily cost? (1 hp = 0.746 kW)|Cost = hp x 0.746 x hours x rate|25*0.746*16*0.12|$|2|358.08,3.58,71.62|m
+A gauge on a force main reads 26 psi. How many feet of head is that?|Feet = psi x 2.31|26*2.31|ft|1|6.0,120.1,30.0|e
+@Laboratory and process control|EPACWA|Laboratory calculations
+A total solids dish weighs 42.320 g empty, 92.320 g with wet sludge and 44.570 g dried. What is the percent total solids?|Percent = (dry - dish) / (wet - dish) x 100|(44.570-42.320)/(92.320-42.320)*100|%|1|45.0,0.5,9.0|m
+A dried sludge residue of 2.250 g leaves 0.720 g after ignition at 550 C. What is the percent volatile solids?|Percent = (dry - ash) / dry x 100|(2.250-0.720)/2.250*100|%|1|6.8,136.0,34.0|h
+A composite sampler takes 120 mL per 0.1 MG of flow. The daily flow is 2.4 MGD. How many mL are collected?|mL = (flow / 0.1) x 120|2.4/0.1*120|mL|0|5760,1440,3600|e
+A sample bottle shows 4.8 mg/L DO depletion with 10 mL of sample in a 300 mL bottle. The seed correction is 0.3 mg/L. What is the BOD?|BOD = (depletion - seed correction) x 300 / mL|(4.8-0.3)*300/10|mg/L|0|1350,14,270|h
+@Permits, regulations and reporting|EPACWA|Permit calculations
+Weekly effluent BOD results are 14, 18, 22 and 16 mg/L. What is the monthly average?|Average = sum / number|(14+18+22+16)/4|mg/L|1|35.0,8.8,21.9|m
+The effluent BOD limit is 30 mg/L and the flow is 1.8 MGD. What is the maximum allowed BOD load?|lb/day = MGD x mg/L x 8.34|1.8*30*8.34|lb/day|0|4504,45,901|e
+Effluent E. coli results are 40, 160 and 90 per 100 mL. What is the geometric mean? (cube root of 576,000 is about 83.2)|Geometric mean = cube root of the product|83.2|per 100 mL|1|8.3,166.4,41.6|h
+@Safety|EPACWA|Safety calculations
+A confined space meter reads 18.8% oxygen. How far below the 19.5% minimum is it?|Difference = 19.5 - reading|19.5-18.8|%|1|7.0,0.1,1.4|e
+A manhole is 14 ft deep and the retrieval line needs 5 extra feet. How long must the line be at minimum?|Length = depth + extra|14+5|ft|0|2,38,10|e
+@Wastewater characteristics|EPACWA|Loading calculations
+Influent BOD is 300 mg/L and effluent BOD is 13 mg/L. What is the percent removal?|% = (in - out) / in x 100|(300-13)/300*100|%|1|86.1,91.7,4.3|m
+A plant receives 6.4 MGD with influent TSS of 215 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|6.4*215*8.34|lb/day|0|22952,5738,14345|m
+A plant receives 7.1 MGD with influent TSS of 190 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|7.1*190*8.34|lb/day|0|112507,1125,22501|m
+Influent BOD is 305 mg/L and effluent BOD is 9 mg/L. What is the percent removal?|% = (in - out) / in x 100|(305-9)/305*100|%|1|87.3,93.0,3.0|m
+Influent BOD is 155 mg/L and effluent BOD is 20 mg/L. What is the percent removal?|% = (in - out) / in x 100|(155-20)/155*100|%|1|78.4,83.1,12.9|m
+Influent BOD is 255 mg/L and effluent BOD is 15 mg/L. What is the percent removal?|% = (in - out) / in x 100|(255-15)/255*100|%|1|84.7,90.1,5.9|m
+A plant receives 7.5 MGD with influent TSS of 310 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|7.5*310*8.34|lb/day|0|1939,38781,9695|m
+A plant receives 2.6 MGD with influent TSS of 245 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|2.6*245*8.34|lb/day|0|10625,2656,6641|m
+A plant receives 1.5 MGD with influent TSS of 280 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|1.5*280*8.34|lb/day|0|35028,350,7006|m
+Influent BOD is 230 mg/L and effluent BOD is 6 mg/L. What is the percent removal?|% = (in - out) / in x 100|(230-6)/230*100|%|1|87.7,93.4,2.6|m
+Influent BOD is 220 mg/L and effluent BOD is 20 mg/L. What is the percent removal?|% = (in - out) / in x 100|(220-20)/220*100|%|1|81.8,86.9,9.1|m
+A plant receives 3.9 MGD with influent TSS of 280 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|3.9*280*8.34|lb/day|0|91073,911,18215|m
+A plant receives 1.8 MGD with influent TSS of 155 mg/L. What is the TSS load?|lb/day = MGD x mg/L x 8.34|1.8*155*8.34|lb/day|0|233,4654,1163|m
+Influent BOD is 305 mg/L and effluent BOD is 15 mg/L. What is the percent removal?|% = (in - out) / in x 100|(305-15)/305*100|%|1|85.6,91.1,4.9|m
+Influent BOD is 260 mg/L and effluent BOD is 15 mg/L. What is the percent removal?|% = (in - out) / in x 100|(260-15)/260*100|%|1|84.8,90.2,5.8|m
+@Preliminary and primary treatment|EPACWA|Primary treatment calculations
+A clarifier has 310 ft of weir and receives 5 MGD. What is the weir overflow rate?|WOR = gpd / weir length|5.0*1000000/310|gpd/ft|0|32258,8065,20161|m
+A circular primary clarifier is 85 ft in diameter and receives 4.75 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|4.75*1000000/(0.785*85*85)|gpd/sq ft|0|8375,84,1675|m
+A circular primary clarifier is 105 ft in diameter and receives 9.75 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|9.75*1000000/(0.785*105*105)|gpd/sq ft|0|113,2253,563|m
+A clarifier has 170 ft of weir and receives 5 MGD. What is the weir overflow rate?|WOR = gpd / weir length|5.0*1000000/170|gpd/ft|0|58824,14706,36765|m
+A clarifier has 260 ft of weir and receives 2.25 MGD. What is the weir overflow rate?|WOR = gpd / weir length|2.25*1000000/260|gpd/ft|0|86538,865,17308|m
+A clarifier has 300 ft of weir and receives 1.5 MGD. What is the weir overflow rate?|WOR = gpd / weir length|1.5*1000000/300|gpd/ft|0|500,10000,2500|m
+A clarifier has 300 ft of weir and receives 3.5 MGD. What is the weir overflow rate?|WOR = gpd / weir length|3.5*1000000/300|gpd/ft|0|23333,5833,14583|m
+A circular primary clarifier is 105 ft in diameter and receives 9.5 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|9.5*1000000/(0.785*105*105)|gpd/sq ft|0|10977,110,2195|m
+A clarifier has 360 ft of weir and receives 3.5 MGD. What is the weir overflow rate?|WOR = gpd / weir length|3.5*1000000/360|gpd/ft|0|972,19444,4861|m
+A circular primary clarifier is 60 ft in diameter and receives 2.75 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|2.75*1000000/(0.785*60*60)|gpd/sq ft|0|1946,487,1216|m
+A circular primary clarifier is 100 ft in diameter and receives 8.5 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|8.5*1000000/(0.785*100*100)|gpd/sq ft|0|10828,108,2166|m
+A clarifier has 360 ft of weir and receives 3.25 MGD. What is the weir overflow rate?|WOR = gpd / weir length|3.25*1000000/360|gpd/ft|0|903,18056,4514|m
+A circular primary clarifier is 60 ft in diameter and receives 3.25 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|3.25*1000000/(0.785*60*60)|gpd/sq ft|0|2300,575,1438|m
+A circular primary clarifier is 60 ft in diameter and receives 3.5 MGD. What is the surface overflow rate?|SOR = gpd / (0.785 x D x D)|3.5*1000000/(0.785*60*60)|gpd/sq ft|0|12385,124,2477|m
+@Activated sludge and secondary treatment|EPACWA|Activated sludge calculations
+BOD to aeration is 800 lb/day and the basin holds 6,500 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|800/6500|ratio|2|0.25,0.06,0.15|h
+BOD to aeration is 4,950 lb/day and the basin holds 27,500 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|4950/27500|ratio|2|1.80,0.02,0.36|h
+A 30-minute settleometer shows 280 mL/L of settled sludge and MLSS is 2,650 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|280*1000/2650|mL/g|0|11,211,53|h
+A system holds 10,500 lb of solids and wastes 1,750 lb/day, with 120 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|10500/(1750+120)|days|1|11.2,2.8,7.0|h
+BOD to aeration is 10,550 lb/day and the basin holds 24,000 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|10550/24000|ratio|2|4.40,0.04,0.88|h
+An aeration basin holds 0.85 MG with MLSS of 3,150 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|0.85*3150*8.34|lb|0|2233,44661,11165|m
+A system holds 40,000 lb of solids and wastes 1,350 lb/day, with 90 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|40000/(1350+90)|days|1|55.6,13.9,34.7|h
+An aeration basin holds 0.5 MG with MLSS of 3,700 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|0.5*3700*8.34|lb|0|154290,1543,30858|m
+A 30-minute settleometer shows 600 mL/L of settled sludge and MLSS is 3,350 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|600*1000/3350|mL/g|0|18,358,90|h
+BOD to aeration is 5,050 lb/day and the basin holds 28,000 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|5050/28000|ratio|2|0.36,0.09,0.23|h
+BOD to aeration is 4,150 lb/day and the basin holds 9,000 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|4150/9000|ratio|2|4.61,0.05,0.92|h
+A system holds 11,500 lb of solids and wastes 1,350 lb/day, with 260 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|11500/(1350+260)|days|1|0.7,14.3,3.6|h
+A 30-minute settleometer shows 380 mL/L of settled sludge and MLSS is 3,850 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|380*1000/3850|mL/g|0|197,49,123|h
+An aeration basin holds 0.75 MG with MLSS of 2,600 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|0.75*2600*8.34|lb|0|162630,1626,32526|m
+An aeration basin holds 1.65 MG with MLSS of 2,550 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|1.65*2550*8.34|lb|0|3509,70181,17545|m
+A 30-minute settleometer shows 400 mL/L of settled sludge and MLSS is 3,500 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|400*1000/3500|mL/g|0|229,57,143|h
+A system holds 29,500 lb of solids and wastes 2,350 lb/day, with 220 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|29500/(2350+220)|days|1|114.8,1.1,23.0|h
+BOD to aeration is 3,800 lb/day and the basin holds 13,500 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|3800/13500|ratio|2|0.03,0.56,0.14|h
+An aeration basin holds 1.85 MG with MLSS of 3,450 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|1.85*3450*8.34|lb|0|106460,26615,66538|m
+A 30-minute settleometer shows 470 mL/L of settled sludge and MLSS is 3,450 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|470*1000/3450|mL/g|0|1362,14,272|h
+A system holds 14,500 lb of solids and wastes 2,100 lb/day, with 250 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|14500/(2100+250)|days|1|0.6,12.3,3.1|h
+BOD to aeration is 2,000 lb/day and the basin holds 11,000 lb of MLVSS. What is the F/M ratio?|F/M = BOD lb/day / MLVSS lb|2000/11000|ratio|2|0.36,0.09,0.23|h
+A system holds 18,500 lb of solids and wastes 2,500 lb/day, with 270 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|18500/(2500+270)|days|1|66.8,0.7,13.4|h
+An aeration basin holds 0.85 MG with MLSS of 1,850 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|0.85*1850*8.34|lb|0|1311,26229,6557|m
+An aeration basin holds 1.4 MG with MLSS of 3,800 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|1.4*3800*8.34|lb|0|88738,22184,55461|m
+A 30-minute settleometer shows 230 mL/L of settled sludge and MLSS is 3,550 mg/L. What is the SVI?|SVI = settled mL/L x 1,000 / MLSS|230*1000/3550|mL/g|0|648,6,130|h
+A system holds 15,000 lb of solids and wastes 1,350 lb/day, with 270 lb/day lost in the effluent. What is the MCRT in days?|MCRT = solids in system / (wasted + effluent solids)|15000/(1350+270)|days|1|0.9,18.5,4.6|h
+An aeration basin holds 0.4 MG with MLSS of 3,550 mg/L. How many pounds of MLSS are under aeration?|lb = MG x mg/L x 8.34|0.4*3550*8.34|lb|0|23686,5921,14804|m
+@Disinfection|EPACWA|Disinfection calculations
+Effluent flow is 1.4 MGD and the chlorine dose is 10 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|1.4*10.0*8.34|lb/day|1|11.7,233.5,58.4|m
+Effluent flow is 0.5 MGD and the chlorine dose is 2.5 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|0.5*2.5*8.34|lb/day|1|20.9,5.2,13.0|m
+Effluent flow is 3.7 MGD and the chlorine dose is 7.5 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|3.7*7.5*8.34|lb/day|1|2314.3,23.1,462.9|m
+Effluent flow is 3.9 MGD and the chlorine dose is 3 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|3.9*3.0*8.34|lb/day|1|9.8,195.2,48.8|m
+Effluent flow is 3.4 MGD and the chlorine dose is 8.5 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|3.4*8.5*8.34|lb/day|1|482.1,120.5,301.3|m
+Effluent flow is 1.4 MGD and the chlorine dose is 7 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|1.4*7.0*8.34|lb/day|1|817.3,8.2,163.5|m
+Effluent flow is 0.7 MGD and the chlorine dose is 9.5 mg/L. How many pounds of chlorine are used per day?|lb/day = MGD x mg/L x 8.34|0.7*9.5*8.34|lb/day|1|5.5,110.9,27.7|m
+@Solids handling and digestion|EPACWA|Solids calculations
+Raw sludge is 74 percent volatile and digested sludge is 52 percent volatile. What is the volatile solids reduction?|% = (in - out) / (in - in x out) x 100, as decimals|(0.74-0.52)/(0.74-0.74*0.52)*100|%|1|55.7,57.9,38.1|h
+A digester receives 9,000 gal/day of sludge at 7 percent solids. How many pounds of dry solids is that?|lb/day = gal x 8.34 x percent / 100|9000*8.34*7.0/100|lb/day|0|525,10508,2627|m
+A digester receives 2,500 gal/day of sludge at 3 percent solids. How many pounds of dry solids is that?|lb/day = gal x 8.34 x percent / 100|2500*8.34*3.0/100|lb/day|0|1251,313,782|m
+A digester receives 17,500 gal/day of sludge at 3.5 percent solids. How many pounds of dry solids is that?|lb/day = gal x 8.34 x percent / 100|17500*8.34*3.5/100|lb/day|0|51082,511,10216|m
+A digester receives 10,000 gal/day of sludge at 4.5 percent solids. How many pounds of dry solids is that?|lb/day = gal x 8.34 x percent / 100|10000*8.34*4.5/100|lb/day|0|375,7506,1876|m
+Raw sludge is 73 percent volatile and digested sludge is 56 percent volatile. What is the volatile solids reduction?|% = (in - out) / (in - in x out) x 100, as decimals|(0.73-0.56)/(0.73-0.73*0.56)*100|%|1|47.6,48.9,47.1|h
+Raw sludge is 74 percent volatile and digested sludge is 56 percent volatile. What is the volatile solids reduction?|% = (in - out) / (in - in x out) x 100, as decimals|(0.74-0.56)/(0.74-0.74*0.56)*100|%|1|49.8,51.3,44.7|h
+A digester receives 15,500 gal/day of sludge at 3.5 percent solids. How many pounds of dry solids is that?|lb/day = gal x 8.34 x percent / 100|15500*8.34*3.5/100|lb/day|0|452,9049,2262|m
+A digester receives 18,000 gal/day of sludge at 3.5 percent solids. How many pounds of dry solids is that?|lb/day = gal x 8.34 x percent / 100|18000*8.34*3.5/100|lb/day|0|10508,2627,6568|m
+Raw sludge is 73 percent volatile and digested sludge is 47 percent volatile. What is the volatile solids reduction?|% = (in - out) / (in - in x out) x 100, as decimals|(0.73-0.47)/(0.73-0.73*0.47)*100|%|1|60.5,63.2,32.8|h
+Raw sludge is 78 percent volatile and digested sludge is 56 percent volatile. What is the volatile solids reduction?|% = (in - out) / (in - in x out) x 100, as decimals|(0.78-0.56)/(0.78-0.78*0.56)*100|%|1|57.7,60.1,35.9|h
+Raw sludge is 75 percent volatile and digested sludge is 53 percent volatile. What is the volatile solids reduction?|% = (in - out) / (in - in x out) x 100, as decimals|(0.75-0.53)/(0.75-0.75*0.53)*100|%|1|56.2,58.4,37.6|h
+@Lagoons and ponds|EPACWA|Lagoon calculations
+A lagoon is 12 acres and receives 200 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|200/12.0|lb/acre/day|1|1.7,33.3,8.3|e
+A lagoon is 35.5 acres and receives 210 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|210/35.5|lb/acre/day|1|11.8,3.0,7.4|e
+A lagoon is 15 acres and receives 240 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|240/15.0|lb/acre/day|1|160.0,1.6,32.0|e
+A lagoon is 32.5 acres and receives 340 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|340/32.5|lb/acre/day|1|1.0,20.9,5.2|e
+A lagoon is 16 acres and receives 360 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|360/16.0|lb/acre/day|1|45.0,11.2,28.1|e
+A lagoon is 32 acres and receives 130 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|130/32.0|lb/acre/day|1|40.6,0.4,8.1|e
+A lagoon is 27.5 acres and receives 890 lb/day of BOD. What is the organic loading?|lb BOD/acre/day = lb/day / acres|890/27.5|lb/acre/day|1|3.2,64.7,16.2|e
+@Pumps, equipment and maintenance|EPACWA|Pump calculations
+A sludge pump runs 20 minutes per hour at 195 gpm. How many gallons does it pump per day?|gal/day = min/hr x 24 x gpm|20*24*195|gal/day|0|936000,9360,187200|e
+A sludge pump runs 22 minutes per hour at 75 gpm. How many gallons does it pump per day?|gal/day = min/hr x 24 x gpm|22*24*75|gal/day|0|3960,79200,19800|e
+A sludge pump runs 17 minutes per hour at 30 gpm. How many gallons does it pump per day?|gal/day = min/hr x 24 x gpm|17*24*30|gal/day|0|24480,6120,15300|e
+A sludge pump runs 16 minutes per hour at 185 gpm. How many gallons does it pump per day?|gal/day = min/hr x 24 x gpm|16*24*185|gal/day|0|710400,7104,142080|e
+A sludge pump runs 25 minutes per hour at 115 gpm. How many gallons does it pump per day?|gal/day = min/hr x 24 x gpm|25*24*115|gal/day|0|6900,138000,34500|e
+A sludge pump runs 14 minutes per hour at 145 gpm. How many gallons does it pump per day?|gal/day = min/hr x 24 x gpm|14*24*145|gal/day|0|97440,24360,60900|e

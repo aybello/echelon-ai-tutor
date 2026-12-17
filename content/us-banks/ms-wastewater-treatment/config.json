@@ -1,0 +1,26 @@
+{
+  "id": "ms-wastewater-treatment",
+  "bankKey": "ms-wastewater-treatment",
+  "itemPrefix": "MS-WASTEWATER-TREATMENT",
+  "version": "2026-12-17-v1",
+  "state": "MS",
+  "stream": "wastewater-treatment",
+  "label": "Mississippi Wastewater Treatment Operator (Classes I-IV)",
+  "purpose": "Practice questions for Mississippi wastewater treatment operator certification (Classes I to IV), organized by the MDEQ certification framework plus general wastewater practice. Not an official exam or answer key.",
+  "scope": "Practice bank for Mississippi wastewater treatment operators. MDEQ moved to WPI standardized wastewater exams in 2026 and links WPI's Class I to IV criteria for its exam levels, but does not state the pairing class by class, so this bank is independent practice alongside the matched WPI course. Not affiliated with or endorsed by MDEQ.",
+  "reviewIntro": "250 original practice questions (189 conceptual, 61 calculations) for Mississippi wastewater treatment operators, in US customary units. Mississippi rule items use only statements from official MDEQ pages and rules recorded in the repo research (retrieved 2026-10-04). Operations items come from general wastewater treatment practice and the federal Clean Water Act. A local content package, not a production import.",
+  "sources": {
+    "MDEQ": [
+      "MDEQ Wastewater Operator Training and Certification Program pages and regulation, as recorded in shared/usExamResearch.ts, retrieved 2026-10-04",
+      "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/"
+    ],
+    "EPACWA": [
+      "US EPA Clean Water Act, NPDES and 40 CFR Part 133 secondary treatment; general wastewater concepts",
+      "https://www.epa.gov/npdes"
+    ]
+  },
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 61,
+  "blueprintBasis": "Mississippi certification framework (MDEQ pages and regulation) + general wastewater treatment practice and the federal Clean Water Act; no published per-topic weights."
+}

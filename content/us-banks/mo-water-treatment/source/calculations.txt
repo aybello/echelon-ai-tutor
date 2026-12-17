@@ -1,0 +1,71 @@
+# Missouri Water Treatment Operator (Drinking Water D-A). Calculations; the builder recomputes each answer from its expression.
+@Source water and water quality|EPASDWA|Source water calculations
+A plant draws 2.4 MGD of river water containing 1.8 mg/L iron. How many pounds of iron enter the plant per day?|Pounds per day = flow (MGD) x concentration (mg/L) x 8.34|2.4*1.8*8.34|lb/day|1|4.3,18.0,360.3|m
+Raw water turbidity falls from 85 NTU to 15 NTU across a presedimentation basin. What is the percent reduction?|Percent reduction = (in - out) / in x 100|(85-15)/85*100|%|1|17.6,70.0,15.0|m
+A well pumps 350 gpm for 14 hours a day. How many gallons does it produce per day?|Gallons = gpm x minutes|350*14*60|gal/day|0|4900,21000,29400|e
+A reservoir holds 45 acre-feet. One acre-foot is 325,851 gallons. How many million gallons does it hold?|MG = acre-feet x 325,851 / 1,000,000|45*325851/1000000|MG|2|1.47,4.50,146635.95|m
+@Coagulation, flocculation and sedimentation|EPASDWA|Coagulation and sedimentation calculations
+A plant treats 3.2 MGD with alum at 22 mg/L. How many pounds of alum are fed per day?|Pounds per day = MGD x mg/L x 8.34|3.2*22*8.34|lb/day|0|70,211,8440|m
+Jar tests show the best ferric chloride dose is 18 mg/L at a flow of 1.75 MGD. How many pounds per day is that?|Pounds per day = MGD x mg/L x 8.34|1.75*18*8.34|lb/day|0|32,147,526|m
+A rectangular basin is 80 ft long, 25 ft wide and 12 ft deep. What is its volume in gallons?|Gallons = L x W x D x 7.48|80*25*12*7.48|gal|0|24000,718080,3209|m
+A basin holds 180,000 gallons and the flow is 2.16 MGD. What is the detention time in hours?|Hours = volume (gal) / flow (gal/day) x 24|180000/2160000*24|hr|1|0.1,12.0,8.3|h
+A basin is 90 ft long and 30 ft wide. The flow is 2.7 MGD. What is the surface overflow rate?|Overflow rate = flow (gpd) / surface area (sq ft)|2700000/(90*30)|gpd/sq ft|0|100,30000,2700|h
+A circular clarifier is 60 ft in diameter. What is its surface area?|Area = 0.785 x D x D|0.785*60*60|sq ft|0|188,5652,11304|m
+A flocculation basin holds 45,000 gallons and the flow is 1.08 MGD. What is the detention time in minutes?|Minutes = volume / flow (gpd) x 1,440|45000/1080000*1440|min|0|24,1440,40|h
+A plant feeds polymer at 0.25 mg/L to a flow of 4.0 MGD. How many pounds per day is that?|Pounds per day = MGD x mg/L x 8.34|4.0*0.25*8.34|lb/day|2|1.00,16.68,33.36|m
+@Filtration|EPASDWA|Filtration calculations
+A filter is 20 ft by 25 ft and receives 2,000 gpm. What is the filtration rate?|Rate = gpm / area (sq ft)|2000/(20*25)|gpm/sq ft|1|0.4,40.0,100.0|m
+A filter is 15 ft by 20 ft. It is backwashed at 18 gpm/sq ft. What is the backwash flow?|Flow = rate x area|18*15*20|gpm|0|300,1800,16.7|m
+A filter is backwashed at 4,500 gpm for 12 minutes. How many gallons of backwash water are used?|Gallons = gpm x minutes|4500*12|gal|0|375,4512,540000|e
+With the influent valve closed, the water level in a 20 ft by 30 ft filter drops 18 inches in 5 minutes. What is the filtration rate?|Rate = (area x drop in ft x 7.48 / minutes) / area|(20*30*1.5*7.48/5)/(20*30)|gpm/sq ft|2|0.30,3.60,1346.40|h
+A filter produced 3.6 million gallons in a 72-hour run. Its area is 400 sq ft. What was the unit filter run volume?|UFRV = gallons / area|3600000/400|gal/sq ft|0|50,900,1440000|h
+A plant has 4 filters, each 25 ft by 30 ft. Total flow is 6.0 MGD. What is the filtration rate in gpm per square foot?|Rate = gpm / total area|6000000/1440/(4*25*30)|gpm/sq ft|2|5.56,0.70,13.89|h
+@Disinfection and CT|EPASDWA|Disinfection calculations
+A plant treats 2.5 MGD and the chlorine dose is 2.4 mg/L. How many pounds of chlorine are fed per day?|Pounds per day = MGD x mg/L x 8.34|2.5*2.4*8.34|lb/day|1|6.0,500.4,20.9|e
+The chlorine dose is 3.0 mg/L and the residual is 0.8 mg/L. What is the chlorine demand?|Demand = dose - residual|3.0-0.8|mg/L|1|3.8,0.8,3.0|e
+The free chlorine residual is 1.2 mg/L and the contact time is 40 minutes. What is the CT?|CT = residual x time|1.2*40|mg-min/L|0|41,33,480|e
+A clearwell holds 250,000 gallons and the peak flow is 1,500 gpm. The baffling factor is 0.5. What is the effective contact time?|T10 = volume / gpm x baffling factor|250000/1500*0.5|min|0|167,333,750|h
+A plant needs a CT of 96 mg-min/L and has 60 minutes of effective contact time. What residual is needed?|Residual = CT / time|96/60|mg/L|1|5760.0,0.6,36.0|m
+A plant feeds 12.5% sodium hypochlorite. How many pounds of solution supply 30 lb of available chlorine?|Pounds of solution = pounds of chlorine / 0.125|30/0.125|lb|0|4,375,30|m
+Sodium hypochlorite at 12.5% weighs about 10.0 lb per gallon. How many gallons supply 30 lb of available chlorine?|Gallons = lb chlorine / (0.125 x 10.0)|30/(0.125*10.0)|gal|0|3,240,38|h
+A 65% calcium hypochlorite product is used to deliver 8 lb of available chlorine. How many pounds of product are needed?|Pounds of product = pounds of chlorine / 0.65|8/0.65|lb|1|5.2,8.7,13.0|m
+A new 12-inch main, 800 ft long, is to be disinfected at 50 mg/L. How many pounds of chlorine are needed?|Volume (MG) = 0.785 x D x D x L x 7.48 / 1,000,000; lb = MG x mg/L x 8.34|0.785*1*1*800*7.48/1000000*50*8.34|lb|2|0.20,19.59,50.00|h
+A 3-log inactivation means what fraction of organisms survive?|Surviving fraction = 1 / 10 raised to 3|1/(10*10*10)|fraction|3|0.100,0.010,0.999|m
+@Corrosion control, iron, manganese and softening|EPASDWA|Corrosion and softening calculations
+A sample contains 60 mg/L calcium as CaCO3 and 35 mg/L magnesium as CaCO3. What is the total hardness?|Total hardness = calcium hardness + magnesium hardness|60+35|mg/L as CaCO3|0|25,60,2100|e
+Total hardness is 220 mg/L as CaCO3 and alkalinity is 160 mg/L as CaCO3. What is the noncarbonate hardness?|Noncarbonate hardness = total hardness - alkalinity|220-160|mg/L as CaCO3|0|380,160,220|m
+Hardness of 171 mg/L equals how many grains per gallon? (1 gpg = 17.1 mg/L)|gpg = mg/L / 17.1|171/17.1|gpg|1|2924.1,1.0,100.0|m
+A softener removes 12 grains per gallon and has a capacity of 300,000 grains. How many gallons can it treat before regeneration?|Gallons = capacity / grains removed per gallon|300000/12|gal|0|3600000,12000,2500|h
+@Pumping and hydraulics|EPASDWA|Pumping and hydraulics calculations
+A pressure gauge reads 65 psi. What is the equivalent head in feet of water?|Feet = psi x 2.31|65*2.31|ft|1|28.1,65.0,6.5|e
+A water tower holds water 120 ft above a gauge. What pressure does the gauge read?|psi = feet x 0.433|120*0.433|psi|1|277.2,12.0,5.2|e
+A pump delivers 800 gpm against a total head of 150 ft. What is the water horsepower?|Water hp = gpm x head / 3,960|800*150/3960|hp|1|1.5,3.0,120000.0|m
+A pump delivers 30.3 water horsepower and the pump efficiency is 75%. What is the brake horsepower?|Brake hp = water hp / pump efficiency|30.3/0.75|hp|1|22.7,30.3,75.0|m
+Water flows through a 12-inch pipe at 1,000 gpm. What is the velocity?|Velocity (ft/s) = cfs / area; cfs = gpm / 448.8|1000/448.8/(0.785*1*1)|ft/s|2|0.35,1.27,4.77|h
+A pump runs 18 hours a day at 600 gpm. How many million gallons does it pump per day?|MGD = gpm x minutes / 1,000,000|600*18*60/1000000|MGD|3|0.864,10.800,0.432|m
+A 50 hp motor runs at full load for 20 hours. One hp equals 0.746 kW. How many kilowatt-hours does it use in that time?|kWh = hp x 0.746 x hours|50*0.746*20|kWh|0|1000,37,1340|m
+A tank 40 ft in diameter drops 3 ft in level. How many gallons were used?|Gallons = 0.785 x D x D x drop x 7.48|0.785*40*40*3*7.48|gal|0|3768,1256,6400|m
+A pipeline is 2,500 ft long and 8 inches in diameter. How many gallons does it hold?|Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*2500*7.48|gal|0|9792,26096,1308|h
+@Chemical feed and process control|EPASDWA|Chemical feed calculations
+A feed pump delivers 450 mL in 2 minutes during calibration. What is the feed rate in mL per minute?|Rate = volume / time|450/2|mL/min|0|900,452,448|e
+A pump feeds 225 mL/min of solution. How many gallons per day is that? (3,785 mL per gallon)|gal/day = mL/min x 1,440 / 3,785|225*1440/3785|gal/day|1|324000.0,0.2,59.4|m
+How many pounds of 25% caustic soda solution contain 400 lb of sodium hydroxide?|Pounds of solution = pounds of chemical / 0.25|400/0.25|lb|0|100,1000,425|m
+A plant uses 3,600 lb of alum in 30 days. What is the average daily use?|Daily use = total / days|3600/30|lb/day|0|108000,90,150|e
+A chemical costs $0.42 per pound and the plant uses 520 lb per day. What is the cost for 30 days?|Cost = lb/day x days x price|520*30*0.42|$|0|218,1238,15600|m
+A plant adds fluoride to raise the level from 0.2 mg/L to 0.7 mg/L. What dose must the fluoride compound deliver as fluoride ion?|Dose needed = target - natural level|0.7-0.2|mg/L|1|0.9,0.7,0.2|m
+A 23 percent fluorosilicic acid product supplies about 1.8 lb of fluoride per gallon. A plant needs 12 lb of fluoride per day. How many gallons of product per day?|Gallons = lb fluoride / lb fluoride per gallon|12/1.8|gal/day|1|15.2,21.6,3.3|h
+A day tank holds 55 gallons and the feed rate is 2.2 gallons per hour. How many hours will a full tank last?|Hours = volume / rate|55/2.2|hr|0|121,57,53|m
+A 0.5% polymer solution is made in a 200-gallon tank. How many pounds of dry polymer are needed? (8.34 lb/gal)|Pounds = gallons x 8.34 x percent / 100|200*8.34*0.5/100|lb|2|0.83,100.00,1668.00|h
+@Monitoring, regulations and reporting|EPASDWA|Monitoring calculations
+Quarterly TTHM results at one site are 0.072, 0.085, 0.090 and 0.064 mg/L. What is the locational running annual average?|LRAA = sum of four quarters / 4|(0.072+0.085+0.090+0.064)/4|mg/L|3|0.090,0.064,0.311|h
+A system has 32 coliform samples in a month and 2 are total coliform positive. What percentage were positive?|Percent = positive / total x 100|2/32*100|%|2|16.00,0.06,3.20|m
+@Laboratory|EPASDWA|Laboratory calculations
+A 100 mL sample is titrated with 6.4 mL of titrant; each mL equals 10 mg/L as CaCO3 for this sample size. What is the result?|Result = mL titrant x factor|6.4*10|mg/L as CaCO3|0|640,6,106|m
+A 50 mL sample is diluted to 500 mL before testing. The diluted sample reads 0.12 mg/L. What is the original concentration?|Original = reading x dilution factor|0.12*500/50|mg/L|1|0.0,0.6,12.0|h
+@Safety|EPASDWA|Safety calculations
+A trench is 6 ft deep. If the slope ratio for the soil is 1.5 horizontal to 1 vertical, how far back must each side be sloped?|Horizontal distance = depth x 1.5|6*1.5|ft|0|4,6,15|m
+A 150-lb chlorine cylinder has 38 lb left. What percentage of its contents has been used?|Percent used = (full - left) / full x 100|(150-38)/150*100|%|1|25.3,38.0,112.0|m
+@Disinfection and CT|EPASDWA|Disinfection calculations
+A 2.0 MG storage tank is filled and needs a free chlorine dose of 1.5 mg/L. How many pounds of chlorine are required?|Pounds = MG x mg/L x 8.34|2.0*1.5*8.34|lb|1|3.0,12.5,41.7|m
+@Filtration|EPASDWA|Filtration calculations
+A filter is 18 ft by 24 ft and the backwash water rises 2.0 ft in the wash trough area in 1 minute. What is the rise rate in inches per minute?|Rise rate (in/min) = feet per minute x 12|2.0*12|in/min|0|2,144,6|m
