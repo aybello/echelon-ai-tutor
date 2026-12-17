@@ -1,0 +1,224 @@
+{
+ "Ontario regulations and certification": {
+  "title": "Ontario regulations and certification",
+  "intro": "This module covers the Ontario laws that govern small drinking water systems and the certificate a limited surface water operator needs.",
+  "keyPoints": [
+   {
+    "heading": "The main laws",
+    "body": "The Safe Drinking Water Act, 2002 is the main statute. O. Reg. 169/03 sets the Ontario Drinking Water Quality Standards, O. Reg. 170/03 sets treatment, sampling, testing and reporting rules, and O. Reg. 128/04 covers operator certification."
+   },
+   {
+    "heading": "Which certificate",
+    "body": "A limited system with a surface water source, or groundwater under the direct influence of surface water (GUDI), needs a Limited Surface Water Certificate or a Water Treatment Class 1 to 4 certificate. A Limited Groundwater Certificate does not cover surface water."
+   },
+   {
+    "heading": "Getting certified",
+    "body": "OWWCO lists four steps: an Ontario Secondary School Diploma or equivalent, the Operation of Limited Systems course from the Walkerton Clean Water Centre, the exam registration form, and passing the exam."
+   },
+   {
+    "heading": "Keeping the certificate",
+    "body": "The certificate expires every 3 years. Renewal includes the mandatory renewal course, 21 hours of Director-approved continuing education, 39 hours of on-the-job training and recent operating experience."
+   },
+   {
+    "heading": "Who is responsible",
+    "body": "The owner must make sure the system is run by certified people and meets the rules. The operator-in-charge is the certified operator responsible for the system during a shift."
+   }
+  ],
+  "examTips": [
+   "Match the source to the certificate: surface water or GUDI points to Limited Surface Water.",
+   "Know the three regulation numbers: 169/03 standards, 170/03 system rules, 128/04 certification."
+  ]
+ },
+ "Source water and water quality": {
+  "title": "Source water and water quality",
+  "intro": "Surface water changes with the seasons and the weather, so a small system operator must know what the source can carry and when it is most at risk.",
+  "keyPoints": [
+   {
+    "heading": "Surface water risks",
+    "body": "Lakes and rivers can carry turbidity, organic matter, algae and pathogens such as Giardia, Cryptosporidium and viruses. Runoff after heavy rain or snowmelt raises turbidity quickly."
+   },
+   {
+    "heading": "GUDI wells",
+    "body": "A well under the direct influence of surface water can carry the same pathogens as a lake or river, so it is treated and certified like a surface water source."
+   },
+   {
+    "heading": "Protecting the source",
+    "body": "Knowing upstream land uses, spill risks and seasonal changes such as turnover helps the operator expect problems before they reach the intake."
+   },
+   {
+    "heading": "Intakes",
+    "body": "A submerged intake away from the shoreline draws more stable water and avoids floating debris. In winter, frazil ice can block intake screens."
+   }
+  ],
+  "examTips": [
+   "GUDI equals surface water for treatment and certification.",
+   "Expect turbidity spikes after rain and snowmelt."
+  ]
+ },
+ "Treatment and filtration": {
+  "title": "Treatment and filtration",
+  "intro": "Small surface water systems usually rely on filtration to remove particles and protozoan cysts, followed by disinfection.",
+  "keyPoints": [
+   {
+    "heading": "Log removal",
+    "body": "Ontario requires at least 2-log Cryptosporidium, 3-log Giardia and 4-log virus removal or inactivation for surface water and GUDI sources. Each log is a tenfold reduction, and credits from different barriers add."
+   },
+   {
+    "heading": "Cartridge and bag filters",
+    "body": "Many small systems use certified cartridge or bag filters, often after a coarser pre-filter. Cartridges are replaced at the manufacturer's pressure-drop limit, and the bypass stays closed."
+   },
+   {
+    "heading": "Other filters",
+    "body": "Slow sand filters rely on a biological layer at the top of the sand. Membrane filters use very small pores and need integrity testing."
+   },
+   {
+    "heading": "Turbidity",
+    "body": "Turbidity is the main check on filter performance. A rising trend can mean the filter is failing and cysts may pass."
+   }
+  ],
+  "examTips": [
+   "2-3-4: Crypto, Giardia, viruses.",
+   "Add the log credits from filtration and disinfection.",
+   "Never bypass a filter to keep water flowing."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection kills or inactivates the microorganisms that filtration leaves behind and keeps a residual to protect water in storage and pipes.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine basics",
+    "body": "Chlorine demand is the dose minus the residual. Hypochlorous acid is the stronger form of free chlorine, and it dominates at lower pH."
+   },
+   {
+    "heading": "CT",
+    "body": "CT is the residual concentration times the effective contact time (T10). Colder water and higher pH need more CT. Baffles in a contact tank raise the effective contact time."
+   },
+   {
+    "heading": "UV",
+    "body": "UV inactivates Cryptosporidium and Giardia well but leaves no residual, so chlorine is added afterward. Clean sleeves, working lamps and clear water are essential."
+   },
+   {
+    "heading": "Residual rules",
+    "body": "Where chlorine is used, a free chlorine residual below 0.05 mg/L in the distribution system is an indicator of adverse water quality that must be reported and corrected."
+   }
+  ],
+  "examTips": [
+   "CT = C × T10.",
+   "UV has no residual, so chlorine follows it.",
+   "Below 0.05 mg/L free chlorine is adverse."
+  ]
+ },
+ "Sampling, testing and adverse results": {
+  "title": "Sampling, testing and adverse results",
+  "intro": "Testing shows whether treatment is working. Knowing how to sample and what to do with an adverse result is central to the job.",
+  "keyPoints": [
+   {
+    "heading": "Standards",
+    "body": "E. coli and total coliforms must not be detectable in a 100 mL sample. Any detection is an adverse result."
+   },
+   {
+    "heading": "Sampling",
+    "body": "Use a sterile bottle with sodium thiosulfate, keep it closed until sampling, run the tap first, and record the chlorine residual at the same time. Regulatory samples go to a licensed laboratory."
+   },
+   {
+    "heading": "Reporting",
+    "body": "Give oral notice of an adverse result immediately to the Medical Officer of Health and to the Ministry through the Spills Action Centre, then written notice within 24 hours."
+   },
+   {
+    "heading": "After the notice",
+    "body": "Take the required corrective action, resample, and document what was done and when. The Medical Officer of Health decides when a boil water advisory can be lifted."
+   }
+  ],
+  "examTips": [
+   "Report adverse results immediately, then in writing within 24 hours.",
+   "Total coliforms without E. coli are still adverse."
+  ]
+ },
+ "Equipment, operations and maintenance": {
+  "title": "Equipment, operations and maintenance",
+  "intro": "Small systems depend on a few key pieces of equipment, so routine checks and quick fixes keep treatment and supply going.",
+  "keyPoints": [
+   {
+    "heading": "Hypochlorinators",
+    "body": "A metering pump feeds sodium hypochlorite. Interlock it with the supply pump so it cannot feed when there is no flow, and rotate stock because hypochlorite weakens with time and heat."
+   },
+   {
+    "heading": "Pressure tanks and pumps",
+    "body": "A pressure tank reduces pump cycling. A pump that starts and stops every few seconds often has a waterlogged tank that has lost its air charge."
+   },
+   {
+    "heading": "Storage",
+    "body": "Keep vents screened and hatches locked, inspect and clean tanks on a schedule, and disinfect and sample any repaired tank or main before use."
+   },
+   {
+    "heading": "Cross-connections",
+    "body": "A cross-connection can let non-potable water or chemicals into the system. An air gap is the most reliable backflow protection."
+   },
+   {
+    "heading": "Planning",
+    "body": "Written procedures, a power failure plan and spare parts such as a backup feed pump keep disinfection running."
+   }
+  ],
+  "examTips": [
+   "No flow, no chlorine feed: interlock the pumps.",
+   "Short-cycling pump: check the pressure tank air charge."
+  ]
+ },
+ "Safety": {
+  "title": "Safety",
+  "intro": "Small system operators often work alone with chemicals and in enclosed spaces, so safe habits matter.",
+  "keyPoints": [
+   {
+    "heading": "Chemicals",
+    "body": "Never mix hypochlorite with acids, which releases chlorine gas. Wear splash goggles, gloves and protective clothing, and keep an eyewash nearby."
+   },
+   {
+    "heading": "WHMIS",
+    "body": "Workers who handle hazardous products need WHMIS training. Supplier labels and safety data sheets give hazards and safe handling."
+   },
+   {
+    "heading": "Enclosed spaces",
+    "body": "Test the air before entering a well pit or vault, because low oxygen or toxic gases can build up. Follow confined space procedures."
+   },
+   {
+    "heading": "Electrical and lockout",
+    "body": "Use lockout and tagout before working on equipment, and keep electrical panels closed in wet areas."
+   }
+  ],
+  "examTips": [
+   "Acid plus hypochlorite makes chlorine gas.",
+   "Test the air before you enter."
+  ]
+ },
+ "Water math": {
+  "title": "Water math",
+  "intro": "The exam uses metric units. These formulas cover most small-system calculations.",
+  "keyPoints": [
+   {
+    "heading": "Chemical dose",
+    "body": "kg/d = flow (m³/d) × dose (mg/L) ÷ 1,000. Litres of hypochlorite per day = flow (m³/d) × dose (mg/L) ÷ available chlorine (g/L)."
+   },
+   {
+    "heading": "Volume and flow",
+    "body": "Cylinder volume = 3.14 × radius² × depth. 1 m³ = 1,000 L. L/s × 86.4 = m³/d."
+   },
+   {
+    "heading": "Contact time",
+    "body": "Detention time (min) = volume (m³) ÷ flow (m³/h) × 60. T10 = detention time × baffling factor. CT = residual × T10."
+   },
+   {
+    "heading": "Performance",
+    "body": "Percent removal = (in − out) ÷ in × 100. Log removal = log10(in ÷ out). Filter loading (m/h) = flow (m³/h) ÷ area (m²)."
+   },
+   {
+    "heading": "Other",
+    "body": "Chlorine demand = dose − residual. C1 × V1 = C2 × V2 for dilution. UV dose (mJ/cm²) = intensity (mW/cm²) × time (s)."
+   }
+  ],
+  "examTips": [
+   "Keep units consistent: m³, L, minutes and hours.",
+   "Divide by 1,000 to go from grams to kilograms."
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "on-limited-surface-water",
+  "bankKey": "on-limited-surface-water",
+  "itemPrefix": "ON-LSW",
+  "version": "2026-12-17-v1",
+  "state": "ON",
+  "stream": "water-treatment",
+  "label": "Ontario Limited System Surface Water Operator",
+  "purpose": "Practice questions for the Ontario Limited System Surface Water Certificate exam, covering Ontario drinking water rules, surface water sources, small-system filtration and disinfection, sampling and adverse results, equipment and safety, with metric water math. Not an official exam or answer key.",
+  "scope": "Independent practice for operators of limited drinking water systems with a surface water or GUDI source in Ontario. OWWCO says this exam uses Ontario exam content and does not publish weights here; the bank follows the topics of the required Operation of Limited Systems course and the Ontario regulations it cites. Not affiliated with or endorsed by OWWCO, the Ministry or the Walkerton Clean Water Centre.",
+  "reviewIntro": "238 original practice questions (167 conceptual, 71 calculations) in metric units for Ontario limited system surface water operators. Ontario rule items use statements from OWWCO pages and the Ontario regulations they cite; operations items come from general small-system practice. A local content package, not a production import.",
+  "sources": {
+    "ONREG": [
+      "Ontario Safe Drinking Water Act, 2002; O. Reg. 169/03, 170/03 and 128/04; OWWCO Small Systems page (Limited System certificates, eligibility, renewal), retrieved 2026-12-17",
+      "https://owwco.ca/small-systems/"
+    ],
+    "GENWT": [
+      "General drinking water treatment practice for small surface water systems; Walkerton Clean Water Centre Operation of Limited Systems course description, retrieved 2026-12-17",
+      "https://wcwc.ca/"
+    ],
+    "ONMATH": [
+      "Standard metric water utility math (dose, contact time, CT, volume, flow, loading, removal, dilution, UV dose)",
+      "https://owwco.ca/preparing-for-your-exam/"
+    ]
+  },
+  "startNumber": 1,
+  "count": 238,
+  "calcCount": 71,
+  "blueprintBasis": "OWWCO Limited System pages + Operation of Limited Systems course topics + Ontario drinking water regulations; no published exam outline or weights were available."
+}
