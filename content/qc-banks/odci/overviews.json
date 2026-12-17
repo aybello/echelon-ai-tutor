@@ -1,0 +1,41 @@
+{
+ "Échantillonnage selon le Règlement": {"title": "Échantillonnage selon le Règlement", "intro": "Le préposé d'un véhicule-citerne vérifie la qualité de l'eau réellement livrée. Ce module couvre les prélèvements à la sortie de la citerne, la mesure du chlore, les normes et les gestes en cas de non-conformité.",
+  "keyPoints": [
+   {"heading": "Prélever à la sortie de la citerne", "body": "Au sud, les prélèvements obligatoires se font à la sortie de la citerne, lors de la livraison. On fait couler l'eau, on désinfecte le raccord, on ouvre le flacon stérile au dernier moment et on applique la méthode réglementaire, adaptée à l'équipement."},
+   {"heading": "Conserver et transmettre", "body": "Glacière sans congélation, formulaire du laboratoire rempli sur place et tournée planifiée selon l'horaire du laboratoire. Un échantillon hors délai est repris. Au nord, le guide mentionne la méthode Colilert pour les communautés inuites et cries."},
+   {"heading": "Chlore libre et total", "body": "On mesure le chlore libre et total chaque fois qu'une nouvelle source est utilisée dans la journée. On vérifie l'analyseur et on utilise le bon réactif, non périmé. La différence entre le total et le libre donne le chlore combiné."},
+   {"heading": "Normes et non-conformité", "body": "Aucun E. coli; au plus 10 coliformes totaux par 100 mL en dénombrement; turbidité 5 UTN; THM 80 µg/L; chloramines 3,0 mg/L. Avec E. coli, les usagers sont avisés de faire bouillir l'eau. La citerne est nettoyée et désinfectée avant de reprendre, et le retour à la conformité exige deux jours sans coliformes totaux."},
+   {"heading": "Registre", "body": "Le registre exigé par le Règlement est rempli et signé à la livraison. Il contient notamment la source, le volume et le chlore mesuré, ce qui permet de retracer chaque livraison."}
+  ],
+  "examTips": ["Prélèvement avant de connecter le boyau au réservoir de l'usager.", "Nouvelle source dans la journée = nouvelle mesure de chlore libre et total."],
+  "formulaHint": "Chlore combiné = total - libre ; perte (%) = (départ - arrivée) / départ x 100"},
+ "Préparation de la citerne et de l'équipement": {"title": "Préparation de la citerne et de l'équipement", "intro": "Une citerne propre, étanche et désinfectée est la base d'une livraison sanitaire. Le préposé vérifie l'équipement, entretient la réserve d'hypochlorite et nettoie la citerne selon la procédure.",
+  "keyPoints": [
+   {"heading": "Produits et salubrité", "body": "On connaît les produits de désinfection, leur détérioration et leurs dangers (fiche de données de sécurité). Un nettoyant acide ne doit jamais toucher un produit chloré. Les outils de l'eau potable restent séparés et propres."},
+   {"heading": "Vérifier l'équipement", "body": "Couvercles et joints, vannes et raccords du coffret de contrôle, évent grillagé et déglacé en hiver, pompe et, pour les communautés inuites, bras de remplissage de la station."},
+   {"heading": "Réserve d'hypochlorite", "body": "On vérifie la quantité et la concentration de la réserve d'hypochlorite et on l'entrepose fermée, à l'abri de la chaleur et des acides."},
+   {"heading": "Nettoyer et désinfecter", "body": "Lavage extérieur, inspection intérieure, nettoyage puis désinfection chimique ou physique (sous pression), rinçage à l'eau conforme sans trace d'agent nettoyant. Une citerne est un espace clos : ventilation et évaluation avant d'y entrer."},
+   {"heading": "Usage réservé", "body": "La citerne sert à l'eau potable seulement. Si un autre liquide y a été transporté, le responsable décide de la suite. Les boyaux sont rangés propres, les extrémités bouchées."}
+  ],
+  "examTips": ["Nettoyer avant de désinfecter : les dépôts protègent les micro-organismes.", "C1 x V1 = C2 x V2 pour préparer une solution."],
+  "formulaHint": "Volume citerne = 3,1416 x r² x L ; volume concentré = concentration visée x volume / concentration du produit ; g/L = % x 10"},
+ "Remplissage de la citerne": {"title": "Remplissage de la citerne", "intro": "Le remplissage doit respecter les règles municipales, mesurer le chlore de la source et doser l'hypochlorite selon le volume, sans contaminer les raccords ni le réseau.",
+  "keyPoints": [
+   {"heading": "Source", "body": "On respecte les règlements municipaux (permission, droits) pour utiliser une borne ou une source. On nettoie les abords, on fait couler l'eau et on mesure le chlore libre et total à chaque nouvelle source de la journée."},
+   {"heading": "Raccordement", "body": "Vannes dans les bonnes positions, couvercles disposés de façon sanitaire, raccords nettoyés et désinfectés sur toute leur surface, boyau propre et adaptateur réservé à l'eau potable. Un espace d'air ou un dispositif antirefoulement protège le réseau."},
+   {"heading": "Dosage de l'hypochlorite", "body": "La quantité se calcule selon le volume rempli et la concentration visée, avec la table de calcul. On l'ajoute dans le boyau pour un bon mélange. On recalcule pour un remplissage partiel et on évite le surdosage comme le sous-dosage."},
+   {"heading": "Remplir", "body": "On programme la quantité, on remplit sans débordement, on arrête la pompe et on ferme lentement la borne avant de déconnecter. On nettoie les raccords et on ferme la citerne avant de partir."}
+  ],
+  "examTips": ["Masse (g) = dose (mg/L) x volume (L) / 1 000.", "Hypochlorite affaibli = dose réelle plus faible."],
+  "formulaHint": "Masse (g) = mg/L x L / 1 000 ; volume (mL) = g / (g/L) x 1 000 ; temps (min) = L / (L/s) / 60"},
+ "Service de l'eau potable par citerne": {"title": "Service de l'eau potable par citerne", "intro": "La livraison est la dernière étape : l'eau doit arriver potable dans le réservoir de l'usager, avec un registre signé qui en témoigne.",
+  "keyPoints": [
+   {"heading": "Avant de livrer", "body": "On règle les vannes, on mesure le chlore libre et total à la sortie de la citerne, on désinfecte les raccords de la citerne et du réservoir, on prélève à la sortie de la citerne au besoin, puis on connecte le boyau propre."},
+   {"heading": "Réservoir récepteur", "body": "Béton, plastique, acier inoxydable ou puits de surface : on vérifie son état et on ne livre pas dans un réservoir souillé, fissuré ou ouvert. Le couvercle est remis en place après la livraison."},
+   {"heading": "Vidange et fin de livraison", "body": "Vidange sanitaire et sans débordement, pompe arrêtée avant de retirer le boyau, raccords et couvercles nettoyés et désinfectés, outils rangés, registre rempli et signé."},
+   {"heading": "Nord du Québec", "body": "Au nord du 55e parallèle, la citerne remplit les réservoirs individuels de chaque résidence. Le gel complique l'équipement et les livraisons doivent être assez fréquentes pour la capacité des réservoirs."},
+   {"heading": "Plaintes et situations particulières", "body": "On consulte le registre et on informe le responsable lors d'une plainte. Un fort goût de chlore suggère un surdosage. Pendant un avis d'ébullition, on remplit à une source conforme."}
+  ],
+  "examTips": ["Livrable = capacité du réservoir - volume présent.", "Mélange : C = (C1 x V1 + C2 x V2) / (V1 + V2)."],
+  "formulaHint": "Jours d'autonomie = capacité / consommation quotidienne ; masse (g) = mg/L x L / 1 000"}
+}
